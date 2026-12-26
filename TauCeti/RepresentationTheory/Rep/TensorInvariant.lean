@@ -7,13 +7,15 @@ module
 
 public import TauCeti.RepresentationTheory.Rep.ChangeOfGroup
 
+set_option doc.verso true
+
 /-!
 # Tensoring a representation with an invariant
 
-For an invariant `y` of a representation `N`, this file constructs the morphism of
-representations `M ⟶ M ⊗ N` that sends `m` to `m ⊗ₜ y`. It also records its additivity,
-linearity, naturality in both representations, and compatibility with the associator and
-braiding, as well as restriction along arbitrary homomorphisms of groups.
+For an invariant $`y` of a representation $`N`, this file constructs the morphism of representations
+$`M \longrightarrow M \otimes N` that sends $`m` to $`m \otimes y`. It also records its additivity,
+linearity, naturality in both representations, and compatibility with the associator and braiding,
+as well as restriction along arbitrary homomorphisms of groups.
 -/
 
 public noncomputable section
@@ -27,8 +29,8 @@ namespace Rep
 
 variable {k : Type u} {G : Type v} [CommRing k] [Group G]
 
-/-- For an invariant `y` of the representation `N`, the morphism of representations
-`M ⟶ M ⊗ N`, `m ↦ m ⊗ₜ y`. -/
+/-- For an invariant {lean}`y` of the representation {lean}`N`, the morphism of representations
+$`M \longrightarrow M \otimes N`, {lean}`fun m : M.V ↦ m ⊗ₜ[k] (y : N.V)`. -/
 def tensorInvariant (M : Rep k G) {N : Rep k G} (y : N.ρ.invariants) : M ⟶ M ⊗ N :=
   Rep.ofHom <| ((TensorProduct.mk k M.V N.V).flip y).intertwiningMap_of_isIntertwiningMap
     (ρ := M.ρ) (σ := (M ⊗ N).ρ) fun g m ↦ by
@@ -37,14 +39,14 @@ def tensorInvariant (M : Rep k G) {N : Rep k G} (y : N.ρ.invariants) : M ⟶ M 
 -- `simp` rewrites the carrier `(M ⊗ N).V` to `M.V ⊗[k] N.V` in the implicit arguments of the
 -- left-hand side before it looks a term up, so the left-hand side is stated in that form through
 -- `dsimp%`, as in #8315.
-/-- The morphism `m ↦ m ⊗ₜ y` evaluated at `m`. -/
+/-- The morphism {lean}`fun m : M.V ↦ m ⊗ₜ[k] (y : N.V)` evaluated at {lean}`m`. -/
 @[simp]
 theorem tensorInvariant_hom_apply (M : Rep k G) {N : Rep k G} (y : N.ρ.invariants) (m : M.V) :
     (dsimp% ((tensorInvariant M y).hom m)) = m ⊗ₜ[k] (y : N.V) :=
   (rfl)
 
-/-- Restricting the map `m ↦ m ⊗ y` along a homomorphism of groups gives the map defined by
-the restricted invariant. -/
+/-- Restricting the map $`m \mapsto m \otimes y` along a homomorphism of groups gives the map
+defined by the restricted invariant. -/
 @[simp]
 theorem resMap_tensorInvariant (M N : Rep k G) {H : Type w} [Group H] (f : H →* G)
     (y : N.ρ.invariants) :
@@ -59,27 +61,27 @@ theorem resMap_tensorInvariant (M N : Rep k G) {H : Type w} [Group H] (f : H →
 
 variable (M : Rep k G) {N : Rep k G}
 
-/-- `m ↦ m ⊗ 0` is the zero morphism. -/
+/-- $`m \mapsto m \otimes 0` is the zero morphism. -/
 @[simp]
 theorem tensorInvariant_zero : tensorInvariant M (0 : N.ρ.invariants) = 0 := by
   ext m
   simp
 
-/-- `m ↦ m ⊗ y` is additive in `y`. -/
+/-- $`m \mapsto m \otimes y` is additive in {lean}`y`. -/
 @[simp]
 theorem tensorInvariant_add (y z : N.ρ.invariants) :
     tensorInvariant M (y + z) = tensorInvariant M y + tensorInvariant M z := by
   ext m
   simp [Rep.add_hom, TensorProduct.tmul_add]
 
-/-- `m ↦ m ⊗ y` is `k`-linear in `y`. -/
+/-- $`m \mapsto m \otimes y` is {lean}`k`-linear in {lean}`y`. -/
 @[simp]
 theorem tensorInvariant_smul (c : k) (y : N.ρ.invariants) :
     tensorInvariant M (c • y) = c • tensorInvariant M y := by
   ext m
   simp [Rep.smul_hom]
 
-/-- `m ↦ m ⊗ y` is natural in `M`. -/
+/-- $`m \mapsto m \otimes y` is natural in {lean}`M`. -/
 @[reassoc]
 theorem hom_comp_tensorInvariant {M' : Rep k G} (f : M ⟶ M') (y : N.ρ.invariants) :
     f ≫ tensorInvariant M' y = tensorInvariant M y ≫ f ▷ N := by
@@ -95,15 +97,16 @@ theorem hom_comp_tensorInvariant_braiding {M' : Rep k G} (f : M ⟶ M')
   rw [← Category.assoc, hom_comp_tensorInvariant, Category.assoc,
     BraidedCategory.braiding_naturality_left]
 
-/-- `m ↦ m ⊗ y` is natural in `N`: composing with `M ◁ g` gives `m ↦ m ⊗ g y`. -/
+/-- $`m \mapsto m \otimes y` is natural in {lean}`N`: composing with {lean}`M ◁ g` gives
+$`m \mapsto m \otimes g y`. -/
 theorem tensorInvariant_comp_whiskerLeft {N' : Rep k G} (g : N ⟶ N') (y : N.ρ.invariants)
     (y' : N'.ρ.invariants) (hy : g.hom y = y') :
     tensorInvariant M y ≫ M ◁ g = tensorInvariant M y' := by
   ext m
   simp [hy]
 
-/-- Tensoring `M ⊗ N` with an invariant and then reassociating is tensoring the second factor
-`N` with that invariant. -/
+/-- Tensoring $`M \otimes N` with an invariant and then reassociating is tensoring the second factor
+{lean}`N` with that invariant. -/
 @[reassoc]
 theorem tensorInvariant_comp_associator (N : Rep k G) {P : Rep k G}
     (z : P.ρ.invariants) :
@@ -119,8 +122,8 @@ theorem tensorInvariant_comp_associator (N : Rep k G) {P : Rep k G}
       tensorInvariant_hom_apply]
     exact Representation.TensorProduct.assoc_apply M.ρ N.ρ P.ρ m n z
 
-/-- Tensoring `M` with an invariant of `N`, tensoring the result on the right by `P`, and
-reassociating puts that invariant between the two original factors. -/
+/-- Tensoring {lean}`M` with an invariant of {lean}`N`, tensoring the result on the right by
+{lean}`P`, and reassociating puts that invariant between the two original factors. -/
 @[reassoc]
 theorem tensorInvariant_whiskerRight_comp_associator (P : Rep k G)
     (y : N.ρ.invariants) :
@@ -146,8 +149,8 @@ theorem tensorInvariant_braiding_hom_apply (x : M.ρ.invariants) (y : N.V) :
 
 -- As for `Rep.tensorInvariant_hom_apply`, the left-hand side is stated through `dsimp%` in the form
 -- `simp` reaches after unfolding the composite, so that the lemma fires.
-/-- Tensoring a scalar of the trivial representation with an invariant `x`, braiding, and applying
-the right unitor sends `c` to `c • x`. -/
+/-- Tensoring a scalar of the trivial representation with an invariant {lean}`x`, braiding, and
+applying the right unitor sends {lean}`c` to $`c \cdot x`. -/
 @[simp]
 theorem tensorInvariant_braiding_rightUnitor_hom_apply (x : M.ρ.invariants) (c : k) :
     (dsimp% ((_root_.Rep.tensorInvariant (_root_.Rep.trivial k G k) x ≫ (β_ _ M).hom ≫
@@ -163,7 +166,7 @@ namespace Rep
 
 variable {k : Type u} {G : Type v} [CommRing k] [Group G]
 
-/-- Tensoring with the invariant `1` of the trivial representation, then braiding and applying
+/-- Tensoring with the invariant $`1` of the trivial representation, then braiding and applying
 the left unitor, is the identity. -/
 @[simp]
 theorem tensorInvariant_one_braiding_leftUnitor (M : Rep k G) :
@@ -181,8 +184,9 @@ theorem tensorInvariant_one_braiding_leftUnitor (M : Rep k G) :
   change (ρ_ M).inv ≫ (β_ M (𝟙_ (Rep k G))).hom ≫ (λ_ M).hom = 𝟙 M
   rw [braiding_leftUnitor, Iso.inv_hom_id]
 
-/-- Restricting `y ↦ x ⊗ₜ y` along a monoid homomorphism gives the same map for the restricted
-representations, tensoring with `x` viewed as an invariant of the restriction. -/
+/-- Restricting {lean}`fun y : N.V ↦ (x : M.V) ⊗ₜ[k] y` along a monoid homomorphism gives the same
+map for the restricted representations, tensoring with {lean}`x` viewed as an invariant of the
+restriction. -/
 theorem resMap_tensorInvariant_braiding {M : Rep k G} (N : Rep k G) {H : Type w} [Group H]
     (f : H →* G) (x : M.ρ.invariants) (x' : (Rep.res f M).ρ.invariants) (hx : (x' : M.V) = x) :
     Rep.resMap f (tensorInvariant N x ≫ (β_ N M).hom) =

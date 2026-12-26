@@ -17,47 +17,59 @@ import TauCeti.Analysis.Fourier.Monomial
 import TauCeti.Analysis.RCLike.Basic
 import TauCeti.MeasureTheory.Integral.Circle.Haar
 import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Fourier
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The circle as an `SU(1,1)`-space and the principal-series multiplier
+# The circle as an $`\operatorname{SU}(1,1)`-space and the principal-series multiplier
 
-An element `g` of `SU(1,1)` with top row `(a, b)` acts on the unit circle by the fractional
-linear map `z ↦ (a z + conj b) / (b z + conj a)`. Written on angles `θ ∈ ℝ / 2πℤ`, with the
-point `AddCircle.fourier 1 θ = e^{iθ}`, this is a right action `SU11.circleAct`. The
-pushforward of the Haar probability measure of the circle under `circleAct g` has the Poisson
-density `|a - b e^{iθ}|⁻²`. The multiplier `|u|^{2τ} (u / |u|)^e`, `u = b e^{iθ} + conj a`,
-turns the action into the principal series `T_{(τ, e/2)}` on functions on the circle, and is a
-multiplier cocycle for the associated left action `g • θ = circleAct g⁻¹ θ`.
+An element $`g` of $`\operatorname{SU}(1,1)` with top row $`(a, b)` acts on the unit circle by the
+fractional linear map $`z \mapsto (a z + \operatorname{conj}(b)) / (b z + \operatorname{conj}(a))`.
+Written on angles $`\theta \in \mathbb{R} / 2\pi\mathbb{Z}`, with the point
+$`\operatorname{fourier}_1(\theta) = e^{i\theta}`, this is a right action
+{forward (full := TauCeti.SU11.circleAct)}`SU11.circleAct`. The pushforward of the Haar probability
+measure of the circle under {forward_lean (ns := TauCeti.SU11)}`circleAct g` has the Poisson density
+$`|a - b e^{i\theta}|^{-2}`. The multiplier $`|u|^{2\tau} (u / |u|)^e`,
+$`u = b e^{i\theta} + \operatorname{conj}(a)`, turns the action into the principal series
+$`T_{(\tau, e/2)}` on functions on the circle, and is a multiplier cocycle for the associated left
+action $`g \cdot \theta = \operatorname{circleAct}(g^{-1}, \theta)`.
 
 ## Main definitions
 
-* `TauCeti.SU11.circleDenominator`, `TauCeti.SU11.diskAct`: the denominator
-  `b z + conj a` and the fractional linear map `z ↦ (a z + conj b) / (b z + conj a)` of `g` on
-  complex numbers. The map preserves the unit circle, and its denominator does not vanish on
-  the closed unit disc.
-* `TauCeti.SU11.circleAct`: the right action on angles, and `TauCeti.SU11.circleMulAction` the
-  scoped left action `g • θ = circleAct g⁻¹ θ`.
-* `TauCeti.SU11.principalMultiplier`, `TauCeti.SU11.principalAction`: the principal-series
-  multiplier and the principal-series operators on functions on the circle.
+* {forward}`TauCeti.SU11.circleDenominator`, {forward}`TauCeti.SU11.diskAct`: the denominator
+  $`b(z) + \operatorname{conj}(a)` and the fractional linear map
+  $`z \mapsto (a z + \operatorname{conj}(b)) / (b z + \operatorname{conj}(a))` of $`g` on complex
+  numbers. The map preserves the unit circle, and its denominator does not vanish on the closed unit
+  disc.
+* {forward}`TauCeti.SU11.circleAct`: the right action on angles, and
+  {forward}`TauCeti.SU11.circleMulAction` the scoped left action
+  $`g \cdot \theta = \operatorname{circleAct}(g^{-1}, \theta)`.
+* {forward}`TauCeti.SU11.principalMultiplier`, {forward}`TauCeti.SU11.principalAction`: the
+  principal-series multiplier and the principal-series operators on functions on the circle.
 
 ## Main results
 
-* `TauCeti.SU11.circleAct_one`, `TauCeti.SU11.circleAct_mul`: `circleAct` is a right action.
-* `TauCeti.SU11.continuous_uncurry_circleAct`,
-  `TauCeti.SU11.continuous_uncurry_principalMultiplier`: the action and the multiplier are jointly
-  continuous in `g` and `θ`, so the left action is a continuous action
-  (`TauCeti.SU11.circleContinuousSMul`).
-* `TauCeti.SU11.map_circleAct_haar`: the pushforward of Haar probability under `circleAct g` has
-  density `|a - b e^{iθ}|⁻²`.
-* `TauCeti.SU11.isQuasiInvariantWith_haarAddCircle`: the Haar probability measure is
-  quasi-invariant for the left action, with density `|b e^{iθ} + conj a|⁻²`.
-* `TauCeti.SU11.norm_principalMultiplier`: the multiplier has modulus `|u|^{2 Re τ}`.
-* `TauCeti.SU11.principalAction_one`, `TauCeti.SU11.principalAction_mul`: the principal-series
-  operators form a representation of `SU(1,1)` on functions on the circle.
-* `TauCeti.SU11.isMultiplierCocycle_principalMultiplier`: the principal-series multiplier is a
-  multiplier cocycle for the left action.
-* `TauCeti.SU11.circleAct_rotation`, `TauCeti.SU11.principalMultiplier_rotation`: rotations
-  translate the angle and have a constant multiplier.
+* {forward}`TauCeti.SU11.circleAct_one`, {forward}`TauCeti.SU11.circleAct_mul`:
+  {forward (full := TauCeti.SU11.circleAct)}`circleAct` is a right action.
+* {forward}`TauCeti.SU11.continuous_uncurry_circleAct`,
+  {forward}`TauCeti.SU11.continuous_uncurry_principalMultiplier`: the action and the multiplier are
+  jointly continuous in $`g` and $`\theta`, so the left action is a continuous action
+  ({forward}`TauCeti.SU11.circleContinuousSMul`).
+* {forward}`TauCeti.SU11.map_circleAct_haar`: the pushforward of Haar probability under
+  {forward_lean (ns := TauCeti.SU11)}`circleAct g` has density $`|a - b e^{i\theta}|^{-2}`.
+* {forward}`TauCeti.SU11.isQuasiInvariantWith_haarAddCircle`: the Haar probability measure is
+  quasi-invariant for the left action, with density
+  $`|b e^{i\theta} + \operatorname{conj}(a)|^{-2}`.
+* {forward}`TauCeti.SU11.norm_principalMultiplier`: the multiplier has modulus
+  $`|u|^{2 \operatorname{Re} \tau}`.
+* {forward}`TauCeti.SU11.principalAction_one`, {forward}`TauCeti.SU11.principalAction_mul`: the
+  principal-series operators form a representation of $`\operatorname{SU}(1,1)` on functions on the
+  circle.
+* {forward}`TauCeti.SU11.isMultiplierCocycle_principalMultiplier`: the principal-series multiplier
+  is a multiplier cocycle for the left action.
+* {forward}`TauCeti.SU11.circleAct_rotation`, {forward}`TauCeti.SU11.principalMultiplier_rotation`:
+  rotations translate the angle and have a constant multiplier.
 
 The Poisson density comes from the mean-value property and the Poisson integral formula,
 applied to the powers of the fractional linear map, which is holomorphic on the closed disc;
@@ -66,14 +78,17 @@ and a probability measure on the circle is determined by its Fourier moments.
 
 ## References
 
-* N. Ja. Vilenkin and A. U. Klimyk, *Representation of Lie Groups and Special Functions*,
+* N. Ja. Vilenkin and A. U. Klimyk, _Representation of Lie Groups and Special Functions_,
   Vol. 1, Kluwer, 1991, §6.4.1 (1)–(5), pp. 298–299, and §2.1.6, Example 5, p. 80.
-* A. Wawrzyńczyk, *Group Representations and Special Functions*, Reidel, 1984, §2.2,
+* A. Wawrzyńczyk, _Group Representations and Special Functions_, Reidel, 1984, §2.2,
   Examples 2–3, pp. 109–111.
 
-The definitions and proofs are adapted from B. Braams, `lean-SFVK`
-(<https://github.com/bjbraams/lean-SFVK>), files `SFVK/SU11/Basic/CircleModel.lean` and
-`SFVK/SU11/CircleModel.lean`.
+The definitions and proofs are adapted from B. Braams,
+[lean-SFVK](https://github.com/bjbraams/lean-SFVK) ({url}`https://github.com/bjbraams/lean-SFVK`),
+files
+[SFVK/SU11/Basic/CircleModel.lean](https://github.com/bjbraams/lean-SFVK/blob/HEAD/SFVK/SU11/Basic/CircleModel.lean)
+and
+[SFVK/SU11/CircleModel.lean](https://github.com/bjbraams/lean-SFVK/blob/HEAD/SFVK/SU11/CircleModel.lean).
 -/
 
 public noncomputable section
@@ -90,20 +105,20 @@ local instance : Fact (0 < 2 * π) := ⟨Real.two_pi_pos⟩
 
 /-! ### The fractional linear map -/
 
-/-- The denominator `b z + conj a` of the fractional linear map of `g`. -/
+/-- The denominator $`b(z) + \operatorname{conj}(a)` of the fractional linear map of {lean}`g`. -/
 def circleDenominator (g : SU11) (z : ℂ) : ℂ := entryB g * z + conj (entryA g)
 
-/-- The denominator of the fractional linear map of `g` in terms of the top row. -/
+/-- The denominator of the fractional linear map of {lean}`g` in terms of the top row. -/
 theorem circleDenominator_def (g : SU11) (z : ℂ) :
     circleDenominator g z = entryB g * z + conj (entryA g) :=
   (rfl)
 
-/-- The denominator of the identity is `1`. -/
+/-- The denominator of the identity is $`1`. -/
 @[simp]
 theorem circleDenominator_one (z : ℂ) : circleDenominator 1 z = 1 := by
   simp [circleDenominator_def]
 
-/-- The denominator `b z + conj a` does not vanish on the closed unit disc. -/
+/-- The denominator $`b(z) + \operatorname{conj}(a)` does not vanish on the closed unit disc. -/
 theorem circleDenominator_ne_zero (g : SU11) {z : ℂ} (hz : ‖z‖ ≤ 1) :
     circleDenominator g z ≠ 0 := by
   intro h
@@ -113,16 +128,17 @@ theorem circleDenominator_ne_zero (g : SU11) {z : ℂ} (hz : ‖z‖ ≤ 1) :
   rw [mul_one, hn] at hle
   exact hle.not_gt g.norm_entryB_lt_norm_entryA
 
-/-- The denominator does not vanish at the circle point `e^{iθ}`. -/
+/-- The denominator does not vanish at the circle point $`e^{i\theta}`. -/
 theorem circleDenominator_fourier_ne_zero (g : SU11) (θ : 𝕋) :
     circleDenominator g (AddCircle.fourier 1 θ) ≠ 0 :=
   circleDenominator_ne_zero g (norm_fourier_apply 1 θ).le
 
-/-- The fractional linear map `z ↦ (a z + conj b) / (b z + conj a)` of `g`. -/
+/-- The fractional linear map
+$`z \mapsto (a z + \operatorname{conj}(b)) / (b z + \operatorname{conj}(a))` of {lean}`g`. -/
 def diskAct (g : SU11) (z : ℂ) : ℂ :=
   (entryA g * z + conj (entryB g)) / circleDenominator g z
 
-/-- The fractional linear map of `g` as a quotient. -/
+/-- The fractional linear map of {lean}`g` as a quotient. -/
 theorem diskAct_def (g : SU11) (z : ℂ) :
     diskAct g z = (entryA g * z + conj (entryB g)) / circleDenominator g z :=
   (rfl)
@@ -132,9 +148,9 @@ theorem diskAct_def (g : SU11) (z : ℂ) :
 theorem diskAct_one (z : ℂ) : diskAct 1 z = z := by
   simp [diskAct_def]
 
-/-- On the unit circle the fractional linear map is `z` times the quotient of the conjugate
-denominator by the denominator: `diskAct g z = z * (conj d / d)` with
-`d = circleDenominator g z`. -/
+/-- On the unit circle the fractional linear map is {lean}`z` times the quotient of the conjugate
+denominator by the denominator: {forward_lean}`diskAct g z = z * (conj d / d)` with
+{forward_lean}`d = circleDenominator g z`. -/
 theorem diskAct_eq_mul_conj_div (g : SU11) {z : ℂ} (hz : ‖z‖ = 1) :
     diskAct g z = z * (conj (circleDenominator g z) / circleDenominator g z) := by
   have hzz : z * conj z = 1 := TauCeti.RCLike.mul_conj_eq_one_iff.2 hz
@@ -143,12 +159,12 @@ theorem diskAct_eq_mul_conj_div (g : SU11) {z : ℂ} (hz : ‖z‖ = 1) :
   simp only [circleDenominator_def, map_add, map_mul, conj_conj]
   linear_combination (-conj (entryB g)) * hzz
 
-/-- The fractional linear map of `g` maps the unit circle to itself. -/
+/-- The fractional linear map of {lean}`g` maps the unit circle to itself. -/
 theorem norm_diskAct (g : SU11) {z : ℂ} (hz : ‖z‖ = 1) : ‖diskAct g z‖ = 1 := by
   rw [diskAct_eq_mul_conj_div g hz, norm_mul, hz, one_mul, norm_div, Complex.norm_conj,
     div_self (norm_ne_zero_iff.2 (circleDenominator_ne_zero g hz.le))]
 
-/-- The fractional linear image of the circle point `e^{iθ}` has norm one. -/
+/-- The fractional linear image of the circle point $`e^{i\theta}` has norm one. -/
 theorem norm_diskAct_fourier (g : SU11) (θ : 𝕋) :
     ‖diskAct g (AddCircle.fourier 1 θ)‖ = 1 :=
   norm_diskAct g (norm_fourier_apply 1 θ)
@@ -178,38 +194,40 @@ theorem diskAct_mul (g h : SU11) {z : ℂ} (hz : circleDenominator g z ≠ 0) :
 
 /-! ### The right action on the circle -/
 
-/-- The right action `e^{iθ} ↦ (a e^{iθ} + conj b) / (b e^{iθ} + conj a)` of `SU(1,1)` on the
-circle, written on angles. -/
+/-- The right action
+$`e^{i\theta} \mapsto (a e^{i\theta} + \operatorname{conj}(b)) / (b e^{i\theta} + \operatorname{conj}(a))`
+of $`\operatorname{SU}(1,1)` on the circle, written on angles. -/
 def circleAct (g : SU11) (θ : 𝕋) : 𝕋 :=
   ((Complex.arg (diskAct g (AddCircle.fourier 1 θ)) : ℝ) : 𝕋)
 
-/-- The angle `circleAct g θ` is the argument of the fractional linear image of `e^{iθ}`. -/
+/-- The angle {lean}`circleAct g θ` is the argument of the fractional linear image of
+$`e^{i\theta}`. -/
 theorem circleAct_def (g : SU11) (θ : 𝕋) :
     circleAct g θ = ((Complex.arg (diskAct g (AddCircle.fourier 1 θ)) : ℝ) : 𝕋) :=
   (rfl)
 
-/-- On the unit circle, `circleAct g` is the fractional linear map of `g`. -/
+/-- On the unit circle, {lean}`circleAct g` is the fractional linear map of {lean}`g`. -/
 theorem fourier_circleAct (g : SU11) (θ : 𝕋) :
     AddCircle.fourier 1 (circleAct g θ) = diskAct g (AddCircle.fourier 1 θ) := by
   rw [circleAct_def, AddCircle.fourier_one]
   exact toCircle_arg_of_mem_sphere
     (mem_sphere_zero_iff_norm.2 (norm_diskAct_fourier g θ))
 
-/-- On the unit circle, `circleAct g` is the fractional linear map of `g`, in the simp normal
-form `AddCircle.toCircle` of the point `AddCircle.fourier 1 θ`. -/
+/-- On the unit circle, {lean}`circleAct g` is the fractional linear map of {lean}`g`, in the simp
+normal form {name}`AddCircle.toCircle` of the point {lean}`AddCircle.fourier 1 θ`. -/
 @[simp]
 theorem coe_toCircle_circleAct (g : SU11) (θ : 𝕋) :
     ((circleAct g θ).toCircle : ℂ) = diskAct g θ.toCircle := by
   rw [← AddCircle.fourier_one, ← AddCircle.fourier_one, fourier_circleAct]
 
-/-- **The identity acts trivially on the circle.** -/
+/-- *The identity acts trivially on the circle.* -/
 @[simp]
 theorem circleAct_one (θ : 𝕋) : circleAct 1 θ = θ :=
   injective_toCircle Real.two_pi_pos.ne' <| Subtype.ext <| by
     rw [coe_toCircle_circleAct, diskAct_one]
 
-/-- **The circle as an `SU(1,1)`-space**: `circleAct` is a right action, so the second factor
-acts last. -/
+/-- *The circle as an $`\operatorname{SU}(1,1)`-space*: {name}`circleAct` is a right action, so the
+second factor acts last. -/
 theorem circleAct_mul (g h : SU11) (θ : 𝕋) :
     circleAct (g * h) θ = circleAct h (circleAct g θ) :=
   injective_toCircle Real.two_pi_pos.ne' <| Subtype.ext <| by
@@ -217,8 +235,8 @@ theorem circleAct_mul (g h : SU11) (θ : 𝕋) :
       fourier_circleAct,
       diskAct_mul g h (circleDenominator_fourier_ne_zero g θ)]
 
-/-- The left action `g • θ = circleAct g⁻¹ θ` of `SU(1,1)` on the circle associated with the
-right action `circleAct`. -/
+/-- The left action {forward_lean}`g • θ = circleAct g⁻¹ θ` of $`\operatorname{SU}(1,1)` on the
+circle associated with the right action {name}`circleAct`. -/
 scoped instance circleMulAction : MulAction SU11 𝕋 where
   smul g θ := circleAct g⁻¹ θ
   one_smul θ := by
@@ -234,18 +252,20 @@ scoped instance circleMulAction : MulAction SU11 𝕋 where
 theorem circleMulAction_smul (g : SU11) (θ : 𝕋) : g • θ = circleAct g⁻¹ θ :=
   (rfl)
 
-/-- The denominator `b e^{iθ} + conj a` is jointly continuous in `g` and `θ`. -/
+/-- The denominator $`b e^{i\theta} + \operatorname{conj}(a)` is jointly continuous in $`g` and
+$`\theta`. -/
 theorem continuous_circleDenominator_fourier :
     Continuous fun p : SU11 × 𝕋 ↦ circleDenominator p.1 (AddCircle.fourier 1 p.2) := by
   simp only [circleDenominator_def]
   fun_prop
 
-/-- The modulus `|b e^{iθ} + conj a|` is a continuous function of `θ`. -/
+/-- The modulus $`|b e^{i\theta} + \operatorname{conj}(a)|` is a continuous function of $`\theta`.
+-/
 theorem continuous_norm_circleDenominator (g : SU11) :
     Continuous fun θ : 𝕋 ↦ ‖circleDenominator g (AddCircle.fourier 1 θ)‖ :=
   (continuous_circleDenominator_fourier.comp (Continuous.prodMk_right g)).norm
 
-/-- The factor `|u|^s` is bounded on the circle by a continuous function of `g`. -/
+/-- The factor $`|u|^s` is bounded on the circle by a continuous function of $`g`. -/
 theorem exists_continuous_norm_circleDenominator_rpow_le (s : ℝ) :
     ∃ C : SU11 → ℝ, Continuous C ∧
       ∀ g (θ : 𝕋), ‖circleDenominator g (AddCircle.fourier 1 θ)‖ ^ s ≤ C g := by
@@ -255,14 +275,14 @@ theorem exists_continuous_norm_circleDenominator_rpow_le (s : ℝ) :
   exact ⟨fun g ↦ ‖W.curry g‖, W.curry.continuous.norm,
     fun g θ ↦ (le_abs_self _).trans ((W.curry g).norm_coe_le_norm θ)⟩
 
-/-- The fractional linear image of `e^{iθ}` is jointly continuous in `g` and `θ`. -/
+/-- The fractional linear image of $`e^{i\theta}` is jointly continuous in $`g` and $`\theta`. -/
 theorem continuous_diskAct_fourier :
     Continuous fun p : SU11 × 𝕋 ↦ diskAct p.1 (AddCircle.fourier 1 p.2) := by
   simp only [diskAct_def]
   exact Continuous.div (by fun_prop) continuous_circleDenominator_fourier
     fun p ↦ circleDenominator_fourier_ne_zero p.1 p.2
 
-/-- The right action `circleAct` is jointly continuous in `g` and `θ`. -/
+/-- The right action {name}`circleAct` is jointly continuous in $`g` and $`\theta`. -/
 theorem continuous_uncurry_circleAct : Continuous (Function.uncurry circleAct) := by
   rw [Function.uncurry_def, funext fun p : SU11 × 𝕋 ↦ circleAct_def p.1 p.2,
     continuous_iff_continuousAt]
@@ -270,18 +290,18 @@ theorem continuous_uncurry_circleAct : Continuous (Function.uncurry circleAct) :
   refine (continuousAt_arg_coe_angle ?_).comp continuous_diskAct_fourier.continuousAt
   exact norm_ne_zero_iff.1 (by rw [norm_diskAct_fourier p.1 p.2]; exact one_ne_zero)
 
-/-- Each map `circleAct g` of the circle is continuous. -/
+/-- Each map {lean}`circleAct g` of the circle is continuous. -/
 theorem continuous_circleAct (g : SU11) : Continuous (circleAct g) :=
   continuous_uncurry_circleAct.comp (Continuous.prodMk_right g)
 
-/-- The left action `g • θ = circleAct g⁻¹ θ` of `SU(1,1)` on the circle is jointly
-continuous. -/
+/-- The left action {forward_lean}`g • θ = circleAct g⁻¹ θ` of $`\operatorname{SU}(1,1)` on the
+circle is jointly continuous. -/
 scoped instance circleContinuousSMul : ContinuousSMul SU11 𝕋 :=
   ⟨continuous_uncurry_circleAct.comp (continuous_fst.inv.prodMk continuous_snd)⟩
 
 /-! ### The Poisson density -/
 
-/-- The Poisson kernel at the image of the centre is the density `|a - b z|⁻²` on the unit
+/-- The Poisson kernel at the image of the centre is the density $`|a - b z|^{-2}` on the unit
 circle. -/
 private theorem poissonKernel_diskAct_zero (g : SU11) {z : ℂ} (hz : ‖z‖ = 1) :
     poissonKernel 0 (diskAct g 0) z = (‖entryA g - entryB g * z‖ ^ 2)⁻¹ := by
@@ -308,7 +328,7 @@ private theorem poissonKernel_diskAct_zero (g : SU11) {z : ℂ} (hz : ‖z‖ = 
   field_simp
   linear_combination ‖a - b * z‖⁻¹ ^ 2 * hdet
 
-/-- The nonnegative Fourier moments of the pushforward of Haar probability under `circleAct g`
+/-- The nonnegative Fourier moments of the pushforward of Haar probability under {lean}`circleAct g`
 are those of the Poisson density, by the mean-value property and the Poisson integral formula
 for the powers of the fractional linear map. -/
 private theorem integral_fourier_natCast_circleAct (g : SU11) (n : ℕ) :
@@ -340,8 +360,9 @@ private theorem integral_fourier_natCast_circleAct (g : SU11) (n : ℕ) :
   refine integral_congr_ae (Filter.Eventually.of_forall fun θ ↦ ?_)
   simp only [Pi.smul_apply', poissonKernel_diskAct_zero g (norm_fourier_apply 1 θ)]
 
-/-- **Poisson density.** The image of the Haar probability measure of the circle under
-`circleAct g` has density `|a - b e^{iθ}|⁻²`, where `(a, b)` is the top row of `g`. -/
+/-- *Poisson density.* The image of the Haar probability measure of the circle under
+{lean}`circleAct g` has density $`|a - b e^{i\theta}|^{-2}`, where $`(a, b)` is the top row of
+{lean}`g`. -/
 theorem map_circleAct_haar (g : SU11) :
     Measure.map (circleAct g) (haarAddCircle (T := 2 * π)) =
       (haarAddCircle (T := 2 * π)).withDensity
@@ -379,9 +400,9 @@ theorem map_circleAct_haar (g : SU11) :
   exact congrArg Subtype.val (ProbabilityMeasure.ext_of_forall_integral_fourier_eq
     (μ := ⟨_, inferInstance⟩) (ν := ⟨ν, inferInstance⟩) hint)
 
-/-- **Quasi-invariance.** Under the left action `g • θ = circleAct g⁻¹ θ` the Haar probability
-measure of the circle is quasi-invariant, with density `|b e^{iθ} + conj a|⁻²`, where `(a, b)` is
-the top row of `g`. -/
+/-- *Quasi-invariance.* Under the left action {forward_lean}`g • θ = circleAct g⁻¹ θ` the Haar
+probability measure of the circle is quasi-invariant, with density
+$`|b e^{i\theta} + \operatorname{conj}(a)|^{-2}`, where $`(a, b)` is the top row of {lean}`g`. -/
 theorem isQuasiInvariantWith_haarAddCircle :
     (haarAddCircle (T := 2 * π)).IsQuasiInvariantWith fun (g : SU11) (θ : 𝕋) ↦
       ENNReal.ofReal (‖circleDenominator g (AddCircle.fourier 1 θ)‖ ^ 2)⁻¹ := by
@@ -406,20 +427,22 @@ theorem aemeasurable_ofReal_inv_norm_circleDenominator_sq (g : SU11) :
 
 /-! ### The principal-series multiplier -/
 
-/-- The principal-series multiplier `|u|^{2τ} (u / |u|)^{e}`, `u = b e^{iθ} + conj a`, with
-`e = 2ε ∈ {0, 1}`. The complex power is taken only of the positive real modulus `|u|`. -/
+/-- The principal-series multiplier $`|u|^{2\tau} (u / |u|)^e`,
+$`u = b e^{i\theta} + \operatorname{conj}(a)`, with $`e = 2\varepsilon \in \{0, 1\}`. The complex
+power is taken only of the positive real modulus $`|u|`. -/
 def principalMultiplier (τ : ℂ) (e : Fin 2) (g : SU11) (θ : 𝕋) : ℂ :=
   let u := circleDenominator g (AddCircle.fourier 1 θ)
   ((‖u‖ : ℂ) ^ (2 * τ)) * (u / (‖u‖ : ℂ)) ^ (e : ℕ)
 
-/-- The principal-series multiplier in terms of the denominator `u = b e^{iθ} + conj a`. -/
+/-- The principal-series multiplier in terms of the denominator
+$`u = b e^{i\theta} + \operatorname{conj}(a)`. -/
 theorem principalMultiplier_def (τ : ℂ) (e : Fin 2) (g : SU11) (θ : 𝕋) :
     principalMultiplier τ e g θ =
       let u := circleDenominator g (AddCircle.fourier 1 θ)
       ((‖u‖ : ℂ) ^ (2 * τ)) * (u / (‖u‖ : ℂ)) ^ (e : ℕ) :=
   (rfl)
 
-/-- The principal-series multiplier is jointly continuous in `g` and `θ`. -/
+/-- The principal-series multiplier is jointly continuous in $`g` and $`\theta`. -/
 theorem continuous_uncurry_principalMultiplier (τ : ℂ) (e : Fin 2) :
     Continuous (Function.uncurry (principalMultiplier τ e)) := by
   have hu := continuous_circleDenominator_fourier
@@ -432,13 +455,13 @@ theorem continuous_uncurry_principalMultiplier (τ : ℂ) (e : Fin 2) :
   exact (hn.cpow continuous_const fun p ↦ Complex.ofReal_mem_slitPlane.2 (hpos p)).mul
     ((hu.div hn fun p ↦ Complex.ofReal_ne_zero.2 (hpos p).ne').pow _)
 
-/-- For each `g`, the principal-series multiplier is continuous on the circle. -/
+/-- For each {lean}`g`, the principal-series multiplier is continuous on the circle. -/
 theorem continuous_principalMultiplier (τ : ℂ) (e : Fin 2) (g : SU11) :
     Continuous (principalMultiplier τ e g) :=
   (continuous_uncurry_principalMultiplier τ e).comp (Continuous.prodMk_right g)
 
-/-- The modulus of the principal-series multiplier is `|u|^{2 Re τ}`,
-`u = b e^{iθ} + conj a`. -/
+/-- The modulus of the principal-series multiplier is $`|u|^{2 \operatorname{Re} \tau}`,
+$`u = b e^{i\theta} + \operatorname{conj}(a)`. -/
 theorem norm_principalMultiplier (τ : ℂ) (e : Fin 2) (g : SU11) (θ : 𝕋) :
     ‖principalMultiplier τ e g θ‖ = ‖circleDenominator g (AddCircle.fourier 1 θ)‖ ^ (2 * τ.re) := by
   have hn : 0 < ‖circleDenominator g (AddCircle.fourier 1 θ)‖ :=
@@ -458,13 +481,13 @@ theorem enorm_principalMultiplier_sq (τ : ℂ) (e : Fin 2) (g : SU11) (θ : �
   push_cast
   ring
 
-/-- The principal-series multiplier of the identity is `1`. -/
+/-- The principal-series multiplier of the identity is $`1`. -/
 @[simp]
 theorem principalMultiplier_one (τ : ℂ) (e : Fin 2) (θ : 𝕋) : principalMultiplier τ e 1 θ = 1 := by
   simp [principalMultiplier_def, circleDenominator_def]
 
 /-- The principal-series multiplier of a product factors along the right action:
-`α(gh, θ) = α(g, θ) α(h, circleAct g θ)`. -/
+$`\alpha(gh, \theta) = \alpha(g, \theta)\, \alpha(h, \operatorname{circleAct}(g, \theta))`. -/
 theorem principalMultiplier_mul (τ : ℂ) (e : Fin 2) (g h : SU11) (θ : 𝕋) :
     principalMultiplier τ e (g * h) θ =
       principalMultiplier τ e g θ * principalMultiplier τ e h (circleAct g θ) := by
@@ -490,7 +513,7 @@ theorem principalMultiplier_circleAct_inv (τ : ℂ) (e : Fin 2) (g : SU11) (θ 
   exact eq_inv_of_mul_eq_one_right h.symm
 
 /-- The density times the conjugate reciprocal multiplier is the multiplier with parameter
-`-conj τ - 1`. -/
+{lean}`-conj τ - 1`. -/
 theorem principalMultiplier_adjoint (τ : ℂ) (e : Fin 2) (g : SU11) (θ : 𝕋) :
     (((‖circleDenominator g (AddCircle.fourier 1 θ)‖ ^ 2)⁻¹ : ℝ) : ℂ) *
         conj (principalMultiplier τ e g θ)⁻¹ = principalMultiplier (-conj τ - 1) e g θ := by
@@ -527,15 +550,16 @@ theorem principalMultiplier_adjoint (τ : ℂ) (e : Fin 2) (g : SU11) (θ : 𝕋
     exact (Real.rpow_pos_of_pos hn _).ne'
   rw [← hprod, mul_assoc, ← map_mul, mul_inv_cancel₀ hm, map_one, mul_one]
 
-/-- **The principal-series multiplier is a multiplier cocycle** for the left action
-`g • θ = circleAct g⁻¹ θ`. -/
+/-- *The principal-series multiplier is a multiplier cocycle* for the left action
+{forward_lean}`g • θ = circleAct g⁻¹ θ`. -/
 theorem isMultiplierCocycle_principalMultiplier (τ : ℂ) (e : Fin 2) :
     IsMultiplierCocycle (principalMultiplier τ e) :=
   .mk' (principalMultiplier_one τ e) fun g h θ ↦ by
     rw [principalMultiplier_mul, circleMulAction_smul, inv_inv]
 
-/-- The principal-series action `f ↦ (θ ↦ α(g, θ) f(circleAct g θ))` on functions on the
-circle. -/
+/-- The principal-series action
+$`f \mapsto (\theta \mapsto \alpha(g, \theta)\, f(\operatorname{circleAct}(g, \theta)))` on
+functions on the circle. -/
 def principalAction (τ : ℂ) (e : Fin 2) (g : SU11) (f : 𝕋 → ℂ) (θ : 𝕋) : ℂ :=
   principalMultiplier τ e g θ * f (circleAct g θ)
 
@@ -544,8 +568,8 @@ theorem principalAction_def (τ : ℂ) (e : Fin 2) (g : SU11) (f : 𝕋 → ℂ)
     principalAction τ e g f θ = principalMultiplier τ e g θ * f (circleAct g θ) :=
   (rfl)
 
-/-- For general `τ`, the modulus of the principal-series action is that of the action with
-parameter `-1/2` times `|u|^{2 Re τ + 1}`. -/
+/-- For general {lean}`τ`, the modulus of the principal-series action is that of the action with
+parameter $`-1/2` times $`|u|^{2 \operatorname{Re} \tau + 1}`. -/
 theorem norm_principalAction (τ : ℂ) (e : Fin 2) (g : SU11) (f : 𝕋 → ℂ) (θ : 𝕋) :
     ‖principalAction τ e g f θ‖ = ‖circleDenominator g (AddCircle.fourier 1 θ)‖ ^ (2 * τ.re + 1) *
       ‖principalAction (-1 / 2) e g f θ‖ := by
@@ -556,20 +580,20 @@ theorem norm_principalAction (τ : ℂ) (e : Fin 2) (g : SU11) (f : 𝕋 → ℂ
     norm_principalMultiplier, hre, ← mul_assoc, ← Real.rpow_add hn, add_neg_cancel_right]
 
 /-- The principal-series action is the multiplier action of the principal-series multiplier for
-the left action `g • θ = circleAct g⁻¹ θ`. -/
+the left action {forward_lean}`g • θ = circleAct g⁻¹ θ`. -/
 theorem principalAction_eq_multiplierAction (τ : ℂ) (e : Fin 2) (g : SU11) (f : 𝕋 → ℂ) :
     principalAction τ e g f = multiplierAction (principalMultiplier τ e) g f := by
   ext θ
   rw [principalAction_def, multiplierAction_apply, circleMulAction_smul, inv_inv]
 
-/-- **Principal series: identity.** The identity of `SU(1,1)` acts trivially in the principal
-series. -/
+/-- *Principal series: identity.* The identity of $`\operatorname{SU}(1,1)` acts trivially in the
+principal series. -/
 @[simp]
 theorem principalAction_one (τ : ℂ) (e : Fin 2) (f : 𝕋 → ℂ) : principalAction τ e 1 f = f := by
   rw [principalAction_eq_multiplierAction,
     (isMultiplierCocycle_principalMultiplier τ e).multiplierAction_one]
 
-/-- **Principal series: representation law.** `T(gh) = T(g) T(h)` on functions on the
+/-- *Principal series: representation law.* $`T(gh) = T(g)\, T(h)` on functions on the
 circle. -/
 theorem principalAction_mul (τ : ℂ) (e : Fin 2) (g h : SU11) (f : 𝕋 → ℂ) :
     principalAction τ e (g * h) f = principalAction τ e g (principalAction τ e h f) := by
@@ -578,7 +602,7 @@ theorem principalAction_mul (τ : ℂ) (e : Fin 2) (g h : SU11) (f : 𝕋 → �
 
 /-! ### Rotations -/
 
-/-- The rotation `k_α` translates the angle by `α`. -/
+/-- The rotation $`k_{\alpha}` translates the angle by {lean}`α`. -/
 theorem circleAct_rotation (α : ℝ) (θ : 𝕋) : circleAct (rotation α) θ = (α : 𝕋) + θ := by
   refine injective_toCircle Real.two_pi_pos.ne' (Subtype.ext ?_)
   rw [coe_toCircle_circleAct, diskAct_def, circleDenominator_def, entryA_rotation,
@@ -587,7 +611,8 @@ theorem circleAct_rotation (α : ℝ) (θ : 𝕋) : circleAct (rotation α) θ =
     div_self Real.two_pi_pos.ne', one_mul, mul_right_comm, ← Circle.coe_mul, ← Circle.exp_add,
     add_halves]
 
-/-- On a rotation `k_α` the principal-series multiplier is the constant `e^{-i e α / 2}`. -/
+/-- On a rotation $`k_{\alpha}` the principal-series multiplier is the constant
+$`e^{-i e \alpha / 2}`. -/
 theorem principalMultiplier_rotation (τ : ℂ) (e : Fin 2) (α : ℝ) (θ : 𝕋) :
     principalMultiplier τ e (rotation α) θ = Complex.exp (-((e : ℂ) * α / 2) * Complex.I) := by
   have hu : circleDenominator (rotation α) (AddCircle.fourier 1 θ) =

@@ -7,45 +7,56 @@ module
 
 public import TauCeti.LinearAlgebra.QuadraticForm.TotallyIsotropic
 public import TauCeti.RepresentationTheory.Spin.Polarization.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polarizations from complementary isotropic subspaces
 
 A finite-dimensional quadratic space with trivial radical which is the direct sum of two totally
-isotropic subspaces `W` and `W'` is polarized by them, with no orthogonal remainder: the polar
-form pairs `W'` perfectly with `W`. This file packages that observation as a constructor of
-`TauCeti.SpinPolarizationData`, so that a polarization whose two summands are given by a formula
-(for instance the two eigenspaces of a complexified orthogonal complex structure) can be produced
-from the isotropy and the complementarity of the summands alone.
+isotropic subspaces $`W` and $`W'` is polarized by them, with no orthogonal remainder: the polar
+form pairs $`W'` perfectly with $`W`. This file packages that observation as a constructor of
+{name}`TauCeti.SpinPolarizationData`, so that a polarization whose two summands are given by a
+formula (for instance the two eigenspaces of a complexified orthogonal complex structure) can be
+produced from the isotropy and the complementarity of the summands alone.
 
-The perfect pairing is the only nonformal field. A vector of `W'` pairing to zero with `W` also
-pairs to zero with the isotropic `W'`, hence with all of `V = W ⊕ W'`; being isotropic, it lies in
-the radical, which vanishes. So the polar pairing is injective in each variable, the two summands
-have the same dimension, and the injective map from `W'` to the dual of `W` is an isomorphism.
-No assumption on the characteristic is needed.
+The perfect pairing is the only nonformal field. A vector of $`W'` pairing to zero with $`W` also
+pairs to zero with the isotropic $`W'`, hence with all of $`V = W \oplus W'`; being isotropic, it
+lies in the radical, which vanishes. So the polar pairing is injective in each variable, the two
+summands have the same dimension, and the injective map from $`W'` to the dual of $`W` is an
+isomorphism. No assumption on the characteristic is needed.
 
 Over a general commutative ring the perfect pairing has to be supplied:
-`TauCeti.SpinPolarizationData.ofIsComplOfPairing` builds the polarization from two complementary
-totally isotropic submodules together with a polar identification of `W'` with the dual of `W`
-whose left radical is trivial. Both `ofIsCompl` and the hyperbolic polarization
-`TauCeti.SpinPolarizationData.hyperbolic` are instances of it.
+{forward}`TauCeti.SpinPolarizationData.ofIsComplOfPairing` builds the polarization from two
+complementary totally isotropic submodules together with a polar identification of $`W'` with the
+dual of $`W` whose left radical is trivial. Both
+{forward (full := TauCeti.SpinPolarizationData.ofIsCompl)}`ofIsCompl` and the hyperbolic
+polarization
+{name (scope := "TauCeti.RepresentationTheory.Spin.Polarization.Hyperbolic")}`TauCeti.SpinPolarizationData.hyperbolic`
+are instances of it.
 
 ## Main definitions
 
-* `TauCeti.SpinPolarizationData.ofIsComplOfPairing`: the polarization data with no orthogonal
-  remainder determined by two complementary isotropic submodules and a polar pairing of them.
-* `TauCeti.SpinPolarizationData.ofIsCompl`: the polarization data of a finite-dimensional
+* {forward}`TauCeti.SpinPolarizationData.ofIsComplOfPairing`: the polarization data with no
+  orthogonal remainder determined by two complementary isotropic submodules and a polar pairing of
+  them.
+* {forward}`TauCeti.SpinPolarizationData.ofIsCompl`: the polarization data of a finite-dimensional
   quadratic space with trivial radical determined by two complementary isotropic subspaces.
 
 ## Main results
 
-* `TauCeti.SpinPolarizationData.ofIsComplOfPairing_W`, `ofIsComplOfPairing_W'` and
-  `ofIsComplOfPairing_line`, and `ofIsCompl_W`, `ofIsCompl_W'` and `ofIsCompl_line`: the summands
-  of the constructed data.
+* {forward}`TauCeti.SpinPolarizationData.ofIsComplOfPairing_W`,
+  {forward (full := TauCeti.SpinPolarizationData.ofIsComplOfPairing_W')}`ofIsComplOfPairing_W'` and
+  {forward (full := TauCeti.SpinPolarizationData.ofIsComplOfPairing_line)}`ofIsComplOfPairing_line`,
+  and {forward (full := TauCeti.SpinPolarizationData.ofIsCompl_W)}`ofIsCompl_W`,
+  {forward (full := TauCeti.SpinPolarizationData.ofIsCompl_W')}`ofIsCompl_W'` and
+  {forward (full := TauCeti.SpinPolarizationData.ofIsCompl_line)}`ofIsCompl_line`: the summands of
+  the constructed data.
 
 ## References
 
-* C. Chevalley, *The Algebraic Theory of Spinors*, Chapter I, for the duality between complementary
+* C. Chevalley, _The Algebraic Theory of Spinors_, Chapter I, for the duality between complementary
   totally isotropic subspaces.
 -/
 
@@ -64,11 +75,11 @@ section CommRing
 variable {K : Type u} [CommRing K] {V : Type v} [AddCommGroup V] [Module K V]
   {Q : QuadraticForm K V} {W W' : Submodule K V}
 
-/-- **The polarization by two complementary isotropic submodules with a given pairing.** Over a
-commutative ring, two complementary totally isotropic submodules `W` and `W'` of a quadratic space
-are the two summands of a polarization with no orthogonal remainder, once an identification of
-`W'` with the dual of `W` given by the polar form is supplied, and the polar pairing has trivial
-left radical. -/
+/-- *The polarization by two complementary isotropic submodules with a given pairing.* Over a
+commutative ring, two complementary totally isotropic submodules {name}`W` and {name}`W'` of a
+quadratic space are the two summands of a polarization with no orthogonal remainder, once an
+identification of {name}`W'` with the dual of {name}`W` given by the polar form is supplied, and the
+polar pairing has trivial left radical. -/
 noncomputable def ofIsComplOfPairing (hWW' : IsCompl W W') (hW : Q.IsTotallyIsotropic W)
     (hW' : Q.IsTotallyIsotropic W') (e : W' ≃ₗ[K] Dual K W)
     (he : ∀ (y : W') (x : W), e y x = polar Q x y)
@@ -116,11 +127,11 @@ section Field
 variable {K : Type u} [Field K] {V : Type v} [AddCommGroup V] [Module K V]
   {Q : QuadraticForm K V} {W W' : Submodule K V} [FiniteDimensional K V]
 
-/-- **The polarization of a quadratic space by two complementary isotropic subspaces.** If a
-finite-dimensional quadratic space `(V, Q)` with trivial radical is the direct sum of two
-totally isotropic subspaces `W` and `W'`, then `W` and `W'` are the two isotropic summands of a
-polarization of `Q` with no orthogonal remainder; the polar form identifies `W'` with the dual
-of `W`. -/
+/-- *The polarization of a quadratic space by two complementary isotropic subspaces.* If a
+finite-dimensional quadratic space $`(V, Q)` with trivial radical is the direct sum of two totally
+isotropic subspaces {name}`W` and {name}`W'`, then {name}`W` and {name}`W'` are the two isotropic
+summands of a polarization of {lean}`Q` with no orthogonal remainder; the polar form identifies
+{name}`W'` with the dual of {name}`W`. -/
 noncomputable def ofIsCompl (hQ : Q.radical = ⊥) (hWW' : IsCompl W W')
     (hW : Q.IsTotallyIsotropic W) (hW' : Q.IsTotallyIsotropic W') : SpinPolarizationData Q :=
   ofIsComplOfPairing hWW' hW hW'

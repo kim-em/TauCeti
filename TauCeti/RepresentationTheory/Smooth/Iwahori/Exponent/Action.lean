@@ -8,39 +8,53 @@ module
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Dominant
 public import TauCeti.RepresentationTheory.Smooth.Exponent
 public import TauCeti.Topology.Algebra.Matrix.GeneralLinearGroup.Iwahori
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Action of the full Iwahori subgroup on pro-`p` Iwahori exponents
+# Action of the full Iwahori subgroup on pro-$`p` Iwahori exponents
 
-Let `K` be a valued field with valuation subring `𝒪`, `m` a finite linear order, and
-`I₁ ⊆ Iw ⊆ GL_m(K)` the images of `TauCeti.iwahoriOne m 𝒪` and `TauCeti.iwahori m 𝒪`. For a smooth
-`R`-linear representation `ρ` of `GL_m(K)` with `I₁` compact of invertible pro-order over `R` and an
-exponent `ℓ : V →ₗ[R] W` at `I₁` for a character `ξ` of `T⁺ = 𝒪.valuation.dominantDiagSubmonoid m`,
-factoring any `k ∈ Iw` into its integral unit diagonal and an element of `I₁` yields the action of
-`Iw` on `ℓ`:
+Let $`K` be a valued field with valuation subring $`\mathcal{O}`, $`m` a finite linear order, and
+$`I_1 \subseteq \mathrm{Iw} \subseteq \operatorname{GL}_m(K)` the images of
+$`\operatorname{iwahoriOne}(m, \mathcal{O})` and $`\operatorname{iwahori}(m, \mathcal{O})`. For a
+smooth $`R`-linear representation $`\rho` of $`\operatorname{GL}_m(K)` with $`I_1` compact of
+invertible pro-order over $`R` and an exponent $`\ell`, an $`R`-linear map from $`V` to $`W`, at
+$`I_1` for a character $`\xi` of $`T^+ = \operatorname{dominantDiagSubmonoid}_m(v_{\mathcal{O}})`,
+factoring any $`k \in \mathrm{Iw}` into its integral unit diagonal and an element of $`I_1` yields
+the action of $`\mathrm{Iw}` on $`\mathcal{l}`:
 
-* `IsExponent.map_apply_of_mem_map_iwahori`: `ℓ (ρ k v) = ξ (𝒪.unitDiag d) • ℓ v` for `k ∈ Iw` with
-  integral unit diagonal `d : m → 𝒪ˣ`.
-* `IsExponent.map_apply_of_mem_map_iwahori_of_unit_diag_eq_one` and
-  `IsExponent.map_smoothAverage_map_iwahori`: `Iw`-invariance and `e_{Iw}`-invariance of `ℓ` when
-  `ξ` is trivial on integral unit diagonals (the unramified case).
-* `IsExponent.smul_eq_self_of_mem_invariants_map_iwahori`: `ξ` acts trivially on `ℓ v` along
-  integral unit diagonals (for `v ∈ V^{Iw}`).
-* `IsExponent.map_apply_diagGL_of_valuation_eq`:
-  `ℓ (ρ (GeneralLinearGroup.diagonal t) v) = ξ (GeneralLinearGroup.diagonal t) • ℓ v` on all
-  `v` whenever all entries `t i` have the same valuation.
+* {forward (full := Representation.IsExponent.map_apply_of_mem_map_iwahori)}`IsExponent.map_apply_of_mem_map_iwahori`:
+  $`\ell(\rho(k)(v)) = \xi(\operatorname{unitDiag}_{\mathcal{O}}(d)) \cdot \ell(v)` for
+  $`k \in \mathrm{Iw}` with integral unit diagonal $`d : m \to \mathcal{O}^x`.
+* {forward (full := Representation.IsExponent.map_apply_of_mem_map_iwahori_of_unit_diag_eq_one)}`IsExponent.map_apply_of_mem_map_iwahori_of_unit_diag_eq_one`
+  and
+  {forward (full := Representation.IsExponent.map_smoothAverage_map_iwahori)}`IsExponent.map_smoothAverage_map_iwahori`:
+  $`\mathrm{Iw}`-invariance and $`e_{\mathrm{Iw}}`-invariance of $`\mathcal{l}` when $`\xi` is
+  trivial on integral unit diagonals (the unramified case).
+* {forward (full := Representation.IsExponent.smul_eq_self_of_mem_invariants_map_iwahori)}`IsExponent.smul_eq_self_of_mem_invariants_map_iwahori`:
+  $`\xi` acts trivially on $`\mathcal{l} v` along integral unit diagonals (for
+  $`v \in V^{\mathrm{Iw}}`).
+* {forward (full := Representation.IsExponent.map_apply_diagGL_of_valuation_eq)}`IsExponent.map_apply_diagGL_of_valuation_eq`:
+  $`\ell(\rho(\operatorname{diagonal}(t))(v)) = \xi(\operatorname{diagonal}(t)) \cdot \ell(v)` on
+  all $`v` whenever all entries $`t(i)` have the same valuation.
 
 ## References
 
-* W. Casselman, *The unramified principal series of `p`-adic groups. I. The spherical function*,
-  Compositio Math. **40** (1980), 387–406.
-* T. Haines, R. Kottwitz, and A. Prasad, *Iwahori–Hecke algebras*, J. Ramanujan Math. Soc. **25**
+* W. Casselman, _The unramified principal series of $`p`-adic groups. I. The spherical function_,
+  Compositio Math. *40* (1980), 387–406.
+* T. Haines, R. Kottwitz, and A. Prasad, _Iwahori–Hecke algebras_, J. Ramanujan Math. Soc. *25*
   (2010), 113–145.
-* Adapted from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-  `72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), files
-  `src/Lib/LocalGL/Iwahori/SphericalExponents.lean`
-  (`New.IsExponent.eq_zero_of_eq_zero_on_spherical`) and
-  `src/Lib/LocalGL/Iwahori/QuadraticRelation.lean` (`New.IsExponent.apply_diagGL_unit`).
+* Adapted from [grh-lean](https://github.com/lsernau/grh-lean) (at commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+  PBC), files [src/Lib/LocalGL/Iwahori/SphericalExponents.lean][SphericalExponents]
+  (the source's lemma on exponents vanishing on spherical vectors) and
+  [src/Lib/LocalGL/Iwahori/QuadraticRelation.lean][QuadraticRelation]
+  (the source's lemma on exponents applied to unit diagonal matrices).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[SphericalExponents]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/LocalGL/Iwahori/SphericalExponents.lean
+[QuadraticRelation]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/LocalGL/Iwahori/QuadraticRelation.lean
 -/
 
 public section
@@ -59,8 +73,9 @@ variable {R K Γ₀ V W : Type*} [CommRing R] [Field K] [LinearOrderedCommGroupW
       (GeneralLinearGroup.map (algebraMap _ K)))}
   {ξ : (Valued.v (R := K)).valuationSubring.valuation.dominantDiagSubmonoid m →* R} {ℓ : V →ₗ[R] W}
 
-/-- Every `k ∈ Iw` with integral unit diagonal `d : m → 𝒪ˣ` acts on an exponent `ℓ` at `I₁` by
-`ξ (𝒪.unitDiag d)`: `ℓ (ρ k v) = ξ (𝒪.unitDiag d) • ℓ v`. -/
+/-- Every $`k \in \mathrm{Iw}` with integral unit diagonal $`d : m \to \mathcal{O}^x` acts on an
+exponent {lean}`ℓ` at $`I_1` by $`\xi(\operatorname{unitDiag}_{\mathcal{O}}(d))`:
+$`\ell(\rho(k)(v)) = \xi(\operatorname{unitDiag}_{\mathcal{O}}(d)) \cdot \ell(v)`. -/
 theorem IsExponent.map_apply_of_mem_map_iwahori (hℓ : ρ.IsExponent _ hI _ ξ ℓ) {k : GL m K}
     (hk : k ∈ (TauCeti.iwahori m (Valued.v (R := K)).valuationSubring).map
       (GeneralLinearGroup.map (algebraMap _ K)))
@@ -87,8 +102,9 @@ theorem IsExponent.map_apply_of_mem_map_iwahori (hℓ : ρ.IsExponent _ hI _ ξ 
       (fun _ _ ↦ by simp) c).mp hc) _).trans ?_
   rw [hℓ.map_apply_of_mem ⟨_, hu_mem, rfl⟩]
 
-/-- If `ξ` is trivial on integral unit diagonal matrices, then any exponent `ℓ` for `ξ` at `I₁` is
-invariant under the full Iwahori subgroup `Iw`: `ℓ (ρ k v) = ℓ v` for all `k ∈ Iw`. -/
+/-- If {lean}`ξ` is trivial on integral unit diagonal matrices, then any exponent {lean}`ℓ` for
+{lean}`ξ` at $`I_1` is invariant under the full Iwahori subgroup $`\mathrm{Iw}`:
+{lean}`ℓ (ρ k v) = ℓ v` for all $`k \in \mathrm{Iw}`. -/
 theorem IsExponent.map_apply_of_mem_map_iwahori_of_unit_diag_eq_one (hℓ : ρ.IsExponent _ hI _ ξ ℓ)
     (hξ : ∀ d : m → (Valued.v (R := K)).valuationSubringˣ,
       ξ ((Valued.v (R := K)).valuationSubring.unitDiag d) = 1)
@@ -104,8 +120,9 @@ theorem IsExponent.map_apply_of_mem_map_iwahori_of_unit_diag_eq_one (hℓ : ρ.I
   rw [hℓ.map_apply_of_mem_map_iwahori ⟨g, hg, rfl⟩ (d := d)
     (fun i ↦ by simp [d, GeneralLinearGroup.map_apply]) v, hξ d, one_smul]
 
-/-- If `ξ` is trivial on integral unit diagonal matrices and `Iw` is compact of invertible
-pro-order over `R`, then `ℓ` is invariant under averaging over `Iw`: `ℓ (e_{Iw} v) = ℓ v`. -/
+/-- If {lean}`ξ` is trivial on integral unit diagonal matrices and $`\mathrm{Iw}` is compact of
+invertible pro-order over {lean}`R`, then {lean}`ℓ` is invariant under averaging over
+$`\mathrm{Iw}`: $`\ell(e_{\mathrm{Iw}} v) = \ell(v)`. -/
 theorem IsExponent.map_smoothAverage_map_iwahori (hℓ : ρ.IsExponent _ hI _ ξ ℓ)
     [CompactSpace ((TauCeti.iwahori m (Valued.v (R := K)).valuationSubring).map
       (GeneralLinearGroup.map (algebraMap _ K)))]
@@ -120,8 +137,9 @@ theorem IsExponent.map_smoothAverage_map_iwahori (hℓ : ρ.IsExponent _ hI _ ξ
   map_smoothAverage_of_forall_apply_eq _ hIw ℓ
     (fun k ↦ hℓ.map_apply_of_mem_map_iwahori_of_unit_diag_eq_one hξ k.property v)
 
-/-- On an `Iw`-invariant vector `v` (in particular any spherical vector), every integral unit
-diagonal matrix `GeneralLinearGroup.diagonal d` satisfies `ξ (𝒪.unitDiag d) • ℓ v = ℓ v`. -/
+/-- On an $`\mathrm{Iw}`-invariant vector {lean}`v` (in particular any spherical vector), every
+integral unit diagonal matrix {lean}`GeneralLinearGroup.diagonal d` satisfies
+$`\xi(\operatorname{unitDiag}_{\mathcal{O}}(d)) \cdot \ell(v) = \ell(v)`. -/
 theorem IsExponent.smul_eq_self_of_mem_invariants_map_iwahori (hℓ : ρ.IsExponent _ hI _ ξ ℓ)
     {v : V} (hv : v ∈ invariants (ρ.comp
       ((TauCeti.iwahori m (Valued.v (R := K)).valuationSubring).map
@@ -136,9 +154,9 @@ theorem IsExponent.smul_eq_self_of_mem_invariants_map_iwahori (hℓ : ρ.IsExpon
   rw [← hℓ.map_apply_of_mem_map_iwahori hmem (fun i ↦ by simp) v]
   exact congrArg ℓ (hv ⟨_, hmem⟩)
 
-/-- A pro-`p` Iwahori exponent `ℓ` satisfies `ℓ (ρ (GeneralLinearGroup.diagonal t) v) = ξ t • ℓ v`
-on every vector `v`
-whenever all entries `t i` have the same valuation. -/
+/-- A pro-$`p` Iwahori exponent {lean}`ℓ` satisfies
+$`\ell(\rho(\operatorname{diagonal}(t))(v)) = \xi(t) \cdot \ell(v)` on every vector {lean}`v`
+whenever all entries $`t(i)` have the same valuation. -/
 theorem IsExponent.map_apply_diagGL_of_valuation_eq (hℓ : ρ.IsExponent _ hI _ ξ ℓ)
     {t : m → Kˣ} (ht : ∀ i j : m, Valued.v (t i : K) = Valued.v (t j : K)) (v : V) :
     ℓ (ρ (GeneralLinearGroup.diagonal t) v) =

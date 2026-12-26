@@ -8,38 +8,43 @@ module
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Componentwise.Decomposition
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Componentwise.Multiplication
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Trace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The trace of the componentwise zigzag algebra
 
-The public zigzag algebra is a product over the connected components of a finite simple graph.
-This file equips each factor with its canonical trace and sums those traces over the product. On a
-component containing an edge this is `TauCeti.zigzagTrace`, transported from the relation-quotient
-presentation. On a singleton component it is the infinitesimal coordinate of the dual numbers.
+The public zigzag algebra is a product over the connected components of a finite simple graph. This
+file equips each factor with its canonical trace and sums those traces over the product. On a
+component containing an edge this is {name}`TauCeti.zigzagTrace`, transported from the
+relation-quotient presentation. On a singleton component it is the infinitesimal coordinate of the
+dual numbers.
 
 The resulting functional is one on every volume basis vector and zero on vertex and arrow basis
-vectors, including at isolated vertices. It is a trace: `tr (x * y) = tr (y * x)`, and the
-vertex--arrow--volume basis is dual, for `(x, y) ↦ tr (x * y)`, to its reindexing by
-`TauCeti.zigzagDualIndex`. Its restriction
-to a single embedded factor recovers that factor's trace, giving the trace part of the connected-
-component decomposition.
+vectors, including at isolated vertices. It is a trace:
+$`\operatorname{tr} (x \cdot y) = \operatorname{tr} (y \cdot x)`, and the vertex--arrow--volume
+basis is dual, for $`(x, y) \mapsto tr (x \cdot y)`, to its reindexing by
+{name}`TauCeti.zigzagDualIndex`. Its restriction to a single embedded factor recovers that factor's
+trace, giving the trace part of the connected- component decomposition.
 
 ## Main definitions
 
-* `TauCeti.zigzagComponentTrace`: the trace on one connected-component factor.
-* `TauCeti.zigzagAlgebraTrace`: the sum of the component traces on the public zigzag algebra.
+* {forward}`TauCeti.zigzagComponentTrace`: the trace on one connected-component factor.
+* {forward}`TauCeti.zigzagAlgebraTrace`: the sum of the component traces on the public zigzag
+  algebra.
 
 ## Main results
 
-* `TauCeti.zigzagAlgebraTrace_zigzagAlgebraBasis_mul`: the Gram matrix of the trace pairing is the
-  permutation matrix of `TauCeti.zigzagDualIndex`.
-* `TauCeti.zigzagAlgebraTrace_mul_zigzagAlgebraBasis_zigzagDualIndex`: pairing against the dual
-  basis vector reads off a coordinate.
+* {forward}`TauCeti.zigzagAlgebraTrace_zigzagAlgebraBasis_mul`: the Gram matrix of the trace pairing
+  is the permutation matrix of {name}`TauCeti.zigzagDualIndex`.
+* {forward}`TauCeti.zigzagAlgebraTrace_mul_zigzagAlgebraBasis_zigzagDualIndex`: pairing against the
+  dual basis vector reads off a coordinate.
 
 ## References
 
-See Huerfano--Khovanov, *A category for the adjoint representation*, Section 3, and
-Ehrig--Tubbenhauer, *Algebraic properties of zigzag algebras*, Section 2.
+See Huerfano--Khovanov, _A category for the adjoint representation_, Section 3, and
+Ehrig--Tubbenhauer, _Algebraic properties of zigzag algebras_, Section 2.
 -/
 
 public section
@@ -58,8 +63,8 @@ noncomputable local instance zigzagTraceConnectedComponentFintype :
 
 /-! ### The trace of one component -/
 
-/-- The canonical trace on one connected-component factor of the public zigzag algebra. It is
-zero on the vertex and arrow blocks of `TauCeti.zigzagComponentBasis` and one on its volume block.
+/-- The canonical trace on one connected-component factor of the public zigzag algebra. It is zero
+on the vertex and arrow blocks of {name}`TauCeti.zigzagComponentBasis` and one on its volume block.
 For a nontrivial component this is the transported relation-quotient trace; for a singleton it is
 the infinitesimal coordinate of the dual numbers. -/
 noncomputable def zigzagComponentTrace (C : G.ConnectedComponent) :
@@ -243,9 +248,9 @@ theorem zigzagAlgebraTrace_zigzagAlgebraBasis_inr_inr (i : V) :
   exact h
 
 open Classical in
-/-- **The Gram matrix of the public trace pairing is the permutation matrix of
-`TauCeti.zigzagDualIndex`.** The trace of a product of two basis vectors is `1` exactly when the
-second index is the dual of the first, and `0` otherwise. -/
+/-- *The Gram matrix of the public trace pairing is the permutation matrix of
+{name}`TauCeti.zigzagDualIndex`.* The trace of a product of two basis vectors is $`1` exactly when
+the second index is the dual of the first, and $`0` otherwise. -/
 theorem zigzagAlgebraTrace_zigzagAlgebraBasis_mul (b c : ZigzagBasisIndex G) :
     zigzagAlgebraTrace k G (zigzagAlgebraBasis k G b * zigzagAlgebraBasis k G c) =
       if c = zigzagDualIndex G b then 1 else 0 := by
@@ -258,8 +263,8 @@ theorem zigzagAlgebraTrace_zigzagAlgebraBasis_mul (b c : ZigzagBasisIndex G) :
       zigzagDualIndex_inr_inr] <;>
     split_ifs <;> simp_all
 
-/-- **The dual basis of the public trace pairing.** Pairing an element against the basis vector of
-the dual index of `b` reads off its `b`-th coordinate. -/
+/-- *The dual basis of the public trace pairing.* Pairing an element against the basis vector of
+the dual index of {lean}`b` reads off its {lean}`b`-th coordinate. -/
 theorem zigzagAlgebraTrace_mul_zigzagAlgebraBasis_zigzagDualIndex (x : zigzagAlgebra k G)
     (b : ZigzagBasisIndex G) :
     zigzagAlgebraTrace k G (x * zigzagAlgebraBasis k G (zigzagDualIndex G b)) =

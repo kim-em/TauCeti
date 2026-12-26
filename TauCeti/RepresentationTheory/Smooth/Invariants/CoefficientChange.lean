@@ -10,11 +10,13 @@ public import TauCeti.RepresentationTheory.Smooth.Averaging.BaseChange
 public import TauCeti.RepresentationTheory.Smooth.CoefficientChange
 public import TauCeti.RepresentationTheory.Smooth.Invariants
 
+set_option doc.verso true
+
 /-!
 # Natural scalar extension of subgroup invariants
 
-For a compact subgroup `U` of invertible pro-order in `A`, the comparison
-`Representation.invariantsBaseChangeEquivOfHasUnitProOrder` is natural in smooth
+For a compact subgroup $`U` of invertible pro-order in $`A`, the comparison
+{name}`Representation.invariantsBaseChangeEquivOfHasUnitProOrder` is natural in smooth
 representations of the ambient group. Its inverse extends the averaging projection.
 -/
 
@@ -82,9 +84,9 @@ noncomputable def invariantsExtendScalarsIso :
     (fun g ↦ (ModuleCat.extendScalarsAlgebraMapIso ((invariantsFunctor A U).obj V)).hom ≫ g)
     (invariantsExtendScalarsEquiv_naturality B U hU f)
 
-/-- The component of the natural comparison sends a pure tensor of an invariant vector to the
-same pure tensor in the ambient scalar extension. Use this lemma with `rw`, since `simp` unfolds
-the functor object wrappers first. -/
+/-- The component of the natural comparison sends a pure tensor of an invariant vector to the same
+pure tensor in the ambient scalar extension. Use this lemma with {tactic}`rw`, since {tactic}`simp`
+unfolds the functor object wrappers first. -/
 theorem coe_invariantsExtendScalarsIso_hom_app_tmul (V : SmoothRep.{max v t} A G) (b : B)
     (v : (invariantsFunctor A U).obj V) :
     Subtype.val ((invariantsExtendScalarsIso B U hU).hom.app V (b ⊗ₜ[A, algebraMap A B] v)) =
@@ -96,7 +98,7 @@ theorem coe_invariantsExtendScalarsIso_hom_app_tmul (V : SmoothRep.{max v t} A G
   exact congrArg Subtype.val (ModuleCat.comp_apply _ _ _)
 
 /-- The inverse component extends the averaging projection into the invariant submodule
-and transports its value to the tensor presentation of `ModuleCat.extendScalars`. -/
+and transports its value to the tensor presentation of {name}`ModuleCat.extendScalars`. -/
 theorem invariantsExtendScalarsIso_inv_app_apply (V : SmoothRep.{max v t} A G)
     (x : (invariantsFunctor B U).obj ((extendScalars B).obj V)) :
     (invariantsExtendScalarsIso B U hU).inv.app V x =

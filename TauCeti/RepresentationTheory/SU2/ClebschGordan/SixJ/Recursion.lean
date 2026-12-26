@@ -8,56 +8,64 @@ module
 public import TauCeti.RepresentationTheory.SU2.ClebschGordan.SixJ.Basic
 import Mathlib.Tactic.LinearCombination
 import TauCeti.Analysis.SpecialFunctions.Gamma.Reciprocal.Factorial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The three-term recursion of the 6-j symbol in `j₃`
+# The three-term recursion of the 6-j symbol in $`j_3`
 
-The 6-j symbol `{j₁ j₂ j₃; l₁ l₂ l₃}` (`TauCeti.SU2.sixJ`) is the product of four triangle
-coefficients and Racah's sum. Read as a function of `j₃`, Racah's sum satisfies a three-term
-recursion that changes `j₃` by `±1` [SG], verified here by a telescoping certificate [PWZ], that of
-lean-DLMF (found there by Gosper's algorithm). This file proves it:
+The 6-j symbol $`\{j_1\ j_2\ j_3;\ l_1\ l_2\ l_3\}` ({name}`TauCeti.SU2.sixJ`) is the product of
+four triangle coefficients and Racah's sum. Read as a function of $`j_3`, Racah's sum satisfies a
+three-term recursion that changes $`j_3` by $`\pm1` \[SG\], verified here by a telescoping
+certificate \[PWZ\], that of lean-DLMF (found there by Gosper's algorithm). This file proves it:
 
-* `TauCeti.SU2.sixJRecursion_sixJDivTriangle_eq_zero`: with `W(j₃) = {j₁ j₂ j₃; l₁ l₂ l₃} /
-  (Δ(j₁ j₂ j₃) Δ(l₁ l₂ j₃))`, `c₊ W(j₃ + 1) + c₀ W(j₃) + c₋ W(j₃ - 1) = 0`
-  (`TauCeti.SU2.sixJRecursion`) with explicit polynomial coefficients, for all spins with `j₃ ≥ 1`.
+* {forward}`TauCeti.SU2.sixJRecursion_sixJDivTriangle_eq_zero`: with
+  $`W(j_3) = \{j_1\ j_2\ j_3;\ l_1\ l_2\ l_3\} / (\Delta(j_1 j_2 j_3) \Delta(l_1 l_2 j_3))`,
+  $`c_+ W(j_3 + 1) + c_0 W(j_3) + c_- W(j_3 - 1) = 0` ({forward}`TauCeti.SU2.sixJRecursion`) with
+  explicit polynomial coefficients, for all spins with $`j_3 \ge 1`.
 
-It is the recursion of Schulten and Gordon [SG, (A1)–(A3)] and DLMF 34.5.11–34.5.13, read in the
-third entry, with the triangle coefficients that depend on `j₃` divided out, so that its
+It is the recursion of Schulten and Gordon \[SG, (A1)–(A3)\] and DLMF 34.5.11–34.5.13, read in the
+third entry, with the triangle coefficients that depend on $`j_3` divided out, so that its
 coefficients are polynomials. The recoupling theorem
-(`TauCeti.RepresentationTheory.SU2.ClebschGordan.Recoupling.SixJ`) uses it to identify the
-recoupling coefficient with the 6-j symbol.
+({module -checked}`TauCeti.RepresentationTheory.SU2.ClebschGordan.Recoupling.SixJ`) uses it to
+identify the recoupling coefficient with the 6-j symbol.
 
 ## Implementation notes
 
-Racah's summand is written with the reciprocal factorial `1 / Γ(x + 1)` of a real argument
-(`Real.invFactorial`), which vanishes at the negative integers. Shifting `j₃` by `±1` shifts
-four of the seven bounds of the summand by `±1`, so the three summands and the two terms of
-Zeilberger's certificate are all polynomial multiples of one summand, without case analysis at the
-ends of the range. The certificate identity is then a polynomial identity, and the recursion is its
-telescoping sum.
+Racah's summand is written with the reciprocal factorial $`1 / \Gamma(x + 1)` of a real argument
+({name}`Real.invFactorial`), which vanishes at the negative integers. Shifting $`j_3` by $`\pm1`
+shifts four of the seven bounds of the summand by $`\pm1`, so the three summands and the two terms
+of Zeilberger's certificate are all polynomial multiples of one summand, without case analysis at
+the ends of the range. The certificate identity is then a polynomial identity, and the recursion is
+its telescoping sum.
 
-At an inadmissible `j₃ ≥ 1` the combination vanishes for every `W` that vanishes off the admissible
-spins (`TauCeti.SU2.sixJRecursion_eq_zero_of_not_isTriad`).
+At an inadmissible $`j_3 \ge 1` the combination vanishes for every $`W` that vanishes off the
+admissible spins ({forward}`TauCeti.SU2.sixJRecursion_eq_zero_of_not_isTriad`).
 
 ## Prior formalizations
 
-lean-DLMF of B. J. Braams (<https://github.com/bjbraams/lean-DLMF>, Apache-2.0), file
-`DLMF/WignerSymbols/SixJRecursion.lean` at commit `99d02d7`, proves the same three-term recursion
-(`wigner6j_recursion`, DLMF 34.5.11–34.5.13) on Racah's sum, for DLMF's rational spins, in the first
-entry `j₁`, with the square-root factors of 34.5.13, under admissibility, with floor-based
-reciprocal factorials (`ratInvFactorial`). The telescoping certificate here is lean-DLMF's
-`sixJRecursionCertificate`, up to the factor `-2` and the exchange `j₁ ↔ j₃`, `l₁ ↔ l₃`, written in
-factored form. The recursion is stated here in the third entry, for natural doubled spins, with the
-triangle coefficients divided out, without admissibility hypotheses, and with the reciprocal
-factorial `1 / Γ(x + 1)`.
+lean-DLMF of B. J. Braams ({url}`https://github.com/bjbraams/lean-DLMF`, Apache-2.0), file
+[DLMF/WignerSymbols/SixJRecursion.lean][SixJRecursion] at commit [99d02d7][leanDLMF-99d02d7], proves
+the same three-term recursion ({lit}`wigner6j_recursion`, DLMF 34.5.11–34.5.13) on Racah's sum, for
+DLMF's rational spins, in the first entry $`j_1`, with the square-root factors of 34.5.13, under
+admissibility, with floor-based reciprocal factorials (lean-DLMF's rational reciprocal factorial).
+The telescoping certificate here is lean-DLMF's six-j recursion certificate, up to the factor $`-2`
+and the exchange $`j_1 \leftrightarrow j_3`, $`l_1 \leftrightarrow l_3`, written in factored form.
+The recursion is stated here in the third entry, for natural doubled spins, with the triangle
+coefficients divided out, without admissibility hypotheses, and with the reciprocal factorial
+$`1 / \Gamma(x + 1)`.
 
 ## References
 
-* [SG] K. Schulten, R. G. Gordon, *Exact recursive evaluation of 3j- and 6j-coefficients for
+* \[SG\] K. Schulten, R. G. Gordon, *Exact recursive evaluation of 3j- and 6j-coefficients for
   quantum-mechanical coupling of angular momenta*, J. Math. Phys. 16 (1975), 1961–1970.
-* NIST Digital Library of Mathematical Functions, §34.4, <https://dlmf.nist.gov/34.4>, and
-  34.5.11–34.5.13, <https://dlmf.nist.gov/34.5.iii>.
-* [PWZ] M. Petkovšek, H. S. Wilf, D. Zeilberger, *A = B*, A K Peters, 1996, Ch. 6.
+* NIST Digital Library of Mathematical Functions, §34.4, {url}`https://dlmf.nist.gov/34.4`, and
+  34.5.11–34.5.13, {url}`https://dlmf.nist.gov/34.5.iii`.
+* \[PWZ\] M. Petkovšek, H. S. Wilf, D. Zeilberger, _A = B_, A K Peters, 1996, Ch. 6.
+
+[SixJRecursion]: https://github.com/bjbraams/lean-DLMF/blob/99d02d7d32567bfbb6e4b8b981dafb0cabdc4631/DLMF/WignerSymbols/SixJRecursion.lean
+[leanDLMF-99d02d7]: https://github.com/bjbraams/lean-DLMF/tree/99d02d7d32567bfbb6e4b8b981dafb0cabdc4631
 -/
 
 public section
@@ -70,15 +78,15 @@ open Real (invFactorial invFactorial_natCast_sub_of_le invFactorial_natCast_sub_
 
 /-! ### Racah's summand with real bounds -/
 
-/-- Racah's summand `(-1)^z (z + 1)! / (Π_r (z - α_r)! Π_s (β_s - z)!)` with real bounds, the
-reciprocal factorials read as `1 / Γ(x + 1)`. -/
+/-- Racah's summand $`(-1)^z (z + 1)! / (\Pi_r (z - \alpha_r)! \Pi_s (\beta_s - z)!)` with real
+bounds, the reciprocal factorials read as $`1 / \Gamma(x + 1)`. -/
 private noncomputable def racahTerm (α₁ α₂ α₃ α₄ β₁ β₂ β₃ : ℝ) (z : ℕ) : ℝ :=
   (-1) ^ z * ((z + 1).factorial : ℝ) *
     (invFactorial (z - α₁) * invFactorial (z - α₂) * invFactorial (z - α₃) *
       invFactorial (z - α₄) * invFactorial (β₁ - z) * invFactorial (β₂ - z) *
       invFactorial (β₃ - z))
 
-/-- At natural bounds, Racah's summand with real bounds is `TauCeti.SU2.racahSummand`. -/
+/-- At natural bounds, Racah's summand with real bounds is {name}`TauCeti.SU2.racahSummand`. -/
 private theorem racahTerm_natCast (α₁ α₂ α₃ α₄ β₁ β₂ β₃ z : ℕ) :
     racahTerm α₁ α₂ α₃ α₄ β₁ β₂ β₃ z = racahSummand α₁ α₂ α₃ α₄ β₁ β₂ β₃ z := by
   rw [racahSummand_def]
@@ -94,14 +102,14 @@ private theorem racahTerm_natCast (α₁ α₂ α₃ α₄ β₁ β₂ β₃ z :
   · simp only [not_and_or, not_le] at h
     rcases h with h | h | h | h | h | h | h <;> simp [invFactorial_natCast_sub_eq_zero_of_lt h]
 
-/-- Racah's summand for `{j₁ j₂ j₃; l₁ l₂ l₃}`, with the doubled spins
-`(a, b, e, c, d, f) = 2(j₁, j₂, j₃, l₁, l₂, l₃)` as real numbers. -/
+/-- Racah's summand for $`\{j_1\ j_2\ j_3;\ l_1\ l_2\ l_3\}`, with the doubled spins
+$`(a, b, e, c, d, f) = 2(j_1, j_2, j_3, l_1, l_2, l_3)` as real numbers. -/
 private noncomputable def sixJSummand (a b e c d f : ℝ) (z : ℕ) : ℝ :=
   racahTerm ((a + b + e) / 2) ((a + d + f) / 2) ((c + b + f) / 2) ((c + d + e) / 2)
     ((a + b + c + d) / 2) ((b + e + d + f) / 2) ((e + a + f + c) / 2) z
 
-/-- The common summand of which the summands at `j₃`, `j₃ ± 1` and Zeilberger's certificate are
-polynomial multiples. -/
+/-- The common summand of which the summands at $`j_3`, $`j_3 \pm 1` and Zeilberger's certificate
+are polynomial multiples. -/
 private noncomputable def sixJBase (a b e c d f : ℝ) (z : ℕ) : ℝ :=
   racahTerm ((a + b + e) / 2 - 1) ((a + d + f) / 2) ((c + b + f) / 2) ((c + d + e) / 2 - 1)
     ((a + b + c + d) / 2) ((b + e + d + f) / 2 + 1) ((e + a + f + c) / 2 + 1) z
@@ -167,7 +175,7 @@ private theorem certificatePoly_sub_one (a b e c d f t : ℝ) :
   ring
 
 /-- Zeilberger's certificate, shifted so that the recursion telescopes to
-`certificate (z + 1) - certificate z`. -/
+{lean}`certificate (z + 1) - certificate z`. -/
 private noncomputable def certificate (a b e c d f : ℝ) (z : ℕ) : ℝ :=
   (-1) ^ (z + 1) * ((z + 1).factorial : ℝ) * certificatePoly a b e c d f ((z : ℝ) - 1) *
     (invFactorial (z - (a + b + e) / 2) * invFactorial (z - 1 - (a + d + f) / 2) *
@@ -207,34 +215,35 @@ private theorem certificate_succ (a b e c d f : ℝ) (z : ℕ) :
   push_cast
   ring
 
-/-- The coefficient `c₊` of `W(j₃ + 1)` in the recursion of the 6-j symbol, in the doubled spins
-`(a, b, e, c, d)`: `2j₃ (j₁ - j₂ + j₃ + 1)(-j₁ + j₂ + j₃ + 1)` times
-`(l₁ - l₂ + j₃ + 1)(-l₁ + l₂ + j₃ + 1)`. -/
+/-- The coefficient $`c_+` of $`W(j_3 + 1)` in the recursion of the 6-j symbol, in the doubled spins
+$`(a, b, e, c, d)`: $`2j_3 (j_1 - j_2 + j_3 + 1)(-j_1 + j_2 + j_3 + 1)` times
+$`(l_1 - l_2 + j_3 + 1)(-l_1 + l_2 + j_3 + 1)`. -/
 noncomputable def sixJRecursionCoeffUp (a b e c d : ℝ) : ℝ :=
   e * ((a + e - b) / 2 + 1) * ((b + e - a) / 2 + 1) * ((c + e - d) / 2 + 1) *
     ((d + e - c) / 2 + 1)
 
-/-- The coefficient `c₀` of `W(j₃)` in the recursion of the 6-j symbol, in the doubled spins:
-`-2(2j₃ + 1)(J₃(2L₃ + J₃ - J₁ - J₂ - L₁ - L₂) - (J₁ - J₂)(L₁ - L₂))` with `Jᵢ = jᵢ(jᵢ + 1)` and
-`Lᵢ = lᵢ(lᵢ + 1)`. -/
+/-- The coefficient $`c_0` of $`W(j_3)` in the recursion of the 6-j symbol, in the doubled spins:
+$`-2(2j_3 + 1)(J_3(2L_3 + J_3 - J_1 - J_2 - L_1 - L_2) - (J_1 - J_2)(L_1 - L_2))` with
+$`J_i = j_i(j_i + 1)` and $`L_i = l_i(l_i + 1)`. -/
 noncomputable def sixJRecursionCoeffMid (a b e c d f : ℝ) : ℝ :=
   -((e + 1) * (e * (e + 2) * (2 * f * (f + 2) - a * (a + 2) - b * (b + 2) - c * (c + 2) -
       d * (d + 2) + e * (e + 2)) - (a * (a + 2) - b * (b + 2)) * (c * (c + 2) - d * (d + 2)))) / 8
 
-/-- The coefficient `c₋` of `W(j₃ - 1)` in the recursion of the 6-j symbol, in the doubled spins:
-`(2j₃ + 2)(j₁ + j₂ - j₃ + 1)(j₁ + j₂ + j₃ + 1)` times `(l₁ + l₂ - j₃ + 1)(l₁ + l₂ + j₃ + 1)`. -/
+/-- The coefficient $`c_-` of $`W(j_3 - 1)` in the recursion of the 6-j symbol, in the doubled
+spins: $`(2j_3 + 2)(j_1 + j_2 - j_3 + 1)(j_1 + j_2 + j_3 + 1)` times
+$`(l_1 + l_2 - j_3 + 1)(l_1 + l_2 + j_3 + 1)`. -/
 noncomputable def sixJRecursionCoeffDown (a b e c d : ℝ) : ℝ :=
   (e + 2) * ((a + b - e) / 2 + 1) * ((a + b + e) / 2 + 1) * ((c + d - e) / 2 + 1) *
     ((c + d + e) / 2 + 1)
 
-/-- The coefficient of `W(j₃ + 1)`, unfolded. -/
+/-- The coefficient of $`W(j_3 + 1)`, unfolded. -/
 theorem sixJRecursionCoeffUp_def (a b e c d : ℝ) :
     sixJRecursionCoeffUp a b e c d =
       e * ((a + e - b) / 2 + 1) * ((b + e - a) / 2 + 1) * ((c + e - d) / 2 + 1) *
         ((d + e - c) / 2 + 1) :=
   (rfl)
 
-/-- The coefficient of `W(j₃)`, unfolded. -/
+/-- The coefficient of $`W(j_3)`, unfolded. -/
 theorem sixJRecursionCoeffMid_def (a b e c d f : ℝ) :
     sixJRecursionCoeffMid a b e c d f =
       -((e + 1) * (e * (e + 2) * (2 * f * (f + 2) - a * (a + 2) - b * (b + 2) - c * (c + 2) -
@@ -242,7 +251,7 @@ theorem sixJRecursionCoeffMid_def (a b e c d f : ℝ) :
         8 :=
   (rfl)
 
-/-- The coefficient of `W(j₃ - 1)`, unfolded. -/
+/-- The coefficient of $`W(j_3 - 1)`, unfolded. -/
 theorem sixJRecursionCoeffDown_def (a b e c d : ℝ) :
     sixJRecursionCoeffDown a b e c d =
       (e + 2) * ((a + b - e) / 2 + 1) * ((a + b + e) / 2 + 1) * ((c + d - e) / 2 + 1) *
@@ -267,8 +276,8 @@ private theorem zeilberger_poly_monomial
   linear_combination -e * Y * U1 * U0 * V1 * V0 * h1 - E2 * X1 * A4 * W1 * W0 * R1 * R0 * h2 -
     e * U1 * U0 * V1 * W1 * h3 - E2 * U1 * W1 * W0 * R1 * h4 - U1 * V1 * W1 * R1 * h5
 
-/-- The identity `h₅` behind Zeilberger's certificate: quadratic in `t`, it matches the middle
-coefficient of the recursion. -/
+/-- The identity $`h_5` behind Zeilberger's certificate: quadratic in {lean}`t`, it matches the
+middle coefficient of the recursion. -/
 private theorem zeilberger_mid {a b e c d f t a1 a2 a3 a4 b1 b2 b3 y1 y2 x1 g1 g2 : ℝ}
     (ha1 : a1 = (a + b + e) / 2) (ha2 : a2 = (a + d + f) / 2) (ha3 : a3 = (c + b + f) / 2)
     (ha4 : a4 = (c + d + e) / 2) (hb1 : b1 = (a + b + c + d) / 2)
@@ -353,9 +362,9 @@ private theorem sixJSummand_recursion (a b e c d f : ℝ) (z : ℕ) :
   rw [sixJSummand_add_two, sixJSummand_eq, sixJSummand_sub_two, certificate_succ, certificate_eq]
   linear_combination sixJBase a b e c d f z * zeilberger_poly a b e c d f z
 
-/-- Zeilberger's identity summed over Racah's range: the sums of the summands at `j₃ + 1`, `j₃`,
-`j₃ - 1` satisfy the three-term recursion when the bounds `(a + d + f) / 2` and
-`(a + b + c + d) / 2` are natural numbers. -/
+/-- Zeilberger's identity summed over Racah's range: the sums of the summands at $`j_3 + 1`, $`j_3`,
+$`j_3 - 1` satisfy the three-term recursion when the bounds $`(a + d + f) / 2` and
+$`(a + b + c + d) / 2` are natural numbers. -/
 private theorem sum_sixJSummand_recursion (a b e c d f : ℝ) {n₁ n₂ : ℕ}
     (h₁ : (a + b + c + d) / 2 = n₁) (h₂ : (a + d + f) / 2 = n₂) :
     sixJRecursionCoeffUp a b e c d * ∑ z ∈ range (n₁ + 1), sixJSummand a b (e + 2) c d f z +
@@ -375,8 +384,8 @@ private theorem sum_sixJSummand_recursion (a b e c d f : ℝ) {n₁ n₂ : ℕ}
 
 /-! ### The 6-j symbol as Racah's sum with real bounds -/
 
-/-- At natural doubled spins whose four triangle sums are even, `sixJSummand` is Racah's summand
-`TauCeti.SU2.racahSummand` with the bounds of the 6-j symbol. -/
+/-- At natural doubled spins whose four triangle sums are even, {name}`sixJSummand` is Racah's
+summand {name}`TauCeti.SU2.racahSummand` with the bounds of the 6-j symbol. -/
 private theorem sixJSummand_natCast {a b e c d f : ℕ} (e₁ : Even (a + b + e))
     (e₂ : Even (a + d + f)) (e₃ : Even (c + b + f)) (e₄ : Even (c + d + e)) (z : ℕ) :
     sixJSummand a b e c d f z =
@@ -392,7 +401,7 @@ private theorem sixJSummand_natCast {a b e c d f : ℕ} (e₁ : Even (a + b + e)
   rw [hc _ e₁, hc _ e₂, hc _ e₃, hc _ e₄, hc _ e₅, hc _ e₆, hc _ e₇, racahTerm_natCast]
 
 /-- At admissible natural spins, the 6-j symbol is the product of the four triangle coefficients
-and the sum of `sixJSummand`. -/
+and the sum of {name}`sixJSummand`. -/
 private theorem sixJ_eq_sum_sixJSummand {a b e c d f : ℕ} (h₁ : IsTriad a b e)
     (h₂ : IsTriad a d f) (h₃ : IsTriad c b f) (h₄ : IsTriad c d e) :
     sixJ a b e c d f =
@@ -405,7 +414,7 @@ private theorem sixJ_eq_sum_sixJSummand {a b e c d f : ℕ} (h₁ : IsTriad a b 
   rw [sixJSummand_natCast h₁.even h₂.even h₃.even h₄.even, ← ite_sixJTerm_eq_racahSummand,
     ite_eq_left (Nat.lt_succ_iff.1 (mem_range.1 hz))]
 
-/-- Racah's sum vanishes at an inadmissible neighbour `j₃ ± 1` of an admissible `j₃`. -/
+/-- Racah's sum vanishes at an inadmissible neighbour $`j_3 \pm 1` of an admissible $`j_3`. -/
 private theorem sum_sixJSummand_eq_zero {a b e c d f e' : ℕ} (h₁ : IsTriad a b e)
     (h₂ : IsTriad a d f) (h₃ : IsTriad c b f) (h₄ : IsTriad c d e) (he' : e' = e + 2 ∨ e' + 2 = e)
     (h : ¬(IsTriad a b e' ∧ IsTriad c d e')) :
@@ -419,8 +428,8 @@ private theorem sum_sixJSummand_eq_zero {a b e c d f e' : ℕ} (h₁ : IsTriad a
 
 /-! ### The recursion -/
 
-/-- The three-term combination `c₊ W(j₃ + 1) + c₀ W(j₃) + c₋ W(j₃ - 1)` of the recursion in `j₃`,
-for a function `W` of the doubled spin `e = 2j₃`. -/
+/-- The three-term combination $`c_+ W(j_3 + 1) + c_0 W(j_3) + c_- W(j_3 - 1)` of the recursion in
+$`j_3`, for a function {lean}`W` of the doubled spin $`e = 2j_3`. -/
 noncomputable def sixJRecursion (W : ℕ → ℝ) (a b e c d f : ℕ) : ℝ :=
   sixJRecursionCoeffUp a b e c d * W (e + 2) + sixJRecursionCoeffMid a b e c d f * W e +
     sixJRecursionCoeffDown a b e c d * W (e - 2)
@@ -432,8 +441,8 @@ theorem sixJRecursion_def (W : ℕ → ℝ) (a b e c d f : ℕ) :
         sixJRecursionCoeffDown a b e c d * W (e - 2) :=
   (rfl)
 
-/-- The 6-j symbol with the triangle coefficients `Δ(j₁ j₂ j₃) Δ(l₁ l₂ j₃)` that depend on `j₃`
-divided out: the quantity `W(j₃)` of the recursion. -/
+/-- The 6-j symbol with the triangle coefficients $`\Delta(j_1 j_2 j_3) \Delta(l_1 l_2 j_3)` that
+depend on $`j_3` divided out: the quantity $`W(j_3)` of the recursion. -/
 noncomputable def sixJDivTriangle (a b e c d f : ℕ) : ℝ :=
   sixJ a b e c d f / (triangleCoefficient a b e * triangleCoefficient c d e)
 
@@ -484,8 +493,9 @@ private theorem sixJRecursion_sixJDivTriangle_eq_zero_of_isTriad {a b e c d f : 
   rw [hWp, hW e h₁ h₄, hWm]
   linear_combination K * hS
 
-/-- At an inadmissible `j₃ ≥ 1`, the three-term combination of the recursion of the 6-j symbol
-vanishes for every `W` that vanishes unless `(j₁ j₂ j₃)` and `(l₁ l₂ j₃)` are admissible. -/
+/-- At an inadmissible $`j_3 \ge 1`, the three-term combination of the recursion of the 6-j symbol
+vanishes for every {lean}`W` that vanishes unless $`(j_1 j_2 j_3)` and $`(l_1 l_2 j_3)` are
+admissible. -/
 theorem sixJRecursion_eq_zero_of_not_isTriad {a b c d e f : ℕ} {W : ℕ → ℝ}
     (hW : ∀ e', ¬(IsTriad a b e' ∧ IsTriad c d e') → W e' = 0) (he : 2 ≤ e)
     (h : ¬(IsTriad a b e ∧ IsTriad c d e)) : sixJRecursion W a b e c d f = 0 := by
@@ -506,12 +516,13 @@ theorem sixJRecursion_eq_zero_of_not_isTriad {a b c d e f : ℕ} {W : ℕ → �
       | rw [hW _ fun t ↦ h' t.2, mul_zero]
       | rw [sixJRecursionCoeffDown_def]; push_cast; ring
 
-/-- **The three-term recursion of the 6-j symbol in `j₃`** (Schulten–Gordon; DLMF 34.5.11–34.5.13
-read in the third entry), with the triangle coefficients `Δ(j₁ j₂ j₃) Δ(l₁ l₂ j₃)` that depend on
-`j₃` divided out: for doubled spins `(a, b, e, c, d, f) = 2(j₁, j₂, j₃, l₁, l₂, l₃)` with `j₃ ≥ 1`,
-`W(j₃) = {j₁ j₂ j₃; l₁ l₂ l₃} / (Δ(j₁ j₂ j₃) Δ(l₁ l₂ j₃))` satisfies
-`c₊ W(j₃ + 1) + c₀ W(j₃) + c₋ W(j₃ - 1) = 0` (`TauCeti.SU2.sixJRecursion`). A symbol with an
-inadmissible triple is `0`, and the recursion holds for all spins. -/
+/-- *The three-term recursion of the 6-j symbol in $`j_3`* (Schulten–Gordon; DLMF 34.5.11–34.5.13
+read in the third entry), with the triangle coefficients $`\Delta(j_1 j_2 j_3) \Delta(l_1 l_2 j_3)`
+that depend on $`j_3` divided out: for doubled spins
+$`(a, b, e, c, d, f) = 2(j_1, j_2, j_3, l_1, l_2, l_3)` with $`j_3 \ge 1`,
+$`W(j_3) = \{j_1\ j_2\ j_3;\ l_1\ l_2\ l_3\} / (\Delta(j_1 j_2 j_3) \Delta(l_1 l_2 j_3))` satisfies
+$`c_+ W(j_3 + 1) + c_0 W(j_3) + c_- W(j_3 - 1) = 0` ({name}`TauCeti.SU2.sixJRecursion`). A symbol
+with an inadmissible triple is $`0`, and the recursion holds for all spins. -/
 theorem sixJRecursion_sixJDivTriangle_eq_zero (a b e c d f : ℕ) (he : 2 ≤ e) :
     sixJRecursion (fun e' ↦ sixJDivTriangle a b e' c d f) a b e c d f = 0 := by
   by_cases hT : IsTriad a b e ∧ IsTriad a d f ∧ IsTriad c b f ∧ IsTriad c d e

@@ -15,84 +15,112 @@ import TauCeti.LinearAlgebra.Dimension.Basis
 import TauCeti.LinearAlgebra.Trace.Basic
 import TauCeti.RepresentationTheory.Spin.Exceptional.Six.HalfSpinDual
 import Mathlib.LinearAlgebra.Matrix.Dual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The half-spin Lie modules of `so₆`: the isomorphism `D₃ ≅ A₃`
+# The half-spin Lie modules of $`so_6`: the isomorphism $`D_3 \cong A_3`
 
-Let `P` be an even polarization `V = W ⊕ W'` with `dim W = 3`, over a field in which `2` is
-invertible, and let `b` be a basis of `W`. The split type-`D` matrix Lie algebra `so₆` acts on
-the two half-spin modules `S⁺ = ⋀ᵉᵛᵉⁿ W` and `S⁻ = ⋀ᵒᵈᵈ W`, both of dimension four, through its
-quadratic Clifford realization (`TauCeti.SpinPolarizationData.typeDSpinPlusLieRep` and
-`TauCeti.SpinPolarizationData.typeDSpinMinusLieRep`). This file proves that these are the
-standard module of `sl₄` and its dual:
+Let $`P` be an even polarization $`V = W \oplus W'` with $`\dim W = 3`, over a field in which $`2`
+is invertible, and let $`b` be a basis of $`W`. The split type-$`D` matrix Lie algebra $`so_6` acts
+on the two half-spin modules $`S^+ = \bigwedge^{\mathrm{even}} W` and
+$`S^- = \bigwedge^{\mathrm{odd}} W`, both of dimension four, through its quadratic Clifford
+realization ({name}`TauCeti.SpinPolarizationData.typeDSpinPlusLieRep` and
+{name}`TauCeti.SpinPolarizationData.typeDSpinMinusLieRep`). This file proves that these are the
+standard module of $`sl_4` and its dual:
 
-* the action on `S⁺` is faithful and its image is exactly the trace-zero endomorphisms, so in a
-  basis of `S⁺` it is a Lie algebra isomorphism `so₆ ≃ sl₄`, under which `S⁺` is the standard
-  module;
-* `S⁻` is equivalent, as a Lie module over `so₆`, to the dual of `S⁺`; in matrices, each element
-  of `so₆` acts on `S⁻` by minus the transpose of its matrix on `S⁺`. Consequently `so₆` also acts
-  faithfully on `S⁻`, with image the trace-zero endomorphisms.
+* the action on $`S^+` is faithful and its image is exactly the trace-zero endomorphisms, so in a
+  basis of $`S^+` it is a Lie algebra isomorphism $`so_6 \simeq sl_4`, under which $`S^+` is the
+  standard module;
+* $`S^-` is equivalent, as a Lie module over $`so_6`, to the dual of $`S^+`; in matrices, each
+  element of $`so_6` acts on $`S^-` by minus the transpose of its matrix on $`S^+`. Consequently
+  $`so_6` also acts faithfully on $`S^-`, with image the trace-zero endomorphisms.
 
 These are the Lie-algebra counterparts of the group isomorphism
-`TauCeti.spinGroupEquivSpecialLinearGroupOfFinrankEqSix` and of the duality
-`TauCeti.exists_spinMinusSubrep_equiv_dual_spinPlusSubrep_of_finrank_eq_six`. In the even monomial
-basis of `S⁺` used there, the Lie element underlying the canonical Spin lift of an elementary
-transvection `1 + c E_{ij}` acts by `c E_{ij}`
-(`TauCeti.SpinPolarizationData.toMatrix_typeDSpinPlusLieRep_eq_single`).
+{name}`TauCeti.spinGroupEquivSpecialLinearGroupOfFinrankEqSix` and of the duality
+{name}`TauCeti.exists_spinMinusSubrep_equiv_dual_spinPlusSubrep_of_finrank_eq_six`. In the even
+monomial basis of $`S^+` used there, the Lie element underlying the canonical Spin lift of an
+elementary transvection $`1 + c E_{ij}` acts by $`c E_{ij}`
+({forward}`TauCeti.SpinPolarizationData.toMatrix_typeDSpinPlusLieRep_eq_single`).
 
 ## The argument
 
-The canonical Spin lift `1 + ι w * ι u` of an elementary transvection acts on `S⁺` by the
-elementary transvection `1 + c E_{ij}` in the even monomial basis
-(`TauCeti.toMatrix_spinPlusAction_spinSixTransvectionLift`). Since `u` and `w` are orthogonal,
-`ι w * ι u` is a quadratic Clifford element, so every off-diagonal matrix unit `E_{ij}` is the
-action of an element of `so₆`. The adjacent matrix units generate `sl₄` as a Lie algebra
-(`TauCeti.lieSpan_specialLinear_adjacent_single_eq_top`), so the image contains `sl₄`. Both `so₆`
-and `sl₄` have dimension fifteen, which forces the image to be `sl₄` and the action to be
-injective: `so₆` is identified with the quadratic Clifford elements by
-`TauCeti.SpinPolarizationData.typeDQuadraticEquiv`, which have dimension `6 choose 2`
-(`TauCeti.SpinPolarizationData.finrank_typeD`), while `TauCeti.finrank_sl` counts `sl₄`.
+The canonical Spin lift $`1 + \iota(w) \cdot \iota(u)` of an elementary transvection acts on $`S^+`
+by the elementary transvection $`1 + c E_{ij}` in the even monomial basis
+({name}`TauCeti.toMatrix_spinPlusAction_spinSixTransvectionLift`). Since $`u` and $`w` are
+orthogonal, $`\iota(w) \cdot \iota(u)` is a quadratic Clifford element, so every off-diagonal matrix
+unit $`E_{ij}` is the action of an element of $`so_6`. The adjacent matrix units generate $`sl_4` as
+a Lie algebra ({name}`TauCeti.lieSpan_specialLinear_adjacent_single_eq_top`), so the image contains
+$`sl_4`. Both $`so_6` and $`sl_4` have dimension fifteen, which forces the image to be $`sl_4` and
+the action to be injective: $`so_6` is identified with the quadratic Clifford elements by
+{name}`TauCeti.SpinPolarizationData.typeDQuadraticEquiv`, which have dimension $`\binom{6}{2}`
+({name}`TauCeti.SpinPolarizationData.finrank_typeD`), while {name}`TauCeti.finrank_sl` counts
+$`sl_4`.
 
 The duality comes from reversal, which negates quadratic Clifford elements
-(`CliffordAlgebra.reverse_eq_neg_of_mem_quadraticLieSubalgebra`) and exchanges the two simple
+({name}`CliffordAlgebra.reverse_eq_neg_of_mem_quadraticLieSubalgebra`) and exchanges the two simple
 factors of the even Clifford algebra
-(`TauCeti.exists_linearEquiv_intertwines_dual_spinPlusAction_spinMinusAction_reverseEven`).
+({name}`TauCeti.exists_linearEquiv_intertwines_dual_spinPlusAction_spinMinusAction_reverseEven`).
 
 ## Main definitions and results
 
-All declarations are in the namespace `TauCeti.SpinPolarizationData`.
+All declarations are in the namespace {name}`TauCeti.SpinPolarizationData`.
 
-* `toMatrix_typeDSpinPlusLieRep_eq_single`: the element of `so₆` realized by the bivector part of
-  the canonical Spin lift of `1 + c E_{ij}` acts on `S⁺` by `c E_{ij}`.
-* `typeDSpinPlusLieRep_injective_of_card_eq_three` and
-  `mem_range_typeDSpinPlusLieRep_iff_of_card_eq_three`: `so₆` acts faithfully on `S⁺`, with image
-  the trace-zero endomorphisms.
-* `typeDSpinPlusLieEquivSl`: the resulting Lie algebra isomorphism `so₆ ≃ sl₄`, given by the matrix
-  of the action on `S⁺` in a chosen basis.
-* `coe_typeDQuadraticEquiv_typeDSpinPlusLieEquivSl_symm_single`: the inverse image of `c E_{ij}`
-  under this isomorphism, in the even monomial basis, is realized by the bivector part of the
-  canonical Spin lift of `1 + c E_{ij}`.
-* `typeDSpinPlusLieModuleEquivSlStd`: through this isomorphism, `S⁺` is the standard module of
-  `sl₄`.
-* `nonempty_lieModuleEquiv_dual_typeDSpinPlus_typeDSpinMinus_of_card_eq_three`: `S⁻` is the dual of
-  `S⁺` as a Lie module over `so₆`.
-* `exists_basis_toMatrix_typeDSpinMinusLieRep_eq_neg_transpose`: the same duality in matrix form.
-* `typeDSpinMinusLieRep_injective_of_card_eq_three` and
-  `mem_range_typeDSpinMinusLieRep_iff_of_card_eq_three`: `so₆` acts faithfully on `S⁻`, with image
-  the trace-zero endomorphisms.
+* {forward (full := TauCeti.SpinPolarizationData.toMatrix_typeDSpinPlusLieRep_eq_single)}`toMatrix_typeDSpinPlusLieRep_eq_single`:
+  the element of $`so_6` realized by the bivector part of the canonical Spin lift of $`1 + c E_{ij}`
+  acts on $`S^+` by $`c E_{ij}`.
+* {forward (full := TauCeti.SpinPolarizationData.typeDSpinPlusLieRep_injective_of_card_eq_three)}`typeDSpinPlusLieRep_injective_of_card_eq_three`
+  and
+  {forward (full := TauCeti.SpinPolarizationData.mem_range_typeDSpinPlusLieRep_iff_of_card_eq_three)}`mem_range_typeDSpinPlusLieRep_iff_of_card_eq_three`:
+  $`so_6` acts faithfully on $`S^+`, with image the trace-zero endomorphisms.
+* {forward (full := TauCeti.SpinPolarizationData.typeDSpinPlusLieEquivSl)}`typeDSpinPlusLieEquivSl`:
+  the resulting Lie algebra isomorphism $`so_6 \simeq sl_4`, given by the matrix of the action on
+  $`S^+` in a chosen basis.
+* {forward (full := TauCeti.SpinPolarizationData.coe_typeDQuadraticEquiv_typeDSpinPlusLieEquivSl_symm_single)}`coe_typeDQuadraticEquiv_typeDSpinPlusLieEquivSl_symm_single`:
+  the inverse image of $`c E_{ij}` under this isomorphism, in the even monomial basis, is realized
+  by the bivector part of the canonical Spin lift of $`1 + c E_{ij}`.
+* {forward (full := TauCeti.SpinPolarizationData.typeDSpinPlusLieModuleEquivSlStd)}`typeDSpinPlusLieModuleEquivSlStd`:
+  through this isomorphism, $`S^+` is the standard module of $`sl_4`.
+* {forward (full := TauCeti.SpinPolarizationData.nonempty_lieModuleEquiv_dual_typeDSpinPlus_typeDSpinMinus_of_card_eq_three)}`nonempty_lieModuleEquiv_dual_typeDSpinPlus_typeDSpinMinus_of_card_eq_three`:
+  $`S^-` is the dual of $`S^+` as a Lie module over $`so_6`.
+* {forward (full := TauCeti.SpinPolarizationData.exists_basis_toMatrix_typeDSpinMinusLieRep_eq_neg_transpose)}`exists_basis_toMatrix_typeDSpinMinusLieRep_eq_neg_transpose`:
+  the same duality in matrix form.
+* {forward (full := TauCeti.SpinPolarizationData.typeDSpinMinusLieRep_injective_of_card_eq_three)}`typeDSpinMinusLieRep_injective_of_card_eq_three`
+  and
+  {forward (full := TauCeti.SpinPolarizationData.mem_range_typeDSpinMinusLieRep_iff_of_card_eq_three)}`mem_range_typeDSpinMinusLieRep_iff_of_card_eq_three`:
+  $`so_6` acts faithfully on $`S^-`, with image the trace-zero endomorphisms.
 
 ## Implementation notes
 
-The interface follows the rank-two comparison `so₄ ≃ sl₂ × sl₂` in
-`TauCeti/RepresentationTheory/Spin/Exceptional/Four/LieAlgebra.lean`: the `_of_card_eq_two`
-trace and image lemmas, the matrix Lie isomorphism `typeDHalfSpinLieEquivSlProdSl` with its
-`coe_…_apply` and `…_symm_apply` lemmas, and the standard-module equivalences built with
-`TauCeti.lieModuleEquivOfToMatrix`.
+The interface follows the rank-two comparison $`so_4 \simeq sl_2 \times sl_2` in
+{module -checked}`TauCeti.RepresentationTheory.Spin.Exceptional.Four.LieAlgebra`: the trace lemmas
+{name (scope := "TauCeti.RepresentationTheory.Spin.Exceptional.Four.LieAlgebra")}`TauCeti.SpinPolarizationData.trace_typeDSpinPlusLieRep_eq_zero_of_card_eq_two`
+and
+{name (scope := "TauCeti.RepresentationTheory.Spin.Exceptional.Four.LieAlgebra")}`TauCeti.SpinPolarizationData.trace_typeDSpinMinusLieRep_eq_zero_of_card_eq_two`
+and the image lemmas
+{name (scope := "TauCeti.RepresentationTheory.Spin.Exceptional.Four.LieAlgebra")}`TauCeti.SpinPolarizationData.mem_range_typeDSpinPlusLieRep_prod_typeDSpinMinusLieRep_iff_of_card_eq_two`
+and
+{name (scope := "TauCeti.RepresentationTheory.Spin.Exceptional.Four.LieAlgebra")}`TauCeti.SpinPolarizationData.mem_range_typeDSpinPlusLieRep_iff_of_card_eq_two`
+and
+{name (scope := "TauCeti.RepresentationTheory.Spin.Exceptional.Four.LieAlgebra")}`TauCeti.SpinPolarizationData.mem_range_typeDSpinMinusLieRep_iff_of_card_eq_two`
+as well as the matrix Lie isomorphism
+{name (scope := "TauCeti.RepresentationTheory.Spin.Exceptional.Four.LieAlgebra")}`TauCeti.SpinPolarizationData.typeDHalfSpinLieEquivSlProdSl`
+with its lemmas
+{name (scope := "TauCeti.RepresentationTheory.Spin.Exceptional.Four.LieAlgebra")}`TauCeti.SpinPolarizationData.coe_typeDHalfSpinLieEquivSlProdSl_apply_fst`
+and
+{name (scope := "TauCeti.RepresentationTheory.Spin.Exceptional.Four.LieAlgebra")}`TauCeti.SpinPolarizationData.coe_typeDHalfSpinLieEquivSlProdSl_apply_snd`
+and
+{name (scope := "TauCeti.RepresentationTheory.Spin.Exceptional.Four.LieAlgebra")}`TauCeti.SpinPolarizationData.typeDSpinPlusLieRep_typeDHalfSpinLieEquivSlProdSl_symm_apply`
+and
+{name (scope := "TauCeti.RepresentationTheory.Spin.Exceptional.Four.LieAlgebra")}`TauCeti.SpinPolarizationData.typeDSpinMinusLieRep_typeDHalfSpinLieEquivSlProdSl_symm_apply`
+and the standard-module equivalences built with
+{name}`TauCeti.lieModuleEquivOfToMatrix`.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course* (1991), Lecture 20.
-* C. Chevalley, *The Algebraic Theory of Spinors* (1954), Chapter II.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_ (1991), Lecture 20.
+* C. Chevalley, _The Algebraic Theory of Spinors_ (1954), Chapter II.
 * @chrisromanmiller, [Tau Ceti PR #44972](https://github.com/TauCetiProject/TauCeti/pull/44972),
   whose rank-two comparison this file follows.
 -/
@@ -114,11 +142,12 @@ variable {K : Type u} [Field K] [Invertible (2 : K)] {V : Type v} [AddCommGroup 
 
 /-! ### Matrix units from transvection lifts -/
 
-/-- **Matrix units from transvection lifts.** Number a basis of `W` by `e : ι ≃ Fin 3`. The
-canonical Spin lift of the elementary transvection `1 + c E_{ij}` of `S⁺` is the Clifford element
-`1 + ι w * ι u` (`TauCeti.coe_spinSixTransvectionLift`). An element of the split type-`D` Lie
-algebra whose quadratic Clifford realization is the bivector part `ι w * ι u` acts on `S⁺` by the
-matrix unit `c E_{ij}` in the even monomial basis. -/
+/-- *Matrix units from transvection lifts.* Number a basis of {name}`W` by {lean}`e : ι ≃ Fin 3`.
+The canonical Spin lift of the elementary transvection $`1 + c E_{ij}` of $`S^+` is the Clifford
+element $`1 + \iota(w) \cdot \iota(u)` ({name}`TauCeti.coe_spinSixTransvectionLift`). An element of
+the split type-$`D` Lie algebra whose quadratic Clifford realization is the bivector part
+$`\iota(w) \cdot \iota(u)` acts on $`S^+` by the matrix unit $`c E_{ij}` in the even monomial basis.
+-/
 theorem toMatrix_typeDSpinPlusLieRep_eq_single (e : ι ≃ Fin 3) {i j : Fin 4} (hij : i ≠ j)
     (c : K) {x : LieAlgebra.Orthogonal.typeD ι K}
     (hx : (P.typeDQuadraticEquiv b hline x : CliffordAlgebra Q) =
@@ -138,7 +167,7 @@ theorem toMatrix_typeDSpinPlusLieRep_eq_single (e : ι ≃ Fin 3) {i j : Fin 4} 
   simp [toMatrix_spinPlusAction_spinSixTransvectionLift, Matrix.transvection]
 
 /-- The bivector part of the canonical Spin lift of an elementary transvection is the quadratic
-Clifford realization of an element of the split type-`D` Lie algebra. -/
+Clifford realization of an element of the split type-$`D` Lie algebra. -/
 private theorem exists_typeDQuadraticEquiv_eq_ι_mul_ι (e : ι ≃ Fin 3) {i j : Fin 4}
     (hij : i ≠ j) (c : K) :
     ∃ x : LieAlgebra.Orthogonal.typeD ι K,
@@ -157,17 +186,17 @@ private theorem exists_typeDQuadraticEquiv_eq_ι_mul_ι (e : ι ≃ Fin 3) {i j 
     exact bivector_mem_quadraticLieSubalgebra Q _ _
   exact ⟨(P.typeDQuadraticEquiv b hline).symm ⟨_, hmem⟩, by simp⟩
 
-/-! ### The image of `so₆` in `End S⁺` -/
+/-! ### The image of $`so_6` in $`\operatorname{End} S^+` -/
 
-/-- The even monomial basis `1, e₀e₁, e₀e₂, e₁e₂` of `S⁺`, for the basis `b` of `W` renumbered by
-`Fin 3`. -/
+/-- The even monomial basis $`1, e_0e_1, e_0e_2, e_1e_2` of $`S^+`, for the basis {lean}`b` of
+{name}`W` renumbered by {lean}`Fin 3`. -/
 private noncomputable abbrev monomialBasis (hι : Fintype.card ι = 3) :
     Basis (Fin 4) K (spinPlus Q P) :=
   (b.reindex (Fintype.equivFinOfCardEq hι)).spinSixEvenMonomialBasis (spinPlus_def P)
 
 variable {κ : Type*} [Fintype κ] [DecidableEq κ]
 
-/-- The action of `so₆` on `S⁺`, read as matrices in a basis of `S⁺`. -/
+/-- The action of $`so_6` on $`S^+`, read as matrices in a basis of $`S^+`. -/
 private noncomputable def matrixLieHom (B : Basis κ K (spinPlus Q P)) :
     LieAlgebra.Orthogonal.typeD ι K →ₗ⁅K⁆ Matrix κ κ K :=
   (LinearMap.toMatrixAlgEquiv B).toLieEquiv.toLieHom.comp (P.typeDSpinPlusLieRep b hline)
@@ -177,7 +206,7 @@ private theorem matrixLieHom_apply (B : Basis κ K (spinPlus Q P))
     P.matrixLieHom b hline B x = LinearMap.toMatrix B B (P.typeDSpinPlusLieRep b hline x) :=
   rfl
 
-/-- An off-diagonal matrix unit of `sl₄` lies in the image of `so₆`, in the even monomial
+/-- An off-diagonal matrix unit of $`sl_4` lies in the image of $`so_6`, in the even monomial
 basis. -/
 private theorem single_mem_comap_range_matrixLieHom (hι : Fintype.card ι = 3) {i j : Fin 4}
     (hij : i ≠ j) :
@@ -190,16 +219,16 @@ private theorem single_mem_comap_range_matrixLieHom (hι : Fintype.card ι = 3) 
   exact ⟨x, P.toMatrix_typeDSpinPlusLieRep_eq_single b hline _ hij 1 hx⟩
 
 /-- Every trace-zero matrix is the matrix, in the even monomial basis, of the action of an element
-of `so₆` on `S⁺`: the image contains the adjacent matrix units, which generate `sl₄`. -/
+of $`so_6` on $`S^+`: the image contains the adjacent matrix units, which generate $`sl_4`. -/
 private theorem sl_le_range_matrixLieHom (hι : Fintype.card ι = 3) :
     SpecialLinear.sl (Fin 4) K ≤ (P.matrixLieHom b hline (P.monomialBasis b hι)).range := by
   rw [← LieSubalgebra.comap_incl_eq_top, eq_top_iff,
     ← lieSpan_specialLinear_adjacent_single_eq_top 3 K, LieSubalgebra.lieSpan_le]
   rintro _ (⟨i, rfl⟩ | ⟨i, rfl⟩) <;> exact P.single_mem_comap_range_matrixLieHom b hline hι _
 
-/-- The matrices in the even monomial basis of the action of `so₆` on `S⁺` are exactly the
-trace-zero matrices, and the action is injective: the image contains `sl₄`, and `so₆` and `sl₄`
-both have dimension fifteen. -/
+/-- The matrices in the even monomial basis of the action of $`so_6` on $`S^+` are exactly the
+trace-zero matrices, and the action is injective: the image contains $`sl_4`, and $`so_6` and
+$`sl_4` both have dimension fifteen. -/
 private theorem range_matrixLieHom_eq_and_injective (hι : Fintype.card ι = 3) :
     (P.matrixLieHom b hline (P.monomialBasis b hι)).range = SpecialLinear.sl (Fin 4) K ∧
       Function.Injective (P.matrixLieHom b hline (P.monomialBasis b hι)) := by
@@ -223,14 +252,14 @@ private theorem range_matrixLieHom_eq_and_injective (hι : Fintype.card ι = 3) 
       f.surjective_rangeRestrict
   exact hrr (Subtype.ext (by simpa only [LieHom.rangeRestrict_apply] using h))
 
-/-- **`so₆` acts faithfully on the even half-spin module.** For an even polarization with
-`dim W = 3`, the action of the split type-`D` Lie algebra on `S⁺` is injective. -/
+/-- *$`so_6` acts faithfully on the even half-spin module.* For an even polarization with
+$`\dim W = 3`, the action of the split type-$`D` Lie algebra on $`S^+` is injective. -/
 theorem typeDSpinPlusLieRep_injective_of_card_eq_three (hι : Fintype.card ι = 3) :
     Function.Injective (P.typeDSpinPlusLieRep b hline) := fun x y h ↦
   (P.range_matrixLieHom_eq_and_injective b hline hι).2 <| by
     rw [matrixLieHom_apply, matrixLieHom_apply, h]
 
-/-- Every element of `so₆` acts on the even half-spin module by an endomorphism of trace zero. -/
+/-- Every element of $`so_6` acts on the even half-spin module by an endomorphism of trace zero. -/
 @[simp]
 theorem trace_typeDSpinPlusLieRep_eq_zero_of_card_eq_three (hι : Fintype.card ι = 3)
     (x : LieAlgebra.Orthogonal.typeD ι K) :
@@ -241,9 +270,9 @@ theorem trace_typeDSpinPlusLieRep_eq_zero_of_card_eq_three (hι : Fintype.card �
   rw [SpecialLinear.mem_sl_iff, matrixLieHom_apply] at hx
   rw [LinearMap.trace_eq_matrix_trace K (P.monomialBasis b hι), hx]
 
-/-- **The image of `so₆` in `End S⁺` is `sl(S⁺)`.** For an even polarization with `dim W = 3`,
-an endomorphism of the even half-spin module is the action of an element of the split type-`D`
-Lie algebra if and only if its trace vanishes. -/
+/-- *The image of $`so_6` in $`\operatorname{End} S^+` is $`sl(S^+)`.* For an even polarization with
+$`\dim W = 3`, an endomorphism of the even half-spin module is the action of an element of the split
+type-$`D` Lie algebra if and only if its trace vanishes. -/
 theorem mem_range_typeDSpinPlusLieRep_iff_of_card_eq_three (hι : Fintype.card ι = 3)
     {f : Module.End K (spinPlus Q P)} :
     f ∈ (P.typeDSpinPlusLieRep b hline).range ↔ LinearMap.trace K (spinPlus Q P) f = 0 := by
@@ -257,14 +286,14 @@ theorem mem_range_typeDSpinPlusLieRep_iff_of_card_eq_three (hι : Fintype.card �
   rw [matrixLieHom_apply] at hx
   exact ⟨x, (LinearMap.toMatrix _ _).injective hx⟩
 
-/-! ### The isomorphism `so₆ ≃ sl₄` -/
+/-! ### The isomorphism $`so_6 \simeq sl_4` -/
 
 private theorem matrixLieHom_injective (hι : Fintype.card ι = 3) (B : Basis κ K (spinPlus Q P)) :
     Function.Injective (P.matrixLieHom b hline B) := fun x y h ↦
   P.typeDSpinPlusLieRep_injective_of_card_eq_three b hline hι <|
     (LinearMap.toMatrix B B).injective <| by rwa [matrixLieHom_apply, matrixLieHom_apply] at h
 
-/-- In any basis of `S⁺`, the matrices of the action of `so₆` are exactly the trace-zero
+/-- In any basis of $`S^+`, the matrices of the action of $`so_6` are exactly the trace-zero
 matrices. -/
 private theorem range_matrixLieHom (hι : Fintype.card ι = 3) (B : Basis κ K (spinPlus Q P)) :
     (P.matrixLieHom b hline B).range = SpecialLinear.sl κ K := by
@@ -276,17 +305,19 @@ private theorem range_matrixLieHom (hι : Fintype.card ι = 3) (B : Basis κ K (
   exact exists_congr fun x ↦ by
     rw [matrixLieHom_apply, ← LinearMap.toMatrix_symm, LinearEquiv.eq_symm_apply]
 
-/-- **`D₃ ≅ A₃`.** For an even polarization with `dim W = 3` and a basis `B` of the even
-half-spin module `S⁺`, sending an element of the split type-`D` Lie algebra `so₆` to the matrix
-of its action on `S⁺` in the basis `B` is a Lie algebra isomorphism onto the trace-zero matrices.
-Through it, `S⁺` is the standard module of `sl₄` (`typeDSpinPlusLieModuleEquivSlStd`). -/
+/-- *$`D_3 \cong A_3`.* For an even polarization with $`\dim W = 3` and a basis {lean}`B` of the
+even half-spin module $`S^+`, sending an element of the split type-$`D` Lie algebra $`so_6` to the
+matrix of its action on $`S^+` in the basis {lean}`B` is a Lie algebra isomorphism onto the
+trace-zero matrices. Through it, $`S^+` is the standard module of $`sl_4`
+({forward}`typeDSpinPlusLieModuleEquivSlStd`). -/
 noncomputable def typeDSpinPlusLieEquivSl (hι : Fintype.card ι = 3)
     (B : Basis κ K (spinPlus Q P)) :
     LieAlgebra.Orthogonal.typeD ι K ≃ₗ⁅K⁆ SpecialLinear.sl κ K :=
   (LieEquiv.ofInjective _ (P.matrixLieHom_injective b hline hι B)).trans
     (LieEquiv.ofEq _ _ (by rw [P.range_matrixLieHom b hline hι B]))
 
-/-- The isomorphism `so₆ ≃ sl₄` sends an element of `so₆` to the matrix of its action on `S⁺`. -/
+/-- The isomorphism $`so_6 \simeq sl_4` sends an element of $`so_6` to the matrix of its action on
+$`S^+`. -/
 @[simp]
 theorem coe_typeDSpinPlusLieEquivSl_apply (hι : Fintype.card ι = 3)
     (B : Basis κ K (spinPlus Q P)) (x : LieAlgebra.Orthogonal.typeD ι K) :
@@ -295,10 +326,11 @@ theorem coe_typeDSpinPlusLieEquivSl_apply (hι : Fintype.card ι = 3)
   -- `(rfl)`, not `rfl`: the body of `typeDSpinPlusLieEquivSl` is not `@[expose]`d.
   (rfl)
 
-/-- **The Clifford realization of a matrix unit.** Number a basis of `W` by `e : ι ≃ Fin 3`. In the
-even monomial basis, the element of `so₆` sent to the matrix unit `c E_{ij}` of `sl₄` by
-`typeDSpinPlusLieEquivSl` is realized in the Clifford algebra by the bivector part `ι w * ι u` of
-the canonical Spin lift `1 + ι w * ι u` of the elementary transvection `1 + c E_{ij}`. -/
+/-- *The Clifford realization of a matrix unit.* Number a basis of {name}`W` by
+{lean}`e : ι ≃ Fin 3`. In the even monomial basis, the element of $`so_6` sent to the matrix unit
+$`c E_{ij}` of $`sl_4` by {name}`typeDSpinPlusLieEquivSl` is realized in the Clifford algebra by the
+bivector part $`\iota(w) \cdot \iota(u)` of the canonical Spin lift $`1 + \iota(w) \cdot \iota(u)`
+of the elementary transvection $`1 + c E_{ij}`. -/
 theorem coe_typeDQuadraticEquiv_typeDSpinPlusLieEquivSl_symm_single (hι : Fintype.card ι = 3)
     (e : ι ≃ Fin 3) {i j : Fin 4} (hij : i ≠ j) (c : K) :
     (P.typeDQuadraticEquiv b hline ((P.typeDSpinPlusLieEquivSl b hline hι
@@ -312,8 +344,8 @@ theorem coe_typeDQuadraticEquiv_typeDSpinPlusLieEquivSl_symm_single (hι : Finty
   rw [coe_typeDSpinPlusLieEquivSl_apply, SpecialLinear.val_single,
     P.toMatrix_typeDSpinPlusLieRep_eq_single b hline e hij c hx]
 
-/-- Through the isomorphism `so₆ ≃ sl₄`, a trace-zero matrix acts on `S⁺` by the endomorphism with
-that matrix in the basis `B`. -/
+/-- Through the isomorphism $`so_6 \simeq sl_4`, a trace-zero matrix acts on $`S^+` by the
+endomorphism with that matrix in the basis {lean}`B`. -/
 @[simp]
 theorem typeDSpinPlusLieRep_typeDSpinPlusLieEquivSl_symm_apply (hι : Fintype.card ι = 3)
     (B : Basis κ K (spinPlus Q P)) (A : SpecialLinear.sl κ K) :
@@ -322,9 +354,9 @@ theorem typeDSpinPlusLieRep_typeDSpinPlusLieEquivSl_symm_apply (hι : Fintype.ca
   rw [← LinearMap.toMatrix_symm, LinearEquiv.eq_symm_apply,
     ← P.coe_typeDSpinPlusLieEquivSl_apply b hline hι B, LieEquiv.apply_symm_apply]
 
-/-- **`S⁺` is the standard module of `sl₄`.** Make `S⁺` a module over `so₆` through its half-spin
-action, and `κ → K` through `typeDSpinPlusLieEquivSl` followed by the matrix action. Then taking
-coordinates in `B` is an equivalence of Lie modules. -/
+/-- *$`S^+` is the standard module of $`sl_4`.* Make $`S^+` a module over $`so_6` through its
+half-spin action, and $`\kappa \to K` through {name}`typeDSpinPlusLieEquivSl` followed by the matrix
+action. Then taking coordinates in {lean}`B` is an equivalence of Lie modules. -/
 noncomputable def typeDSpinPlusLieModuleEquivSlStd (hι : Fintype.card ι = 3)
     (B : Basis κ K (spinPlus Q P)) :
     letI : LieRingModule (LieAlgebra.Orthogonal.typeD ι K) (spinPlus Q P) :=
@@ -342,7 +374,8 @@ noncomputable def typeDSpinPlusLieModuleEquivSlStd (hι : Fintype.card ι = 3)
     ((SpecialLinear.sl κ K).incl.comp (P.typeDSpinPlusLieEquivSl b hline hι B).toLieHom) B
     (P.coe_typeDSpinPlusLieEquivSl_apply b hline hι B)
 
-/-- The Lie module equivalence `typeDSpinPlusLieModuleEquivSlStd` takes coordinates in `B`. -/
+/-- The Lie module equivalence {name}`typeDSpinPlusLieModuleEquivSlStd` takes coordinates in
+{lean}`B`. -/
 @[simp]
 theorem typeDSpinPlusLieModuleEquivSlStd_apply (hι : Fintype.card ι = 3)
     (B : Basis κ K (spinPlus Q P)) (s : spinPlus Q P) :
@@ -359,8 +392,8 @@ theorem typeDSpinPlusLieModuleEquivSlStd_apply (hι : Fintype.card ι = 3)
     P.typeDSpinPlusLieModuleEquivSlStd b hline hι B s = B.equivFun s :=
   lieModuleEquivOfToMatrix_apply ..
 
-/-- The inverse of the Lie module equivalence `typeDSpinPlusLieModuleEquivSlStd` reconstructs a
-spinor from its coordinates in `B`. -/
+/-- The inverse of the Lie module equivalence {name}`typeDSpinPlusLieModuleEquivSlStd` reconstructs
+a spinor from its coordinates in {lean}`B`. -/
 @[simp]
 theorem typeDSpinPlusLieModuleEquivSlStd_symm_apply (hι : Fintype.card ι = 3)
     (B : Basis κ K (spinPlus Q P)) (v : κ → K) :
@@ -377,11 +410,12 @@ theorem typeDSpinPlusLieModuleEquivSlStd_symm_apply (hι : Fintype.card ι = 3)
     (P.typeDSpinPlusLieModuleEquivSlStd b hline hι B).symm v = B.equivFun.symm v :=
   lieModuleEquivOfToMatrix_symm_apply ..
 
-/-! ### `S⁻` is the dual of `S⁺` -/
+/-! ### $`S^-` is the dual of $`S^+` -/
 
 /-- Reversal of the even Clifford algebra exchanges the two half-spin modules after duality, and
-negates quadratic Clifford elements: so a single linear equivalence from the dual of `S⁺` to `S⁻`
-intertwines the contragredient action `φ ↦ -φ ∘ ρ⁺(x)` with `ρ⁻(x)`. -/
+negates quadratic Clifford elements: so a single linear equivalence from the dual of $`S^+` to
+$`S^-` intertwines the contragredient action $`\varphi \mapsto -\varphi \circ \rho^+(x)` with
+$`\rho^-(x)`. -/
 private theorem exists_linearEquiv_dualMap_neg_typeDSpinPlusLieRep (hι : Fintype.card ι = 3) :
     ∃ T : Module.Dual K (spinPlus Q P) ≃ₗ[K] spinMinus Q P,
       ∀ (x : LieAlgebra.Orthogonal.typeD ι K) (φ : Module.Dual K (spinPlus Q P)),
@@ -402,11 +436,11 @@ private theorem exists_linearEquiv_dualMap_neg_typeDSpinPlusLieRep (hι : Fintyp
   have h := hT (-z) φ
   rwa [map_neg (reverseEven Q), hz, neg_neg, hprod.2, map_neg, hprod.1] at h
 
-/-- **The odd half-spin module of `so₆` is the dual of the even one.** For an even polarization
-with `dim W = 3`, make `S⁺` and `S⁻` Lie modules over the split type-`D` Lie algebra through their
-half-spin actions. Then `S⁻` is equivalent to the dual of `S⁺`, which carries the contragredient
-action `⁅x, φ⁆ = -φ ∘ ρ⁺(x)`. Combined with `typeDSpinPlusLieModuleEquivSlStd`, `S⁻` is the dual of
-the standard module of `sl₄`. -/
+/-- *The odd half-spin module of $`so_6` is the dual of the even one.* For an even polarization with
+$`\dim W = 3`, make $`S^+` and $`S^-` Lie modules over the split type-$`D` Lie algebra through their
+half-spin actions. Then $`S^-` is equivalent to the dual of $`S^+`, which carries the contragredient
+action $`[x, \varphi] = -\varphi \circ \rho^+(x)`. Combined with
+{name}`typeDSpinPlusLieModuleEquivSlStd`, $`S^-` is the dual of the standard module of $`sl_4`. -/
 theorem nonempty_lieModuleEquiv_dual_typeDSpinPlus_typeDSpinMinus_of_card_eq_three
     (hι : Fintype.card ι = 3) :
     letI : LieRingModule (LieAlgebra.Orthogonal.typeD ι K) (spinPlus Q P) :=
@@ -435,10 +469,10 @@ theorem nonempty_lieModuleEquiv_dual_typeDSpinPlus_typeDSpinMinus_of_card_eq_thr
   simp only [AddHom.toFun_eq_coe, LinearMap.coe_toAddHom, LinearEquiv.coe_toLinearMap, hφ, hT,
     LieRingModule.compLieHom_apply, Module.End.lie_apply]
 
-/-- **The odd half-spin module of `so₆` is the dual of the even one, in matrix form.** For an even
-polarization with `dim W = 3` and any basis `B` of `S⁺`, there is a basis `B'` of `S⁻` in which
-every element of the split type-`D` Lie algebra acts on `S⁻` by minus the transpose of its matrix
-on `S⁺`. -/
+/-- *The odd half-spin module of $`so_6` is the dual of the even one, in matrix form.* For an even
+polarization with $`\dim W = 3` and any basis {lean}`B` of $`S^+`, there is a basis $`B'` of $`S^-`
+in which every element of the split type-$`D` Lie algebra acts on $`S^-` by minus the transpose of
+its matrix on $`S^+`. -/
 theorem exists_basis_toMatrix_typeDSpinMinusLieRep_eq_neg_transpose (hι : Fintype.card ι = 3)
     (B : Basis κ K (spinPlus Q P)) :
     ∃ B' : Basis κ K (spinMinus Q P), ∀ x : LieAlgebra.Orthogonal.typeD ι K,
@@ -455,7 +489,7 @@ theorem exists_basis_toMatrix_typeDSpinMinusLieRep_eq_neg_transpose (hι : Finty
   -- through the linear equivalence explicitly.
   exact congrArg Matrix.transpose (map_neg (LinearMap.toMatrix B B) _)
 
-/-- Every element of `so₆` acts on the odd half-spin module by an endomorphism of trace zero. -/
+/-- Every element of $`so_6` acts on the odd half-spin module by an endomorphism of trace zero. -/
 @[simp]
 theorem trace_typeDSpinMinusLieRep_eq_zero_of_card_eq_three (hι : Fintype.card ι = 3)
     (x : LieAlgebra.Orthogonal.typeD ι K) :
@@ -464,8 +498,8 @@ theorem trace_typeDSpinMinusLieRep_eq_zero_of_card_eq_three (hι : Fintype.card 
     (P.monomialBasis b hι)
   simp [LinearMap.trace_eq_neg_of_toMatrix_eq_neg_transpose _ B' (hB' x), hι]
 
-/-- **`so₆` acts faithfully on the odd half-spin module.** For an even polarization with
-`dim W = 3`, the action of the split type-`D` Lie algebra on `S⁻` is injective. -/
+/-- *$`so_6` acts faithfully on the odd half-spin module.* For an even polarization with
+$`\dim W = 3`, the action of the split type-$`D` Lie algebra on $`S^-` is injective. -/
 theorem typeDSpinMinusLieRep_injective_of_card_eq_three (hι : Fintype.card ι = 3) :
     Function.Injective (P.typeDSpinMinusLieRep b hline) := fun x y h ↦ by
   obtain ⟨B', hB'⟩ := P.exists_basis_toMatrix_typeDSpinMinusLieRep_eq_neg_transpose b hline hι
@@ -474,9 +508,9 @@ theorem typeDSpinMinusLieRep_injective_of_card_eq_three (hι : Fintype.card ι =
   simp only [hB', ← negTransposeLieEquiv_apply (S := K), EmbeddingLike.apply_eq_iff_eq] at hxy
   exact P.typeDSpinPlusLieRep_injective_of_card_eq_three b hline hι hxy
 
-/-- **The image of `so₆` in `End S⁻` is `sl(S⁻)`.** For an even polarization with `dim W = 3`,
-an endomorphism of the odd half-spin module is the action of an element of the split type-`D`
-Lie algebra if and only if its trace vanishes. -/
+/-- *The image of $`so_6` in $`\operatorname{End} S^-` is $`sl(S^-)`.* For an even polarization with
+$`\dim W = 3`, an endomorphism of the odd half-spin module is the action of an element of the split
+type-$`D` Lie algebra if and only if its trace vanishes. -/
 theorem mem_range_typeDSpinMinusLieRep_iff_of_card_eq_three (hι : Fintype.card ι = 3)
     {f : Module.End K (spinMinus Q P)} :
     f ∈ (P.typeDSpinMinusLieRep b hline).range ↔ LinearMap.trace K (spinMinus Q P) f = 0 := by

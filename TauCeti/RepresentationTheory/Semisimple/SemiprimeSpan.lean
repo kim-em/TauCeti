@@ -12,63 +12,69 @@ public import TauCeti.RepresentationTheory.Semisimple
 import Mathlib.RingTheory.Jacobson.Semiprimary
 import TauCeti.RingTheory.Jacobson.Basic
 import TauCeti.RingTheory.Semisimple.Semiprime
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semisimple representations through the semiprimeness of their span
 
-Let `k` be a field and `G` a monoid. A family of elements of a `k`-algebra has *semiprime span*
-when no nonzero `x` in its `k`-span has `x * s * x = 0` for every member `s` of the family. For a
-representation `ρ` on a finite-dimensional space this characterizes semisimplicity
-(`Representation.isSemisimpleRepresentation_iff_forall_eq_zero_of_forall_mul_mul_eq_zero`): the
-span of `ρ` is the image `A` of `k[G]` in `End_k(V)`, which is a semisimple ring exactly when `ρ` is
-semisimple (`Representation.isSemisimpleRing_range_asAlgebraHom_iff`), and a finite-dimensional
-algebra is semisimple exactly when it is semiprime.
+Let $`k` be a field and $`G` a monoid. A family of elements of a $`k`-algebra has _semiprime span_
+when no nonzero $`x` in its $`k`-span has $`x \cdot s \cdot x = 0` for every member $`s` of the
+family. For a representation $`\rho` on a finite-dimensional space this characterizes semisimplicity
+({forward}`Representation.isSemisimpleRepresentation_iff_forall_eq_zero_of_forall_mul_mul_eq_zero`):
+the span of $`\rho` is the image $`A` of $`k[G]` in $`\operatorname{End}_k(V)`, which is a
+semisimple ring exactly when $`\rho` is semisimple
+({name}`Representation.isSemisimpleRing_range_asAlgebraHom_iff`), and a finite-dimensional algebra
+is semisimple exactly when it is semiprime.
 
-The point of the semiprime formulation is that it makes sense for a homomorphism `ρ : G →* B` into
-any finite-dimensional `k`-algebra `B`, and that it passes to every representation through which
-`ρ` factors: if the span of `ρ` is semiprime, then `g ↦ φ (ρ g)` is semisimple for every algebra
-map `φ : B → End_k(W)`, without any condition on `φ` or `W`
-(`MonoidHom.isSemisimpleRepresentation_comp_of_forall_eq_zero_of_forall_mul_mul_eq_zero`). With
-the character theory of semisimple representations this gives the conjugacy statement: over a
-field of characteristic zero, a finite-dimensional semisimple representation `r` with
-`tr r(g) = tr φ(ρ(g))` for all `g` is equivalent to `g ↦ φ (ρ g)`
-(`Representation.nonempty_equiv_of_trace_eq_of_forall_eq_zero_of_forall_mul_mul_eq_zero`), and in
-matrix form some `Q ∈ GL_n(k)` has `r(g) Q = Q φ(ρ(g))` for all `g`
-(`MonoidHom.exists_mul_eq_mul_of_trace_eq_of_forall_eq_zero_of_forall_mul_mul_eq_zero`). Neither
-statement needs `k` to be algebraically closed.
+The point of the semiprime formulation is that it makes sense for a homomorphism $`\rho` from $`G`
+to $`B` into any finite-dimensional $`k`-algebra $`B`, and that it passes to every representation
+through which $`\rho` factors: if the span of $`\rho` is semiprime, then
+$`g \mapsto \varphi(\rho(g))` is semisimple for every algebra map
+$`\varphi : B \to \operatorname{End}_k(W)`, without any condition on $`\varphi` or $`W`
+({forward}`MonoidHom.isSemisimpleRepresentation_comp_of_forall_eq_zero_of_forall_mul_mul_eq_zero`).
+With the character theory of semisimple representations this gives the conjugacy statement: over a
+field of characteristic zero, a finite-dimensional semisimple representation $`r` with
+$`tr r(g) = tr \varphi(\rho(g))` for all $`g` is equivalent to $`g \mapsto \varphi(\rho(g))`
+({forward}`Representation.nonempty_equiv_of_trace_eq_of_forall_eq_zero_of_forall_mul_mul_eq_zero`),
+and in matrix form some $`Q \in \operatorname{GL}_n(k)` has $`r(g) Q = Q \varphi(\rho(g))` for all
+$`g`
+({forward}`MonoidHom.exists_mul_eq_mul_of_trace_eq_of_forall_eq_zero_of_forall_mul_mul_eq_zero`).
+Neither statement needs $`k` to be algebraically closed.
 
-Finite-dimensionality of `B` cannot be dropped: the homomorphism `n ↦ X ^ n` from
-`Multiplicative ℕ` to `k[X]` has semiprime span, since `k[X]` is reduced, but composed with
-`X ↦ N` for a nonzero nilpotent `N ∈ End_k(k²)` it is not semisimple.
+Finite-dimensionality of $`B` cannot be dropped: the homomorphism $`n \mapsto X^n` from
+{lean}`Multiplicative ℕ` to $`k[X]` has semiprime span, since $`k[X]` is reduced, but composed with
+$`X \mapsto N` for a nonzero nilpotent $`N \in \operatorname{End}_k(k^2)` it is not semisimple.
 
 The semiprime-span formulation of the conjugacy statement is the one of the formalization in
-grh-lean (<https://github.com/lsernau/grh-lean>, file
-`grh/src/Lib/GaloisRep/Pseudocharacter/SemisimpleRepresentations.lean`, declarations
-`New.HasSemiprimeSpan` and `New.IsTraceNondeg.exists_conj_of_trace_eq`), where it is proved
-through a Wedderburn decomposition of the span; here it goes through the semisimplicity of the
-span and the character theory of semisimple modules instead.
+grh-lean ({url}`https://github.com/lsernau/grh-lean`, file
+grh/src/Lib/GaloisRep/Pseudocharacter/SemisimpleRepresentations.lean, declarations
+New.HasSemiprimeSpan and the source's conjugacy theorem in the New.IsTraceNondeg namespace), where
+it is proved through a Wedderburn decomposition of the span; here it goes through the semisimplicity
+of the span and the character theory of semisimple modules instead.
 
 ## Main results
 
-* `Representation.eq_zero_of_mem_span_of_forall_mul_mul_eq_zero`: **a semisimple representation
-  has semiprime span.**
-* `MonoidHom.isSemisimpleRepresentation_comp_of_forall_eq_zero_of_forall_mul_mul_eq_zero`: **a
-  homomorphism into a finite-dimensional algebra with semiprime span gives semisimple
-  representations.**
-* `MonoidHom.eq_zero_of_mem_span_prod_of_forall_mul_mul_eq_zero`: the direct sum
-  `g ↦ (ρ₁ g, ρ₂ g)` of two homomorphisms with semiprime span has semiprime span.
-* `Representation.isSemisimpleRepresentation_iff_forall_eq_zero_of_forall_mul_mul_eq_zero`: in
-  finite dimension, a representation is semisimple exactly when its span is semiprime.
-* `Representation.nonempty_equiv_of_trace_eq_of_forall_eq_zero_of_forall_mul_mul_eq_zero`: **a
-  semisimple representation with the traces of `g ↦ φ (ρ g)`, for `ρ` with semiprime span, is
-  equivalent to it.**
-* `MonoidHom.exists_mul_eq_mul_of_trace_eq_of_forall_eq_zero_of_forall_mul_mul_eq_zero`: the same
-  for matrices, `r(g) Q = Q φ(ρ(g))` with `Q ∈ GL_n(k)`.
+* {forward}`Representation.eq_zero_of_mem_span_of_forall_mul_mul_eq_zero`: *a semisimple
+  representation has semiprime span.*
+* {forward}`MonoidHom.isSemisimpleRepresentation_comp_of_forall_eq_zero_of_forall_mul_mul_eq_zero`:
+  *a homomorphism into a finite-dimensional algebra with semiprime span gives semisimple
+  representations.*
+* {forward}`MonoidHom.eq_zero_of_mem_span_prod_of_forall_mul_mul_eq_zero`: the direct sum
+  $`g \mapsto (\rho_1 g, \rho_2 g)` of two homomorphisms with semiprime span has semiprime span.
+* {forward}`Representation.isSemisimpleRepresentation_iff_forall_eq_zero_of_forall_mul_mul_eq_zero`:
+  in finite dimension, a representation is semisimple exactly when its span is semiprime.
+* {forward}`Representation.nonempty_equiv_of_trace_eq_of_forall_eq_zero_of_forall_mul_mul_eq_zero`:
+  *a semisimple representation with the traces of $`g \mapsto \varphi(\rho(g))`, for $`\rho` with
+  semiprime span, is equivalent to it.*
+* {forward}`MonoidHom.exists_mul_eq_mul_of_trace_eq_of_forall_eq_zero_of_forall_mul_mul_eq_zero`:
+  the same for matrices, $`r(g) Q = Q \varphi(\rho(g))` with $`Q \in \operatorname{GL}_n(k)`.
 
 ## References
 
-* T. Y. Lam, *A First Course in Noncommutative Rings*, second edition, §10 (semiprime rings).
-* S. Lang, *Algebra*, revised third edition, Chapter XVII, Corollary 3.8.
+* T. Y. Lam, _A First Course in Noncommutative Rings_, second edition, §10 (semiprime rings).
+* S. Lang, _Algebra_, revised third edition, Chapter XVII, Corollary 3.8.
 -/
 
 public section
@@ -79,8 +85,8 @@ namespace Representation
 
 variable {k G V : Type*} [Field k] [Monoid G] [AddCommGroup V] [Module k V]
 
-/-- **A semisimple representation has semiprime span.** If `x` is a `k`-combination of the
-operators `ρ g` with `x * ρ g * x = 0` for every `g`, then `x = 0`. -/
+/-- *A semisimple representation has semiprime span.* If {lean}`x` is a {lean}`k`-combination of the
+operators $`\rho g` with $`x \cdot \rho(g) \cdot x = 0` for every $`g`, then $`x = 0`. -/
 theorem eq_zero_of_mem_span_of_forall_mul_mul_eq_zero (ρ : Representation k G V)
     [ρ.IsSemisimpleRepresentation] {x : Module.End k V}
     (hx : x ∈ Submodule.span k (Set.range ρ)) (h : ∀ g, x * ρ g * x = 0) : x = 0 := by
@@ -111,11 +117,12 @@ namespace MonoidHom
 variable {k G B W : Type*} [Field k] [Monoid G] [Ring B] [Algebra k B]
   [AddCommGroup W] [Module k W]
 
-/-- **A homomorphism with semiprime span into a finite-dimensional algebra gives semisimple
-representations.** Let `ρ : G →* B` be such that no nonzero `x` in the span of the `ρ g` has
-`x * ρ g * x = 0` for every `g`. Then for every algebra map `φ : B → End_k(W)` the representation
-`g ↦ φ (ρ g)` is semisimple. The span of `ρ` is a semiprime, hence semisimple, finite-dimensional
-algebra, and the image of `k[G]` in `End_k(W)` is its image under `φ`. -/
+/-- *A homomorphism with semiprime span into a finite-dimensional algebra gives semisimple
+representations.* Let {lean}`ρ : G →* B` be such that no nonzero $`x` in the span of the $`\rho g`
+has $`x \cdot \rho(g) \cdot x = 0` for every $`g`. Then for every algebra map
+$`\varphi : B \to \operatorname{End}_k(W)` the representation $`g \mapsto \varphi(\rho(g))` is
+semisimple. The span of {lean}`ρ` is a semiprime, hence semisimple, finite-dimensional algebra, and
+the image of $`k[G]` in $`\operatorname{End}_k(W)` is its image under {lean}`φ`. -/
 theorem isSemisimpleRepresentation_comp_of_forall_eq_zero_of_forall_mul_mul_eq_zero
     [FiniteDimensional k B] (ρ : G →* B)
     (hρ : ∀ x ∈ Submodule.span k (Set.range ρ), (∀ g, x * ρ g * x = 0) → x = 0)
@@ -147,10 +154,11 @@ namespace MonoidHom
 variable {k G B₁ B₂ : Type*} [CommSemiring k] [Monoid G] [Semiring B₁] [Module k B₁]
   [Semiring B₂] [Module k B₂]
 
-/-- **The direct sum of two homomorphisms with semiprime span has semiprime span.** Let
-`ρ₁ : G →* B₁` and `ρ₂ : G →* B₂` be such that, for `i = 1, 2`, no nonzero `x` in the `k`-span of
-the `ρᵢ g` has `x * ρᵢ g * x = 0` for every `g`. Then the same holds for `g ↦ (ρ₁ g, ρ₂ g)` in
-`B₁ × B₂`: the two components of an element of its span lie in the spans of `ρ₁` and `ρ₂`. -/
+/-- *The direct sum of two homomorphisms with semiprime span has semiprime span.* Let
+{lean}`ρ₁ : G →* B₁` and {lean}`ρ₂ : G →* B₂` be such that, for $`i = 1, 2`, no nonzero {lean}`x` in
+the {lean}`k`-span of the $`\rho_i g` has $`x \cdot \rho_i(g) \cdot x = 0` for every $`g`. Then the
+same holds for $`g \mapsto (\rho_1 g, \rho_2 g)` in $`B_1 \times B_2`: the two components of an
+element of its span lie in the spans of {lean}`ρ₁` and {lean}`ρ₂`. -/
 theorem eq_zero_of_mem_span_prod_of_forall_mul_mul_eq_zero (ρ₁ : G →* B₁) (ρ₂ : G →* B₂)
     (h₁ : ∀ x ∈ Submodule.span k (Set.range ρ₁), (∀ g, x * ρ₁ g * x = 0) → x = 0)
     (h₂ : ∀ x ∈ Submodule.span k (Set.range ρ₂), (∀ g, x * ρ₂ g * x = 0) → x = 0)
@@ -171,9 +179,9 @@ namespace Representation
 variable {k G V W : Type*} [Field k] [Monoid G] [AddCommGroup V] [Module k V]
   [AddCommGroup W] [Module k W]
 
-/-- **Semisimplicity is semiprimeness of the span.** A finite-dimensional representation is
-semisimple exactly when no nonzero `k`-combination `x` of the operators `ρ g` has
-`x * ρ g * x = 0` for every `g`. -/
+/-- *Semisimplicity is semiprimeness of the span.* A finite-dimensional representation is
+semisimple exactly when no nonzero {lean}`k`-combination $`x` of the operators $`\rho g` has
+$`x \cdot \rho(g) \cdot x = 0` for every $`g`. -/
 theorem isSemisimpleRepresentation_iff_forall_eq_zero_of_forall_mul_mul_eq_zero
     (ρ : Representation k G V) [FiniteDimensional k V] :
     ρ.IsSemisimpleRepresentation ↔
@@ -186,11 +194,13 @@ theorem isSemisimpleRepresentation_iff_forall_eq_zero_of_forall_mul_mul_eq_zero
   exact ρ.isSemisimpleRepresentation_comp_of_forall_eq_zero_of_forall_mul_mul_eq_zero h
     (AlgHom.id k _)
 
-/-- **Conjugacy from a semiprime span.** Let `k` have characteristic zero, let `r` be a
-finite-dimensional semisimple representation of `G` on `V`, let `ρ : G →* B` take values in a
-finite-dimensional `k`-algebra with semiprime span, and let `φ : B → End_k(W)` be an algebra map,
-`W` finite-dimensional, with `tr r(g) = tr φ(ρ(g))` for every `g`. Then `r` is equivalent to
-`g ↦ φ (ρ g)`: some isomorphism `V ≃ W` carries each `r g` to `φ (ρ g)`. -/
+/-- *Conjugacy from a semiprime span.* Let {lean}`k` have characteristic zero, let {lean}`r` be a
+finite-dimensional semisimple representation of {lean}`G` on {lean}`V`, let {lean}`ρ : G →* B` take
+values in a finite-dimensional {lean}`k`-algebra with semiprime span, and let
+$`\varphi : B \to \operatorname{End}_k(W)` be an algebra map, {lean}`W` finite-dimensional, with
+$`tr r(g) = tr \varphi(\rho(g))` for every $`g`. Then {lean}`r` is equivalent to
+$`g \mapsto \varphi(\rho(g))`: some isomorphism $`V \simeq W` carries each $`r(g)` to
+$`\varphi(\rho(g))`. -/
 theorem nonempty_equiv_of_trace_eq_of_forall_eq_zero_of_forall_mul_mul_eq_zero {B : Type*} [Ring B]
     [Algebra k B] [CharZero k] [FiniteDimensional k V] [FiniteDimensional k W]
     [FiniteDimensional k B]
@@ -210,10 +220,12 @@ namespace MonoidHom
 variable {k G B : Type*} [Field k] [Monoid G] [Ring B] [Algebra k B] {n : Type*} [Fintype n]
   [DecidableEq n]
 
-/-- **Conjugacy from a semiprime span, for matrices.** Let `k` have characteristic zero, let
-`r : G →* GL_n(k)` be semisimple, let `ρ : G →* B` take values in a finite-dimensional `k`-algebra
-with semiprime span, and let `φ : B → M_n(k)` be an algebra map with `tr r(g) = tr φ(ρ(g))` for
-every `g`. Then some `Q ∈ GL_n(k)` has `r(g) Q = Q φ(ρ(g))` for every `g`. -/
+/-- *Conjugacy from a semiprime span, for matrices.* Let {lean}`k` have characteristic zero, let
+$`r` a monoid homomorphism from $`G` to $`\operatorname{GL}_n(k)` be semisimple, let
+{lean}`ρ : G →* B` take values in a finite-dimensional {lean}`k`-algebra with semiprime span, and
+let $`\varphi : B \to M_n(k)` be an algebra map with $`tr r(g) = tr \varphi(\rho(g))` for every
+$`g`. Then some $`Q \in \operatorname{GL}_n(k)` has $`r(g) Q = Q \varphi(\rho(g))` for every $`g`.
+-/
 theorem exists_mul_eq_mul_of_trace_eq_of_forall_eq_zero_of_forall_mul_mul_eq_zero [CharZero k]
     [FiniteDimensional k B] (r : G →* GL n k) [(Representation.ofGL r).IsSemisimpleRepresentation]
     (ρ : G →* B) (hρ : ∀ x ∈ Submodule.span k (Set.range ρ), (∀ g, x * ρ g * x = 0) → x = 0)

@@ -8,13 +8,15 @@ module
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Projective.QuadraticPresentation
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Quadratic.Basis
 
+set_option doc.verso true
+
 /-!
 # Independent quadratic projective presentations of zigzag simples
 
-Choose one neighbour `c i` at each vertex of a finite graph.  In the quadratic presentation of
-the simple head at `i`, use every nonreturning path `i → j → l` and only the backtrack
-differences `i → j → i - i → c(i) → i`.  These map to distinct local members of the
-basis `TauCeti.quadraticZigzagRelationsBasis`, so the degree-two relation term has no redundant
+Choose one neighbour $`c(i)` at each vertex of a finite graph. In the quadratic presentation of the
+simple head at $`i`, use every nonreturning path $`i \to j \to l` and only the backtrack differences
+$`i \to j \to i - i \to c(i) \to i`. These map to distinct local members of the basis
+{name}`TauCeti.quadraticZigzagRelationsBasis`, so the degree-two relation term has no redundant
 generators.
 
 The induced differential has the same range as the choice-free differential indexed by all
@@ -24,7 +26,7 @@ the first two linear stages of the Koszul complex of a zigzag simple; no exactne
 higher terms is made here.
 
 The relations and their role in the Koszul complex follow Huerfano--Khovanov,
-*A category for the adjoint representation*, Sections 3 and 6.1.
+_A category for the adjoint representation_, Sections 3 and 6.1.
 -/
 
 public section
@@ -37,7 +39,7 @@ universe u w
 
 variable (k : Type w) {V : Type u} (G : SimpleGraph V) (c : ∀ i : V, G.neighborSet i)
 
-/-- Independent quadratic relation labels based at `i`: all nonreturning length-two paths and
+/-- Independent quadratic relation labels based at {lean}`i`: all nonreturning length-two paths and
 one backtrack difference against the chosen neighbour for each other neighbour. -/
 abbrev ZigzagIndependentQuadraticRelationIndex (i : V) :=
   (Σ j : G.neighborSet i, {l : G.neighborSet j.val // l.val ≠ i}) ⊕
@@ -57,7 +59,7 @@ private theorem eq_of_comp_arrowPath_eq {i j j' l : V}
   apply _root_.Quiver.Path.obj_eq_of_cons_eq_cons
   simpa only [arrowPath_eq_toPath, _root_.Quiver.Path.comp_toPath_eq_cons] using h
 
-/-- The member of `TauCeti.quadraticZigzagRelationsBasisIndex` represented by an independent
+/-- The member of {name}`TauCeti.quadraticZigzagRelationsBasisIndex` represented by an independent
 local relation label. -/
 def zigzagIndependentQuadraticRelationBasisIndex (i : V) :
     ZigzagIndependentQuadraticRelationIndex G c i →
@@ -150,7 +152,7 @@ theorem zigzagIndependentQuadraticRelationBasisIndex_injective (i : V) :
     exact congrArg Sum.inr (Subtype.ext (Subtype.ext hj))
 
 /-- The chosen local quadratic relations are linearly independent: they are a subfamily of
-`TauCeti.quadraticZigzagRelationsBasis`. -/
+{name}`TauCeti.quadraticZigzagRelationsBasis`. -/
 theorem linearIndependent_zigzagIndependentQuadraticRelations
     [CommRing k] (i : V) :
     LinearIndependent k (fun r : ZigzagIndependentQuadraticRelationIndex G c i =>
@@ -195,7 +197,7 @@ variable [Field k] [Finite V]
 local notation "Z" => nonisolatedZigzagQuotient k G
 
 /-- The direct sum of projectives indexed by an independent basis of the quadratic relations
-based at `i`.  In the linear presentation its generators have degree two. -/
+based at {lean}`i`.  In the linear presentation its generators have degree two. -/
 abbrev ZigzagIndependentQuadraticRelationProjectives (i : V) :=
   Π₀ r : ZigzagIndependentQuadraticRelationIndex G c i,
     zigzagProjective k G r.vertex
@@ -336,7 +338,7 @@ theorem range_zigzagProjectiveIndependentQuadraticDifferential (i : V) :
   le_antisymm (range_independent_le_range_quadratic k G c i)
     (range_quadratic_le_range_independent k G c i)
 
-/-- **The independent quadratic stage is exact.** Under the local branching hypothesis, its
+/-- *The independent quadratic stage is exact.* Under the local branching hypothesis, its
 image is the kernel of the arrow differential. -/
 theorem range_zigzagProjectiveIndependentQuadraticDifferential_eq_ker (i : V)
     (hbranch : ∀ j : G.neighborSet i,

@@ -11,81 +11,95 @@ public import Mathlib.LinearAlgebra.Finsupp.Supported
 public import Mathlib.RepresentationTheory.Invariants
 public import TauCeti.Algebra.GroupAction.OrbitRelQuotient
 import Mathlib.Tactic.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariants of signed permutation representations
 
-Let a group `G` act on a type `X`, and let `M` be a module over a commutative ring `R`. A
-*sign cocycle* is a function `ε : G → X → ℤˣ` with
+Let a group $`G` act on a type $`X`, and let $`M` be a module over a commutative ring $`R`. A
+_sign cocycle_ is a function $`\varepsilon : G \to X \to \mathbb{Z}^x` with
 
-`ε (g * h) x = ε g (h • x) * ε h x`.
+$`\varepsilon(g \cdot h, x) = \varepsilon(g, h \cdot x) \cdot \varepsilon(h, x)`.
 
-It defines the *signed permutation representation* `TauCeti.signedPermRep R M ε hε` of `G` on the
-finitely supported functions `X →₀ M`, in which `g` sends `m` at `x` to `ε g x • m` at `g • x`
-(`TauCeti.signedPermRep_single`). For `ε = 1` this is the permutation representation with
-coefficients in `M`. The motivating example is a module of singular chains with coefficients in a
-rank-one local system of signs, such as an orientation line: `G` permutes the simplices, and moving
-a simplex transports its coefficient by a sign.
+It defines the _signed permutation representation_
+{forward}`TauCeti.signedPermRep` $`R\ M\ \varepsilon\ h_\varepsilon` of $`G` on the
+finitely supported functions $`X \to_0 M`, in which $`g` sends $`m` at $`x` to
+$`\varepsilon g x \cdot m` at $`g \cdot x` ({forward}`TauCeti.signedPermRep_single`). For
+$`\varepsilon = 1` this is the permutation representation with coefficients in $`M`. The motivating
+example is a module of singular chains with coefficients in a rank-one local system of signs, such
+as an orientation line: $`G` permutes the simplices, and moving a simplex transports its coefficient
+by a sign.
 
-A function `f` is invariant exactly when `f (g • x) = ε g x • f x` for all `g` and `x`
-(`TauCeti.mem_invariants_signedPermRep_iff`). In particular its value at `x` is fixed by the sign
-`ε g x` of every element `g` of the stabilizer of `x`: it lies in the submodule
-`TauCeti.signFixed R ε x` (`TauCeti.apply_mem_signFixed_of_mem_invariants`). On the stabilizer,
-`ε (·) x` is a character with values `±1`, so this submodule is the invariants of a rank-one sign
-representation of the stabilizer on `M`. It is all of `M` when the character is trivial
-(`TauCeti.signFixed_eq_top`), and zero when the character is nontrivial and `2` is a nonzerodivisor
-on `M` (`TauCeti.signFixed_eq_bot`), for instance when `2` is invertible in `R`. Without that
-hypothesis it need not vanish: over `𝔽₂` the sign `-1` acts trivially, and over `ℤ/4` the vectors
-fixed by `-1` are the `2`-torsion.
+A function $`f` is invariant exactly when $`f (g \cdot x) = \varepsilon g x \cdot f x` for all $`g`
+and $`x` ({forward}`TauCeti.mem_invariants_signedPermRep_iff`). In particular its value at $`x` is
+fixed by the sign $`\varepsilon g x` of every element $`g` of the stabilizer of $`x`: it lies in the
+submodule {forward}`TauCeti.signFixed` $`R\ \varepsilon\ x`
+({forward}`TauCeti.apply_mem_signFixed_of_mem_invariants`). On
+the stabilizer, $`\varepsilon (\cdot) x` is a character with values $`\pm1`, so this submodule is
+the invariants of a rank-one sign representation of the stabilizer on $`M`. It is all of $`M` when
+the character is trivial ({forward}`TauCeti.signFixed_eq_top`), and zero when the character is
+nontrivial and $`2` is a nonzerodivisor on $`M` ({forward}`TauCeti.signFixed_eq_bot`), for instance
+when $`2` is invertible in $`R`. Without that hypothesis it need not vanish: over $`\mathbb{F}_2`
+the sign $`-1` acts trivially, and over $`\mathbb{Z}/4` the vectors fixed by $`-1` are the
+$`2`-torsion.
 
-**The orbit decomposition.** When every orbit is finite, an invariant function is determined by
-its values at a chosen representative of each orbit, and these values can be prescribed freely in
-the submodules `signFixed R ε x`. This gives a linear equivalence
-(`TauCeti.invariantsSignedPermRepEquiv`) between the invariants and the finitely supported
-functions on the orbit space `MulAction.orbitRel.Quotient G X` whose value at an orbit `ω` lies in
-`signFixed R ε ω.out`. The value of the invariant function at `a • ω.out` is `ε a ω.out` times
-its value at `ω.out`, which does not depend on the choice of `a`
-(`TauCeti.smul_eq_smul_of_mem_signFixed`). The set `X` may be infinite, as the set of singular
-simplices of a space is; only the orbits have to be finite, as they are for a finite group
-(`Finite.finite_mulAction_orbit`).
+*The orbit decomposition.* When every orbit is finite, an invariant function is determined by its
+values at a chosen representative of each orbit, and these values can be prescribed freely in the
+submodules {forward}`TauCeti.signFixed` $`R\ \varepsilon\ x`. This gives a linear equivalence
+({forward}`TauCeti.invariantsSignedPermRepEquiv`) between the invariants and the finitely supported
+functions on the orbit space {name}`MulAction.orbitRel.Quotient` of $`G` acting on $`X` whose value
+at an orbit $`\omega` lies in
+$`\operatorname{signFixed}(R, \varepsilon, \operatorname{out}(\omega))`. The value of the invariant
+function at $`a \cdot \operatorname{out}(\omega)` is $`\varepsilon(a, \operatorname{out}(\omega))`
+times its value at $`\operatorname{out}(\omega)`, which does not depend on the choice of $`a`
+({forward}`TauCeti.smul_eq_smul_of_mem_signFixed`). The set $`X` may be infinite, as the set of
+singular simplices of a space is; only the orbits have to be finite, as they are for a finite group
+({name}`Finite.finite_mulAction_orbit`).
 
-When `2` is a nonzerodivisor on `M`, each orbit therefore contributes a copy of `M` if the sign
+When $`2` is a nonzerodivisor on $`M`, each orbit therefore contributes a copy of $`M` if the sign
 character of the stabilizer of one, equivalently every, point of the orbit is trivial
-(`TauCeti.forall_smul_eq_imp_eq_one_smul_iff`), and nothing otherwise. The invariants are then
-the finitely supported functions with values in `M` on the set `TauCeti.trivialSignOrbits ε` of
-orbits with trivial stabilizer sign (`TauCeti.invariantsSignedPermRepEquivFinsupp`), and the
-orbit of `x` belongs to this set exactly when the stabilizer sign at `x` is trivial
-(`TauCeti.mk_mem_trivialSignOrbits_iff`). For `M = R` the invariants are thus free on these
-orbits, with basis the orbit vectors: the orbit basis of invariant chains with sign coefficients.
-For example, `ℤ/2` acting on `ℚ` by `-1` at a single point has no nonzero invariants, while the
-same group exchanging two points with sign coefficients has invariants `ℚ`, spanned by the orbit
-vector with value `1` at one point and `±1` at the other.
+({forward}`TauCeti.forall_smul_eq_imp_eq_one_smul_iff`), and nothing otherwise. The invariants are
+then the finitely supported functions with values in $`M` on the set
+{forward}`TauCeti.trivialSignOrbits` $`\varepsilon`
+of orbits with trivial stabilizer sign ({forward}`TauCeti.invariantsSignedPermRepEquivFinsupp`), and
+the orbit of $`x` belongs to this set exactly when the stabilizer sign at $`x` is trivial
+({forward}`TauCeti.mk_mem_trivialSignOrbits_iff`). For $`M = R` the invariants are thus free on
+these orbits, with basis the orbit vectors: the orbit basis of invariant chains with sign
+coefficients. For example, $`\mathbb{Z}/2` acting on $`\mathbb{Q}` by $`-1` at a single point has no
+nonzero invariants, while the same group exchanging two points with sign coefficients has invariants
+$`\mathbb{Q}`, spanned by the orbit vector with value $`1` at one point and $`\pm1` at the other.
 
 ## Main definitions
 
-* `TauCeti.signedPermRep`: the signed permutation representation of a sign cocycle.
-* `TauCeti.signFixed`: the vectors of `M` fixed by the stabilizer sign at a point.
-* `TauCeti.orbitSignFixed`: the finitely supported functions on the orbit space with values in the
-  stabilizer-sign-fixed vectors at the orbit representatives.
-* `TauCeti.invariantsSignedPermRepEquiv`: invariants as such functions on the orbit space.
-* `TauCeti.trivialSignOrbits`: the orbits with trivial stabilizer sign.
-* `TauCeti.invariantsSignedPermRepEquivFinsupp`: invariants as finitely supported functions with
-  values in `M` on the orbits with trivial stabilizer sign, when `2` is a nonzerodivisor on `M`.
+* {forward}`TauCeti.signedPermRep`: the signed permutation representation of a sign cocycle.
+* {forward}`TauCeti.signFixed`: the vectors of $`M` fixed by the stabilizer sign at a point.
+* {forward}`TauCeti.orbitSignFixed`: the finitely supported functions on the orbit space with values
+  in the stabilizer-sign-fixed vectors at the orbit representatives.
+* {forward}`TauCeti.invariantsSignedPermRepEquiv`: invariants as such functions on the orbit space.
+* {forward}`TauCeti.trivialSignOrbits`: the orbits with trivial stabilizer sign.
+* {forward}`TauCeti.invariantsSignedPermRepEquivFinsupp`: invariants as finitely supported functions
+  with values in $`M` on the orbits with trivial stabilizer sign, when $`2` is a nonzerodivisor on
+  $`M`.
 
 ## Main results
 
-* `TauCeti.signedPermRep_apply_smul`: the action reads `(g • f) (g • x) = ε g x • f x`.
-* `TauCeti.mem_invariants_signedPermRep_iff`: the invariance condition on coefficients.
-* `TauCeti.signFixed_eq_top`, `TauCeti.signFixed_eq_bot`: the stabilizer-sign-fixed vectors are
-  everything for a trivial sign and nothing for a nontrivial sign, when `2` is a nonzerodivisor.
-* `TauCeti.smul_eq_smul_of_mem_signFixed`: the value `ε a x • m` at `a • x` is well defined.
-* `TauCeti.orbitSignFixed_eq_supported`: when `2` is a nonzerodivisor, the orbit coefficients are
-  the functions supported on the orbits with trivial stabilizer sign.
+* {forward}`TauCeti.signedPermRep_apply_smul`: the action reads
+  $`(g \cdot f) (g \cdot x) = \varepsilon g x \cdot f x`.
+* {forward}`TauCeti.mem_invariants_signedPermRep_iff`: the invariance condition on coefficients.
+* {forward}`TauCeti.signFixed_eq_top`, {forward}`TauCeti.signFixed_eq_bot`: the
+  stabilizer-sign-fixed vectors are everything for a trivial sign and nothing for a nontrivial sign,
+  when $`2` is a nonzerodivisor.
+* {forward}`TauCeti.smul_eq_smul_of_mem_signFixed`: the value $`\varepsilon a x \cdot m` at
+  $`a \cdot x` is well defined.
+* {forward}`TauCeti.orbitSignFixed_eq_supported`: when $`2` is a nonzerodivisor, the orbit
+  coefficients are the functions supported on the orbits with trivial stabilizer sign.
 
 ## References
 
 * J. Pardon, *An algebraic approach to virtual fundamental cycles on moduli spaces of
-  pseudo-holomorphic curves*, Geom. Topol. **20** (2016), 779–1034, arXiv:1309.2370, where the
+  pseudo-holomorphic curves*, Geom. Topol. *20* (2016), 779–1034, arXiv:1309.2370, where the
   virtual cochain complexes are invariants of relative singular chains with coefficients in an
   orientation line under a finite group.
 -/
@@ -104,15 +118,15 @@ section Monoid
 
 variable [Monoid G] [MulAction G X] {ε : G → X → ℤˣ}
 
-/-- A sign cocycle takes the value `1` at the identity. -/
+/-- A sign cocycle takes the value $`1` at the identity. -/
 theorem sign_one_of_cocycle (hε : ∀ g h x, ε (g * h) x = ε g (h • x) * ε h x) (x : X) :
     ε 1 x = 1 := by
   simpa using hε 1 1 x
 
 variable (R M : Type*) [CommSemiring R] [AddCommGroup M] [Module R M]
 
-/-- The **signed permutation representation** of a sign cocycle `ε`: the element `g` sends the
-coefficient `m` at `x` to the coefficient `ε g x • m` at `g • x`. -/
+/-- The *signed permutation representation* of a sign cocycle {lean}`ε`: the element $`g` sends the
+coefficient $`m` at $`x` to the coefficient $`\varepsilon g x \cdot m` at $`g \cdot x`. -/
 noncomputable def signedPermRep (ε : G → X → ℤˣ)
     (hε : ∀ g h x, ε (g * h) x = ε g (h • x) * ε h x) : Representation R G (X →₀ M) where
   toFun g := Finsupp.lsum R fun x ↦ Finsupp.lsingle (g • x) ∘ₗ ((ε g x : ℤ) • LinearMap.id)
@@ -135,8 +149,9 @@ section SignFixed
 variable [Monoid G] [MulAction G X] {ε : G → X → ℤˣ}
   (R : Type*) {M : Type*} [CommSemiring R] [AddCommGroup M] [Module R M]
 
-/-- The vectors `m` of `M` with `ε g x • m = m` for every `g` in the stabilizer of `x`: the
-invariants of the stabilizer of `x` acting on `M` through the sign `ε (·) x`. -/
+/-- The vectors $`m` of {lean}`M` with $`\varepsilon g x \cdot m = m` for every $`g` in the
+stabilizer of {lean}`x`: the invariants of the stabilizer of {lean}`x` acting on {lean}`M` through
+the sign $`\varepsilon (\cdot) x`. -/
 def signFixed (ε : G → X → ℤˣ) (x : X) : Submodule R M where
   carrier := {m | ∀ g : G, g • x = x → ε g x • m = m}
   add_mem' ha hb g hg := by rw [smul_add, ha g hg, hb g hg]
@@ -150,13 +165,13 @@ theorem mem_signFixed_iff {x : X} {m : M} :
     m ∈ signFixed R ε x ↔ ∀ g : G, g • x = x → ε g x • m = m :=
   Iff.rfl
 
-/-- If the sign of every element of the stabilizer of `x` is `1`, every vector is fixed. -/
+/-- If the sign of every element of the stabilizer of {lean}`x` is $`1`, every vector is fixed. -/
 theorem signFixed_eq_top {x : X} (h : ∀ g : G, g • x = x → ε g x = 1) :
     signFixed R ε x = (⊤ : Submodule R M) :=
   eq_top_iff.2 fun _ _ ↦ mem_signFixed_iff.2 fun g hg ↦ by rw [h g hg, one_smul]
 
-/-- If some element of the stabilizer of `x` has sign `-1` and `2` is a nonzerodivisor on `M`, no
-nonzero vector is fixed: a fixed vector `m` has `-m = m`. -/
+/-- If some element of the stabilizer of {lean}`x` has sign $`-1` and $`2` is a nonzerodivisor on
+{lean}`M`, no nonzero vector is fixed: a fixed vector $`m` has $`-m = m`. -/
 theorem signFixed_eq_bot (h2 : IsSMulRegular M (2 : R)) {x : X}
     (h : ∃ g : G, g • x = x ∧ ε g x ≠ 1) : signFixed R ε x = (⊥ : Submodule R M) := by
   obtain ⟨g, hg, hne⟩ := h
@@ -178,7 +193,8 @@ variable [Group G] [MulAction G X] {ε : G → X → ℤˣ}
 
 include hε
 
-/-- The coefficient of `g • f` at `g • x` is `ε g x` times the coefficient of `f` at `x`. -/
+/-- The coefficient of $`g \cdot f` at $`g \cdot x` is {lean}`ε g x` times the coefficient of
+{lean}`f` at {lean}`x`. -/
 @[simp]
 theorem signedPermRep_apply_smul (g : G) (f : X →₀ M) (x : X) :
     signedPermRep R M ε hε g f (g • x) = ε g x • f x := by
@@ -191,15 +207,15 @@ theorem signedPermRep_apply_smul (g : G) (f : X →₀ M) (x : X) :
     · simp
     · simp [h]
 
-/-- The coefficient of `g • f` at `y` is `ε g (g⁻¹ • y)` times the coefficient of `f` at
-`g⁻¹ • y`. -/
+/-- The coefficient of $`g \cdot f` at {lean}`y` is {lean}`ε g (g⁻¹ • y)` times the coefficient of
+{lean}`f` at $`g^{-1} \cdot y`. -/
 theorem signedPermRep_apply (g : G) (f : X →₀ M) (y : X) :
     signedPermRep R M ε hε g f y = ε g (g⁻¹ • y) • f (g⁻¹ • y) := by
   conv_lhs => rw [← smul_inv_smul g y]
   exact signedPermRep_apply_smul hε g f _
 
 /-- A function is invariant under the signed permutation representation exactly when its
-coefficients satisfy `f (g • x) = ε g x • f x`. -/
+coefficients satisfy $`f (g \cdot x) = \varepsilon g x \cdot f x`. -/
 theorem mem_invariants_signedPermRep_iff {f : X →₀ M} :
     f ∈ (signedPermRep R M ε hε).invariants ↔ ∀ (g : G) (x : X), f (g • x) = ε g x • f x := by
   refine ⟨fun hf g x ↦ ?_, fun hf g ↦ ?_⟩
@@ -207,13 +223,13 @@ theorem mem_invariants_signedPermRep_iff {f : X →₀ M} :
   · ext y
     rw [signedPermRep_apply, ← hf, smul_inv_smul]
 
-/-- The value of an invariant function at `x` is fixed by the stabilizer sign at `x`. -/
+/-- The value of an invariant function at {lean}`x` is fixed by the stabilizer sign at {lean}`x`. -/
 theorem apply_mem_signFixed_of_mem_invariants {f : X →₀ M}
     (hf : f ∈ (signedPermRep R M ε hε).invariants) (x : X) : f x ∈ signFixed R ε x :=
   mem_signFixed_iff.2 fun g hg ↦ by rw [← (mem_invariants_signedPermRep_iff hε).1 hf, hg]
 
-/-- The vector `ε a x • m` attached to `a • x` does not depend on the choice of `a`, when `m` is
-fixed by the stabilizer sign at `x`. -/
+/-- The vector {lean}`ε a x • m` attached to $`a \cdot x` does not depend on the choice of
+{lean}`a`, when {lean}`m` is fixed by the stabilizer sign at {lean}`x`. -/
 theorem smul_eq_smul_of_mem_signFixed {x : X} {m : M} (hm : m ∈ signFixed R ε x) {a b : G}
     (h : a • x = b • x) : ε a x • m = ε b x • m := by
   have hab : (b⁻¹ * a) • x = x := by rw [mul_smul, h, inv_smul_smul]
@@ -222,7 +238,8 @@ theorem smul_eq_smul_of_mem_signFixed {x : X} {m : M} (hm : m ∈ signFixed R ε
   rw [hε', mul_smul, mem_signFixed_iff.1 hm _ hab]
 
 /-- The stabilizer sign at a point is trivial exactly when it is trivial at any other point of the
-orbit: the stabilizer of `a • x` is the conjugate of the stabilizer of `x`, with conjugate signs. -/
+orbit: the stabilizer of $`a \cdot x` is the conjugate of the stabilizer of {lean}`x`, with
+conjugate signs. -/
 theorem forall_smul_eq_imp_eq_one_smul_iff (a : G) (x : X) :
     (∀ g : G, g • a • x = a • x → ε g (a • x) = 1) ↔ ∀ g : G, g • x = x → ε g x = 1 := by
   -- on the stabilizer of `a • x`, the sign of `g` at `a • x` is the sign of `a⁻¹ * g * a` at `x`
@@ -241,8 +258,8 @@ theorem forall_smul_eq_imp_eq_one_smul_iff (a : G) (x : X) :
 /-! ### The orbit decomposition of the invariants -/
 
 omit hε in
-/-- The vector attached to `y` by the orbit vector of `m` at `x`: `ε a x • m` if `y = a • x`, and
-`0` off the orbit of `x`. -/
+/-- The vector attached to {lean}`y` by the orbit vector of {lean}`m` at {lean}`x`:
+$`\varepsilon a x \cdot m` if $`y = a \cdot x`, and $`0` off the orbit of {lean}`x`. -/
 private noncomputable def orbitValue (ε : G → X → ℤˣ) (x : X) (m : M) (y : X) : M :=
   open Classical in if h : y ∈ orbit G x then ε h.choose x • m else 0
 
@@ -276,8 +293,8 @@ private theorem finite_support_orbitValue (hfin : ∀ x : X, (orbit G x).Finite)
   exact ⟨a, ha⟩
 
 variable (R M) in
-/-- The finitely supported functions on the orbit space whose value at each orbit `ω` is fixed by
-the stabilizer sign at the representative `ω.out`. -/
+/-- The finitely supported functions on the orbit space whose value at each orbit $`\omega` is fixed
+by the stabilizer sign at the representative $`\operatorname{out}(\omega)`. -/
 noncomputable def orbitSignFixed (ε : G → X → ℤˣ) :
     Submodule R (orbitRel.Quotient G X →₀ M) :=
   Finsupp.submodule fun ω ↦ signFixed R ε ω.out
@@ -308,10 +325,10 @@ private theorem ofOrbitSignFixed_apply_smul_out (hfin : ∀ x : X, (orbit G x).F
   exact orbitValue_eq hε (mem_orbitSignFixed_iff.1 c.property ω) rfl
 
 variable (R M) in
-/-- **The orbit decomposition of the invariants.** When every orbit is finite, an invariant
+/-- *The orbit decomposition of the invariants.* When every orbit is finite, an invariant
 function of the signed permutation representation is determined by its values at the orbit
 representatives, and these values can be any vectors fixed by the stabilizer signs there. For a
-finite group, take `hfin := Finite.finite_mulAction_orbit`. -/
+finite group, take {lean}`hfin` to be {name}`Finite.finite_mulAction_orbit`. -/
 noncomputable def invariantsSignedPermRepEquiv (hfin : ∀ x : X, (orbit G x).Finite) :
     (signedPermRep R M ε hε).invariants ≃ₗ[R] orbitSignFixed R M ε where
   toFun f := ⟨(f : X →₀ M).comapDomain Quotient.out Quotient.out_injective.injOn,
@@ -337,8 +354,8 @@ theorem invariantsSignedPermRepEquiv_apply (hfin : ∀ x : X, (orbit G x).Finite
       (f : X →₀ M) ω.out :=
   comapDomain_apply _ _ _ _
 
-/-- The invariant function with orbit coefficients `c` has value `ε a ω.out • c ω` at
-`a • ω.out`. -/
+/-- The invariant function with orbit coefficients {lean}`c` has value
+$`\varepsilon(a, \operatorname{out}(\omega)) \cdot c(\omega)` at {lean}`a • ω.out`. -/
 @[simp]
 theorem invariantsSignedPermRepEquiv_symm_apply_smul_out (hfin : ∀ x : X, (orbit G x).Finite)
     (c : orbitSignFixed R M ε) (ω : orbitRel.Quotient G X) (a : G) :
@@ -348,8 +365,9 @@ theorem invariantsSignedPermRepEquiv_symm_apply_smul_out (hfin : ∀ x : X, (orb
 
 /-! ### The orbits with trivial stabilizer sign -/
 
-/-- The orbits on which the stabilizer sign is trivial, tested at the representative `ω.out`. Every
-point of the orbit gives the same answer (`TauCeti.mk_mem_trivialSignOrbits_iff`). -/
+/-- The orbits on which the stabilizer sign is trivial, tested at the representative
+$`\operatorname{out}(\omega)`. Every point of the orbit gives the same answer
+({forward}`TauCeti.mk_mem_trivialSignOrbits_iff`). -/
 def trivialSignOrbits (ε : G → X → ℤˣ) : Set (orbitRel.Quotient G X) :=
   {ω | ∀ g : G, g • ω.out = ω.out → ε g ω.out = 1}
 
@@ -358,8 +376,8 @@ theorem mem_trivialSignOrbits_iff {ω : orbitRel.Quotient G X} :
     ω ∈ trivialSignOrbits ε ↔ ∀ g : G, g • ω.out = ω.out → ε g ω.out = 1 :=
   Iff.rfl
 
-/-- The orbit of `x` has trivial stabilizer sign exactly when the stabilizer sign at `x` is
-trivial. -/
+/-- The orbit of {lean}`x` has trivial stabilizer sign exactly when the stabilizer sign at {lean}`x`
+is trivial. -/
 theorem mk_mem_trivialSignOrbits_iff (x : X) :
     ⟦x⟧ ∈ trivialSignOrbits ε ↔ ∀ g : G, g • x = x → ε g x = 1 := by
   obtain ⟨a, ha⟩ := MulAction.exists_smul_out_eq (ω := (⟦x⟧ : orbitRel.Quotient G X)) rfl
@@ -368,8 +386,8 @@ theorem mk_mem_trivialSignOrbits_iff (x : X) :
   exact mem_trivialSignOrbits_iff.trans h.symm
 
 omit hε in
-/-- When `2` is a nonzerodivisor on `M`, a function on the orbit space has values fixed by the
-stabilizer signs exactly when it is supported on the orbits with trivial stabilizer sign. -/
+/-- When $`2` is a nonzerodivisor on {lean}`M`, a function on the orbit space has values fixed by
+the stabilizer signs exactly when it is supported on the orbits with trivial stabilizer sign. -/
 theorem orbitSignFixed_eq_supported (h2 : IsSMulRegular M (2 : R)) :
     orbitSignFixed R M ε = supported M R (trivialSignOrbits ε) := by
   ext c
@@ -385,10 +403,10 @@ theorem orbitSignFixed_eq_supported (h2 : IsSMulRegular M (2 : R)) :
       exact zero_mem _
 
 variable (R M) in
-/-- **The orbit basis of invariant chains with sign coefficients.** When every orbit is finite and
-`2` is a nonzerodivisor on `M`, the invariants of the signed permutation representation are the
-finitely supported functions with values in `M` on the orbits whose stabilizer sign is trivial; the
-other orbits contribute nothing. -/
+/-- *The orbit basis of invariant chains with sign coefficients.* When every orbit is finite and
+$`2` is a nonzerodivisor on {lean}`M`, the invariants of the signed permutation representation are
+the finitely supported functions with values in {lean}`M` on the orbits whose stabilizer sign is
+trivial; the other orbits contribute nothing. -/
 noncomputable def invariantsSignedPermRepEquivFinsupp (hfin : ∀ x : X, (orbit G x).Finite)
     (h2 : IsSMulRegular M (2 : R)) :
     (signedPermRep R M ε hε).invariants ≃ₗ[R] trivialSignOrbits ε →₀ M :=
@@ -404,8 +422,9 @@ theorem invariantsSignedPermRepEquivFinsupp_apply (hfin : ∀ x : X, (orbit G x)
     invariantsSignedPermRepEquivFinsupp R M hε hfin h2 f ω = (f : X →₀ M) ω.val.out := by
   simp [invariantsSignedPermRepEquivFinsupp]
 
-/-- The invariant function with coefficients `c` on the orbits with trivial stabilizer sign has
-value `ε a ω.out • c ω` at `a • ω.out`. -/
+/-- The invariant function with coefficients {lean}`c` on the orbits with trivial stabilizer sign
+has value $`\varepsilon(a, \operatorname{out}(\omega)) \cdot c(\omega)` at
+$`a \cdot \operatorname{out}(\omega)`. -/
 @[simp]
 theorem invariantsSignedPermRepEquivFinsupp_symm_apply_smul_out
     (hfin : ∀ x : X, (orbit G x).Finite) (h2 : IsSMulRegular M (2 : R))
@@ -415,7 +434,7 @@ theorem invariantsSignedPermRepEquivFinsupp_symm_apply_smul_out
   classical
   simp [invariantsSignedPermRepEquivFinsupp]
 
-/-- The invariant function with coefficients `c` on the orbits with trivial stabilizer sign
+/-- The invariant function with coefficients {lean}`c` on the orbits with trivial stabilizer sign
 vanishes at the points of the other orbits. -/
 theorem invariantsSignedPermRepEquivFinsupp_symm_apply_eq_zero
     (hfin : ∀ x : X, (orbit G x).Finite) (h2 : IsSMulRegular M (2 : R))

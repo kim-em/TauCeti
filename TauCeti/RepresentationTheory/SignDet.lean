@@ -9,14 +9,18 @@ public import Mathlib.Basic.Sign.Basic
 public import Mathlib.LinearAlgebra.Determinant
 public import Mathlib.RepresentationTheory.Basic
 import TauCeti.Data.SignType.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sign of the determinant of a representation over an ordered ring
 
-For a representation `ρ` of a monoid `G` over a linearly ordered commutative ring `R`, the sign
-of the determinant of `ρ g` is multiplicative in `g` (`Representation.sign_det_mul`). When `G` is
-a group, it squares to `1` (`Representation.sign_det_mul_self`), since `ρ g` is invertible. This
-sign is the character by which `G` acts on the orientation line of the representation.
+For a representation $`\rho` of a monoid $`G` over a linearly ordered commutative ring $`R`, the
+sign of the determinant of $`\rho g` is multiplicative in $`g`
+({forward}`Representation.sign_det_mul`). When $`G` is a group, it squares to $`1`
+({forward}`Representation.sign_det_mul_self`), since $`\rho g` is invertible. This sign is the
+character by which $`G` acts on the orientation line of the representation.
 -/
 
 public section
@@ -42,8 +46,8 @@ section Group
 
 variable [Group G]
 
-/-- The sign of the determinant of `ρ g` is `±1`, so it squares to `1`: `ρ g` is invertible, so
-its determinant is nonzero. -/
+/-- The sign of the determinant of {lean}`ρ g` is $`\pm1`, so it squares to $`1`: {lean}`ρ g` is
+invertible, so its determinant is nonzero. -/
 theorem sign_det_mul_self (ρ : Representation R G V) (g : G) :
     (SignType.sign (LinearMap.det (ρ g)) : ℤ) * SignType.sign (LinearMap.det (ρ g)) = 1 := by
   have hdet : LinearMap.det (ρ g) ≠ 0 :=

@@ -11,6 +11,8 @@ import Mathlib.Order.Preorder.Finite
 import TauCeti.Algebra.Category.ModuleCat.EssentialQuotient
 import TauCeti.CategoryTheory.Abelian.Projective.Cover
 
+set_option doc.verso true
+
 /-!
 # Common upper composition factors for adapted orders
 
@@ -42,8 +44,8 @@ variable {R : Type u} [Ring R] {I : Type w} {D : LabelledCovers.{u, v} R I}
 
 variable [Preorder I]
 
-/-- When there is no label strictly above `i` in a module, the image of every map from
-the covering projective at `i` is supported on the lower set of `i` for an adapted order. -/
+/-- When there is no label strictly above {lean}`i` in a module, the image of every map from the
+covering projective at {lean}`i` is supported on the lower set of {lean}`i` for an adapted order. -/
 theorem IsAdapted.supportedOn_of_maximal (h : IsAdapted D) (f : D.P i ⟶ M)
     (hmax : ∀ k, (∃ g : D.P k ⟶ M, g ≠ 0) → ¬ i < k) :
     D.supportedOn {k | k ≤ i} (ModuleCat.of R (LinearMap.range f.hom)) := by

@@ -7,6 +7,9 @@ module
 
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Isomorphism
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Skew.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relabelling skew-zigzag algebras
@@ -22,25 +25,26 @@ arbitrary, rather than vertex-fixing, isomorphism classes of skew-zigzag algebra
 
 ## Main definitions
 
-* `TauCeti.SkewZigzagParameter.relabel`: transport a parameter along a graph isomorphism.
-* `TauCeti.SkewZigzagParameter.relabelEquiv`: relabelling is an equivalence on parameters.
-* `TauCeti.skewZigzagQuotientEquiv`: the induced isomorphism of skew-zigzag relation quotients.
+* {forward}`TauCeti.SkewZigzagParameter.relabel`: transport a parameter along a graph isomorphism.
+* {forward}`TauCeti.SkewZigzagParameter.relabelEquiv`: relabelling is an equivalence on parameters.
+* {forward}`TauCeti.skewZigzagQuotientEquiv`: the induced isomorphism of skew-zigzag relation
+  quotients.
 
 ## Main results
 
-* `TauCeti.SkewZigzagParameter.relabel_ratio_map`: relabelling preserves the ratio attached to a
-  pair of incident edges.
-* `TauCeti.isSkewZigzagRelator_pathAlgebraEquiv`: graph relabelling carries skew relators to skew
-  relators for the transported parameter.
-* `TauCeti.skewZigzagQuotientEquiv_skewZigzagMk`: the quotient isomorphism sends a class to the
-  class of its relabelled path-algebra representative.
-* `TauCeti.skewZigzagQuotientEquiv_refl`, `TauCeti.skewZigzagQuotientEquiv_trans`, and
-  `TauCeti.skewZigzagQuotientEquiv_symm`: quotient relabelling is coherent with graph-isomorphism
-  identities, composition, and inverses.
+* {forward}`TauCeti.SkewZigzagParameter.relabel_ratio_map`: relabelling preserves the ratio attached
+  to a pair of incident edges.
+* {forward}`TauCeti.isSkewZigzagRelator_pathAlgebraEquiv`: graph relabelling carries skew relators
+  to skew relators for the transported parameter.
+* {forward}`TauCeti.skewZigzagQuotientEquiv_skewZigzagMk`: the quotient isomorphism sends a class to
+  the class of its relabelled path-algebra representative.
+* {forward}`TauCeti.skewZigzagQuotientEquiv_refl`, {forward}`TauCeti.skewZigzagQuotientEquiv_trans`,
+  and {forward}`TauCeti.skewZigzagQuotientEquiv_symm`: quotient relabelling is coherent with
+  graph-isomorphism identities, composition, and inverses.
 
 ## References
 
-C. Couture, *Skew-Zigzag Algebras*, Section 4, https://arxiv.org/abs/1509.08405.
+C. Couture, _Skew-Zigzag Algebras_, Section 4, https://arxiv.org/abs/1509.08405.
 -/
 
 public section

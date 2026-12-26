@@ -8,6 +8,8 @@ module
 public import TauCeti.RepresentationTheory.StratifiedAlgebras.AdaptedOrder.CommonFactor
 public import TauCeti.RepresentationTheory.StratifiedAlgebras.AdaptedOrder.Pseudostandard
 
+set_option doc.verso true
+
 /-!
 # Projective criteria for adaptedness
 
@@ -53,7 +55,7 @@ theorem IsAdapted.isIso_pseudostandardComparison (h : IsAdapted D) (i : I) :
     (h.supportedOn_of_maximal (pseudostandardQuotientπ D.P i) hmax)
   rwa [ker_pseudostandardQuotientπ] at hk
 
-/-- **Pseudostandard criterion for adaptedness.** The canonical comparisons are all
+/-- *Pseudostandard criterion for adaptedness.* The canonical comparisons are all
 isomorphisms exactly for adapted orders. -/
 theorem isAdapted_iff_isIso_pseudostandardComparison :
     IsAdapted D ↔ ∀ i, IsIso (pseudostandardComparison D.P i) := by
@@ -73,7 +75,7 @@ theorem IsAdapted.higherKernelHeads (h : IsAdapted D) : HigherKernelHeads D :=
   (higherKernelHeads_def D).mpr fun i ↦
     forall_lt_of_isIso_pseudostandardComparison (D := D) i (h.isIso_pseudostandardComparison i)
 
-/-- **Simple quotient criterion for adaptedness.** The coatomicity hypothesis holds,
+/-- *Simple quotient criterion for adaptedness.* The coatomicity hypothesis holds,
 in particular, for finitely generated kernels and hence for all Artin algebras. -/
 theorem isAdapted_iff_higherKernelHeads
     [∀ i, IsCoatomic (Submodule R (standardKernel D.P i))] :

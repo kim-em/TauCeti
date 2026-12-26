@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Lie.Prod
 public import TauCeti.RepresentationTheory.Spin.Polarization.TypeB.Representation
 public import TauCeti.RepresentationTheory.Spin.Polarization.TypeD.Representation
 import TauCeti.RepresentationTheory.Spin.OddStructure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Faithfulness of the spin Lie representations
@@ -18,24 +21,24 @@ faithful over every field in which two is invertible. This supplies the injectiv
 needed to regard their admissible spin lattices as faithful Chevalley representations.
 The type-D result concerns the full exterior spinor module, not either half-spin summand;
 equivalently, the paired action on the two half-spin summands is faithful
-(`TauCeti.SpinPolarizationData.typeDSpinPlusLieRep_prod_typeDSpinMinusLieRep_injective`).
+({forward}`TauCeti.SpinPolarizationData.typeDSpinPlusLieRep_prod_typeDSpinMinusLieRep_injective`).
 
 In odd dimension the action of the whole Clifford algebra is not faithful. Its restriction
 to the even subalgebra is nevertheless faithful, and the quadratic Lie algebra lies in that
 subalgebra. In even dimension the whole Clifford action is faithful. We combine these two
-structure theorems via `TauCeti.spinAction_injOn_even` to prove faithfulness on the quadratic
+structure theorems via {name}`TauCeti.spinAction_injOn_even` to prove faithfulness on the quadratic
 Lie subalgebra, then apply it to the independently constructed quadratic realizations of the
 orthogonal Lie algebras.
 
-The central formal inputs are `TauCeti.spinAction_injective`,
-`TauCeti.evenSpinAction_injective`, and the numbered quadratic realizations
-`TauCeti.SpinPolarizationData.typeBQuadraticEquiv` and
-`TauCeti.SpinPolarizationData.typeDQuadraticEquiv`.
+The central formal inputs are {name}`TauCeti.spinAction_injective`,
+{name}`TauCeti.evenSpinAction_injective`, and the numbered quadratic realizations
+{name}`TauCeti.SpinPolarizationData.typeBQuadraticEquiv` and
+{name}`TauCeti.SpinPolarizationData.typeDQuadraticEquiv`.
 
 ## References
 
-* C. Chevalley, *The Algebraic Theory of Spinors*, Chapter II.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §17.
+* C. Chevalley, _The Algebraic Theory of Spinors_, Chapter II.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §17.
 -/
 
 public section
@@ -93,7 +96,7 @@ theorem typeDSpinLieRep_injective (hline : P.line = ⊥) :
     AlgHom.toLieHom_apply, LieEquiv.coe_toLieHom] using hxy
 
 /-- The split even orthogonal Lie algebra acts faithfully on the sum of its two half-spin modules:
-an element is determined by its actions on `S⁺` and `S⁻`. -/
+an element is determined by its actions on $`S^+` and $`S^-`. -/
 theorem typeDSpinPlusLieRep_prod_typeDSpinMinusLieRep_injective (hline : P.line = ⊥) :
     Function.Injective ((P.typeDSpinPlusLieRep b hline).prod (P.typeDSpinMinusLieRep b hline)) := by
   have := Module.Finite.of_basis (P.typeDBasis b hline)

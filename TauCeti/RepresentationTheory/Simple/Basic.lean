@@ -11,68 +11,77 @@ public import Mathlib.RepresentationTheory.Irreducible
 public import Mathlib.RepresentationTheory.Rep.Iso
 public import TauCeti.CategoryTheory.Skeletal
 public import TauCeti.RepresentationTheory.Rep.Subrepresentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Simple objects of `Rep k G` and `FDRep k G`, and their isomorphism classes
+# Simple objects of {name}`Rep` $`k` $`G` and {name}`FDRep` $`k` $`G`, and their isomorphism classes
 
-Two notions of "irreducible representation" coexist. `Representation.IsIrreducible ρ` says that the
-lattice of subrepresentations of `ρ` has exactly two elements, and it is the notion in which the
-representation-theoretic arguments of this repository are phrased.
-`CategoryTheory.Simple X` says that `X` is nonzero and every monomorphism `f` into `X` satisfies
-`IsIso f ↔ f ≠ 0`; it is the notion in which the categorical machinery is phrased -- Schur's lemma
-`FDRep.finrank_hom_simple_simple`, the characters of simple objects, semisimple categories. This
-file supplies the dictionary between them.
+Two notions of "irreducible representation" coexist. {name}`Representation.IsIrreducible` $`\rho`
+says that the lattice of subrepresentations of $`\rho` has exactly two elements, and it is the
+notion in which the representation-theoretic arguments of this repository are phrased.
+{name}`CategoryTheory.Simple` $`X` says that $`X` is nonzero and every monomorphism $`f` into
+$`X` satisfies {name (full := CategoryTheory.IsIso)}`IsIso` $`f` iff $`f \ne 0`; it is the notion
+in which the categorical machinery is phrased -- Schur's lemma
+{name}`FDRep.finrank_hom_simple_simple`, the characters of simple objects, semisimple categories.
+This file supplies the dictionary between them.
 
-Over `Rep k G` the dictionary is bookkeeping. `Rep k G` is equivalent to the category of
-`k[G]`-modules (`Rep.equivalenceModuleMonoidAlgebra`), an equivalence transports simplicity in both
-directions, and a module is a simple object exactly when it is a simple module
-(`simple_iff_isSimpleModule`).
+Over {name}`Rep` $`k` $`G` the dictionary is bookkeeping. {name}`Rep` $`k` $`G` is equivalent to the
+category of $`k[G]`-modules ({name}`Rep.equivalenceModuleMonoidAlgebra`), an equivalence transports
+simplicity in both directions, and a module is a simple object exactly when it is a simple module
+({name}`simple_iff_isSimpleModule`).
 
-Mathlib does not identify `FDRep k G` with a module category, so it needs an argument in each
-direction. One is formal: the forgetful functor to `Rep k G` is faithful, preserves zero morphisms
-and monomorphisms, and reflects isomorphisms, and such a functor reflects simplicity
-(`CategoryTheory.Functor.simple_of_simple_obj`). The other uses finite-dimensionality, and is where
-the restriction to `FDRep` earns its keep: a subrepresentation of a finite-dimensional
-representation is again finite-dimensional, so it is again an object of `FDRep k G`, and its
-inclusion is a monomorphism which is nonzero exactly when the subrepresentation is nonzero and an
-isomorphism exactly when the subrepresentation is everything. Simplicity of the object therefore
-says precisely that the lattice of subrepresentations is `{⊥, ⊤}` with `⊥ ≠ ⊤`.
+Mathlib does not identify {name}`FDRep` $`k` $`G` with a module category, so it needs an argument in
+each direction. One is formal: the forgetful functor to {name}`Rep` $`k` $`G` is faithful, preserves
+zero morphisms and monomorphisms, and reflects isomorphisms, and such a functor reflects simplicity
+({name}`CategoryTheory.Functor.simple_of_simple_obj`). The other uses finite-dimensionality, and is
+where the restriction to {name}`FDRep` earns its keep: a subrepresentation of a finite-dimensional
+representation is again finite-dimensional, so it is again an object of {name}`FDRep` $`k` $`G`, and
+its inclusion is a monomorphism which is nonzero exactly when the subrepresentation is nonzero and
+an isomorphism exactly when the subrepresentation is everything. Simplicity of the object therefore
+says precisely that the lattice of subrepresentations is $`\{\bot, \top\}` with $`\bot \ne \top`.
 
 The irreducible-to-simple directions are registered as instances. The converse directions are the
-theorems `Rep.isIrreducible_of_simple` and `FDRep.isIrreducible_of_simple`; they are deliberately
-not instances, since with the forward directions they would close a cycle in the instance graph.
-One consequence of the converse directions not being instances is that inference cannot get from
-`Simple X` to the simplicity of the `k[G]`-module `X.ρ.asModule`, even though Mathlib registers
-that module as simple whenever `X.ρ` is irreducible. The single composite
-`FDRep.isSimpleModule_asModule_of_simple` is therefore registered as an instance as well, so that
-`Simple X` alone suffices for the module-level API.
+theorems {forward}`Rep.isIrreducible_of_simple` and {forward}`FDRep.isIrreducible_of_simple`; they
+are deliberately not instances, since with the forward directions they would close a cycle in the
+instance graph. One consequence of the converse directions not being instances is that inference
+cannot get from {name (full := CategoryTheory.Simple)}`Simple` $`X` to the simplicity of the
+$`k[G]`-module {name}`Representation.asModule` of {name}`FDRep.ρ` $`X`, even though Mathlib
+registers that module as simple whenever {name}`FDRep.ρ` $`X` is irreducible. The single composite
+{forward}`FDRep.isSimpleModule_asModule_of_simple` is therefore registered as an instance as well,
+so that {name (full := CategoryTheory.Simple)}`Simple` $`X` alone suffices for the module-level API.
 
-A classification statement is valued in a type of *isomorphism classes*, and for simple objects of
-`FDRep k G` that type needs no device: unlike abstract simple modules, which range over every
-universe, the objects of `FDRep k G` already form a type, and Mathlib already quotients the objects
-of a category by isomorphism. `TauCeti.SimpleFDRepClasses` is that quotient, namely
-`CategoryTheory.Skeleton` of the full subcategory of simple objects, together with the constructor,
-eliminator and lift a consumer needs. It lives here rather than beside its comparison with the
-module-level quotient (`TauCeti.SimpleFDRepClasses.toSimpleSubmoduleClasses`, in
-`TauCeti.RepresentationTheory.Simple.FDRepClasses`) so that naming the isomorphism classes does not
-drag in the semisimple isotypic-component theory that only the comparison needs.
+A classification statement is valued in a type of _isomorphism classes_, and for simple objects of
+{name}`FDRep` $`k` $`G` that type needs no device: unlike abstract simple modules, which range over
+every universe, the objects of {name}`FDRep` $`k` $`G` already form a type, and Mathlib already
+quotients the objects of a category by isomorphism. {forward}`TauCeti.SimpleFDRepClasses` is that
+quotient, namely {name}`CategoryTheory.Skeleton` of the full subcategory of simple objects, together
+with the constructor, eliminator and lift a consumer needs. It lives here rather than beside its
+comparison with the module-level quotient
+({name (scope := "TauCeti.RepresentationTheory.Simple.FDRepClasses")}`TauCeti.SimpleFDRepClasses.toSimpleSubmoduleClasses`,
+in {module -checked}`TauCeti.RepresentationTheory.Simple.FDRepClasses`) so that naming the
+isomorphism classes does not drag in the semisimple isotypic-component theory that only the
+comparison needs.
 
 ## Main results
 
-* `Rep.simple_iff_isIrreducible`: an object of `Rep k G` is simple exactly when the
-  representation it carries is irreducible.
-* `Rep.simple_of_isIrreducible` and `Rep.isIrreducible_of_simple`: the two directions as an
-  instance and a theorem, respectively.
-* `FDRep.simple_iff_isIrreducible`: the same for `FDRep k G`.
-* `FDRep.simple_of_isIrreducible` and `FDRep.isIrreducible_of_simple`: the corresponding instance
-  and theorem for `FDRep`.
-* `FDRep.isSimpleModule_asModule_of_simple`: the instance making Mathlib's simple-module API on
-  `X.ρ.asModule` available from `Simple X` alone.
-* `TauCeti.SimpleFDRepClasses`: the isomorphism classes of simple objects of `FDRep k G`.
-* `TauCeti.SimpleFDRepClasses.mk_eq_mk_iff`: two simple objects have the same class exactly when
-  they are isomorphic in `FDRep k G`.
-* `TauCeti.SimpleFDRepClasses.ind` and `TauCeti.SimpleFDRepClasses.lift`: the eliminator and the
-  lift of an isomorphism-invariant function.
+* {forward}`Rep.simple_iff_isIrreducible`: an object of {name}`Rep` $`k` $`G` is simple exactly when
+  the representation it carries is irreducible.
+* {forward}`Rep.simple_of_isIrreducible` and {forward}`Rep.isIrreducible_of_simple`: the two
+  directions as an instance and a theorem, respectively.
+* {forward}`FDRep.simple_iff_isIrreducible`: the same for {name}`FDRep` $`k` $`G`.
+* {forward}`FDRep.simple_of_isIrreducible` and {forward}`FDRep.isIrreducible_of_simple`: the
+  corresponding instance and theorem for {name}`FDRep`.
+* {forward}`FDRep.isSimpleModule_asModule_of_simple`: the instance making Mathlib's simple-module
+  API on {name}`Representation.asModule` of {name}`FDRep.ρ` $`X` available from
+  {name (full := CategoryTheory.Simple)}`Simple` $`X` alone.
+* {forward}`TauCeti.SimpleFDRepClasses`: the isomorphism classes of simple objects of {name}`FDRep`
+  $`k` $`G`.
+* {forward}`TauCeti.SimpleFDRepClasses.mk_eq_mk_iff`: two simple objects have the same class exactly
+  when they are isomorphic in {name}`FDRep` $`k` $`G`.
+* {forward}`TauCeti.SimpleFDRepClasses.ind` and {forward}`TauCeti.SimpleFDRepClasses.lift`: the
+  eliminator and the lift of an isomorphism-invariant function.
 -/
 
 public section
@@ -83,20 +92,20 @@ open scoped MonoidAlgebra
 
 universe u v w
 
-/-- **An object of `Rep k G` is simple exactly when the representation it carries is
-irreducible.** -/
+/-- *An object of {lean}`Rep k G` is simple exactly when the representation it carries is
+irreducible.* -/
 theorem Rep.simple_iff_isIrreducible {k : Type u} {G : Type v} [Field k] [Monoid G]
     (A : Rep.{w} k G) : Simple A ↔ Representation.IsIrreducible A.ρ := by
   rw [Representation.irreducible_iff_isSimpleModule_asModule,
     ← simple_iff_isSimpleModule' (ModuleCat.of k[G] A.ρ.asModule)]
   exact (simple_obj_iff (Rep.toModuleMonoidAlgebra (k := k) (G := G)) A).symm
 
-/-- An irreducible representation is a simple object of `Rep k G`. -/
+/-- An irreducible representation is a simple object of {lean}`Rep k G`. -/
 instance Rep.simple_of_isIrreducible {k : Type u} {G : Type v} [Field k] [Monoid G]
     (A : Rep.{w} k G) [Representation.IsIrreducible A.ρ] : Simple A :=
   (Rep.simple_iff_isIrreducible A).mpr ‹_›
 
-/-- A simple object of `Rep k G` carries an irreducible representation. -/
+/-- A simple object of {lean}`Rep k G` carries an irreducible representation. -/
 theorem Rep.isIrreducible_of_simple {k : Type u} {G : Type v} [Field k] [Monoid G]
     (A : Rep.{w} k G) [Simple A] : Representation.IsIrreducible A.ρ :=
   (Rep.simple_iff_isIrreducible A).mp ‹_›
@@ -106,8 +115,8 @@ section FDRep
 variable {k : Type u} {G : Type v} [Field k] [Monoid G]
 
 /-- The inclusion of a subrepresentation of a finite-dimensional representation, as a morphism of
-`FDRep k G`: the monomorphism whose behaviour witnesses simplicity of the object. Its image in
-`Rep k G` is `Rep.ofHom W.subtype`, which is where its properties are read off. -/
+{lean}`FDRep k G`: the monomorphism whose behaviour witnesses simplicity of the object. Its image in
+{lean}`Rep k G` is {lean}`Rep.ofHom W.subtype`, which is where its properties are read off. -/
 private noncomputable def subInclusion (X : FDRep k G) (W : Subrepresentation X.ρ) :
     FDRep.of W.toRepresentation ⟶ X :=
   -- `FDRep.of` and `forget₂` preserve the carried representations definitionally here, so the
@@ -137,8 +146,8 @@ private theorem isIso_subInclusion_iff (X : FDRep k G) (W : Subrepresentation X.
   rw [← isIso_iff_of_reflects_iso _ (forget₂ (FDRep k G) (Rep k G)), map_subInclusion]
   exact W.isIso_ofHom_subtype_iff
 
-/-- **An object of `FDRep k G` is simple exactly when the representation it carries is
-irreducible.** -/
+/-- *An object of {lean}`FDRep k G` is simple exactly when the representation it carries is
+irreducible.* -/
 theorem FDRep.simple_iff_isIrreducible (X : FDRep k G) :
     Simple X ↔ Representation.IsIrreducible X.ρ := by
   constructor
@@ -155,19 +164,21 @@ theorem FDRep.simple_iff_isIrreducible (X : FDRep k G) :
       rwa [Rep.simple_iff_isIrreducible, FDRep.forget₂_ρ]
     exact Functor.simple_of_simple_obj (forget₂ (FDRep k G) (Rep k G)) X
 
-/-- An irreducible finite-dimensional representation is a simple object of `FDRep k G`. -/
+/-- An irreducible finite-dimensional representation is a simple object of {lean}`FDRep k G`. -/
 instance FDRep.simple_of_isIrreducible (X : FDRep k G)
     [Representation.IsIrreducible X.ρ] : Simple X :=
   (FDRep.simple_iff_isIrreducible X).mpr ‹_›
 
-/-- A simple object of `FDRep k G` carries an irreducible representation. -/
+/-- A simple object of {lean}`FDRep k G` carries an irreducible representation. -/
 theorem FDRep.isIrreducible_of_simple (X : FDRep k G) [Simple X] :
     Representation.IsIrreducible X.ρ :=
   (FDRep.simple_iff_isIrreducible X).mp ‹_›
 
-/-- The module carried by a simple object of `FDRep k G` is a simple module over the group
-algebra. Registered so that Mathlib's simple-module API on `X.ρ.asModule` is available from
-`Simple X` alone, since `FDRep.isIrreducible_of_simple` is deliberately not an instance. -/
+/-- The module carried by a simple object of {lean}`FDRep k G` is a simple module over the group
+algebra. Registered so that Mathlib's simple-module API on {name}`Representation.asModule` of
+{name}`FDRep.ρ` $`X` is available from {lean}`Simple X` alone, since
+{name}`FDRep.isIrreducible_of_simple` is deliberately not an instance.
+-/
 instance FDRep.isSimpleModule_asModule_of_simple (X : FDRep k G) [Simple X] :
     IsSimpleModule k[G] (Representation.asModule X.ρ) :=
   haveI := FDRep.isIrreducible_of_simple X
@@ -183,7 +194,7 @@ section Classes
 
 variable (k : Type u) (G : Type v) [Ring k] [Monoid G]
 
-/-- **The isomorphism classes of simple objects of `FDRep k G`**: the skeleton of the full
+/-- *The isomorphism classes of simple objects of {lean}`FDRep k G`*: the skeleton of the full
 subcategory they span. -/
 def SimpleFDRepClasses : Type _ :=
   Skeleton (ObjectProperty.FullSubcategory (Simple : ObjectProperty (FDRep k G)))
@@ -192,7 +203,7 @@ variable {k G}
 
 namespace SimpleFDRepClasses
 
-/-- The isomorphism class of a simple object of `FDRep k G`. -/
+/-- The isomorphism class of a simple object of {lean}`FDRep k G`. -/
 def mk (X : FDRep k G) [Simple X] : SimpleFDRepClasses k G :=
   toSkeleton (⟨X, inferInstance⟩ :
     ObjectProperty.FullSubcategory (Simple : ObjectProperty (FDRep k G)))

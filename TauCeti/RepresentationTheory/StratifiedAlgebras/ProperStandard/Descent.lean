@@ -7,6 +7,8 @@ module
 
 public import TauCeti.RepresentationTheory.StratifiedAlgebras.ProperStandard.Hom
 
+set_option doc.verso true
+
 /-!
 # Descent of morphisms within a stratum
 

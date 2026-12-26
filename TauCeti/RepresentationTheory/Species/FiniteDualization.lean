@@ -7,21 +7,24 @@ module
 
 public import Mathlib.Logic.Function.Iterate
 public import TauCeti.RepresentationTheory.Species.BimoduleDual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite dualization of a periodic species arrow
 
-Finite dualization is invariant under semilinear isomorphisms and passes to
-both duals. For an arrow with a positive semilinear left-dual period, finite
-right dimension throughout one period implies finiteness on both sides of all iterated
-duals. For a period of length `m`, `rightDualIterateIsoOfLeftDualPeriod`
-identifies the `k`th right dual with the `(m - 1) * k`th left dual under these
-hypotheses. The finite test uses this isomorphism to cover the right-dual orbit.
+Finite dualization is invariant under semilinear isomorphisms and passes to both duals. For an arrow
+with a positive semilinear left-dual period, finite right dimension throughout one period implies
+finiteness on both sides of all iterated duals. For a period of length $`m`,
+{forward (full := TauCeti.Species.Arrow.rightDualIterateIsoOfLeftDualPeriod)}`rightDualIterateIsoOfLeftDualPeriod`
+identifies the $`k`th right dual with the $`(m - 1) \cdot k`th left dual under these hypotheses. The
+finite test uses this isomorphism to cover the right-dual orbit.
 
 ## References
 
 The finite dualization condition is from P. Dowbor, C. M. Ringel and
-D. Simson, *Hereditary artinian rings of finite representation type*,
+D. Simson, _Hereditary artinian rings of finite representation type_,
 LNM 832 (1980), §1, pp. 232–233.
 -/
 
@@ -257,8 +260,8 @@ theorem leftDualIteratePeriodIso_refl (X : Arrow) (k : ℕ) :
       leftDualIteratePeriodIso_eq (m := 0) (Iso.refl X) k
     _ = _ := by simp
 
-/-- Every multiple of a semilinear left-dual period is a period.
-The recursion uses the definitional equalities `m * 0 = 0` and `m * (q + 1) = m * q + m`. -/
+/-- Every multiple of a semilinear left-dual period is a period. The recursion uses the definitional
+equalities $`m \cdot 0 = 0` and $`m \cdot (q + 1) = m \cdot q + m`. -/
 def leftDualIterateMulIso (e : (leftDual^[m] X).Iso X) :
     (q : ℕ) → (leftDual^[m * q] X).Iso X
   | 0 => Iso.refl X
@@ -318,8 +321,8 @@ theorem finiteLeft_leftDualIterate_iff (e : (leftDual^[m] X).Iso X) (i : ℕ) :
   exact (leftDualIterateModIso e (i + 1)).finiteRight_iff
 
 /-- An odd number of left duals exchanges the endpoints. The next pair of
-duals leaves the endpoint rings unchanged. The index `2 * (n + 1) + 1`
-reduces to `(2 * n + 1) + 2`, so the two outermost duals need no transport. -/
+duals leaves the endpoint rings unchanged. The index $`2 \cdot (n + 1) + 1`
+reduces to $`(2 \cdot n + 1) + 2`, so the two outermost duals need no transport. -/
 def leftDualIterateOddLeft (X : Arrow.{u}) :
     (n : ℕ) → X.right ≃+* (leftDual^[2 * n + 1] X).left
   | 0 => RingEquiv.refl _
@@ -387,7 +390,8 @@ theorem rightDualIterateIso_one {Y : Arrow} (e : (leftDual^[1] X).Iso Y)
     ((X.leftRightIso (h 0 Nat.one_pos)).trans f.rightDual).symm) ?_
   exact ofEq_self_trans _ e
 
-/-- Splitting off the first `k` left duals from `k` full periods leaves `(m - 1) * k` duals. -/
+/-- Splitting off the first {lean}`k` left duals from {lean}`k` full periods leaves
+$`(m - 1) \cdot k` duals. -/
 theorem leftDual_iterate_split (X : Arrow) (hm : 0 < m) (k : ℕ) :
     leftDual^[k] (leftDual^[(m - 1) * k] X) = leftDual^[m * k] X := by
   obtain ⟨n, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hm.ne'
@@ -407,7 +411,7 @@ theorem finiteLeft_leftDualIterate_add_of_period (hm : 0 < m) (e : (leftDual^[m]
   exact finiteLeft_leftDualIterate_of_period hm e h _
 
 /-- Under a positive left-dual period with right finiteness throughout that period,
-the `k`th right dual is isomorphic to the `(m - 1) * k`th left dual. -/
+the {lean}`k`th right dual is isomorphic to the $`(m - 1) \cdot k`th left dual. -/
 noncomputable def rightDualIterateIsoOfLeftDualPeriod (hm : 0 < m)
     (e : (leftDual^[m] X).Iso X) (h : ∀ i < m, (leftDual^[i] X).FiniteRight) (k : ℕ) :
     (rightDual^[k] X).Iso (leftDual^[(m - 1) * k] X) :=
@@ -415,7 +419,7 @@ noncomputable def rightDualIterateIsoOfLeftDualPeriod (hm : 0 < m)
     ((Iso.ofEq (leftDual_iterate_split X hm k)).trans (leftDualIterateMulIso e k))
     (fun i _ ↦ finiteLeft_leftDualIterate_add_of_period hm e h i _)
 
-/-- Construct the comparison by cancelling the first `k` duals of `k` periods. -/
+/-- Construct the comparison by cancelling the first {lean}`k` duals of {lean}`k` periods. -/
 theorem rightDualIterateIsoOfLeftDualPeriod_eq (hm : 0 < m) (e : (leftDual^[m] X).Iso X)
     (h : ∀ i < m, (leftDual^[i] X).FiniteRight) (k : ℕ) :
     rightDualIterateIsoOfLeftDualPeriod hm e h k =

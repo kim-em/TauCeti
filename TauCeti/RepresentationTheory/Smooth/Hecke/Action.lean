@@ -7,67 +7,72 @@ module
 
 public import TauCeti.MeasureTheory.Group.HaarMeasureWithValues.Convolution
 public import TauCeti.RepresentationTheory.Smooth.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integrated action of the Hecke algebra on a smooth representation
 
-Let `G` be a Hausdorff topological group, `A` a commutative semiring, `μ` an `A`-valued Haar
-measure on `G` and `ρ` a smooth representation of `G` on an `A`-module `V`. For a vector `v`, the
-orbit map `g ↦ ρ g v` is locally constant, since the stabilizer of `v` is open; so for a test
-function `f ∈ C_c^∞(G, A)` the function `g ↦ f(g) • ρ(g) v` is locally constant with compact
-support, and its integral is the **integrated action**
+Let $`G` be a Hausdorff topological group, $`A` a commutative semiring, $`\mu` an $`A`-valued Haar
+measure on $`G` and $`\rho` a smooth representation of $`G` on an $`A`-module $`V`. For a vector
+$`v`, the orbit map $`g \mapsto \rho g v` is locally constant, since the stabilizer of $`v` is open;
+so for a test function $`f \in C_c^{\infty}(G, A)` the function $`g \mapsto f(g) \cdot \rho(g) v` is
+locally constant with compact support, and its integral is the *integrated action*
 
-`f · v = ∫ f(g) ρ(g) v dμ(g)`
+$`f \cdot v = \int f(g) \rho(g) v \, d\mu(g)`
 
-(`TauCeti.HaarMeasureWithValues.integratedAction`). It is `A`-bilinear, it is linear in `μ`
-(`TauCeti.HaarMeasureWithValues.integratedAction_add_measure` and
-`TauCeti.HaarMeasureWithValues.integratedAction_smul_measure`), and it turns convolution
-into composition, `(f₁ ⋆ f₂) · v = f₁ · (f₂ · v)`
-(`TauCeti.HaarMeasureWithValues.integratedAction_convolution`): both sides are the integral over
-`G × G` of `(x, y) ↦ f₁(y) f₂(y⁻¹x) ρ(x) v`, by Fubini's theorem and the left invariance of `μ`.
-So `V` is a module over the Hecke algebra `H(G, A)`
-(`TauCeti.HaarMeasureWithValues.integratedActionHom`, a non-unital algebra map to `End_A(V)`).
-Left translation of the test function is the action of `G`,
-`(λ_g f) · v = ρ(g) (f · v)`, and a test function invariant under left translation by `U` lands
-in `V^U`, the vectors whose stabilizer contains `U`. The indicator of a compact open set `K` acts
-by `μ(K)` on the vectors fixed by `K`; in particular that of a compact open subgroup `U` acts on
-`V^U` by `μ(U)`.
+({forward}`TauCeti.HaarMeasureWithValues.integratedAction`). It is $`A`-bilinear, it is linear in
+$`\mu` ({forward}`TauCeti.HaarMeasureWithValues.integratedAction_add_measure` and
+{forward}`TauCeti.HaarMeasureWithValues.integratedAction_smul_measure`), and it turns convolution
+into composition, $`(f_1 \star f_2) \cdot v = f_1 \cdot (f_2 \cdot v)`
+({forward}`TauCeti.HaarMeasureWithValues.integratedAction_convolution`): both sides are the integral
+over $`G \times G` of $`(x, y) \mapsto f_1(y) f_2(y^{-1}x) \rho(x) v`, by Fubini's theorem and the
+left invariance of $`\mu`. So $`V` is a module over the Hecke algebra $`H(G, A)`
+({forward}`TauCeti.HaarMeasureWithValues.integratedActionHom`, a non-unital algebra map to
+$`\operatorname{End}_A(V)`). Left translation of the test function is the action of $`G`,
+$`(\lambda_g f) \cdot v = \rho(g) (f \cdot v)`, and a test function invariant under left translation
+by $`U` lands in $`V^U`, the vectors whose stabilizer contains $`U`. The indicator of a compact open
+set $`K` acts by $`\mu(K)` on the vectors fixed by $`K`; in particular that of a compact open
+subgroup $`U` acts on $`V^U` by $`\mu(U)`.
 
 ## Main definitions
 
-* `Representation.orbitIntegrand ρ f v`: the test function `g ↦ f(g) • ρ(g) v`, bilinear in `f`
-  and `v`.
-* `TauCeti.HaarMeasureWithValues.integratedAction μ ρ`: `f · v = ∫ f(g) ρ(g) v dμ(g)`, an
-  `A`-bilinear map `C_c^∞(G, A) → V → V`.
-* `TauCeti.HaarMeasureWithValues.integratedActionHom μ ρ`: the same as a non-unital `A`-algebra
-  map `H(G, A) →ₙₐ[A] End_A(V)`.
+* {name}`Representation.orbitIntegrand` applied to $`ρ`, $`f` and $`v`: the test function
+  $`g \mapsto f(g) \cdot \rho(g) v`, bilinear in $`f` and $`v`.
+* {forward}`TauCeti.HaarMeasureWithValues.integratedAction` applied to $`μ` and $`ρ`:
+  $`f \cdot v = \int f(g) \rho(g) v \, d\mu(g)`, an $`A`-bilinear map
+  $`C_c^{\infty}(G, A) \to V \to V`.
+* {forward}`TauCeti.HaarMeasureWithValues.integratedActionHom` applied to $`μ` and $`ρ`: the same as
+  a non-unital $`A`-algebra map from $`H(G, A)` to $`\operatorname{End}_A(V)`.
 
 ## Main results
 
-* `TauCeti.HaarMeasureWithValues.integratedAction_trivial`: on a trivial representation,
-  `f · v = (∫ f dμ) • v`.
-* `TauCeti.HaarMeasureWithValues.integratedAction_convolution`:
-  `(f₁ ⋆ f₂) · v = f₁ · (f₂ · v)`.
-* `TauCeti.HaarMeasureWithValues.integratedAction_regular`: the integrated action on the
+* {forward}`TauCeti.HaarMeasureWithValues.integratedAction_trivial`: on a trivial representation,
+  $`f \cdot v = \left(\int f \, d\mu\right) \bullet v`.
+* {forward}`TauCeti.HaarMeasureWithValues.integratedAction_convolution`:
+  $`(f_1 \star f_2) \cdot v = f_1 \cdot (f_2 \cdot v)`.
+* {forward}`TauCeti.HaarMeasureWithValues.integratedAction_regular`: the integrated action on the
   translation representation of the test functions is left convolution.
-* `TauCeti.HaarMeasureWithValues.map_integratedAction`: intertwining maps commute with the
+* {forward}`TauCeti.HaarMeasureWithValues.map_integratedAction`: intertwining maps commute with the
   integrated action.
-* `TauCeti.HaarMeasureWithValues.integratedAction_compactlySupportedRep`:
-  `(λ_g f) · v = ρ(g) (f · v)`.
-* `TauCeti.HaarMeasureWithValues.integratedAction_rightTranslation_conjAct`: conjugating the test
-  function and right translating the Haar measure by `g` conjugates the operator `f · -` by `ρ(g)`.
-* `TauCeti.HaarMeasureWithValues.le_stabilizer_integratedAction`: if `f` is invariant under left
-  translation by a subgroup `U`, then `U` fixes `f · v`.
-* `TauCeti.HaarMeasureWithValues.integratedAction_mem_invariants`: the same, stated as membership
-  of `f · v` in the `U`-invariants `V^U`.
-* `TauCeti.HaarMeasureWithValues.integratedAction_compactOpenIndicator`:
-  `(1_K • a) · v = μ(K) • a • v` for `K` compact open and `v` fixed by `K`.
+* {forward}`TauCeti.HaarMeasureWithValues.integratedAction_compactlySupportedRep`:
+  $`(\lambda_g f) \cdot v = \rho(g) (f \cdot v)`.
+* {forward}`TauCeti.HaarMeasureWithValues.integratedAction_rightTranslation_conjAct`: conjugating
+  the test function and right translating the Haar measure by $`g` conjugates the operator
+  $`f \cdot -` by $`\rho(g)`.
+* {forward}`TauCeti.HaarMeasureWithValues.le_stabilizer_integratedAction`: if $`f` is invariant
+  under left translation by a subgroup $`U`, then $`U` fixes $`f \cdot v`.
+* {forward}`TauCeti.HaarMeasureWithValues.integratedAction_mem_invariants`: the same, stated as
+  membership of $`f \cdot v` in the $`U`-invariants $`V^U`.
+* {forward}`TauCeti.HaarMeasureWithValues.integratedAction_compactOpenIndicator`:
+  $`(1_K \cdot a) \cdot v = \mu(K) \cdot a \cdot v` for $`K` compact open and $`v` fixed by $`K`.
 
 ## References
 
-* J. Bernstein, *Representations of p-adic groups*, Harvard lectures 1992, written by
+* J. Bernstein, _Representations of p-adic groups_, Harvard lectures 1992, written by
   K. Rumelhart, Chapter I, §2.1, Theorem 2 and Lemma 4, pp. 12–13.
-* C. J. Bushnell and G. Henniart, *The Local Langlands Conjecture for GL(2)*, Grundlehren der
+* C. J. Bushnell and G. Henniart, _The Local Langlands Conjecture for GL(2)_, Grundlehren der
   mathematischen Wissenschaften 335, Springer, 2006, §4.2, Propositions 1–2, pp. 35–37.
 -/
 
@@ -80,8 +85,8 @@ namespace Representation
 variable {A G V : Type*} [CommSemiring A] [Group G] [TopologicalSpace G] [AddCommMonoid V]
   [Module A V] [ContinuousConstSMul G G] (ρ : Representation A G V) [ρ.IsSmooth]
 
-/-- The test function `g ↦ f(g) • ρ(g) v` on `G`, whose integral is the integrated action
-`f · v`, as an `A`-bilinear map in `f` and `v`. -/
+/-- The test function $`g \mapsto f(g) \cdot \rho(g) v` on {lean}`G`, whose integral is the
+integrated action $`f \cdot v`, as an {lean}`A`-bilinear map in $`f` and $`v`. -/
 def orbitIntegrand : compactlySupported A G A →ₗ[A] V →ₗ[A] compactlySupported A G V :=
   LinearMap.mk₂ A (fun f v => compactlySupported.smulLocallyConstant f (ρ.orbitLocallyConstant v))
     (fun _ _ _ => by ext; simp [add_smul])
@@ -109,17 +114,17 @@ section Action
 variable [ContinuousConstSMul G G] (μ : HaarMeasureWithValues A G) (ρ : Representation A G V)
   [ρ.IsSmooth]
 
-/-- The **integrated action** of test functions on a smooth representation,
-`f · v = ∫ f(g) ρ(g) v dμ(g)`, an `A`-bilinear map. -/
+/-- The *integrated action* of test functions on a smooth representation,
+$`f \cdot v = \int f(g) \rho(g) v \, d\mu(g)`, an {lean}`A`-bilinear map. -/
 noncomputable def integratedAction : compactlySupported A G A →ₗ[A] V →ₗ[A] V :=
   ρ.orbitIntegrand.compr₂ μ.integral
 
-/-- `f · v` is the integral of `g ↦ f(g) • ρ(g) v`. -/
+/-- $`f \cdot v` is the integral of $`g \mapsto f(g) \cdot \rho(g) v`. -/
 theorem integratedAction_apply (f : compactlySupported A G A) (v : V) :
     integratedAction μ ρ f v = μ.integral (ρ.orbitIntegrand f v) :=
   (rfl)
 
-/-- On a trivial representation, `f · v = (∫ f dμ) • v`. -/
+/-- On a trivial representation, $`f \cdot v = \left(\int f \, d\mu\right) \bullet v`. -/
 @[simp]
 theorem integratedAction_trivial (f : compactlySupported A G A) (v : V) :
     integratedAction μ (trivial A G V) f v = μ.integral f • v := by
@@ -159,8 +164,8 @@ theorem map_integratedAction {W : Type*} [AddCommMonoid W] [Module A W]
 
 variable [T2Space G]
 
-/-- **Left translation is the action of `G`.** `(λ_g f) · v = ρ(g) (f · v)`, where
-`(λ_g f)(x) = f(g⁻¹ x)`. -/
+/-- *Left translation is the action of {lean}`G`.* $`(\lambda_g f) \cdot v = \rho(g) (f \cdot v)`,
+where $`(\lambda_g f)(x) = f(g^{-1} x)`. -/
 theorem integratedAction_compactlySupportedRep (g : G) (f : compactlySupported A G A) (v : V) :
     integratedAction μ ρ (compactlySupportedRep A G G A g f) v =
       ρ g (integratedAction μ ρ f v) := by
@@ -172,15 +177,16 @@ theorem integratedAction_compactlySupportedRep (g : G) (f : compactlySupported A
     map_smul, smul_eq_mul]
   rw [← mul_apply_eq_comp (ρ g) (ρ (g⁻¹ * x)) v, ← map_mul, mul_inv_cancel_left]
 
-/-- If `f` is invariant under left translation by a subgroup `U`, then `f · v` is fixed by `U`. -/
+/-- If {lean}`f` is invariant under left translation by a subgroup {lean}`U`, then $`f \cdot v` is
+fixed by {lean}`U`. -/
 theorem le_stabilizer_integratedAction {U : Subgroup G} {f : compactlySupported A G A}
     (hf : ∀ u ∈ U, compactlySupportedRep A G G A u f = f) (v : V) :
     U ≤ ρ.stabilizer (integratedAction μ ρ f v) := fun u hu => by
   rw [mem_stabilizer, ← integratedAction_compactlySupportedRep, hf u hu]
 
-/-- **An indicator acts on the vectors it fixes by its volume.** For `K` compact open and `v`
-fixed by every point of `K`, `(1_K • a) · v = μ(K) • a • v`; for instance `1_U · v = μ(U) • v`
-for `U` a compact open subgroup and `v ∈ V^U`. -/
+/-- *An indicator acts on the vectors it fixes by its volume.* For {lean}`K` compact open and
+{lean}`v` fixed by every point of {lean}`K`, $`(1_K \cdot a) \cdot v = \mu(K) \cdot a \cdot v`; for
+instance $`1_U \cdot v = \mu(U) \cdot v` for $`U` a compact open subgroup and $`v \in V^U`. -/
 theorem integratedAction_compactOpenIndicator (K : CompactOpens G) (a : A) {v : V}
     (hv : ∀ g ∈ K, ρ g v = v) :
     integratedAction μ ρ ⟨compactOpenIndicator K a, compactOpenIndicator_mem_compactlySupported K a⟩
@@ -215,9 +221,9 @@ theorem integratedAction_regular (f h : compactlySupported A G A) :
       ext y
       simp [ev, orbitIntegrand_apply, convolutionKernel_apply, smul_eq_mul]
 
-/-- **Conjugation and right translation.** For the conjugate test function
-`(g • f)(x) = f(g⁻¹ x g)` and the right translate `(g • μ)(E) = μ(E g)` of the Haar measure,
-`(g • f) ·_{g • μ} v = ρ(g) (f ·_μ ρ(g⁻¹) v)`. -/
+/-- *Conjugation and right translation.* For the conjugate test function
+$`(g \cdot f)(x) = f(g^{-1} x g)` and the right translate $`(g \cdot \mu)(E) = \mu(E g)` of the Haar
+measure, $`(g \cdot f) \cdot_{g \cdot \mu} v = \rho(g) (f \cdot_\mu \rho(g^{-1}) v)`. -/
 theorem integratedAction_rightTranslation_conjAct (g : G) (f : compactlySupported A G A) (v : V) :
     integratedAction (rightTranslation A A G g μ) ρ
         (compactlySupportedRep A (ConjAct G) G A (ConjAct.toConjAct g) f) v =
@@ -229,7 +235,7 @@ theorem integratedAction_rightTranslation_conjAct (g : G) (f : compactlySupporte
   simp [compactlySupportedRep_apply_coe, ConjAct.smul_def, MulOpposite.smul_eq_mul_unop, mul_assoc,
     ← mul_apply_eq_comp, ← map_mul]
 
-/-- **Convolution acts by composition.** `(f₁ ⋆ f₂) · v = f₁ · (f₂ · v)`. -/
+/-- *Convolution acts by composition.* $`(f_1 \star f_2) \cdot v = f_1 \cdot (f_2 \cdot v)`. -/
 theorem integratedAction_convolution (f₁ f₂ : compactlySupported A G A) (v : V) :
     integratedAction μ ρ (μ.convolution f₁ f₂) v =
       integratedAction μ ρ f₁ (integratedAction μ ρ f₂ v) := by
@@ -258,8 +264,8 @@ theorem integratedAction_convolution (f₁ f₂ : compactlySupported A G A) (v :
   rw [integratedAction_apply, hL, integral_integralRight, integratedAction_apply μ ρ f₁, hR,
     integral_integralLeft]
 
-/-- **Smooth representations are modules over the Hecke algebra.** The integrated action as a
-non-unital `A`-algebra map `H(G, A) →ₙₐ[A] End_A(V)`. -/
+/-- *Smooth representations are modules over the Hecke algebra.* The integrated action as a
+non-unital {lean}`A`-algebra map from $`H(G, A)` to $`\operatorname{End}_A(V)`. -/
 noncomputable def integratedActionHom : HeckeAlgebra μ →ₙₐ[A] Module.End A V where
   toFun f := integratedAction μ ρ f.toCompactlySupported
   map_smul' c f := by
@@ -286,8 +292,8 @@ variable {A G V : Type*} [CommRing A] [Group G] [TopologicalSpace G] [AddCommGro
   [ContinuousConstSMul G G] [T2Space G] (μ : HaarMeasureWithValues A G) (ρ : Representation A G V)
   [ρ.IsSmooth]
 
-/-- If a test function `f` is invariant under left translation by a subgroup `U`, then
-`f · v = ∫ f(g) ρ(g) v dμ(g)` lies in the `U`-invariants `V^U`. -/
+/-- If a test function {lean}`f` is invariant under left translation by a subgroup {lean}`U`, then
+$`f \cdot v = \int f(g) \rho(g) v \, d\mu(g)` lies in the {lean}`U`-invariants $`V^U`. -/
 theorem integratedAction_mem_invariants {U : Subgroup G} {f : compactlySupported A G A}
     (hf : f ∈ invariants ((compactlySupportedRep A G G A).comp U.subtype)) (v : V) :
     integratedAction μ ρ f v ∈ invariants (ρ.comp U.subtype) := fun u ↦

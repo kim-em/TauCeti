@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Module.ProjectiveCover.Support
 public import TauCeti.Algebra.Module.Trace.Orthogonal
 public import TauCeti.RepresentationTheory.StratifiedAlgebras.Standard.Basic
 
+set_option doc.verso true
+
 /-!
 # Standard quotients and simple support
 
@@ -18,10 +20,10 @@ to the image.
 
 ## References
 
-* V. Dlab and C. M. Ringel,
-  [The module theoretical approach to quasi-hereditary algebras](https://www.math.uni-bielefeld.de/~ringel/opus/good-d-r.pdf),
-  §1 and Lemmas 1.1 and 1.2(a). We work over any ring with labelled covers and any relation.
-  The Hom test below also gives the converse of Lemma 1.2(a) on the lower support category.
+* V. Dlab and C. M. Ringel, [The module theoretical approach to quasi-hereditary
+  algebras](https://www.math.uni-bielefeld.de/~ringel/opus/good-d-r.pdf), §1 and Lemmas 1.1 and
+  1.2(a). We work over any ring with labelled covers and any relation. The Hom test below also gives
+  the converse of Lemma 1.2(a) on the lower support category.
 -/
 
 public section
@@ -42,15 +44,15 @@ theorem supportedOn_standardQuotient :
   Module.rightOrthogonal_traceQuotient (fun j : {j // ¬j ≤ i} ↦ D.P j) (D.P i)
 
 /-- Every simple composition factor of a finite-length standard has label at most the
-label of the standard. In particular a nonzero diagonal multiplicity forces `i ≤ i`. -/
+label of the standard. In particular a nonzero diagonal multiplicity forces $`i \le i`. -/
 theorem le_of_jordanHolderMultiplicity_standardQuotient_ne_zero
     [IsNoetherian R (standardQuotient D.P i)] [IsArtinian R (standardQuotient D.P i)]
     {j : I} (h : jordanHolderMultiplicity R (standardQuotient D.P i) (D.L j) ≠ 0) :
     j ≤ i :=
   (D.supportedOn_iff_jordanHolderMultiplicity _ _).1 (supportedOn_standardQuotient D i) j h
 
-/-- An epimorphism presents a quotient supported at labels at most `i` if and only if
-it kills the standard kernel. Here `j ≰ i` also excludes labels incomparable with `i`. -/
+/-- An epimorphism presents a quotient supported at labels at most {lean}`i` if and only if it kills
+the standard kernel. Here $`j \not\le i` also excludes labels incomparable with {lean}`i`. -/
 theorem standardKernel_le_ker_iff_supportedOn {N : ModuleCat.{v} R} (g : D.P i ⟶ N) [Epi g] :
     standardKernel D.P i ≤ LinearMap.ker g.hom ↔ D.supportedOn {j | j ≤ i} N :=
   Module.traceFamily_le_ker_iff_rightOrthogonal (fun j : {j // ¬j ≤ i} ↦ D.P j) g
@@ -71,9 +73,9 @@ theorem existsUnique_standardQuotientπ_comp_eq_iff_supportedOn_range {N : Modul
     Module.traceFamily_le_ker_iff_existsUnique_traceQuotientπ_comp_eq
       (fun j : {j // ¬j ≤ i} ↦ D.P j), traceQuotientπ_eq_standardQuotientπ]
 
-/-- **Composition-factor characterization of the largest allowed quotient.** A finite-length
+/-- *Composition-factor characterization of the largest allowed quotient.* A finite-length
 quotient of the covering projective factors through the standard projection exactly when
-every composition factor has label at most `i`. -/
+every composition factor has label at most {lean}`i`. -/
 theorem standardKernel_le_ker_iff_jordanHolderMultiplicity {N : ModuleCat.{v} R}
     [IsNoetherian R N] [IsArtinian R N] (g : D.P i ⟶ N) [Epi g] :
     standardKernel D.P i ≤ LinearMap.ker g.hom ↔
@@ -81,8 +83,8 @@ theorem standardKernel_le_ker_iff_jordanHolderMultiplicity {N : ModuleCat.{v} R}
   exact (standardKernel_le_ker_iff_supportedOn D i g).trans
     (D.supportedOn_iff_jordanHolderMultiplicity _ N)
 
-/-- On the lower support category, a finite-length module contains the simple at `i` as
-a composition factor precisely when it receives a nonzero map from the standard at `i`. -/
+/-- On the lower support category, a finite-length module contains the simple at {lean}`i` as
+a composition factor precisely when it receives a nonzero map from the standard at {lean}`i`. -/
 theorem jordanHolderMultiplicity_ne_zero_iff_exists_standardQuotient_hom {M : ModuleCat.{v} R}
     [IsNoetherian R M] [IsArtinian R M] (hM : D.supportedOn {j | j ≤ i} M) :
     jordanHolderMultiplicity R M (D.L i) ≠ 0 ↔ ∃ f : standardQuotient D.P i ⟶ M, f ≠ 0 := by

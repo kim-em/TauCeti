@@ -10,6 +10,8 @@ public import TauCeti.RepresentationTheory.Species.BranchReflection
 public import TauCeti.RepresentationTheory.Species.LabeledGraph
 import Mathlib.Logic.Equiv.Prod
 
+set_option doc.verso true
+
 /-!
 # Branches of a two-vertex labeled graph
 
@@ -34,7 +36,7 @@ variable {w : List ℕ}
 
 namespace LabeledGraph
 
-/-- The two-vertex graph with label `w` from `!i` to `i`. The base label gives
+/-- The two-vertex graph with label {lean}`w` from {lean}`!i` to {lean}`i`. The base label gives
 two isolated vertices. -/
 def rankTwo (i : Bool) (h : IsDimensionSequence w) : LabeledGraph Bool where
   label j k := if j = !i ∧ k = i then w else [0, 0]

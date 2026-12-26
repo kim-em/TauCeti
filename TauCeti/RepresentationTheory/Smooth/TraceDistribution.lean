@@ -10,67 +10,74 @@ public import TauCeti.RepresentationTheory.Smooth.Hecke.Action
 public import TauCeti.RepresentationTheory.Stabilizer
 public import TauCeti.Topology.Algebra.Group.Profinite.UnitProOrder
 import TauCeti.Topology.Algebra.Group.Subgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The trace distribution of a smooth representation with finite projective invariants
 
-Let `G` be a topological group in which the compact open subgroups of pro-order invertible in a
-commutative ring `A` form a neighbourhood basis of `1` (`TauCeti.HasCofinalUnitProOrder A G`), for
-instance a locally pro-`p` group when `p` is invertible in `A`. Let `ρ` be a smooth
-representation of `G` on an `A`-module `V` whose invariants `V^K` under every compact open subgroup
-`K` of invertible pro-order are finitely generated projective `A`-modules
-(`Representation.HasFiniteProjectiveInvariants`). This is a degree `0` form of the admissibility
-of Hansen–Kaletha–Weinstein, which asks the invariants of compact open pro-`p` subgroups to be
-perfect complexes: over a quasi-Frobenius ring such as `ℤ/ℓⁿ`, a module is perfect exactly when it
-is finitely generated projective.
+Let $`G` be a topological group in which the compact open subgroups of pro-order invertible in a
+commutative ring $`A` form a neighbourhood basis of $`1` ({name}`TauCeti.HasCofinalUnitProOrder`
+$`A` $`G`), for instance a locally pro-$`p` group when $`p` is invertible in $`A`. Let $`\rho` be a
+smooth representation of $`G` on an $`A`-module $`V` whose invariants $`V^K` under every compact
+open subgroup $`K` of invertible pro-order are finitely generated projective $`A`-modules
+({forward}`Representation.HasFiniteProjectiveInvariants`). This is a degree $`0` form of the
+admissibility of Hansen–Kaletha–Weinstein, which asks the invariants of compact open pro-$`p`
+subgroups to be perfect complexes: over a quasi-Frobenius ring such as $`\mathbb{Z}/\mathcal{l}^n`,
+a module is perfect exactly when it is finitely generated projective.
 
-For a test function `f ∈ C_c^∞(G, A)` and an `A`-valued Haar measure `μ`, the operator
-`I_{f,μ} v = ∫ f(g) ρ(g) v dμ(g)` (`TauCeti.HaarMeasureWithValues.integratedAction`) maps `V` into
-`V^K` as soon as `f` is invariant under left translation by `K`. Its trace on the finite projective
-module `V^K` (`LinearMap.projectiveTrace`) does not depend on `K`
-(`Representation.projectiveTrace_integratedActionInvariants_of_le`): for `K' ≤ K` the operator on
-`V^{K'}` factors through `V^K ⊆ V^{K'}`, and the trace is cyclic. The **trace distribution** of
-`ρ` is the resulting `A`-bilinear form
+For a test function $`f \in C_c^{\infty}(G, A)` and an $`A`-valued Haar measure $`\mu`, the operator
+$`I_{f,\mu} v = \int f(g) \rho(g) v \, d\mu(g)`
+({name}`TauCeti.HaarMeasureWithValues.integratedAction`) maps $`V` into $`V^K` as soon as $`f` is
+invariant under left translation by $`K`. Its trace on the finite projective module $`V^K`
+({name}`LinearMap.projectiveTrace`) does not depend on $`K`
+({forward}`Representation.projectiveTrace_integratedActionInvariants_of_le`): for $`K' \le K` the
+operator on $`V^{K'}` factors through $`V^K \subseteq V^{K'}`, and the trace is cyclic. The *trace
+distribution* of $`\rho` is the resulting $`A`-bilinear form
 
-`tr.dist(ρ)(f, μ) = tr(I_{f,μ} | V^K)`
+$$`\operatorname{tr.dist}(\rho)(f, \mu) = \operatorname{tr}(I_{f,\mu} \mid V^K)`
 
-(`Representation.traceDistribution`). It is invariant under the action of `G` by conjugation on
-test functions, `(g • f)(x) = f(g⁻¹ x g)`, and by right translation on Haar measures,
-`(g • μ)(E) = μ(E g)` (`Representation.traceDistribution_conj`), because `I_{g • f, g • μ}` is
-`ρ(g) ∘ I_{f,μ} ∘ ρ(g)⁻¹`. Since right translation acts on Haar measures through the character
-`χ_G` (`TauCeti.HaarMeasureWithValues.rightTranslationCharacter`), conjugating the test function
-alone multiplies the trace distribution by `χ_G(g)⁻¹`
-(`Representation.traceDistribution_conj_left`). For the trivial representation on a finite
-projective module `V`, the trace distribution is `∫ f dμ` times the rank function `tr(id_V)`
-(`Representation.traceDistribution_trivial`), so for `V = A` it is the integral
-(`Representation.traceDistribution_trivial_self`).
+({forward}`Representation.traceDistribution`). It is invariant under the action of $`G` by
+conjugation on test functions, $`(g \cdot f)(x) = f(g^{-1} x g)`, and by right translation on Haar
+measures, $`(g \cdot \mu)(E) = \mu(E g)` ({forward}`Representation.traceDistribution_conj`), because
+$`I_{g \cdot f, g \cdot \mu}` is $`\rho(g) \circ I_{f,\mu} \circ \rho(g)^{-1}`. Since right
+translation acts on Haar measures through the character $`\chi_G`
+({name}`TauCeti.HaarMeasureWithValues.rightTranslationCharacter`), conjugating the test function
+alone multiplies the trace distribution by $`\chi_G(g)^{-1}`
+({forward}`Representation.traceDistribution_conj_left`). For the trivial representation on a finite
+projective module $`V`, the trace distribution is $`\int f \, d\mu` times the rank function
+$`tr(id_V)` ({forward}`Representation.traceDistribution_trivial`), so for $`V = A` it is the
+integral ({forward}`Representation.traceDistribution_trivial_self`).
 
 ## Main definitions
 
-* `Representation.HasFiniteProjectiveInvariants ρ`: the invariants of every compact open subgroup
-  of invertible pro-order are finitely generated projective.
-* `Representation.integratedActionInvariants ρ K`: the operators `I_{f,μ}` on `V^K`, bilinear in
-  the test function `f`, invariant under left translation by `K`, and in `μ`.
-* `Representation.traceDistribution ρ hG`: the trace distribution, an `A`-bilinear form on test
-  functions and Haar measures.
+* {forward}`Representation.HasFiniteProjectiveInvariants` of $`\rho`: the invariants of every
+  compact open subgroup of invertible pro-order are finitely generated projective.
+* {forward}`Representation.integratedActionInvariants` of $`\rho` and $`K`: the operators
+  $`I_{f,\mu}` on $`V^K`, bilinear in the test function $`f`, invariant under left translation by
+  $`K`, and in $`\mu`.
+* {forward}`Representation.traceDistribution` of $`\rho`: the trace distribution, an $`A`-bilinear
+  form on test functions and Haar measures.
 
 ## Main results
 
-* `Representation.projectiveTrace_integratedActionInvariants_of_le`: the trace of `I_{f,μ}` on
-  `V^K` does not depend on `K`.
-* `Representation.traceDistribution_eq_projectiveTrace`: the trace distribution is computed on
-  the invariants of any open subgroup that leaves `f` invariant and has finite projective
+* {forward}`Representation.projectiveTrace_integratedActionInvariants_of_le`: the trace of
+  $`I_{f,\mu}` on $`V^K` does not depend on $`K`.
+* {forward}`Representation.traceDistribution_eq_projectiveTrace`: the trace distribution is computed
+  on the invariants of any open subgroup that leaves $`f` invariant and has finite projective
   invariants.
-* `Representation.traceDistribution_conj`: invariance under conjugation of test functions and
-  right translation of Haar measures.
-* `Representation.traceDistribution_conj_left`: conjugating the test function multiplies the trace
-  distribution by `χ_G(g)⁻¹`.
-* `Representation.traceDistribution_trivial`, `Representation.traceDistribution_trivial_self`: the
-  trace distribution of a trivial representation.
+* {forward}`Representation.traceDistribution_conj`: invariance under conjugation of test functions
+  and right translation of Haar measures.
+* {forward}`Representation.traceDistribution_conj_left`: conjugating the test function multiplies
+  the trace distribution by $`\chi_G(g)^{-1}`.
+* {forward}`Representation.traceDistribution_trivial`,
+  {forward}`Representation.traceDistribution_trivial_self`: the trace distribution of a trivial
+  representation.
 
 ## References
 
-* D. Hansen, T. Kaletha and J. Weinstein, *On the Kottwitz conjecture for local shtuka spaces*,
+* D. Hansen, T. Kaletha and J. Weinstein, _On the Kottwitz conjecture for local shtuka spaces_,
   Forum Math. Pi 10 (2022), §4.4, Proposition 4.4.1 and equation (4.4.1), pp. 34–35.
 -/
 
@@ -87,10 +94,10 @@ variable {A G V : Type*} [CommRing A] [Group G] [TopologicalSpace G] [AddCommGro
 
 /-! ### Finite projective invariants -/
 
-/-- A representation **has finite projective invariants** when the invariants `V^K` of every
-compact open subgroup `K` of pro-order invertible in `A` form a finitely generated projective
-`A`-module. For a smooth representation this is the hypothesis under which the trace distribution
-is defined. -/
+/-- A representation *has finite projective invariants* when the invariants $`V^K` of every compact
+open subgroup $`K` of pro-order invertible in {lean}`A` form a finitely generated projective
+{lean}`A`-module. For a smooth representation this is the hypothesis under which the trace
+distribution is defined. -/
 class HasFiniteProjectiveInvariants : Prop where
   finite_invariants (K : OpenSubgroup G) (hK : IsCompact (K : Set G))
     (hKA : HasUnitProOrder A K) : Module.Finite A (invariants (ρ.comp (K : Subgroup G).subtype))
@@ -111,9 +118,9 @@ section Invariants
 
 variable [ContinuousConstSMul G G] [T2Space G] [ρ.IsSmooth]
 
-/-- The integrated action `I_{f,μ} v = ∫ f(g) ρ(g) v dμ(g)` of a test function `f` invariant under
-left translation by a subgroup `K`, restricted to the `K`-invariants `V^K`, which it preserves;
-it is bilinear in `f` and in the Haar measure `μ`. -/
+/-- The integrated action $`I_{f,\mu} v = \int f(g) \rho(g) v \, d\mu(g)` of a test function $`f`
+invariant under left translation by a subgroup {lean}`K`, restricted to the {lean}`K`-invariants
+$`V^K`, which it preserves; it is bilinear in $`f` and in the Haar measure $`\mu`. -/
 def integratedActionInvariants (K : Subgroup G) :
     invariants ((compactlySupportedRep A G G A).comp K.subtype) →ₗ[A]
       HaarMeasureWithValues A G →ₗ[A] Module.End A (invariants (ρ.comp K.subtype)) :=
@@ -132,9 +139,9 @@ theorem coe_integratedActionInvariants_apply (K : Subgroup G)
     (ρ.integratedActionInvariants K f μ v : V) = integratedAction μ ρ f v :=
   (rfl)
 
-/-- **The trace of `I_{f,μ}` does not depend on the level.** For subgroups `K' ≤ K` with finitely
-generated projective invariants and a test function `f` invariant under left translation by `K`,
-the traces of `I_{f,μ}` on `V^{K'}` and on `V^K` agree. -/
+/-- *The trace of $`I_{f,\mu}` does not depend on the level.* For subgroups $`K' \le K` with
+finitely generated projective invariants and a test function {lean}`f` invariant under left
+translation by {lean}`K`, the traces of $`I_{f,\mu}` on $`V^{K'}` and on $`V^K` agree. -/
 theorem projectiveTrace_integratedActionInvariants_of_le {K K' : Subgroup G} (hK : K' ≤ K)
     [Module.Finite A (invariants (ρ.comp K.subtype))]
     [Module.Projective A (invariants (ρ.comp K.subtype))]
@@ -178,7 +185,7 @@ private theorem exists_level (f : compactlySupported A G A) :
     ⟨(compactlySupportedRep A G G A).stabilizer f, IsSmooth.isOpen_stabilizer f⟩
   exact ⟨K, hKc, hKu, fun k ↦ mem_stabilizer.1 (hK k.property)⟩
 
-/-- A chosen compact open subgroup of invertible pro-order leaving `f` invariant. -/
+/-- A chosen compact open subgroup of invertible pro-order leaving {lean}`f` invariant. -/
 private def level (f : compactlySupported A G A) : OpenSubgroup G :=
   (exists_level hG f).choose
 
@@ -226,7 +233,7 @@ private theorem projective_invariants_inf_level (f : compactlySupported A G A)
     ((isCompact_level hG f).inter_right K.isClosed)
     ((hasUnitProOrder_level hG f).mono_openSubgroup (isCompact_level hG f) inf_le_left)
 
-/-- The trace of `I_{f,μ}` on the invariants of the chosen level of `f`. -/
+/-- The trace of $`I_{f,\mu}` on the invariants of the chosen level of {lean}`f`. -/
 private def traceDistributionAux (f : compactlySupported A G A) (μ : HaarMeasureWithValues A G) :
     A :=
   haveI := finite_invariants_level ρ hG f
@@ -251,11 +258,11 @@ private theorem traceDistributionAux_eq (K : OpenSubgroup G)
       (OpenSubgroup.toSubgroup_le.2 (inf_le_left : level hG f ⊓ K ≤ _)) (mem_invariants_level hG f),
     projectiveTrace_integratedActionInvariants_of_le ρ (OpenSubgroup.toSubgroup_le.2 inf_le_right)]
 
-/-- **The trace distribution** of a smooth representation with finite projective invariants: the
-`A`-bilinear form sending a test function `f` and a Haar measure `μ` to the trace of
-`I_{f,μ} v = ∫ f(g) ρ(g) v dμ(g)` on the finite projective module `V^K`, for any compact open
-subgroup `K` of invertible pro-order leaving `f` invariant under left translation
-(`Representation.traceDistribution_eq_projectiveTrace`). -/
+/-- *The trace distribution* of a smooth representation with finite projective invariants: the
+{lean}`A`-bilinear form sending a test function $`f` and a Haar measure $`\mu` to the trace of
+$`I_{f,\mu} v = \int f(g) \rho(g) v \, d\mu(g)` on the finite projective module $`V^K`, for any
+compact open subgroup $`K` of invertible pro-order leaving $`f` invariant under left translation
+({forward}`Representation.traceDistribution_eq_projectiveTrace`). -/
 def traceDistribution : compactlySupported A G A →ₗ[A] HaarMeasureWithValues A G →ₗ[A] A := by
   refine LinearMap.mk₂ A (ρ.traceDistributionAux hG) (fun f₁ f₂ μ ↦ ?_) (fun c f μ ↦ ?_)
     (fun f μ ν ↦ ?_) (fun c f μ ↦ ?_)
@@ -277,9 +284,10 @@ def traceDistribution : compactlySupported A G A →ₗ[A] HaarMeasureWithValues
   · simp only [traceDistributionAux, map_add]
   · simp only [traceDistributionAux, map_smul, smul_eq_mul]
 
-/-- **The trace distribution is computed at any level.** If `K` is an open subgroup whose
-invariants are finitely generated projective and `f` is invariant under left translation by `K`,
-then the trace distribution at `f` and `μ` is the trace of `I_{f,μ}` on `V^K`. -/
+/-- *The trace distribution is computed at any level.* If {lean}`K` is an open subgroup whose
+invariants are finitely generated projective and {lean}`f` is invariant under left translation by
+{lean}`K`, then the trace distribution at {lean}`f` and {lean}`μ` is the trace of $`I_{f,\mu}` on
+$`V^K`. -/
 theorem traceDistribution_eq_projectiveTrace (K : OpenSubgroup G)
     [Module.Finite A (invariants (ρ.comp (K : Subgroup G).subtype))]
     [Module.Projective A (invariants (ρ.comp (K : Subgroup G).subtype))]
@@ -290,9 +298,9 @@ theorem traceDistribution_eq_projectiveTrace (K : OpenSubgroup G)
       LinearMap.projectiveTrace A _ (ρ.integratedActionInvariants K ⟨f, hf⟩ μ) :=
   traceDistributionAux_eq ρ hG K hf μ
 
-/-- **Conjugation invariance of the trace distribution.** For the conjugate test function
-`(g • f)(x) = f(g⁻¹ x g)` and the right translate `(g • μ)(E) = μ(E g)`,
-`tr.dist(ρ)(g • f, g • μ) = tr.dist(ρ)(f, μ)`. -/
+/-- *Conjugation invariance of the trace distribution.* For the conjugate test function
+$`(g \cdot f)(x) = f(g^{-1} x g)` and the right translate $`(g \cdot \mu)(E) = \mu(E g)`,
+$`\operatorname{tr.dist}(\rho)(g \cdot f, g \cdot \mu) = \operatorname{tr.dist}(\rho)(f, \mu)`. -/
 theorem traceDistribution_conj (g : G) (f : compactlySupported A G A)
     (μ : HaarMeasureWithValues A G) :
     ρ.traceDistribution hG (compactlySupportedRep A (ConjAct G) G A (ConjAct.toConjAct g) f)
@@ -326,9 +334,12 @@ theorem traceDistribution_conj (g : G) (f : compactlySupported A G A)
   rw [LinearEquiv.conj_apply_apply]
   simp [e, K', integratedAction_rightTranslation_conjAct]
 
-/-- **Conjugating the test function alone.** If `U₀` is a compact open subgroup of invertible
-pro-order, then `tr.dist(ρ)(g • f, μ) = χ_G(g)⁻¹ tr.dist(ρ)(f, μ)` for the conjugate test function
-`(g • f)(x) = f(g⁻¹ x g)` and the character `χ_G` of right translation on Haar measures. -/
+/-- *Conjugating the test function alone.* If {lean}`U₀` is a compact open subgroup of invertible
+pro-order, then
+$`\operatorname{tr.dist}(\rho)(g \cdot f, \mu) = \chi_G(g)^{-1} \operatorname{tr.dist}(\rho)(f, \mu)`
+for the conjugate test function $`(g \cdot f)(x) = f(g^{-1} x g)` and the character $`\chi_G` of
+right translation on Haar measures.
+-/
 theorem traceDistribution_conj_left {U₀ : OpenSubgroup G} (hU₀ : IsCompact (U₀ : Set G))
     (h₀ : HasUnitProOrder A U₀) (g : G) (f : compactlySupported A G A)
     (μ : HaarMeasureWithValues A G) :
@@ -337,8 +348,9 @@ theorem traceDistribution_conj_left {U₀ : OpenSubgroup G} (hU₀ : IsCompact (
   rw [← traceDistribution_conj ρ hG g f μ, rightTranslation_apply_eq_smul hU₀ h₀, map_smul,
     smul_eq_mul, ← mul_assoc, Units.inv_mul, one_mul]
 
-/-- **The trace distribution of a trivial representation.** On a finitely generated projective
-module `V` with trivial action, `tr.dist(f, μ) = (∫ f dμ) · tr(id_V)`. -/
+/-- *The trace distribution of a trivial representation.* On a finitely generated projective
+module {lean}`V` with trivial action,
+$`\operatorname{tr.dist}(f, \mu) = (\int f \, d\mu) \cdot \operatorname{tr}(\mathrm{id}_V)`. -/
 theorem traceDistribution_trivial [Module.Finite A V] [Module.Projective A V]
     (f : compactlySupported A G A) (μ : HaarMeasureWithValues A G) :
     (trivial A G V).traceDistribution hG f μ =
@@ -354,8 +366,8 @@ theorem traceDistribution_trivial [Module.Finite A V] [Module.Projective A V]
     ← LinearMap.projectiveTrace_conj _ (invariantsTrivialEquiv (K : Subgroup G)), h, map_smul,
     smul_eq_mul]
 
-/-- The trace distribution of the trivial representation on `A` is the integral,
-`tr.dist(f, μ) = ∫ f dμ`. -/
+/-- The trace distribution of the trivial representation on {lean}`A` is the integral,
+$`\operatorname{tr.dist}(f, \mu) = \int f \, d\mu`. -/
 theorem traceDistribution_trivial_self (f : compactlySupported A G A)
     (μ : HaarMeasureWithValues A G) : (trivial A G A).traceDistribution hG f μ = μ.integral f := by
   rw [traceDistribution_trivial, LinearMap.projectiveTrace_self_apply, LinearMap.id_apply, mul_one]

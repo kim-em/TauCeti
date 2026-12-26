@@ -13,62 +13,70 @@ public import TauCeti.RepresentationTheory.Spin.ReversalPairing
 import Mathlib.Algebra.Lie.OfAssociative
 import TauCeti.LinearAlgebra.CliffordAlgebra.Reversal.Basic
 import TauCeti.RepresentationTheory.Spin.HalfSpin.Weight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Clifford-multiplication trilinear form on vectors and spinors
 
-Let `P` be a polarization of a quadratic space `(V, Q)`, with Fock model `S = ⋀ W` and Clifford
-action `c = TauCeti.spinAction Q P`, and let `⟨s, t⟩ = φ (reverse s * t)` be the reversal pairing
-of a functional `φ` on `S`. Composing Clifford multiplication `V ⊗ S → S` with the pairing gives
-the trilinear form
+Let $`P` be a polarization of a quadratic space $`(V, Q)`, with Fock model $`S = \bigwedge W` and
+Clifford action $`c = \operatorname{spinAction}(Q, P)`, and let
+$`\langle s, t\rangle = \varphi(\operatorname{reverse}(s) \cdot t)` be the reversal pairing of a
+functional $`\varphi` on $`S`. Composing Clifford multiplication $`V \otimes S \to S` with the
+pairing gives the trilinear form
 
-  `T (v, s, t) = ⟨c(v) s, t⟩`
+  $`T (v, s, t) = \langle c(v) s, t\rangle`
 
-on `V × S × S`. When `φ` kills every contraction (and is invariant under the grade involution if
-the polarization has a line summand), every vector acts self-adjointly, so
-`T (v, s, t) = ⟨s, c(v) t⟩`. Combined with the Spin-equivariance of Clifford multiplication,
-`ρ(g) c(v) ρ(g)⁻¹ = c(g • v)`, and the Spin-invariance of the pairing, this makes `T` invariant
-under the diagonal action of the Spin group on `V × S × S`. For a Clifford element `x` with
-`reverse x = -x` whose commutator with a vector `v` is again a vector, `x v - v x = w`, the form
-satisfies `T (w, s, t) + T (v, c(x) s, t) + T (v, s, c(x) t) = 0`. A bivector satisfies this for
-every `v`, so `T` is infinitesimally invariant under bivectors acting on `V` by the commutator and
-on `S` by Clifford multiplication.
+on $`V \times S \times S`. When $`\varphi` kills every contraction (and is invariant under the grade
+involution if the polarization has a line summand), every vector acts self-adjointly, so
+$`T (v, s, t) = \langle s, c(v) t\rangle`. Combined with the Spin-equivariance of Clifford
+multiplication, $`\rho(g) c(v) \rho(g)^{-1} = c(g \cdot v)`, and the Spin-invariance of the pairing,
+this makes $`T` invariant under the diagonal action of the Spin group on $`V \times S \times S`. For
+a Clifford element $`x` with $`\operatorname{reverse}(x) = -x` whose commutator with a vector $`v`
+is again a vector, $`x v - v x = w`, the form satisfies
+$`T (w, s, t) + T (v, c(x) s, t) + T (v, s, c(x) t) = 0`. A bivector satisfies this for every $`v`,
+so $`T` is infinitesimally invariant under bivectors acting on $`V` by the commutator and on $`S` by
+Clifford multiplication.
 
 Without a line summand, Clifford multiplication by a vector exchanges the two half-spin summands
-`S⁺` and `S⁻`, and `T` restricts to a trilinear form on `V × S⁺ × S⁻`, invariant under the Spin
-group acting on all three factors. For the top-degree coefficient of a basis `w₁, …, wₙ` of `W`
-the form is normalized by `T (w₁, 1, w₂ ∧ ⋯ ∧ wₙ) = 1`, and it vanishes on `(wᵢ, 1, x)` whenever
-`x` already contains `wᵢ`. Over a nontrivial ring, when `n` is positive and even it is a nonzero
-form on `V × S⁺ × S⁻`. When `n = 4` and the polarization has no line summand (`dim V = 8`), this
-gives a nonzero `Spin₈`-invariant form on `V × S⁺ × S⁻`, the candidate triality form; its rank-four
-normalization is in `TauCeti.RepresentationTheory.Spin.Triality.CliffordForm`.
+$`S^+` and $`S^-`, and $`T` restricts to a trilinear form on $`V \times S^+ \times S^-`, invariant
+under the Spin group acting on all three factors. For the top-degree coefficient of a basis
+$`w_1, \ldots, w_n` of $`W` the form is normalized by $`T (w_1, 1, w_2 \land \cdots \land w_n) = 1`,
+and it vanishes on $`(w_i, 1, x)` whenever $`x` already contains $`w_i`. Over a nontrivial ring,
+when $`n` is positive and even it is a nonzero form on $`V \times S^+ \times S^-`. When $`n = 4` and
+the polarization has no line summand ($`\dim V = 8`), this gives a nonzero
+$`\operatorname{Spin}_8`-invariant form on $`V \times S^+ \times S^-`, the candidate triality form;
+its rank-four normalization is in
+{module -checked}`TauCeti.RepresentationTheory.Spin.Triality.CliffordForm`.
 
 ## Main definitions
 
-* `TauCeti.SpinPolarizationData.spinTrilinearForm`: the form `T (v, s, t) = ⟨c(v) s, t⟩` on
-  `V × S × S`.
-* `TauCeti.SpinPolarizationData.halfSpinTrilinearForm`: its restriction to `V × S⁺ × S⁻`.
+* {forward}`TauCeti.SpinPolarizationData.spinTrilinearForm`: the form
+  $`T (v, s, t) = \langle c(v) s, t\rangle` on $`V \times S \times S`.
+* {forward}`TauCeti.SpinPolarizationData.halfSpinTrilinearForm`: its restriction to
+  $`V \times S^+ \times S^-`.
 
 ## Main results
 
-* `TauCeti.SpinPolarizationData.spinTrilinearForm_spinRep`: Spin-invariance of `T`.
-* `TauCeti.SpinPolarizationData.spinTrilinearForm_add_add_eq_zero`: the infinitesimal-invariance
-  identity for a Clifford element `x` with `reverse x = -x` at a vector `v` with
-  `x v - v x = w` a vector, and
-  `TauCeti.SpinPolarizationData.spinTrilinearForm_bivector_add_add_eq_zero`: infinitesimal
+* {forward}`TauCeti.SpinPolarizationData.spinTrilinearForm_spinRep`: Spin-invariance of $`T`.
+* {forward}`TauCeti.SpinPolarizationData.spinTrilinearForm_add_add_eq_zero`: the
+  infinitesimal-invariance identity for a Clifford element $`x` with
+  $`\operatorname{reverse}(x) = -x` at a vector $`v` with $`x v - v x = w` a vector, and
+  {forward}`TauCeti.SpinPolarizationData.spinTrilinearForm_bivector_add_add_eq_zero`: infinitesimal
   invariance under bivectors.
-* `TauCeti.SpinPolarizationData.halfSpinTrilinearForm_spinPlusAction_spinMinusAction`:
+* {forward}`TauCeti.SpinPolarizationData.halfSpinTrilinearForm_spinPlusAction_spinMinusAction`:
   Spin-invariance of the restricted form, through the actions on the two half-spin summands.
-* `TauCeti.SpinPolarizationData.spinTrilinearForm_coord_univ_basis_erase`: the normalization
-  `T (wᵢ, 1, w_{univ ∖ {i}}) = ±1`, and
-  `TauCeti.SpinPolarizationData.halfSpinTrilinearForm_coord_univ_ne_zero`: over a nontrivial ring
-  the restricted form is nonzero in positive even rank.
+* {forward}`TauCeti.SpinPolarizationData.spinTrilinearForm_coord_univ_basis_erase`: the
+  normalization $`T (w_i, 1, w_{\operatorname{univ} \setminus \{i\}}) = \pm 1`, and
+  {forward}`TauCeti.SpinPolarizationData.halfSpinTrilinearForm_coord_univ_ne_zero`: over a
+  nontrivial ring the restricted form is nonzero in positive even rank.
 
 ## References
 
-* C. Chevalley, *The Algebraic Theory of Spinors* (1954), Chapter IV.
-* J. C. Baez, *The Octonions*, Bull. Amer. Math. Soc. 39 (2002), §2.4.
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, Lecture 20, §20.3.
+* C. Chevalley, _The Algebraic Theory of Spinors_ (1954), Chapter IV.
+* J. C. Baez, _The Octonions_, Bull. Amer. Math. Soc. 39 (2002), §2.4.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, Lecture 20, §20.3.
 -/
 
 public section
@@ -85,8 +93,9 @@ variable {K : Type u} [CommRing K] {V : Type v} [AddCommGroup V] [Module K V]
 
 /-! ### The trilinear form on vectors and spinors -/
 
-/-- **The Clifford-multiplication trilinear form** `T (v, s, t) = ⟨c(v) s, t⟩` on vectors and
-spinors, the reversal pairing of `φ` composed with Clifford multiplication by a vector. -/
+/-- *The Clifford-multiplication trilinear form* $`T (v, s, t) = \langle c(v) s, t\rangle` on
+vectors and spinors, the reversal pairing of {lean}`φ` composed with Clifford multiplication by a
+vector. -/
 noncomputable def spinTrilinearForm :
     V →ₗ[K] ExteriorAlgebra K P.W →ₗ[K] ExteriorAlgebra K P.W →ₗ[K] K :=
   LinearMap.llcomp K _ _ _ (ExteriorAlgebra.reversalPairing φ) ∘ₗ
@@ -101,9 +110,9 @@ theorem spinTrilinearForm_apply (v : V) (s t : ExteriorAlgebra K P.W) :
 
 variable {φ}
 
-/-- **Vectors may act on either spinor argument**: `⟨c(v) s, t⟩ = ⟨s, c(v) t⟩`, for a functional
-killing every contraction and, unless the remainder of the polarization is zero, invariant under
-the grade involution. -/
+/-- *Vectors may act on either spinor argument*:
+$`\langle c(v) s, t\rangle = \langle s, c(v) t\rangle`, for a functional killing every contraction
+and, unless the remainder of the polarization is zero, invariant under the grade involution. -/
 theorem spinTrilinearForm_apply_eq_reversalPairing_spinAction_ι
     (hφ : ∀ (d : Module.Dual K P.W) (x : ExteriorAlgebra K P.W), φ (contractLeft d x) = 0)
     (hline : P.line = ⊥ ∨ ∀ x : ExteriorAlgebra K P.W, φ (involute x) = φ x)
@@ -112,8 +121,8 @@ theorem spinTrilinearForm_apply_eq_reversalPairing_spinAction_ι
       ExteriorAlgebra.reversalPairing φ s (spinAction Q P (ι Q v) t) := by
   rw [spinTrilinearForm_apply, reversalPairing_spinAction_ι P φ hφ hline]
 
-/-- **The trilinear form is `c`-symmetric in its spinor arguments** when reversal multiplies `φ`
-by `c`. For the top-degree coefficient in rank `n`, `c = (-1) ^ (n.choose 2)`. -/
+/-- *The trilinear form is {lean}`c`-symmetric in its spinor arguments* when reversal multiplies
+{lean}`φ` by {lean}`c`. For the top-degree coefficient in rank $`n`, $`c = (-1)^{\binom{n}{2}}`. -/
 theorem spinTrilinearForm_swap
     (hφ : ∀ (d : Module.Dual K P.W) (x : ExteriorAlgebra K P.W), φ (contractLeft d x) = 0)
     (hline : P.line = ⊥ ∨ ∀ x : ExteriorAlgebra K P.W, φ (involute x) = φ x)
@@ -123,8 +132,8 @@ theorem spinTrilinearForm_swap
   rw [P.spinTrilinearForm_apply_eq_reversalPairing_spinAction_ι hφ hline, spinTrilinearForm_apply,
     ExteriorAlgebra.reversalPairing_swap φ hrev]
 
-/-- **The trilinear form is Spin-invariant**: `T (g • v, g s, g t) = T (v, s, t)` for `g` in the
-Spin group, acting on vectors through the special orthogonal group and on spinors by the spin
+/-- *The trilinear form is Spin-invariant*: $`T (g \cdot v, g s, g t) = T (v, s, t)` for {lean}`g`
+in the Spin group, acting on vectors through the special orthogonal group and on spinors by the spin
 representation, for a functional killing every contraction and, unless the remainder of the
 polarization is zero, invariant under the grade involution. -/
 theorem spinTrilinearForm_spinRep [Invertible (2 : K)]
@@ -138,10 +147,10 @@ theorem spinTrilinearForm_spinRep [Invertible (2 : K)]
   rw [spinTrilinearForm_apply, ← mul_apply_eq_comp, ← spinRep_mul_spinAction_ι,
     mul_apply_eq_comp, reversalPairing_spinRep P φ hφ hline, spinTrilinearForm_apply]
 
-/-- **The infinitesimal-invariance identity** for a Clifford element `x` with `reverse x = -x`:
-at a vector `v` whose commutator `x v - v x = w` is again a vector,
-`T (w, s, t) + T (v, c(x) s, t) + T (v, s, c(x) t) = 0`. This is infinitesimal invariance of `T`
-whenever the commutator with `x` preserves `V`, as it does for a bivector. -/
+/-- *The infinitesimal-invariance identity* for a Clifford element {lean}`x` with
+{lean}`reverse x = -x`: at a vector {lean}`v` whose commutator $`x v - v x = w` is again a vector,
+$`T (w, s, t) + T (v, c(x) s, t) + T (v, s, c(x) t) = 0`. This is infinitesimal invariance of $`T`
+whenever the commutator with {lean}`x` preserves {lean}`V`, as it does for a bivector. -/
 theorem spinTrilinearForm_add_add_eq_zero
     (hφ : ∀ (d : Module.Dual K P.W) (x : ExteriorAlgebra K P.W), φ (contractLeft d x) = 0)
     (hline : P.line = ⊥ ∨ ∀ x : ExteriorAlgebra K P.W, φ (involute x) = φ x)
@@ -159,8 +168,9 @@ theorem spinTrilinearForm_add_add_eq_zero
     mul_apply_eq_comp]
   ring
 
-/-- **The trilinear form is infinitesimally invariant under bivectors**: the bivector of `a` and
-`b` acts on vectors by the infinitesimal rotation `v ↦ Q.polar b v • a - Q.polar a v • b`. -/
+/-- *The trilinear form is infinitesimally invariant under bivectors*: the bivector of {lean}`a` and
+{lean}`b` acts on vectors by the infinitesimal rotation
+$`v \mapsto \operatorname{polar}_Q(b, v)\, a - \operatorname{polar}_Q(a, v)\, b`. -/
 theorem spinTrilinearForm_bivector_add_add_eq_zero [Invertible (2 : K)]
     (hφ : ∀ (d : Module.Dual K P.W) (x : ExteriorAlgebra K P.W), φ (contractLeft d x) = 0)
     (hline : P.line = ⊥ ∨ ∀ x : ExteriorAlgebra K P.W, φ (involute x) = φ x)
@@ -174,8 +184,8 @@ theorem spinTrilinearForm_bivector_add_add_eq_zero [Invertible (2 : K)]
 
 /-! ### The restriction to the two half-spin summands -/
 
-/-- **The trilinear form on vectors and the two half-spin summands**, the restriction of
-`TauCeti.SpinPolarizationData.spinTrilinearForm` to `V × S⁺ × S⁻`. -/
+/-- *The trilinear form on vectors and the two half-spin summands*, the restriction of
+{name}`TauCeti.SpinPolarizationData.spinTrilinearForm` to $`V \times S^+ \times S^-`. -/
 noncomputable def halfSpinTrilinearForm (φ : Module.Dual K (ExteriorAlgebra K P.W)) :
     V →ₗ[K] spinPlus Q P →ₗ[K] spinMinus Q P →ₗ[K] K :=
   ((P.spinTrilinearForm φ).compl₂ (spinPlus Q P).subtype).compr₂
@@ -187,9 +197,9 @@ theorem halfSpinTrilinearForm_apply (v : V) (s : spinPlus Q P) (t : spinMinus Q 
   -- `(rfl)`, not `rfl`: the body of `halfSpinTrilinearForm` is not `@[expose]`d.
   (rfl)
 
-/-- **The half-spin trilinear form is Spin-invariant**, for a polarization without a line summand
-and a functional killing every contraction: a Spin element `g` acts on `V` through the special
-orthogonal group and on `S⁺` and `S⁻` through the even Clifford algebra. -/
+/-- *The half-spin trilinear form is Spin-invariant*, for a polarization without a line summand and
+a functional killing every contraction: a Spin element {lean}`g` acts on {lean}`V` through the
+special orthogonal group and on $`S^+` and $`S^-` through the even Clifford algebra. -/
 theorem halfSpinTrilinearForm_spinPlusAction_spinMinusAction [Invertible (2 : K)]
     (hφ : ∀ (d : Module.Dual K P.W) (x : ExteriorAlgebra K P.W), φ (contractLeft d x) = 0)
     (hline : P.line = ⊥) (g : spinGroup Q) (v : V) (s : spinPlus Q P) (t : spinMinus Q P) :
@@ -207,9 +217,9 @@ section Basis
 
 variable {I : Type w} [LinearOrder I] (b : Module.Basis I K P.W)
 
-/-- **The trilinear form on a basis vector, the vacuum and an exterior-basis vector**:
-`T (wᵢ, 1, w_s) = φ (wᵢ ∧ w_s)`, which is zero when `i ∈ s` and otherwise `φ` of the basis vector
-of `insert i s` times the sign moving `i` to the front. -/
+/-- *The trilinear form on a basis vector, the vacuum and an exterior-basis vector*:
+$`T (w_i, 1, w_s) = \varphi (w_i \land w_s)`, which is zero when $`i \in s` and otherwise {lean}`φ`
+of the basis vector of {lean}`insert i s` times the sign moving {lean}`i` to the front. -/
 theorem spinTrilinearForm_basis_one_basis (φ : Module.Dual K (ExteriorAlgebra K P.W)) (i : I)
     (s : Finset I) :
     P.spinTrilinearForm φ (b i : V) 1 (b.ExteriorAlgebra s) =
@@ -220,9 +230,9 @@ theorem spinTrilinearForm_basis_one_basis (φ : Module.Dual K (ExteriorAlgebra K
     reverse_ι, ExteriorAlgebra.ι_mul_basis, apply_ite φ, map_zero, Units.smul_def, map_zsmul,
     Units.smul_def]
 
-/-- **The top-degree normalization of the trilinear form**: for a basis `w` of `W` and the
-top-degree coefficient, `T (wᵢ, 1, w_{univ ∖ {i}})` is the sign moving `i` to the front of the
-index set. -/
+/-- *The top-degree normalization of the trilinear form*: for a basis $`w` of {name}`W` and the
+top-degree coefficient, $`T (w_i, 1, w_{\operatorname{univ} \setminus \{i\}})` is the sign moving
+{lean}`i` to the front of the index set. -/
 theorem spinTrilinearForm_coord_univ_basis_erase [Fintype I] (i : I) :
     P.spinTrilinearForm (b.ExteriorAlgebra.coord Finset.univ) (b i : V) 1
         (b.ExteriorAlgebra (Finset.univ.erase i)) =
@@ -231,32 +241,33 @@ theorem spinTrilinearForm_coord_univ_basis_erase [Fintype I] (i : I) :
     Finset.insert_erase (Finset.mem_univ i)]
   simp [Units.smul_def]
 
-/-- **The trilinear form vanishes on a repeated basis vector**: `T (wᵢ, 1, w_s) = 0` when
-`i ∈ s`, since `wᵢ ∧ w_s = 0`. -/
+/-- *The trilinear form vanishes on a repeated basis vector*: $`T (w_i, 1, w_s) = 0` when
+$`i \in s`, since $`w_i \land w_s = 0`. -/
 theorem spinTrilinearForm_basis_one_basis_eq_zero_of_mem
     (φ : Module.Dual K (ExteriorAlgebra K P.W)) {i : I} {s : Finset I} (hi : i ∈ s) :
     P.spinTrilinearForm φ (b i : V) 1 (b.ExteriorAlgebra s) = 0 := by
   rw [spinTrilinearForm_basis_one_basis, ite_eq_left hi]
 
-/-- **The trilinear form of the top-degree coefficient pairs `wᵢ`, `1` and `w_{univ ∖ {i}}` to a
-nonzero scalar** over a nontrivial ring, namely the sign `±1`. -/
+/-- *The trilinear form of the top-degree coefficient pairs $`w_i`, $`1` and
+$`w_{\operatorname{univ} \setminus \{i\}}` to a nonzero scalar* over a nontrivial ring, namely the
+sign $`\pm1`. -/
 theorem spinTrilinearForm_coord_univ_basis_erase_ne_zero [Fintype I] [Nontrivial K] (i : I) :
     P.spinTrilinearForm (b.ExteriorAlgebra.coord Finset.univ) (b i : V) 1
         (b.ExteriorAlgebra (Finset.univ.erase i)) ≠ 0 := by
   rw [spinTrilinearForm_coord_univ_basis_erase]
   exact ((ExteriorAlgebra.basisEraseSign i Finset.univ).isUnit.map (Int.castRingHom K)).ne_zero
 
-/-- **The trilinear form of the top-degree coefficient is nonzero** over a nontrivial ring, for
-a nonzero isotropic summand `W`. -/
+/-- *The trilinear form of the top-degree coefficient is nonzero* over a nontrivial ring, for
+a nonzero isotropic summand {name}`W`. -/
 theorem spinTrilinearForm_coord_univ_ne_zero [Fintype I] [Nontrivial K] [Nonempty I] :
     P.spinTrilinearForm (b.ExteriorAlgebra.coord Finset.univ) ≠ 0 := by
   obtain ⟨i⟩ := ‹Nonempty I›
   intro h
   exact P.spinTrilinearForm_coord_univ_basis_erase_ne_zero b i (by simp [h])
 
-/-- **The half-spin trilinear form of the top-degree coefficient is nonzero** over a nontrivial
-ring in positive even rank: it pairs the vacuum `1 ∈ S⁺`, the odd spinor
-`w_{univ ∖ {i}} ∈ S⁻` and the vector `wᵢ` to `±1`. -/
+/-- *The half-spin trilinear form of the top-degree coefficient is nonzero* over a nontrivial
+ring in positive even rank: it pairs the vacuum $`1 \in S^+`, the odd spinor
+$`w_{\operatorname{univ} \setminus \{i\}} \in S^-` and the vector $`w_i` to $`\pm1`. -/
 theorem halfSpinTrilinearForm_coord_univ_ne_zero [Fintype I] [Nontrivial K] [Nonempty I]
     (hI : Even (Fintype.card I)) :
     P.halfSpinTrilinearForm (b.ExteriorAlgebra.coord Finset.univ) ≠ 0 := by

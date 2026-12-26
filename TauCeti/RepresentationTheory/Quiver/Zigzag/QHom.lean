@@ -8,46 +8,50 @@ module
 public import Mathlib.LinearAlgebra.Matrix.SesquilinearForm
 public import TauCeti.Algebra.Homology.EulerCharacteristic.GradedDimension
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The projective q-Hom form of a zigzag algebra
 
 For a finite simple graph without isolated vertices, this file packages the homogeneous
 homomorphisms between zigzag vertex projectives into Laurent polynomials.  With the internal
-shift convention `M{d}_p = M_{p-d}`, the value
+shift convention $`M\{d\}_p = M_{p-d}`, the value
 
-```text
+```
 qHom(P_i, P_j) = ∑_d dim_k Hom(P_i, P_j{d}) q⁻ᵈ
 ```
 
-has finite support: target shifts outside `[-2, 0]` vanish.  It is the Laurent image of the
-graded Cartan entry, hence its matrix is `(1 + q²)I + qA_G`.
+has finite support: target shifts outside $`[-2, 0]` vanish.  It is the Laurent image of the
+graded Cartan entry, hence its matrix is $`(1 + q^2)I + qA_G`.
 
-The matrix also defines a sesquilinear form on the free Laurent module with basis the vertices.
-The Laurent involution `q ↦ q⁻¹` acts in the first variable, as shifting the source of a Hom
-space reverses the shift.  This is the coordinate form of the projective q-Hom pairing; it does
-not assert a presentation of the full graded Grothendieck group.
+The matrix also defines a sesquilinear form on the free Laurent module with basis the vertices. The
+Laurent involution $`q \mapsto q^{-1}` acts in the first variable, as shifting the source of a Hom
+space reverses the shift. This is the coordinate form of the projective q-Hom pairing; it does not
+assert a presentation of the full graded Grothendieck group.
 
 ## Main definitions
 
-* `TauCeti.zigzagProjectiveQHom`: the Laurent-valued graded dimension of
-  `Hom(P_i, P_j{d})`.
-* `TauCeti.zigzagProjectiveQHomMatrix`: its matrix in the vertex-projective basis.
-* `TauCeti.zigzagProjectiveQHomForm`: the resulting sesquilinear form on vertex coordinates.
+* {forward}`TauCeti.zigzagProjectiveQHom`: the Laurent-valued graded dimension of
+  $`\operatorname{Hom}(P_i, P_j\{d\})`.
+* {forward}`TauCeti.zigzagProjectiveQHomMatrix`: its matrix in the vertex-projective basis.
+* {forward}`TauCeti.zigzagProjectiveQHomForm`: the resulting sesquilinear form on vertex
+  coordinates.
 
 ## Main results
 
-* `TauCeti.zigzagProjectiveQHom_eq_toLaurent`: q-Hom is the Laurent image of the graded Cartan
-  entry.
-* `TauCeti.zigzagProjectiveQHomMatrix_apply`: its entries are `1 + q²` on the diagonal, `q`
-  on edges, and zero elsewhere.
-* `TauCeti.zigzagProjectiveQHomForm_single`: the form on two vertex basis vectors is the
+* {forward}`TauCeti.zigzagProjectiveQHom_eq_toLaurent`: q-Hom is the Laurent image of the graded
+  Cartan entry.
+* {forward}`TauCeti.zigzagProjectiveQHomMatrix_apply`: its entries are $`1 + q^2` on the diagonal,
+  $`q` on edges, and zero elsewhere.
+* {forward}`TauCeti.zigzagProjectiveQHomForm_single`: the form on two vertex basis vectors is the
   corresponding projective q-Hom value.
 
 ## References
 
-See Huerfano--Khovanov, *A category for the adjoint representation*, Section 3, and
-Ehrig--Tubbenhauer, *Algebraic properties of zigzag algebras*, Section 2, for the quantum Cartan
+See Huerfano--Khovanov, _A category for the adjoint representation_, Section 3, and
+Ehrig--Tubbenhauer, _Algebraic properties of zigzag algebras_, Section 2, for the quantum Cartan
 matrix of a zigzag algebra.
 -/
 
@@ -76,7 +80,7 @@ private theorem zigzagProjectiveTargetShiftHom_eq_bot_of_not_mem
   · exact zigzagProjectiveTargetShiftHom_eq_bot_of_pos k G i j (by omega)
 
 /-- The target-shifted homomorphism spaces between two zigzag vertex projectives have finite
-Laurent support.  More precisely, only shifts `-2`, `-1`, and `0` can contribute. -/
+Laurent support.  More precisely, only shifts $`-2`, $`-1`, and $`0` can contribute. -/
 theorem hasFiniteLaurentSupport_zigzagProjectiveTargetShiftHom
     (hns : ∀ i : V, ∃ j, G.Adj i j) (i j : V) :
     HasFiniteLaurentSupport k (fun d : ℤ => zigzagProjectiveTargetShiftHom k G i j d) := by
@@ -91,15 +95,15 @@ theorem hasFiniteLaurentSupport_zigzagProjectiveTargetShiftHom
     rw [zigzagProjectiveTargetShiftHom_eq_bot_of_not_mem k G i j hd]
     infer_instance
 
-/-- The **projective q-Hom value** between the zigzag vertex projectives `P_i` and `P_j`:
-the Laurent polynomial `∑_d dim_k Hom(P_i, P_j{d}) q⁻ᵈ`. -/
+/-- The *projective q-Hom value* between the zigzag vertex projectives $`P_i` and $`P_j`:
+the Laurent polynomial $`\sum_d \dim_k \operatorname{Hom}(P_i, P_j\{d\}) q^{-d}`. -/
 noncomputable def zigzagProjectiveQHom (hns : ∀ i : V, ∃ j, G.Adj i j)
     (i j : V) : LaurentPolynomial ℤ :=
   targetShiftGradedDimension k (fun d : ℤ => zigzagProjectiveTargetShiftHom k G i j d)
     (hasFiniteLaurentSupport_zigzagProjectiveTargetShiftHom k G hns i j)
 
-/-- The coefficient of `qⁿ` in projective q-Hom is the dimension of the target-shifted Hom
-space with shift `-n`. -/
+/-- The coefficient of $`q^n` in projective q-Hom is the dimension of the target-shifted Hom
+space with shift $`-n`. -/
 @[simp]
 theorem coeff_zigzagProjectiveQHom (hns : ∀ i : V, ∃ j, G.Adj i j) (i j : V) (n : ℤ) :
     (zigzagProjectiveQHom k G hns i j).coeff n =
@@ -107,13 +111,13 @@ theorem coeff_zigzagProjectiveQHom (hns : ∀ i : V, ∃ j, G.Adj i j) (i j : V)
   rw [zigzagProjectiveQHom, coeff_targetShiftGradedDimension]
 
 /-- At a nonnegative exponent, projective q-Hom records the degree-raising Hom space
-`Hom(P_i{n}, P_j)`. -/
+$`\operatorname{Hom}(P_i\{n\}, P_j)`. -/
 theorem coeff_zigzagProjectiveQHom_ofNat (hns : ∀ i : V, ∃ j, G.Adj i j) (i j : V) (n : ℕ) :
     (zigzagProjectiveQHom k G hns i j).coeff n =
       Module.finrank k (zigzagProjectiveHomOfDegree k G i j n) := by
   rw [coeff_zigzagProjectiveQHom, zigzagProjectiveTargetShiftHom_neg_ofNat]
 
-/-- **Projective q-Hom is the Laurent image of the graded Cartan entry.** -/
+/-- *Projective q-Hom is the Laurent image of the graded Cartan entry.* -/
 theorem zigzagProjectiveQHom_eq_toLaurent (hns : ∀ i : V, ∃ j, G.Adj i j) (i j : V) :
     zigzagProjectiveQHom k G hns i j =
       Polynomial.toLaurent (zigzagGradedCartanMatrix k G i j) := by
@@ -173,7 +177,7 @@ variable (hns : ∀ i : V, ∃ j, G.Adj i j)
 
 variable [DecidableEq V] [DecidableRel G.Adj]
 
-/-- **The entrywise projective q-Hom formula.** It is `1 + q²` on the diagonal, `q` on an
+/-- *The entrywise projective q-Hom formula.* It is $`1 + q^2` on the diagonal, $`q` on an
 edge, and zero otherwise. -/
 theorem zigzagProjectiveQHomMatrix_apply (i j : V) :
     zigzagProjectiveQHomMatrix k G hns i j =
@@ -182,7 +186,7 @@ theorem zigzagProjectiveQHomMatrix_apply (i j : V) :
     zigzagGradedCartanMatrix_apply k G hns, map_add]
   split_ifs <;> simp
 
-/-- **The projective q-Hom matrix is `(1 + q²)I + qA_G`.** -/
+/-- *The projective q-Hom matrix is $`(1 + q^2)I + qA_G`.* -/
 theorem zigzagProjectiveQHomMatrix_eq :
     zigzagProjectiveQHomMatrix k G hns =
       (1 + T 2 : LaurentPolynomial ℤ) • (1 : Matrix V V (LaurentPolynomial ℤ)) +
@@ -200,8 +204,8 @@ section Form
 
 variable [Fintype V] [DecidableEq V] (hns : ∀ i : V, ∃ j, G.Adj i j)
 
-/-- The **projective q-Hom form** on Laurent-polynomial vertex coordinates.  It is semilinear in
-the first variable for `q ↦ q⁻¹` and linear in the second. -/
+/-- The *projective q-Hom form* on Laurent-polynomial vertex coordinates.  It is semilinear in
+the first variable for $`q \mapsto q^{-1}` and linear in the second. -/
 noncomputable def zigzagProjectiveQHomForm :
     (V → LaurentPolynomial ℤ) →ₛₗ[(LaurentPolynomial.invert (R := ℤ)).toRingEquiv.toRingHom]
       (V → LaurentPolynomial ℤ) →ₗ[LaurentPolynomial ℤ] LaurentPolynomial ℤ :=

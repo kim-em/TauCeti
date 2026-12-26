@@ -7,18 +7,24 @@ module
 
 public import TauCeti.RepresentationTheory.StratifiedAlgebras.Standard.Cover
 import TauCeti.CategoryTheory.Abelian.Projective.SimpleHead
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Division endomorphisms of standard modules
 
-At any label satisfying `i ≤ i`, the action of endomorphisms of the standard module on its
+At any label satisfying $`i \le i`, the action of endomorphisms of the standard module on its
 simple head gives a surjective ring homomorphism whose kernel consists of the nonunits.
 For a finite-length standard the action is faithful exactly when the head has multiplicity one.
 
-The family predicate `HasDivisionStandardEnds` expresses the endomorphism condition for
-quasiheredity independently of any flag condition or splitting hypothesis. The family
-criterion applies [Dlab and Ringel](https://www.math.uni-bielefeld.de/~ringel/opus/good-d-r.pdf),
-Lemma 1.6(i)–(ii), in the generality of the pointwise result in `Standard.Cover`.
+The family predicate
+{forward (full := TauCeti.StratifiedAlgebras.HasDivisionStandardEnds)}`HasDivisionStandardEnds`
+expresses the endomorphism condition for quasiheredity independently of any flag condition or
+splitting hypothesis. The family criterion applies [Dlab and
+Ringel](https://www.math.uni-bielefeld.de/~ringel/opus/good-d-r.pdf), Lemma 1.6(i)–(ii), in the
+generality of the pointwise result in
+{module}`TauCeti.RepresentationTheory.StratifiedAlgebras.Standard.Cover`.
 -/
 
 public section
@@ -121,7 +127,7 @@ end Multiplicity
 
 /-- For finite-length standards the division condition amounts to ones on the diagonal
 of the composition multiplicity matrix. Either condition forces reflexivity, since a
-standard at a label with `¬ i ≤ i` vanishes. -/
+standard at a label with $`\neg i \le i` vanishes. -/
 theorem hasDivisionStandardEnds_iff_jordanHolderMultiplicity_eq_one
     [∀ i, IsNoetherian R (standardQuotient D.P i)]
     [∀ i, IsArtinian R (standardQuotient D.P i)] :

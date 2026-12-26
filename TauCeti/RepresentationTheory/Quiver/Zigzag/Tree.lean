@@ -8,28 +8,31 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.Acyclic
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Componentwise.Basic
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Cohomology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Skew-zigzag algebras of trees and forests
 
-A skew-zigzag parameter is gauge trivial exactly when its cohomology class in `H¹(G, kˣ)` is
-trivial (`TauCeti.SkewZigzagParameter.cohomologyClass_eq_one_iff`), and the first cohomology of a
-forest is trivial (`SimpleGraph.IsAcyclic.firstCohomology_mk_eq_one`). So every skew-zigzag
-parameter on a forest is gauge equivalent to the constant parameter, and its relation quotient is
-isomorphic to the ordinary zigzag relation quotient.
+A skew-zigzag parameter is gauge trivial exactly when its cohomology class in $`H^1(G, k^x)` is
+trivial ({name}`TauCeti.SkewZigzagParameter.cohomologyClass_eq_one_iff`), and the first cohomology
+of a forest is trivial ({name}`SimpleGraph.IsAcyclic.firstCohomology_mk_eq_one`). So every
+skew-zigzag parameter on a forest is gauge equivalent to the constant parameter, and its relation
+quotient is isomorphic to the ordinary zigzag relation quotient.
 
 ## Main results
 
-* `TauCeti.SkewZigzagParameter.isGaugeEquivalent_one_of_isAcyclic`: every skew parameter on a
-  forest is gauge equivalent to the constant parameter.
-* `TauCeti.nonempty_algEquiv_nonisolatedZigzagQuotient_of_isAcyclic`: every skew-zigzag relation
-  quotient of a finite forest is isomorphic to the ordinary relation quotient.
-* `TauCeti.nonempty_algEquiv_zigzagAlgebra_of_isTree`: on a nontrivial finite tree, that ordinary
-  quotient is the public componentwise zigzag algebra.
+* {forward}`TauCeti.SkewZigzagParameter.isGaugeEquivalent_one_of_isAcyclic`: every skew parameter on
+  a forest is gauge equivalent to the constant parameter.
+* {forward}`TauCeti.nonempty_algEquiv_nonisolatedZigzagQuotient_of_isAcyclic`: every skew-zigzag
+  relation quotient of a finite forest is isomorphic to the ordinary relation quotient.
+* {forward}`TauCeti.nonempty_algEquiv_zigzagAlgebra_of_isTree`: on a nontrivial finite tree, that
+  ordinary quotient is the public componentwise zigzag algebra.
 
 ## References
 
-C. Couture, *Skew-Zigzag Algebras*, Section 4, Theorem 4.8 and Corollary 4.13,
+C. Couture, _Skew-Zigzag Algebras_, Section 4, Theorem 4.8 and Corollary 4.13,
 https://arxiv.org/abs/1509.08405.
 -/
 
@@ -45,7 +48,7 @@ namespace SkewZigzagParameter
 
 variable {k : Type w} [CommMonoid k] {V : Type u} {G : SimpleGraph V}
 
-/-- **Every skew-zigzag parameter on a forest is gauge equivalent to the constant parameter.** This
+/-- *Every skew-zigzag parameter on a forest is gauge equivalent to the constant parameter.* This
 includes graphs with isolated vertices, at which there are no incident-edge ratios to trivialize. -/
 theorem isGaugeEquivalent_one_of_isAcyclic (c : SkewZigzagParameter k G) (hG : G.IsAcyclic) :
     IsGaugeEquivalent (1 : SkewZigzagParameter k G) c :=
@@ -54,8 +57,8 @@ theorem isGaugeEquivalent_one_of_isAcyclic (c : SkewZigzagParameter k G) (hG : G
 
 end SkewZigzagParameter
 
-/-- **Every skew-zigzag relation quotient of a finite forest is isomorphic to the ordinary zigzag
-relation quotient.** The isomorphism is induced by rescaling the doubled arrows. -/
+/-- *Every skew-zigzag relation quotient of a finite forest is isomorphic to the ordinary zigzag
+relation quotient.* The isomorphism is induced by rescaling the doubled arrows. -/
 theorem nonempty_algEquiv_nonisolatedZigzagQuotient_of_isAcyclic
     (k : Type w) [CommRing k] {V : Type u} (G : SimpleGraph V) [Finite V]
     (c : SkewZigzagParameter k G) (hG : G.IsAcyclic) :
@@ -63,8 +66,8 @@ theorem nonempty_algEquiv_nonisolatedZigzagQuotient_of_isAcyclic
   nonempty_algEquiv_nonisolatedZigzagQuotient_of_isGaugeEquivalent_one k G
     (c.isGaugeEquivalent_one_of_isAcyclic hG)
 
-/-- **Every skew-zigzag relation quotient of a finite nontrivial tree is isomorphic to the public
-ordinary zigzag algebra.** The nontriviality assumption excludes the exceptional one-vertex
+/-- *Every skew-zigzag relation quotient of a finite nontrivial tree is isomorphic to the public
+ordinary zigzag algebra.* The nontriviality assumption excludes the exceptional one-vertex
 convention, where the public ordinary zigzag algebra is the dual numbers rather than the doubled
 path-algebra quotient. -/
 theorem nonempty_algEquiv_zigzagAlgebra_of_isTree

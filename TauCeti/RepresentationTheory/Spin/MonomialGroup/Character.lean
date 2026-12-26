@@ -13,70 +13,78 @@ public import TauCeti.RepresentationTheory.Spin.MonomialGroup.Spinor
 -- Non-public: `TauCeti.instHasEnoughRootsOfUnityTwo` supplies the square roots of unity of a
 -- field in which `2` is invertible.
 import TauCeti.RingTheory.RootsOfUnity.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The characters of the group of signed monomials on which `ε` acts trivially
+# The characters of the group of signed monomials on which $`\varepsilon` acts trivially
 
-Let `b` be an orthogonal basis of a quadratic module `(M, Q)` whose generators square to `±1`,
-indexed by a type with `n` elements. The group `CliffordAlgebra.monomialGroup Q b` of signed
-monomials `±e_s`, its central element `ε = -1`, the sign subgroup `⟨ε⟩` it generates and the
-quotient by that subgroup are built in `TauCeti.LinearAlgebra.CliffordAlgebra.MonomialGroup.Basic`:
-over a nontrivial coefficient ring in which `2` is invertible the group has `2 ^ (n + 1)` elements,
-the sign subgroup has two, and the quotient is commutative with every element of order dividing
-two and has `2 ^ n` elements. Every count below inherits those two hypotheses on the coefficient
-ring `R`; in characteristic two `ε = 1`, the sign subgroup is trivial and the counts fail.
+Let $`b` be an orthogonal basis of a quadratic module $`(M, Q)` whose generators square to $`\pm1`,
+indexed by a type with $`n` elements. The group {name}`CliffordAlgebra.monomialGroup` of $`Q`
+and $`b` of signed monomials $`\pm e_s`, its central element $`\varepsilon = -1`, the sign subgroup
+$`\langle\varepsilon\rangle` it generates and the quotient by that subgroup are built in
+{module}`TauCeti.LinearAlgebra.CliffordAlgebra.MonomialGroup.Basic`: over a nontrivial coefficient
+ring in which $`2` is invertible the group has $`2^{n + 1}` elements, the sign subgroup has two, and
+the quotient is commutative with every element of order dividing two and has $`2^n` elements. Every
+count below inherits those two hypotheses on the coefficient ring $`R`; in characteristic two
+$`\varepsilon = 1`, the sign subgroup is trivial and the counts fail.
 
 This file turns those group-theoretic facts into representation theory. A representation of the
-group of signed monomials on which `ε` acts by the identity is the same as a representation of the
-quotient. For a pairwise orthogonal family of generators and over an algebraically closed field,
-such a representation is one-dimensional whenever it is finite-dimensional and irreducible, because
-the quotient is commutative for such a family. The field of the representations and the
-coefficient ring of the Clifford algebra are independent. The complementary sector, where `ε` acts
-by `-1`, is the one `CliffordAlgebra.monomialGroupLift` identifies with the Clifford modules,
-classified through the spinor module in `TauCeti.RepresentationTheory.Spin.MonomialGroup.Spinor`.
+group of signed monomials on which $`\varepsilon` acts by the identity is the same as a
+representation of the quotient. For a pairwise orthogonal family of generators and over an
+algebraically closed field, such a representation is one-dimensional whenever it is
+finite-dimensional and irreducible, because the quotient is commutative for such a family. The field
+of the representations and the coefficient ring of the Clifford algebra are independent. The
+complementary sector, where $`\varepsilon` acts by $`-1`, is the one
+{name (scope := "TauCeti.LinearAlgebra.CliffordAlgebra.MonomialGroup.GroupAlgebra")}`CliffordAlgebra.monomialGroupLift`
+identifies with the Clifford modules, classified through the spinor module in
+{module}`TauCeti.RepresentationTheory.Spin.MonomialGroup.Spinor`.
 
-Since `ε` is central of order two, it acts on an irreducible representation by `1` or by `-1`.
-For an orthogonal basis whose generators square to `±1`, the two halves above are assembled into
-a classification. Any two signed monomials commute up to `ε` and every signed monomial squares to
-`1` or `ε`, so in a representation in which `ε` acts by `1` the operators commute and square to the
-identity. Schur's lemma makes each of them `±1` on an irreducible representation, over any field
-and without any algebraic closure, finite dimension or finiteness of the basis, so such a
-representation is the line of a character trivial on `ε`. For a finite basis and over a field of
-characteristic not two, this character is exactly one of the `2 ^ n` sign characters
-`CliffordAlgebra.monomialGroupCharacter hb hQ t : ±e_s ↦ (-1) ^ #(s ∩ t)`, and these are all the
-characters trivial on `ε` with values in a domain of characteristic not two. Together with the
-spinor classification this describes all the irreducible representations of the group over a
-separably closed field of characteristic not two; in dimension one, for instance, all four of them
+Since $`\varepsilon` is central of order two, it acts on an irreducible representation by $`1` or by
+$`-1`. For an orthogonal basis whose generators square to $`\pm1`, the two halves above are
+assembled into a classification. Any two signed monomials commute up to $`\varepsilon` and every
+signed monomial squares to $`1` or $`\varepsilon`, so in a representation in which $`\varepsilon`
+acts by $`1` the operators commute and square to the identity. Schur's lemma makes each of them
+$`\pm1` on an irreducible representation, over any field and without any algebraic closure, finite
+dimension or finiteness of the basis, so such a representation is the line of a character trivial on
+$`\varepsilon`. For a finite basis and over a field of characteristic not two, this character is
+exactly one of the $`2^n` sign characters {name}`CliffordAlgebra.monomialGroupCharacter` at
+$`t`, given by $`\pm e_s \mapsto (-1)^{|s \cap t|}`, and these are all the characters
+trivial on $`\varepsilon` with values in a domain of characteristic not two. Together
+with the spinor classification this describes all the irreducible representations of the group over
+a separably closed field of characteristic not two; in dimension one, for instance, all four of them
 are one-dimensional.
 
 ## Main results
 
-* `CliffordAlgebra.finrank_eq_one_of_apply_monomialGroupEpsilon_eq_one`: for a pairwise orthogonal
-  family of generators and over an algebraically closed field, a finite-dimensional irreducible
-  representation on which `ε` acts trivially is a line, and
-  `CliffordAlgebra.ofLinearCharacter_comp_mk_apply_monomialGroupEpsilon` goes the other way, from a
-  character of the quotient to a representation on which `ε` acts trivially.
-* `CliffordAlgebra.natCard_monoidHom_quotient_monomialGroupSign`: for a finite orthogonal basis of
-  `n` generators squaring to `±1` over a nontrivial ring in which `2` is invertible, and with values
-  in a field in which `2` is invertible, the quotient has exactly `2 ^ n` characters.
-* `CliffordAlgebra.natCard_monoidHom_monomialGroup_apply_monomialGroupEpsilon_eq_one`: with values
-  in a domain of characteristic not two, the group of signed monomials has exactly `2 ^ n`
-  characters sending `ε` to `1`, namely the sign characters `χ_t`.
-* `TauCeti.monomialGroup_apply_monomialGroupEpsilon_eq_one_or_eq_neg_one`: `ε` acts on an
-  irreducible representation by `1` or by `-1`.
-* `TauCeti.monomialGroup_existsUnique_nonempty_equiv_ofLinearCharacter`: for a finite orthogonal
-  basis whose generators square to `±1` and over a field of characteristic not two, an irreducible
-  representation in which `ε` acts by `1` is equivalent to the line of the sign character `χ_t`
-  for exactly one index set `t`.
-* `TauCeti.monomialGroup_finrank_eq_one_of_apply_monomialGroupEpsilon_eq_one`: over any field, an
-  irreducible representation in which `ε` acts by `1` is a line.
-* `TauCeti.monomialGroup_finrank_eq_one_of_finrank_eq_one`: in dimension one, over a separably
-  closed field, every irreducible representation is a line.
+* {forward}`CliffordAlgebra.finrank_eq_one_of_apply_monomialGroupEpsilon_eq_one`: for a pairwise
+  orthogonal family of generators and over an algebraically closed field, a finite-dimensional
+  irreducible representation on which $`\varepsilon` acts trivially is a line, and
+  {forward}`CliffordAlgebra.ofLinearCharacter_comp_mk_apply_monomialGroupEpsilon` goes the other
+  way, from a character of the quotient to a representation on which $`\varepsilon` acts trivially.
+* {forward}`CliffordAlgebra.natCard_monoidHom_quotient_monomialGroupSign`: for a finite orthogonal
+  basis of $`n` generators squaring to $`\pm1` over a nontrivial ring in which $`2` is invertible,
+  and with values in a field in which $`2` is invertible, the quotient has exactly $`2^n`
+  characters.
+* {forward}`CliffordAlgebra.natCard_monoidHom_monomialGroup_apply_monomialGroupEpsilon_eq_one`: with
+  values in a domain of characteristic not two, the group of signed monomials has exactly $`2^n`
+  characters sending $`\varepsilon` to $`1`, namely the sign characters $`\chi_t`.
+* {forward}`TauCeti.monomialGroup_apply_monomialGroupEpsilon_eq_one_or_eq_neg_one`: $`\varepsilon`
+  acts on an irreducible representation by $`1` or by $`-1`.
+* {forward}`TauCeti.monomialGroup_existsUnique_nonempty_equiv_ofLinearCharacter`: for a finite
+  orthogonal basis whose generators square to $`\pm1` and over a field of characteristic not two, an
+  irreducible representation in which $`\varepsilon` acts by $`1` is equivalent to the line of the
+  sign character $`\chi_t` for exactly one index set $`t`.
+* {forward}`TauCeti.monomialGroup_finrank_eq_one_of_apply_monomialGroupEpsilon_eq_one`: over any
+  field, an irreducible representation in which $`\varepsilon` acts by $`1` is a line.
+* {forward}`TauCeti.monomialGroup_finrank_eq_one_of_finrank_eq_one`: in dimension one, over a
+  separably closed field, every irreducible representation is a line.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §1 and §5.
-* J.-P. Serre, *Linear Representations of Finite Groups*, Springer GTM 42 (1977), §3.1 for the
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §1 and §5.
+* J.-P. Serre, _Linear Representations of Finite Groups_, Springer GTM 42 (1977), §3.1 for the
   characters of a finite abelian group.
 -/
 
@@ -87,12 +95,13 @@ namespace CliffordAlgebra
 variable {R M I : Type*} [CommRing R] [AddCommGroup M] [Module R M] {Q : QuadraticForm R M}
   (v : I → M)
 
-/-! ### Irreducible representations on which `ε` acts trivially -/
+/-! ### Irreducible representations on which $`\varepsilon` acts trivially -/
 
-/-- **A finite-dimensional irreducible representation of the group of signed monomials on which `ε`
-acts trivially is a line**, for a pairwise orthogonal family of generators and over an algebraically
-closed field. Such a representation factors through the quotient by the sign subgroup, which is
-commutative for such a family, so Schur's lemma leaves no room for more than one dimension. -/
+/-- *A finite-dimensional irreducible representation of the group of signed monomials on which
+$`\varepsilon` acts trivially is a line*, for a pairwise orthogonal family of generators and over an
+algebraically closed field. Such a representation factors through the quotient by the sign subgroup,
+which is commutative for such a family, so Schur's lemma leaves no room for more than one dimension.
+-/
 theorem finrank_eq_one_of_apply_monomialGroupEpsilon_eq_one
     (hv : ∀ i j, i ≠ j → Q.IsOrtho (v i) (v j)) {F W : Type*} [Field F] [IsAlgClosed F]
     [AddCommGroup W] [Module F W] [FiniteDimensional F W]
@@ -112,12 +121,12 @@ theorem finrank_eq_one_of_apply_monomialGroupEpsilon_eq_one
   exact Representation.IsIrreducible.finrank_eq_one_of_isMulCommutative
     (ρ.ofQuotient (monomialGroupSign Q v))
 
-/-- **Each character of the quotient by the sign subgroup gives a representation of the group of
-signed monomials on which `ε` acts trivially.** The representation is the line carrying the
-character of the class, `Representation.ofLinearCharacter`; over a field it is irreducible by
-`Representation.isIrreducible_ofLinearCharacter`, and distinct characters give distinct
-representations by `Representation.ofLinearCharacter_injective`. The identity itself needs no more
-of the coefficients than a commutative semiring. -/
+/-- *Each character of the quotient by the sign subgroup gives a representation of the group of
+signed monomials on which $`\varepsilon` acts trivially.* The representation is the line carrying
+the character of the class, {name}`Representation.ofLinearCharacter`; over a field it is irreducible
+by {name}`Representation.isIrreducible_ofLinearCharacter`, and distinct characters give distinct
+representations by {name}`Representation.ofLinearCharacter_injective`. The identity itself needs no
+more of the coefficients than a commutative semiring. -/
 theorem ofLinearCharacter_comp_mk_apply_monomialGroupEpsilon {F : Type*} [CommSemiring F]
     (χ : (monomialGroup Q v ⧸ monomialGroupSign Q v) →* Fˣ) :
     Representation.ofLinearCharacter (χ.comp (QuotientGroup.mk' (monomialGroupSign Q v)))
@@ -132,8 +141,8 @@ theorem ofLinearCharacter_comp_mk_apply_monomialGroupEpsilon {F : Type*} [CommSe
 variable [Invertible (2 : R)] [LinearOrder I] {b : Module.Basis I R M}
 
 omit [LinearOrder I] in
-/-- **The quotient by the sign subgroup has exactly `2 ^ n` characters** with values in a field in
-which `2` is invertible: it is a finite commutative group of exponent dividing two with `2 ^ n`
+/-- *The quotient by the sign subgroup has exactly $`2^n` characters* with values in a field in
+which $`2` is invertible: it is a finite commutative group of exponent dividing two with $`2^n`
 elements, and such a group is isomorphic to its character group. -/
 theorem natCard_monoidHom_quotient_monomialGroupSign [Fintype I] [Nontrivial R]
     (hb : (QuadraticMap.associated Q).IsOrthoᵢ b) (hQ : ∀ i, Q (b i) = 1 ∨ Q (b i) = -1)
@@ -153,9 +162,10 @@ theorem natCard_monoidHom_quotient_monomialGroupSign [Fintype I] [Nontrivial R]
   rw [CommGroup.card_monoidHom_of_hasEnoughRootsOfUnity _ F,
     natCard_quotient_monomialGroupSign hb hQ]
 
-/-- **There are `2 ^ n` characters trivial on `ε`**: for an orthogonal basis of `n` vectors whose
-generators square to `±1`, the characters of the group of signed monomials with values in a domain
-of characteristic not two that are trivial on `ε = -1` are the `2 ^ n` sign characters `χ_t`. -/
+/-- *There are $`2^n` characters trivial on $`\varepsilon`*: for an orthogonal basis of $`n` vectors
+whose generators square to $`\pm1`, the characters of the group of signed monomials with values in a
+domain of characteristic not two that are trivial on $`\varepsilon = -1` are the $`2^n` sign
+characters $`\chi_t`. -/
 theorem natCard_monoidHom_monomialGroup_apply_monomialGroupEpsilon_eq_one [Fintype I] [Nontrivial R]
     (hb : (QuadraticMap.associated Q).IsOrthoᵢ b) (hQ : ∀ i, Q (b i) = 1 ∨ Q (b i) = -1)
     (k : Type*) [CommRing k] [IsDomain k] [NeZero (2 : k)] :
@@ -176,9 +186,9 @@ open CliffordAlgebra Module Representation
 
 namespace TauCeti
 
-/-- **The central element `ε` acts on an irreducible representation by `±1`**: it is central and
-squares to `1`, so it acts by an involutive equivariant endomorphism, which Schur's lemma makes
-`±1`. -/
+/-- *The central element $`\varepsilon` acts on an irreducible representation by $`\pm1`*: it is
+central and squares to $`1`, so it acts by an involutive equivariant endomorphism, which Schur's
+lemma makes $`\pm1`. -/
 theorem monomialGroup_apply_monomialGroupEpsilon_eq_one_or_eq_neg_one {R M I : Type*} [CommRing R]
     [AddCommGroup M] [Module R M] {Q : QuadraticForm R M} (v : I → M) {k : Type*} [Field k]
     {W : Type*} [AddCommGroup W] [Module k W] (ρ : Representation k (monomialGroup Q v) W)
@@ -196,9 +206,9 @@ variable {R M I : Type*} [CommRing R] [Nontrivial R] [Invertible (2 : R)] [AddCo
   {k : Type*} [Field k] {W : Type*} [AddCommGroup W] [Module k W]
 
 omit [Nontrivial R] [LinearOrder I] in
-/-- In a representation in which `ε` acts by `1`, every signed monomial acts by an operator
-commuting with the whole action and squaring to the identity. On an irreducible representation it
-therefore acts by `1` or by `-1`. -/
+/-- In a representation in which $`\varepsilon` acts by $`1`, every signed monomial acts by an
+operator commuting with the whole action and squaring to the identity. On an irreducible
+representation it therefore acts by $`1` or by $`-1`. -/
 private theorem apply_eq_one_or_eq_neg_one_of_apply_monomialGroupEpsilon_eq_one
     (hb : (QuadraticMap.associated Q).IsOrthoᵢ b) (hQ : ∀ i, Q (b i) = 1 ∨ Q (b i) = -1)
     (ρ : Representation k (monomialGroup Q b) W) [ρ.IsIrreducible]
@@ -222,7 +232,8 @@ private theorem apply_eq_one_or_eq_neg_one_of_apply_monomialGroupEpsilon_eq_one
     simp [h, hρ]
 
 omit [Nontrivial R] [LinearOrder I] in
-/-- The scalar actions of the signed monomials assemble into a character trivial on `ε`. -/
+/-- The scalar actions of the signed monomials assemble into a character trivial on $`\varepsilon`.
+-/
 private theorem exists_character_of_apply_monomialGroupEpsilon_eq_one
     (hb : (QuadraticMap.associated Q).IsOrthoᵢ b) (hQ : ∀ i, Q (b i) = 1 ∨ Q (b i) = -1)
     (ρ : Representation k (monomialGroup Q b) W) [ρ.IsIrreducible]
@@ -242,11 +253,11 @@ private theorem exists_character_of_apply_monomialGroupEpsilon_eq_one
     rw [← hc, map_mul, hc, hc, Units.val_mul, mul_smul, smul_one_mul]
   exact ⟨ψ, hscalar (by simp [ψ, ← hc, hρ]), hc⟩
 
-/-- **The irreducible representations in which `ε` acts by `1` are the sign characters.** For an
-orthogonal basis indexed by a finite type whose generators square to `±1`, over a field of
+/-- *The irreducible representations in which $`\varepsilon` acts by $`1` are the sign characters.*
+For an orthogonal basis indexed by a finite type whose generators square to $`\pm1`, over a field of
 characteristic not two, an irreducible representation of the group of signed monomials in which
-`ε = -1` acts by `1` is equivalent to the line of the sign character `χ_t : ±e_s ↦ (-1) ^ #(s ∩ t)`
-for exactly one index set `t`. -/
+$`\varepsilon = -1` acts by $`1` is equivalent to the line of the sign character
+$`\chi_t : \pm e_s \mapsto (-1)^{\#(s \cap t)}` for exactly one index set $`t`. -/
 theorem monomialGroup_existsUnique_nonempty_equiv_ofLinearCharacter [Finite I] [NeZero (2 : k)]
     (hb : (QuadraticMap.associated Q).IsOrthoᵢ b) (hQ : ∀ i, Q (b i) = 1 ∨ Q (b i) = -1)
     (ρ : Representation k (monomialGroup Q b) W) [ρ.IsIrreducible]
@@ -266,11 +277,11 @@ theorem monomialGroup_existsUnique_nonempty_equiv_ofLinearCharacter [Finite I] [
   exact hc g
 
 omit [Nontrivial R] [LinearOrder I] in
-/-- **An irreducible representation in which `ε` acts by `1` is a line**, for an orthogonal basis
-whose generators square to `±1`, over any field; the basis need not be finite. Unlike
-`CliffordAlgebra.finrank_eq_one_of_apply_monomialGroupEpsilon_eq_one`, this needs neither an
-algebraically closed field nor a finite-dimensional representation, but it needs the generators to
-square to `±1`. -/
+/-- *An irreducible representation in which $`\varepsilon` acts by $`1` is a line*, for an
+orthogonal basis whose generators square to $`\pm1`, over any field; the basis need not be finite.
+Unlike {name}`CliffordAlgebra.finrank_eq_one_of_apply_monomialGroupEpsilon_eq_one`, this needs
+neither an algebraically closed field nor a finite-dimensional representation, but it needs the
+generators to square to $`\pm1`. -/
 theorem monomialGroup_finrank_eq_one_of_apply_monomialGroupEpsilon_eq_one
     (hb : (QuadraticMap.associated Q).IsOrthoᵢ b) (hQ : ∀ i, Q (b i) = 1 ∨ Q (b i) = -1)
     (ρ : Representation k (monomialGroup Q b) W) [ρ.IsIrreducible]
@@ -282,11 +293,11 @@ theorem monomialGroup_finrank_eq_one_of_apply_monomialGroupEpsilon_eq_one
 
 end Classification
 
-/-- **In dimension one every irreducible representation is a line.** Over a separably closed field
-of characteristic not two, for an orthogonal basis of a line whose generator squares to `±1`, the
+/-- *In dimension one every irreducible representation is a line.* Over a separably closed field of
+characteristic not two, for an orthogonal basis of a line whose generator squares to $`\pm1`, the
 group of signed monomials has order four, and each of its irreducible representations is
-one-dimensional: those in which `ε` acts by `1` are sign characters, and those in which it acts by
-`-1` are spinor representations of dimension `2 ^ 0`. -/
+one-dimensional: those in which $`\varepsilon` acts by $`1` are sign characters, and those in which
+it acts by $`-1` are spinor representations of dimension $`2^0`. -/
 theorem monomialGroup_finrank_eq_one_of_finrank_eq_one {F : Type*} [Field F] [IsSepClosed F]
     [Invertible (2 : F)] {V : Type*} [AddCommGroup V] [Module F V] [FiniteDimensional F V]
     {Q : QuadraticForm F V} {I : Type*} {b : Basis I F V}

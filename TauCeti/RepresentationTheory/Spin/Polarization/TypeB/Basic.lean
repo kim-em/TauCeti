@@ -9,42 +9,46 @@ public import TauCeti.LinearAlgebra.CliffordAlgebra.Quadratic.Realization
 public import TauCeti.RepresentationTheory.Spin.Polarization.Basic
 public import Mathlib.Algebra.Lie.Classical
 public import Mathlib.LinearAlgebra.Matrix.BilinearForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The type-B matrix model of an odd polarization
 
 An odd polarization whose orthogonal remainder contains a vector of quadratic norm one identifies
 the quadratic space with the standard split odd space. This file compares the resulting basis
-with Mathlib's matrix model of the type-`B` Lie algebra and then with the quadratic elements of
+with Mathlib's matrix model of the type-$`B` Lie algebra and then with the quadratic elements of
 the Clifford algebra.
 
-The normalization is fixed by `LieAlgebra.Orthogonal.JB`: the distinguished remainder vector has
-quadratic norm `1` and polar self-pairing `2`, while the two isotropic families pair by the identity
-matrix. The coordinate equivalence absorbs its arbitrary square-one internal coordinate.
+The normalization is fixed by {name}`LieAlgebra.Orthogonal.JB`: the distinguished remainder vector
+has quadratic norm $`1` and polar self-pairing $`2`, while the two isotropic families pair by the
+identity matrix. The coordinate equivalence absorbs its arbitrary square-one internal coordinate.
 
 The comparison is evaluated on the numbered root vectors in
-`TauCeti/RepresentationTheory/Spin/Polarization/TypeB/RootGenerators.lean`.
+{module -checked}`TauCeti.RepresentationTheory.Spin.Polarization.TypeB.RootGenerators`.
 
 ## Main definitions
 
-* `TauCeti.SpinPolarizationData.typeBBasis`: the odd hyperbolic basis, with the remainder first.
-* `TauCeti.SpinPolarizationData.typeBQuadraticEquiv`: the standard type-`B` matrix algebra
+* {forward}`TauCeti.SpinPolarizationData.typeBBasis`: the odd hyperbolic basis, with the remainder
+  first.
+* {forward}`TauCeti.SpinPolarizationData.typeBQuadraticEquiv`: the standard type-$`B` matrix algebra
   identified with the quadratic Clifford Lie algebra.
 
 ## Main results
 
-* `TauCeti.SpinPolarizationData.polarBilin_toMatrix_typeBBasis`: the polar form has Gram matrix
-  `LieAlgebra.Orthogonal.JB` in the odd hyperbolic basis.
-* `TauCeti.SpinPolarizationData.polar_basis_typeBBasis`,
-  `TauCeti.SpinPolarizationData.polar_dualVector_typeBBasis` and
-  `TauCeti.SpinPolarizationData.polar_line_typeBBasis`: the rows of that Gram matrix, read as the
-  polar coordinates of a single vector against the whole basis.
-* `TauCeti.SpinPolarizationData.typeBQuadraticEquiv_lie_ι`: the comparison acts on Clifford
+* {forward}`TauCeti.SpinPolarizationData.polarBilin_toMatrix_typeBBasis`: the polar form has Gram
+  matrix {name}`LieAlgebra.Orthogonal.JB` in the odd hyperbolic basis.
+* {forward}`TauCeti.SpinPolarizationData.polar_basis_typeBBasis`,
+  {forward}`TauCeti.SpinPolarizationData.polar_dualVector_typeBBasis` and
+  {forward}`TauCeti.SpinPolarizationData.polar_line_typeBBasis`: the rows of that Gram matrix, read
+  as the polar coordinates of a single vector against the whole basis.
+* {forward}`TauCeti.SpinPolarizationData.typeBQuadraticEquiv_lie_ι`: the comparison acts on Clifford
   generators through the matrix endomorphism in that basis.
 
 ## References
 
-* C. Chevalley, *The Algebraic Theory of Spinors*, Chapter II.
+* C. Chevalley, _The Algebraic Theory of Spinors_, Chapter II.
 -/
 
 public section
@@ -67,8 +71,8 @@ variable {K : Type u} [CommRing K] {V : Type v} [AddCommGroup V] [Module K V]
   (z : P.line) (hz : Q (z : V) = 1)
 
 /-- A quadratic-unit remainder vector identifies the remainder with the scalar line. The factor
-`lineCoordinate z` makes the chosen vector itself correspond to `1`, regardless of which
-square-one coordinate it has. -/
+$`\operatorname{lineCoordinate}(z)` makes the chosen vector itself correspond to $`1`, regardless of
+which square-one coordinate it has. -/
 private noncomputable def lineEquiv : P.line ≃ₗ[K] K := by
   have hzz : P.lineCoordinate z * P.lineCoordinate z = 1 := by
     rw [P.lineCoordinate_sq, hz]
@@ -125,7 +129,7 @@ theorem typeBBasis_inr_inr (i : ι) :
     P.typeBBasis b z hz (.inr (.inr i)) = (P.dualVector b i : V) := by
   simp [typeBBasis, P.oddDecompositionEquiv_apply]
 
-/-- In the odd hyperbolic basis, the polar form has the standard split type-`B` Gram matrix. -/
+/-- In the odd hyperbolic basis, the polar form has the standard split type-$`B` Gram matrix. -/
 theorem polarBilin_toMatrix_typeBBasis :
     LinearMap.BilinForm.toMatrix (P.typeBBasis b z hz) Q.polarBilin =
       LieAlgebra.Orthogonal.JB ι K := by
@@ -155,8 +159,8 @@ theorem polarBilin_toMatrix_typeBBasis :
 
 /-! ### The polar coordinates of the three kinds of vector
 
-These are the rows of `polarBilin_toMatrix_typeBBasis` in the form a Clifford computation wants
-them: the polar form of a fixed vector against the whole odd hyperbolic basis at once. -/
+These are the rows of {forward}`polarBilin_toMatrix_typeBBasis` in the form a Clifford computation
+wants them: the polar form of a fixed vector against the whole odd hyperbolic basis at once. -/
 
 /-- A basis vector of the first isotropic summand pairs with the odd hyperbolic basis only against
 its own polar dual. -/
@@ -181,8 +185,8 @@ theorem polar_dualVector_typeBBasis (i : ι) (c : Unit ⊕ ι ⊕ ι) :
     simp [P.polar_dualVector]
   · simp [P.polar_W'_eq_zero]
 
-/-- **The remainder vector pairs with the odd hyperbolic basis only against itself, and there by
-`2`.** That coefficient is the middle entry of `LieAlgebra.Orthogonal.JB`, and it is what the
+/-- *The remainder vector pairs with the odd hyperbolic basis only against itself, and there by
+$`2`.* That coefficient is the middle entry of {name}`LieAlgebra.Orthogonal.JB`, and it is what the
 integral short-root matrix carries. -/
 @[simp]
 theorem polar_line_typeBBasis (c : Unit ⊕ ι ⊕ ι) :
@@ -202,7 +206,7 @@ variable {K : Type u} [Field K] {V : Type v} [AddCommGroup V] [Module K V]
   {ι : Type w} [Fintype ι] [DecidableEq ι] (b : Module.Basis ι K P.W)
   (z : P.line) (hz : Q (z : V) = 1) [Invertible (2 : K)]
 
-/-- An odd polarization with a quadratic-unit remainder identifies the split type-`B` matrix
+/-- An odd polarization with a quadratic-unit remainder identifies the split type-$`B` matrix
 algebra with the quadratic elements of the Clifford algebra. -/
 noncomputable def typeBQuadraticEquiv :
     LieAlgebra.Orthogonal.typeB ι K ≃ₗ⁅K⁆ quadraticLieSubalgebra Q := by
@@ -211,7 +215,7 @@ noncomputable def typeBQuadraticEquiv :
     (P.nondegenerate ((isUnit_of_invertible (2 : K)).isSMulRegular K))
     (P.typeBBasis b z hz) (P.polarBilin_toMatrix_typeBBasis b z hz)
 
-/-- The type-`B` comparison acts on Clifford generators through the corresponding matrix
+/-- The type-$`B` comparison acts on Clifford generators through the corresponding matrix
 endomorphism in the odd hyperbolic basis. -/
 @[simp]
 theorem typeBQuadraticEquiv_lie_ι (A : LieAlgebra.Orthogonal.typeB ι K) (x : V) :

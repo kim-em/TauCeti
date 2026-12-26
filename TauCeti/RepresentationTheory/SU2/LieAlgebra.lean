@@ -11,38 +11,46 @@ public import TauCeti.Geometry.Lie.Adjoint.Representation.Basic
 public import Mathlib.Algebra.Lie.TraceForm
 import TauCeti.RepresentationTheory.Continuous.Subrepresentation
 import TauCeti.Topology.Algebra.Star.Unitary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pauli coordinates on the native Lie algebra of SU(2)
 
-Multiplication by the imaginary unit identifies the real Pauli coordinates with the native
-Lie subalgebra of the special unitary subgroup of the general linear group. This equivalence
-retains the actual left-invariant derivation carrier. It intertwines its bracket with minus twice
-the cross product and its group adjoint with the native double cover `SU2.toSO3`.
+Multiplication by the imaginary unit identifies the real Pauli coordinates with the native Lie
+subalgebra of the special unitary subgroup of the general linear group. This equivalence retains the
+actual left-invariant derivation carrier. It intertwines its bracket with minus twice the cross
+product and its group adjoint with the native double cover
+{name (full := TauCeti.SU2.toSO3)}`SU2.toSO3`.
 
 The coordinate order is x, y, z.
 
 ## Main definitions
 
-* `TauCeti.SU2.pauliLieAlgebraEquiv`: real coordinates on the native subgroup Lie algebra.
-* `TauCeti.SU2.adjointRepresentation`: the actual native adjoint restricted to that Lie algebra.
+* {forward}`TauCeti.SU2.pauliLieAlgebraEquiv`: real coordinates on the native subgroup Lie algebra.
+* {forward}`TauCeti.SU2.adjointRepresentation`: the actual native adjoint restricted to that Lie
+  algebra.
 
 ## Main results
 
-* `TauCeti.SU2.unitsLieAlgebraLieEquiv_pauliLieAlgebraEquiv`: native matrix evaluation.
-* `TauCeti.SU2.coe_adjointRepresentation_apply`: the restricted action in the ambient algebra.
-* `TauCeti.SU2.continuous_adjointRepresentation`: continuity of the native adjoint.
-* `TauCeti.SU2.adjointRepresentation_pauliLieAlgebraEquiv`: the adjoint in Pauli coordinates.
-* `TauCeti.SU2.lie_pauliLieAlgebraEquiv`: the native Lie bracket in these coordinates.
-* `TauCeti.SU2.Ad_pauliLieAlgebraEquiv`: compatibility with the actual group adjoint.
-* `TauCeti.SU2.killingForm_pauliLieAlgebraEquiv`: the Killing form is minus eight times the
+* {forward}`TauCeti.SU2.unitsLieAlgebraLieEquiv_pauliLieAlgebraEquiv`: native matrix evaluation.
+* {forward}`TauCeti.SU2.coe_adjointRepresentation_apply`: the restricted action in the ambient
+  algebra.
+* {forward}`TauCeti.SU2.continuous_adjointRepresentation`: continuity of the native adjoint.
+* {forward}`TauCeti.SU2.adjointRepresentation_pauliLieAlgebraEquiv`: the adjoint in Pauli
+  coordinates.
+* {forward}`TauCeti.SU2.lie_pauliLieAlgebraEquiv`: the native Lie bracket in these coordinates.
+* {forward}`TauCeti.SU2.Ad_pauliLieAlgebraEquiv`: compatibility with the actual group adjoint.
+* {forward}`TauCeti.SU2.killingForm_pauliLieAlgebraEquiv`: the Killing form is minus eight times the
   standard coordinate dot product.
-* `TauCeti.SU2.killingForm_self_neg`: the Killing form is strictly negative on nonzero vectors.
+* {forward}`TauCeti.SU2.killingForm_self_neg`: the Killing form is strictly negative on nonzero
+  vectors.
 
 ## References
 
-* `TauCeti.LinearAlgebra.Matrix.Pauli`, for the Pauli map and its commutator identity.
-* `TauCeti.Geometry.Lie.Subgroup.SpecialUnitary`, for the native subgroup Lie algebra.
+* {module}`TauCeti.LinearAlgebra.Matrix.Pauli`, for the Pauli map and its commutator identity.
+* {module}`TauCeti.Geometry.Lie.Subgroup.SpecialUnitary`, for the native subgroup Lie algebra.
 -/
 
 public noncomputable section
@@ -113,7 +121,7 @@ private theorem skewPauli_lie (x y : Fin 3 → ℝ) :
   ext i j
   simp [smul_eq_mul]
   ring
-/-- In ambient matrix coordinates, a native Pauli Lie-algebra element is `i` times its Pauli
+/-- In ambient matrix coordinates, a native Pauli Lie-algebra element is $`i` times its Pauli
 matrix. -/
 -- Normalize the Pauli image before the generic units equivalence expands to evaluation.
 @[simp↓]
@@ -161,8 +169,8 @@ theorem Ad_pauliLieAlgebraEquiv (g : SU2) (x : Fin 3 → ℝ) :
   exact (unitsLieAlgebraLieEquiv (R := Matrix (Fin 2) (Fin 2) ℂ)).injective he
 
 
-/-- The inclusion of `SU(2)` into `GL(2, ℂ)`, through
-`TauCeti.GLSpecialUnitary.continuousMulEquiv`. -/
+/-- The inclusion of $`\operatorname{SU}(2)` into $`\operatorname{GL}(2, \mathbb{C})`, through
+{name}`TauCeti.GLSpecialUnitary.continuousMulEquiv`. -/
 private def unitsHom : SU2 →* (Matrix (Fin 2) (Fin 2) ℂ)ˣ :=
   (GLSpecialUnitary (Fin 2) ℂ).subtype.comp
     (GLSpecialUnitary.continuousMulEquiv (Fin 2) ℂ).symm.toMonoidHom

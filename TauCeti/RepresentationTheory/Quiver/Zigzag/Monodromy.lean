@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Cohomology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The monodromy of a skew-zigzag parameter around a closed edge cycle
@@ -14,7 +17,7 @@ A skew-zigzag parameter labels each ordered pair of incident edges of a simple g
 unit-valued ratio between the two backtracks they carry, and gauge equivalent parameters present
 isomorphic algebras. This file supplies a complete invariant of gauge equivalence.
 
-The invariant is the **monodromy** of a closed edge cycle: the product, over the vertices of the
+The invariant is the *monodromy* of a closed edge cycle: the product, over the vertices of the
 cycle, of the ratio from the edge along which the cycle arrives at a vertex to the edge along
 which it leaves.  A gauge transform multiplies each factor by the quotient of two backtrack
 scales, and consecutive factors share those scales, so the correction telescopes around the cycle
@@ -25,28 +28,28 @@ monodromies agree.
 
 ## Main definitions
 
-* `TauCeti.SkewZigzagParameter.monodromy`: the monodromy of a parameter around a closed edge
-  cycle.
+* {forward}`TauCeti.SkewZigzagParameter.monodromy`: the monodromy of a parameter around a closed
+  edge cycle.
 
 ## Main results
 
-* `TauCeti.SkewZigzagParameter.monodromy_def`: the defining product for monodromy.
-* `TauCeti.SkewZigzagParameter.monodromy_rotate`: changing the starting vertex does not change
-  monodromy.
-* `TauCeti.SkewZigzagParameter.monodromy_reverse`: reversing orientation inverts monodromy.
-* `TauCeti.SkewZigzagParameter.monodromy_gauge`: the monodromy is a gauge invariant.
-* `TauCeti.SkewZigzagParameter.prod_transition_eq_inv_monodromy`: the product of transition
+* {forward}`TauCeti.SkewZigzagParameter.monodromy_def`: the defining product for monodromy.
+* {forward}`TauCeti.SkewZigzagParameter.monodromy_rotate`: changing the starting vertex does not
+  change monodromy.
+* {forward}`TauCeti.SkewZigzagParameter.monodromy_reverse`: reversing orientation inverts monodromy.
+* {forward}`TauCeti.SkewZigzagParameter.monodromy_gauge`: the monodromy is a gauge invariant.
+* {forward}`TauCeti.SkewZigzagParameter.prod_transition_eq_inv_monodromy`: the product of transition
   factors around a closed edge cycle is the inverse of its monodromy.
-* `TauCeti.SkewZigzagParameter.monodromy_eq_one_of_isGaugeEquivalent_one`: a gauge-trivial
+* {forward}`TauCeti.SkewZigzagParameter.monodromy_eq_one_of_isGaugeEquivalent_one`: a gauge-trivial
   parameter has trivial monodromy.
-* `TauCeti.SkewZigzagParameter.isGaugeEquivalent_one_iff_monodromy_eq_one`: a skew parameter is
-  gauge trivial exactly when its monodromy around every closed edge cycle is one.
-* `TauCeti.SkewZigzagParameter.isGaugeEquivalent_iff_monodromy_eq`: two skew parameters are gauge
-  equivalent exactly when their monodromies around every closed edge cycle agree.
+* {forward}`TauCeti.SkewZigzagParameter.isGaugeEquivalent_one_iff_monodromy_eq_one`: a skew
+  parameter is gauge trivial exactly when its monodromy around every closed edge cycle is one.
+* {forward}`TauCeti.SkewZigzagParameter.isGaugeEquivalent_iff_monodromy_eq`: two skew parameters are
+  gauge equivalent exactly when their monodromies around every closed edge cycle agree.
 
 ## References
 
-C. Couture, *Skew-Zigzag Algebras*, Section 4, https://arxiv.org/abs/1509.08405, for the gauge
+C. Couture, _Skew-Zigzag Algebras_, Section 4, https://arxiv.org/abs/1509.08405, for the gauge
 relation on skew parameters and its cohomological classification.
 -/
 
@@ -63,7 +66,7 @@ namespace SkewZigzagParameter
 variable {k : Type w} [CommMonoid k] {V : Type u} {G : SimpleGraph V} {m : ℕ} [NeZero m]
   {x : Fin m → V}
 
-/-- The **monodromy** of a skew-zigzag parameter around a closed edge cycle `x`, a cyclically
+/-- The *monodromy* of a skew-zigzag parameter around a closed edge cycle {lean}`x`, a cyclically
 indexed family of vertices consecutive ones of which are adjacent: the product, over the vertices
 of the cycle, of the ratio from the edge along which the cycle arrives at a vertex to the edge
 along which it leaves.  It is unchanged by a gauge transform and is one for the constant
@@ -71,13 +74,13 @@ parameter, so it obstructs gauge triviality. -/
 def monodromy (c : SkewZigzagParameter k G) (hx : ∀ i : Fin m, G.Adj (x i) (x (i + 1))) : kˣ :=
   ∏ i : Fin m, c.ratio (hx i).symm (hx (i + 1))
 
-/-- **The monodromy is the product, over the vertices of the cycle, of the ratio between the
-edge along which the cycle arrives and the edge along which it leaves.** -/
+/-- *The monodromy is the product, over the vertices of the cycle, of the ratio between the
+edge along which the cycle arrives and the edge along which it leaves.* -/
 theorem monodromy_def (c : SkewZigzagParameter k G)
     (hx : ∀ i : Fin m, G.Adj (x i) (x (i + 1))) :
     monodromy c hx = ∏ i : Fin m, c.ratio (hx i).symm (hx (i + 1)) := (rfl)
 
-/-- **Changing the starting vertex of a closed edge cycle does not change its monodromy.** -/
+/-- *Changing the starting vertex of a closed edge cycle does not change its monodromy.* -/
 theorem monodromy_rotate (c : SkewZigzagParameter k G)
     (hx : ∀ i : Fin m, G.Adj (x i) (x (i + 1))) (n : Fin m) :
     monodromy (x := fun i => x (i + n)) c (fun i => by
@@ -91,7 +94,7 @@ theorem monodromy_rotate (c : SkewZigzagParameter k G)
       apply congrArg x
       abel_nf
 
-/-- **Reversing the orientation of a closed edge cycle inverts its monodromy.** -/
+/-- *Reversing the orientation of a closed edge cycle inverts its monodromy.* -/
 theorem monodromy_reverse (c : SkewZigzagParameter k G)
     (hx : ∀ i : Fin m, G.Adj (x i) (x (i + 1))) :
     monodromy (x := fun i => x (-i)) c (fun i => by
@@ -115,13 +118,13 @@ theorem monodromy_reverse (c : SkewZigzagParameter k G)
       apply congrArg x
       abel
 
-/-- **The constant parameter has trivial monodromy.** -/
+/-- *The constant parameter has trivial monodromy.* -/
 @[simp]
 theorem monodromy_one (hx : ∀ i : Fin m, G.Adj (x i) (x (i + 1))) :
     monodromy (1 : SkewZigzagParameter k G) hx = 1 :=
   Finset.prod_eq_one fun _ _ => one_ratio _ _
 
-/-- **The monodromy is a gauge invariant**: the backtrack scales a gauge transform contributes at
+/-- *The monodromy is a gauge invariant*: the backtrack scales a gauge transform contributes at
 a vertex of the cycle cancel against those it contributes at the neighbouring vertices. -/
 @[simp]
 theorem monodromy_gauge (c : SkewZigzagParameter k G)
@@ -135,14 +138,14 @@ theorem monodromy_gauge (c : SkewZigzagParameter k G)
   simp only [monodromy, gauge_ratio]
   rw [Finset.prod_mul_distrib, Finset.prod_div_distrib, hshift, div_self', mul_one]
 
-/-- **Gauge equivalent parameters have the same monodromy.** -/
+/-- *Gauge equivalent parameters have the same monodromy.* -/
 theorem monodromy_eq_of_isGaugeEquivalent {c c' : SkewZigzagParameter k G}
     (hc : c.IsGaugeEquivalent c') (hx : ∀ i : Fin m, G.Adj (x i) (x (i + 1))) :
     monodromy c hx = monodromy c' hx := by
   obtain ⟨u, rfl⟩ := isGaugeEquivalent_iff.mp hc
   rw [monodromy_gauge]
 
-/-- **A gauge-trivial parameter has trivial monodromy around every closed edge cycle.** -/
+/-- *A gauge-trivial parameter has trivial monodromy around every closed edge cycle.* -/
 theorem monodromy_eq_one_of_isGaugeEquivalent_one {c : SkewZigzagParameter k G}
     (hc : IsGaugeEquivalent (1 : SkewZigzagParameter k G) c)
     (hx : ∀ i : Fin m, G.Adj (x i) (x (i + 1))) : monodromy c hx = 1 := by
@@ -200,9 +203,9 @@ private theorem walkTransition_eq_one_of_monodromy_eq_one (c : SkewZigzagParamet
     exact transition_congr c _ _ (by rw [hd]; rfl) (by rw [hd, getVert_val_add_one, Fin.val_cast])
   rw [hprod, prod_transition_eq_inv_monodromy, hc, inv_one]
 
-/-- **A skew-zigzag parameter is gauge trivial exactly when its monodromy around every closed edge
-cycle is one.** This is the converse of `monodromy_eq_one_of_isGaugeEquivalent_one`, and holds on
-every graph, including disconnected graphs and graphs with isolated vertices. -/
+/-- *A skew-zigzag parameter is gauge trivial exactly when its monodromy around every closed edge
+cycle is one.* This is the converse of {name}`monodromy_eq_one_of_isGaugeEquivalent_one`, and holds
+on every graph, including disconnected graphs and graphs with isolated vertices. -/
 theorem isGaugeEquivalent_one_iff_monodromy_eq_one {c : SkewZigzagParameter k G} :
     IsGaugeEquivalent (1 : SkewZigzagParameter k G) c ↔
       ∀ (n : ℕ) [NeZero n] (y : Fin n → V) (hy : ∀ i : Fin n, G.Adj (y i) (y (i + 1))),
@@ -213,7 +216,7 @@ theorem isGaugeEquivalent_one_iff_monodromy_eq_one {c : SkewZigzagParameter k G}
   exact fun _ q ↦ (walkTransition_eq_holonomy c q).symm.trans
     (walkTransition_eq_one_of_monodromy_eq_one c hc q)
 
-/-- **The monodromy is a complete gauge invariant**: two skew-zigzag parameters are gauge
+/-- *The monodromy is a complete gauge invariant*: two skew-zigzag parameters are gauge
 equivalent exactly when they have the same monodromy around every closed edge cycle. -/
 theorem isGaugeEquivalent_iff_monodromy_eq {c c' : SkewZigzagParameter k G} :
     c.IsGaugeEquivalent c' ↔

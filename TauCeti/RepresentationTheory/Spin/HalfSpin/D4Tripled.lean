@@ -13,30 +13,35 @@ public import TauCeti.RepresentationTheory.Spin.Polarization.TypeD.RootBasis
 import TauCeti.Data.Finset.Basic
 import TauCeti.RepresentationTheory.Spin.Dimension
 import TauCeti.RepresentationTheory.Spin.HalfSpin.Weight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exterior half-spin basis in the tripled type-D4 representation
 
 The exterior basis of the split spin representation is indexed by subsets of four polarization
-coordinates. The last sixteen coordinates of the tripled type-`D₄` minuscule table carry the
+coordinates. The last sixteen coordinates of the tripled type-$`D_4` minuscule table carry the
 same weights. This file compares the two bases with all signs fixed.
 
 At a chain node, a root operator contracts one coordinate and creates the adjacent one. At the
 fork node it creates or contracts the adjacent final pair. In both cases the two exterior shuffle
-signs are equal, hence their product is `1`. Thus the standard exterior basis already agrees with
+signs are equal, hence their product is $`1`. Thus the standard exterior basis already agrees with
 the unsigned Chevalley basis of the tripled table; no diagonal sign correction is required.
 
 ## Main declarations
 
-* `SpinPolarizationData.d4SpinPlusBlockEquiv` and `d4SpinMinusBlockEquiv`: the even and odd
-  half-spin modules, identified with their separate eight-dimensional table blocks.
-* The associated `serreE`, `serreF`, and `serreH` theorems intertwine all three Chevalley
-  generators with the corresponding restricted tripled matrices.
+* {forward (full := TauCeti.SpinPolarizationData.d4SpinPlusBlockEquiv)}`SpinPolarizationData.d4SpinPlusBlockEquiv`
+  and {forward (full := TauCeti.SpinPolarizationData.d4SpinMinusBlockEquiv)}`d4SpinMinusBlockEquiv`:
+  the even and odd half-spin modules, identified with their separate eight-dimensional table blocks.
+* The associated {name (full := TauCeti.serreE)}`serreE`, {name (full := TauCeti.serreF)}`serreF`,
+  and {name (full := TauCeti.serreH)}`serreH` theorems intertwine all three Chevalley generators
+  with the corresponding restricted tripled matrices.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate IV.
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, Lecture 20.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate IV.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, Lecture 20.
 -/
 
 public section
@@ -111,41 +116,43 @@ private noncomputable def d4SpinMinusBasis :
         TauCeti.finrank_spinMinus P (P.W_ne_bot b), Module.finrank_eq_card_basis b]
       norm_num)
 
-/-- Even exterior subsets are exactly the indices of the `V(ϖ₄)` block in the tripled table. -/
+/-- Even exterior subsets are exactly the indices of the $`V(\varpi_4)` block in the tripled table.
+-/
 noncomputable def d4SpinPlusIndexEquiv :
     {s : Finset (Fin 4) // Even s.card} ≃ {a : Fin 24 // d4TripledSummand a = 2} :=
   (d4SpinIndexEquiv.subtypeEquiv fun s => by
       simp [d4TripledSummand_d4SpinIndex]).trans
     (Equiv.subtypeSubtypeEquivSubtype fun h => by omega)
 
-/-- Odd exterior subsets are exactly the indices of the `V(ϖ₃)` block in the tripled table. -/
+/-- Odd exterior subsets are exactly the indices of the $`V(\varpi_3)` block in the tripled table.
+-/
 noncomputable def d4SpinMinusIndexEquiv :
     {s : Finset (Fin 4) // Odd s.card} ≃ {a : Fin 24 // d4TripledSummand a = 1} :=
   (d4SpinIndexEquiv.subtypeEquiv fun s => by
       simp [d4TripledSummand_d4SpinIndex, Nat.not_even_iff_odd]).trans
     (Equiv.subtypeSubtypeEquivSubtype fun h => by omega)
 
-/-- The underlying tripled-table index of an even exterior subset is `d4SpinIndex`. -/
+/-- The underlying tripled-table index of an even exterior subset is {name}`d4SpinIndex`. -/
 @[simp]
 theorem coe_d4SpinPlusIndexEquiv (s : {s : Finset (Fin 4) // Even s.card}) :
     (d4SpinPlusIndexEquiv s : Fin 24) = d4SpinIndex s := by
   simp [d4SpinPlusIndexEquiv]
 
-/-- The underlying tripled-table index of an odd exterior subset is `d4SpinIndex`. -/
+/-- The underlying tripled-table index of an odd exterior subset is {name}`d4SpinIndex`. -/
 @[simp]
 theorem coe_d4SpinMinusIndexEquiv (s : {s : Finset (Fin 4) // Odd s.card}) :
     (d4SpinMinusIndexEquiv s : Fin 24) = d4SpinIndex s := by
   simp [d4SpinMinusIndexEquiv]
 
 /-- The even half-spin module in four polarization coordinates, written in the coordinates of
-the `V(ϖ₄)` block of the tripled type-`D₄` weight table. -/
+the $`V(\varpi_4)` block of the tripled type-$`D_4` weight table. -/
 noncomputable def d4SpinPlusBlockEquiv :
     spinPlus Q P ≃ₗ[ℚ] ({a : Fin 24 // d4TripledSummand a = 2} → ℚ) :=
   (P.d4SpinPlusBasis b).equivFun.trans
     (LinearEquiv.piCongrLeft' ℚ (fun _ ↦ ℚ) d4SpinPlusIndexEquiv)
 
 /-- The odd half-spin module in four polarization coordinates, written in the coordinates of
-the `V(ϖ₃)` block of the tripled type-`D₄` weight table. -/
+the $`V(\varpi_3)` block of the tripled type-$`D_4` weight table. -/
 noncomputable def d4SpinMinusBlockEquiv :
     spinMinus Q P ≃ₗ[ℚ] ({a : Fin 24 // d4TripledSummand a = 1} → ℚ) :=
   (P.d4SpinMinusBasis b).equivFun.trans
@@ -407,7 +414,7 @@ private theorem d4SpinPlusBlockEquiv_serreF_exteriorBasis (hline : P.line = ⊥)
 
 
 /-- The even half-spin coordinate equivalence intertwines each positive simple-root operator with
-the raising matrix on the `V(ϖ₄)` block of the tripled table. -/
+the raising matrix on the $`V(\varpi_4)` block of the tripled table. -/
 @[simp]
 theorem d4SpinPlusBlockEquiv_serreE (hline : P.line = ⊥) (i : Fin 4)
     (x : spinPlus Q P) :
@@ -428,7 +435,7 @@ theorem d4SpinPlusBlockEquiv_serreE (hline : P.line = ⊥) (i : Fin 4)
     P.d4SpinPlusBlockEquiv_serreE_exteriorBasis b hline i s
 
 /-- The even half-spin coordinate equivalence intertwines each negative simple-root operator with
-the lowering matrix on the `V(ϖ₄)` block of the tripled table. -/
+the lowering matrix on the $`V(\varpi_4)` block of the tripled table. -/
 @[simp]
 theorem d4SpinPlusBlockEquiv_serreF (hline : P.line = ⊥) (i : Fin 4)
     (x : spinPlus Q P) :
@@ -471,7 +478,7 @@ private theorem d4SpinPlusBlockEquiv_serreH_exteriorBasis (hline : P.line = ⊥)
       coe_d4SpinPlusIndexEquiv i s
 
 /-- The even half-spin coordinate equivalence intertwines each Cartan generator with the diagonal
-weight matrix on the `V(ϖ₄)` block of the tripled table. -/
+weight matrix on the $`V(\varpi_4)` block of the tripled table. -/
 @[simp]
 theorem d4SpinPlusBlockEquiv_serreH (hline : P.line = ⊥) (i : Fin 4)
     (x : spinPlus Q P) :
@@ -574,7 +581,7 @@ private theorem d4SpinMinusBlockEquiv_serreF_exteriorBasis (hline : P.line = ⊥
       (fun i s hs ↦ (odd_card_typeDSpinReflection_iff i s).2 hs) i s
 
 /-- The odd half-spin coordinate equivalence intertwines each positive simple-root operator with
-the raising matrix on the `V(ϖ₃)` block of the tripled table. -/
+the raising matrix on the $`V(\varpi_3)` block of the tripled table. -/
 @[simp]
 theorem d4SpinMinusBlockEquiv_serreE (hline : P.line = ⊥) (i : Fin 4)
     (x : spinMinus Q P) :
@@ -595,7 +602,7 @@ theorem d4SpinMinusBlockEquiv_serreE (hline : P.line = ⊥) (i : Fin 4)
     P.d4SpinMinusBlockEquiv_serreE_exteriorBasis b hline i s
 
 /-- The odd half-spin coordinate equivalence intertwines each negative simple-root operator with
-the lowering matrix on the `V(ϖ₃)` block of the tripled table. -/
+the lowering matrix on the $`V(\varpi_3)` block of the tripled table. -/
 @[simp]
 theorem d4SpinMinusBlockEquiv_serreF (hline : P.line = ⊥) (i : Fin 4)
     (x : spinMinus Q P) :
@@ -638,7 +645,7 @@ private theorem d4SpinMinusBlockEquiv_serreH_exteriorBasis (hline : P.line = ⊥
       coe_d4SpinMinusIndexEquiv i s
 
 /-- The odd half-spin coordinate equivalence intertwines each Cartan generator with the diagonal
-weight matrix on the `V(ϖ₃)` block of the tripled table. -/
+weight matrix on the $`V(\varpi_3)` block of the tripled table. -/
 @[simp]
 theorem d4SpinMinusBlockEquiv_serreH (hline : P.line = ⊥) (i : Fin 4)
     (x : spinMinus Q P) :

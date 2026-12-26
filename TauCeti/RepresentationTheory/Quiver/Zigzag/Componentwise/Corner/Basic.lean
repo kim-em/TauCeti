@@ -8,17 +8,19 @@ module
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Componentwise.Multiplication
 public import TauCeti.RingTheory.Idempotents.Corner.Basic
 
+set_option doc.verso true
+
 /-!
 # Corners of the componentwise zigzag algebra
 
-For distinct nonadjacent vertices `i, j` of a finite simple graph, the corner
-`e_i Z e_j` of the componentwise zigzag algebra is zero, including when either
+For distinct nonadjacent vertices $`i, j` of a finite simple graph, the corner
+$`e_i Z e_j` of the componentwise zigzag algebra is zero, including when either
 vertex is isolated. These corners enter the calculation of tensor products
 of the vertex projective bimodules. The diagonal corner is spanned by
 the vertex and its volume vector; its coordinates give the two middle
 summands in the self-tensor calculation used for inverse braid complexes.
 
-See Huerfano--Khovanov, *A category for the adjoint representation*.
+See Huerfano--Khovanov, _A category for the adjoint representation_.
 -/
 
 public section

@@ -8,26 +8,30 @@ module
 public import TauCeti.MeasureTheory.Group.HaarMeasureWithValues.Convolution.Idempotented
 public import TauCeti.RepresentationTheory.Smooth.Hecke.Module
 import TauCeti.RingTheory.Idempotented.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Recovering a smooth representation from a Hecke module
 
-An idempotented Hecke algebra acts on a nondegenerate module `M`. If `e · m = m` for a
-local unit `e`, the group action is `g · m = (λ_g e) · m`, where `λ_g e` is the left
-translate of `e`. Left translation commutes with right convolution, so this action
-uses the multiplication equivalence `H ⊗[H] M ≃ M` and is independent of the local unit.
-The open stabilizer of `e` fixes `m`, giving a smooth representation.
+An idempotented Hecke algebra acts on a nondegenerate module $`M`. If $`e \cdot m = m` for a local
+unit $`e`, the group action is $`g \cdot m = (\lambda_g e) \cdot m`, where $`\lambda_g e` is the
+left translate of $`e`. Left translation commutes with right convolution, so this action uses the
+multiplication equivalence $`H \otimes_{H} M \simeq M` and is independent of the local unit. The
+open stabilizer of $`e` fixes $`m`, giving a smooth representation.
 
-* `TauCeti.HaarMeasureWithValues.representationOfHeckeModule` reconstructs the group action.
-* `TauCeti.HaarMeasureWithValues.heckeModuleEquivalence` identifies smooth representations
+* {forward}`TauCeti.HaarMeasureWithValues.representationOfHeckeModule` reconstructs the group
+  action.
+* {forward}`TauCeti.HaarMeasureWithValues.heckeModuleEquivalence` identifies smooth representations
   with nondegenerate Hecke modules by integration and reconstruction. Its unit and counit
   act as the identity on the underlying vectors.
 
 ## References
 
-* J. Bernstein, *Representations of p-adic groups*, Harvard lectures 1992, written by
+* J. Bernstein, _Representations of p-adic groups_, Harvard lectures 1992, written by
   K. Rumelhart, Chapter I, §2.1, Theorem 2 and Lemma 4, pp. 12–13.
-* C. J. Bushnell and G. Henniart, *The Local Langlands Conjecture for GL(2)*,
+* C. J. Bushnell and G. Henniart, _The Local Langlands Conjecture for GL(2)_,
   Springer, 2006, §4.2, Proposition 2, pp. 36–37.
 -/
 
@@ -65,7 +69,7 @@ private theorem translatedAction_apply (g : G) (f : HeckeAlgebra μ) (m : M) :
 
 variable [IsIdempotented (HeckeAlgebra μ)] (hM : IsNondegenerate A (HeckeAlgebra μ) M)
 
-/-- The operator acting on `f · m` by the left translate of `f` acting on `m`. -/
+/-- The operator acting on $`f \cdot m` by the left translate of $`f` acting on $`m`. -/
 private def representationOfHeckeModuleOp (g : G) : Module.End A M :=
   (TensorOverSelf.lift (translatedAction μ g) fun f h m ↦ by
     simp only [translatedAction_apply, HeckeAlgebra.toCompactlySupported_mul,
@@ -110,7 +114,7 @@ def representationOfHeckeModule : Representation A G M where
     rw [mul_apply_eq_comp, key (g * h), key h, representationOfHeckeModuleOp_apply_smul]
     simp
 
-/-- Acting by `g` on `f · m` translates the test function `f` on the left. -/
+/-- Acting by {lean}`g` on $`f \cdot m` translates the test function {lean}`f` on the left. -/
 theorem representationOfHeckeModule_apply_smul (g : G) (f : HeckeAlgebra μ) (m : M) :
     representationOfHeckeModule μ hM g ((f : Unitization A (HeckeAlgebra μ)) • m) =
       (↑(HeckeAlgebra.ofCompactlySupported (μ := μ)
@@ -118,8 +122,8 @@ theorem representationOfHeckeModule_apply_smul (g : G) (f : HeckeAlgebra μ) (m 
         Unitization A (HeckeAlgebra μ)) • m :=
   representationOfHeckeModuleOp_apply_smul μ hM g f m
 
-/-- If `e` fixes `m`, then `g` acts on `m` by the translate of `e`. In particular,
-for `e = e_U` the acting function is the indicator of `gU` divided by its volume. -/
+/-- If {lean}`e` fixes {lean}`m`, then {lean}`g` acts on {lean}`m` by the translate of {lean}`e`. In
+particular, for $`e = e_U` the acting function is the indicator of $`gU` divided by its volume. -/
 theorem representationOfHeckeModule_apply_of_smul_eq (g : G) {e : HeckeAlgebra μ} {m : M}
     (he : (e : Unitization A (HeckeAlgebra μ)) • m = m) :
     representationOfHeckeModule μ hM g m =
@@ -129,8 +133,8 @@ theorem representationOfHeckeModule_apply_of_smul_eq (g : G) {e : HeckeAlgebra �
   conv_lhs => rw [← he]
   exact representationOfHeckeModule_apply_smul μ hM g e m
 
-/-- On the image of the normalized indicator of `U`, the action of `g` is given by the
-indicator of the left coset `gU`, scaled by the inverse of the volume of `U`. -/
+/-- On the image of the normalized indicator of {lean}`U`, the action of {lean}`g` is given by the
+indicator of the left coset $`gU`, scaled by the inverse of the volume of {lean}`U`. -/
 theorem representationOfHeckeModule_apply_normalizedIndicator_smul (g : G) (U : OpenSubgroup G)
     (hU : IsCompact (U : Set G)) (hvol : IsUnit (μ (U.toCompactOpens hU))) (m : M) :
     representationOfHeckeModule μ hM g
@@ -156,7 +160,7 @@ instance isSmooth_representationOfHeckeModule : (representationOfHeckeModule μ 
     rw [hg]
     exact he
 
-/-- Evaluating a test function by acting on `m` intertwines left translation with
+/-- Evaluating a test function by acting on {lean}`m` intertwines left translation with
 the reconstructed group action. -/
 private def moduleActionIntertwiningMap (m : M) :
     (compactlySupportedRep A G G A).IntertwiningMap (representationOfHeckeModule μ hM) where
@@ -229,7 +233,7 @@ underlying coefficient module and equips it with the reconstructed action of the
   map_id _ := rfl
   map_comp _ _ := rfl
 
-/-- The group action on the object of `smoothRepOfHeckeModuleFunctor` is the reconstructed
+/-- The group action on the object of {name}`smoothRepOfHeckeModuleFunctor` is the reconstructed
 action on the original module. -/
 @[simp]
 theorem smoothRepOfHeckeModuleFunctor_obj_ρ (M : NondegMod.{w} A (HeckeAlgebra μ)) :

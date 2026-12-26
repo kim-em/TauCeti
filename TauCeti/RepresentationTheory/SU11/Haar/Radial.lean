@@ -11,28 +11,36 @@ import Mathlib.Analysis.SpecialFunctions.Arsinh
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.MeasureTheory.Function.JacobianOneDim
 import TauCeti.MeasureTheory.Integral.Dilation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The radial part of the shell measure of `SU(1,1)`
+# The radial part of the shell measure of $`\operatorname{SU}(1,1)`
 
-In polar coordinates on both entries of a column, with radii `x, y > 0`, the shell
-`0 < ‖z₀‖² - ‖z₁‖² < 1` of `TauCeti/RepresentationTheory/SU11/Haar/Shell.lean` is the region
-`0 < x² - y² < 1`, and the normalized column has second radius `q = y / √(x² - y²)`. This file
-computes the integral over that region, with the polar weight `x y dx dy`, of a function of `q`:
-in the boost parameter `t` with `q = sinh (t / 2)` it is `16⁻¹ ∫ sinh t f (sinh (t / 2)) dt` over
-`t > 0`, with the radial density of the Haar measure of `SU(1,1)` in Euler angles. The
-substitutions are `s = x² - y²`, then `y = √s q`, then `q = sinh (t / 2)`; each of them is a
-theorem for an arbitrary function `f : ℝ → ℝ≥0∞`.
+In polar coordinates on both entries of a column, with radii $`x, y > 0`, the shell
+$`0 < \|z_0\|^2 - \|z_1\|^2 < 1` of {module -checked}`TauCeti.RepresentationTheory.SU11.Haar.Shell`
+is the region $`0 < x^2 - y^2 < 1`, and the normalized column has second radius
+$`q = y / \sqrt{x^2 - y^2}`. This file computes the integral over that region, with the polar weight
+$`x \, y \, dx \, dy`, of a function of $`q`: in the boost parameter $`t` with
+$`q = \operatorname{sinh}(t / 2)` it is
+$`16^{-1} \int \operatorname{sinh}(t) f(\operatorname{sinh}(t / 2)) \, dt` over $`t > 0`, with the
+radial density of the Haar measure of $`\operatorname{SU}(1,1)` in Euler angles. The substitutions
+are $`s = x^2 - y^2`, then $`y = \sqrt{s} q`, then $`q = \operatorname{sinh}(t / 2)`; each of them
+is a theorem for an arbitrary function $`f : \mathbb{R} \to \mathbb{R}\ge0\infty`.
 
 ## Main results
 
-* `TauCeti.SU11.lintegral_shell_first_radius`: the substitution `s = x² - y²` in the first radius.
-* `TauCeti.SU11.lintegral_shell_second_radius`: the substitution `y = √s q` in the second radius.
-* `TauCeti.SU11.lintegral_radius_eq_lintegral_boost`: the substitution `q = sinh (t / 2)`.
-* `TauCeti.SU11.lintegral_shell_radii`: the three together.
+* {forward}`TauCeti.SU11.lintegral_shell_first_radius`: the substitution $`s = x^2 - y^2` in the
+  first radius.
+* {forward}`TauCeti.SU11.lintegral_shell_second_radius`: the substitution $`y = \sqrt{s} q` in the
+  second radius.
+* {forward}`TauCeti.SU11.lintegral_radius_eq_lintegral_boost`: the substitution
+  $`q = \operatorname{sinh}(t / 2)`.
+* {forward}`TauCeti.SU11.lintegral_shell_radii`: the three together.
 
-Adapted from B. Braams, `lean-SFVK`, `SFVK/SU11/Coordinates.lean`
-<https://github.com/bjbraams/lean-SFVK>.
+Adapted from B. Braams, [bjbraams/lean-SFVK](https://github.com/bjbraams/lean-SFVK), the file
+SFVK/SU11/Coordinates.lean {url}`https://github.com/bjbraams/lean-SFVK`.
 -/
 
 public section
@@ -42,7 +50,7 @@ open scoped ENNReal
 
 namespace TauCeti.SU11
 
-/-- The substitution `s = x² - y²` in the first radius. -/
+/-- The substitution $`s = x^2 - y^2` in the first radius. -/
 theorem lintegral_shell_first_radius (y : ℝ) (f : ℝ → ℝ≥0∞) :
     (∫⁻ x in Ioo y (Real.sqrt (1 + y ^ 2)),
       ENNReal.ofReal x * ENNReal.ofReal y * f (y / Real.sqrt (x ^ 2 - y ^ 2))) =
@@ -70,7 +78,7 @@ theorem lintegral_shell_first_radius (y : ℝ) (f : ℝ → ℝ≥0∞) :
     simpa only [Nat.cast_ofNat, Nat.reduceSub, pow_one] using
       ((hasDerivAt_pow 2 x).sub_const (y ^ 2)).hasDerivWithinAt
 
-/-- The substitution `y = √s q` in the second radius. -/
+/-- The substitution $`y = \sqrt{s} q` in the second radius. -/
 theorem lintegral_shell_second_radius {s : ℝ} (hs : 0 < s) (f : ℝ → ℝ≥0∞) :
     (∫⁻ y in Ioi (0 : ℝ), ENNReal.ofReal (y / 2) * f (y / Real.sqrt s)) =
       ENNReal.ofReal (s / 2) * ∫⁻ q in Ioi (0 : ℝ), ENNReal.ofReal q * f q := by
@@ -93,7 +101,8 @@ theorem lintegral_shell_second_radius {s : ℝ} (hs : 0 < s) (f : ℝ → ℝ≥
   simp only [hq, mul_assoc, lintegral_const_mul' _ _ ENNReal.ofReal_ne_top] at h
   rw [h, ← mul_assoc, hconst]
 
-/-- The substitution `q = sinh (t / 2)` from the normalized radius to the boost parameter. -/
+/-- The substitution $`q = \operatorname{sinh}(t / 2)` from the normalized radius to the boost
+parameter. -/
 theorem lintegral_radius_eq_lintegral_boost (f : ℝ → ℝ≥0∞) :
     (∫⁻ q in Ioi (0 : ℝ), ENNReal.ofReal q * f q) =
       ENNReal.ofReal 4⁻¹ *
@@ -122,7 +131,8 @@ theorem lintegral_radius_eq_lintegral_boost (f : ℝ → ℝ≥0∞) :
     simpa only [div_eq_mul_inv, one_mul, mul_comm, id_eq] using
       ((hasDerivAt_id t).div_const 2).sinh.hasDerivWithinAt
 
-/-- The radial part of the shell measure in polar coordinates is `16⁻¹ sinh t dt`. -/
+/-- The radial part of the shell measure in polar coordinates is
+$`16^{-1} \operatorname{sinh}(t) \, dt`. -/
 theorem lintegral_shell_radii {f : ℝ → ℝ≥0∞} (hf : Measurable f) :
     (∫⁻ y in Ioi (0 : ℝ), ∫⁻ x in Ioo y (Real.sqrt (1 + y ^ 2)),
       ENNReal.ofReal x * ENNReal.ofReal y * f (y / Real.sqrt (x ^ 2 - y ^ 2))) =

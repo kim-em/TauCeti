@@ -8,16 +8,19 @@ module
 public import TauCeti.RepresentationTheory.ClassicalGroups.Volume
 public import TauCeti.RepresentationTheory.SU2.Basic
 import TauCeti.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup.SpecialUnitary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Defining representations of subgroups of `SU(2)`
+# Defining representations of subgroups of $`\operatorname{SU}(2)`
 
-`Subgroup.su2DefiningRepresentation` restricts `TauCeti.stdSLRep` along the inclusion through
-`Matrix.specialUnitaryGroup.toSL`. The action is matrix-vector multiplication
-(`Subgroup.su2DefiningRepresentation_apply_apply`), is faithful
-(`Subgroup.su2DefiningRepresentation_injective`), preserves the determinant form
-(`Subgroup.detRowAlternating_compLinearMap_su2DefiningRepresentation`), and has determinant one
-(`Subgroup.det_su2DefiningRepresentation`).
+{forward}`Subgroup.su2DefiningRepresentation` restricts {name}`TauCeti.stdSLRep` along the inclusion
+through {name}`Matrix.specialUnitaryGroup.toSL`. The action is matrix-vector multiplication
+({forward}`Subgroup.su2DefiningRepresentation_apply_apply`), is faithful
+({forward}`Subgroup.su2DefiningRepresentation_injective`), preserves the determinant form
+({forward}`Subgroup.detRowAlternating_compLinearMap_su2DefiningRepresentation`), and has determinant
+one ({forward}`Subgroup.det_su2DefiningRepresentation`).
 -/
 
 public section
@@ -27,12 +30,13 @@ namespace Subgroup
 open TauCeti TauCeti.SU2
 open scoped Matrix
 
-/-- The defining action of a subgroup `H` of `SU(2)` on `Fin 2 → ℂ`, obtained by restricting
-`TauCeti.stdSLRep` along `Matrix.specialUnitaryGroup.toSL` and the subgroup inclusion. -/
+/-- The defining action of a subgroup {lean}`H` of $`\operatorname{SU}(2)` on {lean}`Fin 2 → ℂ`,
+obtained by restricting {name}`TauCeti.stdSLRep` along {name}`Matrix.specialUnitaryGroup.toSL` and
+the subgroup inclusion. -/
 noncomputable def su2DefiningRepresentation (H : Subgroup SU2) : Representation ℂ H (Fin 2 → ℂ) :=
   (stdSLRep ℂ 2).comp (Matrix.specialUnitaryGroup.toSL.comp H.subtype)
 
-/-- A subgroup element acts in `su2DefiningRepresentation` by multiplying the vector by its
+/-- A subgroup element acts in {name}`su2DefiningRepresentation` by multiplying the vector by its
 underlying matrix. -/
 @[simp]
 theorem su2DefiningRepresentation_apply_apply {H : Subgroup SU2} (g : H) (v : Fin 2 → ℂ) :
@@ -41,22 +45,23 @@ theorem su2DefiningRepresentation_apply_apply {H : Subgroup SU2} (g : H) (v : Fi
   simp only [MonoidHom.comp_apply, stdSLRep_apply_apply,
     Matrix.specialUnitaryGroup.coe_toSL, Subgroup.subtype_apply]
 
-/-- The defining action of a subgroup of `SU(2)` is faithful: distinct subgroup elements
-act by distinct linear maps. -/
+/-- The defining action of a subgroup of $`\operatorname{SU}(2)` is faithful: distinct subgroup
+elements act by distinct linear maps. -/
 theorem su2DefiningRepresentation_injective (H : Subgroup SU2) :
     Function.Injective H.su2DefiningRepresentation :=
   (stdSLRep_injective ℂ 2).comp
     (Matrix.specialUnitaryGroup.toSL_injective.comp Subtype.val_injective)
 
-/-- The defining action of a subgroup of `SU(2)` preserves `Matrix.detRowAlternating`, as it
-factors through the standard action of `SL₂(ℂ)`. -/
+/-- The defining action of a subgroup of $`\operatorname{SU}(2)` preserves
+{name}`Matrix.detRowAlternating`, as it factors through the standard action of
+$`\operatorname{SL}_2(\mathbb{C})`. -/
 @[simp]
 theorem detRowAlternating_compLinearMap_su2DefiningRepresentation {H : Subgroup SU2} (g : H) :
     Matrix.detRowAlternating.compLinearMap (H.su2DefiningRepresentation g) =
       Matrix.detRowAlternating := by
   rw [su2DefiningRepresentation, detRowAlternating_compLinearMap_stdSLRep_comp]
 
-/-- **The defining representation of a subgroup of `SU(2)` has determinant one.** -/
+/-- *The defining representation of a subgroup of $`\operatorname{SU}(2)` has determinant one.* -/
 @[simp]
 theorem det_su2DefiningRepresentation {H : Subgroup SU2} (g : H) :
     LinearMap.det (H.su2DefiningRepresentation g) = 1 := by

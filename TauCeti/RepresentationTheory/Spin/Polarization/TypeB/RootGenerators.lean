@@ -8,50 +8,55 @@ module
 public import TauCeti.Algebra.Lie.Orthogonal.TypeB.Root.Generators
 public import TauCeti.RepresentationTheory.Spin.IntegralLattice
 public import TauCeti.RepresentationTheory.Spin.Polarization.TypeB.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The type-`B` root vectors as quadratic Clifford elements
+# The type-$`B` root vectors as quadratic Clifford elements
 
-`TauCeti.SpinPolarizationData.typeBQuadraticEquiv` identifies the split type-`B` matrix algebra
-`LieAlgebra.Orthogonal.typeB ι K` with the quadratic elements of the Clifford algebra of an odd
-polarization. This file evaluates that identification on the Bourbaki-numbered root and coroot
-matrices of `TauCeti/Algebra/Lie/Orthogonal/TypeB/Root/Generators.lean`, and reads off what the
-resulting Clifford elements do to the coordinate integral lattice of the spinor module.
+{name}`TauCeti.SpinPolarizationData.typeBQuadraticEquiv` identifies the split type-$`B` matrix
+algebra {name}`LieAlgebra.Orthogonal.typeB` applied to $`ι` and $`K` with the quadratic elements of
+the Clifford algebra of an odd polarization. This file evaluates that identification on the
+Bourbaki-numbered root and coroot matrices of
+{module}`TauCeti.Algebra.Lie.Orthogonal.TypeB.Root.Generators`, and reads off what the resulting
+Clifford elements do to the coordinate integral lattice of the spinor module.
 
 Each of the three numbered root vectors is a single Clifford bivector of two vectors of the odd
 hyperbolic basis:
 
-```text
+```
 e_{εᵢ-εⱼ} ↦ β(wᵢ, w'ⱼ),      e_{εᵢ} ↦ β(wᵢ, z),      f_{εᵢ} ↦ β(z, w'ᵢ),
 ```
 
-with `wᵢ` the `i`-th basis vector of the first isotropic summand, `w'ᵢ` its polar dual, and `z` the
-quadratic-unit remainder vector. The middle assignment is where the normalization of the type-`B`
-short root vector is checked: `LieAlgebra.Orthogonal.JB` gives the remainder vector polar
-self-pairing `2`, and that `2` is exactly the coefficient carried by the integral short-root matrix
-`2 Eᵢ₀ - E₀₋ᵢ`, so the bivector of the *unscaled* pair `(wᵢ, z)` is its image.
+with $`w_i` the $`i`-th basis vector of the first isotropic summand, $`w'_i` its polar dual, and
+$`z` the quadratic-unit remainder vector. The middle assignment is where the normalization of the
+type-$`B` short root vector is checked: {name}`LieAlgebra.Orthogonal.JB` gives the remainder vector
+polar self-pairing $`2`, and that $`2` is exactly the coefficient carried by the integral short-root
+matrix $`2 E_{i0} - E_{0-i}`, so the bivector of the _unscaled_ pair $`(w_i, z)` is its image.
 
 The two coroots are not single bivectors but combinations of the diagonal ones
-`H i = β(wᵢ, w'ᵢ)`: the short coroot is `2 • H i` and the coroot of `εᵢ - εⱼ` is `H i - H j`.
+$`H i = \beta(w_i, w'_i)`: the short coroot is $`2 \cdot H i` and the coroot of
+$`\varepsilon_i - \varepsilon_j` is $`H i - H j`.
 
 Two consequences make these elements usable as Chevalley generators on the spinor lattice.
 
-They square to zero in the Clifford algebra. The square of the bivector of two orthogonal vectors
-is the scalar `-(Q a * Q b)`, and each of the three pairs above contains an isotropic vector, so
+They square to zero in the Clifford algebra. The square of the bivector of two orthogonal vectors is
+the scalar $`-(Q(a) \cdot Q(b))`, and each of the three pairs above contains an isotropic vector, so
 the root vectors act on the spinor module as square-zero operators. Their divided powers therefore
-reduce to `1` and to the operator itself, and no denominator ever appears, even though the
-type-`B` short root vector is *not* square-zero in the vector representation, where its divided
-square `TauCeti.typeBShortRootDividedSquare` is a nonzero matrix.
+reduce to $`1` and to the operator itself, and no denominator ever appears, even though the
+type-$`B` short root vector is _not_ square-zero in the vector representation, where its divided
+square {name}`TauCeti.typeBShortRootDividedSquare` is a nonzero matrix.
 
-They preserve the coordinate integral lattice. For a root vector this is immediate from the
-product form: each factor is one of the three primitive integral operators — creation,
-annihilation, and the parity operator of a remainder vector of unit quadratic norm. A coroot is
-not a single such product. The spinor weights are half-integral in the `ε` coordinates, and
-correspondingly a single diagonal bivector is a creation-annihilation product less the scalar
-`⅟2`, so it is *not* integral. What clears the halves is that the short coroot doubles one
-diagonal bivector while the coroot of `εᵢ - εⱼ` subtracts two of them; each combination is then
-again an integral polynomial in the primitive operators, and acts on the exterior basis by `±1`,
-respectively by `0` or `±1`. Half-integral weights that are integral on the coroots are exactly
+They preserve the coordinate integral lattice. For a root vector this is immediate from the product
+form: each factor is one of the three primitive integral operators — creation, annihilation, and the
+parity operator of a remainder vector of unit quadratic norm. A coroot is not a single such product.
+The spinor weights are half-integral in the $`\varepsilon` coordinates, and correspondingly a single
+diagonal bivector is a creation-annihilation product less the scalar {lean}`(⅟2 : ℚ)`, so it is
+_not_ integral. What clears the halves is that the short coroot doubles one diagonal bivector while
+the coroot of $`\varepsilon_i - \varepsilon_j` subtracts two of them; each combination is then again
+an integral polynomial in the primitive operators, and acts on the exterior basis by $`\pm1`,
+respectively by $`0` or $`\pm1`. Half-integral weights that are integral on the coroots are exactly
 what makes the spinor lattice available to the simply connected form and not to the adjoint one.
 
 Nothing here constructs a group scheme or asserts reductivity, and no divided-power structure is
@@ -59,31 +64,41 @@ introduced: the statements are about the Clifford elements and their action on t
 
 ## Main results
 
-* `TauCeti.SpinPolarizationData.typeBQuadraticEquiv_typeBDifferenceRootGenerator`,
-  `TauCeti.SpinPolarizationData.typeBQuadraticEquiv_typeBShortRootGenerator` and
-  `TauCeti.SpinPolarizationData.typeBQuadraticEquiv_typeBShortNegativeRootGenerator`: the three
-  numbered root vectors are the displayed Clifford bivectors.
-* `TauCeti.SpinPolarizationData.typeBQuadraticEquiv_typeBDiagonalMatrix_single`,
-  `TauCeti.SpinPolarizationData.typeBQuadraticEquiv_typeBShortCorootGenerator` and
-  `TauCeti.SpinPolarizationData.typeBQuadraticEquiv_typeBDifferenceCorootGenerator`: the diagonal
-  Cartan generators are the corresponding combinations of diagonal bivectors.
-* The `typeBQuadraticEquiv_typeBSimple...` theorems specialize these formulas to the terminal
-  short node and the nonfinal long nodes in Bourbaki order.
-* `TauCeti.SpinPolarizationData.spinAction_typeBQuadraticEquiv_typeBShortCorootGenerator_basis`
+* {forward}`TauCeti.SpinPolarizationData.typeBQuadraticEquiv_typeBDifferenceRootGenerator`,
+  {forward}`TauCeti.SpinPolarizationData.typeBQuadraticEquiv_typeBShortRootGenerator` and
+  {forward}`TauCeti.SpinPolarizationData.typeBQuadraticEquiv_typeBShortNegativeRootGenerator`: the
+  three numbered root vectors are the displayed Clifford bivectors.
+* {forward}`TauCeti.SpinPolarizationData.typeBQuadraticEquiv_typeBDiagonalMatrix_single`,
+  {forward}`TauCeti.SpinPolarizationData.typeBQuadraticEquiv_typeBShortCorootGenerator` and
+  {forward}`TauCeti.SpinPolarizationData.typeBQuadraticEquiv_typeBDifferenceCorootGenerator`: the
+  diagonal Cartan generators are the corresponding combinations of diagonal bivectors.
+* The six theorems
+  {forward}`TauCeti.SpinPolarizationData.typeBQuadraticEquiv_typeBSimpleRootGenerator_last`,
+  {forward}`TauCeti.SpinPolarizationData.typeBQuadraticEquiv_typeBSimpleRootGenerator_castSucc`,
+  {forward}`TauCeti.SpinPolarizationData.typeBQuadraticEquiv_typeBSimpleNegativeRootGenerator_last`,
+  {forward}`TauCeti.SpinPolarizationData.typeBQuadraticEquiv_typeBSimpleNegativeRootGenerator_castSucc`,
+  {forward}`TauCeti.SpinPolarizationData.typeBQuadraticEquiv_typeBSimpleCorootGenerator_last` and
+  {forward}`TauCeti.SpinPolarizationData.typeBQuadraticEquiv_typeBSimpleCorootGenerator_castSucc`
+  specialize these formulas to the terminal short node and the nonfinal long nodes in Bourbaki
+  order.
+* {forward}`TauCeti.SpinPolarizationData.spinAction_typeBQuadraticEquiv_typeBShortCorootGenerator_basis`
   and its difference-root counterpart: the coroots act on the exterior basis by integers.
-* `TauCeti.SpinPolarizationData.typeBQuadraticEquiv_typeBDifferenceRootGenerator_mul_self` and its
-  two short counterparts: the root vectors square to zero in the Clifford algebra.
-* The five `mem_integralSpinActionSubring` statements, one for each numbered root vector and
-  coroot: every generator preserves the coordinate integral lattice.
+* {forward}`TauCeti.SpinPolarizationData.typeBQuadraticEquiv_typeBDifferenceRootGenerator_mul_self`
+  and its two short counterparts: the root vectors square to zero in the Clifford algebra.
+* The five
+  {name (full := TauCeti.SpinPolarizationData.mem_integralSpinActionSubring)}`mem_integralSpinActionSubring`
+  statements, one for each numbered root vector and coroot: every generator preserves the coordinate
+  integral lattice.
 
 ## References
 
-* C. Chevalley, *The Algebraic Theory of Spinors*, Chapter II.
-* R. W. Carter, *Simple Groups of Lie Type*, Section 4.2, for the integral normalization of the
+* C. Chevalley, _The Algebraic Theory of Spinors_, Chapter II.
+* R. W. Carter, _Simple Groups of Lie Type_, Section 4.2, for the integral normalization of the
   short-root operators.
-* N. Bourbaki, *Groupes et algèbres de Lie*, Chapters 4--6, Planche II, for the numbering.
+* N. Bourbaki, _Groupes et algèbres de Lie_, Chapters 4--6, Planche II, for the numbering.
 * The basis-extensionality proof architecture is adapted from
-  `SpinPolarizationData.typeDQuadraticEquiv_typeDDiagonalMatrix_single` in
+  {name (scope := "TauCeti.RepresentationTheory.Spin.Polarization.TypeD.Basic")}`TauCeti.SpinPolarizationData.typeDQuadraticEquiv_typeDDiagonalMatrix_single`
+  in
   [`TauCeti.RepresentationTheory.Spin.Polarization.TypeD.Basic`](https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/RepresentationTheory/Spin/Polarization/TypeD/Basic.lean).
 -/
 
@@ -108,7 +123,7 @@ variable {K : Type u} [Field K] {V : Type v} [AddCommGroup V] [Module K V]
 
 /-- Recognizing a quadratic Clifford element as the bivector of two vectors, from the action of
 the corresponding matrix on the odd hyperbolic basis. This is
-`CliffordAlgebra.quadraticLieSubalgebra_eq_bivector_of_lie_ι` read through the type-`B`
+{name}`CliffordAlgebra.quadraticLieSubalgebra_eq_bivector_of_lie_ι` read through the type-$`B`
 comparison; only the matrix computation differs between the identifications below. -/
 private theorem typeBQuadraticEquiv_eq_bivector (A : LieAlgebra.Orthogonal.typeB ι K) (x y : V)
     (h : ∀ c : Unit ⊕ ι ⊕ ι,
@@ -122,7 +137,7 @@ private theorem typeBQuadraticEquiv_eq_bivector (A : LieAlgebra.Orthogonal.typeB
     (P.nondegenerate ((isUnit_of_invertible (2 : K)).isSMulRegular K)) _ _
     (P.typeBQuadraticEquiv_lie_ι b z hz A) (P.typeBBasis b z hz) x y h
 
-/-- The coerced form of `typeBQuadraticEquiv_eq_bivector`, which is how the root-vector
+/-- The coerced form of {name}`typeBQuadraticEquiv_eq_bivector`, which is how the root-vector
 identifications below are stated. -/
 private theorem typeBQuadraticEquiv_coe_eq_bivector (A : LieAlgebra.Orthogonal.typeB ι K)
     (x y : V)
@@ -135,8 +150,8 @@ private theorem typeBQuadraticEquiv_coe_eq_bivector (A : LieAlgebra.Orthogonal.t
 
 /-! ### The root vectors -/
 
-/-- **The root vector `e_{εᵢ-εⱼ}` is the Clifford bivector of the `i`-th basis vector and the
-polar dual of the `j`-th.** -/
+/-- *The root vector $`e_{\varepsilon_i-\varepsilon_j}` is the Clifford bivector of the {lean}`i`-th
+basis vector and the polar dual of the {lean}`j`-th.* -/
 @[simp]
 theorem typeBQuadraticEquiv_typeBDifferenceRootGenerator (i j : ι) (hij : i ≠ j) :
     (P.typeBQuadraticEquiv b z hz (typeBDifferenceRootGenerator i j hij) : CliffordAlgebra Q) =
@@ -148,9 +163,9 @@ theorem typeBQuadraticEquiv_typeBDifferenceRootGenerator (i j : ι) (hij : i ≠
     Module.Basis.toLinAlgEquiv_typeBDifferenceRootMatrix_apply_basis]
   simp [eq_comm]
 
-/-- **The short root vector `e_{εᵢ}` is the Clifford bivector of the `i`-th basis vector and the
-remainder vector.** The factor `2` in the integral matrix `2 Eᵢ₀ - E₀₋ᵢ` is the polar self-pairing
-of the remainder vector, so no scaling of the bivector is needed. -/
+/-- *The short root vector $`e_{\varepsilon_i}` is the Clifford bivector of the {lean}`i`-th basis
+vector and the remainder vector.* The factor $`2` in the integral matrix $`2 E_{i0} - E_{0-i}` is
+the polar self-pairing of the remainder vector, so no scaling of the bivector is needed. -/
 @[simp]
 theorem typeBQuadraticEquiv_typeBShortRootGenerator (i : ι) :
     (P.typeBQuadraticEquiv b z hz (typeBShortRootGenerator i) : CliffordAlgebra Q) =
@@ -161,8 +176,8 @@ theorem typeBQuadraticEquiv_typeBShortRootGenerator (i : ι) :
   rw [coe_typeBShortRootGenerator, Module.Basis.toLinAlgEquiv_typeBShortRootMatrix_apply_basis]
   simp [eq_comm]
 
-/-- **The negative short root vector `f_{εᵢ}` is the Clifford bivector of the remainder vector and
-the polar dual of the `i`-th basis vector.** -/
+/-- *The negative short root vector $`f_{\varepsilon_i}` is the Clifford bivector of the remainder
+vector and the polar dual of the {lean}`i`-th basis vector.* -/
 @[simp]
 theorem typeBQuadraticEquiv_typeBShortNegativeRootGenerator (i : ι) :
     (P.typeBQuadraticEquiv b z hz (typeBShortNegativeRootGenerator i) : CliffordAlgebra Q) =
@@ -201,8 +216,8 @@ theorem typeBQuadraticEquiv_typeBDiagonalMatrix_single (i : ι) :
   rw [key]
   exact Subtype.ext (P.diagonalBivector_def b i).symm
 
-/-- **The short coroot `h_{εᵢ}` is twice the `i`-th diagonal bivector.** The doubling is the
-reason the coroot takes integer values on the spinor weights, whose own values are
+/-- *The short coroot $`h_{\varepsilon_i}` is twice the {lean}`i`-th diagonal bivector.* The
+doubling is the reason the coroot takes integer values on the spinor weights, whose own values are
 half-integers. -/
 @[simp]
 theorem typeBQuadraticEquiv_typeBShortCorootGenerator (i : ι) :
@@ -220,7 +235,7 @@ theorem typeBQuadraticEquiv_typeBShortCorootGenerator (i : ι) :
   -- The quadratic Lie subalgebra carries the ambient scalar action on its elements.
   simp
 
-/-- **The coroot `h_{εᵢ-εⱼ}` is the difference of two diagonal bivectors.** -/
+/-- *The coroot $`h_{\varepsilon_i-\varepsilon_j}` is the difference of two diagonal bivectors.* -/
 @[simp]
 theorem typeBQuadraticEquiv_typeBDifferenceCorootGenerator (i j : ι) (hij : i ≠ j) :
     (P.typeBQuadraticEquiv b z hz (typeBDifferenceCorootGenerator i j hij) : CliffordAlgebra Q) =
@@ -300,7 +315,7 @@ theorem typeBQuadraticEquiv_typeBSimpleCorootGenerator_castSucc {n : ℕ}
 
 /-! ### The root vectors are square-zero -/
 
-/-- **A difference-root vector squares to zero** in the Clifford algebra: off the diagonal a basis
+/-- *A difference-root vector squares to zero* in the Clifford algebra: off the diagonal a basis
 vector of the first isotropic summand is orthogonal to a polar dual vector, and it is isotropic. -/
 theorem typeBQuadraticEquiv_typeBDifferenceRootGenerator_mul_self (i j : ι) (hij : i ≠ j) :
     (P.typeBQuadraticEquiv b z hz (typeBDifferenceRootGenerator i j hij) : CliffordAlgebra Q) *
@@ -309,7 +324,7 @@ theorem typeBQuadraticEquiv_typeBDifferenceRootGenerator_mul_self (i j : ι) (hi
     bivector_mul_self_of_isOrtho Q (P.isOrtho_basis_dualVector b hij), P.isotropic_W (b i),
     zero_mul, map_zero, neg_zero]
 
-/-- **A short root vector squares to zero** in the Clifford algebra, even though the corresponding
+/-- *A short root vector squares to zero* in the Clifford algebra, even though the corresponding
 matrix does not: the remainder vector is orthogonal to the isotropic summand, and the basis vector
 paired with it is isotropic. -/
 theorem typeBQuadraticEquiv_typeBShortRootGenerator_mul_self (i : ι) :
@@ -319,7 +334,7 @@ theorem typeBQuadraticEquiv_typeBShortRootGenerator_mul_self (i : ι) :
     bivector_mul_self_of_isOrtho Q (P.isOrtho_W_line (b i) z), P.isotropic_W (b i), zero_mul,
     map_zero, neg_zero]
 
-/-- **A negative short root vector squares to zero** in the Clifford algebra. -/
+/-- *A negative short root vector squares to zero* in the Clifford algebra. -/
 theorem typeBQuadraticEquiv_typeBShortNegativeRootGenerator_mul_self (i : ι) :
     (P.typeBQuadraticEquiv b z hz (typeBShortNegativeRootGenerator i) : CliffordAlgebra Q) *
         (P.typeBQuadraticEquiv b z hz (typeBShortNegativeRootGenerator i)) = 0 := by
@@ -338,7 +353,7 @@ variable {K : Type u} [Field K] {V : Type v} [AddCommGroup V] [Module K V]
   {ι : Type w} [Fintype ι] [LinearOrder ι] (b : Module.Basis ι K P.W)
   (z : P.line) (hz : Q (z : V) = 1) [Invertible (2 : K)]
 
-/-- **The short coroot acts on the exterior basis by `±1`**, according to whether its coordinate
+/-- *The short coroot acts on the exterior basis by $`\pm1`*, according to whether its coordinate
 is occupied. -/
 theorem spinAction_typeBQuadraticEquiv_typeBShortCorootGenerator_basis (i : ι) (s : Finset ι) :
     spinAction Q P (P.typeBQuadraticEquiv b z hz (typeBShortCorootGenerator i))
@@ -347,8 +362,8 @@ theorem spinAction_typeBQuadraticEquiv_typeBShortCorootGenerator_basis (i : ι) 
   rw [P.typeBQuadraticEquiv_typeBShortCorootGenerator b z hz i]
   exact P.spinAction_two_smul_diagonalBivector_basis b i s
 
-/-- **The coroot of `εᵢ - εⱼ` acts on the exterior basis by the difference of two spin
-weights**, which is `0` or `±1`. -/
+/-- *The coroot of $`\varepsilon_i - \varepsilon_j` acts on the exterior basis by the difference of
+two spin weights*, which is $`0` or $`\pm1`. -/
 theorem spinAction_typeBQuadraticEquiv_typeBDifferenceCorootGenerator_basis (i j : ι) (hij : i ≠ j)
     (s : Finset ι) :
     spinAction Q P (P.typeBQuadraticEquiv b z hz (typeBDifferenceCorootGenerator i j hij))
@@ -365,7 +380,7 @@ variable {V : Type v} [AddCommGroup V] [Module ℚ V] {Q : QuadraticForm ℚ V}
   (P : SpinPolarizationData Q) {ι : Type w} [Fintype ι] [LinearOrder ι]
   (b : Module.Basis ι ℚ P.W) (z : P.line) (hz : Q (z : V) = 1)
 
-/-- **A difference-root vector preserves the coordinate integral lattice**: it is a creation
+/-- *A difference-root vector preserves the coordinate integral lattice*: it is a creation
 operator followed by an annihilation operator. -/
 theorem typeBQuadraticEquiv_typeBDifferenceRootGenerator_mem_integralSpinActionSubring
     (i j : ι) (hij : i ≠ j) :
@@ -376,7 +391,7 @@ theorem typeBQuadraticEquiv_typeBDifferenceRootGenerator_mem_integralSpinActionS
   exact mul_mem (P.ι_basis_mem_integralSpinActionSubring b i)
     (P.ι_dualVector_mem_integralSpinActionSubring b j)
 
-/-- **A short root vector preserves the coordinate integral lattice**: it is a creation operator
+/-- *A short root vector preserves the coordinate integral lattice*: it is a creation operator
 followed by the parity operator of the remainder vector. -/
 theorem typeBQuadraticEquiv_typeBShortRootGenerator_mem_integralSpinActionSubring (i : ι) :
     (P.typeBQuadraticEquiv b z hz (typeBShortRootGenerator i) : CliffordAlgebra Q) ∈
@@ -386,7 +401,7 @@ theorem typeBQuadraticEquiv_typeBShortRootGenerator_mem_integralSpinActionSubrin
   exact mul_mem (P.ι_basis_mem_integralSpinActionSubring b i)
     (P.ι_line_mem_integralSpinActionSubring_of_norm_one b z hz)
 
-/-- **A negative short root vector preserves the coordinate integral lattice.** -/
+/-- *A negative short root vector preserves the coordinate integral lattice.* -/
 theorem typeBQuadraticEquiv_typeBShortNegativeRootGenerator_mem_integralSpinActionSubring (i : ι) :
     (P.typeBQuadraticEquiv b z hz (typeBShortNegativeRootGenerator i) : CliffordAlgebra Q) ∈
       P.integralSpinActionSubring b := by
@@ -395,16 +410,16 @@ theorem typeBQuadraticEquiv_typeBShortNegativeRootGenerator_mem_integralSpinActi
   exact mul_mem (P.ι_line_mem_integralSpinActionSubring_of_norm_one b z hz)
     (P.ι_dualVector_mem_integralSpinActionSubring b i)
 
-/-- **The short coroot preserves the coordinate integral lattice**, acting on the exterior basis
-by `±1`. -/
+/-- *The short coroot preserves the coordinate integral lattice*, acting on the exterior basis
+by $`\pm1`. -/
 theorem typeBQuadraticEquiv_typeBShortCorootGenerator_mem_integralSpinActionSubring (i : ι) :
     (P.typeBQuadraticEquiv b z hz (typeBShortCorootGenerator i) : CliffordAlgebra Q) ∈
       P.integralSpinActionSubring b := by
   rw [P.typeBQuadraticEquiv_typeBShortCorootGenerator b z hz i]
   exact P.two_smul_diagonalBivector_mem_integralSpinActionSubring b i
 
-/-- **The coroot of `εᵢ - εⱼ` preserves the coordinate integral lattice**, acting on the exterior
-basis by `0` or `±1`. -/
+/-- *The coroot of $`\varepsilon_i - \varepsilon_j` preserves the coordinate integral lattice*,
+acting on the exterior basis by $`0` or $`\pm1`. -/
 theorem typeBQuadraticEquiv_typeBDifferenceCorootGenerator_mem_integralSpinActionSubring
     (i j : ι) (hij : i ≠ j) :
     (P.typeBQuadraticEquiv b z hz (typeBDifferenceCorootGenerator i j hij) : CliffordAlgebra Q) ∈

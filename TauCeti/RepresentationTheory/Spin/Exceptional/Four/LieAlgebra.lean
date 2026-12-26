@@ -14,66 +14,78 @@ import TauCeti.LinearAlgebra.CliffordAlgebra.Quadratic.Lie.Characterization
 import TauCeti.LinearAlgebra.CliffordAlgebra.Reversal.MatrixProd
 import TauCeti.LinearAlgebra.Dimension.Basis
 import TauCeti.RepresentationTheory.Spin.Polarization.Faithful
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The half-spin Lie modules of `so₄`: the isomorphism `D₂ ≅ A₁ × A₁`
+# The half-spin Lie modules of $`so_4`: the isomorphism $`D_2 \cong A_1 \times A_1`
 
-Let `P` be an even polarization `V = W ⊕ W'` with `dim W = 2`, over a field in which `2` is
-invertible, and let `b` be a basis of `W`. The split type-`D` matrix Lie algebra `so₄` acts on
-the two half-spin modules `S⁺ = ⋀ᵉᵛᵉⁿ W` and `S⁻ = ⋀ᵒᵈᵈ W`, both of dimension two, through its
-quadratic Clifford realization (`TauCeti.SpinPolarizationData.typeDSpinPlusLieRep` and
-`TauCeti.SpinPolarizationData.typeDSpinMinusLieRep`). This file proves that these are the
-standard modules of the two factors of `sl₂ × sl₂`:
+Let $`P` be an even polarization $`V = W \oplus W'` with $`\dim W = 2`, over a field in which $`2`
+is invertible, and let $`b` be a basis of $`W`. The split type-$`D` matrix Lie algebra $`so_4` acts
+on the two half-spin modules $`S^+ = \bigwedge^{\mathrm{even}} W` and
+$`S^- = \bigwedge^{\mathrm{odd}} W`, both of dimension two, through its quadratic Clifford
+realization ({name}`TauCeti.SpinPolarizationData.typeDSpinPlusLieRep` and
+{name}`TauCeti.SpinPolarizationData.typeDSpinMinusLieRep`). This file proves that these are the
+standard modules of the two factors of $`sl_2 \times sl_2`:
 
-* the paired action on `S⁺ × S⁻` is faithful, and its image consists exactly of the pairs of
+* the paired action on $`S^+ \times S^-` is faithful, and its image consists exactly of the pairs of
   trace-zero endomorphisms;
-* consequently, for bases of `S⁺` and `S⁻`, sending an element of `so₄` to the matrices of its two
-  half-spin actions is a Lie algebra isomorphism `so₄ ≃ sl₂ × sl₂`, under which `S⁺` is the
-  standard module of the first factor and `S⁻` that of the second.
+* consequently, for bases of $`S^+` and $`S^-`, sending an element of $`so_4` to the matrices of its
+  two half-spin actions is a Lie algebra isomorphism $`so_4 \simeq sl_2 \times sl_2`, under which
+  $`S^+` is the standard module of the first factor and $`S^-` that of the second.
 
-In particular each half-spin action alone has image `sl₂`; it is not faithful, since the other
+In particular each half-spin action alone has image $`sl_2`; it is not faithful, since the other
 factor acts on it trivially. This is the Lie-algebra counterpart of the group isomorphism
-`exists_spinGroup_mulEquiv_specialLinearGroup_prod_and_halfSpin_equiv_stdSLRep_of_finrank_eq_four`
-in `TauCeti`, and it is the restriction of the same matrix model of the even Clifford algebra
-(`typeDHalfSpinLieEquivSlProdSl_apply_eq_evenCliffordEquivProdEnd_trans_toMatrix`).
+{name (scope := "TauCeti.RepresentationTheory.Spin.Exceptional.Four.HalfSpin")}`TauCeti.exists_spinGroup_mulEquiv_specialLinearGroup_prod_and_halfSpin_equiv_stdSLRep_of_finrank_eq_four`
+in TauCeti, and it is the restriction of the same matrix model of the even Clifford algebra
+({forward (full := TauCeti.SpinPolarizationData.typeDHalfSpinLieEquivSlProdSl_apply_eq_evenCliffordEquivProdEnd_trans_toMatrix)}`typeDHalfSpinLieEquivSlProdSl_apply_eq_evenCliffordEquivProdEnd_trans_toMatrix`).
 
 ## The argument
 
-The even structure theorem `TauCeti.SpinPolarizationData.evenCliffordEquivProdEnd` identifies the
-even Clifford algebra with `End S⁺ × End S⁻`, and in matrices with `M₂ × M₂`. In this model
-reversal is adjugation in both factors (`map_reverseEven_eq_adjugate_prod_of_finrank_eq_four`),
-and a `2 × 2` matrix `A` has adjugate `tr A • 1 - A`. So an even element is negated by reversal
-exactly when both of its half-spin actions have trace zero
-(`reverseEven_eq_neg_iff_trace_eq_zero_prod_of_finrank_eq_four`). Quadratic Clifford elements are
-negated by reversal, which gives the trace condition. Conversely, in dimension four an even element
-negated by reversal is quadratic
-(`mem_quadraticLieSubalgebra_of_mem_even_of_reverse_eq_neg_of_finrank_le_four`). The paired
-action is injective in every rank
-(`TauCeti.SpinPolarizationData.typeDSpinPlusLieRep_prod_typeDSpinMinusLieRep_injective`).
+The even structure theorem {name}`TauCeti.SpinPolarizationData.evenCliffordEquivProdEnd` identifies
+the even Clifford algebra with $`\operatorname{End} S^+ \times \operatorname{End} S^-`, and in
+matrices with $`M_2 \times M_2`. In this model reversal is adjugation in both factors
+({name (full := CliffordAlgebra.map_reverseEven_eq_adjugate_prod_of_finrank_eq_four)}`map_reverseEven_eq_adjugate_prod_of_finrank_eq_four`),
+and a $`2 \times 2` matrix $`A` has adjugate $`tr A \cdot 1 - A`. So an even element is negated by
+reversal exactly when both of its half-spin actions have trace zero
+({name (full := CliffordAlgebra.reverseEven_eq_neg_iff_trace_eq_zero_prod_of_finrank_eq_four)}`reverseEven_eq_neg_iff_trace_eq_zero_prod_of_finrank_eq_four`).
+Quadratic Clifford elements are negated by reversal, which gives the trace condition. Conversely, in
+dimension four an even element negated by reversal is quadratic
+({name (full := CliffordAlgebra.mem_quadraticLieSubalgebra_of_mem_even_of_reverse_eq_neg_of_finrank_le_four)}`mem_quadraticLieSubalgebra_of_mem_even_of_reverse_eq_neg_of_finrank_le_four`).
+The paired action is injective in every rank
+({name}`TauCeti.SpinPolarizationData.typeDSpinPlusLieRep_prod_typeDSpinMinusLieRep_injective`).
 
 ## Main definitions and results
 
-All declarations are in the namespace `TauCeti.SpinPolarizationData`.
+All declarations are in the namespace {name}`TauCeti.SpinPolarizationData`.
 
-* `trace_typeDSpinPlusLieRep_eq_zero_of_card_eq_two` and
-  `trace_typeDSpinMinusLieRep_eq_zero_of_card_eq_two`: `so₄` acts on each half-spin module by
-  trace-zero endomorphisms.
-* `mem_range_typeDSpinPlusLieRep_prod_typeDSpinMinusLieRep_iff_of_card_eq_two`: the image of the
-  paired action consists of the pairs of trace-zero endomorphisms.
-* `mem_range_typeDSpinPlusLieRep_iff_of_card_eq_two` and
-  `mem_range_typeDSpinMinusLieRep_iff_of_card_eq_two`: each half-spin image is `sl₂`.
-* `typeDHalfSpinLieEquivSlProdSl`: the Lie algebra isomorphism `so₄ ≃ sl₂ × sl₂` given by the
-  matrices of the two half-spin actions.
-* `typeDHalfSpinLieEquivSlProdSl_apply_eq_evenCliffordEquivProdEnd_trans_toMatrix`: this
-  isomorphism is the
-  matrix model of the even Clifford algebra, applied to the quadratic Clifford realization.
-* `typeDSpinPlusLieModuleEquivStd` and `typeDSpinMinusLieModuleEquivStd`: through this
-  isomorphism, `S⁺` and `S⁻` are the standard modules of the first and second factor `sl₂`.
+* {forward (full := TauCeti.SpinPolarizationData.trace_typeDSpinPlusLieRep_eq_zero_of_card_eq_two)}`trace_typeDSpinPlusLieRep_eq_zero_of_card_eq_two`
+  and
+  {forward (full := TauCeti.SpinPolarizationData.trace_typeDSpinMinusLieRep_eq_zero_of_card_eq_two)}`trace_typeDSpinMinusLieRep_eq_zero_of_card_eq_two`:
+  $`so_4` acts on each half-spin module by trace-zero endomorphisms.
+* {forward (full := TauCeti.SpinPolarizationData.mem_range_typeDSpinPlusLieRep_prod_typeDSpinMinusLieRep_iff_of_card_eq_two)}`mem_range_typeDSpinPlusLieRep_prod_typeDSpinMinusLieRep_iff_of_card_eq_two`:
+  the image of the paired action consists of the pairs of trace-zero endomorphisms.
+* {forward (full := TauCeti.SpinPolarizationData.mem_range_typeDSpinPlusLieRep_iff_of_card_eq_two)}`mem_range_typeDSpinPlusLieRep_iff_of_card_eq_two`
+  and
+  {forward (full := TauCeti.SpinPolarizationData.mem_range_typeDSpinMinusLieRep_iff_of_card_eq_two)}`mem_range_typeDSpinMinusLieRep_iff_of_card_eq_two`:
+  each half-spin image is $`sl_2`.
+* {forward (full := TauCeti.SpinPolarizationData.typeDHalfSpinLieEquivSlProdSl)}`typeDHalfSpinLieEquivSlProdSl`:
+  the Lie algebra isomorphism $`so_4 \simeq sl_2 \times sl_2` given by the matrices of the two
+  half-spin actions.
+* {forward (full := TauCeti.SpinPolarizationData.typeDHalfSpinLieEquivSlProdSl_apply_eq_evenCliffordEquivProdEnd_trans_toMatrix)}`typeDHalfSpinLieEquivSlProdSl_apply_eq_evenCliffordEquivProdEnd_trans_toMatrix`:
+  this isomorphism is the matrix model of the even Clifford algebra, applied to the quadratic
+  Clifford realization.
+* {forward (full := TauCeti.SpinPolarizationData.typeDSpinPlusLieModuleEquivStd)}`typeDSpinPlusLieModuleEquivStd`
+  and
+  {forward (full := TauCeti.SpinPolarizationData.typeDSpinMinusLieModuleEquivStd)}`typeDSpinMinusLieModuleEquivStd`:
+  through this isomorphism, $`S^+` and $`S^-` are the standard modules of the first and second
+  factor $`sl_2`.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course* (1991), Lecture 20.
-* C. Chevalley, *The Algebraic Theory of Spinors* (1954), Chapter II.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_ (1991), Lecture 20.
+* C. Chevalley, _The Algebraic Theory of Spinors_ (1954), Chapter II.
 -/
 
 public section
@@ -100,8 +112,8 @@ private theorem finrank_eq_four_of_card_eq_two (hι : Fintype.card ι = 2) : fin
 
 /-- In dimension four, an even Clifford element is negated by reversal exactly when it acts on both
 half-spin modules by trace-zero endomorphisms: this is
-`reverseEven_eq_neg_iff_trace_eq_zero_prod_of_finrank_eq_four` in the matrix model
-`evenCliffordEquivProdMatrix`. -/
+{name}`reverseEven_eq_neg_iff_trace_eq_zero_prod_of_finrank_eq_four` in the matrix model
+{name}`evenCliffordEquivProdMatrix`. -/
 private theorem reverseEven_eq_neg_iff_trace_eq_zero (hV : finrank K V = 4) (z : even Q) :
     reverseEven Q z = -z ↔
       LinearMap.trace K (spinPlus Q P) (spinPlusAction Q P hline z) = 0 ∧
@@ -116,7 +128,7 @@ private theorem reverseEven_eq_neg_iff_trace_eq_zero (hV : finrank K V = 4) (z :
     ← LinearMap.trace_eq_matrix_trace]
 
 include b in
-/-- Both half-spin actions of an element of `so₄` have trace zero, since its quadratic Clifford
+/-- Both half-spin actions of an element of $`so_4` have trace zero, since its quadratic Clifford
 realization is negated by reversal. -/
 private theorem trace_typeDSpinLieRep_eq_zero_of_card_eq_two (hι : Fintype.card ι = 2)
     (x : LieAlgebra.Orthogonal.typeD ι K) :
@@ -128,25 +140,26 @@ private theorem trace_typeDSpinLieRep_eq_zero_of_card_eq_two (hι : Fintype.card
     ← P.reverseEven_eq_neg_iff_trace_eq_zero hline (P.finrank_eq_four_of_card_eq_two b hline hι)]
   exact Subtype.ext (by simp)
 
-/-! ### The image of `so₄` in `End S⁺ × End S⁻` -/
+/-! ### The image of $`so_4` in $`\operatorname{End} S^+ \times \operatorname{End} S^-` -/
 
-/-- Every element of `so₄` acts on the even half-spin module by an endomorphism of trace zero. -/
+/-- Every element of $`so_4` acts on the even half-spin module by an endomorphism of trace zero. -/
 @[simp]
 theorem trace_typeDSpinPlusLieRep_eq_zero_of_card_eq_two (hι : Fintype.card ι = 2)
     (x : LieAlgebra.Orthogonal.typeD ι K) :
     LinearMap.trace K (spinPlus Q P) (P.typeDSpinPlusLieRep b hline x) = 0 :=
   (P.trace_typeDSpinLieRep_eq_zero_of_card_eq_two b hline hι x).1
 
-/-- Every element of `so₄` acts on the odd half-spin module by an endomorphism of trace zero. -/
+/-- Every element of $`so_4` acts on the odd half-spin module by an endomorphism of trace zero. -/
 @[simp]
 theorem trace_typeDSpinMinusLieRep_eq_zero_of_card_eq_two (hι : Fintype.card ι = 2)
     (x : LieAlgebra.Orthogonal.typeD ι K) :
     LinearMap.trace K (spinMinus Q P) (P.typeDSpinMinusLieRep b hline x) = 0 :=
   (P.trace_typeDSpinLieRep_eq_zero_of_card_eq_two b hline hι x).2
 
-/-- **The image of `so₄` in `End S⁺ × End S⁻` is `sl(S⁺) × sl(S⁻)`.** For an even polarization
-with `dim W = 2`, a pair of endomorphisms of the two half-spin modules is the pair of actions of
-an element of the split type-`D` Lie algebra if and only if both have trace zero. -/
+/-- *The image of $`so_4` in $`\operatorname{End} S^+ \times \operatorname{End} S^-` is
+$`sl(S^+) \times sl(S^-)`.* For an even polarization with $`\dim W = 2`, a pair of endomorphisms of
+the two half-spin modules is the pair of actions of an element of the split type-$`D` Lie algebra if
+and only if both have trace zero. -/
 theorem mem_range_typeDSpinPlusLieRep_prod_typeDSpinMinusLieRep_iff_of_card_eq_two
     (hι : Fintype.card ι = 2) {f : Module.End K (spinPlus Q P)}
     {f' : Module.End K (spinMinus Q P)} :
@@ -172,9 +185,9 @@ theorem mem_range_typeDSpinPlusLieRep_prod_typeDSpinMinusLieRep_iff_of_card_eq_t
   rw [hx, evenSpinActionProd_apply, hz.1, hz.2] at h
   exact ⟨x, by rw [LieHom.prod_apply, h]⟩
 
-/-- **The image of `so₄` in `End S⁺` is `sl(S⁺)`.** For an even polarization with `dim W = 2`, an
-endomorphism of the even half-spin module is the action of an element of the split type-`D` Lie
-algebra if and only if its trace vanishes. -/
+/-- *The image of $`so_4` in $`\operatorname{End} S^+` is $`sl(S^+)`.* For an even polarization with
+$`\dim W = 2`, an endomorphism of the even half-spin module is the action of an element of the split
+type-$`D` Lie algebra if and only if its trace vanishes. -/
 theorem mem_range_typeDSpinPlusLieRep_iff_of_card_eq_two (hι : Fintype.card ι = 2)
     {f : Module.End K (spinPlus Q P)} :
     f ∈ (P.typeDSpinPlusLieRep b hline).range ↔ LinearMap.trace K (spinPlus Q P) f = 0 := by
@@ -185,9 +198,9 @@ theorem mem_range_typeDSpinPlusLieRep_iff_of_card_eq_two (hι : Fintype.card ι 
       (f' := 0)).mpr ⟨hf, map_zero _⟩
   exact ⟨x, congrArg Prod.fst hx⟩
 
-/-- **The image of `so₄` in `End S⁻` is `sl(S⁻)`.** For an even polarization with `dim W = 2`, an
-endomorphism of the odd half-spin module is the action of an element of the split type-`D` Lie
-algebra if and only if its trace vanishes. -/
+/-- *The image of $`so_4` in $`\operatorname{End} S^-` is $`sl(S^-)`.* For an even polarization with
+$`\dim W = 2`, an endomorphism of the odd half-spin module is the action of an element of the split
+type-$`D` Lie algebra if and only if its trace vanishes. -/
 theorem mem_range_typeDSpinMinusLieRep_iff_of_card_eq_two (hι : Fintype.card ι = 2)
     {f : Module.End K (spinMinus Q P)} :
     f ∈ (P.typeDSpinMinusLieRep b hline).range ↔ LinearMap.trace K (spinMinus Q P) f = 0 := by
@@ -198,12 +211,12 @@ theorem mem_range_typeDSpinMinusLieRep_iff_of_card_eq_two (hι : Fintype.card ι
       (f := 0)).mpr ⟨map_zero _, hf⟩
   exact ⟨x, congrArg Prod.snd hx⟩
 
-/-! ### The isomorphism `so₄ ≃ sl₂ × sl₂` -/
+/-! ### The isomorphism $`so_4 \simeq sl_2 \times sl_2` -/
 
 variable {κ κ' : Type*} [Fintype κ] [DecidableEq κ] [Fintype κ'] [DecidableEq κ']
 
-/-- The action of `so₄` on `S⁺ × S⁻`, read as pairs of matrices in bases of the two half-spin
-modules. -/
+/-- The action of $`so_4` on $`S^+ \times S^-`, read as pairs of matrices in bases of the two
+half-spin modules. -/
 private noncomputable def matrixPairLieHom (B : Basis κ K (spinPlus Q P))
     (B' : Basis κ' K (spinMinus Q P)) :
     LieAlgebra.Orthogonal.typeD ι K →ₗ⁅K⁆ Matrix κ κ K × Matrix κ' κ' K :=
@@ -217,11 +230,11 @@ private theorem matrixPairLieHom_apply (B : Basis κ K (spinPlus Q P))
         LinearMap.toMatrix B' B' (P.typeDSpinMinusLieRep b hline x)) :=
   rfl
 
-/-- **`D₂ ≅ A₁ × A₁`.** For an even polarization with `dim W = 2` and bases `B` of the even
-half-spin module `S⁺` and `B'` of the odd half-spin module `S⁻`, sending an element of the split
-type-`D` Lie algebra `so₄` to the pair of matrices of its actions on `S⁺` and `S⁻` is a Lie algebra
-isomorphism onto pairs of trace-zero matrices. Through it, `S⁺` is the standard module of the first
-factor `sl₂` and `S⁻` that of the second. -/
+/-- *$`D_2 \cong A_1 \times A_1`.* For an even polarization with $`\dim W = 2` and bases {lean}`B`
+of the even half-spin module $`S^+` and {lean}`B'` of the odd half-spin module $`S^-`, sending an
+element of the split type-$`D` Lie algebra $`so_4` to the pair of matrices of its actions on $`S^+`
+and $`S^-` is a Lie algebra isomorphism onto pairs of trace-zero matrices. Through it, $`S^+` is the
+standard module of the first factor $`sl_2` and $`S^-` that of the second. -/
 noncomputable def typeDHalfSpinLieEquivSlProdSl (hι : Fintype.card ι = 2)
     (B : Basis κ K (spinPlus Q P)) (B' : Basis κ' K (spinMinus Q P)) :
     LieAlgebra.Orthogonal.typeD ι K ≃ₗ⁅K⁆ SpecialLinear.sl κ K × SpecialLinear.sl κ' K :=
@@ -255,8 +268,8 @@ noncomputable def typeDHalfSpinLieEquivSlProdSl (hι : Fintype.card ι = 2)
         exact ⟨x, Prod.ext (Subtype.ext (by simp [matrixPairLieHom_apply, hx.1]))
           (Subtype.ext (by simp [matrixPairLieHom_apply, hx.2]))⟩⟩
 
-/-- The first component of the isomorphism `so₄ ≃ sl₂ × sl₂` is the matrix of the action on
-`S⁺`. -/
+/-- The first component of the isomorphism $`so_4 \simeq sl_2 \times sl_2` is the matrix of the
+action on $`S^+`. -/
 @[simp]
 theorem coe_typeDHalfSpinLieEquivSlProdSl_apply_fst (hι : Fintype.card ι = 2)
     (B : Basis κ K (spinPlus Q P)) (B' : Basis κ' K (spinMinus Q P))
@@ -266,8 +279,8 @@ theorem coe_typeDHalfSpinLieEquivSlProdSl_apply_fst (hι : Fintype.card ι = 2)
   -- `(rfl)`, not `rfl`: the body of `typeDHalfSpinLieEquivSlProdSl` is not `@[expose]`d.
   (rfl)
 
-/-- The second component of the isomorphism `so₄ ≃ sl₂ × sl₂` is the matrix of the action on
-`S⁻`. -/
+/-- The second component of the isomorphism $`so_4 \simeq sl_2 \times sl_2` is the matrix of the
+action on $`S^-`. -/
 @[simp]
 theorem coe_typeDHalfSpinLieEquivSlProdSl_apply_snd (hι : Fintype.card ι = 2)
     (B : Basis κ K (spinPlus Q P)) (B' : Basis κ' K (spinMinus Q P))
@@ -278,8 +291,8 @@ theorem coe_typeDHalfSpinLieEquivSlProdSl_apply_snd (hι : Fintype.card ι = 2)
   (rfl)
 
 
-/-- Through the isomorphism `so₄ ≃ sl₂ × sl₂`, a pair of trace-zero matrices acts on `S⁺` by the
-endomorphism with the first matrix in the basis `B`. -/
+/-- Through the isomorphism $`so_4 \simeq sl_2 \times sl_2`, a pair of trace-zero matrices acts on
+$`S^+` by the endomorphism with the first matrix in the basis {lean}`B`. -/
 @[simp]
 theorem typeDSpinPlusLieRep_typeDHalfSpinLieEquivSlProdSl_symm_apply (hι : Fintype.card ι = 2)
     (B : Basis κ K (spinPlus Q P)) (B' : Basis κ' K (spinMinus Q P))
@@ -289,8 +302,8 @@ theorem typeDSpinPlusLieRep_typeDHalfSpinLieEquivSlProdSl_symm_apply (hι : Fint
   rw [← LinearMap.toMatrix_symm, LinearEquiv.eq_symm_apply,
     ← P.coe_typeDHalfSpinLieEquivSlProdSl_apply_fst b hline hι B B', LieEquiv.apply_symm_apply]
 
-/-- Through the isomorphism `so₄ ≃ sl₂ × sl₂`, a pair of trace-zero matrices acts on `S⁻` by the
-endomorphism with the second matrix in the basis `B'`. -/
+/-- Through the isomorphism $`so_4 \simeq sl_2 \times sl_2`, a pair of trace-zero matrices acts on
+$`S^-` by the endomorphism with the second matrix in the basis {lean}`B'`. -/
 @[simp]
 theorem typeDSpinMinusLieRep_typeDHalfSpinLieEquivSlProdSl_symm_apply (hι : Fintype.card ι = 2)
     (B : Basis κ K (spinPlus Q P)) (B' : Basis κ' K (spinMinus Q P))
@@ -300,12 +313,13 @@ theorem typeDSpinMinusLieRep_typeDHalfSpinLieEquivSlProdSl_symm_apply (hι : Fin
   rw [← LinearMap.toMatrix_symm, LinearEquiv.eq_symm_apply,
     ← P.coe_typeDHalfSpinLieEquivSlProdSl_apply_snd b hline hι B B', LieEquiv.apply_symm_apply]
 
-/-- **`typeDHalfSpinLieEquivSlProdSl` restricts the matrix model of the even Clifford algebra.**
-The pair of matrices of an element of `so₄` is the image of its quadratic Clifford realization
-under the even structure isomorphism `even Q ≃ End S⁺ × End S⁻` followed by taking matrices in
-`B` and `B'`. This is the model from which
-`exists_spinGroup_mulEquiv_specialLinearGroup_prod_and_halfSpin_equiv_stdSLRep_of_finrank_eq_four`
-builds `Spin₄ ≅ SL₂ × SL₂`. -/
+/-- *{name}`typeDHalfSpinLieEquivSlProdSl` restricts the matrix model of the even Clifford algebra.*
+The pair of matrices of an element of $`so_4` is the image of its quadratic Clifford realization
+under the even structure isomorphism
+$`\operatorname{even}(Q) \simeq \operatorname{End} S^+ \times \operatorname{End} S^-` followed by
+taking matrices in {lean}`B` and {lean}`B'`. This is the model from which the theorem identifying
+the spin group in dimension four with a product of two special linear groups builds the group
+isomorphism $`\operatorname{Spin}_4 \cong \operatorname{SL}_2 \times \operatorname{SL}_2`. -/
 theorem typeDHalfSpinLieEquivSlProdSl_apply_eq_evenCliffordEquivProdEnd_trans_toMatrix
     (hι : Fintype.card ι = 2) (B : Basis κ K (spinPlus Q P)) (B' : Basis κ' K (spinMinus Q P))
     (x : LieAlgebra.Orthogonal.typeD ι K) :
@@ -323,10 +337,10 @@ theorem typeDHalfSpinLieEquivSlProdSl_apply_eq_evenCliffordEquivProdEnd_trans_to
 
 /-! ### The half-spin modules as standard modules -/
 
-/-- **`S⁺` is the standard module of the first factor `sl₂`.** Make `S⁺` a module over `so₄`
-through its half-spin action, and `κ → K` through the first component of
-`typeDHalfSpinLieEquivSlProdSl` followed by the matrix action. Then taking coordinates in `B` is
-an equivalence of Lie modules. -/
+/-- *$`S^+` is the standard module of the first factor $`sl_2`.* Make $`S^+` a module over $`so_4`
+through its half-spin action, and $`\kappa \to K` through the first component of
+{name}`typeDHalfSpinLieEquivSlProdSl` followed by the matrix action. Then taking coordinates in
+{lean}`B` is an equivalence of Lie modules. -/
 noncomputable def typeDSpinPlusLieModuleEquivStd (hι : Fintype.card ι = 2)
     (B : Basis κ K (spinPlus Q P)) (B' : Basis κ' K (spinMinus Q P)) :
     letI : LieRingModule (LieAlgebra.Orthogonal.typeD ι K) (spinPlus Q P) :=
@@ -345,7 +359,8 @@ noncomputable def typeDSpinPlusLieModuleEquivStd (hι : Fintype.card ι = 2)
       ((LieHom.fst K _ _).comp (P.typeDHalfSpinLieEquivSlProdSl b hline hι B B').toLieHom)) B
     (P.coe_typeDHalfSpinLieEquivSlProdSl_apply_fst b hline hι B B')
 
-/-- The Lie module equivalence `typeDSpinPlusLieModuleEquivStd` takes coordinates in `B`. -/
+/-- The Lie module equivalence {name}`typeDSpinPlusLieModuleEquivStd` takes coordinates in
+{lean}`B`. -/
 @[simp]
 theorem typeDSpinPlusLieModuleEquivStd_apply (hι : Fintype.card ι = 2)
     (B : Basis κ K (spinPlus Q P)) (B' : Basis κ' K (spinMinus Q P)) (s : spinPlus Q P) :
@@ -362,8 +377,8 @@ theorem typeDSpinPlusLieModuleEquivStd_apply (hι : Fintype.card ι = 2)
     P.typeDSpinPlusLieModuleEquivStd b hline hι B B' s = B.equivFun s :=
   lieModuleEquivOfToMatrix_apply ..
 
-/-- The inverse of the Lie module equivalence `typeDSpinPlusLieModuleEquivStd` reconstructs a
-spinor from its coordinates in `B`. -/
+/-- The inverse of the Lie module equivalence {name}`typeDSpinPlusLieModuleEquivStd` reconstructs a
+spinor from its coordinates in {lean}`B`. -/
 @[simp]
 theorem typeDSpinPlusLieModuleEquivStd_symm_apply (hι : Fintype.card ι = 2)
     (B : Basis κ K (spinPlus Q P)) (B' : Basis κ' K (spinMinus Q P)) (v : κ → K) :
@@ -380,10 +395,10 @@ theorem typeDSpinPlusLieModuleEquivStd_symm_apply (hι : Fintype.card ι = 2)
     (P.typeDSpinPlusLieModuleEquivStd b hline hι B B').symm v = B.equivFun.symm v :=
   lieModuleEquivOfToMatrix_symm_apply ..
 
-/-- **`S⁻` is the standard module of the second factor `sl₂`.** Make `S⁻` a module over `so₄`
-through its half-spin action, and `κ' → K` through the second component of
-`typeDHalfSpinLieEquivSlProdSl` followed by the matrix action. Then taking coordinates in `B'` is
-an equivalence of Lie modules. -/
+/-- *$`S^-` is the standard module of the second factor $`sl_2`.* Make $`S^-` a module over $`so_4`
+through its half-spin action, and $`\kappa' \to K` through the second component of
+{name}`typeDHalfSpinLieEquivSlProdSl` followed by the matrix action. Then taking coordinates in
+{lean}`B'` is an equivalence of Lie modules. -/
 noncomputable def typeDSpinMinusLieModuleEquivStd (hι : Fintype.card ι = 2)
     (B : Basis κ K (spinPlus Q P)) (B' : Basis κ' K (spinMinus Q P)) :
     letI : LieRingModule (LieAlgebra.Orthogonal.typeD ι K) (spinMinus Q P) :=
@@ -402,7 +417,8 @@ noncomputable def typeDSpinMinusLieModuleEquivStd (hι : Fintype.card ι = 2)
       ((LieHom.snd K _ _).comp (P.typeDHalfSpinLieEquivSlProdSl b hline hι B B').toLieHom)) B'
     (P.coe_typeDHalfSpinLieEquivSlProdSl_apply_snd b hline hι B B')
 
-/-- The Lie module equivalence `typeDSpinMinusLieModuleEquivStd` takes coordinates in `B'`. -/
+/-- The Lie module equivalence {name}`typeDSpinMinusLieModuleEquivStd` takes coordinates in
+{lean}`B'`. -/
 @[simp]
 theorem typeDSpinMinusLieModuleEquivStd_apply (hι : Fintype.card ι = 2)
     (B : Basis κ K (spinPlus Q P)) (B' : Basis κ' K (spinMinus Q P)) (s : spinMinus Q P) :
@@ -419,8 +435,8 @@ theorem typeDSpinMinusLieModuleEquivStd_apply (hι : Fintype.card ι = 2)
     P.typeDSpinMinusLieModuleEquivStd b hline hι B B' s = B'.equivFun s :=
   lieModuleEquivOfToMatrix_apply ..
 
-/-- The inverse of the Lie module equivalence `typeDSpinMinusLieModuleEquivStd` reconstructs a
-spinor from its coordinates in `B'`. -/
+/-- The inverse of the Lie module equivalence {name}`typeDSpinMinusLieModuleEquivStd` reconstructs a
+spinor from its coordinates in {lean}`B'`. -/
 @[simp]
 theorem typeDSpinMinusLieModuleEquivStd_symm_apply (hι : Fintype.card ι = 2)
     (B : Basis κ K (spinPlus Q P)) (B' : Basis κ' K (spinMinus Q P)) (v : κ' → K) :

@@ -7,33 +7,46 @@ module
 
 public import TauCeti.Algebra.Lie.D4.Tripled.VectorBlock
 public import TauCeti.RepresentationTheory.Spin.HalfSpin.D4Tripled
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Concrete intertwiners for type-D4 triality
 
-The tripled type-`D₄` weight table cycles its natural block and its two half-spin blocks. This
+The tripled type-$`D_4` weight table cycles its natural block and its two half-spin blocks. This
 file transports that cycle to the standard split vector representation and the exterior
 half-spin modules. The alternating sign on the negative vector coordinates is included in the
 vector comparison, while the exterior half-spin bases need no further sign changes.
 
-The resulting cycle is
-`V(ϖ₁) → V(ϖ₃) → V(ϖ₄) → V(ϖ₁)`. Each equivalence intertwines the positive, negative, and
-Cartan Chevalley generators after applying the pinned order-three permutation to the Dynkin node.
+The resulting cycle is $`V(\varpi_1) \to V(\varpi_3) \to V(\varpi_4) \to V(\varpi_1)`. Each
+equivalence intertwines the positive, negative, and Cartan Chevalley generators after applying the
+pinned order-three permutation to the Dynkin node.
 
 ## Main declarations
 
-* `SpinPolarizationData.d4VectorToSpinMinusEquiv`,
-  `SpinPolarizationData.d4SpinMinusToSpinPlusEquiv`, and
-  `SpinPolarizationData.d4SpinPlusToVectorEquiv`: the concrete triality cycle.
-* The three `d4TrialityCycle_*apply_apply_apply` theorems: the cycle is the identity from each
-  starting module.
-* The corresponding `_serreE`, `_serreF`, and `_serreH` theorems: compatibility with all
-  Chevalley generators.
+* {forward (full := TauCeti.SpinPolarizationData.d4VectorToSpinMinusEquiv)}`SpinPolarizationData.d4VectorToSpinMinusEquiv`,
+  {forward (full := TauCeti.SpinPolarizationData.d4SpinMinusToSpinPlusEquiv)}`SpinPolarizationData.d4SpinMinusToSpinPlusEquiv`,
+  and
+  {forward (full := TauCeti.SpinPolarizationData.d4SpinPlusToVectorEquiv)}`SpinPolarizationData.d4SpinPlusToVectorEquiv`:
+  the concrete triality cycle.
+* {forward (full := TauCeti.SpinPolarizationData.d4TrialityCycle_apply_apply_apply)}`SpinPolarizationData.d4TrialityCycle_apply_apply_apply`,
+  {forward (full := TauCeti.SpinPolarizationData.d4TrialityCycle_spinMinus_apply_apply_apply)}`SpinPolarizationData.d4TrialityCycle_spinMinus_apply_apply_apply`,
+  and
+  {forward (full := TauCeti.SpinPolarizationData.d4TrialityCycle_spinPlus_apply_apply_apply)}`SpinPolarizationData.d4TrialityCycle_spinPlus_apply_apply_apply`:
+  the cycle is the identity from each starting module.
+* The corresponding generator theorems, such as
+  {forward (full := TauCeti.SpinPolarizationData.d4VectorToSpinMinusEquiv_serreE)}`SpinPolarizationData.d4VectorToSpinMinusEquiv_serreE`,
+  {forward (full := TauCeti.SpinPolarizationData.d4VectorToSpinMinusEquiv_serreF)}`SpinPolarizationData.d4VectorToSpinMinusEquiv_serreF`,
+  and
+  {forward (full := TauCeti.SpinPolarizationData.d4VectorToSpinMinusEquiv_serreH)}`SpinPolarizationData.d4VectorToSpinMinusEquiv_serreH`,
+  with their analogues for the other two equivalences: compatibility with all Chevalley
+  generators.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate IV.
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, Lecture 20.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate IV.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, Lecture 20.
 -/
 
 open scoped Matrix

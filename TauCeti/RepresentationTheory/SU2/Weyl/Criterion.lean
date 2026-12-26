@@ -10,16 +10,19 @@ public import TauCeti.RepresentationTheory.SU2.Weyl.Integration
 import Mathlib.Algebra.Order.BigOperators.Expect
 import TauCeti.Analysis.Normed.Operator.Dense
 
+set_option doc.verso true
+
 /-!
-# The Weyl criterion for `SU(2)`
+# The Weyl criterion for $`\operatorname{SU}(2)`
 
-For finite samples of elements of `SU(2)`, convergence to Haar probability against continuous
-class functions is equivalent to the vanishing of the averages of the nontrivial symmetric-power
-characters. Samples are finite sets of indices, so repeated group elements retain their
-multiplicities. Eventual nonemptiness accounts for the trivial character.
+For finite samples of elements of $`\operatorname{SU}(2)`, convergence to Haar probability against
+continuous class functions is equivalent to the vanishing of the averages of the nontrivial
+symmetric-power characters. Samples are finite sets of indices, so repeated group elements retain
+their multiplicities. Eventual nonemptiness accounts for the trivial character.
 
-See K. S. Kedlaya, *Notes on analytic number theory*, §24.2, for the character criterion on compact
-groups. Here the dense character span is `SU2.characterSpan`.
+See K. S. Kedlaya, _Notes on analytic number theory_, §24.2, for the character criterion on compact
+groups. Here the dense character span is
+{name (full := TauCeti.SU2.characterSpan)}`SU2.characterSpan`.
 -/
 
 public section

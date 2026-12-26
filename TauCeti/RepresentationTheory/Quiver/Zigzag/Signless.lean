@@ -8,51 +8,58 @@ module
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.Signless
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.Signless.Grading
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.PathAlgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The signless relator of a simple graph
 
-For the doubled quiver `TauCeti.DoubledQuiver G` of a simple graph `G`, at any vertex `v` with
-finite neighbourhood the signless preprojective relator `TauCeti.signlessPreprojectiveRelator` is
-`∑_{j ∼ v} (v → j → v)`, the sum of the backtracks along the edges at `v`. This is the relation
-which Huerfano and Khovanov find in the quadratic dual of the zigzag algebra of `G`.
+For the doubled quiver {forward_lean}`TauCeti.DoubledQuiver G` of a simple graph $`G`, at any vertex
+$`v` with finite neighbourhood the signless preprojective relator
+{name}`TauCeti.signlessPreprojectiveRelator` is $`\sum_{j \sim v} (v \to j \to v)`, the sum of the
+backtracks along the edges at $`v`. This is the relation which Huerfano and Khovanov find in the
+quadratic dual of the zigzag algebra of $`G`.
 
-For a graph on `Fin n`, the class of the doubled arrow from `i` to `j` in the signless algebra
-is recorded as a function `TauCeti.signlessArrow` of two natural numbers, zero unless they are
-adjacent vertices. Products of these classes are the classes of paths, and the relator at `v`
-becomes `∑ w, signlessArrow w v * signlessArrow v w = 0`; indexing by natural numbers lets the
-computations along the arms of a Dynkin diagram use ordinary arithmetic on vertex labels.
+For a graph on {forward_lean}`Fin n`, the class of the doubled arrow from $`i` to $`j` in the
+signless algebra is recorded as a function {forward}`TauCeti.signlessArrow` of two natural numbers,
+zero unless they are adjacent vertices. Products of these classes are the classes of paths, and the
+relator at $`v` becomes
+$`\sum_w \operatorname{signlessArrow}(w, v) \cdot \operatorname{signlessArrow}(v, w) = 0`; indexing
+by natural numbers lets the computations along the arms of a Dynkin diagram use ordinary arithmetic
+on vertex labels.
 
 A walk is recorded by the list of its vertices, latest vertex first, and
-`TauCeti.signlessWord` sends it to the product of its arrow classes; prepending a vertex is left
-multiplication by an arrow. These classes multiply by concatenation of walks, and every walk class
-is the class of a path of the doubled quiver.
+{forward}`TauCeti.signlessWord` sends it to the product of its arrow classes; prepending a vertex is
+left multiplication by an arrow. These classes multiply by concatenation of walks, and every walk
+class is the class of a path of the doubled quiver.
 
 ## Main definitions
 
-* `TauCeti.signlessArrow`: the class of the doubled arrow between two vertices of a graph on
-  `Fin n`, or zero.
-* `TauCeti.signlessWord`: the class of the walk through a list of vertices.
+* {forward}`TauCeti.signlessArrow`: the class of the doubled arrow between two vertices of a graph
+  on {forward_lean}`Fin n`, or zero.
+* {forward}`TauCeti.signlessWord`: the class of the walk through a list of vertices.
 
 ## Main results
 
-* `TauCeti.signlessPreprojectiveRelator_vertex`: at a vertex with finite neighbourhood, the
-  relator is the sum of the backtracks `TauCeti.DoubledQuiver.backtrackElem` over the neighbours.
-* `TauCeti.signlessPreprojectiveMk_ofArrow_eq_signlessArrow`: the class of every doubled arrow is
-  a `TauCeti.signlessArrow`.
-* `TauCeti.sum_signlessArrow_mul_signlessArrow`: the relation at a vertex, as a sum over all
-  vertices.
-* `TauCeti.sum_neighborFinset_signlessArrow_mul_signlessArrow`: the same relation, summed over the
-  neighbours of the vertex.
-* `TauCeti.sum_signlessArrow_mul_signlessArrow_of_forall_adj_mem`: the same relation, summed over
-  any finite set of numbers containing the neighbours of the vertex.
-* `TauCeti.signlessWord_mul_signlessWord`: walk classes multiply by concatenation.
-* `TauCeti.exists_ofPath_eq_signlessWord`: the class of a walk is the class of a path through the
-  same vertices.
+* {forward}`TauCeti.signlessPreprojectiveRelator_vertex`: at a vertex with finite neighbourhood, the
+  relator is the sum of the backtracks {name}`TauCeti.DoubledQuiver.backtrackElem` over the
+  neighbours.
+* {forward}`TauCeti.signlessPreprojectiveMk_ofArrow_eq_signlessArrow`: the class of every doubled
+  arrow is a {forward}`TauCeti.signlessArrow`.
+* {forward}`TauCeti.sum_signlessArrow_mul_signlessArrow`: the relation at a vertex, as a sum over
+  all vertices.
+* {forward}`TauCeti.sum_neighborFinset_signlessArrow_mul_signlessArrow`: the same relation, summed
+  over the neighbours of the vertex.
+* {forward}`TauCeti.sum_signlessArrow_mul_signlessArrow_of_forall_adj_mem`: the same relation,
+  summed over any finite set of numbers containing the neighbours of the vertex.
+* {forward}`TauCeti.signlessWord_mul_signlessWord`: walk classes multiply by concatenation.
+* {forward}`TauCeti.exists_ofPath_eq_signlessWord`: the class of a walk is the class of a path
+  through the same vertices.
 
 ## References
 
-S. Huerfano and M. Khovanov, *A category for the adjoint representation*, Section 3,
+S. Huerfano and M. Khovanov, _A category for the adjoint representation_, Section 3,
 https://arxiv.org/abs/math/0002060.
 -/
 
@@ -66,8 +73,8 @@ universe u w
 
 variable (k : Type w) {V : Type u} [Semiring k] (G : SimpleGraph V)
 
-/-- **The signless relator of a simple graph** at `v` is `∑_{j ∼ v} (v → j → v)`, the sum of the
-backtracks along the edges at `v`. -/
+/-- *The signless relator of a simple graph* at {lean}`v` is $`\sum_{j \sim v} (v \to j \to v)`, the
+sum of the backtracks along the edges at {lean}`v`. -/
 theorem signlessPreprojectiveRelator_vertex (v : V) [Fintype (G.neighborSet v)] :
     signlessPreprojectiveRelator k (DoubledQuiver.vertex G v) =
       ∑ w : G.neighborSet v, DoubledQuiver.backtrackElem G k ((G.mem_neighborSet v w).1 w.property)
@@ -81,7 +88,7 @@ theorem signlessPreprojectiveRelator_vertex (v : V) [Fintype (G.neighborSet v)] 
   -- The reverse of the arrow along `w` is the arrow of the symmetric adjacency.
   rfl
 
-/-! ### Arrow classes of a graph on `Fin n` -/
+/-! ### Arrow classes of a graph on {forward_lean}`Fin n` -/
 
 section FinArrow
 
@@ -91,9 +98,10 @@ variable (k : Type w) [CommRing k] {n : ℕ} (G : SimpleGraph (Fin n))
   [∀ i, Fintype (G.neighborSet i)]
 
 open scoped Classical in
-/-- The class of the doubled arrow from `i` to `j` in the signless algebra of a graph `G` on
-`Fin n`, or zero if `i` and `j` are not adjacent vertices of `G`. The vertices are given as natural
-numbers, so that arithmetic on vertex labels needs no bounds. -/
+/-- The class of the doubled arrow from {lean}`i` to {lean}`j` in the signless algebra of a graph
+{lean}`G` on {lean}`Fin n`, or zero if {lean}`i` and {lean}`j` are not adjacent vertices of
+{lean}`G`. The vertices are given as natural numbers, so that arithmetic on vertex labels needs no
+bounds. -/
 noncomputable def signlessArrow (i j : ℕ) : signlessPreprojectiveAlgebra k (DoubledQuiver G) :=
   if h : i < n ∧ j < n then
     if hij : G.Adj ⟨i, h.1⟩ ⟨j, h.2⟩ then signlessPreprojectiveMk k _ (ofArrow (arrow G hij))
@@ -102,12 +110,12 @@ noncomputable def signlessArrow (i j : ℕ) : signlessPreprojectiveAlgebra k (Do
 
 variable {G}
 
-/-- Between adjacent vertices, `signlessArrow` is the class of the doubled arrow. -/
+/-- Between adjacent vertices, {name}`signlessArrow` is the class of the doubled arrow. -/
 @[simp] theorem signlessArrow_of_adj {i j : Fin n} (h : G.Adj i j) :
     signlessArrow k G i j = signlessPreprojectiveMk k _ (ofArrow (arrow G h)) := by
   simp [signlessArrow, h]
 
-/-- Between non-adjacent vertices, `signlessArrow` vanishes. -/
+/-- Between non-adjacent vertices, {name}`signlessArrow` vanishes. -/
 @[simp] theorem signlessArrow_eq_zero {i j : ℕ}
     (h : ∀ (hi : i < n) (hj : j < n), ¬G.Adj ⟨i, hi⟩ ⟨j, hj⟩) :
     signlessArrow k G i j = 0 := by
@@ -115,7 +123,7 @@ variable {G}
   · simp [signlessArrow, hn, h hn.1 hn.2]
   · simp [signlessArrow, hn]
 
-/-- Every `signlessArrow` is homogeneous of path degree one. -/
+/-- Every {name}`signlessArrow` is homogeneous of path degree one. -/
 theorem signlessArrow_mem_signlessPreprojectiveGrade_one (i j : ℕ) :
     signlessArrow k G i j ∈ signlessPreprojectiveGrade k (DoubledQuiver G) 1 := by
   unfold signlessArrow
@@ -123,7 +131,8 @@ theorem signlessArrow_mem_signlessPreprojectiveGrade_one (i j : ℕ) :
   · exact signlessPreprojectiveMk_mem_grade k _ (ofArrow_mem_grade_one _)
   all_goals exact zero_mem _
 
-/-- The class of an arbitrary doubled arrow of `G` is the `signlessArrow` between its endpoints. -/
+/-- The class of an arbitrary doubled arrow of {lean}`G` is the {name}`signlessArrow` between its
+endpoints. -/
 theorem signlessPreprojectiveMk_ofArrow_eq_signlessArrow {i j : DoubledQuiver G} (e : i ⟶ j) :
     signlessPreprojectiveMk k _ (ofArrow e) =
       signlessArrow k G ((vertexEquiv G).symm i) ((vertexEquiv G).symm j) := by
@@ -164,8 +173,8 @@ theorem vertexIdempotent_mul_signlessArrow (v : Fin n) (i j : ℕ) :
     exact fun he => hv (congrArg Fin.val (vertex_injective G he.symm))
 
 variable (G) in
-/-- **The signless relation at a vertex `v`**: the backtracks `v → w → v` sum to zero, the sum
-running over all vertices `w`, of which only the neighbours of `v` contribute. -/
+/-- *The signless relation at a vertex {lean}`v`*: the backtracks $`v \to w \to v` sum to zero, the
+sum running over all vertices $`w`, of which only the neighbours of {lean}`v` contribute. -/
 theorem sum_signlessArrow_mul_signlessArrow (v : Fin n) :
     ∑ w : Fin n, signlessArrow k G w v * signlessArrow k G v w = 0 := by
   classical
@@ -188,8 +197,8 @@ theorem sum_signlessArrow_mul_signlessArrow (v : Fin n) :
           ← signlessArrow_of_adj k (G.adj_symm w.property)]
 
 variable (G) in
-/-- **The signless relation at a vertex `v`, summed over its neighbours**: the backtracks
-`v → w → v` through the neighbours `w` of `v` sum to zero. -/
+/-- *The signless relation at a vertex {lean}`v`, summed over its neighbours*: the backtracks
+$`v \to w \to v` through the neighbours $`w` of {lean}`v` sum to zero. -/
 theorem sum_neighborFinset_signlessArrow_mul_signlessArrow (v : Fin n) :
     ∑ w ∈ G.neighborFinset v, signlessArrow k G w v * signlessArrow k G v w = 0 := by
   rw [← sum_signlessArrow_mul_signlessArrow k G v]
@@ -198,8 +207,9 @@ theorem sum_neighborFinset_signlessArrow_mul_signlessArrow (v : Fin n) :
   exact (G.mem_neighborFinset _ _).2 (G.adj_symm h)
 
 variable (G) in
-/-- **The signless relation at a vertex `v`, summed over a finite set `S`** of numbers containing
-every neighbour of `v`. For `v ≥ n` every summand vanishes, so no bound on `v` is assumed. -/
+/-- *The signless relation at a vertex {lean}`v`, summed over a finite set {lean}`S`* of numbers
+containing every neighbour of {lean}`v`. For $`v \ge n` every summand vanishes, so no bound on
+{lean}`v` is assumed. -/
 theorem sum_signlessArrow_mul_signlessArrow_of_forall_adj_mem (v : ℕ) (S : Finset ℕ)
     (hS : ∀ (hv : v < n) w (hw : w < n), G.Adj ⟨v, hv⟩ ⟨w, hw⟩ → w ∈ S) :
     ∑ w ∈ S, signlessArrow k G w v * signlessArrow k G v w = 0 := by
@@ -215,8 +225,8 @@ theorem sum_signlessArrow_mul_signlessArrow_of_forall_adj_mem (v : ℕ) (S : Fin
       zero_mul]
   · rw [signlessArrow_eq_zero k (j := w) fun _ hw' hadj => hwS (hS hv w hw' hadj), mul_zero]
 
-/-- **The signless relation at a vertex `v` of a graph whose edges join consecutive vertices**:
-the backtrack through `v + 1` cancels the backtrack through `v - 1`.
+/-- *The signless relation at a vertex {lean}`v` of a graph whose edges join consecutive vertices*:
+the backtrack through $`v + 1` cancels the backtrack through $`v - 1`.
 At an end vertex the missing backtrack is zero. -/
 theorem signlessArrow_relation_of_consecutive
     (hconsecutive : ∀ i j : Fin n, G.Adj i j → (i : ℕ) + 1 = j ∨ (j : ℕ) + 1 = i) (v : ℕ) :
@@ -236,17 +246,17 @@ local notation "Π" => signlessPreprojectiveAlgebra k (DoubledQuiver G)
 local notation "π" => signlessPreprojectiveMk k (DoubledQuiver G)
 
 variable (G) in
-/-- The class in the signless algebra of a graph `G` on `Fin n` of the walk through the vertices
-`l`, **latest vertex first**: `[v]` is the vertex idempotent at `v`, and `j :: i :: r` is the
-arrow class `TauCeti.signlessArrow G i j` times the class of `i :: r`. Prepending a vertex is thus
-left multiplication by an arrow, in the later-factor-first convention. A list which is not a walk
-has class `0`, as does the empty list. -/
+/-- The class in the signless algebra of a graph {lean}`G` on {lean}`Fin n` of the walk through the
+vertices $`l`, *latest vertex first*: $`[v]` is the vertex idempotent at $`v`, and $`j :: i :: r` is
+the arrow class {name}`TauCeti.signlessArrow` of $`G`, $`i` and $`j` times the class of $`i :: r`.
+Prepending a vertex is thus left multiplication by an arrow, in the later-factor-first convention. A
+list which is not a walk has class $`0`, as does the empty list. -/
 noncomputable def signlessWord : List (Fin n) → Π
   | [] => 0
   | [v] => π (vertexIdempotent k (vertex G v))
   | j :: i :: r => signlessArrow k G i j * signlessWord (i :: r)
 
-/-- The empty list has class `0`. -/
+/-- The empty list has class $`0`. -/
 @[simp]
 theorem signlessWord_nil : signlessWord k G [] = 0 := by
   rw [signlessWord]
@@ -263,7 +273,7 @@ theorem signlessWord_cons_cons (j i : Fin n) (r : List (Fin n)) :
     signlessWord k G (j :: i :: r) = signlessArrow k G i j * signlessWord k G (i :: r) := by
   rw [signlessWord]
 
-/-- `TauCeti.signlessWord_cons_cons` for a walk given together with its latest vertex. -/
+/-- {name}`TauCeti.signlessWord_cons_cons` for a walk given together with its latest vertex. -/
 theorem signlessWord_cons {j i : Fin n} {l : List (Fin n)} (hl : l.head? = some i) :
     signlessWord k G (j :: l) = signlessArrow k G i j * signlessWord k G l := by
   obtain ⟨r, rfl⟩ : ∃ r, l = i :: r := by
@@ -303,7 +313,7 @@ theorem signlessArrow_mul_signlessWord (i j i' : Fin n) (r : List (Fin n)) :
   · simp [hi, signlessWord_cons_cons]
   · simp [hi, Fin.val_inj]
 
-/-- A list of vertices which is not a walk has class `0`. -/
+/-- A list of vertices which is not a walk has class $`0`. -/
 theorem signlessWord_eq_zero_of_not_isChain {l : List (Fin n)} (hl : ¬ l.IsChain G.Adj) :
     signlessWord k G l = 0 := by
   induction l with
@@ -336,7 +346,7 @@ theorem exists_ofPath_eq_signlessWord (i : Fin n) (r : List (Fin n))
       simp
 
 /-- Classes of walks multiply by concatenation, later factor first, when the earliest vertex of
-the left factor is the latest vertex of the right factor; otherwise their product is `0`. -/
+the left factor is the latest vertex of the right factor; otherwise their product is $`0`. -/
 theorem signlessWord_mul_signlessWord (s : List (Fin n)) {j : Fin n} {t : List (Fin n)}
     (hs : s ≠ []) :
     signlessWord k G s * signlessWord k G (j :: t) =

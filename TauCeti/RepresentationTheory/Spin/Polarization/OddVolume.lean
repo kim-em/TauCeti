@@ -12,58 +12,69 @@ public import TauCeti.RepresentationTheory.Spin.LineSign
 -- inside proofs.
 import TauCeti.LinearAlgebra.CliffordAlgebra.OrthonormalBasis
 import TauCeti.LinearAlgebra.End.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The odd volume element on an adapted spinor module
 
-Let `V` be an oriented real inner product space of odd dimension `n = 2ℓ + 1` and
-`Q v = -‖v‖²`. The normalized complex volume element `ω_ℂ = i ^ (ℓ + 1) c(e₁) ⋯ c(eₙ)`
-(`CliffordAlgebra.complexVolume`) is central in the complexified Clifford algebra and squares to
-`1`, so it acts on every irreducible module by `+1` or `-1`, and these two values label the two
-irreducible modules, that is, the two factors of the odd structure theorem.
+Let $`V` be an oriented real inner product space of odd dimension $`n = 2\mathcal{l} + 1` and
+$`Q(v) = -\|v\|^2`. The normalized complex volume element
+$`\omega_{\mathbb{C}} = i^{\mathcal{l} + 1} c(e_1) \cdots c(e_n)`
+({name}`CliffordAlgebra.complexVolume`) is central in the complexified Clifford algebra and squares
+to $`1`, so it acts on every irreducible module by $`+1` or $`-1`, and these two values label the
+two irreducible modules, that is, the two factors of the odd structure theorem.
 
-The spinor modules of `V` are the exterior algebras `⋀ W` of polarizations
-`ℂ ⊗ V = W ⊕ W' ⊕ L` of `Q_ℂ` (`TauCeti.spinAction`). A vector `z` of the remainder line `L` acts
-on `⋀ W` by `λ` times exterior parity, where `λ = lineCoordinate z` and `λ² = Q z`
-(`TauCeti.spinAction_ι_lineOperator`). This file computes the label of `⋀ W` in terms of `λ`. Take
-a positively oriented orthonormal basis `(e₁, f₁, …, e_ℓ, f_ℓ, u)` of `V` adapted to the
-polarization: every `eₖ - i fₖ` lies in `W`, every `eₖ + i fₖ` lies in `W'`, and `u` lies in `L`.
-This is the situation of an orthogonal complex structure `J` on `u^⊥` with `fₖ = J eₖ`, for which
-`eₖ - i fₖ` is twice the `(1, 0)`-part of `eₖ`. Then
+The spinor modules of $`V` are the exterior algebras $`\bigwedge W` of polarizations
+$`\mathbb{C} \otimes V = W \oplus W' \oplus L` of $`Q_{\mathbb{C}}` ({name}`TauCeti.spinAction`). A
+vector $`z` of the remainder line $`L` acts on $`\bigwedge W` by $`\lambda` times exterior parity,
+where $`\lambda` equal to {name}`TauCeti.SpinPolarizationData.lineCoordinate` of $`z` and
+$`\lambda^2 = Q(z)` ({name}`TauCeti.spinAction_ι_lineOperator`). This file computes the label of
+$`\bigwedge W` in terms of $`\lambda`. Take a positively oriented orthonormal basis
+$`(e_1, f_1, \ldots, e_{\mathcal{l}}, f_{\mathcal{l}}, u)` of $`V` adapted to the polarization:
+every $`e_k - i f_k` lies in $`W`, every $`e_k + i f_k` lies in $`W'`, and $`u` lies in $`L`. This
+is the situation of an orthogonal complex structure $`J` on $`u^\perp` with $`f_k = J e_k`, for
+which $`e_k - i f_k` is twice the $`(1, 0)`-part of $`e_k`. Then
 
-`ω_ℂ` acts on `⋀ W` by `i λ`, where `λ = lineCoordinate u`.
+$`\omega_{\mathbb{C}}` acts on $`\bigwedge W` by $`i \lambda`, where $`\lambda` equal to
+{name}`TauCeti.SpinPolarizationData.lineCoordinate` of $`u`.
 
-Since `Q u = -1`, `λ = ±i`: the coordinate `λ = -i` gives the module labelled `ω_ℂ = +1`, and
-`λ = i` the module labelled `ω_ℂ = -1`. Negating the line coordinate
-(`TauCeti.SpinPolarizationData.negLineCoordinate`) negates `λ` and so passes to the other label.
-The odd structure isomorphism `TauCeti.SpinPolarizationData.cliffordEquivEndProd` has the actions
-of `P` and of its negation as its two components, so its first factor is the one on which `ω_ℂ`
-acts by `i λ` and its second the one on which it acts by `-i λ`. Reversing the orientation negates
-`ω_ℂ` (`CliffordAlgebra.complexVolume_neg_orientation`) and also interchanges the labels.
+Since $`Q(u) = -1`, $`\lambda = \pm i`: the coordinate $`\lambda = -i` gives the module labelled
+$`\omega_{\mathbb{C}} = +1`, and $`\lambda = i` the module labelled $`\omega_{\mathbb{C}} = -1`.
+Negating the line coordinate ({name}`TauCeti.SpinPolarizationData.negLineCoordinate`) negates
+$`\lambda` and so passes to the other label. The odd structure isomorphism
+{name}`TauCeti.SpinPolarizationData.cliffordEquivEndProd` has the actions of $`P` and of its
+negation as its two components, so its first factor is the one on which $`\omega_{\mathbb{C}}` acts
+by $`i \lambda` and its second the one on which it acts by $`-i \lambda`. Reversing the orientation
+negates $`\omega_{\mathbb{C}}` ({name}`CliffordAlgebra.complexVolume_neg_orientation`) and also
+interchanges the labels.
 
 ## Main results
 
-* `TauCeti.SpinPolarizationData.spinAction_complexVolume`: on an adapted spinor module, `ω_ℂ`
-  acts by `i λ`.
-* `TauCeti.SpinPolarizationData.spinAction_negLineCoordinate_complexVolume`: for the opposite line
-  coordinate it acts by `-i λ`.
-* `TauCeti.SpinPolarizationData.lineCoordinate_eq_neg_I_or_eq_I`: the line coordinate of `u` is
-  `-i` or `i`.
-* `TauCeti.SpinPolarizationData.spinAction_complexVolume_eq_one_iff` and
-  `TauCeti.SpinPolarizationData.spinAction_complexVolume_eq_neg_one_iff`: `ω_ℂ` acts by `1`
-  exactly when `λ = -i`, and by `-1` exactly when `λ = i`.
+* {forward}`TauCeti.SpinPolarizationData.spinAction_complexVolume`: on an adapted spinor module,
+  $`\omega_{\mathbb{C}}` acts by $`i \lambda`.
+* {forward}`TauCeti.SpinPolarizationData.spinAction_negLineCoordinate_complexVolume`: for the
+  opposite line coordinate it acts by $`-i \lambda`.
+* {forward}`TauCeti.SpinPolarizationData.lineCoordinate_eq_neg_I_or_eq_I`: the line coordinate of
+  $`u` is $`-i` or $`i`.
+* {forward}`TauCeti.SpinPolarizationData.spinAction_complexVolume_eq_one_iff` and
+  {forward}`TauCeti.SpinPolarizationData.spinAction_complexVolume_eq_neg_one_iff`:
+  $`\omega_{\mathbb{C}}` acts by $`1` exactly when $`\lambda = -i`, and by $`-1` exactly when
+  $`\lambda = i`.
 
 ## Implementation notes
 
-`ω_ℂ` is central, so it acts on `⋀ W` by a scalar
-(`TauCeti.exists_spinAction_eq_algebraMap_of_mem_center`), which is read off on the vacuum `1`.
-There `c(u)` acts by `λ`, and each pair `c(eₖ) c(fₖ)` by `-i`: writing `eₖ = x + y` and
-`fₖ = i (x - y)` with `x ∈ W` and `y ∈ W'`, the vacuum goes to `i x` and then to
-`i · polar Q_ℂ x y = i Q(eₖ) = -i`. Hence `ω_ℂ 1 = i ^ (ℓ + 1) (-i) ^ ℓ λ = i λ`.
+$`\omega_{\mathbb{C}}` is central, so it acts on $`\bigwedge W` by a scalar
+({name}`TauCeti.exists_spinAction_eq_algebraMap_of_mem_center`), which is read off on the vacuum
+$`1`. There $`c(u)` acts by $`\lambda`, and each pair $`c(e_k) c(f_k)` by $`-i`: writing
+$`e_k = x + y` and $`f_k = i (x - y)` with $`x \in W` and $`y \in W'`, the vacuum goes to $`i x` and
+then to $`i \cdot \operatorname{polar}(Q_{\mathbb{C}}, x, y) = i Q(e_k) = -i`. Hence
+$`\omega_{\mathbb{C}}(1) = i^{\mathcal{l} + 1} (-i)^{\mathcal{l}} \lambda = i \lambda`.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I §5.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I §5.
 -/
 
 public section
@@ -78,8 +89,8 @@ open scoped TensorProduct
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] {Q : QuadraticForm ℝ V}
   (P : SpinPolarizationData (Q.baseChange ℂ))
 
-/-- On the vacuum, the pair `c(e) c(f)` acts by `i Q(e)` whenever `e - i f ∈ W` and
-`e + i f ∈ W'`. -/
+/-- On the vacuum, the pair $`c(e) c(f)` acts by $`i Q(e)` whenever $`e - i f \in W` and
+$`e + i f \in W'`. -/
 private theorem spinAction_ι_mul_ι_apply_one {e f : V}
     (hW : 1 ⊗ₜ e - Complex.I ⊗ₜ f ∈ P.W) (hW' : 1 ⊗ₜ e + Complex.I ⊗ₜ f ∈ P.W') :
     spinAction _ P (ι (Q.baseChange ℂ) (1 ⊗ₜ e) * ι (Q.baseChange ℂ) (1 ⊗ₜ f)) 1 =
@@ -122,10 +133,12 @@ variable [FiniteDimensional ℝ V] {ℓ : ℕ} [Fact (finrank ℝ V = 2 * ℓ + 
   (hline : 1 ⊗ₜ b (Fin.last (2 * ℓ)) ∈ P.line)
 include hQ hb hbW hbW'
 
-/-- **The odd volume element on an adapted spinor module.** Let `(e₁, f₁, …, e_ℓ, f_ℓ, u)` be a
-positively oriented orthonormal basis of `V` with every `eₖ - i fₖ` in `W`, every `eₖ + i fₖ` in
-`W'`, and `u` in the remainder line. Then `ω_ℂ` acts on `⋀ W` by `i λ`, where `λ` is the line
-coordinate of `u`, so that `u` acts by `λ` times exterior parity. -/
+/-- *The odd volume element on an adapted spinor module.* Let
+$`(e_1, f_1, \ldots, e_{\mathcal{l}}, f_{\mathcal{l}}, u)` be a positively oriented orthonormal
+basis of {lean}`V` with every $`e_k - i f_k` in {name}`W`, every $`e_k + i f_k` in {name}`W'`, and
+$`u` in the remainder line. Then $`\omega_{\mathbb{C}}` acts on $`\bigwedge W` by $`i \lambda`,
+where $`\lambda` is the line coordinate of $`u`, so that $`u` acts by $`\lambda` times exterior
+parity. -/
 theorem spinAction_complexVolume :
     spinAction _ P (complexVolume Q o) =
       algebraMap ℂ (Module.End ℂ (ExteriorAlgebra ℂ P.W))
@@ -159,8 +172,9 @@ theorem spinAction_complexVolume :
   rw [← smul_left_injective ℂ (one_ne_zero (α := ExteriorAlgebra ℂ P.W)) h1, pow_succ, neg_pow]
   linear_combination (Complex.I * P.lineCoordinate ⟨_, hline⟩) * hI
 
-/-- **The opposite line coordinate gives the other label**: for the polarization with negated line
-coordinate, `ω_ℂ` acts on the same adapted module `⋀ W` by `-i λ`. -/
+/-- *The opposite line coordinate gives the other label*: for the polarization with negated line
+coordinate, $`\omega_{\mathbb{C}}` acts on the same adapted module $`\bigwedge W` by $`-i \lambda`.
+-/
 theorem spinAction_negLineCoordinate_complexVolume :
     spinAction _ P.negLineCoordinate (complexVolume Q o) =
       algebraMap ℂ (Module.End ℂ (ExteriorAlgebra ℂ P.W))
@@ -169,8 +183,8 @@ theorem spinAction_negLineCoordinate_complexVolume :
     lineCoordinate_negLineCoordinate, mul_neg]
 
 omit [FiniteDimensional ℝ V] [Fact (finrank ℝ V = 2 * ℓ + 1)] hb hbW hbW' in
-/-- The line coordinate of the last basis vector `u` is `-i` or `i`, since its square is
-`Q u = -1`. -/
+/-- The line coordinate of the last basis vector $`u` is $`-i` or $`i`, since its square is
+$`Q(u) = -1`. -/
 theorem lineCoordinate_eq_neg_I_or_eq_I :
     P.lineCoordinate ⟨_, hline⟩ = -Complex.I ∨ P.lineCoordinate ⟨_, hline⟩ = Complex.I := by
   have h := P.lineCoordinate_sq ⟨_, hline⟩
@@ -179,8 +193,8 @@ theorem lineCoordinate_eq_neg_I_or_eq_I :
   rw [h, Complex.I_mul_I]
   norm_num
 
-/-- **The `+1` label**: `ω_ℂ` acts on an adapted spinor module by `1` exactly when the line
-coordinate of `u` is `-i`. -/
+/-- *The $`+1` label*: $`\omega_{\mathbb{C}}` acts on an adapted spinor module by $`1` exactly when
+the line coordinate of $`u` is $`-i`. -/
 theorem spinAction_complexVolume_eq_one_iff :
     spinAction _ P (complexVolume Q o) = 1 ↔ P.lineCoordinate ⟨_, hline⟩ = -Complex.I := by
   rw [P.spinAction_complexVolume hQ b hb hbW hbW' hline,
@@ -191,8 +205,8 @@ theorem spinAction_complexVolume_eq_one_iff :
   · intro h
     rw [h, mul_neg, Complex.I_mul_I, neg_neg]
 
-/-- **The `-1` label**: `ω_ℂ` acts on an adapted spinor module by `-1` exactly when the line
-coordinate of `u` is `i`. -/
+/-- *The $`-1` label*: $`\omega_{\mathbb{C}}` acts on an adapted spinor module by $`-1` exactly when
+the line coordinate of $`u` is $`i`. -/
 theorem spinAction_complexVolume_eq_neg_one_iff :
     spinAction _ P (complexVolume Q o) = -1 ↔ P.lineCoordinate ⟨_, hline⟩ = Complex.I := by
   rw [P.spinAction_complexVolume hQ b hb hbW hbW' hline,

@@ -9,19 +9,22 @@ public import TauCeti.RepresentationTheory.SU2.WignerSmallD.Basic
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 import TauCeti.Analysis.Real.Sqrt
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The derivative of Wigner's small `d`-functions at zero
+# The derivative of Wigner's small $`d`-functions at zero
 
-`TauCeti.SU2.hasDerivAt_wignerSmallD_zero` computes the derivative of Edmonds's reduced
+{forward}`TauCeti.SU2.hasDerivAt_wignerSmallD_zero` computes the derivative of Edmonds's reduced
 matrix elements at the identity. In the explicit finite sum, only terms with a single sine
 factor contribute; the derivative vanishes off the two neighbouring diagonals.
 
-This is the scalar calculation used to identify the infinitesimal `SU(2)` operators.
+This is the scalar calculation used to identify the infinitesimal $`\operatorname{SU}(2)` operators.
 
 ## References
 
-* A. R. Edmonds, *Angular Momentum in Quantum Mechanics*, Princeton University Press, 1957,
+* A. R. Edmonds, _Angular Momentum in Quantum Mechanics_, Princeton University Press, 1957,
   (4.1.6)–(4.1.9), pp. 54–55, and (4.1.15), p. 57.
 -/
 
@@ -31,10 +34,10 @@ open Finset
 
 namespace TauCeti.SU2
 
-/-! ### The derivative of `d^j` at the identity -/
+/-! ### The derivative of $`d^j` at the identity -/
 
-/-- For admissible indices, the derivative of `d^j_{m'm}` at `0` is the `s`-sum of its
-coefficients at the terms with a single factor `sin (β / 2)`. -/
+/-- For admissible indices, the derivative of $`d^j_{m'm}` at $`0` is the $`s`-sum of its
+coefficients at the terms with a single factor $`\sin (\beta / 2)`. -/
 private theorem hasDerivAt_wignerSmallD_zero_sum {d i k : ℕ} (hi : i ≤ d) (hk : k ≤ d) :
     HasDerivAt (wignerSmallD d i k)
       (Real.sqrt ((i.factorial * (d - i).factorial : ℕ) / (k.factorial * (d - k).factorial : ℕ)) *
@@ -53,7 +56,8 @@ private theorem hasDerivAt_wignerSmallD_zero_sum {d i k : ℕ} (hi : i ≤ d) (h
     (2 * d - i - k - 2 * s)).const_mul (((k.choose (d - i - s) * (d - k).choose s : ℕ) : ℝ) *
       (-1) ^ (d - i - s))
 
-/-- The coefficient sum of `hasDerivAt_wignerSmallD_zero_sum` on the subdiagonal `i = k + 1`. -/
+/-- The coefficient sum of {name}`hasDerivAt_wignerSmallD_zero_sum` on the subdiagonal $`i = k + 1`.
+-/
 private theorem wignerSmallD_deriv_sum_succ_left (d k : ℕ) :
     Real.sqrt (((k + 1).factorial * (d - (k + 1)).factorial : ℕ) /
           (k.factorial * (d - k).factorial : ℕ)) *
@@ -83,8 +87,8 @@ private theorem wignerSmallD_deriv_sum_succ_left (d k : ℕ) :
     rw [ite_eq_right (by have := mem_range.mp hs; omega), mul_zero]
   · exact fun h ↦ absurd (self_mem_range_succ n) h
 
-/-- The coefficient sum of `hasDerivAt_wignerSmallD_zero_sum` on the superdiagonal
-`k = i + 1`. -/
+/-- The coefficient sum of {name}`hasDerivAt_wignerSmallD_zero_sum` on the superdiagonal
+$`k = i + 1`. -/
 private theorem wignerSmallD_deriv_sum_succ_right {d i : ℕ} (hi : i + 1 ≤ d) :
     Real.sqrt ((i.factorial * (d - i).factorial : ℕ) /
           ((i + 1).factorial * (d - (i + 1)).factorial : ℕ)) *
@@ -110,7 +114,7 @@ private theorem wignerSmallD_deriv_sum_succ_right {d i : ℕ} (hi : i + 1 ≤ d)
     rw [ite_eq_right (by have := mem_range.mp hs; omega), mul_zero]
   · exact fun h ↦ absurd (mem_range.mpr (by omega)) h
 
-/-- For admissible indices, the coefficient sum of `hasDerivAt_wignerSmallD_zero_sum` vanishes
+/-- For admissible indices, the coefficient sum of {name}`hasDerivAt_wignerSmallD_zero_sum` vanishes
 off the two neighbouring diagonals. -/
 private theorem wignerSmallD_deriv_sum_eq_zero {d i k : ℕ} (hi : i ≤ d) (hk : k ≤ d)
     (h₁ : i + 1 ≠ k) (h₂ : i ≠ k + 1) :
@@ -123,9 +127,10 @@ private theorem wignerSmallD_deriv_sum_eq_zero {d i k : ℕ} (hi : i ≤ d) (hk 
       zero_mul]
   · rw [ite_eq_right hc, mul_zero]
 
-/-- **The derivative of `d^j` at the identity.** For `k ≤ d`, the derivative of
-`β ↦ d^j_{m'm}(β)` at `β = 0` is `-(1 / 2) √(k (d - k + 1))` if `i + 1 = k`,
-`(1 / 2) √((d - k) (k + 1))` if `i = k + 1`, and `0` otherwise: the entries of `i J_y`. -/
+/-- *The derivative of $`d^j` at the identity.* For $`k \le d`, the derivative of
+$`\beta \mapsto d^j_{m'm}(\beta)` at $`\beta = 0` is $`-\frac{1}{2} \sqrt{k (d - k + 1)}` if
+$`i + 1 = k`, $`\frac{1}{2} \sqrt{(d - k) (k + 1)}` if $`i = k + 1`, and $`0` otherwise: the entries
+of $`i J_y`. -/
 theorem hasDerivAt_wignerSmallD_zero {d i k : ℕ} (hk : k ≤ d) :
     HasDerivAt (wignerSmallD d i k)
       (if i + 1 = k then -(1 / 2 * Real.sqrt ((k : ℝ) * (d - k + 1 : ℕ)))

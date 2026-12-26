@@ -10,27 +10,31 @@ public import TauCeti.Algebra.Category.GradedModuleCat.SignedOpposite
 public import TauCeti.Algebra.Homology.DG.Module.Opposite
 public import TauCeti.Algebra.Homology.DG.Module.Right.DGCategory
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Componentwise.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zero-DG vertex projectives and their corner dictionary
 
-The actual left vertex projective `P_i = Z e_i`, with its signed path-length grading and zero
-differential, is a right DG module over the signed graded opposite of `Z`. Its homogeneous
-cochains of degree `-s` correspond to the corner `e_i Z e_j` in degree `-s`.
+The actual left vertex projective $`P_i = Z e_i`, with its signed path-length grading and zero
+differential, is a right DG module over the signed graded opposite of $`Z`. Its homogeneous
+cochains of degree $`-s` correspond to the corner $`e_i Z e_j` in degree $`-s`.
 
 The corner vector of a cochain is its value at the degree-zero vertex generator. The cochain
-associated to a corner vector `x` sends an input `m` of degree `r` to
-`(-1)^((-s)*r) m x`. Keller composition contributes `(-1)^(s*t)` for internal target shifts
-`s` and `t`. Quadratic normalization removes this factor from the corner dictionary.
+associated to a corner vector $`x` sends an input $`m` of degree $`r` to $`(-1)^{(-s)\cdot r} m x`.
+Keller composition contributes $`(-1)^{s\cdot t}` for internal target shifts $`s` and $`t`.
+Quadratic normalization removes this factor from the corner dictionary.
 
-The existing common-universe DG enrichment gives a `DGHom` dictionary whose enriched composition
-corresponds directly to multiplication of corner vectors. The object and cochain constructions
-keep coefficient and vertex universes separate; the enriched statements use one common universe.
+The existing common-universe DG enrichment gives a {forward_lean (ns := TauCeti)}`DGHom` dictionary
+whose enriched composition corresponds directly to multiplication of corner vectors. The object and
+cochain constructions keep coefficient and vertex universes separate; the enriched statements use
+one common universe.
 
 ## References
 
-* Huerfano--Khovanov, *A category for the adjoint representation*, Sections 3 and 4.6.
-* B. Keller, *Introduction to A-infinity algebras and modules*, Section 3.1.
+* Huerfano--Khovanov, _A category for the adjoint representation_, Sections 3 and 4.6.
+* B. Keller, _Introduction to A-infinity algebras and modules_, Section 3.1.
 -/
 
 public section
@@ -92,8 +96,8 @@ theorem zigzagAlgebraProjectiveDGRightModule_grading (i : V) :
 theorem zigzagAlgebraProjectiveDGRightModule_differential (i : V) :
     (D i).differential = 0 := rfl
 
-/-- Homogeneous cochains between the actual zero-DG vertex projectives. The parameter `s`
-records the internal target shift, so the cochain degree is `-s`. -/
+/-- Homogeneous cochains between the actual zero-DG vertex projectives. The parameter {lean}`s`
+records the internal target shift, so the cochain degree is $`-s`. -/
 noncomputable abbrev zigzagAlgebraProjectiveCochains (i j : V) (s : ℤ) :
     Type (max u w) := by
   letI : Module (GradedOpposite Γ)ᵐᵒᵖ (P i) := (D i).moduleOp
@@ -105,8 +109,8 @@ noncomputable abbrev zigzagAlgebraProjectiveCochains (i j : V) (s : ℤ) :
 
 local notation "K" => zigzagAlgebraProjectiveCochains k G
 
-/-- Evaluation at the vertex generator identifies degree-`-s` signed right-module cochains
-with degree-`-s` vectors of the actual componentwise corner. -/
+/-- Evaluation at the vertex generator identifies degree-$`-s` signed right-module cochains
+with degree-$`-s` vectors of the actual componentwise corner. -/
 noncomputable def zigzagAlgebraProjectiveCochainsEquivCorner (i j : V) (s : ℤ) :
     K i j s ≃ₗ[k] ↥(C i j (-s)) :=
   (I (P i) (P j) s).symm.trans (H i j s)
@@ -140,7 +144,8 @@ private theorem projectiveCochainsEquivCorner_symm_apply_of_mem
       (GradedModuleCat.homShiftEquivSignedOppositeCochains_apply_of_mem
         Γ (P i) (P j) s ((H i j s).symm x) hm)
 
-/-- In the ambient algebra, the inverse is `m ↦ (-1)^((-s)*r) m x` on degree `r`. -/
+/-- In the ambient algebra, the inverse is $`m \mapsto (-1)^{(-s)\cdot r} m x` on degree {lean}`r`.
+-/
 theorem coe_zigzagAlgebraProjectiveCochainsEquivCorner_symm_mul_of_mem
     (i j : V) (s : ℤ) (x : C i j (-s)) {r : ℤ} {m : P i}
     (hm : m ∈ (P i).grading.piece r) :
@@ -193,8 +198,8 @@ theorem coe_zigzagAlgebraProjectiveCochainsEquivCorner_comp
       rw [coe_zigzagAlgebraGradedProjectiveHomEquivCorner_comp]
       rfl
 
-/-- The quadratic normalization of the corner dictionary preserves Keller composition.
-Here the normalized dictionary is `eta(-s)` times the generator-evaluation dictionary. -/
+/-- The quadratic normalization of the corner dictionary preserves Keller composition. Here the
+normalized dictionary is $`\operatorname{eta}(-s)` times the generator-evaluation dictionary. -/
 theorem coe_zigzagAlgebraProjectiveCochainsEquivCorner_normalized_comp
     (i j l : V) (s t : ℤ) (f : K i j s) (g : K j l t) :
     letI : Module (GradedOpposite Γ)ᵐᵒᵖ (P i) := (D i).moduleOp
@@ -410,7 +415,7 @@ corners. The degree here belongs to the chosen path-graded DG model, independent
 external cohomological degree in the ordinary derived category of graded modules.
 -/
 
-/-- Canonical cohomology in path degree `-s` identifies with the graded vertex corner. -/
+/-- Canonical cohomology in path degree $`-s` identifies with the graded vertex corner. -/
 def zigzagAlgebraProjectiveHomologyEquivCorner (i j : V) (s : ℤ) :
     (dgHomComplex k (D i) (D j)).homology (-s) ≃ₗ[k] ↥(C i j (-s)) :=
   (((dgHomComplex k (D i) (D j)).isoHomologyπ (-s - 1) (-s) (by simp)

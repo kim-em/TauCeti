@@ -7,6 +7,9 @@ module
 
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.LowRank.Six.SpecialLinear
 public import TauCeti.LinearAlgebra.QuadraticForm.SepClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The six-dimensional Spin group
@@ -14,17 +17,17 @@ public import TauCeti.LinearAlgebra.QuadraticForm.SepClosed
 Over a separably closed field of characteristic different from two, every nondegenerate
 six-dimensional quadratic form is equivalent to three hyperbolic planes. Transporting the Spin
 group along such an equivalence and using the split calculation identifies it noncanonically with
-`SL₄`.
+$`\operatorname{SL}_4`.
 
 ## Main result
 
-* `TauCeti.nonempty_spinGroup_mulEquiv_specialLinearGroup_of_finrank_eq_six` identifies the Spin
-  group of a regular six-dimensional quadratic space with `SL₄`.
+* {forward}`TauCeti.nonempty_spinGroup_mulEquiv_specialLinearGroup_of_finrank_eq_six` identifies the
+  Spin group of a regular six-dimensional quadratic space with $`\operatorname{SL}_4`.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, Lecture 20.
-* T. Y. Lam, *Introduction to Quadratic Forms over Fields*, Chapter II, §3.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, Lecture 20.
+* T. Y. Lam, _Introduction to Quadratic Forms over Fields_, Chapter II, §3.
 -/
 
 public section
@@ -38,8 +41,8 @@ universe u v
 variable {K : Type u} [Field K] {V : Type v} [AddCommGroup V] [Module K V]
   {Q : QuadraticForm K V}
 
-/-- A nondegenerate six-dimensional quadratic space over a separably closed field of
-characteristic different from two has Spin group noncanonically isomorphic to `SL₄`. -/
+/-- A nondegenerate six-dimensional quadratic space over a separably closed field of characteristic
+different from two has Spin group noncanonically isomorphic to $`\operatorname{SL}_4`. -/
 theorem nonempty_spinGroup_mulEquiv_specialLinearGroup_of_finrank_eq_six
     [NeZero (2 : K)] [IsSepClosed K] (hQ : Q.Nondegenerate) (hV : finrank K V = 6) :
     Nonempty (spinGroup Q ≃* Matrix.SpecialLinearGroup (Fin 4) K) := by

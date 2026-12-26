@@ -8,57 +8,62 @@ module
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Cohomology
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Grading
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Skew.Isomorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The path-length grading of a skew-zigzag relation quotient
 
 Every skew-zigzag relator of a simple graph is homogeneous for the path-length grading of the path
 algebra of the doubled quiver: a non-returning length-two path and the scalar relation
-`backtrack(h) - ratio(h, h') • backtrack(h')` between two backtracks at one vertex sit in degree
-two, and each long generator is a single path. So the skew relation ideal is homogeneous, and the
-skew-zigzag relation quotient `Z_k(G, c)` carries the induced grading, in which the vertex
-idempotents have degree `0`, the arrows degree `1`, and the backtracks degree `2`.
+$`\operatorname{backtrack}(h) - \operatorname{ratio}(h, h') \cdot \operatorname{backtrack}(h')`
+between two backtracks at one vertex sit in degree two, and each long generator is a single path. So
+the skew relation ideal is homogeneous, and the skew-zigzag relation quotient $`Z_k(G, c)` carries
+the induced grading, in which the vertex idempotents have degree $`0`, the arrows degree $`1`, and
+the backtracks degree $`2`.
 
-The comparison isomorphisms between skew-zigzag quotients are graded: the gauge isomorphism
-rescales arrows, the relabelling along a graph isomorphism preserves path length, and the
-comparison of the constant parameter with the ordinary zigzag relation quotient is the identity on
-representatives. Consequently the vertex-fixing classification from Couture's setting extends here
-to finite graphs over commutative rings, with **vertex-fixing graded isomorphisms**: two parameters
-are gauge equivalent, equivalently have the same class in `H¹(G, kˣ)`, exactly when their relation
+The comparison isomorphisms between skew-zigzag quotients are graded: the gauge isomorphism rescales
+arrows, the relabelling along a graph isomorphism preserves path length, and the comparison of the
+constant parameter with the ordinary zigzag relation quotient is the identity on representatives.
+Consequently the vertex-fixing classification from Couture's setting extends here to finite graphs
+over commutative rings, with *vertex-fixing graded isomorphisms*: two parameters are gauge
+equivalent, equivalently have the same class in $`H^1(G, k^x)`, exactly when their relation
 quotients are isomorphic by a graded isomorphism fixing every vertex idempotent. A graded
-isomorphism `φ : Z_k(G, c) ≃ₐ[k] Z_k(G, c')` is spelled out as an algebra isomorphism such that
-`φ x` lies in the degree-`n` piece of `Z_k(G, c')` exactly when `x` lies in the degree-`n` piece of
-`Z_k(G, c)`, for every `n`.
+isomorphism $`\varphi : Z_k(G, c) \simeq_{\mathrm{a}[k]} Z_k(G, c')` is spelled out as an algebra
+isomorphism such that $`\varphi x` lies in the degree-$`n` piece of $`Z_k(G, c')` exactly when $`x`
+lies in the degree-$`n` piece of $`Z_k(G, c)`, for every $`n`.
 
 ## Main definitions
 
-* `TauCeti.skewZigzagGrade`: the induced degree-`n` piece of the skew-zigzag relation quotient,
-  the descent of `TauCeti.PathAlgebra.grade` along `TauCeti.skewZigzagMk`.
-* `TauCeti.skewZigzagGradedAlgebra`: **the skew-zigzag relation quotient is a graded algebra** for
-  the induced path-length grading.
+* {forward}`TauCeti.skewZigzagGrade`: the induced degree-$`n` piece of the skew-zigzag relation
+  quotient, the descent of {name}`TauCeti.PathAlgebra.grade` along {name}`TauCeti.skewZigzagMk`.
+* {forward}`TauCeti.skewZigzagGradedAlgebra`: *the skew-zigzag relation quotient is a graded
+  algebra* for the induced path-length grading.
 
 ## Main results
 
-* `TauCeti.isHomogeneous_skewZigzagIdeal`: **the skew relation ideal is homogeneous.**
-* `TauCeti.isInternal_skewZigzagGrade`: the quotient is the internal direct sum of its graded
-  pieces.
-* `TauCeti.skewZigzagGrade_zero_eq_span_range_vertexIdempotent`,
-  `TauCeti.skewZigzagGrade_one_eq_span_range_ofArrow`,
-  `TauCeti.skewZigzagGrade_two_eq_span_range_backtrackElem` and
-  `TauCeti.skewZigzagGrade_eq_bot_of_three_le`: the pieces are spanned by the vertex idempotents,
-  the arrows, and the backtracks, and vanish from degree three on.
-* `TauCeti.skewZigzagQuotientGaugeEquiv_mem_skewZigzagGrade_iff`,
-  `TauCeti.skewZigzagQuotientEquiv_mem_skewZigzagGrade_iff` and
-  `TauCeti.skewZigzagQuotientOneEquiv_mem_zigzagGrade_iff`: the gauge, relabelling and
+* {forward}`TauCeti.isHomogeneous_skewZigzagIdeal`: *the skew relation ideal is homogeneous.*
+* {forward}`TauCeti.isInternal_skewZigzagGrade`: the quotient is the internal direct sum of its
+  graded pieces.
+* {forward}`TauCeti.skewZigzagGrade_zero_eq_span_range_vertexIdempotent`,
+  {forward}`TauCeti.skewZigzagGrade_one_eq_span_range_ofArrow`,
+  {forward}`TauCeti.skewZigzagGrade_two_eq_span_range_backtrackElem` and
+  {forward}`TauCeti.skewZigzagGrade_eq_bot_of_three_le`: the pieces are spanned by the vertex
+  idempotents, the arrows, and the backtracks, and vanish from degree three on.
+* {forward}`TauCeti.skewZigzagQuotientGaugeEquiv_mem_skewZigzagGrade_iff`,
+  {forward}`TauCeti.skewZigzagQuotientEquiv_mem_skewZigzagGrade_iff` and
+  {forward}`TauCeti.skewZigzagQuotientOneEquiv_mem_zigzagGrade_iff`: the gauge, relabelling and
   constant-parameter isomorphisms are graded.
-* `TauCeti.SkewZigzagParameter.isGaugeEquivalent_iff_exists_graded_vertexFixing_algEquiv` and
-  `TauCeti.SkewZigzagParameter.cohomologyClass_eq_iff_exists_graded_vertexFixing_algEquiv`:
-  **the vertex-fixing graded isomorphism classes are the gauge classes, and hence the classes in
-  `H¹(G, kˣ)`.**
+* {forward}`TauCeti.SkewZigzagParameter.isGaugeEquivalent_iff_exists_graded_vertexFixing_algEquiv`
+  and
+  {forward}`TauCeti.SkewZigzagParameter.cohomologyClass_eq_iff_exists_graded_vertexFixing_algEquiv`:
+  *the vertex-fixing graded isomorphism classes are the gauge classes, and hence the classes in
+  $`H^1(G, k^x)`.*
 
 ## References
 
-C. Couture, *Skew-Zigzag Algebras*, Section 3 for the grading and Section 4, Theorem 4.8, for
+C. Couture, _Skew-Zigzag Algebras_, Section 3 for the grading and Section 4, Theorem 4.8, for
 the vertex-fixing classification of connected graphs over fields containing square roots,
 https://arxiv.org/abs/1509.08405. The graded classification here extends that result to finite
 graphs over commutative rings.
@@ -78,7 +83,7 @@ section Homogeneous
 
 variable (k : Type w) [CommRing k] {V : Type u} (G : SimpleGraph V) (c : SkewZigzagParameter k G)
 
-/-- **The skew-zigzag relators are homogeneous**: the non-returning quadratic paths and the scalar
+/-- *The skew-zigzag relators are homogeneous*: the non-returning quadratic paths and the scalar
 backtrack relators in degree two, and each long generator in the degree its own length names. -/
 theorem IsSkewZigzagRelator.isHomogeneousElem {x : pathAlgebra k (DoubledQuiver G)}
     (hx : IsSkewZigzagRelator k G c x) :
@@ -92,7 +97,7 @@ theorem IsSkewZigzagRelator.isHomogeneousElem {x : pathAlgebra k (DoubledQuiver 
 
 variable [Finite V]
 
-/-- **The skew relation ideal is homogeneous** for the path-length grading. This is the condition
+/-- *The skew relation ideal is homogeneous* for the path-length grading. This is the condition
 needed to descend the grading to the skew-zigzag quotient. -/
 theorem isHomogeneous_skewZigzagIdeal :
     (skewZigzagIdeal k G c).asIdeal.IsHomogeneous (grade k (DoubledQuiver G)) := by
@@ -109,10 +114,10 @@ section Grade
 variable (k : Type w) [CommRing k] {V : Type u} (G : SimpleGraph V) [Finite V]
   (c : SkewZigzagParameter k G)
 
-/-- **The induced grading on the skew-zigzag relation quotient**: the degree-`n` piece is the image
-of the degree-`n` piece of the path-length grading of the doubled path algebra under the quotient
-map. By `TauCeti.isInternal_skewZigzagGrade` these pieces form an internal direct sum
-decomposition of the quotient itself. -/
+/-- *The induced grading on the skew-zigzag relation quotient*: the degree-{lean}`n` piece is the
+image of the degree-{lean}`n` piece of the path-length grading of the doubled path algebra under the
+quotient map. By {forward}`TauCeti.isInternal_skewZigzagGrade` these pieces form an internal direct
+sum decomposition of the quotient itself. -/
 noncomputable def skewZigzagGrade (n : ℕ) : Submodule k (skewZigzagQuotient k G c) :=
   TauCeti.GradedAlgebra.quotientPiece (grade k (DoubledQuiver G)) (skewZigzagIdeal k G c).asIdeal n
 
@@ -129,7 +134,7 @@ theorem skewZigzagMk_mem_skewZigzagGrade {n : ℕ} {y : pathAlgebra k (DoubledQu
     (hy : y ∈ grade k (DoubledQuiver G) n) : skewZigzagMk k G c y ∈ skewZigzagGrade k G c n :=
   (mem_skewZigzagGrade_iff k G c).2 ⟨y, hy, rfl⟩
 
-/-- **The skew-zigzag quotient is the internal direct sum of its graded pieces.** -/
+/-- *The skew-zigzag quotient is the internal direct sum of its graded pieces.* -/
 theorem isInternal_skewZigzagGrade : DirectSum.IsInternal (skewZigzagGrade k G c) :=
   TauCeti.GradedAlgebra.isInternal_quotientPiece (grade k (DoubledQuiver G))
     (skewZigzagIdeal k G c).asIdeal (isHomogeneous_skewZigzagIdeal k G c)
@@ -140,9 +145,9 @@ theorem mul_mem_skewZigzagGrade {m n : ℕ} {x y : skewZigzagQuotient k G c}
     x * y ∈ skewZigzagGrade k G c (m + n) :=
   TauCeti.GradedAlgebra.mul_mem_quotientPiece _ _ hx hy
 
-/-- **The skew-zigzag relation quotient is a graded algebra** for the induced path-length grading.
+/-- *The skew-zigzag relation quotient is a graded algebra* for the induced path-length grading.
 This is kept as a definition rather than an instance so that callers choose when to introduce it
-locally; see `TauCeti.GradedAlgebra.gradedAlgebraQuotientPiece`. -/
+locally; see {name}`TauCeti.GradedAlgebra.gradedAlgebraQuotientPiece`. -/
 @[instance_reducible]
 noncomputable def skewZigzagGradedAlgebra : GradedAlgebra (skewZigzagGrade k G c) :=
   TauCeti.GradedAlgebra.gradedAlgebraQuotientPiece (grade k (DoubledQuiver G))
@@ -150,7 +155,7 @@ noncomputable def skewZigzagGradedAlgebra : GradedAlgebra (skewZigzagGrade k G c
 
 /-! ### The graded pieces -/
 
-/-- The degree-`n` piece is spanned by the classes of paths of length `n`. -/
+/-- The degree-{lean}`n` piece is spanned by the classes of paths of length {lean}`n`. -/
 theorem skewZigzagGrade_eq_span_range (n : ℕ) :
     skewZigzagGrade k G c n = Submodule.span k
       (Set.range fun p : {p : Quiver.TotalPath (DoubledQuiver G) // p.2.2.length = n} =>
@@ -159,7 +164,7 @@ theorem skewZigzagGrade_eq_span_range (n : ℕ) :
     (PathAlgebra.grade_eq_span_range k (DoubledQuiver G) n), ← Set.range_comp']
   simp only [← skewZigzagMk_apply]
 
-/-- **Degree zero is spanned by the vertex idempotent classes.** -/
+/-- *Degree zero is spanned by the vertex idempotent classes.* -/
 theorem skewZigzagGrade_zero_eq_span_range_vertexIdempotent :
     skewZigzagGrade k G c 0 =
       Submodule.span k
@@ -175,7 +180,7 @@ theorem skewZigzagGrade_zero_eq_span_range_vertexIdempotent :
     rintro z ⟨i, rfl⟩
     exact skewZigzagMk_mem_skewZigzagGrade k G c (PathAlgebra.vertexIdempotent_mem_grade_zero _)
 
-/-- **Degree one is spanned by the arrow classes**, one for each dart of the graph. -/
+/-- *Degree one is spanned by the arrow classes*, one for each dart of the graph. -/
 theorem skewZigzagGrade_one_eq_span_range_ofArrow :
     skewZigzagGrade k G c 1 =
       Submodule.span k (Set.range fun d : G.Dart =>
@@ -195,7 +200,7 @@ theorem skewZigzagGrade_one_eq_span_range_ofArrow :
     rintro z ⟨d, rfl⟩
     exact skewZigzagMk_mem_skewZigzagGrade k G c (PathAlgebra.ofArrow_mem_grade_one _)
 
-/-- **Degree two is spanned by the backtrack classes**, one for each dart of the graph: every
+/-- *Degree two is spanned by the backtrack classes*, one for each dart of the graph: every
 length-two path either does not return, and dies, or returns to its source and is a backtrack.
 The backtracks at one vertex agree only up to the unit ratios of the parameter, so the family is
 indexed by darts rather than by one volume class per vertex. -/
@@ -239,7 +244,7 @@ section GradedEquiv
 
 variable (k : Type w) [CommRing k] {V : Type u} (G : SimpleGraph V) [Finite V]
 
-/-- **The gauge isomorphism is graded**: it and its inverse are arrow rescalings, which preserve
+/-- *The gauge isomorphism is graded*: it and its inverse are arrow rescalings, which preserve
 path length. -/
 @[simp]
 theorem skewZigzagQuotientGaugeEquiv_mem_skewZigzagGrade_iff (c c' : SkewZigzagParameter k G)
@@ -256,8 +261,8 @@ theorem skewZigzagQuotientGaugeEquiv_mem_skewZigzagGrade_iff (c c' : SkewZigzagP
     rw [skewZigzagQuotientGaugeEquiv_skewZigzagMk]
     exact skewZigzagMk_mem_skewZigzagGrade k G c' (rescale_mem_grade _ hy)
 
-/-- **The comparison of the constant parameter with the ordinary zigzag relation quotient is
-graded**: it matches the skew-zigzag grading at the constant parameter with the ordinary zigzag
+/-- *The comparison of the constant parameter with the ordinary zigzag relation quotient is
+graded*: it matches the skew-zigzag grading at the constant parameter with the ordinary zigzag
 grading. -/
 @[simp]
 theorem skewZigzagQuotientOneEquiv_mem_zigzagGrade_iff {n : ℕ} {x : skewZigzagQuotient k G 1} :
@@ -273,7 +278,7 @@ theorem skewZigzagQuotientOneEquiv_mem_zigzagGrade_iff {n : ℕ} {x : skewZigzag
 
 variable {W : Type v} [Finite W] {H : SimpleGraph W}
 
-/-- **The relabelling isomorphism along a graph isomorphism is graded**: it and its inverse are
+/-- *The relabelling isomorphism along a graph isomorphism is graded*: it and its inverse are
 induced by relabellings of the doubled path algebras, which preserve path length. -/
 @[simp]
 theorem skewZigzagQuotientEquiv_mem_skewZigzagGrade_iff (e : G ≃g H)
@@ -301,11 +306,11 @@ namespace SkewZigzagParameter
 variable {k : Type w} [CommRing k] {V : Type u} {G : SimpleGraph V} [Finite V]
   {c c' : SkewZigzagParameter k G}
 
-/-- **Gauge classes are vertex-fixing graded isomorphism classes.** Two skew-zigzag parameters over
+/-- *Gauge classes are vertex-fixing graded isomorphism classes.* Two skew-zigzag parameters over
 a commutative ring are gauge equivalent exactly when their relation quotients are isomorphic by a
 graded algebra isomorphism fixing every vertex idempotent. The gauge isomorphism is graded, and
 conversely every vertex-fixing isomorphism, graded or not, forces gauge equivalence
-(`AlgEquiv.isGaugeEquivalent_of_vertexFixing`). -/
+({name}`AlgEquiv.isGaugeEquivalent_of_vertexFixing`). -/
 theorem isGaugeEquivalent_iff_exists_graded_vertexFixing_algEquiv :
     c.IsGaugeEquivalent c' ↔
       ∃ φ : skewZigzagQuotient k G c ≃ₐ[k] skewZigzagQuotient k G c',
@@ -319,8 +324,8 @@ theorem isGaugeEquivalent_iff_exists_graded_vertexFixing_algEquiv :
     fun _ _ => skewZigzagQuotientGaugeEquiv_mem_skewZigzagGrade_iff k G c c' u hu,
     fun i => by rw [skewZigzagQuotientGaugeEquiv_skewZigzagMk, rescale_vertexIdempotent]⟩
 
-/-- **Vertex-fixing graded classification extending Couture's result**: over a commutative ring,
-two skew-zigzag parameters of a finite graph have the same cohomology class in `H¹(G, kˣ)` exactly
+/-- *Vertex-fixing graded classification extending Couture's result*: over a commutative ring, two
+skew-zigzag parameters of a finite graph have the same cohomology class in $`H^1(G, k^x)` exactly
 when their relation quotients are isomorphic by a graded algebra isomorphism fixing every vertex
 idempotent. Couture's Theorem 4.8 treats connected graphs over fields containing square roots. -/
 theorem cohomologyClass_eq_iff_exists_graded_vertexFixing_algEquiv :

@@ -8,12 +8,14 @@ module
 public import TauCeti.RepresentationTheory.Species.AdjointReflection
 import Mathlib.Algebra.Order.Monoid.Prod
 
+set_option doc.verso true
+
 /-!
 # Reconstructing representations by successive reflections
 
 At each step a left adjoint describes the next arrow. The list records
 the dimension multipliers of the successive functors. For a list of length
-`m` only `m - 1` adjunctions are needed. At the final step the dimension
+$`m` only $`m - 1` adjunctions are needed. At the final step the dimension
 inequality alone detects the exceptional simple.
 
 For any such list, an indecomposable whose final numerical vector is outside
@@ -41,7 +43,7 @@ open FGModuleCat
 The last functor need not admit a left adjoint. -/
 inductive IsReflectionSequence : {D E : Type u} → [DivisionRing D] → [DivisionRing E] →
     (F : FGModuleCat.{u} D ⥤ FGModuleCat.{u} E) → [F.Additive] → List ℕ → Prop where
-  /-- A single coefficient `a` such that `F` multiplies dimension by `a`. -/
+  /-- A single coefficient {lean}`a` such that {lean}`F` multiplies dimension by {lean}`a`. -/
   | single {D E : Type u} [DivisionRing D] [DivisionRing E]
       {F : FGModuleCat.{u} D ⥤ FGModuleCat.{u} E} [F.Additive] {a : ℕ}
       (rank : ∀ X, Module.finrank E (F.obj X) = a * Module.finrank D X) :
@@ -116,8 +118,8 @@ theorem nonempty_iso_of_mem_branchSystem (h : IsReflectionSequence F l)
         (by rw [hx, adj.dimensionVector_commaSinkReflection_obj Y (rank _), he])
         i hi' hit
 
-/-- If the first `i < l.length` sink reflections take `v` to `(0, 1)` through nonnegative
-vectors, then `v` is the dimension vector of an indecomposable. -/
+/-- If the first {lean}`i < l.length` sink reflections take {lean}`v` to $`(0, 1)` through
+nonnegative vectors, then {lean}`v` is the dimension vector of an indecomposable. -/
 theorem exists_indecomposable_of_sinkReflections_take_eq (h : IsReflectionSequence F l)
     {v : ℤ × ℤ} {i : ℕ} (hi : i < l.length)
     (hit : sinkReflections (l.take i) v = (0, 1))

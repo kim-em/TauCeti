@@ -12,17 +12,19 @@ public import TauCeti.RepresentationTheory.Smooth.Hecke.Action
 import TauCeti.RepresentationTheory.HeckeAlgebra.Convolution
 import TauCeti.RepresentationTheory.OfMulAction.Coset.Lift
 
+set_option doc.verso true
+
 /-!
 # Test functions of the universal level algebra
 
-For a compact open subgroup `U`, the test function `a ⋆ 1_U` records the action of `a` on
-`U`-fixed vectors in every representation, where it acts by the corresponding Hecke operator.
+For a compact open subgroup $`U`, the test function $`a \star 1_U` records the action of $`a` on
+$`U`-fixed vectors in every representation, where it acts by the corresponding Hecke operator.
 Membership in the universal level algebra is equivalent to left invariance of the test function,
 and every bi-invariant test function has a lift. The convolution and integrated action formulas
-carry a factor of the Haar volume of `U`, which disappears at volume `1`.
+carry a factor of the Haar volume of $`U`, which disappears at volume $`1`.
 
 The coset and convolution descriptions of Hecke operators are as in Bushnell and Henniart,
-*The Local Langlands Conjecture for GL(2)*, §4.2.
+_The Local Langlands Conjecture for GL(2)_, §4.2.
 -/
 
 public section
@@ -37,8 +39,8 @@ namespace TauCeti
 variable {R G : Type*} [CommSemiring R] [Group G] [TopologicalSpace G]
   [IsTopologicalGroup G] {U : OpenSubgroup G} {hU : IsCompact (U : Set G)}
 
-/-- A group-algebra element belongs to the universal level algebra of `U` exactly when its
-compactly supported test function is invariant under left translation by `U`. -/
+/-- A group-algebra element belongs to the universal level algebra of {lean}`U` exactly when its
+compactly supported test function is invariant under left translation by {lean}`U`. -/
 theorem mem_universalLevelAlgebra_iff_convIndicator_mul_left {a : R[G]} :
     a ∈ U.toSubgroup.toSubmonoid.universalLevelAlgebra R ↔
       ∀ u ∈ U, ∀ x, (convIndicator R U hU a : LocallyConstant G R) (u * x) =
@@ -46,7 +48,7 @@ theorem mem_universalLevelAlgebra_iff_convIndicator_mul_left {a : R[G]} :
   simpa only [convIndicator_apply, OpenSubgroup.mem_toSubgroup] using
     (Subgroup.mem_universalLevelAlgebra_toSubmonoid_iff_mapDomain (K := U.toSubgroup) (a := a))
 
-/-- Every compactly supported test function invariant on both sides under `U` has a lift to
+/-- Every compactly supported test function invariant on both sides under {lean}`U` has a lift to
 the universal level algebra, without division by the size of any coset orbit. -/
 theorem exists_convIndicator_eq_of_biinvariant (f : compactlySupported R G R)
     (hl : ∀ u ∈ U, ∀ x, (f : LocallyConstant G R) (u * x) = (f : LocallyConstant G R) x)
@@ -57,7 +59,7 @@ theorem exists_convIndicator_eq_of_biinvariant (f : compactlySupported R G R)
   rw [ha]
   exact hl
 
-/-- On a `U`-fixed vector, a group-algebra element acts as the Hecke operator of its compactly
+/-- On a {lean}`U`-fixed vector, a group-algebra element acts as the Hecke operator of its compactly
 supported test function. The element need not preserve the fixed subspace. -/
 theorem _root_.Representation.asAlgebraHom_apply_eq_heckeOp_convIndicator {V : Type*}
     [AddCommMonoid V] [Module R V] (ρ : Representation R G V) (a : R[G])
@@ -75,7 +77,7 @@ theorem _root_.Representation.asAlgebraHom_apply_eq_heckeOp_convIndicator {V : T
       (a.coeff.mapDomain (QuotientGroup.mk : G → G ⧸ U.toSubgroup)).hasFiniteSupport
   exact ρ.heckeOperator_apply_eq_heckeOp hfin v
 
-/-- Elements with the same test function agree on `U`-fixed vectors in any representation,
+/-- Elements with the same test function agree on {lean}`U`-fixed vectors in any representation,
 regardless of the universe of the representation. -/
 theorem _root_.Representation.asAlgebraHom_apply_eq_of_convIndicator_eq {V : Type*}
     [AddCommMonoid V] [Module R V] (ρ : Representation R G V) {a b : R[G]}
@@ -108,8 +110,8 @@ section Convolution
 
 variable [T2Space G]
 
-/-- Convolving a left `U`-invariant function by the indicator of `U` on the left multiplies
-it by the volume of `U`. -/
+/-- Convolving a left {lean}`U`-invariant function by the indicator of {lean}`U` on the left
+multiplies it by the volume of {lean}`U`. -/
 theorem convolution_convIndicator_one (f : compactlySupported R G R)
     (hf : ∀ u ∈ U, ∀ x, (f : LocallyConstant G R) (u * x) = (f : LocallyConstant G R) x) :
     μ.convolution (convIndicator R U hU 1) f = μ (U.toCompactOpens hU) • f := by
@@ -120,9 +122,10 @@ theorem convolution_convIndicator_one (f : compactlySupported R G R)
     (f := (f : LocallyConstant G R)) (fun x u hu ↦ hf u hu x)
   exact congrArg (fun F : G → R ↦ μ (U.toCompactOpens hU) * F x) he
 
-/-- If `b` preserves the `U`-fixed vectors in every representation, the convolution of the
-level test functions of `a` and `b` is the test function of `a * b` scaled by the volume of `U`.
-No left-invariance assumption is needed on the test function of `a`. -/
+/-- If {lean}`b` preserves the {lean}`U`-fixed vectors in every representation, the convolution of
+the level test functions of {lean}`a` and {lean}`b` is the test function of $`a \cdot b` scaled by
+the volume of {lean}`U`. No left-invariance assumption is needed on the test function of {lean}`a`.
+-/
 theorem convolution_convIndicator_convIndicator (a : R[G])
     {b : R[G]} (hb : b ∈ U.toSubgroup.toSubmonoid.universalLevelAlgebra R) :
     μ.convolution (convIndicator R U hU a) (convIndicator R U hU b) =
@@ -139,8 +142,8 @@ theorem convolution_convIndicator_convIndicator (a : R[G])
     rw [hsingle, map_smul, LinearMap.smul_apply, convolution_compactlySupportedRep_left,
       hunit, convIndicator_single_mul, map_smul, smul_comm c]
 
-/-- At level volume one, convolution of the test functions of `a` and `b` is the test function
-of `a * b` when `b` belongs to the universal level algebra. -/
+/-- At level volume one, convolution of the test functions of {lean}`a` and {lean}`b` is the test
+function of $`a \cdot b` when {lean}`b` belongs to the universal level algebra. -/
 theorem convolution_convIndicator_convIndicator_of_volume_one
     (hμ : μ (U.toCompactOpens hU) = 1) (a : R[G])
     {b : R[G]} (hb : b ∈ U.toSubgroup.toSubmonoid.universalLevelAlgebra R) :
@@ -150,8 +153,9 @@ theorem convolution_convIndicator_convIndicator_of_volume_one
 
 end Convolution
 
-/-- The integrated action of `a ⋆ 1_U` on a `U`-fixed vector is the group-algebra action of `a`
-scaled by the volume of `U`. The equality holds even if `a` does not preserve the fixed subspace. -/
+/-- The integrated action of $`a \star 1_U` on a {lean}`U`-fixed vector is the group-algebra action
+of {lean}`a` scaled by the volume of {lean}`U`. The equality holds even if {lean}`a` does not
+preserve the fixed subspace. -/
 theorem integratedAction_convIndicator {V : Type*} [AddCommMonoid V] [Module R V]
     (ρ : Representation R G V) [ρ.IsSmooth]
     (a : R[G]) {v : V} (hv : U.toSubgroup ≤ ρ.stabilizer v) :
@@ -161,8 +165,8 @@ theorem integratedAction_convIndicator {V : Type*} [AddCommMonoid V] [Module R V
     (fun u hu y ↦ convIndicator_apply_mul_of_mem a y hu) (fun _ hu ↦ mem_stabilizer.1 (hv hu)),
     ← ρ.asAlgebraHom_apply_eq_heckeOp_convIndicator (hU := hU) a hv]
 
-/-- At level volume one, the integrated action of `a ⋆ 1_U` on a `U`-fixed vector equals the
-group-algebra action of `a`. -/
+/-- At level volume one, the integrated action of $`a \star 1_U` on a {lean}`U`-fixed vector equals
+the group-algebra action of {lean}`a`. -/
 theorem integratedAction_convIndicator_of_volume_one (hμ : μ (U.toCompactOpens hU) = 1)
     {V : Type*} [AddCommMonoid V] [Module R V] (ρ : Representation R G V) [ρ.IsSmooth]
     (a : R[G]) {v : V} (hv : U.toSubgroup ≤ ρ.stabilizer v) :

@@ -9,52 +9,62 @@ public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRingsExact
 public import Mathlib.CategoryTheory.Adjunction.Restrict
 public import TauCeti.RepresentationTheory.OfMulAction.Hecke.Invariants
 public import TauCeti.RepresentationTheory.Smooth.Invariants.Exact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariants of smooth representations as modules over the Hecke algebra of a level
 
-Let `G` be a topological group, `U` a subgroup whose double cosets are finite unions of left
-cosets (`TauCeti.FiniteStabilizerOrbits G (G ⧸ U)`, for instance a compact open subgroup of a
-locally profinite group), and `A` a commutative ring. The `U`-invariants of a smooth
-representation are a right module over the Hecke algebra `H(G, U; A) = End_G(A[G ⧸ U])`, giving the
-functor `TauCeti.SmoothRep.heckeInvariantsFunctor A U : SmoothRep A G ⥤ ModuleCat H(G, U; A)ᵐᵒᵖ`.
-In the language of the convolution Hecke algebra this is `V ↦ e_U V`, a module over the corner
-`e_U H(G, A) e_U`; here no Haar measure is used, so it is defined over every ring.
+Let $`G` be a topological group, $`U` a subgroup whose double cosets are finite unions of left
+cosets ({name}`TauCeti.FiniteStabilizerOrbits` for $`G` acting on $`G / U`, for instance a compact
+open subgroup of a locally profinite group), and $`A` a commutative ring. The $`U`-invariants of a
+smooth representation are a right module over the Hecke algebra
+$`H(G, U; A) = \operatorname{End}_G(A[G / U])`, giving the functor
+{forward}`TauCeti.SmoothRep.heckeInvariantsFunctor` $`A` $`U` from {name}`TauCeti.SmoothRep` $`A`
+$`G` to {name}`ModuleCat` $`H(G, U; A)^{\mathrm{mop}}`. In the
+language of the convolution Hecke algebra this is $`V \mapsto e_U V`, a module over the corner
+$`e_U H(G, A) e_U`; here no Haar measure is used, so it is defined over every ring.
 
-* It is left exact, and exact when `U` is compact of pro-order invertible in `A`
-  (`TauCeti.HasUnitProOrder A U`), since after restricting scalars to `A` it is the functor of
-  `U`-invariants (`TauCeti.SmoothRep.preservesFiniteColimits_invariantsFunctor`).
-* When `U` is open, `A[G ⧸ U]` is smooth, hence so is `M ⊗_{H(G, U; A)} A[G ⧸ U]` for every right
-  `H(G, U; A)`-module `M` (`TauCeti.HeckeAlgebraLevel.isSmooth_tensorRep`). The functor
-  `M ↦ M ⊗_{H(G, U; A)} A[G ⧸ U]` is then left adjoint to `heckeInvariantsFunctor A U` on smooth
-  representations (`TauCeti.SmoothRep.heckeTensorAdjunction`), restricting
-  `TauCeti.HeckeAlgebraLevel.tensorAdjunction`.
+* It is left exact, and exact when $`U` is compact of pro-order invertible in $`A`
+  ({name}`TauCeti.HasUnitProOrder` for $`A` and $`U`), since after restricting scalars to $`A` it is
+  the functor of $`U`-invariants
+  ({name}`TauCeti.SmoothRep.preservesFiniteColimits_invariantsFunctor`).
+* When $`U` is open, $`A[G / U]` is smooth, hence so is $`M \otimes_{H(G, U; A)} A[G / U]` for every
+  right $`H(G, U; A)`-module $`M` ({forward}`TauCeti.HeckeAlgebraLevel.isSmooth_tensorRep`). The
+  functor $`M \mapsto M \otimes_{H(G, U; A)} A[G / U]` is then left adjoint to
+  {forward}`TauCeti.SmoothRep.heckeInvariantsFunctor` $`A` $`U` on smooth representations
+  ({forward}`TauCeti.SmoothRep.heckeTensorAdjunction`), restricting
+  {name}`TauCeti.HeckeAlgebraLevel.tensorAdjunction`.
 
 ## Main definitions
 
-* `TauCeti.SmoothRep.heckeInvariantsFunctor A U`: the functor `V ↦ V^U` from smooth
-  representations to right `H(G, U; A)`-modules.
-* `TauCeti.SmoothRep.heckeInvariantsFunctorCompRestrictScalarsIso A U`: after restricting scalars
-  to `A`, it is the functor of `U`-invariants.
-* `TauCeti.SmoothRep.heckeTensorFunctor A hU`: for `U` open, the functor
-  `M ↦ M ⊗_{H(G, U; A)} A[G ⧸ U]` into smooth representations.
-* `TauCeti.SmoothRep.heckeTensorAdjunction A hU`: the adjunction
-  `heckeTensorFunctor A hU ⊣ heckeInvariantsFunctor A U`, with unit `m ↦ m ⊗ [U]`
-  (`TauCeti.SmoothRep.heckeTensorAdjunction_unit_app_hom_apply`) and counit `v ⊗ x ↦ φ_v(x)`
-  (`TauCeti.SmoothRep.heckeTensorAdjunction_counit_app_hom_tmul`).
+* {forward}`TauCeti.SmoothRep.heckeInvariantsFunctor` $`A` $`U`: the functor $`V \mapsto V^U` from
+  smooth representations to right $`H(G, U; A)`-modules.
+* {forward}`TauCeti.SmoothRep.heckeInvariantsFunctorCompRestrictScalarsIso` $`A` $`U`: after
+  restricting scalars to $`A`, it is the functor of $`U`-invariants.
+* {forward}`TauCeti.SmoothRep.heckeTensorFunctor` $`A` $`hU`: for $`U` open, the functor
+  $`M \mapsto M \otimes_{H(G, U; A)} A[G / U]` into smooth representations.
+* {forward}`TauCeti.SmoothRep.heckeTensorAdjunction` $`A` $`hU`: the adjunction
+  {forward}`TauCeti.SmoothRep.heckeTensorFunctor` $`A` $`hU` $`\dashv`
+  {forward}`TauCeti.SmoothRep.heckeInvariantsFunctor` $`A` $`U`, with unit
+  $`m \mapsto m \otimes [U]` ({forward}`TauCeti.SmoothRep.heckeTensorAdjunction_unit_app_hom_apply`)
+  and counit $`v \otimes x \mapsto \varphi_v(x)`
+  ({forward}`TauCeti.SmoothRep.heckeTensorAdjunction_counit_app_hom_tmul`).
 
 ## Main results
 
-* `TauCeti.SmoothRep.preservesFiniteLimits_heckeInvariantsFunctor`: the functor is left exact.
-* `TauCeti.SmoothRep.preservesFiniteColimits_heckeInvariantsFunctor`,
-  `TauCeti.SmoothRep.preservesHomology_heckeInvariantsFunctor`: for `U` compact of invertible
-  pro-order, it is exact.
+* {forward}`TauCeti.SmoothRep.preservesFiniteLimits_heckeInvariantsFunctor`: the functor is left
+  exact.
+* {forward}`TauCeti.SmoothRep.preservesFiniteColimits_heckeInvariantsFunctor`,
+  {forward}`TauCeti.SmoothRep.preservesHomology_heckeInvariantsFunctor`: for $`U` compact of
+  invertible pro-order, it is exact.
 
 ## References
 
-* J. Bernstein, *Representations of p-adic groups*, Harvard lectures 1992, written by
+* J. Bernstein, _Representations of p-adic groups_, Harvard lectures 1992, written by
   K. Rumelhart, Chapter I, §4.2, Lemma 7, p. 19.
-* C. J. Bushnell and G. Henniart, *The Local Langlands Conjecture for GL(2)*, Grundlehren der
+* C. J. Bushnell and G. Henniart, _The Local Langlands Conjecture for GL(2)_, Grundlehren der
   mathematischen Wissenschaften 335, Springer, 2006, §4.3, pp. 38–39.
 -/
 
@@ -72,8 +82,9 @@ section TensorRep
 variable {A : Type u} [CommRing A] {G : Type v} [Group G] [TopologicalSpace G]
   [SeparatelyContinuousMul G] {U : Subgroup G} [FiniteStabilizerOrbits G (G ⧸ U)]
 
-/-- For an open subgroup `U`, the representation `M ⊗_{H(G, U; A)} A[G ⧸ U]` is smooth: it is
-spanned by the images of the maps `x ↦ m ⊗ x` out of the smooth representation `A[G ⧸ U]`. -/
+/-- For an open subgroup {lean}`U`, the representation $`M \otimes_{H(G, U; A)} A[G / U]` is smooth:
+it is spanned by the images of the maps $`x \mapsto m \otimes x` out of the smooth representation
+$`A[G / U]`. -/
 theorem HeckeAlgebraLevel.isSmooth_tensorRep (hU : IsOpen (U : Set G)) (M : Type*)
     [AddCommGroup M] [Module A M] [Module (HeckeAlgebraLevel G U A)ᵐᵒᵖ M] :
     IsSmooth (tensorRep A U M) :=
@@ -89,29 +100,30 @@ namespace SmoothRep
 variable (A : Type u) [CommRing A] {G : Type v} [Group G] [TopologicalSpace G] (U : Subgroup G)
   [FiniteStabilizerOrbits G (G ⧸ U)]
 
-/-- The functor `V ↦ V^U` from smooth representations to right `H(G, U; A)`-modules: the
-inclusion into `Rep A G`, then `TauCeti.HeckeAlgebraLevel.invariantsFunctor`. -/
+/-- The functor $`V \mapsto V^U` from smooth representations to right $`H(G, U; A)`-modules: the
+inclusion into {lean}`Rep A G`, then {name}`TauCeti.HeckeAlgebraLevel.invariantsFunctor`. -/
 @[expose] def heckeInvariantsFunctor :
     SmoothRep.{w} A G ⥤ ModuleCat.{w} (HeckeAlgebraLevel G U A)ᵐᵒᵖ :=
   ι A G ⋙ HeckeAlgebraLevel.invariantsFunctor A U
 
 variable {A U} in
-/-- The object `(heckeInvariantsFunctor A U).obj V` is `V^U` with the right action of
-`H(G, U; A)`. -/
+/-- The object {lean}`(heckeInvariantsFunctor A U).obj V` is $`V^U` with the right action of
+$`H(G, U; A)`. -/
 theorem heckeInvariantsFunctor_obj (V : SmoothRep.{w} A G) :
     (heckeInvariantsFunctor A U).obj V = ModuleCat.of _ (invariants (V.obj.ρ.comp U.subtype)) :=
   (rfl)
 
 variable {A U} in
-/-- The map induced by `heckeInvariantsFunctor A U` is
-`TauCeti.HeckeAlgebraLevel.invariantsMap U`, the restriction to `U`-invariants. -/
+/-- The map induced by {lean}`heckeInvariantsFunctor A U` is
+{name}`TauCeti.HeckeAlgebraLevel.invariantsMap` applied to {lean}`U`, the restriction to
+{lean}`U`-invariants. -/
 @[simp]
 theorem heckeInvariantsFunctor_map_hom {V W : SmoothRep.{w} A G} (f : V ⟶ W) :
     ((heckeInvariantsFunctor A U).map f).hom = HeckeAlgebraLevel.invariantsMap U f.hom.hom :=
   (rfl)
 
-/-- After restricting scalars to `A`, `heckeInvariantsFunctor A U` is the functor of
-`U`-invariants. -/
+/-- After restricting scalars to {lean}`A`, {lean}`heckeInvariantsFunctor A U` is the functor of
+{lean}`U`-invariants. -/
 def heckeInvariantsFunctorCompRestrictScalarsIso :
     heckeInvariantsFunctor.{w} A U ⋙
         ModuleCat.restrictScalars (algebraMap A (HeckeAlgebraLevel G U A)ᵐᵒᵖ) ≅
@@ -119,7 +131,7 @@ def heckeInvariantsFunctorCompRestrictScalarsIso :
   Functor.associator _ _ _ ≪≫
     Functor.isoWhiskerLeft (ι A G) (HeckeAlgebraLevel.invariantsFunctorCompRestrictScalarsIso A U)
 
-/-- **The invariants of a level are left exact** as a functor to right `H(G, U; A)`-modules. -/
+/-- *The invariants of a level are left exact* as a functor to right $`H(G, U; A)`-modules. -/
 instance preservesFiniteLimits_heckeInvariantsFunctor [SeparatelyContinuousMul G] :
     PreservesFiniteLimits (heckeInvariantsFunctor.{w} A U) :=
   have := preservesFiniteLimits_of_natIso (heckeInvariantsFunctorCompRestrictScalarsIso A U).symm
@@ -132,24 +144,26 @@ variable [SeparatelyContinuousMul G] {U}
 
 attribute [local instance] ModuleCat.moduleOfAlgebra ModuleCat.isScalarTower_moduleOfAlgebra
 
-/-- For an open subgroup `U`, the functor `M ↦ M ⊗_{H(G, U; A)} A[G ⧸ U]` from right
-`H(G, U; A)`-modules to smooth representations: `TauCeti.HeckeAlgebraLevel.tensorFunctor`, whose
-values are smooth (`TauCeti.HeckeAlgebraLevel.isSmooth_tensorRep`). -/
+/-- For an open subgroup {lean}`U`, the functor $`M \mapsto M \otimes_{H(G, U; A)} A[G / U]` from
+right $`H(G, U; A)`-modules to smooth representations:
+{name}`TauCeti.HeckeAlgebraLevel.tensorFunctor`, whose values are smooth
+({name}`TauCeti.HeckeAlgebraLevel.isSmooth_tensorRep`). -/
 abbrev heckeTensorFunctor (hU : IsOpen (U : Set G)) :
     ModuleCat.{max u v w} (HeckeAlgebraLevel G U A)ᵐᵒᵖ ⥤ SmoothRep.{max u v w} A G :=
   (isSmoothProperty A G).lift (HeckeAlgebraLevel.tensorFunctor A U) fun M ↦
     HeckeAlgebraLevel.isSmooth_tensorRep hU M
 
-/-- **`M ↦ M ⊗_{H(G, U; A)} A[G ⧸ U]` is left adjoint to `V ↦ V^U` on smooth representations**, for
-an open subgroup `U`. This restricts `TauCeti.HeckeAlgebraLevel.tensorAdjunction` along the fully
-faithful inclusion of smooth representations. -/
+/-- *$`M \mapsto M \otimes_{H(G, U; A)} A[G / U]` is left adjoint to $`V \mapsto V^U` on smooth
+representations*, for an open subgroup {lean}`U`. This restricts
+{name}`TauCeti.HeckeAlgebraLevel.tensorAdjunction` along the fully faithful inclusion of smooth
+representations. -/
 def heckeTensorAdjunction (hU : IsOpen (U : Set G)) :
     heckeTensorFunctor A hU ⊣ heckeInvariantsFunctor.{max u v w} A U :=
   (HeckeAlgebraLevel.tensorAdjunction A U).restrictFullyFaithful (Functor.FullyFaithful.id _)
     (ObjectProperty.fullyFaithfulι _) (Iso.refl _) (Iso.refl _)
 
-/-- The hom-set bijection of `heckeTensorAdjunction A hU` sends a `G`-map `f` to
-`m ↦ f(m ⊗ [U])` (`TauCeti.HeckeAlgebraLevel.tensorRepHomEquiv`). -/
+/-- The hom-set bijection of {lean}`heckeTensorAdjunction A hU` sends a {lean}`G`-map {lean}`f` to
+$`m \mapsto f(m \otimes [U])` ({name}`TauCeti.HeckeAlgebraLevel.tensorRepHomEquiv`). -/
 @[simp]
 theorem heckeTensorAdjunction_homEquiv_apply_hom (hU : IsOpen (U : Set G))
     {M : ModuleCat.{max u v w} (HeckeAlgebraLevel G U A)ᵐᵒᵖ} {V : SmoothRep.{max u v w} A G}
@@ -162,8 +176,8 @@ theorem heckeTensorAdjunction_homEquiv_apply_hom (hU : IsOpen (U : Set G))
     ← HeckeAlgebraLevel.tensorAdjunction_homEquiv_apply_hom A U f.hom, Adjunction.homEquiv_unit]
   simp
 
-/-- The inverse hom-set bijection of `heckeTensorAdjunction A hU` is the inverse of
-`TauCeti.HeckeAlgebraLevel.tensorRepHomEquiv`. -/
+/-- The inverse hom-set bijection of {lean}`heckeTensorAdjunction A hU` is the inverse of
+{name}`TauCeti.HeckeAlgebraLevel.tensorRepHomEquiv`. -/
 @[simp]
 theorem heckeTensorAdjunction_homEquiv_symm_apply_hom (hU : IsOpen (U : Set G))
     {M : ModuleCat.{max u v w} (HeckeAlgebraLevel G U A)ᵐᵒᵖ} {V : SmoothRep.{max u v w} A G}
@@ -174,8 +188,8 @@ theorem heckeTensorAdjunction_homEquiv_symm_apply_hom (hU : IsOpen (U : Set G))
     (heckeTensorAdjunction_homEquiv_apply_hom A hU _).symm.trans
       (congrArg ModuleCat.Hom.hom (Equiv.apply_symm_apply _ ψ))
 
-/-- The unit of `heckeTensorAdjunction A hU` sends `m` to the `U`-invariant vector `m ⊗ [U]`,
-where `[U]` is the basis vector of the coset `U`. -/
+/-- The unit of {lean}`heckeTensorAdjunction A hU` sends {lean}`m` to the {lean}`U`-invariant vector
+$`m \otimes [U]`, where $`[U]` is the basis vector of the coset {lean}`U`. -/
 @[simp]
 theorem heckeTensorAdjunction_unit_app_hom_apply (hU : IsOpen (U : Set G))
     (M : ModuleCat.{max u v w} (HeckeAlgebraLevel G U A)ᵐᵒᵖ) (m : M) :
@@ -190,10 +204,10 @@ theorem heckeTensorAdjunction_unit_app_hom_apply (hU : IsOpen (U : Set G))
     (heckeTensorAdjunction_homEquiv_apply_hom A hU (𝟙 _)) m)).trans
       (HeckeAlgebraLevel.coe_tensorRepHomEquiv_apply _ _ _)
 
-/-- The counit of `heckeTensorAdjunction A hU` sends `v ⊗ x` to `φ_v(x)`, where
-`φ_v : A[G ⧸ U] → V` is the intertwining map sending the coset `g U` to `ρ g v`. Not a simp
-lemma: `simp` rewrites the composite functors in the type of the left-hand side, after which it no
-longer applies. -/
+/-- The counit of {lean}`heckeTensorAdjunction A hU` sends $`v \otimes x` to $`\varphi_v(x)`, where
+$`\varphi_v : A[G / U] \to V` is the intertwining map sending the coset $`g U` to $`\rho g v`. Not a
+simp lemma: {tactic}`simp` rewrites the composite functors in the type of the left-hand side, after
+which it no longer applies. -/
 theorem heckeTensorAdjunction_counit_app_hom_tmul (hU : IsOpen (U : Set G))
     (V : SmoothRep.{max u v w} A G) (v : (heckeInvariantsFunctor A U).obj V)
     (x : MonoidAlgebra A (G ⧸ U)) :
@@ -207,8 +221,8 @@ end Adjunction
 
 variable [SeparatelyContinuousMul G] [CompactSpace U]
 
-/-- **The invariants of a level are right exact** as a functor to right `H(G, U; A)`-modules, for
-`U` compact of pro-order invertible in `A`. -/
+/-- *The invariants of a level are right exact* as a functor to right $`H(G, U; A)`-modules, for
+{lean}`U` compact of pro-order invertible in {lean}`A`. -/
 theorem preservesFiniteColimits_heckeInvariantsFunctor (hU : HasUnitProOrder A U) :
     PreservesFiniteColimits (heckeInvariantsFunctor.{w} A U) :=
   have := preservesFiniteColimits_invariantsFunctor.{w} U hU
@@ -216,8 +230,8 @@ theorem preservesFiniteColimits_heckeInvariantsFunctor (hU : HasUnitProOrder A U
   preservesFiniteColimits_of_reflects_of_preserves _
     (ModuleCat.restrictScalars.{w} (algebraMap A (HeckeAlgebraLevel G U A)ᵐᵒᵖ))
 
-/-- **The invariants of a level are exact** as a functor to right `H(G, U; A)`-modules, for `U`
-compact of pro-order invertible in `A`: they preserve homology. -/
+/-- *The invariants of a level are exact* as a functor to right $`H(G, U; A)`-modules, for {lean}`U`
+compact of pro-order invertible in {lean}`A`: they preserve homology. -/
 theorem preservesHomology_heckeInvariantsFunctor (hU : HasUnitProOrder A U) :
     (heckeInvariantsFunctor.{w} A U).PreservesHomology :=
   have := preservesFiniteColimits_heckeInvariantsFunctor.{w} A U hU

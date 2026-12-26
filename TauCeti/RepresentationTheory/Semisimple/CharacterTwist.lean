@@ -7,14 +7,17 @@ module
 
 public import TauCeti.RepresentationTheory.Character.Twist
 
+set_option doc.verso true
+
 /-!
 # Semisimplicity under a linear character twist
 
-A unit-valued character rescales the operators without changing which subspaces they preserve,
-so twisting preserves and reflects semisimplicity. The tensor product of the one-dimensional
-character representation with `ρ` has the same semisimplicity criterion, since it is equivalent
-to `charTwist χ ρ` via `Representation.tprodEquivCharTwist`, and likewise for the tensor product
-on the other side via `Representation.tprodOfLinearCharacterEquivCharTwist`.
+A unit-valued character rescales the operators without changing which subspaces they preserve, so
+twisting preserves and reflects semisimplicity. The tensor product of the one-dimensional character
+representation with $`\rho` has the same semisimplicity criterion, since it is equivalent to
+$`\operatorname{charTwist}(\chi, \rho)` via {name}`Representation.tprodEquivCharTwist`, and likewise
+for the tensor product on the other side via
+{name}`Representation.tprodOfLinearCharacterEquivCharTwist`.
 -/
 
 public section

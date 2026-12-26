@@ -11,36 +11,40 @@ public import Mathlib.Algebra.DualNumber
 public import TauCeti.Combinatorics.SimpleGraph.Connectivity.Connected
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Connected
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Isomorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The componentwise zigzag algebra
 
-The uniform path-algebra quotient `TauCeti.nonisolatedZigzagQuotient` gives the intended zigzag
-algebra on a connected graph with an edge, but gives only the coefficient ring on an isolated
-vertex.  The Huerfano--Khovanov convention instead assigns the dual numbers to a one-vertex
-component.  This file makes that distinction in the public definition: `TauCeti.zigzagAlgebra`
-is the product of the appropriate algebra over the connected components of the graph.
+The uniform path-algebra quotient {name}`TauCeti.nonisolatedZigzagQuotient` gives the intended
+zigzag algebra on a connected graph with an edge, but gives only the coefficient ring on an isolated
+vertex. The Huerfano--Khovanov convention instead assigns the dual numbers to a one-vertex
+component. This file makes that distinction in the public definition:
+{forward}`TauCeti.zigzagAlgebra` is the product of the appropriate algebra over the connected
+components of the graph.
 
-The component algebra is packaged in `AlgCat` because its carrier changes between the singleton
-and non-singleton cases.  The public algebra is the product of those carriers, exposed through
-component projections and extensionality.  For a connected nontrivial graph, the product has one
-factor and is canonically isomorphic to the landed relation quotient.  For the one-vertex graph it
-is canonically the dual numbers from Mathlib.  The relabelling isomorphism
-`TauCeti.zigzagAlgebraEquiv` is coherent: it takes identity relabellings to identities, composites
-to composites and inverses to inverses.
+The component algebra is packaged in {name}`AlgCat` because its carrier changes between the
+singleton and non-singleton cases. The public algebra is the product of those carriers, exposed
+through component projections and extensionality. For a connected nontrivial graph, the product has
+one factor and is canonically isomorphic to the landed relation quotient. For the one-vertex graph
+it is canonically the dual numbers from Mathlib. The relabelling isomorphism
+{forward}`TauCeti.zigzagAlgebraEquiv` is coherent: it takes identity relabellings to identities,
+composites to composites and inverses to inverses.
 
 ## Main definitions
 
-* `TauCeti.zigzagComponentAlgebra`: the algebra assigned to one connected component.
-* `TauCeti.zigzagAlgebra`: the public zigzag algebra of an arbitrary finite simple graph.
-* `TauCeti.zigzagAlgebraEquivNonisolated`: comparison with the relation quotient for a connected
-  graph with at least two vertices.
-* `TauCeti.zigzagAlgebraEquivA1`: the one-vertex zigzag algebra is the dual numbers.
+* {forward}`TauCeti.zigzagComponentAlgebra`: the algebra assigned to one connected component.
+* {forward}`TauCeti.zigzagAlgebra`: the public zigzag algebra of an arbitrary finite simple graph.
+* {forward}`TauCeti.zigzagAlgebraEquivNonisolated`: comparison with the relation quotient for a
+  connected graph with at least two vertices.
+* {forward}`TauCeti.zigzagAlgebraEquivA1`: the one-vertex zigzag algebra is the dual numbers.
 
 ## References
 
-The low-rank convention follows Huerfano--Khovanov, *A category for the adjoint representation*,
-Section 3. The dual-number implementation is Mathlib's `DualNumber`, rather than a duplicate
+The low-rank convention follows Huerfano--Khovanov, _A category for the adjoint representation_,
+Section 3. The dual-number implementation is Mathlib's {name}`DualNumber`, rather than a duplicate
 polynomial-quotient model.
 -/
 
@@ -261,9 +265,10 @@ private theorem zigzagComponentAlgebraEquiv_of_subsingleton {W : Type v} [Finite
   unfold zigzagComponentAlgebraEquiv
   rw [dite_eq_right (not_nontrivial_iff_subsingleton.mpr hC)]
 
-/-- The identity relabelling acts as the identity on each component algebra.  Stated at a vertex
-representative, where the index `(Iso.refl).connectedComponentEquiv (G.connectedComponentMk v)`
-is definitionally `G.connectedComponentMk v`. -/
+/-- The identity relabelling acts as the identity on each component algebra. Stated at a vertex
+representative, where the index
+{lean}`(Iso.refl).connectedComponentEquiv (G.connectedComponentMk v)` is definitionally
+{lean}`G.connectedComponentMk v`. -/
 private theorem zigzagComponentAlgebraEquiv_refl_apply (v : V)
     (y : zigzagComponentAlgebra k G (G.connectedComponentMk v)) :
     zigzagComponentAlgebraEquiv k G (SimpleGraph.Iso.refl (G := G))
@@ -294,11 +299,11 @@ private theorem zigzagComponentAlgebraEquiv_refl_apply (v : V)
       rw [AlgEquiv.symm_apply_apply, AlgEquiv.symm_apply_apply]
     exact h
 
-/-- Composing conjugated equivalences composes the conjugating equivalence: if `pA`, `pB` and `pD`
-present three algebras through models, and the model equivalences compose as `eMN.trans eNP =
-eMP`, then conjugating `eNP` after conjugating `eMN` conjugates `eMP`.  Both branches of
-`zigzagComponentAlgebraEquiv` are conjugations of this shape, so this lemma carries the
-composition argument for each of them. -/
+/-- Composing conjugated equivalences composes the conjugating equivalence: if {lean}`pA`,
+{lean}`pB` and {lean}`pD` present three algebras through models, and the model equivalences compose
+as {lean}`eMN.trans eNP = eMP`, then conjugating {lean}`eNP` after conjugating {lean}`eMN`
+conjugates {lean}`eMP`. Both branches of {name}`zigzagComponentAlgebraEquiv` are conjugations of
+this shape, so this lemma carries the composition argument for each of them. -/
 private theorem conj_trans_apply {A B D M N P : Type*} [Semiring A] [Semiring B] [Semiring D]
     [Semiring M] [Semiring N] [Semiring P] [Algebra k A] [Algebra k B] [Algebra k D]
     [Algebra k M] [Algebra k N] [Algebra k P] (pA : A ≃ₐ[k] M) (pB : B ≃ₐ[k] N) (pD : D ≃ₐ[k] P)
@@ -308,9 +313,11 @@ private theorem conj_trans_apply {A B D M N P : Type*} [Semiring A] [Semiring B]
   subst hcomp
   simp only [AlgEquiv.trans_apply, AlgEquiv.apply_symm_apply]
 
-/-- Composing two relabellings composes the component-algebra equivalences.  Stated at a vertex
-representative, where the two indices `f.connectedComponentEquiv (e.connectedComponentEquiv C)`
-and `(e.trans f).connectedComponentEquiv C` are definitionally equal. -/
+/-- Composing two relabellings composes the component-algebra equivalences. Stated at a vertex
+representative, where the two indices
+{lean}`fun C : G.ConnectedComponent => f.connectedComponentEquiv (e.connectedComponentEquiv C)` and
+{lean}`fun C : G.ConnectedComponent => SimpleGraph.Iso.connectedComponentEquiv (e.trans f) C`
+are definitionally equal. -/
 private theorem zigzagComponentAlgebraEquiv_trans_apply {W : Type v} [Finite W]
     {H : SimpleGraph W} {X : Type*} [Finite X] {K : SimpleGraph X} (e : G ≃g H) (f : H ≃g K)
     (v : V) (y : zigzagComponentAlgebra k G (G.connectedComponentMk v)) :
@@ -368,7 +375,7 @@ private theorem zigzagComponentAlgebraEquiv_trans_apply {W : Type v} [Finite W]
       (AlgEquiv.ext fun z ↦ by
         simp only [AlgEquiv.trans_apply, AlgEquiv.apply_symm_apply]) y
 
-/-- **The public zigzag algebra is invariant under graph isomorphism.**  The isomorphism relabels
+/-- *The public zigzag algebra is invariant under graph isomorphism.*  The isomorphism relabels
 the connected-component factors and applies the corresponding component-algebra isomorphism in
 each factor. -/
 noncomputable def zigzagAlgebraEquiv {W : Type v} [Finite W] {H : SimpleGraph W} (e : G ≃g H) :
@@ -389,7 +396,7 @@ theorem zigzagAlgebraEquiv_apply_component {W : Type v} [Finite W] {H : SimpleGr
   unfold zigzagComponentProjection zigzagAlgebraEquiv zigzagAlgebra
   simp
 
-/-- **The identity relabelling induces the identity of the public zigzag algebra.** -/
+/-- *The identity relabelling induces the identity of the public zigzag algebra.* -/
 @[simp]
 theorem zigzagAlgebraEquiv_refl :
     zigzagAlgebraEquiv k G (SimpleGraph.Iso.refl (G := G)) = AlgEquiv.refl := by
@@ -399,7 +406,7 @@ theorem zigzagAlgebraEquiv_refl :
     exact (zigzagAlgebraEquiv_apply_component k G (SimpleGraph.Iso.refl (G := G)) x
       (G.connectedComponentMk v)).trans (zigzagComponentAlgebraEquiv_refl_apply k G v _)
 
-/-- **The public zigzag algebra is functorial in the graph**: composing two relabellings composes
+/-- *The public zigzag algebra is functorial in the graph*: composing two relabellings composes
 the induced isomorphisms of public zigzag algebras. -/
 theorem zigzagAlgebraEquiv_trans {W : Type v} [Finite W] {H : SimpleGraph W} {X : Type*}
     [Finite X] {K : SimpleGraph X} (e : G ≃g H) (f : H ≃g K) :
@@ -416,7 +423,7 @@ theorem zigzagAlgebraEquiv_trans {W : Type v} [Finite W] {H : SimpleGraph W} {X 
     rw [zigzagAlgebraEquiv_apply_component k G e x (G.connectedComponentMk v)]
     exact (zigzagComponentAlgebraEquiv_trans_apply k G e f v _).symm
 
-/-- **The inverse relabelling induces the inverse isomorphism of public zigzag algebras.** -/
+/-- *The inverse relabelling induces the inverse isomorphism of public zigzag algebras.* -/
 @[simp]
 theorem zigzagAlgebraEquiv_symm {W : Type v} [Finite W] {H : SimpleGraph W} (e : G ≃g H) :
     (zigzagAlgebraEquiv k G e).symm = zigzagAlgebraEquiv k H e.symm := by

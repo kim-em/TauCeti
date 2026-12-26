@@ -9,19 +9,23 @@ public import Mathlib.GroupTheory.Solvable
 public import TauCeti.RepresentationTheory.BaseChange
 import TauCeti.Algebra.Group.Subgroup.Ker
 import TauCeti.GroupTheory.Solvable.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Solvability of the image under extension of scalars
 
-Extending the scalars of a representation on a flat module to a faithful algebra does not change
-its kernel (`Representation.ker_baseChange`). Two homomorphisms with the same kernel have
-isomorphic images (`MonoidHom.rangeEquivRange`), so one image is solvable exactly when the other
-is.
+Extending the scalars of a representation on a flat module to a faithful algebra does not change its
+kernel ({name}`Representation.ker_baseChange`). Two homomorphisms with the same kernel have
+isomorphic images ({name}`MonoidHom.rangeEquivRange`), so one image is solvable exactly when the
+other is.
 
 ## Main results
 
-* `Representation.isSolvable_range_asGroupHom_baseChange_iff`: extending scalars to a faithful
-  algebra does not change whether the image of a representation on a flat module is solvable.
+* {forward}`Representation.isSolvable_range_asGroupHom_baseChange_iff`: extending scalars to a
+  faithful algebra does not change whether the image of a representation on a flat module is
+  solvable.
 -/
 
 public section

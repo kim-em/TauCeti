@@ -9,21 +9,23 @@ public import Mathlib.LinearAlgebra.Reflection
 public import TauCeti.RepresentationTheory.Quiver.Reflection.Admissible
 public import TauCeti.RepresentationTheory.Species.DimensionSequence
 
+set_option doc.verso true
+
 /-!
 # Reflections of graphs labeled by dimension sequences
 
-An ordered pair of vertices carries a dimension sequence. The label `[0, 0]` means that
+An ordered pair of vertices carries a dimension sequence. The label $`[0, 0]` means that
 there is no arrow. We store labels in the order of the rank-two branch recurrence,
 so a sink reflection uses the head coefficient and moves it to the end. In the reversed
 order of Dowbor–Ringel–Simson this moves the last coefficient to the front.
 
 The underlying quiver determines which lists of vertices are sink-admissible. The linear
-maps along such a list use the **current** labels, which can change even when the underlying
+maps along such a list use the *current* labels, which can change even when the underlying
 quiver returns to its original orientation. The branch system consists of the nonnegative
 integral vectors taken to a coordinate vector by one of these composites.
 
 The graph and linear operations support computation on concrete finite examples,
-including reduction of the successive labels and coordinates by `decide`.
+including reduction of the successive labels and coordinates by {name}`decide`.
 
 ## References
 
@@ -39,7 +41,7 @@ namespace TauCeti.DimensionSequence
 are independent. Finiteness of the vertex set is needed only for the vector action. -/
 @[ext]
 structure LabeledGraph (V : Type*) where
-  /-- Label of the arrow from `i` to `j`, or `[0, 0]` if absent. -/
+  /-- Label of the arrow from {lean}`i` to {lean}`j`, or $`[0, 0]` if absent. -/
   label (i j : V) : List ℕ
   /-- Every label satisfies the rank-two insertion rule. -/
   isDimensionSequence (i j : V) : IsDimensionSequence (label i j)
@@ -210,7 +212,7 @@ omit [DecidableEq V] in
 
 variable [Fintype V] {R : Type*} [CommRing R]
 
-/-- The linear form at `i` returns twice the `i`-th coordinate
+/-- The linear form at {lean}`i` returns twice the {lean}`i`-th coordinate
 minus the weighted contributions from the other vertices. -/
 @[expose] def coroot (i : V) : Module.Dual R (V → R) :=
   (2 : R) • LinearMap.proj i -

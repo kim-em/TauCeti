@@ -7,55 +7,62 @@ module
 
 public import TauCeti.RepresentationTheory.SU2.ClebschGordan.ThreeJ.Basic
 import TauCeti.Analysis.SpecialFunctions.Gamma.Reciprocal.Factorial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Regge symmetries of the 3-j symbol
 
 Besides the permutations of its columns and the reversal of its magnetic quantum numbers, the 3-j
-symbol `(j₁ j₂ j₃; m₁ m₂ m₃)` has the two Regge symmetries (DLMF 34.3.11, 34.3.12), without sign:
-`(j₁ j₂ j₃; m₁ m₂ m₃)` equals
-`(j₁ ½(j₂+j₃+m₁) ½(j₂+j₃-m₁); j₂-j₃ ½(j₃-j₂+m₁)+m₂ ½(j₃-j₂+m₁)+m₃)` and
-`(½(j₁+j₂-m₃) ½(j₂+j₃-m₁) ½(j₁+j₃-m₂); j₃-½(j₁+j₂+m₃) j₁-½(j₂+j₃+m₁) j₂-½(j₁+j₃+m₂))`.
+symbol $`(j_1 \; j_2 \; j_3;\; m_1 \; m_2 \; m_3)` has the two Regge symmetries (DLMF 34.3.11,
+34.3.12), without sign: $`(j_1 \; j_2 \; j_3;\; m_1 \; m_2 \; m_3)` equals
+$`(j_1 \; \tfrac{1}{2}(j_2+j_3+m_1) \; \tfrac{1}{2}(j_2+j_3-m_1);\; j_2-j_3 \; \tfrac{1}{2}(j_3-j_2+m_1)+m_2 \; \tfrac{1}{2}(j_3-j_2+m_1)+m_3)`
+and
+$`(\tfrac{1}{2}(j_1+j_2-m_3) \; \tfrac{1}{2}(j_2+j_3-m_1) \; \tfrac{1}{2}(j_1+j_3-m_2);\; j_3-\tfrac{1}{2}(j_1+j_2+m_3) \; j_1-\tfrac{1}{2}(j_2+j_3+m_1) \; j_2-\tfrac{1}{2}(j_1+j_3+m_2))`.
 In terms of the Regge square
-`[[-j₁+j₂+j₃, j₁-j₂+j₃, j₁+j₂-j₃], [j₁-m₁, j₂-m₂, j₃-m₃], [j₁+m₁, j₂+m₂, j₃+m₃]]`, whose rows
-and columns all sum to `J = j₁ + j₂ + j₃`, the first is the transposition of the square and the
-second the cyclic permutation of its rows together with the cyclic permutation of its columns.
-With the permutations of the columns and the reversal they generate the group of 72 operations
-under which the 3-j symbol is invariant up to the sign `(-1)^J` [Vilenkin–Klimyk, §8.2.2].
+$`[[-j_1+j_2+j_3, j_1-j_2+j_3, j_1+j_2-j_3], [j_1-m_1, j_2-m_2, j_3-m_3], [j_1+m_1, j_2+m_2, j_3+m_3]]`,
+whose rows and columns all sum to $`J = j_1 + j_2 + j_3`, the first is the transposition of the
+square and the second the cyclic permutation of its rows together with the cyclic permutation of its
+columns. With the permutations of the columns and the reversal they generate the group of 72
+operations under which the 3-j symbol is invariant up to the sign $`(-1)^J` \[Vilenkin–Klimyk,
+§8.2.2\].
 
 ## Conventions
 
-As in `TauCeti.SU2.threeJ`, the spin `j_r = d_r / 2` is given by its double `d_r : ℕ` and the
-magnetic quantum number `m_r = i_r - d_r / 2` by its index `i_r`. In these labels the entries of the
-Regge square are `(d₂ + d₃ - d₁) / 2`, `(d₁ + d₃ - d₂) / 2`, `(d₁ + d₂ - d₃) / 2`, the
-`d_r - i_r` and the `i_r`, and the symbols on the right are written with natural-number
-arguments.
+As in {name}`TauCeti.SU2.threeJ`, the spin $`j_r = d_r / 2` is given by its double
+$`d_r : \mathbb{N}` and the magnetic quantum number $`m_r = i_r - d_r / 2` by its index $`i_r`. In
+these labels the entries of the Regge square are $`(d_2 + d_3 - d_1) / 2`, $`(d_1 + d_3 - d_2) / 2`,
+$`(d_1 + d_2 - d_3) / 2`, the $`d_r - i_r` and the $`i_r`, and the symbols on the right are written
+with natural-number arguments.
 
 ## Main results
 
-* `TauCeti.SU2.threeJ_regge_transpose`: DLMF 34.3.11, the transposition of the Regge square, for
-  `m₁ + m₂ + m₃ = 0`.
-* `TauCeti.SU2.threeJ_regge_cycle`: DLMF 34.3.12, the cyclic permutation of the rows and the
-  columns of the Regge square, for an admissible triple `(j₁, j₂, j₃)` and `m₁ + m₂ + m₃ = 0`.
+* {forward}`TauCeti.SU2.threeJ_regge_transpose`: DLMF 34.3.11, the transposition of the Regge
+  square, for $`m_1 + m_2 + m_3 = 0`.
+* {forward}`TauCeti.SU2.threeJ_regge_cycle`: DLMF 34.3.12, the cyclic permutation of the rows and
+  the columns of the Regge square, for an admissible triple $`(j_1, j_2, j_3)` and
+  $`m_1 + m_2 + m_3 = 0`.
 
 ## Implementation notes
 
-Racah's sum (`TauCeti.SU2.threeJ_eq_racahSum`) is rewritten as a sum over all integers `s` of
-`(-1)^s / Π_r (x_r - s)! Π_r (s - y_r)!`, with reciprocal factorials (`Real.invFactorial`)
-vanishing at negative arguments. Its prefactor is the square root of the product of the
-factorials of the nine entries of the Regge square over `(J + 1)!`. Under each Regge symmetry the
-nine entries are permuted, and the sum is unchanged up to a permutation of its arguments and an
-integer shift of `s`.
+Racah's sum ({name}`TauCeti.SU2.threeJ_eq_racahSum`) is rewritten as a sum over all integers $`s` of
+$`(-1)^s / \Pi_r (x_r - s)! \Pi_r (s - y_r)!`, with reciprocal factorials
+({name}`Real.invFactorial`) vanishing at negative arguments. Its prefactor is the square root of the
+product of the factorials of the nine entries of the Regge square over $`(J + 1)!`. Under each Regge
+symmetry the nine entries are permuted, and the sum is unchanged up to a permutation of its
+arguments and an integer shift of $`s`.
 
-The statements and the route through the symmetric form of Racah's sum follow
-`DLMF/WignerSymbols/ThreeJ.lean` (`wigner3j_regge₁`, `wigner3j_regge₂`) and
-`DLMF/WignerSymbols/ThreeJSymmetric.lean` of B. Braams, `lean-DLMF`
-(<https://github.com/bjbraams/lean-DLMF>), adapted to the doubled-spin labels of Tau Ceti.
+The statements and the route through the symmetric form of Racah's sum follow the file
+DLMF/WignerSymbols/ThreeJ.lean (the source's first Regge lemma, the source's second Regge lemma) and
+the file DLMF/WignerSymbols/ThreeJSymmetric.lean of B. Braams, lean-DLMF
+({url}`https://github.com/bjbraams/lean-DLMF`), adapted to the doubled-spin labels of Tau Ceti.
 
 ## References
 
-* NIST Digital Library of Mathematical Functions, 34.3.11–34.3.12, <https://dlmf.nist.gov/34.3>.
-* N. Ja. Vilenkin, A. U. Klimyk, *Representation of Lie Groups and Special Functions*, Vol. 1,
+* NIST Digital Library of Mathematical Functions, 34.3.11–34.3.12,
+  {url}`https://dlmf.nist.gov/34.3`.
+* N. Ja. Vilenkin, A. U. Klimyk, _Representation of Lie Groups and Special Functions_, Vol. 1,
   Kluwer, 1991, §8.2.2, p. 505.
 -/
 
@@ -70,13 +77,13 @@ open Real (invFactorial invFactorial_intCast_eq_zero_of_neg invFactorial_natCast
 
 /-! ### Racah's sum over all integers -/
 
-/-- The summand `(-1)^s / Π_r (x_r - s)! Π_r (s - y_r)!` of Racah's sum in symmetric form. -/
+/-- The summand $`(-1)^s / \Pi_r (x_r - s)! \Pi_r (s - y_r)!` of Racah's sum in symmetric form. -/
 private def symmetricRacahTerm (x₁ x₂ x₃ y₁ y₂ y₃ s : ℤ) : ℝ :=
   (-1 : ℝ) ^ s * (invFactorial ((x₁ - s : ℤ) : ℝ) * invFactorial ((x₂ - s : ℤ) : ℝ) *
     invFactorial ((x₃ - s : ℤ) : ℝ) * (invFactorial ((s - y₁ : ℤ) : ℝ) *
       invFactorial ((s - y₂ : ℤ) : ℝ) * invFactorial ((s - y₃ : ℤ) : ℝ)))
 
-/-- Racah's sum in symmetric form, over all integers `s`; finitely many terms are nonzero. -/
+/-- Racah's sum in symmetric form, over all integers $`s`; finitely many terms are nonzero. -/
 private def symmetricRacahSum (x₁ x₂ x₃ y₁ y₂ y₃ : ℤ) : ℝ :=
   ∑ᶠ s : ℤ, symmetricRacahTerm x₁ x₂ x₃ y₁ y₂ y₃ s
 
@@ -87,7 +94,7 @@ private theorem symmetricRacahTerm_ne_zero {x₁ x₂ x₃ y₁ y₂ y₃ s : �
     simp only [symmetricRacahTerm, invFactorial_intCast_eq_zero_of_neg (not_le.1 hn), mul_zero,
       zero_mul, ne_eq, not_true_eq_false] at h
 
-/-- Shifting all arguments by an integer `t` multiplies the sum by `(-1)^t`. -/
+/-- Shifting all arguments by an integer {lean}`t` multiplies the sum by $`(-1)^t`. -/
 private theorem symmetricRacahSum_add (x₁ x₂ x₃ y₁ y₂ y₃ t : ℤ) :
     symmetricRacahSum (x₁ + t) (x₂ + t) (x₃ + t) (y₁ + t) (y₂ + t) (y₃ + t) =
       (-1 : ℝ) ^ t * symmetricRacahSum x₁ x₂ x₃ y₁ y₂ y₃ := by
@@ -98,7 +105,8 @@ private theorem symmetricRacahSum_add (x₁ x₂ x₃ y₁ y₂ y₃ t : ℤ) :
   ring
 
 /-- The sum in Racah's formula for the 3-j symbol is the symmetric sum with
-`x = (L, d₁ - i₁, i₂)` and `y = (0, L - i₁, L - (d₂ - i₂))`, `L = (d₁ + d₂ - d₃) / 2`. -/
+$`x = (L, d_1 - i_1, i_2)` and $`y = (0, L - i_1, L - (d_2 - i_2))`, $`L = (d_1 + d_2 - d_3) / 2`.
+-/
 private theorem sum_clebschGordanTerm_eq_symmetricRacahSum {d₁ d₂ d₃ i₁ i₂ : ℕ} (h₁ : i₁ ≤ d₁)
     (h₂ : i₂ ≤ d₂) :
     ∑ z ∈ range ((d₁ + d₂ - d₃) / 2 + 1), clebschGordanTerm d₁ d₂ d₃ i₁ i₂ z =
@@ -131,20 +139,20 @@ private theorem sum_clebschGordanTerm_eq_symmetricRacahSum {d₁ d₂ d₃ i₁ 
     simp only [coe_map, Nat.castEmbedding_apply, coe_range, Set.mem_image, Set.mem_Iio]
     exact ⟨s.toNat, by omega, by omega⟩
 
-/-- The symmetric sum is invariant under the exchange of its first two `y` arguments. -/
+/-- The symmetric sum is invariant under the exchange of its first two $`y` arguments. -/
 private theorem symmetricRacahSum_swap_y (x₁ x₂ x₃ y₁ y₂ y₃ : ℤ) :
     symmetricRacahSum x₁ x₂ x₃ y₁ y₂ y₃ = symmetricRacahSum x₁ x₂ x₃ y₂ y₁ y₃ :=
   finsum_congr fun _ ↦ by simp only [symmetricRacahTerm]; ring
 
-/-- The symmetric sum is invariant under the cyclic permutation of its `x` arguments. -/
+/-- The symmetric sum is invariant under the cyclic permutation of its $`x` arguments. -/
 private theorem symmetricRacahSum_cycle_x (x₁ x₂ x₃ y₁ y₂ y₃ : ℤ) :
     symmetricRacahSum x₁ x₂ x₃ y₁ y₂ y₃ = symmetricRacahSum x₂ x₃ x₁ y₁ y₂ y₃ :=
   finsum_congr fun _ ↦ by simp only [symmetricRacahTerm]; ring
 
-/-- **Racah's formula in Regge form**: on the support, the 3-j symbol is
-`(-1)^{R₀₀ + R₁₂}` times the square root of the product `P` of the factorials of the nine entries
-of the Regge square over `(J + 1)!`, times the symmetric sum. The entries are passed as the
-natural numbers `a_r` (first row), `b_r = d_r - i_r` and `i_r`, and `J = (d₁ + d₂ + d₃) / 2`. -/
+/-- *Racah's formula in Regge form*: on the support, the 3-j symbol is $`(-1)^{R_{00} + R_{12}}`
+times the square root of the product {lean}`P` of the factorials of the nine entries of the Regge
+square over $`(J + 1)!`, times the symmetric sum. The entries are passed as the natural numbers
+$`a_r` (first row), $`b_r = d_r - i_r` and $`i_r`, and $`J = (d_1 + d_2 + d_3) / 2`. -/
 private theorem threeJ_eq_sqrt_mul_symmetricRacahSum {d₁ d₂ d₃ i₁ i₂ i₃ a₁ a₂ a₃ b₁ b₂ b₃ J P : ℕ}
     (h : IsTriad d₁ d₂ d₃) (h₁ : i₁ ≤ d₁) (h₂ : i₂ ≤ d₂)
     (hm : 2 * (i₁ + i₂ + i₃) = d₁ + d₂ + d₃) (ha₁ : (d₂ + d₃ - d₁) / 2 = a₁)
@@ -190,12 +198,11 @@ private theorem threeJ_eq_threeJ_of_support_imp {d₁ d₂ d₃ i₁ i₂ i₃ d
 
 /-! ### The Regge symmetries -/
 
-/-- **Regge symmetry, transposition of the Regge square** (DLMF 34.3.11): for
-`m₁ + m₂ + m₃ = 0`,
-`(j₁ j₂ j₃; m₁ m₂ m₃) = (j₁ ½(j₂+j₃+m₁) ½(j₂+j₃-m₁); j₂-j₃ ½(j₃-j₂+m₁)+m₂ ½(j₃-j₂+m₁)+m₃)`,
-without sign. In labels the spins on the right are `d₁`, `(d₂ + d₃ - d₁) / 2 + i₁` and
-`(d₁ + d₂ + d₃) / 2 - i₁`, with indices `(d₁ + d₂ - d₃) / 2`, `d₃ - i₃` and `i₃`. Off the support
-of the left side both sides are `0`. -/
+/-- *Regge symmetry, transposition of the Regge square* (DLMF 34.3.11): for $`m_1 + m_2 + m_3 = 0`,
+$`(j_1 \; j_2 \; j_3;\; m_1 \; m_2 \; m_3) = (j_1 \; \tfrac{1}{2}(j_2+j_3+m_1) \; \tfrac{1}{2}(j_2+j_3-m_1);\; j_2-j_3 \; \tfrac{1}{2}(j_3-j_2+m_1)+m_2 \; \tfrac{1}{2}(j_3-j_2+m_1)+m_3)`,
+without sign. In labels the spins on the right are {lean}`d₁`, $`(d_2 + d_3 - d_1) / 2 + i_1` and
+$`(d_1 + d_2 + d_3) / 2 - i_1`, with indices $`(d_1 + d_2 - d_3) / 2`, $`d_3 - i_3` and {lean}`i₃`.
+Off the support of the left side both sides are $`0`. -/
 theorem threeJ_regge_transpose {d₁ d₂ d₃ i₁ i₂ i₃ : ℕ} (hm : 2 * (i₁ + i₂ + i₃) = d₁ + d₂ + d₃) :
     threeJ d₁ d₂ d₃ i₁ i₂ i₃ =
       threeJ d₁ ((d₂ + d₃ - d₁) / 2 + i₁) ((d₁ + d₂ + d₃) / 2 - i₁) ((d₁ + d₂ - d₃) / 2)
@@ -241,13 +248,14 @@ theorem threeJ_regge_transpose {d₁ d₂ d₃ i₁ i₂ i₃ : ℕ} (hm : 2 * (
         exact ⟨isTriad_iff.2 ⟨by omega, by omega, by omega, Nat.even_iff.2 (by omega)⟩,
           by omega, by omega, by omega, hm⟩
 
-/-- **Regge symmetry, cyclic permutation of the rows and the columns of the Regge square**
-(DLMF 34.3.12): for an admissible triple `(j₁, j₂, j₃)` and `m₁ + m₂ + m₃ = 0`,
-`(j₁ j₂ j₃; m₁ m₂ m₃)` equals
-`(½(j₁+j₂-m₃) ½(j₂+j₃-m₁) ½(j₁+j₃-m₂); j₃-½(j₁+j₂+m₃) j₁-½(j₂+j₃+m₁) j₂-½(j₁+j₃+m₂))`,
-without sign. In labels the spins on the right are `(d₁ + d₂ - d₃) / 2 + (d₃ - i₃)`,
-`(d₂ + d₃ - d₁) / 2 + (d₁ - i₁)` and `(d₁ + d₃ - d₂) / 2 + (d₂ - i₂)`, with indices `d₃ - i₃`,
-`d₁ - i₁` and `d₂ - i₂`. Off the support of the left side both sides are `0`. -/
+/-- *Regge symmetry, cyclic permutation of the rows and the columns of the Regge square* (DLMF
+34.3.12): for an admissible triple $`(j_1, j_2, j_3)` and $`m_1 + m_2 + m_3 = 0`,
+$`(j_1 \; j_2 \; j_3;\; m_1 \; m_2 \; m_3)` equals
+$`(\tfrac{1}{2}(j_1+j_2-m_3) \; \tfrac{1}{2}(j_2+j_3-m_1) \; \tfrac{1}{2}(j_1+j_3-m_2);\; j_3-\tfrac{1}{2}(j_1+j_2+m_3) \; j_1-\tfrac{1}{2}(j_2+j_3+m_1) \; j_2-\tfrac{1}{2}(j_1+j_3+m_2))`,
+without sign. In labels the spins on the right are $`(d_1 + d_2 - d_3) / 2 + (d_3 - i_3)`,
+$`(d_2 + d_3 - d_1) / 2 + (d_1 - i_1)` and $`(d_1 + d_3 - d_2) / 2 + (d_2 - i_2)`, with indices
+$`d_3 - i_3`, $`d_1 - i_1` and $`d_2 - i_2`. Off the support of the left side both sides are $`0`.
+-/
 theorem threeJ_regge_cycle {d₁ d₂ d₃ i₁ i₂ i₃ : ℕ} (h : IsTriad d₁ d₂ d₃)
     (hm : 2 * (i₁ + i₂ + i₃) = d₁ + d₂ + d₃) :
     threeJ d₁ d₂ d₃ i₁ i₂ i₃ =

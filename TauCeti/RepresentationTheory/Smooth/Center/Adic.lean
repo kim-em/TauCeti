@@ -10,17 +10,19 @@ public import TauCeti.RepresentationTheory.Intertwining.Adic
 public import TauCeti.RepresentationTheory.Smooth.Center.Level
 public import TauCeti.RingTheory.AdicCompletion.Subalgebra
 
+set_option doc.verso true
+
 /-!
 # Adic separatedness of the smooth centre
 
-Let `I` be an ideal of a commutative ring `A` with `⋂ n, I ^ n = 0`. The level Hecke algebras
-`End_G(A[G/K])` and their centres are then `I`-adically separated by the instances for permutation
-modules, intertwining maps and subalgebras. Thus central operations can be compared on a cofinal
-family of levels modulo successive powers of `I`. Only injectivity of the comparison with the
-limit is needed, so there is no restriction on the pro-orders of the levels.
+Let $`I` be an ideal of a commutative ring $`A` with $`\bigcap n, I^n = 0`. The level Hecke algebras
+$`\operatorname{End}_G(A[G/K])` and their centres are then $`I`-adically separated by the instances
+for permutation modules, intertwining maps and subalgebras. Thus central operations can be compared
+on a cofinal family of levels modulo successive powers of $`I`. Only injectivity of the comparison
+with the limit is needed, so there is no restriction on the pro-orders of the levels.
 
-For `I = (ℓ)` this gives the separatedness used by Fargues and Scholze, *Geometrization of the
-local Langlands correspondence*, proof of Theorem IX.7.2.
+For $`I = (\mathcal{l})` this gives the separatedness used by Fargues and Scholze, *Geometrization
+of the local Langlands correspondence*, proof of Theorem IX.7.2.
 -/
 
 public section

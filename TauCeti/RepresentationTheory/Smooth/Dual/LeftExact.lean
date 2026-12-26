@@ -8,6 +8,8 @@ module
 public import TauCeti.RepresentationTheory.Smooth.Dual.Basic
 public import Mathlib.LinearAlgebra.LeftExact
 
+set_option doc.verso true
+
 /-!
 # Left exactness of the smooth dual
 
@@ -24,8 +26,8 @@ variable {R G V W X : Type*} [CommRing R] [Group G] [TopologicalSpace G]
   [AddCommGroup W] [Module R W] [AddCommGroup X] [Module R X]
   {ρ : Representation R G V} {σ : Representation R G W} {τ : Representation R G X}
 
-/-- A smooth functional on the middle representation lies in the image of `g.smoothDualMap`
-exactly when it vanishes on the image of `f`, for a right exact pair `f`, `g`.
+/-- A smooth functional on the middle representation lies in the image of {lean}`g.smoothDualMap`
+exactly when it vanishes on the image of {lean}`f`, for a right exact pair {lean}`f`, {lean}`g`.
 The original representations need not be smooth, and no averaging is required. -/
 theorem IntertwiningMap.smoothDualMap_exact_of_exact_of_surjective (f : IntertwiningMap ρ σ)
     (g : IntertwiningMap σ τ) (hfg : Function.Exact f g) (hg : Function.Surjective g) :

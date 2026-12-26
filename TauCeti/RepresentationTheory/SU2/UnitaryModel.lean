@@ -12,53 +12,65 @@ public import TauCeti.RingTheory.MvPolynomial.BinaryMonomial
 import TauCeti.RepresentationTheory.ClassicalGroups.SymmetricPower.Form
 import TauCeti.RepresentationTheory.Continuous.Unitary.Equivalence
 import TauCeti.RepresentationTheory.SU2.Polynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The unitary model of `Symᵈ(ℂ²)` and the unitary dual of `SU(2)`
+# The unitary model of $`\operatorname{Sym}^d(\mathbb{C}^2)` and the unitary dual of
+$`\operatorname{SU}(2)`
 
-`TauCeti.SU2.symPowerModel d` carries `Symᵈ(ℂ²)` onto `ℂ^{d+1}` by the weight basis, whose
-`i`-th vector is the monomial `z₁^i z₂^{d-i}`. The standard inner product of `ℂ^{d+1}` is not
-`SU(2)`-invariant in these coordinates when `d ≥ 2`. The invariant one is the Bombieri–Weyl
-form `TauCeti.polynomialForm` on binary forms of degree `d`, for which the monomials are
-orthogonal and `z₁^i z₂^{d-i}` has squared norm `i! (d - i)! / d!`. Up to the factor `√(d!)`
-common to all `i`, the invariant norm of `z₁^i z₂^{d-i}` is therefore `√(i! (d - i)!)`
-(`TauCeti.SU2.monomialNorm`).
+{forward_lean}`TauCeti.SU2.symPowerModel d` carries $`\operatorname{Sym}^d(\mathbb{C}^2)` onto
+$`\mathbb{C}^{d+1}` by the weight basis, whose $`i`-th vector is the monomial $`z_1^i z_2^{d-i}`.
+The standard inner product of $`\mathbb{C}^{d+1}` is not $`\operatorname{SU}(2)`-invariant in these
+coordinates when $`d \ge 2`. The invariant one is the Bombieri–Weyl form
+{name}`TauCeti.polynomialForm` on binary forms of degree $`d`, for which the monomials are
+orthogonal and $`z_1^i z_2^{d-i}` has squared norm $`i! \, (d - i)! / d!`. Up to the factor
+$`\sqrt{d!}` common to all $`i`, the invariant norm of $`z_1^i z_2^{d-i}` is therefore
+$`\sqrt{i! \, (d - i)!}` ({forward}`TauCeti.SU2.monomialNorm`).
 
-Rescaling the `i`-th coordinate by that norm (`TauCeti.SU2.monomialScale`) makes the basis
-orthonormal: the vector `e_i` of the transported model `TauCeti.SU2.unitaryModel d` is the
-normalized monomial `z₁^i z₂^{d-i} / √(i! (d - i)!)`, Edmonds's spinor realization `u(j, m)` of
-spin `j = d / 2` with magnetic quantum number `m = i - d / 2` (`TauCeti.SU2.magneticWeight`).
-This model is unitary, continuous and irreducible, the torus element `diag(e^{iθ}, e^{-iθ})` acts
-on `e_i` by `e^{2imθ}`, and the models `d ↦ unitaryModel d` form a skeleton of the unitary dual of
-`SU(2)` (`TauCeti.SU2.isIrrepSkeleton_irrepModel`). That skeleton is what the matrix elements
-`⟪e_i, T(g) e_k⟫` of the irreducible representations, Wigner's `D`-functions, are read in.
+Rescaling the $`i`-th coordinate by that norm ({forward}`TauCeti.SU2.monomialScale`) makes the basis
+orthonormal: the vector $`e_i` of the transported model {forward_lean}`TauCeti.SU2.unitaryModel d`
+is the normalized monomial $`z_1^i z_2^{d-i} / \sqrt{i! \, (d - i)!}`, Edmonds's spinor realization
+$`u(j, m)` of spin $`j = d / 2` with magnetic quantum number $`m = i - d / 2`
+({forward}`TauCeti.SU2.magneticWeight`). This model is unitary, continuous and irreducible, the
+torus element $`\operatorname{diag}(e^{i\theta}, e^{-i\theta})` acts on $`e_i` by $`e^{2im\theta}`,
+and the models {forward_lean (ns := TauCeti.SU2)}`fun d ↦ unitaryModel d` form a skeleton of the
+unitary dual of $`\operatorname{SU}(2)` ({forward}`TauCeti.SU2.isIrrepSkeleton_irrepModel`). That
+skeleton is what the matrix elements $`\langle e_i, T(g) e_k \rangle` of the irreducible
+representations, Wigner's $`D`-functions, are read in.
 
 ## Main definitions
 
-* `TauCeti.SU2.magneticWeight`: the magnetic quantum number `m = i - d / 2`.
-* `TauCeti.SU2.monomialNorm`: the invariant norm `√(i! (d - i)!)` of `z₁^i z₂^{d-i}`.
-* `TauCeti.SU2.monomialScale`: the diagonal rescaling `e_i ↦ √(i! (d - i)!) e_i` of `ℂ^{d+1}`.
-* `TauCeti.SU2.toBinaryForm`: the model space `ℂ^{d+1}` read as binary forms of degree `d`.
-* `TauCeti.SU2.unitaryModel`: `TauCeti.SU2.symPowerModel d` transported by `monomialScale d`.
-* `TauCeti.SU2.irrepModel`: the unitary model as a `TauCeti.IrrepModel`.
+* {forward}`TauCeti.SU2.magneticWeight`: the magnetic quantum number $`m = i - d / 2`.
+* {forward}`TauCeti.SU2.monomialNorm`: the invariant norm $`\sqrt{i! \, (d - i)!}` of
+  $`z_1^i z_2^{d-i}`.
+* {forward}`TauCeti.SU2.monomialScale`: the diagonal rescaling
+  $`e_i \mapsto \sqrt{i! \, (d - i)!} \, e_i` of $`\mathbb{C}^{d+1}`.
+* {forward}`TauCeti.SU2.toBinaryForm`: the model space $`\mathbb{C}^{d+1}` read as binary forms of
+  degree $`d`.
+* {forward}`TauCeti.SU2.unitaryModel`: {forward_lean}`TauCeti.SU2.symPowerModel d` transported by
+  {forward_lean (ns := TauCeti.SU2)}`monomialScale d`.
+* {forward}`TauCeti.SU2.irrepModel`: the unitary model as a {name}`TauCeti.IrrepModel`.
 
 ## Main results
 
-* `TauCeti.SU2.isUnitary_unitaryModel`: the unitary model is unitary.
-* `TauCeti.SU2.isIrreducible_unitaryModel`: it is irreducible.
-* `TauCeti.SU2.unitaryModel_torusExp_single`: the torus acts on `e_i` by `e^{2imθ}`.
-* `TauCeti.SU2.unitaryModel_torusExp_pi`: the centre element `torusExp π = -1` acts by the
-  scalar `(-1)^d`.
-* `TauCeti.SU2.isIrrepSkeleton_irrepModel`: the unitary models form a skeleton of the
-  continuous unitary irreducible representations of `SU(2)`.
+* {forward}`TauCeti.SU2.isUnitary_unitaryModel`: the unitary model is unitary.
+* {forward}`TauCeti.SU2.isIrreducible_unitaryModel`: it is irreducible.
+* {forward}`TauCeti.SU2.unitaryModel_torusExp_single`: the torus acts on $`e_i` by $`e^{2im\theta}`.
+* {forward}`TauCeti.SU2.unitaryModel_torusExp_pi`: the centre element
+  $`\operatorname{torusExp}(\pi) = -1` acts by the scalar $`(-1)^d`.
+* {forward}`TauCeti.SU2.isIrrepSkeleton_irrepModel`: the unitary models form a skeleton of the
+  continuous unitary irreducible representations of $`\operatorname{SU}(2)`.
 
 ## References
 
-* A. R. Edmonds, *Angular Momentum in Quantum Mechanics*, Princeton University Press, 1957, §4.1,
-  p. 56: the spinor realization `u(j, m) = z₁^{j+m} z₂^{j-m} / √((j+m)! (j-m)!)`.
-* N. Ja. Vilenkin and A. U. Klimyk, *Representation of Lie Groups and Special Functions*, Vol. 1,
-  Kluwer, 1991, §6.2.3, pp. 278–279: the invariant inner product on `Symᵈ(ℂ²)`.
-* A. Wawrzyńczyk, *Group Representations and Special Functions*, Reidel, 1984, §8.2,
+* A. R. Edmonds, _Angular Momentum in Quantum Mechanics_, Princeton University Press, 1957, §4.1,
+  p. 56: the spinor realization $`u(j, m) = z_1^{j+m} z_2^{j-m} / \sqrt{(j+m)! \, (j-m)!}`.
+* N. Ja. Vilenkin and A. U. Klimyk, _Representation of Lie Groups and Special Functions_, Vol. 1,
+  Kluwer, 1991, §6.2.3, pp. 278–279: the invariant inner product on
+  $`\operatorname{Sym}^d(\mathbb{C}^2)`.
+* A. Wawrzyńczyk, _Group Representations and Special Functions_, Reidel, 1984, §8.2,
   Proposition 8.2.1, p. 284.
 -/
 
@@ -75,32 +87,33 @@ variable (d : ℕ)
 
 /-! ### The invariant normalization of the weight basis -/
 
-/-- **The magnetic quantum number** `m = i - d / 2` of the index `i` in spin `j = d / 2`. -/
+/-- *The magnetic quantum number* $`m = i - d / 2` of the index {lean}`i` in spin $`j = d / 2`. -/
 noncomputable def magneticWeight (i : ℕ) : ℝ := i - d / 2
 
 theorem magneticWeight_def (i : ℕ) : magneticWeight d i = i - d / 2 := (rfl)
 
-/-- The magnetic quantum number of the reversed index: `d - j` has the opposite one of `j`. -/
+/-- The magnetic quantum number of the reversed index: $`d - j` has the opposite one of {lean}`j`.
+-/
 theorem magneticWeight_reflect {d j : ℕ} (hj : j ≤ d) :
     magneticWeight d (d - j) = -magneticWeight d j := by
   rw [magneticWeight_def, magneticWeight_def, Nat.cast_sub hj]
   ring
 
-/-- The magnetic quantum number of the reversed index `Fin.rev j = d - j` is the opposite of that
-of `j`. -/
+/-- The magnetic quantum number of the reversed index {lean}`Fin.rev j = d - j` is the opposite of
+that of {lean}`j`. -/
 theorem magneticWeight_rev (j : Fin (d + 1)) :
     magneticWeight d (j.rev : ℕ) = -magneticWeight d j := by
   rw [Fin.val_rev, Nat.add_sub_add_right, magneticWeight_reflect (Nat.lt_succ_iff.1 j.isLt)]
 
-/-- Twice the magnetic quantum number of `i` is the weight `2i - d` of the maximal torus on the
-`i`-th weight vector. -/
+/-- Twice the magnetic quantum number of {lean}`i` is the weight $`2i - d` of the maximal torus on
+the {lean}`i`-th weight vector. -/
 theorem two_mul_magneticWeight (i : Fin (d + 1)) : 2 * magneticWeight d i = weight d i := by
   rw [magneticWeight_def, weight_def]
   push_cast
   ring
 
-/-- **The invariant norm** `√(i! (d - i)!)` of the monomial `z₁^i z₂^{d-i}`, up to the constant
-factor `√(d!)` common to all `i`. -/
+/-- *The invariant norm* $`\sqrt{i! \, (d - i)!}` of the monomial $`z_1^i z_2^{d-i}`, up to the
+constant factor $`\sqrt{d!}` common to all {lean}`i`. -/
 noncomputable def monomialNorm (i : Fin (d + 1)) : ℝ :=
   Real.sqrt ((i : ℕ)! * (d - i)!)
 
@@ -108,16 +121,17 @@ theorem monomialNorm_def (i : Fin (d + 1)) :
     monomialNorm d i = Real.sqrt ((i : ℕ)! * (d - i)!) :=
   (rfl)
 
-/-- The invariant norms are positive, so `monomialScale` below is invertible. -/
+/-- The invariant norms are positive, so {forward}`monomialScale` below is invertible. -/
 theorem monomialNorm_pos (i : Fin (d + 1)) : 0 < monomialNorm d i :=
   Real.sqrt_pos.2 (by positivity)
 
-/-- The squared invariant norm of `z₁^i z₂^{d-i}` is `i! (d - i)!`. -/
+/-- The squared invariant norm of $`z_1^i z_2^{d-i}` is $`i! \, (d - i)!`. -/
 theorem monomialNorm_sq (i : Fin (d + 1)) : monomialNorm d i ^ 2 = (i : ℕ)! * (d - i)! :=
   Real.sq_sqrt (by positivity)
 
-/-- **The diagonal rescaling** `e_i ↦ √(i! (d - i)!) e_i` of `ℂ^{d+1}`, which carries the
-weight-basis model of `Symᵈ(ℂ²)` to its unitary model. -/
+/-- *The diagonal rescaling* $`e_i \mapsto \sqrt{i! \, (d - i)!} \, e_i` of $`\mathbb{C}^{d+1}`,
+which carries the weight-basis model of $`\operatorname{Sym}^d(\mathbb{C}^2)` to its unitary model.
+-/
 noncomputable def monomialScale :
     EuclideanSpace ℂ (Fin (d + 1)) ≃L[ℂ] EuclideanSpace ℂ (Fin (d + 1)) :=
   LinearEquiv.toContinuousLinearEquiv <|
@@ -126,13 +140,15 @@ noncomputable def monomialScale :
           (monomialNorm d i : ℂ) (Complex.ofReal_ne_zero.2 (monomialNorm_pos d i).ne')).trans
         (WithLp.linearEquiv 2 ℂ (Fin (d + 1) → ℂ)).symm
 
-/-- `monomialScale d` multiplies the `i`-th coordinate by `√(i! (d - i)!)`. -/
+/-- {lean}`monomialScale d` multiplies the {lean}`i`-th coordinate by $`\sqrt{i! \, (d - i)!}`. -/
 @[simp]
 theorem monomialScale_apply (x : EuclideanSpace ℂ (Fin (d + 1))) (i : Fin (d + 1)) :
     monomialScale d x i = monomialNorm d i * x i := by
   simp [monomialScale]
 
-/-- The inverse of `monomialScale d` divides the `i`-th coordinate by `√(i! (d - i)!)`. -/
+/-- The inverse of {lean}`monomialScale d` divides the {lean}`i`-th coordinate by
+$`\sqrt{i! \, (d - i)!}`.
+-/
 @[simp]
 theorem monomialScale_symm_apply (x : EuclideanSpace ℂ (Fin (d + 1))) (i : Fin (d + 1)) :
     (monomialScale d).symm x i = (monomialNorm d i : ℂ)⁻¹ * x i := by
@@ -154,16 +170,16 @@ theorem monomialScale_symm_single (i : Fin (d + 1)) (a : ℂ) :
 
 /-! ### The model space as binary forms -/
 
-/-- The model space read as binary forms of degree `d`: the `i`-th standard vector is the monomial
-`z₁^i z₂^{d-i}`. -/
+/-- The model space read as binary forms of degree {lean}`d`: the $`i`-th standard vector is the
+monomial $`z_1^i z_2^{d-i}`. -/
 noncomputable def toBinaryForm :
     EuclideanSpace ℂ (Fin (d + 1)) →ₗ[ℂ] MvPolynomial (Fin 2) ℂ :=
   (homogeneousSubmodule (Fin 2) ℂ d).subtype ∘ₗ
     (symPowerRepEquivPolynomialRep ℂ 2 d).toLinearEquiv.toLinearMap ∘ₗ
       (weightEquiv d).symm.toLinearMap
 
-/-- The `i`-th weight vector is the monomial `z₁^i z₂^{d-i}`, which is
-`TauCeti.polynomialMonomial ℂ d (d - i)` in the convention `x ^ (d - j) * y ^ j` of that
+/-- The {lean}`i`-th weight vector is the monomial $`z_1^i z_2^{d-i}`, which is
+{lean}`TauCeti.polynomialMonomial ℂ d (d - i)` in the convention $`x^{d - j} \cdot y^j` of that
 declaration. -/
 @[simp]
 theorem toBinaryForm_single (i : Fin (d + 1)) :
@@ -179,8 +195,8 @@ theorem toBinaryForm_single (i : Fin (d + 1)) :
     Module.Basis.symmetricPower_apply, SymmetricPower.tprodOfSym_ofFn, Pi.basisFun_apply]
   exact coe_symPowerRepEquivPolynomialRep_tprod_ite (Nat.sub_le d i)
 
-/-- The `i`-th coordinate of a vector of the model space is the coefficient of `z₁^i z₂^{d-i}` in
-the corresponding binary form. -/
+/-- The {lean}`i`-th coordinate of a vector of the model space is the coefficient of
+$`z_1^i z_2^{d-i}` in the corresponding binary form. -/
 theorem coeff_toBinaryForm (x : EuclideanSpace ℂ (Fin (d + 1))) (i : Fin (d + 1)) :
     (toBinaryForm d x).coeff (Finsupp.single 0 (i : ℕ) + Finsupp.single 1 (d - i)) = x i := by
   have hd : ∀ j : Fin (d + 1), d - (d - (j : ℕ)) = j := fun j ↦ Nat.sub_sub_self j.is_le
@@ -202,7 +218,7 @@ theorem toBinaryForm_symPowerModel (g : SU2) (x : EuclideanSpace ℂ (Fin (d + 1
     Submodule.coe_subtype, symPowerModel_apply, LinearEquiv.symm_apply_apply]
   exact coe_symPowerRepEquivPolynomialRep_symPower g _
 
-/-- After rescaling by `monomialScale d`, the standard inner product is `d!` times the
+/-- After rescaling by {lean}`monomialScale d`, the standard inner product is $`d!` times the
 Bombieri–Weyl form of the corresponding binary forms. -/
 private theorem inner_monomialScale_monomialScale (x y : EuclideanSpace ℂ (Fin (d + 1))) :
     ⟪monomialScale d x, monomialScale d y⟫_ℂ =
@@ -233,9 +249,10 @@ private theorem inner_monomialScale_monomialScale (x y : EuclideanSpace ℂ (Fin
 
 /-! ### The unitary model -/
 
-/-- **The unitary model of `Symᵈ(ℂ²)`**: `TauCeti.SU2.symPowerModel d` transported by
-`monomialScale d`. Its `i`-th standard basis vector is the normalized monomial
-`z₁^i z₂^{d-i} / √(i! (d - i)!)`, Edmonds's `u(j, m)` with `j = d / 2` and `m = i - d / 2`. -/
+/-- *The unitary model of $`\operatorname{Sym}^d(\mathbb{C}^2)`*:
+{lean}`TauCeti.SU2.symPowerModel d` transported by {lean}`monomialScale d`. Its $`i`-th standard
+basis vector is the normalized monomial $`z_1^i z_2^{d-i} / \sqrt{i! \, (d - i)!}`, Edmonds's
+$`u(j, m)` with $`j = d / 2` and $`m = i - d / 2`. -/
 noncomputable def unitaryModel : ContRepresentation ℂ SU2 (EuclideanSpace ℂ (Fin (d + 1))) :=
   (monomialScale d).congr (symPowerModel d)
 
@@ -248,7 +265,7 @@ theorem unitaryModel_apply (g : SU2) (x : EuclideanSpace ℂ (Fin (d + 1))) :
 theorem continuous_unitaryModel : Continuous (unitaryModel d) :=
   (monomialScale d).continuous_congr (continuous_symPowerModel d)
 
-/-- **The unitary model is unitary**: the rescaled standard inner product is a multiple of the
+/-- *The unitary model is unitary*: the rescaled standard inner product is a multiple of the
 Bombieri–Weyl form, which substitution by a unitary matrix preserves. -/
 theorem isUnitary_unitaryModel : (unitaryModel d).IsUnitary :=
   (ContRepresentation.isUnitary_iff_norm_map _).2 fun g ↦
@@ -260,12 +277,13 @@ theorem isUnitary_unitaryModel : (unitaryModel d).IsUnitary :=
         ← inner_monomialScale_monomialScale, ContinuousLinearEquiv.apply_symm_apply,
         ContinuousLinearEquiv.apply_symm_apply]
 
-/-- The unitary model is irreducible, being a transport of `Symᵈ(ℂ²)`. -/
+/-- The unitary model is irreducible, being a transport of $`\operatorname{Sym}^d(\mathbb{C}^2)`. -/
 theorem isIrreducible_unitaryModel : (unitaryModel d).toRepresentation.IsIrreducible :=
   (monomialScale d).isIrreducible_congr (isIrreducible_symPowerModel d)
 
-/-- **The torus is diagonal in the unitary model**: `diag(e^{iθ}, e^{-iθ})` multiplies the `i`-th
-basis vector by `e^{2imθ}`, with `m = i - d / 2` the magnetic quantum number. -/
+/-- *The torus is diagonal in the unitary model*: $`\operatorname{diag}(e^{i\theta}, e^{-i\theta})`
+multiplies the {lean}`i`-th basis vector by $`e^{2im\theta}`, with $`m = i - d / 2` the magnetic
+quantum number. -/
 theorem unitaryModel_torusExp_single (θ : ℝ) (i : Fin (d + 1)) :
     unitaryModel d (torusExp θ) (EuclideanSpace.single i 1) =
       Complex.exp (2 * magneticWeight d i * θ * Complex.I) • EuclideanSpace.single i 1 := by
@@ -287,7 +305,7 @@ theorem unitaryModel_torusExp_single (θ : ℝ) (i : Fin (d + 1)) :
   congr 1
   field_simp
 
-/-- `exp (2 m π i) = (-1)^d` for the magnetic quantum number `m = i - d / 2`. -/
+/-- $`\exp (2 m \pi i) = (-1)^d` for the magnetic quantum number $`m = i - d / 2`. -/
 theorem exp_two_mul_magneticWeight_mul_pi_mul_I (i : Fin (d + 1)) :
     Complex.exp (2 * magneticWeight d i * Real.pi * Complex.I) = (-1) ^ d := by
   have h : (2 * magneticWeight d i * Real.pi * Complex.I : ℂ) =
@@ -298,7 +316,8 @@ theorem exp_two_mul_magneticWeight_mul_pi_mul_I (i : Fin (d + 1)) :
   rw [h, Complex.exp_sub, Complex.exp_natCast_mul, Complex.exp_natCast_mul]
   simp [Complex.exp_two_pi_mul_I, Complex.exp_pi_mul_I, ← inv_pow]
 
-/-- `torusExp π = -1` acts on the unitary model of spin `d / 2` as the scalar `(-1)^d`. -/
+/-- $`\operatorname{torusExp}(\pi) = -1` acts on the unitary model of spin $`d / 2` as the scalar
+$`(-1)^d`. -/
 theorem unitaryModel_torusExp_pi :
     unitaryModel d (torusExp Real.pi) = ((-1 : ℂ) ^ d) • ContinuousLinearMap.id ℂ _ := by
   refine ContinuousLinearMap.coe_injective ((EuclideanSpace.basisFun _ ℂ).toBasis.ext fun k ↦ ?_)
@@ -306,9 +325,10 @@ theorem unitaryModel_torusExp_pi :
     ContinuousLinearMap.coe_coe, smul_apply, ContinuousLinearMap.id_apply,
     unitaryModel_torusExp_single, exp_two_mul_magneticWeight_mul_pi_mul_I]
 
-/-- **The unitary model of `Symᵈ(ℂ²)` as a chosen model** of an irreducible unitary
-representation, of dimension `d + 1`. The definition is exposed so that the carrier
-`EuclideanSpace ℂ (Fin (irrepModel d).dim)` unfolds to `EuclideanSpace ℂ (Fin (d + 1))`. -/
+/-- *The unitary model of $`\operatorname{Sym}^d(\mathbb{C}^2)` as a chosen model* of an irreducible
+unitary representation, of dimension $`d + 1`. The definition is exposed so that the carrier
+{lean}`EuclideanSpace ℂ (Fin (irrepModel d).dim)` unfolds to {lean}`EuclideanSpace ℂ (Fin (d + 1))`.
+-/
 @[expose] noncomputable def irrepModel : IrrepModel ℂ SU2 where
   dim := d + 1
   rep := unitaryModel d
@@ -322,9 +342,10 @@ theorem irrepModel_dim : (irrepModel d).dim = d + 1 := (rfl)
 @[simp]
 theorem irrepModel_rep : (irrepModel d).rep = unitaryModel d := (rfl)
 
-/-- **The unitary dual of `SU(2)`.** The unitary models `irrepModel d`, `d : ℕ`, are pairwise
-inequivalent, and every continuous unitary irreducible representation of `SU(2)` on a standard
-model space is carried onto one of them by a linear isometry equivalence. -/
+/-- *The unitary dual of $`\operatorname{SU}(2)`.* The unitary models {forward_lean}`irrepModel d`,
+$`d : \mathbb{N}`, are pairwise inequivalent, and every continuous unitary irreducible
+representation of $`\operatorname{SU}(2)` on a standard model space is carried onto one of them by a
+linear isometry equivalence. -/
 theorem isIrrepSkeleton_irrepModel : IsIrrepSkeleton irrepModel where
   pairwise_isEmpty_equiv d e hde := ⟨fun f ↦ hde <| by
     have := f.toContinuousLinearEquiv.toLinearEquiv.finrank_eq

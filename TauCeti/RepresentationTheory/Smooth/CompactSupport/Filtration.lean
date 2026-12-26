@@ -8,32 +8,38 @@ module
 public import TauCeti.RepresentationTheory.Smooth.CompactSupport.OpenClosed
 public import TauCeti.Topology.LocallyConstant.CompactSupport.Filtration
 public import TauCeti.GroupTheory.GroupAction.SubMulAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The equivariant filtration of compactly supported functions by stable open subsets
 
-Let a group `G` act on a topological space `X` by homeomorphisms. For a `G`-stable subset `U`,
-the functions in `C_c^∞(X, M)` vanishing off `U` (`LocallyConstant.compactlySupportedIn`) are
-stable under translation, giving a representation `TauCeti.compactlySupportedInRep R G U M` and an
-intertwining inclusion into `TauCeti.compactlySupportedRep R G X M`. For `G`-stable open subsets
-`V` and `W` of an l-space, restriction to the `G`-stable locally closed stratum `W ∩ Vᶜ` is an
-intertwining map, and it identifies the successive quotient of the filtration with the
+Let a group $`G` act on a topological space $`X` by homeomorphisms. For a $`G`-stable subset $`U`,
+the functions in $`C_c^{\infty}(X, M)` vanishing off $`U`
+({name}`LocallyConstant.compactlySupportedIn`) are stable under translation, giving a representation
+{forward}`TauCeti.compactlySupportedInRep` of $`R`, $`G`, $`U`, $`M` and an intertwining inclusion
+into {name}`TauCeti.compactlySupportedRep` of $`R`, $`G`, $`X`, $`M`. For $`G`-stable open subsets
+$`V` and $`W` of an l-space, restriction to the $`G`-stable locally closed stratum $`W \cap V^c` is
+an intertwining map, and it identifies the successive quotient of the filtration with the
 translation representation on compact sections over the stratum
-(`TauCeti.compactlySupportedStratumEquiv`). Iterated along a finite filtration of `X` by
-`G`-stable open subsets, this is the filtration form of the open-closed exact sequence.
+({forward}`TauCeti.compactlySupportedStratumEquiv`). Iterated along a finite filtration of $`X` by
+$`G`-stable open subsets, this is the filtration form of the open-closed exact sequence.
 
 ## Main definitions
 
-* `TauCeti.compactlySupportedInRep R G U M`: translation on the functions vanishing off `U`.
-* `TauCeti.compactlySupportedInIncl`: its inclusion into `C_c^∞(X, M)`.
-* `TauCeti.compactlySupportedRestrictStratum`: restriction to the stratum `W ∩ Vᶜ`, as an
-  intertwining map.
-* `TauCeti.compactlySupportedStratumEquiv`: the successive quotient of the filtration is
-  isomorphic, as a representation, to the translation representation on `C_c^∞(W ∩ Vᶜ, M)`.
+* {forward}`TauCeti.compactlySupportedInRep` of $`R`, $`G`, $`U`, $`M`: translation on the functions
+  vanishing off $`U`.
+* {forward}`TauCeti.compactlySupportedInIncl`: its inclusion into $`C_c^{\infty}(X, M)`.
+* {forward}`TauCeti.compactlySupportedRestrictStratum`: restriction to the stratum $`W \cap V^c`, as
+  an intertwining map.
+* {forward}`TauCeti.compactlySupportedStratumEquiv`: the successive quotient of the filtration is
+  isomorphic, as a representation, to the translation representation on
+  $`C_c^{\infty}(W \cap V^c, M)`.
 
 ## References
 
-* J. Bernstein, *Representations of p-adic groups*, Harvard lectures 1992, written by
+* J. Bernstein, _Representations of p-adic groups_, Harvard lectures 1992, written by
   K. Rumelhart, Chapter I, §1.2, Proposition 2, p. 8.
 -/
 
@@ -60,8 +66,9 @@ theorem translate_mem_compactlySupportedIn (U : SubMulAction G X) (g : G)
   simpa using hf.2 _ hx'
 
 variable (R G M) in
-/-- **The translation representation on the functions vanishing off a `G`-stable subset `U`**:
-`(g • f)(x) = f(g⁻¹ • x)` on `C_c^∞(X, M)_U`, the restriction of `TauCeti.locallyConstantRep`. -/
+/-- *The translation representation on the functions vanishing off a {lean}`G`-stable subset
+{lean}`U`*: $`(g \cdot f)(x) = f(g^{-1} \cdot x)` on $`C_c^{\infty}(X, M)_U`, the restriction of
+{name}`TauCeti.locallyConstantRep`. -/
 def compactlySupportedInRep (U : SubMulAction G X) :
     Representation R G (LocallyConstant.compactlySupportedIn R M (U : Set X)) :=
   (locallyConstantRep R G X M).subrepresentation _ fun g _ hf =>
@@ -74,8 +81,8 @@ theorem compactlySupportedInRep_apply_coe (U : SubMulAction G X) (g : G)
       (f : LocallyConstant X M) (g⁻¹ • x) :=
   locallyConstantRep_apply g f.val x
 
-/-- The inclusion of the functions vanishing off a `G`-stable subset `U` into `C_c^∞(X, M)`, as an
-intertwining map. -/
+/-- The inclusion of the functions vanishing off a {lean}`G`-stable subset {lean}`U` into
+$`C_c^{\infty}(X, M)`, as an intertwining map. -/
 def compactlySupportedInIncl (U : SubMulAction G X) :
     (compactlySupportedInRep R G M U).IntertwiningMap (compactlySupportedRep R G X M) where
   toLinearMap := Submodule.inclusion
@@ -94,9 +101,9 @@ theorem compactlySupportedInIncl_injective (U : SubMulAction G X) :
     Injective (compactlySupportedInIncl (R := R) (M := M) U) :=
   Submodule.inclusion_injective (LocallyConstant.compactlySupportedIn_le_compactlySupported _)
 
-/-- **Restriction to a stratum is equivariant**: for `G`-stable subsets `V` (open) and `W` of `X`,
-restriction from the functions vanishing off `W` to the stratum `W ∩ Vᶜ` intertwines the
-translation representations. -/
+/-- *Restriction to a stratum is equivariant*: for {lean}`G`-stable subsets {lean}`V` (open) and
+{lean}`W` of {lean}`X`, restriction from the functions vanishing off {lean}`W` to the stratum
+$`W \cap V^c` intertwines the translation representations. -/
 def compactlySupportedRestrictStratum (V W : SubMulAction G X) (hV : IsOpen (V : Set X)) :
     (compactlySupportedInRep R G M W).IntertwiningMap
       (compactlySupportedRep R G (W ⊓ Vᶜ : SubMulAction G X) M) where
@@ -126,8 +133,8 @@ variable {R G X M : Type*} [Ring R] [AddCommGroup M] [Module R M] [Group G]
   [TopologicalSpace X] [MulAction G X] [ContinuousConstSMul G X]
 
 variable (R G M) in
-/-- The functions vanishing off `V` form a subrepresentation of those vanishing off `W`, so the
-successive quotient of the filtration carries the quotient representation. -/
+/-- The functions vanishing off {lean}`V` form a subrepresentation of those vanishing off {lean}`W`,
+so the successive quotient of the filtration carries the quotient representation. -/
 def compactlySupportedStratumRep (V W : SubMulAction G X) :
     Representation R G (LocallyConstant.compactlySupportedIn R M (W : Set X) ⧸
       (LocallyConstant.compactlySupportedIn R M (V : Set X)).comap
@@ -144,9 +151,10 @@ theorem compactlySupportedStratumRep_mk (V W : SubMulAction G X) (g : G)
 
 variable [T2Space X] [WeaklyLocallyCompactSpace X] [TotallyDisconnectedSpace X]
 
-/-- **The successive quotients of the equivariant filtration**: for `G`-stable open subsets `V`
-and `W` of an l-space, restriction identifies the quotient of the functions vanishing off `W` by
-those vanishing off `V` with the translation representation on `C_c^∞(W ∩ Vᶜ, M)`. -/
+/-- *The successive quotients of the equivariant filtration*: for {lean}`G`-stable open subsets
+{lean}`V` and {lean}`W` of an l-space, restriction identifies the quotient of the functions
+vanishing off {lean}`W` by those vanishing off {lean}`V` with the translation representation on
+$`C_c^{\infty}(W \cap V^c, M)`. -/
 def compactlySupportedStratumEquiv (V W : SubMulAction G X) (hV : IsOpen (V : Set X))
     (hW : IsOpen (W : Set X)) :
     (compactlySupportedStratumRep R G M V W).Equiv

@@ -10,24 +10,26 @@ import TauCeti.RepresentationTheory.Compact.Circle
 public import Mathlib.MeasureTheory.Group.Circle
 public import Mathlib.Analysis.Fourier.AddCircle
 
-/-!
-# Weyl integration over the full maximal torus of `SU(2)`
+set_option doc.verso true
 
-The Weyl-chamber formula integrates angles from `0` to `π`. Here it is expressed over a
-whole period, over the additive circle of period `2π`, and over the unit circle parametrizing
+/-!
+# Weyl integration over the full maximal torus of $`\operatorname{SU}(2)`
+
+The Weyl-chamber formula integrates angles from $`0` to $`\pi`. Here it is expressed over a
+whole period, over the additive circle of period $`2\pi`, and over the unit circle parametrizing
 the diagonal maximal torus, as well as over the torus subgroup itself. The whole torus counts
 each regular conjugacy class twice, so
 its Haar probability measure is weighted by half the squared Weyl denominator
-`|z - z⁻¹|²`. The singular elements `z = ±1` cause no division by a vanishing denominator.
+$`|z - z^{-1}|^2`. The singular elements $`z = \pm1` cause no division by a vanishing denominator.
 
-These are equivalent forms of `TauCeti.SU2.weyl_integration_formula` for continuous class
+These are equivalent forms of {name}`TauCeti.SU2.weyl_integration_formula` for continuous class
 functions. The circle formulations allow their integrals to be expressed in the same coordinates
 as Fourier analysis on the torus.
 
 ## References
 
-* D. Bump, *Lie Groups*, 2nd ed., Springer GTM 225 (2013), Chapters 17–18.
-* T. Bröcker and T. tom Dieck, *Representations of Compact Lie Groups*, Springer GTM 98
+* D. Bump, _Lie Groups_, 2nd ed., Springer GTM 225 (2013), Chapters 17–18.
+* T. Bröcker and T. tom Dieck, _Representations of Compact Lie Groups_, Springer GTM 98
   (1985), Chapter IV, §1.
 -/
 
@@ -37,8 +39,8 @@ open MeasureTheory
 
 namespace TauCeti.SU2
 
-/-- **Weyl integration over a full period.** The density on `[0, 2π]` is
-`(4π)⁻¹ · 4 sin²θ`, half the density on the Weyl chamber. -/
+/-- *Weyl integration over a full period.* The density on $`[0, 2\pi]` is
+$`(4\pi)^{-1} \cdot 4 \sin^2\theta`, half the density on the Weyl chamber. -/
 theorem weyl_integration_formula_full_period {f : SU2 → ℂ} (hf : Continuous f)
     (hconj : ∀ u g : SU2, f (u * g * u⁻¹) = f g) :
     ∫ g, f g ∂haarProb SU2 = (1 / (4 * Real.pi) : ℂ) *
@@ -74,8 +76,8 @@ theorem weyl_integration_formula_full_period {f : SU2 → ℂ} (hf : Continuous 
 
 local instance : Fact (0 < 2 * Real.pi) := ⟨Real.two_pi_pos⟩
 
-/-- **Weyl integration on the additive circle.** With Haar probability measure on
-`ℝ / (2πℤ)`, the density is half the squared Weyl denominator. -/
+/-- *Weyl integration on the additive circle.* With Haar probability measure on
+$`\mathbb{R} / (2\pi\mathbb{Z})`, the density is half the squared Weyl denominator. -/
 theorem weyl_integration_formula_addCircle {f : SU2 → ℂ} (hf : Continuous f)
     (hconj : ∀ u g : SU2, f (u * g * u⁻¹) = f g) :
     ∫ g, f g ∂haarProb SU2 = (1 / 2 : ℂ) *
@@ -97,8 +99,8 @@ theorem weyl_integration_formula_addCircle {f : SU2 → ℂ} (hf : Continuous f)
   push_cast
   ring
 
-/-- **Weyl integration over the full torus, parametrized by `Circle`.** Normalized Haar
-measure on the circle carries the density `|z - z⁻¹|² / 2`. -/
+/-- *Weyl integration over the full torus, parametrized by {name}`Circle`.* Normalized Haar
+measure on the circle carries the density $`|z - z^{-1}|^2 / 2`. -/
 theorem weyl_integration_formula_circle {f : SU2 → ℂ} (hf : Continuous f)
     (hconj : ∀ u g : SU2, f (u * g * u⁻¹) = f g) :
     ∫ g, f g ∂haarProb SU2 = (1 / 2 : ℂ) *
@@ -128,7 +130,7 @@ theorem weyl_integration_formula_circle {f : SU2 → ℂ} (hf : Continuous f)
     AddChar.coe_mk, toAdd_ofAdd] using hmap.integral_comp hmeas
       (fun z : Circle ↦ f (torusHom z) * (Complex.normSq ((z : ℂ) - ↑z⁻¹) : ℂ))
 
-/-- **Weyl integration on the maximal torus itself.** The difference of the diagonal
+/-- *Weyl integration on the maximal torus itself.* The difference of the diagonal
 entries is the Weyl denominator, and its squared modulus has Haar average two. -/
 theorem weyl_integration_formula_torus {f : SU2 → ℂ} (hf : Continuous f)
     (hconj : ∀ u g : SU2, f (u * g * u⁻¹) = f g) :

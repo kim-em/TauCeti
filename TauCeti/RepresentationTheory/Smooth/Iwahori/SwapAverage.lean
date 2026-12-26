@@ -9,26 +9,34 @@ public import TauCeti.RepresentationTheory.Smooth.Averaging
 public import TauCeti.Topology.Algebra.Matrix.GeneralLinearGroup.Iwahori
 
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.IwasawaBruhat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Adjacent-swap averaging at pro-`p` Iwahori level
+# Adjacent-swap averaging at pro-$`p` Iwahori level
 
-Let `K` be a valued field with valuation subring `𝒪`, `m` a finite linear order, and
-`I₁ ⊆ GL_m(K)` the image of `TauCeti.iwahoriOne m 𝒪`.
+Let $`K` be a valued field with valuation subring $`\mathcal{O}`, $`m` a finite linear order, and
+$`I_1 \subseteq \operatorname{GL}_m(K)` the image of {name}`TauCeti.iwahoriOne` at $`m` and
+$`\mathcal{O}`.
 
 ## Main results
 
-* `Representation.map_apply_permutationGL_swap_smoothAverage_of_forall_transvectionUnit`: for
-  `a ⋖ b`, an `I₁`-invariant `φ : V →ₗ[R] W`, and `z` fixed by integral `x_{ab}(r)`, `e_{I₁}` drops
-  out of `φ (ρ (permutationGL (swap a b)) (e_{I₁} z))`.
+* {forward}`Representation.map_apply_permutationGL_swap_smoothAverage_of_forall_transvectionUnit`:
+  for $`a \lessdot b`, an $`I_1`-invariant $`R`-linear map $`\varphi` from $`V` to $`W`, and $`z`
+  fixed by integral $`x_{ab}(r)`, $`e_{I_1}` drops out of
+  $`\varphi(\rho(\operatorname{permutationGL}(\operatorname{swap}(a, b)), e_{I_1}(z)))`.
 
 ## References
 
-* W. Casselman, *Introduction to the theory of admissible representations of `p`-adic reductive
+* W. Casselman, *Introduction to the theory of admissible representations of $`p`-adic reductive
   groups* (unpublished notes, 1995).
-* Adapted from `src/Lib/LocalGL/Iwahori/SortedExponents.lean` in grh-lean
-  (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC):
-  `New.IsExponent.apply_permGL_swap_compactMean_of_forall_transvectionGL`.
+* Adapted from
+  [src/Lib/LocalGL/Iwahori/SortedExponents.lean](https://github.com/lsernau/grh-lean/blob/647eeedb4f0aad9f7b0068b7d46818b5e505f4fe/src/Lib/LocalGL/Iwahori/SortedExponents.lean)
+  in grh-lean
+  (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC): the source's
+  lemma on applying the swap permutation matrix to the compact mean, under invariance by all
+  transvections.
 -/
 
 public section
@@ -40,9 +48,10 @@ namespace Representation
 variable {R K Γ₀ V m : Type*} [CommRing R] [Field K] [LinearOrderedCommGroupWithZero Γ₀]
   [Valued K Γ₀] [AddCommGroup V] [Module R V] [Fintype m] [LinearOrder m]
 
-/-- For adjacent indices `a ⋖ b`, an `I₁`-invariant linear map `φ : V →ₗ[R] W`, and a vector `z`
-fixed by all integral upper transvections `x_{ab}(r)` (`r ∈ 𝒪`), the pro-`p` Iwahori average drops
-out of `φ (ρ (permutationGL (swap a b)) (e_{I₁} z))`. -/
+/-- For adjacent indices {lean}`a ⋖ b`, an $`I_1`-invariant linear map {lean}`φ : V →ₗ[R] W`, and a
+vector {lean}`z` fixed by all integral upper transvections $`x_{ab}(r)` ($`r \in \mathcal{O}`), the
+pro-$`p` Iwahori average drops out of
+$`\varphi(\rho(\operatorname{permutationGL}(\operatorname{swap}(a, b)), e_{I_1}(z)))`. -/
 theorem map_apply_permutationGL_swap_smoothAverage_of_forall_transvectionUnit {W : Type*}
     [AddCommMonoid W] [Module R W] (ρ : Representation R (GL m K) V) [IsSmooth ρ]
     [CompactSpace ((TauCeti.iwahoriOne m (Valued.v (R := K)).valuationSubring).map

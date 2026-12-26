@@ -13,50 +13,55 @@ import TauCeti.RepresentationTheory.SU2.ClebschGordan.SpecialValues
 import TauCeti.RepresentationTheory.SU2.ClebschGordan.Symmetry
 import TauCeti.RepresentationTheory.SU2.MatrixElement.Infinitesimal
 import TauCeti.RepresentationTheory.SU2.MatrixElement.Orthogonality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coupled vectors transform as the standard basis
 
-The coupled vectors `w_{jm} = Σ (j₁ m₁ j₂ m₂ | j m) e_{m₁} ⊗ e_{m₂}` of the tensor product of
-the unitary models of spins `j₁` and `j₂` transform under `SU(2)` as the standard basis vectors
-`e_m` of the unitary model of spin `j`, and the phase conventions of Edmonds single them out
-among all families with this property.
+The coupled vectors $`w_{jm} = \Sigma (j_1 m_1 j_2 m_2 | j m) e_{m_1} \otimes e_{m_2}` of the tensor
+product of the unitary models of spins $`j_1` and $`j_2` transform under $`\operatorname{SU}(2)` as
+the standard basis vectors $`e_m` of the unitary model of spin $`j`, and the phase conventions of
+Edmonds single them out among all families with this property.
 
 ## Main results
 
-* `TauCeti.SU2.tprod_coupledVector`: the intertwining property
-  `(T^{j₁} ⊗ T^{j₂})(g) w_{jm} = Σ_{m'} D^j_{m'm}(g) w_{jm'}` [Edmonds, (3.5.1); VK, §8.1.2].
-  For an inadmissible triple both sides are `0`.
-* `TauCeti.SU2.eq_coupledVector_of_tprod`: uniqueness of the coupled basis. A family that
-  transforms as the standard basis of a spin `j ≤ j₁ + j₂`, whose top vector has norm `1` and a
-  positive component along `e_{j₁} ⊗ e_{j - j₁}`, is the family of coupled vectors
-  [Edmonds, (3.4.1)–(3.4.2)]; for an inadmissible `j` there is no such family.
+* {forward}`TauCeti.SU2.tprod_coupledVector`: the intertwining property
+  $`(T^{j_1} \otimes T^{j_2})(g) w_{jm} = \Sigma_{m'} D^j_{m'm}(g) w_{jm'}` \[Edmonds, (3.5.1); VK,
+  §8.1.2\]. For an inadmissible triple both sides are $`0`.
+* {forward}`TauCeti.SU2.eq_coupledVector_of_tprod`: uniqueness of the coupled basis. A family that
+  transforms as the standard basis of a spin $`j \le j_1 + j_2`, whose top vector has norm $`1` and
+  a positive component along $`e_{j_1} \otimes e_{j - j_1}`, is the family of coupled vectors
+  \[Edmonds, (3.4.1)–(3.4.2)\]; for an inadmissible $`j` there is no such family.
 
 ## Implementation notes
 
-In the product basis the intertwining property says that the matrix `C` of Clebsch–Gordan
-coefficients satisfies `(D^{j₁}(g) ⊗ D^{j₂}(g)) C = C D^j(g)`. This identity is closed under
-products, so by the Euler angles it suffices to check it on the torus, where it is the selection
-rule `m = m₁ + m₂`, and on the middle Euler factor `exp(iβJ_y)`. The raising recursion says
-that `C` intertwines the raising operators `J₊ ⊗ 1 + 1 ⊗ J₊` and `J₊`, and by the reflection
-symmetry `m ↦ -m` the same holds for the lowering operators, hence for `i J_y = (J₊ - J₋) / 2`.
-Then `β ↦ D(β) C D(-β)` has derivative `0` and equals `C` at `β = 0`.
+In the product basis the intertwining property says that the matrix $`C` of Clebsch–Gordan
+coefficients satisfies $`(D^{j_1}(g) \otimes D^{j_2}(g)) C = C D^j(g)`. This identity is closed
+under products, so by the Euler angles it suffices to check it on the torus, where it is the
+selection rule $`m = m_1 + m_2`, and on the middle Euler factor $`\exp(i \beta J_y)`. The raising
+recursion says that $`C` intertwines the raising operators $`J_+ \otimes 1 + 1 \otimes J_+` and
+$`J_+`, and by the reflection symmetry $`m \mapsto -m` the same holds for the lowering operators,
+hence for $`i J_y = (J_+ - J_-) / 2`. Then $`\beta \mapsto D(\beta) C D(-\beta)` has derivative $`0`
+and equals $`C` at $`\beta = 0`.
 
 Uniqueness follows from the orthogonality of the matrix elements: averaging
-`⟪w, v⟫ = ⟪T(g) w, T(g) v⟫` over the group shows that the components of the family along the
-coupled vectors form a scalar matrix, and the scalar is `1` by the normalization and the
-Condon–Shortley phase.
+$`\langle w, v \rangle = \langle T(g) w, T(g) v \rangle` over the group shows that the components of
+the family along the coupled vectors form a scalar matrix, and the scalar is $`1` by the
+normalization and the Condon–Shortley phase.
 
 ## References
 
-* A. R. Edmonds, *Angular Momentum in Quantum Mechanics*, Princeton University Press, 1957,
+* A. R. Edmonds, _Angular Momentum in Quantum Mechanics_, Princeton University Press, 1957,
   (3.4.1)–(3.4.2), pp. 36–37, and (3.5.1)–(3.5.10), pp. 37–40.
-* [VK] N. Ja. Vilenkin, A. U. Klimyk, *Representation of Lie Groups and Special Functions*,
+* \[VK\] N. Ja. Vilenkin, A. U. Klimyk, _Representation of Lie Groups and Special Functions_,
   Vol. 1, Kluwer, 1991, §8.1.2, p. 500.
 
 The statements follow the prior formalization lean-SFVK of B. J. Braams
-(<https://github.com/bjbraams/lean-SFVK>, Apache-2.0), file `SFVK/ClebschGordan/Coupling.lean`,
-where they are left as `sorry`; the proofs are new.
+({url}`https://github.com/bjbraams/lean-SFVK`, Apache-2.0), file
+[SFVK/ClebschGordan/Coupling.lean](https://github.com/bjbraams/lean-SFVK/blob/HEAD/SFVK/ClebschGordan/Coupling.lean),
+where they are left as {lean}`sorry`; the proofs are new.
 -/
 
 noncomputable section
@@ -70,7 +75,7 @@ namespace TauCeti.SU2
 
 /-! ### The matrices of the representations and of the coefficients -/
 
-/-- The matrix `D^j(g)` of the matrix elements of the unitary model of spin `d / 2`. -/
+/-- The matrix $`D^j(g)` of the matrix elements of the unitary model of spin $`d / 2`. -/
 private def repMatrix (d : ℕ) (g : SU2) : Matrix (Fin (d + 1)) (Fin (d + 1)) ℂ :=
   Matrix.of fun i k ↦ matrixElement d i k g
 
@@ -98,7 +103,7 @@ private theorem cgMatrix_apply (d₁ d₂ d : ℕ) (p : Fin (d₁ + 1) × Fin (d
 
 /-! ### The ladder operators -/
 
-/-- The reflection symmetry `m ↦ -m` of the Clebsch–Gordan coefficients. -/
+/-- The reflection symmetry $`m \mapsto -m` of the Clebsch–Gordan coefficients. -/
 private theorem cgMatrix_submatrix_rev (d₁ d₂ d : ℕ) :
     (cgMatrix d₁ d₂ d).submatrix (Fin.revPerm.prodCongr Fin.revPerm) Fin.revPerm =
       ((-1 : ℂ) ^ ((d₁ + d₂ - d) / 2)) • cgMatrix d₁ d₂ d := by
@@ -114,7 +119,7 @@ private theorem cgMatrix_submatrix_rev (d₁ d₂ d : ℕ) :
   push_cast
   ring
 
-/-- The raising operators: `(J₊ ⊗ 1 + 1 ⊗ J₊) C = C J₊`. -/
+/-- The raising operators: $`(J_+ \otimes 1 + 1 \otimes J_+) C = C J_+`. -/
 private theorem raising_mul_cgMatrix (d₁ d₂ d : ℕ) :
     (raisingMatrix d₁ ⊗ₖ 1 + 1 ⊗ₖ raisingMatrix d₂) * cgMatrix d₁ d₂ d =
       cgMatrix d₁ d₂ d * raisingMatrix d := by
@@ -128,7 +133,7 @@ private theorem raising_mul_cgMatrix (d₁ d₂ d : ℕ) :
     sum_mul_raisingMatrix d (fun k ↦ (clebschGordan d₁ d₂ d i₁ i₂ k : ℂ))]
   exact_mod_cast (clebschGordan_raising_truncated d₁ d₂ d i₁ i₂ i).symm
 
-/-- The lowering operators: `(J₋ ⊗ 1 + 1 ⊗ J₋) C = C J₋`. -/
+/-- The lowering operators: $`(J_- \otimes 1 + 1 \otimes J_-) C = C J_-`. -/
 private theorem lowering_mul_cgMatrix (d₁ d₂ d : ℕ) :
     (loweringMatrix d₁ ⊗ₖ 1 + 1 ⊗ₖ loweringMatrix d₂) * cgMatrix d₁ d₂ d =
       cgMatrix d₁ d₂ d * loweringMatrix d := by
@@ -144,7 +149,8 @@ private theorem lowering_mul_cgMatrix (d₁ d₂ d : ℕ) :
   rw [hL, loweringMatrix_eq_submatrix d, hC, Matrix.mul_smul, Matrix.smul_mul,
     submatrix_mul_equiv, submatrix_mul_equiv, raising_mul_cgMatrix]
 
-/-- The infinitesimal operators of `exp(itJ_y)`: `(i J_y ⊗ 1 + 1 ⊗ i J_y) C = C (i J_y)`. -/
+/-- The infinitesimal operators of $`\exp(i t J_y)`:
+$`(i J_y \otimes 1 + 1 \otimes i J_y) C = C (i J_y)`. -/
 private theorem lieMatrixY_mul_cgMatrix (d₁ d₂ d : ℕ) :
     (lieMatrixY d₁ ⊗ₖ 1 + 1 ⊗ₖ lieMatrixY d₂) * cgMatrix d₁ d₂ d =
       cgMatrix d₁ d₂ d * lieMatrixY d := by
@@ -250,9 +256,9 @@ private theorem intertwines (d₁ d₂ d : ℕ) (g : SU2) :
 
 /-! ### The intertwining property -/
 
-/-- **The coupled vectors transform as the standard basis of spin `j`**:
-`(T^{j₁} ⊗ T^{j₂})(g) w_{jm} = Σ_{m'} D^j_{m'm}(g) w_{jm'}` [Edmonds, (3.5.1)]. For an
-inadmissible triple both sides are `0`. -/
+/-- *The coupled vectors transform as the standard basis of spin $`j`*:
+$`(T^{j_1} \otimes T^{j_2})(g) w_{jm} = \Sigma_{m'} D^j_{m'm}(g) w_{jm'}` \[Edmonds, (3.5.1)\]. For
+an inadmissible triple both sides are $`0`. -/
 theorem tprod_coupledVector {d₁ d₂ d : ℕ} (g : SU2) (i : Fin (d + 1)) :
     ContRepresentation.tprod (unitaryModel d₁) (unitaryModel d₂) g (coupledVector d₁ d₂ d i) =
       ∑ k : Fin (d + 1), matrixElement d k i g • coupledVector d₁ d₂ d k := by
@@ -272,8 +278,8 @@ theorem tprod_coupledVector {d₁ d₂ d : ℕ} (g : SU2) (i : Fin (d + 1)) :
 
 /-! ### Uniqueness of the coupled basis -/
 
-/-- The components of a family transforming as the standard basis of spin `d / 2` along the
-coupled vectors of spin `d' / 2` form a scalar matrix, which is zero unless `d' = d`. -/
+/-- The components of a family transforming as the standard basis of spin $`d / 2` along the
+coupled vectors of spin $`d' / 2` form a scalar matrix, which is zero unless $`d' = d`. -/
 private theorem inner_coupledVector_of_tprod {d₁ d₂ d d' : ℕ}
     (v : Fin (d + 1) → EuclideanSpace ℂ (Fin (d₁ + 1)) ⊗[ℂ] EuclideanSpace ℂ (Fin (d₂ + 1)))
     (hv : ∀ (g : SU2) (k : Fin (d + 1)),
@@ -315,10 +321,10 @@ private theorem inner_coupledVector_of_tprod {d₁ d₂ d d' : ℕ}
         · simp [hk]
       · simp [hd]
 
-/-- **Uniqueness of the coupled basis** [Edmonds, (3.4.1)–(3.4.2)]. A family that transforms as
-the standard basis of spin `j ≤ j₁ + j₂`, whose top vector has norm `1` and a positive component
-along `e_{j₁} ⊗ e_{j - j₁}`, is the family of coupled vectors. For an inadmissible spin `j` no such
-family exists. -/
+/-- *Uniqueness of the coupled basis* \[Edmonds, (3.4.1)–(3.4.2)\]. A family that transforms as the
+standard basis of spin $`j \le j_1 + j_2`, whose top vector has norm $`1` and a positive component
+along $`e_{j_1} \otimes e_{j - j_1}`, is the family of coupled vectors. For an inadmissible spin
+$`j` no such family exists. -/
 theorem eq_coupledVector_of_tprod {d₁ d₂ d : ℕ} (hd : d ≤ d₁ + d₂)
     (v : Fin (d + 1) → EuclideanSpace ℂ (Fin (d₁ + 1)) ⊗[ℂ] EuclideanSpace ℂ (Fin (d₂ + 1)))
     (hv : ∀ (g : SU2) (k : Fin (d + 1)),

@@ -6,24 +6,30 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.Spin.Polarization.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The hyperbolic basis of an even polarization
 
-A polarization with no remainder (`P.line = ⊥`) splits the quadratic space as `V = W ⊕ W'`, and
-the polarization pairing identifies `W'` with the dual of `W`. A basis `b` of `W` therefore gives a
-basis of `V` indexed by two copies of the index type of `b`: first `b`, then its polar-dual basis.
-This basis is used both for the type-`D` matrix model of a polarization and for the rank count of
-the Fock action over a commutative ring.
+A polarization with no remainder (its {name}`TauCeti.SpinPolarizationData.line` is $`\bot`)
+splits the quadratic space as $`V = W \oplus W'`, and the polarization pairing
+identifies $`W'` with the dual of $`W`. A basis $`b` of $`W` therefore gives a basis of $`V`
+indexed by two copies of the index type of $`b`: first $`b`, then its polar-dual basis.
+This basis is used both for the type-$`D` matrix model of a polarization and for the rank count
+of the Fock action over a commutative ring.
 
 ## Main definitions
 
-* `TauCeti.SpinPolarizationData.typeDBasis`: the hyperbolic basis `b ⊔ P.dualBasis b` of `V`.
+* {forward}`TauCeti.SpinPolarizationData.typeDBasis`: the hyperbolic basis of $`V` made of $`b`
+  followed by {name}`TauCeti.SpinPolarizationData.dualBasis` of $`b`.
 
 ## Main results
 
-* `TauCeti.SpinPolarizationData.typeDBasis_inl`, `TauCeti.SpinPolarizationData.typeDBasis_inr`: its
-  two halves are the vectors of `b` and their dual vectors.
+* {forward}`TauCeti.SpinPolarizationData.typeDBasis_inl`,
+  {forward}`TauCeti.SpinPolarizationData.typeDBasis_inr`: its two halves are the vectors of $`b` and
+  their dual vectors.
 -/
 
 public section
@@ -57,17 +63,17 @@ private theorem evenDecompositionEquiv_apply (hline : P.line = ⊥) (x : P.W × 
   rw [hz]
   simp
 
-/-- The hyperbolic basis of an even polarization: first `b`, then its polar-dual basis. -/
+/-- The hyperbolic basis of an even polarization: first {lean}`b`, then its polar-dual basis. -/
 noncomputable def typeDBasis (hline : P.line = ⊥) : Module.Basis (ι ⊕ ι) K V :=
   (b.prod (P.dualBasis b)).map (P.evenDecompositionEquiv hline)
 
-/-- The first half of the hyperbolic basis is `b`. -/
+/-- The first half of the hyperbolic basis is {lean}`b`. -/
 @[simp]
 theorem typeDBasis_inl (hline : P.line = ⊥) (i : ι) :
     P.typeDBasis b hline (.inl i) = (b i : V) := by
   simp [typeDBasis, P.evenDecompositionEquiv_apply]
 
-/-- The second half of the hyperbolic basis consists of the dual vectors of `b`. -/
+/-- The second half of the hyperbolic basis consists of the dual vectors of {lean}`b`. -/
 @[simp]
 theorem typeDBasis_inr (hline : P.line = ⊥) (i : ι) :
     P.typeDBasis b hline (.inr i) = (P.dualVector b i : V) := by

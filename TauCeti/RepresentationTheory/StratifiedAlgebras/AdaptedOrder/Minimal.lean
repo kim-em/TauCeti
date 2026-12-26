@@ -7,11 +7,13 @@ module
 
 public import TauCeti.RepresentationTheory.StratifiedAlgebras.AdaptedOrder.Criterion
 
+set_option doc.verso true
+
 /-!
 # The least adapted order presenting a family of standards
 
-The support of the standard at `j` forces inequalities `i ≤ j`. In the other direction,
-each simple quotient labelled `j` of the standard kernel at `i` forces `i < j`. Taking the
+The support of the standard at $`j` forces inequalities $`i \le j`. In the other direction,
+each simple quotient labelled $`j` of the standard kernel at $`i` forces $`i < j`. Taking the
 reflexive transitive closure starting from an adapted preorder gives a smaller
 preorder with the same labelled standards. If the standard kernels have coatomic
 submodule lattices, it is the least adapted preorder with these standards. Starting
@@ -140,7 +142,7 @@ private theorem isAdapted_of_standardKernel_eq_of_minimalPreorder_le
   rw [he i] at hh
   exact hh f hf
 
-/-- **Universal property.** Suppose the starting relation is reflexive and the submodule
+/-- *Universal property.* Suppose the starting relation is reflexive and the submodule
 lattice of each standard kernel is coatomic. The partial orders containing the minimal
 preorder are precisely the adapted partial orders whose standards are isomorphic to
 the original ones at each label. -/
@@ -195,7 +197,7 @@ theorem isAdapted_minimalPreorder [∀ i, IsCoatomic (Submodule R (standardKerne
     (fun i ↦ (h.standardKernel_minimalPreorder i).symm) le_rfl
 
 include h in
-/-- **Least adapted preorder for the labelled standards**, ordered by inclusion of
+/-- *Least adapted preorder for the labelled standards*, ordered by inclusion of
 relations on the same labels. -/
 theorem isLeast_minimalPreorder [∀ i, IsCoatomic (Submodule R (standardKernel D.P i))] :
     IsLeast {t : I → I → Prop | ∃ s : Preorder I, t = s.le ∧
@@ -235,7 +237,7 @@ theorem standardQuotientπ_standardQuotientMinimalOrderIso_hom (i : I) :
       (h.standardQuotientMinimalOrderIso i).hom = standardQuotientπ D.P i :=
   h.standardQuotientπ_standardQuotientMinimalPreorderIso_hom i
 
-/-- **Least adapted order for the labelled standards**, ordered by inclusion of
+/-- *Least adapted order for the labelled standards*, ordered by inclusion of
 relations on the same labels. -/
 theorem isLeast_minimalOrder [∀ i, IsCoatomic (Submodule R (standardKernel D.P i))] :
     IsLeast {t : I → I → Prop | ∃ s : PartialOrder I, t = s.le ∧

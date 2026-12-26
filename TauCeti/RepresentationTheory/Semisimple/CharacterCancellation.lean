@@ -17,54 +17,66 @@ import TauCeti.RepresentationTheory.Rep.DirectSum.Character
 import TauCeti.RepresentationTheory.Semisimple
 import TauCeti.RepresentationTheory.Semisimplification
 import TauCeti.RepresentationTheory.Subrepresentation.Semisimple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cancellation of linear characters from semisimple representations
 
-Let `ρ₀` and `ρ₁` be finite-dimensional representations of a monoid `G` over a field `k` of
-characteristic zero, with `ρ₀` semisimple, and let `ψ₀ i` and `ψ₁ j` be two finite families of
-linear characters `G →* kˣ` with no member in common. If the virtual characters `tr ρ₀ - ∑ i, ψ₀ i`
-and `tr ρ₁ - ∑ j, ψ₁ j` are the same function `T`, then `T` is the character of a semisimple
-representation: of a subrepresentation of `ρ₀` of codimension the number of the `ψ₀ i`
-(`Representation.exists_subrepresentation_character_eq_sub_sum`).
+Let $`\rho_0` and $`\rho_1` be finite-dimensional representations of a monoid $`G` over a field $`k`
+of characteristic zero, with $`\rho_0` semisimple, and let $`\psi_0 i` and $`\psi_1 j` be two finite
+families of linear characters $`G \to k^\times` with no member in common. If the virtual characters
+$`\operatorname{tr} \rho_0 - \sum_i \psi_0 i` and $`\operatorname{tr} \rho_1 - \sum_j \psi_1 j` are
+the same function $`T`, then $`T` is the character of a semisimple representation: of a
+subrepresentation of $`\rho_0` of codimension the number of the $`\psi_0 i`
+({forward}`Representation.exists_subrepresentation_character_eq_sub_sum`).
 
 This is the form in which strings of characters are removed from a representation known only
-through its character: if `T + ∑ i, ψ₀ i` and `T + ∑ j, ψ₁ j` are both characters of
-representations, the first of them semisimple, the common part `T` is the character of a
+through its character: if $`T + \sum_i \psi_0 i` and $`T + \sum_j \psi_1 j` are both characters of
+representations, the first of them semisimple, the common part $`T` is the character of a
 semisimple representation as well.
 
-The proof peels the `ψ₀ i` off `ρ₀` one at a time. Write `D ψ` for the direct sum of the lines of a
-family `ψ` of linear characters, and `ρ₁ˢˢ` for the semisimplification of `ρ₁`. The representations
-`ρ₀ × D ψ₁` and `ρ₁ˢˢ × D ψ₀` are semisimple with the same character, so they are equivalent
-(`Representation.nonempty_equiv_of_character_eq_of_isSemisimpleRepresentation`). A character `χ`
-among the `ψ₀ i` has a nonzero weight vector in `ρ₁ˢˢ × D ψ₀`, hence in `ρ₀ × D ψ₁`; as `χ` is none
-of the `ψ₁ j`, the summand `D ψ₁` has no vector of weight `χ`, so the weight vector lies in `ρ₀`
-(`Representation.weightSpace_ne_bot_of_character_sub_sum_eq`). Its line has a complementary
-subrepresentation `σ`, with `ρ₀ ≃ σ × χ` (`Representation.exists_equiv_prod_ofLinearCharacter`), and
-the argument continues with `σ` in place of `ρ₀`.
+The proof peels the $`\psi_0 i` off $`\rho_0` one at a time. Write $`D \psi` for the direct sum of
+the lines of a family $`\psi` of linear characters, and $`\rho_1^{ss}` for the semisimplification of
+$`\rho_1`. The representations $`\rho_0 \times D \psi_1` and $`\rho_1^{ss} \times D \psi_0` are
+semisimple with the same character, so they are equivalent
+({name}`Representation.nonempty_equiv_of_character_eq_of_isSemisimpleRepresentation`). A character
+$`\chi` among the $`\psi_0 i` has a nonzero weight vector in $`\rho_1^{ss} \times D \psi_0`, hence
+in $`\rho_0 \times D \psi_1`; as $`\chi` is none of the $`\psi_1 j`, the summand $`D \psi_1` has no
+vector of weight $`\chi`, so the weight vector lies in $`\rho_0`
+({forward}`Representation.weightSpace_ne_bot_of_character_sub_sum_eq`). Its line has a complementary
+subrepresentation $`\sigma`, with $`\rho_0 \simeq \sigma \times \chi`
+({name}`Representation.exists_equiv_prod_ofLinearCharacter`), and the argument continues with
+$`\sigma` in place of $`\rho_0`.
 
-Neither algebraic closedness of `k` nor finiteness of `G` is used, and `G` need only be a monoid.
+Neither algebraic closedness of $`k` nor finiteness of $`G` is used, and $`G` need only be a monoid.
 Characteristic zero enters only through the theorem that a semisimple representation is
 determined by its character.
 
 ## Main results
 
-* `Representation.weightSpace_ne_bot_of_character_add_eq`: for semisimple `ρ₀`, `σ₀`, `σ₁` and
-  any `ρ₁` with `tr ρ₀ + tr σ₁ = tr ρ₁ + tr σ₀`, a weight of `σ₀` that is not a weight of `σ₁` is
-  a weight of `ρ₀`.
-* `Representation.weightSpace_ne_bot_of_character_sub_sum_eq`: under the hypotheses of the
-  cancellation theorem, every `ψ₀ i` is a weight of `ρ₀`.
-* `Representation.exists_subrepresentation_character_eq_sub_sum`: **cancellation of linear
-  characters**.
+* {forward}`Representation.weightSpace_ne_bot_of_character_add_eq`: for semisimple $`\rho_0`,
+  $`\sigma_0`, $`\sigma_1` and any $`\rho_1` with
+  $`tr \rho_0 + tr \sigma_1 = tr \rho_1 + tr \sigma_0`, a weight of $`\sigma_0` that is not a weight
+  of $`\sigma_1` is a weight of $`\rho_0`.
+* {forward}`Representation.weightSpace_ne_bot_of_character_sub_sum_eq`: under the hypotheses of the
+  cancellation theorem, every $`\psi_0 i` is a weight of $`\rho_0`.
+* {forward}`Representation.exists_subrepresentation_character_eq_sub_sum`: *cancellation of linear
+  characters*.
 
 ## References
 
-The statement is `New.IsTraceNondeg.exists_cancel_chars` of the formal development
-<https://github.com/lsernau/grh-lean> (commit `72fead102f663d5c7a407964a13dc0cf9d977207`, file
-`grh/src/Lib/GaloisRep/Pseudocharacter/SemisimpleRepresentations.lean`), stated there for
-representations into `GL_{n+t}` over an algebraically closed field, with families of the same
-length `t`, and proved through a Wedderburn decomposition of the span of the image; the proof here
-goes through weight vectors instead.
+The statement is the source's theorem on cancelling characters of the formal development
+{url}`https://github.com/lsernau/grh-lean` (commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], file
+[grh/src/Lib/GaloisRep/Pseudocharacter/SemisimpleRepresentations.lean][SemisimpleRepresentations]),
+stated there for representations into $`\operatorname{GL}_{n+t}` over an algebraically closed field,
+with families of the same length $`t`, and proved through a Wedderburn decomposition of the span of
+the image; the proof here goes through weight vectors instead.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[SemisimpleRepresentations]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Pseudocharacter/SemisimpleRepresentations.lean
 -/
 
 public section
@@ -78,10 +90,11 @@ variable {k G : Type*} [Monoid G]
 variable [Field k] {V₀ V₁ W₀ W₁ : Type*} [AddCommGroup V₀] [Module k V₀] [AddCommGroup V₁]
   [Module k V₁] [AddCommGroup W₀] [Module k W₀] [AddCommGroup W₁] [Module k W₁]
 
-/-- **A weight survives cancellation.** Let `ρ₀`, `ρ₁`, `σ₀` and `σ₁` be finite-dimensional
-representations over a field of characteristic zero, all but `ρ₁` semisimple, with
-`tr ρ₀ + tr σ₁ = tr ρ₁ + tr σ₀`. If `G` acts through `c` on a nonzero vector of `σ₀` but on no
-nonzero vector of `σ₁`, then it acts through `c` on a nonzero vector of `ρ₀`. -/
+/-- *A weight survives cancellation.* Let {lean}`ρ₀`, {lean}`ρ₁`, {lean}`σ₀` and {lean}`σ₁` be
+finite-dimensional representations over a field of characteristic zero, all but {lean}`ρ₁`
+semisimple, with $`tr \rho_0 + tr \sigma_1 = tr \rho_1 + tr \sigma_0`. If {lean}`G` acts through
+{lean}`c` on a nonzero vector of {lean}`σ₀` but on no nonzero vector of {lean}`σ₁`, then it acts
+through {lean}`c` on a nonzero vector of {lean}`ρ₀`. -/
 theorem weightSpace_ne_bot_of_character_add_eq [CharZero k] [FiniteDimensional k V₀]
     [FiniteDimensional k V₁] [FiniteDimensional k W₀] [FiniteDimensional k W₁]
     {ρ₀ : Representation k G V₀} {ρ₁ : Representation k G V₁} {σ₀ : Representation k G W₀}
@@ -104,11 +117,11 @@ theorem weightSpace_ne_bot_of_character_add_eq [CharZero k] [FiniteDimensional k
   rw [h0, Submodule.prod_bot, Submodule.mem_bot] at hmem
   exact congrArg Prod.snd (EmbeddingLike.map_eq_zero_iff.mp hmem)
 
-/-- **A character to be cancelled is a weight.** Let `ρ₀` and `ρ₁` be finite-dimensional
-representations over a field of characteristic zero, with `ρ₀` semisimple, and let `ψ₀ i` and
-`ψ₁ j` be finite families of linear characters with no member in common. If
-`tr ρ₀ - ∑ i, ψ₀ i = tr ρ₁ - ∑ j, ψ₁ j`, then every `ψ₀ i` is the action of `G` on some nonzero
-vector of `ρ₀`. -/
+/-- *A character to be cancelled is a weight.* Let {lean}`ρ₀` and {lean}`ρ₁` be finite-dimensional
+representations over a field of characteristic zero, with {lean}`ρ₀` semisimple, and let
+{lean}`ψ₀ i` and $`\psi_1 j` be finite families of linear characters with no member in common. If
+$`\operatorname{tr} \rho_0 - \sum_i \psi_0 i = \operatorname{tr} \rho_1 - \sum_j \psi_1 j`, then
+every {lean}`ψ₀ i` is the action of {lean}`G` on some nonzero vector of {lean}`ρ₀`. -/
 theorem weightSpace_ne_bot_of_character_sub_sum_eq [CharZero k] [FiniteDimensional k V₀]
     [FiniteDimensional k V₁] {ρ₀ : Representation k G V₀} {ρ₁ : Representation k G V₁}
     [ρ₀.IsSemisimpleRepresentation] {ι₀ ι₁ : Type*} [Fintype ι₀]
@@ -125,11 +138,12 @@ theorem weightSpace_ne_bot_of_character_sub_sum_eq [CharZero k] [FiniteDimension
   · exact weightSpace_directSum_ofLinearCharacter_ne_bot ψ₀ i
   · exact weightSpace_directSum_ofLinearCharacter_eq_bot fun j ↦ (hψ i j).symm
 
-/-- **Cancellation of linear characters.** Let `ρ₀` and `ρ₁` be finite-dimensional representations
-over a field of characteristic zero, with `ρ₀` semisimple, and let `ψ₀ i` and `ψ₁ j` be finite
-families of linear characters with no member in common. If `tr ρ₀ - ∑ i, ψ₀ i = tr ρ₁ - ∑ j, ψ₁ j`,
-then this function is the character of a subrepresentation `σ` of `ρ₀` of codimension the number of
-the `ψ₀ i`; being a subrepresentation of `ρ₀`, `σ` is semisimple. -/
+/-- *Cancellation of linear characters.* Let {lean}`ρ₀` and {lean}`ρ₁` be finite-dimensional
+representations over a field of characteristic zero, with {lean}`ρ₀` semisimple, and let $`\psi_0 i`
+and $`\psi_1 j` be finite families of linear characters with no member in common. If
+$`\operatorname{tr} \rho_0 - \sum_i \psi_0 i = \operatorname{tr} \rho_1 - \sum_j \psi_1 j`, then
+this function is the character of a subrepresentation $`\sigma` of {lean}`ρ₀` of codimension the
+number of the $`\psi_0 i`; being a subrepresentation of {lean}`ρ₀`, $`\sigma` is semisimple. -/
 theorem exists_subrepresentation_character_eq_sub_sum [CharZero k] [FiniteDimensional k V₀]
     [FiniteDimensional k V₁] {ρ₀ : Representation k G V₀} {ρ₁ : Representation k G V₁}
     [ρ₀.IsSemisimpleRepresentation] {ι₀ ι₁ : Type*} [Fintype ι₀]

@@ -9,79 +9,91 @@ public import TauCeti.RepresentationTheory.Smooth.Center.Basic
 public import TauCeti.RepresentationTheory.Smooth.CompactSupport.ConvIndicator
 public import TauCeti.RepresentationTheory.Smooth.Hecke.Action
 public import TauCeti.Topology.LocallyConstant.Distribution.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The smooth centre as invariant distributions
 
-Let `G` be a topological group and `A` a commutative ring. The test functions `C_c^∞(G, A)` form a
-smooth representation of `G` under left translation, `(λ_g f)(x) = f(g⁻¹ x)`
-(`TauCeti.compactlySupportedRep`). An element `z` of the smooth centre `Z(G, A)`
-(`TauCeti.SmoothCenter`) acts on it, and this action is the **central convolution**
-`f ↦ z * f` (`TauCeti.SmoothCenter.convolution`), an `A`-algebra homomorphism
-`Z(G, A) → End_A(C_c^∞(G, A))`. That `z * f` is again a test function is the *essential
-compactness* of `z`. For `t` central in `G`, the element `δ_t` of the centre of `A[G]` convolves by
-left translation by `t` (`TauCeti.SmoothCenter.convolution_ofCenter`).
+Let $`G` be a topological group and $`A` a commutative ring. The test functions
+$`C_c^{\infty}(G, A)` form a smooth representation of $`G` under left translation,
+$`(\lambda_g f)(x) = f(g^{-1} x)` ({name}`TauCeti.compactlySupportedRep`). An element $`z` of the
+smooth centre $`Z(G, A)` ({name}`TauCeti.SmoothCenter`) acts on it, and this action is the *central
+convolution* $`f \mapsto z \cdot f` ({forward}`TauCeti.SmoothCenter.convolution`), an $`A`-algebra
+homomorphism $`Z(G, A) \to \operatorname{End}_A(C_c^{\infty}(G, A))`. That $`z \cdot f` is again a
+test function is the *essential compactness* of $`z`. For $`t` central in $`G`, the element
+$`\delta_t` of the centre of $`A[G]` convolves by left translation by $`t`
+({forward}`TauCeti.SmoothCenter.convolution_ofCenter`).
 
-Evaluating at the identity after inverting the argument gives the **distribution of `z`**
-(`TauCeti.SmoothCenter.toDistribution`),
+Evaluating at the identity after inverting the argument gives the *distribution of $`z`*
+({forward}`TauCeti.SmoothCenter.toDistribution`),
 
-`z(f) = (z * f^∨)(1)`, where `f^∨(g) = f(g⁻¹)`,
+$`z(f) = (z \cdot f^{\vee})(1)`, where $`f^{\vee}(g) = f(g^{-1})`,
 
-an `A`-linear map from `Z(G, A)` to the distributions `Hom_A(C_c^∞(G, A), A)`. Central convolution
-commutes with left translation, and by naturality with right translation, which is an endomorphism
-of the left translation representation. Hence the distribution of `z`
+an $`A`-linear map from $`Z(G, A)` to the distributions
+$`\operatorname{Hom}_A(C_c^{\infty}(G, A), A)`. Central convolution commutes with left translation,
+and by naturality with right translation, which is an endomorphism of the left translation
+representation. Hence the distribution of $`z`
 
-* recovers central convolution: `(z * f)(x) = z(g ↦ f(g⁻¹ x))`
-  (`TauCeti.SmoothCenter.convolution_apply_eq_toDistribution`);
-* is invariant under conjugation of test functions, `z(f(g⁻¹ · g)) = z(f)`
-  (`TauCeti.SmoothCenter.toDistribution_conj`);
-* sends the unit to the Dirac distribution `δ₁` (`TauCeti.SmoothCenter.toDistribution_one`), the
-  image of `δ_t` to the Dirac distribution at `t`
-  (`TauCeti.SmoothCenter.toDistribution_ofCenter_single`), and products to iterated pairings,
-  `(y z)(f) = y((z * f^∨)^∨)` (`TauCeti.SmoothCenter.toDistribution_mul`).
+* recovers central convolution: $`(z \cdot f)(x) = z(g \mapsto f(g^{-1} x))`
+  ({forward}`TauCeti.SmoothCenter.convolution_apply_eq_toDistribution`);
+* is invariant under conjugation of test functions, $`z(f(g^{-1} \cdot g)) = z(f)`
+  ({forward}`TauCeti.SmoothCenter.toDistribution_conj`);
+* sends the unit to the Dirac distribution $`\delta_1`
+  ({forward}`TauCeti.SmoothCenter.toDistribution_one`), the image of $`\delta_t` to the Dirac
+  distribution at $`t` ({forward}`TauCeti.SmoothCenter.toDistribution_ofCenter_single`), and
+  products to iterated pairings, $`(y z)(f) = y((z \cdot f^{\vee})^{\vee})`
+  ({forward}`TauCeti.SmoothCenter.toDistribution_mul`).
 
-For a locally profinite group the realization is **faithful**
-(`TauCeti.SmoothCenter.toDistribution_injective`): the permutation representations `A[G ⧸ U]`,
-`U` compact open, detect the smooth centre, and `A[G ⧸ U]` embeds into the test functions, the
-coset `g U` going to its indicator `1_{gU}` (`TauCeti.cosetIndicator`). So `Z(G, A)` is
-identified with an `A`-submodule of the conjugation invariant, essentially compact distributions
-on `G`.
+For a locally profinite group the realization is *faithful*
+({forward}`TauCeti.SmoothCenter.toDistribution_injective`): the permutation representations
+$`A[G / U]`, $`U` compact open, detect the smooth centre, and $`A[G / U]` embeds into the test
+functions, the coset $`g U` going to its indicator $`1_{gU}` ({name}`TauCeti.cosetIndicator`). So
+$`Z(G, A)` is identified with an $`A`-submodule of the conjugation invariant, essentially compact
+distributions on $`G`.
 
-On a smooth representation `V` with Haar measure `μ`, central convolution is compatible with the
-integrated action of test functions, `(z * f) · v = z_V (f · v)`
-(`TauCeti.SmoothCenter.integratedAction_convolution_eq_app`), because `f ↦ f · v` is a map of
-representations out of the test functions. This is how the centre acts on characters: on a
-representation where `z` acts by a scalar `z_π`, the operator of `z * f` is `z_π` times that of
-`f`.
+On a smooth representation $`V` with Haar measure $`\mu`, central convolution is compatible with the
+integrated action of test functions, $`(z \cdot f) \cdot v = z_V(f \cdot v)`
+({forward}`TauCeti.SmoothCenter.integratedAction_convolution_eq_app`), because
+$`f \mapsto f \cdot v` is a map of representations out of the test functions. This is how the centre
+acts on characters: on a representation where $`z` acts by a scalar $`z_{\pi}`, the operator of
+$`z \cdot f` is $`z_{\pi}` times that of $`f`.
 
 ## Main definitions
 
-* `TauCeti.SmoothCenter.convolution`: the action `f ↦ z * f` of `Z(G, A)` on `C_c^∞(G, A)`.
-* `TauCeti.SmoothCenter.toDistribution`: the distribution `f ↦ (z * f^∨)(1)` of `z`.
+* {forward}`TauCeti.SmoothCenter.convolution`: the action $`f \mapsto z \cdot f` of $`Z(G, A)` on
+  $`C_c^{\infty}(G, A)`.
+* {forward}`TauCeti.SmoothCenter.toDistribution`: the distribution
+  $`f \mapsto (z \cdot f^{\vee})(1)` of $`z`.
 
 ## Main results
 
-* `TauCeti.SmoothCenter.convolution_compactlySupportedRep`,
-  `TauCeti.SmoothCenter.convolution_compactlySupportedRightRep`,
-  `TauCeti.SmoothCenter.convolution_conj`: central convolution commutes with left and right
+* {forward}`TauCeti.SmoothCenter.convolution_compactlySupportedRep`,
+  {forward}`TauCeti.SmoothCenter.convolution_compactlySupportedRightRep`,
+  {forward}`TauCeti.SmoothCenter.convolution_conj`: central convolution commutes with left and right
   translation and with conjugation.
-* `TauCeti.SmoothCenter.convolution_apply_eq_toDistribution`: `(z * f)(x) = z(g ↦ f(g⁻¹ x))`.
-* `TauCeti.SmoothCenter.toDistribution_conj`: the distribution of `z` is conjugation invariant.
-* `TauCeti.SmoothCenter.toDistribution_one`, `TauCeti.SmoothCenter.toDistribution_ofCenter_single`,
-  `TauCeti.SmoothCenter.toDistribution_mul`: the unit gives `δ₁`, `δ_t` gives the Dirac
-  distribution at `t`, and the distribution of a product is an iterated pairing.
-* `TauCeti.SmoothCenter.convolution_injective`, `TauCeti.SmoothCenter.toDistribution_injective`:
-  for a locally profinite group, `z` is determined by its central convolution, and by its
-  distribution.
-* `TauCeti.SmoothCenter.integratedAction_convolution_eq_app`: `(z * f) · v = z_V (f · v)`.
+* {forward}`TauCeti.SmoothCenter.convolution_apply_eq_toDistribution`:
+  $`(z \cdot f)(x) = z(g \mapsto f(g^{-1} x))`.
+* {forward}`TauCeti.SmoothCenter.toDistribution_conj`: the distribution of $`z` is conjugation
+  invariant.
+* {forward}`TauCeti.SmoothCenter.toDistribution_one`,
+  {forward}`TauCeti.SmoothCenter.toDistribution_ofCenter_single`,
+  {forward}`TauCeti.SmoothCenter.toDistribution_mul`: the unit gives $`\delta_1`, $`\delta_t` gives
+  the Dirac distribution at $`t`, and the distribution of a product is an iterated pairing.
+* {forward}`TauCeti.SmoothCenter.convolution_injective`,
+  {forward}`TauCeti.SmoothCenter.toDistribution_injective`: for a locally profinite group, $`z` is
+  determined by its central convolution, and by its distribution.
+* {forward}`TauCeti.SmoothCenter.integratedAction_convolution_eq_app`:
+  $`(z \cdot f) \cdot v = z_V(f \cdot v)`.
 
 ## References
 
-* J. Bernstein, *Representations of p-adic groups*, Harvard lectures 1992, written by
+* J. Bernstein, _Representations of p-adic groups_, Harvard lectures 1992, written by
   K. Rumelhart, Chapter I, §1.8, p. 8 (the centre of the category of smooth representations).
-* D. Hansen, *Excursion operators and the stable Bernstein center*, Forum of Mathematics, Pi 14
+* D. Hansen, _Excursion operators and the stable Bernstein center_, Forum of Mathematics, Pi 14
   (2026), e10, §1.1 and Lemma 2.3, pp. 1–2 and 6 (the realization of the centre by essentially
-  compact invariant distributions, with the convention `z(f) = (z * f^∨)(1)`).
+  compact invariant distributions, with the convention $`z(f) = (z \cdot f^{\vee})(1)`).
 -/
 
 public section
@@ -102,9 +114,10 @@ variable [IsTopologicalGroup G]
 
 /-! ### Central convolution of test functions -/
 
-/-- **Central convolution of test functions.** An element `z` of the smooth centre acts on the
-smooth representation `C_c^∞(G, A)` of `G` by left translation; this action `f ↦ z * f` is an
-`A`-algebra homomorphism `Z(G, A) → End_A(C_c^∞(G, A))`. -/
+/-- *Central convolution of test functions.* An element $`z` of the smooth centre acts on the smooth
+representation $`C_c^{\infty}(G, A)` of {lean}`G` by left translation; this action
+$`f \mapsto z \cdot f` is an {lean}`A`-algebra homomorphism
+$`Z(G, A) \to \operatorname{End}_A(C_c^{\infty}(G, A))`. -/
 def convolution :
     SmoothCenter.{max u v} A G →ₐ[A] Module.End A (compactlySupported A G A) where
   toFun z := (z.app (SmoothRep.of (compactlySupportedRep A G G A))).hom.hom.toLinearMap
@@ -118,13 +131,15 @@ def convolution :
   commutes' a := LinearMap.ext fun f ↦ by
     simpa using algebraMap_app_hom_hom_apply a (SmoothRep.of (compactlySupportedRep A G G A)) f
 
-/-- Central convolution by `z` is the action of `z` on the left translation representation. -/
+/-- Central convolution by {lean}`z` is the action of {lean}`z` on the left translation
+representation. -/
 theorem convolution_apply (z : SmoothCenter.{max u v} A G) (f : compactlySupported A G A) :
     convolution z f = (z.app (SmoothRep.of (compactlySupportedRep A G G A))).hom.hom f :=
   (rfl)
 
-/-- **Central convolution commutes with maps of representations.** For a map of representations
-`ψ` from the test functions to a smooth representation `V`, `ψ (z * f) = z_V (ψ f)`. -/
+/-- *Central convolution commutes with maps of representations.* For a map of representations
+{lean}`ψ` from the test functions to a smooth representation {lean}`V`,
+$`\psi(z \cdot f) = z_V(\psi(f))`. -/
 theorem map_convolution (z : SmoothCenter.{max u v} A G) (V : SmoothRep.{max u v} A G)
     (ψ : IntertwiningMap (compactlySupportedRep A G G A) V.obj.ρ) (f : compactlySupported A G A) :
     ψ (convolution z f) = (z.app V).hom.hom (ψ f) := by
@@ -132,7 +147,8 @@ theorem map_convolution (z : SmoothCenter.{max u v} A G) (V : SmoothRep.{max u v
     (V := SmoothRep.of (compactlySupportedRep A G G A)) (W := V)
     (ObjectProperty.homMk (Rep.ofHom ψ)) f).symm
 
-/-- **Central convolution commutes with left translation**: `z * (λ_g f) = λ_g (z * f)`. -/
+/-- *Central convolution commutes with left translation*:
+$`z \cdot (\lambda_g f) = \lambda_g (z \cdot f)`. -/
 theorem convolution_compactlySupportedRep (z : SmoothCenter.{max u v} A G) (g : G)
     (f : compactlySupported A G A) :
     convolution z (compactlySupportedRep A G G A g f) =
@@ -140,7 +156,8 @@ theorem convolution_compactlySupportedRep (z : SmoothCenter.{max u v} A G) (g : 
   IntertwiningMap.isIntertwining _ _ (z.app (SmoothRep.of (compactlySupportedRep A G G A))).hom.hom
     g f
 
-/-- **Central convolution commutes with right translation**: `z * (f(· g)) = (z * f)(· g)`. -/
+/-- *Central convolution commutes with right translation*:
+$`z \cdot (f(\cdot g)) = (z \cdot f)(\cdot g)`. -/
 theorem convolution_compactlySupportedRightRep (z : SmoothCenter.{max u v} A G) (g : G)
     (f : compactlySupported A G A) :
     convolution z (compactlySupportedRightRep A G A g f) =
@@ -151,7 +168,8 @@ theorem convolution_compactlySupportedRightRep (z : SmoothCenter.{max u v} A G) 
     ((compactlySupportedRightRep A G A g).intertwiningMap_of_isIntertwiningMap _ _ fun h f ↦
       compactlySupportedRightRep_compactlySupportedRep g h f) f).symm
 
-/-- **Central convolution commutes with conjugation**: `z * f(g⁻¹ · g) = (z * f)(g⁻¹ · g)`. -/
+/-- *Central convolution commutes with conjugation*:
+$`z \cdot f(g^{-1} \cdot g) = (z \cdot f)(g^{-1} \cdot g)`. -/
 theorem convolution_conj (z : SmoothCenter.{max u v} A G) (g : G)
     (f : compactlySupported A G A) :
     convolution z (compactlySupportedRep A (ConjAct G) G A (ConjAct.toConjAct g) f) =
@@ -159,9 +177,9 @@ theorem convolution_conj (z : SmoothCenter.{max u v} A G) (g : G)
   rw [compactlySupportedRep_conjAct, convolution_compactlySupportedRep,
     convolution_compactlySupportedRightRep, compactlySupportedRep_conjAct]
 
-/-- A central element `c` of `A[G]`, as an element of the smooth centre, convolves test functions
-by its action on the left translation representation; for `c = δ_t` with `t` central in `G`, this
-is left translation by `t`. -/
+/-- A central element {lean}`c` of $`A[G]`, as an element of the smooth centre, convolves test
+functions by its action on the left translation representation; for $`c = \delta_t` with $`t`
+central in {lean}`G`, this is left translation by $`t`. -/
 @[simp]
 theorem convolution_ofCenter (c : Subalgebra.center A (MonoidAlgebra A G))
     (f : compactlySupported A G A) :
@@ -170,8 +188,9 @@ theorem convolution_ofCenter (c : Subalgebra.center A (MonoidAlgebra A G))
 
 /-! ### The distribution of a central element -/
 
-/-- **The distribution of a central element**: `z(f) = (z * f^∨)(1)`, where `f^∨(g) = f(g⁻¹)`.
-This is an `A`-linear map from the smooth centre to the distributions on `G`. -/
+/-- *The distribution of a central element*: $`z(f) = (z \cdot f^{\vee})(1)`, where
+$`f^{\vee}(g) = f(g^{-1})`. This is an {lean}`A`-linear map from the smooth centre to the
+distributions on {lean}`G`. -/
 def toDistribution : SmoothCenter.{max u v} A G →ₗ[A] LocallyConstantDistribution A G A where
   toFun z := (LocallyConstantDistribution.equivLinearMap A G A).symm <|
     compactlySupported.evalₗ A A 1 ∘ₗ convolution z ∘ₗ
@@ -179,15 +198,15 @@ def toDistribution : SmoothCenter.{max u v} A G →ₗ[A] LocallyConstantDistrib
   map_add' z z' := LocallyConstantDistribution.ext fun f ↦ by simp
   map_smul' c z := LocallyConstantDistribution.ext fun f ↦ by simp
 
-/-- The value of the distribution of `z` on `f` is `(z * f^∨)(1)`, where `f^∨(g) = f(g⁻¹)` is the
-transport of `f` along inversion. -/
+/-- The value of the distribution of {lean}`z` on {lean}`f` is $`(z \cdot f^{\vee})(1)`, where
+$`f^{\vee}(g) = f(g^{-1})` is the transport of {lean}`f` along inversion. -/
 theorem toDistribution_apply (z : SmoothCenter.{max u v} A G) (f : compactlySupported A G A) :
     toDistribution z f = (convolution z
       (compactlySupported.congrLeftₗ A A (Homeomorph.inv G) f) : LocallyConstant G A) 1 := by
   simp [toDistribution]
 
-/-- The value of the distribution of `z` on `f` is `(z * f^∨)(1)`, for any test function `f^∨`
-with `f^∨(g) = f(g⁻¹)`. -/
+/-- The value of the distribution of {lean}`z` on {lean}`f` is $`(z \cdot f^{\vee})(1)`, for any
+test function $`f^{\vee}` with $`f^{\vee}(g) = f(g^{-1})`. -/
 theorem toDistribution_apply_of_forall_eq (z : SmoothCenter.{max u v} A G)
     {f fInv : compactlySupported A G A}
     (hf : ∀ g, (fInv : LocallyConstant G A) g = (f : LocallyConstant G A) g⁻¹) :
@@ -196,8 +215,8 @@ theorem toDistribution_apply_of_forall_eq (z : SmoothCenter.{max u v} A G)
   congr
   exact compactlySupported.ext fun g ↦ by simp [hf]
 
-/-- **The convolution formula**: `(z * f)(x) = z(g ↦ f(g⁻¹ x))`, for any test function `k` with
-`k(g) = f(g⁻¹ x)`. -/
+/-- *The convolution formula*: $`(z \cdot f)(x) = z(g \mapsto f(g^{-1} x))`, for any test function
+{lean}`k` with $`k(g) = f(g^{-1} x)`. -/
 theorem convolution_apply_eq_toDistribution (z : SmoothCenter.{max u v} A G)
     (f : compactlySupported A G A) (x : G) {k : compactlySupported A G A}
     (hk : ∀ g, (k : LocallyConstant G A) g = (f : LocallyConstant G A) (g⁻¹ * x)) :
@@ -207,7 +226,8 @@ theorem convolution_apply_eq_toDistribution (z : SmoothCenter.{max u v} A G)
     (fun g ↦ by simp [hk]), convolution_compactlySupportedRightRep]
   simp
 
-/-- **The distribution of a central element is conjugation invariant**: `z(f(g⁻¹ · g)) = z(f)`. -/
+/-- *The distribution of a central element is conjugation invariant*:
+$`z(f(g^{-1} \cdot g)) = z(f)`. -/
 theorem toDistribution_conj (z : SmoothCenter.{max u v} A G) (g : G)
     (f : compactlySupported A G A) :
     toDistribution z (compactlySupportedRep A (ConjAct G) G A (ConjAct.toConjAct g) f) =
@@ -217,22 +237,23 @@ theorem toDistribution_conj (z : SmoothCenter.{max u v} A G) (g : G)
     (fun x ↦ by simp), convolution_conj, toDistribution_apply]
   simp
 
-/-- **The unit gives the Dirac distribution at the identity**: `1(f) = f(1)`. -/
+/-- *The unit gives the Dirac distribution at the identity*: $`1(f) = f(1)`. -/
 @[simp]
 theorem toDistribution_one :
     toDistribution (1 : SmoothCenter.{max u v} A G) = LocallyConstantDistribution.dirac A 1 :=
   LocallyConstantDistribution.ext fun f ↦ by
     simp [toDistribution_apply, LocallyConstantDistribution.dirac_apply]
 
-/-- The scalar `a` of the smooth centre gives `a δ₁`. -/
+/-- The scalar {lean}`a` of the smooth centre gives $`a \delta_1`. -/
 @[simp]
 theorem toDistribution_algebraMap (a : A) :
     toDistribution (algebraMap A (SmoothCenter.{max u v} A G) a) =
       a • LocallyConstantDistribution.dirac A 1 := by
   rw [Algebra.algebraMap_eq_smul_one, map_smul, toDistribution_one]
 
-/-- **The Dirac distribution at a point**: for `t ∈ G` with `δ_t` central in `A[G]`, for instance
-`t` central in `G`, the distribution of `δ_t` is the Dirac distribution `f ↦ f(t)`. -/
+/-- *The Dirac distribution at a point*: for $`t \in G` with $`\delta_t` central in $`A[G]`, for
+instance {lean}`t` central in {lean}`G`, the distribution of $`\delta_t` is the Dirac distribution
+$`f \mapsto f(t)`. -/
 @[simp]
 theorem toDistribution_ofCenter_single {t : G}
     (ht : MonoidAlgebra.single t (1 : A) ∈ Subalgebra.center A (MonoidAlgebra A G)) :
@@ -241,7 +262,8 @@ theorem toDistribution_ofCenter_single {t : G}
   LocallyConstantDistribution.ext fun f ↦ by
     simp [toDistribution_apply, LocallyConstantDistribution.dirac_apply]
 
-/-- **The distribution of a product** is an iterated pairing: `(y z)(f) = y((z * f^∨)^∨)`. -/
+/-- *The distribution of a product* is an iterated pairing:
+$`(y z)(f) = y((z \cdot f^{\vee})^{\vee})`. -/
 theorem toDistribution_mul (y z : SmoothCenter.{max u v} A G) (f : compactlySupported A G A) :
     toDistribution (y * z) f = toDistribution y
       (compactlySupported.congrLeftₗ A A (Homeomorph.inv G)
@@ -252,9 +274,9 @@ theorem toDistribution_mul (y z : SmoothCenter.{max u v} A G) (f : compactlySupp
 
 /-! ### The integrated action -/
 
-/-- **Central convolution and the integrated action**: on a smooth representation `V` with Haar
-measure `μ`, `(z * f) · v = z_V (f · v)`, as `f ↦ f · v` is a map of representations out of the
-test functions. -/
+/-- *Central convolution and the integrated action*: on a smooth representation {lean}`V` with Haar
+measure {lean}`μ`, $`(z \cdot f) \cdot v = z_V(f \cdot v)`, as $`f \mapsto f \cdot v` is a map of
+representations out of the test functions. -/
 theorem integratedAction_convolution_eq_app [T2Space G] (μ : HaarMeasureWithValues A G)
     (z : SmoothCenter.{max u v} A G) (V : SmoothRep.{max u v} A G) (f : compactlySupported A G A)
     (v : V.obj) :
@@ -273,7 +295,7 @@ section Faithful
 
 variable [NonarchimedeanGroup G] [WeaklyLocallyCompactSpace G]
 
-/-- **Central convolution is faithful** on a locally profinite group: an element of the smooth
+/-- *Central convolution is faithful* on a locally profinite group: an element of the smooth
 centre is determined by its action on the test functions. -/
 theorem convolution_injective : Function.Injective (convolution (A := A) (G := G)) := by
   intro z z' h
@@ -288,7 +310,7 @@ theorem convolution_injective : Function.Injective (convolution (A := A) (G := G
   simp only [IntertwiningMap.toLinearMap_apply]
   rw [← hz, ← hz, ← convolution_apply, ← convolution_apply, h]
 
-/-- **The distribution realization is faithful** on a locally profinite group: an element of the
+/-- *The distribution realization is faithful* on a locally profinite group: an element of the
 smooth centre is determined by its distribution. -/
 theorem toDistribution_injective : Function.Injective (toDistribution (A := A) (G := G)) := by
   intro z z' h

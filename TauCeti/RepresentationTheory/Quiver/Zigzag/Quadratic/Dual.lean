@@ -10,21 +10,24 @@ public import TauCeti.RepresentationTheory.Quiver.Preprojective.Grading
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.Opposite
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Relations
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Signless
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quadratic dual of a zigzag algebra
 
-The zigzag algebra of a finite simple graph `G` is presented on the doubled quiver by two families
+The zigzag algebra of a finite simple graph $`G` is presented on the doubled quiver by two families
 of quadratic relations: the length-two paths whose endpoints differ, and the differences of two
 backtracks based at one vertex. This file computes the orthogonal complement of the span of those
 relators and identifies the resulting quadratic dual.
 
-The answer is the *signless* preprojective relation. A degree-two element orthogonal to every
+The answer is the _signless_ preprojective relation. A degree-two element orthogonal to every
 length-two path with distinct endpoints is supported on the backtracks, and orthogonality to the
 differences of the backtracks at a vertex makes its coordinates there constant; so the orthogonal
 complement is spanned by the sums
 
-```text
+```
 s_i = ∑_{j ∼ i} (i → j → i)
 ```
 
@@ -32,15 +35,15 @@ of all backtracks at a vertex, one for each vertex, which is the relation Huerfa
 find in the quadratic dual.
 
 Quadratic duality presents the dual algebra on the opposite quiver, hence — through
-`TauCeti.PathAlgebra.reverseOpAlgEquiv` — on the opposite of the doubled path algebra. Every
+{name}`TauCeti.PathAlgebra.reverseOpAlgEquiv` — on the opposite of the doubled path algebra. Every
 backtrack is a palindrome, so reversal carries the signless relation to itself and the quadratic
 dual is presented back on the doubled quiver itself:
-`TauCeti.quadraticDualQuadraticZigzagEquivSignless`.
+{forward}`TauCeti.quadraticDualQuadraticZigzagEquivSignless`.
 
-That equivalence is a statement about the quadratic *presentation*, and holds for every finite
+That equivalence is a statement about the quadratic _presentation_, and holds for every finite
 simple graph. The graph enters only through the identification of the presented algebra with the
-zigzag algebra, `TauCeti.quadraticZigzagPresentationEquivZigzagQuotient`, which carries the
-hypotheses of `TauCeti.zigzagIdeal_eq_quadraticZigzagIdeal`: connectedness and at least three
+zigzag algebra, {forward}`TauCeti.quadraticZigzagPresentationEquivZigzagQuotient`, which carries the
+hypotheses of {name}`TauCeti.zigzagIdeal_eq_quadraticZigzagIdeal`: connectedness and at least three
 vertices. It is for such a graph, and only there, that the algebra computed here is the quadratic
 dual of the zigzag algebra. The one-vertex and two-vertex graphs, whose zigzag algebras are the
 dual numbers and a radical-cube-zero algebra, are not presented by their quadratic relations and
@@ -48,25 +51,25 @@ are excluded.
 
 ## Main definitions
 
-* `TauCeti.quadraticZigzagRelations`: the `k`-span of the quadratic zigzag relators, the degree-two
-  relation space of the quadratic presentation.
-* `TauCeti.quadraticZigzagPresentationEquivZigzagQuotient`: for a connected graph with at least
-  three vertices that relation space presents the zigzag algebra.
-* `TauCeti.quadraticDualQuadraticZigzagEquivSignless`: **the quadratic dual of that presentation is
-  the signless preprojective algebra of the doubled quiver**.
+* {forward}`TauCeti.quadraticZigzagRelations`: the $`k`-span of the quadratic zigzag relators, the
+  degree-two relation space of the quadratic presentation.
+* {forward}`TauCeti.quadraticZigzagPresentationEquivZigzagQuotient`: for a connected graph with at
+  least three vertices that relation space presents the zigzag algebra.
+* {forward}`TauCeti.quadraticDualQuadraticZigzagEquivSignless`: *the quadratic dual of that
+  presentation is the signless preprojective algebra of the doubled quiver*.
 
 ## Main results
 
-* `TauCeti.twoSidedIdeal_span_quadraticZigzagRelations_eq_quadraticZigzagIdeal` and
-  `TauCeti.twoSidedIdeal_span_quadraticZigzagRelations_eq_zigzagIdeal`: the relation space
+* {forward}`TauCeti.twoSidedIdeal_span_quadraticZigzagRelations_eq_quadraticZigzagIdeal` and
+  {forward}`TauCeti.twoSidedIdeal_span_quadraticZigzagRelations_eq_zigzagIdeal`: the relation space
   generates the quadratic zigzag ideal, which for a connected graph with at least three vertices
   is the zigzag relation ideal, so the quotient it presents is the zigzag algebra.
-* `TauCeti.quadraticOrthogonal_quadraticZigzagRelations`: **the orthogonal complement of the
-  quadratic zigzag relations is spanned by the signless relators**.
+* {forward}`TauCeti.quadraticOrthogonal_quadraticZigzagRelations`: *the orthogonal complement of the
+  quadratic zigzag relations is spanned by the signless relators*.
 
 ## References
 
-S. Huerfano and M. Khovanov, *A category for the adjoint representation*, Section 6.1,
+S. Huerfano and M. Khovanov, _A category for the adjoint representation_, Section 6.1,
 https://arxiv.org/abs/math/0002060, for the quadratic dual of the zigzag algebra.
 -/
 
@@ -86,8 +89,8 @@ section Coordinates
 
 variable [Semiring k] [∀ v : V, Fintype (G.neighborSet v)]
 
-/-- **The signless relator at `v` is supported on the backtracks based at `v`**: its coordinate on
-any other path vanishes. -/
+/-- *The signless relator at {lean}`v` is supported on the backtracks based at {lean}`v`*: its
+coordinate on any other path vanishes. -/
 theorem repr_signlessPreprojectiveRelator_eq_zero (v : V)
     {x : Quiver.TotalPath (DoubledQuiver G)}
     (hx : ∀ (j : V) (h : G.Adj v j),
@@ -100,16 +103,16 @@ theorem repr_signlessPreprojectiveRelator_eq_zero (v : V)
   exact Finsupp.single_eq_of_ne fun hpath =>
     hx w.val ((G.mem_neighborSet v w).1 w.property) hpath
 
-/-- The coordinate of the signless relator at `v` on a path which is not a loop vanishes: every
-backtrack returns to its source. -/
+/-- The coordinate of the signless relator at {lean}`v` on a path which is not a loop vanishes:
+every backtrack returns to its source. -/
 theorem repr_signlessPreprojectiveRelator_eq_zero_of_ne (v : V)
     {x : Quiver.TotalPath (DoubledQuiver G)} (hx : x.1 ≠ x.2.1) :
     (pathAlgebraBasis k (DoubledQuiver G)).repr
       (signlessPreprojectiveRelator k (vertex G v)) x = 0 :=
   repr_signlessPreprojectiveRelator_eq_zero k G v fun _ _ hpath => hx (by rw [hpath])
 
-/-- The coordinate of the signless relator at `v` on a path whose length is not two vanishes: every
-backtrack has length two. -/
+/-- The coordinate of the signless relator at {lean}`v` on a path whose length is not two vanishes:
+every backtrack has length two. -/
 theorem repr_signlessPreprojectiveRelator_eq_zero_of_length_ne (v : V)
     {x : Quiver.TotalPath (DoubledQuiver G)} (hx : x.2.2.length ≠ 2) :
     (pathAlgebraBasis k (DoubledQuiver G)).repr
@@ -117,7 +120,7 @@ theorem repr_signlessPreprojectiveRelator_eq_zero_of_length_ne (v : V)
   repr_signlessPreprojectiveRelator_eq_zero k G v fun _ h hpath =>
     hx (by rw [hpath]; exact length_backtrackPath G h)
 
-/-- The coordinate of the signless relator at `v` on a backtrack based at another vertex
+/-- The coordinate of the signless relator at {lean}`v` on a backtrack based at another vertex
 vanishes. -/
 theorem repr_signlessPreprojectiveRelator_backtrackPath_of_ne (v : V) {i j : V} (h : G.Adj i j)
     (hvi : v ≠ i) :
@@ -127,8 +130,8 @@ theorem repr_signlessPreprojectiveRelator_backtrackPath_of_ne (v : V) {i j : V} 
   repr_signlessPreprojectiveRelator_eq_zero k G v fun _ _ hpath =>
     hvi ((vertex_inj G).1 (congrArg Sigma.fst hpath)).symm
 
-/-- **The coordinate of the signless relator at `v` on a backtrack based at `v` is one**: exactly
-one summand of the relator is that backtrack. -/
+/-- *The coordinate of the signless relator at {lean}`v` on a backtrack based at {lean}`v` is one*:
+exactly one summand of the relator is that backtrack. -/
 theorem repr_signlessPreprojectiveRelator_backtrackPath_self (v : V) {j : V} (h : G.Adj v j) :
     (pathAlgebraBasis k (DoubledQuiver G)).repr
       (signlessPreprojectiveRelator k (vertex G v))
@@ -146,7 +149,7 @@ theorem repr_signlessPreprojectiveRelator_backtrackPath_self (v : V) {j : V} (h 
   · intro hmem
     exact absurd (Finset.mem_univ _) hmem
 
-/-- **The signless relator has the same coordinate on any two backtracks based at one vertex**:
+/-- *The signless relator has the same coordinate on any two backtracks based at one vertex*:
 this is what makes it orthogonal to the differences of those backtracks. -/
 theorem repr_signlessPreprojectiveRelator_backtrackPath_congr (v : V) {i j j' : V}
     (h : G.Adj i j) (h' : G.Adj i j') :
@@ -169,7 +172,7 @@ variable [CommRing k]
 
 /-! ### The quadratic relation space -/
 
-/-- The **quadratic relation space of a zigzag algebra**: the `k`-span of the quadratic zigzag
+/-- The *quadratic relation space of a zigzag algebra*: the {lean}`k`-span of the quadratic zigzag
 relators inside the degree-two part of the path algebra of the doubled quiver. -/
 noncomputable def quadraticZigzagRelations : Submodule k (pathAlgebra k (DoubledQuiver G)) :=
   Submodule.span k {x | IsQuadraticZigzagRelator k G x}
@@ -190,7 +193,7 @@ theorem quadraticZigzagRelations_le_grade_two :
 
 variable [Finite V]
 
-/-- The quadratic relation space generates the quadratic zigzag ideal: passing to the `k`-span
+/-- The quadratic relation space generates the quadratic zigzag ideal: passing to the {lean}`k`-span
 first does not change the two-sided ideal. -/
 theorem twoSidedIdeal_span_quadraticZigzagRelations_eq_quadraticZigzagIdeal :
     TwoSidedIdeal.span (quadraticZigzagRelations k G : Set (pathAlgebra k (DoubledQuiver G)))
@@ -218,11 +221,11 @@ theorem twoSidedIdeal_span_quadraticZigzagRelations_eq_zigzagIdeal (hconn : G.Co
   rw [twoSidedIdeal_span_quadraticZigzagRelations_eq_quadraticZigzagIdeal,
     zigzagIdeal_eq_quadraticZigzagIdeal k G hconn hcard]
 
-/-- **For a connected graph with at least three vertices the quadratic relation space presents the
-zigzag algebra**: the quotient of the path algebra of the doubled quiver by the ideal it generates
+/-- *For a connected graph with at least three vertices the quadratic relation space presents the
+zigzag algebra*: the quotient of the path algebra of the doubled quiver by the ideal it generates
 is the zigzag relation quotient. This is what makes the algebra dualised below the zigzag algebra
 rather than the quadratic presentation alone, and it carries the hypotheses of
-`TauCeti.twoSidedIdeal_span_quadraticZigzagRelations_eq_zigzagIdeal`. -/
+{name}`TauCeti.twoSidedIdeal_span_quadraticZigzagRelations_eq_zigzagIdeal`. -/
 noncomputable def quadraticZigzagPresentationEquivZigzagQuotient (hconn : G.Connected)
     (hcard : (3 : Cardinal) ≤ Cardinal.mk V) :
     (pathAlgebra k (DoubledQuiver G) ⧸
@@ -342,7 +345,7 @@ private theorem mem_span_signlessPreprojectiveRelator_of_mem_quadraticOrthogonal
   exact Submodule.sum_mem _ fun v _ => Submodule.smul_mem _ _
     (Submodule.subset_span (Set.mem_range_self v))
 
-/-- **The quadratic dual relations of a zigzag algebra are the signless preprojective relations**:
+/-- *The quadratic dual relations of a zigzag algebra are the signless preprojective relations*:
 the orthogonal complement of the quadratic zigzag relations is spanned by the sums of the
 backtracks at the vertices. -/
 theorem quadraticOrthogonal_quadraticZigzagRelations :
@@ -431,14 +434,15 @@ private theorem quadraticDualOfPath_signlessPreprojectiveRelator (v : DoubledQui
   rw [quadraticDualOfPath_apply, reverseOpAlgEquiv_signlessPreprojectiveRelator]
   exact quadraticDualMk_op_eq_zero (signlessPreprojectiveRelator_mem_quadraticOrthogonal k G v)
 
-/-- **The quadratic dual of the quadratic presentation of a zigzag algebra is the signless
-preprojective algebra of the doubled quiver**. The quadratic dual is presented on the opposite
+/-- *The quadratic dual of the quadratic presentation of a zigzag algebra is the signless
+preprojective algebra of the doubled quiver*. The quadratic dual is presented on the opposite
 path algebra; path reversal carries it back to the doubled quiver, fixing every backtrack and
 hence every signless relator.
 
 The relation space dualised here presents the zigzag algebra for the graphs of
-`TauCeti.quadraticZigzagPresentationEquivZigzagQuotient`, connected with at least three vertices,
-and it is for those graphs that this computes the quadratic dual of the zigzag algebra itself. -/
+{name}`TauCeti.quadraticZigzagPresentationEquivZigzagQuotient`, connected with at least three
+vertices, and it is for those graphs that this computes the quadratic dual of the zigzag algebra
+itself. -/
 noncomputable def quadraticDualQuadraticZigzagEquivSignless :
     quadraticDual k (DoubledQuiver G) (quadraticZigzagRelations k G) ≃ₐ[k]
       signlessPreprojectiveAlgebra k (DoubledQuiver G) :=

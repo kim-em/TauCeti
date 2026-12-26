@@ -9,13 +9,15 @@ public import TauCeti.RepresentationTheory.Species.DimensionSequence
 import Mathlib.Algebra.Order.Monoid.Prod
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # Sink reflections of rank-two branch systems
 
 In source–sink order, a reflection at the sink changes the second coordinate
 and then swaps the two vertices. Successive reflections use successive entries
 of the dimension sequence. Reflection along any proper prefix sends the branch
-at the next entry to the sink simple `(0, 1)`.
+at the next entry to the sink simple $`(0, 1)`.
 
 A full dimension sequence acts by negation, so a nonzero nonnegative vector
 leaves the nonnegative cone by the end of the run. The branches of the sequence
@@ -37,7 +39,7 @@ public section
 namespace TauCeti.DimensionSequence
 
 /-- The integral action of reflection at the sink, in source–sink order after reversal.
-On the sink simple this gives `(-1, 0)`, whereas the reflection functor kills that simple. -/
+On the sink simple this gives $`(-1, 0)`, whereas the reflection functor kills that simple. -/
 @[expose] def sinkReflection (a : ℕ) (v : ℤ × ℤ) : ℤ × ℤ :=
   (a * v.1 - v.2, v.1)
 
@@ -85,7 +87,7 @@ theorem sinkReflections_injective (l : List ℕ) : Function.Injective (sinkRefle
   | nil => exact Function.injective_id
   | cons a l ih => exact ih.comp (sinkReflection_injective a)
 
-/-- For any coefficient list, the output coordinates are the determinants of `v`
+/-- For any coefficient list, the output coordinates are the determinants of {lean}`v`
 with the current and previous recurrence vectors, respectively. -/
 theorem sinkReflections_eq_det (l : List ℕ) (v : ℤ × ℤ) :
     sinkReflections l v =
@@ -128,7 +130,7 @@ theorem IsDimensionSequence.exists_first_exit {w : List ℕ}
 
 /-- The current recurrence vector is the unique preimage of the sink simple.
 After a proper prefix it is the branch at the next coefficient. After a full dimension
-sequence it is the terminal sentinel `(0, -1)`, outside the branch system. -/
+sequence it is the terminal sentinel $`(0, -1)`, outside the branch system. -/
 theorem sinkReflections_eq_simple_iff (l : List ℕ) (v : ℤ × ℤ) :
     sinkReflections l v = (0, 1) ↔ v = (endPair (-1, 0) (0, 1) l).2 := by
   have hs : sinkReflections l (endPair (-1, 0) (0, 1) l).2 = (0, 1) := by
@@ -147,8 +149,8 @@ theorem mem_branchSystem_iff_exists (w : List ℕ) (v : ℤ × ℤ) :
   simp only [getElem_branches, length_branches, sinkReflections_eq_simple_iff, exists_prop,
     eq_comm (a := v)]
 
-/-- When branches are distinct, membership in the branch system is equivalent to reaching
-the sink simple at a unique proper prefix. Dimension sequences satisfy this by `Valid.nodup`. -/
+/-- When branches are distinct, membership in the branch system is equivalent to reaching the sink
+simple at a unique proper prefix. Dimension sequences satisfy this by {name}`Valid.nodup`. -/
 theorem mem_branchSystem_iff_existsUnique {w : List ℕ}
     (h : (branches (-1, 0) (0, 1) w).Nodup) (v : ℤ × ℤ) :
     v ∈ branchSystem w ↔ ∃! i : ℕ, i < w.length ∧ sinkReflections (w.take i) v = (0, 1) := by
@@ -160,7 +162,7 @@ theorem mem_branchSystem_iff_existsUnique {w : List ℕ}
   rw [sinkReflections_eq_simple_iff] at he he'
   exact he'.symm.trans he
 
-/-- If a proper prefix sends `v` to the sink simple, then at every step up to and
+/-- If a proper prefix sends {lean}`v` to the sink simple, then at every step up to and
 including that hit the vector is a branch for the corresponding rotated list.
 For a dimension sequence these vectors are therefore nonnegative and nonzero. -/
 theorem sinkReflections_take_mem_branchSystem_rotate {w : List ℕ} {i j : ℕ} {v : ℤ × ℤ}
@@ -174,7 +176,7 @@ theorem sinkReflections_take_mem_branchSystem_rotate {w : List ℕ} {i j : ℕ} 
   exact hv
 
 /-- Reflecting at the sink rotates the coefficients and bijects all branches except the
-sink simple with all branches except the new source simple. See `sinkReflection_injective`. -/
+sink simple with all branches except the new source simple. See {name}`sinkReflection_injective`. -/
 theorem IsDimensionSequence.image_sinkReflection {a : ℕ} {s : List ℕ}
     (h : IsDimensionSequence (a :: s)) :
     ((branchSystem (a :: s)).erase (0, 1)).image (sinkReflection a) =

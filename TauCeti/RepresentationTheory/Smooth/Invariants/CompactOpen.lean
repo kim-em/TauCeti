@@ -8,16 +8,20 @@ module
 public import TauCeti.RepresentationTheory.Smooth.Invariants
 public import TauCeti.RepresentationTheory.Invariants
 import TauCeti.RepresentationTheory.Stabilizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction and conjugation of compact open invariants
 
-`SmoothRep.invariantsInclusion` compares the functors of invariants for nested subgroups:
-for `U' ≤ U`, each component includes the `U`-invariants into the `U'`-invariants
-without changing the underlying vector. `SmoothRep.invariantsConj` identifies the invariants
-of `U` with those of its conjugate by the action of `g`. Both comparisons are natural
-in the smooth representation and apply in particular to compact open subgroups. The components
-come from `Rep.invariantsInclusion` and `Representation.invariantsConjLinearEquiv`.
+{forward (full := TauCeti.SmoothRep.invariantsInclusion)}`SmoothRep.invariantsInclusion` compares
+the functors of invariants for nested subgroups: for $`U' \le U`, each component includes the
+$`U`-invariants into the $`U'`-invariants without changing the underlying vector.
+{forward (full := TauCeti.SmoothRep.invariantsConj)}`SmoothRep.invariantsConj` identifies the
+invariants of $`U` with those of its conjugate by the action of $`g`. Both comparisons are natural
+in the smooth representation and apply in particular to compact open subgroups. The components come
+from {name}`Rep.invariantsInclusion` and {name}`Representation.invariantsConjLinearEquiv`.
 -/
 
 public section
@@ -32,7 +36,8 @@ variable {A : Type u} [CommRing A] {G : Type v} [Group G] [TopologicalSpace G]
 
 variable (A)
 
-/-- Restriction of invariants from `U` to `U'` along `U' ≤ U`, natural in the representation. -/
+/-- Restriction of invariants from {lean}`U` to {lean}`U'` along $`U' \le U`, natural in the
+representation. -/
 noncomputable def invariantsInclusion {U U' : Subgroup G} (h : U' ≤ U) :
     invariantsFunctor.{w} A U ⟶ invariantsFunctor.{w} A U' where
   app V := ModuleCat.ofHom (V.obj.invariantsInclusion h)
@@ -45,14 +50,14 @@ noncomputable def invariantsInclusion {U U' : Subgroup G} (h : U' ≤ U) :
       Rep.invariantsInclusion_apply_coe V.obj h]
     exact coe_invariantsFunctor_map_hom_apply U f x
 
-/-- The component of `invariantsInclusion A h` leaves the underlying vector unchanged. -/
+/-- The component of {lean}`invariantsInclusion A h` leaves the underlying vector unchanged. -/
 @[simp↓]
 theorem coe_invariantsInclusion_app_apply {U U' : Subgroup G} (h : U' ≤ U)
     (V : SmoothRep.{w} A G) (x : (invariantsFunctor A U).obj V) :
     Subtype.val ((invariantsInclusion A h).app V x) = Subtype.val x := by
   exact Rep.invariantsInclusion_apply_coe V.obj h x
 
-/-- Restricting invariants along `U ≤ U` gives the identity natural transformation. -/
+/-- Restricting invariants along $`U \le U` gives the identity natural transformation. -/
 @[simp]
 theorem invariantsInclusion_refl (A : Type u) [CommRing A] (U : Subgroup G) :
     invariantsInclusion.{w} A (le_refl U) = 𝟙 _ := by
@@ -71,8 +76,8 @@ theorem invariantsInclusion_comp {U U' U'' : Subgroup G} (h₁ : U' ≤ U) (h₂
   exact (ModuleCat.ofHom_comp _ _).symm.trans
     (congrArg ModuleCat.ofHom (Rep.invariantsInclusion_comp V.obj h₂ h₁))
 
-/-- The action of `g` takes the `U`-invariants isomorphically to the invariants of
-`U.map (MulAut.conj g).toMonoidHom`, naturally in the smooth representation. -/
+/-- The action of {lean}`g` takes the {lean}`U`-invariants isomorphically to the invariants of
+{lean}`U.map (MulAut.conj g).toMonoidHom`, naturally in the smooth representation. -/
 noncomputable def invariantsConj (A : Type u) [CommRing A] (U : Subgroup G) (g : G) :
     invariantsFunctor.{w} A U ≅ invariantsFunctor.{w} A (U.map (MulAut.conj g).toMonoidHom) :=
   NatIso.ofComponents (fun V ↦ (V.obj.ρ.invariantsConjLinearEquiv U g).toModuleIso) (by
@@ -85,7 +90,8 @@ noncomputable def invariantsConj (A : Type u) [CommRing A] (U : Subgroup G) (g :
     exact (Rep.hom_comm_apply f.hom g (Subtype.val x)).symm.trans
       (congrArg (fun y : V.obj ↦ f.hom.hom y) (V.obj.ρ.invariantsConjLinearEquiv_apply g x)).symm)
 
-/-- The forward component of `invariantsConj A U g` acts on the underlying vector by `g`. -/
+/-- The forward component of {lean}`invariantsConj A U g` acts on the underlying vector by
+{lean}`g`. -/
 @[simp↓]
 theorem invariantsConj_hom_app_apply_coe (A : Type u) [CommRing A] (U : Subgroup G)
     (g : G) (V : SmoothRep.{w} A G)
@@ -93,7 +99,8 @@ theorem invariantsConj_hom_app_apply_coe (A : Type u) [CommRing A] (U : Subgroup
     Subtype.val ((invariantsConj A U g).hom.app V x) = V.obj.ρ g (Subtype.val x) := by
   exact V.obj.ρ.invariantsConjLinearEquiv_apply g x
 
-/-- The inverse component of `invariantsConj A U g` acts on the underlying vector by `g⁻¹`. -/
+/-- The inverse component of {lean}`invariantsConj A U g` acts on the underlying vector by
+$`g^{-1}`. -/
 @[simp↓]
 theorem invariantsConj_inv_app_apply_coe (A : Type u) [CommRing A] (U : Subgroup G)
     (g : G) (V : SmoothRep.{w} A G)

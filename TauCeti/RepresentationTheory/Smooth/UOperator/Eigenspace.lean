@@ -10,38 +10,44 @@ public import TauCeti.RepresentationTheory.Smooth.UOperator.Basic
 public import TauCeti.Topology.Algebra.Matrix.GeneralLinearGroup.Iwahori
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.Iwahori.Parahoric.Conj
 import TauCeti.Topology.Algebra.Group.Subgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Preservation of line-stabilizer parahoric eigenspaces by `U_t`
+# Preservation of line-stabilizer parahoric eigenspaces by $`U_t`
 
-For `G = GL_m(K)` over a valued field `K` with valuation subring `𝒪` and finite linearly ordered
-index type `m` with bottom element `⊥`, let `I₁` be the image in `GL_m(K)` of the pro-unipotent
-(pro-`p` for a nonarchimedean local field) Iwahori subgroup `TauCeti.iwahoriOne m 𝒪`, and let `P` be
-the image of the line-stabilizer parahoric subgroup
-`TauCeti.parahoricSubgroup (fun i ↦ decide (i = ⊥)) (IsLocalRing.maximalIdeal 𝒪)`.
-Applying `Representation.apply_uOperator_of_forall_exists_conj_mem` with
-`t = GeneralLinearGroup.diagonal (Pi.mulSingle ⊥ ϖ)` (`Valued.v (ϖ : K) ≤ 1`) and `c k = χ (k ⊥ ⊥)`
-shows that
-both `U_t` and the double coset operator `[I₁ t I₁]` preserve the `I₁`-fixed vectors on which `P`
-acts through the `(⊥, ⊥)`-entry.
+For $`G = \operatorname{GL}_m(K)` over a valued field $`K` with valuation subring $`\mathcal{O}` and
+finite linearly ordered index type $`m` with bottom element $`\bot`, let $`I_1` be the image in
+$`\operatorname{GL}_m(K)` of the pro-unipotent (pro-$`p` for a nonarchimedean local field) Iwahori
+subgroup $`\operatorname{iwahoriOne}(m, \mathcal{O})`, and let $`P` be the image of the
+line-stabilizer parahoric subgroup
+$`\operatorname{parahoricSubgroup}(i \mapsto \operatorname{decide}(i = \bot), \operatorname{maximalIdeal}(\mathcal{O}))`.
+Applying {name}`Representation.apply_uOperator_of_forall_exists_conj_mem` with
+$`t = \operatorname{diagonal}(\operatorname{mulSingle}(\bot, \varpi))` ($`v(\varpi) \le 1` for the
+valuation {name}`Valued.v`) and $`c k = \chi (k \bot \bot)` shows that both $`U_t` and the double
+coset operator $`[I_1 t I_1]` preserve the $`I_1`-fixed vectors on which $`P` acts through the
+$`(\bot, \bot)`-entry.
 
 ## Main results
 
-* `Representation.apply_uOperator_diagGL_mulSingle_bot_of_mem_parahoricSubgroup`: `U_t`-invariance
-  of `I₁`-fixed line-stabilizer parahoric eigenspaces for
-  `t = GeneralLinearGroup.diagonal (Pi.mulSingle ⊥ ϖ)`.
-* `Representation.apply_doubleCosetOperator_diagGL_mulSingle_bot_of_mem_parahoricSubgroup`:
-  corresponding invariance for `[I₁ t I₁]` (deriving compactness and invertible pro-order of `I₁`
-  from those of `P`).
+* {forward}`Representation.apply_uOperator_diagGL_mulSingle_bot_of_mem_parahoricSubgroup`:
+  $`U_t`-invariance of $`I_1`-fixed line-stabilizer parahoric eigenspaces for $`t` the image under
+  {name}`Matrix.GeneralLinearGroup.diagonal` of {name}`Pi.mulSingle` at $`\bot` with value
+  $`\varpi`.
+* {forward}`Representation.apply_doubleCosetOperator_diagGL_mulSingle_bot_of_mem_parahoricSubgroup`:
+  corresponding invariance for $`[I_1 t I_1]` (deriving compactness and invertible pro-order of
+  $`I_1` from those of $`P`).
 
 ## References
 
-* Adapted from `New.Patching.parahoricEigenspace_mem_invtSubmodule` in
-  `src/Lib/LocalGL/Iwahori/SphericalExponents.lean` of grh-lean
-  (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC), generalized from
-  `GL_N` over a local field with `ℂ`-coefficients and uniformizer `v ϖ = exp (-1)` to an arbitrary
-  valued field `K`, coefficient ring `A`, finite linearly ordered index type `m` with bottom
-  element `⊥`, and `ϖ : Kˣ` with `Valued.v (ϖ : K) ≤ 1`.
+* Adapted from the source's lemma on invariance of parahoric eigenspaces in
+  [src/Lib/LocalGL/Iwahori/SphericalExponents.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/LocalGL/Iwahori/SphericalExponents.lean)
+  of grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC),
+  generalized from $`\operatorname{GL}_N` over a local field with $`\mathbb{C}`-coefficients and
+  uniformizer $`v \varpi = \exp (-1)` to an arbitrary valued field $`K`, coefficient ring $`A`,
+  finite linearly ordered index type $`m` with bottom element $`\bot`, and $`\varpi : K^x` with
+  $`v(\varpi) \le 1` for the valuation {name}`Valued.v`.
 -/
 
 public section
@@ -84,15 +90,19 @@ private theorem exists_mem_iwahoriOne_conj_diagGL_mulSingle_bot_mem_parahoricSub
     rw [← map_mul, GeneralLinearGroup.map_apply, hrow₀ j hj, map_zero]
   · simp [TauCeti.diagGL_inv_mul_mul_apply_self]
 
-/-- **Invariance of line-stabilizer parahoric eigenspaces under `U_{diag(ϖ, 1, …, 1)}`.**
-For a smooth `A`-linear representation `ρ` of `GL_m(K)` (`[IsSmooth ρ]`), let `I₁` and `P` be the
-images in `GL_m(K)` of `TauCeti.iwahoriOne m 𝒪` and the line-stabilizer parahoric subgroup
-`TauCeti.parahoricSubgroup (fun i ↦ decide (i = ⊥)) (IsLocalRing.maximalIdeal 𝒪)`, both compact
-(`[CompactSpace I₁]`, `[CompactSpace P]`) with invertible pro-order in `A` (`hI₁`, `hP`), and let
-`t = GeneralLinearGroup.diagonal (Pi.mulSingle ⊥ ϖ)` with `Valued.v (ϖ : K) ≤ 1`. If `y ∈ V^{I₁}`
-satisfies
-`ρ k y = χ (k ⊥ ⊥) • y` for all `k ∈ P`, then `ρ.uOperator I₁ hI₁ t y` satisfies the same
-eigenvalue identity for all `k ∈ P`. -/
+/-- *Invariance of line-stabilizer parahoric eigenspaces under
+$`U_{\operatorname{diag}(\varpi, 1, \ldots, 1)}`.* For a smooth {lean}`A`-linear representation
+{lean}`ρ` of $`\operatorname{GL}_m(K)` ({lean}`[IsSmooth ρ]`), let $`I_1` and $`P` be the images in
+$`\operatorname{GL}_m(K)` of $`\operatorname{iwahoriOne}(m, \mathcal{O})` and the line-stabilizer
+parahoric subgroup
+$`\operatorname{parahoricSubgroup}(i \mapsto \operatorname{decide}(i = \bot), \operatorname{maximalIdeal}(\mathcal{O}))`,
+both compact (a {name}`CompactSpace` instance on I₁, a {name}`CompactSpace` instance on P) with
+invertible pro-order in {lean}`A` ({lean}`hI₁`, {lean}`hP`), and let
+$`t = \operatorname{diagonal}(\operatorname{mulSingle}(\bot, \varpi))` with
+{lean}`Valued.v (ϖ : K) ≤ 1`. If $`y \in V^{I_1}` satisfies {lean}`ρ k y = χ (k ⊥ ⊥) • y` for all
+$`k \in P`, then $`U_t(y)`, i.e. {name}`Representation.uOperator` of {lean}`ρ` applied to I₁,
+{lean}`hI₁`, t and y satisfies the same eigenvalue identity for all $`k \in P`.
+-/
 theorem apply_uOperator_diagGL_mulSingle_bot_of_mem_parahoricSubgroup
     (ρ : Representation A (GL m K) V) [IsSmooth ρ]
     [CompactSpace ((TauCeti.iwahoriOne m (Valued.v (R := K)).valuationSubring).map
@@ -126,10 +136,11 @@ theorem apply_uOperator_diagGL_mulSingle_bot_of_mem_parahoricSubgroup
     (Subgroup.map_mono TauCeti.iwahoriOne_le_parahoricSubgroup_decide_eq_bot) hP hyI₁ hyP
     (fun _ hg ↦ exists_mem_iwahoriOne_conj_diagGL_mulSingle_bot_mem_parahoricSubgroup hϖ χ hg) hk
 
-/-- **Invariance of line-stabilizer parahoric eigenspaces under `[I₁ diag(ϖ, 1, …, 1) I₁]`.**
-Under the hypotheses of `apply_uOperator_diagGL_mulSingle_bot_of_mem_parahoricSubgroup`, compactness
-and invertible pro-order of `I₁` follow from `[CompactSpace P]` and `hP` since `I₁` is open in
-`GL_m(K)` and contained in `P`. -/
+/-- *Invariance of line-stabilizer parahoric eigenspaces under
+$`[I_1 \operatorname{diag}(\varpi, 1, \ldots, 1) I_1]`.* Under the hypotheses of
+{name}`apply_uOperator_diagGL_mulSingle_bot_of_mem_parahoricSubgroup`, compactness and invertible
+pro-order of $`I_1` follow from a {name}`CompactSpace` instance on P and {lean}`hP` since $`I_1` is
+open in $`\operatorname{GL}_m(K)` and contained in $`P`. -/
 theorem apply_doubleCosetOperator_diagGL_mulSingle_bot_of_mem_parahoricSubgroup
     (ρ : Representation A (GL m K) V) [IsSmooth ρ]
     [CompactSpace ((TauCeti.parahoricSubgroup (fun i : m ↦ decide (i = ⊥))

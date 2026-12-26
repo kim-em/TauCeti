@@ -8,6 +8,8 @@ module
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Componentwise.Corner.Adjacent
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Componentwise.Grading
 
+set_option doc.verso true
+
 /-!
 # Signed graded corners of the componentwise zigzag algebra
 
@@ -21,12 +23,12 @@ coefficients of the graded Cartan matrix.
 ## References
 
 The vertex–arrow–volume graded-corner calculation was previously formalized in
-`TauCeti/RepresentationTheory/Quiver/Zigzag/CartanMatrix.lean` for the path-graded relation
-quotient under the no-isolated-vertex hypothesis. Here the componentwise algebra and signed
+{module -checked}`TauCeti.RepresentationTheory.Quiver.Zigzag.CartanMatrix` for the path-graded
+relation quotient under the no-isolated-vertex hypothesis. Here the componentwise algebra and signed
 grading retain the degree-two volume of every isolated dual-number factor.
 
 The algebra and grading conventions follow Huerfano--Khovanov, *A category for the adjoint
-representation*, Section 3, and Ehrig--Tubbenhauer, *Algebraic properties of zigzag algebras*,
+representation*, Section 3, and Ehrig--Tubbenhauer, _Algebraic properties of zigzag algebras_,
 Section 2.
 -/
 

@@ -9,6 +9,8 @@ public import TauCeti.RepresentationTheory.StratifiedAlgebras.Standard.Support
 import TauCeti.Algebra.Category.ModuleCat.Simple
 import TauCeti.Algebra.Module.Submodule.Map
 
+set_option doc.verso true
+
 /-!
 # Comparing standard kernels
 
@@ -50,7 +52,7 @@ theorem not_le_of_standardKernel_hom_ne_zero (i j : I)
   exact LinearMap.ker_eq_top.mp (top_unique
     ((Module.traceFamily_traceFamily R (fun k ↦ ↥(P k)) (D.P i)).ge.trans h))
 
-/-- If every simple quotient of a submodule is excluded at `i`, the standard projection
+/-- If every simple quotient of a submodule is excluded at {lean}`i`, the standard projection
 kills it, provided every proper submodule lies in a maximal one. -/
 theorem le_standardKernel_of_forall_hom_ne_zero (i : I) (K : Submodule R (D.P i))
     [IsCoatomic (Submodule R K)] (h : ∀ j, ∀ f : ModuleCat.of R K ⟶ D.L j, f ≠ 0 → ¬ j ≤ i) :

@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Ring.NegOnePow
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Componentwise.DG.Twisted.Closure
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Componentwise.Corner.WeightedTrace
 
+set_option doc.verso true
+
 /-!
 # Supertraces on the formal twisted closure of zigzag projectives
 
@@ -27,11 +29,12 @@ the naturality or triangulated realization required for an all-object Serre iden
 
 ## References
 
-* The weighted-corner cyclicity formula is `TauCeti.zigzagAlgebraTrace_weighted_mul_flip` in
-  `TauCeti.RepresentationTheory.Quiver.Zigzag.Componentwise.Corner.WeightedTrace`.
+* The weighted-corner cyclicity formula is {name}`TauCeti.zigzagAlgebraTrace_weighted_mul_flip` in
+  {module}`TauCeti.RepresentationTheory.Quiver.Zigzag.Componentwise.Corner.WeightedTrace`.
 * The formal-shift composition and differential conventions are
-  `DGShiftClosure.dgHomEquiv_dgComp` and `DGShiftClosure.dgHomEquiv_dgDifferential` in
-  `TauCeti.CategoryTheory.DG.ShiftClosure.Basic`.
+  {name (full := TauCeti.DGShiftClosure.dgHomEquiv_dgComp)}`DGShiftClosure.dgHomEquiv_dgComp` and
+  {name (full := TauCeti.DGShiftClosure.dgHomEquiv_dgDifferential)}`DGShiftClosure.dgHomEquiv_dgDifferential`
+  in {module}`TauCeti.CategoryTheory.DG.ShiftClosure.Basic`.
 -/
 
 public section

@@ -8,29 +8,33 @@ module
 public import TauCeti.RepresentationTheory.Coinduced
 public import TauCeti.RepresentationTheory.Smooth.Category
 public import TauCeti.Topology.LocallyConstant.CompactSupport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compact induction of smooth representations
 
-`Representation.compactInduction` is the subrepresentation of Mathlib's `Representation.coind`
-consisting of smooth vectors with compact support modulo the inducing subgroup. We use the
-coset space `G ⧸ H` via `g ↦ g⁻¹H`. Functions satisfy left covariance and `G` acts by translation.
-`Representation.compactInduction_eq_smoothVectors` gives equality with smooth coinduction when
-the coset space is compact. `Representation.IntertwiningMap.compactInductionLift` uses
-`Representation.IntertwiningMap.coindSummand` to extend intertwiners from an open subgroup.
-The extension is characterized by its values on `Representation.compactInductionOfSmooth`
-via `Representation.IntertwiningMap.compactInductionLift_unique`.
-The decomposition `Representation.compactInduction_eq_sum_translate_compactInductionOfSmooth`
-writes every compactly induced vector as a sum of translates of these identity-coset vectors;
-hence compact induction of a torsion module is torsion
-(`Representation.isTorsion_compactInduction`).
-`TauCeti.SmoothRep.cIndFunctor` acts by postcomposition and is linear over commutative rings.
+{forward}`Representation.compactInduction` is the subrepresentation of Mathlib's
+{name}`Representation.coind` consisting of smooth vectors with compact support modulo the inducing
+subgroup. We use the coset space $`G / H` via $`g \mapsto g^{-1}H`. Functions satisfy left
+covariance and $`G` acts by translation. {forward}`Representation.compactInduction_eq_smoothVectors`
+gives equality with smooth coinduction when the coset space is compact.
+{forward}`Representation.IntertwiningMap.compactInductionLift` uses
+{forward}`Representation.IntertwiningMap.coindSummand` to extend intertwiners from an open subgroup.
+The extension is characterized by its values on {forward}`Representation.compactInductionOfSmooth`
+via {forward}`Representation.IntertwiningMap.compactInductionLift_unique`. The decomposition
+{forward}`Representation.compactInduction_eq_sum_translate_compactInductionOfSmooth` writes every
+compactly induced vector as a sum of translates of these identity-coset vectors; hence compact
+induction of a torsion module is torsion ({forward}`Representation.isTorsion_compactInduction`).
+{forward}`TauCeti.SmoothRep.cIndFunctor` acts by postcomposition and is linear over commutative
+rings.
 
 ## References
 
 * W. Casselman, *Introduction to the theory of admissible representations of p-adic reductive
   groups*, §2.4.
-* C. Bushnell and G. Henniart, *The local Langlands conjecture for GL(2)*, §2.5.
+* C. Bushnell and G. Henniart, _The local Langlands conjecture for GL(2)_, §2.5.
 -/
 
 public section
@@ -60,7 +64,7 @@ theorem isLocallyConstant_coindV_inv_of_mem_smoothVectors {f : σ.coindV H.subty
   have h := congrArg (fun v : σ.coindV H.subtype ↦ v.val x⁻¹) (mem_stabilizer.1 hi)
   simpa only [coe_coind_apply, inv_mul_cancel_left] using h
 
-/-- The support modulo `H` of a smooth vector of coinduction is closed. -/
+/-- The support modulo {lean}`H` of a smooth vector of coinduction is closed. -/
 theorem isClosed_coindSupport_of_mem_smoothVectors {f : σ.coindV H.subtype}
     (hf : f ∈ (σ.coind H.subtype).smoothVectors) : IsClosed (coindSupport f) := by
   apply (QuotientGroup.isQuotientMap_mk H).isCoinducing.isClosed_preimage.1
@@ -74,8 +78,8 @@ theorem isClosed_coindSupport_of_mem_smoothVectors {f : σ.coindV H.subtype}
     ⟨_, isLocallyConstant_coindV_inv_of_mem_smoothVectors hf⟩).isClosed
 
 variable (σ) in
-/-- Compact induction from `H` consists of the smooth vectors in coinduction whose support
-modulo `H` is compact. -/
+/-- Compact induction from {lean}`H` consists of the smooth vectors in coinduction whose support
+modulo {lean}`H` is compact. -/
 def compactInduction : Subrepresentation (σ.coind H.subtype) where
   toSubmodule := let S := (σ.coind H.subtype).smoothVectors
     { carrier := {f | f ∈ S ∧ IsCompact (coindSupport f)}
@@ -96,7 +100,7 @@ def compactInduction : Subrepresentation (σ.coind H.subtype) where
     ⟨apply_mem_smoothVectors hf.1 g, coindSupport_coind_apply f g ▸
       hf.2.image (continuous_const_smul g)⟩
 
-/-- Membership in compact induction is smoothness and compactness of support modulo `H`. -/
+/-- Membership in compact induction is smoothness and compactness of support modulo {lean}`H`. -/
 @[simp] theorem mem_compactInduction_iff {f : σ.coindV H.subtype} :
     f ∈ σ.compactInduction ↔
       f ∈ (σ.coind H.subtype).smoothVectors ∧ IsCompact (coindSupport f) :=
@@ -109,7 +113,7 @@ theorem finite_coindSupport_of_isOpen (hH : IsOpen (H : Set G))
   exact (mem_compactInduction_iff.mp v.property).2.finite_of_discrete
 
 -- The existing simplifier lemmas expand the coinduced action before this rule can fire.
-/-- The action of `g` in compact induction is right translation by `g`. -/
+/-- The action of {lean}`g` in compact induction is right translation by {lean}`g`. -/
 theorem compactInduction_apply_apply (f : σ.compactInduction.toSubmodule) (g x : G) :
     (σ.compactInduction.toRepresentation g f).val.val x = f.val.val (x * g) := by
   rw [Subrepresentation.coe_toRepresentation_apply, coe_coind_apply]
@@ -147,7 +151,7 @@ theorem compactInductionMap_apply_apply (φ : σ.IntertwiningMap τ)
     Subrepresentation.coe_subtype, coe_coindMap_apply_apply]
 variable {ρ : Representation A G V}
 
-/-- For an intertwiner into the restriction of `ρ`, transport the value of a coinduced
+/-- For an intertwiner into the restriction of {lean}`ρ`, transport the value of a coinduced
 function to a value on the coset space. -/
 def IntertwiningMap.coindSummand (f : IntertwiningMap τ (ρ.comp H.subtype))
     (v : τ.coindV H.subtype) : G ⧸ H → V :=
@@ -161,14 +165,15 @@ def IntertwiningMap.coindSummand (f : IntertwiningMap τ (ρ.comp H.subtype))
     rw [hc, he, ← mul_apply_eq_comp, ← map_mul, mul_inv_cancel_left]
 
 omit [TopologicalSpace G] [SeparatelyContinuousMul G] in
-/-- On the coset of `a`, the summand is the translate by `a` of the value at `a⁻¹`. -/
+/-- On the coset of {lean}`a`, the summand is the translate by {lean}`a` of the value at $`a^{-1}`.
+-/
 @[simp]
 theorem IntertwiningMap.coindSummand_apply (f : IntertwiningMap τ (ρ.comp H.subtype))
     (v : τ.coindV H.subtype) (a : G) : f.coindSummand v (a : G ⧸ H) = ρ a (f (v.val a⁻¹)) := by
   rw [IntertwiningMap.coindSummand, QuotientGroup.quotient_liftOn_mk]
 
 omit [TopologicalSpace G] [SeparatelyContinuousMul G] in
-/-- The support of a transported summand is contained in the support modulo `H`. -/
+/-- The support of a transported summand is contained in the support modulo {lean}`H`. -/
 theorem IntertwiningMap.support_coindSummand_subset (f : IntertwiningMap τ (ρ.comp H.subtype))
     (v : τ.coindV H.subtype) : Function.support (f.coindSummand v) ⊆ coindSupport v := by
   intro q
@@ -196,7 +201,7 @@ theorem IntertwiningMap.coindSummand_smul (f : IntertwiningMap τ (ρ.comp H.sub
   exact QuotientGroup.induction_on q fun a ↦ by
     simp only [coindSummand_apply, Submodule.coe_smul, Pi.smul_apply, map_smul]
 
-/-- An intertwiner into the restriction of `ρ` extends to compact induction by summing
+/-- An intertwiner into the restriction of {lean}`ρ` extends to compact induction by summing
 the translates of its values over the coset space. -/
 noncomputable def IntertwiningMap.compactInductionLift (f : IntertwiningMap τ (ρ.comp H.subtype))
     (hH : IsOpen (H : Set G)) : IntertwiningMap τ.compactInduction.toRepresentation ρ :=
@@ -232,7 +237,7 @@ theorem IntertwiningMap.compactInductionLift_eq_finsum (f : IntertwiningMap τ (
     f.compactInductionLift hH v = ∑ᶠ q, f.coindSummand v.val q := by
   rfl
 
-/-- The identity-coset vector attached to a smooth coefficient vector `w`. -/
+/-- The identity-coset vector attached to a smooth coefficient vector {lean}`w`. -/
 noncomputable def compactInductionOfSmooth (hH : IsOpen (H : Set G)) {w : W}
     (hw : IsOpen (τ.stabilizer w : Set H)) : τ.compactInduction.toSubmodule :=
   let _ := Classical.propDecidable
@@ -268,7 +273,8 @@ noncomputable def compactInductionOfSmooth (hH : IsOpen (H : Set G)) {w : W}
         exact hx (dite_eq_right hn)
       exact QuotientGroup.eq.mpr (by simpa only [inv_inv, mul_one] using hm)⟩
 
-/-- On `H` the identity-coset vector evaluates by the coefficient action and vanishes elsewhere. -/
+/-- On {lean}`H` the identity-coset vector evaluates by the coefficient action and vanishes
+elsewhere. -/
 @[simp]
 theorem compactInductionOfSmooth_apply (hH : IsOpen (H : Set G)) {w : W}
     (hw : IsOpen (τ.stabilizer w : Set H)) (x : G) [Decidable (x ∈ H)] :
@@ -279,8 +285,8 @@ theorem compactInductionOfSmooth_apply (hH : IsOpen (H : Set G)) {w : W}
   · simp only [dite_eq_left hx]
   · simp only [dite_eq_right hx]
 
-/-- Scalar multiplication commutes with taking identity-coset vectors: `c` times the
-identity-coset vector of `w` is the identity-coset vector of `c • w`. -/
+/-- Scalar multiplication commutes with taking identity-coset vectors: {lean}`c` times the
+identity-coset vector of {lean}`w` is the identity-coset vector of $`c \cdot w`. -/
 theorem compactInductionOfSmooth_smul (hH : IsOpen (H : Set G)) {w : W}
     (hw : IsOpen (τ.stabilizer w : Set H)) (c : A) (hcw : IsOpen (τ.stabilizer (c • w) : Set H)) :
     c • compactInductionOfSmooth hH hw = compactInductionOfSmooth hH hcw := by
@@ -289,8 +295,8 @@ theorem compactInductionOfSmooth_smul (hH : IsOpen (H : Set G)) {w : W}
   simp only [Submodule.coe_smul, Pi.smul_apply, compactInductionOfSmooth_apply]
   by_cases hx : x ∈ H <;> simp [hx]
 
-/-- Compact induction of an intertwining map `φ` sends the identity-coset vector of `v` to that of
-`φ v`. The representations need not be smooth. -/
+/-- Compact induction of an intertwining map {lean}`φ` sends the identity-coset vector of {lean}`v`
+to that of {lean}`φ v`. The representations need not be smooth. -/
 theorem compactInductionMap_compactInductionOfSmooth (hH : IsOpen (H : Set G))
     (φ : σ.IntertwiningMap τ) {v : V} (hv : IsOpen (σ.stabilizer v : Set H))
     (hφv : IsOpen (τ.stabilizer (φ v) : Set H)) :
@@ -366,8 +372,8 @@ theorem isOpen_stabilizer_compactInduction_apply (v : τ.compactInduction.toSubm
 -- Keep this rule explicit: the simp lemmas for the action and identity-coset evaluation
 -- already simplify the left-hand side.
 open Classical in
-/-- The translate of the identity-coset vector attached to the value at `q.out⁻¹` agrees with
-the original vector on the coset indexed by `q` and vanishes off it. -/
+/-- The translate of the identity-coset vector attached to the value at {lean}`q.out⁻¹` agrees with
+the original vector on the coset indexed by {lean}`q` and vanishes off it. -/
 theorem translate_compactInductionOfSmooth_apply (hH : IsOpen (H : Set G))
     (v : τ.compactInduction.toSubmodule) (q : G ⧸ H) (x : G) :
     (τ.compactInduction.toRepresentation q.out
@@ -498,7 +504,8 @@ theorem cIndFunctor_map_hom_hom_apply_val_val {A : Type u} [Ring A] {H : Subgrou
     (((cIndFunctor A H).map f).hom.hom x).val.val g = f.hom.hom (x.val.val g) :=
   Representation.compactInductionMap_apply_apply _ _ _
 
-/-- Two vectors of `c-Ind_H^G σ` are equal if they are equal as functions on `G`. -/
+/-- Two vectors of $`c-\operatorname{Ind}_H^G \sigma` are equal if they are equal as functions on
+{lean}`G`. -/
 @[ext]
 theorem cIndFunctor_obj_ext {A : Type u} [Ring A] {H : Subgroup G} {X : SmoothRep.{max v w} A H}
     {f f' : ((cIndFunctor A H).obj X).obj} (h : ∀ g, f.val.val g = f'.val.val g) : f = f' :=

@@ -9,38 +9,43 @@ public import TauCeti.RepresentationTheory.Compact.Invariants
 import TauCeti.RepresentationTheory.Invariants
 public import TauCeti.RepresentationTheory.SU2.Exhaustion
 public import TauCeti.RepresentationTheory.SU2.Weyl.Orthogonality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Weyl integration formula for `SU(2)`
+# The Weyl integration formula for $`\operatorname{SU}(2)`
 
-For a continuous class function `f` on `SU(2)`, integration against the Haar probability measure
-reduces to an integral over the Weyl chamber `[0, π]` of the maximal torus, against the Weyl
-density `(2π)⁻¹ · 4 sin²θ dθ`:
+For a continuous class function $`f` on $`\operatorname{SU}(2)`, integration against the Haar
+probability measure reduces to an integral over the Weyl chamber $`[0, \pi]` of the maximal torus,
+against the Weyl density $`(2\pi)^{-1} \cdot 4 \sin^2\theta \, d\theta`:
 
-`∫ f dμ = (2π)⁻¹ ∫₀^π f (diag (e^{iθ}, e^{-iθ})) · 4 sin²θ dθ`.
+$`\int f \, d\mu = (2\pi)^{-1} \int_0^\pi f(\operatorname{diag}(e^{i\theta}, e^{-i\theta})) \cdot 4 \sin^2\theta \, d\theta`.
 
-The Weyl factor `4 sin²θ = |e^{iθ} - e^{-iθ}|²` is the squared modulus of the Weyl denominator.
+The Weyl factor $`4 \sin^2\theta = |e^{i\theta} - e^{-i\theta}|^2` is the squared modulus of the
+Weyl denominator.
 
 ## Purpose
 
 The formula applies to continuous conjugation-invariant functions and uses Haar probability
-measure on `SU(2)`. Its Weyl-chamber density has total mass one, as recorded by
-`TauCeti.SU2.weyl_integration_formula_normalized`. Specializing the formula to products of
+measure on $`\operatorname{SU}(2)`. Its Weyl-chamber density has total mass one, as recorded by
+{name}`TauCeti.SU2.weyl_integration_formula_normalized`. Specializing the formula to products of
 symmetric-power characters gives their Haar orthonormality in
-`TauCeti.SU2.integral_character_symPower_mul_conj`.
+{forward}`TauCeti.SU2.integral_character_symPower_mul_conj`.
 
 ## Main results
 
-* `TauCeti.SU2.integral_character_symPower`: `∫ χ_d dμ = δ_{d0}`.
-* `TauCeti.SU2.weyl_integration_formula`: **the Weyl integration formula for `SU(2)`**, for
-  continuous class functions.
-* `TauCeti.SU2.integral_character_symPower_mul_conj`: **the characters of `SU(2)` are
-  orthonormal**, `∫ χ_m · conj χ_n dμ = δ_{mn}`.
+* {forward}`TauCeti.SU2.integral_character_symPower`: $`\int \chi_d \, d\mu = \delta_{d0}`.
+* {forward}`TauCeti.SU2.weyl_integration_formula`: *the Weyl integration formula for
+  $`\operatorname{SU}(2)`*, for continuous class functions.
+* {forward}`TauCeti.SU2.integral_character_symPower_mul_conj`: *the characters of
+  $`\operatorname{SU}(2)` are orthonormal*,
+  $`\int \chi_m \cdot \overline{\chi_n} \, d\mu = \delta_{mn}`.
 
 ## References
 
-* D. Bump, *Lie Groups*, 2nd ed., Springer GTM 225 (2013), Chapters 17-18.
-* T. Bröcker, T. tom Dieck, *Representations of Compact Lie Groups*, Springer GTM 98 (1985),
+* D. Bump, _Lie Groups_, 2nd ed., Springer GTM 225 (2013), Chapters 17-18.
+* T. Bröcker, T. tom Dieck, _Representations of Compact Lie Groups_, Springer GTM 98 (1985),
   Chapter IV, §1.
 -/
 
@@ -54,9 +59,10 @@ namespace SU2
 
 /-! ### The Haar integral of a character -/
 
-/-- **The Haar integral of the character of `Symᵈ(ℂ²)` is `δ_{d0}`.** It is the dimension of the
-invariants: the whole line for the trivial representation `Sym⁰(ℂ²)`, and nothing otherwise,
-since `Symᵈ(ℂ²)` is irreducible of dimension `d + 1`. -/
+/-- *The Haar integral of the character of $`\operatorname{Sym}^d(\mathbb{C}^2)` is
+$`\delta_{d_0}`.* It is the dimension of the invariants: the whole line for the trivial
+representation $`\operatorname{Sym}^0(\mathbb{C}^2)`, and nothing otherwise, since
+$`\operatorname{Sym}^d(\mathbb{C}^2)` is irreducible of dimension $`d + 1`. -/
 @[simp]
 theorem integral_character_symPower (d : ℕ) :
     ∫ g, (symPower d).character g ∂haarProb SU2 = if d = 0 then 1 else 0 := by
@@ -81,7 +87,7 @@ private theorem continuous_weylIntegrand (f : C(SU2, ℂ)) :
     (Complex.continuous_ofReal.comp (continuous_const.mul (Real.continuous_sin.pow 2)))
 
 /-- The Weyl-chamber side of the integration formula, as a continuous linear functional on
-`C(SU(2), ℂ)` of norm at most one. -/
+$`C(\operatorname{SU}(2), \mathbb{C})` of norm at most one. -/
 private noncomputable def weylFunctional : C(SU2, ℂ) →L[ℂ] ℂ :=
   LinearMap.mkContinuous
     { toFun := fun f => (1 / (2 * Real.pi) : ℂ) *
@@ -124,8 +130,9 @@ private theorem weylFunctional_apply (f : C(SU2, ℂ)) :
       ∫ θ in (0 : ℝ)..Real.pi, f (torusExp θ) * ((4 * Real.sin θ ^ 2 : ℝ) : ℂ) :=
   (rfl)
 
-/-- On the character of `Symᵈ(ℂ²)` the Weyl-chamber functional is `δ_{d0}`: this is the pairing
-against `χ_0 = 1` in the orthonormality relation over the Weyl chamber. -/
+/-- On the character of $`\operatorname{Sym}^d(\mathbb{C}^2)` the Weyl-chamber functional is
+$`\delta_{d_0}`: this is the pairing against $`\chi_0 = 1` in the orthonormality relation over the
+Weyl chamber. -/
 private theorem weylFunctional_symPowerCharacter (d : ℕ) :
     weylFunctional (symPowerCharacter d) = if d = 0 then 1 else 0 := by
   have h := character_symPower_orthonormal_torusExp d 0
@@ -135,14 +142,16 @@ private theorem weylFunctional_symPowerCharacter (d : ℕ) :
 
 /-! ### The Weyl integration formula -/
 
-/-- **The Weyl integration formula for `SU(2)`.** For a continuous class function `f` on `SU(2)`,
-the integral of `f` against the Haar probability measure is the integral over the Weyl chamber
-`[0, π]` of the maximal torus against the Weyl density `(2π)⁻¹ · 4 sin²θ dθ`:
+/-- *The Weyl integration formula for $`\operatorname{SU}(2)`.* For a continuous class function
+{lean}`f` on $`\operatorname{SU}(2)`, the integral of {lean}`f` against the Haar probability measure
+is the integral over the Weyl chamber $`[0, \pi]` of the maximal torus against the Weyl density
+$`(2\pi)^{-1} \cdot 4 \sin^2\theta \, d\theta`:
 
-`∫ f dμ = (2π)⁻¹ ∫₀^π f (diag (e^{iθ}, e^{-iθ})) · 4 sin²θ dθ`.
+$`\int f \, d\mu = (2\pi)^{-1} \int_0^\pi f(\operatorname{diag}(e^{i\theta}, e^{-i\theta})) \cdot 4 \sin^2\theta \, d\theta`.
 
-The Weyl factor `4 sin²θ = |e^{iθ} - e^{-iθ}|²` is the squared modulus of the Weyl denominator,
-and the density has total mass one (`TauCeti.SU2.weyl_integration_formula_normalized`). -/
+The Weyl factor $`4 \sin^2\theta = |e^{i\theta} - e^{-i\theta}|^2` is the squared modulus of the
+Weyl denominator, and the density has total mass one
+({name}`TauCeti.SU2.weyl_integration_formula_normalized`). -/
 theorem weyl_integration_formula {f : SU2 → ℂ} (hf : Continuous f)
     (hconj : ∀ u g : SU2, f (u * g * u⁻¹) = f g) :
     ∫ g, f g ∂haarProb SU2 = (1 / (2 * Real.pi) : ℂ) *
@@ -162,11 +171,12 @@ theorem weyl_integration_formula {f : SU2 → ℂ} (hf : Continuous f)
     haarAverage_apply, sub_eq_zero] at hD
   exact hD.trans (weylFunctional_apply F)
 
-/-- **The characters of `SU(2)` are orthonormal against Haar measure:**
-`∫ χ_m · conj χ_n dμ = δ_{mn}` for the characters `χ_d` of the symmetric powers `Symᵈ(ℂ²)`.
+/-- *The characters of $`\operatorname{SU}(2)` are orthonormal against Haar measure:*
+$`\int \chi_m \cdot \overline{\chi_n} \, d\mu = \delta_{mn}` for the characters $`\chi_d` of the
+symmetric powers $`\operatorname{Sym}^d(\mathbb{C}^2)`.
 
-The Weyl integration formula `TauCeti.SU2.weyl_integration_formula` moves the integral to the
-Weyl chamber, where it is `TauCeti.SU2.character_symPower_orthonormal_torusExp`. -/
+The Weyl integration formula {name}`TauCeti.SU2.weyl_integration_formula` moves the integral to the
+Weyl chamber, where it is {name}`TauCeti.SU2.character_symPower_orthonormal_torusExp`. -/
 @[simp]
 theorem integral_character_symPower_mul_conj (m n : ℕ) :
     ∫ g, (symPower m).character g * (starRingEnd ℂ) ((symPower n).character g) ∂haarProb SU2

@@ -13,6 +13,9 @@ public import TauCeti.RingTheory.GradedAlgebra.Homogeneous.Quotient
 public import TauCeti.RingTheory.TwoSidedIdeal.Homogeneous
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Basis
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Isomorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The zigzag relations are homogeneous and the induced grading
@@ -20,52 +23,53 @@ public import TauCeti.RepresentationTheory.Quiver.Zigzag.Isomorphism
 Every zigzag relator of a simple graph is homogeneous for the path-length grading of the path
 algebra of the doubled quiver: the two quadratic families sit in degree two, and each long
 generator is a single path, homogeneous of its own length. Consequently both relation ideals of
-`TauCeti.RepresentationTheory.Quiver.Zigzag.Relations` are homogeneous ideals.
+{module}`TauCeti.RepresentationTheory.Quiver.Zigzag.Relations` are homogeneous ideals.
 
 Because the relation ideals are homogeneous, the generic descent
-`TauCeti.RingTheory.GradedAlgebra.Homogeneous.Quotient` applies to them: the relation quotient
-carries the induced grading `TauCeti.zigzagGrade`, this file packages its graded-algebra
-structure, and it computes the concrete pieces.
+{module}`TauCeti.RingTheory.GradedAlgebra.Homogeneous.Quotient` applies to them: the relation
+quotient carries the induced grading {forward}`TauCeti.zigzagGrade`, this file packages its
+graded-algebra structure, and it computes the concrete pieces.
 
 ## Main definitions
 
-* `TauCeti.zigzagGrade`: the induced degree-`n` piece on the relation quotient, the descent of
-  `TauCeti.PathAlgebra.grade` along the quotient map.
-* `TauCeti.zigzagIntegerGrade`: the same grading extended by zero to integer degrees.
-* `TauCeti.zigzagGradedAlgebra`: **the zigzag relation quotient is a graded algebra** for the
+* {forward}`TauCeti.zigzagGrade`: the induced degree-$`n` piece on the relation quotient, the
+  descent of {name}`TauCeti.PathAlgebra.grade` along the quotient map.
+* {forward}`TauCeti.zigzagIntegerGrade`: the same grading extended by zero to integer degrees.
+* {forward}`TauCeti.zigzagGradedAlgebra`: *the zigzag relation quotient is a graded algebra* for the
   induced path-length grading.
-* `TauCeti.zigzagIntegerGradedAlgebra`: the same graded-algebra structure after extension to
-  integer degrees.
+* {forward}`TauCeti.zigzagIntegerGradedAlgebra`: the same graded-algebra structure after extension
+  to integer degrees.
 
 ## Main results
 
-* `TauCeti.DoubledQuiver.backtrackElem_mem_grade_two`: a backtrack has degree two.
-* `TauCeti.IsZigzagRelator.isHomogeneousElem` and
-  `TauCeti.IsQuadraticZigzagRelator.mem_grade_two`: the relators are homogeneous, the quadratic
-  ones in degree two.
-* `TauCeti.isHomogeneous_zigzagIdeal` and `TauCeti.isHomogeneous_quadraticZigzagIdeal`: **the
-  relation ideals are homogeneous.**
-* `TauCeti.mem_zigzagGrade_iff`: a graded piece consists of the classes of the homogeneous
+* {forward}`TauCeti.DoubledQuiver.backtrackElem_mem_grade_two`: a backtrack has degree two.
+* {forward}`TauCeti.IsZigzagRelator.isHomogeneousElem` and
+  {forward}`TauCeti.IsQuadraticZigzagRelator.mem_grade_two`: the relators are homogeneous, the
+  quadratic ones in degree two.
+* {forward}`TauCeti.isHomogeneous_zigzagIdeal` and
+  {forward}`TauCeti.isHomogeneous_quadraticZigzagIdeal`: *the relation ideals are homogeneous.*
+* {forward}`TauCeti.mem_zigzagGrade_iff`: a graded piece consists of the classes of the homogeneous
   elements of its degree.
-* `TauCeti.isInternal_zigzagGrade`: **the quotient is the internal direct sum of its graded
-  pieces**, the comparison of the direct-sum graded algebra with the ungraded quotient.
-* `TauCeti.zigzagGrade_zero_eq_span_range_vertexIdempotent`,
-  `TauCeti.zigzagGrade_one_eq_span_range_ofArrow` and
-  `TauCeti.zigzagGrade_two_eq_span_range_zigzagVolume`: the concrete pieces, spanned by the
+* {forward}`TauCeti.isInternal_zigzagGrade`: *the quotient is the internal direct sum of its graded
+  pieces*, the comparison of the direct-sum graded algebra with the ungraded quotient.
+* {forward}`TauCeti.zigzagGrade_zero_eq_span_range_vertexIdempotent`,
+  {forward}`TauCeti.zigzagGrade_one_eq_span_range_ofArrow` and
+  {forward}`TauCeti.zigzagGrade_two_eq_span_range_zigzagVolume`: the concrete pieces, spanned by the
   vertex idempotent classes, the arrow classes, and the volume classes respectively.
-* `TauCeti.zigzagGrade_eq_bot_of_three_le`: every piece of degree at least three vanishes.
-* `TauCeti.isInternal_zigzagIntegerGrade`: the extension by zero to integer degrees is still an
-  internal direct sum, so it is an integer grading of the quotient.
-* `TauCeti.zigzagBasis_mem_zigzagIntegerGrade`: each member of the vertex-arrow-volume basis is
-  homogeneous of its path-length degree `TauCeti.zigzagBasisDegree`.
-* `TauCeti.zigzagBasis_coord_eq_zero_of_mem_zigzagIntegerGrade`: the coordinate of a member of the
-  basis vanishes on every piece of degree other than its own.
-* `TauCeti.zigzagBasis_coord_koszulTwist`: the Koszul twist of parameter `q` of the path-length
-  grading scales the coordinate of a member of the basis of degree `e` by `(-1)^(q e)`.
+* {forward}`TauCeti.zigzagGrade_eq_bot_of_three_le`: every piece of degree at least three vanishes.
+* {forward}`TauCeti.isInternal_zigzagIntegerGrade`: the extension by zero to integer degrees is
+  still an internal direct sum, so it is an integer grading of the quotient.
+* {forward}`TauCeti.zigzagBasis_mem_zigzagIntegerGrade`: each member of the vertex-arrow-volume
+  basis is homogeneous of its path-length degree {forward}`TauCeti.zigzagBasisDegree`.
+* {forward}`TauCeti.zigzagBasis_coord_eq_zero_of_mem_zigzagIntegerGrade`: the coordinate of a member
+  of the basis vanishes on every piece of degree other than its own.
+* {forward}`TauCeti.zigzagBasis_coord_koszulTwist`: the Koszul twist of parameter $`q` of the
+  path-length grading scales the coordinate of a member of the basis of degree $`e` by
+  $`(-1)^{q e}`.
 
 ## References
 
-See Huerfano--Khovanov, *A category for the adjoint representation*, Section 3.
+See Huerfano--Khovanov, _A category for the adjoint representation_, Section 3.
 -/
 
 public section
@@ -85,7 +89,7 @@ theorem DoubledQuiver.backtrackElem_mem_grade_two (k : Type w) [Semiring k] {V :
 
 variable (k : Type w) [CommRing k] {V : Type u} (G : SimpleGraph V)
 
-/-- **The quadratic zigzag relators sit in degree two**: a non-returning length-two path is a
+/-- *The quadratic zigzag relators sit in degree two*: a non-returning length-two path is a
 single basis path of length two, and a difference of two length-two backtracks is a difference of
 two such. -/
 theorem IsQuadraticZigzagRelator.mem_grade_two {x : pathAlgebra k (DoubledQuiver G)}
@@ -101,7 +105,7 @@ theorem IsQuadraticZigzagRelator.isHomogeneousElem {x : pathAlgebra k (DoubledQu
     SetLike.IsHomogeneousElem (grade k (DoubledQuiver G)) x :=
   ⟨2, IsQuadraticZigzagRelator.mem_grade_two k G hx⟩
 
-/-- **The uniform zigzag relators are homogeneous**: the quadratic ones in degree two, and each
+/-- *The uniform zigzag relators are homogeneous*: the quadratic ones in degree two, and each
 long generator in the degree its own length names. -/
 theorem IsZigzagRelator.isHomogeneousElem {x : pathAlgebra k (DoubledQuiver G)}
     (hx : IsZigzagRelator k G x) : SetLike.IsHomogeneousElem (grade k (DoubledQuiver G)) x := by
@@ -111,14 +115,14 @@ theorem IsZigzagRelator.isHomogeneousElem {x : pathAlgebra k (DoubledQuiver G)}
 
 variable [Finite V]
 
-/-- **The quadratic relation ideal is homogeneous** for the path-length grading. -/
+/-- *The quadratic relation ideal is homogeneous* for the path-length grading. -/
 theorem isHomogeneous_quadraticZigzagIdeal :
     (quadraticZigzagIdeal k G).asIdeal.IsHomogeneous (grade k (DoubledQuiver G)) := by
   rw [quadraticZigzagIdeal_eq_span]
   exact TwoSidedIdeal.homogeneous_span _ fun _ hx =>
     IsQuadraticZigzagRelator.isHomogeneousElem k G hx
 
-/-- **The uniform relation ideal is homogeneous** for the path-length grading. This is the
+/-- *The uniform relation ideal is homogeneous* for the path-length grading. This is the
 condition needed to descend the grading to the zigzag quotient. -/
 theorem isHomogeneous_zigzagIdeal :
     (zigzagIdeal k G).asIdeal.IsHomogeneous (grade k (DoubledQuiver G)) := by
@@ -129,13 +133,13 @@ theorem isHomogeneous_zigzagIdeal :
 
 open DoubledQuiver
 
-/-- **The induced grading on the zigzag relation quotient**: the degree-`n` piece is the image of
-the degree-`n` piece of the path-length grading of the path algebra of the doubled quiver under
-the quotient map. Multiplication adds degrees for any relation ideal
-(`TauCeti.GradedAlgebra.quotientPiece_mul_quotientPiece_le`); because the relation ideal is
-homogeneous (`TauCeti.isHomogeneous_zigzagIdeal`), `TauCeti.isInternal_zigzagGrade` also holds,
-comparing the direct sum of the pieces with the quotient itself rather than with a separate graded
-copy. -/
+/-- *The induced grading on the zigzag relation quotient*: the degree-{lean}`n` piece is the image
+of the degree-{lean}`n` piece of the path-length grading of the path algebra of the doubled quiver
+under the quotient map. Multiplication adds degrees for any relation ideal
+({name}`TauCeti.GradedAlgebra.quotientPiece_mul_quotientPiece_le`); because the relation ideal is
+homogeneous ({name}`TauCeti.isHomogeneous_zigzagIdeal`), {forward}`TauCeti.isInternal_zigzagGrade`
+also holds, comparing the direct sum of the pieces with the quotient itself rather than with a
+separate graded copy. -/
 noncomputable def zigzagGrade (n : ℕ) : Submodule k (nonisolatedZigzagQuotient k G) :=
   TauCeti.GradedAlgebra.quotientPiece (grade k (DoubledQuiver G)) (zigzagIdeal k G).asIdeal n
 
@@ -172,7 +176,7 @@ theorem nonisolatedZigzagQuotientEquiv_mem_zigzagGrade_iff
     rw [nonisolatedZigzagQuotientEquiv_zigzagMk]
     exact zigzagMk_mem_zigzagGrade k H ((pathAlgebraEquiv_mem_grade_iff k e).mpr hy)
 
-/-- **The quotient is the internal direct sum of its graded pieces**: this is the comparison of
+/-- *The quotient is the internal direct sum of its graded pieces*: this is the comparison of
 the direct-sum graded algebra with the ungraded quotient, in the internal sense in which the pieces
 are submodules of the quotient itself rather than a separate graded copy. -/
 theorem isInternal_zigzagGrade :
@@ -180,22 +184,22 @@ theorem isInternal_zigzagGrade :
   TauCeti.GradedAlgebra.isInternal_quotientPiece (grade k (DoubledQuiver G))
     (zigzagIdeal k G).asIdeal (isHomogeneous_zigzagIdeal k G)
 
-/-- Multiplication adds degrees in the induced grading: the product of a degree-`m` class and a
-degree-`n` class lies in degree `m + n`. -/
+/-- Multiplication adds degrees in the induced grading: the product of a degree-{lean}`m` class and
+a degree-{lean}`n` class lies in degree $`m + n`. -/
 theorem mul_mem_zigzagGrade {m n : ℕ} {x y : nonisolatedZigzagQuotient k G}
     (hx : x ∈ zigzagGrade k G m) (hy : y ∈ zigzagGrade k G n) :
     x * y ∈ zigzagGrade k G (m + n) :=
   TauCeti.GradedAlgebra.mul_mem_quotientPiece _ _ hx hy
 
-/-- **The zigzag relation quotient is a graded algebra** for the induced path-length grading.
+/-- *The zigzag relation quotient is a graded algebra* for the induced path-length grading.
 This is kept as a definition rather than an instance so that callers choose when to introduce it
-locally; see `TauCeti.GradedAlgebra.gradedAlgebraQuotientPiece`. -/
+locally; see {name}`TauCeti.GradedAlgebra.gradedAlgebraQuotientPiece`. -/
 @[instance_reducible]
 noncomputable def zigzagGradedAlgebra : GradedAlgebra (zigzagGrade k G) :=
   TauCeti.GradedAlgebra.gradedAlgebraQuotientPiece (grade k (DoubledQuiver G))
     (zigzagIdeal k G).asIdeal (isHomogeneous_zigzagIdeal k G)
 
-/-- **Degree zero is spanned by the vertex idempotent classes.** -/
+/-- *Degree zero is spanned by the vertex idempotent classes.* -/
 theorem zigzagGrade_zero_eq_span_range_vertexIdempotent :
     zigzagGrade k G 0 =
       Submodule.span k
@@ -212,7 +216,7 @@ theorem zigzagGrade_zero_eq_span_range_vertexIdempotent :
     rintro z ⟨i, rfl⟩
     exact zigzagMk_mem_zigzagGrade k G (PathAlgebra.vertexIdempotent_mem_grade_zero _)
 
-/-- **Degree one is spanned by the arrow classes**, one for each dart of the graph. -/
+/-- *Degree one is spanned by the arrow classes*, one for each dart of the graph. -/
 theorem zigzagGrade_one_eq_span_range_ofArrow :
     zigzagGrade k G 1 =
       Submodule.span k (Set.range fun d : G.Dart =>
@@ -237,7 +241,7 @@ theorem zigzagGrade_one_eq_span_range_ofArrow :
     rintro e ⟨d, rfl⟩
     exact zigzagMk_mem_zigzagGrade k G (PathAlgebra.ofArrow_mem_grade_one _)
 
-/-- **Degree two is spanned by the volume classes**: every length-two path either does not return,
+/-- *Degree two is spanned by the volume classes*: every length-two path either does not return,
 and dies, or returns to its source, and equals a backtrack there. -/
 theorem zigzagGrade_two_eq_span_range_zigzagVolume :
     zigzagGrade k G 2 =
@@ -287,8 +291,8 @@ theorem zigzagGrade_eq_bot_of_three_le {n : ℕ} (hn : 3 ≤ n) : zigzagGrade k 
 
 /-! ### Integer-indexed grading -/
 
-/-- The path-length grading of the zigzag relation quotient, extended by zero from `ℕ` to `ℤ`.
-This signed indexing is needed to state every internal grading shift. -/
+/-- The path-length grading of the zigzag relation quotient, extended by zero from $`\mathbb{N}` to
+$`\mathbb{Z}`. This signed indexing is needed to state every internal grading shift. -/
 noncomputable def zigzagIntegerGrade (d : ℤ) :
     Submodule k (nonisolatedZigzagQuotient k G) :=
   Graded.extendByZero (zigzagGrade k G) d
@@ -309,13 +313,14 @@ theorem zigzagIntegerGrade_eq_bot_of_three_le {d : ℤ} (hd : 3 ≤ d) :
   obtain ⟨n, rfl⟩ := Int.eq_ofNat_of_zero_le (by omega : 0 ≤ d)
   rw [zigzagIntegerGrade_ofNat, zigzagGrade_eq_bot_of_three_le k G (by omega)]
 
-/-- **The integer extension of the path-length grading is an internal direct sum**: the pieces
-in nonnegative degrees are those of `TauCeti.zigzagGrade`, and those in negative degrees vanish. -/
+/-- *The integer extension of the path-length grading is an internal direct sum*: the pieces in
+nonnegative degrees are those of {name}`TauCeti.zigzagGrade`, and those in negative degrees vanish.
+-/
 theorem isInternal_zigzagIntegerGrade : DirectSum.IsInternal (zigzagIntegerGrade k G) :=
   Graded.isInternal_extendByZero_iff.2 (isInternal_zigzagGrade k G)
 
-/-- **The zigzag relation quotient is an integer-graded algebra** for the path-length grading
-indexed by `ℤ`, extended by zero in negative degrees. -/
+/-- *The zigzag relation quotient is an integer-graded algebra* for the path-length grading
+indexed by $`\mathbb{Z}`, extended by zero in negative degrees. -/
 @[instance_reducible]
 noncomputable def zigzagIntegerGradedAlgebra : GradedAlgebra (zigzagIntegerGrade k G) :=
   let _ := zigzagGradedAlgebra k G
@@ -368,7 +373,7 @@ theorem zigzagBasis_mem_zigzagIntegerGrade (hns : ∀ i : V, ∃ j, G.Adj i j)
   · rw [zigzagBasis_apply, zigzagBasisFun_inr_inr]
     exact zigzagVolume_mem_zigzagIntegerGrade_two k G i
 
-/-- **A coordinate vanishes off its degree**: the coordinate of a member of the
+/-- *A coordinate vanishes off its degree*: the coordinate of a member of the
 vertex-arrow-volume basis vanishes on the homogeneous pieces of every other degree, which are
 spanned by the other members of the basis. -/
 theorem zigzagBasis_coord_eq_zero_of_mem_zigzagIntegerGrade (hns : ∀ i : V, ∃ j, G.Adj i j)
@@ -411,7 +416,7 @@ theorem zigzagBasis_coord_eq_zero_of_mem_zigzagIntegerGrade (hns : ∀ i : V, �
     rw [zigzagGrade_eq_bot_of_three_le k G (by omega)]
     exact bot_le
 
-/-- **An arrow coordinate vanishes off degree one**: the pieces of degree other than one are
+/-- *An arrow coordinate vanishes off degree one*: the pieces of degree other than one are
 spanned by vertex idempotents and volume classes, which have no arrow component. -/
 theorem zigzagBasis_coord_dart_eq_zero_of_mem_zigzagIntegerGrade (hns : ∀ i : V, ∃ j, G.Adj i j)
     (d : G.Dart) {e : ℤ} (he : e ≠ 1) {x : nonisolatedZigzagQuotient k G}
@@ -419,7 +424,7 @@ theorem zigzagBasis_coord_dart_eq_zero_of_mem_zigzagIntegerGrade (hns : ∀ i : 
     (zigzagBasis k G hns).coord (.inr (.inl d)) x = 0 :=
   zigzagBasis_coord_eq_zero_of_mem_zigzagIntegerGrade k G hns _ he hx
 
-/-- **A vertex coordinate vanishes off degree zero**: the pieces of nonzero degree are spanned by
+/-- *A vertex coordinate vanishes off degree zero*: the pieces of nonzero degree are spanned by
 arrows and volume classes, which have no vertex-idempotent component. -/
 theorem zigzagBasis_coord_vertex_eq_zero_of_mem_zigzagIntegerGrade
     (hns : ∀ i : V, ∃ j, G.Adj i j) (i : V) {e : ℤ} (he : e ≠ 0)
@@ -455,9 +460,9 @@ theorem koszulTwist_one_zigzagVolume (h𝒢 : 𝒢.piece = zigzagIntegerGrade k 
     (by rw [h𝒢]; exact zigzagVolume_mem_zigzagIntegerGrade_two k G v)]
   simp [Int.negOnePow_even 2 even_two]
 
-/-- **The coordinates of a Koszul twist.** For a grading whose pieces are the path-length pieces,
-the Koszul twist of parameter `q` scales the coordinate of a member of the vertex-arrow-volume basis
-of degree `e` by `(-1)^(q e)`. -/
+/-- *The coordinates of a Koszul twist.* For a grading whose pieces are the path-length pieces, the
+Koszul twist of parameter {lean}`q` scales the coordinate of a member of the vertex-arrow-volume
+basis of degree $`e` by $`(-1)^{q e}`. -/
 theorem zigzagBasis_coord_koszulTwist (h𝒢 : 𝒢.piece = zigzagIntegerGrade k G)
     (b : ZigzagBasisIndex G) (q : ℤ) (x : nonisolatedZigzagQuotient k G) :
     (zigzagBasis k G hns).coord b (𝒢.koszulTwist q x) =

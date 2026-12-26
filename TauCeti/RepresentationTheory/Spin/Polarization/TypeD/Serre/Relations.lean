@@ -7,34 +7,38 @@ module
 
 public import TauCeti.Algebra.Lie.Presentation.Serre
 public import TauCeti.RepresentationTheory.Spin.Polarization.TypeD.RootBivectors
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Serre relations for the type-D spin bivectors
 
-Let `P` be a polarization of a quadratic module and let `b` be a basis of its first isotropic
+Let $`P` be a polarization of a quadratic module and let $`b` be a basis of its first isotropic
 summand. This file proves that the integral positive, negative, and coroot Clifford products
-attached to the simple roots of type `Dₙ`, numbered as in `CartanMatrix.D n`, satisfy the complete
-Chevalley--Serre relations for `CartanMatrix.D n`. The computations are carried out for the
-Bourbaki-numbered representatives `typeDBourbakiRootBivector` and its companions, whose relations
-involve `CartanMatrix.D n i.rev j.rev`, and then transported.
+attached to the simple roots of type $`D_n`, numbered as in {forward_lean}`CartanMatrix.D n`,
+satisfy the complete Chevalley--Serre relations for {forward_lean}`CartanMatrix.D n`. The
+computations are carried out for the Bourbaki-numbered representatives
+{name (full := TauCeti.SpinPolarizationData.typeDBourbakiRootBivector)}`typeDBourbakiRootBivector`
+and its companions, whose relations involve
+{forward_lean}`CartanMatrix.D n (i : Fin n).rev (j : Fin n).rev`, and then transported.
 
-All relations are integral: they hold over an arbitrary commutative ring, including `ℤ` and
-rings of characteristic two. When `2` is invertible, the same generators lie in the canonical
+All relations are integral: they hold over an arbitrary commutative ring, including $`\mathbb{Z}`
+and rings of characteristic two. When $`2` is invertible, the same generators lie in the canonical
 quadratic Lie subalgebra and are packaged there as a second Serre system.
 
 ## Main results
 
-* `TauCeti.SpinPolarizationData.isSerreSystem_typeDSimpleRootBivector`: the integral Clifford
-  products form a type-`D` Serre system in the ambient Clifford algebra.
-* `TauCeti.SpinPolarizationData.isSerreSystem_typeDSimpleRootBivector_quadraticLieSubalgebra`:
-  when `2` is invertible, the corresponding subtype-valued system in the quadratic Lie
-  subalgebra.
+* {forward}`TauCeti.SpinPolarizationData.isSerreSystem_typeDSimpleRootBivector`: the integral
+  Clifford products form a type-$`D` Serre system in the ambient Clifford algebra.
+* {forward}`TauCeti.SpinPolarizationData.isSerreSystem_typeDSimpleRootBivector_quadraticLieSubalgebra`:
+  when $`2` is invertible, the corresponding subtype-valued system in the quadratic Lie subalgebra.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate IV.
-* J.-P. Serre, *Complex Semisimple Lie Algebras*, Chapter VI, Appendix.
-* C. Chevalley, *The Algebraic Theory of Spinors*, Chapter II.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate IV.
+* J.-P. Serre, _Complex Semisimple Lie Algebras_, Chapter VI, Appendix.
+* C. Chevalley, _The Algebraic Theory of Spinors_, Chapter II.
 -/
 
 public section
@@ -66,7 +70,7 @@ private theorem ι_dualVector_mul_ι_dualVector_eq_zero_of_eq (i j : Fin n) (hij
 private noncomputable def diagonalProduct (i : Fin n) : CliffordAlgebra Q :=
   ι Q (b i : V) * ι Q (P.dualVector b i : V)
 
-/-- The common chain/fork shape underlying both orientations of the type-`D` root products. -/
+/-- The common chain/fork shape underlying both orientations of the type-$`D` root products. -/
 private noncomputable def typeDRootProduct (hn : 2 ≤ n) (x y : Fin n → V) (i : Fin n) :
     CliffordAlgebra Q :=
   if h : (i : ℕ) + 1 < n then
@@ -186,8 +190,8 @@ private theorem lie_diagonalProduct_typeDBourbakiNegativeRootBivector
         simp [h1]
       · simp [h1, h2]
 
-/-- The `j`-th positive root representative is an eigenvector of the `i`-th simple coroot with
-eigenvalue given by the type-`D` Cartan matrix. -/
+/-- The {lean}`j`-th positive root representative is an eigenvector of the {lean}`i`-th simple
+coroot with eigenvalue given by the type-$`D` Cartan matrix. -/
 @[simp]
 theorem lie_typeDBourbakiCorootBivector_typeDBourbakiRootBivector
     (hn : 4 ≤ n) (i j : Fin n) :
@@ -221,8 +225,8 @@ theorem lie_typeDBourbakiCorootBivector_typeDBourbakiRootBivector
     simp only [map_add, one_mul] at hcoeff
     rw [← add_smul, hcoeff]
 
-/-- The `j`-th negative root representative is an eigenvector of the `i`-th simple coroot with
-the negative type-`D` Cartan eigenvalue. -/
+/-- The {lean}`j`-th negative root representative is an eigenvector of the {lean}`i`-th simple
+coroot with the negative type-$`D` Cartan eigenvalue. -/
 @[simp]
 theorem lie_typeDBourbakiCorootBivector_typeDBourbakiNegativeRootBivector
     (hn : 4 ≤ n) (i j : Fin n) :
@@ -255,7 +259,7 @@ theorem lie_typeDBourbakiCorootBivector_typeDBourbakiNegativeRootBivector
     rw [← congrArg (algebraMap ℤ K) hdot]
     module
 
-/-- Positive and negative type-`D` simple-root representatives at distinct nodes commute. -/
+/-- Positive and negative type-$`D` simple-root representatives at distinct nodes commute. -/
 @[simp]
 theorem lie_typeDBourbakiRootBivector_typeDBourbakiNegativeRootBivector_of_ne
     (hn : 4 ≤ n) (i j : Fin n) (hij : i ≠ j) :
@@ -383,7 +387,7 @@ private theorem lie_typeDRootProduct_lie_typeDRootProduct
       · exact hxSq _
       · simp [hxx]
 
-/-- Applying the adjoint action of a positive type-`D` simple-root representative twice to any
+/-- Applying the adjoint action of a positive type-$`D` simple-root representative twice to any
 other positive simple-root representative gives zero. -/
 @[simp]
 theorem lie_typeDBourbakiRootBivector_lie_typeDBourbakiRootBivector
@@ -405,7 +409,7 @@ theorem lie_typeDBourbakiRootBivector_lie_typeDBourbakiRootBivector
   · intro k
     exact P.ι_dualVector_mul_ι_dualVector_eq_zero_of_eq b k k rfl
 
-/-- Applying the adjoint action of a negative type-`D` simple-root representative twice to any
+/-- Applying the adjoint action of a negative type-$`D` simple-root representative twice to any
 other negative simple-root representative gives zero. -/
 @[simp]
 theorem lie_typeDBourbakiNegativeRootBivector_lie_typeDBourbakiNegativeRootBivector
@@ -439,7 +443,7 @@ theorem lie_typeDBourbakiNegativeRootBivector_lie_typeDBourbakiNegativeRootBivec
       exact P.ι_basis_mul_ι_basis_eq_zero_of_eq b k k rfl
   simp only [lie_neg, neg_lie, neg_neg, hroot, neg_zero]
 
-/-- Whether two Bourbaki-numbered vertices are adjacent in the type-`D` Dynkin diagram. -/
+/-- Whether two Bourbaki-numbered vertices are adjacent in the type-$`D` Dynkin diagram. -/
 private def typeDAdjacent (n : ℕ) (i j : Fin n) : Prop :=
   ((i : ℕ) + 1 = j ∧ (j : ℕ) + 2 < n) ∨
     ((j : ℕ) + 1 = i ∧ (i : ℕ) + 2 < n) ∨
@@ -570,7 +574,7 @@ private theorem lie_typeDBourbakiNegativeRootBivector_of_not_adjacent
     exact P.ι_dualVector_mul_ι_dualVector_eq_zero_of_eq b k k rfl
   · exact hij
 
-/-- The higher Serre relation for the positive type-`D` spin representatives. -/
+/-- The higher Serre relation for the positive type-$`D` spin representatives. -/
 @[simp]
 theorem ad_pow_lie_typeDBourbakiRootBivector_typeDBourbakiRootBivector
     (hn : 4 ≤ n) (i j : Fin n) :
@@ -587,7 +591,7 @@ theorem ad_pow_lie_typeDBourbakiRootBivector_typeDBourbakiRootBivector
   · rw [ite_eq_right hij, pow_zero, one_apply_eq_self]
     exact P.lie_typeDBourbakiRootBivector_of_not_adjacent b hn i j hij
 
-/-- The higher Serre relation for the negative type-`D` spin representatives. -/
+/-- The higher Serre relation for the negative type-$`D` spin representatives. -/
 @[simp]
 theorem ad_pow_lie_typeDBourbakiNegativeRootBivector_typeDBourbakiNegativeRootBivector
     (hn : 4 ≤ n) (i j : Fin n) :
@@ -605,7 +609,7 @@ theorem ad_pow_lie_typeDBourbakiNegativeRootBivector_typeDBourbakiNegativeRootBi
   · rw [ite_eq_right hij, pow_zero, one_apply_eq_self]
     exact P.lie_typeDBourbakiNegativeRootBivector_of_not_adjacent b hn i j hij
 
-/-! ### The relations in the numbering of `CartanMatrix.D` -/
+/-! ### The relations in the numbering of {name}`CartanMatrix.D` -/
 
 /-- The simple coroot representatives commute over every commutative base ring. -/
 @[simp]
@@ -617,8 +621,8 @@ theorem lie_typeDSimpleCorootBivector_typeDSimpleCorootBivector
     typeDSimpleCorootBivector_eq, Fin.rev_rev] using
     P.lie_typeDBourbakiCorootBivector_typeDBourbakiCorootBivector b hn i.rev j.rev
 
-/-- The `j`-th positive root representative is an eigenvector of the `i`-th simple coroot with
-eigenvalue given by the type-`D` Cartan matrix. -/
+/-- The {lean}`j`-th positive root representative is an eigenvector of the {lean}`i`-th simple
+coroot with eigenvalue given by the type-$`D` Cartan matrix. -/
 @[simp]
 theorem lie_typeDSimpleCorootBivector_typeDSimpleRootBivector
     (hn : 4 ≤ n) (i j : Fin n) :
@@ -630,8 +634,8 @@ theorem lie_typeDSimpleCorootBivector_typeDSimpleRootBivector
     typeDSimpleCorootBivector_eq, Fin.rev_rev] using
     P.lie_typeDBourbakiCorootBivector_typeDBourbakiRootBivector b hn i.rev j.rev
 
-/-- The `j`-th negative root representative is an eigenvector of the `i`-th simple coroot with
-the negative type-`D` Cartan eigenvalue. -/
+/-- The {lean}`j`-th negative root representative is an eigenvector of the {lean}`i`-th simple
+coroot with the negative type-$`D` Cartan eigenvalue. -/
 @[simp]
 theorem lie_typeDSimpleCorootBivector_typeDSimpleNegativeRootBivector
     (hn : 4 ≤ n) (i j : Fin n) :
@@ -643,7 +647,7 @@ theorem lie_typeDSimpleCorootBivector_typeDSimpleNegativeRootBivector
     typeDSimpleCorootBivector_eq, Fin.rev_rev] using
     P.lie_typeDBourbakiCorootBivector_typeDBourbakiNegativeRootBivector b hn i.rev j.rev
 
-/-- Positive and negative type-`D` simple-root representatives at distinct nodes commute. -/
+/-- Positive and negative type-$`D` simple-root representatives at distinct nodes commute. -/
 @[simp]
 theorem lie_typeDSimpleRootBivector_typeDSimpleNegativeRootBivector_of_ne
     (hn : 4 ≤ n) (i j : Fin n) (hij : i ≠ j) :
@@ -654,7 +658,7 @@ theorem lie_typeDSimpleRootBivector_typeDSimpleNegativeRootBivector_of_ne
     P.lie_typeDBourbakiRootBivector_typeDBourbakiNegativeRootBivector_of_ne b hn i.rev j.rev
       (Fin.rev_injective.ne hij)
 
-/-- Applying the adjoint action of a positive type-`D` simple-root representative twice to any
+/-- Applying the adjoint action of a positive type-$`D` simple-root representative twice to any
 other positive simple-root representative gives zero. -/
 @[simp]
 theorem lie_typeDSimpleRootBivector_lie_typeDSimpleRootBivector
@@ -666,7 +670,7 @@ theorem lie_typeDSimpleRootBivector_lie_typeDSimpleRootBivector
     typeDSimpleCorootBivector_eq, Fin.rev_rev] using
     P.lie_typeDBourbakiRootBivector_lie_typeDBourbakiRootBivector b hn i.rev j.rev
 
-/-- Applying the adjoint action of a negative type-`D` simple-root representative twice to any
+/-- Applying the adjoint action of a negative type-$`D` simple-root representative twice to any
 other negative simple-root representative gives zero. -/
 @[simp]
 theorem lie_typeDSimpleNegativeRootBivector_lie_typeDSimpleNegativeRootBivector
@@ -678,7 +682,7 @@ theorem lie_typeDSimpleNegativeRootBivector_lie_typeDSimpleNegativeRootBivector
     typeDSimpleCorootBivector_eq, Fin.rev_rev] using
     P.lie_typeDBourbakiNegativeRootBivector_lie_typeDBourbakiNegativeRootBivector b hn i.rev j.rev
 
-/-- The higher Serre relation for the positive type-`D` spin representatives. -/
+/-- The higher Serre relation for the positive type-$`D` spin representatives. -/
 @[simp]
 theorem ad_pow_lie_typeDSimpleRootBivector_typeDSimpleRootBivector
     (hn : 4 ≤ n) (i j : Fin n) :
@@ -691,7 +695,7 @@ theorem ad_pow_lie_typeDSimpleRootBivector_typeDSimpleRootBivector
     typeDSimpleCorootBivector_eq, Fin.rev_rev] using
     P.ad_pow_lie_typeDBourbakiRootBivector_typeDBourbakiRootBivector b hn i.rev j.rev
 
-/-- The higher Serre relation for the negative type-`D` spin representatives. -/
+/-- The higher Serre relation for the negative type-$`D` spin representatives. -/
 @[simp]
 theorem ad_pow_lie_typeDSimpleNegativeRootBivector_typeDSimpleNegativeRootBivector
     (hn : 4 ≤ n) (i j : Fin n) :
@@ -705,8 +709,8 @@ theorem ad_pow_lie_typeDSimpleNegativeRootBivector_typeDSimpleNegativeRootBivect
     P.ad_pow_lie_typeDBourbakiNegativeRootBivector_typeDBourbakiNegativeRootBivector b hn
       i.rev j.rev
 
-/-- The coroot and root representatives of the type-`D` spin representation, numbered as in
-`CartanMatrix.D n`,
+/-- The coroot and root representatives of the type-$`D` spin representation, numbered as in
+{lean}`CartanMatrix.D n`,
 satisfy the complete Chevalley--Serre relations over every commutative ring. -/
 theorem isSerreSystem_typeDSimpleRootBivector (hn : 4 ≤ n) :
     TauCeti.IsSerreSystem K (CartanMatrix.D n)
@@ -728,7 +732,7 @@ theorem isSerreSystem_typeDSimpleRootBivector (hn : 4 ≤ n) :
 
 variable [Invertible (2 : K)]
 
-/-- The canonical subtype-valued type-`D` Serre system in the quadratic Clifford Lie
+/-- The canonical subtype-valued type-$`D` Serre system in the quadratic Clifford Lie
 subalgebra. -/
 theorem isSerreSystem_typeDSimpleRootBivector_quadraticLieSubalgebra (hn : 4 ≤ n) :
     TauCeti.IsSerreSystem K (CartanMatrix.D n)

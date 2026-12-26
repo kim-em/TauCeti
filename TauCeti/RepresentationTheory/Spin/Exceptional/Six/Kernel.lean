@@ -9,13 +9,16 @@ public import TauCeti.RepresentationTheory.Spin.Exceptional.Six.ExteriorSquare
 public import TauCeti.LinearAlgebra.ExteriorPower.Kernel
 import Mathlib.Data.Set.Card
 
+set_option doc.verso true
+
 /-!
 # The kernel of the six-dimensional exterior-square representation
 
-The exterior-square action of `SL₄` on `⋀²(K⁴)` has kernel the scalar matrices `±1`. Over a
-domain of characteristic different from two this kernel has order two. Thus the exterior-square
-orthogonal representation has the same central kernel as the vector representation of `Spin₆`;
-the kernel computation is needed to compare these two realizations of the double cover.
+The exterior-square action of $`\operatorname{SL}_4` on $`\bigwedge^2(K^4)` has kernel the scalar
+matrices $`\pm1`. Over a domain of characteristic different from two this kernel has order two. Thus
+the exterior-square orthogonal representation has the same central kernel as the vector
+representation of $`\operatorname{Spin}_6`; the kernel computation is needed to compare these two
+realizations of the double cover.
 
 The kernel characterization also holds in characteristic two, where the two scalar matrices
 coincide. We use the basis criterion for the kernel of an exterior-square action, rather than
@@ -23,7 +26,7 @@ computing all the two-by-two minors of a four-by-four matrix.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course* (1991), Lecture 20.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_ (1991), Lecture 20.
 -/
 
 public section
@@ -32,8 +35,8 @@ namespace TauCeti
 
 variable (K : Type*) [CommRing K] [IsDomain K]
 
-/-- The kernel of the exterior-square orthogonal action of `SL₄` consists of the scalar
-matrices `±1`. In characteristic two these are the same matrix. -/
+/-- The kernel of the exterior-square orthogonal action of $`\operatorname{SL}_4` consists of the
+scalar matrices $`\pm1`. In characteristic two these are the same matrix. -/
 @[simp]
 theorem spinSixSpecialLinearToIsometryGroup_eq_one_iff
     (g : Matrix.SpecialLinearGroup (Fin 4) K) :
@@ -61,7 +64,7 @@ theorem spinSixSpecialLinearToIsometryGroup_eq_one_iff
   simp only [← Matrix.toLin'_apply', ← h1, ← map_neg, Matrix.toLin'.injective.eq_iff]
 
 /-- Away from characteristic two, the kernel of the exterior-square orthogonal action of
-`SL₄` has exactly two elements. -/
+$`\operatorname{SL}_4` has exactly two elements. -/
 theorem card_ker_spinSixSpecialLinearToIsometryGroup [NeZero (2 : K)] :
     Nat.card (spinSixSpecialLinearToIsometryGroup K).ker = 2 := by
   classical

@@ -10,52 +10,66 @@ public import TauCeti.RepresentationTheory.OfMulAction.Coset.Lift
 public import TauCeti.RepresentationTheory.Smooth.Category
 import TauCeti.Algebra.MonoidAlgebra.Basic
 import TauCeti.RepresentationTheory.Intertwining
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The centre of the category of smooth representations
 
-For a commutative ring `A` and a topological group `G`, the *smooth centre*
-`TauCeti.SmoothCenter A G` is the centre `CatCenter (SmoothRep A G)` of the category of smooth
-representations: the endomorphisms `z` of the identity functor, a family of intertwining maps
-`z_V : V → V` commuting with every morphism. It is a commutative ring, written `Z(G, A)`, and an
-`A`-algebra through the scalar endomorphisms `a ↦ (v ↦ a • v)`, as is the centre of any linear
-category (`TauCeti.CategoryTheory.Center.Linear`). Mathlib's `CatCenter.app`,
-`CatCenter.naturality` and `CatCenter.ext` give evaluation, commutation with morphisms (here
-`TauCeti.SmoothCenter.naturality_apply`, on every vector) and equality tested on every object (here
-`TauCeti.SmoothCenter.ext`, on every vector), and Mathlib's action of
-`CatCenter C` on morphisms (`CatCenter.smul_eq`, `CatCenter.smul_eq'`) is the action of `Z(G, A)`
-on `Hom_G(V, W)`, compatible from both sides.
+For a commutative ring $`A` and a topological group $`G`, the _smooth centre_
+{forward}`TauCeti.SmoothCenter` of $`A` and $`G` is the centre
+$`\operatorname{CatCenter}(\operatorname{SmoothRep}(A, G))` of the category of smooth
+representations: the endomorphisms $`z` of the identity functor, a family of intertwining maps
+$`z_V : V \to V` commuting with every morphism. It is a commutative ring, written $`Z(G, A)`, and an
+$`A`-algebra through the scalar endomorphisms $`a \mapsto (v \mapsto a \cdot v)`, as is the centre
+of any linear category ({module}`TauCeti.CategoryTheory.Center.Linear`). Mathlib's
+{name (full := CategoryTheory.CatCenter.app)}`CatCenter.app`,
+{name (full := CategoryTheory.CatCenter.naturality)}`CatCenter.naturality` and
+{name (full := CategoryTheory.CatCenter.ext)}`CatCenter.ext` give evaluation, commutation with
+morphisms (here {forward}`TauCeti.SmoothCenter.naturality_apply`, on every vector) and equality
+tested on every object (here {forward}`TauCeti.SmoothCenter.ext`, on every vector), and Mathlib's
+action of $`\operatorname{CatCenter}(C)` on morphisms
+({name (full := CategoryTheory.CatCenter.smul_eq)}`CatCenter.smul_eq`,
+{name (full := CategoryTheory.CatCenter.smul_eq')}`CatCenter.smul_eq'`) is the action of $`Z(G, A)`
+on $`\operatorname{Hom}_G(V, W)`, compatible from both sides.
 
-An element of `Z(G, A)` restricts to subrepresentations and passes to quotients
-(`TauCeti.SmoothCenter.app_subtype`, `TauCeti.SmoothCenter.app_mkQ`). It is determined by its
-values on the permutation representations `A[G ⧸ U]` for `U` open
-(`TauCeti.SmoothCenter.ext_of_ofMulAction_quotient`), or, for locally profinite `G`, compact open
-(`TauCeti.SmoothCenter.ext_of_ofMulAction_quotient_isCompact`): a vector `v` fixed by `U` is the
-image of the coset `U` under the intertwining map `A[G ⧸ U] → V`, `g U ↦ ρ g v`. Both come from
-`TauCeti.SmoothCenter.ext_of_ofMulAction_quotient_of_exists_le_stabilizer`. On a `G`-invariant
-vector, and so on every trivial representation, `z` acts by a scalar `scalar z`
-(`TauCeti.SmoothCenter.app_apply_of_forall_eq`, `TauCeti.SmoothCenter.app_trivial_apply`), and
-`scalar` is an `A`-algebra homomorphism `Z(G, A) → A`. For a trivial group the smooth centre is
-`A` (`TauCeti.SmoothCenter.algEquivOfSubsingleton`).
+An element of $`Z(G, A)` restricts to subrepresentations and passes to quotients
+({forward}`TauCeti.SmoothCenter.app_subtype`, {forward}`TauCeti.SmoothCenter.app_mkQ`). It is
+determined by its values on the permutation representations $`A[G / U]` for $`U` open
+({forward}`TauCeti.SmoothCenter.ext_of_ofMulAction_quotient`), or, for locally profinite $`G`,
+compact open ({forward}`TauCeti.SmoothCenter.ext_of_ofMulAction_quotient_isCompact`): a vector $`v`
+fixed by $`U` is the image of the coset $`U` under the intertwining map $`A[G / U] \to V`,
+$`g U \mapsto \rho g v`. Both come from
+{forward}`TauCeti.SmoothCenter.ext_of_ofMulAction_quotient_of_exists_le_stabilizer`. On a
+$`G`-invariant vector, and so on every trivial representation, $`z` acts by a scalar
+{forward (full := TauCeti.SmoothCenter.scalar)}`scalar` of $`z`
+({forward}`TauCeti.SmoothCenter.app_apply_of_forall_eq`,
+{forward}`TauCeti.SmoothCenter.app_trivial_apply`), and
+{forward (full := TauCeti.SmoothCenter.scalar)}`scalar` is an $`A`-algebra homomorphism
+$`Z(G, A) \to A`. For a trivial group the smooth centre is $`A`
+({forward}`TauCeti.SmoothCenter.algEquivOfSubsingleton`).
 
-A central element `c` of the group algebra `A[G]` acts on every smooth representation by an
-intertwining map `v ↦ c • v`, and these maps commute with every morphism. This gives an
-`A`-algebra homomorphism `TauCeti.SmoothCenter.ofCenter` from the centre of `A[G]` to `Z(G, A)`;
-for a discrete group it is an isomorphism (`TauCeti.RepresentationTheory.Smooth.Center.Discrete`).
+A central element $`c` of the group algebra $`A[G]` acts on every smooth representation by an
+intertwining map $`v \mapsto c \cdot v`, and these maps commute with every morphism. This gives an
+$`A`-algebra homomorphism {forward}`TauCeti.SmoothCenter.ofCenter` from the centre of $`A[G]` to
+$`Z(G, A)`; for a discrete group it is an isomorphism
+({module -checked}`TauCeti.RepresentationTheory.Smooth.Center.Discrete`).
 
 ## Main definitions
 
-* `TauCeti.SmoothCenter A G`: the centre of the category `SmoothRep A G`, a commutative
-  `A`-algebra.
-* `TauCeti.SmoothCenter.scalar`: the `A`-algebra homomorphism sending `z` to the scalar by which
-  it acts on every trivial representation.
-* `TauCeti.SmoothCenter.algEquivOfSubsingleton`: for a trivial group, `A ≃ₐ[A] Z(G, A)`.
-* `TauCeti.SmoothCenter.ofCenter`: the `A`-algebra homomorphism from the centre of `A[G]` to the
-  smooth centre.
+* {forward}`TauCeti.SmoothCenter` of $`A` and $`G`: the centre of the category
+  $`\operatorname{SmoothRep}(A, G)`, a commutative $`A`-algebra.
+* {forward}`TauCeti.SmoothCenter.scalar`: the $`A`-algebra homomorphism sending $`z` to the scalar
+  by which it acts on every trivial representation.
+* {forward}`TauCeti.SmoothCenter.algEquivOfSubsingleton`: for a trivial group, an $`A`-algebra
+  isomorphism $`A \simeq Z(G, A)`.
+* {forward}`TauCeti.SmoothCenter.ofCenter`: the $`A`-algebra homomorphism from the centre of $`A[G]`
+  to the smooth centre.
 
 ## References
 
-* J. Bernstein, *Second adjointness for representations of reductive p-adic groups*, 1987
+* J. Bernstein, _Second adjointness for representations of reductive p-adic groups_, 1987
   manuscript, §1.8, p. 8 (the centre and its action on morphisms and extensions).
 -/
 
@@ -69,7 +83,7 @@ namespace TauCeti
 
 variable (A : Type u) [CommRing A] (G : Type v) [Group G] [TopologicalSpace G]
 
-/-- The **smooth centre** `Z(G, A)`: the centre `CatCenter (SmoothRep A G)` of the category of
+/-- The *smooth centre* $`Z(G, A)`: the centre {lean}`CatCenter (SmoothRep A G)` of the category of
 smooth representations, the ring of natural endomorphisms of its identity functor. -/
 abbrev SmoothCenter : Type _ :=
   CatCenter (SmoothRep.{w} A G)
@@ -78,7 +92,7 @@ namespace SmoothCenter
 
 variable {A G}
 
-/-- The image of `a : A` in the smooth centre acts on every smooth representation by `a`. -/
+/-- The image of $`a : A` in the smooth centre acts on every smooth representation by {lean}`a`. -/
 @[simp] lemma algebraMap_app_hom_hom_apply (a : A) (V : SmoothRep.{w} A G) (v : V.obj) :
     ((algebraMap A (SmoothCenter.{w} A G) a).app V).hom.hom v = a • v := by
   rw [CatCenter.algebraMap_app]
@@ -92,15 +106,16 @@ representation. -/
   CatCenter.ext _ _ fun V ↦ ObjectProperty.hom_ext _ <| Rep.hom_ext <|
     IntertwiningMap.ext <| LinearMap.ext (h V)
 
-/-- An element `z` of the smooth centre commutes with every morphism `f : V ⟶ W`, evaluated at a
-vector `x` of `V`: `CategoryTheory.NatTrans.naturality_apply`, stated with the intertwining maps
-`(z.app V).hom.hom` and `f.hom.hom` of the `SmoothRep` API. -/
+/-- An element {lean}`z` of the smooth centre commutes with every morphism
+$`f : V \longrightarrow W`, evaluated at a vector {lean}`x` of {lean}`V`:
+{name}`CategoryTheory.NatTrans.naturality_apply`, stated with the intertwining maps
+{lean}`(z.app V).hom.hom` and {lean}`f.hom.hom` of the {name}`SmoothRep` API. -/
 lemma naturality_apply (z : SmoothCenter.{w} A G) {V W : SmoothRep.{w} A G} (f : V ⟶ W)
     (x : V.obj) : (z.app W).hom.hom (f.hom.hom x) = f.hom.hom ((z.app V).hom.hom x) :=
   NatTrans.naturality_apply (End.asHom z) f x
 
-/-- **The centre restricts to subrepresentations**: on a subrepresentation `W` of a smooth
-representation `V`, an element `z` of the smooth centre acts as it acts on `V`. -/
+/-- *The centre restricts to subrepresentations*: on a subrepresentation {lean}`W` of a smooth
+representation {lean}`V`, an element {lean}`z` of the smooth centre acts as it acts on {lean}`V`. -/
 lemma app_subtype (z : SmoothCenter.{w} A G) {V : SmoothRep.{w} A G}
     (W : Subrepresentation V.obj.ρ) (x : W.toSubmodule) :
     ((z.app (SmoothRep.of W.toRepresentation)).hom.hom x : V.obj) = (z.app V).hom.hom x := by
@@ -109,9 +124,9 @@ lemma app_subtype (z : SmoothCenter.{w} A G) {V : SmoothRep.{w} A G}
   simpa using this.symm
 
 variable [SeparatelyContinuousMul G] in
-/-- **The centre passes to quotients**: on the quotient of a smooth representation `V` by a
-subrepresentation `W`, an element `z` of the smooth centre acts on the class of `v` as the class
-of `z_V v`. -/
+/-- *The centre passes to quotients*: on the quotient of a smooth representation {lean}`V` by a
+subrepresentation {lean}`W`, an element {lean}`z` of the smooth centre acts on the class of
+{lean}`v` as the class of $`z_V v`. -/
 lemma app_mkQ (z : SmoothCenter.{w} A G) {V : SmoothRep.{w} A G}
     (W : Subrepresentation V.obj.ρ) (v : V.obj) :
     (z.app (SmoothRep.of W.quotient)).hom.hom (W.toSubmodule.mkQ v) =
@@ -126,9 +141,9 @@ section OfCenter
 
 /-! ### The centre of the group algebra -/
 
-/-- The element of the smooth centre given by a central element `c` of `A[G]`: it acts on every
-smooth representation as `c`, through `Representation.asAlgebraHom`. The underlying function of
-`ofCenter`. -/
+/-- The element of the smooth centre given by a central element {lean}`c` of $`A[G]`: it acts on
+every smooth representation as {lean}`c`, through {name}`Representation.asAlgebraHom`. The
+underlying function of {forward}`ofCenter`. -/
 private noncomputable def ofCenterFun (c : Subalgebra.center A (MonoidAlgebra A G)) :
     SmoothCenter.{w} A G :=
   .of
@@ -143,8 +158,8 @@ private lemma ofCenterFun_app_hom_hom_apply (c : Subalgebra.center A (MonoidAlge
     ((ofCenterFun c).app V).hom.hom v = V.obj.ρ.asAlgebraHom c v :=
   (rfl)
 
-/-- A central element of `A[G]`, acting on every smooth representation, as an element of the
-smooth centre: the `A`-algebra homomorphism from the centre of `A[G]` to `Z(G, A)`. -/
+/-- A central element of $`A[G]`, acting on every smooth representation, as an element of the
+smooth centre: the {lean}`A`-algebra homomorphism from the centre of $`A[G]` to $`Z(G, A)`. -/
 noncomputable def ofCenter :
     Subalgebra.center A (MonoidAlgebra A G) →ₐ[A] SmoothCenter.{w} A G where
   toFun := ofCenterFun
@@ -166,7 +181,7 @@ noncomputable def ofCenter :
     rw [algebraMap_app_hom_hom_apply, ofCenterFun_app_hom_hom_apply]
     simp
 
-/-- `ofCenter c` acts on every vector `v` as `c`. -/
+/-- {lean}`ofCenter c` acts on every vector {lean}`v` as {lean}`c`. -/
 @[simp] lemma ofCenter_app_hom_hom_apply (c : Subalgebra.center A (MonoidAlgebra A G))
     (V : SmoothRep.{w} A G) (v : V.obj) :
     ((ofCenter c).app V).hom.hom v = V.obj.ρ.asAlgebraHom c v :=
@@ -176,15 +191,17 @@ end OfCenter
 
 section Generators
 
-/-! ### Generators: the permutation representations `A[G ⧸ U]`
+/-! ### Generators: the permutation representations $`A[G / U]`
 
-The permutation representations `A[G ⧸ U]` live in `Type (max u v)`, so the statements of this
-section are about `SmoothCenter.{max u v} A G`. -/
+The permutation representations $`A[G / U]` live in {lean}`Type (max u v)`, so the statements of
+this section are about {forward}`TauCeti.SmoothCenter` of $`A` and $`G` at universe $`\max(u, v)`.
+-/
 
 variable [SeparatelyContinuousMul G]
 
-/-- The value of `z` at a vector `v` fixed by an open subgroup `U` is the image of `z` applied to
-the coset `U` of `A[G ⧸ U]` under the intertwining map `g U ↦ ρ g v`. -/
+/-- The value of {lean}`z` at a vector {lean}`v` fixed by an open subgroup {lean}`U` is the image of
+{lean}`z` applied to the coset {lean}`U` of $`A[G / U]` under the intertwining map
+$`g U \mapsto \rho g v`. -/
 lemma app_apply_eq_cosetLift (z : SmoothCenter.{max u v} A G) (V : SmoothRep.{max u v} A G)
     (U : OpenSubgroup G) {v : V.obj} (hv : (U : Subgroup G) ≤ V.obj.ρ.stabilizer v) :
     (z.app V).hom.hom v = V.obj.ρ.cosetLift U v hv
@@ -195,9 +212,9 @@ lemma app_apply_eq_cosetLift (z : SmoothCenter.{max u v} A G) (V : SmoothRep.{ma
       (MonoidAlgebra.single ((1 : G) : G ⧸ (U : Subgroup G)) 1))
   simpa using this
 
-/-- **Permutation representations detect the smooth centre**, relative to a class `P` of open
-subgroups such that every vector of every smooth representation is fixed by some `U` in `P`: two
-elements of `Z(G, A)` that agree on `A[G ⧸ U]` for every `U` in `P` are equal. -/
+/-- *Permutation representations detect the smooth centre*, relative to a class {lean}`P` of open
+subgroups such that every vector of every smooth representation is fixed by some $`U` in {lean}`P`:
+two elements of $`Z(G, A)` that agree on $`A[G / U]` for every $`U` in {lean}`P` are equal. -/
 lemma ext_of_ofMulAction_quotient_of_exists_le_stabilizer (P : OpenSubgroup G → Prop)
     (hP : ∀ (V : SmoothRep.{max u v} A G) (v : V.obj),
       ∃ U : OpenSubgroup G, P U ∧ (U : Subgroup G) ≤ V.obj.ρ.stabilizer v)
@@ -210,8 +227,8 @@ lemma ext_of_ofMulAction_quotient_of_exists_le_stabilizer (P : OpenSubgroup G �
   obtain ⟨U, hPU, hU⟩ := hP V v
   rw [app_apply_eq_cosetLift z V U hU, app_apply_eq_cosetLift z' V U hU, h U hPU]
 
-/-- **The permutation representations `A[G ⧸ U]` detect the smooth centre**: two elements of
-`Z(G, A)` that agree on `A[G ⧸ U]` for every open subgroup `U` are equal. -/
+/-- *The permutation representations $`A[G / U]` detect the smooth centre*: two elements of
+$`Z(G, A)` that agree on $`A[G / U]` for every open subgroup $`U` are equal. -/
 lemma ext_of_ofMulAction_quotient {z z' : SmoothCenter.{max u v} A G}
     (h : ∀ U : OpenSubgroup G, z.app (SmoothRep.of (ofMulAction A G (G ⧸ (U : Subgroup G)))) =
       z'.app (SmoothRep.of (ofMulAction A G (G ⧸ (U : Subgroup G))))) :
@@ -220,10 +237,10 @@ lemma ext_of_ofMulAction_quotient {z z' : SmoothCenter.{max u v} A G}
     (fun V v ↦ ⟨⟨V.obj.ρ.stabilizer v, IsSmooth.isOpen_stabilizer v⟩, trivial, le_rfl⟩)
     fun U _ ↦ h U
 
-/-- The scalar by which an element `z` of the smooth centre acts on every trivial representation
-(`app_trivial_apply`), read off as the coefficient of `z` applied to the basis vector of the
-permutation representation `A[G ⧸ G]` on the single coset of `G`. It is an `A`-algebra
-homomorphism `Z(G, A) → A`. -/
+/-- The scalar by which an element $`z` of the smooth centre acts on every trivial representation
+({forward}`app_trivial_apply`), read off as the coefficient of $`z` applied to the basis vector of
+the permutation representation $`A[G / G]` on the single coset of {lean}`G`. It is an
+{lean}`A`-algebra homomorphism $`Z(G, A) \to A`. -/
 noncomputable def scalar : SmoothCenter.{max u v} A G →ₐ[A] A where
   toFun z :=
     (z.app (SmoothRep.of (ofMulAction A G (G ⧸ ((⊤ : OpenSubgroup G) : Subgroup G))))).hom.hom
@@ -255,16 +272,16 @@ noncomputable def scalar : SmoothCenter.{max u v} A G →ₐ[A] A where
     rw [algebraMap_app_hom_hom_apply]
     simp
 
-/-- An element `z` of the smooth centre sends the basis vector of `A[G ⧸ G]` to `scalar z`
-times it. -/
+/-- An element {lean}`z` of the smooth centre sends the basis vector of $`A[G / G]` to
+{lean}`scalar z` times it. -/
 lemma app_single_one_top (z : SmoothCenter.{max u v} A G) :
     (z.app (SmoothRep.of (ofMulAction A G (G ⧸ ((⊤ : OpenSubgroup G) : Subgroup G))))).hom.hom
         (MonoidAlgebra.single ((1 : G) : G ⧸ ((⊤ : OpenSubgroup G) : Subgroup G)) 1) =
       MonoidAlgebra.single ((1 : G) : G ⧸ ((⊤ : OpenSubgroup G) : Subgroup G)) (scalar z) :=
   @MonoidAlgebra.eq_single_of_subsingleton _ _ _ QuotientGroup.subsingleton_quotient_top _ _
 
-/-- **The smooth centre acts on invariant vectors by a scalar**: on a `G`-invariant vector `v`,
-an element `z` of `Z(G, A)` acts as the scalar `scalar z`. -/
+/-- *The smooth centre acts on invariant vectors by a scalar*: on a {lean}`G`-invariant vector
+{lean}`v`, an element {lean}`z` of $`Z(G, A)` acts as the scalar {lean}`scalar z`. -/
 lemma app_apply_of_forall_eq (z : SmoothCenter.{max u v} A G) (V : SmoothRep.{max u v} A G)
     {v : V.obj} (hv : ∀ g, V.obj.ρ g v = v) :
     (z.app V).hom.hom v = scalar z • v := by
@@ -274,28 +291,28 @@ lemma app_apply_of_forall_eq (z : SmoothCenter.{max u v} A G) (V : SmoothRep.{ma
   rw [app_apply_eq_cosetLift z V ⊤ hv', app_single_one_top, cosetLift_single, map_one,
     one_apply_eq_self]
 
-/-- **The smooth centre acts on a trivial representation by a scalar**: on a trivial
-representation `M`, an element `z` of `Z(G, A)` acts as the scalar `scalar z`. -/
+/-- *The smooth centre acts on a trivial representation by a scalar*: on a trivial
+representation {lean}`M`, an element {lean}`z` of $`Z(G, A)` acts as the scalar {lean}`scalar z`. -/
 lemma app_trivial_apply (z : SmoothCenter.{max u v} A G) (M : Type (max u v)) [AddCommGroup M]
     [Module A M] (m : M) :
     (z.app (SmoothRep.of (trivial A G M))).hom.hom m = scalar z • m :=
   app_apply_of_forall_eq z _ fun _ ↦ rfl
 
 variable (A G) in
-/-- **The smooth centre of a trivial group is the coefficient ring**: for a group with one
-element, `A → Z(G, A)` is an isomorphism, with inverse `scalar`, since every vector is invariant. -/
+/-- *The smooth centre of a trivial group is the coefficient ring*: for a group with one element,
+$`A \to Z(G, A)` is an isomorphism, with inverse {name}`scalar`, since every vector is invariant. -/
 noncomputable def algEquivOfSubsingleton [Subsingleton G] : A ≃ₐ[A] SmoothCenter.{max u v} A G :=
   AlgEquiv.ofAlgHom (Algebra.ofId A _) scalar (by
     ext z V v
     simp [app_apply_of_forall_eq z V (v := v) fun g ↦ by simp [Subsingleton.elim g 1]])
     (AlgHom.ext scalar.commutes)
 
-/-- `algEquivOfSubsingleton` sends `a` to the scalar `a`. -/
+/-- {name}`algEquivOfSubsingleton` sends {lean}`a` to the scalar {lean}`a`. -/
 @[simp] lemma algEquivOfSubsingleton_apply [Subsingleton G] (a : A) :
     algEquivOfSubsingleton A G a = algebraMap A _ a :=
   (rfl)
 
-/-- The inverse of `algEquivOfSubsingleton` is `scalar`. -/
+/-- The inverse of {name}`algEquivOfSubsingleton` is {name}`scalar`. -/
 @[simp] lemma algEquivOfSubsingleton_symm_apply [Subsingleton G]
     (z : SmoothCenter.{max u v} A G) :
     (algEquivOfSubsingleton A G).symm z = scalar z :=
@@ -305,9 +322,9 @@ end Generators
 
 section Compact
 
-/-- **Compact open permutation representations detect the smooth centre**: for a locally
-profinite group `G`, two elements of `Z(G, A)` that agree on `A[G ⧸ U]` for every compact open
-subgroup `U` are equal. -/
+/-- *Compact open permutation representations detect the smooth centre*: for a locally profinite
+group {lean}`G`, two elements of $`Z(G, A)` that agree on $`A[G / U]` for every compact open
+subgroup $`U` are equal. -/
 lemma ext_of_ofMulAction_quotient_isCompact [NonarchimedeanGroup G] [WeaklyLocallyCompactSpace G]
     {z z' : SmoothCenter.{max u v} A G}
     (h : ∀ U : OpenSubgroup G, IsCompact (U : Set G) →

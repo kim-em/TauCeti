@@ -9,14 +9,16 @@ public import TauCeti.RepresentationTheory.Smooth.Admissible
 public import TauCeti.RepresentationTheory.Smooth.Dual.Invariants
 import TauCeti.LinearAlgebra.Dual.DoubleDual
 
+set_option doc.verso true
+
 /-!
 # Smooth biduality
 
-For a smooth representation, the fixed-space comparison supplied by `Smooth.Dual.Invariants`
-identifies the `U`-fixed
-smooth functionals with the algebraic dual of `Vᵁ`, for a compact open subgroup `U` of
-invertible pro-order. Applying that comparison twice turns smooth bidual evaluation on
-`U`-fixed vectors into ordinary bidual evaluation on `Vᵁ`.
+For a smooth representation, the fixed-space comparison supplied by
+{module}`TauCeti.RepresentationTheory.Smooth.Dual.Invariants` identifies the $`U`-fixed smooth
+functionals with the algebraic dual of $`V^U`, for a compact open subgroup $`U` of invertible
+pro-order. Applying that comparison twice turns smooth bidual evaluation on $`U`-fixed vectors into
+ordinary bidual evaluation on $`V^U`.
 
 When such subgroups form a neighbourhood basis, the smooth dual separates points of a
 representation on a projective module. Over a field, evaluation into the smooth bidual is
@@ -24,10 +26,10 @@ bijective exactly for admissible representations.
 
 ## References
 
-* J. Bernstein, *Representations of p-adic groups*, Chapter I, §2.2, Propositions 6–7.
-* C. J. Bushnell and G. Henniart, *The local Langlands conjecture for GL(2)*, §§2.8–2.9.
-* Mathlib's `Module.instFiniteDimensionalOfIsReflexive` supplies the converse in the algebraic
-  bidual criterion used here and in `Representation.smoothDualEval_surjective_iff`.
+* J. Bernstein, _Representations of p-adic groups_, Chapter I, §2.2, Propositions 6–7.
+* C. J. Bushnell and G. Henniart, _The local Langlands conjecture for GL(2)_, §§2.8–2.9.
+* Mathlib's {name}`Module.instFiniteDimensionalOfIsReflexive` supplies the converse in the algebraic
+  bidual criterion used here and in {name}`Representation.smoothDualEval_surjective_iff`.
 -/
 
 public section
@@ -43,9 +45,9 @@ section Invariants
 
 variable (U : OpenSubgroup G) [CompactSpace U] (hU : TauCeti.HasUnitProOrder A U)
 
-/-- For a smooth representation and a compact open subgroup `U` of pro-order invertible in the
-coefficient ring, the `U`-fixed smooth bidual vectors identify with the algebraic bidual of the
-`U`-fixed vectors. Under this equivalence the two evaluation maps agree. -/
+/-- For a smooth representation and a compact open subgroup {lean}`U` of pro-order invertible in the
+coefficient ring, the {lean}`U`-fixed smooth bidual vectors identify with the algebraic bidual of
+the {lean}`U`-fixed vectors. Under this equivalence the two evaluation maps agree. -/
 noncomputable def smoothBidualInvariantsEquiv :
     invariants (V := ρ.smoothDual.dual.smoothVectors.toSubmodule)
         (ρ.smoothDual.smoothDual.comp U.toSubgroup.subtype) ≃ₗ[A]
@@ -65,7 +67,7 @@ theorem smoothBidualInvariantsEquiv_apply
   simp only [smoothBidualInvariantsEquiv, LinearEquiv.trans_apply, LinearEquiv.dualMap_apply,
     smoothDualInvariantsEquiv_apply]
 
-/-- The inverse bidual comparison evaluates a smooth functional after averaging it over `U`
+/-- The inverse bidual comparison evaluates a smooth functional after averaging it over {lean}`U`
 and restricting it to the fixed vectors. -/
 @[simp]
 theorem smoothBidualInvariantsEquiv_symm_apply
@@ -78,8 +80,8 @@ theorem smoothBidualInvariantsEquiv_symm_apply
   simp only [smoothBidualInvariantsEquiv, LinearEquiv.symm_trans_apply, LinearEquiv.dualMap_symm,
     LinearEquiv.symm_symm, smoothDualInvariantsEquiv_symm_apply, LinearEquiv.dualMap_apply]
 
-/-- For a smooth representation and a compact open subgroup `U` of pro-order invertible in the
-coefficient ring, smooth bidual evaluation on `U`-fixed vectors agrees with algebraic bidual
+/-- For a smooth representation and a compact open subgroup {lean}`U` of pro-order invertible in the
+coefficient ring, smooth bidual evaluation on {lean}`U`-fixed vectors agrees with algebraic bidual
 evaluation under the fixed-space bidual equivalence. -/
 @[simp]
 theorem smoothBidualInvariantsEquiv_eval (v : invariants (ρ.comp U.toSubgroup.subtype)) :
@@ -121,7 +123,7 @@ variable {k V : Type*} [Field k] [AddCommGroup V] [Module k V] (ρ : Representat
 
 /-- For a smooth representation over a field, smooth bidual evaluation is surjective on the fixed
 vectors of a compact open subgroup of invertible pro-order exactly when that fixed space is
-finite-dimensional. See also `Representation.smoothDualEval_surjective_iff` for the
+finite-dimensional. See also {name}`Representation.smoothDualEval_surjective_iff` for the
 common-open-kernel case. -/
 theorem smoothDualEval_invariantsMap_surjective_iff (U : OpenSubgroup G) [CompactSpace U]
     (hU : TauCeti.HasUnitProOrder k U) :

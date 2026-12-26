@@ -8,31 +8,35 @@ module
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.D.SpinWeight
 public import TauCeti.RepresentationTheory.Spin.Polarization.TypeD.Representation
 public import TauCeti.RepresentationTheory.Spin.Polarization.TypeD.RootGenerators
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Concrete type-D Cartan weights on spinors
 
 The split orthogonal model and the Clifford polarization use different coordinates for the same
-Cartan subalgebra.  This file records their common weight calculation: a simple-coroot bivector,
-and hence the numbered matrix Cartan generator, acts on an exterior-basis spinor by the
-corresponding integral type-D spin weight.  The arbitrary-field calculation factors the rational
-specialization in `TypeD/KostantLattice.lean` and supplies the concrete Cartan-action bridge
-needed when transporting highest-weight data between the orthogonal Lie algebra and the abstract
-type-D root datum.
+Cartan subalgebra. This file records their common weight calculation: a simple-coroot bivector, and
+hence the numbered matrix Cartan generator, acts on an exterior-basis spinor by the corresponding
+integral type-D spin weight. The arbitrary-field calculation factors the rational specialization in
+{module -checked}`TauCeti.RepresentationTheory.Spin.Polarization.TypeD.KostantLattice` and supplies
+the concrete Cartan-action bridge needed when transporting highest-weight data between the
+orthogonal Lie algebra and the abstract type-D root datum.
 
 ## Main declarations
 
-* `SpinPolarizationData.spinAction_typeDQuadraticEquiv_cartanGenerator_basis`: the concrete
-  numbered Cartan generator acts on each exterior-basis vector by its type-D spin weight.
-* `SpinPolarizationData.typeDSpinLieRep_apply_cartan_exteriorBasis`: every element of the
-  diagonal Cartan acts through the corresponding sign-vector weight functional.
-* `SpinPolarizationData.spinAction_typeDSimpleCorootBivector_basis`: the corresponding reusable
-  simple-coroot calculation over any commutative ring.
+* {forward (full := TauCeti.SpinPolarizationData.spinAction_typeDQuadraticEquiv_cartanGenerator_basis)}`SpinPolarizationData.spinAction_typeDQuadraticEquiv_cartanGenerator_basis`:
+  the concrete numbered Cartan generator acts on each exterior-basis vector by its type-D spin
+  weight.
+* {forward (full := TauCeti.SpinPolarizationData.typeDSpinLieRep_apply_cartan_exteriorBasis)}`SpinPolarizationData.typeDSpinLieRep_apply_cartan_exteriorBasis`:
+  every element of the diagonal Cartan acts through the corresponding sign-vector weight functional.
+* {forward (full := TauCeti.SpinPolarizationData.spinAction_typeDSimpleCorootBivector_basis)}`SpinPolarizationData.spinAction_typeDSimpleCorootBivector_basis`:
+  the corresponding reusable simple-coroot calculation over any commutative ring.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4–6*, Plate IV.
-* W. Fulton and J. Harris, *Representation Theory: A First Course* (1991), Section 20.2.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4–6_, Plate IV.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_ (1991), Section 20.2.
 -/
 
 public section
@@ -55,7 +59,7 @@ private theorem spinAction_ι_mul_ι_basis (i : Fin n) (s : Finset (Fin n)) :
   rw [map_mul, mul_apply_eq_comp, spinAction_ι_wedge, spinAction_ι_contract,
     ← P.wedge_apply, ← P.contract_apply, P.wedge_contract_dualVector_basis]
 
-/-- A Bourbaki-numbered type-`D` simple-coroot bivector acts on an exterior-basis spinor by the
+/-- A Bourbaki-numbered type-$`D` simple-coroot bivector acts on an exterior-basis spinor by the
 corresponding Bourbaki-numbered integral spin weight. -/
 theorem spinAction_typeDBourbakiCorootBivector_basis
     (hn : 2 ≤ n) (i : Fin n) (s : Finset (Fin n)) :
@@ -96,7 +100,7 @@ theorem spinAction_typeDBourbakiCorootBivector_basis
       by_cases hpell : (⟨n - 2, by omega⟩ : Fin n) ∈ s <;>
         simp [hlast, hpell, hi]
 
-/-- A type-`D` simple-coroot bivector acts on an exterior-basis spinor by the corresponding
+/-- A type-$`D` simple-coroot bivector acts on an exterior-basis spinor by the corresponding
 integral spin weight in the simply connected root datum. -/
 theorem spinAction_typeDSimpleCorootBivector_basis
     (hn : 2 ≤ n) (i : Fin n) (s : Finset (Fin n)) :
@@ -113,7 +117,7 @@ variable {K : Type u} [Field K] {V : Type v} [AddCommGroup V] [Module K V]
   {Q : QuadraticForm K V} (P : SpinPolarizationData Q)
   {n : ℕ} (b : Module.Basis (Fin n) K P.W) [Invertible (2 : K)]
 
-/-- The numbered type-`D` Cartan generator acts on an exterior-basis spinor by the corresponding
+/-- The numbered type-$`D` Cartan generator acts on an exterior-basis spinor by the corresponding
 integral spin weight in the simply connected root datum. -/
 theorem spinAction_typeDQuadraticEquiv_cartanGenerator_basis
     (hn : 4 ≤ n) (hline : P.line = ⊥) (i : Fin n) (s : Finset (Fin n)) :

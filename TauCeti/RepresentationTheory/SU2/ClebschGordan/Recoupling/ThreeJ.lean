@@ -8,72 +8,88 @@ module
 public import TauCeti.RepresentationTheory.SU2.ClebschGordan.Recoupling.SixJ
 public import TauCeti.RepresentationTheory.SU2.ClebschGordan.ThreeJ.Basic
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The 6-j symbol through 3-j symbols
 
-Two corollaries of the recoupling theorem `TauCeti.SU2.recouplingCoefficient_eq_sixJ`, with
-`m_r = i_r - j_r` and `m'_r = k_r - l_r` for the doubled spins
-`(a, b, c, d, e, f) = 2(j₁, j₂, j₃, l₁, l₂, l₃)`:
+Two corollaries of the recoupling theorem {name}`TauCeti.SU2.recouplingCoefficient_eq_sixJ`, with
+$`m_r = i_r - j_r` and $`m'_r = k_r - l_r` for the doubled spins
+$`(a, b, c, d, e, f) = 2(j_1, j_2, j_3, l_1, l_2, l_3)`:
 
-* `TauCeti.SU2.sixJ_eq_sum_threeJ`: the 6-j symbol is a sum of products of four 3-j symbols
+* {forward}`TauCeti.SU2.sixJ_eq_sum_threeJ`: the 6-j symbol is a sum of products of four 3-j symbols
   (DLMF 34.4.1),
-  `{j₁ j₂ j₃; l₁ l₂ l₃} = Σ_{m m'} (-1)^{Σ (l_r + m'_r)} (j₁ j₂ j₃; m₁ m₂ m₃)
-  (j₁ l₂ l₃; m₁ m'₂ -m'₃) (l₁ j₂ l₃; -m'₁ m₂ m'₃) (l₁ l₂ j₃; m'₁ -m'₂ m₃)`;
-* `TauCeti.SU2.threeJ_mul_sixJ`: a 3-j symbol times a 6-j symbol is a sum of products of three
-  3-j symbols [Edmonds, (6.2.8)], (DLMF 34.5.23),
-  `(j₁ j₂ j₃; m₁ m₂ m₃) {j₁ j₂ j₃; l₁ l₂ l₃} = Σ_{m'} (-1)^{Σ (l_r + m'_r)}
-  (j₁ l₂ l₃; m₁ m'₂ -m'₃) (l₁ j₂ l₃; -m'₁ m₂ m'₃) (l₁ l₂ j₃; m'₁ -m'₂ m₃)`.
+  $`\begin{Bmatrix} j_1 & j_2 & j_3 \\ l_1 & l_2 & l_3 \end{Bmatrix} = \sum_{m, m'} (-1)^{\Sigma (l_r + m'_r)} \begin{pmatrix} j_1 & j_2 & j_3 \\ m_1 & m_2 & m_3 \end{pmatrix} \begin{pmatrix} j_1 & l_2 & l_3 \\ m_1 & m'_2 & -m'_3 \end{pmatrix} \begin{pmatrix} l_1 & j_2 & l_3 \\ -m'_1 & m_2 & m'_3 \end{pmatrix} \begin{pmatrix} l_1 & l_2 & j_3 \\ m'_1 & -m'_2 & m_3 \end{pmatrix}`;
+* {forward}`TauCeti.SU2.threeJ_mul_sixJ`: a 3-j symbol times a 6-j symbol is a sum of products of
+  three 3-j symbols \[Edmonds, (6.2.8)\], (DLMF 34.5.23),
+  $`\begin{pmatrix} j_1 & j_2 & j_3 \\ m_1 & m_2 & m_3 \end{pmatrix} \begin{Bmatrix} j_1 & j_2 & j_3 \\ l_1 & l_2 & l_3 \end{Bmatrix} = \sum_{m'} (-1)^{\Sigma (l_r + m'_r)} \begin{pmatrix} j_1 & l_2 & l_3 \\ m_1 & m'_2 & -m'_3 \end{pmatrix} \begin{pmatrix} l_1 & j_2 & l_3 \\ -m'_1 & m_2 & m'_3 \end{pmatrix} \begin{pmatrix} l_1 & l_2 & j_3 \\ m'_1 & -m'_2 & m_3 \end{pmatrix}`.
 
-In indices the sign `(-1)^{Σ (l_r + m'_r)}` is `(-1)^{k₁ + k₂ + k₃}`. Both identities hold for all
-arguments: with an inadmissible triple, or an index out of range, both sides are `0`.
+In indices the sign $`(-1)^{\Sigma (l_r + m'_r)}` is $`(-1)^{k_1 + k_2 + k_3}`. Both identities hold
+for all arguments: with an inadmissible triple, or an index out of range, both sides are $`0`.
 
 ## Proof
 
-For `TauCeti.SU2.threeJ_mul_sixJ`, the recoupling theorem in the product basis,
-`TauCeti.SU2.sum_clebschGordan_mul_coupledRightCoeff`, projects the right coupled vector onto the
-coupled spin of its first two factors. It is a sum of products of three Clebsch–Gordan
+For {forward}`TauCeti.SU2.threeJ_mul_sixJ`, the recoupling theorem in the product basis,
+{name}`TauCeti.SU2.sum_clebschGordan_mul_coupledRightCoeff`, projects the right coupled vector onto
+the coupled spin of its first two factors. It is a sum of products of three Clebsch–Gordan
 coefficients equal to the recoupling coefficient times one Clebsch–Gordan coefficient, and the
 recoupling coefficient is a multiple of the 6-j symbol by the recoupling theorem. For the three
-spins `(l₂, l₃, j₂)`, coupled to `j₁` (first two), `l₁` (last two) and `j₃` (all three), each
-Clebsch–Gordan coefficient is a 3-j symbol (`TauCeti.SU2.clebschGordan_eq_threeJ`, DLMF 34.1.1),
-and the symmetries of the 3-j symbol bring the three symbols to the form of DLMF 34.5.23; on the
-support the signs agree.
+spins $`(l_2, l_3, j_2)`, coupled to $`j_1` (first two), $`l_1` (last two) and $`j_3` (all three),
+each Clebsch–Gordan coefficient is a 3-j symbol ({name}`TauCeti.SU2.clebschGordan_eq_threeJ`, DLMF
+34.1.1), and the symmetries of the 3-j symbol bring the three symbols to the form of DLMF 34.5.23;
+on the support the signs agree.
 
-`TauCeti.SU2.sixJ_eq_sum_threeJ` follows: multiplied by `(j₁ j₂ j₃; m₁ m₂ m₃)`, the summand of
-DLMF 34.5.23 is the summand of DLMF 34.4.1, and `Σ_{m₁ m₂ m₃} (j₁ j₂ j₃; m₁ m₂ m₃)² = 1` for an
-admissible triple by the orthogonality of the 3-j symbols (`TauCeti.SU2.sum_threeJ_mul_threeJ`).
+{forward}`TauCeti.SU2.sixJ_eq_sum_threeJ` follows: multiplied by
+$`\begin{pmatrix} j_1 & j_2 & j_3 \\ m_1 & m_2 & m_3 \end{pmatrix}`, the summand of DLMF 34.5.23 is
+the summand of DLMF 34.4.1, and
+$`\sum_{m_1, m_2, m_3} \begin{pmatrix} j_1 & j_2 & j_3 \\ m_1 & m_2 & m_3 \end{pmatrix}^2 = 1` for
+an admissible triple by the orthogonality of the 3-j symbols
+({name}`TauCeti.SU2.sum_threeJ_mul_threeJ`).
 
 ## Prior formalizations
 
 The statements, with these names, follow the prior formalization lean-SFVK of B. J. Braams
-(<https://github.com/bjbraams/lean-SFVK>, Apache-2.0), commit `2a512fe`, file
-`SFVK/ClebschGordan/SixJ.lean`, where they are stated without proof.
+({url}`https://github.com/bjbraams/lean-SFVK`, Apache-2.0), commit [2a512fe][leanSFVK-2a512fe], file
+[SFVK/ClebschGordan/SixJ.lean][SixJ], where they are stated without proof.
 
-lean-DLMF of B. J. Braams (<https://github.com/bjbraams/lean-DLMF>, Apache-2.0), commit `6f46232`,
-proves both identities for rational spins: DLMF 34.4.1 as `wigner6j_eq_sum_threeJ`
-(`DLMF/WignerSymbols/SixJDefinition.lean`) and DLMF 34.5.23 as `wigner3j_mul_wigner6j`
-(`DLMF/WignerSymbols/SixJ.lean`). There the contraction of three 3-j symbols is invariant under
-raising and lowering, hence a multiple of the 3-j symbol; 34.4.1 follows by evaluating the
-contraction at one point with transformations of hypergeometric sums, and 34.5.23 from 34.4.1. This
-file follows a different route, in the other direction: 34.5.23 comes from the recoupling theorem
-through the projection of the right coupled vector, and 34.4.1 from 34.5.23.
+lean-DLMF of B. J. Braams ({url}`https://github.com/bjbraams/lean-DLMF`, Apache-2.0), commit
+[6f46232][leanDLMF-6f46232], proves both identities for rational spins: DLMF 34.4.1 as
+a theorem ([DLMF/WignerSymbols/SixJDefinition.lean][SixJDefinition]) and DLMF 34.5.23
+as a theorem ([DLMF/WignerSymbols/SixJ.lean][SixJ-2]). There the contraction of three
+3-j symbols is invariant under raising and lowering, hence a multiple of the 3-j symbol; 34.4.1
+follows by evaluating the contraction at one point with transformations of hypergeometric sums, and
+34.5.23 from 34.4.1. This file follows a different route, in the other direction: 34.5.23 comes from
+the recoupling theorem through the projection of the right coupled vector, and 34.4.1 from 34.5.23.
 
-Another file of lean-DLMF at that commit, `DLMF/WignerSymbols/Recoupling.lean`, connects the
-recoupling coefficient and 34.5.23 in the opposite direction (`sum_four_clebschGordan_eq_wigner6j`,
-the recoupling theorem from 34.5.23). There a product of Clebsch–Gordan coefficients is written as
-the summand of 34.5.23 by the symmetries of the 3-j symbol and a phase lemma
-(`clebschGordan_product_eq_threeJ_product`, `phase_threeSpin`), and an outer 3-j symbol is removed
-by the orthogonality of the 3-j symbols (`sum_wigner3j_sq_of_projection`). The term-by-term
-conversion here, `clebschGordan_mul_mul_eq_threeJ` with its sign lemma, and the contraction of
-34.5.23 against a 3-j symbol in `TauCeti.SU2.sixJ_eq_sum_threeJ` follow the same pattern.
+Another file of lean-DLMF at that commit, [DLMF/WignerSymbols/Recoupling.lean][Recoupling], connects
+the recoupling coefficient and 34.5.23 in the opposite direction (its theorem on sums of four
+Clebsch–Gordan coefficients, the recoupling theorem from 34.5.23). There a product of Clebsch–Gordan
+coefficients is written as the summand of 34.5.23 by the symmetries of the 3-j symbol and a phase
+lemma ([clebschGordan\_product\_eq\_threeJ\_product][Recoupling-85],
+[phase\_threeSpin][Recoupling-50]), and an outer 3-j symbol is removed by the orthogonality of the
+3-j symbols ([sum\_wigner3j\_sq\_of\_projection][Recoupling-174]). The term-by-term
+conversion here, {forward}`TauCeti.SU2.clebschGordan_mul_mul_eq_threeJ` with its sign lemma, and the
+contraction of 34.5.23 against a 3-j symbol in {forward}`TauCeti.SU2.sixJ_eq_sum_threeJ` follow the
+same pattern.
 
 ## References
 
-* [Edmonds] A. R. Edmonds, *Angular Momentum in Quantum Mechanics*, Princeton University Press,
+* \[Edmonds\] A. R. Edmonds, _Angular Momentum in Quantum Mechanics_, Princeton University Press,
   1957, §6.1–6.2, (6.2.8), p. 95.
 * NIST Digital Library of Mathematical Functions, (34.4.1) and (34.5.23),
-  <https://dlmf.nist.gov/34.4>, <https://dlmf.nist.gov/34.5>.
+  {url}`https://dlmf.nist.gov/34.4`, {url}`https://dlmf.nist.gov/34.5`.
+
+[leanSFVK-2a512fe]: https://github.com/bjbraams/lean-SFVK/tree/2a512fe0a4ca428354d567c630a2df45d4d2f742
+[SixJ]: https://github.com/bjbraams/lean-SFVK/blob/2a512fe0a4ca428354d567c630a2df45d4d2f742/SFVK/ClebschGordan/SixJ.lean
+[leanDLMF-6f46232]: https://github.com/bjbraams/lean-DLMF/tree/6f46232bc07d7b645a8a5003a94d2f6ec079dcdf
+[SixJDefinition]: https://github.com/bjbraams/lean-DLMF/blob/6f46232bc07d7b645a8a5003a94d2f6ec079dcdf/DLMF/WignerSymbols/SixJDefinition.lean
+[SixJ-2]: https://github.com/bjbraams/lean-DLMF/blob/6f46232bc07d7b645a8a5003a94d2f6ec079dcdf/DLMF/WignerSymbols/SixJ.lean
+[Recoupling]: https://github.com/bjbraams/lean-DLMF/blob/6f46232bc07d7b645a8a5003a94d2f6ec079dcdf/DLMF/WignerSymbols/Recoupling.lean
+[Recoupling-50]: https://github.com/bjbraams/lean-DLMF/blob/6f46232bc07d7b645a8a5003a94d2f6ec079dcdf/DLMF/WignerSymbols/Recoupling.lean#L50
+[Recoupling-85]: https://github.com/bjbraams/lean-DLMF/blob/6f46232bc07d7b645a8a5003a94d2f6ec079dcdf/DLMF/WignerSymbols/Recoupling.lean#L85
+[Recoupling-174]: https://github.com/bjbraams/lean-DLMF/blob/6f46232bc07d7b645a8a5003a94d2f6ec079dcdf/DLMF/WignerSymbols/Recoupling.lean#L174
 -/
 
 public section
@@ -84,8 +100,9 @@ open Finset
 
 /-! ### A 3-j symbol times a 6-j symbol -/
 
-/-- The signs of `clebschGordan_mul_mul_eq_threeJ` agree on the support of the three 3-j
-symbols, which gives their admissible triples and the selection rule `w₁` of the first one. -/
+/-- The signs of {forward}`TauCeti.SU2.clebschGordan_mul_mul_eq_threeJ` agree on the support of the
+three 3-j symbols, which gives their admissible triples and the selection rule {lean}`w₁` of the
+first one. -/
 private theorem neg_one_pow_mul_mul {a b c d e f i₁ i₃ p q l : ℕ} (hi₃ : i₃ ≤ c) (hq : q ≤ f)
     (h₁ : IsTriad a e f) (h₂ : IsTriad d b f) (h₃ : IsTriad d e c)
     (w₁ : 2 * (i₁ + (e - p) + (f - q)) = a + e + f) :
@@ -117,11 +134,12 @@ private theorem neg_one_pow_mul_mul {a b c d e f i₁ i₃ p q l : ℕ} (hi₃ :
   simp only [Nat.add_sub_cancel_left] at *
   omega
 
-/-- One term of the recoupling theorem in the product basis in 3-j symbols: the product of the
-three Clebsch–Gordan coefficients is `(-1)^{j₃ - m₃ + j₁ + l₂ + l₃} √((2j₁ + 1)(2l₁ + 1)(2j₃ + 1))`
-times the summand of DLMF 34.5.23 at `m'₁ = m_l`, `m'₂ = -m_p`, `m'₃ = m_q`. The index `e - (e - p)`
-is left unsimplified so that the summand is a function of `k₂ = e - p`, as the reflection of the sum
-over `m_p` needs. -/
+/-- One term of the recoupling theorem in the product basis in 3-j symbols: the product of the three
+Clebsch–Gordan coefficients is
+$`(-1)^{j_3 - m_3 + j_1 + l_2 + l_3} \sqrt{(2j_1 + 1)(2l_1 + 1)(2j_3 + 1)}` times the summand of
+DLMF 34.5.23 at $`m'_1 = m_l`, $`m'_2 = -m_p`, $`m'_3 = m_q`. The index $`e - (e - p)` is left
+unsimplified so that the summand is a function of $`k_2 = e - p`, as the reflection of the sum over
+$`m_p` needs. -/
 private theorem clebschGordan_mul_mul_eq_threeJ {a b c d e f i₁ i₂ i₃ p q l : ℕ} (hi₃ : i₃ ≤ c)
     (hp : p ≤ e) :
     clebschGordan e f a p q i₁ * (clebschGordan f b d q i₂ l * clebschGordan e d c p l (c - i₃)) =
@@ -162,9 +180,10 @@ private theorem clebschGordan_mul_mul_eq_threeJ {a b c d e f i₁ i₂ i₃ p q 
       (mem_support_of_threeJ_ne_zero h₃).1 w₁
 
 /-- The projection of the right coupled vector in
-`TauCeti.SU2.sum_clebschGordan_mul_coupledRightCoeff`, for the three spins `(l₂, l₃, j₂)`, coupled
-to `j₁` (first two), `l₁` (last two) and `j₃` (all three), is
-`(-1)^{j₃ - m₃ + j₁ + l₂ + l₃} √((2j₁ + 1)(2l₁ + 1)(2j₃ + 1))` times the sum of DLMF 34.5.23. -/
+{name}`TauCeti.SU2.sum_clebschGordan_mul_coupledRightCoeff`, for the three spins $`(l_2, l_3, j_2)`,
+coupled to $`j_1` (first two), $`l_1` (last two) and $`j_3` (all three), is
+$`(-1)^{j_3 - m_3 + j_1 + l_2 + l_3} \sqrt{(2j_1 + 1)(2l_1 + 1)(2j_3 + 1)}` times the sum of DLMF
+34.5.23. -/
 private theorem sum_clebschGordan_mul_coupledRightCoeff_eq_sum_threeJ {a b c d e f i₁ i₂ i₃ : ℕ}
     (hi₃ : i₃ ≤ c) :
     ∑ p ∈ range (e + 1), ∑ q ∈ range (f + 1),
@@ -191,11 +210,10 @@ private theorem sum_clebschGordan_mul_coupledRightCoeff_eq_sum_threeJ {a b c d e
         refine sum_congr rfl fun l _ ↦ Eq.trans ?_ (sum_flip _)
         rfl
 
-/-- **A 3-j symbol times a 6-j symbol** [Edmonds, (6.2.8)], (DLMF 34.5.23), with
-`m_r = i_r - j_r`, `m'_r = k_r - l_r` and the sign `(-1)^{Σ (l_r + m'_r)} = (-1)^{k₁ + k₂ + k₃}`:
-`(j₁ j₂ j₃; m₁ m₂ m₃) {j₁ j₂ j₃; l₁ l₂ l₃} = Σ_{m'} (-1)^{Σ (l_r + m'_r)}
-(j₁ l₂ l₃; m₁ m'₂ -m'₃) (l₁ j₂ l₃; -m'₁ m₂ m'₃) (l₁ l₂ j₃; m'₁ -m'₂ m₃)`. With an inadmissible
-triple, or an index out of range, both sides are `0`. -/
+/-- *A 3-j symbol times a 6-j symbol* \[Edmonds, (6.2.8)\], (DLMF 34.5.23), with $`m_r = i_r - j_r`,
+$`m'_r = k_r - l_r` and the sign $`(-1)^{\Sigma (l_r + m'_r)} = (-1)^{k_1 + k_2 + k_3}`:
+$`\begin{pmatrix} j_1 & j_2 & j_3 \\ m_1 & m_2 & m_3 \end{pmatrix} \begin{Bmatrix} j_1 & j_2 & j_3 \\ l_1 & l_2 & l_3 \end{Bmatrix} = \sum_{m'} (-1)^{\Sigma (l_r + m'_r)} \begin{pmatrix} j_1 & l_2 & l_3 \\ m_1 & m'_2 & -m'_3 \end{pmatrix} \begin{pmatrix} l_1 & j_2 & l_3 \\ -m'_1 & m_2 & m'_3 \end{pmatrix} \begin{pmatrix} l_1 & l_2 & j_3 \\ m'_1 & -m'_2 & m_3 \end{pmatrix}`.
+With an inadmissible triple, or an index out of range, both sides are $`0`. -/
 theorem threeJ_mul_sixJ (a b c d e f i₁ i₂ i₃ : ℕ) :
     threeJ a b c i₁ i₂ i₃ * sixJ a b c d e f =
       ∑ k₁ ∈ range (d + 1), ∑ k₂ ∈ range (e + 1), ∑ k₃ ∈ range (f + 1),
@@ -241,11 +259,10 @@ theorem threeJ_mul_sixJ (a b c d e f i₁ i₂ i₃ : ℕ) :
 
 /-! ### Four 3-j symbols -/
 
-/-- **The 6-j symbol from four 3-j symbols** (DLMF 34.4.1), with `m_r = i_r - j_r`,
-`m'_r = k_r - l_r` and the sign `(-1)^{Σ (l_r + m'_r)} = (-1)^{k₁ + k₂ + k₃}`:
-`{j₁ j₂ j₃; l₁ l₂ l₃} = Σ_{m m'} (-1)^{Σ (l_r + m'_r)} (j₁ j₂ j₃; m₁ m₂ m₃)
-(j₁ l₂ l₃; m₁ m'₂ -m'₃) (l₁ j₂ l₃; -m'₁ m₂ m'₃) (l₁ l₂ j₃; m'₁ -m'₂ m₃)`. With an inadmissible
-triple both sides are `0`. -/
+/-- *The 6-j symbol from four 3-j symbols* (DLMF 34.4.1), with $`m_r = i_r - j_r`,
+$`m'_r = k_r - l_r` and the sign $`(-1)^{\Sigma (l_r + m'_r)} = (-1)^{k_1 + k_2 + k_3}`:
+$`\begin{Bmatrix} j_1 & j_2 & j_3 \\ l_1 & l_2 & l_3 \end{Bmatrix} = \sum_{m, m'} (-1)^{\Sigma (l_r + m'_r)} \begin{pmatrix} j_1 & j_2 & j_3 \\ m_1 & m_2 & m_3 \end{pmatrix} \begin{pmatrix} j_1 & l_2 & l_3 \\ m_1 & m'_2 & -m'_3 \end{pmatrix} \begin{pmatrix} l_1 & j_2 & l_3 \\ -m'_1 & m_2 & m'_3 \end{pmatrix} \begin{pmatrix} l_1 & l_2 & j_3 \\ m'_1 & -m'_2 & m_3 \end{pmatrix}`.
+With an inadmissible triple both sides are $`0`. -/
 theorem sixJ_eq_sum_threeJ (a b c d e f : ℕ) :
     sixJ a b c d e f =
       ∑ i₁ ∈ range (a + 1), ∑ i₂ ∈ range (b + 1), ∑ i₃ ∈ range (c + 1),

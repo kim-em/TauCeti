@@ -11,33 +11,41 @@ public import TauCeti.RepresentationTheory.Smooth.UOperator.Iwahori
 import Mathlib.FieldTheory.Finite.Basic
 import Mathlib.RingTheory.Valuation.ValuationSubring
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.Iwahori.Valuation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Tame ramification of pro-`p` Iwahori `U`-eigencharacters
+# Tame ramification of pro-$`p` Iwahori $`U`-eigencharacters
 
-Let `K` be a valued field with valuation subring `A`, and let `ρ` be a smooth `R`-linear
-representation of `GL_m(K)` on an `R`-module `V`. If `v ≠ 0` is a pro-`p` Iwahori invariant
-eigenvector for the dominant diagonal `U`-operators with eigencharacter
-`TauCeti.shiftedTorusChar ν ξ` (where `ν : Kˣ →* Rˣ` is trivial on units `Valued.v y = 1`),
-then every coordinate character `ξ i` is trivial (equal to `1`) on principal units
-`Valued.v (y - 1) < 1`. When the residue field of `A` is finite of cardinality `q`, every `ξ i`
-kills `(q - 1)`-th powers of units (and when the residue field is infinite, `Nat.card = 0` so the
-same identity holds trivially).
+Let $`K` be a valued field with valuation subring $`A`, and let $`\rho` be a smooth $`R`-linear
+representation of $`\operatorname{GL}_m(K)` on an $`R`-module $`V`. If $`v \ne 0` is a pro-$`p`
+Iwahori invariant eigenvector for the dominant diagonal $`U`-operators with eigencharacter
+$`\operatorname{shiftedTorusChar}(\nu, \xi)` (where $`\nu` a monoid homomorphism from $`K^\times` to
+$`R^\times` is trivial on units {name}`Valued.v`$`(y) = 1`), then every coordinate character
+$`\xi i` is trivial (equal to $`1`) on principal units {name}`Valued.v`$`(y - 1) < 1`. When the
+residue field of $`A` is finite of cardinality $`q`, every $`\xi i` kills $`(q - 1)`-th powers of
+units (and when the residue field is infinite, {lean}`Nat.card = 0` so the same identity holds
+trivially).
 
 ## Main results
 
-* `Representation.eigencharacter_apply_eq_one_of_valuation_sub_lt_one`: coordinate characters of a
-  pro-`p` Iwahori `U`-eigencharacter are trivial on principal units.
-* `Representation.eigencharacter_apply_pow_card_sub_one_eq_one`: coordinate characters kill
-  `(q - 1)`-th powers of units, where `q` is the cardinality of the residue field.
+* {forward}`Representation.eigencharacter_apply_eq_one_of_valuation_sub_lt_one`: coordinate
+  characters of a pro-$`p` Iwahori $`U`-eigencharacter are trivial on principal units.
+* {forward}`Representation.eigencharacter_apply_pow_card_sub_one_eq_one`: coordinate characters kill
+  $`(q - 1)`-th powers of units, where $`q` is the cardinality of the residue field.
 
 ## Provenance
 
-Adapted and generalized from `IsIwahoriEigen.apply_eq_one_of_principal_unit` and
-`IsIwahoriEigen.char_pow_q_sub_one_eq_one` in
-`src/Lib/GaloisRep/LocalGlobal/IwahoriCompatibility.lean` of `grh-lean`
-(https://github.com/lsernau/grh-lean, commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC).
+Adapted and generalized from the source's principal-unit triviality lemma for Iwahori eigenvectors
+and the source's lemma that the character kills $`(q - 1)`-th powers in
+[src/Lib/GaloisRep/LocalGlobal/IwahoriCompatibility.lean][IwahoriCompatibility] of grh-lean
+(https://github.com/lsernau/grh-lean, commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC).
+
+[IwahoriCompatibility]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/LocalGlobal/IwahoriCompatibility.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -50,9 +58,10 @@ variable {R K Γ₀ V : Type*} [CommRing R] [IsCancelMulZero R] [Field K]
   [LinearOrderedCommGroupWithZero Γ₀] [Valued K Γ₀] [AddCommGroup V] [Module R V]
   [Module.IsTorsionFree R V] {m : Type*} [Fintype m] [LinearOrder m]
 
-/-- If `v ≠ 0` is a pro-`p` Iwahori invariant eigenvector for the dominant diagonal `U`-operators
-with eigencharacter `TauCeti.shiftedTorusChar ν ξ`, where `ν` is trivial on units, then each
-coordinate character `ξ i` is trivial on every principal unit `y` (`Valued.v (y - 1) < 1`). -/
+/-- If $`v \ne 0` is a pro-$`p` Iwahori invariant eigenvector for the dominant diagonal
+$`U`-operators with eigencharacter {lean}`TauCeti.shiftedTorusChar ν ξ`, where {lean}`ν` is trivial
+on units, then each coordinate character {lean}`ξ i` is trivial on every principal unit {lean}`y`
+({name}`Valued.v`$`(y - 1) < 1`). -/
 theorem eigencharacter_apply_eq_one_of_valuation_sub_lt_one (ρ : Representation R (GL m K) V)
     [IsSmooth ρ]
     [CompactSpace ((TauCeti.iwahoriOne m (Valued.v (R := K)).valuationSubring).map
@@ -96,11 +105,12 @@ theorem eigencharacter_apply_eq_one_of_valuation_sub_lt_one (ρ : Representation
   have hunit : TauCeti.shiftedTorusChar ν ξ t = 1 := Units.ext hchar
   simpa [t, TauCeti.shiftedTorusChar_mulSingle, hν y hy_val] using hunit
 
-/-- Under the hypotheses of `Representation.eigencharacter_apply_eq_one_of_valuation_sub_lt_one`
-(`v ≠ 0` is a pro-`p` Iwahori invariant `U`-eigenvector and `ν` is trivial on units), every
-coordinate character `ξ i` kills `(q - 1)`-th powers of units (`Valued.v (y : K) = 1`), where `q`
-is the cardinality of the residue field of the valuation subring of `Valued.v`. (When the residue
-field is infinite, `q = 0` in `ℕ` and the statement holds trivially.) -/
+/-- Under the hypotheses of
+{name}`Representation.eigencharacter_apply_eq_one_of_valuation_sub_lt_one` ($`v \ne 0` is a pro-$`p`
+Iwahori invariant $`U`-eigenvector and {lean}`ν` is trivial on units), every coordinate character
+{lean}`ξ i` kills $`(q - 1)`-th powers of units ({lean}`Valued.v (y : K) = 1`), where $`q` is the
+cardinality of the residue field of the valuation subring of {name}`Valued.v`. (When the residue
+field is infinite, $`q = 0` in $`\mathbb{N}` and the statement holds trivially.) -/
 theorem eigencharacter_apply_pow_card_sub_one_eq_one (ρ : Representation R (GL m K) V) [IsSmooth ρ]
     [CompactSpace ((TauCeti.iwahoriOne m (Valued.v (R := K)).valuationSubring).map
       (GeneralLinearGroup.map (algebraMap _ K)))]

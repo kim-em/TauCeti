@@ -13,95 +13,99 @@ public import TauCeti.RepresentationTheory.Spin.Polarization.CliffordAction
 -- Private: `TauCeti.card_even_card_finset` and `TauCeti.card_odd_card_finset` are used only
 -- inside proofs.
 import TauCeti.Data.Finset.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weights of the spinor module
 
-A polarization of a quadratic space `(V, Q)` splits it as `W ⊕ W' ⊕ L` with `W` and `W'`
-isotropic and in perfect `QuadraticMap.polar`-pairing, and `TauCeti.spinAction` makes the exterior
-algebra `S = ⋀·W` a module over `CliffordAlgebra Q`. This file diagonalizes `S`.
+A polarization of a quadratic space $`(V, Q)` splits it as $`W \oplus W' \oplus L` with $`W` and
+$`W'` isotropic and in perfect {name}`QuadraticMap.polar`-pairing, and {name}`TauCeti.spinAction`
+makes the exterior algebra $`S = \bigwedge^{\bullet} W` a module over {name}`CliffordAlgebra` of
+$`Q`. This file diagonalizes $`S`.
 
-Fix a basis `w : ι → W`. The pairing turns each coordinate functional of that basis into a vector
-`w' i` of `W'`, and the Clifford bivector
+Fix a basis $`w : \iota \to W`. The pairing turns each coordinate functional of that basis into a
+vector $`w'(i)` of $`W'`, and the Clifford bivector
 
-```text
+```
 H i = bivector Q (w i) (w' i) = ⅟2 (ι (w i) * ι (w' i) - ι (w' i) * ι (w i))
 ```
 
 is a quadratic element of the Clifford algebra, so it lies in the Lie subalgebra
-`CliffordAlgebra.quadraticLieSubalgebra Q` that realizes `𝔰𝔬(V, Q)`. These elements commute
-(`TauCeti.SpinPolarizationData.lie_diagonalBivector_diagonalBivector`), and they act *diagonally*
-on the exterior basis of `S`: on the basis vector indexed by
-a finite set `s` of indices — the wedge of the `w i` for `i ∈ s` — the element `H i` acts by
+{name}`CliffordAlgebra.quadraticLieSubalgebra` of $`Q` that realizes $`\mathfrak{so}(V, Q)`. These
+elements commute ({forward}`TauCeti.SpinPolarizationData.lie_diagonalBivector_diagonalBivector`),
+and they act _diagonally_ on the exterior basis of $`S`: on the basis vector indexed by a finite set
+$`s` of indices — the wedge of the $`w(i)` for $`i \in s` — the element $`H(i)` acts by
 
-```text
-spinWeight K s i = if i ∈ s then ⅟2 else -⅟2.
-```
+$$`\operatorname{spinWeight}(K, s)(i) = \begin{cases} \tfrac{1}{2} & i \in s \\ -\tfrac{1}{2} & i \notin s. \end{cases}`
 
-So the weight of that basis vector is the **half-integer sign vector** `½(±1, …, ±1)`, the signs
-recording which basis vectors of `W` occur. Half-integrality is recorded literally, in
-`TauCeti.spinWeight_add_self_of_mem` and `TauCeti.spinWeight_add_self_of_notMem`: twice a weight
-is `±1`.
+So the weight of that basis vector is the *half-integer sign vector*
+$`\tfrac{1}{2}(\pm1, \ldots, \pm1)`, the signs recording which basis vectors of $`W` occur.
+Half-integrality is recorded literally, in {forward}`TauCeti.spinWeight_add_self_of_mem` and
+{forward}`TauCeti.spinWeight_add_self_of_notMem`: twice a weight is $`\pm1`.
 
 Two facts pin the diagonalization down. The simultaneous eigenspace at the eigenvalue tuple
-`spinWeight K s` is exactly the *line* spanned by the corresponding exterior basis vector
-(`TauCeti.spinWeightSpace_spinWeight`), and, over a ring without zero divisors, every other tuple
-of eigenvalues has zero simultaneous eigenspace
-(`TauCeti.spinWeightSpace_eq_bot_of_notMem_range`). Hence, for a finite index type, the tuples
-that do occur are exactly the sign vectors (`TauCeti.range_spinWeight`), and, when `K` is
-nontrivial, there are `2 ^ l` of them on an index type of cardinality `l`
-(`TauCeti.ncard_range_spinWeight`); their lines exhaust
-`S` (`TauCeti.iSup_spinWeightSpace_eq_top`).
+{forward}`TauCeti.spinWeight` applied to $`K` and $`s` is exactly the _line_ spanned by the
+corresponding exterior basis vector ({forward}`TauCeti.spinWeightSpace_spinWeight`), and, over a
+ring without zero divisors, every other tuple of eigenvalues has zero simultaneous eigenspace
+({forward}`TauCeti.spinWeightSpace_eq_bot_of_notMem_range`). Hence, for a finite index type, the
+tuples that do occur are exactly the sign vectors ({forward}`TauCeti.range_spinWeight`), and, when
+$`K` is nontrivial, there are $`2^l` of them on an index type of cardinality $`l`
+({forward}`TauCeti.ncard_range_spinWeight`); their lines exhaust $`S`
+({forward}`TauCeti.iSup_spinWeightSpace_eq_top`).
 
-The cancellation behind the first of those needs no field: two distinct sign vectors differ in
-some coordinate by `±1`, a unit, so a coefficient annihilated by that difference vanishes over any
-commutative ring in which `2` is invertible.
+The cancellation behind the first of those needs no field: two distinct sign vectors differ in some
+coordinate by $`\pm1`, a unit, so a coefficient annihilated by that difference vanishes over any
+commutative ring in which $`2` is invertible.
 
-What is deliberately absent: the elements `H i` are only shown to commute, and no Lie subalgebra
-of `CliffordAlgebra.quadraticLieSubalgebra Q` is exhibited as a Cartan subalgebra, so "weight"
-below always means a tuple of simultaneous eigenvalues for the indexed family `H`, not a linear
-character of a Cartan subalgebra. No ordering of `ι` is used to single out a Borel, so no weight
-is called highest here; the elements `H i` are not compared with a matrix model of `𝔰𝔬(2l + 1)`
-or `𝔰𝔬(2l)`; and the abstract `Bₗ`/`Dₗ` root data are not mentioned.
+What is deliberately absent: the elements $`H(i)` are only shown to commute, and no Lie subalgebra
+of $`\operatorname{quadraticLieSubalgebra}(Q)` is exhibited as a Cartan subalgebra, so "weight"
+below always means a tuple of simultaneous eigenvalues for the indexed family $`H`, not a linear
+character of a Cartan subalgebra. No ordering of $`\iota` is used to single out a Borel, so no
+weight is called highest here; the elements $`H(i)` are not compared with a matrix model of
+$`\mathfrak{so}(2l + 1)` or $`\mathfrak{so}(2l)`; and the abstract $`B_l`/$`D_l` root data are not
+mentioned.
 
 ## Main definitions
 
-* `TauCeti.SpinPolarizationData.diagonalBivector`: the Clifford bivector `H i` of a basis vector of
-  `W` and its dual vector in `W'`.
-* `TauCeti.spinWeight`: the sign vector `½(±1, …, ±1)` attached to a finite set of indices.
-* `TauCeti.spinWeightSpace`: the simultaneous eigenspace of the elements `H i` at a prescribed
-  tuple of eigenvalues.
+* {forward}`TauCeti.SpinPolarizationData.diagonalBivector`: the Clifford bivector $`H(i)` of a basis
+  vector of $`W` and its dual vector in $`W'`.
+* {forward}`TauCeti.spinWeight`: the sign vector $`\tfrac{1}{2}(\pm1, \ldots, \pm1)` attached to a
+  finite set of indices.
+* {forward}`TauCeti.spinWeightSpace`: the simultaneous eigenspace of the elements $`H(i)` at a
+  prescribed tuple of eigenvalues.
 
 ## Main results
 
-* `TauCeti.SpinPolarizationData.lie_diagonalBivector_diagonalBivector`: **the diagonal bivectors
-  commute.**
-* `TauCeti.SpinPolarizationData.spinAction_diagonalBivector_basis`: **the diagonal bivectors act
-  diagonally on the exterior basis**, by `⅟2` or `-⅟2`.
-* `TauCeti.SpinPolarizationData.spinAction_two_smul_diagonalBivector_basis` and
-  `TauCeti.SpinPolarizationData.spinAction_diagonalBivector_sub_diagonalBivector_basis`: twice a
-  diagonal bivector acts by `±1`, and a difference of two of them by a difference of two weights.
-  These are the two combinations that a coroot of an orthogonal Lie algebra realizes.
-* `TauCeti.spinWeightSpace_spinWeight`: **each weight space is the line spanned by its exterior
-  basis vector.**
-* `TauCeti.spinWeightSpace_eq_bot_of_notMem_range` and `TauCeti.spinWeightSpace_ne_bot_iff`: no
-  other tuple of eigenvalues occurs.
-* `TauCeti.iSup_spinWeightSpace_eq_top`: the weight spaces exhaust the spinor module.
-* `TauCeti.range_spinWeight`: for a finite index type the weights are exactly the sign vectors,
-  and, when `K` is nontrivial, `TauCeti.ncard_range_spinWeight` counts them: there are `2 ^ l` of
-  them on an index type of cardinality `l`.
-* `TauCeti.ncard_image_spinWeight_even` and `TauCeti.ncard_image_spinWeight_odd`: **on a nonempty
-  index type the two parities of sign vector are equinumerous**, `2 ^ (l - 1)` each. On the empty
-  index type they are not: the only sign vector is the empty one, which is even, so the even count
-  is `2 ^ (0 - 1) = 1` and the odd one is `0`, which is why the odd theorem asks `l > 0`. These
-  are the weights of the two half-spin summands; the identification is
-  `TauCeti/RepresentationTheory/Spin/HalfSpin/Weight.lean`.
+* {forward}`TauCeti.SpinPolarizationData.lie_diagonalBivector_diagonalBivector`: *the diagonal
+  bivectors commute.*
+* {forward}`TauCeti.SpinPolarizationData.spinAction_diagonalBivector_basis`: *the diagonal bivectors
+  act diagonally on the exterior basis*, by $`\tfrac{1}{2}` or $`-\tfrac{1}{2}`.
+* {forward}`TauCeti.SpinPolarizationData.spinAction_two_smul_diagonalBivector_basis` and
+  {forward}`TauCeti.SpinPolarizationData.spinAction_diagonalBivector_sub_diagonalBivector_basis`:
+  twice a diagonal bivector acts by $`\pm1`, and a difference of two of them by a difference of two
+  weights. These are the two combinations that a coroot of an orthogonal Lie algebra realizes.
+* {forward}`TauCeti.spinWeightSpace_spinWeight`: *each weight space is the line spanned by its
+  exterior basis vector.*
+* {forward}`TauCeti.spinWeightSpace_eq_bot_of_notMem_range` and
+  {forward}`TauCeti.spinWeightSpace_ne_bot_iff`: no other tuple of eigenvalues occurs.
+* {forward}`TauCeti.iSup_spinWeightSpace_eq_top`: the weight spaces exhaust the spinor module.
+* {forward}`TauCeti.range_spinWeight`: for a finite index type the weights are exactly the sign
+  vectors, and, when $`K` is nontrivial, {forward}`TauCeti.ncard_range_spinWeight` counts them:
+  there are $`2^l` of them on an index type of cardinality $`l`.
+* {forward}`TauCeti.ncard_image_spinWeight_even` and {forward}`TauCeti.ncard_image_spinWeight_odd`:
+  *on a nonempty index type the two parities of sign vector are equinumerous*, $`2^{l - 1}` each. On
+  the empty index type they are not: the only sign vector is the empty one, which is even, so the
+  even count is $`2^{0 - 1} = 1` and the odd one is $`0`, which is why the odd theorem asks
+  $`l > 0`. These are the weights of the two half-spin summands; the identification is
+  {module -checked}`TauCeti.RepresentationTheory.Spin.HalfSpin.Weight`.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course* (1991), §20.1: the weights
-  `½(±1, …, ±1)` of the spin module `S = ⋀·W`.
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I §5.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_ (1991), §20.1: the weights
+  $`\tfrac{1}{2}(\pm1, \ldots, \pm1)` of the spin module $`S = \bigwedge^{\bullet} W`.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I §5.
 -/
 
 public section
@@ -116,8 +120,9 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 /-! ### The sign-vector weights -/
 
-/-- The **weight** of the exterior basis vector indexed by a finite set `s`: the half-integer
-sign vector `½(±1, …, ±1)` whose `i`-th sign records whether `i` occurs in `s`. -/
+/-- The *weight* of the exterior basis vector indexed by a finite set {lean}`s`: the half-integer
+sign vector $`\tfrac{1}{2}(\pm1, \ldots, \pm1)` whose {lean}`i`-th sign records whether {lean}`i`
+occurs in {lean}`s`. -/
 def spinWeight (K : Type u) [CommRing K] [Invertible (2 : K)] {ι : Type w} [DecidableEq ι]
     (s : Finset ι) (i : ι) : K :=
   if i ∈ s then ⅟(2 : K) else -⅟(2 : K)
@@ -141,18 +146,18 @@ theorem spinWeight_of_notMem {s : Finset ι} {i : ι} (h : i ∉ s) :
     spinWeight K s i = -⅟(2 : K) := by
   simp [spinWeight_apply, h]
 
-/-- **The weights are half-integral**: twice the weight at an occupied index is `1`. -/
+/-- *The weights are half-integral*: twice the weight at an occupied index is $`1`. -/
 theorem spinWeight_add_self_of_mem {s : Finset ι} {i : ι} (h : i ∈ s) :
     spinWeight K s i + spinWeight K s i = 1 := by
   rw [spinWeight_of_mem h]
   exact invOf_two_add_invOf_two
 
-/-- **The weights are half-integral**: twice the weight at a vacant index is `-1`. -/
+/-- *The weights are half-integral*: twice the weight at a vacant index is $`-1`. -/
 theorem spinWeight_add_self_of_notMem {s : Finset ι} {i : ι} (h : i ∉ s) :
     spinWeight K s i + spinWeight K s i = -1 := by
   rw [spinWeight_of_notMem h, ← neg_add, invOf_two_add_invOf_two]
 
-/-- Distinct index sets have weights that differ by a **unit** in some coordinate. This is the
+/-- Distinct index sets have weights that differ by a *unit* in some coordinate. This is the
 cancellation making the weight spaces one-dimensional over an arbitrary commutative ring. -/
 theorem exists_spinWeight_sub_eq_one_or_neg_one {s t : Finset ι} (h : s ≠ t) :
     ∃ i, spinWeight K s i - spinWeight K t i = 1 ∨ spinWeight K s i - spinWeight K t i = -1 := by
@@ -181,10 +186,11 @@ theorem spinWeight_injective [Nontrivial K] :
   · exact one_ne_zero hi.symm
   · exact one_ne_zero (neg_eq_zero.mp hi.symm)
 
-/-- **The values of `TauCeti.spinWeight` are exactly the sign vectors** `½(±1, …, ±1)`, when the
-index type is finite. Together with `TauCeti.spinWeightSpace_ne_bot_iff` this says the tuples of
-eigenvalues occurring in the spinor module are exactly those sign vectors;
-`TauCeti.ncard_range_spinWeight` counts them. -/
+/-- *The values of {name}`TauCeti.spinWeight` are exactly the sign vectors*
+$`\tfrac{1}{2}(\pm1, \ldots, \pm1)`, when the index type is finite. Together with
+{forward}`TauCeti.spinWeightSpace_ne_bot_iff` this says the tuples of eigenvalues occurring in the
+spinor module are exactly those sign vectors; {forward}`TauCeti.ncard_range_spinWeight` counts them.
+-/
 theorem range_spinWeight [Finite ι] :
     Set.range (spinWeight K (ι := ι)) = {χ : ι → K | ∀ i, χ i = ⅟(2 : K) ∨ χ i = -⅟(2 : K)} := by
   classical
@@ -202,29 +208,32 @@ theorem range_spinWeight [Finite ι] :
     · rw [spinWeight_of_mem (by simp [h]), h]
     · rw [spinWeight_of_notMem (by simp [h]), (hχ i).resolve_left h]
 
-/-- **There are exactly `2 ^ l` sign vectors** on a finite index type of cardinality `l`: distinct
-index sets carry distinct weights, and there are `2 ^ l` index sets. -/
+/-- *There are exactly $`2^l` sign vectors* on a finite index type of cardinality $`l`: distinct
+index sets carry distinct weights, and there are $`2^l` index sets. -/
 theorem ncard_range_spinWeight [Finite ι] [Nontrivial K] :
     (Set.range (spinWeight K (ι := ι))).ncard = 2 ^ Nat.card ι := by
   have : Fintype ι := Fintype.ofFinite ι
   rw [Set.ncard_range_of_injective spinWeight_injective, Nat.card_eq_fintype_card,
     Nat.card_eq_fintype_card, Fintype.card_finset]
 
-/-- **The sign vectors with an even number of `+` signs number `2 ^ (l - 1)`** on an index type of
-cardinality `l`. For `l > 0` that is half of the `2 ^ l` sign vectors of
-`TauCeti.ncard_range_spinWeight`, the odd ones of `TauCeti.ncard_image_spinWeight_odd` being the
-other half; for `l = 0` it is no half but the single empty sign vector, which is even, and
-`2 ^ (0 - 1) = 1` counts it. These are the weights of the even half-spin summand, by
-`TauCeti.setOf_spinWeightSpace_ne_bot_and_le_spinPlus_eq_image_spinWeight_even`. -/
+/-- *The sign vectors with an even number of $`+` signs number $`2^{l - 1}`* on an index type of
+cardinality $`l`. For $`l > 0` that is half of the $`2^l` sign vectors of
+{name}`TauCeti.ncard_range_spinWeight`, the odd ones of
+{forward}`TauCeti.ncard_image_spinWeight_odd` being the other half; for $`l = 0` it is no half but
+the single empty sign vector, which is even, and $`2^{0 - 1} = 1` counts it. These are the weights
+of the even half-spin summand, by
+{name (scope := "TauCeti.RepresentationTheory.Spin.HalfSpin.Weight")}`TauCeti.setOf_spinWeightSpace_ne_bot_and_le_spinPlus_eq_image_spinWeight_even`.
+-/
 theorem ncard_image_spinWeight_even [Finite ι] [Nontrivial K] :
     (spinWeight K '' {s : Finset ι | Even s.card}).ncard = 2 ^ (Nat.card ι - 1) := by
   rw [Set.ncard_image_of_injective _ spinWeight_injective]
   exact card_even_card_finset
 
-/-- **The sign vectors with an odd number of `+` signs number `2 ^ (l - 1)`**, the other half of
-`TauCeti.ncard_image_spinWeight_even`, on a nonempty index type: the empty index type has no sign
-vector of odd parity. These are the weights of the odd half-spin summand, by
-`TauCeti.setOf_spinWeightSpace_ne_bot_and_le_spinMinus_eq_image_spinWeight_odd`. -/
+/-- *The sign vectors with an odd number of $`+` signs number $`2^{l - 1}`*, the other half of
+{name}`TauCeti.ncard_image_spinWeight_even`, on a nonempty index type: the empty index type has no
+sign vector of odd parity. These are the weights of the odd half-spin summand, by
+{name (scope := "TauCeti.RepresentationTheory.Spin.HalfSpin.Weight")}`TauCeti.setOf_spinWeightSpace_ne_bot_and_le_spinMinus_eq_image_spinWeight_odd`.
+-/
 theorem ncard_image_spinWeight_odd [Finite ι] [Nonempty ι] [Nontrivial K] :
     (spinWeight K '' {s : Finset ι | Odd s.card}).ncard = 2 ^ (Nat.card ι - 1) := by
   rw [Set.ncard_image_of_injective _ spinWeight_injective]
@@ -242,8 +251,8 @@ variable {K : Type u} [CommRing K] {V : Type v} [AddCommGroup V] [Module K V]
 
 variable [Invertible (2 : K)]
 
-/-- The `i`-th **diagonal bivector** of a polarization with a chosen basis of its isotropic
-summand: the Clifford bivector of the `i`-th basis vector and its dual. -/
+/-- The {lean}`i`-th *diagonal bivector* of a polarization with a chosen basis of its isotropic
+summand: the Clifford bivector of the {lean}`i`-th basis vector and its dual. -/
 noncomputable def diagonalBivector (i : ι) : CliffordAlgebra Q :=
   bivector Q (b i : V) (P.dualVector b i : V)
 
@@ -255,13 +264,13 @@ theorem diagonalBivector_def (i : ι) :
 
 omit [LinearOrder ι] in
 /-- The diagonal bivectors are quadratic elements of the Clifford algebra, so they lie in the Lie
-subalgebra that realizes `𝔰𝔬(V, Q)`. -/
+subalgebra that realizes $`\mathfrak{so}(V, Q)`. -/
 theorem diagonalBivector_mem_quadraticLieSubalgebra (i : ι) :
     P.diagonalBivector b i ∈ quadraticLieSubalgebra Q := by
   rw [diagonalBivector_def]
   exact bivector_mem_quadraticLieSubalgebra Q _ _
 
-/-- **The diagonal bivectors commute.** Of the four polar values entering the bracket of two
+/-- *The diagonal bivectors commute.* Of the four polar values entering the bracket of two
 Clifford bivectors only the two Kronecker pairings survive, and off the diagonal they vanish too;
 on the diagonal the two surviving contributions cancel. -/
 theorem lie_diagonalBivector_diagonalBivector (i j : ι) :
@@ -291,7 +300,7 @@ theorem lie_diagonalBivector_diagonalBivector (i j : ι) :
 /-! ### The diagonal action on the exterior basis -/
 
 omit [Invertible (2 : K)] in
-/-- Creation after annihilation at the same index is the **occupation projection**: it fixes the
+/-- Creation after annihilation at the same index is the *occupation projection*: it fixes the
 exterior basis vectors containing that index and kills the others. -/
 theorem wedge_contract_dualVector_basis (i : ι) (s : Finset ι) :
     P.wedge (b i) (P.contract (P.dualVector b i) (b.ExteriorAlgebra s)) =
@@ -300,7 +309,7 @@ theorem wedge_contract_dualVector_basis (i : ι) (s : Finset ι) :
   exact ExteriorAlgebra.ι_mul_contractLeft_coord_basis b i s
 
 omit [Invertible (2 : K)] in
-/-- Annihilation after creation at the same index is the complementary **vacancy projection**,
+/-- Annihilation after creation at the same index is the complementary *vacancy projection*,
 by the creation–annihilation anticommutator and the Kronecker pairing. -/
 theorem contract_dualVector_wedge_basis (i : ι) (s : Finset ι) :
     P.contract (P.dualVector b i) (P.wedge (b i) (b.ExteriorAlgebra s)) =
@@ -308,9 +317,11 @@ theorem contract_dualVector_wedge_basis (i : ι) (s : Finset ι) :
   rw [P.contract_wedge (b i) (P.dualVector b i), P.polar_dualVector_self b i, one_smul,
     wedge_contract_dualVector_basis]
 
-/-- **The diagonal bivectors act diagonally on the exterior basis** of the spinor module: the `i`-th
-one multiplies the basis vector indexed by `s` by `⅟2` when `i ∈ s` and by `-⅟2` otherwise, so
-that basis vector is a weight vector of weight `TauCeti.spinWeight K s`. -/
+/-- *The diagonal bivectors act diagonally on the exterior basis* of the spinor module: the
+{lean}`i`-th one multiplies the basis vector indexed by {lean}`s` by $`\tfrac{1}{2}` when $`i \in s`
+and by $`-\tfrac{1}{2}` otherwise, so that basis vector is a weight vector of weight
+{lean}`TauCeti.spinWeight K s`.
+-/
 @[simp]
 theorem spinAction_diagonalBivector_basis (i : ι) (s : Finset ι) :
     spinAction Q P (P.diagonalBivector b i) (b.ExteriorAlgebra s) =
@@ -325,7 +336,7 @@ theorem spinAction_diagonalBivector_basis (i : ι) (s : Finset ι) :
   · rw [spinWeight_of_notMem h]
     simp [h]
 
-/-- **Twice a diagonal bivector acts on the exterior basis by `±1`**, according to whether its
+/-- *Twice a diagonal bivector acts on the exterior basis by $`\pm1`*, according to whether its
 coordinate is occupied: the spin weights are half-integral, so their doubles are units. This is
 the combination realized by the short coroot of an odd orthogonal Lie algebra. -/
 theorem spinAction_two_smul_diagonalBivector_basis (i : ι) (s : Finset ι) :
@@ -334,8 +345,8 @@ theorem spinAction_two_smul_diagonalBivector_basis (i : ι) (s : Finset ι) :
   rw [map_smul, LinearMap.smul_apply, P.spinAction_diagonalBivector_basis b i s, smul_smul]
   by_cases hi : i ∈ s <;> simp [hi, spinWeight_of_mem, spinWeight_of_notMem]
 
-/-- **A difference of two diagonal bivectors acts on the exterior basis by the difference of the
-two spin weights**, which is `0` or `±1`. This is the combination realized by the long coroot of
+/-- *A difference of two diagonal bivectors acts on the exterior basis by the difference of the
+two spin weights*, which is $`0` or $`\pm1`. This is the combination realized by the long coroot of
 an orthogonal Lie algebra. -/
 theorem spinAction_diagonalBivector_sub_diagonalBivector_basis (i j : ι) (s : Finset ι) :
     spinAction Q P (P.diagonalBivector b i - P.diagonalBivector b j) (b.ExteriorAlgebra s) =
@@ -354,8 +365,9 @@ variable {K : Type u} [CommRing K] [Invertible (2 : K)] {V : Type v} [AddCommGro
   {Q : QuadraticForm K V} (P : SpinPolarizationData Q)
   {ι : Type w} [LinearOrder ι] (b : Module.Basis ι K P.W)
 
-/-- The **weight space** of the spinor module at a tuple `χ` of prescribed eigenvalues: the
-simultaneous eigenspace of the operators `H i`, the `i`-th one acting with eigenvalue `χ i`. -/
+/-- The *weight space* of the spinor module at a tuple {lean}`χ` of prescribed eigenvalues: the
+simultaneous eigenspace of the operators $`H(i)`, the $`i`-th one acting with eigenvalue $`\chi i`.
+-/
 noncomputable def spinWeightSpace (Q : QuadraticForm K V) (P : SpinPolarizationData Q)
     (b : Module.Basis ι K P.W) (χ : ι → K) : Submodule K (ExteriorAlgebra K P.W) :=
   ⨅ i : ι, Module.End.eigenspace (spinAction Q P (P.diagonalBivector b i)) (χ i)
@@ -368,21 +380,23 @@ theorem spinWeightSpace_def (χ : ι → K) :
   (rfl)
 
 omit [LinearOrder ι] in
-/-- Membership in a weight space, unfolded: a spinor lies in it exactly when every `H i` scales
-it by the prescribed eigenvalue `χ i`. -/
+/-- Membership in a weight space, unfolded: a spinor lies in it exactly when every $`H(i)` scales
+it by the prescribed eigenvalue $`\chi i`. -/
 @[simp]
 theorem mem_spinWeightSpace_iff {χ : ι → K} {x : ExteriorAlgebra K P.W} :
     x ∈ spinWeightSpace Q P b χ ↔ ∀ i, spinAction Q P (P.diagonalBivector b i) x = χ i • x := by
   rw [spinWeightSpace_def, Submodule.mem_iInf]
   exact forall_congr' fun _ => Module.End.mem_eigenspace_iff
 
-/-- The exterior basis vector indexed by `s` lies in the weight space at `spinWeight K s`. -/
+/-- The exterior basis vector indexed by {lean}`s` lies in the weight space at
+{lean}`spinWeight K s`. -/
 theorem basis_mem_spinWeightSpace (s : Finset ι) :
     b.ExteriorAlgebra s ∈ spinWeightSpace Q P b (spinWeight K s) :=
   (mem_spinWeightSpace_iff P b).mpr fun i => P.spinAction_diagonalBivector_basis b i s
 
-/-- The diagonal bivectors are diagonal in the exterior basis, read on coordinates: applying `H i`
-scales the `t`-th coordinate of any spinor by the `i`-th entry of the weight of `t`. -/
+/-- The diagonal bivectors are diagonal in the exterior basis, read on coordinates: applying $`H(i)`
+scales the {lean}`t`-th coordinate of any spinor by the {lean}`i`-th entry of the weight of
+{lean}`t`. -/
 theorem repr_spinAction_diagonalBivector (i : ι) (t : Finset ι) (x : ExteriorAlgebra K P.W) :
     b.ExteriorAlgebra.repr (spinAction Q P (P.diagonalBivector b i) x) t =
       spinWeight K t i * b.ExteriorAlgebra.repr x t := by
@@ -392,7 +406,7 @@ theorem repr_spinAction_diagonalBivector (i : ι) (t : Finset ι) (x : ExteriorA
       (w := fun s => spinWeight K s i)
       (fun s => P.spinAction_diagonalBivector_basis b i s) x t
 
-/-- **Each weight space of the spinor module is a line**, spanned by the exterior basis vector
+/-- *Each weight space of the spinor module is a line*, spanned by the exterior basis vector
 carrying that weight. Distinct sign vectors differ somewhere by a unit, which is what forces every
 other coordinate of a weight vector to vanish. -/
 @[simp]
@@ -427,7 +441,7 @@ theorem spinWeightSpace_spinWeight (s : Finset ι) :
   · rw [Submodule.span_singleton_le_iff_mem]
     exact basis_mem_spinWeightSpace P b s
 
-/-- **No tuple of eigenvalues other than a sign vector occurs** in the spinor module, over a ring
+/-- *No tuple of eigenvalues other than a sign vector occurs* in the spinor module, over a ring
 without zero divisors. -/
 theorem spinWeightSpace_eq_bot_of_notMem_range [NoZeroDivisors K] {χ : ι → K}
     (hχ : χ ∉ Set.range (spinWeight K (ι := ι))) :
@@ -443,8 +457,9 @@ theorem spinWeightSpace_eq_bot_of_notMem_range [NoZeroDivisors K] {χ : ι → K
   exact b.ExteriorAlgebra.repr_eq_zero_of_weight_ne
     (fun s i => P.spinAction_diagonalBivector_basis b i s) hx hne
 
-/-- **The weights of the spinor module are exactly the sign vectors**: a tuple of eigenvalues has
-a nonzero simultaneous eigenspace precisely when it is one of the `TauCeti.spinWeight K s`. -/
+/-- *The weights of the spinor module are exactly the sign vectors*: a tuple of eigenvalues has a
+nonzero simultaneous eigenspace precisely when it is one of the {name}`TauCeti.spinWeight` applied
+to {lean}`K` and a finite set $`s`. -/
 @[simp]
 theorem spinWeightSpace_ne_bot_iff [Nontrivial K] [NoZeroDivisors K] {χ : ι → K} :
     spinWeightSpace Q P b χ ≠ ⊥ ↔ χ ∈ Set.range (spinWeight K (ι := ι)) := by
@@ -456,8 +471,8 @@ theorem spinWeightSpace_ne_bot_iff [Nontrivial K] [NoZeroDivisors K] {χ : ι �
     rw [spinWeightSpace_spinWeight, Ne, Submodule.span_singleton_eq_bot]
     exact b.ExteriorAlgebra.ne_zero s
 
-/-- **The weight spaces exhaust the spinor module**: the lines carrying the sign vectors span
-`S = ⋀·W`. -/
+/-- *The weight spaces exhaust the spinor module*: the lines carrying the sign vectors span
+$`S = \bigwedge^{\bullet} W`. -/
 theorem iSup_spinWeightSpace_eq_top :
     ⨆ s : Finset ι, spinWeightSpace Q P b (spinWeight K s) = ⊤ := by
   rw [eq_top_iff, ← b.ExteriorAlgebra.span_eq, Submodule.span_le]

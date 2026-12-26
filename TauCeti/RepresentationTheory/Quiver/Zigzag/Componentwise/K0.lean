@@ -12,6 +12,8 @@ public import TauCeti.RepresentationTheory.Quiver.Zigzag.Componentwise.Idempoten
 -- Idempotent.Projective.Basic imports this privately; the brick criterion is needed below.
 import TauCeti.CategoryTheory.Preadditive.Indecomposable
 
+set_option doc.verso true
+
 /-!
 # Class bases and the graded Cartan map of the componentwise zigzag algebra
 
@@ -21,18 +23,19 @@ whose projectives retain the degree-two generator of the dual-number factor. The
 the projectives on which the zigzag braid complexes act, rather than projectives of the
 relation quotient with its different isolated-vertex convention.
 
-The graded Cartan map sends a vertex-projective class to a class with coordinate `1 + q²`
-at that vertex, `q` at adjacent vertices, and zero elsewhere. The heads of the vertex projectives
-form the simple-class basis of the graded module Grothendieck group, with the idempotent
-coordinates as its coordinates. Thus the matrix of the categorical graded Cartan map in these
-two bases is `(1 + q²) I + q A_G`, including its dual-number diagonal entries at isolated vertices.
+The graded Cartan map sends a vertex-projective class to a class with coordinate $`1 + q^2` at that
+vertex, $`q` at adjacent vertices, and zero elsewhere. The heads of the vertex projectives form the
+simple-class basis of the graded module Grothendieck group, with the idempotent coordinates as its
+coordinates. Thus the matrix of the categorical graded Cartan map in these two bases is
+$`(1 + q^2) I + q A_G`, including its dual-number diagonal entries at isolated vertices.
 
 ## References
 
-* Huerfano--Khovanov, *A category for the adjoint representation*, Sections 3 and 4.6.
-* Ehrig--Tubbenhauer, *Algebraic properties of zigzag algebras*, Section 2.
+* Huerfano--Khovanov, _A category for the adjoint representation_, Sections 3 and 4.6.
+* Ehrig--Tubbenhauer, _Algebraic properties of zigzag algebras_, Section 2.
 * The graded Krull–Schmidt and simple-head basis constructions are
-  `TauCeti.gradedIndecomposableProjectiveClassBasis` and `TauCeti.gradedIdempotentHeadBasis`.
+  {name}`TauCeti.gradedIndecomposableProjectiveClassBasis` and
+  {name}`TauCeti.gradedIdempotentHeadBasis`.
 -/
 
 public section
@@ -111,8 +114,8 @@ theorem isExhaustiveGradedIndecomposableProjectiveFamily_zigzagAlgebraGradedProj
     (isHomogeneous_span_zigzagAlgebraBasis_inl k G)
     (indecomposable_zigzagAlgebraGradedProjective k G)
 
-/-- The vertex-projective class basis of `K₀^gr(proj Z)` for the public componentwise algebra.
-Its Laurent scalar action represents internal grading shifts. -/
+/-- The vertex-projective class basis of $`K_0^{\mathrm{gr}}(\operatorname{proj} Z)` for the public
+componentwise algebra. Its Laurent scalar action represents internal grading shifts. -/
 def zigzagAlgebraGradedProjectiveClassBasis :
     Module.Basis V (LaurentPolynomial ℤ)
       (LaurentK0.{max u w} (gradedFiniteProjectiveModulesExactStructure A)) := by
@@ -181,8 +184,8 @@ theorem zigzagAlgebraGradedSimpleMk_eq_zero_iff (i : V)
   let _ := zigzagAlgebraIntegerGradedAlgebra k G
   gradedPositiveMulQuotientMk_eq_zero_iff _ x
 
-/-- The head projection sends a homogeneous representative of degree `p` to the
-degree-`p` piece of the graded vertex simple. -/
+/-- The head projection sends a homogeneous representative of degree {lean}`p` to the
+degree-{lean}`p` piece of the graded vertex simple. -/
 theorem zigzagAlgebraGradedSimpleMk_mem_piece (i : V) {p : ℤ}
     (x : (Ideal.span {e i} : Ideal (zigzagAlgebra k G)))
     (hx : (x : zigzagAlgebra k G) ∈ A p) :
@@ -231,7 +234,8 @@ theorem smulGradedDimension_zigzagAlgebraGradedSimple [DecidableEq V] (j i : V) 
     (zigzagAlgebraIntegerGrade_zero_eq_span_range k G).le j i
     ((zigzagAlgebraBasis k G).ne_zero (.inl i))
 
-/-- The vertex-head class basis of `G₀^gr(mod Z)` for the public componentwise zigzag algebra. -/
+/-- The vertex-head class basis of $`G_0^{\mathrm{gr}}(\operatorname{mod} Z)` for the public
+componentwise zigzag algebra. -/
 def zigzagAlgebraGradedSimpleClassBasis :
     Module.Basis V (LaurentPolynomial ℤ)
       (LaurentK0.{max u w} (gradedFiniteModulesExactStructure A)) := by
@@ -268,8 +272,8 @@ theorem zigzagAlgebraGradedSimpleClassBasis_repr_apply
   exact gradedIdempotentHeadBasis_repr_apply _ _ _ _ _ x i
 
 open scoped Classical in
-/-- Entrywise, the categorical Cartan map records `1 + q²` at the projective's vertex,
-`q` at an adjacent vertex, and zero otherwise. -/
+/-- Entrywise, the categorical Cartan map records $`1 + q^2` at the projective's vertex,
+$`q` at an adjacent vertex, and zero otherwise. -/
 theorem zigzagAlgebraGradedSimpleClassBasis_repr_gradedCartanMap (i j : V) :
     (zigzagAlgebraGradedSimpleClassBasis k G).repr
         (gradedCartanMap A (zigzagAlgebraGradedProjectiveClass k G j)) i =
@@ -279,7 +283,7 @@ theorem zigzagAlgebraGradedSimpleClassBasis_repr_gradedCartanMap (i j : V) :
 
 end Finite
 
-/-- The categorical graded Cartan map of the public algebra has matrix `(1 + q²) I + q A_G`
+/-- The categorical graded Cartan map of the public algebra has matrix $`(1 + q^2) I + q A_G`
 in the vertex-projective and vertex-head class bases, including isolated vertices. -/
 theorem gradedCartanMatrix_zigzagAlgebra [Fintype V] [DecidableEq V] [DecidableRel G.Adj] :
     gradedCartanMatrix A (zigzagAlgebraGradedProjectiveClassBasis k G)

@@ -9,19 +9,24 @@ public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import TauCeti.RepresentationTheory.SU11.Basic
 import Mathlib.Analysis.SpecialFunctions.Arsinh
 import TauCeti.Analysis.Complex.Circle.HalfAngle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Euler angles of `SU(1,1)`
+# Euler angles of $`\operatorname{SU}(1,1)`
 
-Every element of `SU(1,1)` has the form `rotation α * boost t * rotation γ` with
-`0 ≤ α < 2π`, `t ≥ 0`, and `-2π ≤ γ < 2π`. The coordinates in these ranges are unique
-when the off-diagonal entry is nonzero, which is equivalent to `t > 0`.
-`SU11.continuous_euler` gives the measurability needed to push forward the Euler Haar
-density from the positive-boost domain to the group. `SU11.bijOn_euler` gives each element
-with nonzero upper-right entry exactly one parameter triple in that domain.
+Every element of $`\operatorname{SU}(1,1)` has the form
+{forward_lean (ns := TauCeti.SU11)}`rotation α * boost t * rotation γ` with $`0 \le \alpha < 2\pi`,
+$`t \ge 0`, and $`-2\pi \le \gamma < 2\pi`. The coordinates in these ranges are unique when the
+off-diagonal entry is nonzero, which is equivalent to $`t > 0`.
+{forward (full := TauCeti.SU11.continuous_euler)}`SU11.continuous_euler` gives the measurability
+needed to push forward the Euler Haar density from the positive-boost domain to the group.
+{forward (full := TauCeti.SU11.bijOn_euler)}`SU11.bijOn_euler` gives each element with nonzero
+upper-right entry exactly one parameter triple in that domain.
 
 The order of the factors and the half-angle convention follow Vilenkin and Klimyk,
-*Representation of Lie Groups and Special Functions*, Vol. 1, §6.1.1, (10)–(12).
+_Representation of Lie Groups and Special Functions_, Vol. 1, §6.1.1, (10)–(12).
 -/
 
 public section
@@ -30,7 +35,7 @@ open Real Set
 
 namespace TauCeti.SU11
 
-/-- The diagonal rotation with entries `exp (i α/2)` and `exp (-i α/2)`. -/
+/-- The diagonal rotation with entries $`\exp(i(\alpha)/2)` and $`\exp(-i(\alpha)/2)`. -/
 noncomputable def rotation (α : ℝ) : SU11 :=
   ofPair (Circle.exp (α / 2)) 0 (by simp only [Circle.norm_coe, norm_zero, one_pow, zero_pow
     (by decide : 2 ≠ 0), sub_zero])
@@ -65,7 +70,7 @@ theorem continuous_rotation : Continuous rotation := by
   · simp only [entryB_rotation]
     exact continuous_const
 
-/-- A full turn in the angle parameter is represented by the matrix `-1`. -/
+/-- A full turn in the angle parameter is represented by the matrix $`-1`. -/
 theorem coe_rotation_two_pi :
     ((rotation (2 * π)).val : Matrix (Fin 2) (Fin 2) ℂ) = -1 := by
   rw [coe_eq_matrix]
@@ -79,7 +84,8 @@ theorem rotation_four_pi : rotation (4 * π) = 1 := by
   ext <;> simp only [entryA_rotation, h, Circle.exp_two_pi, Circle.coe_one, entryA_one,
     entryB_rotation, entryB_one]
 
-/-- The real symmetric boost with diagonal `cosh (t/2)` and off-diagonal `sinh (t/2)`. -/
+/-- The real symmetric boost with diagonal {lean}`cosh (t/2)` and off-diagonal {lean}`sinh (t/2)`.
+-/
 noncomputable def boost (t : ℝ) : SU11 :=
   ofPair (cosh (t / 2)) (sinh (t / 2)) (by
     simpa only [Complex.norm_real, Real.norm_eq_abs, sq_abs] using cosh_sq_sub_sinh_sq (t / 2))
@@ -111,7 +117,8 @@ theorem continuous_boost : Continuous boost := by
   · simp only [entryB_boost]
     fun_prop
 
-/-- The Euler product with outer rotation parameters `α`, `γ` and boost parameter `t`. -/
+/-- The Euler product with outer rotation parameters {lean}`α`, {lean}`γ` and boost parameter
+{lean}`t`. -/
 noncomputable def euler (α t γ : ℝ) : SU11 := rotation α * boost t * rotation γ
 
 /-- The Euler product in terms of the rotation and boost. -/
@@ -123,7 +130,7 @@ theorem continuous_euler : Continuous (fun p : ℝ × ℝ × ℝ ↦ euler p.1 p
   simp only [euler_def]
   fun_prop
 
-/-- The upper-left entry in Euler coordinates has phase `(α + γ)/2`. -/
+/-- The upper-left entry in Euler coordinates has phase $`(\alpha + \gamma)/2`. -/
 @[simp]
 theorem entryA_euler (α t γ : ℝ) :
     (euler α t γ).entryA = (cosh (t / 2) : ℂ) * (Circle.exp ((α + γ) / 2) : ℂ) := by
@@ -131,8 +138,8 @@ theorem entryA_euler (α t γ : ℝ) :
     zero_mul, add_zero, entryA_boost, add_div, Circle.exp_add, Circle.coe_mul]
   ring
 
-/-- The upper-right entry is the unit complex factor at angle `(α - γ)/2`
-scaled by the signed amplitude `sinh (t / 2)`. -/
+/-- The upper-right entry is the unit complex factor at angle $`(\alpha - \gamma)/2`
+scaled by the signed amplitude {lean}`sinh (t / 2)`. -/
 theorem entryB_euler (α t γ : ℝ) :
     (euler α t γ).entryB = (sinh (t / 2) : ℂ) * (Circle.exp ((α - γ) / 2) : ℂ) := by
   have hconj : star (Circle.exp (γ / 2) : ℂ) = (↑((Circle.exp (γ / 2))⁻¹) : ℂ) :=
@@ -162,13 +169,13 @@ theorem mem_eulerDomain {α t γ : ℝ} :
     (α, t, γ) ∈ eulerDomain ↔ α ∈ Ico 0 (2 * π) ∧ 0 < t ∧ γ ∈ Ico (-(2 * π)) (2 * π) :=
   Iff.rfl
 
-/-- `eulerDomain` is the product of the intervals of the three Euler coordinates. -/
+/-- {name}`eulerDomain` is the product of the intervals of the three Euler coordinates. -/
 theorem eulerDomain_eq_prod :
     eulerDomain = Ico 0 (2 * π) ×ˢ Ioi 0 ×ˢ Ico (-(2 * π)) (2 * π) := by
   ext ⟨α, t, γ⟩
   simp only [mem_eulerDomain, mem_prod, mem_Ioi]
 
-/-- Every element has Euler angles in the stated ranges, including the case `t = 0`. -/
+/-- Every element has Euler angles in the stated ranges, including the case $`t = 0`. -/
 theorem exists_euler_eq (g : SU11) :
     ∃ α t γ : ℝ, α ∈ Ico 0 (2 * π) ∧ 0 ≤ t ∧ γ ∈ Ico (-(2 * π)) (2 * π) ∧
       euler α t γ = g := by

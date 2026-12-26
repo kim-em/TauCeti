@@ -7,46 +7,59 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.TorusCharacter
 public import TauCeti.RepresentationTheory.Smooth.Iwahori.MonomialTranslate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Single-coordinate uniformizer shifts on parahoric-fixed vectors for Iwahori exponents
 
-Let `K` be a valued field with valuation subring `𝒪` and maximal ideal `𝔪`, `m` a finite linear
-order, and `I₁ ⊆ GL_m(K)` the image of `TauCeti.iwahoriOne m 𝒪`. Let `ϖ : Kˣ` satisfy
-`𝒪.valuation (ϖ : K) ≤ 1` and `𝒪.valuation x ≤ 𝒪.valuation (ϖ : K)` for every `x : K` with
-`𝒪.valuation x < 1` (e.g. a uniformizer in the discrete case).
+Let $`K` be a valued field with valuation subring $`\mathcal{O}` and maximal ideal $`\mathfrak{m}`,
+$`m` a finite linear order, and $`I_1 \subseteq \operatorname{GL}_m(K)` the image of
+$`\operatorname{iwahoriOne}(m, \mathcal{O})`. Let $`\varpi : K^x` satisfy
+$`\operatorname{valuation}_{\mathcal{O}}(\varpi) \le 1` and
+$`\operatorname{valuation}_{\mathcal{O}}(x) \le \operatorname{valuation}_{\mathcal{O}}(\varpi)` for
+every $`x : K` with $`\operatorname{valuation}_{\mathcal{O}}(x) < 1` (e.g. a uniformizer in the
+discrete case).
 
-For a smooth `R`-linear representation `ρ` of `GL_m(K)` and a pro-`p` Iwahori exponent
-`ℓ : V →ₗ[R] W` whose character `ξ` on `T⁺` extends to `ξ' : (m → Kˣ) →* R`, applying
-`Representation.IsExponent.map_apply_diagGL_mul_permutationGL` evaluates single-coordinate shifts
-by `ϖ⁻¹` and `ϖ` on vectors fixed by congruence-`1` elements of `TauCeti.parahoricSubgroup τ 𝔪`:
+For a smooth $`R`-linear representation $`\rho` of $`\operatorname{GL}_m(K)` and a pro-$`p` Iwahori
+exponent $`\ell`, an $`R`-linear map from $`V` to $`W`, whose character $`\xi` on $`T^+` extends to
+a monoid homomorphism $`\xi' : (m \to K^\times) \to R`, applying
+{name}`Representation.IsExponent.map_apply_diagGL_mul_permutationGL` evaluates single-coordinate
+shifts by $`\varpi^{-1}` and $`\varpi` on vectors fixed by congruence-$`1`
+elements of $`\operatorname{parahoricSubgroup}(\tau, \mathfrak{m})`:
 
-* `Representation.IsExponent.map_apply_permutationGL_apply_diagGL_mulSingle_inv`: if `τ m₀ ≤ τ a`
-  whenever `σ m₀ < σ a` (e.g. `P'_{m₀}` where `τ m₀ = ⊥`), then `permutationGL σ` applied to
-  `GeneralLinearGroup.diagonal (Pi.mulSingle m₀ ϖ⁻¹) z` scales `ℓ (ρ (permutationGL σ) z)` by
-  `ξ' (Pi.mulSingle (σ m₀) ϖ⁻¹)`.
-* `Representation.IsExponent.map_apply_permutationGL_apply_diagGL_mulSingle`: if `τ b ≤ τ r`
-  whenever `σ b < σ r`, then `permutationGL σ` applied to
-  `GeneralLinearGroup.diagonal (Pi.mulSingle r ϖ) z` scales
-  `ℓ (ρ (permutationGL σ) z)` by `ξ' (Pi.mulSingle (σ r) ϖ)`.
-* `Representation.IsExponent.map_apply_diagGL_mulSingle`: the `σ = 1` case (e.g. `P_{r+1}` with
-  `τ a = OrderDual.toDual (max a r)`).
-* `Representation.IsExponent.map_apply_permutationGL_apply_diagGL_mulSingle_inv_normalizedTorusChar`
-  and `Representation.IsExponent.map_apply_diagGL_mulSingle_normalizedTorusChar`: explicit formulas
-  when `ξ'` is `TauCeti.normalizedTorusChar δ θ`.
+* {forward}`Representation.IsExponent.map_apply_permutationGL_apply_diagGL_mulSingle_inv`: if
+  $`\tau m_0 \le \tau a` whenever $`\sigma m_0 < \sigma a` (e.g. $`P'_{m_0}` where
+  $`\tau m_0 = \bot`), then $`\operatorname{permutationGL}(\sigma)` applied to
+  $`\operatorname{diagonal}(\operatorname{mulSingle}(m_0, \varpi^{-1}))\, z` scales
+  $`\mathcal{l}(\rho(\operatorname{permutationGL}(\sigma), z))` by
+  $`\xi'(\operatorname{mulSingle}(\sigma m_0, \varpi^{-1}))`.
+* {forward}`Representation.IsExponent.map_apply_permutationGL_apply_diagGL_mulSingle`: if
+  $`\tau b \le \tau r` whenever $`\sigma b < \sigma r`, then $`\operatorname{permutationGL}(\sigma)`
+  applied to $`\operatorname{diagonal}(\operatorname{mulSingle}(r, \varpi))\, z` scales
+  $`\mathcal{l}(\rho(\operatorname{permutationGL}(\sigma), z))` by
+  $`\xi'(\operatorname{mulSingle}(\sigma r, \varpi))`.
+* {forward}`Representation.IsExponent.map_apply_diagGL_mulSingle`: the $`\sigma = 1` case (e.g.
+  $`P_{r+1}` with $`\tau a = \operatorname{toDual}(\max(a, r))`).
+* {forward}`Representation.IsExponent.map_apply_permutationGL_apply_diagGL_mulSingle_inv_normalizedTorusChar`
+  and {forward}`Representation.IsExponent.map_apply_diagGL_mulSingle_normalizedTorusChar`: explicit
+  formulas when $`\xi'` is $`\operatorname{normalizedTorusChar}(\delta, \theta)`.
 
 ## References
 
-* W. Casselman, *The unramified principal series of `p`-adic groups. I. The spherical function*,
-  Compositio Math. **40** (1980), 387–406.
-* T. Haines, R. Kottwitz, and A. Prasad, *Iwahori–Hecke algebras*, J. Ramanujan Math. Soc. **25**
+* W. Casselman, _The unramified principal series of $`p`-adic groups. I. The spherical function_,
+  Compositio Math. *40* (1980), 387–406.
+* T. Haines, R. Kottwitz, and A. Prasad, _Iwahori–Hecke algebras_, J. Ramanujan Math. Soc. *25*
   (2010), 113–145.
-* Adapted from `grh-lean` (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026
-  Anthropic PBC): `New.IsExponent.apply_swap_diagGL_mulSingle` in
-  `src/Lib/LocalGL/Iwahori/SphericalExponents.lean` and the single-coordinate eigenvalue step of
-  `New.IsExponent.apply_partialHecke` in `src/Lib/LocalGL/Iwahori/HeckeDegrees.lean`, generalized
-  to any valued field, finite linear order `m`, commutative ring `R`, `R`-module `W`, arbitrary
-  permutation `σ`, and arbitrary parahoric weight `τ` satisfying the single-index comparison.
+* Adapted from [grh-lean](https://github.com/lsernau/grh-lean) (Apache 2.0, Copyright 2026 Anthropic
+  PBC): the source's lemma on a swap applied to a single-coordinate diagonal shift in
+  [src/Lib/LocalGL/Iwahori/SphericalExponents.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/LocalGL/Iwahori/SphericalExponents.lean)
+  and the single-coordinate eigenvalue step of the source's partial Hecke operator lemma in
+  [src/Lib/LocalGL/Iwahori/HeckeDegrees.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/LocalGL/Iwahori/HeckeDegrees.lean),
+  generalized to any valued field, finite linear order $`m`, commutative ring $`R`, $`R`-module
+  $`W`, arbitrary permutation $`\sigma`, and arbitrary parahoric weight $`\tau` satisfying the
+  single-index comparison.
 -/
 
 public section
@@ -91,10 +104,11 @@ variable {ξ' : (m → Kˣ) →* R}
 
 include hξ
 
-/-- Evaluating a pro-`p` Iwahori exponent on `ρ (permutationGL σ)` applied after
-`ρ (GeneralLinearGroup.diagonal (Pi.mulSingle m₀ ϖ⁻¹))` on `z` fixed by congruence-`1` elements of
-`parahoricSubgroup τ 𝔪`, when `𝒪.valuation ϖ ≤ 1` is maximal among valuations `< 1` and
-`τ m₀ ≤ τ a` whenever `σ m₀ < σ a`. -/
+/-- Evaluating a pro-$`p` Iwahori exponent on {lean}`ρ (permutationGL σ)` applied after
+{lean}`ρ (GeneralLinearGroup.diagonal (Pi.mulSingle m₀ ϖ⁻¹))` on {lean}`z` fixed by congruence-$`1`
+elements of $`\operatorname{parahoricSubgroup}(\tau, \mathfrak{m})`, when
+$`\operatorname{valuation}_{\mathcal{O}}(\varpi) \le 1` is maximal among valuations $`< 1` and
+$`\tau m_0 \le \tau a` whenever $`\sigma m_0 < \sigma a`. -/
 theorem IsExponent.map_apply_permutationGL_apply_diagGL_mulSingle_inv
     (σ : Equiv.Perm m) (m₀ : m) (hτ : ∀ a : m, σ m₀ < σ a → τ m₀ ≤ τ a) :
     ℓ (ρ (TauCeti.permutationGL σ) (ρ (GeneralLinearGroup.diagonal (Pi.mulSingle m₀ ϖ⁻¹)) z)) =
@@ -111,10 +125,11 @@ theorem IsExponent.map_apply_permutationGL_apply_diagGL_mulSingle_inv
       simp [σ.injective.eq_iff, hb, (one_le_inv₀ hϖ_pos).mpr hϖ]
     · simp [σ.injective.eq_iff, ha, hb]
 
-/-- Evaluating a pro-`p` Iwahori exponent on `ρ (permutationGL σ)` applied after
-`ρ (GeneralLinearGroup.diagonal (Pi.mulSingle r ϖ))` on `z` fixed by congruence-`1` elements of
-`parahoricSubgroup τ 𝔪`,
-when `𝒪.valuation ϖ ≤ 1` is maximal among valuations `< 1` and `τ b ≤ τ r` whenever `σ b < σ r`. -/
+/-- Evaluating a pro-$`p` Iwahori exponent on {lean}`ρ (permutationGL σ)` applied after
+{lean}`ρ (GeneralLinearGroup.diagonal (Pi.mulSingle r ϖ))` on {lean}`z` fixed by congruence-$`1`
+elements of $`\operatorname{parahoricSubgroup}(\tau, \mathfrak{m})`, when
+$`\operatorname{valuation}_{\mathcal{O}}(\varpi) \le 1` is maximal among valuations $`< 1` and
+$`\tau b \le \tau r` whenever $`\sigma b < \sigma r`. -/
 theorem IsExponent.map_apply_permutationGL_apply_diagGL_mulSingle
     (σ : Equiv.Perm m) (r : m) (hτ : ∀ b : m, σ b < σ r → τ b ≤ τ r) :
     ℓ (ρ (TauCeti.permutationGL σ) (ρ (GeneralLinearGroup.diagonal (Pi.mulSingle r ϖ)) z)) =
@@ -129,10 +144,11 @@ theorem IsExponent.map_apply_permutationGL_apply_diagGL_mulSingle
       simpa [Pi.mulSingle_apply, σ.injective.eq_iff, ha] using hϖ
     · simp [σ.injective.eq_iff, ha, hb]
 
-/-- Evaluating a pro-`p` Iwahori exponent on `GeneralLinearGroup.diagonal (Pi.mulSingle r ϖ)`
-applied to `z` fixed by
-congruence-`1` elements of `parahoricSubgroup τ 𝔪`, when `𝒪.valuation ϖ ≤ 1` is maximal among
-valuations `< 1` and `τ b ≤ τ r` for all `b < r`. -/
+/-- Evaluating a pro-$`p` Iwahori exponent on {lean}`GeneralLinearGroup.diagonal (Pi.mulSingle r ϖ)`
+applied to {lean}`z` fixed by congruence-$`1` elements of
+$`\operatorname{parahoricSubgroup}(\tau, \mathfrak{m})`, when
+$`\operatorname{valuation}_{\mathcal{O}}(\varpi) \le 1` is maximal among valuations $`< 1` and
+$`\tau b \le \tau r` for all $`b < r`. -/
 theorem IsExponent.map_apply_diagGL_mulSingle (r : m) (hτ : ∀ b : m, b < r → τ b ≤ τ r) :
     ℓ (ρ (GeneralLinearGroup.diagonal (Pi.mulSingle r ϖ)) z) = ξ' (Pi.mulSingle r ϖ) • ℓ z := by
   simpa using hℓ.map_apply_permutationGL_apply_diagGL_mulSingle hz hϖ hϖ_max hξ 1 r hτ
@@ -149,8 +165,8 @@ variable (δ : Kˣ →* Rˣ) (θ : m → Kˣ →* Rˣ)
 
 include hξ
 
-/-- Specialization of `IsExponent.map_apply_permutationGL_apply_diagGL_mulSingle_inv` to a
-modulus-normalized torus character `TauCeti.normalizedTorusChar δ θ`. -/
+/-- Specialization of {name}`IsExponent.map_apply_permutationGL_apply_diagGL_mulSingle_inv` to a
+modulus-normalized torus character {lean}`TauCeti.normalizedTorusChar δ θ`. -/
 theorem IsExponent.map_apply_permutationGL_apply_diagGL_mulSingle_inv_normalizedTorusChar
     (σ : Equiv.Perm m) (m₀ : m) (hτ : ∀ a : m, σ m₀ < σ a → τ m₀ ≤ τ a) :
     ℓ (ρ (TauCeti.permutationGL σ) (ρ (GeneralLinearGroup.diagonal (Pi.mulSingle m₀ ϖ⁻¹)) z)) =
@@ -160,8 +176,8 @@ theorem IsExponent.map_apply_permutationGL_apply_diagGL_mulSingle_inv_normalized
       (ξ' := (Units.coeHom R).comp (TauCeti.normalizedTorusChar δ θ)) hξ σ m₀ hτ,
     MonoidHom.comp_apply, Units.coeHom_apply, TauCeti.normalizedTorusChar_mulSingle]
 
-/-- Specialization of `IsExponent.map_apply_diagGL_mulSingle` to a modulus-normalized torus
-character `TauCeti.normalizedTorusChar δ θ`. -/
+/-- Specialization of {name}`IsExponent.map_apply_diagGL_mulSingle` to a modulus-normalized torus
+character {lean}`TauCeti.normalizedTorusChar δ θ`. -/
 theorem IsExponent.map_apply_diagGL_mulSingle_normalizedTorusChar
     (r : m) (hτ : ∀ b : m, b < r → τ b ≤ τ r) :
     ℓ (ρ (GeneralLinearGroup.diagonal (Pi.mulSingle r ϖ)) z) =

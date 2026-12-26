@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Combinatorics.SimpleGraph.Paths
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Gauge
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transition factors of a skew-zigzag parameter and their integration
@@ -22,31 +25,31 @@ orientation of every edge by it trivializes the parameter.
 
 ## Main definitions
 
-* `TauCeti.SkewZigzagParameter.localCoordinate`: the ratio from an incident edge to a chosen
-  reference edge at its source.
-* `TauCeti.SkewZigzagParameter.transition`: the change of local edge coordinates across an
+* {forward}`TauCeti.SkewZigzagParameter.localCoordinate`: the ratio from an incident edge to a
+  chosen reference edge at its source.
+* {forward}`TauCeti.SkewZigzagParameter.transition`: the change of local edge coordinates across an
   oriented edge.
-* `TauCeti.SkewZigzagParameter.walkTransition`: the product of the transition factors along a
-  walk.
+* {forward}`TauCeti.SkewZigzagParameter.walkTransition`: the product of the transition factors along
+  a walk.
 
 ## Main results
 
-* `TauCeti.SkewZigzagParameter.ratio_eq_localCoordinate_div`: every ratio is a quotient of local
-  edge coordinates.
-* `TauCeti.SkewZigzagParameter.localCoordinate_map`: local coordinates are carried by the
+* {forward}`TauCeti.SkewZigzagParameter.ratio_eq_localCoordinate_div`: every ratio is a quotient of
+  local edge coordinates.
+* {forward}`TauCeti.SkewZigzagParameter.localCoordinate_map`: local coordinates are carried by the
   monoid homomorphism mapping a parameter.
-* `TauCeti.SkewZigzagParameter.transition_map`: transition factors are carried by the monoid
-  homomorphism mapping a parameter.
-* `TauCeti.SkewZigzagParameter.walkTransition_map`: transition factors along a walk are carried
-  by the monoid homomorphism mapping a parameter.
-* `TauCeti.SkewZigzagParameter.transition_mul`: transition factors are multiplicative in the
-  parameter.
-* `TauCeti.SkewZigzagParameter.isGaugeEquivalent_one_of_potential`: a vertex potential for the
-  transition factors trivializes the parameter.
+* {forward}`TauCeti.SkewZigzagParameter.transition_map`: transition factors are carried by the
+  monoid homomorphism mapping a parameter.
+* {forward}`TauCeti.SkewZigzagParameter.walkTransition_map`: transition factors along a walk are
+  carried by the monoid homomorphism mapping a parameter.
+* {forward}`TauCeti.SkewZigzagParameter.transition_mul`: transition factors are multiplicative in
+  the parameter.
+* {forward}`TauCeti.SkewZigzagParameter.isGaugeEquivalent_one_of_potential`: a vertex potential for
+  the transition factors trivializes the parameter.
 
 ## References
 
-C. Couture, *Skew-Zigzag Algebras*, Section 4, Theorem 4.8, https://arxiv.org/abs/1509.08405.
+C. Couture, _Skew-Zigzag Algebras_, Section 4, Theorem 4.8, https://arxiv.org/abs/1509.08405.
 -/
 
 public section
@@ -73,12 +76,12 @@ private noncomputable def reference (v : V) (hv : (G.neighborSet v).Nonempty) :
     G.neighborSet v :=
   Classical.choice hv.to_subtype
 
-/-- The **local coordinate** of an incident edge: its ratio to a chosen reference edge at its
+/-- The *local coordinate* of an incident edge: its ratio to a chosen reference edge at its
 source. -/
 noncomputable def localCoordinate (c : SkewZigzagParameter k G) {v w : V} (h : G.Adj v w) : kˣ :=
   c.ratio h (reference G v ⟨w, h⟩).property
 
-/-- The **transition factor** across an oriented edge: the change of local edge coordinates from
+/-- The *transition factor* across an oriented edge: the change of local edge coordinates from
 its source to its target. -/
 noncomputable def transition (c : SkewZigzagParameter k G) {v w : V} (h : G.Adj v w) : kˣ :=
   localCoordinate c h / localCoordinate c h.symm
@@ -87,14 +90,14 @@ noncomputable def transition (c : SkewZigzagParameter k G) {v w : V} (h : G.Adj 
 theorem transition_def (c : SkewZigzagParameter k G) {v w : V} (h : G.Adj v w) :
     transition c h = localCoordinate c h / localCoordinate c h.symm := (rfl)
 
-/-- **Every ratio is a quotient of local edge coordinates.** -/
+/-- *Every ratio is a quotient of local edge coordinates.* -/
 theorem ratio_eq_localCoordinate_div (c : SkewZigzagParameter k G) {i j j' : V}
     (h : G.Adj i j) (h' : G.Adj i j') :
     c.ratio h h' = localCoordinate c h / localCoordinate c h' := by
   rw [eq_div_iff_mul_eq']
   exact ratio_mul_ratio c h h' (reference G i ⟨j, h⟩).property
 
-/-- **Reversing an edge inverts its transition factor.** -/
+/-- *Reversing an edge inverts its transition factor.* -/
 @[simp]
 theorem transition_symm (c : SkewZigzagParameter k G) {v w : V} (h : G.Adj v w) :
     transition c h.symm = (transition c h)⁻¹ := by
@@ -154,7 +157,7 @@ section WalkTransition
 
 variable [Monoid k]
 
-/-- The **transition factor of a walk**: the product of the transition factors along its darts. -/
+/-- The *transition factor of a walk*: the product of the transition factors along its darts. -/
 noncomputable def walkTransition (c : SkewZigzagParameter k G) {v w : V} (q : G.Walk v w) : kˣ :=
   (q.darts.map fun d ↦ transition c d.adj).prod
 
@@ -175,13 +178,13 @@ theorem walkTransition_toWalk (c : SkewZigzagParameter k G) {v w : V} (h : G.Adj
     walkTransition c h.toWalk = transition c h := by
   simp [walkTransition, SimpleGraph.Adj.toWalk]
 
-/-- **Extending a walk by an edge multiplies its transition factor by that of the edge.** -/
+/-- *Extending a walk by an edge multiplies its transition factor by that of the edge.* -/
 @[simp]
 theorem walkTransition_concat (c : SkewZigzagParameter k G) {r v w : V} (q : G.Walk r v)
     (h : G.Adj v w) : walkTransition c (q.concat h) = walkTransition c q * transition c h := by
   simp [walkTransition]
 
-/-- **The transition factor of a concatenation of walks is the product of theirs.** -/
+/-- *The transition factor of a concatenation of walks is the product of theirs.* -/
 @[simp]
 theorem walkTransition_append (c : SkewZigzagParameter k G) {u v w : V}
     (p : G.Walk u v) (q : G.Walk v w) :
@@ -203,7 +206,7 @@ theorem walkTransition_map (f : k →* l) (c : SkewZigzagParameter k G) {v w : V
 
 end Map
 
-/-- **Reversing a walk inverts its transition factor.** Reversing a walk reverses its darts and
+/-- *Reversing a walk inverts its transition factor.* Reversing a walk reverses its darts and
 replaces each of them by the reverse dart, whose transition factor is the inverse. Its transition
 factor is therefore the reverse of the list of inverses of the original factors, which is the
 inverse of the original product in any monoid. -/
@@ -228,7 +231,7 @@ private noncomputable def edgeScale (c : SkewZigzagParameter k G) (a : V → kˣ
     (h : G.Adj v w) : kˣ :=
   a v * localCoordinate c h
 
-/-- A **vertex potential** for the transition factors, a unit at every vertex changing by the
+/-- A *vertex potential* for the transition factors, a unit at every vertex changing by the
 transition factor across every edge, trivializes the parameter: the resulting edge scales are
 symmetric and the ratios are their quotients. -/
 theorem isGaugeEquivalent_one_of_potential (c : SkewZigzagParameter k G) (a : V → kˣ)

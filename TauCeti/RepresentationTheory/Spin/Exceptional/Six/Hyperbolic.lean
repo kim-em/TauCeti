@@ -10,22 +10,26 @@ public import TauCeti.RepresentationTheory.Spin.Polarization.Split.Even
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.Map
 import Mathlib.LinearAlgebra.Basis.SMul
 import Mathlib.Data.Fintype.EquivFin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hyperbolic coordinates for the six-dimensional wedge form
 
-The volume pairing on `⋀²(K⁴)` is split over every nontrivial commutative ring. Its three
-hyperbolic pairs are `(e₀₁, e₂₃)`, `(-e₀₂, e₁₃)` and `(e₀₃, e₁₂)`. These coordinates identify
-the wedge form with the un-halved polar form of `splitEvenForm K 3`. When two is invertible,
-half its diagonal is therefore isometric to the standard quadratic space of three hyperbolic
-planes. This connects the exterior-square action with the split Clifford-algebra model.
+The volume pairing on $`\bigwedge^2(K^4)` is split over every nontrivial commutative ring. Its three
+hyperbolic pairs are $`(e_{01}, e_{23})`, $`(-e_{02}, e_{13})` and $`(e_{03}, e_{12})`. These
+coordinates identify the wedge form with the un-halved polar form of
+$`\operatorname{splitEvenForm}(K, 3)`. When two is invertible, half its diagonal is therefore
+isometric to the standard quadratic space of three hyperbolic planes. This connects the
+exterior-square action with the split Clifford-algebra model.
 
 The construction uses Mathlib's exterior-power basis and the determinant formula for the
 volume pairing, rather than choosing an unspecified isometry of six-dimensional spaces.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course* (1991), Lecture 20.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_ (1991), Lecture 20.
 -/
 
 public section
@@ -61,8 +65,8 @@ private def wedgePairSign (K : Type u) [CommRing K] (i : Fin 3 ⊕ Fin 3) : Kˣ 
 
 variable (K : Type u) [CommRing K] [Nontrivial K]
 
-/-- The ordered hyperbolic basis `(e₀₁, -e₀₂, e₀₃; e₂₃, e₁₃, e₁₂)` of `⋀²(K⁴)`.
-The two halves are indexed by `Fin 3 ⊕ Fin 3`. -/
+/-- The ordered hyperbolic basis $`(e_{01}, -e_{02}, e_{03}; e_{23}, e_{13}, e_{12})` of
+$`\bigwedge^2(K^4)`. The two halves are indexed by {lean}`Fin 3 ⊕ Fin 3`. -/
 noncomputable def spinSixWedgeBasis : Basis (Fin 3 ⊕ Fin 3) K (⋀[K]^2 (Fin 4 → K)) :=
   (((Pi.basisFun K (Fin 4)).exteriorPower 2).reindex wedgePairIndex.symm).unitsSMul
     (wedgePairSign K)
@@ -75,7 +79,7 @@ private theorem spinSixWedgeBasis_apply (i : Fin 3 ⊕ Fin 3) :
     wedgePairIndex, wedgePairEmbedding, Function.comp_def, Pi.basisFun_apply, Units.smul_def]
 
 omit [Nontrivial K] in
-/-- The first three basis vectors are `e₀₁`, `-e₀₂`, and `e₀₃`. -/
+/-- The first three basis vectors are $`e_{01}`, $`-e_{02}`, and $`e_{03}`. -/
 @[simp]
 theorem spinSixWedgeBasis_inl (i : Fin 3) :
     spinSixWedgeBasis K (Sum.inl i) = (-1 : K) ^ (i : ℕ) •
@@ -89,7 +93,7 @@ theorem spinSixWedgeBasis_inl (i : Fin 3) :
   fin_cases i <;> norm_num [wedgePairSign]
 
 omit [Nontrivial K] in
-/-- The last three basis vectors are `e₂₃`, `e₁₃`, and `e₁₂`. -/
+/-- The last three basis vectors are $`e_{23}`, $`e_{13}`, and $`e_{12}`. -/
 @[simp]
 theorem spinSixWedgeBasis_inr (i : Fin 3) :
     spinSixWedgeBasis K (Sum.inr i) = exteriorPower.ιMulti K 2
@@ -196,9 +200,9 @@ theorem spinSixWedgeBasis_map_eq_splitEvenDualBasis :
 
 variable [Invertible (2 : K)]
 
-/-- The quadratic form whose un-halved polar form is the volume pairing on `⋀²(K⁴)`.
-It is half the diagonal of the wedge pairing; the factor `⅟2` makes its un-halved polar form
-equal to `spinSixWedgeForm` (see `polarBilin_spinSixWedgeQuadraticForm`). -/
+/-- The quadratic form whose un-halved polar form is the volume pairing on $`\bigwedge^2(K^4)`. It
+is half the diagonal of the wedge pairing; the factor $`\frac{1}{2}` makes its un-halved polar form
+equal to {name}`spinSixWedgeForm` (see {forward}`polarBilin_spinSixWedgeQuadraticForm`). -/
 noncomputable def spinSixWedgeQuadraticForm : QuadraticForm K (⋀[K]^2 (Fin 4 → K)) :=
   ⅟(2 : K) • (spinSixWedgeForm K).toQuadraticMap
 
@@ -248,9 +252,9 @@ theorem spinSixWedgeQuadraticIsometryEquivSplit_symm_apply (x : SplitEvenSpace K
     (spinSixWedgeQuadraticIsometryEquivSplit K).symm x =
       (spinSixWedgeIsometryEquivPolarSplit K).symm x := (rfl)
 
-/-- The isometry `spinSixWedgeIsometryEquivPolarSplit K` intertwines the Spin vector action on
-`⋀²(K⁴)`, transported along the induced Spin-group map, with the vector action of
-`splitEvenForm K 3`. -/
+/-- The isometry {lean}`spinSixWedgeIsometryEquivPolarSplit K` intertwines the Spin vector action on
+$`\bigwedge^2(K^4)`, transported along the induced Spin-group map, with the vector action of
+{lean}`splitEvenForm K 3`. -/
 @[simp]
 theorem spinSixWedgeIsometryEquivPolarSplit_spinVectorAction
     (s : spinGroup (splitEvenForm K 3)) (x : ⋀[K]^2 (Fin 4 → K)) :

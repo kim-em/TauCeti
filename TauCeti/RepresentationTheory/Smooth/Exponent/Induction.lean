@@ -7,54 +7,64 @@ module
 
 public import TauCeti.RepresentationTheory.Smooth.Exponent.Jacquet
 public import TauCeti.RepresentationTheory.Smooth.Induction.Coinvariants
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparison between exponents and maps into smooth parabolic induction
 
-Let `G` be a topological group with separately continuous multiplication, `B ≤ G` a subgroup,
-`N ◁ B` a normal subgroup, `C ≤ G` a compact subgroup of invertible pro-order
-(`TauCeti.HasUnitProOrder A C`), and `T : Submonoid G` with a homomorphism `ι : T →* B ⧸ N` whose
-image generates `B ⧸ N`. Let `H₁ ◁ B ⧸ N` be a compact normal subgroup of invertible pro-order.
+Let $`G` be a topological group with separately continuous multiplication, $`B \le G` a subgroup,
+$`N \trianglelefteq B` a normal subgroup, $`C \le G` a compact subgroup of invertible pro-order
+($`\operatorname{HasUnitProOrder}(A, C)`), and $`T` a submonoid of $`G` with a homomorphism $`\iota`
+from $`T` to $`B / N` whose image generates $`B / N`. Let $`H_1 \trianglelefteq B / N` be a compact
+normal subgroup of invertible pro-order.
 
-For a smooth representation `X` of `G` whose `C`-invariants map via `pr_N` isomorphically onto the
-`H₁`-invariants of the `N`-coinvariants `(X|_B)_N` while intertwining `U_t` with `ρ_N (ι t)`, and
-a smooth representation `Z` of `B ⧸ N` on which `B ⧸ N` acts by a character `ξ : B ⧸ N →* A`
-trivial on `H₁`, composing Frobenius reciprocity through coinvariants
-(`TauCeti.SmoothRep.quotientToCoinvariantsIndHomEquiv`) with the Jacquet-exponent comparison
-(`Representation.exponentEquiv`) yields a bijection
+For a smooth representation $`X` of $`G` whose $`C`-invariants map via $`pr_N` isomorphically onto
+the $`H_1`-invariants of the $`N`-coinvariants $`(X|_B)_N` while intertwining $`U_t` with
+$`\rho_N(\iota(t))`, and a smooth representation $`Z` of $`B / N` on which $`B / N` acts by a
+character $`\xi` from $`B / N` to $`A` trivial on $`H_1`, composing Frobenius reciprocity through
+coinvariants ({name}`TauCeti.SmoothRep.quotientToCoinvariantsIndHomEquiv`) with the Jacquet-exponent
+comparison ({name}`Representation.exponentEquiv`) yields a bijection
 
 ```
 (X ⟶ Ind_B^G (Inf_{B ⧸ N}^B Z)) ≃ {ℓ : X.obj →ₗ[A] Z.obj // IsExponent X.obj.ρ C hC T (ξ.comp ι) ℓ}
 ```
 
-sending a `G`-equivariant map `Υ` to the exponent `x ↦ (Υ (e_C x)) 1`. On `C`-invariant vectors
-this simplifies to `x ↦ (Υ x) 1`. In particular, `X` admits a nonzero exponent for `ξ ∘ ι` if and
-only if it admits a nonzero `G`-equivariant map into `Ind_B^G (Inf_{B ⧸ N}^B Z)`.
+sending a $`G`-equivariant map $`\Upsilon` to the exponent $`x \mapsto \Upsilon(e_C(x))(1)`. On
+$`C`-invariant vectors this simplifies to $`x \mapsto (\Upsilon x) 1`. In particular, $`X` admits a
+nonzero exponent for $`\xi \circ \iota` if and only if it admits a nonzero $`G`-equivariant map into
+$`\operatorname{Ind}_B^G(\operatorname{Inf}_{B / N}^B Z)`.
 
 ## Main definitions
 
-* `TauCeti.SmoothRep.indHomEquivExponent`: the bijection `Υ ↦ (x ↦ (Υ (e_C x)) 1)` from
-  `G`-equivariant maps `X ⟶ Ind_B^G (Inf Z)` onto exponents of `X` for `(C, T, ξ ∘ ι)`.
+* {forward}`TauCeti.SmoothRep.indHomEquivExponent`: the bijection
+  $`\Upsilon \mapsto (x \mapsto \Upsilon(e_C(x))(1))` from $`G`-equivariant maps
+  $`X \longrightarrow \operatorname{Ind}_B^G(\operatorname{Inf} Z)` onto exponents of $`X` for
+  $`(C, T, \xi \circ \iota)`.
 
 ## Main results
 
-* `TauCeti.SmoothRep.indHomEquivExponent_apply_val_apply`: explicit evaluation formula
-  `(indHomEquivExponent ... Υ).val x = (Υ (e_C x)) 1`.
-* `TauCeti.SmoothRep.indHomEquivExponent_apply_val_apply_of_mem_invariants`: on `C`-invariant
-  vectors `x ∈ X^C`, `(indHomEquivExponent ... Υ).val x = (Υ x) 1`.
-* `TauCeti.SmoothRep.indHomEquivExponent_symm_apply_hom_hom_apply_val_val`: explicit evaluation
-  formula for the inverse `(indHomEquivExponent ...).symm ℓ`.
-* `TauCeti.SmoothRep.indHomEquivExponent_zero`, `TauCeti.SmoothRep.indHomEquivExponent_eq_zero_iff`:
-  `indHomEquivExponent` sends `0` to `0` and reflects vanishing.
-* `TauCeti.SmoothRep.exists_ne_zero_isExponent_iff_exists_ne_zero_indHom`: existence of a nonzero
-  exponent for `ξ ∘ ι` is equivalent to existence of a nonzero `G`-equivariant map
-  `X ⟶ Ind_B^G (Inf Z)`.
+* {forward}`TauCeti.SmoothRep.indHomEquivExponent_apply_val_apply`: explicit evaluation formula
+  $`\operatorname{indHomEquivExponent}(\ldots, \Upsilon)(x) = \Upsilon(e_C(x))(1)`.
+* {forward}`TauCeti.SmoothRep.indHomEquivExponent_apply_val_apply_of_mem_invariants`: on
+  $`C`-invariant vectors $`x \in X^C`,
+  $`\operatorname{indHomEquivExponent}(\ldots, \Upsilon)(x) = \Upsilon(x)(1)`.
+* {forward}`TauCeti.SmoothRep.indHomEquivExponent_symm_apply_hom_hom_apply_val_val`: explicit
+  evaluation formula for the inverse $`\operatorname{indHomEquivExponent}(\ldots)^{-1}(\ell)`.
+* {forward}`TauCeti.SmoothRep.indHomEquivExponent_zero`,
+  {forward}`TauCeti.SmoothRep.indHomEquivExponent_eq_zero_iff`:
+  {forward (full := TauCeti.SmoothRep.indHomEquivExponent)}`indHomEquivExponent` sends $`0` to $`0`
+  and reflects vanishing.
+* {forward}`TauCeti.SmoothRep.exists_ne_zero_isExponent_iff_exists_ne_zero_indHom`: existence of a
+  nonzero exponent for $`\xi \circ \iota` is equivalent to existence of a nonzero $`G`-equivariant
+  map $`X \longrightarrow \operatorname{Ind}_B^G(\operatorname{Inf} Z)`.
 
 ## References
 
-* W. Casselman, *The unramified principal series of `p`-adic groups. I. The spherical function*,
-  Compositio Math. **40** (1980), Propositions 2.4 and 2.5, pp. 395–396.
-* W. Casselman, *Introduction to the theory of admissible representations of `p`-adic reductive
+* W. Casselman, _The unramified principal series of $`p`-adic groups. I. The spherical function_,
+  Compositio Math. *40* (1980), Propositions 2.4 and 2.5, pp. 395–396.
+* W. Casselman, *Introduction to the theory of admissible representations of $`p`-adic reductive
   groups* (unpublished notes, 1995), §3.2.
 -/
 
@@ -77,11 +87,12 @@ variable {A : Type u} [CommRing A] {G : Type v} [Group G] [TopologicalSpace G]
   {H₁ : Subgroup (B ⧸ N)} [H₁.Normal] [CompactSpace H₁]
   [IsSmooth ((Rep.res B.subtype X.obj).quotientToCoinvariants N).ρ]
 
-/-- **Principal-series comparison for exponents.**
-Composing Frobenius reciprocity through coinvariants (`quotientToCoinvariantsIndHomEquiv`) with
-`Representation.exponentEquiv` gives a bijection from `G`-equivariant maps
-`Υ : X ⟶ Ind_B^G (Inf_{B ⧸ N}^B Z)` onto exponents of `X` for `(C, T, ξ ∘ ι)`, sending `Υ` to
-`x ↦ (Υ (e_C x)) 1`. -/
+/-- *Principal-series comparison for exponents.* Composing Frobenius reciprocity through
+coinvariants ({name}`quotientToCoinvariantsIndHomEquiv`) with {name}`Representation.exponentEquiv`
+gives a bijection from {lean}`G`-equivariant maps
+$`\Upsilon : X \longrightarrow \operatorname{Ind}_B^G(\operatorname{Inf}_{B / N}^B Z)` onto
+exponents of {lean}`X` for $`(C, T, \xi \circ \iota)`, sending $`\Upsilon` to
+$`x \mapsto \Upsilon(e_C(x))(1)`. -/
 noncomputable def indHomEquivExponent (hH₁ : TauCeti.HasUnitProOrder A H₁)
     (e : invariants (X.obj.ρ.comp C.subtype) ≃ₗ[A]
       invariants (((Rep.res B.subtype X.obj).quotientToCoinvariants N).ρ.comp H₁.subtype))
@@ -107,7 +118,8 @@ noncomputable def indHomEquivExponent (hH₁ : TauCeti.HasUnitProOrder A H₁)
     (Representation.exponentEquiv hH₁ (Coinvariants.mk ((Rep.res B.subtype X.obj).ρ.comp N.subtype))
       e he hpr hgen ξ hξ)
 
-/-- Evaluation formula for `indHomEquivExponent`: `Υ` maps to `x ↦ (Υ (e_C x)) 1`. -/
+/-- Evaluation formula for {name}`indHomEquivExponent`: {lean}`Υ` maps to
+$`x \mapsto \Upsilon(e_C(x))(1)`. -/
 @[simp]
 theorem indHomEquivExponent_apply_val_apply (hH₁ : TauCeti.HasUnitProOrder A H₁)
     (e : invariants (X.obj.ρ.comp C.subtype) ≃ₗ[A]
@@ -130,7 +142,8 @@ theorem indHomEquivExponent_apply_val_apply (hH₁ : TauCeti.HasUnitProOrder A H
   exact quotientToCoinvariantsIndHomEquiv_symm_apply_hom_mk N Υ
     (smoothAverage (X.obj.ρ.comp C.subtype) hC x)
 
-/-- On `C`-invariant vectors `x ∈ X^C`, the exponent attached to `Υ` evaluates as `(Υ x) 1`. -/
+/-- On {lean}`C`-invariant vectors $`x \in X^C`, the exponent attached to {lean}`Υ` evaluates as
+$`(\Upsilon x) 1`. -/
 theorem indHomEquivExponent_apply_val_apply_of_mem_invariants (hH₁ : TauCeti.HasUnitProOrder A H₁)
     (e : invariants (X.obj.ρ.comp C.subtype) ≃ₗ[A]
       invariants (((Rep.res B.subtype X.obj).quotientToCoinvariants N).ρ.comp H₁.subtype))
@@ -151,8 +164,9 @@ theorem indHomEquivExponent_apply_val_apply_of_mem_invariants (hH₁ : TauCeti.H
     congrArg (fun v ↦ (Υ.hom.hom v).val.val 1)
       (smoothAverage_apply_of_mem_invariants (X.obj.ρ.comp C.subtype) hC hx)
 
-/-- Evaluation formula for the inverse `(indHomEquivExponent ...).symm`: an exponent `ℓ` maps to
-`x ↦ (g ↦ ℓ (e.symm (e_{H₁} (pr_N (X g x)))))`. -/
+/-- Evaluation formula for the inverse $`\operatorname{indHomEquivExponent}(\ldots)^{-1}`: an
+exponent {lean}`ℓ` maps to
+$`x \mapsto (g \mapsto \ell(e^{-1}(e_{H_1}(\operatorname{pr}_N(X(g)(x))))))`. -/
 @[simp]
 theorem indHomEquivExponent_symm_apply_hom_hom_apply_val_val (hH₁ : TauCeti.HasUnitProOrder A H₁)
     (e : invariants (X.obj.ρ.comp C.subtype) ≃ₗ[A]
@@ -178,7 +192,7 @@ theorem indHomEquivExponent_symm_apply_hom_hom_apply_val_val (hH₁ : TauCeti.Ha
     (Coinvariants.mk ((Rep.res B.subtype X.obj).ρ.comp N.subtype)) e he hpr hgen ξ hξ ℓ
     (Coinvariants.mk ((Rep.res B.subtype X.obj).ρ.comp N.subtype) (X.obj.ρ g x))
 
-/-- `indHomEquivExponent` sends the zero morphism to the zero exponent. -/
+/-- {name}`indHomEquivExponent` sends the zero morphism to the zero exponent. -/
 @[simp]
 theorem indHomEquivExponent_zero (hH₁ : TauCeti.HasUnitProOrder A H₁)
     (e : invariants (X.obj.ρ.comp C.subtype) ≃ₗ[A]
@@ -200,7 +214,7 @@ theorem indHomEquivExponent_zero (hH₁ : TauCeti.HasUnitProOrder A H₁)
   -- `Rep.Hom`), whose underlying linear map sends every vector to `0`.
   rfl
 
-/-- The exponent attached to `Υ` vanishes if and only if `Υ = 0`. -/
+/-- The exponent attached to {lean}`Υ` vanishes if and only if $`\Upsilon = 0`. -/
 @[simp]
 theorem indHomEquivExponent_eq_zero_iff (hH₁ : TauCeti.HasUnitProOrder A H₁)
     (e : invariants (X.obj.ρ.comp C.subtype) ≃ₗ[A]
@@ -226,8 +240,8 @@ theorem indHomEquivExponent_eq_zero_iff (hH₁ : TauCeti.HasUnitProOrder A H₁)
   · rintro rfl
     exact hE0
 
-/-- `X` admits a nonzero exponent for `(C, T, ξ ∘ ι)` if and only if it admits a nonzero
-`G`-equivariant map into `Ind_B^G (Inf_{B ⧸ N}^B Z)`. -/
+/-- {lean}`X` admits a nonzero exponent for $`(C, T, \xi \circ \iota)` if and only if it admits a
+nonzero {lean}`G`-equivariant map into $`\operatorname{Ind}_B^G(\operatorname{Inf}_{B / N}^B Z)`. -/
 theorem exists_ne_zero_isExponent_iff_exists_ne_zero_indHom (hH₁ : TauCeti.HasUnitProOrder A H₁)
     (e : invariants (X.obj.ρ.comp C.subtype) ≃ₗ[A]
       invariants (((Rep.res B.subtype X.obj).quotientToCoinvariants N).ρ.comp H₁.subtype))

@@ -13,46 +13,55 @@ import TauCeti.Analysis.SpecialFunctions.Trigonometric.Bounds
 import TauCeti.Analysis.SpecialFunctions.SU11.BoostMatrixElement.Symmetry
 import TauCeti.Analysis.SpecialFunctions.SU11.GeneratingFunction
 import TauCeti.Analysis.SpecialFunctions.SU11.Unitarity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Weighted unitarity of the matrix elements of the complementary series of `SU(1,1)`
+# Weighted unitarity of the matrix elements of the complementary series of $`\operatorname{SU}(1,1)`
 
-For real `-1 < τ < 0` the principal series representation of `SU(1,1)` of degree `τ` and even
-parity leaves invariant the positive form `∑ₙ w(n) conj(aₙ) bₙ` in the Fourier coefficients, with
-the weights `w(n) = Γ(τ - n + 1) / Γ(-τ - n)` (`TauCeti.complementaryWeight`). This is the
-complementary series, and in the orthonormal basis `eₙ / w(n)^{1/2}` the columns of its matrices
-have norm `1`:
+For real $`-1 < \tau < 0` the principal series representation of $`\operatorname{SU}(1,1)` of degree
+$`\tau` and even parity leaves invariant the positive form $`\sum_n w(n) \overline{a_n} b_n` in the
+Fourier coefficients, with the weights $`w(n) = \Gamma(\tau - n + 1) / \Gamma(-\tau - n)`
+({name}`TauCeti.complementaryWeight`). This is the complementary series, and in the orthonormal
+basis $`e_n / w(n)^{1/2}` the columns of its matrices have norm $`1`:
 
-`∑_{k ∈ ℤ} w(k) / w(n) |𝔓^τ_{kn}(cosh t)|² = 1`.
+$`\sum_{k \in \mathbb{Z}} \frac{w(k)}{w(n)} |\mathfrak{P}^{\tau}_{kn}(\cosh t)|^2 = 1`.
 
-This file proves the relation directly from the functions `𝔓^τ_{mn}`, without the representation.
-The composition of the degrees `τ` and `-τ - 1` (`TauCeti.SU11.hasSum_boostMatrixElement_degree`)
-gives `∑ₖ 𝔓^τ_{kn} 𝔓^{-τ-1}_{kn} = 𝔓^{-1}_{00} = 1`, and the reflection of the degree reads
-`𝔓^{-τ-1}_{kn} = (w(k) / w(n)) 𝔓^τ_{kn}` in terms of the weights. Since `𝔓^τ_{kn}` is real for real
-`τ`, this is the relation. The argument only needs that the weights are finite and nonzero, so it
-holds for every real `τ` that is not an integer; for `-1 < τ < 0` the weights are positive, every
-term is at most `1`, and the matrix elements are bounded.
+This file proves the relation directly from the functions $`\mathfrak{P}^{\tau}_{mn}`, without the
+representation. The composition of the degrees $`\tau` and $`-\tau - 1`
+({name}`TauCeti.SU11.hasSum_boostMatrixElement_degree`) gives
+$`\sum_k \mathfrak{P}^{\tau}_{kn} \mathfrak{P}^{-\tau-1}_{kn} = \mathfrak{P}^{-1}_{00} = 1`, and the
+reflection of the degree reads
+$`\mathfrak{P}^{-\tau-1}_{kn} = (w(k) / w(n)) \mathfrak{P}^{\tau}_{kn}` in terms of the weights.
+Since $`\mathfrak{P}^{\tau}_{kn}` is real for real $`\tau`, this is the relation. The argument only
+needs that the weights are finite and nonzero, so it holds for every real $`\tau` that is not an
+integer; for $`-1 < \tau < 0` the weights are positive, every term is at most $`1`, and the matrix
+elements are bounded.
 
-At `τ = -1/2` all weights are `1`, and the relation is the case `τ = -1/2` of the unitarity of the
-principal series (`TauCeti.SU11.hasSum_norm_sq_boostMatrixElement_row`).
+At $`\tau = -1/2` all weights are $`1`, and the relation is the case $`\tau = -1/2` of the unitarity
+of the principal series ({name}`TauCeti.SU11.hasSum_norm_sq_boostMatrixElement_row`).
 
 ## Main results
 
-* `TauCeti.SU11.boostMatrixElement_reflect_complementaryWeight`: the reflection of the degree in
-  terms of the weights.
-* `TauCeti.SU11.hasSum_complementarySeries_weighted_norm_sq`: the weighted unitarity relation.
-* `TauCeti.SU11.sqrt_complementaryWeight_div_mul_norm_boostMatrixElement_le_one`: the resulting
-  bound of the matrix elements for `-1 < τ < 0`.
+* {forward}`TauCeti.SU11.boostMatrixElement_reflect_complementaryWeight`: the reflection of the
+  degree in terms of the weights.
+* {forward}`TauCeti.SU11.hasSum_complementarySeries_weighted_norm_sq`: the weighted unitarity
+  relation.
+* {forward}`TauCeti.SU11.sqrt_complementaryWeight_div_mul_norm_boostMatrixElement_le_one`: the
+  resulting bound of the matrix elements for $`-1 < \tau < 0`.
 
 ## References
 
-* N. Ja. Vilenkin, A. U. Klimyk, *Representation of Lie Groups and Special Functions*, Vol. 1,
+* N. Ja. Vilenkin, A. U. Klimyk, _Representation of Lie Groups and Special Functions_, Vol. 1,
   Kluwer, 1991, §6.5.1 (8), p. 312.
-* W. Miller, *Lie Theory and Special Functions*, Academic Press, 1968, (5.168)–(5.170), p. 233.
+* W. Miller, _Lie Theory and Special Functions_, Academic Press, 1968, (5.168)–(5.170), p. 233.
 
-The reflection and the weighted relation are adapted from B. Braams, `lean-SFVK`
-(<https://github.com/bjbraams/lean-SFVK>), file `SFVK/SU11/MatrixElements.lean`
-(`boostMatrixElement_complementary_weight`, `hasSum_complementarySeries_weighted_norm_sq`).
+The reflection and the weighted relation are adapted from B. Braams,
+[bjbraams/lean-SFVK](https://github.com/bjbraams/lean-SFVK)
+({url}`https://github.com/bjbraams/lean-SFVK`), file SFVK/SU11/MatrixElements.lean (the source's
+reflection lemma for the complementary weight,
+{forward (full := TauCeti.SU11.hasSum_complementarySeries_weighted_norm_sq)}`hasSum_complementarySeries_weighted_norm_sq`).
 -/
 
 public section
@@ -64,9 +73,10 @@ namespace TauCeti
 
 namespace SU11
 
-/-- **The reflection of the degree in terms of the weights.** For real `τ` not an integer,
-integers `m`, `n` and real `t`, `𝔓^{-τ-1}_{mn}(cosh t) = (w(m) / w(n)) 𝔓^τ_{mn}(cosh t)`, with
-`w = complementaryWeight τ`. -/
+/-- *The reflection of the degree in terms of the weights.* For real {lean}`τ` not an integer,
+integers {lean}`m`, {lean}`n` and real {lean}`t`,
+$`\mathfrak{P}^{-\tau-1}_{mn}(\cosh t) = (w(m) / w(n)) \mathfrak{P}^{\tau}_{mn}(\cosh t)`, with
+{forward_lean}`w = complementaryWeight τ`. -/
 theorem boostMatrixElement_reflect_complementaryWeight {τ : ℝ} (hτ : ∀ m : ℤ, τ ≠ m)
     (m n : ℤ) (t : ℝ) :
     boostMatrixElement (-τ - 1) m n t =
@@ -100,10 +110,12 @@ theorem boostMatrixElement_reflect_complementaryWeight {τ : ℝ} (hτ : ∀ m :
   refine mul_left_cancel₀ (hs n) ?_
   linear_combination h + complementaryWeight τ m * boostMatrixElement τ m n t * hsign
 
-/-- **Weighted unitarity of the complementary series** (Vilenkin–Klimyk, §6.5.1 (8)): for an integer
-`n`, real `t` and `w = complementaryWeight τ`, `∑_{k ∈ ℤ} w(k) / w(n) |𝔓^τ_{kn}(cosh t)|² = 1`. The
-complementary series is the case `-1 < τ < 0`, where the weights are positive; the identity holds
-for every real `τ` that is not an integer, with weights of both signs when `τ ∉ [-1, 0]`. -/
+/-- *Weighted unitarity of the complementary series* (Vilenkin–Klimyk, §6.5.1 (8)): for an integer
+{lean}`n`, real {lean}`t` and {forward_lean}`w = complementaryWeight τ`,
+$`\sum_{k \in \mathbb{Z}} \frac{w(k)}{w(n)} |\mathfrak{P}^{\tau}_{kn}(\cosh t)|^2 = 1`. The
+complementary series is the case $`-1 < \tau < 0`, where the weights are positive; the identity
+holds for every real {lean}`τ` that is not an integer, with weights of both signs when
+$`\tau \notin [-1, 0]`. -/
 theorem hasSum_complementarySeries_weighted_norm_sq {τ : ℝ} (hτ : ∀ m : ℤ, τ ≠ m) (n : ℤ)
     (t : ℝ) :
     HasSum (fun k : ℤ => complementaryWeight τ k / complementaryWeight τ n *
@@ -125,9 +137,10 @@ theorem hasSum_complementarySeries_weighted_norm_sq {τ : ℝ} (hτ : ∀ m : �
   rw [← mul_conj', hconj]
   ring
 
-/-- **The bound of the complementary series**: for real `-1 < τ < 0`, integers `m`, `n` and real
-`t`, `(w(m) / w(n))^{1/2} |𝔓^τ_{mn}(cosh t)| ≤ 1` with `w = complementaryWeight τ`. It says that
-the matrix elements in the orthonormal basis `e_n / w(n)^{1/2}` have modulus at most `1`. -/
+/-- *The bound of the complementary series*: for real $`-1 < \tau < 0`, integers {lean}`m`,
+{lean}`n` and real {lean}`t`, $`(w(m) / w(n))^{1/2} |\mathfrak{P}^{\tau}_{mn}(\cosh t)| \le 1` with
+{forward_lean}`w = complementaryWeight τ`. It says that the matrix elements in the orthonormal basis
+$`e_n / w(n)^{1/2}` have modulus at most $`1`. -/
 theorem sqrt_complementaryWeight_div_mul_norm_boostMatrixElement_le_one {τ : ℝ}
     (hτ : τ ∈ Set.Ioo (-1) 0) (m n : ℤ) (t : ℝ) :
     √(complementaryWeight τ m / complementaryWeight τ n) * ‖boostMatrixElement τ m n t‖ ≤ 1 := by

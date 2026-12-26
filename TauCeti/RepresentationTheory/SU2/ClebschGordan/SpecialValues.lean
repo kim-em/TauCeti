@@ -8,36 +8,44 @@ module
 public import TauCeti.RepresentationTheory.SU2.ClebschGordan.Basic
 import Mathlib.Data.Nat.Choose.Cast
 
+set_option doc.verso true
+
 /-!
 # Special values of the Clebsch–Gordan coefficients
 
-In several families of arguments only one index `z` contributes to Racah's sum for the
-Clebsch–Gordan coefficient `(j₁ m₁ j₂ m₂ | j₁ j₂ j m)` (`TauCeti.SU2.clebschGordan`), which then
-has a closed form. This file evaluates these families, in the conventions of Edmonds [Edmonds]:
+In several families of arguments only one index $`z` contributes to Racah's sum for the
+Clebsch–Gordan coefficient $`(j_1\, m_1\, j_2\, m_2 \mid j_1\, j_2\, j\, m)`
+({name}`TauCeti.SU2.clebschGordan`), which then has a closed form. This file evaluates these
+families, in the conventions of Edmonds \[Edmonds\]:
 
-* `TauCeti.SU2.clebschGordan_zero_right`: coupling with spin zero, `(j m 0 0 | j 0 j m) = 1`
-  [Edmonds, (3.5.12)];
-* `TauCeti.SU2.clebschGordan_spin_zero`: coupling to spin zero,
-  `(j m j -m | j j 0 0) = (-1)^{j - m} / √(2j + 1)` [Edmonds, (3.5.13)];
-* `TauCeti.SU2.clebschGordan_stretched`: the stretched coefficients `j = j₁ + j₂`, which are
-  positive [Edmonds, p. 45];
-* `TauCeti.SU2.clebschGordan_spinHalf`: `(j₁ m₁ ½ ½ | j₁ + ½, m) = √((j₁ + m + ½)/(2j₁ + 1))`;
-* `TauCeti.SU2.clebschGordan_pos`: the **Condon–Shortley phase convention**
-  `(j₁ j₁ j₂ (j - j₁) | j₁ j₂ j j) > 0` [Edmonds, (3.5.11)], which fixes the sign of each coupled
-  basis;
-* `TauCeti.SU2.clebschGordan_top_left`, `TauCeti.SU2.clebschGordan_top`: the coefficients at
-  `m₁ = j₁` and at the top weight `m = j` [Edmonds, (3.6.5)], and their squares
-  `TauCeti.SU2.mul_self_clebschGordan_top`.
+* {forward}`TauCeti.SU2.clebschGordan_zero_right`: coupling with spin zero,
+  $`(j\, m\, 0\, 0 \mid j\, 0\, j\, m) = 1` \[Edmonds, (3.5.12)\];
+* {forward}`TauCeti.SU2.clebschGordan_spin_zero`: coupling to spin zero,
+  $`(j\, m\, j\, {-m} \mid j\, j\, 0\, 0) = (-1)^{j - m} / \sqrt{2j + 1}` \[Edmonds, (3.5.13)\];
+* {forward}`TauCeti.SU2.clebschGordan_stretched`: the stretched coefficients $`j = j_1 + j_2`,
+  which are positive \[Edmonds, p. 45\];
+* {forward}`TauCeti.SU2.clebschGordan_spinHalf`:
+  $`(j_1\, m_1\, \tfrac{1}{2}\, \tfrac{1}{2} \mid j_1 + \tfrac{1}{2}, m) = \sqrt{(j_1 + m + \tfrac{1}{2})/(2j_1 + 1)}`;
+* {forward}`TauCeti.SU2.clebschGordan_pos`: the *Condon–Shortley phase convention*
+  $`(j_1\, j_1\, j_2\, (j - j_1) \mid j_1\, j_2\, j\, j) > 0` \[Edmonds, (3.5.11)\], which fixes the
+  sign of each coupled basis;
+* {forward}`TauCeti.SU2.clebschGordan_top_left`, {forward}`TauCeti.SU2.clebschGordan_top`: the
+  coefficients at $`m_1 = j_1` and at the top weight $`m = j` \[Edmonds, (3.6.5)\], and their
+  squares {forward}`TauCeti.SU2.mul_self_clebschGordan_top`.
 
 ## References
 
-* [Edmonds] A. R. Edmonds, *Angular Momentum in Quantum Mechanics*, Princeton University Press,
+* \[Edmonds\] A. R. Edmonds, _Angular Momentum in Quantum Mechanics_, Princeton University Press,
   1957, §§3.5–3.6. Equation numbers and pages refer to the 1957 printing.
 
-The statements other than `TauCeti.SU2.clebschGordan_top_left`, `TauCeti.SU2.clebschGordan_top`
-and `TauCeti.SU2.mul_self_clebschGordan_top` follow the prior formalization lean-SFVK of
-B. J. Braams (<https://github.com/bjbraams/lean-SFVK>, Apache-2.0), commit `2a512fe`, file
-`SFVK/ClebschGordan/Coefficients.lean`.
+The statements other than {forward}`TauCeti.SU2.clebschGordan_top_left`,
+{forward}`TauCeti.SU2.clebschGordan_top` and {forward}`TauCeti.SU2.mul_self_clebschGordan_top`
+follow the prior formalization lean-SFVK of B. J. Braams
+({url}`https://github.com/bjbraams/lean-SFVK`, Apache-2.0), commit [2a512fe][SFVK-commit], file
+[SFVK/ClebschGordan/Coefficients.lean][SFVK-file].
+
+[SFVK-commit]: https://github.com/bjbraams/lean-SFVK/commit/2a512fe0a4ca428354d567c630a2df45d4d2f742
+[SFVK-file]: https://github.com/bjbraams/lean-SFVK/blob/2a512fe0a4ca428354d567c630a2df45d4d2f742/SFVK/ClebschGordan/Coefficients.lean
 -/
 
 public section
@@ -46,8 +54,8 @@ namespace TauCeti.SU2
 
 open Finset
 
-/-- **Coupling to spin zero** [Edmonds, (3.5.13)]:
-`(j m j -m | j j 0 0) = (-1)^{j - m} / √(2j + 1)`. -/
+/-- *Coupling to spin zero* \[Edmonds, (3.5.13)\]:
+$`(j\, m\, j\, {-m} \mid j\, j\, 0\, 0) = (-1)^{j - m} / \sqrt{2j + 1}`. -/
 theorem clebschGordan_spin_zero {d i : ℕ} (h : i ≤ d) :
     clebschGordan d d 0 i (d - i) 0 = (-1) ^ (d - i) / Real.sqrt (d + 1) := by
   rw [clebschGordan_eq_sqrt_mul_clebschGordanTerm (isTriad_iff.2 ⟨by omega, by omega, by omega,
@@ -65,9 +73,9 @@ theorem clebschGordan_spin_zero {d i : ℕ} (h : i ≤ d) :
   push_cast
   field_simp
 
-/-- **The stretched coefficient** [Edmonds, p. 45]: for `j = j₁ + j₂`,
-`(j₁ m₁ j₂ m₂ | j₁ j₂ j m)` is the positive square root of
-`(2j₁)! (2j₂)! (j + m)! (j - m)! / ((2j)! (j₁ + m₁)! (j₁ - m₁)! (j₂ + m₂)! (j₂ - m₂)!)`. -/
+/-- *The stretched coefficient* \[Edmonds, p. 45\]: for $`j = j_1 + j_2`,
+$`(j_1\, m_1\, j_2\, m_2 \mid j_1\, j_2\, j\, m)` is the positive square root of
+$`(2j_1)!\, (2j_2)!\, (j + m)!\, (j - m)! / ((2j)!\, (j_1 + m_1)!\, (j_1 - m_1)!\, (j_2 + m_2)!\, (j_2 - m_2)!)`. -/
 theorem clebschGordan_stretched {d₁ d₂ i₁ i₂ : ℕ} (h₁ : i₁ ≤ d₁) (h₂ : i₂ ≤ d₂) :
     clebschGordan d₁ d₂ (d₁ + d₂) i₁ i₂ (i₁ + i₂) =
       Real.sqrt (((d₁.factorial * d₂.factorial * (i₁ + i₂).factorial *
@@ -87,14 +95,15 @@ theorem clebschGordan_stretched {d₁ d₂ i₁ i₂ : ℕ} (h₁ : i₁ ≤ d�
   push_cast
   field_simp
 
-/-- **Coupling with spin zero** [Edmonds, (3.5.12)]: `(j m 0 0 | j 0 j m) = 1`. -/
+/-- *Coupling with spin zero* \[Edmonds, (3.5.12)\]: $`(j\, m\, 0\, 0 \mid j\, 0\, j\, m) = 1`. -/
 theorem clebschGordan_zero_right {d i : ℕ} (h : i ≤ d) : clebschGordan d 0 d i 0 i = 1 := by
   have := clebschGordan_stretched h le_rfl (d₂ := 0) (i₂ := 0)
   simp only [add_zero, Nat.sub_zero, Nat.factorial_zero, mul_one] at this
   rw [this, div_self (by positivity), Real.sqrt_one]
 
-/-- **Coupling with spin one half** to `j = j₁ + ½` at `m₂ = ½`:
-`(j₁ m₁ ½ ½ | j₁ ½ (j₁ + ½) m) = √((j₁ + m + ½)/(2j₁ + 1))`, with `j₁ + m + ½ = i + 1`. -/
+/-- *Coupling with spin one half* to $`j = j_1 + \tfrac{1}{2}` at $`m_2 = \tfrac{1}{2}`:
+$`(j_1\, m_1\, \tfrac{1}{2}\, \tfrac{1}{2} \mid j_1\, \tfrac{1}{2}\, (j_1 + \tfrac{1}{2})\, m) = \sqrt{(j_1 + m + \tfrac{1}{2})/(2j_1 + 1)}`,
+with $`j_1 + m + \tfrac{1}{2} = i + 1`. -/
 theorem clebschGordan_spinHalf {d i : ℕ} (h : i ≤ d) :
     clebschGordan d 1 (d + 1) i 1 (i + 1) = Real.sqrt ((i + 1) / (d + 1)) := by
   rw [clebschGordan_stretched h le_rfl, Nat.add_sub_add_right]
@@ -103,8 +112,8 @@ theorem clebschGordan_spinHalf {d i : ℕ} (h : i ≤ d) :
   push_cast
   field_simp
 
-/-- **The Condon–Shortley phase convention** [Edmonds, (3.5.11)]:
-`(j₁ j₁ j₂ (j - j₁) | j₁ j₂ j j) > 0` for every admissible triple. -/
+/-- *The Condon–Shortley phase convention* \[Edmonds, (3.5.11)\]:
+$`(j_1\, j_1\, j_2\, (j - j_1) \mid j_1\, j_2\, j\, j) > 0` for every admissible triple. -/
 theorem clebschGordan_pos {d₁ d₂ d : ℕ} (h : IsTriad d₁ d₂ d) :
     0 < clebschGordan d₁ d₂ d d₁ ((d + d₂ - d₁) / 2) d := by
   obtain ⟨h₁, h₂, h₃, r, hr⟩ := isTriad_iff.1 h
@@ -113,8 +122,8 @@ theorem clebschGordan_pos {d₁ d₂ d : ℕ} (h : IsTriad d₁ d₂ d) :
     clebschGordanTerm_def, ite_eq_left (by omega), pow_zero]
   exact mul_pos (Real.sqrt_pos.2 (clebschGordanPrefactor_pos _ _ _ _ _ _)) (by positivity)
 
-/-- At `m₁ = j₁` the coefficient of the admissible triple `(x + y, x + z, y + z)` at the index
-`q ≤ z` of the second spin is a single term of Racah's sum, with the sign `+1`. -/
+/-- At $`m_1 = j_1` the coefficient of the admissible triple $`(x + y, x + z, y + z)` at the index
+$`q \le z` of the second spin is a single term of Racah's sum, with the sign $`+1`. -/
 theorem clebschGordan_top_left {x y z q : ℕ} (hq : q ≤ z) :
     clebschGordan (x + y) (x + z) (y + z) (x + y) q (y + q) =
       Real.sqrt (clebschGordanPrefactor (x + y) (x + z) (y + z) (x + y) q (y + q)) *
@@ -125,9 +134,9 @@ theorem clebschGordan_top_left {x y z q : ℕ} (hq : q ≤ z) :
       (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)]
   simp only [Nat.factorial_zero, pow_zero, one_mul, mul_one, one_div]
 
-/-- At the top weight (the coupled index equal to `a + b`) of the admissible triple
-`(a + L, b + L, a + b)`, the coefficient at the indices `(a + i, b + j)` with `i + j = L` is a
-single term of Racah's sum [Edmonds, (3.6.5)]. -/
+/-- At the top weight (the coupled index equal to $`a + b`) of the admissible triple
+$`(a + L, b + L, a + b)`, the coefficient at the indices $`(a + i, b + j)` with $`i + j = L` is a
+single term of Racah's sum \[Edmonds, (3.6.5)\]. -/
 theorem clebschGordan_top {a b L i j : ℕ} (hij : i + j = L) :
     clebschGordan (a + L) (b + L) (a + b) (a + i) (b + j) (a + b) =
       Real.sqrt (clebschGordanPrefactor (a + L) (b + L) (a + b) (a + i) (b + j) (a + b)) *
@@ -140,8 +149,8 @@ theorem clebschGordan_top {a b L i j : ℕ} (hij : i + j = L) :
   simp only [Nat.factorial_zero, mul_one]
 
 /-- The squares of the coefficients at the top weight of the admissible triple
-`(a + L, b + L, a + b)`, at the indices `(a + i, b + j)` with `i + j = L`:
-`(a + b + 1)! L! / (a + b + 1 + L)!` times `C(a + i, a) C(b + j, b)`. -/
+$`(a + L, b + L, a + b)`, at the indices $`(a + i, b + j)` with $`i + j = L`:
+$`(a + b + 1)!\, L! / (a + b + 1 + L)!` times $`C(a + i, a)\, C(b + j, b)`. -/
 theorem mul_self_clebschGordan_top {a b L i j : ℕ} (hij : i + j = L) :
     clebschGordan (a + L) (b + L) (a + b) (a + i) (b + j) (a + b) *
         clebschGordan (a + L) (b + L) (a + b) (a + i) (b + j) (a + b) =

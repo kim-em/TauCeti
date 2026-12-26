@@ -7,45 +7,51 @@ module
 
 public import TauCeti.RepresentationTheory.Spin.Polarization.Basic
 import TauCeti.LinearAlgebra.QuadraticForm.Isometry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transport of polarization data along isometries
 
-An isometric equivalence `e : (V₁, Q₁) ≃ (V₂, Q₂)` carries a polarization `V₁ = W ⊕ W' ⊕ L` of
-`Q₁` to the polarization `V₂ = e W ⊕ e W' ⊕ e L` of `Q₂`. The polar pairing between the images is
-the one between `W` and `W'`, because `e` preserves the polar form, and the remainder coordinate
-of `e z` is that of `z`. The isometry is retained, not just the existence of one: the exterior
-model `⋀·W` of the spin module is carried to `⋀·(e W)` along `e`, and two isometries with the same
-images of the summands can give different maps of exterior algebras. The resulting naturality of the
-Fock action is `TauCeti.SpinPolarizationData.spinAction_equivOfIsometry_comp_exteriorAlgebraMap`
-in `TauCeti/RepresentationTheory/Spin/Polarization/CliffordAction.lean`.
+An isometric equivalence $`e : (V_1, Q_1) \simeq (V_2, Q_2)` carries a polarization
+$`V_1 = W \oplus W' \oplus L` of $`Q_1` to the polarization $`V_2 = e W \oplus e W' \oplus e L` of
+$`Q_2`. The polar pairing between the images is the one between $`W` and $`W'`, because $`e`
+preserves the polar form, and the remainder coordinate of $`e(z)` is that of $`z`. The isometry is
+retained, not just the existence of one: the exterior model $`\bigwedge^{\bullet} W` of the spin
+module is carried to $`\bigwedge^{\bullet}(e W)` along $`e`, and two isometries with the same images
+of the summands can give different maps of exterior algebras. The resulting naturality of the Fock
+action is
+{name (scope := "TauCeti.RepresentationTheory.Spin.Polarization.CliffordAction")}`TauCeti.SpinPolarizationData.spinAction_equivOfIsometry_comp_exteriorAlgebraMap`
+in {module -checked}`TauCeti.RepresentationTheory.Spin.Polarization.CliffordAction`.
 
-This is how a polarization of a normalized form, such as a sum of squares or a split form, is
-moved to an arbitrary nondegenerate form along a chosen diagonalizing isometry
-(`TauCeti.SpinPolarizationData.ofNondegenerate`).
+This is how a polarization of a normalized form, such as a sum of squares or a split form, is moved
+to an arbitrary nondegenerate form along a chosen diagonalizing isometry
+({name (scope := "TauCeti.RepresentationTheory.Spin.Polarization.Exists")}`TauCeti.SpinPolarizationData.ofNondegenerate`).
 
 ## Main definitions
 
-* `TauCeti.SpinPolarizationData.map`: polarization data transported along an isometric
+* {forward}`TauCeti.SpinPolarizationData.map`: polarization data transported along an isometric
   equivalence.
-* `TauCeti.SpinPolarizationData.mapWEquiv`: the restriction of the isometry to the first isotropic
-  summands, which induces the comparison of exterior models.
+* {forward}`TauCeti.SpinPolarizationData.mapWEquiv`: the restriction of the isometry to the first
+  isotropic summands, which induces the comparison of exterior models.
 
 ## Main results
 
-* `TauCeti.SpinPolarizationData.map_W`, `TauCeti.SpinPolarizationData.map_W'`,
-  `TauCeti.SpinPolarizationData.map_line` and
-  `TauCeti.SpinPolarizationData.map_lineCoordinate_apply`: the summands of the transported data
-  are the images of the original summands, and `e z` has the remainder coordinate of `z`.
-* `TauCeti.SpinPolarizationData.apply_mem_map_W`, `TauCeti.SpinPolarizationData.apply_mem_map_W'`
-  and `TauCeti.SpinPolarizationData.apply_mem_map_line`: `e` carries each summand into the
+* {forward}`TauCeti.SpinPolarizationData.map_W`, {forward}`TauCeti.SpinPolarizationData.map_W'`,
+  {forward}`TauCeti.SpinPolarizationData.map_line` and
+  {forward}`TauCeti.SpinPolarizationData.map_lineCoordinate_apply`: the summands of the transported
+  data are the images of the original summands, and $`e(z)` has the remainder coordinate of $`z`.
+* {forward}`TauCeti.SpinPolarizationData.apply_mem_map_W`,
+  {forward}`TauCeti.SpinPolarizationData.apply_mem_map_W'` and
+  {forward}`TauCeti.SpinPolarizationData.apply_mem_map_line`: $`e` carries each summand into the
   corresponding transported summand.
-* `TauCeti.SpinPolarizationData.map_refl` and `TauCeti.SpinPolarizationData.map_trans`: transport
-  along the identity is the identity, and transport along a composite is the composite of the
-  transports.
-* `TauCeti.SpinPolarizationData.map_map_symm` and
-  `TauCeti.SpinPolarizationData.map_symm_map`: transport along an isometry and along its inverse
-  are mutually inverse.
+* {forward}`TauCeti.SpinPolarizationData.map_refl` and
+  {forward}`TauCeti.SpinPolarizationData.map_trans`: transport along the identity is the identity,
+  and transport along a composite is the composite of the transports.
+* {forward}`TauCeti.SpinPolarizationData.map_map_symm` and
+  {forward}`TauCeti.SpinPolarizationData.map_symm_map`: transport along an isometry and along its
+  inverse are mutually inverse.
 -/
 
 public section
@@ -62,10 +68,10 @@ variable {K : Type u} [CommRing K]
   {V₃ : Type v₃} [AddCommGroup V₃] [Module K V₃]
   {Q₁ : QuadraticForm K V₁} {Q₂ : QuadraticForm K V₂} {Q₃ : QuadraticForm K V₃}
 
-/-- **Polarization data transported along an isometric equivalence.** The three summands are the
-images of the summands of `P` under `e`, the decomposition and the polar pairing are carried along
-`e`, and a vector `e z` of the new remainder has the coordinate of `z`
-(`TauCeti.SpinPolarizationData.map_lineCoordinate_apply`). -/
+/-- *Polarization data transported along an isometric equivalence.* The three summands are the
+images of the summands of {lean}`P` under {lean}`e`, the decomposition and the polar pairing are
+carried along {lean}`e`, and a vector $`e(z)` of the new remainder has the coordinate of $`z`
+({forward}`TauCeti.SpinPolarizationData.map_lineCoordinate_apply`). -/
 noncomputable def map (P : SpinPolarizationData Q₁) (e : Q₁.IsometryEquiv Q₂) :
     SpinPolarizationData Q₂ :=
   let eS (S : Submodule K V₁) : S ≃ₗ[K] S.map (e.toLinearEquiv : V₁ →ₗ[K] V₂) :=
@@ -143,9 +149,9 @@ theorem map_lineCoordinate_apply (z : P.line) (hz : e z ∈ (P.map e).line) :
   congr 1
   exact Subtype.ext (e.toLinearEquiv.symm_apply_apply z)
 
-/-- The restriction of the isometry `e` to the first isotropic summands, `W ≃ e W`. The map of
-exterior algebras it induces compares the exterior models of the spin modules of `P` and of
-`P.map e`. -/
+/-- The restriction of the isometry {lean}`e` to the first isotropic summands, $`W \simeq e W`. The
+map of exterior algebras it induces compares the exterior models of the spin modules of {lean}`P`
+and of {lean}`P.map e`. -/
 noncomputable def mapWEquiv : P.W ≃ₗ[K] (P.map e).W :=
   e.toLinearEquiv.submoduleMap P.W
 
@@ -153,7 +159,7 @@ noncomputable def mapWEquiv : P.W ≃ₗ[K] (P.map e).W :=
 theorem coe_mapWEquiv_apply (x : P.W) : (P.mapWEquiv e x : V₂) = e x :=
   (rfl)
 
-/-- **Transport along the identity isometry is the identity.** -/
+/-- *Transport along the identity isometry is the identity.* -/
 @[simp]
 theorem map_refl : P.map (QuadraticMap.IsometryEquiv.refl Q₁) = P := by
   have hS (S : Submodule K V₁) :
@@ -163,7 +169,7 @@ theorem map_refl : P.map (QuadraticMap.IsometryEquiv.refl Q₁) = P := by
   obtain ⟨_, z, hz, rfl⟩ := z
   exact (P.map_lineCoordinate_apply _ ⟨z, hz⟩ ⟨z, hz, rfl⟩).symm
 
-/-- **Transport along a composite isometry is the composite of the transports.** -/
+/-- *Transport along a composite isometry is the composite of the transports.* -/
 theorem map_trans (e' : Q₂.IsometryEquiv Q₃) : P.map (e.trans e') = (P.map e).map e' := by
   have hS (S : Submodule K V₁) :
       S.map ((e.trans e').toLinearEquiv : V₁ →ₗ[K] V₃) =

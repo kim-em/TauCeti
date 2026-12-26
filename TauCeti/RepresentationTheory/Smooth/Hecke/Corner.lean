@@ -10,55 +10,63 @@ public import TauCeti.RepresentationTheory.Smooth.Hecke.Level
 import TauCeti.LinearAlgebra.TensorProduct.Balanced.Unit
 import TauCeti.RepresentationTheory.Subrepresentation.Core
 import TauCeti.RepresentationTheory.Subrepresentation.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hecke corners at a compact open level of invertible pro-order
 
-Let `G` be a topological group, `U` a compact open subgroup and `A` a commutative ring in which `U`
-has invertible pro-order (`TauCeti.HasUnitProOrder A U`), so that the averaging projector `e_U`
-onto `U`-invariants (`Representation.smoothAverage`) acts on smooth representations. The functor
-`V ↦ V^U` from smooth representations to right modules over the Hecke algebra
-`H(G, U; A) = End_G(A[G ⧸ U])` has the left adjoint `M ↦ M ⊗_{H(G, U; A)} A[G ⧸ U]`
-(`TauCeti.SmoothRep.heckeTensorAdjunction`). This file proves that the unit `m ↦ m ⊗ [U]` of this
-adjunction is an isomorphism, where `[U]` is the basis vector of the coset `U`, so the left adjoint
-is fully faithful. Over a field `k` it deduces the correspondence between irreducible smooth
-representations with nonzero `U`-invariants and simple right `H(G, U; k)`-modules: the invariants
-of an irreducible representation are zero or simple, every simple module arises, and the
-invariants determine the representation.
+Let $`G` be a topological group, $`U` a compact open subgroup and $`A` a commutative ring in which
+$`U` has invertible pro-order ({name}`TauCeti.HasUnitProOrder` of $`A` and $`U`), so that the
+averaging projector $`e_U` onto $`U`-invariants ({name}`Representation.smoothAverage`) acts on
+smooth representations. The functor $`V \mapsto V^U` from smooth representations to right modules
+over the Hecke algebra $`H(G, U; A) = \operatorname{End}_G(A[G / U])` has the left adjoint
+$`M \mapsto M \otimes_{H(G, U; A)} A[G / U]` ({name}`TauCeti.SmoothRep.heckeTensorAdjunction`). This
+file proves that the unit $`m \mapsto m \otimes [U]` of this adjunction is an isomorphism, where
+$`[U]` is the basis vector of the coset $`U`, so the left adjoint is fully faithful. Over a field
+$`k` it deduces the correspondence between irreducible smooth representations with nonzero
+$`U`-invariants and simple right $`H(G, U; k)`-modules: the invariants of an irreducible
+representation are zero or simple, every simple module arises, and the invariants determine the
+representation.
 
-The input is that the `U`-invariants of `A[G ⧸ U]` are the regular right module `H(G, U; A)`,
-through `h ↦ h • [U]` (`TauCeti.HeckeAlgebraLevel.equivInvariantsOfMulAction`). So
-`e_U x = averageCoeff x • [U]` for an element `averageCoeff x` of `H(G, U; A)` depending left
-`H(G, U; A)`-linearly on `x`. Consequently `e_U (m ⊗ x) = (m * averageCoeff x) ⊗ [U]`, and the
-average of `ρ g v` for a `U`-invariant vector `v` is the Hecke translate `v * averageCoeff [g U]`
-(`TauCeti.HeckeAlgebraLevel.coe_rightAction_averageCoeff`).
+The input is that the $`U`-invariants of $`A[G / U]` are the regular right module $`H(G, U; A)`,
+through $`h \mapsto h \cdot [U]` ({name}`TauCeti.HeckeAlgebraLevel.equivInvariantsOfMulAction`). So
+$`e_U(x) = \operatorname{averageCoeff}(x) \cdot [U]` for an element
+$`\operatorname{averageCoeff}(x)` of $`H(G, U; A)` depending left $`H(G, U; A)`-linearly on $`x`.
+Consequently $`e_U(m \otimes x) = (m \cdot \operatorname{averageCoeff}(x)) \otimes [U]`, and the
+average of $`\rho g v` for a $`U`-invariant vector $`v` is the Hecke translate
+$`v \cdot \operatorname{averageCoeff}([g U])`
+({forward}`TauCeti.HeckeAlgebraLevel.coe_rightAction_averageCoeff`).
 
 ## Main definitions
 
-* `TauCeti.HeckeAlgebraLevel.averageCoeff hUo hU`: the map `A[G ⧸ U] → H(G, U; A)` with
-  `averageCoeff x • [U] = e_U x`.
-* `TauCeti.HeckeAlgebraLevel.tensorRepUnitEquiv hUo hU M`: the isomorphism of right
-  `H(G, U; A)`-modules `M ≃ (M ⊗_{H(G, U; A)} A[G ⧸ U])^U`, `m ↦ m ⊗ [U]`.
-* `TauCeti.SmoothRep.fullyFaithfulHeckeTensorFunctor A hUo hU`: the functor
-  `M ↦ M ⊗_{H(G, U; A)} A[G ⧸ U]` into smooth representations is fully faithful.
+* {forward}`TauCeti.HeckeAlgebraLevel.averageCoeff` applied to hUo and hU: the map
+  $`A[G / U] \to H(G, U; A)` with $`\operatorname{averageCoeff}(x) \cdot [U] = e_U(x)`.
+* {forward}`TauCeti.HeckeAlgebraLevel.tensorRepUnitEquiv` applied to hUo, hU and $`M`: the
+  isomorphism of right $`H(G, U; A)`-modules $`M \simeq (M \otimes_{H(G, U; A)} A[G / U])^U`,
+  $`m \mapsto m \otimes [U]`.
+* {forward}`TauCeti.SmoothRep.fullyFaithfulHeckeTensorFunctor` applied to $`A`, hUo and hU: the
+  functor $`M \mapsto M \otimes_{H(G, U; A)} A[G / U]` into smooth representations is fully
+  faithful.
 
 ## Main results
 
-* `TauCeti.HeckeAlgebraLevel.tensorRepUnit_bijective`,
-  `TauCeti.SmoothRep.isIso_heckeTensorAdjunction_unit`: the unit is an isomorphism.
-* `TauCeti.HeckeAlgebraLevel.isSimpleModule_invariants`: nonzero `U`-invariants of an irreducible
-  smooth representation form a simple right `H(G, U; k)`-module.
-* `TauCeti.HeckeAlgebraLevel.exists_isIrreducible_invariants_equiv`: every simple right
-  `H(G, U; k)`-module is the `U`-invariants of an irreducible smooth representation.
-* `TauCeti.HeckeAlgebraLevel.nonempty_equiv_iff_nonempty_invariants_equiv`: two irreducible smooth
-  representations with nonzero `U`-invariants are equivalent if and only if their `U`-invariants
-  are isomorphic right `H(G, U; k)`-modules.
+* {forward}`TauCeti.HeckeAlgebraLevel.tensorRepUnit_bijective`,
+  {forward}`TauCeti.SmoothRep.isIso_heckeTensorAdjunction_unit`: the unit is an isomorphism.
+* {forward}`TauCeti.HeckeAlgebraLevel.isSimpleModule_invariants`: nonzero $`U`-invariants of an
+  irreducible smooth representation form a simple right $`H(G, U; k)`-module.
+* {forward}`TauCeti.HeckeAlgebraLevel.exists_isIrreducible_invariants_equiv`: every simple right
+  $`H(G, U; k)`-module is the $`U`-invariants of an irreducible smooth representation.
+* {forward}`TauCeti.HeckeAlgebraLevel.nonempty_equiv_iff_nonempty_invariants_equiv`: two irreducible
+  smooth representations with nonzero $`U`-invariants are equivalent if and only if their
+  $`U`-invariants are isomorphic right $`H(G, U; k)`-modules.
 
 ## References
 
-* J. Bernstein, *Representations of p-adic groups*, Harvard lectures 1992, written by
+* J. Bernstein, _Representations of p-adic groups_, Harvard lectures 1992, written by
   K. Rumelhart, Chapter I, §4.2, Lemma 7, p. 19.
-* C. J. Bushnell and G. Henniart, *The Local Langlands Conjecture for GL(2)*, Grundlehren der
+* C. J. Bushnell and G. Henniart, _The Local Langlands Conjecture for GL(2)_, Grundlehren der
   mathematischen Wissenschaften 335, Springer, 2006, §4.3, Proposition and Corollary, pp. 38–39.
 -/
 
@@ -81,25 +89,26 @@ section AverageCoeff
 
 variable (hUo : IsOpen (U : Set G)) (hU : HasUnitProOrder A U)
 
-/-- The Hecke coefficient of the average: `averageCoeff hUo hU x` is the element `h` of
-`H(G, U; A)` with `h • [U] = e_U x`, where `[U]` is the basis vector of the coset `U` and `e_U` is
-the averaging projector onto the `U`-invariants of `A[G ⧸ U]`. -/
+/-- The Hecke coefficient of the average: {forward}`TauCeti.HeckeAlgebraLevel.averageCoeff` applied
+to hUo, hU and $`x` is the element $`h` of $`H(G, U; A)` with $`h \cdot [U] = e_U x`, where $`[U]`
+is the basis vector of the coset {lean}`U` and $`e_U` is the averaging projector onto the
+{lean}`U`-invariants of $`A[G / U]`. -/
 def averageCoeff : MonoidAlgebra A (G ⧸ U) →ₗ[A] HeckeAlgebraLevel G U A :=
   have := isSmooth_ofMulAction_quotient (A := A) ⟨U, hUo⟩
   ((equivInvariantsOfMulAction G U A).symm.restrictScalars A).toLinearMap ∘ₗ
     (smoothAverage ((ofMulAction A G (G ⧸ U)).comp U.subtype) hU).codRestrict _
       (smoothAverage_apply_mem_invariants _ hU)
 
-/-- **`averageCoeff` computes the average**: `averageCoeff hUo hU x • [U] = e_U x`, where `[U]` is
-the basis vector of the coset `U` and `e_U` is the averaging projector onto the `U`-invariants of
-`A[G ⧸ U]`. -/
+/-- *{name}`averageCoeff` computes the average*:
+$`\operatorname{averageCoeff}(x) \cdot [U] = e_U(x)`, where $`[U]` is the basis vector of the coset
+{lean}`U` and $`e_U` is the averaging projector onto the {lean}`U`-invariants of $`A[G / U]`. -/
 theorem averageCoeff_smul_single_one_eq_smoothAverage
     [IsSmooth ((ofMulAction A G (G ⧸ U)).comp U.subtype)] (x : MonoidAlgebra A (G ⧸ U)) :
     averageCoeff hUo hU x • MonoidAlgebra.single ((1 : G) : G ⧸ U) 1 =
       smoothAverage ((ofMulAction A G (G ⧸ U)).comp U.subtype) hU x := by
   simp [averageCoeff]
 
-/-- On `U`-invariant vectors, `averageCoeff` inverts `h ↦ h • [U]`. -/
+/-- On {lean}`U`-invariant vectors, {name}`averageCoeff` inverts $`h \mapsto h \cdot [U]`. -/
 theorem averageCoeff_smul_single_one {x : MonoidAlgebra A (G ⧸ U)}
     (hx : x ∈ invariants ((ofMulAction A G (G ⧸ U)).comp U.subtype)) :
     averageCoeff hUo hU x • MonoidAlgebra.single ((1 : G) : G ⧸ U) 1 = x := by
@@ -107,7 +116,7 @@ theorem averageCoeff_smul_single_one {x : MonoidAlgebra A (G ⧸ U)}
   rw [averageCoeff_smul_single_one_eq_smoothAverage,
     smoothAverage_apply_of_mem_invariants _ hU hx]
 
-/-- `averageCoeff` is a left inverse of `h ↦ h • [U]`. -/
+/-- {name}`averageCoeff` is a left inverse of $`h \mapsto h \cdot [U]`. -/
 @[simp]
 theorem averageCoeff_smul_single_one_self (h : HeckeAlgebraLevel G U A) :
     averageCoeff hUo hU (h • MonoidAlgebra.single ((1 : G) : G ⧸ U) 1) = h := by
@@ -117,13 +126,15 @@ theorem averageCoeff_smul_single_one_self (h : HeckeAlgebraLevel G U A) :
   rw [coe_equivInvariantsOfMulAction_apply, coe_equivInvariantsOfMulAction_apply,
     averageCoeff_smul_single_one hUo hU hx]
 
-/-- The Hecke coefficient of the basis vector `[U]` is `1`. -/
+/-- The Hecke coefficient of the basis vector $`[U]` is $`1`. -/
 @[simp]
 theorem averageCoeff_single_one :
     averageCoeff hUo hU (MonoidAlgebra.single ((1 : G) : G ⧸ U) 1) = 1 := by
   simpa using averageCoeff_smul_single_one_self hUo hU 1
 
-/-- `averageCoeff` is left `H(G, U; A)`-linear: `averageCoeff (h • x) = h * averageCoeff x`. -/
+/-- {name}`averageCoeff` is left $`H(G, U; A)`-linear:
+{lean}`averageCoeff hUo hU (h • x) = h * averageCoeff hUo hU x`.
+-/
 theorem averageCoeff_smul (h : HeckeAlgebraLevel G U A) (x : MonoidAlgebra A (G ⧸ U)) :
     averageCoeff hUo hU (h • x) = h * averageCoeff hUo hU x := by
   have := isSmooth_ofMulAction_quotient (A := A) ⟨U, hUo⟩
@@ -136,9 +147,9 @@ theorem averageCoeff_smul (h : HeckeAlgebraLevel G U A) (x : MonoidAlgebra A (G 
     _ hU x
   simpa only [IntertwiningMap.coe_res] using this.symm
 
-/-- **The average of a translate of a `U`-invariant vector is a Hecke translate.** For `v ∈ V^U`,
-with `φ_v : A[G ⧸ U] → V` the intertwining map sending `g U` to `ρ g v`, the average `e_U (φ_v x)`
-is `v * averageCoeff x`. -/
+/-- *The average of a translate of a {lean}`U`-invariant vector is a Hecke translate.* For
+$`v \in V^U`, with $`\varphi_v : A[G / U] \to V` the intertwining map sending $`g U` to $`\rho g v`,
+the average $`e_U(\varphi_v(x))` is $`v \cdot \operatorname{averageCoeff}(x)`. -/
 theorem coe_rightAction_averageCoeff {V : Type*} [AddCommGroup V] [Module A V]
     {ρ : Representation A G V} [IsSmooth ρ] (v : invariants (ρ.comp U.subtype))
     (x : MonoidAlgebra A (G ⧸ U)) :
@@ -158,7 +169,8 @@ variable (hUo : IsOpen (U : Set G)) (hU : HasUnitProOrder A U) (M : Type*) [AddC
   [Module A M] [Module (HeckeAlgebraLevel G U A)ᵐᵒᵖ M]
   [IsScalarTower A (HeckeAlgebraLevel G U A)ᵐᵒᵖ M]
 
-/-- The retraction `m ⊗ x ↦ m * averageCoeff x` of `tensorRepUnit`. -/
+/-- The retraction $`m \otimes x \mapsto m \cdot \operatorname{averageCoeff}(x)` of
+{name}`tensorRepUnit`. -/
 private def tensorRepRetraction :
     BalancedTensorProduct A (HeckeAlgebraLevel G U A) M (MonoidAlgebra A (G ⧸ U)) →ₗ[A] M :=
   (BalancedTensorProduct.rid A (HeckeAlgebraLevel G U A) M).toLinearMap ∘ₗ
@@ -188,8 +200,9 @@ private theorem tensorRepUnit_tensorRepRetraction [IsSmooth (tensorRep A U M)]
   | ha x y hx hy => simp only [map_add, Submodule.coe_add, hx, hy]
 
 include hUo hU in
-/-- **The unit is an isomorphism for a compact open level of invertible pro-order**: `m ↦ m ⊗ [U]`
-is a bijection from `M` onto the `U`-invariants of `M ⊗_{H(G, U; A)} A[G ⧸ U]`. -/
+/-- *The unit is an isomorphism for a compact open level of invertible pro-order*:
+$`m \mapsto m \otimes [U]` is a bijection from {lean}`M` onto the {lean}`U`-invariants of
+$`M \otimes_{H(G, U; A)} A[G / U]`. -/
 theorem tensorRepUnit_bijective : Function.Bijective (tensorRepUnit A U M) := by
   have := isSmooth_tensorRep (A := A) hUo M
   refine ⟨fun m₁ m₂ h ↦ ?_, fun z ↦ ⟨tensorRepRetraction hUo hU M z, ?_⟩⟩
@@ -198,13 +211,13 @@ theorem tensorRepUnit_bijective : Function.Bijective (tensorRepUnit A U M) := by
   exact Subtype.ext ((tensorRepUnit_tensorRepRetraction hUo hU M z).trans
     (smoothAverage_apply_of_mem_invariants _ hU z.property))
 
-/-- **`M ≅ (M ⊗_{H(G, U; A)} A[G ⧸ U])^U`** for a compact open level `U` of invertible pro-order, as
-right `H(G, U; A)`-modules, by `m ↦ m ⊗ [U]`. -/
+/-- *$`M \cong (M \otimes_{H(G, U; A)} A[G / U])^U`* for a compact open level {lean}`U` of
+invertible pro-order, as right $`H(G, U; A)`-modules, by $`m \mapsto m \otimes [U]`. -/
 def tensorRepUnitEquiv :
     M ≃ₗ[(HeckeAlgebraLevel G U A)ᵐᵒᵖ] invariants ((tensorRep A U M).comp U.subtype) :=
   LinearEquiv.ofBijective (tensorRepUnit A U M) (tensorRepUnit_bijective hUo hU M)
 
-/-- `tensorRepUnitEquiv hUo hU M` sends `m` to `m ⊗ [U]`. -/
+/-- {lean}`tensorRepUnitEquiv hUo hU M` sends {lean}`m` to $`m \otimes [U]`. -/
 @[simp]
 theorem coe_tensorRepUnitEquiv_apply (m : M) :
     (tensorRepUnitEquiv hUo hU M m :
@@ -225,9 +238,9 @@ variable (A : Type u) [CommRing A] {G : Type v} [Group G] [TopologicalSpace G]
 attribute [local instance] ModuleCat.moduleOfAlgebra ModuleCat.isScalarTower_moduleOfAlgebra
 
 include hU in
-/-- **The unit of the Hecke tensor adjunction is an isomorphism** for a compact open level `U` of
-invertible pro-order: every right `H(G, U; A)`-module `M` is the `U`-invariants of
-`M ⊗_{H(G, U; A)} A[G ⧸ U]`. -/
+/-- *The unit of the Hecke tensor adjunction is an isomorphism* for a compact open level {lean}`U`
+of invertible pro-order: every right $`H(G, U; A)`-module $`M` is the {lean}`U`-invariants of
+$`M \otimes_{H(G, U; A)} A[G / U]`. -/
 theorem isIso_heckeTensorAdjunction_unit :
     IsIso (heckeTensorAdjunction.{w} A hUo).unit := by
   refine @NatIso.isIso_of_isIso_app _ _ _ _ _ _ _ fun M ↦ ?_
@@ -239,8 +252,9 @@ theorem isIso_heckeTensorAdjunction_unit :
   rw [e]
   exact HeckeAlgebraLevel.tensorRepUnit_bijective hUo hU M
 
-/-- **`M ↦ M ⊗_{H(G, U; A)} A[G ⧸ U]` is fully faithful** for a compact open level `U` of invertible
-pro-order, since the unit of `heckeTensorAdjunction A hUo` is an isomorphism. -/
+/-- *$`M \mapsto M \otimes_{H(G, U; A)} A[G / U]` is fully faithful* for a compact open level
+{lean}`U` of invertible pro-order, since the unit of {lean}`heckeTensorAdjunction A hUo` is an
+isomorphism. -/
 def fullyFaithfulHeckeTensorFunctor : (heckeTensorFunctor.{w} A hUo).FullyFaithful :=
   have : IsIso (heckeTensorAdjunction.{w} A hUo).unit := isIso_heckeTensorAdjunction_unit A hUo hU
   (heckeTensorAdjunction A hUo).fullyFaithfulLOfIsIsoUnit
@@ -258,8 +272,8 @@ variable {k : Type u} [Field k] {G : Type v} [Group G] [TopologicalSpace G]
 
 omit [FiniteStabilizerOrbits G (G ⧸ U)] in
 variable (ρ) in
-/-- The largest subrepresentation of `ρ` whose `U`-averages lie in `N`: the vectors `v` with
-`e_U (ρ g v) ∈ N` for every `g`. -/
+/-- The largest subrepresentation of {lean}`ρ` whose {lean}`U`-averages lie in {lean}`N`: the
+vectors $`v` with $`e_U(\rho(g) v) \in N` for every $`g`. -/
 private def averageComap (N : Submodule k V) : Subrepresentation ρ :=
   Subrepresentation.core ρ (N.comap (smoothAverage (ρ.comp U.subtype) hU))
 
@@ -269,15 +283,15 @@ private theorem mem_averageComap {N : Submodule k V} {v : V} :
   Subrepresentation.mem_core
 
 omit [FiniteStabilizerOrbits G (G ⧸ U)] in
-/-- A `U`-invariant vector of `averageComap hU ρ N` lies in `N`. -/
+/-- A {lean}`U`-invariant vector of {lean}`averageComap hU ρ N` lies in {lean}`N`. -/
 private theorem mem_of_mem_averageComap {N : Submodule k V} {v : V}
     (hv : v ∈ averageComap hU ρ N) (hvU : v ∈ invariants (ρ.comp U.subtype)) : v ∈ N := by
   simpa [smoothAverage_apply_of_mem_invariants _ hU hvU] using (mem_averageComap hU).1 hv 1
 
 include hUo hU in
-/-- **The invariants of an irreducible smooth representation are a simple Hecke module.** For a
-compact open subgroup `U` of invertible pro-order, if the `U`-invariants of an irreducible smooth
-representation are nonzero, they form a simple right `H(G, U; k)`-module. -/
+/-- *The invariants of an irreducible smooth representation are a simple Hecke module.* For a
+compact open subgroup {lean}`U` of invertible pro-order, if the {lean}`U`-invariants of an
+irreducible smooth representation are nonzero, they form a simple right $`H(G, U; k)`-module. -/
 theorem isSimpleModule_invariants [ρ.IsIrreducible] [Nontrivial (invariants (ρ.comp U.subtype))] :
     IsSimpleModule (HeckeAlgebraLevel G U k)ᵐᵒᵖ (invariants (ρ.comp U.subtype)) := by
   refine { eq_bot_or_eq_top := fun N ↦ (eq_or_ne N ⊥).imp_right fun hN ↦ ?_ }
@@ -299,8 +313,9 @@ theorem isSimpleModule_invariants [ρ.IsIrreducible] [Nontrivial (invariants (ρ
 
 omit [TopologicalSpace G] [SeparatelyContinuousMul G] [CompactSpace U] [IsSmooth ρ] in
 variable (ρ) in
-/-- The `U`-invariant vectors lying in a subrepresentation `T`, as a right `H(G, U; k)`-submodule of
-`V^U`: the right action is by finite sums of translates, which preserve `T`. -/
+/-- The {lean}`U`-invariant vectors lying in a subrepresentation {lean}`T`, as a right
+$`H(G, U; k)`-submodule of $`V^U`: the right action is by finite sums of translates, which preserve
+{lean}`T`. -/
 private def invariantsInf (T : Subrepresentation ρ) :
     Submodule (HeckeAlgebraLevel G U k)ᵐᵒᵖ (invariants (ρ.comp U.subtype)) where
   carrier := {w | (w : V) ∈ T}
@@ -318,15 +333,15 @@ private theorem mem_invariantsInf {T : Subrepresentation ρ} {w : invariants (ρ
   Iff.rfl
 
 omit [FiniteStabilizerOrbits G (G ⧸ U)] in
-/-- A vector `x` is killed by the quotient map by `averageComap hU τ ⊥` exactly when it lies in
-`averageComap hU τ ⊥`. -/
+/-- A vector {lean}`x` is killed by the quotient map by {lean}`averageComap hU τ ⊥` exactly when it
+lies in {lean}`averageComap hU τ ⊥`. -/
 private theorem mkQ_averageComap_eq_zero_iff {X : Type*} [AddCommGroup X] [Module k X]
     {τ : Representation k G X} [IsSmooth τ] {x : X} :
     (averageComap hU τ ⊥).mkQ x = 0 ↔ x ∈ averageComap hU τ ⊥ := by
   simp [Submodule.Quotient.mk_eq_zero]
 
-/-- Quotienting a smooth representation by its largest subrepresentation without `U`-invariants
-does not change the `U`-invariants. -/
+/-- Quotienting a smooth representation by its largest subrepresentation without
+{lean}`U`-invariants does not change the {lean}`U`-invariants. -/
 private theorem bijective_invariantsMap_mkQ_averageComap {X : Type*} [AddCommGroup X] [Module k X]
     {τ : Representation k G X} [IsSmooth τ] :
     Function.Bijective (invariantsMap U (averageComap hU τ ⊥).mkQ) := by
@@ -337,8 +352,9 @@ private theorem bijective_invariantsMap_mkQ_averageComap {X : Type*} [AddCommGro
       (by simpa only [IntertwiningMap.coe_res] using (averageComap hU τ ⊥).mkQ_surjective) w
     exact ⟨x, Subtype.ext (by simpa using congrArg Subtype.val hx)⟩
 
-/-- The quotient of a smooth representation `τ` by its largest subrepresentation without
-`U`-invariants is irreducible if `τ` is generated by `τ^U` and `τ^U` is a simple Hecke module. -/
+/-- The quotient of a smooth representation {lean}`τ` by its largest subrepresentation without
+{lean}`U`-invariants is irreducible if {lean}`τ` is generated by $`\tau^U` and $`\tau^U` is a simple
+Hecke module. -/
 private theorem isIrreducible_quotient_averageComap {X : Type*} [AddCommGroup X] [Module k X]
     {τ : Representation k G X} [IsSmooth τ]
     [IsSimpleModule (HeckeAlgebraLevel G U k)ᵐᵒᵖ (invariants (τ.comp U.subtype))]
@@ -387,10 +403,11 @@ private theorem isIrreducible_quotient_averageComap {X : Type*} [AddCommGroup X]
       Subrepresentation.mem_toSubmodule] at hx
 
 include hUo hU in
-/-- **Every simple Hecke module is the invariants of an irreducible smooth representation.** For a
-compact open subgroup `U` of invertible pro-order and a simple right `H(G, U; k)`-module `M`, there
-is an irreducible smooth representation whose `U`-invariants are isomorphic to `M`: the quotient of
-`M ⊗_{H(G, U; k)} k[G ⧸ U]` by its largest subrepresentation without `U`-invariants. -/
+/-- *Every simple Hecke module is the invariants of an irreducible smooth representation.* For a
+compact open subgroup {lean}`U` of invertible pro-order and a simple right $`H(G, U; k)`-module
+{lean}`M`, there is an irreducible smooth representation whose {lean}`U`-invariants are isomorphic
+to {lean}`M`: the quotient of $`M \otimes_{H(G, U; k)} k[G / U]` by its largest subrepresentation
+without {lean}`U`-invariants. -/
 theorem exists_isIrreducible_invariants_equiv (M : Type w) [AddCommGroup M] [Module k M]
     [Module (HeckeAlgebraLevel G U k)ᵐᵒᵖ M] [IsScalarTower k (HeckeAlgebraLevel G U k)ᵐᵒᵖ M]
     [IsSimpleModule (HeckeAlgebraLevel G U k)ᵐᵒᵖ M] :
@@ -409,9 +426,10 @@ theorem exists_isIrreducible_invariants_equiv (M : Type w) [AddCommGroup M] [Mod
 
 omit [FiniteStabilizerOrbits G (G ⧸ U)] in
 include hU in
-/-- An intertwining map `f` into an irreducible smooth representation with nonzero `U`-invariants
-kills the kernel of every intertwining map `h` that is injective on `U`-invariants: the image under
-`f` of the kernel of `h` is a subrepresentation without nonzero `U`-invariants. -/
+/-- An intertwining map {lean}`f` into an irreducible smooth representation with nonzero
+{lean}`U`-invariants kills the kernel of every intertwining map {lean}`h` that is injective on
+{lean}`U`-invariants: the image under {lean}`f` of the kernel of {lean}`h` is a subrepresentation
+without nonzero {lean}`U`-invariants. -/
 private theorem apply_eq_zero_of_apply_eq_zero [ρ.IsIrreducible]
     [Nontrivial (invariants (ρ.comp U.subtype))] {X W : Type*} [AddCommGroup X] [Module k X]
     [AddCommGroup W] [Module k W] {τ : Representation k G X} [IsSmooth τ]
@@ -441,10 +459,10 @@ private theorem apply_eq_zero_of_apply_eq_zero [ρ.IsIrreducible]
   rwa [(IsSimpleOrder.eq_bot_or_eq_top S).resolve_right hS, Subrepresentation.mem_bot] at hx'
 
 include hUo hU in
-/-- **Irreducible smooth representations are determined by their invariants.** For a compact open
-subgroup `U` of invertible pro-order, two irreducible smooth representations with nonzero
-`U`-invariants are equivalent if and only if their `U`-invariants are isomorphic right
-`H(G, U; k)`-modules. -/
+/-- *Irreducible smooth representations are determined by their invariants.* For a compact open
+subgroup {lean}`U` of invertible pro-order, two irreducible smooth representations with nonzero
+{lean}`U`-invariants are equivalent if and only if their {lean}`U`-invariants are isomorphic right
+$`H(G, U; k)`-modules. -/
 theorem nonempty_equiv_iff_nonempty_invariants_equiv [ρ.IsIrreducible]
     [Nontrivial (invariants (ρ.comp U.subtype))] {W : Type*} [AddCommGroup W] [Module k W]
     {σ : Representation k G W} [IsSmooth σ] [σ.IsIrreducible] :

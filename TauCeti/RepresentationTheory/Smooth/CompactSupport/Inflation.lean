@@ -7,6 +7,8 @@ module
 
 public import TauCeti.RepresentationTheory.Smooth.CompactSupport.ConvIndicator
 
+set_option doc.verso true
+
 /-!
 # Test functions obtained by inflation
 

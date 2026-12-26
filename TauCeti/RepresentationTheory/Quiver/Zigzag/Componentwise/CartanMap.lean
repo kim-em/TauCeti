@@ -10,18 +10,20 @@ public import TauCeti.RepresentationTheory.Quiver.Zigzag.Componentwise.Projectiv
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Componentwise.Corner.Grading
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Dimension
 
+set_option doc.verso true
+
 /-!
 # Cartan coordinates of componentwise vertex projectives
 
-The idempotent graded dimension of `Z e_j` has diagonal coefficients in degrees zero and
+The idempotent graded dimension of $`Z e_j` has diagonal coefficients in degrees zero and
 two, and edge coefficients in degree one. These are the coordinates of the graded Cartan
 map for the public algebra, including its isolated-vertex dual-number factors.
 
 The computation uses the generic graded-ideal/corner comparison and the actual signed
-corner dimensions. See Huerfano--Khovanov, *A category for the adjoint representation*,
+corner dimensions. See Huerfano--Khovanov, _A category for the adjoint representation_,
 Section 3, equation (15), for the corner gradings and Section 6.1, equation (36),
 for the Cartan-polynomial convention. The generic coordinate construction is in
-`TauCeti.Algebra.Category.GradedModuleCat.CartanMap.Idempotent.Coordinate`.
+{module}`TauCeti.Algebra.Category.GradedModuleCat.CartanMap.Idempotent.Coordinate`.
 -/
 
 public section
@@ -50,7 +52,7 @@ theorem coeff_smulGradedDimension_zigzagAlgebraGradedProjective (i j : V) (d : �
       (finrank_cornerSubmodule_zigzagAlgebra_inf_integerGrade k G i j d)
 
 open scoped Classical in
-/-- The vertex-projective Cartan coordinate is `1 + q²` on the diagonal and `q` on an edge. -/
+/-- The vertex-projective Cartan coordinate is $`1 + q^2` on the diagonal and $`q` on an edge. -/
 theorem smulGradedDimension_zigzagAlgebraGradedProjective (i j : V) :
     (zigzagAlgebraGradedProjective k G j).smulGradedDimension (e i) =
       if i = j then 1 + LaurentPolynomial.T 2
@@ -88,7 +90,7 @@ theorem smulGradedDimension_zigzagAlgebraGradedProjective (i j : V) :
       simp only [h, false_and, ite_false, AddMonoidAlgebra.coeff_zero, zero_apply]
 
 open scoped Classical in
-/-- The graded Cartan map has diagonal coordinate `1 + q²`, edge coordinate `q`, and zero
+/-- The graded Cartan map has diagonal coordinate $`1 + q^2`, edge coordinate $`q`, and zero
 otherwise, for the public algebra even at isolated vertices. -/
 theorem gradedIdempotentCoordinate_gradedCartanMap_zigzagAlgebraGradedProjectiveClass
     (i j : V) :

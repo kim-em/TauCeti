@@ -7,36 +7,43 @@ module
 
 public import TauCeti.RepresentationTheory.Smooth.Category
 public import TauCeti.RepresentationTheory.Smooth.Dual.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The smooth dual as a contravariant functor
 
-Let `G` be a topological group and `A` a commutative ring. The smooth dual `V ↦ V^∨`
-(`Representation.smoothDual`) and the transpose of intertwining maps
-(`Representation.IntertwiningMap.smoothDualMap`) form a contravariant functor
-`SmoothRep.smoothDualFunctor : SmoothRep A G ⥤ (SmoothRep A G)ᵒᵖ`. It is adjoint to its own
-opposite: `Hom_G(V, W^∨) ≃ Hom_G(W, V^∨)` naturally in `V` and `W`
-(`Representation.smoothDualHomEquiv`, both sides being the `G`-invariant bilinear pairings
-`V × W → A`), which is the adjunction `smoothDualFunctor ⊣ smoothDualFunctor.leftOp`. Its unit is
-the natural evaluation map `V → V^∨∨` (`Representation.smoothDualEval`).
+Let $`G` be a topological group and $`A` a commutative ring. The smooth dual $`V \mapsto V^\vee`
+({name}`Representation.smoothDual`) and the transpose of intertwining maps
+({name}`Representation.IntertwiningMap.smoothDualMap`) form a contravariant functor
+{forward}`TauCeti.SmoothRep.smoothDualFunctor` from smooth representations of $`G` over $`A`
+to the opposite category. It is adjoint to its own opposite:
+$`\operatorname{Hom}_G(V, W^\vee) \simeq \operatorname{Hom}_G(W, V^\vee)` naturally in
+$`V` and $`W` ({name}`Representation.smoothDualHomEquiv`, both sides being the $`G`-invariant
+bilinear pairings $`V \times W \to A`), which is the adjunction
+{forward}`TauCeti.SmoothRep.smoothDualFunctor` $`\dashv` {name}`CategoryTheory.Functor.leftOp` of
+{forward}`TauCeti.SmoothRep.smoothDualFunctor`. Its unit is the natural evaluation map
+$`V \to V^{\vee\vee}` ({name}`Representation.smoothDualEval`).
 
 ## Main definitions
 
-* `TauCeti.SmoothRep.smoothDualFunctor`: the contravariant functor `V ↦ V^∨`.
-* `TauCeti.SmoothRep.smoothDualAdjunction`: `smoothDualFunctor ⊣ smoothDualFunctor.leftOp`, the
-  natural bijection `Hom_G(V, W^∨) ≃ Hom_G(W, V^∨)`.
+* {forward}`TauCeti.SmoothRep.smoothDualFunctor`: the contravariant functor $`V \mapsto V^\vee`.
+* {forward}`TauCeti.SmoothRep.smoothDualAdjunction`: {forward}`TauCeti.SmoothRep.smoothDualFunctor`
+  $`\dashv` {name}`CategoryTheory.Functor.leftOp` of {forward}`TauCeti.SmoothRep.smoothDualFunctor`,
+  the natural bijection $`\operatorname{Hom}_G(V, W^\vee) \simeq \operatorname{Hom}_G(W, V^\vee)`.
 
 ## Main results
 
-* `TauCeti.SmoothRep.smoothDualAdjunction_homEquiv_apply_hom_hom`: the bijection of the adjunction
-  is `Representation.smoothDualHomEquiv`.
-* `TauCeti.SmoothRep.smoothDualAdjunction_unit_app_hom_hom`,
-  `TauCeti.SmoothRep.smoothDualAdjunction_counit_app_unop_hom_hom`: the unit and the counit of the
-  adjunction are the evaluation maps `V → V^∨∨`.
+* {forward}`TauCeti.SmoothRep.smoothDualAdjunction_homEquiv_apply_hom_hom`: the bijection of the
+  adjunction is {name}`Representation.smoothDualHomEquiv`.
+* {forward}`TauCeti.SmoothRep.smoothDualAdjunction_unit_app_hom_hom`,
+  {forward}`TauCeti.SmoothRep.smoothDualAdjunction_counit_app_unop_hom_hom`: the unit and the counit
+  of the adjunction are the evaluation maps $`V \to V^{\vee\vee}`.
 
 ## References
 
-* J. Bernstein, *Representations of p-adic groups*, Harvard lectures 1992, written by
+* J. Bernstein, _Representations of p-adic groups_, Harvard lectures 1992, written by
   K. Rumelhart, Chapter I, §2.2, Definition 8, p. 14.
 -/
 
@@ -53,18 +60,19 @@ namespace TauCeti.SmoothRep
 variable {A : Type u} {G : Type v} [CommRing A] [Group G] [TopologicalSpace G]
   [SeparatelyContinuousMul G]
 
-/-- The smooth dual `V^∨` of a smooth representation, as an object of `SmoothRep A G`. -/
+/-- The smooth dual $`V^\vee` of a smooth representation, as an object of {lean}`SmoothRep A G`. -/
 abbrev smoothDualObj (V : SmoothRep.{max u w} A G) : SmoothRep.{max u w} A G :=
   of (V := V.obj.ρ.dual.smoothVectors.toSubmodule) V.obj.ρ.smoothDual
 
-/-- The transpose `W^∨ ⟶ V^∨` of a morphism `V ⟶ W` of smooth representations. -/
+/-- The transpose $`W^\vee \longrightarrow V^\vee` of a morphism $`V \longrightarrow W` of smooth
+representations. -/
 abbrev smoothDualObjMap {V W : SmoothRep.{max u w} A G} (f : V ⟶ W) :
     smoothDualObj W ⟶ smoothDualObj V :=
   ObjectProperty.homMk (Rep.ofHom f.hom.hom.smoothDualMap)
 
 variable (A G) in
-/-- **The smooth dual functor** `SmoothRep A G ⥤ (SmoothRep A G)ᵒᵖ`: it sends `V` to its smooth dual
-`V^∨` and an intertwining map `f : V → W` to its transpose `W^∨ → V^∨`. -/
+/-- *The smooth dual functor* {lean}`SmoothRep A G ⥤ (SmoothRep A G)ᵒᵖ`: it sends $`V` to its smooth
+dual $`V^\vee` and an intertwining map $`f : V \to W` to its transpose $`W^\vee \to V^\vee`. -/
 -- An abbreviation, so that the objects are seen to be the smooth duals.
 abbrev smoothDualFunctor : SmoothRep.{max u w} A G ⥤ (SmoothRep.{max u w} A G)ᵒᵖ where
   obj V := op (smoothDualObj V)
@@ -98,9 +106,10 @@ instance linear_smoothDualFunctor : (smoothDualFunctor.{w} A G).Linear A where
     simp [hom_smul, Rep.smul_hom]
 
 variable (A G) in
-/-- **The smooth dual is adjoint to its opposite**: `Hom_G(V, W^∨) ≃ Hom_G(W, V^∨)` naturally in
-`V` and `W` (`Representation.smoothDualHomEquiv`), both sides being the `G`-invariant bilinear
-pairings `V × W → A`. -/
+/-- *The smooth dual is adjoint to its opposite*:
+$`\operatorname{Hom}_G(V, W^\vee) \simeq \operatorname{Hom}_G(W, V^\vee)` naturally in $`V` and $`W`
+({name}`Representation.smoothDualHomEquiv`), both sides being the {lean}`G`-invariant bilinear
+pairings $`V \times W \to A`. -/
 def smoothDualAdjunction :
     smoothDualFunctor.{w} A G ⊣ (smoothDualFunctor.{w} A G).leftOp :=
   Adjunction.mkOfHomEquiv
@@ -123,9 +132,10 @@ def smoothDualAdjunction :
         ext : 2
         simp [smoothDualHomEquiv_comp] }
 
-/-- The bijection of `smoothDualAdjunction` is `Representation.smoothDualHomEquiv`: a morphism
-`V^∨ ⟶ W` of the opposite category, that is an intertwining map `f : W → V^∨`, goes to the
-intertwining map `V → W^∨`, `v ↦ (w ↦ f w v)`. -/
+/-- The bijection of {name}`smoothDualAdjunction` is {name}`Representation.smoothDualHomEquiv`: a
+morphism $`V^\vee \longrightarrow W` of the opposite category, that is an intertwining map
+$`f : W \to V^\vee`, goes to the intertwining map $`V \to W^\vee`, $`v \mapsto (w \mapsto f w v)`.
+-/
 @[simp]
 theorem smoothDualAdjunction_homEquiv_apply_hom_hom (V : SmoothRep.{max u w} A G)
     (W : (SmoothRep.{max u w} A G)ᵒᵖ) (φ : (smoothDualFunctor.{w} A G).obj V ⟶ W) :
@@ -134,7 +144,8 @@ theorem smoothDualAdjunction_homEquiv_apply_hom_hom (V : SmoothRep.{max u w} A G
   simp only [smoothDualAdjunction, Adjunction.mkOfHomEquiv_homEquiv]
   simp
 
-/-- The inverse bijection of `smoothDualAdjunction` is also `Representation.smoothDualHomEquiv`. -/
+/-- The inverse bijection of {name}`smoothDualAdjunction` is also
+{name}`Representation.smoothDualHomEquiv`. -/
 @[simp]
 theorem smoothDualAdjunction_homEquiv_symm_apply_unop_hom_hom (V : SmoothRep.{max u w} A G)
     (W : (SmoothRep.{max u w} A G)ᵒᵖ) (ψ : V ⟶ (smoothDualFunctor.{w} A G).leftOp.obj W) :
@@ -143,8 +154,8 @@ theorem smoothDualAdjunction_homEquiv_symm_apply_unop_hom_hom (V : SmoothRep.{ma
   simp only [smoothDualAdjunction, Adjunction.mkOfHomEquiv_homEquiv]
   simp
 
-/-- **The unit of the smooth duality adjunction is the evaluation map** `V → V^∨∨`,
-`v ↦ (λ ↦ λ v)`. -/
+/-- *The unit of the smooth duality adjunction is the evaluation map* $`V \to V^{\vee\vee}`,
+$`v \mapsto (\lambda \mapsto \lambda(v))`. -/
 @[simp]
 theorem smoothDualAdjunction_unit_app_hom_hom (V : SmoothRep.{max u w} A G) :
     ((smoothDualAdjunction.{w} A G).unit.app V).hom.hom = V.obj.ρ.smoothDualEval := by
@@ -152,8 +163,8 @@ theorem smoothDualAdjunction_unit_app_hom_hom (V : SmoothRep.{max u w} A G) :
   ext v f
   simp
 
-/-- **The counit of the smooth duality adjunction is the evaluation map** `W → W^∨∨`, read in the
-opposite category. -/
+/-- *The counit of the smooth duality adjunction is the evaluation map* $`W \to W^{\vee\vee}`, read
+in the opposite category. -/
 @[simp]
 theorem smoothDualAdjunction_counit_app_unop_hom_hom (W : (SmoothRep.{max u w} A G)ᵒᵖ) :
     ((smoothDualAdjunction.{w} A G).counit.app W).unop.hom.hom = W.unop.obj.ρ.smoothDualEval := by

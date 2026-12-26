@@ -10,37 +10,48 @@ public import TauCeti.RepresentationTheory.SU11.Borel
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 import TauCeti.MeasureTheory.Group.Measure
 import TauCeti.MeasureTheory.Measure.Lebesgue.EqHaar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# A two-sided Haar measure on `SU(1,1)` from ambient Lebesgue measure
+# A two-sided Haar measure on $`\operatorname{SU}(1,1)` from ambient Lebesgue measure
 
-An element of `SU(1,1)` is determined by its first column `(a, conj b)`, and a column
-`z : Fin 2 → ℂ` fills the matrix `!![z 0, conj (z 1); z 1, conj (z 0)]` of determinant
-`SU11.ambientDeterminant z = ‖z 0‖ ^ 2 - ‖z 1‖ ^ 2`. Dividing a column of positive determinant by
-the square root of its determinant gives an element of `SU(1,1)` (`SU11.ambientProject`). Left
-multiplication by `g ∈ SU(1,1)` acts on columns by a complex-linear map of determinant one, which
-preserves Lebesgue measure and the determinant and commutes with the normalization, so the image
-of Lebesgue measure on the open shell `0 < ambientDeterminant z < 1` is a left Haar measure. The
-map `(z₀, z₁) ↦ (conj z₀, -z₁)` induces inversion, so this measure is also inversion invariant,
-hence right invariant.
+An element of $`\operatorname{SU}(1,1)` is determined by its first column
+$`(a, \operatorname{conj}(b))`, and a column $`z : \operatorname{Fin}(2) \to \mathbb{C}` fills the
+matrix
+$`\begin{pmatrix} z(0) & \operatorname{conj}(z(1)) \\ z(1) & \operatorname{conj}(z(0)) \end{pmatrix}`
+of determinant
+{forward_lean (ns := TauCeti.SU11)}`SU11.ambientDeterminant z = ‖z 0‖ ^ 2 - ‖z 1‖ ^ 2`. Dividing a
+column of positive determinant by the square root of its determinant gives an element of
+$`\operatorname{SU}(1,1)` ({forward (full := TauCeti.SU11.ambientProject)}`SU11.ambientProject`).
+Left multiplication by $`g \in \operatorname{SU}(1,1)` acts on columns by a complex-linear map of
+determinant one, which preserves Lebesgue measure and the determinant and commutes with the
+normalization, so the image of Lebesgue measure on the open shell
+$`0 < \operatorname{ambientDeterminant}(z) < 1` is a left Haar measure. The map
+$`(z_0, z_1) \mapsto (\operatorname{conj}(z_0), -z_1)` induces inversion, so this measure is also
+inversion invariant, hence right invariant.
 
 ## Main definitions and results
 
-* `TauCeti.SU11.ambientDeterminant`, `TauCeti.SU11.ambientShell`,
-  `TauCeti.SU11.ambientProject`: the determinant of a column, the open shell
-  `0 < ambientDeterminant z < 1`, and the normalization of a column to an element of `SU(1,1)`.
-* `TauCeti.SU11.ambientDeterminant_smul`, `TauCeti.SU11.ambientProject_smul`: the determinant is
-  homogeneous of degree two, and the normalization is invariant under positive real scalars.
-* `TauCeti.SU11.continuousOn_ambientProject`, `TauCeti.SU11.measurable_ambientProject`: the
-  normalization is continuous on the columns of positive determinant, and measurable.
-* `TauCeti.SU11.ambientShellMeasure`: the image of Lebesgue measure on the shell.
-* `TauCeti.SU11.isHaarMeasure_ambientShellMeasure`: it is a left Haar measure.
-* `TauCeti.SU11.isInvInvariant_ambientShellMeasure`,
-  `TauCeti.SU11.isMulRightInvariant_ambientShellMeasure`: it is inversion invariant and right
-  invariant. These three facts are instances.
+* {forward}`TauCeti.SU11.ambientDeterminant`, {forward}`TauCeti.SU11.ambientShell`,
+  {forward}`TauCeti.SU11.ambientProject`: the determinant of a column, the open shell
+  $`0 < \operatorname{ambientDeterminant}(z) < 1`, and the normalization of a column to an element
+  of $`\operatorname{SU}(1,1)`.
+* {forward}`TauCeti.SU11.ambientDeterminant_smul`, {forward}`TauCeti.SU11.ambientProject_smul`: the
+  determinant is homogeneous of degree two, and the normalization is invariant under positive real
+  scalars.
+* {forward}`TauCeti.SU11.continuousOn_ambientProject`,
+  {forward}`TauCeti.SU11.measurable_ambientProject`: the normalization is continuous on the columns
+  of positive determinant, and measurable.
+* {forward}`TauCeti.SU11.ambientShellMeasure`: the image of Lebesgue measure on the shell.
+* {forward}`TauCeti.SU11.isHaarMeasure_ambientShellMeasure`: it is a left Haar measure.
+* {forward}`TauCeti.SU11.isInvInvariant_ambientShellMeasure`,
+  {forward}`TauCeti.SU11.isMulRightInvariant_ambientShellMeasure`: it is inversion invariant and
+  right invariant. These three facts are instances.
 
-The construction is adapted from B. Braams, `lean-SFVK`, `SFVK/SU11/HaarShell.lean`
-<https://github.com/bjbraams/lean-SFVK>.
+The construction is adapted from B. Braams, [lean-SFVK](https://github.com/bjbraams/lean-SFVK), file
+SFVK/SU11/HaarShell.lean {url}`https://github.com/bjbraams/lean-SFVK`.
 -/
 
 public section
@@ -52,8 +63,8 @@ open scoped ComplexConjugate
 
 namespace TauCeti.SU11
 
-/-- The determinant `‖z 0‖ ^ 2 - ‖z 1‖ ^ 2` of the matrix `!![z 0, conj (z 1); z 1, conj (z 0)]`
-with first column `z`. -/
+/-- The determinant {lean}`‖z 0‖ ^ 2 - ‖z 1‖ ^ 2` of the matrix
+{lean}`!![z 0, conj (z 1); z 1, conj (z 0)]` with first column {lean}`z`. -/
 def ambientDeterminant (z : Fin 2 → ℂ) : ℝ := ‖z 0‖ ^ 2 - ‖z 1‖ ^ 2
 
 /-- The determinant of a column is the difference of the squared norms of its entries. -/
@@ -74,10 +85,10 @@ theorem ambientDeterminant_smul (r : ℝ) (z : Fin 2 → ℂ) :
     sq_abs]
   ring
 
-/-- The open shell `0 < ambientDeterminant z < 1` of columns. -/
+/-- The open shell $`0 < \operatorname{ambientDeterminant}(z) < 1` of columns. -/
 def ambientShell : Set (Fin 2 → ℂ) := ambientDeterminant ⁻¹' Ioo 0 1
 
-/-- A column lies in the shell when its determinant lies strictly between `0` and `1`. -/
+/-- A column lies in the shell when its determinant lies strictly between $`0` and $`1`. -/
 @[simp]
 theorem mem_ambientShell {z : Fin 2 → ℂ} :
     z ∈ ambientShell ↔ 0 < ambientDeterminant z ∧ ambientDeterminant z < 1 := Iff.rfl
@@ -86,7 +97,8 @@ theorem mem_ambientShell {z : Fin 2 → ℂ} :
 theorem isOpen_ambientShell : IsOpen ambientShell :=
   isOpen_Ioo.preimage continuous_ambientDeterminant
 
-/-- Normalizing a column of positive determinant gives a top row of an element of `SU(1,1)`. -/
+/-- Normalizing a column of positive determinant gives a top row of an element of
+$`\operatorname{SU}(1,1)`. -/
 private theorem ambientDeterminant_normalize (z : Fin 2 → ℂ) (h : 0 < ambientDeterminant z) :
     ‖z 0 / (Real.sqrt (ambientDeterminant z) : ℂ)‖ ^ 2 -
       ‖conj (z 1) / (Real.sqrt (ambientDeterminant z) : ℂ)‖ ^ 2 = 1 := by
@@ -94,8 +106,9 @@ private theorem ambientDeterminant_normalize (z : Fin 2 → ℂ) (h : 0 < ambien
     abs_of_nonneg (Real.sqrt_nonneg _), div_pow, div_pow, ← sub_div, Real.sq_sqrt h.le,
     ← ambientDeterminant_def, div_self h.ne']
 
-/-- The normalization of a column: the element of `SU(1,1)` with first column
-`z / √(ambientDeterminant z)` when `ambientDeterminant z > 0`, and `1` otherwise. -/
+/-- The normalization of a column: the element of $`\operatorname{SU}(1,1)` with first column
+$`z / \sqrt{\operatorname{ambientDeterminant}(z)}` when {lean}`ambientDeterminant z > 0`, and $`1`
+otherwise. -/
 def ambientProject (z : Fin 2 → ℂ) : SU11 :=
   if h : 0 < ambientDeterminant z then
     ofPair (z 0 / (Real.sqrt (ambientDeterminant z) : ℂ))
@@ -116,14 +129,14 @@ theorem entryA_ambientProject (z : Fin 2 → ℂ) (h : 0 < ambientDeterminant z)
     (ambientProject z).entryA = z 0 / (Real.sqrt (ambientDeterminant z) : ℂ) := by
   rw [ambientProject_of_pos z h, entryA_ofPair]
 
-/-- Outside the region of positive determinant the normalization is `1`. -/
+/-- Outside the region of positive determinant the normalization is $`1`. -/
 @[simp]
 theorem ambientProject_of_nonpos (z : Fin 2 → ℂ) (h : ambientDeterminant z ≤ 0) :
     ambientProject z = 1 := by
   simp only [ambientProject, h.not_gt, ↓reduceDIte]
 
-/-- The upper-right entry of the normalization of a column. For `ambientDeterminant z ≤ 0` both
-sides are `0`, the right side because `Real.sqrt` vanishes there. -/
+/-- The upper-right entry of the normalization of a column. For {lean}`ambientDeterminant z ≤ 0`
+both sides are $`0`, the right side because {name}`Real.sqrt` vanishes there. -/
 @[simp]
 theorem entryB_ambientProject (z : Fin 2 → ℂ) :
     (ambientProject z).entryB = conj (z 1) / (Real.sqrt (ambientDeterminant z) : ℂ) := by
@@ -152,15 +165,15 @@ theorem ambientProject_smul {r : ℝ} (hr : 0 < r) (z : Fin 2 → ℂ) :
     rw [ambientDeterminant_smul]
     exact mul_nonpos_of_nonneg_of_nonpos (sq_nonneg r) h
 
-/-- **The shell measure.** The image of Lebesgue measure on `ambientShell` under the
-normalization `ambientProject`. -/
+/-- *The shell measure.* The image of Lebesgue measure on {name}`ambientShell` under the
+normalization {name}`ambientProject`. -/
 def ambientShellMeasure : Measure SU11 := (volume.restrict ambientShell).map ambientProject
 
 /-- The shell measure is the image of Lebesgue measure on the shell. -/
 theorem ambientShellMeasure_def :
     ambientShellMeasure = (volume.restrict ambientShell).map ambientProject := (rfl)
 
-/-- The matrix `!![z 0, conj (z 1); z 1, conj (z 0)]` with first column `z`. -/
+/-- The matrix {lean}`!![z 0, conj (z 1); z 1, conj (z 0)]` with first column {lean}`z`. -/
 private def columnMatrix (z : Fin 2 → ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=
   !![z 0, conj (z 1); z 1, conj (z 0)]
 
@@ -209,7 +222,7 @@ theorem measurable_ambientProject : Measurable ambientProject := by
   rw [heq]
   exact measurable_const
 
-/-- Left multiplication by an element of `SU(1,1)` on columns. -/
+/-- Left multiplication by an element of $`\operatorname{SU}(1,1)` on columns. -/
 private def ambientLeftMul (g : SU11) : (Fin 2 → ℂ) →ₗ[ℂ] (Fin 2 → ℂ) :=
   Matrix.mulVecLin (g.val : Matrix (Fin 2) (Fin 2) ℂ)
 
@@ -250,7 +263,7 @@ private theorem ambientProject_ambientLeftMul (g : SU11) {z : Fin 2 → ℂ}
     ambientDeterminant_ambientLeftMul, columnMatrix_ambientLeftMul, coe_ambientProject z h,
     Matrix.mul_smul]
 
-/-- The first column `(a, conj b)` of an element of `SU(1,1)`. -/
+/-- The first column $`(a, \operatorname{conj}(b))` of an element of $`\operatorname{SU}(1,1)`. -/
 private def groupColumn (g : SU11) : Fin 2 → ℂ := ![g.entryA, conj g.entryB]
 
 private theorem continuous_groupColumn : Continuous groupColumn := by
@@ -263,7 +276,7 @@ private theorem ambientDeterminant_groupColumn (g : SU11) :
     Complex.norm_conj, norm_entryA_sq_sub_norm_entryB_sq]
 
 
-/-- A column of positive determinant is the multiple `√(ambientDeterminant z)` of the first
+/-- A column of positive determinant is the multiple {lean}`√(ambientDeterminant z)` of the first
 column of its normalization. -/
 private theorem smul_groupColumn_ambientProject (z : Fin 2 → ℂ) (h : 0 < ambientDeterminant z) :
     Real.sqrt (ambientDeterminant z) • groupColumn (ambientProject z) = z := by
@@ -279,7 +292,7 @@ private theorem smul_groupColumn_ambientProject (z : Fin 2 → ℂ) (h : 0 < amb
       Complex.conj_conj, Complex.conj_ofReal]
     field_simp
 
-/-- A positive multiple of the first column of `g` normalizes to `g`. -/
+/-- A positive multiple of the first column of {lean}`g` normalizes to {lean}`g`. -/
 private theorem ambientProject_smul_groupColumn (g : SU11) {r : ℝ} (hr : 0 < r) :
     ambientProject (r • groupColumn g) = g := by
   have hd := ambientDeterminant_groupColumn g
@@ -296,8 +309,8 @@ private theorem inv_two_smul_groupColumn_mem_ambientShell (g : SU11) :
   rw [mem_ambientShell, ambientDeterminant_smul, ambientDeterminant_groupColumn, mul_one]
   norm_num
 
-/-- If a map `e` of columns preserves Lebesgue measure and the shell, and the normalization turns
-it into a measurable `φ` on the shell, then `φ` preserves the shell measure. -/
+/-- If a map {lean}`e` of columns preserves Lebesgue measure and the shell, and the normalization
+turns it into a measurable {lean}`φ` on the shell, then {lean}`φ` preserves the shell measure. -/
 private theorem map_ambientShellMeasure_of_measurePreserving {e : (Fin 2 → ℂ) → (Fin 2 → ℂ)}
     (he : MeasurePreserving e volume volume) (hs : e ⁻¹' ambientShell = ambientShell)
     {φ : SU11 → SU11} (hφ : Measurable φ)
@@ -313,8 +326,8 @@ private theorem map_ambientShellMeasure_of_measurePreserving {e : (Fin 2 → ℂ
   have hmap := (h.map_of_comp hφ measurable_ambientProject).map_eq
   rwa [← ambientShellMeasure_def] at hmap
 
-/-- The shell over a compact set `K` lies in the compact set of multiples `r • groupColumn g`
-with `r ∈ [0, 1]` and `g ∈ K`. -/
+/-- The shell over a compact set {lean}`K` lies in the compact set of multiples
+$`r \cdot \operatorname{groupColumn}(g)` with $`r \in [0, 1]` and $`g \in K`. -/
 private theorem ambientShellMeasure_lt_top_of_isCompact {K : Set SU11} (hK : IsCompact K) :
     ambientShellMeasure K < ⊤ := by
   let scaled : ℝ × SU11 → (Fin 2 → ℂ) := fun p ↦ p.1 • groupColumn p.2
@@ -343,7 +356,7 @@ private theorem ambientShellMeasure_ne_zero_of_isOpen {U : Set SU11} (hU : IsOpe
     (volume : Measure (Fin 2 → ℂ)) ⟨_, hz, ?_⟩
   rwa [mem_preimage, ambientProject_smul_groupColumn g (by norm_num)]
 
-/-- **The shell measure is a left Haar measure** on `SU(1,1)`. -/
+/-- *The shell measure is a left Haar measure* on $`\operatorname{SU}(1,1)`. -/
 instance isHaarMeasure_ambientShellMeasure : ambientShellMeasure.IsHaarMeasure where
   lt_top_of_isCompact _ hK := ambientShellMeasure_lt_top_of_isCompact hK
   map_mul_left_eq_self g := map_ambientShellMeasure_of_measurePreserving
@@ -387,13 +400,13 @@ private theorem ambientProject_ambientInversion (z : Fin 2 → ℂ) :
   · rw [ambientProject_of_nonpos z (not_lt.mp h), ambientProject_of_nonpos _
       ((ambientDeterminant_ambientInversion z).trans_le (not_lt.mp h)), inv_one]
 
-/-- **The shell measure is inversion invariant.** -/
+/-- *The shell measure is inversion invariant.* -/
 instance isInvInvariant_ambientShellMeasure : ambientShellMeasure.IsInvInvariant where
   inv_eq_self := map_ambientShellMeasure_of_measurePreserving measurePreserving_ambientInversion
     preimage_ambientShell_ambientInversion measurable_inv
     fun z _ ↦ ambientProject_ambientInversion z
 
-/-- **The shell measure is right invariant**, by left invariance and inversion invariance. -/
+/-- *The shell measure is right invariant*, by left invariance and inversion invariance. -/
 instance isMulRightInvariant_ambientShellMeasure : ambientShellMeasure.IsMulRightInvariant :=
   Measure.isMulRightInvariant_of_isInvInvariant ambientShellMeasure
 

@@ -9,22 +9,25 @@ public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.LowRank.MatrixProd
 public import TauCeti.RepresentationTheory.Spin.HalfSpin.Standard
 public import TauCeti.RepresentationTheory.Spin.Structure
 
+set_option doc.verso true
+
 /-!
 # The half-spin representations of the four-dimensional Spin group
 
-For a polarized four-dimensional quadratic space over a field of characteristic different from
-two, the two half-spin modules have dimension two. Their paired action identifies the even
-Clifford algebra with `M₂ × M₂`. Reversal becomes adjugation in each factor, and the exact
-low-rank Spin/unitary comparison gives `Spin₄ ≅ SL₂ × SL₂` in this same model.
+For a polarized four-dimensional quadratic space over a field of characteristic different from two,
+the two half-spin modules have dimension two. Their paired action identifies the even Clifford
+algebra with $`M_2 \times M_2`. Reversal becomes adjugation in each factor, and the exact low-rank
+Spin/unitary comparison gives
+$`\operatorname{Spin}_4 \cong \operatorname{SL}_2 \times \operatorname{SL}_2` in this same model.
 
-Under this group equivalence, `S⁺` is the standard representation of the first factor and `S⁻`
+Under this group equivalence, $`S^+` is the standard representation of the first factor and $`S^-`
 is the standard representation of the second. The result concerns the existing half-spin
 subrepresentations of the Fock representation, rather than independently chosen two-dimensional
-modules. It holds over any field admitting the given polarization, in particular over `ℂ`.
+modules. It holds over any field admitting the given polarization, in particular over $`\mathbb{C}`.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, Lecture 20.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, Lecture 20.
 -/
 
 public section
@@ -35,12 +38,14 @@ open Module _root_.CliffordAlgebra
 
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] {Q : QuadraticForm K V}
 
-/-- For a polarized quaternary quadratic space, there is an equivalence `Spin₄ ≅ SL₂ × SL₂`
-under which its even and odd half-spin subrepresentations are the standard representations of
-the first and second factors, respectively. The equivalence chooses bases of the half-spin spaces.
+/-- For a polarized quaternary quadratic space, there is an equivalence
+$`\operatorname{Spin}_4 \cong \operatorname{SL}_2 \times \operatorname{SL}_2` under which its even
+and odd half-spin subrepresentations are the standard representations of the first and second
+factors, respectively. The equivalence chooses bases of the half-spin spaces.
 
-The witness `hline` records that the polarization has no residual line, as follows from dimension
-four; it is also the proof used to define the existing half-spin subrepresentations. -/
+The witness hline, a proof of {lean}`P.line = ⊥`, records that the polarization has no residual
+line, as follows from dimension four; it is also the proof used to define the existing half-spin
+subrepresentations. -/
 theorem
     exists_spinGroup_mulEquiv_specialLinearGroup_prod_and_halfSpin_equiv_stdSLRep_of_finrank_eq_four
     [NeZero (2 : K)] (P : SpinPolarizationData Q) (hV : finrank K V = 4) :
@@ -93,10 +98,10 @@ theorem
 It is kept here, beside the representation comparison, so callers do not need to reproduce the
 finite-dimensional and separably-closed reduction. -/
 
-/-- A nondegenerate four-dimensional quadratic space over a separably closed field of
-characteristic different from two admits polarization data identifying its Spin group with
-`SL₂ × SL₂`; the two half-spin representations are the standard representations of the two
-factors. The choices are noncanonical. -/
+/-- A nondegenerate four-dimensional quadratic space over a separably closed field of characteristic
+different from two admits polarization data identifying its Spin group with
+$`\operatorname{SL}_2 \times \operatorname{SL}_2`; the two half-spin representations are the
+standard representations of the two factors. The choices are noncanonical. -/
 theorem
     exists_spinGroup_mulEquiv_specialLinearGroup_prod_and_halfSpin_equiv_stdSLRep_of_isSepClosed
     [NeZero (2 : K)] [IsSepClosed K] (hQ : Q.Nondegenerate) (hV : finrank K V = 4) :

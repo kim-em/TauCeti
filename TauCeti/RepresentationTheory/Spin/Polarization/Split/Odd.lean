@@ -9,39 +9,42 @@ public import TauCeti.RepresentationTheory.Spin.Polarization.Basic
 public import Mathlib.LinearAlgebra.QuadraticForm.Dual
 public import Mathlib.LinearAlgebra.StdBasis
 public import TauCeti.LinearAlgebra.QuadraticForm.OrthogonalGroup.HyperbolicPair
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The standard split odd-dimensional polarization
 
-For a commutative ring `K`, the split odd quadratic space of rank `2n + 1` is
-`(M* × M) × K`, where `M = Fin n → K`, with quadratic form
+For a commutative ring $`K`, the split odd quadratic space of rank $`2n + 1` is
+$`(M^* \times M) \times K`, where {forward_lean}`M = Fin n → K`, with quadratic form
 
-```text
+```
   ((f, x), z) ↦ f x + z².
 ```
 
 This file gives that space its canonical polarization. The two coordinate axes in the
 hyperbolic summand are the isotropic subspaces, and the final scalar coordinate is the
 orthogonal remainder. The vector with final coordinate one has quadratic norm one, so the
-polarization can be used directly by the type-`B` spin representation.
+polarization can be used directly by the type-$`B` spin representation.
 
 ## Main declarations
 
-* `TauCeti.SplitOddSpace`: the standard split quadratic space `(M* × M) × K`.
-* `TauCeti.splitOddForm`: its quadratic form `((f, x), z) ↦ f x + z²`.
-* `TauCeti.splitOddPolarization`: its canonical polarization.
-* `TauCeti.splitOddBasis`: the coordinate basis of the first isotropic summand.
-* `TauCeti.splitOddRemainderOne`: the distinguished norm-one remainder vector.
-* `TauCeti.isHyperbolicFamily_splitOddForm`: the coordinate hyperbolic pairs form a family of
-  mutually orthogonal hyperbolic pairs.
+* {forward}`TauCeti.SplitOddSpace`: the standard split quadratic space $`(M^* \times M) \times K`.
+* {forward}`TauCeti.splitOddForm`: its quadratic form $`((f, x), z) \mapsto f x + z^2`.
+* {forward}`TauCeti.splitOddPolarization`: its canonical polarization.
+* {forward}`TauCeti.splitOddBasis`: the coordinate basis of the first isotropic summand.
+* {forward}`TauCeti.splitOddRemainderOne`: the distinguished norm-one remainder vector.
+* {forward}`TauCeti.isHyperbolicFamily_splitOddForm`: the coordinate hyperbolic pairs form a family
+  of mutually orthogonal hyperbolic pairs.
 
 ## References
 
-* C. Chevalley, *The Algebraic Theory of Spinors*, Chapter II.
-* N. Bourbaki, *Groupes et algèbres de Lie*, Chapters 4--6, Plate II.
-* `TauCeti.RepresentationTheory.Spin.Polarization.Split.Even`, for the corresponding
-  even-dimensional polarization. The odd-dimensional construction adds the scalar coordinate
-  and its norm-one remainder.
+* C. Chevalley, _The Algebraic Theory of Spinors_, Chapter II.
+* N. Bourbaki, _Groupes et algèbres de Lie_, Chapters 4--6, Plate II.
+* {module -checked}`TauCeti.RepresentationTheory.Spin.Polarization.Split.Even`, for the
+  corresponding even-dimensional polarization. The odd-dimensional construction adds the scalar
+  coordinate and its norm-one remainder.
 -/
 
 public section
@@ -50,11 +53,11 @@ namespace TauCeti
 
 universe u
 
-/-- The standard split odd-dimensional quadratic space on `Fin n → K`. -/
+/-- The standard split odd-dimensional quadratic space on {lean}`Fin n → K`. -/
 abbrev SplitOddSpace (K : Type u) [CommRing K] (n : ℕ) :=
   (Module.Dual K (Fin n → K) × (Fin n → K)) × K
 
-/-- The standard split odd quadratic form, given by `((f, x), z) ↦ f x + z²`. -/
+/-- The standard split odd quadratic form, given by $`((f, x), z) \mapsto f x + z^2`. -/
 def splitOddForm (K : Type u) [CommRing K] (n : ℕ) :
     QuadraticForm K (SplitOddSpace K n) :=
   (QuadraticForm.dualProd K (Fin n → K)).prod (QuadraticMap.sq (R := K))
@@ -313,8 +316,9 @@ theorem splitOddForm_remainderOne (K : Type u) [CommRing K] (n : ℕ) :
     splitOddForm K n (splitOddRemainderOne K n : SplitOddSpace K n) = 1 := by
   simp
 
-/-- The coordinate pairs `e_i = ((0, δ_i), 0)`, `f_i = ((δ_i^*, 0), 0)` form a family of mutually
-orthogonal hyperbolic pairs for the standard split odd form `((φ, x), z) ↦ φ x + z²`. -/
+/-- The coordinate pairs $`e_i = ((0, \delta_i), 0)`, $`f_i = ((\delta_i^*, 0), 0)` form a family of
+mutually orthogonal hyperbolic pairs for the standard split odd form
+$`((\varphi, x), z) \mapsto \varphi x + z^2`. -/
 theorem isHyperbolicFamily_splitOddForm (K : Type u) [CommRing K] (n : ℕ) :
     QuadraticMap.IsHyperbolicFamily (splitOddForm K n) (fun i => ((0, Pi.single i 1), 0))
       (fun i => ((LinearMap.proj i, 0), 0)) where

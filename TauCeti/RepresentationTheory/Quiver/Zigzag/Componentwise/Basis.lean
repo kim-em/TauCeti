@@ -9,6 +9,8 @@ public import Mathlib.LinearAlgebra.Basis.Fin
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Basis
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Componentwise.Basic
 
+set_option doc.verso true
+
 /-!
 # Bases of zigzag component algebras
 
@@ -18,7 +20,7 @@ vectors are the unit and infinitesimal generator of the dual numbers. In particu
 type is uniform across both cases, and the volume vector at an isolated vertex is not zero.
 
 The construction uses Mathlib's two-coordinate basis and transport of bases along linear
-equivalences. See Huerfano--Khovanov, *A category for the adjoint representation*, Section 3,
+equivalences. See Huerfano--Khovanov, _A category for the adjoint representation_, Section 3,
 for the singleton convention.
 -/
 
@@ -47,7 +49,7 @@ private noncomputable def singletonComponentBasisIndexEquiv (C : G.ConnectedComp
   right_inv := by intro n; fin_cases n <;> rfl
 
 /-- The vertex--arrow--volume basis of one connected-component factor. Singleton factors use
-`1` and `DualNumber.eps` for the vertex and volume, respectively. -/
+$`1` and {name}`DualNumber.eps` for the vertex and volume, respectively. -/
 noncomputable def zigzagComponentBasis (C : G.ConnectedComponent) :
     Module.Basis (ZigzagBasisIndex C.toSimpleGraph) k (zigzagComponentAlgebra k G C) := by
   classical

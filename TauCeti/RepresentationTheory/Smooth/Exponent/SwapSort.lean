@@ -11,49 +11,62 @@ public import TauCeti.RepresentationTheory.Smooth.Exponent.UOperator
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Module
 import TauCeti.GroupTheory.Perm.AdjacentSwap.Sort
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sorting smooth-representation exponents by adjacent swaps
 
-Let `ρ` be a smooth `A`-linear representation of a topological group `G` on an `A`-module `V`,
-`C` a compact subgroup with invertible pro-order `hC : TauCeti.HasUnitProOrder A C`, and `T` a
-submonoid of `G`. Given a `(T, ξ)`-exponent `ℓ : V →ₗ[A] W`, a linear map `S : V →ₗ[A] W'`
-satisfying the `(T, η)`-exponent identity on `ker ℓ`, and `w ∈ T` whose `U`-operator commutes with
-every `U_t` (`t ∈ T`) on `V^C`, the kernel-shifted map `ℓ' := S ∘ₗ (ρ w ∘ₗ e_C - ξ w • id)` is a
-`(T, η)`-exponent by `Representation.IsExponent.comp_sub_smul`.
+Let $`\rho` be a smooth $`A`-linear representation of a topological group $`G` on an $`A`-module
+$`V`, $`C` a compact subgroup with invertible pro-order $`hC` : {name}`TauCeti.HasUnitProOrder` $`A`
+$`C`, and $`T` a submonoid of $`G`. Given a $`(T, \xi)`-exponent $`\ell : V \to_A W`, a linear map
+$`S : V \to_A W'` satisfying the $`(T, \eta)`-exponent identity on $`\ker \mathcal{l}`, and
+$`w \in T` whose $`U`-operator commutes with every $`U_t` ($`t \in T`) on $`V^C`, the kernel-shifted
+map $`\ell' := S \circ (\rho(w) \circ e_C - \xi(w) \cdot \operatorname{id})` is a
+$`(T, \eta)`-exponent by {name}`Representation.IsExponent.comp_sub_smul`.
 
-This file separates the pure linear-algebraic nonvanishing criteria for `S ∘ₗ (ρ w ∘ₗ e_C - c • id)`
-at a vector `y : V` in both branches of an adjacent-swap step — the eigen-action branch
-(`comp_sub_smul_apply_ne_zero_of_eq_smul`) and the quadratic-relation branch
-(`comp_sub_smul_apply_ne_zero_of_quadratic`) — bundles them into the unified swap step
-`IsExponent.exists_isExponent_ne_zero_of_ker_or_quadratic`, and combines it with
-`TauCeti.exists_antitone_of_covBy_swap` to obtain
-`Representation.exists_antitone_isExponent_ne_zero` over any finite partial order `m`.
+This file separates the pure linear-algebraic nonvanishing criteria for
+$`S \circ (\rho(w) \circ e_C - c \cdot \operatorname{id})` at a vector $`y : V` in both branches of
+an adjacent-swap step — the eigen-action branch
+({forward (full := Representation.comp_sub_smul_apply_ne_zero_of_eq_smul)}`comp_sub_smul_apply_ne_zero_of_eq_smul`)
+and the quadratic-relation branch
+({forward (full := Representation.comp_sub_smul_apply_ne_zero_of_quadratic)}`comp_sub_smul_apply_ne_zero_of_quadratic`)
+— bundles them into the unified swap step
+{forward (full := Representation.IsExponent.exists_isExponent_ne_zero_of_ker_or_quadratic)}`IsExponent.exists_isExponent_ne_zero_of_ker_or_quadratic`,
+and combines it with {name}`TauCeti.exists_antitone_of_covBy_swap` to obtain
+{forward}`Representation.exists_antitone_isExponent_ne_zero` over any finite partial order $`m`.
 
 ## Main results
 
-* `Representation.comp_sub_smul_apply_ne_zero_of_eq_smul`: nonvanishing of
-  `S ∘ₗ (ρ w ∘ₗ e_C - c • id)` at `y` when `S (ρ w (e_C y)) = d • S y` with `(d - c) • S y ≠ 0`.
-* `Representation.comp_sub_smul_apply_ne_zero_of_quadratic`: nonvanishing under a quadratic
-  relation `q • S (ρ w (e_C y)) = α • S y + (q - 1) • (c • S y)` with `(α - c) • S y ≠ 0`.
-* `Representation.IsExponent.exists_isExponent_ne_zero_of_ker_or_quadratic`: unified adjacent-swap
-  step producing a nonzero `(T, η)`-exponent from either branch.
-* `Representation.exists_antitone_isExponent_ne_zero`: sorts a permutation-indexed family of
-  exponents via `TauCeti.exists_antitone_of_covBy_swap` so `f ∘ σ` is antitone.
+* {forward}`Representation.comp_sub_smul_apply_ne_zero_of_eq_smul`: nonvanishing of
+  $`S \circ (\rho(w) \circ e_C - c \cdot \operatorname{id})` at $`y` when
+  $`S(\rho(w)(e_C(y))) = d \cdot S(y)` with $`(d - c) \cdot S y \ne 0`.
+* {forward}`Representation.comp_sub_smul_apply_ne_zero_of_quadratic`: nonvanishing under a quadratic
+  relation $`q \cdot S(\rho(w)(e_C(y))) = \alpha \cdot S(y) + (q - 1) \cdot (c \cdot S(y))` with
+  $`(\alpha - c) \cdot S y \ne 0`.
+* {forward}`Representation.IsExponent.exists_isExponent_ne_zero_of_ker_or_quadratic`: unified
+  adjacent-swap step producing a nonzero $`(T, \eta)`-exponent from either branch.
+* {forward}`Representation.exists_antitone_isExponent_ne_zero`: sorts a permutation-indexed family
+  of exponents via {name}`TauCeti.exists_antitone_of_covBy_swap` so $`f \circ \sigma` is antitone.
 
 ## References
 
-* W. Casselman, *The unramified principal series of `p`-adic groups I*, Compositio Math. **40**
+* W. Casselman, _The unramified principal series of $`p`-adic groups I_, Compositio Math. *40*
   (1980), 387–406.
-* T. Haines, R. Kottwitz, and A. Prasad, *Iwahori–Hecke algebras*, arXiv:math/0309168, §1.
+* T. Haines, R. Kottwitz, and A. Prasad, _Iwahori–Hecke algebras_, arXiv:math/0309168, §1.
 
 ## Provenance
 
-Adapted from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/LocalGL/Iwahori/SortedExponents.lean` (`New.IsExponent.exists_sorted`), generalized from
-pro-`p` Iwahori exponents of `GL_N(F)` over `ℂ` to arbitrary commutative rings `A`, compact
-subgroups `C` of invertible pro-order, submonoids `T`, and finite partial orders `m`.
+Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), file
+[src/Lib/LocalGL/Iwahori/SortedExponents.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/src/Lib/LocalGL/Iwahori/SortedExponents.lean)
+(the source's theorem New.IsExponent.exists\_sorted), generalized from pro-$`p` Iwahori exponents of
+$`\operatorname{GL}_N(F)` over $`\mathbb{C}` to arbitrary commutative rings $`A`, compact subgroups
+$`C` of invertible pro-order, submonoids $`T`, and finite partial orders $`m`.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -67,16 +80,19 @@ variable {A G V W' : Type*} [CommRing A] [Group G] [TopologicalSpace G]
   {ρ : Representation A G V} [IsSmooth ρ]
   {C : Subgroup G} [CompactSpace C] {hC : TauCeti.HasUnitProOrder A C}
 
-/-- **Eigen-action nonvanishing.** If `S (ρ w (e_C y)) = d • S y` and `(d - c) • S y ≠ 0`, then
-`(S ∘ₗ (ρ w ∘ₗ e_C - c • id)) y ≠ 0`. -/
+/-- *Eigen-action nonvanishing.* If $`S(\rho(w)(e_C(y))) = d \cdot S(y)` and
+{lean}`(d - c) • S y ≠ 0`, then
+$`(S \circ (\rho(w) \circ e_C - c \cdot \operatorname{id}))(y) \ne 0`. -/
 theorem comp_sub_smul_apply_ne_zero_of_eq_smul (S : V →ₗ[A] W') (w : G) {c d : A} {y : V}
     (hSy : S (ρ w (smoothAverage (ρ.comp C.subtype) hC y)) = d • S y) (hne : (d - c) • S y ≠ 0) :
     (S ∘ₗ (ρ w ∘ₗ smoothAverage (ρ.comp C.subtype) hC - c • LinearMap.id)) y ≠ 0 := by
   simpa only [LinearMap.comp_apply, LinearMap.sub_apply, LinearMap.smul_apply, LinearMap.id_apply,
     map_sub, map_smul, hSy, ← sub_smul] using hne
 
-/-- **Quadratic-relation nonvanishing.** If `q • S (ρ w (e_C y)) = α • S y + (q - 1) • (c • S y)`
-and `(α - c) • S y ≠ 0`, then `(S ∘ₗ (ρ w ∘ₗ e_C - c • id)) y ≠ 0`. -/
+/-- *Quadratic-relation nonvanishing.* If
+$`q \cdot S(\rho(w)(e_C(y))) = \alpha \cdot S(y) + (q - 1) \cdot (c \cdot S(y))` and
+{lean}`(α - c) • S y ≠ 0`, then
+$`(S \circ (\rho(w) \circ e_C - c \cdot \operatorname{id}))(y) \ne 0`. -/
 theorem comp_sub_smul_apply_ne_zero_of_quadratic (S : V →ₗ[A] W') (w : G) {c q α : A} {y : V}
     (hquad : q • S (ρ w (smoothAverage (ρ.comp C.subtype) hC y)) = α • S y + (q - 1) • (c • S y))
     (hne : (α - c) • S y ≠ 0) :
@@ -88,8 +104,8 @@ theorem comp_sub_smul_apply_ne_zero_of_quadratic (S : V →ₗ[A] W') (w : G) {c
       map_sub, map_smul, smul_sub, smul_zero] using congrArg (q • ·) hzero
   linear_combination (norm := module) hmul - hquad
 
-/-- **Unified adjacent-swap step.** Either the kernel branch or the quadratic-relation branch at `y`
-produces a `(T, η)`-exponent not vanishing at `y`. -/
+/-- *Unified adjacent-swap step.* Either the kernel branch or the quadratic-relation branch at
+{lean}`y` produces a $`(T, \eta)`-exponent not vanishing at {lean}`y`. -/
 theorem IsExponent.exists_isExponent_ne_zero_of_ker_or_quadratic {W : Type*} [AddCommGroup W]
     [Module A W] {T : Submonoid G} {ξ η : T →* A} {ℓ : V →ₗ[A] W}
     (hℓ : IsExponent ρ C hC T ξ ℓ) {S : V →ₗ[A] W'}
@@ -118,13 +134,14 @@ variable {A G V W m α : Type*} [CommRing A] [Group G] [TopologicalSpace G]
   {ρ : Representation A G V} [IsSmooth ρ]
   {C : Subgroup G} [CompactSpace C] {hC : TauCeti.HasUnitProOrder A C} {T : Submonoid G}
 
-/-- **Sorting exponents to an antitone order by adjacent swaps.** Let `f : m → α` score a finite
-partial order `m`, and let `ξ : Equiv.Perm m → (T →* A)` and `v : Equiv.Perm m → V` be
-permutation-indexed families of characters and vectors. If some permutation carries a nonzero
-exponent and every covering ascent `i ⋖ j` with `f (σ i) < f (σ j)` admits a kernel-intertwining
-map `S` and `w ∈ T` (whose `U`-operator commutes with all `U_t` on `V^C`) satisfying either the
-kernel or quadratic-relation nonvanishing condition at `v (σ * Equiv.swap i j)`, then some `σ` has
-`Antitone (f ∘ σ)` and carries a nonzero exponent at `v σ`. -/
+/-- *Sorting exponents to an antitone order by adjacent swaps.* Let $`f : m \to \alpha` score a
+finite partial order {lean}`m`, and let {lean}`ξ : Equiv.Perm m → (T →* A)` and
+{lean}`v : Equiv.Perm m → V` be permutation-indexed families of characters and vectors. If some
+permutation carries a nonzero exponent and every covering ascent $`i \lessdot j` with
+$`f(\sigma(i)) < f(\sigma(j))` admits a kernel-intertwining map $`S` and $`w \in T` (whose
+$`U`-operator commutes with all $`U_t` on $`V^C`) satisfying either the kernel or quadratic-relation
+nonvanishing condition at $`v(\sigma \cdot \operatorname{swap}(i, j))`, then some $`\sigma` has
+$`\operatorname{Antitone}(f \circ \sigma)` and carries a nonzero exponent at $`v \sigma`. -/
 theorem exists_antitone_isExponent_ne_zero (f : m → α) (ξ : Equiv.Perm m → (T →* A))
     (v : Equiv.Perm m → V)
     (hstart : ∃ σ : Equiv.Perm m, ∃ ℓ : V →ₗ[A] W, IsExponent ρ C hC T (ξ σ) ℓ ∧ ℓ (v σ) ≠ 0)

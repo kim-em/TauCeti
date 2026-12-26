@@ -10,18 +10,20 @@ public import TauCeti.Algebra.Category.FGModuleCat.Kernel
 public import TauCeti.RepresentationTheory.Species.RightDualTranspose
 public import TauCeti.RepresentationTheory.Species.Tensor
 
+set_option doc.verso true
+
 /-!
 # The tensor adjunction for a species arrow
 
-For an `(E,D)`-bimodule `M` finite on both sides, tensoring with its right dual
-is left adjoint to tensoring with `M`. The inverse of the adjunction bijection
+For an $`(E,D)`-bimodule $`M` finite on both sides, tensoring with its right dual
+is left adjoint to tensoring with $`M`. The inverse of the adjunction bijection
 is the transpose used at a sink. The forward direction recovers a vector in
 the tensor product from its contractions against all right-linear forms.
 
-For a structure map `f : M ⊗ X ⟶ Y`, reflection transposes the categorical
+For a structure map $`f : M \otimes X \longrightarrow Y`, reflection transposes the categorical
 kernel arrow across the tensor adjunction. Identifying the kernel with the
 linear kernel recovers the explicit arrow and its action on morphisms.
-Neither comparison requires `f` to be epic.
+Neither comparison requires $`f` to be epic.
 
 ## Reference
 

@@ -11,47 +11,60 @@ public import TauCeti.RepresentationTheory.SU11.PrincipalSeries
 import TauCeti.Analysis.Fourier.AddCircle
 import TauCeti.Analysis.Fourier.FourierCoeffOn
 import TauCeti.Analysis.Fourier.Monomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Matrix elements of the principal series of `SU(1,1)`
+# Matrix elements of the principal series of $`\operatorname{SU}(1,1)`
 
-The matrix elements `D_{m'm}(g) = ⟪e_{m'}, T(g) e_m⟫` of the principal series
-`T = TauCeti.SU11.principalSeries τ e` in the trigonometric basis `e^{inθ}` of `L²` of the circle,
-with weights `m = n - e/2`, are computed in the Euler angles `g(α, t, γ) = k_α b_t k_γ`:
-`D_{m'm}(g(α, t, γ)) = e^{i(m'α + mγ)} 𝔓^τ_{m'm}(cosh t)`, where `𝔓^τ_{m'm}(cosh t)` is
-`TauCeti.SU11.boostMatrixElement τ m' m t`.
+The matrix elements $`D_{m'm}(g) = \langle e_{m'}, T(g) e_m \rangle` of the principal series
+{forward_lean}`T = TauCeti.SU11.principalSeries τ e` in the trigonometric basis $`e^{in\theta}` of
+$`L^2` of the circle, with weights $`m = n - e/2`, are computed in the Euler angles
+$`g(\alpha, t, \gamma) = k_{\alpha} b_t k_{\gamma}`:
+$`D_{m'm}(g(\alpha, t, \gamma)) = e^{i(m'\alpha + m\gamma)} \mathfrak{P}^{\tau}_{m'm}(\operatorname{cosh}(t))`,
+where $`\mathfrak{P}^{\tau}_{m'm}(\operatorname{cosh}(t))` is
+{forward_lean}`TauCeti.SU11.boostMatrixElement τ m' m t`.
 
-On the boost `b_t` the denominator of the fractional linear map is
-`u = cosh(t/2) + sinh(t/2) e^{iθ}`, which has positive real part, and the image of `e^{iθ}` is
-`e^{iθ} conj u / u`. The principal powers of `u` and `conj u` multiply, so the integrand of the
-matrix element is `e^{-i(n' - n)θ} (conj u)^{τ + m} u^{τ - m}`, whose Fourier coefficient is the
-integral defining `𝔓^τ_{m'm}(cosh t)`. The rotations act on `e_m` by the phase `e^{imα}`, which
-gives the Euler factorization.
+On the boost $`b_t` the denominator of the fractional linear map is
+$`u = \operatorname{cosh}(t/2) + \operatorname{sinh}(t/2) e^{i\theta}`, which has positive real
+part, and the image of $`e^{i\theta}` is $`e^{i\theta} \operatorname{conj}(u) / u`. The principal
+powers of $`u` and $`\operatorname{conj}(u)` multiply, so the integrand of the matrix element is
+$`e^{-i(n' - n)\theta} (\operatorname{conj}(u))^{\tau + m} u^{\tau - m}`, whose Fourier coefficient
+is the integral defining $`\mathfrak{P}^{\tau}_{m'm}(\operatorname{cosh}(t))`. The rotations act on
+$`e_m` by the phase $`e^{im\alpha}`, which gives the Euler factorization.
 
 ## Main results
 
-* `TauCeti.SU11.principalMultiplier_mul_zpow`: where `u = b e^{iθ} + conj a` lies in the slit
-  plane, `|u|^{2τ} (u/|u|)^e (conj u / u)^n = u^{τ - m} (conj u)^{τ + m}` with `m = n - e/2`.
-* `TauCeti.SU11.principalAction_boost_fourier`: the pointwise action of a boost on a character.
-* `TauCeti.SU11.principalAction_boost_fourier_eq_boostIntegrand`: the same function of `x ∈ ℝ` is
-  `TauCeti.SU11.boostIntegrand τ (-m) n t x`.
-* `TauCeti.SU11.principalSeries_matrixElement_boost`: `D_{m'm}(b_t) = 𝔓^τ_{m'm}(cosh t)`.
-* `TauCeti.SU11.principalSeries_matrixElement_euler`: the Euler factorization
-  `D_{m'm}(g(α, t, γ)) = e^{im'α} D_{m'm}(b_t) e^{imγ}`.
-* `TauCeti.SU11.principalSeries_matrixElement_euler_eq`:
-  `D_{m'm}(g(α, t, γ)) = e^{i(m'α + mγ)} 𝔓^τ_{m'm}(cosh t)`.
+* {forward}`TauCeti.SU11.principalMultiplier_mul_zpow`: where
+  $`u = b e^{i\theta} + \operatorname{conj}(a)` lies in the slit plane,
+  $`|u|^{2\tau} (u/|u|)^e (\operatorname{conj}(u) / u)^n = u^{\tau - m} (\operatorname{conj}(u))^{\tau + m}`
+  with $`m = n - e/2`.
+* {forward}`TauCeti.SU11.principalAction_boost_fourier`: the pointwise action of a boost on a
+  character.
+* {forward}`TauCeti.SU11.principalAction_boost_fourier_eq_boostIntegrand`: the same function of
+  $`x \in \mathbb{R}` is {forward_lean}`TauCeti.SU11.boostIntegrand τ (-m) n t x`.
+* {forward}`TauCeti.SU11.principalSeries_matrixElement_boost`:
+  $`D_{m'm}(b_t) = \mathfrak{P}^{\tau}_{m'm}(\operatorname{cosh}(t))`.
+* {forward}`TauCeti.SU11.principalSeries_matrixElement_euler`: the Euler factorization
+  $`D_{m'm}(g(\alpha, t, \gamma)) = e^{im'\alpha} D_{m'm}(b_t) e^{im\gamma}`.
+* {forward}`TauCeti.SU11.principalSeries_matrixElement_euler_eq`:
+  $`D_{m'm}(g(\alpha, t, \gamma)) = e^{i(m'\alpha + m\gamma)} \mathfrak{P}^{\tau}_{m'm}(\operatorname{cosh}(t))`.
 
 ## References
 
-* N. Ja. Vilenkin and A. U. Klimyk, *Representation of Lie Groups and Special Functions*,
-  Vol. 1, Kluwer, 1991, §6.5.1 (1)–(4), p. 311, §6.5.2 (1)–(5), pp. 312–313, and §6.5.4 (1),
-  p. 314. Their basis is `e^{-ikθ}`; in the basis `e^{ikθ}` the phase is `e^{+i(m'α + mγ)}`.
-* A. Wawrzyńczyk, *Group Representations and Special Functions*, Reidel, 1984, (10.2.13)–(10.2.15),
+* N. Ja. Vilenkin and A. U. Klimyk, _Representation of Lie Groups and Special Functions_, Vol. 1,
+  Kluwer, 1991, §6.5.1 (1)–(4), p. 311, §6.5.2 (1)–(5), pp. 312–313, and §6.5.4 (1), p. 314. Their
+  basis is $`e^{-ik\theta}`; in the basis $`e^{ik\theta}` the phase is
+  $`e^{+i(m'\alpha + m\gamma)}`.
+* A. Wawrzyńczyk, _Group Representations and Special Functions_, Reidel, 1984, (10.2.13)–(10.2.15),
   p. 357.
 
-The computation is adapted from B. Braams, `lean-SFVK` (<https://github.com/bjbraams/lean-SFVK>),
-file `SFVK/SU11/MatrixElementKernels.lean` (`principalSeries_matrixElement_boost_eq`,
-`matrixElement_rotation_mul`, `matrixElement_mul_rotation`).
+The computation is adapted from B. Braams, [lean-SFVK](https://github.com/bjbraams/lean-SFVK)
+({url}`https://github.com/bjbraams/lean-SFVK`), file
+[SFVK/SU11/MatrixElementKernels.lean](https://github.com/bjbraams/lean-SFVK/blob/main/SFVK/SU11/MatrixElementKernels.lean)
+(the source's lemma on the boost matrix elements of the principal series, the source's lemma on a
+rotation multiplied on the left, the source's lemma on a rotation multiplied on the right).
 -/
 
 public noncomputable section
@@ -66,9 +79,10 @@ local notation "𝕋" => AddCircle (2 * π)
 
 local instance : Fact (0 < 2 * π) := ⟨Real.two_pi_pos⟩
 
-/-- **The multiplier as a product of principal powers.** Where the denominator
-`u = b e^{iθ} + conj a` lies in the slit plane,
-`|u|^{2τ} (u/|u|)^e (conj u / u)^n = u^{τ - m} (conj u)^{τ + m}` with `m = n - e/2`. -/
+/-- *The multiplier as a product of principal powers.* Where the denominator
+$`u = b e^{i\theta} + \operatorname{conj}(a)` lies in the slit plane,
+$`|u|^{2\tau} (u/|u|)^e (\operatorname{conj}(u) / u)^n = u^{\tau - m} (\operatorname{conj}(u))^{\tau + m}`
+with $`m = n - e/2`. -/
 theorem principalMultiplier_mul_zpow (τ : ℂ) (e : Fin 2) (g : SU11) (θ : 𝕋) (n : ℤ)
     (hu : circleDenominator g (AddCircle.fourier 1 θ) ∈ slitPlane) :
     principalMultiplier τ e g θ *
@@ -97,14 +111,16 @@ theorem principalMultiplier_mul_zpow (τ : ℂ) (e : Fin 2) (g : SU11) (θ : �
   rw [re_eq_add_conj (log u)]
   ring
 
-/-- On the boost `b_t` the denominator at `e^{ix}` is `A_t(x) = cosh(t/2) + sinh(t/2) e^{ix}`. -/
+/-- On the boost $`b_t` the denominator at $`e^{ix}` is
+$`A_t(x) = \operatorname{cosh}(t/2) + \operatorname{sinh}(t/2) e^{ix}`. -/
 theorem circleDenominator_boost_fourier (t x : ℝ) :
     circleDenominator (boost t) (AddCircle.fourier 1 (x : 𝕋)) = boostFactor t x := by
   rw [circleDenominator_def, entryA_boost, entryB_boost, conj_ofReal, AddCircle.fourier_one,
     coe_toCircle_coe_eq_circleMap, circleMap_zero, ofReal_one, one_mul, boostFactor_def, add_comm]
 
-/-- **The boosts on characters.** With `u = b e^{iθ} + conj a` the denominator of the boost `b_t`
-and `m = n - e/2`, `(T(b_t) e^{in·})(θ) = e^{inθ} (conj u)^{τ + m} u^{τ - m}`. -/
+/-- *The boosts on characters.* With $`u = b e^{i\theta} + \operatorname{conj}(a)` the denominator
+of the boost $`b_t` and $`m = n - e/2`,
+$`(T(b_t) e^{in\cdot})(\theta) = e^{in\theta} (\operatorname{conj}(u))^{\tau + m} u^{\tau - m}`. -/
 theorem principalAction_boost_fourier (τ : ℂ) (e : Fin 2) (n : ℤ) (t : ℝ) (θ : 𝕋) :
     principalAction τ e (boost t) (AddCircle.fourier n) θ =
       AddCircle.fourier n θ *
@@ -120,8 +136,8 @@ theorem principalAction_boost_fourier (τ : ℂ) (e : Fin 2) (n : ℤ) (t : ℝ)
     mul_zpow, hpow, mul_comm (conj _ ^ _), ← principalMultiplier_mul_zpow τ e (boost t) θ n hu]
   ring
 
-/-- The boost `b_t` on the character `e^{inθ}` is the integrand of the boost matrix elements with
-second index `-m`, `m = n - e/2`. -/
+/-- The boost $`b_t` on the character $`e^{in\theta}` is the integrand of the boost matrix elements
+with second index $`-m`, $`m = n - e/2`. -/
 theorem principalAction_boost_fourier_eq_boostIntegrand (τ : ℂ) (e : Fin 2) (n : ℤ) (t x : ℝ) :
     principalAction τ e (boost t) (AddCircle.fourier n) (x : 𝕋) =
       boostIntegrand τ (-(n - (e : ℕ) / 2)) n t x := by
@@ -130,8 +146,8 @@ theorem principalAction_boost_fourier_eq_boostIntegrand (τ : ℂ) (e : Fin 2) (
   push_cast
   ring_nf
 
-/-- **Boost matrix elements of the principal series.** With `m' = n' - e/2` and `m = n - e/2`,
-`D_{m'm}(b_t) = 𝔓^τ_{m'm}(cosh t)`. -/
+/-- *Boost matrix elements of the principal series.* With $`m' = n' - e/2` and $`m = n - e/2`,
+$`D_{m'm}(b_t) = \mathfrak{P}^{\tau}_{m'm}(\operatorname{cosh}(t))`. -/
 theorem principalSeries_matrixElement_boost (τ : ℂ) (e : Fin 2) (n' n : ℤ) (t : ℝ) :
     matrixElement (principalSeries τ e) (AddCircle.fourierBasis (T := 2 * π)) n' n (boost t) =
       boostMatrixElement τ (n' - (e : ℕ) / 2) (n - (e : ℕ) / 2) t := by
@@ -163,8 +179,8 @@ theorem principalSeries_matrixElement_boost (τ : ℂ) (e : Fin 2) (n' n : ℤ) 
   funext x
   rw [circleDenominator_boost_fourier, conj_boostFactor]
 
-/-- **Euler factorization of matrix elements.** With `e_m = e^{inθ}`, `m = n - e/2`,
-`D_{m'm}(g(α, t, γ)) = e^{im'α} D_{m'm}(b_t) e^{imγ}`. -/
+/-- *Euler factorization of matrix elements.* With $`e_m = e^{in\theta}`, $`m = n - e/2`,
+$`D_{m'm}(g(\alpha, t, \gamma)) = e^{im'\alpha} D_{m'm}(b_t) e^{im\gamma}`. -/
 theorem principalSeries_matrixElement_euler (τ : ℂ) (e : Fin 2) (n' n : ℤ) (α t γ : ℝ) :
     let D := matrixElement (principalSeries τ e) (AddCircle.fourierBasis (T := 2 * π)) n' n
     D (euler α t γ) =
@@ -188,8 +204,9 @@ theorem principalSeries_matrixElement_euler (τ : ℂ) (e : Fin 2) (n' n : ℤ) 
     by ring]
   ring
 
-/-- **Principal-series matrix elements.** With `m' = n' - e/2` and `m = n - e/2`,
-`D_{m'm}(g(α, t, γ)) = e^{i(m'α + mγ)} 𝔓^τ_{m'm}(cosh t)`. -/
+/-- *Principal-series matrix elements.* With $`m' = n' - e/2` and $`m = n - e/2`,
+$`D_{m'm}(g(\alpha, t, \gamma)) = e^{i(m'\alpha + m\gamma)} \mathfrak{P}^{\tau}_{m'm}(\operatorname{cosh}(t))`.
+-/
 theorem principalSeries_matrixElement_euler_eq (τ : ℂ) (e : Fin 2) (n' n : ℤ) (α t γ : ℝ) :
     matrixElement (principalSeries τ e) (AddCircle.fourierBasis (T := 2 * π)) n' n (euler α t γ) =
       Complex.exp ((((n' - (e : ℕ) / 2 : ℝ) * α + (n - (e : ℕ) / 2 : ℝ) * γ : ℝ) : ℂ) *

@@ -10,49 +10,53 @@ public import TauCeti.Algebra.DualNumber.Trace
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Componentwise.Trace
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Dimension
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Projective.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The zigzag algebra is self-injective
 
 The public zigzag algebra of every finite simple graph is a symmetric Frobenius algebra, and hence
-is **self-injective**. On a nontrivial connected component, `TauCeti.zigzagTracePairing` is the
-perfect associative pairing whose Gram matrix exchanges an idempotent with a volume class and a
-dart with its reverse. A singleton component instead carries the dual numbers, with perfect
-pairing given by the infinitesimal coefficient of a product. Summing these pairings over the
-connected components proves the result for `TauCeti.zigzagAlgebra`, including disconnected graphs
-and isolated vertices.
+is *self-injective*. On a nontrivial connected component, {name}`TauCeti.zigzagTracePairing` is the
+perfect associative pairing whose Gram matrix exchanges an idempotent with a volume class and a dart
+with its reverse. A singleton component instead carries the dual numbers, with perfect pairing given
+by the infinitesimal coefficient of a product. Summing these pairings over the connected components
+proves the result for {name}`TauCeti.zigzagAlgebra`, including disconnected graphs and isolated
+vertices.
 
-The general criterion `Function.Bijective.moduleBaer_self` applied to the componentwise perfect
-associative pairing gives self-injectivity of the public zigzag algebra, and also recovers the
-relation-quotient result for graphs without isolated vertices. The pairing, its trace description,
-associativity and symmetry hold over any commutative ring; perfectness and self-injectivity are
-stated over a field.
+The general criterion {name}`Function.Bijective.moduleBaer_self` applied to the componentwise
+perfect associative pairing gives self-injectivity of the public zigzag algebra, and also recovers
+the relation-quotient result for graphs without isolated vertices. The pairing, its trace
+description, associativity and symmetry hold over any commutative ring; perfectness and
+self-injectivity are stated over a field.
 
-Because the vertex projective `Z e_i` is a retract of the regular module, it inherits injectivity:
+Because the vertex projective $`Z e_i` is a retract of the regular module, it inherits injectivity:
 over a zigzag algebra the vertex projectives are indecomposable injective modules. Their
-projectivity is `TauCeti.zigzagProjective_projective`, and their indecomposability is
-`TauCeti.isIndecomposableModule_zigzagProjective`.
+projectivity is {name}`TauCeti.zigzagProjective_projective`, and their indecomposability is
+{name}`TauCeti.isIndecomposableModule_zigzagProjective`.
 
 ## Main results
 
-* `TauCeti.zigzagAlgebraPairing`: the symmetric perfect associative pairing on the public zigzag
-  algebra.
-* `TauCeti.zigzagAlgebraPairing_apply_eq_trace_mul`: this pairing is `(x, y) ↦ tr (x * y)` for the
-  componentwise public trace.
-* `TauCeti.zigzagAlgebraPairing_single_nontrivial` and
-  `TauCeti.zigzagAlgebraPairing_single_subsingleton`: on the factor of one connected component that
-  pairing is `TauCeti.zigzagTracePairing` respectively `TauCeti.dualNumberTracePairing`.
-* `TauCeti.moduleBaer_zigzagAlgebra` and `TauCeti.moduleInjective_zigzagAlgebra`: the public
-  componentwise zigzag algebra of every finite simple graph is self-injective.
-* `TauCeti.moduleInjective_nonisolatedZigzagQuotient`: the relation-quotient presentation for a
-  graph without isolated vertices is self-injective.
-* `TauCeti.moduleInjective_zigzagProjective`: each vertex projective `Z e_i` is an injective
-  module.
+* {forward}`TauCeti.zigzagAlgebraPairing`: the symmetric perfect associative pairing on the public
+  zigzag algebra.
+* {forward}`TauCeti.zigzagAlgebraPairing_apply_eq_trace_mul`: this pairing is
+  $`(x, y) \mapsto tr (x \cdot y)` for the componentwise public trace.
+* {forward}`TauCeti.zigzagAlgebraPairing_single_nontrivial` and
+  {forward}`TauCeti.zigzagAlgebraPairing_single_subsingleton`: on the factor of one connected
+  component that pairing is {name}`TauCeti.zigzagTracePairing` respectively
+  {name}`TauCeti.dualNumberTracePairing`.
+* {forward}`TauCeti.moduleBaer_zigzagAlgebra` and {forward}`TauCeti.moduleInjective_zigzagAlgebra`:
+  the public componentwise zigzag algebra of every finite simple graph is self-injective.
+* {forward}`TauCeti.moduleInjective_nonisolatedZigzagQuotient`: the relation-quotient presentation
+  for a graph without isolated vertices is self-injective.
+* {forward}`TauCeti.moduleInjective_zigzagProjective`: each vertex projective $`Z e_i` is an
+  injective module.
 
 ## References
 
-See Huerfano--Khovanov, *A category for the adjoint representation*, Section 3, and
-Ehrig--Tubbenhauer, *Algebraic properties of zigzag algebras*, Section 2.
+See Huerfano--Khovanov, _A category for the adjoint representation_, Section 3, and
+Ehrig--Tubbenhauer, _Algebraic properties of zigzag algebras_, Section 2.
 -/
 
 public section
@@ -243,7 +247,7 @@ theorem zigzagAlgebraPairing_apply_eq_trace_mul (x y : zigzagAlgebra k G) :
 open Classical in
 /-- On a nontrivial component the direct-sum pairing restricted to the embedded factor is the
 zigzag trace pairing of that component, transported along
-`TauCeti.zigzagComponentAlgebraEquivNonisolated`. -/
+{name}`TauCeti.zigzagComponentAlgebraEquivNonisolated`. -/
 theorem zigzagAlgebraPairing_single_nontrivial (C : G.ConnectedComponent) [Nontrivial C]
     (x y : zigzagComponentAlgebra k G C) :
     zigzagAlgebraPairing k G (zigzagAlgebraMk k G (Pi.single C x))
@@ -258,7 +262,7 @@ theorem zigzagAlgebraPairing_single_nontrivial (C : G.ConnectedComponent) [Nontr
 open Classical in
 /-- On a singleton component the direct-sum pairing restricted to the embedded factor is the
 dual-number trace pairing, transported along
-`TauCeti.zigzagComponentAlgebraEquivULiftDualNumber`. -/
+{name}`TauCeti.zigzagComponentAlgebraEquivULiftDualNumber`. -/
 theorem zigzagAlgebraPairing_single_subsingleton (C : G.ConnectedComponent) [Subsingleton C]
     (x y : zigzagComponentAlgebra k G C) :
     zigzagAlgebraPairing k G (zigzagAlgebraMk k G (Pi.single C x))
@@ -322,14 +326,14 @@ instance zigzagAlgebraPairing_isPerfPair : (zigzagAlgebraPairing k G).IsPerfPair
     rw [zigzagAlgebraPairing_single_left, zigzagAlgebraPairing_single_left] at hz
     exact hz
 
-/-- **The public zigzag algebra of every finite simple graph satisfies Baer's criterion.**
+/-- *The public zigzag algebra of every finite simple graph satisfies Baer's criterion.*
 Singleton components contribute dual-number factors, while every nontrivial component uses its
 zigzag trace pairing; the sum of these component pairings is perfect and associative. -/
 theorem moduleBaer_zigzagAlgebra : Module.Baer (zigzagAlgebra k G) (zigzagAlgebra k G) :=
   (LinearMap.IsPerfPair.bijective_right (zigzagAlgebraPairing k G)).moduleBaer_self
     (zigzagAlgebraPairing_mul_assoc k G)
 
-/-- **The public zigzag algebra of every finite simple graph is self-injective.** -/
+/-- *The public zigzag algebra of every finite simple graph is self-injective.* -/
 theorem moduleInjective_zigzagAlgebra :
     Module.Injective (zigzagAlgebra k G) (zigzagAlgebra k G) :=
   Module.Baer.injective (moduleBaer_zigzagAlgebra k G)
@@ -340,21 +344,21 @@ variable (hns : ∀ i : V, ∃ j, G.Adj i j)
 
 include hns
 
-/-- **The zigzag algebra is self-injective**, in Baer's form: every linear map from a left ideal to
+/-- *The zigzag algebra is self-injective*, in Baer's form: every linear map from a left ideal to
 the regular module is right multiplication by an element of the algebra. -/
 theorem moduleBaer_nonisolatedZigzagQuotient :
     Module.Baer (nonisolatedZigzagQuotient k G) (nonisolatedZigzagQuotient k G) :=
   (LinearMap.IsPerfPair.bijective_right (zigzagTracePairing k G hns)).moduleBaer_self
     (zigzagTracePairing_mul_assoc k G hns)
 
-/-- **The zigzag algebra of a finite simple graph without isolated vertices is self-injective**: its
+/-- *The zigzag algebra of a finite simple graph without isolated vertices is self-injective*: its
 regular left module is an injective module. This is the module-theoretic content of the symmetric
 Frobenius structure carried by the trace pairing. -/
 theorem moduleInjective_nonisolatedZigzagQuotient :
     Module.Injective (nonisolatedZigzagQuotient k G) (nonisolatedZigzagQuotient k G) :=
   Module.Baer.injective (moduleBaer_nonisolatedZigzagQuotient k G hns)
 
-/-- **The vertex projectives of a zigzag algebra are injective modules.** The left ideal `Z e_i` is
+/-- *The vertex projectives of a zigzag algebra are injective modules.* The left ideal $`Z e_i` is
 a retract of the regular module, which is injective. -/
 theorem moduleInjective_zigzagProjective (i : V) :
     Module.Injective (nonisolatedZigzagQuotient k G) (zigzagProjective k G i) :=

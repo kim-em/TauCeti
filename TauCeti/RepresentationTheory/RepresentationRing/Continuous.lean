@@ -8,50 +8,58 @@ module
 public import TauCeti.CategoryTheory.ObjectProperty.Small
 public import TauCeti.RepresentationTheory.FDRep.Continuous
 public import TauCeti.RepresentationTheory.RepresentationRing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The representation ring of continuous representations
 
-Let `G` be a topological monoid, for instance a compact Lie group, and `k` a topological field,
-for instance `ℂ`. The continuous finite-dimensional representations of `G` over `k`, those whose
-matrix coefficients are continuous, form the full monoidal additive subcategory
-`TauCeti.ContFDRep k G` of `FDRep k G` (see `TauCeti.RepresentationTheory.FDRep.Continuous`). Its
-split Grothendieck ring is the **representation ring** `TauCeti.contRepRing k G`, the ring `R(G)`
-of equivariant K-theory and of equivariant index theory: its classes are the virtual continuous
-representations, `[V] - [W]`, with `[V ⊕ W] = [V] + [W]` and `[V] * [W] = [V ⊗ W]`.
+Let $`G` be a topological monoid, for instance a compact Lie group, and $`k` a topological field,
+for instance $`\mathbb{C}`. The continuous finite-dimensional representations of $`G` over $`k`,
+those whose matrix coefficients are continuous, form the full monoidal additive subcategory
+{name}`TauCeti.ContFDRep` of $`k` and $`G` in {name}`FDRep` (see
+{module}`TauCeti.RepresentationTheory.FDRep.Continuous`). Its split Grothendieck ring is the
+*representation ring* {forward}`TauCeti.contRepRing` of $`k` and $`G`, the ring $`R(G)` of
+equivariant K-theory and of equivariant index theory: its classes are the virtual continuous
+representations, $`[V] - [W]`, with $`[V \oplus W] = [V] + [W]` and
+$`[V] \cdot [W] = [V \otimes W]`.
 
-Forgetting continuity gives a ring homomorphism `TauCeti.contRepRingToRepRing` to the
-representation ring `TauCeti.repRing k G` of all finite-dimensional representations of the
-underlying monoid. For a discrete `G` every representation is continuous and it is an isomorphism
-(`TauCeti.contRepRingEquivRepRing`). For a nondiscrete group it is in general not surjective. The
-character of every class in its image is continuous
-(`TauCeti.continuous_repRingCharacter_contRepRingToRepRing`), so a representation with a
+Forgetting continuity gives a ring homomorphism {forward}`TauCeti.contRepRingToRepRing` to the
+representation ring {name}`TauCeti.repRing` of $`k` and $`G` of all finite-dimensional
+representations of the underlying monoid. For a discrete $`G` every representation is continuous
+and it is an isomorphism
+({forward}`TauCeti.contRepRingEquivRepRing`). For a nondiscrete group it is in general not
+surjective. The character of every class in its image is continuous
+({forward}`TauCeti.continuous_repRingCharacter_contRepRingToRepRing`), so a representation with a
 discontinuous character has a class outside the image
-(`TauCeti.splitK0Of_notMem_range_contRepRingToRepRing_of_not_continuous_character`).
-The circle group has discontinuous characters as an abstract group, so forgetting continuity is
-not surjective for it (`TauCeti.not_surjective_contRepRingToRepRing_addCircle`).
+({forward}`TauCeti.splitK0Of_notMem_range_contRepRingToRepRing_of_not_continuous_character`). The
+circle group has discontinuous characters as an abstract group, so forgetting continuity is not
+surjective for it
+({name (scope := "TauCeti.RepresentationTheory.RepresentationRing.Continuous.Circle")}`TauCeti.not_surjective_contRepRingToRepRing_addCircle`).
 
 ## Main definitions
 
-* `TauCeti.contRepRing k G`: the representation ring of continuous finite-dimensional
-  representations, a commutative ring.
-* `TauCeti.contRepRingToRepRing k G`: the ring homomorphism forgetting continuity, and
-  `TauCeti.contRepRingEquivRepRing k G` the ring isomorphism it is for a discrete `G`.
+* {forward}`TauCeti.contRepRing` of $`k` and $`G`: the representation ring of continuous
+  finite-dimensional representations, a commutative ring.
+* {forward}`TauCeti.contRepRingToRepRing` of $`k` and $`G`: the ring homomorphism forgetting
+  continuity, and {forward}`TauCeti.contRepRingEquivRepRing` of $`k` and $`G` the ring
+  isomorphism it is for a discrete $`G`.
 
 ## Main statements
 
-* `TauCeti.continuous_repRingCharacter_contRepRingToRepRing`: virtual continuous representations
-  have continuous characters.
-* `TauCeti.splitK0Of_notMem_range_contRepRingToRepRing_of_not_continuous_character`: a
+* {forward}`TauCeti.continuous_repRingCharacter_contRepRingToRepRing`: virtual continuous
+  representations have continuous characters.
+* {forward}`TauCeti.splitK0Of_notMem_range_contRepRingToRepRing_of_not_continuous_character`: a
   representation with a discontinuous character is not in the image of forgetting continuity.
 
 ## References
 
-* G. Segal, *Equivariant K-theory*, Publ. Math. IHÉS 34 (1968), §2, for the representation ring
-  `R(G)` of a compact group as the Grothendieck ring of its continuous finite-dimensional
+* G. Segal, _Equivariant K-theory_, Publ. Math. IHÉS 34 (1968), §2, for the representation ring
+  $`R(G)` of a compact group as the Grothendieck ring of its continuous finite-dimensional
   representations, which is the coefficient ring of equivariant K-theory.
-* M. F. Atiyah and I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
-  §§4, 6, for the equivariant index with values in `R(G)`.
+* M. F. Atiyah and I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
+  §§4, 6, for the equivariant index with values in $`R(G)`.
 -/
 
 public section
@@ -64,18 +72,19 @@ namespace TauCeti
 
 variable (k : Type u) (G : Type v) [Field k] [TopologicalSpace k] [Monoid G] [TopologicalSpace G]
 
-/-- The **representation ring** `R(G)` of a topological monoid `G` over a topological field `k`:
-the split Grothendieck ring of the continuous finite-dimensional representations. Its additive
-group is generated by the classes `[V]` subject to `[V ⊕ W] = [V] + [W]`, and its multiplication
-is `[V] * [W] = [V ⊗ W]` (`TauCeti.SplitK0.of_mul_of`), with unit the trivial representation. -/
+/-- The *representation ring* $`R(G)` of a topological monoid {lean}`G` over a topological field
+{lean}`k`: the split Grothendieck ring of the continuous finite-dimensional representations. Its
+additive group is generated by the classes $`[V]` subject to $`[V \oplus W] = [V] + [W]`, and its
+multiplication is $`[V] \cdot [W] = [V \otimes W]` ({name}`TauCeti.SplitK0.of_mul_of`), with unit
+the trivial representation. -/
 abbrev contRepRing [ContinuousAdd k] : Type (max u v) :=
   SplitK0.{max u v} (ContFDRep k G)
 
 variable [ContinuousAdd k] [ContinuousMul k]
 
-/-- **Forgetting continuity**: the ring homomorphism from the representation ring of continuous
+/-- *Forgetting continuity*: the ring homomorphism from the representation ring of continuous
 representations to that of all finite-dimensional representations of the underlying monoid,
-induced by the inclusion `ContFDRep k G ⥤ FDRep k G`. -/
+induced by the inclusion {lean}`ContFDRep k G ⥤ FDRep k G`. -/
 noncomputable def contRepRingToRepRing : contRepRing k G →+* repRing k G :=
   SplitK0.mapRingHom (FDRep.isContinuous k G).ι
 
@@ -87,18 +96,19 @@ theorem contRepRingToRepRing_of (V : ContFDRep k G) :
     contRepRingToRepRing k G (SplitK0.of V) = SplitK0.of V.obj :=
   SplitK0.mapRingHom_of _ V
 
-/-- **The characters of continuous virtual representations are continuous.** The character of the
-image in `repRing k G` of a class of `R(G)` is a continuous function on `G`, being a difference of
-characters of continuous representations (`FDRep.continuous_character`). -/
+/-- *The characters of continuous virtual representations are continuous.* The character of the
+image in {lean}`repRing k G` of a class of $`R(G)` is a continuous function on {lean}`G`, being a
+difference of characters of continuous representations ({name}`FDRep.continuous_character`). -/
 theorem continuous_repRingCharacter_contRepRingToRepRing [ContinuousSub k]
     (x : contRepRing k G) : Continuous (repRingCharacter k G (contRepRingToRepRing k G x)) := by
   obtain ⟨X, Y, rfl⟩ := SplitK0.exists_eq_sub x
   simp only [map_sub, contRepRingToRepRing_of, repRingCharacter_of]
   exact (FDRep.continuous_character X.property).sub (FDRep.continuous_character Y.property)
 
-/-- **A representation with a discontinuous character is not a virtual continuous one.** If the
-character of a finite-dimensional representation `V` of `G` is not continuous, then the class of
-`V` in `repRing k G` is not the image of any class of `R(G)` under forgetting continuity. -/
+/-- *A representation with a discontinuous character is not a virtual continuous one.* If the
+character of a finite-dimensional representation {lean}`V` of {lean}`G` is not continuous, then the
+class of {lean}`V` in {lean}`repRing k G` is not the image of any class of $`R(G)` under forgetting
+continuity. -/
 theorem splitK0Of_notMem_range_contRepRingToRepRing_of_not_continuous_character
     [ContinuousSub k] {V : FDRep k G} (hV : ¬Continuous V.character) :
     SplitK0.of V ∉ Set.range (contRepRingToRepRing k G) := by

@@ -57,7 +57,7 @@ noncomputable abbrev zigzagBraidComplexTensor (i j : V) :
   HomologicalComplex.mapBifunctor (zigzagBraidComplex k G i) (zigzagBraidComplex k G j)
     (F) (ComplexShape.up ℤ)
 
-/-- A tensor summand vanishes if either braid-complex degree is outside `{-1, 0}`. -/
+/-- A tensor summand vanishes if either braid-complex degree is outside $`\{-1, 0\}`. -/
 theorem isZero_zigzagBraidComplexTensor_pair (i j : V) (p q : ℤ)
     (h : ¬ ((p = -1 ∨ p = 0) ∧ (q = -1 ∨ q = 0))) :
     CategoryTheory.Limits.IsZero (((F).obj

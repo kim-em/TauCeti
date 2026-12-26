@@ -9,25 +9,29 @@ public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 public import TauCeti.RepresentationTheory.SU2.MatrixElement.Basic
 
 import TauCeti.Analysis.SpecialFunctions.Integrals.FourierCharacter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The average of the matrix elements over the maximal torus
 
-Averaging the group law of the matrix elements over the maximal torus gives the functional
-equation of the matrix elements of integral spin `l`:
-`(2π)⁻¹ ∫_0^{2π} D^l_{m'm}(g · torusExp t · h) dt = D^l_{m'0}(g) D^l_{0m}(h)`, since
-`torusExp t` acts on the weight vector of `μ` by `e^{2iμt}`, whose average vanishes for
-`μ ≠ 0`. At `m' = m = 0` this is the functional equation of the zonal function `D^l_{00}`.
+Averaging the group law of the matrix elements over the maximal torus gives the functional equation
+of the matrix elements of integral spin $`l`:
+$`(2\pi)^{-1} \int_0^{2\pi} D^l_{m'm}(g \cdot \operatorname{torusExp}(t) \cdot h)\, dt = D^l_{m'0}(g) D^l_{0m}(h)`,
+since {forward_lean (ns := TauCeti.SU2)}`torusExp t` acts on the weight vector of $`\mu` by
+$`e^{2i\mu t}`, whose average vanishes for $`\mu \ne 0`. At $`m' = m = 0` this is the functional
+equation of the zonal function $`D^l_{00}`.
 
 ## Main results
 
-* `TauCeti.SU2.integral_matrixElement_mul_torusExp_mul`: the functional equation.
+* {forward}`TauCeti.SU2.integral_matrixElement_mul_torusExp_mul`: the functional equation.
 
 ## References
 
-* N. Ja. Vilenkin, A. U. Klimyk, *Representation of Lie Groups and Special Functions*, Vol. 1,
+* N. Ja. Vilenkin, A. U. Klimyk, _Representation of Lie Groups and Special Functions_, Vol. 1,
   Kluwer, 1991, §6.6.3, (10), p. 329.
-* A. Wawrzyńczyk, *Group Representations and Special Functions*, Reidel, 1984, (8.3.9),
+* A. Wawrzyńczyk, _Group Representations and Special Functions_, Reidel, 1984, (8.3.9),
   p. 292.
 -/
 
@@ -38,9 +42,10 @@ open scoped Real
 
 namespace TauCeti.SU2
 
-/-- **The functional equation of the matrix elements of integral spin.** For spin `l`, the
-average over the maximal torus of `D^l_{m'm}(g · torusExp t · h)` is `D^l_{m'0}(g) D^l_{0m}(h)`,
-where `m' = i - l`, `m = j - l` and the weight `0` is the index `l`. -/
+/-- *The functional equation of the matrix elements of integral spin.* For spin {lean}`l`, the
+average over the maximal torus of $`D^l_{m'm}(g \cdot \operatorname{torusExp}(t) \cdot h)` is
+$`D^l_{m'0}(g) D^l_{0m}(h)`, where $`m' = i - l`, $`m = j - l` and the weight $`0` is the index
+{lean}`l`. -/
 theorem integral_matrixElement_mul_torusExp_mul (l : ℕ) (i j : Fin (2 * l + 1)) (g h : SU2) :
     ((2 * π)⁻¹ : ℂ) * ∫ t in (0 : ℝ)..(2 * π), matrixElement (2 * l) i j (g * torusExp t * h) =
       matrixElement (2 * l) i ⟨l, by omega⟩ g * matrixElement (2 * l) ⟨l, by omega⟩ j h := by

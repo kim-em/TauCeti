@@ -8,6 +8,8 @@ module
 public import TauCeti.RepresentationTheory.StratifiedAlgebras.AdaptedOrder.Basic
 public import TauCeti.RepresentationTheory.StratifiedAlgebras.Standard.Pseudostandard
 
+set_option doc.verso true
+
 /-!
 # Pseudostandards and simple quotients of standard kernels
 
@@ -46,7 +48,7 @@ theorem isIso_pseudostandardComparison_of_forall_lt (i : I)
     (standardKernel D.P i) _ (fun j f hf ↦ by
       simpa only [LE.ofLT_le_iff, not_not] using h j f hf)
 
-/-- Invertibility at `i` forces all simple quotients of its standard kernel to have
+/-- Invertibility at {lean}`i` forces all simple quotients of its standard kernel to have
 strictly higher labels. This implication needs no coatomicity. -/
 theorem forall_lt_of_isIso_pseudostandardComparison (i : I)
     (h : IsIso (pseudostandardComparison D.P i)) :
@@ -56,7 +58,7 @@ theorem forall_lt_of_isIso_pseudostandardComparison (i : I)
   simpa only [LE.ofLT_le_iff, not_not] using
     @not_le_of_standardKernel_hom_ne_zero R _ I D (LE.ofLT I) i j f hf
 
-/-- **Pseudostandard criterion via simple quotients of standard kernels.** When the standard
+/-- *Pseudostandard criterion via simple quotients of standard kernels.* When the standard
 kernels have coatomic submodule lattices, all comparisons are isomorphisms if and only if the
 simple quotients of each standard kernel all have strictly higher labels. -/
 theorem higherKernelHeads_iff_isIso_pseudostandardComparison (D : LabelledCovers.{u, v} R I)

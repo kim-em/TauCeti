@@ -8,39 +8,51 @@ module
 public import TauCeti.RepresentationTheory.SU11.ImaginaryAngle
 public import TauCeti.RepresentationTheory.SU11.MatrixElement
 public import TauCeti.RepresentationTheory.SU11.Parabolic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Matrix elements of the principal series at `boostY` and at parabolic elements
+# Matrix elements of the principal series at {forward_lean (ns := TauCeti.SU11)}`boostY` and at
+parabolic elements
 
-The matrix elements `D_{m'm}` of the principal series of `SU(1,1)` in the Fourier basis are, in
-Euler angles, `D_{m'm}(euler α t γ) = e^{i(m'α + mγ)} 𝔓^τ_{m'm}(cosh t)`
-(`TauCeti.SU11.principalSeries_matrixElement_euler_eq`), with the weights `m' = n' - e/2` and
-`m = n - e/2` for the Fourier indices `n'`, `n` and the parity `e`. Two further one-parameter
+The matrix elements $`D_{m'm}` of the principal series of $`\operatorname{SU}(1,1)` in the Fourier
+basis are, in Euler angles,
+$`D_{m'm}(\operatorname{euler}(\alpha, t, \gamma)) = e^{i(m'\alpha + m\gamma)} \mathfrak{P}^\tau_{m'm}(\cosh t)`
+({name}`TauCeti.SU11.principalSeries_matrixElement_euler_eq`), with the weights $`m' = n' - e/2` and
+$`m = n - e/2` for the Fourier indices $`n'`, $`n` and the parity $`e`. Two further one-parameter
 subgroups have explicit Euler angles, and their matrix elements follow.
 
-* The hyperbolic elements `boostY t = euler (π/2) t (-π/2)`, the boosts along the second axis:
-  `D_{m'm}(boostY t) = i^{m' - m} 𝔓^τ_{m'm}(cosh t)`, where `m' - m = n' - n` is an integer.
-* The parabolic elements `parabolic s = [[1 + is/2, s/2], [s/2, 1 - is/2]]`, with Euler angles
-  `(β, 2 arsinh (s/2), β)` for `β = arctan (s/2)`:
-  `D_{m'm}(parabolic s) = e^{i(m' + m) arctan (s/2)} 𝔓^τ_{m'm}(cosh (2 arsinh (s/2)))`, where
-  `cosh (2 arsinh (s/2)) = 1 + s²/2` (`Real.cosh_two_mul_arsinh`).
+* The hyperbolic elements {forward_lean (ns := TauCeti.SU11)}`boostY t = euler (π/2) t (-π/2)`, the
+  boosts along the second axis:
+  $`D_{m'm}(\operatorname{boostY}(t)) = i^{m' - m} \mathfrak{P}^\tau_{m'm}(\cosh t)`, where
+  $`m' - m = n' - n` is an integer.
+* The parabolic elements
+  $`\operatorname{parabolic}(s) = \begin{pmatrix} 1 + is/2 & s/2 \\ s/2 & 1 - is/2 \end{pmatrix}`,
+  with Euler angles $`(\beta, 2 \operatorname{arsinh}(s/2), \beta)` for
+  $`\beta = \operatorname{arctan}(s/2)`:
+  $`D_{m'm}(\operatorname{parabolic}(s)) = e^{i(m' + m) \operatorname{arctan}(s/2)} \mathfrak{P}^\tau_{m'm}(\cosh(2 \operatorname{arsinh}(s/2)))`,
+  where $`\cosh(2 \operatorname{arsinh}(s/2)) = 1 + s^2/2`
+  ({name (scope := "TauCeti.Analysis.SpecialFunctions.Arsinh")}`Real.cosh_two_mul_arsinh`).
 
-Both identities hold for every complex degree `τ`.
+Both identities hold for every complex degree $`\tau`.
 
 ## Main results
 
-* `TauCeti.SU11.principalSeries_matrixElement_boostY`: the matrix elements at `boostY t`.
-* `TauCeti.SU11.principalSeries_matrixElement_parabolic`: the matrix elements at `parabolic s`.
+* {forward}`TauCeti.SU11.principalSeries_matrixElement_boostY`: the matrix elements at
+  {forward_lean (ns := TauCeti.SU11)}`boostY t`.
+* {forward}`TauCeti.SU11.principalSeries_matrixElement_parabolic`: the matrix elements at
+  {forward_lean (ns := TauCeti.SU11)}`parabolic s`.
 
 ## References
 
-* N. Ja. Vilenkin, A. U. Klimyk, *Representation of Lie Groups and Special Functions*, Vol. 1,
+* N. Ja. Vilenkin, A. U. Klimyk, _Representation of Lie Groups and Special Functions_, Vol. 1,
   Kluwer, 1991, §7.7.1, pp. 434–435.
-* W. Miller, *Lie Theory and Special Functions*, Academic Press, 1968, (5.156)–(5.158), p. 226.
+* W. Miller, _Lie Theory and Special Functions_, Academic Press, 1968, (5.156)–(5.158), p. 226.
 
-The parabolic formula is adapted from B. Braams, `lean-SFVK`
-(<https://github.com/bjbraams/lean-SFVK>), file `SFVK/SU11/MatrixElements.lean`
-(`principalSeries_matrixElement_parabolic`).
+The parabolic formula is adapted from B. Braams, lean-SFVK
+({url}`https://github.com/bjbraams/lean-SFVK`), file SFVK/SU11/MatrixElements.lean
+({forward (full := TauCeti.SU11.principalSeries_matrixElement_parabolic)}`principalSeries_matrixElement_parabolic`).
 -/
 
 public section
@@ -50,12 +62,12 @@ open scoped Real
 
 namespace TauCeti.SU11
 
-/-- The period `2π` of the Fourier basis is positive. -/
+/-- The period $`2\pi` of the Fourier basis is positive. -/
 local instance oneParameterTwoPiPos : Fact (0 < 2 * π) := ⟨Real.two_pi_pos⟩
 
-/-- **The boosts along the second axis.** In the Fourier basis of the principal series,
-`D_{m'm}(boostY t) = i^{m' - m} 𝔓^τ_{m'm}(cosh t)` with `m' = n' - e/2` and `m = n - e/2`, so that
-`m' - m = n' - n`. -/
+/-- *The boosts along the second axis.* In the Fourier basis of the principal series,
+$`D_{m'm}(\operatorname{boostY}(t)) = i^{m' - m} \mathfrak{P}^\tau_{m'm}(\cosh t)` with
+$`m' = n' - e/2` and $`m = n - e/2`, so that $`m' - m = n' - n`. -/
 theorem principalSeries_matrixElement_boostY (τ : ℂ) (e : Fin 2) (n' n : ℤ) (t : ℝ) :
     matrixElement (principalSeries τ e) (AddCircle.fourierBasis (T := 2 * π)) n' n (boostY t) =
       I ^ (n' - n) * boostMatrixElement τ (n' - (e : ℕ) / 2) (n - (e : ℕ) / 2) t := by
@@ -66,9 +78,9 @@ theorem principalSeries_matrixElement_boostY (τ : ℂ) (e : Fin 2) (n' n : ℤ)
   push_cast
   ring
 
-/-- **The parabolic subgroup.** In the Fourier basis of the principal series,
-`D_{m'm}(parabolic s) = e^{i(m' + m) arctan (s/2)} 𝔓^τ_{m'm}(cosh (2 arsinh (s/2)))` with
-`m' = n' - e/2` and `m = n - e/2`. -/
+/-- *The parabolic subgroup.* In the Fourier basis of the principal series,
+$`D_{m'm}(\operatorname{parabolic}(s)) = e^{i(m' + m) \operatorname{arctan}(s/2)} \mathfrak{P}^\tau_{m'm}(\cosh(2 \operatorname{arsinh}(s/2)))`
+with $`m' = n' - e/2` and $`m = n - e/2`. -/
 theorem principalSeries_matrixElement_parabolic (τ : ℂ) (e : Fin 2) (n' n : ℤ) (s : ℝ) :
     matrixElement (principalSeries τ e) (AddCircle.fourierBasis (T := 2 * π)) n' n (parabolic s) =
       exp ((((n' - (e : ℕ) / 2 + (n - (e : ℕ) / 2) : ℝ) * Real.arctan (s / 2) : ℝ) : ℂ) * I) *

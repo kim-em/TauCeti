@@ -14,25 +14,28 @@ import TauCeti.LinearAlgebra.Basis.Basic
 import TauCeti.RepresentationTheory.Intertwining.Transport
 import TauCeti.RepresentationTheory.Semisimple
 import TauCeti.RepresentationTheory.Subrepresentation.Semisimple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semisimple graded representations
 
-Let `ρ` be a representation of a monoid `G` on a vector space `V` with a basis `b`, and give each
-vector of `b` an integral weight. If each `ρ g` sends a vector of weight `m` into the span of the
-vectors of weight at least `m`, then the graded representation of `ρ` keeps only the components of
-weight `m`. This file proves that each finite-dimensional representation has a basis and weights
-with a semisimple graded representation.
+Let $`\rho` be a representation of a monoid $`G` on a vector space $`V` with a basis $`b`, and give
+each vector of $`b` an integral weight. If each $`\rho g` sends a vector of weight $`m` into the
+span of the vectors of weight at least $`m`, then the graded representation of $`\rho` keeps only
+the components of weight $`m`. This file proves that each finite-dimensional representation has a
+basis and weights with a semisimple graded representation.
 
-The proof is an induction on the dimension. If `ρ` is not semisimple, then it has a stable subspace
-without a stable complement. Bases of this subspace and of the quotient give a basis of `V`, and a
-shift of the weights puts the subspace in larger weights.
+The proof is an induction on the dimension. If $`\rho` is not semisimple, then it has a stable
+subspace without a stable complement. Bases of this subspace and of the quotient give a basis of
+$`V`, and a shift of the weights puts the subspace in larger weights.
 
 ## Main declarations
 
-* `Representation.IsSemisimpleGraded`: `σ` is the graded representation of `ρ` for a basis with
-  weights, and it is semisimple.
-* `Representation.exists_isSemisimpleGraded`: each finite-dimensional representation has a
+* {forward}`Representation.IsSemisimpleGraded`: $`\sigma` is the graded representation of $`\rho`
+  for a basis with weights, and it is semisimple.
+* {forward}`Representation.exists_isSemisimpleGraded`: each finite-dimensional representation has a
   semisimple graded representation.
 -/
 
@@ -44,16 +47,16 @@ universe u
 
 variable {k G V : Type*} [Field k] [Monoid G] [AddCommGroup V] [Module k V]
 
-/-- `σ` is the graded representation of `ρ` for the basis `b` with the weights `w`, and it is
-semisimple. -/
+/-- {lean}`σ` is the graded representation of {lean}`ρ` for the basis {lean}`b` with the weights
+{lean}`w`, and it is semisimple. -/
 structure IsSemisimpleGraded (ρ σ : Representation k G V) {ι : Type*} (b : Module.Basis ι k V)
     (w : ι → ℤ) : Prop where
   /-- The graded representation is semisimple. -/
   isSemisimpleRepresentation : σ.IsSemisimpleRepresentation
-  /-- The matrix of `ρ g` is block triangular: `ρ g` does not decrease weights. -/
+  /-- The matrix of {lean}`ρ g` is block triangular: {lean}`ρ g` does not decrease weights. -/
   blockTriangular (g : G) :
     (b.toMatrix fun j ↦ ρ g (b j)).BlockTriangular (OrderDual.toDual ∘ w)
-  /-- The matrix of `σ g` is the block diagonal part of the matrix of `ρ g`. -/
+  /-- The matrix of {lean}`σ g` is the block diagonal part of the matrix of {lean}`ρ g`. -/
   toMatrix_eq (g : G) : (b.toMatrix fun j ↦ σ g (b j)) =
     (b.toMatrix fun j ↦ ρ g (b j)).blockDiagonalPart w
 
@@ -110,7 +113,7 @@ private theorem isSemisimpleGraded_sumQuot {ρ : Representation k G V} {U : Subm
       simpa [Module.Basis.toMatrix_apply, Matrix.blockDiagonalPart_apply] using
         congr_fun₂ (h'.toMatrix_eq g) i j
 
-/-- **Each finite-dimensional representation has a semisimple graded representation**, for a basis
+/-- *Each finite-dimensional representation has a semisimple graded representation*, for a basis
 with integral weights. -/
 theorem exists_isSemisimpleGraded {V : Type u} [AddCommGroup V] [Module k V]
     [FiniteDimensional k V] (ρ : Representation k G V) {n : ℕ} (hn : Module.finrank k V = n) :

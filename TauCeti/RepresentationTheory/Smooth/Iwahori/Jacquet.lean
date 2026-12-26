@@ -11,57 +11,69 @@ public import TauCeti.RepresentationTheory.Smooth.Iwahori.UOperatorBijective
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.DominantTorus.Localization
 import TauCeti.RingTheory.Valuation.ValuationSubring
 import TauCeti.Topology.Algebra.Matrix.GeneralLinearGroup.Iwahori
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Pro-`p` Iwahori invariants and the unnormalised Jacquet module
+# Pro-$`p` Iwahori invariants and the unnormalised Jacquet module
 
-Let `K` be a valued field with valuation subring `𝒪 = (Valued.v (R := K)).valuationSubring` and
-let `I₁ ⊆ GL_m(K)` be the image of the pro-`p` Iwahori subgroup `TauCeti.iwahoriOne m 𝒪`, assumed
-compact with invertible pro-order over a commutative ring `R` (`TauCeti.HasUnitProOrder R I₁`).
-Let `𝒩 = TauCeti.upperUnitriangularGroup m K` be the upper-unitriangular subgroup, `𝒯` the diagonal
-torus `m → Kˣ` embedded via `Matrix.GeneralLinearGroup.diagonal`, and
-`𝒯₁ := I₁.comap GeneralLinearGroup.diagonal` the subgroup of diagonal
-matrices congruent to `1` modulo the maximal ideal of `𝒪`.
+Let $`K` be a valued field with valuation subring $`\mathcal{O}` (the
+{name}`Valuation.valuationSubring` of {name}`Valued.v` on $`K`) and let
+$`I_1 \subseteq \operatorname{GL}_m(K)` be the image of the pro-$`p` Iwahori subgroup
+$`\operatorname{iwahoriOne}(m, \mathcal{O})`, assumed compact with invertible pro-order over a
+commutative ring $`R` ($`\operatorname{HasUnitProOrder}(R, I_1)`). Let $`\mathcal{N}` (given by
+{name}`TauCeti.upperUnitriangularGroup` for $`m` and $`K`) be the upper-unitriangular subgroup,
+$`\mathcal{T}` the diagonal torus $`m \to K^x` embedded via
+{name}`Matrix.GeneralLinearGroup.diagonal`, and
+$`\mathcal{T}_1 := \operatorname{diagonal}^{-1}(I_1)` the subgroup of diagonal matrices congruent to
+$`1` modulo the maximal ideal of $`\mathcal{O}`.
 
-For any smooth `R`-linear representation `ρ` of `GL_m(K)` on an `R`-module `V`, the unnormalised
-Jacquet module is the coinvariants module `V_𝒩 = Coinvariants (ρ.comp 𝒩.subtype)` with projection
-`pr_𝒩 = Coinvariants.mk (ρ.comp 𝒩.subtype)`. Since `𝒯` normalises `𝒩`, `ρ` descends to a torus
-representation `ρ_𝒩 = ρ.jacquetRep` on `V_𝒩`.
+For any smooth $`R`-linear representation $`\rho` of $`\operatorname{GL}_m(K)` on an $`R`-module
+$`V`, the unnormalised Jacquet module is the coinvariants module
+$`V_{\mathcal{N}} = \operatorname{Coinvariants}(\rho|_{\mathcal{N}})` with projection
+$`pr_{\mathcal{N}}`, the map {name}`Representation.Coinvariants.mk` of the restriction of $`\rho` to
+$`\mathcal{N}`. Since $`\mathcal{T}` normalises $`\mathcal{N}`, $`\rho` descends to a torus
+representation $`\rho_{\mathcal{N}}` (that is, {name}`Representation.jacquetRep` of $`\rho`) on
+$`V_{\mathcal{N}}`.
 
 ## Main definitions
 
-* `Representation.iwahoriInvariantsToJacquetInvariants`: the restriction of `pr_𝒩` to a linear map
-  from `V^{I₁}` into `(V_𝒩)^{𝒯₁}`.
-* `Representation.iwahoriInvariantsEquivJacquetInvariants`: the `R`-linear equivalence
-  `V^{I₁} ≃ₗ[R] (V_𝒩)^{𝒯₁}` for `m = Fin N` when `𝒪` has a uniformizer and multiplicatively
-  Archimedean value group.
+* {forward}`Representation.iwahoriInvariantsToJacquetInvariants`: the restriction of
+  $`pr_{\mathcal{N}}` to a linear map from $`V^{I_1}` into $`(V_{\mathcal{N}})^{\mathcal{T}_1}`.
+* {forward}`Representation.iwahoriInvariantsEquivJacquetInvariants`: the $`R`-linear equivalence
+  from $`V^{I_1}` to $`(V_{\mathcal{N}})^{\mathcal{T}_1}` for {forward_lean}`m = Fin N` when
+  $`\mathcal{O}` has a uniformizer and multiplicatively Archimedean value group.
 
 ## Main results
 
-* `Representation.coinvariantsMk_uOperator_iwahoriOne`: `pr_𝒩 (U_t x) = ρ_𝒩 t (pr_𝒩 x)` for
-  `x ∈ V^{I₁}` and every dominant `t`.
-* `Representation.coinvariantsMk_doubleCosetOperator_diagGL`: `pr_𝒩` intertwines the double-coset
-  operator of `I₁ · GeneralLinearGroup.diagonal t · I₁` with `deg(t) • ρ_𝒩 t`.
-* `Representation.coe_iwahoriInvariantsToJacquetInvariants_apply` and
-  `Representation.coe_iwahoriInvariantsEquivJacquetInvariants_apply`: underlying value of the map
-  and equivalence on `V^{I₁}`.
-* `Representation.eventually_smoothAverage_diagGL_pow_eq_zero_of_mem_coinvariantsKer`: for
-  `y ∈ Coinvariants.ker (ρ.comp 𝒩.subtype)`,
-  `e_{I₁} (ρ (GeneralLinearGroup.diagonal (t ^ k)) y) = 0` for large `k`.
-* `Representation.iwahoriInvariantsToJacquetInvariants_injective`,
-  `Representation.iwahoriInvariantsToJacquetInvariants_surjective`, and
-  `Representation.iwahoriInvariantsToJacquetInvariants_bijective`: `pr_𝒩` maps `V^{I₁}`
-  bijectively onto `(V_𝒩)^{𝒯₁}`.
-* `Representation.forall_uOperator_eq_smul_iff_jacquetRep_eq_smul` and
-  `Representation.ne_zero_and_forall_uOperator_eq_smul_iff`: a (nonzero) vector `x ∈ V^{I₁}` is a
-  joint eigenvector of the dominant `U_t` operators for `ξ` if and only if `pr_𝒩 x` is a
-  (nonzero) `ξ`-eigenvector of `ρ_𝒩` on the whole torus `𝒯`.
+* {forward}`Representation.coinvariantsMk_uOperator_iwahoriOne`:
+  $`pr_{\mathcal{N}}(U_t x) = \rho_{\mathcal{N}}(t)(pr_{\mathcal{N}}(x))` for $`x \in V^{I_1}` and
+  every dominant $`t`.
+* {forward}`Representation.coinvariantsMk_doubleCosetOperator_diagGL`: $`pr_{\mathcal{N}}`
+  intertwines the double-coset operator of $`I_1 \cdot \operatorname{diagonal}(t) \cdot I_1` with
+  $`\deg(t) \cdot \rho_{\mathcal{N}} t`.
+* {forward}`Representation.coe_iwahoriInvariantsToJacquetInvariants_apply` and
+  {forward}`Representation.coe_iwahoriInvariantsEquivJacquetInvariants_apply`: underlying value of
+  the map and equivalence on $`V^{I_1}`.
+* {forward}`Representation.eventually_smoothAverage_diagGL_pow_eq_zero_of_mem_coinvariantsKer`: for
+  $`y` in the {name}`Representation.Coinvariants.ker` of the restriction of $`\rho` to
+  $`\mathcal{N}`, $`e_{I_1}(\rho(\operatorname{diagonal}(t^k))(y)) = 0` for large $`k`.
+* {forward}`Representation.iwahoriInvariantsToJacquetInvariants_injective`,
+  {forward}`Representation.iwahoriInvariantsToJacquetInvariants_surjective`, and
+  {forward}`Representation.iwahoriInvariantsToJacquetInvariants_bijective`: $`pr_{\mathcal{N}}` maps
+  $`V^{I_1}` bijectively onto $`(V_{\mathcal{N}})^{\mathcal{T}_1}`.
+* {forward}`Representation.forall_uOperator_eq_smul_iff_jacquetRep_eq_smul` and
+  {forward}`Representation.ne_zero_and_forall_uOperator_eq_smul_iff`: a (nonzero) vector
+  $`x \in V^{I_1}` is a joint eigenvector of the dominant $`U_t` operators for $`\xi` if and only if
+  $`pr_{\mathcal{N}} x` is a (nonzero) $`\xi`-eigenvector of $`\rho_{\mathcal{N}}` on the whole
+  torus $`\mathcal{T}`.
 
 ## References
 
-* W. Casselman, *The unramified principal series of `p`-adic groups I*, Compositio Math. **40**
+* W. Casselman, _The unramified principal series of $`p`-adic groups I_, Compositio Math. *40*
   (1980), Propositions 2.4–2.5.
-* Adapted from `src/Lib/LocalGL/Iwahori/` in `grh-lean`
+* Adapted from src/Lib/LocalGL/Iwahori/ in grh-lean
   (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
 -/
 
@@ -88,8 +100,9 @@ private theorem coinvariantsMk_apply_of_eq_mul_mul {R K m V : Type*} [CommRing R
   exact Coinvariants.mk_self_apply (ρ.comp (TauCeti.upperUnitriangularGroup m K).subtype)
     ⟨u, hu⟩ (ρ d v)
 
-/-- On pro-`p` Iwahori invariants `V^{I₁}`, the projection `pr_𝒩` to the unnormalised Jacquet module
-intertwines every dominant `U_t` operator with the torus action `ρ_𝒩(t)`. -/
+/-- On pro-$`p` Iwahori invariants $`V^{I_1}`, the projection $`pr_{\mathcal{N}}` to the
+unnormalised Jacquet module intertwines every dominant $`U_t` operator with the torus action
+$`\rho_{\mathcal{N}}(t)`. -/
 theorem coinvariantsMk_uOperator_iwahoriOne (ρ : Representation R (GL m K) V) [IsSmooth ρ]
     [CompactSpace ((TauCeti.iwahoriOne m (Valued.v (R := K)).valuationSubring).map
       (GeneralLinearGroup.map (algebraMap _ K)))]
@@ -126,8 +139,10 @@ theorem coinvariantsMk_uOperator_iwahoriOne (ρ : Representation R (GL m K) V) [
   rw [hact]
   exact coinvariantsMk_apply_of_eq_mul_mul ρ hu_ut hfac (hx ⟨_, hl_conj⟩)
 
-/-- On `V^{I₁}`, the projection `pr_𝒩` intertwines the pro-`p` Iwahori double-coset operator of
-`I₁ · GeneralLinearGroup.diagonal t · I₁` with `deg(t) • ρ_𝒩(t)`. -/
+/-- On $`V^{I_1}`, the projection $`pr_{\mathcal{N}}` intertwines the pro-$`p` Iwahori double-coset
+operator of $`I_1 \cdot \operatorname{diagonal}(t) \cdot I_1` with
+$`\deg(t) \cdot \rho_{\mathcal{N}}(t)`.
+-/
 theorem coinvariantsMk_doubleCosetOperator_diagGL (ρ : Representation R (GL m K) V) [IsSmooth ρ]
     [CompactSpace ((TauCeti.iwahoriOne m (Valued.v (R := K)).valuationSubring).map
       (GeneralLinearGroup.map (algebraMap _ K)))]
@@ -153,8 +168,10 @@ theorem coinvariantsMk_doubleCosetOperator_diagGL (ρ : Representation R (GL m K
   rw [doubleCosetOperator_diagGL_apply_eq_prod_relIndex_smul_uOperator ρ hI ht hx,
     map_nsmul, coinvariantsMk_uOperator_iwahoriOne ρ hI ht hx]
 
-/-- The restriction of `pr_𝒩 : V →ₗ[R] V_𝒩` to pro-`p` Iwahori invariants `V^{I₁}`, landing in the
-`𝒯₁`-invariants `(V_𝒩)^{𝒯₁}` where `𝒯₁ = I₁.comap GeneralLinearGroup.diagonal`. -/
+/-- The restriction of the $`R`-linear projection $`pr_{\mathcal{N}} : V \to V_{\mathcal{N}}` to
+pro-$`p` Iwahori invariants $`V^{I_1}`, landing in the $`\mathcal{T}_1`-invariants
+$`(V_{\mathcal{N}})^{\mathcal{T}_1}` where $`\mathcal{T}_1` is the
+{name}`Subgroup.comap` of $`I_1` along {name}`Matrix.GeneralLinearGroup.diagonal`. -/
 noncomputable def iwahoriInvariantsToJacquetInvariants (ρ : Representation R (GL m K) V) :
     invariants (ρ.comp ((TauCeti.iwahoriOne m (Valued.v (R := K)).valuationSubring).map
       (GeneralLinearGroup.map (algebraMap _ K))).subtype) →ₗ[R]
@@ -171,7 +188,7 @@ noncomputable def iwahoriInvariantsToJacquetInvariants (ρ : Representation R (G
   map_add' x y := Subtype.ext (map_add _ x.val y.val)
   map_smul' r x := Subtype.ext (map_smul _ r x.val)
 
-/-- Underlying value of `iwahoriInvariantsToJacquetInvariants`. -/
+/-- Underlying value of {name}`iwahoriInvariantsToJacquetInvariants`. -/
 @[simp]
 theorem coe_iwahoriInvariantsToJacquetInvariants_apply (ρ : Representation R (GL m K) V)
     (x : invariants (ρ.comp ((TauCeti.iwahoriOne m (Valued.v (R := K)).valuationSubring).map
@@ -188,9 +205,10 @@ section Bijectivity
 variable {R K Γ₀ V : Type*} [CommRing R] [Field K] [LinearOrderedCommGroupWithZero Γ₀]
   [Valued K Γ₀] [AddCommGroup V] [Module R V]
 
-/-- Every element `y` of the coinvariant kernel `Coinvariants.ker (ρ.comp 𝒩.subtype)` is
-eventually annihilated by `e_{I₁} ∘ ρ (GeneralLinearGroup.diagonal (t ^ k))` for any strictly
-dominant `t`. -/
+/-- Every element {lean}`y` of the coinvariant kernel $`\operatorname{ker}(\rho|_{\mathcal{N}})`
+({name}`Representation.Coinvariants.ker` of the restriction of {lean}`ρ` to $`\mathcal{N}`) is
+eventually annihilated by $`e_{I_1} \circ \rho(\operatorname{diagonal}(t^k))` for any strictly
+dominant {lean}`t`. -/
 theorem eventually_smoothAverage_diagGL_pow_eq_zero_of_mem_coinvariantsKer
     {m : Type*} [Fintype m] [LinearOrder m] [MulArchimedean Γ₀ˣ]
     (ρ : Representation R (GL m K) V) [IsSmooth ρ]
@@ -238,9 +256,11 @@ theorem eventually_smoothAverage_diagGL_pow_eq_zero_of_mem_coinvariantsKer
     σ.smoothAverage_apply_apply hI ⟨_, hconj_mem⟩ _
   rw [heq, map_sub, hdrop, sub_self]
 
-/-- **Injectivity of `pr_𝒩` on `V^{I₁}`.** For `GL_N(K)` over a valued field with a uniformizer
-and multiplicatively Archimedean value group, `pr_𝒩 : V^{I₁} → (V_𝒩)^{𝒯₁}` is injective for every
-smooth representation `ρ` over `R` such that `I₁` is compact with pro-order invertible in `R`. -/
+/-- *Injectivity of $`pr_{\mathcal{N}}` on $`V^{I_1}`.* For $`\operatorname{GL}_N(K)` over a valued
+field with a uniformizer and multiplicatively Archimedean value group,
+$`pr_{\mathcal{N}} : V^{I_1} \to (V_{\mathcal{N}})^{\mathcal{T}_1}` is injective for every smooth
+representation {lean}`ρ` over {lean}`R` such that $`I_1` is compact with pro-order invertible in
+{lean}`R`. -/
 theorem iwahoriInvariantsToJacquetInvariants_injective {N : ℕ} [MulArchimedean Γ₀ˣ]
     (ρ : Representation R (GL (Fin N) K) V) [IsSmooth ρ]
     [CompactSpace ((TauCeti.iwahoriOne (Fin N) (Valued.v (R := K)).valuationSubring).map
@@ -274,10 +294,11 @@ theorem iwahoriInvariantsToJacquetInvariants_injective {N : ℕ} [MulArchimedean
     simpa only [FunLike.coe_pow_eq_iterate] using ht_bij.1.iterate k
   exact hpow_inj (hUk_zero.trans (map_zero _).symm)
 
-/-- If `pr_𝒩 v` is `𝒯₁`-invariant and
-`(GeneralLinearGroup.diagonal s)⁻¹ * l₀ * GeneralLinearGroup.diagonal s` fixes `v` for every
-lower-unitriangular `l₀ ∈ I₁`, then
-`pr_𝒩 (e_{I₁} (ρ (GeneralLinearGroup.diagonal s) v)) = ρ_𝒩 s (pr_𝒩 v)`. -/
+/-- If $`pr_{\mathcal{N}} v` is $`\mathcal{T}_1`-invariant and
+$`\operatorname{diagonal}(s)^{-1} \, l_0 \, \operatorname{diagonal}(s)` fixes {lean}`v` for every
+lower-unitriangular $`l_0 \in I_1`, then
+$`pr_{\mathcal{N}}(e_{I_1}(\rho(\operatorname{diagonal}(s))(v))) = \rho_{\mathcal{N}}(s)(pr_{\mathcal{N}}(v))`.
+-/
 private theorem coinvariantsMk_smoothAverage_diagGL_eq {m : Type*} [Fintype m] [LinearOrder m]
     (ρ : Representation R (GL m K) V) [IsSmooth ρ]
     [CompactSpace ((TauCeti.iwahoriOne m (Valued.v (R := K)).valuationSubring).map
@@ -330,10 +351,11 @@ private theorem coinvariantsMk_smoothAverage_diagGL_eq {m : Type*} [Fintype m] [
     rw [hconst c, ← hconst 1]; simp
   exact havg.trans (by simpa only [map_one, one_apply_eq_self] using hconst 1)
 
-/-- **Surjectivity of `pr_𝒩` onto `(V_𝒩)^{𝒯₁}`.** For `GL_N(K)` over a valued field with a
-uniformizer and multiplicatively Archimedean value group, `pr_𝒩 : V^{I₁} → (V_𝒩)^{𝒯₁}` is
-surjective for every smooth representation `ρ` over `R` such that `I₁` is compact with pro-order
-invertible in `R`. -/
+/-- *Surjectivity of $`pr_{\mathcal{N}}` onto $`(V_{\mathcal{N}})^{\mathcal{T}_1}`.* For
+$`\operatorname{GL}_N(K)` over a valued field with a uniformizer and multiplicatively Archimedean
+value group, $`pr_{\mathcal{N}} : V^{I_1} \to (V_{\mathcal{N}})^{\mathcal{T}_1}` is surjective for
+every smooth representation {lean}`ρ` over {lean}`R` such that $`I_1` is compact with pro-order
+invertible in {lean}`R`. -/
 theorem iwahoriInvariantsToJacquetInvariants_surjective {N : ℕ} [MulArchimedean Γ₀ˣ]
     (ρ : Representation R (GL (Fin N) K) V) [IsSmooth ρ]
     [CompactSpace ((TauCeti.iwahoriOne (Fin N) (Valued.v (R := K)).valuationSubring).map
@@ -376,7 +398,7 @@ theorem iwahoriInvariantsToJacquetInvariants_surjective {N : ℕ} [MulArchimedea
       (coinvariantsMk_uOperator_iwahoriOne ρ hI htk_mono x.prop).symm
   exact (ρ.jacquetRep.apply_bijective (t ^ k)).1 hx_eq
 
-/-- **Bijectivity of `pr_𝒩 : V^{I₁} → (V_𝒩)^{𝒯₁}`.** -/
+/-- *Bijectivity of $`pr_{\mathcal{N}} : V^{I_1} \to (V_{\mathcal{N}})^{\mathcal{T}_1}`.* -/
 theorem iwahoriInvariantsToJacquetInvariants_bijective {N : ℕ} [MulArchimedean Γ₀ˣ]
     (ρ : Representation R (GL (Fin N) K) V) [IsSmooth ρ]
     [CompactSpace ((TauCeti.iwahoriOne (Fin N) (Valued.v (R := K)).valuationSubring).map
@@ -392,7 +414,8 @@ theorem iwahoriInvariantsToJacquetInvariants_bijective {N : ℕ} [MulArchimedean
   ⟨iwahoriInvariantsToJacquetInvariants_injective ρ hI hϖ hϖ_max,
     iwahoriInvariantsToJacquetInvariants_surjective ρ hI hϖ hϖ_max⟩
 
-/-- The canonical `R`-linear equivalence `V^{I₁} ≃ₗ[R] (V_𝒩)^{𝒯₁}` induced by `pr_𝒩`. -/
+/-- The canonical {lean}`R`-linear equivalence from $`V^{I_1}` to
+$`(V_{\mathcal{N}})^{\mathcal{T}_1}` induced by $`pr_{\mathcal{N}}`. -/
 noncomputable def iwahoriInvariantsEquivJacquetInvariants {N : ℕ} [MulArchimedean Γ₀ˣ]
     (ρ : Representation R (GL (Fin N) K) V) [IsSmooth ρ]
     [CompactSpace ((TauCeti.iwahoriOne (Fin N) (Valued.v (R := K)).valuationSubring).map
@@ -413,7 +436,7 @@ noncomputable def iwahoriInvariantsEquivJacquetInvariants {N : ℕ} [MulArchimed
   LinearEquiv.ofBijective ρ.iwahoriInvariantsToJacquetInvariants
     (iwahoriInvariantsToJacquetInvariants_bijective ρ hI hϖ hϖ_max)
 
-/-- Underlying value of `iwahoriInvariantsEquivJacquetInvariants`. -/
+/-- Underlying value of {name}`iwahoriInvariantsEquivJacquetInvariants`. -/
 @[simp]
 theorem coe_iwahoriInvariantsEquivJacquetInvariants_apply {N : ℕ} [MulArchimedean Γ₀ˣ]
     (ρ : Representation R (GL (Fin N) K) V) [IsSmooth ρ]
@@ -434,9 +457,10 @@ theorem coe_iwahoriInvariantsEquivJacquetInvariants_apply {N : ℕ} [MulArchimed
   simp only [iwahoriInvariantsEquivJacquetInvariants, LinearEquiv.ofBijective_apply,
     coe_iwahoriInvariantsToJacquetInvariants_apply]
 
-/-- **Iwahori eigenvectors and Jacquet eigenvectors.** A vector `x ∈ V^{I₁}` satisfies
-`U_t x = ξ t • x` for all dominant `t` if and only if `pr_𝒩 x` satisfies
-`ρ_𝒩 t (pr_𝒩 x) = ξ t • pr_𝒩 x` for all `t : Fin N → Kˣ`. -/
+/-- *Iwahori eigenvectors and Jacquet eigenvectors.* A vector $`x \in V^{I_1}` satisfies
+$`U_t x = \xi t \cdot x` for all dominant $`t` if and only if $`pr_{\mathcal{N}} x` satisfies
+$`\rho_{\mathcal{N}}(t)(pr_{\mathcal{N}}(x)) = \xi(t) \cdot pr_{\mathcal{N}}(x)` for all
+$`t \colon \operatorname{Fin}(N) \to K^\times`. -/
 theorem forall_uOperator_eq_smul_iff_jacquetRep_eq_smul {N : ℕ} [MulArchimedean Γ₀ˣ]
     (ρ : Representation R (GL (Fin N) K) V) [IsSmooth ρ]
     [CompactSpace ((TauCeti.iwahoriOne (Fin N) (Valued.v (R := K)).valuationSubring).map
@@ -502,9 +526,11 @@ theorem forall_uOperator_eq_smul_iff_jacquetRep_eq_smul {N : ℕ} [MulArchimedea
         ((hJ t).trans (map_smul pr (ξ t : R) x.val).symm)))
     exact congrArg Subtype.val heq
 
-/-- **Nonzero Iwahori eigenvectors and nonzero Jacquet eigenvectors.** A vector `x ∈ V^{I₁}` is
-nonzero and satisfies `U_t x = ξ t • x` for all dominant `t` if and only if `pr_𝒩 x` is nonzero and
-satisfies `ρ_𝒩 t (pr_𝒩 x) = ξ t • pr_𝒩 x` for all `t : Fin N → Kˣ`. -/
+/-- *Nonzero Iwahori eigenvectors and nonzero Jacquet eigenvectors.* A vector $`x \in V^{I_1}` is
+nonzero and satisfies $`U_t x = \xi t \cdot x` for all dominant $`t` if and only if
+$`pr_{\mathcal{N}} x` is nonzero and satisfies
+$`\rho_{\mathcal{N}}(t)(pr_{\mathcal{N}}(x)) = \xi(t) \cdot pr_{\mathcal{N}}(x)` for all
+$`t \colon \operatorname{Fin}(N) \to K^\times`. -/
 theorem ne_zero_and_forall_uOperator_eq_smul_iff {N : ℕ} [MulArchimedean Γ₀ˣ]
     (ρ : Representation R (GL (Fin N) K) V) [IsSmooth ρ]
     [CompactSpace ((TauCeti.iwahoriOne (Fin N) (Valued.v (R := K)).valuationSubring).map

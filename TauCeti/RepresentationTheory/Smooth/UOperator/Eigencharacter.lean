@@ -9,38 +9,52 @@ public import Mathlib.GroupTheory.MonoidLocalization.Away
 public import TauCeti.RepresentationTheory.Smooth.UOperator.Basic
 
 import TauCeti.LinearAlgebra.Eigenspace.JointEigenvector.Exists
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Joint eigencharacters of `U`-operators on subrepresentations
+# Joint eigencharacters of $`U`-operators on subrepresentations
 
-Let `ρ` be a smooth representation of a topological group `G` on a vector space `V` over an
-algebraically closed field `K`, let `C ≤ G` be a compact subgroup of invertible pro-order, and let
-`T : Submonoid G` be a submonoid whose pairs split `C` so that `t ↦ U_t` defines a monoid
-homomorphism `ρ.uOperatorHom C hC T hT : T →* Module.End K V^C`. When the operators `U_t`
-(`t ∈ T`) commute pairwise, given a subrepresentation `W` with finite-dimensional `C`-invariants
-`W ∩ V^C` and a nonzero `x ∈ W ∩ V^C` with prescribed `U_{u i}`-eigenvalues `τ i`, existence of a
-common eigenvector extracts a joint `U_T`-eigencharacter `χ : T →* K` and nonzero eigenvector
-`y ∈ W ∩ V^C` with `χ (u i) = τ i`. When `T` is parametrized by a commutative monoid `M`
-localized away from `s : M` into a commutative group `H` and `U_{φ s}` has trivial kernel on
-`W ∩ V^C`, `χ` lifts to a unit-valued character `ξ : H →* Kˣ`.
+Let $`\rho` be a smooth representation of a topological group $`G` on a vector space $`V` over an
+algebraically closed field $`K`, let $`C \le G` be a compact subgroup of invertible pro-order, and
+let $`T` (a {name}`Submonoid` of $`G`) be a submonoid whose pairs split $`C` so that
+$`t \mapsto U_t` defines a monoid homomorphism $`T \to \operatorname{End}_K(V^C)`, namely
+{name}`Representation.uOperatorHom` of $`\rho` applied to $`C`, hC, $`T` and hT, with values in
+{name}`Module.End` over $`K` of $`V^C`. When the operators $`U_t` ($`t \in T`) commute pairwise,
+given a subrepresentation $`W` with finite-dimensional $`C`-invariants $`W \cap V^C` and a nonzero
+$`x \in W \cap V^C` with prescribed $`U_{u i}`-eigenvalues $`\tau i`, existence of a common
+eigenvector extracts a joint $`U_T`-eigencharacter $`\chi`, a monoid homomorphism from $`T` to $`K`,
+and nonzero eigenvector $`y \in W \cap V^C` with $`\chi(u(i)) = \tau(i)`. When $`T` is parametrized
+by a commutative monoid $`M` localized away from $`s : M` into a commutative group $`H` and
+$`U_{\varphi s}` has trivial kernel on $`W \cap V^C`, $`\chi` lifts to a unit-valued character
+$`\xi`, a monoid homomorphism from $`H` to the units $`K^\times`.
 
 ## Main results
 
-* `Representation.exists_jointEigenvector_uOperator_of_mem_subrepresentation`: extracts a joint
-  `U_T`-eigencharacter `χ : T →* K` and nonzero `y ∈ W ∩ V^C` with `χ (u i) = τ i`.
-* `Representation.exists_unitHom_jointEigenvector_uOperator_of_injective`: lifts the eigencharacter
-  to `ξ : H →* Kˣ` along an `AwayMap s H` when `U_{φ s}` has trivial kernel on `W ∩ V^C`.
-* `Representation.exists_unitHom_jointEigenvector_uOperator_of_apply_eq_smul`: specialization when
-  `φ (u i)` acts directly on `x` by `ρ (φ (u i)) x = τ i • x`.
+* {forward}`Representation.exists_jointEigenvector_uOperator_of_mem_subrepresentation`: extracts a
+  joint $`U_T`-eigencharacter $`\chi`, a monoid homomorphism from $`T` to $`K`, and nonzero
+  $`y \in W \cap V^C` with $`\chi(u(i)) = \tau(i)`.
+* {forward}`Representation.exists_unitHom_jointEigenvector_uOperator_of_injective`: lifts the
+  eigencharacter to $`\xi : H \to K^\times` along an
+  {name}`Submonoid.LocalizationMap.AwayMap` for $`s` into $`H` when $`U_{\varphi s}`
+  has trivial kernel on $`W \cap V^C`.
+* {forward}`Representation.exists_unitHom_jointEigenvector_uOperator_of_apply_eq_smul`:
+  specialization when $`\varphi(u(i))` acts directly on $`x` by
+  $`\rho(\varphi(u(i)))(x) = \tau(i) \cdot x`.
 
 ## Provenance
 
-* Adapted from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-  `72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-  `src/Lib/LocalGL/Iwahori/SortedExponents.lean`
-  (`New.exists_sorted_isIwahoriEigen_of_diagGL_smul`), generalized from pro-`p` Iwahori invariants
-  of `GL_N(F)` over `ℂ` to an arbitrary compact subgroup `C`, subrepresentation `W`, commutative
-  monoid localization `AwayMap`, and algebraically closed field `K`.
+* Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+  PBC), file
+  [src/Lib/LocalGL/Iwahori/SortedExponents.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/src/Lib/LocalGL/Iwahori/SortedExponents.lean)
+  (the source's lemma on sorted Iwahori eigenvectors of diagonal elements), generalized from
+  pro-$`p` Iwahori invariants of $`\operatorname{GL}_N(F)` over $`\mathbb{C}` to an arbitrary
+  compact subgroup $`C`, subrepresentation $`W`, commutative monoid localization
+  {name}`Submonoid.LocalizationMap.AwayMap`, and algebraically closed field $`K`.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -54,12 +68,13 @@ variable {K G V ι : Type*} [Field K] [IsAlgClosed K] [Group G] [TopologicalSpac
   (ρ : Representation K G V) [IsSmooth ρ]
   (C : Subgroup G) [CompactSpace C] (hC : TauCeti.HasUnitProOrder K C)
 
-/-- **Joint `U_t`-eigencharacter on a subrepresentation with prescribed eigenvalues.**
-Let `W` be a subrepresentation of `ρ` with finite-dimensional `C`-invariants, and let `x ∈ W ∩ V^C`
-be a nonzero vector satisfying `U_{u i} x = τ i • x` for a family `u : ι → T`. If the operators
-`U_t` (`t ∈ T`) form a pairwise-commuting family via `uOperatorHom`, then `W ∩ V^C` contains a
-nonzero joint `U_T`-eigenvector `y` with monoid eigencharacter `χ : T →* K` satisfying
-`χ (u i) = τ i` for every `i`. -/
+/-- *Joint $`U_t`-eigencharacter on a subrepresentation with prescribed eigenvalues.* Let {lean}`W`
+be a subrepresentation of {lean}`ρ` with finite-dimensional {lean}`C`-invariants, and let
+$`x \in W \cap V^C` be a nonzero vector satisfying $`U_{u i} x = \tau i \cdot x` for a family
+$`u : \iota \to T`. If the operators $`U_t` ($`t \in T`) form a pairwise-commuting family via
+{name}`uOperatorHom`, then $`W \cap V^C` contains a nonzero joint $`U_T`-eigenvector $`y` with
+monoid eigencharacter $`\chi`, a monoid homomorphism from $`T` to $`K`, satisfying
+$`\chi(u(i)) = \tau(i)` for every $`i`. -/
 theorem exists_jointEigenvector_uOperator_of_mem_subrepresentation
     (T : Submonoid G)
     (hT : ∀ t ∈ T, ∀ t' ∈ T, ∀ c ∈ C,
@@ -82,11 +97,12 @@ theorem exists_jointEigenvector_uOperator_of_mem_subrepresentation
   refine ⟨χ, y.val, hyS, y.property, Subtype.coe_ne_coe.mpr hy_ne, fun t ↦ ?_, hy_τ⟩
   simpa [uOperatorHom_apply, coe_invariantsUOperator_apply] using congrArg Subtype.val (hy_eig t)
 
-/-- **Unit-valued eigencharacter on a localized commutative monoid.**
-Given a commutative monoid `M` mapping into `G` via `φ : M →* G` whose pairs split `C`, an element
-`s : M` such that `U_{φ s}` has trivial kernel on `W ∩ V^C`, and a localization `F : AwayMap s H`
-into a commutative group `H`, the joint `U`-eigencharacter extends to a unit-valued character
-`ξ : H →* Kˣ`. -/
+/-- *Unit-valued eigencharacter on a localized commutative monoid.* Given a commutative monoid
+{lean}`M` mapping into {lean}`G` via {lean}`φ : M →* G` whose pairs split {lean}`C`, an element
+$`s : M` such that $`U_{\varphi s}` has trivial kernel on $`W \cap V^C`, and a localization
+{lean}`(F : Submonoid.LocalizationMap.AwayMap s H)` into a commutative group {lean}`H`, the joint
+$`U`-eigencharacter extends to a unit-valued character $`\xi`, a monoid homomorphism from $`H` to
+the units $`K^\times`. -/
 theorem exists_unitHom_jointEigenvector_uOperator_of_injective
     {M H : Type*} [CommMonoid M] [CommGroup H]
     (φ : M →* G)
@@ -130,8 +146,8 @@ theorem exists_unitHom_jointEigenvector_uOperator_of_injective
       Submonoid.LocalizationMap.AwayMap.lift_eq s F hχs (u i)
     simpa [hlift, χM, u'] using hy_τ i
 
-/-- Specialization of `exists_unitHom_jointEigenvector_uOperator_of_injective` when each `φ (u i)`
-acts on `x` directly by `ρ (φ (u i)) x = τ i • x`. -/
+/-- Specialization of {name}`exists_unitHom_jointEigenvector_uOperator_of_injective` when each
+$`\varphi(u(i))` acts on {lean}`x` directly by $`\rho(\varphi(u(i)))(x) = \tau(i) \cdot x`. -/
 theorem exists_unitHom_jointEigenvector_uOperator_of_apply_eq_smul
     {M H : Type*} [CommMonoid M] [CommGroup H]
     (φ : M →* G)

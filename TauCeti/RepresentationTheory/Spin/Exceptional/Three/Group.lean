@@ -12,19 +12,21 @@ import TauCeti.RepresentationTheory.Spin.OddStructure
 import TauCeti.RepresentationTheory.Spin.Polarization.TypeB.Representation
 import TauCeti.LinearAlgebra.CliffordAlgebra.Pin.Action
 
+set_option doc.verso true
+
 /-!
 # The three-dimensional Spin group
 
-Over a field with `2 ≠ 0`, a three-dimensional quadratic space equipped with polarization data
-has an even Clifford algebra isomorphic to `M₂(K)`. Clifford reversal corresponds to adjugation,
-so the Spin group maps into `SL₂(K)`. Explicit lifts of the two elementary root subgroups show
-that this map is onto, and the polarization's spin representation is the standard representation
-under this equivalence. A nondegenerate quadratic space over a separably closed field supplies the
-required polarization.
+Over a field with $`2 \ne 0`, a three-dimensional quadratic space equipped with polarization data
+has an even Clifford algebra isomorphic to $`M_2(K)`. Clifford reversal corresponds to adjugation,
+so the Spin group maps into $`\operatorname{SL}_2(K)`. Explicit lifts of the two elementary root
+subgroups show that this map is onto, and the polarization's spin representation is the standard
+representation under this equivalence. A nondegenerate quadratic space over a separably closed field
+supplies the required polarization.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, Lecture 20.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, Lecture 20.
 -/
 
 public section
@@ -298,10 +300,10 @@ private theorem spinThreeHom_negativeRootLift
   rw [heven, map_add, map_one, map_smul, spinThreeEquivMatrix_negativeRoot P b z hz hcoord hV]
   simp only [Matrix.smul_single, smul_eq_mul, mul_one, Matrix.transvection]
 
-/-- For a three-dimensional quadratic space with polarization data over a field with `2 ≠ 0`,
-there is an equivalence from its Spin group to `SL₂` under which the spin representation is the
-standard two-dimensional representation. The equivalence depends on a basis of the isotropic
-line. -/
+/-- For a three-dimensional quadratic space with polarization data over a field with $`2 \ne 0`,
+there is an equivalence from its Spin group to $`\operatorname{SL}_2` under which the spin
+representation is the standard two-dimensional representation. The equivalence depends on a basis of
+the isotropic line. -/
 theorem exists_spinGroup_mulEquiv_specialLinearGroup_and_spinRep_equiv_stdSLRep_of_finrank_eq_three
     [NeZero (2 : K)] (P : SpinPolarizationData Q) (hV : finrank K V = 3) :
     ∃ f : spinGroup Q ≃* Matrix.SpecialLinearGroup (Fin 2) K,
@@ -357,7 +359,7 @@ theorem exists_spinGroup_mulEquiv_specialLinearGroup_and_spinRep_equiv_stdSLRep_
 
 /-- A nondegenerate three-dimensional quadratic space over a separably closed field of
 characteristic different from two admits polarization data identifying its Spin group with
-`SL₂`, under which the spin representation is standard. -/
+$`\operatorname{SL}_2`, under which the spin representation is standard. -/
 theorem
     exists_spinGroup_mulEquiv_specialLinearGroup_and_spinRep_equiv_stdSLRep_of_isSepClosed
     [NeZero (2 : K)] [IsSepClosed K] (hQ : Q.Nondegenerate) (hV : finrank K V = 3) :
@@ -372,8 +374,8 @@ theorem
   exact ⟨P, f, hf⟩
 
 /-- A nondegenerate three-dimensional quadratic space over a separably closed field of
-characteristic not two has Spin group isomorphic to `SL₂`. The equivalence is noncanonical because
-its construction chooses a polarization and a basis. -/
+characteristic not two has Spin group isomorphic to $`\operatorname{SL}_2`. The equivalence is
+noncanonical because its construction chooses a polarization and a basis. -/
 theorem nonempty_spinGroup_mulEquiv_specialLinearGroup_of_finrank_eq_three
     [NeZero (2 : K)] [IsSepClosed K]
     (hQ : Q.Nondegenerate) (hV : finrank K V = 3) :

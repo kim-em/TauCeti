@@ -8,23 +8,27 @@ module
 public import Mathlib.Algebra.DirectSum.Module
 public import Mathlib.LinearAlgebra.DirectSum.TensorProduct
 public import Mathlib.RepresentationTheory.Rep.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Direct sums of representations
 
 An intertwining map into a finite direct sum is determined by its components
-(`Representation.IntertwiningMap.directSumLinearEquiv`, for carriers in arbitrary universes), and
-so is a morphism of `Rep` (`Rep.homDirectSumLinearEquiv`). The resulting linear equivalences let
-dimension computations use a concrete direct-sum representation without replacing it by a
-categorical biproduct.
+({forward}`Representation.IntertwiningMap.directSumLinearEquiv`, for carriers in arbitrary
+universes), and so is a morphism of {name}`Rep` ({forward}`Rep.homDirectSumLinearEquiv`). The
+resulting linear equivalences let dimension computations use a concrete direct-sum representation
+without replacing it by a categorical biproduct.
 
 The natural identification with a dependent product conjugates the direct-sum action to the
-componentwise action, so finite direct sums can also be studied through product linear maps.
-For arbitrary index types, `Representation.directSumEquivCongr` lifts a family of equivalences to
-an equivalence of direct sums, `Representation.directSumCompEquiv` identifies the restriction of a
-direct sum with the direct sum of the restrictions, and with decidable equality
-`Representation.tprodDirectSumLeftEquiv` lifts `TensorProduct.directSumLeft` to an equivalence of
-representations distributing `Representation.tprod` over `Representation.directSum` on the left.
+componentwise action, so finite direct sums can also be studied through product linear maps. For
+arbitrary index types, {forward}`Representation.directSumEquivCongr` lifts a family of equivalences
+to an equivalence of direct sums, {forward}`Representation.directSumCompEquiv` identifies the
+restriction of a direct sum with the direct sum of the restrictions, and with decidable equality
+{forward}`Representation.tprodDirectSumLeftEquiv` lifts {name}`TensorProduct.directSumLeft` to an
+equivalence of representations distributing {name}`Representation.tprod` over
+{name}`Representation.directSum` on the left.
 -/
 
 public section
@@ -57,8 +61,8 @@ variable {k G ι : Type*} [Semiring k] [Monoid G]
   [∀ i, AddCommMonoid (W i)] [∀ i, Module k (W i)]
   {ρ : ∀ i, Representation k G (V i)} {σ : ∀ i, Representation k G (W i)}
 
-/-- **Congruence for a direct sum of representations**: a family `e i : (ρ i).Equiv (σ i)`
-induces `(directSum ρ).Equiv (directSum σ)` lifting `DirectSum.congrLinearEquiv`. -/
+/-- *Congruence for a direct sum of representations*: a family {lean}`(e : ∀ i, (ρ i).Equiv (σ i))`
+induces {lean}`(directSum ρ).Equiv (directSum σ)` lifting {name}`DirectSum.congrLinearEquiv`. -/
 noncomputable def directSumEquivCongr (e : ∀ i, (ρ i).Equiv (σ i)) :
     (directSum ρ).Equiv (directSum σ) :=
   .mk (DirectSum.congrLinearEquiv fun i ↦ (e i).toLinearEquiv) fun g ↦
@@ -66,29 +70,32 @@ noncomputable def directSumEquivCongr (e : ∀ i, (ρ i).Equiv (σ i)) :
       simpa [directSum_apply, DirectSum.coe_congrLinearEquiv] using
         LinearMap.ext_iff.mp ((e i).toIntertwiningMap.isIntertwining' g) (x i)
 
-/-- The linear equivalence underlying `directSumEquivCongr` is `DirectSum.congrLinearEquiv`. -/
+/-- The linear equivalence underlying {name}`directSumEquivCongr` is
+{name}`DirectSum.congrLinearEquiv`. -/
 @[simp] theorem directSumEquivCongr_toLinearEquiv (e : ∀ i, (ρ i).Equiv (σ i)) :
     (directSumEquivCongr e).toLinearEquiv =
       DirectSum.congrLinearEquiv fun i ↦ (e i).toLinearEquiv := (rfl)
 
-/-- Evaluating `directSumEquivCongr` on a direct sum applies each equivalence componentwise. -/
+/-- Evaluating {name}`directSumEquivCongr` on a direct sum applies each equivalence componentwise.
+-/
 @[simp] theorem directSumEquivCongr_apply (e : ∀ i, (ρ i).Equiv (σ i)) (x : ⨁ i, V i)
     (i : ι) : directSumEquivCongr e x i = e i (x i) := by
   simp [directSumEquivCongr, DirectSum.coe_congrLinearEquiv]
 
-/-- The inverse of `directSumEquivCongr` applies the inverse equivalences componentwise. -/
+/-- The inverse of {name}`directSumEquivCongr` applies the inverse equivalences componentwise. -/
 @[simp] theorem directSumEquivCongr_symm_apply (e : ∀ i, (ρ i).Equiv (σ i)) (y : ⨁ i, W i)
     (i : ι) : (directSumEquivCongr e).symm y i = (e i).symm (y i) := by
   rw [← (e i).symm_apply_apply ((directSumEquivCongr e).symm y i),
     ← directSumEquivCongr_apply, Representation.Equiv.apply_symm_apply]
 
-/-- `directSumEquivCongr` maps `v` in summand `i` to `e i v` in summand `i`. -/
+/-- {name}`directSumEquivCongr` maps {lean}`v` in summand {lean}`i` to {lean}`e i v` in summand
+{lean}`i`. -/
 @[simp] theorem directSumEquivCongr_lof [DecidableEq ι] (e : ∀ i, (ρ i).Equiv (σ i)) (i : ι)
     (v : V i) : directSumEquivCongr e (lof k ι V i v) = lof k ι W i (e i v) := by
   simp [directSumEquivCongr, DirectSum.coe_congrLinearEquiv]
 
-/-- **Restricting a direct sum** along `f : H →* G` gives the direct sum of the restrictions; the
-equivalence is the identity of `⨁ i, V i`. -/
+/-- *Restricting a direct sum* along {lean}`f : H →* G` gives the direct sum of the restrictions;
+the equivalence is the identity of {lean}`⨁ i, V i`. -/
 noncomputable def directSumCompEquiv {H : Type*} [Monoid H] (f : H →* G) :
     Representation.Equiv ((directSum ρ).comp f) (directSum fun i ↦ (ρ i).comp f) :=
   .mk (LinearEquiv.refl k _) fun _ ↦ rfl
@@ -110,27 +117,29 @@ variable {k G ι : Type*} [CommSemiring k] [Monoid G] [DecidableEq ι]
   {U : Type*} [AddCommMonoid U] [Module k U]
   (τ : ∀ i, Representation k G (W i)) (σ : Representation k G U)
 
-/-- **Tensor products of representations distribute over a direct sum on the left**, lifting
-`TensorProduct.directSumLeft` to an equivalence of representations. -/
+/-- *Tensor products of representations distribute over a direct sum on the left*, lifting
+{name}`TensorProduct.directSumLeft` to an equivalence of representations. -/
 noncomputable def tprodDirectSumLeftEquiv :
     ((directSum τ).tprod σ).Equiv (directSum fun i ↦ (τ i).tprod σ) :=
   .mk (TensorProduct.directSumLeft k k W U) fun g ↦
     TensorProduct.ext' fun x y ↦ DFinsupp.ext fun i ↦ by simp [directSum_apply]
 
-/-- The linear equivalence underlying `tprodDirectSumLeftEquiv` is `TensorProduct.directSumLeft`. -/
+/-- The linear equivalence underlying {name}`tprodDirectSumLeftEquiv` is
+{name}`TensorProduct.directSumLeft`. -/
 @[simp]
 theorem tprodDirectSumLeftEquiv_toLinearEquiv :
     (tprodDirectSumLeftEquiv τ σ).toLinearEquiv = TensorProduct.directSumLeft k k W U :=
   (rfl)
 
-/-- Evaluating `tprodDirectSumLeftEquiv` on a pure tensor projects the left factor onto summand
-`i`. -/
+/-- Evaluating {name}`tprodDirectSumLeftEquiv` on a pure tensor projects the left factor onto
+summand {lean}`i`. -/
 @[simp]
 theorem tprodDirectSumLeftEquiv_tmul (x : ⨁ i, W i) (y : U) (i : ι) :
     tprodDirectSumLeftEquiv τ σ (x ⊗ₜ[k] y) i = x i ⊗ₜ[k] y :=
   TensorProduct.directSumLeft_tmul k k x y i
 
-/-- The inverse of `tprodDirectSumLeftEquiv` sends `x ⊗ₜ y` in summand `i` to `lof i x ⊗ₜ y`. -/
+/-- The inverse of {name}`tprodDirectSumLeftEquiv` sends {lean}`x ⊗ₜ[k] y` in summand {lean}`i` to
+{lean}`lof k ι W i x ⊗ₜ[k] y`. -/
 @[simp]
 theorem tprodDirectSumLeftEquiv_symm_lof_tmul (i : ι) (x : W i) (y : U) :
     (tprodDirectSumLeftEquiv τ σ).symm (DirectSum.lof k ι (fun j ↦ W j ⊗[k] U) i (x ⊗ₜ[k] y)) =

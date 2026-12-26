@@ -14,63 +14,71 @@ public import TauCeti.RepresentationTheory.SU2.Borel
 public import TauCeti.RepresentationTheory.SU2.Completeness
 public import TauCeti.RepresentationTheory.SU2.Irreducible
 public import TauCeti.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The symmetric powers exhaust the irreducibles of `SU(2)`
+# The symmetric powers exhaust the irreducibles of $`\operatorname{SU}(2)`
 
-`TauCeti/RepresentationTheory/SU2/Irreducible.lean` shows the symmetric powers `Symᵈ(ℂ²)` of the
-standard representation of `SU(2)` are irreducible and pairwise inequivalent, and
-`TauCeti/RepresentationTheory/SU2/Completeness.lean` shows their characters span a uniformly dense
-subspace of the continuous class functions. This file closes the classification: **every**
-finite-dimensional irreducible continuous representation of `SU(2)` is one of them
-(`TauCeti.SU2.exists_nonempty_equiv_symPower`), and the degree is unique
-(`TauCeti.SU2.existsUnique_nonempty_equiv_symPower`), so `d ↦ Symᵈ(ℂ²)` is a bijection from `ℕ`
-onto the isomorphism classes.
+{module}`TauCeti.RepresentationTheory.SU2.Irreducible` shows the symmetric powers
+$`\operatorname{Sym}^d(\mathbb{C}^2)` of the standard representation of $`\operatorname{SU}(2)` are
+irreducible and pairwise inequivalent, and {module}`TauCeti.RepresentationTheory.SU2.Completeness`
+shows their characters span a uniformly dense subspace of the continuous class functions. This file
+closes the classification: *every* finite-dimensional irreducible continuous representation of
+$`\operatorname{SU}(2)` is one of them ({forward}`TauCeti.SU2.exists_nonempty_equiv_symPower`), and
+the degree is unique ({forward}`TauCeti.SU2.existsUnique_nonempty_equiv_symPower`), so
+$`d \mapsto \operatorname{Sym}^d(\mathbb{C}^2)` is a bijection from $`\mathbb{N}` onto the
+isomorphism classes.
 
 The deduction is the classical one: an irreducible not in the list has a character orthogonal to
-every `χ_d`, hence -- by continuity of the `L²` pairing along the uniform approximation -- to
-every class function, hence to itself, contradicting `‖χ_π‖ = 1`. What is new here is the
+every $`\chi_d`, hence -- by continuity of the $`L^2` pairing along the uniform approximation -- to
+every class function, hence to itself, contradicting $`\|\chi_{\pi}\| = 1`. What is new here is the
 plumbing that lets the general orthogonality relations of
-`TauCeti/RepresentationTheory/Compact/Character/Basic.lean` reach `Symᵈ(ℂ²)` at all: those
-relations are about a `ContRepresentation` on a *normed* space, whereas `Symᵈ(ℂ²)` is a symmetric
-tensor power, carrying no topology. So the weight basis is used to carry the symmetric power onto
-the standard model `ℂ^{d+1}` (`TauCeti.SU2.symPowerModel`), and its action is shown to be
+{module}`TauCeti.RepresentationTheory.Compact.Character.Basic` reach
+$`\operatorname{Sym}^d(\mathbb{C}^2)` at all: those relations are about a {name}`ContRepresentation`
+on a _normed_ space, whereas $`\operatorname{Sym}^d(\mathbb{C}^2)` is a symmetric tensor power,
+carrying no topology. So the weight basis is used to carry the symmetric power onto the standard
+model $`\mathbb{C}^{d+1}` ({forward}`TauCeti.SU2.symPowerModel`), and its action is shown to be
 continuous.
 
-That continuity is the one genuinely analytic step. A group element acts on a pure symmetric
-tensor factor by factor, so the action is the composition of the continuous map
-`g ↦ (g·v₁, …, g·v_d)` with the multilinear map `⨂ₛ`, read in coordinates; multilinear maps on
-finite-dimensional spaces are continuous
-(`MultilinearMap.continuous_of_finiteDimensional`), and expanding an arbitrary vector in
-the weight basis extends the conclusion from pure tensors to all of `Symᵈ(ℂ²)`.
+That continuity is the one genuinely analytic step. A group element acts on a pure symmetric tensor
+factor by factor, so the action is the composition of the continuous map
+$`g \mapsto (g\cdot v_1, \ldots, g\cdot v_d)` with the multilinear map $`\bigotimes_{s}`, read in
+coordinates; multilinear maps on finite-dimensional spaces are continuous
+({name}`MultilinearMap.continuous_of_finiteDimensional`), and expanding an arbitrary vector in the
+weight basis extends the conclusion from pure tensors to all of
+$`\operatorname{Sym}^d(\mathbb{C}^2)`.
 
-Unitarity of `Symᵈ(ℂ²)` is *not* established, and is not needed: the two character orthogonality
-relations assume no unitarity, so the statements below assume none. The transported model
-carries the inner product making the weight basis orthonormal, which for `d ≥ 2` is not the
-`SU(2)`-invariant one.
+Unitarity of $`\operatorname{Sym}^d(\mathbb{C}^2)` is _not_ established, and is not needed: the two
+character orthogonality relations assume no unitarity, so the statements below assume none. The
+transported model carries the inner product making the weight basis orthonormal, which for
+$`d \ge 2` is not the $`\operatorname{SU}(2)`-invariant one.
 
 ## Main definitions
 
-* `TauCeti.SU2.symPowerModel`: `Symᵈ(ℂ²)` as a continuous representation on `ℂ^{d+1}`.
+* {forward}`TauCeti.SU2.symPowerModel`: $`\operatorname{Sym}^d(\mathbb{C}^2)` as a continuous
+  representation on $`\mathbb{C}^{d+1}`.
 
 ## Main results
 
-* `TauCeti.SU2.exists_nonempty_equiv_symPower`: every finite-dimensional irreducible continuous
-  representation of `SU(2)` is equivalent to some `Symᵈ(ℂ²)`.
-* `TauCeti.SU2.existsUnique_nonempty_equiv_symPower`: the degree `d` is unique.
+* {forward}`TauCeti.SU2.exists_nonempty_equiv_symPower`: every finite-dimensional irreducible
+  continuous representation of $`\operatorname{SU}(2)` is equivalent to some
+  $`\operatorname{Sym}^d(\mathbb{C}^2)`.
+* {forward}`TauCeti.SU2.existsUnique_nonempty_equiv_symPower`: the degree $`d` is unique.
 
 ## References
 
 The character-theoretic argument uses the irreducibility and weight results of
-`TauCeti/RepresentationTheory/SU2/Irreducible.lean` together with the density of the character
-span. It is not circular. Peter-Weyl is nowhere used;
-the density is Stone-Weierstrass applied to the Chebyshev recursion for `χ_d`; and the
-orthogonality relations invoked are the general compact-group ones of
-`TauCeti/RepresentationTheory/Compact/Character/Basic.lean`, which know nothing of `SU(2)`, rather
-than the concrete `SU(2)` orthonormality that is computed from the Weyl integration formula.
+{module}`TauCeti.RepresentationTheory.SU2.Irreducible` together with the density of the character
+span. It is not circular. Peter-Weyl is nowhere used; the density is Stone-Weierstrass applied to
+the Chebyshev recursion for $`\chi_d`; and the orthogonality relations invoked are the general
+compact-group ones of {module}`TauCeti.RepresentationTheory.Compact.Character.Basic`, which know
+nothing of $`\operatorname{SU}(2)`, rather than the concrete $`\operatorname{SU}(2)` orthonormality
+that is computed from the Weyl integration formula.
 
-* D. Bump, *Lie Groups*, 2nd ed., Springer GTM 225 (2013), Chapter 3.
-* T. Bröcker, T. tom Dieck, *Representations of Compact Lie Groups*, Springer GTM 98 (1985),
+* D. Bump, _Lie Groups_, 2nd ed., Springer GTM 225 (2013), Chapter 3.
+* T. Bröcker, T. tom Dieck, _Representations of Compact Lie Groups_, Springer GTM 98 (1985),
   Chapter II, §4-5.
 -/
 
@@ -85,27 +93,29 @@ namespace SU2
 
 variable (d : ℕ)
 
-/-- The weight basis read as an identification of `Symᵈ(ℂ²)` with the standard model space
-`ℂ^{d+1}`. -/
+/-- The weight basis read as an identification of $`\operatorname{Sym}^d(\mathbb{C}^2)` with the
+standard model space $`\mathbb{C}^{d+1}`. -/
 noncomputable def weightEquiv : Sym[ℂ]^d(Fin 2 → ℂ) ≃ₗ[ℂ] EuclideanSpace ℂ (Fin (d + 1)) :=
   (weightBasis d).equiv (EuclideanSpace.basisFun (Fin (d + 1)) ℂ).toBasis (Equiv.refl _)
 
-/-- The `d`-th symmetric power of the standard representation of `SU(2)`, carried onto the
-standard model space `ℂ^{d+1}` by the weight basis. -/
+/-- The {lean}`d`-th symmetric power of the standard representation of $`\operatorname{SU}(2)`,
+carried onto the standard model space $`\mathbb{C}^{d+1}` by the weight basis. -/
 noncomputable def symPowerModel : ContRepresentation ℂ SU2 (EuclideanSpace ℂ (Fin (d + 1))) :=
   .ofMonoidHom
     { toFun g := LinearMap.toContinuousLinearMap ((weightEquiv d).conj (symPower d g))
       map_one' := by ext x; simp [LinearEquiv.conj_apply]
       map_mul' g h := by ext x; simp [LinearEquiv.conj_apply] }
 
-/-- The identification sends the `i`-th weight vector to the `i`-th standard basis vector. -/
+/-- The identification sends the {lean}`i`-th weight vector to the {lean}`i`-th standard basis
+vector. -/
 @[simp]
 theorem weightEquiv_weightBasis (i : Fin (d + 1)) :
     weightEquiv d (weightBasis d i) = EuclideanSpace.single i 1 := by
   rw [weightEquiv, Module.Basis.equiv_apply, OrthonormalBasis.coe_toBasis,
     Equiv.refl_apply, EuclideanSpace.basisFun_apply]
 
-/-- The identification sends the `i`-th standard basis vector back to the `i`-th weight vector. -/
+/-- The identification sends the {lean}`i`-th standard basis vector back to the {lean}`i`-th weight
+vector. -/
 @[simp]
 theorem weightEquiv_symm_single (i : Fin (d + 1)) :
     (weightEquiv d).symm (EuclideanSpace.single i 1) = weightBasis d i :=
@@ -153,7 +163,7 @@ private theorem continuous_weightEquiv_symPower (x : Sym[ℂ]^d(Fin 2 → ℂ)) 
   exact continuous_finsetSum _ fun i _ ↦
     (continuous_const_smul ((weightBasis d).repr x i)).comp (hb i)
 
-/-- **The model action is continuous.** A pure symmetric tensor moves multilinearly in its
+/-- *The model action is continuous.* A pure symmetric tensor moves multilinearly in its
 factors, and a multilinear map on finite-dimensional spaces is continuous, so the coordinates of
 the action are continuous in the group element. -/
 theorem continuous_symPowerModel : Continuous (symPowerModel d) :=
@@ -188,7 +198,7 @@ theorem character_symPowerModel :
     rw [symPowerCharacter_apply, Representation.char_iso (symPowerModelEquiv d)]
     exact congrFun (ContRepresentation.coe_character _ _) g
 
-/-- The model is irreducible, being equivalent to `Symᵈ(ℂ²)`. -/
+/-- The model is irreducible, being equivalent to $`\operatorname{Sym}^d(\mathbb{C}^2)`. -/
 theorem isIrreducible_symPowerModel :
     Representation.IsIrreducible (symPowerModel d).toRepresentation :=
   Representation.isIrreducible_of_linearEquiv (weightEquiv d)
@@ -197,9 +207,9 @@ theorem isIrreducible_symPowerModel :
 
 /-! ### Exhaustion -/
 
-/-- **The symmetric powers exhaust the irreducibles of `SU(2)`.** Every finite-dimensional
-irreducible continuous representation of `SU(2)` on a normed space, unitary or not, is equivalent
-to `Symᵈ(ℂ²)` for some `d`. -/
+/-- *The symmetric powers exhaust the irreducibles of $`\operatorname{SU}(2)`.* Every
+finite-dimensional irreducible continuous representation of $`\operatorname{SU}(2)` on a normed
+space, unitary or not, is equivalent to $`\operatorname{Sym}^d(\mathbb{C}^2)` for some $`d`. -/
 theorem exists_nonempty_equiv_symPower {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
     [FiniteDimensional ℂ V] (π : ContRepresentation ℂ SU2 V) (hπ : Continuous π)
     (hirr : Representation.IsIrreducible π.toRepresentation) :
@@ -241,11 +251,12 @@ theorem exists_nonempty_equiv_symPower {V : Type*} [NormedAddCommGroup V] [Norme
   exact one_ne_zero
     ((ContRepresentation.character_orthonormal_self π hπ hirr).symm.trans hker)
 
-/-- **The classification of the irreducible representations of `SU(2)`.** A finite-dimensional
-irreducible continuous representation of `SU(2)` is `Symᵈ(ℂ²)` for exactly one `d`, so
-`d ↦ Symᵈ(ℂ²)` is a bijection from `ℕ` onto the isomorphism classes. Exhaustion is
-`TauCeti.SU2.exists_nonempty_equiv_symPower` and uniqueness is
-`TauCeti.SU2.nonempty_equiv_symPower_iff`. -/
+/-- *The classification of the irreducible representations of $`\operatorname{SU}(2)`.* A
+finite-dimensional irreducible continuous representation of $`\operatorname{SU}(2)` is
+$`\operatorname{Sym}^d(\mathbb{C}^2)` for exactly one $`d`, so
+$`d \mapsto \operatorname{Sym}^d(\mathbb{C}^2)` is a bijection from $`\mathbb{N}` onto the
+isomorphism classes. Exhaustion is {name}`TauCeti.SU2.exists_nonempty_equiv_symPower` and uniqueness
+is {name}`TauCeti.SU2.nonempty_equiv_symPower_iff`. -/
 theorem existsUnique_nonempty_equiv_symPower {V : Type*} [NormedAddCommGroup V]
     [NormedSpace ℂ V] [FiniteDimensional ℂ V] (π : ContRepresentation ℂ SU2 V)
     (hπ : Continuous π) (hirr : Representation.IsIrreducible π.toRepresentation) :

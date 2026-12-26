@@ -7,38 +7,48 @@ module
 
 public import TauCeti.RepresentationTheory.Coinduced.Spherical
 public import TauCeti.RepresentationTheory.Smooth.Hecke.Action
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth spherical vectors and Hecke eigenvalues on smooth induced representations
 
-Building on the algebraic Iwasawa results in `TauCeti.RepresentationTheory.Coinduced.Spherical`,
-this file treats smooth vectors and the integrated Hecke action when `H * K = G`:
+Building on the algebraic Iwasawa results in
+{module}`TauCeti.RepresentationTheory.Coinduced.Spherical`, this file treats smooth vectors and the
+integrated Hecke action when $`H \cdot K = G`:
 
-* if `K` is an open subgroup, the unique `K`-fixed extension of any `(H ∩ K)`-fixed vector `w : W`
-  to `σ.coind H.subtype` lies in `(σ.coind H.subtype).smoothVectors`;
-* for a one-dimensional representation `σ : Representation A H A` and a Haar measure `μ` on `G`,
-  if a `K`-fixed smooth vector `v₀` with `v₀ 1 = 1` exists (for instance when `K` is open and `σ`
-  is trivial on `H ∩ K`), then every left-`K`-invariant test function `φ ∈ C_c^∞(G, A)` acts on
-  `v₀` by the scalar `(φ · v₀) 1`; and for every `G`-equivariant map `Υ` from a smooth
-  representation `ρ`, every `K`-fixed vector `x`, and any test function `φ ∈ C_c^∞(G, A)`,
-  `(Υ (φ · x)) 1 = ((φ · v₀) 1) * (Υ x 1)`.
+* if $`K` is an open subgroup, the unique $`K`-fixed extension of any $`(H \cap K)`-fixed vector
+  $`w : W` to the coinduction of $`\sigma` along the inclusion $`H \hookrightarrow G` lies in the
+  {name}`Representation.smoothVectors` of {name}`Representation.coind` of $`\sigma` along
+  {name}`Subgroup.subtype` of $`H`;
+* for a one-dimensional representation $`\sigma`, a {name}`Representation` of $`H` on $`A` over $`A`
+  and a Haar measure $`\mu` on $`G`, if a $`K`-fixed smooth vector $`v_0` with $`v_0 1 = 1` exists
+  (for instance when $`K` is open and $`\sigma` is trivial on $`H \cap K`), then every
+  left-$`K`-invariant test function $`\varphi \in C_c^{\infty}(G, A)` acts on $`v_0` by the scalar
+  $`(\varphi \cdot v_0) 1`; and for every $`G`-equivariant map $`\Upsilon` from a smooth
+  representation $`\rho`, every $`K`-fixed vector $`x`, and any test function
+  $`\varphi \in C_c^{\infty}(G, A)`,
+  $`(\Upsilon(\varphi \cdot x))(1) = ((\varphi \cdot v_0)(1)) \cdot (\Upsilon(x, 1))`.
 
 ## Main results
 
-* `Representation.existsUnique_smoothVectors_coind_le_stabilizer_val_one_eq`: when `K` is open
-  and `H * K = G`, every `(H ∩ K)`-fixed vector `w : W` extends uniquely to a `K`-fixed smooth
-  vector of `σ.coind H.subtype`.
-* `TauCeti.HaarMeasureWithValues.integratedAction_smoothVectors_coind_eq_smul`: a left-`K`-invariant
-  test function `φ` acts on a normalized `K`-fixed smooth vector `v₀` by the scalar `(φ · v₀) 1`.
-* `Representation.IntertwiningMap.val_one_integratedAction_eq_mul`: for a `G`-equivariant map
-  `Υ`, a `K`-fixed vector `x`, and any test function `φ`,
-  `(Υ (φ · x)) 1 = ((φ · v₀) 1) * (Υ x 1)`.
+* {forward}`Representation.existsUnique_smoothVectors_coind_le_stabilizer_val_one_eq`: when $`K` is
+  open and $`H \cdot K = G`, every $`(H \cap K)`-fixed vector $`w : W` extends uniquely to a
+  $`K`-fixed smooth vector of {name}`Representation.coind` of $`\sigma` along
+  {name}`Subgroup.subtype` of $`H`.
+* {forward}`TauCeti.HaarMeasureWithValues.integratedAction_smoothVectors_coind_eq_smul`: a
+  left-$`K`-invariant test function $`\varphi` acts on a normalized $`K`-fixed smooth vector $`v_0`
+  by the scalar $`(\varphi \cdot v_0) 1`.
+* {forward}`Representation.IntertwiningMap.val_one_integratedAction_eq_mul`: for a $`G`-equivariant
+  map $`\Upsilon`, a $`K`-fixed vector $`x`, and any test function $`\varphi`,
+  $`(\Upsilon(\varphi \cdot x))(1) = ((\varphi \cdot v_0)(1)) \cdot (\Upsilon(x, 1))`.
 
 ## References
 
-* W. Casselman, *The unramified principal series of `p`-adic groups I. The spherical function*,
-  Compositio Math. **40** (1980), 387–406.
-* C. Bushnell and G. Henniart, *The Local Langlands Conjecture for GL(2)*, Grundlehren der
+* W. Casselman, _The unramified principal series of $`p`-adic groups I. The spherical function_,
+  Compositio Math. *40* (1980), 387–406.
+* C. Bushnell and G. Henniart, _The Local Langlands Conjecture for GL(2)_, Grundlehren der
   mathematischen Wissenschaften 335, Springer, 2006, §§2.4, 4.2.
 -/
 
@@ -53,9 +63,9 @@ section Smooth
 variable {A G W : Type*} [Semiring A] [Group G] [TopologicalSpace G] [SeparatelyContinuousMul G]
   [AddCommMonoid W] [Module A W] {H K : Subgroup G} (σ : Representation A H W)
 
-/-- **Existence and uniqueness of `K`-fixed smooth vectors in coinduction.** Under `H * K = G`,
-if `K` is an open subgroup, every `(H ∩ K)`-fixed vector `w : W` extends uniquely to a `K`-fixed
-vector in `(σ.coind H.subtype).smoothVectors`. -/
+/-- *Existence and uniqueness of {lean}`K`-fixed smooth vectors in coinduction.* Under
+$`H \cdot K = G`, if {lean}`K` is an open subgroup, every $`(H \cap K)`-fixed vector $`w : W`
+extends uniquely to a {lean}`K`-fixed vector in {lean}`(σ.coind H.subtype).smoothVectors`. -/
 theorem existsUnique_smoothVectors_coind_le_stabilizer_val_one_eq
     (hHK : ∀ g : G, ∃ h ∈ H, ∃ k ∈ K, g = h * k) (hK : IsOpen (K : Set G)) {w : W}
     (hw : ∀ h : H, (h : G) ∈ K → σ h w = w) :
@@ -79,9 +89,9 @@ section HeckeAction
 variable {A G : Type*} [CommSemiring A] [Group G] [TopologicalSpace G] [T2Space G]
   [SeparatelyContinuousMul G] {H K : Subgroup G} {σ : Representation A H A}
 
-/-- **Spherical Hecke eigenaction on a normalized spherical vector.** Under `H * K = G`, a
-left-`K`-invariant test function `φ` acts on a normalized `K`-fixed smooth vector `v₀` by the
-scalar `(φ · v₀) 1`. -/
+/-- *Spherical Hecke eigenaction on a normalized spherical vector.* Under $`H \cdot K = G`, a
+left-{lean}`K`-invariant test function {lean}`φ` acts on a normalized {lean}`K`-fixed smooth vector
+{lean}`v₀` by the scalar $`(\varphi \cdot v_0) 1`. -/
 theorem integratedAction_smoothVectors_coind_eq_smul (μ : HaarMeasureWithValues A G)
     (hHK : ∀ g : G, ∃ h ∈ H, ∃ k ∈ K, g = h * k)
     {v₀ : (σ.coind H.subtype).smoothVectors.toSubmodule}
@@ -108,10 +118,11 @@ section HeckeAction
 variable {A G : Type*} [CommSemiring A] [Group G] [TopologicalSpace G]
   [SeparatelyContinuousMul G] {H K : Subgroup G} {σ : Representation A H A}
 
-/-- **Hecke eigenvalue through an intertwiner.** Under `H * K = G`, for a `K`-fixed smooth vector
-`v₀` of `σ.coind H.subtype` with `v₀ 1 = 1`, a `G`-equivariant map `Υ` from a smooth
-representation `ρ` into `(σ.coind H.subtype).smoothVectors`, a `K`-fixed vector `x`, and any test
-function `φ`, `(Υ (φ · x)) 1 = ((φ · v₀) 1) * (Υ x 1)`. -/
+/-- *Hecke eigenvalue through an intertwiner.* Under $`H \cdot K = G`, for a {lean}`K`-fixed smooth
+vector {lean}`v₀` of {lean}`σ.coind H.subtype` with $`v_0 1 = 1`, a {lean}`G`-equivariant map
+{lean}`Υ` from a smooth representation {lean}`ρ` into {lean}`(σ.coind H.subtype).smoothVectors`, a
+{lean}`K`-fixed vector {lean}`x`, and any test function {lean}`φ`,
+$`(\Upsilon(\varphi \cdot x))(1) = ((\varphi \cdot v_0)(1)) \cdot (\Upsilon(x, 1))`. -/
 theorem IntertwiningMap.val_one_integratedAction_eq_mul {V : Type*} [AddCommMonoid V] [Module A V]
     {ρ : Representation A G V} [ρ.IsSmooth]
     (Υ : ρ.IntertwiningMap (σ.coind H.subtype).smoothVectors.toRepresentation)

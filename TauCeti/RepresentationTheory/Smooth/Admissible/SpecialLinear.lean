@@ -11,39 +11,46 @@ public import TauCeti.RepresentationTheory.Smooth.Admissible
 import Mathlib.GroupTheory.NoncommCoprod
 import TauCeti.NumberTheory.LocalField.PowerSubgroup.Open
 import TauCeti.Topology.Algebra.Matrix.GeneralLinearGroup.Scalar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Restricting admissible representations from `GL n` to `SL n`
+# Restricting admissible representations from $`\operatorname{GL} n` to $`\operatorname{SL} n`
 
-Let `K` be a nonarchimedean local field and `n` a finite index type whose cardinality is nonzero in
-`K`, for instance `Fin 2` when `K` has characteristic zero. An admissible representation `ρ` of
-`GL n K` on which the scalar matrices near `1` act trivially, in particular one with a central
-character over a field, restricts to an admissible representation of `SL n K`.
+Let $`K` be a nonarchimedean local field and $`n` a finite index type whose cardinality is nonzero
+in $`K`, for instance {lean}`Fin 2` when $`K` has characteristic zero. An admissible representation
+$`\rho` of $`\operatorname{GL}(n, K)` on which the scalar matrices near $`1` act trivially, in
+particular one with a central character over a field, restricts to an admissible representation of
+$`\operatorname{SL}(n, K)`.
 
-The restriction of `ρ` along `SL n K → GL n K` is smooth because the inclusion is continuous; the
-point is the finiteness of `V^J` for a compact open subgroup `J` of `SL n K`, which is not the
-trace of a compact open subgroup of `GL n K`. Take a compact open subgroup `Z = U(K, i)` of `Kˣ`
-whose scalar matrices act trivially. Since the `n`-th power map of `Kˣ` is open at `1`
-(`TauCeti.nhds_one_le_map_pow`), the products `scalar n z * s` with `z ∈ Z` and `s ∈ J` form a
-neighbourhood of `1` in `GL n K`
-(`Matrix.GeneralLinearGroup.image_scalar_mul_image_toGL_mem_nhds_one`). As the scalars are central
-these products form a subgroup `Z · J`, which is therefore open, and it is compact as the image of
-`Z × J`. Every element of `Z · J` acts as an element of `J`, so `V^J = V^{Z · J}` is finitely
-generated (`Representation.IsAdmissible.comp_of_image_subset`).
+The restriction of $`\rho` along $`\operatorname{SL} n K \to \operatorname{GL} n K` is smooth
+because the inclusion is continuous; the point is the finiteness of $`V^J` for a compact open
+subgroup $`J` of $`\operatorname{SL}(n, K)`, which is not the trace of a compact open subgroup of
+$`\operatorname{GL}(n, K)`. Take a compact open subgroup $`Z = U(K, i)` of $`K^x` whose scalar
+matrices act trivially. Since the $`n`-th power map of $`K^x` is open at $`1`
+({name}`TauCeti.nhds_one_le_map_pow`), the products $`\operatorname{scalar}(n, z) \cdot s` with
+$`z \in Z` and $`s \in J` form a neighbourhood of $`1` in $`\operatorname{GL}(n, K)`
+({name}`Matrix.GeneralLinearGroup.image_scalar_mul_image_toGL_mem_nhds_one`). As the scalars are
+central these products form a subgroup $`Z \cdot J`, which is therefore open, and it is compact as
+the image of $`Z \times J`. Every element of $`Z \cdot J` acts as an element of $`J`, so
+$`V^J = V^{Z \cdot J}` is finitely generated
+({name}`Representation.IsAdmissible.comp_of_image_subset`).
 
-The hypothesis on `n` cannot be dropped. Over `K = 𝔽_p((t))` with `n = p`, the group
-`Q = Kˣ ⧸ (Kˣ)ᵖ` is infinite and compact, and `GL p K` acts on the locally constant functions on `Q`
-through translation by the determinant. That representation is admissible with trivial central
-character, but `SL p K` acts trivially on its infinite-dimensional space.
+The hypothesis on $`n` cannot be dropped. Over $`K = \mathbb{F}_p((t))` with $`n = p`, the group
+$`Q = K^x / (K^x)^p` is infinite and compact, and $`\operatorname{GL}(p, K)` acts on the locally
+constant functions on $`Q` through translation by the determinant. That representation is admissible
+with trivial central character, but $`\operatorname{SL}(p, K)` acts trivially on its
+infinite-dimensional space.
 
 ## Main results
 
-* `Representation.IsAdmissible.comp_toGL`: over a noetherian ring, if the scalar matrices near `1`
-  act trivially, the restriction of an admissible representation of `GL n K` to `SL n K` is
-  admissible.
-* `Representation.IsAdmissible.comp_toGL_of_forall_scalar_eq_smul`: over a field, the same for an
-  admissible representation on which every scalar matrix acts by a scalar, that is, one with a
-  central character.
+* {forward}`Representation.IsAdmissible.comp_toGL`: over a noetherian ring, if the scalar matrices
+  near $`1` act trivially, the restriction of an admissible representation of
+  $`\operatorname{GL}(n, K)` to $`\operatorname{SL}(n, K)` is admissible.
+* {forward}`Representation.IsAdmissible.comp_toGL_of_forall_scalar_eq_smul`: over a field, the same
+  for an admissible representation on which every scalar matrix acts by a scalar, that is, one with
+  a central character.
 
 ## References
 
@@ -61,9 +68,10 @@ namespace Representation
 variable {K V : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K] [AddCommGroup V] {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- **Admissibility on `SL n`.** Over a noetherian ring, let `ρ` be an admissible representation of
-`GL n K`, for a nonarchimedean local field `K` in which `Fintype.card n` is nonzero, on which the
-scalar matrices near `1` act trivially. Then its restriction to `SL n K` is admissible. -/
+/-- *Admissibility on $`\operatorname{SL} n`.* Over a noetherian ring, let {lean}`ρ` be an
+admissible representation of {lean}`GL n K`, for a nonarchimedean local field {lean}`K` in which
+{lean}`Fintype.card n` is nonzero, on which the scalar matrices near $`1` act trivially. Then its
+restriction to $`\operatorname{SL}(n, K)` is admissible. -/
 theorem IsAdmissible.comp_toGL {A : Type*} [CommRing A] [IsNoetherianRing A] [Module A V]
     (ρ : Representation A (GL n K) V) [IsAdmissible ρ] (hn : (Fintype.card n : K) ≠ 0)
     (hρ : ∀ᶠ z in 𝓝 (1 : Kˣ), ρ (GeneralLinearGroup.scalar n z) = 1) :
@@ -96,10 +104,11 @@ theorem IsAdmissible.comp_toGL {A : Type*} [CommRing A] [IsNoetherianRing A] [Mo
     rw [MonoidHom.comp_apply, hφp, map_mul, (hi hz : ρ (GeneralLinearGroup.scalar n z) = 1),
       one_mul]
 
-/-- **Admissibility on `SL n` with a central character.** Over a field `k`, let `ρ` be an
-admissible representation of `GL n K`, for a nonarchimedean local field `K` in which
-`Fintype.card n` is nonzero, on which each scalar matrix `scalar n z` acts by a scalar `χ z`. Then
-its restriction to `SL n K` is admissible. -/
+/-- *Admissibility on $`\operatorname{SL} n` with a central character.* Over a field {lean}`k`, let
+{lean}`ρ` be an admissible representation of {lean}`GL n K`, for a nonarchimedean local field
+{lean}`K` in which {lean}`Fintype.card n` is nonzero, on which each scalar matrix
+$`\operatorname{scalar}(n, z)` acts by a scalar $`\chi z`. Then its restriction to
+$`\operatorname{SL}(n, K)` is admissible. -/
 theorem IsAdmissible.comp_toGL_of_forall_scalar_eq_smul {k : Type*} [Field k] [Module k V]
     (ρ : Representation k (GL n K) V) [IsAdmissible ρ] (hn : (Fintype.card n : K) ≠ 0)
     (χ : Kˣ → k) (hχ : ∀ z, ρ (GeneralLinearGroup.scalar n z) = χ z • 1) :

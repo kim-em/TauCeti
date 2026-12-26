@@ -8,6 +8,8 @@ module
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Projective.Syzygy
 public import Mathlib.LinearAlgebra.DFinsupp
 
+set_option doc.verso true
+
 /-!
 # Quadratic projective presentations of zigzag simple modules
 
@@ -21,7 +23,7 @@ terms is asserted. The maps increase the unshifted degree by one; grading shifts
 The results concern the zigzag relation quotient, hence the ordinary zigzag algebra on every
 connected component with an edge. All fields, including characteristic two, are allowed.
 
-See Huerfano--Khovanov, *A category for the adjoint representation*, Section 3, for the
+See Huerfano--Khovanov, _A category for the adjoint representation_, Section 3, for the
 zigzag relations and projective modules.
 -/
 
@@ -35,12 +37,12 @@ variable (k : Type*) [Field k] {V : Type*} (G : SimpleGraph V) [Finite V]
 
 local notation "Z" => nonisolatedZigzagQuotient k G
 
-/-- The direct sum of the vertex projectives neighbouring `i`. In the quadratic presentation
+/-- The direct sum of the vertex projectives neighbouring {lean}`i`. In the quadratic presentation
 this term is shifted so that its vertex generators have degree one. -/
 abbrev ZigzagNeighborProjectives (i : V) :=
   Π₀ j : G.neighborSet i, zigzagProjective k G j.val
 
-/-- The first differential: in the summand at `j`, right multiplication by the arrow `i → j`. -/
+/-- The first differential: in the summand at $`j`, right multiplication by the arrow $`i \to j`. -/
 noncomputable def zigzagProjectiveArrowSum (i : V) :
     ZigzagNeighborProjectives k G i →ₗ[Z] zigzagProjective k G i := by
   classical
@@ -48,7 +50,7 @@ noncomputable def zigzagProjectiveArrowSum (i : V) :
     j.val).mp j.property⟩
 
 /-- The first differential restricted to one summand is the corresponding arrow map.
-The equality decision is supplied by the caller, as required by `DFinsupp.single`; the map
+The equality decision is supplied by the caller, as required by {name}`DFinsupp.single`; the map
 itself does not depend on that choice. -/
 @[simp]
 theorem zigzagProjectiveArrowSum_single (i : V) [DecidableEq (G.neighborSet i)]
@@ -59,8 +61,8 @@ theorem zigzagProjectiveArrowSum_single (i : V) [DecidableEq (G.neighborSet i)]
   classical
   exact DFinsupp.lsum_single ℕ _ _ _
 
-/-- Quadratic relation labels based at `i`: a nonreturning path `i → j → l`, or a pair
-of neighbours specifying the difference of the two backtracks at `i`. Ordered pairs are used;
+/-- Quadratic relation labels based at {lean}`i`: a nonreturning path $`i \to j \to l`, or a pair
+of neighbours specifying the difference of the two backtracks at {lean}`i`. Ordered pairs are used;
 they give a redundant, choice-free family of relations. -/
 abbrev ZigzagQuadraticRelationIndex (i : V) :=
   (Σ j : G.neighborSet i, {l : G.neighborSet j.val // l.val ≠ i}) ⊕
@@ -71,7 +73,7 @@ abbrev ZigzagQuadraticRelationIndex.vertex {i : V} : ZigzagQuadraticRelationInde
   | .inl r => r.2.val.val
   | .inr _ => i
 
-/-- The direct sum of vertex projectives indexed by the quadratic relations based at `i`.
+/-- The direct sum of vertex projectives indexed by the quadratic relations based at {lean}`i`.
 In the quadratic presentation this term is shifted so that its vertex generators have degree two. -/
 abbrev ZigzagQuadraticRelationProjectives (i : V) :=
   Π₀ r : ZigzagQuadraticRelationIndex G i, zigzagProjective k G r.vertex
@@ -436,8 +438,8 @@ private theorem arrowSum_section
         zigzagTrivialCoeff_zigzagVolume, Pi.zero_apply, zero_smul, sub_zero]
   exact LinearMap.congr_fun hfg x
 
-/-- **The first stage is exact:** the sum of all arrow maps has image the radical of `P_i`.
-This statement also applies to an `A₂` component; no branching assumption is needed. -/
+/-- *The first stage is exact:* the sum of all arrow maps has image the radical of $`P_i`.
+This statement also applies to an $`A_2` component; no branching assumption is needed. -/
 theorem range_zigzagProjectiveArrowSum
     (hns : ∀ v : V, ∃ w, G.Adj v w) (i : V) :
     LinearMap.range (zigzagProjectiveArrowSum k G i) =
@@ -461,16 +463,16 @@ theorem range_zigzagProjectiveArrowSum
     refine ⟨arrowSumSection k G hns i ⟨j, hj⟩ x, ?_⟩
     simp only [arrowSum_section, hzero, zero_smul, sub_zero]
 
-/-- The arrow-sum map and the quotient onto the simple head are exact at `P_i`. -/
+/-- The arrow-sum map and the quotient onto the simple head are exact at $`P_i`. -/
 theorem range_zigzagProjectiveArrowSum_eq_ker_toHead
     (hns : ∀ v : V, ∃ w, G.Adj v w) (i : V) :
     LinearMap.range (zigzagProjectiveArrowSum k G i) =
       LinearMap.ker (zigzagProjectiveToHead k G i) := by
   rw [range_zigzagProjectiveArrowSum k G hns i, ker_zigzagProjectiveToHead]
 
-/-- **The second quadratic stage is exact.** The local branching hypothesis says that every
-edge out of `i` has another incident edge at one of its endpoints; it excludes precisely an
-`A₂` component at `i`. No hypothesis of Koszulity or exactness is assumed. -/
+/-- *The second quadratic stage is exact.* The local branching hypothesis says that every
+edge out of {lean}`i` has another incident edge at one of its endpoints; it excludes precisely an
+$`A_2` component at {lean}`i`. No hypothesis of Koszulity or exactness is assumed. -/
 theorem range_zigzagProjectiveQuadraticDifferential_eq_ker
     (hns : ∀ v : V, ∃ w, G.Adj v w) (i : V)
     (hbranch : ∀ j : G.neighborSet i,

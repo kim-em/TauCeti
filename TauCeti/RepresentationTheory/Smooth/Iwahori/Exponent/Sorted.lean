@@ -25,39 +25,53 @@ import TauCeti.RepresentationTheory.Smooth.Iwahori.UOperatorBijective
 import TauCeti.RepresentationTheory.Smooth.UOperator.Eigencharacter
 import TauCeti.RepresentationTheory.Smooth.UOperator.Iwahori
 import TauCeti.RingTheory.Valuation.ValuationSubring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Sorted pro-`p` Iwahori eigenvectors of unitary representations
+# Sorted pro-$`p` Iwahori eigenvectors of unitary representations
 
-Let `K` be a discretely valued field (`Valued K ℤᵐ⁰`) with valuation subring `𝒪`, uniformizer `ϖ`
-and finite residue field of cardinality `q`, let `δ` be a character of `Kˣ` trivial on units with
-`q * δ ϖ = 1`, and let `ρ` be a smooth complex representation of `GL_N(K)` carrying a
-`ρ`-invariant anisotropic sesquilinear form `B` (for instance a unitary representation). Let
-`x ≠ 0` be fixed by the pro-`p` Iwahori subgroup `I₁`, let the unit diagonal matrices act on `x` by
-`τ`, let every permutation matrix whose permutation preserves the values of `τ` on units act on `x`
-by a scalar, and let the `I₁`-invariants of the cyclic subrepresentation of `x` be finite
-dimensional. Then there are characters `θ i` of `Kˣ` such that
+Let $`K` be a discretely valued field ({name}`Valued` over $`\mathbb{Z}^{m0}`) with valuation
+subring $`\mathcal{O}`, uniformizer $`\varpi` and finite residue field of cardinality $`q`,
+let $`\delta` be a character of
+$`K^x` trivial on units with $`q \cdot \delta(\varpi) = 1`, and let $`\rho` be a smooth complex
+representation of $`\operatorname{GL}_N(K)` carrying a $`\rho`-invariant anisotropic sesquilinear
+form $`B` (for instance a unitary representation). Let $`x \ne 0` be fixed by the pro-$`p` Iwahori
+subgroup $`I_1`, let the unit diagonal matrices act on $`x` by $`\tau`, let every permutation matrix
+whose permutation preserves the values of $`\tau` on units act on $`x` by a scalar, and let the
+$`I_1`-invariants of the cyclic subrepresentation of $`x` be finite dimensional. Then there are
+characters $`\theta i` of $`K^x` such that
 
-* some pro-`p` Iwahori exponent for `normalizedTorusChar δ θ` does not vanish at `x`,
-* `θ i ε = τ (Pi.mulSingle i ε)` for every unit `ε`, and
-* for some permutation `σ` the absolute values `‖θ (σ i) ϖ‖` do not increase in `i`, and the cyclic
-  subrepresentation of `x` contains a nonzero `I₁`-invariant joint eigenvector of the `U`-operators
-  for `normalizedTorusChar δ (θ ∘ σ)`.
+* some pro-$`p` Iwahori exponent for $`\operatorname{normalizedTorusChar}(\delta, \theta)` does not
+  vanish at $`x`,
+* $`\theta(i)(\varepsilon) = \tau(m)`, where $`m` is {name}`Pi.mulSingle` applied to $`i` and
+  $`\varepsilon` for every unit $`\varepsilon`, and
+* for some permutation $`\sigma` the absolute values $`\|\theta (\sigma i) \varpi\|` do not increase
+  in $`i`, and the cyclic subrepresentation of $`x` contains a nonzero $`I_1`-invariant joint
+  eigenvector of the $`U`-operators for
+  $`\operatorname{normalizedTorusChar}(\delta, \theta \circ \sigma)`.
 
 ## Main results
 
-* `Representation.exists_antitone_normalizedTorusChar_uOperator_eigenvector`: the statement above.
+* {forward}`Representation.exists_antitone_normalizedTorusChar_uOperator_eigenvector`: the statement
+  above.
 
 ## References
 
-* W. Casselman, *The unramified principal series of `p`-adic groups. I. The spherical function*,
-  Compositio Math. **40** (1980), 387–406.
-* T. J. Haines, R. E. Kottwitz, and A. Prasad, *Iwahori–Hecke algebras*,
+* W. Casselman, _The unramified principal series of $`p`-adic groups. I. The spherical function_,
+  Compositio Math. *40* (1980), 387–406.
+* T. J. Haines, R. E. Kottwitz, and A. Prasad, _Iwahori–Hecke algebras_,
   arXiv:math/0309168, §1.
-* Ported from `New.exists_sorted_isIwahoriEigen_of_diagGL_smul` in
-  `src/Lib/LocalGL/Iwahori/SortedExponents.lean` of leanprover-community/riemann-hypothesis
-  (https://github.com/leanprover-community/riemann-hypothesis at commit `bc0e48a9c6`, Apache 2.0,
-  descended from https://github.com/lsernau/grh-lean).
+* Ported from the source's theorem on sorted Iwahori eigenvectors for the diagonal action in
+  [src/Lib/LocalGL/Iwahori/SortedExponents.lean][SortedExponents] of
+  leanprover-community/riemann-hypothesis
+  (https://github.com/leanprover-community/riemann-hypothesis at commit
+  [bc0e48a9c6][riemannhypothesis-bc0e48a], Apache 2.0, descended from
+  https://github.com/lsernau/grh-lean).
+
+[SortedExponents]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/LocalGL/Iwahori/SortedExponents.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -66,7 +80,8 @@ open Matrix WithZero
 
 namespace Representation
 
-/-- If `ε` has valuation `1`, so does every entry of `Pi.mulSingle i ε`. -/
+/-- If {lean}`ε` has valuation $`1`, so does every entry of {lean}`(Pi.mulSingle i ε : Fin N → Kˣ)`.
+-/
 private theorem valued_mulSingle_eq_one {K : Type*} [Field K] [Valued K ℤᵐ⁰] {N : ℕ} (i : Fin N)
     {ε : Kˣ} (hε : Valued.v (ε : K) = 1) (j : Fin N) :
     Valued.v ((Pi.mulSingle (M := fun _ ↦ Kˣ) i ε j : Kˣ) : K) = 1 := by
@@ -82,8 +97,8 @@ variable {K V : Type*} [Field K] [Valued K ℤᵐ⁰] [AddCommGroup V] [Module �
     ((TauCeti.iwahoriOne (Fin N) (Valued.v (R := K)).valuationSubring).map
       (GeneralLinearGroup.map (algebraMap _ K)))}
 
-/-- A uniformizer `ϖ` gives a strictly dominant diagonal `s` whose pro-`p` Iwahori `U`-operator is
-bijective on the `I₁`-invariants. -/
+/-- A uniformizer {lean}`ϖ` gives a strictly dominant diagonal $`s` whose pro-$`p` Iwahori
+$`U`-operator is bijective on the $`I_1`-invariants. -/
 private theorem exists_strictMono_iwahoriUOperatorHom_bijective_of_valued_eq
     {ϖ : Kˣ} (hϖ : Valued.v (ϖ : K) = exp (-1)) :
     ∃ (s : Fin N → Kˣ) (hs : StrictMono fun i ↦
@@ -100,9 +115,10 @@ private theorem exists_strictMono_iwahoriUOperatorHom_bijective_of_valued_eq
     rw [← hequiv.le_iff_le, hϖ]
     exact TauCeti.lt_one_iff_le_exp_neg_one.mp hz
 
-/-- The cyclic subrepresentation of an `I₁`-fixed `x ≠ 0` on which the unit diagonal matrices act
-by `τ` contains a nonzero joint eigenvector of the `U`-operators whose eigencharacter is
-`normalizedTorusChar δ θ`, for characters `θ i` of `Kˣ` agreeing with `τ` on units. -/
+/-- The cyclic subrepresentation of an $`I_1`-fixed $`x \ne 0` on which the unit diagonal matrices
+act by {lean}`τ` contains a nonzero joint eigenvector of the $`U`-operators whose eigencharacter is
+$`\operatorname{normalizedTorusChar}(\delta, \theta)`, for characters $`\theta i` of $`K^x` agreeing
+with {lean}`τ` on units. -/
 private theorem exists_normalizedTorusChar_uOperator_eigenvector
     (δ : Kˣ →* ℂˣ) (hδ_one : ∀ u : Kˣ, Valued.v (u : K) = 1 → δ u = 1) {s : Fin N → Kˣ}
     (hs : StrictMono fun i ↦ (Valued.v (R := K)).valuationSubring.valuation (s i : K))
@@ -165,8 +181,9 @@ private theorem exists_normalizedTorusChar_uOperator_eigenvector
     rw [Valuation.dominantDiagChar_diagGL, MonoidHom.comp_apply, hξθ]
     simpa using hy_eig ⟨t', (TauCeti.mem_dominantTorus_iff _ _).mpr ht'⟩
 
-/-- An exponent for `normalizedTorusChar δ θ`, with `θ i` agreeing with `τ` on units, that does
-not vanish on the cyclic subrepresentation of `x` does not vanish at `x`. -/
+/-- An exponent for $`\operatorname{normalizedTorusChar}(\delta, \theta)`, with $`\theta i` agreeing
+with {lean}`τ` on units, that does not vanish on the cyclic subrepresentation of {lean}`x` does not
+vanish at {lean}`x`. -/
 private theorem map_ne_zero_of_isExponent_normalizedTorusChar
     (δ : Kˣ →* ℂˣ) {ϖ : Kˣ} (hϖ : Valued.v (ϖ : K) = exp (-1))
     (hδ_one : ∀ u : Kˣ, Valued.v (u : K) = 1 → δ u = 1)
@@ -224,16 +241,19 @@ private theorem map_ne_zero_of_isExponent_normalizedTorusChar
       rwa [hχ_unit, hχ_unit] at h)
     hw hw_ne
 
-/-- Let `ρ` be a smooth complex representation of `GL_N(K)` with a `ρ`-invariant anisotropic
-sesquilinear form `B`, `ϖ` a uniformizer, and `δ` a character of `Kˣ` trivial on units with
-`q * δ ϖ = 1`. Let `x ≠ 0` be fixed by `I₁`, let the unit diagonal matrices act on `x` by `τ`, let
-every permutation matrix whose permutation preserves `τ` on units act on `x` by a scalar, and let
-the `I₁`-invariants of the cyclic subrepresentation of `x` be finite dimensional. Then there are
-characters `θ i` of `Kˣ` with `θ i ε = τ (Pi.mulSingle i ε)` for units `ε`, a pro-`p` Iwahori
-exponent for `normalizedTorusChar δ θ` not vanishing at `x`, and a permutation `σ` with
-`‖θ (σ i) ϖ‖` non-increasing such that the cyclic subrepresentation of `x` contains a nonzero
-`I₁`-invariant `y` with `U_t y = normalizedTorusChar δ (θ ∘ σ) t • y` for every dominant diagonal
-`t`. -/
+/-- Let {lean}`ρ` be a smooth complex representation of $`\operatorname{GL}_N(K)` with a
+{lean}`ρ`-invariant anisotropic sesquilinear form {lean}`B`, {lean}`ϖ` a uniformizer, and {lean}`δ`
+a character of $`K^x` trivial on units with $`q \cdot \delta(\varpi) = 1`. Let $`x \ne 0` be fixed
+by $`I_1`, let the unit diagonal matrices act on {lean}`x` by {lean}`τ`, let every permutation
+matrix whose permutation preserves {lean}`τ` on units act on {lean}`x` by a scalar, and let the
+$`I_1`-invariants of the cyclic subrepresentation of {lean}`x` be finite dimensional. Then there are
+characters $`\theta i` of $`K^x` with $`\theta(i)(\varepsilon) = \tau(m)`, where $`m` is
+{name}`Pi.mulSingle` applied to $`i` and $`\varepsilon` for units $`\varepsilon`, a pro-$`p` Iwahori
+exponent for $`\operatorname{normalizedTorusChar}(\delta, \theta)` not vanishing at {lean}`x`, and a
+permutation $`\sigma` with $`\|\theta (\sigma i) \varpi\|` non-increasing such that the cyclic
+subrepresentation of {lean}`x` contains a nonzero $`I_1`-invariant $`y` with
+$`U_t(y) = \operatorname{normalizedTorusChar}(\delta, \theta \circ \sigma, t) \cdot y` for every
+dominant diagonal $`t`. -/
 theorem exists_antitone_normalizedTorusChar_uOperator_eigenvector
     (δ : Kˣ →* ℂˣ) {ϖ : Kˣ} (hϖ : Valued.v (ϖ : K) = exp (-1))
     (hδ_one : ∀ u : Kˣ, Valued.v (u : K) = 1 → δ u = 1)

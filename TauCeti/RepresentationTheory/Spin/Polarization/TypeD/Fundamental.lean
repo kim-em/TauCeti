@@ -9,17 +9,20 @@ import TauCeti.Algebra.Lie.HighestWeight.Irreducible
 public import TauCeti.Algebra.Lie.HighestWeight.Verma
 import TauCeti.RepresentationTheory.Spin.Polarization.Irreducible
 public import TauCeti.RepresentationTheory.Spin.Polarization.TypeD.HighestWeight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The type-D half-spin fundamental representations
 
-The two half-spin modules of the split type-`Dₙ` Lie algebra are the irreducible highest-weight
-modules at the two fork nodes. The all-coordinate exterior vector has the fork weight at node
-`0` of `CartanMatrix.D n` (the terminal node in Bourbaki's numbering), while erasing its final
-coordinate gives the fork weight at node `1` (Bourbaki's penultimate node). Their exterior degrees
-determine which half-spin module contains them: in even rank the node-`0` weight belongs to `S⁺`
-and the node-`1` weight to `S⁻`; in odd rank the assignment is reversed. The theorem names keep
-Bourbaki's `terminal` and `penultimate`.
+The two half-spin modules of the split type-$`D_n` Lie algebra are the irreducible highest-weight
+modules at the two fork nodes. The all-coordinate exterior vector has the fork weight at node $`0`
+of {forward_lean}`CartanMatrix.D n` (the terminal node in Bourbaki's numbering), while erasing its
+final coordinate gives the fork weight at node $`1` (Bourbaki's penultimate node). Their exterior
+degrees determine which half-spin module contains them: in even rank the node-$`0` weight belongs to
+$`S^+` and the node-$`1` weight to $`S^-`; in odd rank the assignment is reversed. The theorem names
+keep Bourbaki's _terminal_ and _penultimate_.
 
 This file packages those identifications as Lie-module equivalences with the canonical irreducible
 quotients of the corresponding Verma modules. The equivalences are noncanonical, so the results
@@ -28,19 +31,19 @@ identification itself uses uniqueness of irreducible highest-weight modules.
 
 ## Main results
 
-* `nonempty_lieModuleEquiv_typeDSpinPlus_irreducibleQuotient_terminal_of_even`
-  identifies `S⁺` with the terminal-fork irreducible in even rank.
-* `nonempty_lieModuleEquiv_typeDSpinMinus_irreducibleQuotient_terminal_of_odd`
-  identifies `S⁻` with the terminal-fork irreducible in odd rank.
-* `nonempty_lieModuleEquiv_typeDSpinPlus_irreducibleQuotient_penultimate_of_odd`
-  identifies `S⁺` with the penultimate-fork irreducible in odd rank.
-* `nonempty_lieModuleEquiv_typeDSpinMinus_irreducibleQuotient_penultimate_of_even`
-  identifies `S⁻` with the penultimate-fork irreducible in even rank.
+* {forward (full := TauCeti.SpinPolarizationData.nonempty_lieModuleEquiv_typeDSpinPlus_irreducibleQuotient_terminal_of_even)}`nonempty_lieModuleEquiv_typeDSpinPlus_irreducibleQuotient_terminal_of_even`
+  identifies $`S^+` with the terminal-fork irreducible in even rank.
+* {forward (full := TauCeti.SpinPolarizationData.nonempty_lieModuleEquiv_typeDSpinMinus_irreducibleQuotient_terminal_of_odd)}`nonempty_lieModuleEquiv_typeDSpinMinus_irreducibleQuotient_terminal_of_odd`
+  identifies $`S^-` with the terminal-fork irreducible in odd rank.
+* {forward (full := TauCeti.SpinPolarizationData.nonempty_lieModuleEquiv_typeDSpinPlus_irreducibleQuotient_penultimate_of_odd)}`nonempty_lieModuleEquiv_typeDSpinPlus_irreducibleQuotient_penultimate_of_odd`
+  identifies $`S^+` with the penultimate-fork irreducible in odd rank.
+* {forward (full := TauCeti.SpinPolarizationData.nonempty_lieModuleEquiv_typeDSpinMinus_irreducibleQuotient_penultimate_of_even)}`nonempty_lieModuleEquiv_typeDSpinMinus_irreducibleQuotient_penultimate_of_even`
+  identifies $`S^-` with the penultimate-fork irreducible in even rank.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate IV.
-* W. Fulton and J. Harris, *Representation Theory: A First Course* (1991), Section 20.2.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate IV.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_ (1991), Section 20.2.
 -/
 
 public section
@@ -59,7 +62,7 @@ variable {K : Type u} [Field K] [CharZero K]
   {n : ℕ} (b : Module.Basis (Fin n) K P.W) [Invertible (2 : K)]
 
 /-- In even rank, the positive half-spin module is the irreducible highest-weight module at the
-fork node `0`. -/
+fork node $`0`. -/
 theorem nonempty_lieModuleEquiv_typeDSpinPlus_irreducibleQuotient_terminal_of_even
     (hn : 4 ≤ n) (hline : P.line = ⊥) (heven : Even n) :
     letI := TypeDStd.isKilling_typeD (K := K) n hn
@@ -87,7 +90,7 @@ theorem nonempty_lieModuleEquiv_typeDSpinPlus_irreducibleQuotient_terminal_of_ev
     (isHighestWeightVector_irreducibleQuotientGenerator _ _)
 
 /-- In odd rank, the negative half-spin module is the irreducible highest-weight module at the
-fork node `0`. -/
+fork node $`0`. -/
 theorem nonempty_lieModuleEquiv_typeDSpinMinus_irreducibleQuotient_terminal_of_odd
     (hn : 4 ≤ n) (hline : P.line = ⊥) (hodd : Odd n) :
     letI := TypeDStd.isKilling_typeD (K := K) n hn
@@ -120,7 +123,7 @@ theorem nonempty_lieModuleEquiv_typeDSpinMinus_irreducibleQuotient_terminal_of_o
     (isHighestWeightVector_irreducibleQuotientGenerator _ _)
 
 /-- In odd rank, the positive half-spin module is the irreducible highest-weight module at the
-fork node `1`. -/
+fork node $`1`. -/
 theorem nonempty_lieModuleEquiv_typeDSpinPlus_irreducibleQuotient_penultimate_of_odd
     (hn : 4 ≤ n) (hline : P.line = ⊥) (hodd : Odd n) :
     letI := TypeDStd.isKilling_typeD (K := K) n hn
@@ -149,7 +152,7 @@ theorem nonempty_lieModuleEquiv_typeDSpinPlus_irreducibleQuotient_penultimate_of
     (isHighestWeightVector_irreducibleQuotientGenerator _ _)
 
 /-- In even rank, the negative half-spin module is the irreducible highest-weight module at the
-fork node `1`. -/
+fork node $`1`. -/
 theorem nonempty_lieModuleEquiv_typeDSpinMinus_irreducibleQuotient_penultimate_of_even
     (hn : 4 ≤ n) (hline : P.line = ⊥) (heven : Even n) :
     letI := TypeDStd.isKilling_typeD (K := K) n hn

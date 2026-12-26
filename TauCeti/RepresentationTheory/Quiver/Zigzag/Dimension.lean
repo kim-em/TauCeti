@@ -10,6 +10,9 @@ public import Mathlib.LinearAlgebra.Basis.Prod
 public import Mathlib.RingTheory.Finiteness.Prod
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Basis
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Componentwise.Decomposition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dimension of the componentwise zigzag algebra
@@ -21,7 +24,7 @@ twice the number of vertices plus twice the number of edges.
 
 Counting the vertex–arrow–volume basis of the public algebra gives the uniform formula
 
-```text
+```
 dim_k Z_k(G) = 2 |V(G)| + 2 |E(G)|
 ```
 
@@ -31,14 +34,15 @@ coefficient ring by dual numbers on singleton components restores the missing vo
 
 ## Main results
 
-* `TauCeti.finrank_zigzagComponentAlgebra`: the dimension of one component factor.
-* `TauCeti.finrank_zigzagAlgebra`: the dimension of the public componentwise zigzag algebra.
-* `TauCeti.finrank_zigzagAlgebra_A1`: the rank-one zigzag algebra has dimension two.
+* {forward}`TauCeti.finrank_zigzagComponentAlgebra`: the dimension of one component factor.
+* {forward}`TauCeti.finrank_zigzagAlgebra`: the dimension of the public componentwise zigzag
+  algebra.
+* {forward}`TauCeti.finrank_zigzagAlgebra_A1`: the rank-one zigzag algebra has dimension two.
 
 ## References
 
-See Huerfano--Khovanov, *A category for the adjoint representation*, Section 3, and
-Ehrig--Tubbenhauer, *Algebraic properties of zigzag algebras*, Section 2.
+See Huerfano--Khovanov, _A category for the adjoint representation_, Section 3, and
+Ehrig--Tubbenhauer, _Algebraic properties of zigzag algebras_, Section 2.
 -/
 
 public section
@@ -145,8 +149,8 @@ section Dimension
 
 variable [CommRing k] [Nontrivial k] [Fintype V] [DecidableRel G.Adj]
 
-/-- **Dimension of the public zigzag algebra.**  For every finite simple graph, including graphs
-with isolated vertices, `dim Z(G) = 2|V| + 2|E|`.  Every vertex contributes an idempotent and a
+/-- *Dimension of the public zigzag algebra.*  For every finite simple graph, including graphs
+with isolated vertices, $`\dim Z(G) = 2|V| + 2|E|`.  Every vertex contributes an idempotent and a
 volume class, while every undirected edge contributes its two orientations. -/
 @[simp]
 theorem finrank_zigzagAlgebra :
@@ -157,7 +161,7 @@ theorem finrank_zigzagAlgebra :
   ring
 
 /-- The public zigzag algebra of the one-vertex graph has dimension two.  This is the dimension
-check for the `A₁` convention: its unique component is the dual numbers, not the coefficient
+check for the $`A_1` convention: its unique component is the dual numbers, not the coefficient
 field produced by the uniform path quotient. -/
 theorem finrank_zigzagAlgebra_A1 :
     Module.finrank k (zigzagAlgebra k (⊥ : SimpleGraph (Fin 1))) = 2 := by

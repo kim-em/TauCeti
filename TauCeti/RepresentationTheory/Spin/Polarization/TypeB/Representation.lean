@@ -8,25 +8,29 @@ module
 public import Mathlib.Algebra.Lie.UniversalEnveloping
 public import TauCeti.RepresentationTheory.Spin.Polarization.CliffordAction
 public import TauCeti.RepresentationTheory.Spin.Polarization.TypeB.RootGenerators
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The type-B spin representation of an odd polarization
 
-`TauCeti.SpinPolarizationData.typeBQuadraticEquiv` identifies the split type-`B` matrix Lie
-algebra `LieAlgebra.Orthogonal.typeB ι K` with the quadratic elements of the Clifford algebra of
-an odd polarization, and those act on the spinor module `ExteriorAlgebra K P.W` through
-`TauCeti.SpinPolarizationData.spinAction`. Composing the two gives the **spin representation** of
-the type-`B` matrix algebra, which this file assembles and extends to the universal enveloping
-algebra.
+{name}`TauCeti.SpinPolarizationData.typeBQuadraticEquiv` identifies the split type-$`B` matrix Lie
+algebra $`\operatorname{typeB}(\iota, K)` with the quadratic elements of the Clifford algebra of an
+odd polarization, and those act on the spinor module {name}`ExteriorAlgebra` $`K` of
+{name}`TauCeti.SpinPolarizationData.W` of $`P` through
+{name (scope := "TauCeti.RepresentationTheory.Spin.Polarization.CliffordAction")}`TauCeti.SpinPolarizationData.spinAction`.
+Composing the two gives the *spin representation* of the type-$`B` matrix algebra, which this file
+assembles and extends to the universal enveloping algebra.
 
 The numbered root and coroot generators are read through their Clifford realizations in
-`TauCeti/RepresentationTheory/Spin/Polarization/TypeB/RootGenerators.lean`; this file also records
-the field-generic actions of the root operators on the exterior basis: a difference-root operator
-contracts one coordinate and creates another, the represented simple-root operators are square-zero,
-and the simple-root operators move the exterior vacuum and singletons. The integrality of that
-action is the subject of `TauCeti/RepresentationTheory/Spin/Polarization/TypeB/KostantLattice.lean`.
-Nothing here is specific to `ℚ`: any field in which `2` is invertible carries the same
-representation.
+{module}`TauCeti.RepresentationTheory.Spin.Polarization.TypeB.RootGenerators`; this file also
+records the field-generic actions of the root operators on the exterior basis: a difference-root
+operator contracts one coordinate and creates another, the represented simple-root operators are
+square-zero, and the simple-root operators move the exterior vacuum and singletons. The integrality
+of that action is the subject of
+{module -checked}`TauCeti.RepresentationTheory.Spin.Polarization.TypeB.KostantLattice`. Nothing here
+is specific to $`\mathbb{Q}`: any field in which $`2` is invertible carries the same representation.
 
 The enveloping-algebra extension is what the Chevalley--Demazure construction consumes, since
 divided powers of root vectors and binomial coefficients in coroots live in the enveloping
@@ -34,26 +38,30 @@ algebra and not in the Lie algebra.
 
 ## Main declarations
 
-* `TauCeti.SpinPolarizationData.typeBSpinLieRep`: the spin representation of the split type-`B`
-  matrix Lie algebra.
-* `TauCeti.SpinPolarizationData.typeBSpinLieRep_apply`: its value on a matrix.
-* `TauCeti.SpinPolarizationData.typeBSpinRep`: its extension to the universal enveloping algebra.
-* `TauCeti.SpinPolarizationData.typeBSpinRep_ι`: the extension evaluated on a Lie generator.
-* `TauCeti.SpinPolarizationData.typeBSpinRep_differenceRootGenerator_apply`: a difference-root
-  operator contracts one exterior coordinate and creates another.
-* `TauCeti.SpinPolarizationData.typeBSpinRep_simpleRootGenerator_sq`: the represented simple-root
-  operators are square-zero.
-* `typeBSpinRep_simpleRootGenerator_last_exteriorBasis_empty` and
-  `typeBSpinRep_simpleNegativeRootGenerator_last_exteriorBasis_singleton`:
+* {forward}`TauCeti.SpinPolarizationData.typeBSpinLieRep`: the spin representation of the split
+  type-$`B` matrix Lie algebra.
+* {forward}`TauCeti.SpinPolarizationData.typeBSpinLieRep_apply`: its value on a matrix.
+* {forward}`TauCeti.SpinPolarizationData.typeBSpinRep`: its extension to the universal enveloping
+  algebra.
+* {forward}`TauCeti.SpinPolarizationData.typeBSpinRep_ι`: the extension evaluated on a Lie
+  generator.
+* {forward}`TauCeti.SpinPolarizationData.typeBSpinRep_differenceRootGenerator_apply`: a
+  difference-root operator contracts one exterior coordinate and creates another.
+* {forward}`TauCeti.SpinPolarizationData.typeBSpinRep_simpleRootGenerator_sq`: the represented
+  simple-root operators are square-zero.
+* {forward (full := TauCeti.SpinPolarizationData.typeBSpinRep_simpleRootGenerator_last_exteriorBasis_empty)}`typeBSpinRep_simpleRootGenerator_last_exteriorBasis_empty`
+  and
+  {forward (full := TauCeti.SpinPolarizationData.typeBSpinRep_simpleNegativeRootGenerator_last_exteriorBasis_singleton)}`typeBSpinRep_simpleNegativeRootGenerator_last_exteriorBasis_singleton`:
   the terminal root actions on the exterior vacuum and final singleton.
-* `typeBSpinRep_simpleRootGenerator_castSucc_exteriorBasis_singleton` and
-  `typeBSpinRep_simpleNegativeRootGenerator_castSucc_exteriorBasis_singleton`: the nonterminal
-  simple-root actions on exterior singletons.
+* {forward (full := TauCeti.SpinPolarizationData.typeBSpinRep_simpleRootGenerator_castSucc_exteriorBasis_singleton)}`typeBSpinRep_simpleRootGenerator_castSucc_exteriorBasis_singleton`
+  and
+  {forward (full := TauCeti.SpinPolarizationData.typeBSpinRep_simpleNegativeRootGenerator_castSucc_exteriorBasis_singleton)}`typeBSpinRep_simpleNegativeRootGenerator_castSucc_exteriorBasis_singleton`:
+  the nonterminal simple-root actions on exterior singletons.
 
 ## References
 
-* C. Chevalley, *The Algebraic Theory of Spinors*, Chapter II.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §17.
+* C. Chevalley, _The Algebraic Theory of Spinors_, Chapter II.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §17.
 -/
 
 public section
@@ -72,14 +80,14 @@ variable {K : Type u} [Field K] {V : Type v} [AddCommGroup V] [Module K V]
   {Q : QuadraticForm K V} (P : SpinPolarizationData Q) {ι : Type*} [Fintype ι] [DecidableEq ι]
   (b : Module.Basis ι K P.W) (z : P.line) (hz : Q (z : V) = 1) [Invertible (2 : K)]
 
-/-- The type-`B` matrix Lie algebra acting on the spinor module through the quadratic Clifford
+/-- The type-$`B` matrix Lie algebra acting on the spinor module through the quadratic Clifford
 realization associated to an odd polarization. -/
 noncomputable def typeBSpinLieRep :
     LieAlgebra.Orthogonal.typeB ι K →ₗ⁅K⁆ Module.End K (ExteriorAlgebra K P.W) :=
   (spinAction Q P).toLieHom.comp <|
     (quadraticLieSubalgebra Q).incl.comp (P.typeBQuadraticEquiv b z hz).toLieHom
 
-/-- The spin representation sends a type-`B` matrix to the spin action of its quadratic Clifford
+/-- The spin representation sends a type-$`B` matrix to the spin action of its quadratic Clifford
 realization. -/
 @[simp]
 theorem typeBSpinLieRep_apply (x : LieAlgebra.Orthogonal.typeB ι K) :
@@ -89,7 +97,7 @@ theorem typeBSpinLieRep_apply (x : LieAlgebra.Orthogonal.typeB ι K) :
     AlgHom.toLieHom_apply]
   rfl
 
-/-- The type-`B` spin representation extended to the universal enveloping algebra. -/
+/-- The type-$`B` spin representation extended to the universal enveloping algebra. -/
 noncomputable def typeBSpinRep :
     _root_.UniversalEnvelopingAlgebra K (LieAlgebra.Orthogonal.typeB ι K) →ₐ[K]
       Module.End K (ExteriorAlgebra K P.W) :=
@@ -106,8 +114,8 @@ theorem typeBSpinRep_ι (x : LieAlgebra.Orthogonal.typeB ι K) :
   rw [typeBSpinRep, _root_.UniversalEnvelopingAlgebra.lift_ι_apply',
     P.typeBSpinLieRep_apply b z hz]
 
-/-- The difference-root operator indexed by distinct coordinates `i` and `j` contracts the `j`-th
-exterior coordinate and then creates the `i`-th one. -/
+/-- The difference-root operator indexed by distinct coordinates {lean}`i` and {lean}`j` contracts
+the {lean}`j`-th exterior coordinate and then creates the {lean}`i`-th one. -/
 theorem typeBSpinRep_differenceRootGenerator_apply (i j : ι) (hij : i ≠ j)
     (x : ExteriorAlgebra K P.W) :
     P.typeBSpinRep b z hz

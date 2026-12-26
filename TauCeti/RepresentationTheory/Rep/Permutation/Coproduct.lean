@@ -9,25 +9,29 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Products
 public import Mathlib.CategoryTheory.Monoidal.Limits.Preserves
 public import TauCeti.GroupTheory.GroupAction.Orbit.Sigma
 public import TauCeti.RepresentationTheory.Rep.OfMulAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Permutation representations of disjoint unions and tensor products
 
-The permutation representation `k[X]` takes disjoint unions to coproducts. The union can have any
-index type, and the acting object can be a monoid. For a group, `X` is the disjoint union of its
-orbits, so `k[X]` is the coproduct of the representations `k[G • x i]` for every family `x` of
-representatives of the orbits. Tensoring with a representation `M` preserves this coproduct,
-so `k[X] ⊗ M` is the coproduct of the representations `k[G • x i] ⊗ M`.
+The permutation representation $`k[X]` takes disjoint unions to coproducts. The union can have any
+index type, and the acting object can be a monoid. For a group, $`X` is the disjoint union of its
+orbits, so $`k[X]` is the coproduct of the representations $`k[G \cdot x i]` for every family $`x`
+of representatives of the orbits. Tensoring with a representation $`M` preserves this coproduct, so
+$`k[X] \otimes M` is the coproduct of the representations $`k[G \cdot x i] \otimes M`.
 
-`TauCeti.ofMulActionSumEquiv` is the case of two pieces, as an equivalence with a product.
+{name}`TauCeti.ofMulActionSumEquiv` is the case of two pieces, as an equivalence with a product.
 
 ## Main definitions
 
-* `TauCeti.isColimitOfMulActionCofan`: if equivariant maps `f i : Y i → X` give a bijection from
-  the disjoint union of the `Y i` to `X`, then `k[X]` is the coproduct of the `k[Y i]`.
-* `TauCeti.isColimitOrbitCofan`: `k[X]` is the coproduct of the permutation representations of the
-  orbits of a family of representatives.
-* `Rep.isColimitOrbitTensorCofan`: the orbit coproduct after tensoring with `M`.
+* {forward}`TauCeti.isColimitOfMulActionCofan`: if equivariant maps $`f i : Y i \to X` give a
+  bijection from the disjoint union of the $`Y i` to $`X`, then $`k[X]` is the coproduct of the
+  $`k[Y i]`.
+* {forward}`TauCeti.isColimitOrbitCofan`: $`k[X]` is the coproduct of the permutation
+  representations of the orbits of a family of representatives.
+* {forward}`Rep.isColimitOrbitTensorCofan`: the orbit coproduct after tensoring with $`M`.
 -/
 
 public section
@@ -42,9 +46,9 @@ universe u v w w'
 
 variable (k : Type u) [Ring k] {G : Type v} {ι : Type w'} {X : Type w}
 
-/-- **The permutation representation of a disjoint union is the coproduct.** If the equivariant maps
-`f i : Y i → X` together give a bijection from the disjoint union of the `Y i` to `X`, then `k[X]`
-is the coproduct of the representations `k[Y i]`. -/
+/-- *The permutation representation of a disjoint union is the coproduct.* If the equivariant maps
+$`f i : Y i \to X` together give a bijection from the disjoint union of the $`Y i` to {lean}`X`,
+then $`k[X]` is the coproduct of the representations $`k[Y i]`. -/
 def isColimitOfMulActionCofan [Monoid G] [MulAction G X] {Y : ι → Type w}
     [∀ i, MulAction G (Y i)] (f : ∀ i, Y i →[G] X)
     (hf : Function.Bijective fun y : Σ i, Y i ↦ f y.1 y.2) :
@@ -75,9 +79,9 @@ def isColimitOfMulActionCofan [Monoid G] [MulAction G X] {Y : ι → Type w}
       have h := congr(($(hm i)).hom (MonoidAlgebra.single y 1))
       exact ((congrArg m.hom (hF i y)).symm.trans h).trans (hc s i y).symm)
 
-/-- **The orbit decomposition of a permutation representation.** If the family `x` contains exactly
-one point of each orbit of the group `G` on `X`, then `k[X]` is the coproduct of the permutation
-representations of the orbits of the points `x i`. -/
+/-- *The orbit decomposition of a permutation representation.* If the family {lean}`x` contains
+exactly one point of each orbit of the group {lean}`G` on {lean}`X`, then $`k[X]` is the coproduct
+of the permutation representations of the orbits of the points $`x i`. -/
 def isColimitOrbitCofan [Group G] [MulAction G X] {x : ι → X}
     (hx : Function.Bijective fun i ↦ (Quotient.mk'' (x i) : orbitRel.Quotient G X)) :
     IsColimit (Cofan.mk (ofMulAction k G X) fun i ↦

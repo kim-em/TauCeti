@@ -7,37 +7,42 @@ module
 
 public import TauCeti.RepresentationTheory.Subrepresentation
 import TauCeti.LinearAlgebra.Submodule.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quotient by a subrepresentation
 
-Mathlib's `Subrepresentation.quotient` is the representation a subrepresentation `W'` of `ρ`
-induces on the quotient `W ⧸ W'`. The quotient map `Subrepresentation.mkQ` is an intertwining map
-from `ρ` onto it, the analogue of `Submodule.mkQ`; it is surjective and, with the inclusion
-`Subrepresentation.subtype`, forms the short exact sequence `0 → W' → W → W ⧸ W' → 0`.
+Mathlib's {name}`Subrepresentation.quotient` is the representation a subrepresentation $`W'` of
+$`\rho` induces on the quotient $`W / W'`. The quotient map {forward}`Subrepresentation.mkQ` is an
+intertwining map from $`\rho` onto it, the analogue of {name}`Submodule.mkQ`; it is surjective and,
+with the inclusion {name}`Subrepresentation.subtype`, forms the short exact sequence
+$`0 \to W' \to W \to W / W' \to 0`.
 
 ## The quotient by a subrepresentation with a complement
 
-When a subrepresentation `ρ₁` has a complementary subrepresentation `ρ₂`, the quotient `W ⧸ ρ₁`
-is the representation `ρ₂` carries: `Subrepresentation.quotientEquivOfIsCompl` is this
-equivalence of representations. Its linear part is `Submodule.quotientEquivOfIsCompl`, and it is
-equivariant because its inverse, the restriction of the quotient map to `ρ₂`, is.
+When a subrepresentation $`\rho_1` has a complementary subrepresentation $`\rho_2`, the quotient
+$`W / \rho_1` is the representation $`\rho_2` carries:
+{forward}`Subrepresentation.quotientEquivOfIsCompl` is this equivalence of representations. Its
+linear part is {name}`Submodule.quotientEquivOfIsCompl`, and it is equivariant because its inverse,
+the restriction of the quotient map to $`\rho_2`, is.
 
-This is the representation-level form of the statement that a subrepresentation with a complement
-is a direct summand whose cokernel is the complement. It identifies a top graded piece
-`F_0 / F_1` of a filtration of a representation with a complement of `F_1`, as for the harmonic
-tensors inside the tensor powers of the orthogonal and symplectic standard representations. It sits
-beside `Subrepresentation.equivProdOfIsCompl`, the splitting `ρ ≃ ρ₁ × ρ₂` along the same
-complement.
+This is the representation-level form of the statement that a subrepresentation with a complement is
+a direct summand whose cokernel is the complement. It identifies a top graded piece $`F_0 / F_1` of
+a filtration of a representation with a complement of $`F_1`, as for the harmonic tensors inside the
+tensor powers of the orthogonal and symplectic standard representations. It sits beside
+{name}`Subrepresentation.equivProdOfIsCompl`, the splitting $`\rho \simeq \rho_1 \times \rho_2`
+along the same complement.
 
 ## Main definitions
 
-* `Subrepresentation.mkQ`: the quotient map onto the quotient by a subrepresentation, as an
+* {forward}`Subrepresentation.mkQ`: the quotient map onto the quotient by a subrepresentation, as an
   intertwining map.
-* `Subrepresentation.quotientEquivOfIsCompl`: the quotient by a subrepresentation is equivalent to
-  any complementary subrepresentation.
-* `Representation.IntertwiningMap.equivOfSurjectiveOfKerEq`: two surjective intertwining maps with
-  the same kernel have equivalent targets, by the first isomorphism theorem.
+* {forward}`Subrepresentation.quotientEquivOfIsCompl`: the quotient by a subrepresentation is
+  equivalent to any complementary subrepresentation.
+* {forward}`Representation.IntertwiningMap.equivOfSurjectiveOfKerEq`: two surjective intertwining
+  maps with the same kernel have equivalent targets, by the first isomorphism theorem.
 -/
 
 public section
@@ -47,10 +52,10 @@ namespace Subrepresentation
 variable {A G W : Type*} [Ring A] [Monoid G] [AddCommGroup W] [Module A W]
   {ρ : Representation A G W}
 
-/-- **The quotient map onto the quotient by a subrepresentation**, as an intertwining map from `ρ`
-to `ρ'.quotient`: the analogue of `Submodule.mkQ`, which is the linear map underlying it. It is
-equivariant because `ρ'.quotient` acts on the class of a vector by the class of its image
-(`Subrepresentation.quotient_apply_mk`). -/
+/-- *The quotient map onto the quotient by a subrepresentation*, as an intertwining map from
+{lean}`ρ` to {lean}`ρ'.quotient`: the analogue of {name}`Submodule.mkQ`, which is the linear map
+underlying it. It is equivariant because {lean}`ρ'.quotient` acts on the class of a vector by the
+class of its image ({name}`Subrepresentation.quotient_apply_mk`). -/
 def mkQ (ρ' : Subrepresentation ρ) : Representation.IntertwiningMap ρ ρ'.quotient where
   toLinearMap := ρ'.toSubmodule.mkQ
   isIntertwining' g := LinearMap.ext fun w ↦ (ρ'.quotient_apply_mk g w).symm
@@ -74,10 +79,11 @@ theorem exact_subtype_mkQ (ρ' : Subrepresentation ρ) : Function.Exact ρ'.subt
   rw [coe_subtype, coe_mkQ]
   exact LinearMap.exact_subtype_mkQ ρ'.toSubmodule
 
-/-- **The quotient by a subrepresentation is equivalent to any complement of it.** If `ρ₁` and
-`ρ₂` are complementary subrepresentations of `ρ`, the representation `ρ₁.quotient` on `W ⧸ ρ₁` is
-equivalent to the representation `ρ₂` carries. The linear isomorphism is
-`Submodule.quotientEquivOfIsCompl`, whose inverse is the quotient map restricted to `ρ₂`. -/
+/-- *The quotient by a subrepresentation is equivalent to any complement of it.* If {lean}`ρ₁` and
+{lean}`ρ₂` are complementary subrepresentations of {lean}`ρ`, the representation {lean}`ρ₁.quotient`
+on $`W / \rho_1` is equivalent to the representation {lean}`ρ₂` carries. The linear isomorphism is
+{name}`Submodule.quotientEquivOfIsCompl`, whose inverse is the quotient map restricted to
+{lean}`ρ₂`. -/
 noncomputable def quotientEquivOfIsCompl {ρ₁ ρ₂ : Subrepresentation ρ} (h : IsCompl ρ₁ ρ₂) :
     ρ₁.quotient.Equiv ρ₂.toRepresentation :=
   (Representation.Equiv.mk
@@ -85,8 +91,8 @@ noncomputable def quotientEquivOfIsCompl {ρ₁ ρ₂ : Subrepresentation ρ} (h
       (isCompl_toSubmodule.mpr h)).symm
     fun _ => LinearMap.ext fun _ => rfl).symm
 
-/-- The equivalence is the linear isomorphism `Submodule.quotientEquivOfIsCompl` of the carriers:
-it sends the class of a vector to its component along `ρ₂`. -/
+/-- The equivalence is the linear isomorphism {name}`Submodule.quotientEquivOfIsCompl` of the
+carriers: it sends the class of a vector to its component along {lean}`ρ₂`. -/
 @[simp]
 theorem quotientEquivOfIsCompl_apply {ρ₁ ρ₂ : Subrepresentation ρ} (h : IsCompl ρ₁ ρ₂)
     (x : W ⧸ ρ₁.toSubmodule) :
@@ -97,7 +103,7 @@ theorem quotientEquivOfIsCompl_apply {ρ₁ ρ₂ : Subrepresentation ρ} (h : I
   -- be inferred `@[defeq]`.
   (rfl)
 
-/-- The inverse of the equivalence sends a vector of `ρ₂` to its class in the quotient. -/
+/-- The inverse of the equivalence sends a vector of {lean}`ρ₂` to its class in the quotient. -/
 @[simp]
 theorem quotientEquivOfIsCompl_symm_apply {ρ₁ ρ₂ : Subrepresentation ρ} (h : IsCompl ρ₁ ρ₂)
     (v : ρ₂.toSubmodule) :
@@ -106,13 +112,13 @@ theorem quotientEquivOfIsCompl_symm_apply {ρ₁ ρ₂ : Subrepresentation ρ} (
   -- be inferred `@[defeq]`.
   (rfl)
 
-/-- The class of a vector of `ρ₂` goes back to that vector. -/
+/-- The class of a vector of {lean}`ρ₂` goes back to that vector. -/
 theorem quotientEquivOfIsCompl_apply_mk_right {ρ₁ ρ₂ : Subrepresentation ρ} (h : IsCompl ρ₁ ρ₂)
     (v : ρ₂.toSubmodule) :
     quotientEquivOfIsCompl h (Submodule.Quotient.mk (v : W)) = v := by
   rw [← quotientEquivOfIsCompl_symm_apply h, Representation.Equiv.apply_symm_apply]
 
-/-- A vector differs from the component along `ρ₂` of its class by a vector of `ρ₁`. -/
+/-- A vector differs from the component along {lean}`ρ₂` of its class by a vector of {lean}`ρ₁`. -/
 theorem sub_quotientEquivOfIsCompl_apply_mk_mem {ρ₁ ρ₂ : Subrepresentation ρ} (h : IsCompl ρ₁ ρ₂)
     (x : W) :
     x - (quotientEquivOfIsCompl h (Submodule.Quotient.mk x) : W) ∈ ρ₁ := by
@@ -127,10 +133,10 @@ variable {A G V W W' : Type*} [Ring A] [Monoid G] [AddCommGroup V] [Module A V]
   [AddCommGroup W] [Module A W] [AddCommGroup W'] [Module A W'] {ρ : Representation A G V}
   {σ : Representation A G W} {τ : Representation A G W'}
 
-/-- **Surjective intertwining maps with the same kernel have equivalent targets.** For surjective
-`f : ρ → σ` and `g : ρ → τ` with `ker f = ker g`, the map `f v ↦ g v` is an equivalence of
-representations: its linear part is `LinearMap.equivOfSurjectiveOfKerEq`, both targets being the
-quotient of `ρ` by the common kernel. -/
+/-- *Surjective intertwining maps with the same kernel have equivalent targets.* For surjective
+$`f : \rho \to \sigma` and $`g : \rho \to \tau` with $`\ker f = \ker g`, the map $`f v \mapsto g v`
+is an equivalence of representations: its linear part is {name}`LinearMap.equivOfSurjectiveOfKerEq`,
+both targets being the quotient of {lean}`ρ` by the common kernel. -/
 noncomputable def equivOfSurjectiveOfKerEq (f : ρ.IntertwiningMap σ) (g : ρ.IntertwiningMap τ)
     (hf : Function.Surjective f) (hg : Function.Surjective g) (h : f.ker = g.ker) : σ.Equiv τ :=
   Representation.Equiv.mk (f.toLinearMap.equivOfSurjectiveOfKerEq g.toLinearMap hf hg
@@ -142,7 +148,8 @@ noncomputable def equivOfSurjectiveOfKerEq (f : ρ.IntertwiningMap σ) (g : ρ.I
     simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
     rw [← f.isIntertwining, he, he, g.isIntertwining]
 
-/-- The equivalence `equivOfSurjectiveOfKerEq f g hf hg h` sends `f v` to `g v`. -/
+/-- The equivalence {lean}`equivOfSurjectiveOfKerEq f g hf hg h` sends {lean}`f v` to {lean}`g v`.
+-/
 @[simp]
 theorem equivOfSurjectiveOfKerEq_apply (f : ρ.IntertwiningMap σ) (g : ρ.IntertwiningMap τ)
     (hf : Function.Surjective f) (hg : Function.Surjective g) (h : f.ker = g.ker) (v : V) :
@@ -151,7 +158,7 @@ theorem equivOfSurjectiveOfKerEq_apply (f : ρ.IntertwiningMap σ) (g : ρ.Inter
   LinearMap.equivOfSurjectiveOfKerEq_apply f.toLinearMap g.toLinearMap hf hg
     (congrArg Subrepresentation.toSubmodule h) v
 
-/-- The inverse of `equivOfSurjectiveOfKerEq f g hf hg h` sends `g v` to `f v`. -/
+/-- The inverse of {lean}`equivOfSurjectiveOfKerEq f g hf hg h` sends {lean}`g v` to {lean}`f v`. -/
 @[simp]
 theorem equivOfSurjectiveOfKerEq_symm_apply (f : ρ.IntertwiningMap σ) (g : ρ.IntertwiningMap τ)
     (hf : Function.Surjective f) (hg : Function.Surjective g) (h : f.ker = g.ker) (v : V) :

@@ -7,74 +7,82 @@ module
 
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.CartanMatrix
 public import TauCeti.RingTheory.Idempotents.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The graded homomorphism spaces of the zigzag vertex projectives
 
-For a finite simple graph without isolated vertices, `TauCeti.zigzagProjective` is the
-indecomposable left projective `P_i = Z e_i` of the zigzag relation quotient and
-`TauCeti.zigzagCorner` is the corner `e_i Z e_j`.  This file supplies the dictionary those two
+For a finite simple graph without isolated vertices, {name}`TauCeti.zigzagProjective` is the
+indecomposable left projective $`P_i = Z e_i` of the zigzag relation quotient and
+{name}`TauCeti.zigzagCorner` is the corner $`e_i Z e_j`. This file supplies the dictionary those two
 files leave open, namely
 
-`Hom_Z(P_i, P_j) ≅ e_i Z e_j`,
+$`\operatorname{Hom}_Z(P_i, P_j) \cong e_i Z e_j`,
 
-together with its refinement by the path-length grading.  The grading is extended by zero from
-`ℕ` to `ℤ`, and the internal shift is `M{d}_p = M_{p-d}`, so `[M{1}] = q[M]`.  Thus the
-degree-zero homomorphisms `P_i → P_j{d}` are the degree-`(-d)` part of the corner.  Equivalently,
-the homomorphisms which raise degree by `n : ℕ` are `Hom(P_i{n}, P_j)`.
+together with its refinement by the path-length grading. The grading is extended by zero from
+$`\mathbb{N}` to $`\mathbb{Z}`, and the internal shift is $`M\{d\}_p = M_{p-d}`, so
+$`[M\{1\}] = q[M]`. Thus the degree-zero homomorphisms $`P_i \to P_j\{d\}` are the degree-$`(-d)`
+part of the corner. Equivalently, the homomorphisms which raise degree by $`n : \mathbb{N}` are
+$`\operatorname{Hom}(P_i\{n\}, P_j)`.
 
 Combining the two identifications with the entrywise computation of the graded corners in
-`TauCeti.RepresentationTheory.Quiver.Zigzag.CartanMatrix` turns the graded Cartan matrix into a
-matrix of graded dimensions of homomorphism spaces,
+{module}`TauCeti.RepresentationTheory.Quiver.Zigzag.CartanMatrix` turns the graded Cartan matrix
+into a matrix of graded dimensions of homomorphism spaces,
 
-`C_G(q)_{i,j} = ∑_d dim_k Hom(P_i{d}, P_j) q^d = (1 + q²) δ_{i,j} + q A_{i,j}`.
+$`C_G(q)_{i,j} = \sum_d \dim_k \operatorname{Hom}(P_i\{d\}, P_j) q^d = (1 + q^2) \delta_{i,j} + q A_{i,j}`.
 
-Moving the internal shift from source to target reverses its sign: intrinsically degree-`d` maps
-are `Hom(P_i{d}, P_j)`, equivalently `Hom(P_i, P_j{-d})`, not `Hom(P_i, P_j{d})`.
+Moving the internal shift from source to target reverses its sign: intrinsically degree-$`d` maps
+are $`\operatorname{Hom}(P_i\{d\}, P_j)`, equivalently $`\operatorname{Hom}(P_i, P_j\{-d\})`, not
+$`\operatorname{Hom}(P_i, P_j\{d\})`.
 
 ## Main definitions
 
-* `TauCeti.zigzagProjectiveHomEquivCorner`: **the dictionary `Hom_Z(P_i, P_j) ≃ₗ[k] e_i Z e_j`.**
-* `TauCeti.zigzagProjectiveShiftGrade`: the grading of the shifted projective `P_i{d}`.
-* `TauCeti.zigzagProjectiveTargetShiftHom`: the degree-zero homomorphisms
-  `Hom(P_i, P_j{d})`, for every `d : ℤ`.
-* `TauCeti.zigzagProjectiveHomOfDegree`: the homomorphisms `P_i → P_j` raising path degree by
-  `d`, that is `Hom(P_i{d}, P_j)`.
+* {forward}`TauCeti.zigzagProjectiveHomEquivCorner`: *the dictionary
+  $`\operatorname{Hom}_Z(P_i, P_j) \simeq_{k} e_i Z e_j` as $`k`-linear spaces.*
+* {name}`TauCeti.zigzagProjectiveShiftGrade`: the grading of the shifted projective $`P_i\{d\}`.
+* {forward}`TauCeti.zigzagProjectiveTargetShiftHom`: the degree-zero homomorphisms
+  $`\operatorname{Hom}(P_i, P_j\{d\})`, for every $`d : \mathbb{Z}`.
+* {forward}`TauCeti.zigzagProjectiveHomOfDegree`: the homomorphisms $`P_i \to P_j` raising path
+  degree by $`d`, that is $`\operatorname{Hom}(P_i\{d\}, P_j)`.
 
 ## Main results
 
-* `TauCeti.zigzagProjectiveHomOfDegreeEquivGradedCorner`: **the graded dictionary**
-  `Hom(P_i{d}, P_j) ≃ₗ[k] (e_i Z e_j)_d`.
-* `TauCeti.zigzagProjectiveTargetShiftHomEquivIntegerGradedCorner`: **the signed target-shift
-  dictionary**
-  `Hom(P_i, P_j{d}) ≃ₗ[k] (e_i Z e_j)_{-d}` for every `d : ℤ`.
-* `TauCeti.zigzagProjectiveHomOfDegree_eq_bot_of_three_le`: no homomorphism raises degree by three
-  or more, so the graded homomorphism spaces are concentrated in degrees `0`, `1` and `2`.
-* `TauCeti.id_mem_zigzagProjectiveHomOfDegree_zero` and
-  `TauCeti.zigzagProjectiveHomEquivCorner_symm_apply_mem`: the identity has degree zero, and right
-  multiplication by a homogeneous element of the corner has that element's degree.
-* `TauCeti.finrank_zigzagProjectiveHomOfDegree_zero_self`,
-  `TauCeti.finrank_zigzagProjectiveHomOfDegree_one_of_adj` and
-  `TauCeti.finrank_zigzagProjectiveHomOfDegree_two_self_of_adj`: the three one-dimensional
-  homogeneous homomorphism spaces — the identity of `P_i`, the map along an edge, and the map
+* {forward}`TauCeti.zigzagProjectiveHomOfDegreeEquivGradedCorner`: *the graded dictionary*
+  $`\operatorname{Hom}(P_i\{d\}, P_j) \simeq_{k} (e_i Z e_j)_d` ($`k`-linearly).
+* {forward}`TauCeti.zigzagProjectiveTargetShiftHomEquivIntegerGradedCorner`: *the signed
+  target-shift dictionary* $`\operatorname{Hom}(P_i, P_j\{d\}) \simeq_{k} (e_i Z e_j)_{-d}`
+  ($`k`-linearly) for every $`d : \mathbb{Z}`.
+* {forward}`TauCeti.zigzagProjectiveHomOfDegree_eq_bot_of_three_le`: no homomorphism raises degree
+  by three or more, so the graded homomorphism spaces are concentrated in degrees $`0`, $`1` and
+  $`2`.
+* {forward}`TauCeti.id_mem_zigzagProjectiveHomOfDegree_zero` and
+  {forward}`TauCeti.zigzagProjectiveHomEquivCorner_symm_apply_mem`: the identity has degree zero,
+  and right multiplication by a homogeneous element of the corner has that element's degree.
+* {forward}`TauCeti.finrank_zigzagProjectiveHomOfDegree_zero_self`,
+  {forward}`TauCeti.finrank_zigzagProjectiveHomOfDegree_one_of_adj` and
+  {forward}`TauCeti.finrank_zigzagProjectiveHomOfDegree_two_self_of_adj`: the three one-dimensional
+  homogeneous homomorphism spaces — the identity of $`P_i`, the map along an edge, and the map
   through the volume class — with the vanishing of all the others.
-* `TauCeti.zigzagGradedCartanMatrix_eq_sum_finrank_zigzagProjectiveHomOfDegree`: **the graded
-  Cartan entry is the graded dimension of the homomorphism spaces**, `∑_d dim Hom(P_i{d}, P_j) qᵈ`.
+* {forward}`TauCeti.zigzagGradedCartanMatrix_eq_sum_finrank_zigzagProjectiveHomOfDegree`: *the
+  graded Cartan entry is the graded dimension of the homomorphism spaces*,
+  $`\sum_d \dim \operatorname{Hom}(P_i\{d\}, P_j) q^d`.
 
 ## Implementation notes
 
 Both source- and target-shifted Hom spaces are defined by intrinsic homogeneity conditions,
-quantified over every homogeneous element of `P_i`, rather than as preimages of graded corners.
+quantified over every homogeneous element of $`P_i`, rather than as preimages of graded corners.
 The comparison with evaluation at the generator is then proved.  The shifted projectives retain
 the same underlying module and change only their family of homogeneous submodules, so these Hom
-spaces are `k`-submodules of the ungraded homomorphism space.
+spaces are $`k`-submodules of the ungraded homomorphism space.
 
 ## References
 
 Moving a shift from the target to the source reverses its sign: the nonnegative degree-raising part
-formalized here is `Hom(P_i{d},P_j) = Hom(P_i,P_j{-d})`. See Huerfano--Khovanov, *A category for the
-adjoint representation*, Section 3, and Ehrig--Tubbenhauer, *Algebraic properties of zigzag
-algebras*, Section 2.
+formalized here is $`\operatorname{Hom}(P_i\{d\},P_j) = \operatorname{Hom}(P_i,P_j\{-d\})`. See
+Huerfano--Khovanov, *A category for the adjoint representation*, Section 3, and Ehrig--Tubbenhauer,
+*Algebraic properties of zigzag algebras*, Section 2.
 -/
 
 public section
@@ -187,10 +195,10 @@ private theorem coe_zigzagProjectiveHomEquivSpanSingletonHom_symm_apply {i j : V
     nonisolatedZigzagQuotient k G) = _
   rw [coe_zigzagProjectiveEquivSpanSingleton_symm_apply]
 
-/-- **The homomorphisms `Z e_i → Z e_j` are the corner `e_i Z e_j`**, by evaluation at the
-generator `e_i`.  This is the dictionary through which the corners computed by
-`TauCeti.RepresentationTheory.Quiver.Zigzag.CartanMatrix` are homomorphism spaces of the vertex
-projectives. -/
+/-- *The homomorphisms $`Z e_i \to Z e_j` are the corner $`e_i Z e_j`*, by evaluation at the
+generator $`e_i`. This is the dictionary through which the corners computed by
+{module}`TauCeti.RepresentationTheory.Quiver.Zigzag.CartanMatrix` are homomorphism spaces of the
+vertex projectives. -/
 noncomputable def zigzagProjectiveHomEquivCorner (i j : V) :
     (zigzagProjective k G i →ₗ[nonisolatedZigzagQuotient k G] zigzagProjective k G j) ≃ₗ[k]
       zigzagCorner k G i j :=
@@ -248,7 +256,7 @@ theorem coe_zigzagProjectiveHomEquivCorner_symm_apply {i j : V} (x : zigzagCorne
         rw [coe_zigzagProjectiveEquivSpanSingleton_apply,
           coe_zigzagCornerEquivCornerSubmodule_apply]
 
-/-- A homomorphism `Z e_i → Z e_j` is right multiplication by its value at the generator. -/
+/-- A homomorphism $`Z e_i \to Z e_j` is right multiplication by its value at the generator. -/
 theorem coe_zigzagProjectiveHom_apply {i j : V}
     (φ : zigzagProjective k G i →ₗ[nonisolatedZigzagQuotient k G] zigzagProjective k G j)
     (x : zigzagProjective k G i) :
@@ -272,7 +280,7 @@ theorem coe_zigzagProjectiveHom_apply {i j : V}
 
 /-! ### The graded dictionary -/
 
-/-- The signed degree-`d` part of the corner `e_i Z e_j`. -/
+/-- The signed degree-{lean}`d` part of the corner $`e_i Z e_j`. -/
 noncomputable def zigzagIntegerGradedCorner (i j : V) (d : ℤ) :
     Submodule k (nonisolatedZigzagQuotient k G) :=
   zigzagCorner k G i j ⊓ zigzagIntegerGrade k G d
@@ -300,17 +308,17 @@ theorem zigzagIntegerGradedCorner_eq_bot_of_neg (i j : V) {d : ℤ} (hd : d < 0)
   rw [zigzagIntegerGrade_eq_bot_of_neg k G hd, Submodule.mem_bot] at h
   exact h
 
-/-- The graded homomorphism space `Hom(P_i, P_j{d})`: the `Z`-linear maps which are degree zero
-from the grading of `P_i` to the shifted grading of `P_j{d}`.  The shift parameter is an arbitrary
-integer, as required by the internal grading-shift action. -/
+/-- The graded homomorphism space $`\operatorname{Hom}(P_i, P_j\{d\})`: the $`Z`-linear maps which
+are degree zero from the grading of $`P_i` to the shifted grading of $`P_j\{d\}`. The shift
+parameter is an arbitrary integer, as required by the internal grading-shift action. -/
 noncomputable def zigzagProjectiveTargetShiftHom (i j : V) (d : ℤ) :
     Submodule k
       (zigzagProjective k G i →ₗ[nonisolatedZigzagQuotient k G] zigzagProjective k G j) :=
   LinearMap.homogeneousSubmodule (R := nonisolatedZigzagQuotient k G) (S := k)
     (zigzagProjectiveGrade k G i) (zigzagProjectiveShiftGrade k G j d) 0
 
-/-- A map `P_i → P_j{d}` is degree zero precisely when its underlying map has signed degree
-`-d`. -/
+/-- A map $`P_i \to P_j\{d\}` is degree zero precisely when its underlying map has signed degree
+$`-d`. -/
 theorem mem_zigzagProjectiveTargetShiftHom_iff_isHomogeneous {i j : V} {d : ℤ}
     {φ : zigzagProjective k G i →ₗ[nonisolatedZigzagQuotient k G]
       zigzagProjective k G j} :
@@ -337,17 +345,17 @@ private theorem mem_zigzagProjectiveNatGrade_iff {i : V} {d : ℕ}
       (x : nonisolatedZigzagQuotient k G) ∈ zigzagGrade k G d :=
   Iff.rfl
 
-/-- **The homomorphisms `P_i{d} → P_j`**: those `Z`-linear maps `Z e_i → Z e_j` which send a
-homogeneous element of degree `n` to a homogeneous element of degree `n + d`. -/
+/-- *The homomorphisms $`P_i\{d\} \to P_j`*: those $`Z`-linear maps $`Z e_i \to Z e_j` which send a
+homogeneous element of degree $`n` to a homogeneous element of degree $`n + d`. -/
 noncomputable def zigzagProjectiveHomOfDegree (i j : V) (d : ℕ) :
     Submodule k
       (zigzagProjective k G i →ₗ[nonisolatedZigzagQuotient k G] zigzagProjective k G j) :=
   LinearMap.homogeneousSubmodule (R := nonisolatedZigzagQuotient k G) (S := k)
     (zigzagProjectiveNatGrade k G i) (zigzagProjectiveNatGrade k G j) d
 
-/-- **A homomorphism raises degree by `d` exactly when its value at the generator is a degree-`d`
-element of the corner.** The generator `e_i` has degree zero, which gives one direction, and
-multiplication adds degrees, which gives the other. -/
+/-- *A homomorphism raises degree by {lean}`d` exactly when its value at the generator is a
+degree-{lean}`d` element of the corner.* The generator $`e_i` has degree zero, which gives one
+direction, and multiplication adds degrees, which gives the other. -/
 @[simp]
 theorem mem_zigzagProjectiveHomOfDegree_iff {i j : V} {d : ℕ}
     {φ : zigzagProjective k G i →ₗ[nonisolatedZigzagQuotient k G] zigzagProjective k G j} :
@@ -373,8 +381,8 @@ theorem mem_zigzagProjectiveHomOfDegree_iff {i j : V} {d : ℕ}
     exact mul_mem_zigzagGrade k G ((mem_zigzagProjectiveNatGrade_iff k G).1 hx)
       ((mem_zigzagGradedCorner_iff k G).1 hφ).2
 
-/-- A homomorphism of vertex projectives has signed degree `d` exactly when its value at the
-projective generator belongs to the signed degree-`d` corner. -/
+/-- A homomorphism of vertex projectives has signed degree {lean}`d` exactly when its value at the
+projective generator belongs to the signed degree-{lean}`d` corner. -/
 theorem isHomogeneous_zigzagProjective_iff {i j : V} {d : ℤ}
     {φ : zigzagProjective k G i →ₗ[nonisolatedZigzagQuotient k G]
       zigzagProjective k G j} :
@@ -402,8 +410,8 @@ theorem isHomogeneous_zigzagProjective_iff {i j : V} {d : ℤ}
       ((mem_zigzagProjectiveGrade_iff k G).1 hx)
       ((mem_zigzagIntegerGradedCorner_iff k G).1 hφ).2
 
-/-- **Target-shift membership by evaluation.** A map belongs to `Hom(P_i, P_j{d})` exactly when
-its value at the generator belongs to the degree-`(-d)` corner. -/
+/-- *Target-shift membership by evaluation.* A map belongs to $`\operatorname{Hom}(P_i, P_j\{d\})`
+exactly when its value at the generator belongs to the degree-$`(-d)` corner. -/
 @[simp]
 theorem mem_zigzagProjectiveTargetShiftHom_iff {i j : V} {d : ℤ}
     {φ : zigzagProjective k G i →ₗ[nonisolatedZigzagQuotient k G]
@@ -414,8 +422,8 @@ theorem mem_zigzagProjectiveTargetShiftHom_iff {i j : V} {d : ℤ}
   rw [mem_zigzagProjectiveTargetShiftHom_iff_isHomogeneous,
     isHomogeneous_zigzagProjective_iff]
 
-/-- The degree-`d` homomorphisms are the preimage of the degree-`d` corner under the ungraded
-dictionary. -/
+/-- The degree-{lean}`d` homomorphisms are the preimage of the degree-{lean}`d` corner under the
+ungraded dictionary. -/
 theorem zigzagProjectiveHomOfDegree_eq_comap (i j : V) (d : ℕ) :
     zigzagProjectiveHomOfDegree k G i j d =
       Submodule.comap (zigzagProjectiveHomEquivCorner k G i j).toLinearMap
@@ -425,8 +433,8 @@ theorem zigzagProjectiveHomOfDegree_eq_comap (i j : V) (d : ℕ) :
   simp only [LinearEquiv.coe_toLinearMap, Submodule.subtype_apply,
     coe_zigzagProjectiveHomEquivCorner_apply]
 
-/-- **The graded dictionary**: the homomorphisms `P_i{d} → P_j` are the degree-`d` part of the
-corner `e_i Z e_j`. -/
+/-- *The graded dictionary*: the homomorphisms $`P_i\{d\} \to P_j` are the degree-{lean}`d` part of
+the corner $`e_i Z e_j`. -/
 noncomputable def zigzagProjectiveHomOfDegreeEquivGradedCorner (i j : V) (d : ℕ) :
     zigzagProjectiveHomOfDegree k G i j d ≃ₗ[k] zigzagGradedCorner k G i j d :=
   (LinearEquiv.ofEq _ _ (zigzagProjectiveHomOfDegree_eq_comap k G i j d)).trans
@@ -472,7 +480,7 @@ theorem coe_zigzagProjectiveHomOfDegreeEquivGradedCorner_symm_apply {i j : V} {d
         nonisolatedZigzagQuotient k G) = _
   rw [coe_zigzagProjectiveHomEquivCorner_symm_apply]
 
-/-- The target-shifted homomorphisms are the preimage of the signed degree-`(-d)` corner under
+/-- The target-shifted homomorphisms are the preimage of the signed degree-$`(-d)` corner under
 the ungraded dictionary. -/
 theorem zigzagProjectiveTargetShiftHom_eq_comap (i j : V) (d : ℤ) :
     zigzagProjectiveTargetShiftHom k G i j d =
@@ -484,8 +492,8 @@ theorem zigzagProjectiveTargetShiftHom_eq_comap (i j : V) (d : ℤ) :
   simp only [LinearEquiv.coe_toLinearMap, Submodule.subtype_apply,
     coe_zigzagProjectiveHomEquivCorner_apply]
 
-/-- **The signed target-shift dictionary**: for every `d : ℤ`, the degree-zero maps
-`Hom(P_i, P_j{d})` are the degree-`(-d)` part of the corner `e_i Z e_j`. -/
+/-- *The signed target-shift dictionary*: for every $`d : \mathbb{Z}`, the degree-zero maps
+$`\operatorname{Hom}(P_i, P_j\{d\})` are the degree-$`(-d)` part of the corner $`e_i Z e_j`. -/
 noncomputable def zigzagProjectiveTargetShiftHomEquivIntegerGradedCorner (i j : V) (d : ℤ) :
     zigzagProjectiveTargetShiftHom k G i j d ≃ₗ[k]
       zigzagIntegerGradedCorner k G i j (-d) :=
@@ -571,7 +579,7 @@ theorem finrank_zigzagProjectiveHomOfDegree (i j : V) (d : ℕ) :
       Module.finrank k (zigzagGradedCorner k G i j d) :=
   (zigzagProjectiveHomOfDegreeEquivGradedCorner k G i j d).finrank_eq
 
-/-- Right multiplication by a degree-`d` element of the corner raises degree by `d`. -/
+/-- Right multiplication by a degree-{lean}`d` element of the corner raises degree by {lean}`d`. -/
 theorem zigzagProjectiveHomEquivCorner_symm_apply_mem {i j : V} {d : ℕ}
     (x : zigzagCorner k G i j) (hx : (x : nonisolatedZigzagQuotient k G) ∈ zigzagGrade k G d) :
     (zigzagProjectiveHomEquivCorner k G i j).symm x ∈ zigzagProjectiveHomOfDegree k G i j d := by
@@ -581,7 +589,7 @@ theorem zigzagProjectiveHomEquivCorner_symm_apply_mem {i j : V} {d : ℕ}
   · exact x.property
   · exact hx
 
-/-- **The identity of a vertex projective raises degree by zero.** -/
+/-- *The identity of a vertex projective raises degree by zero.* -/
 theorem id_mem_zigzagProjectiveHomOfDegree_zero (i : V) :
     (LinearMap.id : zigzagProjective k G i →ₗ[nonisolatedZigzagQuotient k G]
       zigzagProjective k G i) ∈ zigzagProjectiveHomOfDegree k G i i 0 := by
@@ -590,7 +598,7 @@ theorem id_mem_zigzagProjectiveHomOfDegree_zero (i : V) :
 
 /-! ### The homogeneous homomorphism spaces -/
 
-/-- **No homomorphism of vertex projectives raises degree by three or more**, since the zigzag
+/-- *No homomorphism of vertex projectives raises degree by three or more*, since the zigzag
 quotient has nothing in those degrees. -/
 theorem zigzagProjectiveHomOfDegree_eq_bot_of_three_le (i j : V) {d : ℕ} (hd : 3 ≤ d) :
     zigzagProjectiveHomOfDegree k G i j d = ⊥ := by
@@ -604,7 +612,7 @@ theorem zigzagProjectiveHomOfDegree_eq_bot_of_three_le (i j : V) {d : ℕ} (hd :
   rw [coe_zigzagProjectiveHom_apply, hgen, mul_zero]
   exact Submodule.coe_zero.symm
 
-/-- Target-shifted homomorphisms vanish below shift `-2`, since the zigzag algebra is concentrated
+/-- Target-shifted homomorphisms vanish below shift $`-2`, since the zigzag algebra is concentrated
 in path degrees zero, one, and two. -/
 theorem zigzagProjectiveTargetShiftHom_eq_bot_of_lt_neg_two (i j : V) {d : ℤ} (hd : d < -2) :
     zigzagProjectiveTargetShiftHom k G i j d = ⊥ := by
@@ -616,8 +624,8 @@ theorem zigzagProjectiveTargetShiftHom_eq_bot_of_lt_neg_two (i j : V) {d : ℤ} 
   rw [hd_eq, zigzagProjectiveTargetShiftHom_neg_ofNat,
     zigzagProjectiveHomOfDegree_eq_bot_of_three_le k G i j hn]
 
-/-- **The degree-zero endomorphism space of a vertex projective is one-dimensional.**  It
-contains the identity, by `TauCeti.id_mem_zigzagProjectiveHomOfDegree_zero`. -/
+/-- *The degree-zero endomorphism space of a vertex projective is one-dimensional.*  It
+contains the identity, by {name}`TauCeti.id_mem_zigzagProjectiveHomOfDegree_zero`. -/
 theorem finrank_zigzagProjectiveHomOfDegree_zero_self (i : V) :
     Module.finrank k (zigzagProjectiveHomOfDegree k G i i 0) = 1 := by
   rw [finrank_zigzagProjectiveHomOfDegree, finrank_zigzagGradedCorner_zero_self]
@@ -628,10 +636,10 @@ theorem finrank_zigzagProjectiveHomOfDegree_zero_of_ne {i j : V} (h : i ≠ j) :
     Module.finrank k (zigzagProjectiveHomOfDegree k G i j 0) = 0 := by
   rw [finrank_zigzagProjectiveHomOfDegree, finrank_zigzagGradedCorner_zero_of_ne k G h]
 
-/-- **An edge gives a one-dimensional space of degree-one homomorphisms.**  The corner it comes
+/-- *An edge gives a one-dimensional space of degree-one homomorphisms.*  The corner it comes
 from is spanned by the arrow crossing the edge
-(`TauCeti.zigzagGradedCorner_one_eq_span_of_adj`), which
-`TauCeti.coe_zigzagProjectiveHomEquivCorner_symm_apply` reads as right multiplication by that
+({name}`TauCeti.zigzagGradedCorner_one_eq_span_of_adj`), which
+{name}`TauCeti.coe_zigzagProjectiveHomEquivCorner_symm_apply` reads as right multiplication by that
 arrow. -/
 theorem finrank_zigzagProjectiveHomOfDegree_one_of_adj {i j : V} (h : G.Adj j i) :
     Module.finrank k (zigzagProjectiveHomOfDegree k G i j 1) = 1 := by
@@ -642,9 +650,9 @@ theorem finrank_zigzagProjectiveHomOfDegree_one_of_not_adj {i j : V} (h : ¬G.Ad
     Module.finrank k (zigzagProjectiveHomOfDegree k G i j 1) = 0 := by
   rw [finrank_zigzagProjectiveHomOfDegree, finrank_zigzagGradedCorner_one_of_not_adj k G h]
 
-/-- **The volume class gives a one-dimensional space of degree-two endomorphisms** of a vertex
+/-- *The volume class gives a one-dimensional space of degree-two endomorphisms* of a vertex
 projective at a vertex with a neighbour: the corner it comes from is spanned by that class, by
-`TauCeti.zigzagGradedCorner_two_self_eq_span`. -/
+{name}`TauCeti.zigzagGradedCorner_two_self_eq_span`. -/
 theorem finrank_zigzagProjectiveHomOfDegree_two_self_of_adj {i j : V} (h : G.Adj i j) :
     Module.finrank k (zigzagProjectiveHomOfDegree k G i i 2) = 1 := by
   rw [finrank_zigzagProjectiveHomOfDegree, finrank_zigzagGradedCorner_two_self_of_adj k G h]
@@ -656,11 +664,11 @@ theorem finrank_zigzagProjectiveHomOfDegree_two_of_ne {i j : V} (h : i ≠ j) :
 
 /-! ### The graded Cartan matrix as a matrix of homomorphism dimensions -/
 
-/-- **The graded Cartan entry is the graded dimension of the homomorphism spaces of the vertex
-projectives**, `∑_d dim_k Hom(P_i{d}, P_j) qᵈ`. Together with `TauCeti.zigzagGradedCartanMatrix_eq`
-this is the graded Cartan formula read on the projectives themselves, and by
-`TauCeti.zigzagProjectiveHomOfDegree_eq_bot_of_three_le` the truncation of the sum below degree
-three discards only zeros. -/
+/-- *The graded Cartan entry is the graded dimension of the homomorphism spaces of the vertex
+projectives*, $`\sum_d \dim_k \operatorname{Hom}(P_i\{d\}, P_j) q^d`. Together with
+{name}`TauCeti.zigzagGradedCartanMatrix_eq` this is the graded Cartan formula read on the
+projectives themselves, and by {name}`TauCeti.zigzagProjectiveHomOfDegree_eq_bot_of_three_le` the
+truncation of the sum below degree three discards only zeros. -/
 theorem zigzagGradedCartanMatrix_eq_sum_finrank_zigzagProjectiveHomOfDegree (i j : V) :
     zigzagGradedCartanMatrix k G i j =
       ∑ n ∈ Finset.range 3,

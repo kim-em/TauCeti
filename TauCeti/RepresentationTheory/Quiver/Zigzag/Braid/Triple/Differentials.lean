@@ -16,7 +16,7 @@ set_option doc.verso true
 # Signed differentials of triple zigzag braid products
 
 The actual left-associated totalization evaluates each of its three factors.
-The lowest differential has signs `+,-,+`, while the next differential evaluates
+The lowest differential has signs $`+, -, +`, while the next differential evaluates
 one of each pair with the signs determined by its cohomological position.
 These are the differential blocks used in the adjacent braid cancellation.
 -/

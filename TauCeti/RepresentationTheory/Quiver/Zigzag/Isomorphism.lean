@@ -7,47 +7,53 @@ module
 
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.Map
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Relations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The nonisolated zigzag quotient is an invariant of the graph
 
-An isomorphism `e : G ≃g H` of simple graphs relabels the doubled quiver of `G` as the doubled
-quiver of `H`, hence relabels the path basis of `k(DoubledQuiver G)` as the path basis of
-`k(DoubledQuiver H)`. This file carries that relabelling through the zigzag relations: it is an
-isomorphism of path algebras, it matches the two relation families, and it therefore descends to an
-isomorphism of the two `TauCeti.nonisolatedZigzagQuotient`s.
+An isomorphism $`e : G \simeq g H` of simple graphs relabels the doubled quiver of $`G` as the
+doubled quiver of $`H`, hence relabels the path basis of $`k(\operatorname{DoubledQuiver}(G))` as
+the path basis of $`k(\operatorname{DoubledQuiver}(H))`. This file carries that relabelling through
+the zigzag relations: it is an isomorphism of path algebras, it matches the two relation families,
+and it therefore descends to an isomorphism of the two {name}`TauCeti.nonisolatedZigzagQuotient`s.
 
-That quotient is, as its own docstring records, the intended zigzag algebra only for a graph
-without an isolated vertex. The componentwise public algebra `TauCeti.zigzagAlgebra`, and its
-invariance `TauCeti.zigzagAlgebraEquiv` under graph isomorphism, are in
-`TauCeti.RepresentationTheory.Quiver.Zigzag.Componentwise.Basic`.
+That quotient is, as its own docstring records, the intended zigzag algebra only for a graph without
+an isolated vertex. The componentwise public algebra
+{name (scope := "TauCeti.RepresentationTheory.Quiver.Zigzag.Componentwise.Basic")}`TauCeti.zigzagAlgebra`,
+and its invariance
+{name (scope := "TauCeti.RepresentationTheory.Quiver.Zigzag.Componentwise.Basic")}`TauCeti.zigzagAlgebraEquiv`
+under graph isomorphism, are in
+{module -checked}`TauCeti.RepresentationTheory.Quiver.Zigzag.Componentwise.Basic`.
 
-Nothing here is specific to the *uniform* relation family beyond the fact that it is described by
+Nothing here is specific to the _uniform_ relation family beyond the fact that it is described by
 path lengths and by the endpoints of paths, both of which a relabelling preserves. That is exactly
 what the transport lemmas below say, one constructor at a time.
 
 ## Main definitions
 
-* `TauCeti.DoubledQuiver.pathAlgebraEquiv`: the isomorphism of doubled path algebras induced by a
-  graph isomorphism.
-* `TauCeti.nonisolatedZigzagQuotientEquiv`: the induced isomorphism of nonisolated zigzag
+* {forward}`TauCeti.DoubledQuiver.pathAlgebraEquiv`: the isomorphism of doubled path algebras
+  induced by a graph isomorphism.
+* {forward}`TauCeti.nonisolatedZigzagQuotientEquiv`: the induced isomorphism of nonisolated zigzag
   quotients.
 
 ## Main results
 
-* `TauCeti.DoubledQuiver.pathAlgebraEquiv_vertexIdempotent`,
-  `TauCeti.DoubledQuiver.pathAlgebraEquiv_ofArrow` and
-  `TauCeti.DoubledQuiver.pathAlgebraEquiv_backtrackElem`: the relabelling on the three families of
-  elements the zigzag relations are written in.
-* `TauCeti.DoubledQuiver.pathAlgebraEquiv_mem_grade_iff`: the relabelling preserves path length,
-  hence the path-length grading.
-* `TauCeti.isQuadraticZigzagRelator_pathAlgebraEquiv` and
-  `TauCeti.isZigzagRelator_pathAlgebraEquiv`: **the relators are matched**.
-* `TauCeti.nonisolatedZigzagQuotientEquiv_zigzagMk`: the induced isomorphism of quotients sends the
-  class of an element to the class of its relabelling.
-* `TauCeti.nonisolatedZigzagQuotientEquiv_refl` and
-  `TauCeti.nonisolatedZigzagQuotientEquiv_trans`: **functoriality**, the identity relabelling and a
-  composite of relabellings behaving as they should.
+* {forward}`TauCeti.DoubledQuiver.pathAlgebraEquiv_vertexIdempotent`,
+  {forward}`TauCeti.DoubledQuiver.pathAlgebraEquiv_ofArrow` and
+  {forward}`TauCeti.DoubledQuiver.pathAlgebraEquiv_backtrackElem`: the relabelling on the three
+  families of elements the zigzag relations are written in.
+* {forward}`TauCeti.DoubledQuiver.pathAlgebraEquiv_mem_grade_iff`: the relabelling preserves path
+  length, hence the path-length grading.
+* {forward}`TauCeti.isQuadraticZigzagRelator_pathAlgebraEquiv` and
+  {forward}`TauCeti.isZigzagRelator_pathAlgebraEquiv`: *the relators are matched*.
+* {forward}`TauCeti.nonisolatedZigzagQuotientEquiv_zigzagMk`: the induced isomorphism of quotients
+  sends the class of an element to the class of its relabelling.
+* {forward}`TauCeti.nonisolatedZigzagQuotientEquiv_refl` and
+  {forward}`TauCeti.nonisolatedZigzagQuotientEquiv_trans`: *functoriality*, the identity relabelling
+  and a composite of relabellings behaving as they should.
 
 ## References
 
@@ -70,22 +76,22 @@ variable {V : Type u} {W : Type v} {G : SimpleGraph V} {H : SimpleGraph W}
 
 variable (k : Type w) [CommSemiring k] [Finite V] [Finite W]
 
-/-- **The isomorphism of doubled path algebras induced by a graph isomorphism**: it relabels the
+/-- *The isomorphism of doubled path algebras induced by a graph isomorphism*: it relabels the
 basis path by path of the doubled quiver. -/
 noncomputable def pathAlgebraEquiv (e : G ≃g H) :
     pathAlgebra k (DoubledQuiver G) ≃ₐ[k] pathAlgebra k (DoubledQuiver H) :=
   PathAlgebra.mapAlgEquiv k (map e.toHom) (map e.symm.toHom) (map_toHom_comp_symm_toHom e)
     (map_symm_toHom_comp_toHom e)
 
-/-- The relabelling sends the basis element of a path of the doubled quiver of `G` to the basis
-element of the relabelled path of the doubled quiver of `H`. -/
+/-- The relabelling sends the basis element of a path of the doubled quiver of {lean}`G` to the
+basis element of the relabelled path of the doubled quiver of {lean}`H`. -/
 @[simp]
 theorem pathAlgebraEquiv_ofPath (e : G ≃g H) (x : Quiver.TotalPath (DoubledQuiver G)) :
     pathAlgebraEquiv k e (ofPath x) = ofPath ((map e.toHom).mapTotalPath x) := by
   rw [pathAlgebraEquiv, PathAlgebra.mapAlgEquiv_apply, mapAlgHom_ofPath]
 
-/-- The relabelling carries the idempotent of a vertex of `G` to the idempotent of the image
-vertex of `H`. -/
+/-- The relabelling carries the idempotent of a vertex of {lean}`G` to the idempotent of the image
+vertex of {lean}`H`. -/
 @[simp]
 theorem pathAlgebraEquiv_vertexIdempotent (e : G ≃g H) (i : V) :
     pathAlgebraEquiv k e (vertexIdempotent k (vertex G i)) =
@@ -93,23 +99,23 @@ theorem pathAlgebraEquiv_vertexIdempotent (e : G ≃g H) (i : V) :
   rw [pathAlgebraEquiv, PathAlgebra.mapAlgEquiv_apply, mapAlgHom_vertexIdempotent, map_obj]
   simp only [SimpleGraph.Embedding.coe_toHom, RelIso.coe_toRelEmbedding]
 
-/-- The relabelling carries an arrow along an edge of `G` to the arrow along the image edge of `H`.
-Deliberately not a `simp` lemma, `TauCeti.PathAlgebra.ofArrow_eq_ofPath` already rewriting its
-left-hand side. -/
+/-- The relabelling carries an arrow along an edge of {lean}`G` to the arrow along the image edge of
+{lean}`H`. Deliberately not a {tactic}`simp` lemma, {name}`TauCeti.PathAlgebra.ofArrow_eq_ofPath`
+already rewriting its left-hand side. -/
 theorem pathAlgebraEquiv_ofArrow (e : G ≃g H) {i j : V} (h : G.Adj i j) :
     pathAlgebraEquiv k e (ofArrow (arrow G h)) = ofArrow (arrow H (e.map_adj_iff.mpr h)) := by
   rw [pathAlgebraEquiv, PathAlgebra.mapAlgEquiv_apply, mapAlgHom_ofArrow, map_arrow,
     PathAlgebra.ofArrow_homOfEq]
 
-/-- The relabelling carries the backtrack element along an edge of `G` to the backtrack element
-along the image edge of `H`: it traverses the image edge and returns along it. -/
+/-- The relabelling carries the backtrack element along an edge of {lean}`G` to the backtrack
+element along the image edge of {lean}`H`: it traverses the image edge and returns along it. -/
 @[simp]
 theorem pathAlgebraEquiv_backtrackElem (e : G ≃g H) {i j : V} (h : G.Adj i j) :
     pathAlgebraEquiv k e (backtrackElem G k h) = backtrackElem H k (e.map_adj_iff.mpr h) := by
   rw [← ofArrow_symm_mul_ofArrow, map_mul, pathAlgebraEquiv_ofArrow, pathAlgebraEquiv_ofArrow,
     ofArrow_symm_mul_ofArrow]
 
-/-- **The relabelling is functorial**: composing two graph isomorphisms composes the induced
+/-- *The relabelling is functorial*: composing two graph isomorphisms composes the induced
 isomorphisms of path algebras. -/
 theorem pathAlgebraEquiv_trans {X : Type*} [Finite X] {K : SimpleGraph X} (e : G ≃g H)
     (f : H ≃g K) :
@@ -124,7 +130,7 @@ theorem pathAlgebraEquiv_trans {X : Type*} [Finite X] {K : SimpleGraph X} (e : G
       (map_symm_toHom_comp_toHom e) (map_toHom_comp_symm_toHom f)
       (map_symm_toHom_comp_toHom f)]
 
-/-- **The identity relabelling induces the identity.** -/
+/-- *The identity relabelling induces the identity.* -/
 @[simp]
 theorem pathAlgebraEquiv_refl :
     pathAlgebraEquiv k (SimpleGraph.Iso.refl (G := G)) = AlgEquiv.refl := by
@@ -152,7 +158,7 @@ private theorem pathAlgebraEquiv_mem_grade (e : G ≃g H) {n : ℕ}
   rw [pathAlgebraEquiv, PathAlgebra.mapAlgEquiv_apply]
   exact PathAlgebra.mapAlgHom_mem_gradeBy k _ _ (fun _ => 1) hx
 
-/-- **The relabelling preserves the path-length grading**: it carries each path to a path of the
+/-- *The relabelling preserves the path-length grading*: it carries each path to a path of the
 same length. -/
 @[simp]
 theorem pathAlgebraEquiv_mem_grade_iff (e : G ≃g H) {n : ℕ}
@@ -170,8 +176,8 @@ variable (k : Type w) [CommRing k] {V : Type u} {W : Type v} [Finite V] [Finite 
 
 /-! ### The relators are matched -/
 
-/-- **A graph isomorphism carries the quadratic zigzag relators of `G` to those of `H`**: it
-preserves the length of a path and, being injective on vertices, whether its endpoints agree. -/
+/-- *A graph isomorphism carries the quadratic zigzag relators of {lean}`G` to those of {lean}`H`*:
+it preserves the length of a path and, being injective on vertices, whether its endpoints agree. -/
 theorem isQuadraticZigzagRelator_pathAlgebraEquiv (e : G ≃g H)
     {x : pathAlgebra k (DoubledQuiver G)} (hx : IsQuadraticZigzagRelator k G x) :
     IsQuadraticZigzagRelator k H (pathAlgebraEquiv k e x) := by
@@ -187,7 +193,7 @@ theorem isQuadraticZigzagRelator_pathAlgebraEquiv (e : G ≃g H)
     exact IsQuadraticZigzagRelator.equal_backtracks _ _
       (((map e.toHom).length_mapPath p).trans hp) (((map e.toHom).length_mapPath q).trans hq)
 
-/-- **A graph isomorphism carries the uniform zigzag relators of `G` to those of `H`.** -/
+/-- *A graph isomorphism carries the uniform zigzag relators of {lean}`G` to those of {lean}`H`.* -/
 theorem isZigzagRelator_pathAlgebraEquiv (e : G ≃g H) {x : pathAlgebra k (DoubledQuiver G)}
     (hx : IsZigzagRelator k G x) : IsZigzagRelator k H (pathAlgebraEquiv k e x) := by
   cases hx with
@@ -198,8 +204,8 @@ theorem isZigzagRelator_pathAlgebraEquiv (e : G ≃g H) {x : pathAlgebra k (Doub
 
 /-! ### The quotients are isomorphic -/
 
-/-- The map of nonisolated zigzag quotients induced by a graph isomorphism. This is only the
-forward direction of `TauCeti.nonisolatedZigzagQuotientEquiv`, which is the public API; it is
+/-- The map of nonisolated zigzag quotients induced by a graph isomorphism. This is only the forward
+direction of {forward}`TauCeti.nonisolatedZigzagQuotientEquiv`, which is the public API; it is
 private so as not to duplicate it. -/
 private noncomputable def nonisolatedZigzagQuotientHom (e : G ≃g H) :
     nonisolatedZigzagQuotient k G →ₐ[k] nonisolatedZigzagQuotient k H :=
@@ -213,11 +219,12 @@ private theorem nonisolatedZigzagQuotientHom_zigzagMk (e : G ≃g H)
     nonisolatedZigzagQuotientHom k e (zigzagMk k G x) = zigzagMk k H (pathAlgebraEquiv k e x) :=
   zigzagLift_zigzagMk k G _ _ x
 
-/-- **The nonisolated zigzag quotient is an invariant of the graph**: an isomorphism of simple
-graphs induces an isomorphism of the uniform relation quotients of their doubled path algebras.
-This is invariance of `TauCeti.nonisolatedZigzagQuotient`, which is the intended zigzag algebra
-only for a graph without an isolated vertex; for the componentwise public algebra see
-`TauCeti.zigzagAlgebraEquiv`. -/
+/-- *The nonisolated zigzag quotient is an invariant of the graph*: an isomorphism of simple graphs
+induces an isomorphism of the uniform relation quotients of their doubled path algebras. This is
+invariance of {name}`TauCeti.nonisolatedZigzagQuotient`, which is the intended zigzag algebra only
+for a graph without an isolated vertex; for the componentwise public algebra see
+{name (scope := "TauCeti.RepresentationTheory.Quiver.Zigzag.Componentwise.Basic")}`TauCeti.zigzagAlgebraEquiv`.
+-/
 noncomputable def nonisolatedZigzagQuotientEquiv (e : G ≃g H) :
     nonisolatedZigzagQuotient k G ≃ₐ[k] nonisolatedZigzagQuotient k H :=
   AlgEquiv.ofAlgHom (nonisolatedZigzagQuotientHom k e) (nonisolatedZigzagQuotientHom k e.symm)
@@ -250,7 +257,7 @@ theorem nonisolatedZigzagQuotientEquiv_symm (e : G ≃g H) :
   rw [AlgEquiv.apply_symm_apply, ← zigzagMk_apply, nonisolatedZigzagQuotientEquiv_zigzagMk,
     nonisolatedZigzagQuotientEquiv_zigzagMk, ← pathAlgebraEquiv_symm, AlgEquiv.apply_symm_apply]
 
-/-- **The identity relabelling induces the identity of quotients.** -/
+/-- *The identity relabelling induces the identity of quotients.* -/
 @[simp]
 theorem nonisolatedZigzagQuotientEquiv_refl :
     nonisolatedZigzagQuotientEquiv k (SimpleGraph.Iso.refl (G := G)) = AlgEquiv.refl := by
@@ -259,7 +266,7 @@ theorem nonisolatedZigzagQuotientEquiv_refl :
   rw [← zigzagMk_apply, nonisolatedZigzagQuotientEquiv_zigzagMk, pathAlgebraEquiv_refl]
   rfl
 
-/-- **The isomorphism of quotients is functorial**: composing two graph isomorphisms composes the
+/-- *The isomorphism of quotients is functorial*: composing two graph isomorphisms composes the
 induced isomorphisms of nonisolated zigzag quotients. -/
 theorem nonisolatedZigzagQuotientEquiv_trans {X : Type*} [Finite X] {K : SimpleGraph X} (e : G ≃g H)
     (f : H ≃g K) :

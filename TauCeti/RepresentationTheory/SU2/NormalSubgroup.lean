@@ -10,61 +10,72 @@ public import TauCeti.RepresentationTheory.SU2.Adjoint
 public import TauCeti.RepresentationTheory.SU2.ConjugacyClasses
 import TauCeti.RepresentationTheory.SU2.Euler.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Normal subgroups of `SU(2)` and the simplicity of `SO(3)`
+# Normal subgroups of $`\operatorname{SU}(2)` and the simplicity of $`\operatorname{SO}(3)`
 
-The center of `SU(2)` is `{1, -1}` (`TauCeti.SU2.mem_center_iff`, proved alongside the double
-cover), and it is the only source of
-proper normal subgroups: **every normal subgroup of `SU(2)` lies in the center or is the whole
-group** (`TauCeti.SU2.le_center_or_eq_top`). No topology enters the statement; it is a fact about
-the abstract group. Since the only subgroups of `{1, -1}` are `⊥` and the center, the normal
-subgroups of `SU(2)` are exactly `⊥`, the center and `⊤`
-(`TauCeti.SU2.eq_bot_or_eq_center_or_eq_top_of_normal`).
+The center of $`\operatorname{SU}(2)` is $`\{1, -1\}` ({name}`TauCeti.SU2.mem_center_iff`, proved
+alongside the double cover), and it is the only source of proper normal subgroups: *every normal
+subgroup of $`\operatorname{SU}(2)` lies in the center or is the whole group*
+({forward}`TauCeti.SU2.le_center_or_eq_top`). No topology enters the statement; it is a fact about
+the abstract group. Since the only subgroups of $`\{1, -1\}` are $`\bot` and the center, the normal
+subgroups of $`\operatorname{SU}(2)` are exactly $`\bot`, the center and $`\top`
+({forward}`TauCeti.SU2.eq_bot_or_eq_center_or_eq_top_of_normal`).
 
-Consequently a homomorphism out of `SU(2)` is either trivial or has kernel contained in `{1, -1}`
-(`TauCeti.SU2.ker_le_center`). For instance, a homomorphism `φ : SU(2) → G` of Lie groups whose
-differential sends `diag (i, -i)` to a nonzero vector, such as a coroot `α∨` with `α(α∨) = 2`, is
-not trivial, so its kernel lies in `{1, -1}`; conversely the trivial homomorphism has kernel all
-of the noncommutative `SU(2)` (`TauCeti.SU2.ker_le_center_iff`). The derivative condition needs no
-smoothness of `φ` and no Lie group structure on `G`: if `G` is a manifold and the curve
-`t ↦ φ (diag (e^{it}, e^{-it}))` has a nonzero derivative at `0`, then `ker φ ⊆ {1, -1}`
-(`TauCeti.SU2.ker_le_center_of_mfderiv_ne_zero`). The bound is attained by the double cover
-`SU(2) → SO(3)`, whose kernel is the whole center (`TauCeti.SU2.ker_toSO3`). Pushed through that
-double cover, the classification says that **`SO(3)` is a simple group**
-(`TauCeti.isSimpleGroup_specialOrthogonalGroup_fin_three`).
+Consequently a homomorphism out of $`\operatorname{SU}(2)` is either trivial or has kernel contained
+in $`\{1, -1\}` ({forward}`TauCeti.SU2.ker_le_center`). For instance, a homomorphism
+$`\varphi : \operatorname{SU}(2) \to G` of Lie groups whose differential sends
+$`\operatorname{diag}(i, -i)` to a nonzero vector, such as a coroot $`\alpha\lor` with
+$`\alpha(\alpha\lor) = 2`, is not trivial, so its kernel lies in $`\{1, -1\}`; conversely the
+trivial homomorphism has kernel all of the noncommutative $`\operatorname{SU}(2)`
+({forward}`TauCeti.SU2.ker_le_center_iff`). The derivative condition needs no smoothness of
+$`\varphi` and no Lie group structure on $`G`: if $`G` is a manifold and the curve
+$`t \mapsto \varphi(\operatorname{diag}(e^{it}, e^{-it}))` has a nonzero derivative at $`0`, then
+$`\ker \varphi \subseteq \{1, -1\}` ({forward}`TauCeti.SU2.ker_le_center_of_mfderiv_ne_zero`). The
+bound is attained by the double cover $`\operatorname{SU}(2) \to \operatorname{SO}(3)`, whose kernel
+is the whole center ({name}`TauCeti.SU2.ker_toSO3`). Pushed through that double cover, the
+classification says that *$`\operatorname{SO}(3)` is a simple group*
+({forward}`TauCeti.isSimpleGroup_specialOrthogonalGroup_fin_three`).
 
 ## Implementation notes
 
-Let `N` be a normal subgroup containing a noncentral element `g`. The trace classifies conjugacy
-classes in `SU(2)` (`TauCeti.SU2.isConj_iff_trace_eq`), so `N` contains the torus element
-`t = diag (e^{iθ}, e^{-iθ})` conjugate to `g`, and `sin θ ≠ 0` because `g ≠ ±1`. For the real
-rotation `k_φ = !![cos φ, sin φ; -sin φ, cos φ]`, the middle Euler factor
-`TauCeti.SU2.eulerMiddle (2 φ)`, the commutator `t k_φ t⁻¹ k_φ⁻¹` lies in `N`, and
-its trace is `2 - 4 sin² φ sin² θ`. As `φ` varies these traces fill the interval
-`[2 - 4 sin² θ, 2]`, so `N` contains every torus element `diag (e^{iψ}, e^{-iψ})` with
-`|ψ| ≤ 2 |sin θ|`. Products of such elements give every torus element, and every element of
-`SU(2)` is conjugate into the torus, so `N = SU(2)`.
+Let $`N` be a normal subgroup containing a noncentral element $`g`. The trace classifies conjugacy
+classes in $`\operatorname{SU}(2)` ({name}`TauCeti.SU2.isConj_iff_trace_eq`), so $`N` contains the
+torus element $`t = \operatorname{diag}(e^{i\theta}, e^{-i\theta})` conjugate to $`g`, and
+$`\sin \theta \ne 0` because $`g \ne \pm1`. For the real rotation
+$`k_{\varphi} = \begin{pmatrix} \cos \varphi & \sin \varphi \\ -\sin \varphi & \cos \varphi \end{pmatrix}`,
+the middle Euler factor {name}`TauCeti.SU2.eulerMiddle` at $`2 φ`, the commutator
+$`t k_{\varphi} t^{-1} k_{\varphi}^{-1}` lies in $`N`, and its trace is
+$`2 - 4 \sin^2 \varphi \sin^2 \theta`. As $`\varphi` varies these traces fill the interval
+$`[2 - 4 \sin^2 \theta, 2]`, so $`N` contains every torus element
+$`\operatorname{diag}(e^{i\psi}, e^{-i\psi})` with $`|\psi| \le 2 |\sin \theta|`. Products of such
+elements give every torus element, and every element of $`\operatorname{SU}(2)` is conjugate into
+the torus, so $`N = \operatorname{SU}(2)`.
 
 ## Main results
 
-* `TauCeti.SU2.le_center_or_eq_top`: a normal subgroup of `SU(2)` lies in the center or is
-  everything.
-* `TauCeti.SU2.eq_bot_or_eq_center_or_eq_top_of_normal`: the normal subgroups of `SU(2)` are `⊥`,
-  the center and `⊤`.
-* `TauCeti.SU2.ker_le_center`: a nontrivial homomorphism out of `SU(2)` has kernel in `{1, -1}`.
-* `TauCeti.SU2.ker_le_center_iff`: a homomorphism out of `SU(2)` has kernel in `{1, -1}` exactly
-  when it is nontrivial.
-* `TauCeti.SU2.ker_le_center_of_mfderiv_ne_zero`: the kernel bound from a nonzero derivative along
-  the maximal torus.
-* `TauCeti.isSimpleGroup_specialOrthogonalGroup_fin_three`: `SO(3)` is a simple group.
+* {forward}`TauCeti.SU2.le_center_or_eq_top`: a normal subgroup of $`\operatorname{SU}(2)` lies in
+  the center or is everything.
+* {forward}`TauCeti.SU2.eq_bot_or_eq_center_or_eq_top_of_normal`: the normal subgroups of
+  $`\operatorname{SU}(2)` are $`\bot`, the center and $`\top`.
+* {forward}`TauCeti.SU2.ker_le_center`: a nontrivial homomorphism out of $`\operatorname{SU}(2)` has
+  kernel in $`\{1, -1\}`.
+* {forward}`TauCeti.SU2.ker_le_center_iff`: a homomorphism out of $`\operatorname{SU}(2)` has kernel
+  in $`\{1, -1\}` exactly when it is nontrivial.
+* {forward}`TauCeti.SU2.ker_le_center_of_mfderiv_ne_zero`: the kernel bound from a nonzero
+  derivative along the maximal torus.
+* {forward}`TauCeti.isSimpleGroup_specialOrthogonalGroup_fin_three`: $`\operatorname{SO}(3)` is a
+  simple group.
 
 ## References
 
-* John Stillwell, *Naive Lie Theory*, Undergraduate Texts in Mathematics, Springer, 2008,
-  Section 2.3 (the simplicity of `SO(3)`, from the conjugacy classes of rotations).
-* Brian Conrad and Aaron Landesman, *Compact Lie Groups*, lecture notes, Stanford, Section 18
-  (the kernel of a rank-one homomorphism out of `SU(2)` is central).
+* John Stillwell, _Naive Lie Theory_, Undergraduate Texts in Mathematics, Springer, 2008,
+  Section 2.3 (the simplicity of $`\operatorname{SO}(3)`, from the conjugacy classes of rotations).
+* Brian Conrad and Aaron Landesman, _Compact Lie Groups_, lecture notes, Stanford, Section 18
+  (the kernel of a rank-one homomorphism out of $`\operatorname{SU}(2)` is central).
 -/
 
 public section
@@ -79,8 +90,10 @@ namespace SU2
 
 /-! ### Commutators of torus elements with real rotations -/
 
-/-- The commutator of the torus element `diag (e^{iθ}, e^{-iθ})` with the real rotation
-`eulerMiddle (2 φ) = !![cos φ, sin φ; -sin φ, cos φ]` has trace `2 - 4 sin² φ sin² θ`. -/
+/-- The commutator of the torus element $`\operatorname{diag}(e^{i\theta}, e^{-i\theta})` with the
+real rotation {lean}`eulerMiddle (2 * φ)`
+$`= \begin{pmatrix} \cos \varphi & \sin \varphi \\ -\sin \varphi & \cos \varphi \end{pmatrix}` has
+trace $`2 - 4 \sin^2 \varphi \sin^2 \theta`. -/
 private theorem trace_torusExp_mul_eulerMiddle_mul_inv_mul_inv (θ φ : ℝ) :
     Matrix.trace ((torusExp θ * eulerMiddle (2 * φ) * (torusExp θ)⁻¹ *
         (eulerMiddle (2 * φ))⁻¹ : SU2) :
@@ -112,8 +125,9 @@ private theorem trace_torusExp_mul_eulerMiddle_mul_inv_mul_inv (θ φ : ℝ) :
 
 /-! ### Normal subgroups -/
 
-/-- A normal subgroup of `SU(2)` containing `diag (e^{iθ}, e^{-iθ})` with `sin θ ≠ 0` contains
-every torus element `diag (e^{iψ}, e^{-iψ})` with `|ψ| ≤ 2 |sin θ|`. -/
+/-- A normal subgroup of $`\operatorname{SU}(2)` containing
+$`\operatorname{diag}(e^{i\theta}, e^{-i\theta})` with $`\sin \theta \ne 0` contains every torus
+element $`\operatorname{diag}(e^{i\psi}, e^{-i\psi})` with $`|\psi| \le 2 |\sin \theta|`. -/
 private theorem torusExp_mem_of_abs_le {N : Subgroup SU2} [N.Normal] {θ ψ : ℝ}
     (hθ : torusExp θ ∈ N) (hsin : Real.sin θ ≠ 0) (hψ : |ψ| ≤ 2 * |Real.sin θ|) :
     torusExp ψ ∈ N := by
@@ -148,8 +162,9 @@ private theorem torusExp_mem_of_abs_le {N : Subgroup SU2} [N.Normal] {θ ψ : �
   rw [← hc]
   exact ‹N.Normal›.conj_mem _ hmem c
 
-/-- A normal subgroup of `SU(2)` containing `diag (e^{iθ}, e^{-iθ})` with `sin θ ≠ 0` contains
-the whole maximal torus. -/
+/-- A normal subgroup of $`\operatorname{SU}(2)` containing
+$`\operatorname{diag}(e^{i\theta}, e^{-i\theta})` with $`\sin \theta \ne 0` contains the whole
+maximal torus. -/
 private theorem torusExp_mem_of_sin_ne_zero {N : Subgroup SU2} [N.Normal] {θ : ℝ}
     (hθ : torusExp θ ∈ N) (hsin : Real.sin θ ≠ 0) (ψ : ℝ) : torusExp ψ ∈ N := by
   -- Write `ψ = n (ψ / n)` with `|ψ / n| ≤ 2 |sin θ|`.
@@ -162,8 +177,8 @@ private theorem torusExp_mem_of_sin_ne_zero {N : Subgroup SU2} [N.Normal] {θ : 
   rw [div_lt_iff₀ hpos] at hn
   linarith
 
-/-- **The normal subgroups of `SU(2)`.** A normal subgroup of `SU(2)` lies in the center
-`{1, -1}` or is the whole group. -/
+/-- *The normal subgroups of $`\operatorname{SU}(2)`.* A normal subgroup of $`\operatorname{SU}(2)`
+lies in the center $`\{1, -1\}` or is the whole group. -/
 theorem le_center_or_eq_top (N : Subgroup SU2) [N.Normal] :
     N ≤ Subgroup.center SU2 ∨ N = ⊤ := by
   refine or_iff_not_imp_left.mpr fun hN ↦ ?_
@@ -188,12 +203,13 @@ theorem le_center_or_eq_top (N : Subgroup SU2) [N.Normal] :
   rw [← hc]
   exact ‹N.Normal›.conj_mem _ (torusExp_mem_of_sin_ne_zero hθN hsin ψ) c
 
-/-- **The kernel of a nontrivial homomorphism out of `SU(2)` lies in the center `{1, -1}`.** -/
+/-- *The kernel of a nontrivial homomorphism out of $`\operatorname{SU}(2)` lies in the center
+$`\{1, -1\}`.* -/
 theorem ker_le_center {M : Type*} [MulOneClass M] {φ : SU2 →* M} (hφ : φ ≠ 1) :
     φ.ker ≤ Subgroup.center SU2 :=
   (le_center_or_eq_top φ.ker).resolve_right fun h ↦ hφ (MonoidHom.ker_eq_top_iff.mp h)
 
-/-- **A subgroup of the center `{1, -1}` of `SU(2)` is `⊥` or the center.** -/
+/-- *A subgroup of the center $`\{1, -1\}` of $`\operatorname{SU}(2)` is $`\bot` or the center.* -/
 theorem eq_bot_or_eq_center_of_le_center {K : Subgroup SU2} (hK : K ≤ Subgroup.center SU2) :
     K = ⊥ ∨ K = Subgroup.center SU2 := by
   refine K.bot_or_exists_ne_one.imp_right fun ⟨k, hkK, hk⟩ ↦ le_antisymm hK fun z hz ↦ ?_
@@ -204,30 +220,34 @@ theorem eq_bot_or_eq_center_of_le_center {K : Subgroup SU2} (hK : K ≤ Subgroup
     · exact absurd (Subtype.ext hk') hk
     · rwa [show z = k from Subtype.ext (hz.trans hk'.symm)]
 
-/-- **The normal subgroups of `SU(2)` are `⊥`, the center `{1, -1}` and `⊤`.** -/
+/-- *The normal subgroups of $`\operatorname{SU}(2)` are $`\bot`, the center $`\{1, -1\}` and
+$`\top`.* -/
 theorem eq_bot_or_eq_center_or_eq_top_of_normal (N : Subgroup SU2) [N.Normal] :
     N = ⊥ ∨ N = Subgroup.center SU2 ∨ N = ⊤ :=
   (le_center_or_eq_top N).elim
     (fun h ↦ (eq_bot_or_eq_center_of_le_center h).elim Or.inl (Or.inr ∘ Or.inl))
     (Or.inr ∘ Or.inr)
 
-/-- **A homomorphism out of `SU(2)` has kernel in the center `{1, -1}` exactly when it is
-nontrivial.** -/
+/-- *A homomorphism out of $`\operatorname{SU}(2)` has kernel in the center $`\{1, -1\}` exactly
+when it is nontrivial.* -/
 theorem ker_le_center_iff {M : Type*} [MulOneClass M] {φ : SU2 →* M} :
     φ.ker ≤ Subgroup.center SU2 ↔ φ ≠ 1 := by
   refine ⟨fun h hφ ↦ center_ne_top (top_le_iff.mp ?_), ker_le_center⟩
   rwa [hφ, MonoidHom.ker_one] at h
 
-/-- **The kernel of a nontrivial homomorphism out of `SU(2)` is `⊥` or the center `{1, -1}`.** -/
+/-- *The kernel of a nontrivial homomorphism out of $`\operatorname{SU}(2)` is $`\bot` or the center
+$`\{1, -1\}`.* -/
 theorem ker_eq_bot_or_eq_center {M : Type*} [MulOneClass M] {φ : SU2 →* M} (hφ : φ ≠ 1) :
     φ.ker = ⊥ ∨ φ.ker = Subgroup.center SU2 :=
   eq_bot_or_eq_center_of_le_center (ker_le_center hφ)
 
 open scoped Manifold in
-/-- **Kernel bound for rank-one maps.** Let `φ : SU(2) →* G` be a homomorphism into a manifold
-`G` such that the curve `t ↦ φ (diag (e^{it}, e^{-it}))` has a nonzero derivative at `t = 0`,
-as it does when `φ` is smooth with differential at the identity nonzero on `diag (i, -i)`. Then
-the kernel of `φ` is contained in the center `{1, -1}` of `SU(2)`. -/
+/-- *Kernel bound for rank-one maps.* Let {lean}`φ` (a monoid homomorphism from
+$`\operatorname{SU}(2)` to {lean}`G`) be a homomorphism into a manifold {lean}`G` such that the
+curve $`t \mapsto \varphi(\operatorname{diag}(e^{it}, e^{-it}))` has a nonzero derivative at
+$`t = 0`, as it does when {lean}`φ` is smooth with differential at the identity nonzero on
+$`\operatorname{diag}(i, -i)`. Then the kernel of {lean}`φ` is contained in the center $`\{1, -1\}`
+of $`\operatorname{SU}(2)`. -/
 theorem ker_le_center_of_mfderiv_ne_zero {E H G : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace G]
     [ChartedSpace H G] [MulOneClass G] {φ : SU2 →* G}
@@ -240,8 +260,9 @@ theorem ker_le_center_of_mfderiv_ne_zero {E H G : Type*} [NormedAddCommGroup E]
 
 end SU2
 
-/-- **`SO(3)` is a simple group.** Its normal subgroups pull back along the double cover
-`SU(2) → SO(3)` to normal subgroups of `SU(2)` containing the center, the kernel of the cover. -/
+/-- *$`\operatorname{SO}(3)` is a simple group.* Its normal subgroups pull back along the double
+cover $`\operatorname{SU}(2) \to \operatorname{SO}(3)` to normal subgroups of
+$`\operatorname{SU}(2)` containing the center, the kernel of the cover. -/
 instance isSimpleGroup_specialOrthogonalGroup_fin_three :
     IsSimpleGroup (specialOrthogonalGroup (Fin 3) ℝ) where
   exists_pair_ne := by

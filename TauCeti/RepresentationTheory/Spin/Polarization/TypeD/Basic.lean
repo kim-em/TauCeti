@@ -11,15 +11,17 @@ public import TauCeti.RepresentationTheory.Spin.Weight
 public import Mathlib.LinearAlgebra.Matrix.BilinearForm
 public import TauCeti.RepresentationTheory.Spin.Polarization.EvenBasis
 
+set_option doc.verso true
+
 /-!
 # The type-D matrix model of a polarization
 
 An even polarization identifies a quadratic space with the split space on two copies of the
-isotropic basis. This file compares that basis with Mathlib's matrix model of the type-`D` Lie
+isotropic basis. This file compares that basis with Mathlib's matrix model of the type-$`D` Lie
 algebra and then with the quadratic elements of the Clifford algebra.
 
-The standard diagonal matrix indexed by `i` acts by `1` on the `i`-th isotropic basis vector and
-by `-1` on its dual. Under the comparison it is therefore the diagonal Clifford bivector used to
+The standard diagonal matrix indexed by $`i` acts by $`1` on the $`i`-th isotropic basis vector and
+by $`-1` on its dual. Under the comparison it is therefore the diagonal Clifford bivector used to
 compute the spin weights.
 -/
 
@@ -41,7 +43,7 @@ variable {K : Type u} [CommRing K] {V : Type v} [AddCommGroup V] [Module K V]
   {Q : QuadraticForm K V} (P : SpinPolarizationData Q)
   {ι : Type w} [Fintype ι] [DecidableEq ι] (b : Module.Basis ι K P.W)
 
-/-- In the hyperbolic basis, the polar form has the standard split type-`D` Gram matrix. -/
+/-- In the hyperbolic basis, the polar form has the standard split type-$`D` Gram matrix. -/
 theorem polarBilin_toMatrix_typeDBasis (hline : P.line = ⊥) :
     LinearMap.BilinForm.toMatrix (P.typeDBasis b hline) Q.polarBilin =
       LieAlgebra.Orthogonal.JD ι K := by
@@ -65,7 +67,7 @@ variable {K : Type u} [Field K] {V : Type v} [AddCommGroup V] [Module K V]
   {ι : Type w} [Fintype ι] [DecidableEq ι] (b : Module.Basis ι K P.W)
   [Invertible (2 : K)]
 
-/-- An even polarization identifies the split type-`D` matrix algebra with the quadratic
+/-- An even polarization identifies the split type-$`D` matrix algebra with the quadratic
 elements of the Clifford algebra. -/
 noncomputable def typeDQuadraticEquiv
     (b : Module.Basis ι K P.W) (hline : P.line = ⊥) :
@@ -74,9 +76,9 @@ noncomputable def typeDQuadraticEquiv
   exact skewAdjointMatricesEquivQuadratic Q (P.nondegenerate_of_line_eq_bot hline)
     (P.typeDBasis b hline) (P.polarBilin_toMatrix_typeDBasis b hline)
 
-/-- The split type-`D` Lie algebra on `ι ⊕ ι` has dimension `(2 |ι|) choose 2`: an even
-polarization with a basis of `W` indexed by `ι` identifies it with the quadratic Clifford elements
-of the `2 |ι|`-dimensional space `V` (`typeDQuadraticEquiv`). -/
+/-- The split type-$`D` Lie algebra on $`\iota \oplus \iota` has dimension $`\binom{2 |\iota|}{2}`:
+an even polarization with a basis of {name}`W` indexed by {name}`ι` identifies it with the quadratic
+Clifford elements of the $`2 |\iota|`-dimensional space {lean}`V` ({name}`typeDQuadraticEquiv`). -/
 theorem finrank_typeD (b : Module.Basis ι K P.W) (hline : P.line = ⊥) :
     Module.finrank K (LieAlgebra.Orthogonal.typeD ι K) = (2 * Fintype.card ι).choose 2 := by
   have : Module.Free K V := Module.Free.of_basis (P.typeDBasis b hline)
@@ -84,7 +86,7 @@ theorem finrank_typeD (b : Module.Basis ι K P.W) (hline : P.line = ⊥) :
   rw [(P.typeDQuadraticEquiv b hline).toLinearEquiv.finrank_eq, finrank_quadraticLieSubalgebra,
     Module.finrank_eq_card_basis (P.typeDBasis b hline), Fintype.card_sum, two_mul]
 
-/-- The type-`D` comparison acts on Clifford generators through the corresponding matrix
+/-- The type-$`D` comparison acts on Clifford generators through the corresponding matrix
 endomorphism in the hyperbolic basis. -/
 @[simp]
 theorem typeDQuadraticEquiv_lie_ι (hline : P.line = ⊥)
@@ -168,7 +170,7 @@ variable {K : Type u} [Field K] {V : Type v} [AddCommGroup V] [Module K V]
   {ι : Type w} [Fintype ι] [LinearOrder ι] (b : Module.Basis ι K P.W)
   [Invertible (2 : K)]
 
-/-- Through the type-`D` comparison, the standard diagonal generator acts on the exterior basis
+/-- Through the type-$`D` comparison, the standard diagonal generator acts on the exterior basis
 with the corresponding spin weight. -/
 theorem spinAction_typeDQuadraticEquiv_basis (hline : P.line = ⊥) (i : ι) (s : Finset ι) :
     spinAction Q P

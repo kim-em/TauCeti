@@ -8,36 +8,44 @@ module
 public import Mathlib.Algebra.BigOperators.Intervals
 public import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Finite sums against the ladder weights of `SU(2)`
+# Finite sums against the ladder weights of $`\operatorname{SU}(2)`
 
-The raising and lowering operators of the spin-`n/2` representation act on the coefficients of a
-vector in the standard basis `e_0, …, e_n` with the weights `√((p + 1)(n - p))`. This file collects
-the finite-sum identities for these weights that the Clebsch–Gordan and recoupling theory uses on
-coefficient vectors indexed by boxes of natural numbers. The summation identities hold for all
-functions, with the weights vanishing at the ends of the range in place of boundary terms.
+The raising and lowering operators of the spin-$`n/2` representation act on the coefficients of a
+vector in the standard basis $`e_0, \ldots, e_n` with the weights $`\sqrt{(p + 1)(n - p)}`. This
+file collects the finite-sum identities for these weights that the Clebsch–Gordan and recoupling
+theory uses on coefficient vectors indexed by boxes of natural numbers. The summation identities
+hold for all functions, with the weights vanishing at the ends of the range in place of boundary
+terms.
 
 ## Main results
 
-* `TauCeti.SU2.sum_mul_sqrt_mul_succ`: summation by parts for one ladder step on `[0, n]`.
-* `TauCeti.SU2.sum_mul_lowering_eq_sum_raising_mul`: on a box of three spins, lowering is adjoint
-  to raising; `TauCeti.SU2.mul_sum_mul_eq_of_raising_of_lowering`: its consequence for vectors that
-  raising and lowering send to multiples of other vectors, `α ⟪G', F'⟫ = β ⟪F, G⟫` when
-  `J₊ F = α F'` and `J₋ G' = β G`.
-* `TauCeti.SU2.eq_and_eq_of_succ_mul_sub_eq`: the factor `(j + m + 1)(j - m)` of `J₋ J₊`
-  determines the spin `j` at a given weight `m`.
-* `TauCeti.SU2.sum_mul_sqrt_mul_succ_pred`: summation by parts for the diagonal step
-  `(q, r) ↦ (q + 1, r - 1)` of `2 J₁·J₂` on a box of two spins.
-* `TauCeti.SU2.mul_eq_mul_of_ladder`, `TauCeti.SU2.sum_mul_mul_eq_of_ladder`: two solutions of the
-  two-term relation `J₊ Y = 0` on a line of constant weight are proportional, so a solution is
-  determined by its component along a normalized one; `TauCeti.SU2.eq_zero_of_ladder`: a zero
-  propagates along a solution.
+* {forward}`TauCeti.SU2.sum_mul_sqrt_mul_succ`: summation by parts for one ladder step on $`[0, n]`.
+* {forward}`TauCeti.SU2.sum_mul_lowering_eq_sum_raising_mul`: on a box of three spins, lowering is
+  adjoint to raising; {forward}`TauCeti.SU2.mul_sum_mul_eq_of_raising_of_lowering`: its consequence
+  for vectors that raising and lowering send to multiples of other vectors,
+  $`\alpha \langle G', F' \rangle = \beta \langle F, G \rangle` when $`J_+ F = \alpha F'` and
+  $`J_- G' = \beta G`.
+* {forward}`TauCeti.SU2.eq_and_eq_of_succ_mul_sub_eq`: the factor $`(j + m + 1)(j - m)` of
+  $`J_- J_+` determines the spin $`j` at a given weight $`m`.
+* {forward}`TauCeti.SU2.sum_mul_sqrt_mul_succ_pred`: summation by parts for the diagonal step
+  $`(q, r) \mapsto (q + 1, r - 1)` of $`2 J_1\cdot J_2` on a box of two spins.
+* {forward}`TauCeti.SU2.mul_eq_mul_of_ladder`, {forward}`TauCeti.SU2.sum_mul_mul_eq_of_ladder`: two
+  solutions of the two-term relation $`J_+ Y = 0` on a line of constant weight are proportional, so
+  a solution is determined by its component along a normalized one;
+  {forward}`TauCeti.SU2.eq_zero_of_ladder`: a zero propagates along a solution.
 
 The same highest-weight uniqueness argument (a zero propagates, solutions are proportional, the
-factor is an overlap) appears in lean-DLMF of B. J. Braams (<https://github.com/bjbraams/lean-DLMF>,
-Apache-2.0), commit `a8ab17c`, file `DLMF/WignerSymbols/ThreeJLadder.lean`.
+factor is an overlap) appears in lean-DLMF of B. J. Braams
+({url}`https://github.com/bjbraams/lean-DLMF`, Apache-2.0), commit [a8ab17c][leanDLMF-a8ab17c], file
+[DLMF/WignerSymbols/ThreeJLadder.lean][ThreeJLadder].
 
+[leanDLMF-a8ab17c]: https://github.com/bjbraams/lean-DLMF/tree/a8ab17c2c1ef38f3f3d7c3d2df1b3d1b3668d65c
+[ThreeJLadder]: https://github.com/bjbraams/lean-DLMF/blob/a8ab17c2c1ef38f3f3d7c3d2df1b3d1b3668d65c/DLMF/WignerSymbols/ThreeJLadder.lean
 -/
 
 public section
@@ -48,7 +56,7 @@ open Finset
 
 /-! ### Summation by parts -/
 
-/-- Summation by parts for one ladder step on `[0, n]`. -/
+/-- Summation by parts for one ladder step on $`[0, n]`. -/
 theorem sum_mul_sqrt_mul_succ (n : ℕ) (F G : ℕ → ℝ) :
     ∑ p ∈ range (n + 1), F p * (Real.sqrt (((p + 1) * (n - p) : ℕ) : ℝ) * G (p + 1)) =
       ∑ p ∈ range (n + 1), Real.sqrt ((p * (n + 1 - p) : ℕ) : ℝ) * F (p - 1) * G p := by
@@ -57,7 +65,8 @@ theorem sum_mul_sqrt_mul_succ (n : ℕ) (F G : ℕ → ℝ) :
     Nat.add_sub_add_right, Nat.add_sub_cancel]
   exact sum_congr rfl fun p _ ↦ by ring
 
-/-- Lowering on a three-spin box is adjoint to raising: `⟪F, J₋ G⟫ = ⟪J₊ F, G⟫`. -/
+/-- Lowering on a three-spin box is adjoint to raising:
+$`\langle F, J_- G \rangle = \langle J_+ F, G \rangle`. -/
 theorem sum_mul_lowering_eq_sum_raising_mul (a b c : ℕ) (F G : ℕ → ℕ → ℕ → ℝ) :
     ∑ p ∈ range (a + 1), ∑ q ∈ range (b + 1), ∑ r ∈ range (c + 1),
         F p q r * (Real.sqrt (((p + 1) * (a - p) : ℕ) : ℝ) * G (p + 1) q r +
@@ -82,8 +91,10 @@ theorem sum_mul_lowering_eq_sum_raising_mul (a b c : ℕ) (F G : ℕ → ℕ →
   · exact sum_congr rfl fun p _ ↦ sum_congr rfl fun q _ ↦
       sum_mul_sqrt_mul_succ c (fun r ↦ F p q r) (fun r ↦ G p q r)
 
-/-- **Raising and lowering relations under the adjointness** on a box of three spins: if raising
-`F` gives `α F'` and lowering `G'` gives `β G`, then `α ⟪G', F'⟫ = β ⟪F, G⟫`. -/
+/-- *Raising and lowering relations under the adjointness* on a box of three spins: if raising
+{lean}`F` gives $`\alpha F'` and lowering {lean}`G'` gives $`\beta G`, then
+$`\alpha \langle G', F' \rangle = \beta \langle F, G \rangle`.
+-/
 theorem mul_sum_mul_eq_of_raising_of_lowering {a b c : ℕ} {F F' G G' : ℕ → ℕ → ℕ → ℝ}
     {α β : ℝ}
     (hF : ∀ p q r, Real.sqrt ((p * (a + 1 - p) : ℕ) : ℝ) * F (p - 1) q r +
@@ -107,7 +118,7 @@ theorem mul_sum_mul_eq_of_raising_of_lowering {a b c : ℕ} {F F' G G' : ℕ →
           rw [hG]
           ring
 
-/-- Summation by parts for the diagonal step `(q, r) ↦ (q + 1, r - 1)` of the Casimir
+/-- Summation by parts for the diagonal step $`(q, r) \mapsto (q + 1, r - 1)` of the Casimir
 recursion. -/
 theorem sum_mul_sqrt_mul_succ_pred (b c : ℕ) (F H : ℕ → ℕ → ℝ) :
     ∑ q ∈ range (b + 1), ∑ r ∈ range (c + 1),
@@ -145,13 +156,13 @@ theorem sum_mul_sqrt_mul_succ_pred (b c : ℕ) (F H : ℕ → ℕ → ℝ) :
 
 /-! ### The two-term relation of a highest weight -/
 
-/-- The ladder weight `√((p + 1)(n - p))` is positive for `p < n`. -/
+/-- The ladder weight $`\sqrt{(p + 1)(n - p)}` is positive for $`p < n`. -/
 theorem sqrt_succ_mul_sub_pos {p n : ℕ} (h : p < n) :
     0 < Real.sqrt (((p + 1) * (n - p) : ℕ) : ℝ) :=
   Real.sqrt_pos.2 (Nat.cast_pos.2 (Nat.mul_pos p.succ_pos (Nat.sub_pos_of_lt h)))
 
-/-- The ladder factor `(i + 1)(d - i) = (j + m + 1)(j - m)` determines the spin at a given weight:
-for `m = i - d / 2 = i' - d' / 2` in range, equal factors force `d = d'` and `i = i'`. -/
+/-- The ladder factor $`(i + 1)(d - i) = (j + m + 1)(j - m)` determines the spin at a given weight:
+for $`m = i - d / 2 = i' - d' / 2` in range, equal factors force $`d = d'` and $`i = i'`. -/
 theorem eq_and_eq_of_succ_mul_sub_eq {i d i' d' : ℕ} (hi : i ≤ d) (hi' : i' ≤ d')
     (hw : 2 * i + d' = 2 * i' + d) (h : (i + 1) * (d - i) = (i' + 1) * (d' - i')) :
     d = d' ∧ i = i' := by
@@ -159,8 +170,8 @@ theorem eq_and_eq_of_succ_mul_sub_eq {i d i' d' : ℕ} (hi : i ≤ d) (hi' : i' 
   have h0 : ((i' : ℤ) - i) * (d + 1 + i' - i) = 0 := by linear_combination -h - (i' + 1) * hw
   rcases mul_eq_zero.1 h0 with h0 | h0 <;> omega
 
-/-- Two solutions of the two-term top relation on the line `p + l = n + l₀` are proportional:
-`Y(n - k, l₀ + k) C(n, l₀) = Y(n, l₀) C(n - k, l₀ + k)`. -/
+/-- Two solutions of the two-term top relation on the line $`p + l = n + l_0` are proportional:
+$`Y(n - k, l_0 + k) C(n, l_0) = Y(n, l_0) C(n - k, l_0 + k)`. -/
 theorem mul_eq_mul_of_ladder {n m l₀ : ℕ} {Y C : ℕ → ℕ → ℝ}
     (hY : ∀ p l, Real.sqrt (((p + 1) * (n - p) : ℕ) : ℝ) * Y p (l + 1) +
       Real.sqrt (((l + 1) * (m - l) : ℕ) : ℝ) * Y (p + 1) l = 0)
@@ -181,8 +192,8 @@ theorem mul_eq_mul_of_ladder {n m l₀ : ℕ} {Y C : ℕ → ℕ → ℝ}
     linear_combination C n l₀ * h₁ - Y n l₀ * h₂ -
       Real.sqrt (((l₀ + k + 1) * (m - (l₀ + k)) : ℕ) : ℝ) * ih
 
-/-- A zero propagates along a solution of the two-term top relation: if `Y(0, l₀) = 0` and
-`n ≤ l₀ ≤ m`, then `Y(p, l₀ - p) = 0` for all `p ≤ n`. -/
+/-- A zero propagates along a solution of the two-term top relation: if $`Y(0, l_0) = 0` and
+$`n \le l_0 \le m`, then $`Y(p, l_0 - p) = 0` for all $`p \le n`. -/
 theorem eq_zero_of_ladder {n m l₀ : ℕ} {Y : ℕ → ℕ → ℝ}
     (hY : ∀ p l, Real.sqrt (((p + 1) * (n - p) : ℕ) : ℝ) * Y p (l + 1) +
       Real.sqrt (((l + 1) * (m - l) : ℕ) : ℝ) * Y (p + 1) l = 0)
@@ -199,8 +210,9 @@ theorem eq_zero_of_ladder {n m l₀ : ℕ} {Y : ℕ → ℕ → ℝ}
     exact (mul_eq_zero.1 h).resolve_left
       (sqrt_succ_mul_sub_pos (p := l₀ - (p + 1)) (n := m) (by omega)).ne'
 
-/-- The component along the top coefficients of a solution `Y` of the two-term top relation:
-`⟪Y, C⟫ C(n, l₀) = Y(n, l₀)` for a normalized solution `C` supported on `p + l = n + l₀`. -/
+/-- The component along the top coefficients of a solution {lean}`Y` of the two-term top relation:
+$`\langle Y, C \rangle C(n, l_0) = Y(n, l_0)` for a normalized solution {lean}`C` supported on
+$`p + l = n + l_0`. -/
 theorem sum_mul_mul_eq_of_ladder {n m l₀ : ℕ} {Y C : ℕ → ℕ → ℝ}
     (hY : ∀ p l, Real.sqrt (((p + 1) * (n - p) : ℕ) : ℝ) * Y p (l + 1) +
       Real.sqrt (((l + 1) * (m - l) : ℕ) : ℝ) * Y (p + 1) l = 0)

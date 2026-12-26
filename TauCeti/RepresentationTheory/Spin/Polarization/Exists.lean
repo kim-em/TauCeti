@@ -11,24 +11,27 @@ import TauCeti.LinearAlgebra.QuadraticForm.SepClosed
 import TauCeti.RepresentationTheory.Spin.Polarization.Map
 import TauCeti.RepresentationTheory.Spin.Polarization.Split.Even
 import TauCeti.RepresentationTheory.Spin.Polarization.Split.Odd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Existence of polarization data
 
-This file constructs `TauCeti.SpinPolarizationData` for finite-dimensional nondegenerate
+This file constructs {name}`TauCeti.SpinPolarizationData` for finite-dimensional nondegenerate
 quadratic spaces over separably closed fields of characteristic different from two.
 
 Over such a field a nondegenerate quadratic form is determined up to isometry by its dimension
-(`QuadraticForm.equivalent_of_finrank_eq_of_isSepClosed`), so it is isometric to the standard
-split form of the same dimension, `TauCeti.splitEvenForm` or `TauCeti.splitOddForm`. The
+({name}`QuadraticForm.equivalent_of_finrank_eq_of_isSepClosed`), so it is isometric to the standard
+split form of the same dimension, {name}`TauCeti.splitEvenForm` or {name}`TauCeti.splitOddForm`. The
 polarization is the canonical polarization of that split form, transported back along such an
-isometry by `TauCeti.SpinPolarizationData.map`.
+isometry by {name}`TauCeti.SpinPolarizationData.map`.
 
 ## Main definition
 
-* `TauCeti.SpinPolarizationData.ofNondegenerate` constructs the data for a finite-dimensional
-  nondegenerate quadratic space over a separably closed field of characteristic different from
-  two.
+* {forward}`TauCeti.SpinPolarizationData.ofNondegenerate` constructs the data for a
+  finite-dimensional nondegenerate quadratic space over a separably closed field of characteristic
+  different from two.
 -/
 
 public section

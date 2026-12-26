@@ -9,6 +9,8 @@ public import TauCeti.Analysis.InnerProductSpace.NearIsometry.SecondMoment
 public import TauCeti.RepresentationTheory.Subrepresentation.ProjectedTranslate
 public import TauCeti.RepresentationTheory.Intertwining.SymmetricProjection
 
+set_option doc.verso true
+
 /-!
 # Spreading of projected translates from a second moment
 
@@ -32,7 +34,7 @@ the preimage dimensions.
 
 The estimates are those of `New.Data.isSpread_goodPoincare` in
 `New/Spanning/SecondMoment/SpanningTheorem.lean` of
-[grh-lean at `72fead1`](https://github.com/lsernau/grh-lean) (Apache 2.0, Copyright 2026
+\[grh-lean at `72fead1`](https://github.com/lsernau/grh-lean) (Apache 2.0, Copyright 2026
 Anthropic, PBC). This file ports TauCetiProject/TauCeti#50604 by sqrt-of-2.
 -/
 
@@ -49,8 +51,9 @@ section Monoid
 
 variable [Monoid G] {ρ : Representation 𝕜 G T} {p : ρ.IntertwiningMap ρ}
 
-/-- For an intertwining symmetric projection `p`, the normalized projected translate of `P` at
-scale `c` by `g` is the orthogonal projection onto the range of `p` after `ρ g ∘ c • P`. -/
+/-- For an intertwining symmetric projection {lean}`p`, the normalized projected translate of
+{lean}`P` at scale {lean}`c` by {lean}`g` is the orthogonal projection onto the range of {lean}`p`
+after $`\rho g \circ c \cdot P`. -/
 theorem normalizedProjectedTranslate_eq_orthogonalProjectionOnto_comp
     (hp : p.toLinearMap.IsSymmetricProjection) [p.range.toSubmodule.HasOrthogonalProjection]
     (P : V →ₗ[𝕜] T) (c : 𝕜) (g : G) :
@@ -69,12 +72,13 @@ variable [NormedAddCommGroup S] [InnerProductSpace 𝕜 S] [FiniteDimensional �
   [FiniteDimensional 𝕜 T] [Group G] [Fintype G] {ρ : Representation 𝕜 G T}
   {p : ρ.IntertwiningMap ρ}
 
-/-- **Spreading of projected translates from a second moment.** Let `p` be an intertwining
-symmetric projection for a unitary action of a finite group, `e : V ≃ S` coordinates, `a` a
-normalization and `Q = a • P ∘ e⁻¹`. If the projected map at `1` is a near isometry with error
-`ε` and `dim (range p) · ∑_g ‖Q† ρ(g) Q‖_F² ≤ #G (1 + ε) (dim S)²`, with `‖·‖_F` the Frobenius
-norm, then the projected translates
-of `P` at any nonzero scale spread with error `3ε/2`. -/
+/-- *Spreading of projected translates from a second moment.* Let {lean}`p` be an intertwining
+symmetric projection for a unitary action of a finite group, $`e : V \simeq S` coordinates,
+{lean}`a` a normalization and $`Q = a \cdot P \circ e^{-1}`. If the projected map at $`1` is a near
+isometry with error {lean}`ε` and
+$`\dim(\operatorname{range}(p)) \cdot \sum_g \|Q^\dagger \rho(g) Q\|_F^2 \le \#G (1 + \varepsilon) (\dim S)^2`,
+with $`\|\cdot\|_F` the Frobenius norm, then the projected translates of {lean}`P` at any nonzero
+scale spread with error $`3\varepsilon/2`. -/
 theorem isSpread_normalizedProjectedTranslate_of_isNearIsometry (hρ : ∀ g x, ‖ρ g x‖ = ‖x‖)
     (hp : p.toLinearMap.IsSymmetricProjection) (P : V →ₗ[𝕜] T) (e : V ≃ₗ[𝕜] S) {a c : 𝕜}
     (hc : c ≠ 0) {ε : ℝ}

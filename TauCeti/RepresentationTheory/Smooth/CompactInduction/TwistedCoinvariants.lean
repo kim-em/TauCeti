@@ -16,62 +16,69 @@ import TauCeti.RepresentationTheory.Smooth.Induction.Invariants
 import TauCeti.Topology.Algebra.Group.LocallyConstant.CompactSupport
 import TauCeti.Topology.ContinuousMap.CocompactMap
 import TauCeti.Topology.LocallyConstant.CompactSupport.Comap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Twisted coinvariants of test functions are compactly induced
 
-Let `G` be a locally profinite group, `H` a closed commutative subgroup, `k` a field in which every
-compact open subgroup of `H` has invertible pro-order (`TauCeti.HasUnitProOrder`; for instance any
-field of characteristic zero), `θ` a smooth character of `H` with values in `k`, and `μ` a nonzero
-`k`-valued Haar measure on `H`. The **`θ`-twisted coinvariants** of the test functions under left
-translation by `H`,
+Let $`G` be a locally profinite group, $`H` a closed commutative subgroup, $`k` a field in which
+every compact open subgroup of $`H` has invertible pro-order ({name}`TauCeti.HasUnitProOrder`; for
+instance any field of characteristic zero), $`\theta` a smooth character of $`H` with values in
+$`k`, and $`\mu` a nonzero $`k`-valued Haar measure on $`H`. The *$`\theta`-twisted coinvariants* of
+the test functions under left translation by $`H`,
 
-`C_c^∞(G, k)_{H, θ} = C_c^∞(G, k) / span {x ↦ f(h x) - θ(h) f(x)}`,
+$`C_c^{\infty}(G, k)_{H, \theta} = C_c^{\infty}(G, k) / \operatorname{span}\{x \mapsto f(h x) - \theta(h) f(x)\}`,
 
-form a representation of `G` by right translation (`TauCeti.twistedCoinvariants θ`). The
-**twisted integral**
+form a representation of $`G` by right translation ({forward}`TauCeti.twistedCoinvariants` θ). The
+*twisted integral*
 
-`W f (g) = ∫_H θ(u)⁻¹ f(u g) dμ(u)`
+$`W f(g) = \int_H \theta(u)^{-1} f(u g) \, d\mu(u)`
 
-(`TauCeti.twistedIntegral`) satisfies `W f (h g) = θ(h) W f (g)`, is smooth and has compact
-support modulo `H`, so it is a `G`-map to the compact induction `c-Ind_H^G θ`. It vanishes on the
-twisted span, and the induced map is an isomorphism (`TauCeti.twistedCoinvariantsEquiv`).
+({forward}`TauCeti.twistedIntegral`) satisfies $`W f(h g) = \theta(h) W f(g)`, is smooth and has
+compact support modulo $`H`, so it is a $`G`-map to the compact induction
+$`c-\operatorname{Ind}_H^G \theta`. It vanishes on the twisted span, and the induced map is an
+isomorphism ({forward}`TauCeti.twistedCoinvariantsEquiv`).
 
-For `G = GL₂(F)`, `H` the upper unipotent subgroup and `θ` coming from any continuous additive
-character `e`, this gives `TauCeti.whittakerUnitEquiv`. For nontrivial `e` the quotient is the unit
-of Dor's exotic tensor product (Construction 3.10); that unit property is Dor's result and is not
-proved here.
+For $`G = \operatorname{GL}_2(F)`, $`H` the upper unipotent subgroup and $`\theta` coming from any
+continuous additive character $`e`, this gives
+{name (scope := "TauCeti.RepresentationTheory.GL2.WhittakerUnit")}`TauCeti.whittakerUnitEquiv`. For
+nontrivial $`e` the quotient is the unit of Dor's exotic tensor product (Construction 3.10); that
+unit property is Dor's result and is not proved here.
 
-The proof fixes a compact open subgroup `K` under which a given test function is right invariant.
-Right `K`-invariant test functions are combinations of indicators of cosets `x K`. Modulo the
-twisted span, the indicator of `h x K` (`h ∈ H`) is `θ(h)⁻¹` times that of `x K`, and the
-indicator of `x K` lies in the twisted span as soon as `θ` is nontrivial on the stabilizer
-`H ∩ x K x⁻¹`. Otherwise its twisted integral at `x` is the volume `μ(H ∩ x K x⁻¹)`, which is
-nonzero. Comparing values at representatives of the double cosets `H \ G / K` then gives both
-injectivity and surjectivity.
+The proof fixes a compact open subgroup $`K` under which a given test function is right invariant.
+Right $`K`-invariant test functions are combinations of indicators of cosets $`x K`. Modulo the
+twisted span, the indicator of $`h x K` ($`h \in H`) is $`\theta(h)^{-1}` times that of $`x K`, and
+the indicator of $`x K` lies in the twisted span as soon as $`\theta` is nontrivial on the
+stabilizer $`H \cap x K x^{-1}`. Otherwise its twisted integral at $`x` is the volume
+$`\mu(H \cap x K x^{-1})`, which is nonzero. Comparing values at representatives of the double
+cosets $`H \backslash G / K` then gives both injectivity and surjectivity.
 
 ## Main definitions
 
-* `TauCeti.twistedCoinvariantsKer θ`: the span of the functions `x ↦ f(h x) - θ(h) f(x)`, a
-  subrepresentation of the right regular representation.
-* `TauCeti.twistedCoinvariants θ`: the quotient representation `C_c^∞(G, k)_{H, θ}`.
-* `TauCeti.twistedIntegrand θ hH hθ f g`: the test function `u ↦ θ(u)⁻¹ f(u g)` on `H`.
-* `TauCeti.twistedIntegral θ hH hθ μ`: the twisted integral, an intertwining map to
-  `c-Ind_H^G θ`.
-* `TauCeti.twistedCoinvariantsEquiv θ hH hθ μ hk hμ`: the isomorphism
-  `C_c^∞(G, k)_{H, θ} ≃ c-Ind_H^G θ`.
+* {forward}`TauCeti.twistedCoinvariantsKer` θ: the span of the functions
+  $`x \mapsto f(h x) - \theta(h) f(x)`, a subrepresentation of the right regular representation.
+* {forward}`TauCeti.twistedCoinvariants` θ: the quotient representation
+  $`C_c^{\infty}(G, k)_{H, \theta}`.
+* {forward}`TauCeti.twistedIntegrand` θ hH hθ f g: the test function
+  $`u \mapsto \theta(u)^{-1} f(u g)` on $`H`.
+* {forward}`TauCeti.twistedIntegral` θ hH hθ μ: the twisted integral, an intertwining map to
+  $`c-\operatorname{Ind}_H^G \theta`.
+* {forward}`TauCeti.twistedCoinvariantsEquiv` θ hH hθ μ hk hμ: the isomorphism
+  $`C_c^{\infty}(G, k)_{H, \theta} \simeq c-\operatorname{Ind}_H^G \theta`.
 
 ## Main results
 
-* `TauCeti.twistedIntegral_apply`: `W f (g) = ∫_H θ(u)⁻¹ f(u g) dμ(u)`.
-* `TauCeti.ker_twistedIntegral`: the kernel of the twisted integral is the twisted span.
-* `TauCeti.twistedIntegral_surjective`: the twisted integral is surjective.
+* {forward}`TauCeti.twistedIntegral_apply`: $`W f(g) = \int_H \theta(u)^{-1} f(u g) \, d\mu(u)`.
+* {forward}`TauCeti.ker_twistedIntegral`: the kernel of the twisted integral is the twisted span.
+* {forward}`TauCeti.twistedIntegral_surjective`: the twisted integral is surjective.
 
 ## References
 
 * I. N. Bernstein and A. V. Zelevinsky, *Representations of the group GL(n, F) where F is a
   non-archimedean local field*, Russian Math. Surveys 31:3 (1976), Ch. I, §2.
-* Gal Dor, *Exotic Monoidal Structures and Abstractly Automorphic Representations for GL(2)*,
+* Gal Dor, _Exotic Monoidal Structures and Abstractly Automorphic Representations for GL(2)_,
   Forum of Mathematics, Pi 11 (2023), e20, Construction 3.10 and Remark 3.11.
 -/
 
@@ -88,11 +95,11 @@ section Span
 variable {k G : Type*} [CommRing k] [Group G] [TopologicalSpace G] [SeparatelyContinuousMul G]
   {H : Subgroup G} (θ : H →* kˣ)
 
-/-- The subrepresentation of the right regular representation on `C_c^∞(G, k)` spanned by the
-functions `x ↦ f(h x) - θ(h) f(x)` for `h ∈ H` and `f ∈ C_c^∞(G, k)`: Mathlib's coinvariant kernel
-(`Representation.Coinvariants.ker`) of the twist by `θ` of left translation by `H`,
-`(h · f)(x) = θ(h) f(h⁻¹ x)`. It is stable under right translation, which commutes with left
-translation. -/
+/-- The subrepresentation of the right regular representation on $`C_c^{\infty}(G, k)` spanned by
+the functions $`x \mapsto f(h x) - \theta(h) f(x)` for $`h \in H` and $`f \in C_c^{\infty}(G, k)`:
+Mathlib's coinvariant kernel ({name}`Representation.Coinvariants.ker`) of the twist by {lean}`θ` of
+left translation by {lean}`H`, $`(h \cdot f)(x) = \theta(h) f(h^{-1} x)`. It is stable under right
+translation, which commutes with left translation. -/
 def twistedCoinvariantsKer : Subrepresentation (compactlySupportedRightRep k G k) where
   toSubmodule := Coinvariants.ker (charTwist θ ((compactlySupportedRep k G G k).comp H.subtype))
   apply_mem_toSubmodule g f hf :=
@@ -100,16 +107,16 @@ def twistedCoinvariantsKer : Subrepresentation (compactlySupportedRightRep k G k
       (fun h f ↦ by simp [compactlySupportedRightRep_compactlySupportedRep])
       ⟨f, hf, rfl⟩
 
-/-- The generator `θ(h) f(h⁻¹ x) - f(x)` of `TauCeti.twistedCoinvariantsKer θ` is `θ(h)` times
-`f(h⁻¹ x) - θ(h)⁻¹ f(x)`. -/
+/-- The generator $`\theta(h) f(h^{-1} x) - f(x)` of {lean}`TauCeti.twistedCoinvariantsKer θ` is
+$`\theta(h)` times $`f(h^{-1} x) - \theta(h)^{-1} f(x)`. -/
 private theorem charTwist_compactlySupportedRep_sub_eq_smul (h : H)
     (f : compactlySupported k G k) :
     charTwist θ ((compactlySupportedRep k G G k).comp H.subtype) h f - f =
       (θ h : k) • (compactlySupportedRep k G G k (h : G) f - (↑(θ h)⁻¹ : k) • f) := by
   simp [smul_sub, smul_smul, Units.mul_inv]
 
-/-- Translating on the left by `h ∈ H` multiplies by `θ(h)⁻¹` modulo
-`TauCeti.twistedCoinvariantsKer θ`: `f(h⁻¹ x) - θ(h)⁻¹ f(x)` lies in it. -/
+/-- Translating on the left by $`h \in H` multiplies by $`\theta(h)^{-1}` modulo
+{lean}`TauCeti.twistedCoinvariantsKer θ`: $`f(h^{-1} x) - \theta(h)^{-1} f(x)` lies in it. -/
 theorem compactlySupportedRep_sub_smul_mem_twistedCoinvariantsKer (h : H)
     (f : compactlySupported k G k) :
     compactlySupportedRep k G G k (h : G) f - (↑(θ h)⁻¹ : k) • f ∈
@@ -119,22 +126,23 @@ theorem compactlySupportedRep_sub_smul_mem_twistedCoinvariantsKer (h : H)
   rw [← e]
   exact Submodule.smul_mem _ _ (Coinvariants.sub_mem_ker _ _)
 
-/-- The functions `x ↦ f(h x) - θ(h) f(x)` lie in `TauCeti.twistedCoinvariantsKer θ`. -/
+/-- The functions $`x \mapsto f(h x) - \theta(h) f(x)` lie in
+{lean}`TauCeti.twistedCoinvariantsKer θ`. -/
 theorem compactlySupportedRep_inv_sub_smul_mem_twistedCoinvariantsKer (h : H)
     (f : compactlySupported k G k) :
     compactlySupportedRep k G G k (h : G)⁻¹ f - (θ h : k) • f ∈
       (twistedCoinvariantsKer θ).toSubmodule := by
   simpa using compactlySupportedRep_sub_smul_mem_twistedCoinvariantsKer θ h⁻¹ f
 
-/-- The underlying submodule of `TauCeti.twistedCoinvariantsKer θ` is Mathlib's coinvariant
-kernel of the twist by `θ` of left translation by `H`. -/
+/-- The underlying submodule of {lean}`TauCeti.twistedCoinvariantsKer θ` is Mathlib's coinvariant
+kernel of the twist by {lean}`θ` of left translation by {lean}`H`. -/
 theorem twistedCoinvariantsKer_toSubmodule :
     (twistedCoinvariantsKer θ).toSubmodule =
       Coinvariants.ker (charTwist θ ((compactlySupportedRep k G G k).comp H.subtype)) :=
   (rfl)
 
-/-- `TauCeti.twistedCoinvariantsKer θ` lies in a submodule `p` exactly when every function
-`x ↦ f(h x) - θ(h) f(x)` does. -/
+/-- {lean}`TauCeti.twistedCoinvariantsKer θ` lies in a submodule {lean}`p` exactly when every
+function $`x \mapsto f(h x) - \theta(h) f(x)` does. -/
 theorem twistedCoinvariantsKer_le_iff {p : Submodule k (compactlySupported k G k)} :
     (twistedCoinvariantsKer θ).toSubmodule ≤ p ↔
       ∀ (h : H) (f : compactlySupported k G k),
@@ -147,9 +155,9 @@ theorem twistedCoinvariantsKer_le_iff {p : Submodule k (compactlySupported k G k
   rw [SetLike.mem_coe, charTwist_compactlySupportedRep_sub_eq_smul]
   exact p.smul_mem _ (by simpa using hp h⁻¹ f)
 
-/-- The **`θ`-twisted coinvariants** `C_c^∞(G, k)_{H, θ}` of the test functions under left
-translation by `H`: the quotient of `C_c^∞(G, k)` by the span of the functions
-`x ↦ f(h x) - θ(h) f(x)`, with `G` acting by right translation. -/
+/-- The *{lean}`θ`-twisted coinvariants* $`C_c^{\infty}(G, k)_{H, \theta}` of the test functions
+under left translation by {lean}`H`: the quotient of $`C_c^{\infty}(G, k)` by the span of the
+functions $`x \mapsto f(h x) - \theta(h) f(x)`, with {lean}`G` acting by right translation. -/
 abbrev twistedCoinvariants : Representation k G
     (compactlySupported k G k ⧸ (twistedCoinvariantsKer θ).toSubmodule) :=
   (twistedCoinvariantsKer θ).quotient
@@ -163,16 +171,16 @@ variable {k G : Type*} [Field k] [Group G] [TopologicalSpace G] [IsTopologicalGr
 
 /-! ### Indicators of cosets of a compact open subgroup
 
-The proof that the twisted integral is bijective works with a compact open subgroup `K` of `G`:
-the right `K`-invariant test functions are the finitely supported functions on `G ⧸ K`, and
+The proof that the twisted integral is bijective works with a compact open subgroup $`K` of $`G`:
+the right $`K`-invariant test functions are the finitely supported functions on $`G / K`, and
 modulo the twisted span they are combinations of the indicators of the cosets of chosen
-representatives of the double cosets `H \ G / K`. -/
+representatives of the double cosets $`H \backslash G / K`. -/
 
 section Coset
 
 variable {θ} (K : OpenSubgroup G) (hK : IsCompact (K : Set G))
 
-/-- The test function on `G` attached to a finitely supported function on `G ⧸ K`. -/
+/-- The test function on {lean}`G` attached to a finitely supported function on $`G / K`. -/
 private def cosetFun : (G ⧸ (K : Subgroup G) →₀ k) →ₗ[k] compactlySupported k G k :=
   Submodule.inclusion (compactlySupportedRightInvariant_le_compactlySupported _) ∘ₗ
     (compactlySupportedRightInvariantEquiv (R := k) (M := k) K hK).symm.toLinearMap
@@ -181,12 +189,13 @@ private theorem cosetFun_apply (φ : G ⧸ (K : Subgroup G) →₀ k) (y : G) :
     (cosetFun K hK φ).val y = φ y := by
   simp [cosetFun]
 
-/-- The value of a coset indicator at a left translate `u * y` reads off the translated coset. -/
+/-- The value of a coset indicator at a left translate $`u \cdot y` reads off the translated coset.
+-/
 private theorem cosetFun_apply_mul (φ : G ⧸ (K : Subgroup G) →₀ k) (u y : G) :
     (cosetFun K hK φ).val (u * y) = φ (u • (y : G ⧸ (K : Subgroup G))) := by
   rw [cosetFun_apply, MulAction.Quotient.smul_mk, smul_eq_mul]
 
-/-- Every right `K`-invariant test function is a `cosetFun`. -/
+/-- Every right {lean}`K`-invariant test function is a {name}`cosetFun`. -/
 private theorem exists_cosetFun_eq (f : compactlySupported k G k)
     (hf : ∀ u ∈ K, ∀ x, f.val (x * u) = f.val x) : ∃ φ, cosetFun K hK φ = f :=
   ⟨compactlySupportedRightInvariantEquiv (R := k) K hK
@@ -201,15 +210,15 @@ private theorem compactlySupportedRep_cosetFun_single (g : G) (q : G ⧸ (K : Su
     simp only [compactlySupportedRep_apply_coe, cosetFun_apply, Finsupp.single_apply]
     simp only [← MulAction.Quotient.smul_mk, inv_smul_eq_iff]
 
-/-- Coset indicators are right `K`-invariant. -/
+/-- Coset indicators are right {lean}`K`-invariant. -/
 private theorem compactlySupportedRightRep_cosetFun {u : G} (hu : u ∈ K)
     (φ : G ⧸ (K : Subgroup G) →₀ k) :
     compactlySupportedRightRep k G k u (cosetFun K hK φ) = cosetFun K hK φ :=
   Subtype.ext <| LocallyConstant.ext fun y ↦ by
     simp [cosetFun_apply, QuotientGroup.mk_mul_of_mem _ hu]
 
-/-- The Mackey subgroup `H ∩ x K x⁻¹` (`TauCeti.mackeySubgroup`) as an open subgroup of `H`: the
-stabilizer of the coset `x K`. -/
+/-- The Mackey subgroup $`H \cap x K x^{-1}` ({name}`TauCeti.mackeySubgroup`) as an open subgroup of
+{lean}`H`: the stabilizer of the coset $`x K`. -/
 private def cosetStabilizer (x : G) : OpenSubgroup H where
   toSubgroup := (mackeySubgroup x K H).subgroupOf H
   isOpen' := (K : Subgroup G).isOpen_mackeySubgroup_subgroupOf H K.isOpen x
@@ -219,8 +228,8 @@ private theorem mem_cosetStabilizer_iff_conj_mem {x : G} {u : H} :
   rw [← OpenSubgroup.mem_toSubgroup]
   simp [cosetStabilizer, Subgroup.mem_subgroupOf]
 
-/-- The open subgroup `TauCeti.cosetStabilizer K x` of `H` is the stabilizer of the coset `x K`
-(`TauCeti.stabilizer_eq_mackeySubgroup_subgroupOf`). -/
+/-- The open subgroup {lean}`TauCeti.cosetStabilizer K x` of {lean}`H` is the stabilizer of the
+coset $`x K` ({name}`TauCeti.stabilizer_eq_mackeySubgroup_subgroupOf`). -/
 private theorem mem_cosetStabilizer_iff (x : G) (u : H) :
     u ∈ cosetStabilizer K x ↔ (u : G) • (x : G ⧸ (K : Subgroup G)) = x := by
   have h := SetLike.ext_iff.1 (stabilizer_eq_mackeySubgroup_subgroupOf x K H) u
@@ -235,8 +244,8 @@ private theorem isCompact_cosetStabilizer (hH : IsClosed (H : Set G)) (x : G) :
   (K : Subgroup G).isCompact_mackeySubgroup_subgroupOf H hH hK x
 
 variable (θ) in
-/-- Translating the coset by `h ∈ H` multiplies its indicator by `θ(h)⁻¹` modulo
-`TauCeti.twistedCoinvariantsKer θ`. -/
+/-- Translating the coset by $`h \in H` multiplies its indicator by $`\theta(h)^{-1}` modulo
+{lean}`TauCeti.twistedCoinvariantsKer θ`. -/
 private theorem cosetFun_single_smul_sub_mem (h : H) (q : G ⧸ (K : Subgroup G)) (c : k) :
     cosetFun K hK (Finsupp.single ((h : G) • q) c) -
       (θ h : k)⁻¹ • cosetFun K hK (Finsupp.single q c) ∈
@@ -245,8 +254,8 @@ private theorem cosetFun_single_smul_sub_mem (h : H) (q : G ⧸ (K : Subgroup G)
   exact compactlySupportedRep_sub_smul_mem_twistedCoinvariantsKer θ h _
 
 variable (θ) in
-/-- If `θ` is nontrivial on the stabilizer `H ∩ x K x⁻¹` of the coset `x K`, then the indicator of
-`x K` lies in `TauCeti.twistedCoinvariantsKer θ`. -/
+/-- If {lean}`θ` is nontrivial on the stabilizer $`H \cap x K x^{-1}` of the coset $`x K`, then the
+indicator of $`x K` lies in {lean}`TauCeti.twistedCoinvariantsKer θ`. -/
 private theorem cosetFun_single_mem_of_ne_one {x : G} {v : H} (hv : v ∈ cosetStabilizer K x)
     (hθv : θ v ≠ 1) :
     cosetFun K hK (Finsupp.single (x : G ⧸ (K : Subgroup G)) 1) ∈
@@ -261,8 +270,8 @@ private theorem cosetFun_single_mem_of_ne_one {x : G} {v : H} (hv : v ∈ cosetS
   simpa [smul_smul, inv_mul_cancel₀ hne] using
     Submodule.smul_mem _ (1 - (θ v : k)⁻¹)⁻¹ h
 
-/-- A function in `c-Ind_H^G θ` that is right `K`-invariant and nonzero at `x` forces `θ` to be
-trivial on the stabilizer `H ∩ x K x⁻¹`. -/
+/-- A function in $`c-\operatorname{Ind}_H^G \theta` that is right {lean}`K`-invariant and nonzero
+at {lean}`x` forces {lean}`θ` to be trivial on the stabilizer $`H \cap x K x^{-1}`. -/
 private theorem forall_cosetStabilizer_eq_one {F : (ofLinearCharacter θ).coindV H.subtype}
     (hF : ∀ u ∈ K, ∀ g, F (g * u) = F g) {x : G} (hx : F x ≠ 0) :
     ∀ v ∈ cosetStabilizer K x, θ v = 1 := by
@@ -275,15 +284,16 @@ private theorem forall_cosetStabilizer_eq_one {F : (ofLinearCharacter θ).coindV
   exact (mul_eq_right₀ hx).1 h
 
 variable (H) in
-/-- The indicators of the cosets `c K` of chosen representatives `c` of the double cosets
-`H \ G / K`, extended linearly to finitely supported functions on `H \ G / K`. -/
+/-- The indicators of the cosets $`c K` of chosen representatives $`c` of the double cosets
+$`H \backslash G / K`, extended linearly to finitely supported functions on $`H \backslash G / K`.
+-/
 private def doubleCosetFun :
     (DoubleCoset.Quotient (H : Set G) (K : Set G) →₀ k) →ₗ[k] compactlySupported k G k :=
   Finsupp.linearCombination k fun q ↦
     cosetFun K hK (Finsupp.single ((q.out : G) : G ⧸ (K : Subgroup G)) 1)
 
-/-- Modulo `TauCeti.twistedCoinvariantsKer θ`, every right `K`-invariant test function is a
-combination of the indicators of the cosets of the chosen double coset representatives. -/
+/-- Modulo {lean}`TauCeti.twistedCoinvariantsKer θ`, every right {lean}`K`-invariant test function
+is a combination of the indicators of the cosets of the chosen double coset representatives. -/
 private theorem exists_cosetFun_sub_doubleCosetFun_mem (φ : G ⧸ (K : Subgroup G) →₀ k) :
     ∃ C, cosetFun K hK φ - doubleCosetFun H K hK C ∈ (twistedCoinvariantsKer θ).toSubmodule := by
   induction φ using Finsupp.induction_linear with
@@ -315,17 +325,17 @@ private theorem exists_cosetFun_sub_doubleCosetFun_mem (φ : G ⧸ (K : Subgroup
 
 end Coset
 
-/-! ### The twisted integral over `H` -/
+/-! ### The twisted integral over $`H` -/
 
 variable (hH : IsClosed (H : Set G)) (hθ : IsSmoothCharacter θ)
 
-/-- The locally constant function `u ↦ θ(u)⁻¹` on `H`. -/
+/-- The locally constant function $`u \mapsto \theta(u)^{-1}` on {lean}`H`. -/
 private def invCharacter : LocallyConstant H k :=
   ⟨fun u ↦ ((θ u)⁻¹ : kˣ),
     (isSmoothCharacter_iff_isLocallyConstant.1 hθ).comp fun z : kˣ ↦ ((z⁻¹ : kˣ) : k)⟩
 
-/-- The integrand `u ↦ θ(u)⁻¹ f(u g)` on `H` of the twisted integral, a test function on `H` since
-`H` is closed. -/
+/-- The integrand $`u \mapsto \theta(u)^{-1} f(u g)` on {lean}`H` of the twisted integral, a test
+function on {lean}`H` since {lean}`H` is closed. -/
 def twistedIntegrand (f : compactlySupported k G k) (g : G) : compactlySupported k H k :=
   compactlySupported.smulLocallyConstant
     (compactlySupported.comapₗ k k (H.mulRightCocompactMap hH g) f) (invCharacter θ hθ)
@@ -343,8 +353,8 @@ theorem twistedIntegrand_compactlySupportedRightRep (f : compactlySupported k G 
       twistedIntegrand θ hH hθ f (x * g) :=
   Subtype.ext <| LocallyConstant.ext fun u ↦ by simp [mul_assoc]
 
-/-- Left translating the test function by `h ∈ H` multiplies the integrand by `θ(h)⁻¹` and
-translates it by `h`. -/
+/-- Left translating the test function by $`h \in H` multiplies the integrand by $`\theta(h)^{-1}`
+and translates it by {lean}`h`. -/
 theorem twistedIntegrand_compactlySupportedRep (h : H) (f : compactlySupported k G k) (g : G) :
     twistedIntegrand θ hH hθ (compactlySupportedRep k G G k (h : G) f) g =
       (θ h : k)⁻¹ • compactlySupportedRep k H H k h (twistedIntegrand θ hH hθ f g) :=
@@ -369,8 +379,8 @@ theorem twistedIntegrand_smul (c : k) (f : compactlySupported k G k) (g : G) :
 
 variable [IsMulCommutative H]
 
-/-- Moving the parameter by `h ∈ H` multiplies the integrand by `θ(h)` and translates it by
-`h⁻¹`. This uses that `H` is commutative. -/
+/-- Moving the parameter by $`h \in H` multiplies the integrand by $`\theta(h)` and translates it by
+$`h^{-1}`. This uses that {lean}`H` is commutative. -/
 theorem twistedIntegrand_mul_left (h : H) (f : compactlySupported k G k) (g : G) :
     twistedIntegrand θ hH hθ f (h * g) =
       (θ h : k) • compactlySupportedRep k H H k h⁻¹ (twistedIntegrand θ hH hθ f g) :=
@@ -380,7 +390,8 @@ theorem twistedIntegrand_mul_left (h : H) (f : compactlySupported k G k) (g : G)
 
 variable (θ hH hθ) [T2Space G] (μ : HaarMeasureWithValues k H)
 
-/-- The function `g ↦ ∫_H θ(u)⁻¹ f(u g) dμ(u)`, which satisfies `F(h g) = θ(h) F(g)` for `h ∈ H`. -/
+/-- The function $`g \mapsto \int_H \theta(u)^{-1} f(u g) \, d\mu(u)`, which satisfies
+$`F(h g) = \theta(h) F(g)` for $`h \in H`. -/
 private def twistedIntegralFun (f : compactlySupported k G k) :
     (ofLinearCharacter θ).coindV H.subtype :=
   ⟨fun g ↦ μ.integral (twistedIntegrand θ hH hθ f g), fun h g ↦ by
@@ -416,10 +427,11 @@ private theorem twistedIntegralFun_mem_compactInduction (f : compactlySupported 
     exact hg (by rw [twistedIntegralFun_apply, twistedIntegrand_eq_zero_of_forall h, map_zero])
   exact ⟨u * g, subset_tsupport _ hu, by simp [QuotientGroup.mk_mul_of_mem _ (inv_mem u.property)]⟩
 
-/-- The **twisted integral** `f ↦ (g ↦ ∫_H θ(u)⁻¹ f(u g) dμ(u))` from the right regular
-representation on `C_c^∞(G, k)` to the compact induction `c-Ind_H^G θ`, for a closed commutative
-subgroup `H`, a smooth character `θ` of `H` and a Haar measure `μ` on `H`
-(`TauCeti.twistedIntegral_apply`). -/
+/-- The *twisted integral* $`f \mapsto (g \mapsto \int_H \theta(u)^{-1} f(u g) \, d\mu(u))` from the
+right regular representation on $`C_c^{\infty}(G, k)` to the compact induction
+$`c-\operatorname{Ind}_H^G \theta`, for a closed commutative subgroup {lean}`H`, a smooth character
+{lean}`θ` of {lean}`H` and a Haar measure {lean}`μ` on {lean}`H`
+({forward}`TauCeti.twistedIntegral_apply`). -/
 def twistedIntegral : (compactlySupportedRightRep k G k).IntertwiningMap
     (ofLinearCharacter θ).compactInduction.toRepresentation where
   toFun f := ⟨twistedIntegralFun θ hH hθ μ f, twistedIntegralFun_mem_compactInduction θ hH hθ μ f⟩
@@ -430,14 +442,14 @@ def twistedIntegral : (compactlySupportedRightRep k G k).IntertwiningMap
   isIntertwining' g := LinearMap.ext fun f ↦ Subtype.ext <| by
     simp [coind_twistedIntegralFun]
 
-/-- The twisted integral: `W f (g) = ∫_H θ(u)⁻¹ f(u g) dμ(u)`. -/
+/-- The twisted integral: $`W f(g) = \int_H \theta(u)^{-1} f(u g) \, d\mu(u)`. -/
 @[simp]
 theorem twistedIntegral_apply (f : compactlySupported k G k) (g : G) :
     (twistedIntegral θ hH hθ μ f : (ofLinearCharacter θ).coindV H.subtype) g =
       μ.integral (twistedIntegrand θ hH hθ f g) :=
   (rfl)
 
-/-- The twisted integral vanishes on `TauCeti.twistedCoinvariantsKer θ`. -/
+/-- The twisted integral vanishes on {lean}`TauCeti.twistedCoinvariantsKer θ`. -/
 theorem twistedCoinvariantsKer_le_ker_twistedIntegral :
     (twistedCoinvariantsKer θ).toSubmodule ≤
       LinearMap.ker (twistedIntegral θ hH hθ μ).toLinearMap :=
@@ -448,8 +460,8 @@ section Coset
 
 variable {θ hH hθ μ} (K : OpenSubgroup G) (hK : IsCompact (K : Set G))
 
-/-- The twisted integral of the indicator of a coset `q` vanishes at `y` when `q` is not in the
-`H`-orbit of `y K`. -/
+/-- The twisted integral of the indicator of a coset {lean}`q` vanishes at {lean}`y` when {lean}`q`
+is not in the {lean}`H`-orbit of $`y K`. -/
 private theorem twistedIntegral_cosetFun_single_eq_zero {q : G ⧸ (K : Subgroup G)} {y : G}
     (hq : ∀ u : H, (u : G) • (y : G ⧸ (K : Subgroup G)) ≠ q) (c : k) :
     (twistedIntegral θ hH hθ μ (cosetFun K hK (Finsupp.single q c)) :
@@ -459,8 +471,9 @@ private theorem twistedIntegral_cosetFun_single_eq_zero {q : G ⧸ (K : Subgroup
   intro u
   rw [cosetFun_apply_mul, Finsupp.single_apply, ite_eq_right_iff.2 fun h ↦ absurd h (hq u)]
 
-/-- If `θ` is trivial on the stabilizer `H ∩ x K x⁻¹` of the coset `x K`, then the twisted integral
-of the indicator of `x K` takes the value `μ(H ∩ x K x⁻¹)` at `x`. -/
+/-- If {lean}`θ` is trivial on the stabilizer $`H \cap x K x^{-1}` of the coset $`x K`, then the
+twisted integral of the indicator of $`x K` takes the value $`\mu(H \cap x K x^{-1})` at {lean}`x`.
+-/
 private theorem twistedIntegral_cosetFun_single_self {x : G}
     (hθx : ∀ v ∈ cosetStabilizer K x, θ v = 1) :
     (twistedIntegral θ hH hθ μ (cosetFun K hK (Finsupp.single (x : G ⧸ (K : Subgroup G)) 1)) :
@@ -482,8 +495,8 @@ private theorem twistedIntegral_cosetFun_single_self {x : G}
   rw [twistedIntegral_apply, this, CompactOpensAddContent.integral_compactOpenIndicator,
     smul_eq_mul, mul_one]
 
-/-- At a double coset representative `q.out`, the twisted integral of a combination of the coset
-indicators only sees the term of `q`. -/
+/-- At a double coset representative {lean}`q.out`, the twisted integral of a combination of the
+coset indicators only sees the term of {lean}`q`. -/
 private theorem twistedIntegral_doubleCosetFun_out
     (C : DoubleCoset.Quotient (H : Set G) (K : Set G) →₀ k)
     (q : DoubleCoset.Quotient (H : Set G) (K : Set G)) :
@@ -522,16 +535,16 @@ variable {k G : Type*} [Field k] [Group G] [TopologicalSpace G] [NonarchimedeanG
 
 include hk in
 omit [IsMulCommutative H] [WeaklyLocallyCompactSpace G] [T2Space G] in
-/-- A nonzero Haar measure gives the compact open stabilizer `H ∩ x K x⁻¹` nonzero volume, as it
-has invertible pro-order in `k`. -/
+/-- A nonzero Haar measure gives the compact open stabilizer $`H \cap x K x^{-1}` nonzero volume, as
+it has invertible pro-order in {lean}`k`. -/
 private theorem apply_cosetStabilizer_ne_zero (hμ : μ ≠ 0) {K : OpenSubgroup G}
     (hK : IsCompact (K : Set G)) (x : G) :
     μ ((cosetStabilizer K x).toCompactOpens (isCompact_cosetStabilizer K hK hH x)) ≠ 0 :=
   μ.apply_toCompactOpens_ne_zero _ (hk _ (isCompact_cosetStabilizer K hK hH x)) hμ
 
 include hk in
-/-- **The kernel of the twisted integral** is spanned by the functions `x ↦ f(h x) - θ(h) f(x)`,
-for a nonzero Haar measure `μ` on `H`. -/
+/-- *The kernel of the twisted integral* is spanned by the functions
+$`x \mapsto f(h x) - \theta(h) f(x)`, for a nonzero Haar measure {lean}`μ` on {lean}`H`. -/
 theorem ker_twistedIntegral (hμ : μ ≠ 0) :
     LinearMap.ker (twistedIntegral θ hH hθ μ).toLinearMap =
       (twistedCoinvariantsKer θ).toSubmodule := by
@@ -563,8 +576,8 @@ theorem ker_twistedIntegral (hμ : μ ≠ 0) :
     exact Submodule.smul_mem _ _ (cosetFun_single_mem_of_ne_one θ K hK hv hθv)
 
 include hk in
-/-- **The twisted integral is surjective** onto `c-Ind_H^G θ`, for a nonzero Haar measure `μ` on
-`H`. -/
+/-- *The twisted integral is surjective* onto $`c-\operatorname{Ind}_H^G \theta`, for a nonzero Haar
+measure {lean}`μ` on {lean}`H`. -/
 theorem twistedIntegral_surjective (hμ : μ ≠ 0) :
     Function.Surjective (twistedIntegral θ hH hθ μ) := by
   intro Φ
@@ -604,9 +617,10 @@ theorem twistedIntegral_surjective (hμ : μ ≠ 0) :
       simp [C, Finsupp.ofSupportFinite_coe, apply_cosetStabilizer_ne_zero hH μ hk hμ hK]
 
 /-- The map from the twisted coinvariants induced by the twisted integral. It is the quotient lift
-of the twisted integral followed by the inclusion of `c-Ind_H^G θ` into all coinduced functions,
-restricted back to `c-Ind_H^G θ`. Lifting directly into `c-Ind_H^G θ` does not elaborate, because
-`Representation.compactInduction` is not exposed to this module. -/
+of the twisted integral followed by the inclusion of $`c-\operatorname{Ind}_H^G \theta` into all
+coinduced functions, restricted back to $`c-\operatorname{Ind}_H^G \theta`. Lifting directly into
+$`c-\operatorname{Ind}_H^G \theta` does not elaborate, because
+{name}`Representation.compactInduction` is not exposed to this module. -/
 private def twistedCoinvariantsLift :
     (compactlySupported k G k ⧸ (twistedCoinvariantsKer θ).toSubmodule) →ₗ[k]
       (ofLinearCharacter θ).compactInduction.toSubmodule :=
@@ -644,12 +658,13 @@ private theorem twistedCoinvariantsLift_surjective (hμ : μ ≠ 0) :
   obtain ⟨f, hf⟩ := twistedIntegral_surjective θ hH hθ μ hk hμ Φ
   exact ⟨Submodule.Quotient.mk f, hf⟩
 
-/-- **Twisted coinvariants and compact induction.** For a closed commutative subgroup `H` of a
-locally profinite group `G`, a smooth character `θ` of `H` and a nonzero Haar measure `μ` on `H`
-with values in a field `k` in which the compact open subgroups of `H` have invertible pro-order,
-the twisted integral
-`f ↦ (g ↦ ∫_H θ(u)⁻¹ f(u g) dμ(u))` identifies the `θ`-twisted coinvariants
-`C_c^∞(G, k)_{H, θ}` with the compact induction `c-Ind_H^G θ`, as representations of `G`. -/
+/-- *Twisted coinvariants and compact induction.* For a closed commutative subgroup {lean}`H` of a
+locally profinite group {lean}`G`, a smooth character {lean}`θ` of {lean}`H` and a nonzero Haar
+measure {lean}`μ` on {lean}`H` with values in a field {lean}`k` in which the compact open subgroups
+of {lean}`H` have invertible pro-order, the twisted integral
+$`f \mapsto (g \mapsto \int_H \theta(u)^{-1} f(u g) \, d\mu(u))` identifies the {lean}`θ`-twisted
+coinvariants $`C_c^{\infty}(G, k)_{H, \theta}` with the compact induction
+$`c-\operatorname{Ind}_H^G \theta`, as representations of {lean}`G`. -/
 def twistedCoinvariantsEquiv (hμ : μ ≠ 0) :
     (twistedCoinvariants θ).Equiv (ofLinearCharacter θ).compactInduction.toRepresentation :=
   .mk (LinearEquiv.ofBijective (twistedCoinvariantsLift θ hH hθ μ)
@@ -665,8 +680,8 @@ def twistedCoinvariantsEquiv (hμ : μ ≠ 0) :
         -- closed by the intertwining identity up to these definitional equalities.
         exact LinearMap.congr_fun ((twistedIntegral θ hH hθ μ).isIntertwining' g) f
 
-/-- The isomorphism `TauCeti.twistedCoinvariantsEquiv` sends the class of `f` to its twisted
-integral. -/
+/-- The isomorphism {name}`TauCeti.twistedCoinvariantsEquiv` sends the class of {lean}`f` to its
+twisted integral. -/
 @[simp]
 theorem twistedCoinvariantsEquiv_mk (hμ : μ ≠ 0) (f : compactlySupported k G k) :
     twistedCoinvariantsEquiv θ hH hθ μ hk hμ (Submodule.Quotient.mk f) =

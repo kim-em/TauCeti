@@ -9,6 +9,8 @@ public import TauCeti.RepresentationTheory.Rep.Permutation.Coproduct
 public import TauCeti.RepresentationTheory.Rep.Ihom
 public import TauCeti.CategoryTheory.Monoidal.Closed.Products
 
+set_option doc.verso true
+
 /-!
 # The internal hom of a permutation representation
 
@@ -27,7 +29,7 @@ universe u v w
 
 variable {k : Type u} {G : Type v} [CommRing k] [Group G] {X : Type u} [MulAction G X]
 
-/-- The restriction of linear maps from `k[X]` to the orbit of `x`. -/
+/-- The restriction of linear maps from $`k[X]` to the orbit of {lean}`x`. -/
 def orbitRestrict (M : Rep.{u} k G) (x : X) :
     (Rep.ihom (Rep.ofMulAction k G X)).obj M ⟶
       (Rep.ihom (Rep.ofMulAction k G (orbit G x))).obj M :=
@@ -52,7 +54,8 @@ theorem orbitRestrict_hom_apply (M : Rep.{u} k G) (x : X) (ℓ : MonoidAlgebra k
 variable {ι : Type w} {x : ι → X} (M : Rep.{u} k G)
   (hx : Function.Bijective fun i ↦ (Quotient.mk'' (x i) : orbitRel.Quotient G X))
 
-/-- `Hom(k[X], M)` is the product of the representations `Hom(k[G • x i], M)`. -/
+/-- $`\operatorname{Hom}(k[X], M)` is the product of the representations
+$`\operatorname{Hom}(k[G \cdot x i], M)`. -/
 def isLimitIhomOrbitFan :
     IsLimit (Fan.mk ((Rep.ihom (Rep.ofMulAction k G X)).obj M) fun i ↦ M.orbitRestrict (x i)) :=
   (TauCeti.isColimitOrbitCofan k hx).isLimitFanPre M

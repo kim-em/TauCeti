@@ -16,31 +16,36 @@ import TauCeti.RepresentationTheory.AsModule
 import TauCeti.RepresentationTheory.Coinvariants
 import TauCeti.RepresentationTheory.Intertwining
 import TauCeti.RingTheory.Flat.Extensions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Short exact sequences of representations with flat group-algebra modules
 
-A short exact sequence `0 ⟶ X₁ ⟶ X₂ ⟶ X₃ ⟶ 0` in `Rep k G` is a short exact sequence of the
-`k[G]`-modules `Xᵢ.ρ.asModule`, with maps given by
-`Representation.IntertwiningMap.equivLinearMapAsModule`. When `G` is commutative, so that `k[G]`
-is a commutative ring and Mathlib's `Module.Flat` applies, flatness of the last term over `k[G]`
-has two consequences: flatness of the middle term passes to the first, and the map of
-coinvariants `(X₁)_G ⟶ (X₂)_G` stays injective, since `X₁ ∩ I X₂ = I X₁` for the augmentation
-ideal `I` of `k[G]` (`LinearMap.ker_inf_smul_top_eq_smul_of_flat`).
+A short exact sequence
+$`0 \longrightarrow X_1 \longrightarrow X_2 \longrightarrow X_3 \longrightarrow 0` in {name}`Rep`
+over $`k` and $`G` is a short exact sequence of the $`k[G]`-modules $`X_i` (via
+{name}`Representation.asModule`), with maps given by
+{name}`Representation.IntertwiningMap.equivLinearMapAsModule`. When $`G` is commutative, so that
+$`k[G]` is a commutative ring and Mathlib's {name}`Module.Flat` applies, flatness of the last term
+over $`k[G]` has two consequences: flatness of the middle term passes to the first, and the map of
+coinvariants $`(X_1)_G \longrightarrow (X_2)_G` stays injective, since $`X_1 \cap I X_2 = I X_1` for
+the augmentation ideal $`I` of $`k[G]` ({name}`LinearMap.ker_inf_smul_top_eq_smul_of_flat`).
 
 ## Main statements
 
-* `TauCeti.Rep.injective_exact_surjective_asModule_of_shortExact`: a short exact sequence of
-  representations is a short exact sequence of `k[G]`-modules.
-* `TauCeti.Rep.flat_X₁_of_shortExact`: in a short exact sequence of representations of a
-  commutative monoid whose last two terms are flat over `k[G]`, so is the first.
-* `TauCeti.Rep.coinvariantsFunctor_map_f_injective_of_flat`: in a short exact sequence of
-  representations of a commutative monoid whose last term is flat over `k[G]`, the first map
+* {forward}`TauCeti.Rep.injective_exact_surjective_asModule_of_shortExact`: a short exact sequence
+  of representations is a short exact sequence of $`k[G]`-modules.
+* {forward}`TauCeti.Rep.flat_X₁_of_shortExact`: in a short exact sequence of representations of a
+  commutative monoid whose last two terms are flat over $`k[G]`, so is the first.
+* {forward}`TauCeti.Rep.coinvariantsFunctor_map_f_injective_of_flat`: in a short exact sequence of
+  representations of a commutative monoid whose last term is flat over $`k[G]`, the first map
   stays injective on coinvariants.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, Chapter III, §§2 and 6.
+* K. S. Brown, _Cohomology of Groups_, Chapter III, §§2 and 6.
 -/
 
 public section
@@ -55,9 +60,11 @@ open _root_.Rep
 
 variable {k G : Type u} [CommRing k]
 
-/-- A short exact sequence `0 ⟶ X₁ ⟶ X₂ ⟶ X₃ ⟶ 0` of representations is a short exact sequence
-of the `k[G]`-modules `Xᵢ.ρ.asModule`: the `k[G]`-linear map attached to `T.f` is injective, the
-one attached to `T.g` is surjective, and the two are exact. -/
+/-- A short exact sequence
+$`0 \longrightarrow X_1 \longrightarrow X_2 \longrightarrow X_3 \longrightarrow 0` of
+representations is a short exact sequence of the $`k[G]`-modules $`X_i` (via
+{name}`Representation.asModule`): the $`k[G]`-linear map attached to {lean}`T.f` is injective, the
+one attached to {lean}`T.g` is surjective, and the two are exact. -/
 theorem injective_exact_surjective_asModule_of_shortExact [Monoid G]
     {T : ShortComplex (Rep.{u} k G)} (hT : T.ShortExact) :
     Function.Injective (equivLinearMapAsModule _ _ T.f.hom) ∧
@@ -73,8 +80,10 @@ theorem injective_exact_surjective_asModule_of_shortExact [Monoid G]
 
 variable [CommMonoid G]
 
-/-- In a short exact sequence `0 ⟶ X₁ ⟶ X₂ ⟶ X₃ ⟶ 0` of representations of a commutative monoid
-`G`, if `X₂` and `X₃` are flat `k[G]`-modules, then so is `X₁`. -/
+/-- In a short exact sequence
+$`0 \longrightarrow X_1 \longrightarrow X_2 \longrightarrow X_3 \longrightarrow 0` of
+representations of a commutative monoid {lean}`G`, if $`X_2` and $`X_3` are flat $`k[G]`-modules,
+then so is $`X_1`. -/
 theorem flat_X₁_of_shortExact {T : ShortComplex (Rep.{u} k G)} (hT : T.ShortExact)
     [Module.Flat (MonoidAlgebra k G) T.X₂.ρ.asModule]
     [Module.Flat (MonoidAlgebra k G) T.X₃.ρ.asModule] :
@@ -82,9 +91,11 @@ theorem flat_X₁_of_shortExact {T : ShortComplex (Rep.{u} k G)} (hT : T.ShortEx
   have ⟨hf, hfg, hg⟩ := injective_exact_surjective_asModule_of_shortExact hT
   hfg.flat_left_of_injective_of_surjective hf hg
 
-/-- In a short exact sequence `0 ⟶ X₁ ⟶ X₂ ⟶ X₃ ⟶ 0` of representations of a commutative monoid
-`G` whose last term is a flat `k[G]`-module, the induced map of coinvariants `(X₁)_G ⟶ (X₂)_G` is
-injective. Equivalently, `X₁ ∩ I X₂ = I X₁` for the augmentation ideal `I` of `k[G]`. -/
+/-- In a short exact sequence
+$`0 \longrightarrow X_1 \longrightarrow X_2 \longrightarrow X_3 \longrightarrow 0` of
+representations of a commutative monoid {lean}`G` whose last term is a flat $`k[G]`-module, the
+induced map of coinvariants $`(X_1)_G \longrightarrow (X_2)_G` is injective. Equivalently,
+$`X_1 \cap I X_2 = I X_1` for the augmentation ideal $`I` of $`k[G]`. -/
 theorem coinvariantsFunctor_map_f_injective_of_flat {T : ShortComplex (Rep.{u} k G)}
     (hT : T.ShortExact) [Module.Flat (MonoidAlgebra k G) T.X₃.ρ.asModule] :
     Function.Injective ((coinvariantsFunctor k G).map T.f) := by

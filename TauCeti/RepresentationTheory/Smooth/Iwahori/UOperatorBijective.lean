@@ -16,57 +16,79 @@ import TauCeti.RepresentationTheory.Smooth.Iwahori.QuadraticRelation
 import TauCeti.RepresentationTheory.Smooth.Iwahori.SwapAverage
 import TauCeti.RingTheory.Valuation.ValuationSubring
 
+set_option doc.verso true
+
 /-!
-# Bijectivity of a strictly dominant `U_t` operator at pro-`p` Iwahori level
+# Bijectivity of a strictly dominant $`U_t` operator at pro-$`p` Iwahori level
 
-Let `K` be a valued field with valuation subring `𝒪 = (Valued.v (R := K)).valuationSubring` and
-let `I₁ ⊆ GL_m(K)` be the image of the pro-`p` Iwahori subgroup `TauCeti.iwahoriOne m 𝒪`, assumed
-compact with invertible pro-order over a commutative ring `R` (`TauCeti.HasUnitProOrder R I₁`).
-Let `k = IsLocalRing.ResidueField 𝒪` be the residue field (finite of cardinality `q` whenever `m`
-has at least two elements).
+Let $`K` be a valued field with valuation subring $`\mathcal{O}`
+(the {name}`Valuation.valuationSubring` of {name}`Valued.v`) and let $`I_1 \subseteq GL_m(K)` be
+the image of the pro-$`p` Iwahori subgroup {name}`TauCeti.iwahoriOne` of $`m` over $`\mathcal{O}`,
+assumed compact with invertible pro-order over a commutative ring $`R`
+({name}`TauCeti.HasUnitProOrder` of $`R` and $`I_1`). Let
+$`k` = {name}`IsLocalRing.ResidueField` of $`\mathcal{O}` be the residue field (finite of
+cardinality $`q` whenever $`m` has at least two elements).
 
-For an adjacent pair `a ⋖ b` in a finite linear order `m` and simple reflection
-`s = permutationGL (Equiv.swap a b)`, the operator `T_s(v) := e_{I₁} (ρ s v)` on `V^{I₁}` satisfies
-the pro-`p` Iwahori quadratic relation
-(`Representation.card_residueField_nsmul_smoothAverage_permutationGL_swap_sq`). Together with the
-conjugation identity `s · diag(-u⁻¹, u) · s = diag(u, -u⁻¹)` and the involution `u ↦ -u⁻¹` on `kˣ`,
-the quadratic relation gives a two-sided inverse to `T_s` on `V^{I₁}`, proving `T_s` is bijective.
+For an adjacent pair $`a \lessdot b` in a finite linear order $`m` and simple reflection
+$`s` = {name}`TauCeti.permutationGL` of {name}`Equiv.swap` $`a\ b`, the operator
+$`T_s(v) := e_{I_1}(\rho(s)\, v)` on $`V^{I_1}` satisfies the pro-$`p` Iwahori quadratic relation
+({name}`Representation.card_residueField_nsmul_smoothAverage_permutationGL_swap_sq`). Together with
+the conjugation identity
+$`s \cdot \operatorname{diag}(-u^{-1}, u) \cdot s = \operatorname{diag}(u, -u^{-1})` and the
+involution $`u \mapsto -u^{-1}` on $`k^\times`, the quadratic relation gives a two-sided inverse to
+$`T_s` on $`V^{I_1}`, proving $`T_s` is bijective.
 
-Combined with length additivity `T_s (T_{(π · s)⁻¹} v) = T_{π⁻¹} v` whenever `π b < π a` (from
-`Representation.map_apply_permutationGL_swap_smoothAverage_of_forall_transvectionUnit`), every
-permutation operator `T_{π⁻¹}` is bijective on `V^{I₁}`. On `GL_N(K)` with a uniformizer
-`ϖ ∈ Kˣ`, factoring `GeneralLinearGroup.diagonal s_a = permutationGL (Equiv.addRight a) * n_a` where
-`n_a` normalises
-`I₁` shows that `U_{s_a}` is bijective on `V^{I₁}`, and taking the product over `a : Fin N`
-produces a strictly dominant `t : Fin N → Kˣ` whose `U_t` operator is bijective on `V^{I₁}`.
+Combined with length additivity $`T_s(T_{(\pi \cdot s)^{-1}}\, v) = T_{\pi^{-1}}\, v` whenever
+$`\pi(b) < \pi(a)` (from
+{name}`Representation.map_apply_permutationGL_swap_smoothAverage_of_forall_transvectionUnit`),
+every permutation operator $`T_{\pi^{-1}}` is bijective on $`V^{I_1}`. On $`GL_N(K)` with a
+uniformizer $`\varpi \in K^\times`, factoring
+$`\operatorname{diag}(s_a) = \operatorname{permutationGL}(\operatorname{addRight}(a)) \cdot n_a`
+(using {name}`Matrix.GeneralLinearGroup.diagonal`, {name}`TauCeti.permutationGL` and
+{name}`Equiv.addRight`) where $`n_a` normalises $`I_1` shows that $`U_{s_a}` is bijective on
+$`V^{I_1}`, and taking the product over $`a \in \operatorname{Fin}(N)` produces a strictly
+dominant $`t : \operatorname{Fin}(N) \to K^\times` whose $`U_t` operator is bijective on
+$`V^{I_1}`.
 
 ## Main results
 
-* `Representation.smoothAverage_permutationGL_swap_apply_diagGL_mulSingle_neg_inv_mul_mulSingle`:
-  `T_s (ρ (diag(-u⁻¹, u)) v) = ρ (diag(u, -u⁻¹)) (T_s v)` for `v u = 1`.
-* `Representation.smoothAverage_permutationGL_swap_apply_diagGL_lift`:
-  `T_s (ρ (diag(-uLift(r)⁻¹, uLift(r))) v) = ρ (diag(-uLift(-r⁻¹)⁻¹, uLift(-r⁻¹))) (T_s v)`.
-* `Representation.invariantsUOperator_permutationGL_swap_bijective`:
-  `invariantsUOperator I₁ hI (permutationGL (swap a b))` is bijective on `V^{I₁}` for every
-  adjacent pair `a ⋖ b`.
-* `Representation.smoothAverage_permutationGL_swap_smoothAverage_permutationGL_mul_swap_inv`
-  : `T_s (T_{(π · s)⁻¹} v) = T_{π⁻¹} v` for `a ⋖ b` with `π b < π a`.
-* `Representation.invariantsUOperator_permutationGL_inv_bijective`:
-  `invariantsUOperator I₁ hI (permutationGL π⁻¹)` is bijective on `V^{I₁}` for every
-  `π : Equiv.Perm m`.
-* `Representation.iwahoriUOperatorHom_inv_uniformizer_bijective`: `U_{s_a}` is bijective on
-  `V^{I₁}` for each `a : Fin N`.
-* `Representation.exists_strictMono_iwahoriUOperatorHom_bijective`: there exists a strictly
-  dominant `t : Fin N → Kˣ` whose `U_t` operator is bijective on `V^{I₁}`.
+* The conjugation theorem
+  {forward}`smoothAverage_permutationGL_swap_apply_diagGL_mulSingle_neg_inv_mul_mulSingle`
+  states
+  $`T_s(\rho(\operatorname{diag}(-u^{-1}, u))\, v) = \rho(\operatorname{diag}(u, -u^{-1}))(T_s\, v)`
+  for $`v(u) = 1`.
+* {forward}`Representation.smoothAverage_permutationGL_swap_apply_diagGL_lift`:
+  $`T_s(\rho(\operatorname{diag}(-\operatorname{uLift}(r)^{-1}, \operatorname{uLift}(r)))\, v)
+  = \rho(\operatorname{diag}(-\operatorname{uLift}(-r^{-1})^{-1},
+  \operatorname{uLift}(-r^{-1})))(T_s\, v)`.
+* {forward}`Representation.invariantsUOperator_permutationGL_swap_bijective`:
+  {name}`Representation.invariantsUOperator` at $`I_1` of
+  $`\operatorname{permutationGL}(\operatorname{swap}(a, b))` is bijective on $`V^{I_1}` for every
+  adjacent pair $`a \lessdot b`.
+* The length-additivity theorem
+  {forward}`smoothAverage_permutationGL_swap_smoothAverage_permutationGL_mul_swap_inv`
+  states $`T_s(T_{(\pi \cdot s)^{-1}}\, v) = T_{\pi^{-1}}\, v` for $`a \lessdot b` with
+  $`\pi(b) < \pi(a)`.
+* {forward}`Representation.invariantsUOperator_permutationGL_inv_bijective`:
+  {name}`Representation.invariantsUOperator` at $`I_1` of
+  $`\operatorname{permutationGL}(\pi^{-1})` is bijective on $`V^{I_1}` for every permutation
+  $`\pi` of $`m`.
+* {forward}`Representation.iwahoriUOperatorHom_inv_uniformizer_bijective`: $`U_{s_a}` is
+  bijective on $`V^{I_1}` for each $`a \in \operatorname{Fin}(N)`.
+* {forward}`Representation.exists_strictMono_iwahoriUOperatorHom_bijective`: there exists a
+  strictly dominant $`t : \operatorname{Fin}(N) \to K^\times` whose $`U_t` operator is bijective
+  on $`V^{I_1}`.
 
 ## References
 
 * N. Iwahori and H. Matsumoto, *On some Bruhat decomposition and the structure of the Hecke rings
-  of `p`-adic Chevalley groups*, Publ. Math. IHÉS **25** (1965), 5–48.
-* W. Casselman, *The unramified principal series of `p`-adic groups I*, Compositio Math. **40**
+  of $`p`-adic Chevalley groups*, Publ. Math. IHÉS *25* (1965), 5–48.
+* W. Casselman, _The unramified principal series of $`p`-adic groups I_, Compositio Math. *40*
   (1980), Propositions 2.4–2.5.
-* Adapted from `src/Lib/LocalGL/Iwahori/` in `grh-lean`
+* Adapted from [src/Lib/LocalGL/Iwahori/][grh-Iwahori] in grh-lean
   (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
+
+[grh-Iwahori]: https://github.com/lsernau/grh-lean/tree/647eeedb4f0aad9f7b0068b7d46818b5e505f4fe/src/Lib/LocalGL/Iwahori
 -/
 
 public section
@@ -80,9 +102,10 @@ section SwapBijective
 variable {R K Γ₀ m V : Type*} [CommRing R] [Field K] [LinearOrderedCommGroupWithZero Γ₀]
   [Valued K Γ₀] [Fintype m] [LinearOrder m] [AddCommGroup V] [Module R V]
 
-/-- Intertwining of `T_s` with
-`ρ (GeneralLinearGroup.diagonal (Pi.mulSingle a (-u⁻¹) * Pi.mulSingle b u))`:
-`T_s (ρ (diag(-u⁻¹, u)) v) = ρ (diag(u, -u⁻¹)) (T_s v)` for `Valued.v u = 1`. -/
+/-- Intertwining of $`T_s` with
+{lean}`ρ (GeneralLinearGroup.diagonal (Pi.mulSingle a (-u⁻¹) * Pi.mulSingle b u))`:
+$`T_s(\rho(\operatorname{diag}(-u^{-1}, u), v)) = \rho(\operatorname{diag}(u, -u^{-1}), T_s(v))` for
+$`v(u) = 1`. -/
 theorem smoothAverage_permutationGL_swap_apply_diagGL_mulSingle_neg_inv_mul_mulSingle
     (ρ : Representation R (GL m K) V) [IsSmooth ρ]
     [CompactSpace ((TauCeti.iwahoriOne m (Valued.v (R := K)).valuationSubring).map
@@ -134,8 +157,9 @@ theorem smoothAverage_permutationGL_swap_apply_diagGL_mulSingle_neg_inv_mul_mulS
     rw [← mul_apply_eq_comp, ← map_mul, hconj, map_mul, mul_apply_eq_comp]
   rw [hact, smoothAverage_apply_comm_of_mem_normalizer ρ _ hI hnorm]
 
-/-- Intertwining of `T_s` with residue-unit lifts:
-`T_s (ρ (diag(-uLift(r)⁻¹, uLift(r))) v) = ρ (diag(-uLift(-r⁻¹)⁻¹, uLift(-r⁻¹))) (T_s v)`. -/
+/-- Intertwining of $`T_s` with residue-unit lifts:
+$`T_s(\rho(\operatorname{diag}(-\operatorname{uLift}(r)^{-1}, \operatorname{uLift}(r)), v)) = \rho(\operatorname{diag}(-\operatorname{uLift}(-r^{-1})^{-1}, \operatorname{uLift}(-r^{-1})), T_s(v))`.
+-/
 theorem smoothAverage_permutationGL_swap_apply_diagGL_lift (ρ : Representation R (GL m K) V)
     [IsSmooth ρ]
     [CompactSpace ((TauCeti.iwahoriOne m (Valued.v (R := K)).valuationSubring).map
@@ -191,9 +215,10 @@ theorem smoothAverage_permutationGL_swap_apply_diagGL_lift (ρ : Representation 
   simpa using apply_diagGL_mulSingle_neg_inv_mul_mulSingle_eq_of_sub_lt_one ρ
     (σ.smoothAverage_apply_mem_invariants hI _) hneg_val' hsub'
 
-/-- **Bijectivity of `T_s` on `V^{I₁}`.** For adjacent `a ⋖ b`, the operator
-`invariantsUOperator I₁ hI (permutationGL (swap a b))` is bijective on `V^{I₁}`, with two-sided
-inverse `v ↦ q • T_s v - ∑ u : kˣ, ρ (diag(-u⁻¹, u)) v`. -/
+/-- *Bijectivity of $`T_s` on $`V^{I_1}`.* For adjacent {lean}`a ⋖ b`, the operator
+$`\operatorname{invariantsUOperator}(I_1, hI, \operatorname{permutationGL}(\operatorname{swap}(a, b)))`
+is bijective on $`V^{I_1}`, with two-sided inverse
+$`v \mapsto q \cdot T_s(v) - \sum_{u \in k^\times} \rho(\operatorname{diag}(-u^{-1}, u), v)`. -/
 theorem invariantsUOperator_permutationGL_swap_bijective (ρ : Representation R (GL m K) V)
     [IsSmooth ρ]
     [CompactSpace ((TauCeti.iwahoriOne m (Valued.v (R := K)).valuationSubring).map
@@ -254,8 +279,9 @@ theorem invariantsUOperator_permutationGL_swap_bijective (ρ : Representation R 
             huLift_val huLift_res x.prop, add_sub_cancel_right]
   exact ⟨hST.injective, hTS.surjective⟩
 
-/-- Length additivity on `V^{I₁}`: for adjacent `a ⋖ b` with `π b < π a`,
-`T_{swap a b} (T_{(π * swap a b)⁻¹} v) = T_{π⁻¹} v`. -/
+/-- Length additivity on $`V^{I_1}`: for adjacent {lean}`a ⋖ b` with {lean}`π b < π a`,
+$`T_{\operatorname{swap}(a, b)}(T_{(\pi \cdot \operatorname{swap}(a, b))^{-1}}(v)) = T_{\pi^{-1}}(v)`.
+-/
 theorem smoothAverage_permutationGL_swap_smoothAverage_permutationGL_mul_swap_inv
     (ρ : Representation R (GL m K) V)
     [IsSmooth ρ]
@@ -302,8 +328,9 @@ theorem smoothAverage_permutationGL_swap_smoothAverage_permutationGL_mul_swap_in
   rw [map_apply_permutationGL_swap_smoothAverage_of_forall_transvectionUnit ρ hI hab
     (σ.smoothAverage hI) hφ hz, hact]
 
-/-- **Bijectivity of `T_{π⁻¹}` on `V^{I₁}`.** For every permutation `π : Equiv.Perm m`, the
-operator `v ↦ e_{I₁} (ρ (permutationGL π⁻¹) v)` is bijective on `V^{I₁}`. -/
+/-- *Bijectivity of $`T_{\pi^{-1}}` on $`V^{I_1}`.* For every permutation {lean}`π : Equiv.Perm m`,
+the operator $`v \mapsto e_{I_1}(\rho(\operatorname{permutationGL}(\pi^{-1}), v))` is bijective on
+$`V^{I_1}`. -/
 theorem invariantsUOperator_permutationGL_inv_bijective (ρ : Representation R (GL m K) V)
     [IsSmooth ρ]
     [CompactSpace ((TauCeti.iwahoriOne m (Valued.v (R := K)).valuationSubring).map
@@ -353,8 +380,10 @@ section UOperatorBijective
 variable {R K Γ₀ V : Type*} [CommRing R] [Field K] [LinearOrderedCommGroupWithZero Γ₀]
   [Valued K Γ₀] [AddCommGroup V] [Module R V]
 
-/-- For a uniformizer `ϖ : Kˣ` of `(Valued.v (R := K)).valuationSubring` and any `a : Fin N`, the
-pro-`p` Iwahori `U`-operator for `s_a i = if a ≤ i then ϖ⁻¹ else 1` is bijective on `V^{I₁}`. -/
+/-- For a uniformizer $`\varpi : K^x` of {lean}`(Valued.v (R := K)).valuationSubring` and any
+{lean}`a : Fin N`, the pro-$`p` Iwahori $`U`-operator for
+$`s_a(i) = \text{if } a \le i \text{ then } \varpi^{-1} \text{ else } 1` is bijective on $`V^{I_1}`.
+-/
 theorem iwahoriUOperatorHom_inv_uniformizer_bijective {N : ℕ}
     (ρ : Representation R (GL (Fin N) K) V) [IsSmooth ρ]
     [CompactSpace ((TauCeti.iwahoriOne (Fin N) (Valued.v (R := K)).valuationSubring).map
@@ -402,11 +431,13 @@ theorem iwahoriUOperatorHom_inv_uniformizer_bijective {N : ℕ}
   rw [hcomp]
   exact (invariantsUOperator_permutationGL_inv_bijective ρ hI π⁻¹).comp hL_bij
 
-/-- **Bijectivity of a strictly dominant `U_t` operator at pro-`p` Iwahori level.**
-Given a uniformizer `ϖ : Kˣ` of `𝒪 = (Valued.v (R := K)).valuationSubring`, there exists a
-strictly dominant diagonal element `t : Fin N → Kˣ` (with `i ↦ 𝒪.valuation (t i)` strictly
-increasing) such that `ρ.iwahoriUOperatorHom hI ⟨GeneralLinearGroup.diagonal t, _⟩` is bijective on
-`V^{I₁}`. -/
+/-- *Bijectivity of a strictly dominant $`U_t` operator at pro-$`p` Iwahori level.* Given a
+uniformizer $`\varpi : K^x` of $`\mathcal{O}` = {lean}`(Valued.v (R := K)).valuationSubring`, there
+exists a strictly dominant diagonal element $`t : \operatorname{Fin}(N) \to K^\times` (with
+$`i \mapsto \operatorname{valuation}_{\mathcal{O}}(t(i))` strictly increasing) such that the
+$`U_t` operator
+{name}`Representation.iwahoriUOperatorHom` at $`\operatorname{diag}(t)` is bijective on
+$`V^{I_1}`. -/
 theorem exists_strictMono_iwahoriUOperatorHom_bijective {N : ℕ}
     (ρ : Representation R (GL (Fin N) K) V) [IsSmooth ρ]
     [CompactSpace ((TauCeti.iwahoriOne (Fin N) (Valued.v (R := K)).valuationSubring).map

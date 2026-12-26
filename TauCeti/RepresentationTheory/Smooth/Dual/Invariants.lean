@@ -10,14 +10,17 @@ public import TauCeti.RepresentationTheory.Smooth.Dual.Basic
 import TauCeti.RepresentationTheory.Dual
 import Mathlib.Algebra.Module.Submodule.Equiv
 
+set_option doc.verso true
+
 /-!
 # Fixed vectors of the smooth dual
 
 For a smooth representation and a compact open subgroup of invertible pro-order, restriction
 identifies the fixed smooth functionals with the algebraic dual of the fixed vectors. Its inverse
-extends a functional by precomposing with the averaging projector. This fixed-space dual
-equivalence commutes with smooth transposes for compact open subgroups of invertible pro-order.
-The general restriction square for every subgroup is proved in `RepresentationTheory.Invariants`.
+extends a functional by precomposing with the averaging projector. This fixed-space dual equivalence
+commutes with smooth transposes for compact open subgroups of invertible pro-order. The general
+restriction square for every subgroup is proved in
+{module}`TauCeti.RepresentationTheory.Invariants`.
 
 Over a field, fixed smooth functionals lift along an injective map into a smooth representation
 at a prescribed compact open subgroup of invertible pro-order. For two smooth representations,
@@ -26,8 +29,8 @@ prescribed-subgroup lifting into surjectivity of the smooth transpose.
 
 ## References
 
-* J. Bernstein, *Representations of p-adic groups*, Chapter I, §2.2, Proposition 6 and Lemma 5.
-* C. J. Bushnell and G. Henniart, *The local Langlands conjecture for GL(2)*, §§2.8–2.9.
+* J. Bernstein, _Representations of p-adic groups_, Chapter I, §2.2, Proposition 6 and Lemma 5.
+* C. J. Bushnell and G. Henniart, _The local Langlands conjecture for GL(2)_, §§2.8–2.9.
 -/
 
 public section
@@ -65,9 +68,10 @@ private theorem smoothDualInvariantsEquivAlgebraic_symm_apply
   simp only [smoothDualInvariantsEquivAlgebraic, LinearEquiv.symm_trans_apply,
     smoothVectorsInvariantsEquiv_symm_apply, LinearEquiv.ofEq_symm, LinearEquiv.coe_ofEq_apply]
 
-/-- For a smooth representation and a compact open subgroup `U` of pro-order invertible in the
-coefficient ring, restriction identifies the `U`-fixed smooth functionals with the dual of the
-`U`-fixed vectors. The inverse extends a functional by averaging its argument over `U`. -/
+/-- For a smooth representation and a compact open subgroup {lean}`U` of pro-order invertible in the
+coefficient ring, restriction identifies the {lean}`U`-fixed smooth functionals with the dual of the
+{lean}`U`-fixed vectors. The inverse extends a functional by averaging its argument over {lean}`U`.
+-/
 noncomputable def smoothDualInvariantsEquiv :
     invariants (V := ρ.dual.smoothVectors.toSubmodule)
         (ρ.smoothDual.comp U.toSubgroup.subtype) ≃ₗ[A]
@@ -92,7 +96,7 @@ theorem smoothDualInvariantsEquiv_apply
     dualInvariantsEquivOfProjection_apply, smoothDualInvariantsEquivAlgebraic_apply]
 
 /-- The inverse fixed-space dual equivalence extends a functional by averaging its argument
-over `U` before evaluation. -/
+over {lean}`U` before evaluation. -/
 @[simp]
 theorem smoothDualInvariantsEquiv_symm_apply (l : Dual A (invariants (ρ.comp U.toSubgroup.subtype)))
     (v : V) :

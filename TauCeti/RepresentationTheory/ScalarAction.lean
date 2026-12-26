@@ -7,19 +7,22 @@ module
 
 public import Mathlib.RepresentationTheory.Basic
 public import Mathlib.RingTheory.Ideal.Colon
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elements acting by scalars
 
-If an element `g` acts in a representation `ρ` on `V` by a scalar `c`, then `ρ g = 1` as soon as
-`c - 1` annihilates `V`. On `V = k ⧸ (p)` this says: `ρ g = 1` when `p ∣ c - 1`.
+If an element $`g` acts in a representation $`\rho` on $`V` by a scalar $`c`, then $`\rho g = 1` as
+soon as $`c - 1` annihilates $`V`. On $`V = k / (p)` this says: $`\rho g = 1` when $`p \mid c - 1`.
 
 ## Main results
 
-* `Representation.eq_one_of_sub_one_mem_annihilator`: an element acting by a scalar `c` with
-  `c - 1` in the annihilator of `V` acts trivially.
-* `Representation.eq_one_of_dvd_sub_one`: on `k ⧸ (p)`, an element acting by a scalar `c` with
-  `p ∣ c - 1` acts trivially.
+* {forward}`Representation.eq_one_of_sub_one_mem_annihilator`: an element acting by a scalar $`c`
+  with $`c - 1` in the annihilator of $`V` acts trivially.
+* {forward}`Representation.eq_one_of_dvd_sub_one`: on $`k / (p)`, an element acting by a scalar $`c`
+  with $`p \mid c - 1` acts trivially.
 -/
 
 public section
@@ -28,14 +31,15 @@ namespace Representation
 
 variable {k G V : Type*} [CommRing k] [Monoid G] [AddCommGroup V] [Module k V]
 
-/-- An element acting by a scalar `c` with `c - 1` in the annihilator of `V` acts trivially. -/
+/-- An element acting by a scalar {lean}`c` with $`c - 1` in the annihilator of {lean}`V` acts
+trivially. -/
 theorem eq_one_of_sub_one_mem_annihilator {ρ : Representation k G V} {g : G} {c : k}
     (hρ : ∀ v, ρ g v = c • v) (hc : c - 1 ∈ Module.annihilator k V) : ρ g = 1 :=
   LinearMap.ext fun v ↦ by
     have := Module.mem_annihilator.1 hc v
     rwa [sub_smul, one_smul, sub_eq_zero, ← hρ] at this
 
-/-- On `k ⧸ (p)`, an element acting by a scalar `c` with `p ∣ c - 1` acts trivially. -/
+/-- On $`k / (p)`, an element acting by a scalar {lean}`c` with $`p \mid c - 1` acts trivially. -/
 theorem eq_one_of_dvd_sub_one {p : k} {ρ : Representation k G (k ⧸ Ideal.span {p})} {g : G}
     {c : k} (hρ : ∀ v, ρ g v = c • v) (hc : p ∣ c - 1) : ρ g = 1 :=
   eq_one_of_sub_one_mem_annihilator hρ <| by

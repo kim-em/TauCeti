@@ -9,65 +9,74 @@ import Mathlib.RingTheory.Finiteness.Prod
 public import TauCeti.RepresentationTheory.Smooth.Basic
 import TauCeti.RepresentationTheory.Invariants
 import TauCeti.RepresentationTheory.Rep.ChangeOfGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Admissible representations
 
-Let `G` be a topological group, `A` a commutative ring and `ρ` a representation of `G` on an
-`A`-module `V`. The representation is *admissible* (`Representation.IsAdmissible`) when it is
-smooth and, for every compact open subgroup `U` of `G`, the invariants `V^U` form a finitely
-generated `A`-module. Over a field this is Casselman's condition `dim V^U < ∞`. The definition is
-meant for locally profinite groups: a group with no compact open subgroup imposes no finiteness.
+Let $`G` be a topological group, $`A` a commutative ring and $`\rho` a representation of $`G` on an
+$`A`-module $`V`. The representation is _admissible_ ({forward}`Representation.IsAdmissible`) when
+it is smooth and, for every compact open subgroup $`U` of $`G`, the invariants $`V^U` form a
+finitely generated $`A`-module. Over a field this is Casselman's condition $`\dim V^U < \infty`. The
+definition is meant for locally profinite groups: a group with no compact open subgroup imposes no
+finiteness.
 
 ## Main definitions
 
-* `Representation.IsAdmissible ρ`: `ρ` is smooth and `V^U` is finitely generated for every compact
-  open subgroup `U`.
+* {forward}`Representation.IsAdmissible` $`\rho`: $`\rho` is smooth and $`V^U` is finitely
+  generated for every compact open subgroup $`U`.
 
 ## Main results
 
-* `Representation.IsAdmissible.of_forall_le`: it suffices to check that `V^U` is noetherian for
-  the members `U` of a family of subgroups refining every compact open subgroup, since `V^U` is a
-  submodule of `V^{U'}` for `U' ≤ U`.
-* `Representation.IsAdmissible.of_hasBasis`, `Representation.isAdmissible_iff_of_hasBasis`: over a
-  noetherian ring, it suffices to check finite generation of `V^U` for the members `U` of a basis
-  of neighbourhoods of `1` made of subgroups.
-* `Representation.IsAdmissible.prod`, `Representation.IsAdmissible.directSum`: a direct sum of
-  finitely many admissible representations is admissible.
-* `Representation.IsAdmissible.comp`: the restriction of an admissible representation along a
-  continuous open homomorphism, in particular to an open subgroup
-  (`Representation.IsAdmissible.comp_openSubgroup`), is admissible.
-* `Representation.IsAdmissible.comp_of_image_subset`: over a noetherian ring, the restriction
-  along a continuous homomorphism `φ : H →* G` is admissible when every compact open subgroup of
-  `H` acts by all the operators of some compact open subgroup of `G`.
-* `Representation.IsAdmissible.of_injective_of_isNoetherian`: a representation with an injective
-  intertwining map to a smooth one whose compact open invariants are noetherian is admissible.
-* `Representation.IsAdmissible.of_injective`: over a noetherian ring, a representation with an
-  injective intertwining map to an admissible one is admissible; in particular so is every
-  subrepresentation of an admissible representation
-  (`Subrepresentation.isAdmissible_toRepresentation`, and
-  `Representation.IsAdmissible.subrepresentation` for `ρ.subrepresentation W _`).
-* `Representation.IsAdmissible.of_exact`: over a noetherian ring, a smooth extension of an
-  admissible representation by an admissible representation is admissible.
-* `Representation.IsAdmissible.torsionByIdeal`, `Representation.isAdmissible_torsionByIdeal_iff`:
-  over a noetherian ring the `I`-torsion of an admissible representation is admissible over
-  `A ⧸ I`; when `I` annihilates the module this is equivalent to admissibility over `A`.
-* `Representation.Equiv.isAdmissible_iff`: equivalent representations are admissible together.
-* `Representation.IsAdmissible.of_subsingleton`, `Representation.IsAdmissible.of_isTrivial`: the
-  zero representation, and a trivial representation on a finitely generated module, are
+* {forward}`Representation.IsAdmissible.of_forall_le`: it suffices to check that $`V^U` is
+  noetherian for the members $`U` of a family of subgroups refining every compact open subgroup,
+  since $`V^U` is a submodule of $`V^{U'}` for $`U' \le U`.
+* {forward}`Representation.IsAdmissible.of_hasBasis`,
+  {forward}`Representation.isAdmissible_iff_of_hasBasis`: over a noetherian ring, it suffices to
+  check finite generation of $`V^U` for the members $`U` of a basis of neighbourhoods of $`1` made
+  of subgroups.
+* {forward}`Representation.IsAdmissible.prod`, {forward}`Representation.IsAdmissible.directSum`: a
+  direct sum of finitely many admissible representations is admissible.
+* {forward}`Representation.IsAdmissible.comp`: the restriction of an admissible representation along
+  a continuous open homomorphism, in particular to an open subgroup
+  ({forward}`Representation.IsAdmissible.comp_openSubgroup`), is admissible.
+* {forward}`Representation.IsAdmissible.comp_of_image_subset`: over a noetherian ring, the
+  restriction along a continuous homomorphism $`\varphi` from $`H` to $`G` is admissible when every
+  compact open subgroup of $`H` acts by all the operators of some compact open subgroup of $`G`.
+* {forward}`Representation.IsAdmissible.of_injective_of_isNoetherian`: a representation with an
+  injective intertwining map to a smooth one whose compact open invariants are noetherian is
   admissible.
-* `Representation.isAdmissible_iff_finite_of_isTrivial`: for a group with a compact open subgroup,
-  a trivial representation is admissible exactly when the module is finitely generated.
-* `Representation.IsAdmissible.of_isNoetherian`: a smooth representation on a noetherian module
-  is admissible.
-* `Representation.IsAdmissible.of_forall_not_isCompact`: for a group with no compact open
+* {forward}`Representation.IsAdmissible.of_injective`: over a noetherian ring, a representation with
+  an injective intertwining map to an admissible one is admissible; in particular so is every
+  subrepresentation of an admissible representation
+  ({forward}`Subrepresentation.isAdmissible_toRepresentation`, and
+  {forward}`Representation.IsAdmissible.subrepresentation` for the subrepresentation of $`\rho` on
+  $`W`).
+* {forward}`Representation.IsAdmissible.of_exact`: over a noetherian ring, a smooth extension of an
+  admissible representation by an admissible representation is admissible.
+* {forward}`Representation.IsAdmissible.torsionByIdeal`,
+  {forward}`Representation.isAdmissible_torsionByIdeal_iff`: over a noetherian ring the $`I`-torsion
+  of an admissible representation is admissible over $`A / I`; when $`I` annihilates the module this
+  is equivalent to admissibility over $`A`.
+* {forward}`Representation.Equiv.isAdmissible_iff`: equivalent representations are admissible
+  together.
+* {forward}`Representation.IsAdmissible.of_subsingleton`,
+  {forward}`Representation.IsAdmissible.of_isTrivial`: the zero representation, and a trivial
+  representation on a finitely generated module, are admissible.
+* {forward}`Representation.isAdmissible_iff_finite_of_isTrivial`: for a group with a compact open
+  subgroup, a trivial representation is admissible exactly when the module is finitely generated.
+* {forward}`Representation.IsAdmissible.of_isNoetherian`: a smooth representation on a noetherian
+  module is admissible.
+* {forward}`Representation.IsAdmissible.of_forall_not_isCompact`: for a group with no compact open
   subgroup, every smooth representation is admissible.
 
 ## References
 
 * W. Casselman, *Introduction to the theory of admissible representations of p-adic reductive
   groups*, 1995, §0, conditions (a)-(b), p. 2.
-* C. J. Bushnell and G. Henniart, *The local Langlands conjecture for GL(2)*, Grundlehren 335,
+* C. J. Bushnell and G. Henniart, _The local Langlands conjecture for GL(2)_, Grundlehren 335,
   Springer, 2006, 2.1, p. 13.
 -/
 
@@ -80,8 +89,8 @@ variable {A G V W : Type*} [CommRing A] [Group G] [TopologicalSpace G]
   {ρ : Representation A G V} {σ : Representation A G W}
 
 variable (ρ) in
-/-- A representation of a topological group is *admissible* when it is smooth and the invariants
-`V^U` of every compact open subgroup `U` form a finitely generated module. -/
+/-- A representation of a topological group is _admissible_ when it is smooth and the invariants
+$`V^U` of every compact open subgroup $`U` form a finitely generated module. -/
 class IsAdmissible : Prop extends IsSmooth ρ where
   finite_invariants (U : OpenSubgroup G) (hU : IsCompact (U : Set G)) :
     Module.Finite A (invariants (ρ.comp (U : Subgroup G).subtype))
@@ -93,8 +102,8 @@ theorem isAdmissible_iff :
       Module.Finite A (invariants (ρ.comp (U : Subgroup G).subtype)) :=
   ⟨fun h ↦ ⟨h.toIsSmooth, h.finite_invariants⟩, fun ⟨_, h₂⟩ ↦ ⟨h₂⟩⟩
 
-/-- **Admissibility on a refining family.** A smooth representation is admissible as soon as
-`V^U` is noetherian for every member `U` of a family of subgroups refining every compact open
+/-- *Admissibility on a refining family.* A smooth representation is admissible as soon as
+$`V^U` is noetherian for every member {lean}`U` of a family of subgroups refining every compact open
 subgroup. -/
 theorem IsAdmissible.of_forall_le [IsSmooth ρ] {ι : Type*} {p : ι → Prop} {U : ι → Subgroup G}
     (hU : ∀ K : OpenSubgroup G, IsCompact (K : Set G) → ∃ i, p i ∧ U i ≤ (K : Subgroup G))
@@ -108,8 +117,8 @@ theorem IsAdmissible.of_forall_le [IsSmooth ρ] {ι : Type*} {p : ι → Prop} {
     fun v hv ↦ mem_invariants_comp_subtype_iff.2 (hle.trans (mem_invariants_comp_subtype_iff.1 hv))
   exact Module.Finite.of_injective (Submodule.inclusion hinv) (Submodule.inclusion_injective _)
 
-/-- **Admissibility on a basis.** Over a noetherian ring, a smooth representation is admissible as
-soon as `V^U` is finitely generated for every member `U` of a basis of neighbourhoods of `1`
+/-- *Admissibility on a basis.* Over a noetherian ring, a smooth representation is admissible as
+soon as $`V^U` is finitely generated for every member {lean}`U` of a basis of neighbourhoods of $`1`
 made of subgroups. -/
 theorem IsAdmissible.of_hasBasis [IsNoetherianRing A] [IsSmooth ρ] {ι : Type*} {p : ι → Prop}
     {U : ι → Subgroup G} (hU : (nhds (1 : G)).HasBasis p fun i ↦ (U i : Set G))
@@ -120,8 +129,8 @@ theorem IsAdmissible.of_hasBasis [IsNoetherianRing A] [IsSmooth ρ] {ι : Type*}
       have := hfin i hi
       infer_instance
 
-/-- Over a noetherian ring, a smooth representation is admissible exactly when `V^U` is finitely
-generated for every member `U` of a basis of neighbourhoods of `1` made of compact open
+/-- Over a noetherian ring, a smooth representation is admissible exactly when $`V^U` is finitely
+generated for every member {lean}`U` of a basis of neighbourhoods of $`1` made of compact open
 subgroups. -/
 theorem isAdmissible_iff_of_hasBasis [IsNoetherianRing A] [IsSmooth ρ] {ι : Type*}
     {p : ι → Prop} {U : ι → OpenSubgroup G} (hU : (nhds (1 : G)).HasBasis p fun i ↦ (U i : Set G))
@@ -158,9 +167,9 @@ instance _root_.Subrepresentation.isAdmissible_toRepresentation [IsNoetherianRin
     IsAdmissible ρ'.toRepresentation :=
   IsAdmissible.of_injective ρ'.subtype ρ'.subtype_injective
 
-/-- **Extensions of admissible representations.** Over a noetherian ring, a smooth
-representation is admissible when it sits in a left exact sequence `0 → V₁ → V → V₃` of
-representations with `V₁` and `V₃` admissible. -/
+/-- *Extensions of admissible representations.* Over a noetherian ring, a smooth
+representation is admissible when it sits in a left exact sequence $`0 \to V_1 \to V \to V_3` of
+representations with $`V_1` and $`V_3` admissible. -/
 theorem IsAdmissible.of_exact [IsNoetherianRing A] {U : Type*} [AddCommGroup U] [Module A U]
     {τ : Representation A G U} [IsAdmissible τ] [IsAdmissible σ] [IsSmooth ρ]
     (f : τ.IntertwiningMap ρ) (g : ρ.IntertwiningMap σ) (hf : Function.Injective f)
@@ -203,7 +212,7 @@ theorem Equiv.isAdmissible_iff (e : Equiv ρ σ) : IsAdmissible ρ ↔ IsAdmissi
   ⟨fun _ ↦ IsAdmissible.of_equiv e, fun _ ↦ IsAdmissible.of_equiv e.symm⟩
 
 /-- The restriction of an admissible representation along a continuous open homomorphism is
-admissible: the image of a compact open subgroup is a compact open subgroup of `G`. -/
+admissible: the image of a compact open subgroup is a compact open subgroup of {lean}`G`. -/
 theorem IsAdmissible.comp [IsAdmissible ρ] {H : Type*} [Group H] [TopologicalSpace H]
     {φ : H →* G} (hφ : Continuous φ) (hφo : IsOpenMap φ) : IsAdmissible (ρ.comp φ) := by
   have : IsSmooth (ρ.comp φ) := IsSmooth.comp hφ
@@ -220,10 +229,11 @@ theorem IsAdmissible.comp [IsAdmissible ρ] {H : Type*} [Group H] [TopologicalSp
   exact this
 
 /-- Over a noetherian ring, the restriction of an admissible representation along a continuous
-homomorphism `φ : H →* G` is admissible when each compact open subgroup `J` of `H` acts through
-`ρ` by all the operators of some compact open subgroup `U` of `G`: then `V^J` is a submodule of
-the finitely generated `V^U`. This covers maps that are not open, such as the inclusion of `SL n` in
-`GL n`, where `U` is found inside the product of `J` with central elements acting trivially. -/
+homomorphism {lean}`φ : H →* G` is admissible when each compact open subgroup $`J` of {lean}`H` acts
+through {lean}`ρ` by all the operators of some compact open subgroup $`U` of {lean}`G`: then $`V^J`
+is a submodule of the finitely generated $`V^U`. This covers maps that are not open, such as the
+inclusion of $`\operatorname{SL} n` in $`\operatorname{GL} n`, where $`U` is found inside the
+product of $`J` with central elements acting trivially. -/
 theorem IsAdmissible.comp_of_image_subset [IsNoetherianRing A] [IsAdmissible ρ] {H : Type*}
     [Group H] [TopologicalSpace H] {φ : H →* G} (hφ : Continuous φ)
     (h : ∀ J : OpenSubgroup H, IsCompact (J : Set H) →
@@ -284,7 +294,7 @@ instance IsAdmissible.of_isTrivial [ρ.IsTrivial] [Module.Finite A V] : IsAdmiss
     exact Module.finite_def.1 inferInstance⟩
 
 /-- A smooth representation on a noetherian module, such as a finitely generated module over a
-noetherian ring, is admissible: each `V^U` is a submodule of the noetherian module `V`. -/
+noetherian ring, is admissible: each $`V^U` is a submodule of the noetherian module {lean}`V`. -/
 instance IsAdmissible.of_isNoetherian [IsNoetherian A V] [IsSmooth ρ] :
     IsAdmissible ρ :=
   ⟨fun _ _ ↦ inferInstance⟩
@@ -295,7 +305,8 @@ open Submodule
 
 variable (I : Ideal A)
 
-/-- The inclusion of the `K`-invariant `I`-torsion vectors into the `K`-invariant vectors. -/
+/-- The inclusion of the {lean}`K`-invariant {lean}`I`-torsion vectors into the {lean}`K`-invariant
+vectors. -/
 private def invariantsTorsionByIdealToInvariants (K : Subgroup G) :
     invariants ((ρ.torsionByIdeal I).comp K.subtype) →ₗ[A] invariants (ρ.comp K.subtype) where
   toFun x := ⟨(x : torsionBySet A V I), fun k ↦ by simpa [Subtype.ext_iff] using x.property k⟩
@@ -309,8 +320,8 @@ private theorem injective_invariantsTorsionByIdealToInvariants (K : Subgroup G) 
     congrArg (fun z : invariants (ρ.comp K.subtype) ↦ (z : V)) h
 
 omit [TopologicalSpace G] in
-/-- When `I` annihilates `V`, every `K`-invariant vector is `I`-torsion, so the `K`-invariant
-`I`-torsion vectors are all the `K`-invariant vectors. -/
+/-- When {lean}`I` annihilates {lean}`V`, every {lean}`K`-invariant vector is {lean}`I`-torsion, so
+the {lean}`K`-invariant {lean}`I`-torsion vectors are all the {lean}`K`-invariant vectors. -/
 private noncomputable def invariantsTorsionByIdealEquivInvariants
     (hI : I ≤ Module.annihilator A V) (K : Subgroup G) :
     invariants ((ρ.torsionByIdeal I).comp K.subtype) ≃ₗ[A] invariants (ρ.comp K.subtype) :=
@@ -328,8 +339,8 @@ private theorem finite_invariants_torsionByIdeal_iff (K : Subgroup G) :
       Module.Finite A (invariants ((ρ.torsionByIdeal I).comp K.subtype)) :=
   ⟨fun _ ↦ Module.Finite.trans (A ⧸ I) _, fun _ ↦ Module.Finite.of_restrictScalars_finite A _ _⟩
 
-/-- Over a noetherian ring, the vectors of an admissible representation killed by an ideal `I`
-form an admissible representation over `A ⧸ I`. -/
+/-- Over a noetherian ring, the vectors of an admissible representation killed by an ideal {lean}`I`
+form an admissible representation over $`A / I`. -/
 instance IsAdmissible.torsionByIdeal [IsNoetherianRing A] [IsAdmissible ρ] :
     IsAdmissible (ρ.torsionByIdeal I) := by
   refine ⟨fun K hK ↦ ?_⟩
@@ -337,8 +348,9 @@ instance IsAdmissible.torsionByIdeal [IsNoetherianRing A] [IsAdmissible ρ] :
   rw [finite_invariants_torsionByIdeal_iff]
   exact Module.Finite.of_injective _ (injective_invariantsTorsionByIdealToInvariants I _)
 
-/-- When `I` annihilates `V`, so that every vector is `I`-torsion, the representation on the
-`I`-torsion is admissible over `A ⧸ I` exactly when `ρ` is admissible over `A`. -/
+/-- When {lean}`I` annihilates {lean}`V`, so that every vector is {lean}`I`-torsion, the
+representation on the {lean}`I`-torsion is admissible over $`A / I` exactly when {lean}`ρ` is
+admissible over {lean}`A`. -/
 theorem isAdmissible_torsionByIdeal_iff (hI : I ≤ Module.annihilator A V) :
     IsAdmissible (ρ.torsionByIdeal I) ↔ IsAdmissible ρ := by
   simp only [isAdmissible_iff, ρ.isSmooth_torsionByIdeal_iff I hI,

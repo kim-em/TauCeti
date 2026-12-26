@@ -14,57 +14,67 @@ import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
 import TauCeti.Algebra.Group.Prod
 import TauCeti.RepresentationTheory.CharacterTable.VirtualCharacter
 import TauCeti.RepresentationTheory.RepresentationRing.Injective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The representation ring of a finite abelian group is the group ring of its dual
 
-For a monoid `G` and a field `k`, the lines `FDRep.ofLinearCharacter χ` of the linear characters
-`χ : G →* kˣ` multiply like the characters themselves (`FDRep.ofLinearCharacterTensorIso`), so
-`χ ↦ [χ]` extends to a ring homomorphism from the integral group ring of the character group,
-`TauCeti.repRingLinearCharacterHom k G : ℤ[G →* kˣ] →+* R(G)`.
+For a monoid $`G` and a field $`k`, the lines {name}`FDRep.ofLinearCharacter` of the linear
+characters $`\chi`, monoid homomorphisms from $`G` to $`k^\times` multiply like the characters
+themselves ({name}`FDRep.ofLinearCharacterTensorIso`), so $`\chi \mapsto [\chi]` extends to a
+ring homomorphism from the integral group ring of the character group,
+{forward}`TauCeti.repRingLinearCharacterHom` from $`\mathbb{Z}[\operatorname{Hom}(G, k^\times)]`
+to $`R(G)`.
 
-* In characteristic zero it is injective for every monoid `G`
-  (`TauCeti.repRingLinearCharacterHom_injective`): distinct linear characters are linearly
-  independent functions (Dedekind's lemma, `linearIndependent_monoidHom`), and the character of
-  the image of `∑ nᵪ χ` is `∑ nᵪ χ`.
+* In characteristic zero it is injective for every monoid $`G`
+  ({forward}`TauCeti.repRingLinearCharacterHom_injective`): distinct linear characters are linearly
+  independent functions (Dedekind's lemma, {name}`linearIndependent_monoidHom`), and the character
+  of the image of $`\sum_\chi n_\chi \chi` is $`\sum_\chi n_\chi \chi`.
 * For a finite commutative group over an algebraically closed field of characteristic zero it is
-  also surjective (`TauCeti.repRingLinearCharacterHom_surjective`): every irreducible
+  also surjective ({forward}`TauCeti.repRingLinearCharacterHom_surjective`): every irreducible
   representation of a commutative group is a line by Schur's lemma, the irreducible characters span
   the virtual characters, and characters detect the representation ring of a finite group.
 
-So for a finite abelian `G` the representation ring is `ℤ[G →* kˣ]`, with the classes of the linear
-characters as a `ℤ`-basis (`TauCeti.repRingLinearCharacterBasis`); as the character group has as
-many elements as `G`, the rank is `|G|`
-(`TauCeti.finrank_repRing_eq_natCard`), also for continuous representations of a discrete `G`
-(`TauCeti.finrank_contRepRing_eq_natCard`). The external tensor product of two lines is the line
-of the product character `χ.coprod ψ`, and the external products of the two bases form a basis of
-`R(G × H)` (`TauCeti.repRingLinearCharacterProdBasis`): in terms of bases, this is the Künneth
-decomposition `R(G × H) ≅ R(G) ⊗ R(H)` of the representation ring of a product of finite abelian
-groups.
+So for a finite abelian $`G` the representation ring is
+$`\mathbb{Z}[\operatorname{Hom}(G, k^\times)]`, with the classes of the linear characters as a
+$`\mathbb{Z}`-basis ({forward}`TauCeti.repRingLinearCharacterBasis`); as the character group has as
+many elements as $`G`, the rank is $`|G|` ({forward}`TauCeti.finrank_repRing_eq_natCard`), also for
+continuous representations of a discrete $`G` ({forward}`TauCeti.finrank_contRepRing_eq_natCard`).
+The external tensor product of two lines is the line of the product character $`\chi` combined with
+$`\psi` by {name}`MonoidHom.coprod`, and the external products of the two bases form a basis of
+$`R(G \times H)` ({forward}`TauCeti.repRingLinearCharacterProdBasis`): in terms of bases, this is
+the Künneth decomposition $`R(G \times H) \cong R(G) \otimes R(H)` of the representation ring of a
+product of finite abelian groups.
 
 ## Main definitions
 
-* `TauCeti.repRingLinearCharacterHom k G`: the ring homomorphism `ℤ[G →* kˣ] →+* R(G)`.
-* `TauCeti.repRingLinearCharacterEquiv k G`: the ring isomorphism it is for a finite commutative
-  group over an algebraically closed field of characteristic zero.
-* `TauCeti.repRingLinearCharacterBasis k G`: the `ℤ`-basis `χ ↦ [χ]` of `R(G)`.
-* `TauCeti.repRingLinearCharacterProdBasis k G H`: the `ℤ`-basis `(χ, ψ) ↦ [χ] ⊠ [ψ]` of
-  `R(G × H)`.
+* {forward}`TauCeti.repRingLinearCharacterHom` for $`k` and $`G`: the ring homomorphism from
+  $`\mathbb{Z}[\operatorname{Hom}(G, k^\times)]` to $`R(G)`.
+* {forward}`TauCeti.repRingLinearCharacterEquiv` for $`k` and $`G`: the ring isomorphism it is for a
+  finite commutative group over an algebraically closed field of characteristic zero.
+* {forward}`TauCeti.repRingLinearCharacterBasis` for $`k` and $`G`: the $`\mathbb{Z}`-basis
+  $`\chi \mapsto [\chi]` of $`R(G)`.
+* {forward}`TauCeti.repRingLinearCharacterProdBasis` for $`k`, $`G` and $`H`: the
+  $`\mathbb{Z}`-basis $`(\chi, \psi) \mapsto [\chi] \boxtimes [\psi]` of $`R(G \times H)`.
 
 ## Main statements
 
-* `TauCeti.repRingLinearCharacterHom_injective`, `TauCeti.repRingLinearCharacterHom_surjective`.
-* `TauCeti.finrank_repRing_eq_natCard`, `TauCeti.finrank_contRepRing_eq_natCard`: the rank of
-  `R(G)` is the order of `G`.
-* `TauCeti.of_ofLinearCharacter_mul`: `[χψ] = [χ][ψ]`.
-* `TauCeti.repRingExternalTensor_of_ofLinearCharacter`: `[χ] ⊠ [ψ] = [χ.coprod ψ]`.
+* {forward}`TauCeti.repRingLinearCharacterHom_injective`,
+  {forward}`TauCeti.repRingLinearCharacterHom_surjective`.
+* {forward}`TauCeti.finrank_repRing_eq_natCard`, {forward}`TauCeti.finrank_contRepRing_eq_natCard`:
+  the rank of $`R(G)` is the order of $`G`.
+* {forward}`TauCeti.of_ofLinearCharacter_mul`: $`[\chi\psi] = [\chi][\psi]`.
+* {forward}`TauCeti.repRingExternalTensor_of_ofLinearCharacter`:
+  $`[\chi] \boxtimes [\psi] = [\operatorname{coprod}(\chi, \psi)]`.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, Springer GTM 42 (1977), §3.1 (the
+* J.-P. Serre, _Linear Representations of Finite Groups_, Springer GTM 42 (1977), §3.1 (the
   irreducible representations of an abelian group are of degree one) and §9.1 (the representation
-  ring `R(G)`).
-* G. Segal, *The representation ring of a compact Lie group*, Publ. Math. IHÉS 34 (1968), for
+  ring $`R(G)`).
+* G. Segal, _The representation ring of a compact Lie group_, Publ. Math. IHÉS 34 (1968), for
   the representation ring of a compact abelian group as the group ring of its character group.
 -/
 
@@ -80,8 +90,9 @@ section Monoid
 
 variable (k : Type u) (G : Type v) [Field k] [Monoid G]
 
-/-- The class of the line of a linear character, as a monoid homomorphism `(G →* kˣ) →* R(G)`:
-it is multiplicative by `FDRep.ofLinearCharacterTensorIso`. -/
+/-- The class of the line of a linear character, as a monoid homomorphism from
+$`\operatorname{Hom}(G, k^\times)` to $`R(G)`: it is multiplicative by
+{name}`FDRep.ofLinearCharacterTensorIso`. -/
 private noncomputable def linearCharacterClass : (G →* kˣ) →* repRing k G where
   toFun χ := SplitK0.of (FDRep.ofLinearCharacter χ)
   map_one' := by rw [FDRep.ofLinearCharacter_one, SplitK0.one_def]
@@ -94,7 +105,7 @@ private theorem linearCharacterClass_apply (χ : G →* kˣ) :
   (rfl)
 
 variable {k G} in
-/-- **The class of the line of a product of linear characters is the product of the classes**,
+/-- *The class of the line of a product of linear characters is the product of the classes*,
 the tensor product of two lines being the line of the product character. -/
 theorem of_ofLinearCharacter_mul (χ ψ : G →* kˣ) :
     (SplitK0.of (FDRep.ofLinearCharacter (χ * ψ)) : repRing k G) =
@@ -102,15 +113,17 @@ theorem of_ofLinearCharacter_mul (χ ψ : G →* kˣ) :
   map_mul (linearCharacterClass k G) χ ψ
 
 variable {k G} in
-/-- The class of the line of `χ ^ n` is the `n`-th power of the class of the line of `χ`. -/
+/-- The class of the line of $`\chi^n` is the {lean}`n`-th power of the class of the line of
+{lean}`χ`. -/
 theorem of_ofLinearCharacter_pow (χ : G →* kˣ) (n : ℕ) :
     (SplitK0.of (FDRep.ofLinearCharacter (χ ^ n)) : repRing k G) =
       SplitK0.of (FDRep.ofLinearCharacter χ) ^ n :=
   map_pow (linearCharacterClass k G) χ n
 
-/-- **Linear characters in the representation ring.** The ring homomorphism
-`ℤ[G →* kˣ] →+* R(G)` from the integral group ring of the character group, sending a linear
-character `χ` to the class of its line `FDRep.ofLinearCharacter χ`. -/
+/-- *Linear characters in the representation ring.* The ring homomorphism
+{lean}`MonoidAlgebra ℤ (G →* kˣ) →+* repRing k G` from the integral group ring of the character
+group, sending a linear character $`\chi` to the class of its line,
+{name}`FDRep.ofLinearCharacter` of $`\chi`. -/
 -- It is multiplicative because the tensor product of two lines is the line of the product
 -- character (`TauCeti.of_ofLinearCharacter_mul`).
 noncomputable def repRingLinearCharacterHom : MonoidAlgebra ℤ (G →* kˣ) →+* repRing k G :=
@@ -118,14 +131,16 @@ noncomputable def repRingLinearCharacterHom : MonoidAlgebra ℤ (G →* kˣ) →
 
 variable {k G}
 
-/-- `TauCeti.repRingLinearCharacterHom` sends `n • χ` to `n` times the class of the line of `χ`. -/
+/-- {name}`TauCeti.repRingLinearCharacterHom` sends $`n \cdot \chi` to {lean}`n` times the class of
+the line of {lean}`χ`. -/
 @[simp]
 theorem repRingLinearCharacterHom_single (χ : G →* kˣ) (n : ℤ) :
     repRingLinearCharacterHom k G (MonoidAlgebra.single χ n) =
       n • SplitK0.of (FDRep.ofLinearCharacter χ) := by
   simp [repRingLinearCharacterHom, linearCharacterClass_apply]
 
-/-- **The character of the image of `∑ nᵪ χ` is the function `∑ nᵪ χ`.** -/
+/-- *The character of the image of $`\sum_\chi n_\chi \chi` is the function
+$`\sum_\chi n_\chi \chi`.* -/
 theorem repRingCharacter_repRingLinearCharacterHom (p : MonoidAlgebra ℤ (G →* kˣ)) :
     repRingCharacter k G (repRingLinearCharacterHom k G p) =
       p.coeff.sum fun χ n => n • fun g => (χ g : k) := by
@@ -137,8 +152,9 @@ theorem repRingCharacter_repRingLinearCharacterHom (p : MonoidAlgebra ℤ (G →
   funext g
   exact FDRep.char_ofLinearCharacter χ g
 
-/-- **Distinct linear characters give independent classes.** In characteristic zero the ring
-homomorphism `ℤ[G →* kˣ] →+* R(G)` is injective, for every monoid `G`. -/
+/-- *Distinct linear characters give independent classes.* In characteristic zero the ring
+homomorphism from $`\mathbb{Z}[\operatorname{Hom}(G, k^\times)]` to $`R(G)` is injective, for every
+monoid {lean}`G`. -/
 theorem repRingLinearCharacterHom_injective [CharZero k] :
     Function.Injective (repRingLinearCharacterHom k G) := by
   -- The character of the image of `∑ nᵪ χ` is `∑ nᵪ χ`, and distinct linear characters are
@@ -163,8 +179,9 @@ section ExternalTensor
 
 variable {k : Type u} [Field k] {G : Type v} {H : Type v'} [Monoid G] [Monoid H]
 
-/-- **The external tensor product of two lines is the line of the product character**:
-`[χ] ⊠ [ψ] = [χ.coprod ψ]` in `R(G × H)`, where `χ.coprod ψ (g, h) = χ g * ψ h`. -/
+/-- *The external tensor product of two lines is the line of the product character*:
+$`[\chi] \boxtimes [\psi] = [\operatorname{coprod}(\chi, \psi)]` in $`R(G \times H)`, where
+$`\operatorname{coprod}(\chi, \psi)(g, h) = \chi(g) \psi(h)`. -/
 -- Not a simp lemma: `TauCeti.repRingExternalTensor_of_of` rewrites the left-hand side first.
 theorem repRingExternalTensor_of_ofLinearCharacter (χ : G →* kˣ) (ψ : H →* kˣ) :
     repRingExternalTensor k G H (SplitK0.of (FDRep.ofLinearCharacter χ))
@@ -183,9 +200,10 @@ section CommGroup
 variable (k : Type u) (G : Type v) [Field k] [CharZero k] [IsAlgClosed k] [CommGroup G]
   [Finite G]
 
-/-- **Every virtual representation of a finite abelian group is an integer combination of
-lines.** Over an algebraically closed field of characteristic zero, every element of `R(G)` for a
-finite commutative group `G` is the image of some element of `ℤ[G →* kˣ]`. -/
+/-- *Every virtual representation of a finite abelian group is an integer combination of lines.*
+Over an algebraically closed field of characteristic zero, every element of $`R(G)` for a finite
+commutative group {lean}`G` is the image of some element of
+$`\mathbb{Z}[\operatorname{Hom}(G, k^\times)]`. -/
 theorem repRingLinearCharacterHom_surjective :
     Function.Surjective (repRingLinearCharacterHom k G) := by
   -- Every irreducible representation of a commutative group is a line (Schur's lemma), the
@@ -210,9 +228,10 @@ theorem repRingLinearCharacterHom_surjective :
   obtain ⟨p, hp⟩ := hle (repRingCharacter_mem_virtualCharacters x)
   exact ⟨p, repRingCharacter_injective hp⟩
 
-/-- **The representation ring of a finite abelian group is the integral group ring of its
-character group**: over an algebraically closed field of characteristic zero,
-`ℤ[G →* kˣ] ≃+* R(G)`, sending `χ` to the class of its line. -/
+/-- *The representation ring of a finite abelian group is the integral group ring of its character
+group*: over an algebraically closed field of characteristic zero,
+$`\mathbb{Z}[\operatorname{Hom}(G, k^\times)] \simeq_{+*} R(G)`, sending $`\chi` to the class of its
+line. -/
 noncomputable def repRingLinearCharacterEquiv : MonoidAlgebra ℤ (G →* kˣ) ≃+* repRing k G :=
   RingEquiv.ofBijective (repRingLinearCharacterHom k G)
     ⟨repRingLinearCharacterHom_injective, repRingLinearCharacterHom_surjective k G⟩
@@ -223,8 +242,8 @@ theorem repRingLinearCharacterEquiv_apply (p : MonoidAlgebra ℤ (G →* kˣ)) :
   (rfl)
 
 variable {k G} in
-/-- The inverse of `TauCeti.repRingLinearCharacterEquiv` sends the class of the line of `χ` to
-`χ`. -/
+/-- The inverse of {name}`TauCeti.repRingLinearCharacterEquiv` sends the class of the line of
+{lean}`χ` to {lean}`χ`. -/
 @[simp]
 theorem repRingLinearCharacterEquiv_symm_of (χ : G →* kˣ) :
     (repRingLinearCharacterEquiv k G).symm (SplitK0.of (FDRep.ofLinearCharacter χ)) =
@@ -232,7 +251,7 @@ theorem repRingLinearCharacterEquiv_symm_of (χ : G →* kˣ) :
   rw [RingEquiv.symm_apply_eq, repRingLinearCharacterEquiv_apply, repRingLinearCharacterHom_single,
     one_smul]
 
-/-- **The classes of the linear characters are a `ℤ`-basis of the representation ring** of a
+/-- *The classes of the linear characters are a $`\mathbb{Z}`-basis of the representation ring* of a
 finite abelian group over an algebraically closed field of characteristic zero. -/
 noncomputable def repRingLinearCharacterBasis : Module.Basis (G →* kˣ) ℤ (repRing k G) :=
   (MonoidAlgebra.basis (G →* kˣ) ℤ).map
@@ -243,14 +262,14 @@ theorem repRingLinearCharacterBasis_apply (χ : G →* kˣ) :
     repRingLinearCharacterBasis k G χ = SplitK0.of (FDRep.ofLinearCharacter χ) := by
   simp [repRingLinearCharacterBasis]
 
-/-- **The rank of the representation ring of a finite abelian group is its order**: its basis is
-indexed by the character group `G →* kˣ`, which has as many elements as `G`. -/
+/-- *The rank of the representation ring of a finite abelian group is its order*: its basis is
+indexed by the character group {lean}`G →* kˣ`, which has as many elements as {lean}`G`. -/
 theorem finrank_repRing_eq_natCard : Module.finrank ℤ (repRing k G) = Nat.card G := by
   rw [Module.finrank_eq_nat_card_basis (repRingLinearCharacterBasis k G),
     CommGroup.card_monoidHom_of_hasEnoughRootsOfUnity G k]
 
-/-- **The rank of the continuous representation ring of a finite discrete abelian group is its
-order**, every representation of a discrete group being continuous. -/
+/-- *The rank of the continuous representation ring of a finite discrete abelian group is its
+order*, every representation of a discrete group being continuous. -/
 theorem finrank_contRepRing_eq_natCard [TopologicalSpace k] [ContinuousAdd k] [ContinuousMul k]
     [TopologicalSpace G] [DiscreteTopology G] :
     Module.finrank ℤ (contRepRing k G) = Nat.card G := by
@@ -259,10 +278,10 @@ theorem finrank_contRepRing_eq_natCard [TopologicalSpace k] [ContinuousAdd k] [C
 
 variable (H : Type v') [CommGroup H] [Finite H]
 
-/-- **The Künneth basis of the representation ring of a product of finite abelian groups**: the
-external tensor products `[χ] ⊠ [ψ]` of the classes of linear characters of `G` and of `H` form a
-`ℤ`-basis of `R(G × H)`
-(`TauCeti.repRingLinearCharacterProdBasis_apply_eq_repRingExternalTensor`). -/
+/-- *The Künneth basis of the representation ring of a product of finite abelian groups*: the
+external tensor products $`[\chi] \boxtimes [\psi]` of the classes of linear characters of {lean}`G`
+and of {lean}`H` form a $`\mathbb{Z}`-basis of $`R(G \times H)`
+({forward}`TauCeti.repRingLinearCharacterProdBasis_apply_eq_repRingExternalTensor`). -/
 noncomputable def repRingLinearCharacterProdBasis :
     Module.Basis ((G →* kˣ) × (H →* kˣ)) ℤ (repRing k (G × H)) :=
   (repRingLinearCharacterBasis k (G × H)).reindex MonoidHom.coprodEquiv.toEquiv.symm
@@ -277,8 +296,8 @@ theorem repRingLinearCharacterProdBasis_apply (p : (G →* kˣ) × (H →* kˣ))
   ext x
   simp [MonoidHom.coprod_apply]
 
-/-- The element of `TauCeti.repRingLinearCharacterProdBasis` at `(χ, ψ)` is the external tensor
-product `[χ] ⊠ [ψ]`. -/
+/-- The element of {name}`TauCeti.repRingLinearCharacterProdBasis` at $`(\chi, \psi)` is the
+external tensor product $`[\chi] \boxtimes [\psi]`. -/
 theorem repRingLinearCharacterProdBasis_apply_eq_repRingExternalTensor
     (p : (G →* kˣ) × (H →* kˣ)) :
     repRingLinearCharacterProdBasis k G H p =

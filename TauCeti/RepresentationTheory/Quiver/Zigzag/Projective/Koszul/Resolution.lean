@@ -10,65 +10,72 @@ public import TauCeti.Algebra.Module.GradedModule.Resolution
 public import TauCeti.Algebra.Module.GradedModule.Shift
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Projective.CartanMap
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Projective.Koszul.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Koszul resolution of a zigzag simple module
 
-Let `Z` be the zigzag relation quotient `TauCeti.nonisolatedZigzagQuotient` of a finite graph `G`,
-graded by path length, and let `Π` be the signless preprojective algebra of the doubled quiver,
-the quadratic dual of the quadratic zigzag presentation. The Koszul complex `K` of the simple
-`Z`-module at a vertex `v`, with terms `K_n = ⨁_u Hom_k(e_u Π_n e_v, Z e_u)`, is exact in every
-positive homological degree when every signless vertex Koszul complex
-`0 → e_w Π → ⨁_{j ∼ w} e_j Π` is exact at its left end
-(`TauCeti.range_zigzagKoszulDifferential_eq_ker`). This file completes `K` to a linear graded
-projective resolution of the graded simple module `S_v` (`TauCeti.zigzagGradedSimple`).
+Let $`Z` be the zigzag relation quotient {name}`TauCeti.nonisolatedZigzagQuotient` of a finite graph
+$`G`, graded by path length, and let $`\Pi` be the signless preprojective algebra of the doubled
+quiver, the quadratic dual of the quadratic zigzag presentation. The Koszul complex $`K` of the
+simple $`Z`-module at a vertex $`v`, with terms
+$`K_n = \bigoplus_u \operatorname{Hom}_k(e_u \Pi_n e_v, Z e_u)`, is exact in every positive
+homological degree when every signless vertex Koszul complex
+$`0 \to e_w \Pi \to \bigoplus_{j \sim w} e_j \Pi` is exact at its left end
+({name}`TauCeti.range_zigzagKoszulDifferential_eq_ker`). This file completes $`K` to a linear graded
+projective resolution of the graded simple module $`S_v` ({name}`TauCeti.zigzagGradedSimple`).
 
-* **Grading.** A map `f ∈ K_n` has degree `p` when its values have degree `p - n`. Evaluation on
-  bases of the finite-dimensional corners `e_u Π_n e_v` identifies `K_n` with a finite direct sum
-  of vertex projectives `Z e_u`, which makes this an internal grading and `K_n` a projective
-  module. The term `K_n` is generated in degree `n`, by the maps with values in the lines of the
+* *Grading.* A map $`f \in K_n` has degree $`p` when its values have degree $`p - n`. Evaluation on
+  bases of the finite-dimensional corners $`e_u \Pi_n e_v` identifies $`K_n` with a finite direct
+  sum of vertex projectives $`Z e_u`, which makes this an internal grading and $`K_n` a projective
+  module. The term $`K_n` is generated in degree $`n`, by the maps with values in the lines of the
   vertex idempotents, and the differential preserves degrees because arrows have degree one.
-* **Augmentation.** Since `e_v Π_0 e_v` is the line of `e_v` and `e_u Π_0 e_v = 0` for `u ≠ v`, an
-  element `f ∈ K_0` is determined by `f_v(e_v) ∈ Z e_v`, and the augmentation sends `f` to the class
-  of `f_v(e_v)` in the head `S_v` of `Z e_v`. Every arrow out of `v`, and the volume class at `v`,
-  is the value `(d g)_v(e_v)` of a boundary, because the arrows of `Π` are nonzero; so the
-  boundaries account for the whole radical of `Z e_v`, which is the kernel of the augmentation.
+* *Augmentation.* Since $`e_v \Pi_0 e_v` is the line of $`e_v` and $`e_u \Pi_0 e_v = 0` for
+  $`u \ne v`, an element $`f \in K_0` is determined by $`f_v(e_v) \in Z e_v`, and the augmentation
+  sends $`f` to the class of $`f_v(e_v)` in the head $`S_v` of $`Z e_v`. Every arrow out of $`v`,
+  and the volume class at $`v`, is the value $`(d g)_v(e_v)` of a boundary, because the arrows of
+  $`\Pi` are nonzero; so the boundaries account for the whole radical of $`Z e_v`, which is the
+  kernel of the augmentation.
 
-Hence `S_v` has a linear resolution whenever the signless Koszul complexes are exact at their left
-ends; a non-backtracking choice of neighbours provides this for every connected graph which is
-not a tree. For such graphs every vertex simple module `S_v`, concentrated in degree zero, has a
-linear resolution, and its grading shifts have the correspondingly shifted resolutions; this is
-Koszulity in the sense of Beilinson--Ginzburg--Soergel. Through
-`TauCeti.coeff_inv_zigzagGradedCartanMatrix_map_aeval_neg_X_eq`, the multiplicities of these
-resolutions are the coefficients of the inverse graded Cartan matrix `C_G(-X)⁻¹`.
+Hence $`S_v` has a linear resolution whenever the signless Koszul complexes are exact at their left
+ends; a non-backtracking choice of neighbours provides this for every connected graph which is not a
+tree. For such graphs every vertex simple module $`S_v`, concentrated in degree zero, has a linear
+resolution, and its grading shifts have the correspondingly shifted resolutions; this is Koszulity
+in the sense of Beilinson--Ginzburg--Soergel. Through
+{name (scope := "TauCeti.RepresentationTheory.Quiver.Zigzag.Projective.LinearResolution")}`TauCeti.coeff_inv_zigzagGradedCartanMatrix_map_aeval_neg_X_eq`,
+the multiplicities of these resolutions are the coefficients of the inverse graded Cartan matrix
+$`C_G(-X)^{-1}`.
 
 ## Main definitions
 
-* `TauCeti.zigzagKoszulTermGrading`: the internal grading of `K_n`.
-* `TauCeti.zigzagKoszulAugmentation`: the augmentation `K_0 → S_v`.
-* `TauCeti.zigzagKoszulResolution`: the graded projective resolution of `S_v` by `K`.
+* {forward}`TauCeti.zigzagKoszulTermGrading`: the internal grading of $`K_n`.
+* {forward}`TauCeti.zigzagKoszulAugmentation`: the augmentation $`K_0 \to S_v`.
+* {forward}`TauCeti.zigzagKoszulResolution`: the graded projective resolution of $`S_v` by $`K`.
 
 ## Main results
 
-* `TauCeti.mem_zigzagKoszulTermGrading_piece_iff`: the homogeneous pieces of `K_n`.
-* `TauCeti.isHomogeneous_zigzagKoszulDifferential` and
-  `TauCeti.isHomogeneous_zigzagKoszulAugmentation`: the maps preserve internal degree.
-* `TauCeti.isGeneratedInDegree_zigzagKoszulTermGrading`: `K_n` is generated in degree `n`.
-* `TauCeti.exact_zigzagKoszulDifferential_zigzagKoszulAugmentation`: exactness at `K_0`.
-* `TauCeti.isLinear_zigzagKoszulResolution`: the Koszul resolution is linear.
-* `TauCeti.exists_isLinear_gradedProjectiveResolution_zigzagGradedSimple_of_not_isAcyclic`: the
-  vertex simple modules, concentrated in degree zero, of the zigzag algebra of a connected graph
+* {forward}`TauCeti.mem_zigzagKoszulTermGrading_piece_iff`: the homogeneous pieces of $`K_n`.
+* {forward}`TauCeti.isHomogeneous_zigzagKoszulDifferential` and
+  {forward}`TauCeti.isHomogeneous_zigzagKoszulAugmentation`: the maps preserve internal degree.
+* {forward}`TauCeti.isGeneratedInDegree_zigzagKoszulTermGrading`: $`K_n` is generated in degree
+  $`n`.
+* {forward}`TauCeti.exact_zigzagKoszulDifferential_zigzagKoszulAugmentation`: exactness at $`K_0`.
+* {forward}`TauCeti.isLinear_zigzagKoszulResolution`: the Koszul resolution is linear.
+* {forward}`TauCeti.exists_isLinear_gradedProjectiveResolution_zigzagGradedSimple_of_not_isAcyclic`:
+  the vertex simple modules, concentrated in degree zero, of the zigzag algebra of a connected graph
   which is not a tree have linear resolutions.
 
 ## References
 
-* A. Beilinson, V. Ginzburg and W. Soergel, *Koszul duality patterns in representation theory*,
+* A. Beilinson, V. Ginzburg and W. Soergel, _Koszul duality patterns in representation theory_,
   J. Amer. Math. Soc. 9 (1996), Sections 1.2 and 2, for linear resolutions and the Koszul
   complex.
-* R. S. Huerfano and M. Khovanov, *A category for the adjoint representation*, J. Algebra 246
+* R. S. Huerfano and M. Khovanov, _A category for the adjoint representation_, J. Algebra 246
   (2001), Section 3, for the zigzag algebra and its quadratic dual.
-* P. Etingof and C.-H. Eu, *Koszulity and the Hilbert series of preprojective algebras*, Math.
-  Res. Lett. 14 (2007), Sections 2 and 3, for the vertex Koszul complexes of `Π`.
+* P. Etingof and C.-H. Eu, _Koszulity and the Hilbert series of preprojective algebras_, Math.
+  Res. Lett. 14 (2007), Sections 2 and 3, for the vertex Koszul complexes of $`\Pi`.
 -/
 
 public section
@@ -92,18 +99,18 @@ attribute [local instance] zigzagIntegerGradedAlgebra
 
 /-! ### The terms as direct sums of vertex projectives -/
 
-/-- The summands of `K_n`: one vertex projective `Z e_u` for each vector of a basis of
-`e_u Π_n e_v`. -/
+/-- The summands of $`K_n`: one vertex projective $`Z e_u` for each vector of a basis of
+$`e_u \Pi_n e_v`. -/
 private abbrev TermIndex (v : V) (n : ℕ) : Type u :=
   Σ u : V, Fin (Module.finrank k (C n (vertex G v) (vertex G u)))
 
-/-- The chosen basis of the graded corner `e_u Π_n e_v`. -/
+/-- The chosen basis of the graded corner $`e_u \Pi_n e_v`. -/
 private noncomputable abbrev cornerBasis (v : V) (n : ℕ) (u : V) :
     Module.Basis (Fin (Module.finrank k (C n (vertex G v) (vertex G u)))) k
       (C n (vertex G v) (vertex G u)) :=
   Module.finBasis k _
 
-/-- Evaluation on the chosen bases identifies `K_n` with a finite direct sum of vertex
+/-- Evaluation on the chosen bases identifies $`K_n` with a finite direct sum of vertex
 projectives. -/
 private noncomputable def termEquiv (v : V) (n : ℕ) :
     ZigzagKoszulTerm k G v n ≃ₗ[Z] ⨁ s : TermIndex k G v n, zigzagProjective k G s.1 :=
@@ -123,16 +130,17 @@ private theorem restrictScalars_termEquiv_symm_symm_apply (v : V) (n : ℕ)
 
 /-! ### The internal grading -/
 
-/-- **The internal grading of the Koszul term** `K_n = ⨁_u Hom_k(e_u Π_n e_v, Z e_u)`: a map has
-degree `p` when it takes values in degree `p - n` of the vertex projectives, so that `K_n` is the
-direct sum of the shifted projectives `Z e_u{n}` tensored with the dual corners. -/
+/-- *The internal grading of the Koszul term*
+$`K_n = \bigoplus_u \operatorname{Hom}_k(e_u \Pi_n e_v, Z e_u)`: a map has degree $`p` when it takes
+values in degree $`p - n` of the vertex projectives, so that $`K_n` is the direct sum of the shifted
+projectives $`Z e_u\{n\}` tensored with the dual corners. -/
 noncomputable def zigzagKoszulTermGrading (v : V) (n : ℕ) :
     InternalGrading k (ZigzagKoszulTerm k G v n) ℤ :=
   (InternalGrading.directSum fun s : TermIndex k G v n =>
     (zigzagGradedProjective k G s.1).grading.shift (-n)).map
     ((termEquiv k G v n).symm.restrictScalars k)
 
-/-- A map in `K_n` has degree `p` exactly when all its values have degree `p - n`. -/
+/-- A map in $`K_n` has degree {lean}`p` exactly when all its values have degree $`p - n`. -/
 @[simp]
 theorem mem_zigzagKoszulTermGrading_piece_iff {v : V} {n : ℕ} {p : ℤ}
     {f : ZigzagKoszulTerm k G v n} :
@@ -152,7 +160,7 @@ theorem mem_zigzagKoszulTermGrading_piece_iff {v : V} {n : ℕ} {p : ℤ}
     exact Submodule.smul_mem _ _ (h ⟨u, i⟩)
 
 /-- The scalar action of the zigzag algebra on the Koszul terms, read off from their module
-structure. Synthesizing it directly, through the actions on `Pi` types and on linear maps, exceeds
+structure. Synthesizing it directly, through the actions on Pi types and on linear maps, exceeds
 the default instance-search budget. -/
 noncomputable local instance (v : V) (n : ℕ) : SMul Z (ZigzagKoszulTerm k G v n) :=
   (inferInstance : Module Z (ZigzagKoszulTerm k G v n)).toSMul
@@ -173,7 +181,7 @@ instance (v : V) (n : ℕ) : Module.Projective Z (ZigzagKoszulTerm k G v n) :=
   have := fun u => zigzagProjective_projective k G u
   Module.Projective.of_equiv (termEquiv k G v n).symm
 
-/-- **The Koszul differential preserves internal degree.** -/
+/-- *The Koszul differential preserves internal degree.* -/
 theorem isHomogeneous_zigzagKoszulDifferential (v : V) (n : ℕ) :
     LinearMap.IsHomogeneous (zigzagKoszulDifferential k G v n)
       (zigzagKoszulTermGrading k G v (n + 1)).piece (zigzagKoszulTermGrading k G v n).piece 0 := by
@@ -187,8 +195,8 @@ theorem isHomogeneous_zigzagKoszulDifferential (v : V) (n : ℕ) :
     ((mem_zigzagProjectiveGrade_iff k G).1 (hf _ _))
     (zigzagMk_ofArrow_mem_zigzagIntegerGrade_one k G ⟨(w, j), (G.mem_neighborSet w j).1 j.property⟩)
 
-/-- **The Koszul term `K_n` is generated in degree `n`**: it is a direct sum of shifted vertex
-projectives `Z e_u{n}`, each generated by its vertex idempotent `e_u`. -/
+/-- *The Koszul term $`K_n` is generated in degree {lean}`n`*: it is a direct sum of shifted vertex
+projectives $`Z e_u\{n\}`, each generated by its vertex idempotent $`e_u`. -/
 theorem isGeneratedInDegree_zigzagKoszulTermGrading (v : V) (n : ℕ) :
     (zigzagKoszulTermGrading k G v n).IsGeneratedInDegree Z n := by
   rw [zigzagKoszulTermGrading, InternalGrading.isGeneratedInDegree_map_iff]
@@ -209,13 +217,13 @@ theorem isGeneratedInDegree_zigzagKoszulTermGrading (v : V) (n : ℕ) :
 
 /-! ### The augmentation -/
 
-/-- The vertex idempotent `e_v`, as an element of the graded corner `e_v Π_0 e_v`. -/
+/-- The vertex idempotent $`e_v`, as an element of the graded corner $`e_v \Pi_0 e_v`. -/
 private noncomputable def cornerVertex (v : V) : C 0 (vertex G v) (vertex G v) :=
   ⟨σ (vertexIdempotent k (vertex G v)),
     signlessPreprojectiveMk_vertexIdempotent_mem_signlessPreprojectiveCorner_zero k _⟩
 
-/-- An element of `K_0` is determined by its value at the vertex idempotent `e_v`, since
-`e_v Π_0 e_v` is the line of `e_v` and `e_u Π_0 e_v` vanishes for `u ≠ v`. -/
+/-- An element of $`K_0` is determined by its value at the vertex idempotent $`e_v`, since
+$`e_v \Pi_0 e_v` is the line of $`e_v` and $`e_u \Pi_0 e_v` vanishes for $`u \ne v`. -/
 private theorem zigzagKoszulTerm_zero_ext {v : V} {f g : ZigzagKoszulTerm k G v 0}
     (h : f v (cornerVertex k G v) = g v (cornerVertex k G v)) : f = g := by
   funext u
@@ -231,14 +239,15 @@ private theorem zigzagKoszulTerm_zero_ext {v : V} {f g : ZigzagKoszulTerm k G v 
     have hy0 : y = 0 := Subtype.ext hy
     rw [hy0, map_zero, map_zero]
 
-/-- **The augmentation** `K_0 → S_v` of the Koszul complex onto the graded simple module at `v`:
-the class in the head of `Z e_v` of the value at the vertex idempotent `e_v ∈ e_v Π_0 e_v`. -/
+/-- *The augmentation* $`K_0 \to S_v` of the Koszul complex onto the graded simple module at
+{lean}`v`: the class in the head of $`Z e_v` of the value at the vertex idempotent
+$`e_v \in e_v \Pi_0 e_v`. -/
 noncomputable def zigzagKoszulAugmentation (v : V) :
     ZigzagKoszulTerm k G v 0 →ₗ[Z] zigzagGradedSimple k G v :=
   zigzagGradedSimpleMk k G v ∘ₗ (LinearEquiv.ofEq _ _ (zigzagProjective_def k G v)).toLinearMap ∘ₗ
     LinearMap.applyₗ' Z (cornerVertex k G v) ∘ₗ LinearMap.proj v
 
-/-- The augmentation sends `f` to the class of `f_v (e_v)`. -/
+/-- The augmentation sends {lean}`f` to the class of $`f_v (e_v)`. -/
 theorem zigzagKoszulAugmentation_apply (v : V) (f : ZigzagKoszulTerm k G v 0) :
     zigzagKoszulAugmentation k G v f = zigzagGradedSimpleMk k G v
       ⟨(f v ⟨σ (vertexIdempotent k (vertex G v)),
@@ -251,7 +260,7 @@ private theorem zigzagKoszulAugmentation_apply' (v : V) (f : ZigzagKoszulTerm k 
       ⟨(f v (cornerVertex k G v) : Z), by rw [← zigzagProjective_def]; exact SetLike.coe_mem _⟩ :=
   (rfl)
 
-/-- The value at `e_v` of the boundary of an element of `K_1`. -/
+/-- The value at $`e_v` of the boundary of an element of $`K_1`. -/
 private noncomputable def boundaryValue (v : V) :
     ZigzagKoszulTerm k G v 1 →ₗ[Z] zigzagProjective k G v :=
   LinearMap.applyₗ' Z (cornerVertex k G v) ∘ₗ LinearMap.proj v ∘ₗ zigzagKoszulDifferential k G v 0
@@ -260,7 +269,7 @@ private theorem boundaryValue_apply (v : V) (g : ZigzagKoszulTerm k G v 1) :
     boundaryValue k G v g = zigzagKoszulDifferential k G v 0 g v (cornerVertex k G v) :=
   (rfl)
 
-/-- **The augmentation preserves internal degree.** -/
+/-- *The augmentation preserves internal degree.* -/
 theorem isHomogeneous_zigzagKoszulAugmentation (v : V) :
     LinearMap.IsHomogeneous (zigzagKoszulAugmentation k G v)
       (zigzagKoszulTermGrading k G v 0).piece (zigzagGradedSimple k G v).grading.piece 0 := by
@@ -271,8 +280,8 @@ theorem isHomogeneous_zigzagKoszulAugmentation (v : V) :
   refine zigzagGradedSimpleMk_mem_piece k G v _ ?_
   simpa using hf v _
 
-/-- The value at `e_v` of a boundary `d g ∈ K_0` lies in `A₊ e_v`: it is a sum of right multiples
-`z a_{vj}` of the arrows out of `v`. -/
+/-- The value at $`e_v` of a boundary $`d g \in K_0` lies in $`A_+ e_v`: it is a sum of right
+multiples $`z a_{vj}` of the arrows out of {lean}`v`. -/
 private theorem coe_zigzagKoszulDifferential_cornerVertex_mem (v : V)
     (g : ZigzagKoszulTerm k G v 1) :
     (zigzagKoszulDifferential k G v 0 g v (cornerVertex k G v) : Z) ∈
@@ -283,7 +292,7 @@ private theorem coe_zigzagKoszulDifferential_cornerVertex_mem (v : V)
   exact mul_mem_gradedPositiveMulIdeal _ one_pos
     (zigzagMk_ofArrow_mem_zigzagIntegerGrade_one k G _)
 
-/-- **The augmentation kills the boundaries**: `K_1 → K_0 → S_v` composes to zero. -/
+/-- *The augmentation kills the boundaries*: $`K_1 \to K_0 \to S_v` composes to zero. -/
 @[simp]
 theorem zigzagKoszulAugmentation_comp_zigzagKoszulDifferential (v : V) :
     zigzagKoszulAugmentation k G v ∘ₗ zigzagKoszulDifferential k G v 0 = 0 := by
@@ -292,7 +301,8 @@ theorem zigzagKoszulAugmentation_comp_zigzagKoszulDifferential (v : V) :
     zigzagGradedSimpleMk_eq_zero_iff]
   exact coe_zigzagKoszulDifferential_cornerVertex_mem k G v g
 
-/-- Every right multiple `z a_{vj}` of an arrow out of `v` is the value at `e_v` of a boundary. -/
+/-- Every right multiple $`z a_{vj}` of an arrow out of {lean}`v` is the value at $`e_v` of a
+boundary. -/
 private theorem exists_zigzagKoszulDifferential_eq_mul (v : V)
     (j : G.neighborSet v) (z : zigzagProjective k G j) :
     ∃ g : ZigzagKoszulTerm k G v 1,
@@ -317,8 +327,9 @@ private theorem exists_zigzagKoszulDifferential_eq_mul (v : V)
       ZeroMemClass.coe_zero, zero_mul]
   · exact fun h => absurd (Finset.mem_univ _) h
 
-/-- The values at `e_v` of the boundaries in `K_0`, together with the line of `e_v`, exhaust the
-vertex projective `Z e_v`: the arrows out of `v` and the volume class at `v` are such values. -/
+/-- The values at $`e_v` of the boundaries in $`K_0`, together with the line of $`e_v`, exhaust the
+vertex projective $`Z e_v`: the arrows out of {lean}`v` and the volume class at {lean}`v` are such
+values. -/
 private theorem mem_sup_span_zigzagProjectiveGenerator (v : V) (x : zigzagProjective k G v) :
     x ∈ (LinearMap.range (boundaryValue k G v)).restrictScalars k ⊔
       k ∙ zigzagProjectiveGenerator k G v := by
@@ -351,7 +362,7 @@ private theorem mem_sup_span_zigzagProjectiveGenerator (v : V) (x : zigzagProjec
     rw [boundaryValue_apply, hg, coe_zigzagProjectiveBasisFun_inr_inr]
     exact zigzagMk_ofArrow_mul_ofArrow_symm k G ⟨(j, v), hj.symm⟩
 
-/-- **Exactness of the Koszul complex at `K_0`**: the kernel of the augmentation is the image of the
+/-- *Exactness of the Koszul complex at $`K_0`*: the kernel of the augmentation is the image of the
 first differential. -/
 theorem exact_zigzagKoszulDifferential_zigzagKoszulAugmentation (v : V) :
     Function.Exact (zigzagKoszulDifferential k G v 0) (zigzagKoszulAugmentation k G v) := by
@@ -380,7 +391,7 @@ theorem exact_zigzagKoszulDifferential_zigzagKoszulAugmentation (v : V) :
   · rintro ⟨g, rfl⟩
     exact LinearMap.congr_fun (zigzagKoszulAugmentation_comp_zigzagKoszulDifferential k G v) g
 
-/-- **The augmentation is onto the graded simple module.** -/
+/-- *The augmentation is onto the graded simple module.* -/
 theorem zigzagKoszulAugmentation_surjective (v : V) :
     Function.Surjective (zigzagKoszulAugmentation k G v) := by
   classical
@@ -406,14 +417,14 @@ variable (hinj : ∀ (w : V) (y : signlessPreprojectiveAlgebra k (DoubledQuiver 
       signlessPreprojectiveMk k _ (ofArrow (reverse b)) * y = 0) → y = 0)
 
 include hinj in
-/-- **The Koszul resolution of a graded simple zigzag module.** Let `G` be a finite graph such
-that the Koszul complex `0 → e_w Π → ⨁_{j ∼ w} e_j Π` of the signless preprojective algebra `Π` is
-exact at its left end at every vertex `w`. Then the Koszul complex `K` of the graded simple module
-`S_v` of the zigzag algebra, with its augmentation `K_0 → S_v`, is a graded projective resolution
-of `S_v`.
+/-- *The Koszul resolution of a graded simple zigzag module.* Let {lean}`G` be a finite graph such
+that the Koszul complex $`0 \to e_w \Pi \to \bigoplus_{j \sim w} e_j \Pi` of the signless
+preprojective algebra $`\Pi` is exact at its left end at every vertex $`w`. Then the Koszul complex
+$`K` of the graded simple module $`S_v` of the zigzag algebra, with its augmentation $`K_0 \to S_v`,
+is a graded projective resolution of $`S_v`.
 
 This is an abbreviation so that the types and module instances of its terms are those of
-`TauCeti.ZigzagKoszulTerm`; its data are computed by the `[simp]` lemmas below. -/
+{name}`TauCeti.ZigzagKoszulTerm`; its data are computed by the {attr}`simp` lemmas below. -/
 noncomputable abbrev zigzagKoszulResolution (v : V) :
     GradedProjectiveResolution (zigzagIntegerGrade k G) (zigzagGradedSimple k G v).grading where
   X := ZigzagKoszulTerm k G v
@@ -433,7 +444,8 @@ theorem zigzagKoszulResolution_X (v : V) (n : ℕ) :
     (zigzagKoszulResolution k G hinj v).X n = ZigzagKoszulTerm k G v n :=
   (rfl)
 
-/-- The terms of the Koszul resolution carry the gradings `TauCeti.zigzagKoszulTermGrading`. -/
+/-- The terms of the Koszul resolution carry the gradings {name}`TauCeti.zigzagKoszulTermGrading`.
+-/
 @[simp]
 theorem zigzagKoszulResolution_grading (v : V) (n : ℕ) :
     (zigzagKoszulResolution k G hinj v).grading n = zigzagKoszulTermGrading k G v n :=
@@ -445,14 +457,14 @@ theorem zigzagKoszulResolution_d (v : V) (n : ℕ) :
     (zigzagKoszulResolution k G hinj v).d n = zigzagKoszulDifferential k G v n :=
   (rfl)
 
-/-- The augmentation of the Koszul resolution is `TauCeti.zigzagKoszulAugmentation`. -/
+/-- The augmentation of the Koszul resolution is {name}`TauCeti.zigzagKoszulAugmentation`. -/
 @[simp]
 theorem zigzagKoszulResolution_π (v : V) :
     (zigzagKoszulResolution k G hinj v).π = zigzagKoszulAugmentation k G v :=
   (rfl)
 
-/-- **The Koszul resolution is linear**: its term in homological degree `n` is generated in
-internal degree `n`. -/
+/-- *The Koszul resolution is linear*: its term in homological degree {lean}`n` is generated in
+internal degree {lean}`n`. -/
 theorem isLinear_zigzagKoszulResolution (v : V) : (zigzagKoszulResolution k G hinj v).IsLinear :=
   GradedProjectiveResolution.isLinear_iff.2 (isGeneratedInDegree_zigzagKoszulTermGrading k G v)
 
@@ -460,11 +472,11 @@ end Resolution
 
 omit [Fintype V] [DecidableRel G.Adj] in
 variable {G} in
-/-- **The vertex simple modules of the zigzag algebra of a connected graph which is not a tree have
-linear resolutions**: the simple module `S_v`, concentrated in degree zero, has the linear
-resolution `TauCeti.zigzagKoszulResolution`, since a non-backtracking choice of neighbours makes the
-signless Koszul complexes exact at their left ends. Its grading shifts have the correspondingly
-shifted resolutions. Such a graph is never a finite ADE Dynkin diagram. -/
+/-- *The vertex simple modules of the zigzag algebra of a connected graph which is not a tree have
+linear resolutions*: the simple module $`S_v`, concentrated in degree zero, has the linear
+resolution {name}`TauCeti.zigzagKoszulResolution`, since a non-backtracking choice of neighbours
+makes the signless Koszul complexes exact at their left ends. Its grading shifts have the
+correspondingly shifted resolutions. Such a graph is never a finite ADE Dynkin diagram. -/
 theorem exists_isLinear_gradedProjectiveResolution_zigzagGradedSimple_of_not_isAcyclic [Finite V]
     (hG : G.Preconnected) (hc : ¬G.IsAcyclic) (v : V) :
     ∃ r : GradedProjectiveResolution.{w, max u w, max u w, max u w} (zigzagIntegerGrade k G)

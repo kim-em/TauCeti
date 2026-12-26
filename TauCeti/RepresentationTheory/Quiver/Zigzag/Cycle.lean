@@ -11,6 +11,9 @@ public import TauCeti.RepresentationTheory.Quiver.Zigzag.Exterior
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Monodromy
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Skew.VertexFixing
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The skew-zigzag algebras of the cycles
@@ -18,50 +21,50 @@ import Mathlib.Tactic.LinearCombination
 A skew-zigzag parameter labels each ordered pair of incident edges of a simple graph by the
 unit-valued ratio between the two backtracks they carry, and gauge equivalent parameters present
 isomorphic algebras.  This file settles the cycles, the invariant detecting that a parameter is
-*not* gauge trivial being the monodromy around a closed edge cycle.
+_not_ gauge trivial being the monodromy around a closed edge cycle.
 
-Around a cycle graph on `m ≥ 3` vertices the monodromy of the exterior parameter is `(-1) ^ m`,
+Around a cycle graph on $`m \ge 3` vertices the monodromy of the exterior parameter is $`(-1)^m`,
 and consequently:
 
 * on an even cycle with at least three vertices it is gauge equivalent to the constant parameter,
   the gauge being the alternating sign on the edges of the cycle, so it presents the ordinary
   zigzag algebra;
-* on an odd cycle with at least three vertices, over a coefficient ring in which `2` is not zero,
+* on an odd cycle with at least three vertices, over a coefficient ring in which $`2` is not zero,
   it is not gauge equivalent to the constant parameter.
 
-In characteristic two the exterior parameter *is* the constant parameter, on any graph, so the two
-presentations agree identically by `TauCeti.SkewZigzagParameter.exterior_eq_one`.
+In characteristic two the exterior parameter _is_ the constant parameter, on any graph, so the two
+presentations agree identically by {name}`TauCeti.SkewZigzagParameter.exterior_eq_one`.
 
 Over a commutative ring, gauge classes are exactly the vertex-fixing isomorphism classes of the
-relation quotients, so on such an odd cycle when `2` is not zero the exterior skew-zigzag algebra
+relation quotients, so on such an odd cycle when $`2` is not zero the exterior skew-zigzag algebra
 is not isomorphic to the ordinary one by any vertex-fixing isomorphism.
 
 ## Main definitions
 
-* `TauCeti.SkewZigzagParameter.exteriorCycle`: the exterior parameter of a cycle graph.
+* {forward}`TauCeti.SkewZigzagParameter.exteriorCycle`: the exterior parameter of a cycle graph.
 
 ## Main results
 
-* `TauCeti.SkewZigzagParameter.exteriorCycle_ratio`: the exterior ratio of two incident edges of
-  a cycle graph is one when they agree and minus one otherwise.
-* `TauCeti.SkewZigzagParameter.monodromy_exteriorCycle`: the monodromy of the exterior parameter
-  around a cycle graph on `m ≥ 3` vertices is `(-1) ^ m`.
-* `TauCeti.SkewZigzagParameter.isGaugeEquivalent_one_exteriorCycle` and
-  `TauCeti.nonempty_algEquiv_zigzagAlgebra_exteriorCycle`: on an even cycle with at least three
-  vertices the exterior parameter is gauge trivial, and therefore presents the ordinary zigzag
+* {forward}`TauCeti.SkewZigzagParameter.exteriorCycle_ratio`: the exterior ratio of two incident
+  edges of a cycle graph is one when they agree and minus one otherwise.
+* {forward}`TauCeti.SkewZigzagParameter.monodromy_exteriorCycle`: the monodromy of the exterior
+  parameter around a cycle graph on $`m \ge 3` vertices is $`(-1)^m`.
+* {forward}`TauCeti.SkewZigzagParameter.isGaugeEquivalent_one_exteriorCycle` and
+  {forward}`TauCeti.nonempty_algEquiv_zigzagAlgebra_exteriorCycle`: on an even cycle with at least
+  three vertices the exterior parameter is gauge trivial, and therefore presents the ordinary zigzag
   algebra.
-* `TauCeti.SkewZigzagParameter.not_isGaugeEquivalent_one_exteriorCycle`: on an odd cycle with at
-  least three vertices, over a ring in which `2` is not zero, it is not gauge trivial.
-* `TauCeti.not_exists_vertexFixing_algEquiv_skewZigzagQuotient_exteriorCycle`: on an odd cycle,
-  away from characteristic two, no vertex-fixing isomorphism identifies the ordinary relation
+* {forward}`TauCeti.SkewZigzagParameter.not_isGaugeEquivalent_one_exteriorCycle`: on an odd cycle
+  with at least three vertices, over a ring in which $`2` is not zero, it is not gauge trivial.
+* {forward}`TauCeti.not_exists_vertexFixing_algEquiv_skewZigzagQuotient_exteriorCycle`: on an odd
+  cycle, away from characteristic two, no vertex-fixing isomorphism identifies the ordinary relation
   quotient with the exterior one.
 
 ## References
 
-C. Couture, *Skew-Zigzag Algebras*, Sections 3 and 4, https://arxiv.org/abs/1509.08405, for the
+C. Couture, _Skew-Zigzag Algebras_, Sections 3 and 4, https://arxiv.org/abs/1509.08405, for the
 gauge relation on skew parameters and its cohomological classification.
 
-S. Huerfano and M. Khovanov, *A category for the adjoint representation*, Section 3,
+S. Huerfano and M. Khovanov, _A category for the adjoint representation_, Section 3,
 https://arxiv.org/abs/math/0002060, for the skew-zigzag relations of the cycles and the exterior
 skew group algebras they match.
 -/
@@ -82,14 +85,14 @@ section ExteriorCycle
 
 variable (k : Type w) [CommRing k] (m : ℕ)
 
-/-- The **exterior skew-zigzag parameter of a cycle graph**.  On a cycle with at least three
+/-- The *exterior skew-zigzag parameter of a cycle graph*.  On a cycle with at least three
 vertices, the two backtracks at a vertex sum to zero.  On such an odd cycle over a commutative ring
-in which `2` is not zero this is the nontrivial skew class; on such an even cycle it is gauge
+in which $`2` is not zero this is the nontrivial skew class; on such an even cycle it is gauge
 equivalent to the constant parameter. -/
 def exteriorCycle : SkewZigzagParameter k (cycleGraph m) :=
   exterior k (Or.inr fun _ _ _ _ h h' h'' => eq_or_eq_or_eq_of_cycleGraph_adj h h' h'')
 
-/-- **The exterior ratio of two incident edges of a cycle graph** is one when they agree and minus
+/-- *The exterior ratio of two incident edges of a cycle graph* is one when they agree and minus
 one otherwise. -/
 @[simp]
 theorem exteriorCycle_ratio {i j j' : Fin m} (h : (cycleGraph m).Adj i j)
@@ -99,8 +102,8 @@ theorem exteriorCycle_ratio {i j j' : Fin m} (h : (cycleGraph m).Adj i j)
 
 variable {k m} [NeZero m]
 
-/-- **The monodromy of the exterior parameter around a cycle graph on `m` vertices is
-`(-1) ^ m`.** Every one of the `m` vertices contributes the sign between its two distinct
+/-- *The monodromy of the exterior parameter around a cycle graph on {lean}`m` vertices is
+$`(-1)^m`.* Every one of the {lean}`m` vertices contributes the sign between its two distinct
 incident edges. -/
 theorem monodromy_exteriorCycle (hm : 3 ≤ m) :
     monodromy (exteriorCycle k m) (cycleGraph_adj_add_one hm) = (-1 : kˣ) ^ m := by
@@ -127,8 +130,8 @@ private theorem backtrackScale_cycleLabelling (hm : 3 ≤ m) (v : Fin m)
   simp only [vertexEquiv_symm_vertex]
   rw [ite_eq_left trivial, ite_eq_right (add_one_add_one_ne_self hm v).symm, mul_one]
 
-/-- **On an even cycle with at least three vertices the exterior parameter is gauge equivalent to
-the constant parameter**, and so presents the ordinary zigzag relations.  The gauge is the
+/-- *On an even cycle with at least three vertices the exterior parameter is gauge equivalent to
+the constant parameter*, and so presents the ordinary zigzag relations.  The gauge is the
 alternating sign on the edges of the cycle, which closes up exactly because the number of vertices
 is even. -/
 theorem isGaugeEquivalent_one_exteriorCycle (hm : 3 ≤ m) (hev : Even m) :
@@ -169,9 +172,9 @@ theorem isGaugeEquivalent_one_exteriorCycle (hm : 3 ≤ m) (hev : Even m) :
     subst hjj
     exact ((exteriorCycle k m).ratio_self h).trans (div_self' _).symm
 
-/-- **On an odd cycle with at least three vertices, over a coefficient ring in which `2` is not
-zero, the exterior parameter is not gauge equivalent to the constant parameter**: its monodromy
-around the cycle is `-1`.  For a field this is the hypothesis that the characteristic is not two. -/
+/-- *On an odd cycle with at least three vertices, over a coefficient ring in which $`2` is not
+zero, the exterior parameter is not gauge equivalent to the constant parameter*: its monodromy
+around the cycle is $`-1`. For a field this is the hypothesis that the characteristic is not two. -/
 theorem not_isGaugeEquivalent_one_exteriorCycle (hm : 3 ≤ m) (hodd : Odd m) (h2 : (2 : k) ≠ 0) :
     ¬ IsGaugeEquivalent (1 : SkewZigzagParameter k (cycleGraph m)) (exteriorCycle k m) := by
   intro hgauge
@@ -191,16 +194,16 @@ section ExteriorCycleAlgebra
 
 variable (k : Type w) [CommRing k] (m : ℕ) [NeZero m]
 
-/-- **On an even cycle with at least three vertices the exterior skew-zigzag relation quotient is
-the ordinary zigzag relation quotient.** -/
+/-- *On an even cycle with at least three vertices the exterior skew-zigzag relation quotient is
+the ordinary zigzag relation quotient.* -/
 theorem nonempty_algEquiv_nonisolatedZigzagQuotient_exteriorCycle (hm : 3 ≤ m) (hev : Even m) :
     Nonempty (skewZigzagQuotient k (cycleGraph m) (SkewZigzagParameter.exteriorCycle k m) ≃ₐ[k]
       nonisolatedZigzagQuotient k (cycleGraph m)) :=
   nonempty_algEquiv_nonisolatedZigzagQuotient_of_isGaugeEquivalent_one k (cycleGraph m)
     (SkewZigzagParameter.isGaugeEquivalent_one_exteriorCycle hm hev)
 
-/-- **On an even cycle with at least three vertices the exterior skew-zigzag algebra is the public
-zigzag algebra.** -/
+/-- *On an even cycle with at least three vertices the exterior skew-zigzag algebra is the public
+zigzag algebra.* -/
 theorem nonempty_algEquiv_zigzagAlgebra_exteriorCycle (hm : 3 ≤ m) (hev : Even m) :
     Nonempty (skewZigzagQuotient k (cycleGraph m) (SkewZigzagParameter.exteriorCycle k m) ≃ₐ[k]
       zigzagAlgebra k (cycleGraph m)) := by
@@ -214,9 +217,9 @@ end ExteriorCycleAlgebra
 /-! ### The odd cycles up to vertex-fixing isomorphism -/
 
 open PathAlgebra SkewZigzagParameter in
-/-- **The exterior skew-zigzag algebra of an odd cycle is not the ordinary one up to vertex-fixing
-isomorphism.** On a cycle with an odd number `m ≥ 3` of vertices, over a commutative ring in which
-`2` is not zero, no algebra isomorphism from the ordinary relation quotient, presented by the
+/-- *The exterior skew-zigzag algebra of an odd cycle is not the ordinary one up to vertex-fixing
+isomorphism.* On a cycle with an odd number $`m \ge 3` of vertices, over a commutative ring in which
+$`2` is not zero, no algebra isomorphism from the ordinary relation quotient, presented by the
 constant parameter, to the exterior relation quotient fixes every vertex idempotent. -/
 theorem not_exists_vertexFixing_algEquiv_skewZigzagQuotient_exteriorCycle
     (k : Type w) [CommRing k] {m : ℕ}

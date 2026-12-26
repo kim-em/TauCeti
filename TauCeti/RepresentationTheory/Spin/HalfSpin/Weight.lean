@@ -10,90 +10,101 @@ public import TauCeti.RepresentationTheory.Spin.Weight
 -- Private: `Module.Basis.exteriorAlgebra_mem_evenOdd_iff` is used only inside proofs, and
 -- `HalfSpin/Basic.lean` imports this module privately too, so it is not available transitively.
 import TauCeti.LinearAlgebra.CliffordAlgebra.Grading
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weights of the half-spin summands
 
-`TauCeti/RepresentationTheory/Spin/Weight.lean` diagonalizes the spinor module `S = ⋀·W` of a
-polarization under the commuting diagonal bivectors `H i`: the weight spaces are the lines spanned
-by the exterior basis vectors, the weight of the vector indexed by a finite set `s` of coordinates
-being the sign vector `spinWeight K s = ½(±1, …, ±1)` whose `+` signs are the elements of `s`.
-`TauCeti/RepresentationTheory/Spin/HalfSpin/Basic.lean` splits the same module along exterior
-parity, as `S⁺ ⊕ S⁻`.
+{module}`TauCeti.RepresentationTheory.Spin.Weight` diagonalizes the spinor module
+$`S = \bigwedge^{\bullet} W` of a polarization under the commuting diagonal bivectors $`H(i)`: the
+weight spaces are the lines spanned by the exterior basis vectors, the weight of the vector indexed
+by a finite set $`s` of coordinates being the sign vector
+$`\operatorname{spinWeight}(K, s) = \tfrac{1}{2}(\pm 1, \ldots, \pm 1)` whose $`+` signs are the
+elements of $`s`. {module}`TauCeti.RepresentationTheory.Spin.HalfSpin.Basic` splits the same module
+along exterior parity, as $`S^+ \oplus S^-`.
 
 This file matches the two decompositions. Each is indexed by the exterior basis, so they are
-compatible in the strongest sense: **every weight line lies in one of the two half-spin summands**,
-and which one is decided by the parity of the number of `+` signs of its weight. So the weights of
-`S⁺` are the sign vectors with an even number of `+` signs, those of `S⁻` the ones with an odd
-number, and `S⁺` and `S⁻` are the sums of the corresponding weight lines.
+compatible in the strongest sense: *every weight line lies in one of the two half-spin summands*,
+and which one is decided by the parity of the number of $`+` signs of its weight. So the weights of
+$`S^+` are the sign vectors with an even number of $`+` signs, those of $`S^-` the ones with an odd
+number, and $`S^+` and $`S^-` are the sums of the corresponding weight lines.
 
-The count that comes with this is the one a half-spin representation should have. On `l`
-coordinates there are `2 ^ l` sign vectors (`TauCeti.ncard_range_spinWeight`), and for `l > 0`
-parity splits them evenly, so each summand carries `2 ^ (l - 1)` weights. On no coordinates at all
-the split is uneven: the one sign vector is the empty one, which is even, so `S⁺` carries that
-single weight and `S⁻` carries none — which is why
-`TauCeti.ncard_setOf_spinWeightSpace_ne_bot_and_le_spinMinus` asks the coordinates to be nonempty
-and its `S⁺` counterpart does not. Over a field, and for a polarization whose `W` is
-finite-dimensional and nonzero, `2 ^ (l - 1)` is also the dimension of each summand, computed
-independently in `TauCeti/RepresentationTheory/Spin/Dimension.lean` by a Clifford-algebraic
-argument (`TauCeti.finrank_spinPlus` and `TauCeti.finrank_spinMinus`, the latter of which
-excludes `W = ⊥`, the degenerate case).
+The count that comes with this is the one a half-spin representation should have. On $`l`
+coordinates there are $`2^l` sign vectors ({name}`TauCeti.ncard_range_spinWeight`), and for $`l > 0`
+parity splits them evenly, so each summand carries $`2^{l - 1}` weights. On no coordinates at all
+the split is uneven: the one sign vector is the empty one, which is even, so $`S^+` carries that
+single weight and $`S^-` carries none — which is why
+{forward}`TauCeti.ncard_setOf_spinWeightSpace_ne_bot_and_le_spinMinus` asks the coordinates to be
+nonempty and its $`S^+` counterpart does not. Over a field, and for a polarization whose $`W` is
+finite-dimensional and nonzero, $`2^{l - 1}` is also the dimension of each summand, computed
+independently in {module -checked}`TauCeti.RepresentationTheory.Spin.Dimension` by a
+Clifford-algebraic argument
+({name (scope := "TauCeti.RepresentationTheory.Spin.Dimension")}`TauCeti.finrank_spinPlus` and
+{name (scope := "TauCeti.RepresentationTheory.Spin.Dimension")}`TauCeti.finrank_spinMinus`, the
+latter of which excludes $`W = \bot`, the degenerate case).
 
 Nothing here needs a field, a nondegeneracy hypothesis, a finite dimension, or a polarization
-without a line summand: the parity grading of `⋀·W` and the diagonalization are both available
-over the commutative ring the polarization data lives over. The parity statements of the first
-section hold over any commutative ring, nontriviality being needed only where a parity is *read
-off* a basis vector, that vector having to be nonzero for its parity to be well defined. The
-weight-space statements inherit from `TauCeti/RepresentationTheory/Spin/Weight.lean` the standing
-hypothesis that `2` be invertible — without it the sign vector `TauCeti.spinWeight` is not even
-defined — and that is the only extra hypothesis the inclusions and the identification of the two
-summands carry; the exact descriptions of the weight sets of `S⁺` and `S⁻`, and the two counts of
-weights read off them, ask in addition that `K` have no zero divisors, since deciding which weight
-spaces are nonzero does.
+without a line summand: the parity grading of $`\bigwedge^{\bullet} W` and the diagonalization are
+both available over the commutative ring the polarization data lives over. The parity statements of
+the first section hold over any commutative ring, nontriviality being needed only where a parity is
+*read off* a basis vector, that vector having to be nonzero for its parity to be well defined. The
+weight-space statements inherit from {module}`TauCeti.RepresentationTheory.Spin.Weight` the standing
+hypothesis that $`2` be invertible — without it the sign vector {name}`TauCeti.spinWeight` is not
+even defined — and that is the only extra hypothesis the inclusions and the identification of the
+two summands carry; the exact descriptions of the weight sets of $`S^+` and $`S^-`, and the two
+counts of weights read off them, ask in addition that $`K` have no zero divisors, since deciding
+which weight spaces are nonzero does.
 
-As in `TauCeti/RepresentationTheory/Spin/Weight.lean`, "weight" means a tuple of simultaneous
-eigenvalues for the family `H`, no Cartan subalgebra being exhibited; and no weight is called
+As in {module}`TauCeti.RepresentationTheory.Spin.Weight`, "weight" means a tuple of simultaneous
+eigenvalues for the family $`H`, no Cartan subalgebra being exhibited; and no weight is called
 highest, since no ordering of the coordinates is used to single out a Borel. What the parity
-statements do supply for the type-`Dₗ` fork is the parity flip between the two candidate
-highest-weight vectors of `TauCeti/RepresentationTheory/Spin/Polarization/TypeD/ForkWeights.lean`:
-by `TauCeti.basis_mem_spinPlus_iff_basis_erase_mem_spinMinus`, specialized to `ι = Fin n` at
-`s = Finset.univ` and `i` the final coordinate `⟨n - 1, _⟩` — the coordinate that `ForkWeights.lean`
-erases — the basis vector with every coordinate occupied lies in `S⁺` exactly when the one obtained
-from it by erasing that final coordinate lies in `S⁻`. For an arbitrary index type the theorem
+statements do supply for the type-$`D_l` fork is the parity flip between the two candidate
+highest-weight vectors of
+{module -checked}`TauCeti.RepresentationTheory.Spin.Polarization.TypeD.ForkWeights`: by
+{forward}`TauCeti.basis_mem_spinPlus_iff_basis_erase_mem_spinMinus`, specialized to
+{forward_lean}`ι = Fin n` at {forward_lean}`(s : Finset (Fin n)) = Finset.univ` and $`i` the final
+coordinate $`\langle n - 1, \_ \rangle` — the coordinate that the fork-weights module erases
+— the basis vector with every coordinate occupied lies in $`S^+` exactly when the one obtained
+from it by erasing that final coordinate lies in $`S^-`. For an arbitrary index type the theorem
 erases an arbitrary occupied coordinate, that generality having no fork reading. That equivalence
-between two memberships is all it says; which summand each of the two vectors actually lies in is
-read off `TauCeti.basis_mem_spinPlus_iff` and `TauCeti.basis_mem_spinMinus_iff`, from the parity
-of the number of coordinates.
+between two memberships is all it says; which summand each of the two vectors actually
+lies in is read off {forward}`TauCeti.basis_mem_spinPlus_iff`
+and {forward}`TauCeti.basis_mem_spinMinus_iff`, from the parity of the number of coordinates.
 
 ## Main results
 
-* `TauCeti.basis_mem_spinPlus_iff` and `TauCeti.basis_mem_spinMinus_iff`: **an exterior basis
-  vector lies in the half-spin summand selected by the parity of its number of coordinates.**
-* `TauCeti.spinWeightSpace_le_spinPlus_iff` and `TauCeti.spinWeightSpace_le_spinMinus_iff`: the
-  same statement for the weight line the basis vector spans.
-* `TauCeti.iSup_spinWeightSpace_even_eq_spinPlus` and
-  `TauCeti.iSup_spinWeightSpace_odd_eq_spinMinus`: **each half-spin summand is the sum of the
-  weight lines of its parity**, with `TauCeti.iSup_spinWeightSpace_even_le_spinPlus` and
-  `TauCeti.iSup_spinWeightSpace_odd_le_spinMinus` the easy inclusions.
-* `TauCeti.setOf_spinWeightSpace_ne_bot_and_le_spinPlus_eq_image_spinWeight_even` and
-  `TauCeti.setOf_spinWeightSpace_ne_bot_and_le_spinMinus_eq_image_spinWeight_odd`: **the weights
-  of a half-spin summand are the sign vectors of the matching parity**, and
-  `TauCeti.ncard_setOf_spinWeightSpace_ne_bot_and_le_spinPlus` and
-  `TauCeti.ncard_setOf_spinWeightSpace_ne_bot_and_le_spinMinus` count them, `2 ^ (l - 1)` each,
-  the `S⁻` count on a nonempty set of coordinates.
-* `TauCeti.basis_mem_spinPlus_iff_basis_erase_mem_spinMinus` and
-  `TauCeti.basis_mem_spinMinus_iff_basis_erase_mem_spinPlus`: **erasing an occupied coordinate
-  flips the summand**, a basis vector lying in `S⁺` exactly when the one obtained from it by
-  erasing one of its coordinates lies in `S⁻`, and in `S⁻` exactly when that one lies in `S⁺`.
-  Specialized to `ι = Fin n` at `s = Finset.univ` and `i` the final coordinate `⟨n - 1, _⟩`,
-  these are the two type-`Dₗ` fork vectors.
+* {forward}`TauCeti.basis_mem_spinPlus_iff` and {forward}`TauCeti.basis_mem_spinMinus_iff`: *an
+  exterior basis vector lies in the half-spin summand selected by the parity of its number of
+  coordinates.*
+* {forward}`TauCeti.spinWeightSpace_le_spinPlus_iff` and
+  {forward}`TauCeti.spinWeightSpace_le_spinMinus_iff`: the same statement for the weight line the
+  basis vector spans.
+* {forward}`TauCeti.iSup_spinWeightSpace_even_eq_spinPlus` and
+  {forward}`TauCeti.iSup_spinWeightSpace_odd_eq_spinMinus`: *each half-spin summand is the sum of
+  the weight lines of its parity*, with {forward}`TauCeti.iSup_spinWeightSpace_even_le_spinPlus` and
+  {forward}`TauCeti.iSup_spinWeightSpace_odd_le_spinMinus` the easy inclusions.
+* {forward}`TauCeti.setOf_spinWeightSpace_ne_bot_and_le_spinPlus_eq_image_spinWeight_even` and
+  {forward}`TauCeti.setOf_spinWeightSpace_ne_bot_and_le_spinMinus_eq_image_spinWeight_odd`: *the
+  weights of a half-spin summand are the sign vectors of the matching parity*, and
+  {forward}`TauCeti.ncard_setOf_spinWeightSpace_ne_bot_and_le_spinPlus` and
+  {forward}`TauCeti.ncard_setOf_spinWeightSpace_ne_bot_and_le_spinMinus` count them, $`2^{l - 1}`
+  each, the $`S^-` count on a nonempty set of coordinates.
+* {forward}`TauCeti.basis_mem_spinPlus_iff_basis_erase_mem_spinMinus` and
+  {forward}`TauCeti.basis_mem_spinMinus_iff_basis_erase_mem_spinPlus`: *erasing an occupied
+  coordinate flips the summand*, a basis vector lying in $`S^+` exactly when the one obtained from
+  it by erasing one of its coordinates lies in $`S^-`, and in $`S^-` exactly when that one lies in
+  $`S^+`. Specialized to {forward_lean}`ι = Fin n` at
+  {forward_lean}`(s : Finset (Fin n)) = Finset.univ` and $`i` the final coordinate
+  $`\langle n - 1, \_ \rangle`, these are the two type-$`D_l` fork vectors.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course* (1991), §20.2: the half-spin
-  representations `S⁺`, `S⁻` of `𝔰𝔬(2l)` and their weights, the sign vectors of even and of odd
-  parity.
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I §5.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_ (1991), §20.2: the half-spin
+  representations $`S^+`, $`S^-` of $`\mathfrak{so}(2l)` and their weights, the sign vectors of even
+  and of odd parity.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I §5.
 -/
 
 public section
@@ -114,20 +125,22 @@ variable [Nontrivial K] {V : Type v} [AddCommGroup V] [Module K V]
   {Q : QuadraticForm K V} (P : SpinPolarizationData Q)
   {ι : Type w} [LinearOrder ι] (b : Module.Basis ι K P.W)
 
-/-- **An exterior basis vector lies in `S⁺` exactly when it has an even number of coordinates.**
-The statement itself does not need `2` to be invertible. Where it is — the hypothesis under which
-the sign vector `TauCeti.spinWeight` is defined at all — the `+` signs of the weight of this vector
-are by definition its coordinates, so the condition also says that its weight has an even number of
-`+` signs; read on the weight line that is `TauCeti.spinWeightSpace_le_spinPlus_iff`. -/
+/-- *An exterior basis vector lies in $`S^+` exactly when it has an even number of coordinates.* The
+statement itself does not need $`2` to be invertible. Where it is — the hypothesis under which the
+sign vector {name}`TauCeti.spinWeight` is defined at all — the $`+` signs of the weight of this
+vector are by definition its coordinates, so the condition also says that its weight has an even
+number of $`+` signs; read on the weight line that is
+{forward}`TauCeti.spinWeightSpace_le_spinPlus_iff`. -/
 theorem basis_mem_spinPlus_iff (s : Finset ι) :
     b.ExteriorAlgebra s ∈ spinPlus Q P ↔ Even s.card := by
   rw [mem_spinPlus, b.exteriorAlgebra_mem_evenOdd_iff s 0, ZMod.natCast_eq_zero_iff_even]
 
-/-- **An exterior basis vector lies in `S⁻` exactly when it has an odd number of coordinates.**
-The statement itself does not need `2` to be invertible. Where it is — the hypothesis under which
-the sign vector `TauCeti.spinWeight` is defined at all — the `+` signs of the weight of this vector
-are by definition its coordinates, so the condition also says that its weight has an odd number of
-`+` signs; read on the weight line that is `TauCeti.spinWeightSpace_le_spinMinus_iff`. -/
+/-- *An exterior basis vector lies in $`S^-` exactly when it has an odd number of coordinates.* The
+statement itself does not need $`2` to be invertible. Where it is — the hypothesis under which the
+sign vector {name}`TauCeti.spinWeight` is defined at all — the $`+` signs of the weight of this
+vector are by definition its coordinates, so the condition also says that its weight has an odd
+number of $`+` signs; read on the weight line that is
+{forward}`TauCeti.spinWeightSpace_le_spinMinus_iff`. -/
 theorem basis_mem_spinMinus_iff (s : Finset ι) :
     b.ExteriorAlgebra s ∈ spinMinus Q P ↔ Odd s.card := by
   rw [mem_spinMinus, b.exteriorAlgebra_mem_evenOdd_iff s 1, ZMod.natCast_eq_one_iff_odd]
@@ -140,7 +153,7 @@ variable {V : Type v} [AddCommGroup V] [Module K V]
   {Q : QuadraticForm K V} (P : SpinPolarizationData Q)
   {ι : Type w} [LinearOrder ι] (b : Module.Basis ι K P.W)
 
-/-- Over a trivial ring every spinor is `0`, so it lies in every submodule of the spinor module.
+/-- Over a trivial ring every spinor is $`0`, so it lies in every submodule of the spinor module.
 This is the degenerate case of the two parity flips below, which is why neither of them needs a
 nontriviality hypothesis. -/
 private theorem mem_of_subsingleton [Subsingleton K] (x : ExteriorAlgebra K P.W)
@@ -149,16 +162,17 @@ private theorem mem_of_subsingleton [Subsingleton K] (x : ExteriorAlgebra K P.W)
   rw [Subsingleton.elim x 0]
   exact N.zero_mem
 
-/-- **Erasing an occupied coordinate flips the summand.** A basis vector lies in `S⁺` exactly when
-the vector obtained from it by erasing one of its coordinates lies in `S⁻`, erasing a coordinate
+/-- *Erasing an occupied coordinate flips the summand.* A basis vector lies in $`S^+` exactly when
+the vector obtained from it by erasing one of its coordinates lies in $`S^-`, erasing a coordinate
 changing the parity of the number of coordinates. This is the equivalence of the two memberships
 only: which of the two summands each vector actually lies in depends on the parity of the number of
-coordinates, and is `TauCeti.basis_mem_spinPlus_iff` together with
-`TauCeti.basis_mem_spinMinus_iff`. Specialized to `ι = Fin n` at `s = Finset.univ` and `i` the
-final coordinate `⟨n - 1, _⟩`, the two vectors are the ones that
-`TauCeti/RepresentationTheory/Spin/Polarization/TypeD/ForkWeights.lean` shows to be annihilated by
-every positive simple generator, with the type-`Dₗ` fork fundamental weights; at any other `i`, or
-over any other index type, the statement is not about that fork. -/
+coordinates, and is {name}`TauCeti.basis_mem_spinPlus_iff` together with
+{name}`TauCeti.basis_mem_spinMinus_iff`. Specialized to {lean}`ι` $`= \operatorname{Fin}(n)` at
+{forward_lean}`(s : Finset (Fin n)) = Finset.univ` and {lean}`i` the final coordinate
+$`\langle n - 1, \_ \rangle`, the two vectors are the ones that
+{module -checked}`TauCeti.RepresentationTheory.Spin.Polarization.TypeD.ForkWeights` shows to be
+annihilated by every positive simple generator, with the type-$`D_l` fork fundamental weights; at
+any other {lean}`i`, or over any other index type, the statement is not about that fork. -/
 theorem basis_mem_spinPlus_iff_basis_erase_mem_spinMinus {s : Finset ι} {i : ι} (hi : i ∈ s) :
     b.ExteriorAlgebra s ∈ spinPlus Q P ↔ b.ExteriorAlgebra (s.erase i) ∈ spinMinus Q P := by
   rcases subsingleton_or_nontrivial K with _ | _
@@ -168,9 +182,9 @@ theorem basis_mem_spinPlus_iff_basis_erase_mem_spinMinus {s : Finset ι} {i : ι
     Nat.even_iff, Nat.odd_iff]
   omega
 
-/-- **Erasing an occupied coordinate flips the summand**, the other half of
-`TauCeti.basis_mem_spinPlus_iff_basis_erase_mem_spinMinus`: a basis vector lies in `S⁻` exactly
-when the vector obtained from it by erasing one of its coordinates lies in `S⁺`. -/
+/-- *Erasing an occupied coordinate flips the summand*, the other half of
+{name}`TauCeti.basis_mem_spinPlus_iff_basis_erase_mem_spinMinus`: a basis vector lies in $`S^-`
+exactly when the vector obtained from it by erasing one of its coordinates lies in $`S^+`. -/
 theorem basis_mem_spinMinus_iff_basis_erase_mem_spinPlus {s : Finset ι} {i : ι} (hi : i ∈ s) :
     b.ExteriorAlgebra s ∈ spinMinus Q P ↔ b.ExteriorAlgebra (s.erase i) ∈ spinPlus Q P := by
   rcases subsingleton_or_nontrivial K with _ | _
@@ -194,14 +208,14 @@ variable [Nontrivial K] {V : Type v}
   [AddCommGroup V] [Module K V] {Q : QuadraticForm K V} (P : SpinPolarizationData Q)
   {ι : Type w} [LinearOrder ι] (b : Module.Basis ι K P.W)
 
-/-- **A weight line lies in `S⁺` exactly when its sign vector has an even number of `+` signs.**
+/-- *A weight line lies in $`S^+` exactly when its sign vector has an even number of $`+` signs.*
 The weight space is the line spanned by an exterior basis vector, so this is
-`TauCeti.basis_mem_spinPlus_iff` read on that line. -/
+{name}`TauCeti.basis_mem_spinPlus_iff` read on that line. -/
 theorem spinWeightSpace_le_spinPlus_iff (s : Finset ι) :
     spinWeightSpace Q P b (spinWeight K s) ≤ spinPlus Q P ↔ Even s.card := by
   rw [spinWeightSpace_spinWeight, Submodule.span_singleton_le_iff_mem, basis_mem_spinPlus_iff]
 
-/-- **A weight line lies in `S⁻` exactly when its sign vector has an odd number of `+` signs.** -/
+/-- *A weight line lies in $`S^-` exactly when its sign vector has an odd number of $`+` signs.* -/
 theorem spinWeightSpace_le_spinMinus_iff (s : Finset ι) :
     spinWeightSpace Q P b (spinWeight K s) ≤ spinMinus Q P ↔ Odd s.card := by
   rw [spinWeightSpace_spinWeight, Submodule.span_singleton_le_iff_mem, basis_mem_spinMinus_iff]
@@ -214,8 +228,8 @@ variable {V : Type v}
   [AddCommGroup V] [Module K V] {Q : QuadraticForm K V} (P : SpinPolarizationData Q)
   {ι : Type w} [LinearOrder ι] (b : Module.Basis ι K P.W)
 
-/-- Splitting the exhaustion `TauCeti.iSup_spinWeightSpace_eq_top` by the parity of the index set:
-the two parities of weight line already span the whole spinor module. -/
+/-- Splitting the exhaustion {name}`TauCeti.iSup_spinWeightSpace_eq_top` by the parity of the index
+set: the two parities of weight line already span the whole spinor module. -/
 private theorem sup_iSup_spinWeightSpace_parity_eq_top :
     (⨆ (s : Finset ι) (_ : Even s.card), spinWeightSpace Q P b (spinWeight K s)) ⊔
         ⨆ (s : Finset ι) (_ : Odd s.card), spinWeightSpace Q P b (spinWeight K s) = ⊤ := by
@@ -225,7 +239,7 @@ private theorem sup_iSup_spinWeightSpace_parity_eq_top :
   · exact le_sup_of_le_left (le_iSup_of_le s (le_iSup_of_le hs le_rfl))
   · exact le_sup_of_le_right (le_iSup_of_le s (le_iSup_of_le hs le_rfl))
 
-/-- The sum of the weight lines of even parity is contained in `S⁺`. -/
+/-- The sum of the weight lines of even parity is contained in $`S^+`. -/
 theorem iSup_spinWeightSpace_even_le_spinPlus :
     (⨆ (s : Finset ι) (_ : Even s.card), spinWeightSpace Q P b (spinWeight K s)) ≤
       spinPlus Q P := by
@@ -234,7 +248,7 @@ theorem iSup_spinWeightSpace_even_le_spinPlus :
   have hcard := b.exteriorAlgebra_mem_evenOdd_card s
   rwa [ZMod.natCast_eq_zero_iff_even.mpr hs] at hcard
 
-/-- The sum of the weight lines of odd parity is contained in `S⁻`. -/
+/-- The sum of the weight lines of odd parity is contained in $`S^-`. -/
 theorem iSup_spinWeightSpace_odd_le_spinMinus :
     (⨆ (s : Finset ι) (_ : Odd s.card), spinWeightSpace Q P b (spinWeight K s)) ≤
       spinMinus Q P := by
@@ -243,7 +257,7 @@ theorem iSup_spinWeightSpace_odd_le_spinMinus :
   have hcard := b.exteriorAlgebra_mem_evenOdd_card s
   rwa [ZMod.natCast_eq_one_iff_odd.mpr hs] at hcard
 
-/-- **`S⁺` is the sum of the weight lines of even parity.** -/
+/-- *$`S^+` is the sum of the weight lines of even parity.* -/
 theorem iSup_spinWeightSpace_even_eq_spinPlus :
     (⨆ (s : Finset ι) (_ : Even s.card), spinWeightSpace Q P b (spinWeight K s)) =
       spinPlus Q P := by
@@ -255,8 +269,8 @@ theorem iSup_spinWeightSpace_even_eq_spinPlus :
   · rw [sup_iSup_spinWeightSpace_parity_eq_top P b]
     exact le_top
 
-/-- **`S⁻` is the sum of the weight lines of odd parity**, the other half of
-`TauCeti.iSup_spinWeightSpace_even_eq_spinPlus`. -/
+/-- *$`S^-` is the sum of the weight lines of odd parity*, the other half of
+{name}`TauCeti.iSup_spinWeightSpace_even_eq_spinPlus`. -/
 theorem iSup_spinWeightSpace_odd_eq_spinMinus :
     (⨆ (s : Finset ι) (_ : Odd s.card), spinWeightSpace Q P b (spinWeight K s)) =
       spinMinus Q P := by
@@ -276,10 +290,10 @@ variable [Nontrivial K] {V : Type v}
   [AddCommGroup V] [Module K V] {Q : QuadraticForm K V} (P : SpinPolarizationData Q)
   {ι : Type w} [LinearOrder ι] (b : Module.Basis ι K P.W) [NoZeroDivisors K]
 
-/-- **The weights of `S⁺` are exactly the sign vectors with an even number of `+` signs.** A tuple
-of eigenvalues counts as a weight of `S⁺` when its weight space is nonzero and contained in `S⁺`;
-the nonvanishing clause is what rules out the tuples that occur nowhere, whose weight space is `⊥`
-and so vacuously contained in both summands. -/
+/-- *The weights of $`S^+` are exactly the sign vectors with an even number of $`+` signs.* A tuple
+of eigenvalues counts as a weight of $`S^+` when its weight space is nonzero and contained in
+$`S^+`; the nonvanishing clause is what rules out the tuples that occur nowhere, whose weight space
+is $`\bot` and so vacuously contained in both summands. -/
 theorem setOf_spinWeightSpace_ne_bot_and_le_spinPlus_eq_image_spinWeight_even :
     {χ : ι → K | spinWeightSpace Q P b χ ≠ ⊥ ∧ spinWeightSpace Q P b χ ≤ spinPlus Q P} =
       spinWeight K '' {s : Finset ι | Even s.card} := by
@@ -292,7 +306,7 @@ theorem setOf_spinWeightSpace_ne_bot_and_le_spinPlus_eq_image_spinWeight_even :
     exact ⟨(spinWeightSpace_ne_bot_iff P b).mpr ⟨s, rfl⟩,
       (spinWeightSpace_le_spinPlus_iff P b s).mpr hs⟩
 
-/-- **The weights of `S⁻` are exactly the sign vectors with an odd number of `+` signs.** -/
+/-- *The weights of $`S^-` are exactly the sign vectors with an odd number of $`+` signs.* -/
 theorem setOf_spinWeightSpace_ne_bot_and_le_spinMinus_eq_image_spinWeight_odd :
     {χ : ι → K | spinWeightSpace Q P b χ ≠ ⊥ ∧ spinWeightSpace Q P b χ ≤ spinMinus Q P} =
       spinWeight K '' {s : Finset ι | Odd s.card} := by
@@ -305,21 +319,23 @@ theorem setOf_spinWeightSpace_ne_bot_and_le_spinMinus_eq_image_spinWeight_odd :
     exact ⟨(spinWeightSpace_ne_bot_iff P b).mpr ⟨s, rfl⟩,
       (spinWeightSpace_le_spinMinus_iff P b s).mpr hs⟩
 
-/-- **`S⁺` carries `2 ^ (l - 1)` weights** on `l` coordinates: for `l > 0` half the `2 ^ l`
-weights of the spinor module, the other half being those of `S⁻`
-(`TauCeti.ncard_setOf_spinWeightSpace_ne_bot_and_le_spinMinus`); on no coordinates at all it is no
-half but the one weight the whole spinor module has, the empty sign vector being even, and
-`2 ^ (0 - 1) = 1` counts it. Over a field and on nonempty coordinates this is the dimension
-`TauCeti.finrank_spinPlus` of `S⁺`, as it must be, each weight space being a line. -/
+/-- *$`S^+` carries $`2^{l - 1}` weights* on $`l` coordinates: for $`l > 0` half the $`2^l` weights
+of the spinor module, the other half being those of $`S^-`
+({forward}`TauCeti.ncard_setOf_spinWeightSpace_ne_bot_and_le_spinMinus`); on no coordinates at all
+it is no half but the one weight the whole spinor module has, the empty sign vector being even, and
+$`2^{0 - 1} = 1` counts it. Over a field and on nonempty coordinates this is the dimension
+{name (scope := "TauCeti.RepresentationTheory.Spin.Dimension")}`TauCeti.finrank_spinPlus` of $`S^+`,
+as it must be, each weight space being a line. -/
 theorem ncard_setOf_spinWeightSpace_ne_bot_and_le_spinPlus [Finite ι] :
     {χ : ι → K | spinWeightSpace Q P b χ ≠ ⊥ ∧
         spinWeightSpace Q P b χ ≤ spinPlus Q P}.ncard = 2 ^ (Nat.card ι - 1) := by
   rw [setOf_spinWeightSpace_ne_bot_and_le_spinPlus_eq_image_spinWeight_even P b,
     ncard_image_spinWeight_even]
 
-/-- **`S⁻` carries `2 ^ (l - 1)` weights**, matching `TauCeti.finrank_spinMinus` over a field.
-Unlike its `S⁺` counterpart this asks the coordinates to be nonempty, there being no weight at all
-of odd parity on none. -/
+/-- *$`S^-` carries $`2^{l - 1}` weights*, matching
+{name (scope := "TauCeti.RepresentationTheory.Spin.Dimension")}`TauCeti.finrank_spinMinus` over a
+field. Unlike its $`S^+` counterpart this asks the coordinates to be nonempty, there being no weight
+at all of odd parity on none. -/
 theorem ncard_setOf_spinWeightSpace_ne_bot_and_le_spinMinus [Finite ι] [Nonempty ι] :
     {χ : ι → K | spinWeightSpace Q P b χ ≠ ⊥ ∧
         spinWeightSpace Q P b χ ≤ spinMinus Q P}.ncard = 2 ^ (Nat.card ι - 1) := by

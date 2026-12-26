@@ -8,25 +8,29 @@ module
 public import TauCeti.RepresentationTheory.Character.Twist
 public import TauCeti.RepresentationTheory.Smooth.Category
 public import TauCeti.Topology.Algebra.Group.SmoothCharacter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth characters and twists of smooth representations
 
-Let `G` be a topological group with separately continuous multiplication and `A` a commutative
-semiring. A character `χ : G →* Aˣ` is smooth (`TauCeti.IsSmoothCharacter χ`, its kernel is open)
-exactly when the rank-one representation `A(χ)` (`Representation.ofLinearCharacter χ`) is smooth,
-and twisting a representation by a smooth character (`Representation.charTwist`) preserves and
+Let $`G` be a topological group with separately continuous multiplication and $`A` a commutative
+semiring. A character a monoid homomorphism $`\chi` from $`G` to the units $`A^\times` is smooth
+({name}`TauCeti.IsSmoothCharacter` of $`\chi`, its kernel is open) exactly when the rank-one
+representation $`A(\chi)` ({name}`Representation.ofLinearCharacter` of $`\chi`) is smooth, and
+twisting a representation by a smooth character ({name}`Representation.charTwist`) preserves and
 reflects smoothness.
 
-Over a commutative ring, `TauCeti.IsSmoothCharacter.smoothRep` bundles the character line
+Over a commutative ring, {forward}`TauCeti.IsSmoothCharacter.smoothRep` bundles the character line
 as an object of the smooth category.
 
 ## Main results
 
-* `TauCeti.isSmooth_ofLinearCharacter_iff`: `A(χ)` is smooth exactly when `χ` is.
-* `TauCeti.IsSmoothCharacter.isSmooth_charTwist`,
-  `TauCeti.IsSmoothCharacter.isSmooth_charTwist_iff`: the twist of a representation by a smooth
-  character is smooth exactly when the representation is.
+* {forward}`TauCeti.isSmooth_ofLinearCharacter_iff`: $`A(\chi)` is smooth exactly when $`\chi` is.
+* {forward}`TauCeti.IsSmoothCharacter.isSmooth_charTwist`,
+  {forward}`TauCeti.IsSmoothCharacter.isSmooth_charTwist_iff`: the twist of a representation by a
+  smooth character is smooth exactly when the representation is.
 
 ## References
 
@@ -46,7 +50,8 @@ section Semiring
 variable {A G V : Type*} [Group G] [TopologicalSpace G] [CommSemiring A]
   [SeparatelyContinuousMul G] [AddCommMonoid V] [Module A V]
 
-/-- The rank-one representation `A(χ)` of a character is smooth exactly when the character is. -/
+/-- The rank-one representation $`A(\chi)` of a character is smooth exactly when the character is.
+-/
 @[simp]
 theorem isSmooth_ofLinearCharacter_iff {χ : G →* Aˣ} :
     IsSmooth (ofLinearCharacter χ) ↔ IsSmoothCharacter χ := by
@@ -77,7 +82,7 @@ universe u
 variable {A : Type u} [CommRing A] {G : Type*} [Group G] [TopologicalSpace G]
   [SeparatelyContinuousMul G] {χ : G →* Aˣ}
 
-/-- The character line `A(χ)` as an object of the smooth category. -/
+/-- The character line $`A(\chi)` as an object of the smooth category. -/
 noncomputable abbrev IsSmoothCharacter.smoothRep (hχ : IsSmoothCharacter χ) : SmoothRep.{u} A G :=
   letI := isSmooth_ofLinearCharacter_iff.mpr hχ
   SmoothRep.of (ofLinearCharacter χ)

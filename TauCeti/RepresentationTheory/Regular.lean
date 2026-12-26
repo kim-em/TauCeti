@@ -8,32 +8,35 @@ module
 public import Mathlib.RepresentationTheory.Equiv
 public import TauCeti.Algebra.MonoidAlgebra.Basis
 public import TauCeti.Algebra.MonoidAlgebra.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Untwisting a regular tensor representation
 
-Let `G` be a group, `k` a commutative semiring, and `S` a `k`-linear representation of `G`.  The
-diagonal action on `k[G] ⊗ S` is equivalent to the action on the regular factor alone.  The
+Let $`G` be a group, $`k` a commutative semiring, and $`S` a $`k`-linear representation of $`G`. The
+diagonal action on $`k[G] \otimes S` is equivalent to the action on the regular factor alone. The
 equivalence sends
 
-`g ⊗ s ↦ g ⊗ g⁻¹s`.
+$`g \otimes s \mapsto g \otimes g^{-1}s`.
 
 This Hopf-module calculation is the structural input for proving that the conjugation module
-`Hom_k(P, S)` is projective when `P` is finitely generated projective over a finite group algebra.
-That projectivity, in turn, is needed in Swan's rational detection theorem for projective
-`\mathbb Z_p[G]`-lattices.
+$`\operatorname{Hom}_k(P, S)` is projective when $`P` is finitely generated projective over a finite
+group algebra. That projectivity, in turn, is needed in Swan's rational detection theorem for
+projective $`\mathbb{Z}_p[G]`-lattices.
 
 ## Main results
 
-* `Representation.leftRegularTensorEquivTrivial`: untwists the diagonal action on
-  `k[G] ⊗ S` to the action on the regular factor alone.
-* `Representation.dualLeftRegularEquiv`: identifies the regular representation of a
+* {forward}`Representation.leftRegularTensorEquivTrivial`: untwists the diagonal action on
+  $`k[G] \otimes S` to the action on the regular factor alone.
+* {forward}`Representation.dualLeftRegularEquiv`: identifies the regular representation of a
   finite group with its dual.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, Part III, §14–16.
-* R. G. Swan, *Induced representations and projective modules*, Ann. of Math. 71 (1960).
+* J.-P. Serre, _Linear Representations of Finite Groups_, Part III, §14–16.
+* R. G. Swan, _Induced representations and projective modules_, Ann. of Math. 71 (1960).
 -/
 
 public section
@@ -50,7 +53,7 @@ variable {k : Type u} [CommSemiring k] {G : Type v} [Group G]
   {W : Type w} [AddCommMonoid W] [Module k W]
 
 /-- The pointwise change of coordinates on finitely supported functions which sends the value at
-`g` through `σ(g⁻¹)`.  Its inverse sends the value at `g` through `σ(g)`. -/
+$`g` through $`\sigma(g^{-1})`.  Its inverse sends the value at $`g` through $`\sigma(g)`. -/
 private def finsuppTwistEquiv (σ : Representation k G W) :
     (G →₀ W) ≃ₗ[k] (G →₀ W) :=
   LinearEquiv.ofLinearMap
@@ -84,11 +87,11 @@ private theorem leftRegularTensorLinearEquiv_single_tmul (σ : Representation k 
   simp [leftRegularTensorLinearEquiv, TauCeti.MonoidAlgebra.tensorEquivFinsupp_single_tmul,
     finsuppTwistEquiv_single]
 
-/-- **Untwisting the regular tensor factor.**  The diagonal action on `k[G] ⊗ S` is equivalent
+/-- *Untwisting the regular tensor factor.*  The diagonal action on $`k[G] \otimes S` is equivalent
 to the action on the regular factor alone.  On pure tensors the equivalence is
-`g ⊗ s ↦ g ⊗ g⁻¹s`.
+$`g \otimes s \mapsto g \otimes g^{-1}s`.
 
-No finiteness hypothesis on `G` or `S` is needed. -/
+No finiteness hypothesis on {lean}`G` or $`S` is needed. -/
 def leftRegularTensorEquivTrivial (σ : Representation k G W) :
     ((leftRegular k G).tprod σ).Equiv
       ((leftRegular k G).tprod (trivial k G W)) :=
@@ -99,7 +102,7 @@ def leftRegularTensorEquivTrivial (σ : Representation k G W) :
       simp [leftRegularTensorLinearEquiv_single_tmul,
         Representation.inv_self_apply])
 
-/-- Untwisting sends `g ⊗ s` to `g ⊗ g⁻¹s`. -/
+/-- Untwisting sends $`g \otimes s` to $`g \otimes g^{-1}s`. -/
 @[simp]
 theorem leftRegularTensorEquivTrivial_apply_single_tmul (σ : Representation k G W)
     (g : G) (r : k) (w : W) :
@@ -107,7 +110,7 @@ theorem leftRegularTensorEquivTrivial_apply_single_tmul (σ : Representation k G
       MonoidAlgebra.single g r ⊗ₜ[k] σ g⁻¹ w := by
   exact leftRegularTensorLinearEquiv_single_tmul σ g r w
 
-/-- The inverse of untwisting sends `g ⊗ s` to `g ⊗ gs`. -/
+/-- The inverse of untwisting sends $`g \otimes s` to $`g \otimes gs`. -/
 @[simp]
 theorem leftRegularTensorEquivTrivial_symm_apply_single_tmul (σ : Representation k G W)
     (g : G) (r : k) (w : W) :
@@ -121,7 +124,7 @@ section Finite
 variable [Finite G]
 
 open scoped Classical in
-/-- **The regular representation is self-dual.** The coefficient pairing identifies the dual of
+/-- *The regular representation is self-dual.* The coefficient pairing identifies the dual of
 the left regular representation with the left regular representation. -/
 def dualLeftRegularEquiv :
     (leftRegular k G).dual.Equiv (leftRegular k G) :=
@@ -130,15 +133,16 @@ def dualLeftRegularEquiv :
     simp [Module.Dual.coeff_basis_toDualEquiv_symm_apply,
       Module.Dual.transpose_apply, smul_eq_mul]
 
-/-- Under regular self-duality, the coefficient at `g` is evaluation on the basis vector `g`. -/
+/-- Under regular self-duality, the coefficient at {lean}`g` is evaluation on the basis vector
+{lean}`g`. -/
 @[simp]
 theorem dualLeftRegularEquiv_apply_coeff (f : Module.Dual k (MonoidAlgebra k G)) (g : G) :
     (dualLeftRegularEquiv (k := k) (G := G) f).coeff g = f (MonoidAlgebra.single g 1) := by
   classical
   exact f.coeff_basis_toDualEquiv_symm_apply g
 
-/-- The inverse of regular self-duality evaluates on the basis vector `g` as the coefficient
-at `g`. -/
+/-- The inverse of regular self-duality evaluates on the basis vector {lean}`g` as the coefficient
+at {lean}`g`. -/
 @[simp]
 theorem dualLeftRegularEquiv_symm_apply_single (x : MonoidAlgebra k G) (g : G) :
     (dualLeftRegularEquiv (k := k) (G := G)).symm x (MonoidAlgebra.single g 1) = x.coeff g := by

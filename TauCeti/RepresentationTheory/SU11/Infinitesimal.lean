@@ -11,46 +11,54 @@ public import TauCeti.RepresentationTheory.SU11.PrincipalSeries
 import TauCeti.Analysis.Calculus.ContinuousMap.Basic
 import TauCeti.Analysis.SpecialFunctions.SU11.BoostMatrixElement.Recurrences
 import TauCeti.RepresentationTheory.SU11.MatrixElement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Infinitesimal operators of the principal series of `SU(1,1)`
+# Infinitesimal operators of the principal series of $`\operatorname{SU}(1,1)`
 
-The principal series `T = TauCeti.SU11.principalSeries τ e` acts on `L²` of the circle, where the
-characters `e_m = e^{inθ}`, `m = n - e/2`, are weight vectors of the rotations. This file computes
-on them the derivatives `A₁`, `A₂`, `A₃` at the identity along the three one-parameter subgroups
-`TauCeti.SU11.boost`, `TauCeti.SU11.boostY` and `TauCeti.SU11.rotation`. The operators
-`J₊ = -A₁ + i A₂` and `J₋ = -A₁ - i A₂` raise and lower the weight `m` by one,
-`J₊ e_m = (m - τ) e_{m+1}` and `J₋ e_m = -(m + τ) e_{m-1}`, while `J₃ = -i A₃` is
-multiplication by `m`, and the Casimir operator `A₁² + A₂² - A₃²` is the scalar `τ(τ + 1)`.
+The principal series {forward_lean}`T = TauCeti.SU11.principalSeries τ e` acts on $`L^2` of the
+circle, where the characters $`e_m = e^{in\theta}`, $`m = n - e/2`, are weight vectors of the
+rotations. This file computes on them the derivatives $`A_1`, $`A_2`, $`A_3` at the identity along
+the three one-parameter subgroups {name}`TauCeti.SU11.boost`, {name}`TauCeti.SU11.boostY` and
+{name}`TauCeti.SU11.rotation`. The operators $`J_+ = -A_1 + i A_2` and $`J_- = -A_1 - i A_2` raise
+and lower the weight $`m` by one, $`J_+ e_m = (m - \tau) e_{m+1}` and
+$`J_- e_m = -(m + \tau) e_{m-1}`, while $`J_3 = -i A_3` is multiplication by $`m`, and the Casimir
+operator $`A_1^2 + A_2^2 - A_3^2` is the scalar $`\tau(\tau + 1)`.
 
-On the boost `b_t`, the function `T(b_t) e_m` is `e^{inθ} (conj u)^{τ + m} u^{τ - m}` with
-`u = cosh(t/2) + sinh(t/2) e^{iθ}`, whose derivative in `t` is
-`½ (τ - m) T(b_t) e_{m+1} + ½ (τ + m) T(b_t) e_{m-1}` at every point of the circle. The right side
-is continuous in `t` for the uniform norm, so this is the derivative in the uniform norm, hence in
-`L²`. The boosts `boostY` are the conjugates of `boost` by a quarter turn, which multiplies
-`e_{m±1}` by `±i` relative to `e_m`.
+On the boost $`b_t`, the function $`T(b_t) e_m` is
+$`e^{in\theta} (\overline{u})^{\tau + m} u^{\tau - m}` with
+$`u = \cosh(t/2) + \sinh(t/2) e^{i\theta}`, whose derivative in $`t` is
+$`\tfrac{1}{2} (\tau - m) T(b_t) e_{m+1} + \tfrac{1}{2} (\tau + m) T(b_t) e_{m-1}` at every point of
+the circle. The right side is continuous in $`t` for the uniform norm, so this is the derivative in
+the uniform norm, hence in $`L^2`. The boosts {forward_lean (ns := TauCeti.SU11)}`boostY` are the
+conjugates of {forward_lean (ns := TauCeti.SU11)}`boost` by a quarter turn, which multiplies
+$`e_{m\pm1}` by $`\pm i` relative to $`e_m`.
 
 ## Main results
 
-* `TauCeti.SU11.hasDerivAt_principalSeries_boost`: the derivative of the orbit of `e_m` along the
-  boosts, at every `t`; `TauCeti.SU11.hasDerivAt_principalSeries_boostY_zero` and
-  `TauCeti.SU11.hasDerivAt_principalSeries_rotation_zero` are the derivatives at `0` along the
-  other two subgroups.
-* `TauCeti.SU11.contDiff_principalSeries_boost`, `TauCeti.SU11.contDiff_principalSeries_boostY`,
-  `TauCeti.SU11.contDiff_principalSeries_rotation`: these orbits are smooth.
-* `TauCeti.SU11.infinitesimal_boost_principalSeries`,
-  `TauCeti.SU11.infinitesimal_boostY_principalSeries`,
-  `TauCeti.SU11.infinitesimal_rotation_principalSeries`: the operators `A₁`, `A₂`, `A₃` on `e_m`.
-* `TauCeti.SU11.principalSeries_raising`, `TauCeti.SU11.principalSeries_lowering`,
-  `TauCeti.SU11.principalSeries_weight`: the operators `J₊`, `J₋`, `J₃` on `e_m`.
-* `TauCeti.SU11.principalSeries_casimir`: the Casimir eigenvalue `τ(τ + 1)`.
+* {forward}`TauCeti.SU11.hasDerivAt_principalSeries_boost`: the derivative of the orbit of $`e_m`
+  along the boosts, at every $`t`; {forward}`TauCeti.SU11.hasDerivAt_principalSeries_boostY_zero`
+  and {forward}`TauCeti.SU11.hasDerivAt_principalSeries_rotation_zero` are the derivatives at $`0`
+  along the other two subgroups.
+* {forward}`TauCeti.SU11.contDiff_principalSeries_boost`,
+  {forward}`TauCeti.SU11.contDiff_principalSeries_boostY`,
+  {forward}`TauCeti.SU11.contDiff_principalSeries_rotation`: these orbits are smooth.
+* {forward}`TauCeti.SU11.infinitesimal_boost_principalSeries`,
+  {forward}`TauCeti.SU11.infinitesimal_boostY_principalSeries`,
+  {forward}`TauCeti.SU11.infinitesimal_rotation_principalSeries`: the operators $`A_1`, $`A_2`,
+  $`A_3` on $`e_m`.
+* {forward}`TauCeti.SU11.principalSeries_raising`, {forward}`TauCeti.SU11.principalSeries_lowering`,
+  {forward}`TauCeti.SU11.principalSeries_weight`: the operators $`J_+`, $`J_-`, $`J_3` on $`e_m`.
+* {forward}`TauCeti.SU11.principalSeries_casimir`: the Casimir eigenvalue $`\tau(\tau + 1)`.
 
 ## References
 
-* N. Ja. Vilenkin and A. U. Klimyk, *Representation of Lie Groups and Special Functions*,
+* N. Ja. Vilenkin and A. U. Klimyk, _Representation of Lie Groups and Special Functions_,
   Vol. 1, Kluwer, 1991, §6.4.1 (6)–(15), pp. 299–300, and §6.4.4, pp. 305–306. Their basis is
-  `e^{-ikθ}`, so their `H₊`, `H₋`, `H₃` are `J₋`, `J₊`, `-J₃`.
-* W. Miller, *Lie Theory and Special Functions*, Academic Press, 1968, §5-18, pp. 227–232.
+  $`e^{-ik\theta}`, so their $`H_+`, $`H_-`, $`H_3` are $`J_-`, $`J_+`, $`-J_3`.
+* W. Miller, _Lie Theory and Special Functions_, Academic Press, 1968, §5-18, pp. 227–232.
 -/
 
 public noncomputable section
@@ -70,9 +78,10 @@ local notation "𝐞" => AddCircle.fourierLp (T := 2 * π) 2
 
 /-! ### The boosts -/
 
-/-- **The boosts on characters are differentiable in `L²`.** With `m = n - e/2`, the orbit of
-`e_m = e^{inθ}` along the boosts has the derivative
-`½ (τ - m) T(b_t) e_{m+1} + ½ (τ + m) T(b_t) e_{m-1}` at every `t`. -/
+/-- *The boosts on characters are differentiable in $`L^2`.* With $`m = n - e/2`, the orbit of
+$`e_m = e^{in\theta}` along the boosts has the derivative
+$`\tfrac{1}{2} (\tau - m) T(b_t) e_{m+1} + \tfrac{1}{2} (\tau + m) T(b_t) e_{m-1}` at every
+{lean}`t`. -/
 theorem hasDerivAt_principalSeries_boost (τ : ℂ) (e : Fin 2) (n : ℤ) (t : ℝ) :
     HasDerivAt (fun s ↦ principalSeries τ e (boost s) (𝐞 n))
       (((τ - (n - (e : ℂ) / 2)) / 2) • principalSeries τ e (boost t) (𝐞 (n + 1)) +
@@ -106,7 +115,7 @@ theorem hasDerivAt_principalSeries_boost (τ : ℂ) (e : Fin 2) (n : ℤ) (t : �
   simpa only [Function.comp_def, ContinuousLinearMap.coe_restrictScalars', map_add, map_smul, T,
     ← principalSeries_toLp] using hL
 
-/-- The orbits of the characters `e^{inθ}` along the boosts are smooth in `L²`. -/
+/-- The orbits of the characters $`e^{in\theta}` along the boosts are smooth in $`L^2`. -/
 theorem contDiff_principalSeries_boost (τ : ℂ) (e : Fin 2) (n : ℤ) :
     ContDiff ℝ ∞ fun s ↦ principalSeries τ e (boost s) (𝐞 n) := by
   refine contDiff_infty.2 fun k ↦ ?_
@@ -119,8 +128,8 @@ theorem contDiff_principalSeries_boost (τ : ℂ) (e : Fin 2) (n : ℤ) :
     rw [funext fun t ↦ (hasDerivAt_principalSeries_boost τ e n t).deriv]
     exact ((ih _).const_smul _).add ((ih _).const_smul _)
 
-/-- **The infinitesimal operator `A₁` along the boosts.** With `m = n - e/2`,
-`A₁ e_m = ½ (τ - m) e_{m+1} + ½ (τ + m) e_{m-1}`. -/
+/-- *The infinitesimal operator $`A_1` along the boosts.* With $`m = n - e/2`,
+$`A_1 e_m = \tfrac{1}{2} (\tau - m) e_{m+1} + \tfrac{1}{2} (\tau + m) e_{m-1}`. -/
 theorem infinitesimal_boost_principalSeries (τ : ℂ) (e : Fin 2) (n : ℤ) :
     (principalSeries τ e).infinitesimal boost (𝐞 n) =
       ((τ - (n - (e : ℂ) / 2)) / 2) • 𝐞 (n + 1) + ((τ + (n - (e : ℂ) / 2)) / 2) • 𝐞 (n - 1) :=
@@ -130,8 +139,8 @@ theorem infinitesimal_boost_principalSeries (τ : ℂ) (e : Fin 2) (n : ℤ) :
 
 /-! ### The boosts in the imaginary direction -/
 
-/-- The boost `boostY t` is the conjugate of `boost t` by a quarter turn, and the quarter turn
-acts on the character `e^{inθ}` by a phase. -/
+/-- The boost {lean}`boostY t` is the conjugate of {lean}`boost t` by a quarter turn, and the
+quarter turn acts on the character $`e^{in\theta}` by a phase. -/
 private theorem principalSeries_boostY_fourierLp (τ : ℂ) (e : Fin 2) (n : ℤ) (t : ℝ) :
     principalSeries τ e (boostY t) (𝐞 n) =
       ((exp ((n - (e : ℂ) / 2) * (-(π / 2) : ℝ) * I) •
@@ -141,14 +150,16 @@ private theorem principalSeries_boostY_fourierLp (τ : ℂ) (e : Fin 2) (n : ℤ
     principalSeries_rotation, map_smul, ContinuousLinearMap.coe_restrictScalars',
     _root_.smul_apply]
 
-/-- The orbits of the characters `e^{inθ}` along the boosts `boostY` are smooth in `L²`. -/
+/-- The orbits of the characters $`e^{in\theta}` along the boosts {name}`boostY` are smooth in
+$`L^2`. -/
 theorem contDiff_principalSeries_boostY (τ : ℂ) (e : Fin 2) (n : ℤ) :
     ContDiff ℝ ∞ fun s ↦ principalSeries τ e (boostY s) (𝐞 n) := by
   simp only [principalSeries_boostY_fourierLp]
   exact (ContinuousLinearMap.contDiff _).comp (contDiff_principalSeries_boost τ e n)
 
-/-- The derivative at `0` of the orbit of `e_m = e^{inθ}`, `m = n - e/2`, along the boosts
-`boostY` is `i (½ (τ - m) e_{m+1} - ½ (τ + m) e_{m-1})`. -/
+/-- The derivative at $`0` of the orbit of $`e_m = e^{in\theta}`, $`m = n - e/2`, along the boosts
+{name}`boostY` is
+$`i \left(\tfrac{1}{2} (\tau - m) e_{m+1} - \tfrac{1}{2} (\tau + m) e_{m-1}\right)`. -/
 theorem hasDerivAt_principalSeries_boostY_zero (τ : ℂ) (e : Fin 2) (n : ℤ) :
     HasDerivAt (fun s ↦ principalSeries τ e (boostY s) (𝐞 n))
       (I • (((τ - (n - (e : ℂ) / 2)) / 2) • 𝐞 (n + 1) -
@@ -177,8 +188,8 @@ theorem hasDerivAt_principalSeries_boostY_zero (τ : ℂ) (e : Fin 2) (n : ℤ) 
   · linear_combination ((τ - (n - (e : ℂ) / 2)) / 2) * hup
   · linear_combination ((τ + (n - (e : ℂ) / 2)) / 2) * hdown
 
-/-- **The infinitesimal operator `A₂` along the boosts `boostY`.** With `m = n - e/2`,
-`A₂ e_m = i (½ (τ - m) e_{m+1} - ½ (τ + m) e_{m-1})`. -/
+/-- *The infinitesimal operator $`A_2` along the boosts {name}`boostY`.* With $`m = n - e/2`,
+$`A_2 e_m = i \left(\tfrac{1}{2} (\tau - m) e_{m+1} - \tfrac{1}{2} (\tau + m) e_{m-1}\right)`. -/
 theorem infinitesimal_boostY_principalSeries (τ : ℂ) (e : Fin 2) (n : ℤ) :
     (principalSeries τ e).infinitesimal boostY (𝐞 n) =
       I • (((τ - (n - (e : ℂ) / 2)) / 2) • 𝐞 (n + 1) -
@@ -187,14 +198,14 @@ theorem infinitesimal_boostY_principalSeries (τ : ℂ) (e : Fin 2) (n : ℤ) :
 
 /-! ### The rotations -/
 
-/-- The orbits of the characters `e^{inθ}` along the rotations are smooth in `L²`. -/
+/-- The orbits of the characters $`e^{in\theta}` along the rotations are smooth in $`L^2`. -/
 theorem contDiff_principalSeries_rotation (τ : ℂ) (e : Fin 2) (n : ℤ) :
     ContDiff ℝ ∞ fun s ↦ principalSeries τ e (rotation s) (𝐞 n) := by
   simp only [principalSeries_rotation]
   exact ((contDiff_const.mul ofRealCLM.contDiff).mul contDiff_const).cexp.smul contDiff_const
 
-/-- The derivative at `0` of the orbit of `e_m = e^{inθ}`, `m = n - e/2`, along the rotations is
-`i m e_m`. -/
+/-- The derivative at $`0` of the orbit of $`e_m = e^{in\theta}`, $`m = n - e/2`, along the
+rotations is $`i m e_m`. -/
 theorem hasDerivAt_principalSeries_rotation_zero (τ : ℂ) (e : Fin 2) (n : ℤ) :
     HasDerivAt (fun s ↦ principalSeries τ e (rotation s) (𝐞 n))
       ((I * (n - (e : ℂ) / 2)) • 𝐞 n) 0 := by
@@ -204,16 +215,16 @@ theorem hasDerivAt_principalSeries_rotation_zero (τ : ℂ) (e : Fin 2) (n : ℤ
   refine (h.smul_const (𝐞 n)).congr_deriv ?_
   simp [mul_comm]
 
-/-- **The infinitesimal operator `A₃` along the rotations.** With `m = n - e/2`,
-`A₃ e_m = i m e_m`. -/
+/-- *The infinitesimal operator $`A_3` along the rotations.* With $`m = n - e/2`,
+$`A_3 e_m = i m e_m`. -/
 theorem infinitesimal_rotation_principalSeries (τ : ℂ) (e : Fin 2) (n : ℤ) :
     (principalSeries τ e).infinitesimal rotation (𝐞 n) = (I * (n - (e : ℂ) / 2)) • 𝐞 n :=
   infinitesimal_eq_of_hasDerivAt (hasDerivAt_principalSeries_rotation_zero τ e n)
 
 /-! ### Ladder operators and the Casimir operator -/
 
-/-- **The raising operator.** With `m = n - e/2`, the operator `J₊ = -A₁ + i A₂` acts by
-`J₊ e_m = (m - τ) e_{m+1}`. -/
+/-- *The raising operator.* With $`m = n - e/2`, the operator $`J_+ = -A_1 + i A_2` acts by
+$`J_+ e_m = (m - \tau) e_{m+1}`. -/
 theorem principalSeries_raising (τ : ℂ) (e : Fin 2) (n : ℤ) :
     -(principalSeries τ e).infinitesimal boost (𝐞 n) +
         I • (principalSeries τ e).infinitesimal boostY (𝐞 n) =
@@ -222,8 +233,8 @@ theorem principalSeries_raising (τ : ℂ) (e : Fin 2) (n : ℤ) :
     I_mul_I]
   module
 
-/-- **The lowering operator.** With `m = n - e/2`, the operator `J₋ = -A₁ - i A₂` acts by
-`J₋ e_m = -(m + τ) e_{m-1}`. -/
+/-- *The lowering operator.* With $`m = n - e/2`, the operator $`J_- = -A_1 - i A_2` acts by
+$`J_- e_m = -(m + \tau) e_{m-1}`. -/
 theorem principalSeries_lowering (τ : ℂ) (e : Fin 2) (n : ℤ) :
     -(principalSeries τ e).infinitesimal boost (𝐞 n) -
         I • (principalSeries τ e).infinitesimal boostY (𝐞 n) =
@@ -232,15 +243,15 @@ theorem principalSeries_lowering (τ : ℂ) (e : Fin 2) (n : ℤ) :
     I_mul_I]
   module
 
-/-- **The weight operator.** With `m = n - e/2`, the operator `J₃ = -i A₃` acts by
-`J₃ e_m = m e_m`. -/
+/-- *The weight operator.* With $`m = n - e/2`, the operator $`J_3 = -i A_3` acts by
+$`J_3 e_m = m e_m`. -/
 theorem principalSeries_weight (τ : ℂ) (e : Fin 2) (n : ℤ) :
     -(I • (principalSeries τ e).infinitesimal rotation (𝐞 n)) = (n - (e : ℂ) / 2) • 𝐞 n := by
   rw [infinitesimal_rotation_principalSeries, smul_smul, ← mul_assoc, I_mul_I]
   module
 
-/-- **The Casimir eigenvalue.** The operator `A₁² + A₂² - A₃²` acts on every character `e^{inθ}`
-by the scalar `τ(τ + 1)`. -/
+/-- *The Casimir eigenvalue.* The operator $`A_1^2 + A_2^2 - A_3^2` acts on every character
+$`e^{in\theta}` by the scalar $`\tau(\tau + 1)`. -/
 theorem principalSeries_casimir (τ : ℂ) (e : Fin 2) (n : ℤ) :
     (principalSeries τ e).infinitesimal boost ((principalSeries τ e).infinitesimal boost (𝐞 n)) +
         (principalSeries τ e).infinitesimal boostY

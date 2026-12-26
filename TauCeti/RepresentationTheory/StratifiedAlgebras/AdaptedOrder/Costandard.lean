@@ -9,6 +9,8 @@ public import TauCeti.RepresentationTheory.StratifiedAlgebras.AdaptedOrder.Commo
 public import TauCeti.RepresentationTheory.StratifiedAlgebras.Costandard.Support
 import TauCeti.CategoryTheory.Abelian.SimpleDetection
 
+set_option doc.verso true
+
 /-!
 # Costandards and maximal labels
 

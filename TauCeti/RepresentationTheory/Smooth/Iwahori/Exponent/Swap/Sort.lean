@@ -21,36 +21,44 @@ import TauCeti.RepresentationTheory.Smooth.Iwahori.Exponent.Swap.Kernel
 import TauCeti.RepresentationTheory.Smooth.Iwahori.SwapAverage
 import TauCeti.RepresentationTheory.Smooth.UOperator.Iwahori
 import TauCeti.RingTheory.Valuation.ValuationSubring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Sorting pro-`p` Iwahori exponents by adjacent swaps
+# Sorting pro-$`p` Iwahori exponents by adjacent swaps
 
-Let `K` be a discretely valued field (`Valued K ℤᵐ⁰`) with valuation subring `𝒪`, uniformizer `ϖ`,
-and finite residue field of cardinality `q`. Given a smooth representation `ρ` of `GL_m(K)` and a
-pro-`p` Iwahori exponent `ℓ` for a modulus-normalized torus character `normalizedTorusChar δ θ`
-which does not vanish on an `I₁`-fixed diagonal-weight vector `x` stabilized (up to scalars) by
-unit-weight-preserving permutations, we sort the characters `θ` by adjacent swaps into an antitone
-order with respect to any scoring function `f : m → α` separating equal values and `q`-multiples.
-Over `ℂ` with `f i = ‖(θ i ϖ : ℂ)‖`, this yields `Antitone (fun i ↦ ‖(θ (σ i) ϖ : ℂ)‖)`.
+Let $`K` be a discretely valued field (valued in $`\mathbb{Z}^{\mathrm{m}0}`) with valuation subring
+$`\mathcal{O}`, uniformizer $`\varpi`, and finite residue field of cardinality $`q`. Given a smooth
+representation $`\rho` of $`\operatorname{GL}_m(K)` and a pro-$`p` Iwahori exponent $`\mathcal{l}`
+for a modulus-normalized torus character $`\operatorname{normalizedTorusChar}(\delta, \theta)` which
+does not vanish on an $`I_1`-fixed diagonal-weight vector $`x` stabilized (up to scalars) by
+unit-weight-preserving permutations, we sort the characters $`\theta` by adjacent swaps into an
+antitone order with respect to any scoring function $`f : m \to \alpha` separating equal values and
+$`q`-multiples. Over $`\mathbb{C}` with $`f i = \|(\theta i \varpi : \mathbb{C})\|`, this yields
+$`\operatorname{Antitone}(i \mapsto \|\theta(\sigma(i), \varpi)\|)`.
 
 ## Main results
 
-* `Representation.IsExponent.exists_antitone_normalizedTorusChar`: general sorting theorem for
-  pro-`p` Iwahori exponents with respect to any score `f : m → α` separating `θ i ϖ = θ j ϖ` and
-  `θ i ϖ = q * θ j ϖ`.
-* `Representation.IsExponent.exists_antitone_normalizedTorusChar_norm`: specialization over `ℂ`
-  sorting `‖(θ i ϖ : ℂ)‖` into non-increasing order.
+* {forward}`Representation.IsExponent.exists_antitone_normalizedTorusChar`: general sorting theorem
+  for pro-$`p` Iwahori exponents with respect to any score $`f : m \to \alpha` separating
+  $`\theta i \varpi = \theta j \varpi` and $`\theta(i, \varpi) = q \cdot \theta(j, \varpi)`.
+* {forward}`Representation.IsExponent.exists_antitone_normalizedTorusChar_norm`: specialization over
+  $`\mathbb{C}` sorting $`\|(\theta i \varpi : \mathbb{C})\|` into non-increasing order.
 
 ## References
 
-* W. Casselman, *The unramified principal series of `p`-adic groups. I. The spherical function*,
-  Compositio Math. **40** (1980), 387–406.
-* T. J. Haines, R. E. Kottwitz, and A. Prasad, *Iwahori–Hecke algebras*,
+* W. Casselman, _The unramified principal series of $`p`-adic groups. I. The spherical function_,
+  Compositio Math. *40* (1980), 387–406.
+* T. J. Haines, R. E. Kottwitz, and A. Prasad, _Iwahori–Hecke algebras_,
   arXiv:math/0309168, §1.
-* Adapted and generalized from `New.IsExponent.exists_sorted` in
-  `src/Lib/LocalGL/Iwahori/SortedExponents.lean` of `grh-lean`
-  (https://github.com/lsernau/grh-lean at commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-  Apache 2.0, Copyright 2026 Anthropic, PBC).
+* Adapted and generalized from the source's sorting lemma for exponents in
+  [src/Lib/LocalGL/Iwahori/SortedExponents.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/src/Lib/LocalGL/Iwahori/SortedExponents.lean)
+  of grh-lean (https://github.com/lsernau/grh-lean at commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+  PBC).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -71,9 +79,11 @@ variable {R K V W m α : Type*} [CommRing R] [Field K] [Valued K ℤᵐ⁰]
     ((TauCeti.iwahoriOne m (Valued.v (R := K)).valuationSubring).map
       (GeneralLinearGroup.map (algebraMap _ K)))}
 
-/-- If unit diagonal matrices act on `x` by `τ`, `ξ'` extends `ξ` via `hξ`, and a pro-`p` Iwahori
-exponent `ℓ` for `ξ` does not vanish at `ρ (permutationGL ρ'⁻¹) x`, then `ξ'` at
-`Pi.mulSingle (ρ'⁻¹ a) ε`, for a unit `ε` (`Valued.v ε = 1`), equals `τ (Pi.mulSingle a ε)`. -/
+/-- If unit diagonal matrices act on {lean}`x` by {lean}`τ`, {lean}`ξ'` extends {lean}`ξ` via
+{lean}`hξ`, and a pro-$`p` Iwahori exponent {lean}`ℓ` for {lean}`ξ` does not vanish at
+$`\rho(\operatorname{permutationGL}(\rho'^{-1}), x)`, then {lean}`ξ'` at
+$`\operatorname{mulSingle}(\rho'^{-1}(a), \varepsilon)`, for a unit {lean}`ε`
+($`v(\varepsilon) = 1`), equals {lean}`τ (Pi.mulSingle a ε)`. -/
 private theorem IsExponent.apply_mulSingle_eq_of_map_apply_permutationGL_inv_ne_zero
     [NoZeroSMulDivisors R W]
     {ξ : (Valued.v (R := K)).valuationSubring.valuation.dominantDiagSubmonoid m →* R}
@@ -117,9 +127,10 @@ private theorem IsExponent.apply_mulSingle_eq_of_map_apply_permutationGL_inv_ne_
     rw [sub_smul, ← h_lhs, h_rhs, sub_self]
   exact sub_eq_zero.mp ((eq_zero_or_eq_zero_of_smul_eq_zero hsub).resolve_right hne)
 
-/-- If `permutationGL (swap (σ i) (σ j))` does not scale `x` (under `hτ` and `hP`), then any
-exponent `ℓ` nonzero at `ρ (permutationGL σ⁻¹) x` vanishes at
-`ρ (permutationGL (σ * swap i j)⁻¹) x`. -/
+/-- If $`\operatorname{permutationGL}(\operatorname{swap}(\sigma(i), \sigma(j)))` does not scale
+{lean}`x` (under {lean}`hτ` and {lean}`hP`), then any exponent {lean}`ℓ` nonzero at
+$`\rho(\operatorname{permutationGL}(\sigma^{-1}), x)` vanishes at
+$`\rho(\operatorname{permutationGL}((\sigma \cdot \operatorname{swap}(i, j))^{-1}), x)`. -/
 private theorem IsExponent.map_apply_permutationGL_mul_swap_inv_eq_zero
     [NoZeroSMulDivisors R W]
     {ξ : (Valued.v (R := K)).valuationSubring.valuation.dominantDiagSubmonoid m →* R}
@@ -153,8 +164,10 @@ private theorem IsExponent.map_apply_permutationGL_mul_swap_inv_eq_zero
     rw [Equiv.Perm.mul_swap_inv, Equiv.Perm.mul_apply, Equiv.swap_apply_self]
   rw [← h1, ← hinv]; exact h2
 
-/-- Unit-diagonal action on `ρ (GeneralLinearGroup.diagonal (stepTorus ϖ j)) (eI y)` for
-`y = ρ (permutationGL (σ * swap i j)⁻¹) x` when `permutationGL (swap (σ i) (σ j))` scales `x`. -/
+/-- Unit-diagonal action on
+$`\rho(\operatorname{diagonal}(\operatorname{stepTorus}(\varpi, j)), e_I(y))` for
+$`y = \rho(\operatorname{permutationGL}((\sigma \cdot \operatorname{swap}(i, j))^{-1}), x)` when
+$`\operatorname{permutationGL}(\operatorname{swap}(\sigma(i), \sigma(j)))` scales {lean}`x`. -/
 private theorem IsExponent.map_apply_diagGL_mulSingle_neg_inv_mul_mulSingle_diagGL_stepTorus_of_smul
     {ξ : (Valued.v (R := K)).valuationSubring.valuation.dominantDiagSubmonoid m →* R}
     {ξ' : (m → Kˣ) →* R}
@@ -216,8 +229,9 @@ private theorem IsExponent.map_apply_diagGL_mulSingle_neg_inv_mul_mulSingle_diag
     ← hℓ.map_apply_diagGL_of_valuation_eq (fun a b ↦ (hunit a).trans (hunit b).symm),
     hℓd, hξ _ hw_mono]
 
-/-- When `permutationGL (swap (σ i) (σ j))` scales `x`, the `I₁`-average drops out of the swapped
-functional `S` at `y = ρ (permutationGL (σ * swap i j)⁻¹) x`. -/
+/-- When $`\operatorname{permutationGL}(\operatorname{swap}(\sigma(i), \sigma(j)))` scales
+{lean}`x`, the $`I_1`-average drops out of the swapped functional $`S` at
+$`y = \rho(\operatorname{permutationGL}((\sigma \cdot \operatorname{swap}(i, j))^{-1}), x)`. -/
 private theorem IsExponent.map_apply_permutationGL_swap_smoothAverage_of_smul
     {ξ : (Valued.v (R := K)).valuationSubring.valuation.dominantDiagSubmonoid m →* R}
     {ℓ : V →ₗ[R] W}
@@ -240,8 +254,9 @@ private theorem IsExponent.map_apply_permutationGL_swap_smoothAverage_of_smul
     (fun r ↦ transvectionUnit_apply_permutationGL_mul_swap_inv_eq ρ hx hc hcov.ne (r := (r : K))
       (.inr ⟨ValuationSubring.valuation_le_one _ r, σ.lt_or_mul_swap_lt hcov.ne⟩))
 
-/-- Quadratic-relation identity at `y = ρ (permutationGL (σ * swap i j)⁻¹) x` when
-`permutationGL (swap (σ i) (σ j))` scales `x`. -/
+/-- Quadratic-relation identity at
+$`y = \rho(\operatorname{permutationGL}((\sigma \cdot \operatorname{swap}(i, j))^{-1}), x)` when
+$`\operatorname{permutationGL}(\operatorname{swap}(\sigma(i), \sigma(j)))` scales {lean}`x`. -/
 private theorem IsExponent.card_residueField_nsmul_apply_permutationGL_swap_stepTorus_of_smul
     [Finite (IsLocalRing.ResidueField (Valued.v (R := K)).valuationSubring)]
     {ξ : (Valued.v (R := K)).valuationSubring.valuation.dominantDiagSubmonoid m →* R}
@@ -286,12 +301,14 @@ private theorem IsExponent.card_residueField_nsmul_apply_permutationGL_swap_step
   simpa only [S, LinearMap.comp_apply, uOperator_apply, ← Nat.cast_smul_eq_nsmul R,
     Nat.cast_sub hpos, Nat.cast_one, eI, I₁, 𝒪] using hquad
 
-/-- **Sorting pro-`p` Iwahori exponents along adjacent swaps.** Given an `I₁`-fixed vector `x` on
-which unit diagonal matrices act by `τ` and `τ`-preserving permutations act by scalars, and a
-nonzero exponent `ℓ` at `x` for `normalizedTorusChar δ θ`, there exists a permutation `σ` with
-`Antitone (f ∘ σ)` and an exponent `ℓ'` for `normalizedTorusChar δ (θ ∘ σ)` not vanishing at
-`ρ (permutationGL σ⁻¹) x`, for any score `f : m → α` separating `θ i ϖ = θ j ϖ` and
-`θ i ϖ = q * θ j ϖ`. -/
+/-- *Sorting pro-$`p` Iwahori exponents along adjacent swaps.* Given an $`I_1`-fixed vector
+{lean}`x` on which unit diagonal matrices act by {lean}`τ` and {lean}`τ`-preserving permutations act
+by scalars, and a nonzero exponent {lean}`ℓ` at {lean}`x` for
+$`\operatorname{normalizedTorusChar}(\delta, \theta)`, there exists a permutation $`\sigma` with
+$`\operatorname{Antitone}(f \circ \sigma)` and an exponent $`\mathcal{l}'` for
+$`\operatorname{normalizedTorusChar}(\delta, \theta \circ \sigma)` not vanishing at
+$`\rho(\operatorname{permutationGL}(\sigma^{-1}), x)`, for any score $`f : m \to \alpha` separating
+$`\theta i \varpi = \theta j \varpi` and $`\theta(i, \varpi) = q \cdot \theta(j, \varpi)`. -/
 theorem IsExponent.exists_antitone_normalizedTorusChar
     [NoZeroSMulDivisors R W]
     [Finite (IsLocalRing.ResidueField (Valued.v (R := K)).valuationSubring)]
@@ -376,12 +393,15 @@ theorem IsExponent.exists_antitone_normalizedTorusChar
 
 end SwapSort
 
-/-- Over `ℂ`, given an `I₁`-fixed vector `x` (`hx`) on which unit diagonal matrices act by `τ`
-(`hτ`) and `τ`-preserving permutations act by scalars (`hP`), a base character `δ` trivial on units
-(`hδ_one`) with `q * δ ϖ = 1` (`hδ_unif`), and a nonzero pro-`p` Iwahori exponent `ℓ` at `x` for
-`normalizedTorusChar δ θ`, there exists `σ : Equiv.Perm m` with `i ↦ ‖(θ (σ i) ϖ : ℂ)‖`
-non-increasing and a pro-`p` Iwahori exponent `ℓ'` for `normalizedTorusChar δ (θ ∘ σ)` not
-vanishing at `ρ (permutationGL σ⁻¹) x`. -/
+/-- Over $`\mathbb{C}`, given an $`I_1`-fixed vector {lean}`x` ({lean}`hx`) on which unit diagonal
+matrices act by {lean}`τ` ({lean}`hτ`) and {lean}`τ`-preserving permutations act by scalars
+({lean}`hP`), a base character {lean}`δ` trivial on units ({lean}`hδ_one`) with
+$`q \cdot \delta(\varpi) = 1` ({lean}`hδ_unif`), and a nonzero pro-$`p` Iwahori exponent {lean}`ℓ`
+at {lean}`x` for $`\operatorname{normalizedTorusChar}(\delta, \theta)`, there exists $`\sigma` of
+type {name}`Equiv.Perm` $`m` with $`i \mapsto \|\theta(\sigma(i), \varpi)\|` non-increasing and a
+pro-$`p` Iwahori exponent $`\mathcal{l}'` for
+$`\operatorname{normalizedTorusChar}(\delta, \theta \circ \sigma)` not vanishing at
+$`\rho(\operatorname{permutationGL}(\sigma^{-1}), x)`. -/
 theorem IsExponent.exists_antitone_normalizedTorusChar_norm
     {K V W m : Type*} [Field K] [Valued K ℤᵐ⁰]
     [AddCommGroup V] [Module ℂ V] [AddCommGroup W] [Module ℂ W] [NoZeroSMulDivisors ℂ W]

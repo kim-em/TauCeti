@@ -11,6 +11,8 @@ public import TauCeti.LinearAlgebra.Dual.Opposite.Actions
 public import TauCeti.LinearAlgebra.Dual.Opposite.Finite
 import Mathlib.RingTheory.SimpleModule.Basic
 
+set_option doc.verso true
+
 /-!
 # Duals of arrow bimodules over division rings
 
@@ -18,8 +20,8 @@ The endpoints of an arrow may be different division rings. Each dual exchanges
 them. Taking the rings and the carrier in one universe lets us iterate both
 duals without identifying the endpoint rings.
 
-For an `(E,D)`-bimodule, the left dual takes values in `E` and the right dual
-in `D`. Evaluation into the right dual of the left dual is an isomorphism
+For an $`(E,D)`-bimodule, the left dual takes values in $`E` and the right dual
+in $`D`. Evaluation into the right dual of the left dual is an isomorphism
 under left finiteness alone. The other mixed evaluation uses right finiteness.
 
 ## Reference
@@ -265,8 +267,8 @@ theorem finiteRight_iff (e : X.Iso Y) : X.FiniteRight ↔ Y.FiniteRight := by
 
 end Iso
 
-/-- The left dual of `X` has left action by precomposition with the right
-action on `X`, and right action by multiplication on the values. -/
+/-- The left dual of {lean}`X` has left action by precomposition with the right
+action on {lean}`X`, and right action by multiplication on the values. -/
 abbrev leftDual (X : Arrow.{u}) : Arrow.{u} where
   left := X.right
   right := X.left
@@ -274,8 +276,8 @@ abbrev leftDual (X : Arrow.{u}) : Arrow.{u} where
   leftModule := OppositeDual.homModule X.right X.left X.carrier X.left
   commute := OppositeDual.homModule_smulCommClass X.right X.left X.carrier X.left X.leftᵐᵒᵖ
 
-/-- The right dual of `X` has left action by multiplication on the values,
-and right action by precomposition with the left action on `X`. -/
+/-- The right dual of {lean}`X` has left action by multiplication on the values,
+and right action by precomposition with the left action on {lean}`X`. -/
 abbrev rightDual (X : Arrow.{u}) : Arrow.{u} where
   left := X.right
   right := X.left
@@ -284,7 +286,7 @@ abbrev rightDual (X : Arrow.{u}) : Arrow.{u} where
   commute := OppositeDual.rightDualModule_smulCommClass X.left X.right X.carrier
 
 /-- The bundled right action on the dual precomposes with the original left action.
-The general `OppositeDual.rightDualModule_op_smul_apply` already supplies the simp rule. -/
+The general {name}`OppositeDual.rightDualModule_op_smul_apply` already supplies the simp rule. -/
 theorem rightDual_op_smul_apply (X : Arrow) (a : X.left) (ψ : X.rightDual.carrier)
     (x : X.carrier) :
     letI := X.rightDual.rightModule

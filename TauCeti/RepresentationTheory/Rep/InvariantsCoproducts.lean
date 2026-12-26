@@ -11,30 +11,37 @@ public import Mathlib.RepresentationTheory.Invariants
 import TauCeti.RepresentationTheory.Invariants
 import TauCeti.RepresentationTheory.Rep.Colimits
 import TauCeti.CategoryTheory.Limits.Shapes.Products
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariants commute with coproducts
 
-For a group `G` and a commutative ring `k`, Mathlib's functor `Rep.invariantsFunctor k G` of
-`G`-invariants preserves coproducts: the `G`-invariants of a direct sum of representations are the
-direct sum of the `G`-invariants. No hypothesis on `G` is needed.
+For a group $`G` and a commutative ring $`k`, Mathlib's functor {name}`Rep.invariantsFunctor`
+applied to $`k` and $`G` of $`G`-invariants preserves coproducts: the $`G`-invariants of a direct
+sum of representations are the direct sum of the $`G`-invariants. No hypothesis on $`G` is needed.
 
-The comparison map `⨁ j, (f j)^G → (∐ f)^G` is injective because the coproduct projections
-`Sigma.π f j` are equivariant and split the inclusions. It is surjective because a vector `x` of
-`∐ f` is a finite sum of vectors from the summands (`TauCeti.Rep.iSup_range_eq_top_of_isColimit`),
-so `x = ∑ j ∈ s, Sigma.ι f j (Sigma.π f j x)` for a finite set `s`
-(`Rep.sum_sigma_ι_π_apply_of_mem_iSup`, from `CategoryTheory.Limits.Sigma.ι_comp_sum_π_comp_ι`),
-and every component `Sigma.π f j x` of an invariant vector `x` is invariant.
+The comparison map $`\bigoplus_j f(j)^G \to (\coprod f)^G` is injective because the coproduct
+projections {name (full := CategoryTheory.Limits.Sigma.π)}`Sigma.π` applied to $`f` and $`j` are
+equivariant and split the inclusions. It is surjective because a vector $`x` of $`\coprod f` is a
+finite sum of vectors from the summands ({name}`TauCeti.Rep.iSup_range_eq_top_of_isColimit`), so
+$`x = \sum_{j \in s} \iota_j(\pi_j(x))` (with $`\iota_j` and $`\pi_j` the coproduct inclusions and
+projections of $`f`) for a finite set $`s` ({forward}`Rep.sum_sigma_ι_π_apply_of_mem_iSup`, from
+{name}`CategoryTheory.Limits.Sigma.ι_comp_sum_π_comp_ι`), and every component
+{name (full := CategoryTheory.Limits.Sigma.π)}`Sigma.π` applied to $`f`, $`j` and $`x` of an
+invariant vector $`x` is invariant.
 
 ## Main definitions
 
-* `Rep.sigmaInvariantsEquiv f`: the linear equivalence `⨁ j, (f j)^G ≃ₗ[k] (∐ f)^G` induced by
-  the coproduct inclusions.
+* {forward}`Rep.sigmaInvariantsEquiv` applied to $`f`: the linear equivalence
+  $`\bigoplus_j f(j)^G \simeq_{k} (\coprod f)^G` induced by the coproduct inclusions.
 
 ## Main results
 
-* `Rep.preservesColimitsOfShape_discrete_invariantsFunctor`: `Rep.invariantsFunctor k G`
-  preserves coproducts indexed by any type in the universe of the representations.
+* {forward}`Rep.preservesColimitsOfShape_discrete_invariantsFunctor`: {name}`Rep.invariantsFunctor`
+  applied to $`k` and $`G` preserves coproducts indexed by any type in the universe of the
+  representations.
 -/
 
 public section
@@ -51,8 +58,8 @@ section
 
 variable [DecidableEq α] (f : α → Rep.{w} k G)
 
-/-- A vector of `∐ f` in the span of the summands indexed by `t` is the sum of its components on
-those summands. -/
+/-- A vector of {lean}`∐ f` in the span of the summands indexed by {lean}`t` is the sum of its
+components on those summands. -/
 theorem sum_sigma_ι_π_apply_of_mem_iSup {t : Finset α} {x : (∐ f : Rep k G)}
     (hx : x ∈ ⨆ j ∈ t, LinearMap.range (Sigma.ι f j).hom.toLinearMap) :
     ∑ j ∈ t, (Sigma.ι f j).hom ((Sigma.π f j).hom x) = x := by
@@ -63,7 +70,7 @@ theorem sum_sigma_ι_π_apply_of_mem_iSup {t : Finset α} {x : (∐ f : Rep k G)
       simp [← Rep.comp_apply, Sigma.ι_comp_sum_π_comp_ι f hi]
   simpa [Representation.IntertwiningMap.sum_apply, sum_hom, hom_comp] using hle hx
 
-/-- The map `⨁ j, (f j)^G → (∐ f)^G` induced by the coproduct inclusions. -/
+/-- The map $`\bigoplus_j f(j)^G \to (\coprod f)^G` induced by the coproduct inclusions. -/
 noncomputable def sigmaInvariantsMap :
     (⨁ j, (f j).ρ.invariants) →ₗ[k] (∐ f).ρ.invariants :=
   toModule k α _ fun j ↦ ((invariantsFunctor k G).map (Sigma.ι f j)).hom
@@ -80,8 +87,8 @@ theorem coe_sigmaInvariantsMap_of (j : α) (v : (f j).ρ.invariants) :
       (Sigma.ι f j).hom v.val := by
   rw [← lof_eq_of k, coe_sigmaInvariantsMap_lof]
 
-/-- The coproduct projections recover the components: the `i`-th projection of the image of `d`
-is the `i`-th component of `d`. -/
+/-- The coproduct projections recover the components: the {lean}`i`-th projection of the image of
+{lean}`d` is the {lean}`i`-th component of {lean}`d`. -/
 @[simp]
 theorem sigma_π_sigmaInvariantsMap (d : ⨁ j, (f j).ρ.invariants) (i : α) :
     (Sigma.π f i).hom (sigmaInvariantsMap f d).val = (d i).val := by
@@ -113,8 +120,8 @@ theorem sigmaInvariantsMap_surjective : Function.Surjective (sigmaInvariantsMap 
   refine ⟨∑ j ∈ t, lof k α (fun j ↦ (f j).ρ.invariants) j ⟨_, hπ j⟩, Subtype.ext ?_⟩
   simpa using sum_sigma_ι_π_apply_of_mem_iSup f ht
 
-/-- **Invariants of a coproduct**: the coproduct inclusions induce a linear equivalence
-`⨁ j, (f j)^G ≃ₗ[k] (∐ f)^G`. -/
+/-- *Invariants of a coproduct*: the coproduct inclusions induce a linear equivalence
+$`\bigoplus_j f(j)^G \simeq_{k} (\coprod f)^G`. -/
 noncomputable def sigmaInvariantsEquiv : (⨁ j, (f j).ρ.invariants) ≃ₗ[k] (∐ f).ρ.invariants :=
   .ofBijective (sigmaInvariantsMap f)
     ⟨sigmaInvariantsMap_injective f, sigmaInvariantsMap_surjective f⟩
@@ -124,15 +131,16 @@ theorem sigmaInvariantsEquiv_apply (d : ⨁ j, (f j).ρ.invariants) :
     sigmaInvariantsEquiv f d = sigmaInvariantsMap f d :=
   LinearEquiv.ofBijective_apply _ _
 
-/-- The components of the preimage of an invariant vector `x` of `∐ f` are its images under the
-coproduct projections. -/
+/-- The components of the preimage of an invariant vector {lean}`x` of {lean}`∐ f` are its images
+under the coproduct projections. -/
 @[simp]
 theorem coe_sigmaInvariantsEquiv_symm_apply (x : (∐ f).ρ.invariants) (i : α) :
     ((sigmaInvariantsEquiv f).symm x i).val = (Sigma.π f i).hom x.val := by
   conv_rhs => rw [← (sigmaInvariantsEquiv f).apply_symm_apply x]
   rw [sigmaInvariantsEquiv_apply, sigma_π_sigmaInvariantsMap]
 
-/-- The `G`-invariants of a coproduct form a coproduct of the `G`-invariants of the summands. -/
+/-- The {lean}`G`-invariants of a coproduct form a coproduct of the {lean}`G`-invariants of the
+summands. -/
 noncomputable def isColimitInvariantsCofan :
     IsColimit (Cofan.mk ((invariantsFunctor k G).obj (∐ f))
       fun j ↦ (invariantsFunctor k G).map (Sigma.ι f j)) :=
@@ -148,7 +156,7 @@ noncomputable def isColimitInvariantsCofan :
 end
 
 variable (k G α) in
-/-- **Invariants preserve coproducts**: the functor of `G`-invariants preserves coproducts
+/-- *Invariants preserve coproducts*: the functor of {lean}`G`-invariants preserves coproducts
 indexed by any type in the universe of the representations. -/
 instance preservesColimitsOfShape_discrete_invariantsFunctor :
     PreservesColimitsOfShape (Discrete α) (invariantsFunctor.{w} k G) := by

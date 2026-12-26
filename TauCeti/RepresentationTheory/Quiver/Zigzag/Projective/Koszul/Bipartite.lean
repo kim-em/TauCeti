@@ -10,47 +10,50 @@ public import TauCeti.RepresentationTheory.Quiver.Preprojective.Signless.KoszulC
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.GraphOrientation
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Projective.Koszul.Resolution
 import Mathlib.Combinatorics.SimpleGraph.Acyclic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Koszul resolutions of zigzag simples from the preprojective Koszul complex
 
-Let `G` be a finite simple graph and `Q` an orientation of `G`. The zigzag Koszul resolution
-`TauCeti.zigzagKoszulResolution` of the graded simple modules `S_v` of the zigzag algebra `Z(G)`
-exists as soon as the Koszul complexes `0 → e_w Π → ⨁_{j ∼ w} e_j Π` of the **signless**
-preprojective algebra `Π` of the doubled graph, the quadratic dual of `Z(G)`, are exact at their
-left ends. The Etingof--Eu Koszulity theorem is instead a statement about the **signed**
-preprojective algebra `Π_k(Q)`: its left Koszul differentials `y ↦ (b* y)_b` are injective.
+Let $`G` be a finite simple graph and $`Q` an orientation of $`G`. The zigzag Koszul resolution
+{name}`TauCeti.zigzagKoszulResolution` of the graded simple modules $`S_v` of the zigzag algebra
+$`Z(G)` exists as soon as the Koszul complexes $`0 \to e_w \Pi \to \bigoplus_{j \sim w} e_j \Pi` of
+the *signless* preprojective algebra $`\Pi` of the doubled graph, the quadratic dual of $`Z(G)`, are
+exact at their left ends. The Etingof--Eu Koszulity theorem is instead a statement about the
+*signed* preprojective algebra $`\Pi_k(Q)`: its left Koszul differentials $`y \mapsto (b^* y)_b` are
+injective.
 
 For a bipartite graph the two algebras agree: a colouring identifies the doubled graph with the
-symmetrification of `Q`, and then rescales each arrow of `Q` by the sign of the colour of its head
-(`TauCeti.symmetrifySignlessPreprojectiveAlgebraEquiv`). This identification fixes the vertex
+symmetrification of $`Q`, and then rescales each arrow of $`Q` by the sign of the colour of its head
+({name}`TauCeti.symmetrifySignlessPreprojectiveAlgebraEquiv`). This identification fixes the vertex
 idempotents and carries each doubled arrow to a unit multiple of the corresponding arrow, so it
-transports left-end exactness from `Π_k(Q)` to the signless algebra. Hence, for a bipartite graph,
-injectivity of the left Koszul differentials of `Π_k(Q)` gives linear resolutions of all the
-zigzag simples. Every acyclic graph is bipartite, and every connected graph which is not a tree
+transports left-end exactness from $`\Pi_k(Q)` to the signless algebra. Hence, for a bipartite
+graph, injectivity of the left Koszul differentials of $`\Pi_k(Q)` gives linear resolutions of all
+the zigzag simples. Every acyclic graph is bipartite, and every connected graph which is not a tree
 already has such resolutions
-(`TauCeti.exists_isLinear_gradedProjectiveResolution_zigzagGradedSimple_of_not_isAcyclic`), so for
-a connected graph Koszulity of `Π_k(Q)` for one orientation implies Koszulity of `Z(G)`.
+({name}`TauCeti.exists_isLinear_gradedProjectiveResolution_zigzagGradedSimple_of_not_isAcyclic`), so
+for a connected graph Koszulity of $`\Pi_k(Q)` for one orientation implies Koszulity of $`Z(G)`.
 
 ## Main results
 
-* `TauCeti.forall_signlessPreprojectiveMk_ofArrow_reverse_mul_eq_zero_iff_of_coloring`: for a
-  two-coloured graph, left-end exactness of the preprojective Koszul complex of any orientation
-  at `w` gives left-end exactness of the signless Koszul complex of the doubled graph at `w`.
-* `TauCeti.exists_isLinear_gradedProjectiveResolution_zigzagGradedSimple_of_coloring`: for a
-  two-coloured graph, if the left Koszul differentials of `Π_k(Q)` are injective, every graded
-  zigzag simple has a linear resolution.
-The same result for every connected graph is
-`exists_isLinear_gradedProjectiveResolution_zigzagGradedSimple_of_preprojectiveKoszulLeft_injective`
+* {forward}`TauCeti.forall_signlessPreprojectiveMk_ofArrow_reverse_mul_eq_zero_iff_of_coloring`: for
+  a two-coloured graph, left-end exactness of the preprojective Koszul complex of any orientation at
+  $`w` gives left-end exactness of the signless Koszul complex of the doubled graph at $`w`.
+* {forward}`TauCeti.exists_isLinear_gradedProjectiveResolution_zigzagGradedSimple_of_coloring`: for
+  a two-coloured graph, if the left Koszul differentials of $`\Pi_k(Q)` are injective, every graded
+  zigzag simple has a linear resolution. The same result for every connected graph is
+  {forward (full := TauCeti.exists_isLinear_gradedProjectiveResolution_zigzagGradedSimple_of_preprojectiveKoszulLeft_injective)}`exists_isLinear_gradedProjectiveResolution_zigzagGradedSimple_of_preprojectiveKoszulLeft_injective`
 
 ## References
 
-* R. S. Huerfano and M. Khovanov, *A category for the adjoint representation*, J. Algebra 246
+* R. S. Huerfano and M. Khovanov, _A category for the adjoint representation_, J. Algebra 246
   (2001), Section 3, for the quadratic dual of the zigzag algebra and its comparison with the
   preprojective algebra of a bipartite graph.
-* P. Etingof and C.-H. Eu, *Koszulity and the Hilbert series of preprojective algebras*, Math.
-  Res. Lett. 14 (2007), Sections 2 and 3, for the vertex Koszul complexes of `Π_k(Q)`.
-* A. Beilinson, V. Ginzburg and W. Soergel, *Koszul duality patterns in representation theory*,
+* P. Etingof and C.-H. Eu, _Koszulity and the Hilbert series of preprojective algebras_, Math.
+  Res. Lett. 14 (2007), Sections 2 and 3, for the vertex Koszul complexes of $`\Pi_k(Q)`.
+* A. Beilinson, V. Ginzburg and W. Soergel, _Koszul duality patterns in representation theory_,
   J. Amer. Math. Soc. 9 (1996), Section 2, for Koszulity in terms of linear resolutions.
 -/
 
@@ -70,11 +73,11 @@ section LeftEnd
 
 variable [CommRing k] [Finite V] [∀ v, Fintype (G.neighborSet v)]
 
-/-- **Exactness of the signless Koszul complex at its left end, for a bipartite graph.** Let `C`
-be a two-colouring of `G` and `o` any orientation of `G`. If the Koszul complex of the
-preprojective algebra `Π_k(o)` is exact at its left end at `w`, then so is the Koszul complex of
-the signless algebra `Π` of the doubled graph: for `y ∈ e_w Π`, `b* y = 0` for every arrow `b`
-into `w` exactly when `y = 0`. -/
+/-- *Exactness of the signless Koszul complex at its left end, for a bipartite graph.* Let {lean}`C`
+be a two-colouring of {lean}`G` and {lean}`o` any orientation of {lean}`G`. If the Koszul complex of
+the preprojective algebra $`\Pi_k(o)` is exact at its left end at {lean}`w`, then so is the Koszul
+complex of the signless algebra $`\Pi` of the doubled graph: for $`y \in e_w \Pi`,
+{forward_lean}`b* y = 0` for every arrow $`b` into {lean}`w` exactly when $`y = 0`. -/
 theorem forall_signlessPreprojectiveMk_ofArrow_reverse_mul_eq_zero_iff_of_coloring
     (C : G.Coloring Bool) (o : Orientation G) (w : V)
     (hw : ∀ y : preprojectiveAlgebra k (OrientedQuiver G o),
@@ -130,12 +133,12 @@ section Resolution
 
 variable [Field k] [Finite V]
 
-/-- **The zigzag simples of a bipartite graph have linear resolutions when the preprojective
-algebra is Koszul.** Let `C` be a two-colouring of a finite simple graph `G` and `o` an orientation
-of `G` whose preprojective algebra has injective left Koszul differentials
-`y ↦ (b* y)_b` at every vertex. Then every graded simple module `S_v` of the zigzag algebra,
-concentrated in degree zero, has a linear graded projective resolution, namely
-`TauCeti.zigzagKoszulResolution`. -/
+/-- *The zigzag simples of a bipartite graph have linear resolutions when the preprojective algebra
+is Koszul.* Let {lean}`C` be a two-colouring of a finite simple graph {lean}`G` and {lean}`o` an
+orientation of {lean}`G` whose preprojective algebra has injective left Koszul differentials
+$`y \mapsto (b^* y)_b` at every vertex. Then every graded simple module $`S_v` of the zigzag
+algebra, concentrated in degree zero, has a linear graded projective resolution, namely
+{name}`TauCeti.zigzagKoszulResolution`. -/
 theorem exists_isLinear_gradedProjectiveResolution_zigzagGradedSimple_of_coloring
     (C : G.Coloring Bool) (o : Orientation G)
     (ho : ∀ v : OrientedQuiver G o, Function.Injective (preprojectiveKoszulLeft k v)) (v : V) :
@@ -151,12 +154,12 @@ theorem exists_isLinear_gradedProjectiveResolution_zigzagGradedSimple_of_colorin
       ((preprojectiveKoszulLeft_injective_iff k _).1 (ho _)) hy).1 h
   exact ⟨zigzagKoszulResolution k G hinj v, isLinear_zigzagKoszulResolution k G hinj v⟩
 
-/-- **Koszulity of the preprojective algebra gives Koszulity of the zigzag algebra.** Let `G` be a
-finite preconnected simple graph and `o` an orientation of `G` whose preprojective algebra has
-injective left Koszul differentials `y ↦ (b* y)_b` at every vertex. Then every graded simple
-module `S_v` of the zigzag algebra, concentrated in degree zero, has a linear graded projective
-resolution. An acyclic graph is two-coloured, and a graph which is not acyclic needs no hypothesis
-on `o`. -/
+/-- *Koszulity of the preprojective algebra gives Koszulity of the zigzag algebra.* Let {lean}`G` be
+a finite preconnected simple graph and {lean}`o` an orientation of {lean}`G` whose preprojective
+algebra has injective left Koszul differentials $`y \mapsto (b^* y)_b` at every vertex. Then every
+graded simple module $`S_v` of the zigzag algebra, concentrated in degree zero, has a linear graded
+projective resolution. An acyclic graph is two-coloured, and a graph which is not acyclic needs no
+hypothesis on {lean}`o`. -/
 theorem
 exists_isLinear_gradedProjectiveResolution_zigzagGradedSimple_of_preprojectiveKoszulLeft_injective
     (hG : G.Preconnected) (o : Orientation G)

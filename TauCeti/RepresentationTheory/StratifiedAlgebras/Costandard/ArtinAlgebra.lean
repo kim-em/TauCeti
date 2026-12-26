@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Module.Injective.Envelope.ArtinAlgebra
 public import TauCeti.RepresentationTheory.StratifiedAlgebras.Costandard.Basic
 
+set_option doc.verso true
+
 /-!
 # Finite length of costandards over Artin algebras
 

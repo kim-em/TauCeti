@@ -8,23 +8,27 @@ module
 public import TauCeti.RepresentationTheory.ClassicalGroups.Differential.Analytic
 public import TauCeti.RepresentationTheory.SU2.HolomorphicExtension
 import TauCeti.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The differential of the holomorphic symmetric-power extension
 
-The holomorphic `GL₂(ℂ)` extension of the continuous `SU(2)` symmetric-power model has the same
-differential as the algebraic symmetric-power representation in the model's weight basis.
+The holomorphic $`\operatorname{GL}_2(\mathbb{C})` extension of the continuous
+$`\operatorname{SU}(2)` symmetric-power model has the same differential as the algebraic
+symmetric-power representation in the model's weight basis.
 
 ## Main results
 
-* `TauCeti.SU2.mvfderiv_symPowerHolomorphicExtension_one`: the analytic derivative of the actual
-  operator-valued extension agrees with its algebraic differential.
+* {forward}`TauCeti.SU2.mvfderiv_symPowerHolomorphicExtension_one`: the analytic derivative of the
+  actual operator-valued extension agrees with its algebraic differential.
 
 ## References
 
-* B. C. Hall, *Lie Groups, Lie Algebras, and Representations*, 2nd ed., Springer GTM 222 (2015),
+* B. C. Hall, _Lie Groups, Lie Algebras, and Representations_, 2nd ed., Springer GTM 222 (2015),
   §3.5, Theorem 3.28: the differential of a Lie-group homomorphism at the identity.
-* T. Bröcker and T. tom Dieck, *Representations of Compact Lie Groups*, Springer GTM 98 (1985),
+* T. Bröcker and T. tom Dieck, _Representations of Compact Lie Groups_, Springer GTM 98 (1985),
   Chapter III, §8, Propositions (8.6)–(8.7), pp.154–155: holomorphic extensions and the
   classical complexifications.
 -/

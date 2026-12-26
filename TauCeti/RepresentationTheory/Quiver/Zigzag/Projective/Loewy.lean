@@ -7,21 +7,23 @@ module
 
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Projective.Radical
 
+set_option doc.verso true
+
 /-!
 # The simple factors of zigzag vertex projectives
 
 For a finite simple graph without isolated vertices, the head and socle of the left vertex
-projective `P_i = Z e_i` are isomorphic. Its middle Loewy layer is the direct product of the
-heads at the neighbours of `i`. These are isomorphisms of modules over the zigzag algebra,
+projective $`P_i = Z e_i` are isomorphic. Its middle Loewy layer is the direct product of the
+heads at the neighbours of $`i`. These are isomorphisms of modules over the zigzag algebra,
 so they identify the simple factors, not merely their dimensions.
 
-With later-factor-first multiplication the arrow `i → j` belongs to `P_i` and carries the
-simple at `j` in the middle layer. The head and socle carry the simple at `i`.
+With later-factor-first multiplication the arrow $`i \to j` belongs to $`P_i` and carries the
+simple at $`j` in the middle layer. The head and socle carry the simple at $`i`.
 
 ## References
 
-* R. Huerfano and M. Khovanov, *A category for the adjoint representation*, Section 3.
-* M. Ehrig and D. Tubbenhauer, *Algebraic properties of zigzag algebras*, equation (2-1)
+* R. Huerfano and M. Khovanov, _A category for the adjoint representation_, Section 3.
+* M. Ehrig and D. Tubbenhauer, _Algebraic properties of zigzag algebras_, equation (2-1)
   and Proposition 2.8.
 -/
 
@@ -117,8 +119,8 @@ theorem zigzagProjectiveMulVolume_surjective (i : V) :
   rw [coe_projective_smul] at hcoe
   simpa only [coe_zigzagProjectiveVolume] using hcoe
 
-/-- The head `P_i / J P_i` is isomorphic to the socle `J² P_i`. The isomorphism is induced
-by right multiplication by the volume at `i`. -/
+/-- The head $`P_i / J P_i` is isomorphic to the socle $`J^2 P_i`. The isomorphism is induced
+by right multiplication by the volume at {lean}`i`. -/
 noncomputable def zigzagProjectiveHeadEquivSocle (i : V) : H i 0 ≃ₗ[Z] R i 2 :=
   (Submodule.quotEquivOfEq _ _ (zigzagProjectiveMulVolume_ker k G hns i).symm).trans
     ((zigzagProjectiveMulVolume k G hns i).quotKerEquivOfSurjective
@@ -261,7 +263,7 @@ private theorem middleToSocles_surjective (i : V) :
   simpa only [smul_ite, smul_zero, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
     using hc l
 
-/-- The middle Loewy layer of `P_i` is the product of the simple heads at its neighbours.
+/-- The middle Loewy layer of $`P_i` is the product of the simple heads at its neighbours.
 The isomorphism sends an outgoing arrow to the generator of the head at its target. -/
 noncomputable def zigzagProjectiveMiddleEquivNeighborHeads (i : V) :
     H i 1 ≃ₗ[Z] ((j : G.neighborSet i) → H j.val 0) :=
@@ -274,7 +276,7 @@ noncomputable def zigzagProjectiveMiddleEquivNeighborHeads (i : V) :
 noncomputable def zigzagProjectiveHeadGenerator (i : V) : H i 0 :=
   Submodule.Quotient.mk ⟨zigzagProjectiveGenerator k G i, by simp⟩
 
-/-- The class of the arrow `i → j` in the middle Loewy layer of `P_i`. -/
+/-- The class of the arrow $`i \to j` in the middle Loewy layer of $`P_i`. -/
 noncomputable def zigzagProjectiveMiddleArrow (i : V) (j : G.neighborSet i) : H i 1 :=
   Submodule.Quotient.mk (radicalArrow k G hns i j)
 
@@ -287,8 +289,8 @@ theorem zigzagProjectiveHeadEquivSocle_generator (i : V) :
   simp only [zigzagProjectiveHeadGenerator, zigzagProjectiveHeadEquivSocle_mk,
     zigzagProjectiveHeadCoeff_generator, one_smul, coe_zigzagProjectiveVolume]
 
-/-- On a representative of the middle layer, the component at `j`, identified with its
-socle, is the coefficient of the outgoing arrow `i → j` times the volume at `j`. -/
+/-- On a representative of the middle layer, the component at {lean}`j`, identified with its
+socle, is the coefficient of the outgoing arrow $`i \to j` times the volume at {lean}`j`. -/
 @[simp]
 theorem zigzagProjectiveMiddleEquivNeighborHeads_mk (i : V) (x : R i 1)
     (j : G.neighborSet i) :
@@ -322,8 +324,8 @@ theorem zigzagProjectiveMiddleEquivNeighborHeads_arrow (i : V) (j l : G.neighbor
 
 include hns
 
-/-- Every zigzag algebra element acts on the simple head at `i` by its vertex coefficient
-at `i`. In particular, this identifies which vertex simple each Loewy factor carries. -/
+/-- Every zigzag algebra element acts on the simple head at {lean}`i` by its vertex coefficient
+at {lean}`i`. In particular, this identifies which vertex simple each Loewy factor carries. -/
 theorem zigzagProjectiveHead_smul (i : V) (z : Z) (x : H i 0) :
     z • x = zigzagTrivialCoeff k G z (vertex G i) • x := by
   let e := zigzagProjectiveHeadEquivSocle k G hns i

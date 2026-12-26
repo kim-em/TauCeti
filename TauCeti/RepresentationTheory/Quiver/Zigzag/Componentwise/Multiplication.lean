@@ -8,6 +8,8 @@ module
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Multiplication
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Componentwise.Decomposition
 
+set_option doc.verso true
+
 /-!
 # Multiplication in the componentwise zigzag algebra
 
@@ -129,7 +131,7 @@ theorem zigzagBasisMul_eq_none_of_ne_component {C D : G.ConnectedComponent} (h :
 
 /-- The complete multiplication table of the public zigzag algebra. Every
 product of vertex, dart and volume basis vectors is either another basis
-vector, with index prescribed by `zigzagBasisMul`, or zero. This includes
+vector, with index prescribed by {name}`zigzagBasisMul`, or zero. This includes
 the square-zero volume at each isolated vertex. -/
 @[simp]
 theorem zigzagAlgebraBasis_mul (b c : ZigzagBasisIndex G) :

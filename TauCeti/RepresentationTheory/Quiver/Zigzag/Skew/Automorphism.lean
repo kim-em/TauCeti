@@ -9,58 +9,66 @@ public import TauCeti.RepresentationTheory.Quiver.SemisimpleQuotient
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Skew.Cohomology
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Skew.Grading
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Skew.Multiplication
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isomorphisms of skew-zigzag algebras up to graph automorphisms
 
-Two skew-zigzag parameters `c` and `c'` of a finite simple graph `G` are gauge equivalent,
-equivalently have the same class in `H¹(G, kˣ)`, exactly when their relation quotients are
+Two skew-zigzag parameters $`c` and $`c'` of a finite simple graph $`G` are gauge equivalent,
+equivalently have the same class in $`H^1(G, k^x)`, exactly when their relation quotients are
 isomorphic by an isomorphism fixing every vertex idempotent
-(`TauCeti.SkewZigzagParameter.cohomologyClass_eq_iff_exists_vertexFixing_algEquiv`). This file
+({name}`TauCeti.SkewZigzagParameter.cohomologyClass_eq_iff_exists_vertexFixing_algEquiv`). This file
 drops the requirement that the vertex idempotents be fixed: isomorphisms which only permute them are
-classified by the gauge classes modulo the automorphisms of `G`, that is by the orbits of
-`Aut(G)` on `H¹(G, kˣ)`.
+classified by the gauge classes modulo the automorphisms of $`G`, that is by the orbits of
+$`\operatorname{Aut}(G)` on $`H^1(G, k^x)`.
 
-An algebra isomorphism `φ : Z_k(G, c) ≃ Z_k(G, c')` with `φ(e_i) = e_{σ i}` for a permutation `σ` of
-the vertices maps the corner `e_j Z e_i` onto the corner `e_{σ j} Z e_{σ i}`. For distinct vertices
-this corner is nonzero exactly when `i` and `j` are adjacent: it contains the arrow of an edge, and
-it vanishes otherwise. So `σ` is a graph automorphism, and composing `φ` with the inverse of the
-relabelling isomorphism `Z_k(G, c) ≃ Z_k(G, c.relabel σ)` gives a vertex-fixing isomorphism
-`Z_k(G, c.relabel σ) ≃ Z_k(G, c')`, which forces `c.relabel σ` and `c'` to be gauge equivalent.
+An algebra isomorphism $`\varphi : Z_k(G, c) \simeq Z_k(G, c')` with $`\varphi(e_i) = e_{\sigma i}`
+for a permutation $`\sigma` of the vertices maps the corner $`e_j Z e_i` onto the corner
+$`e_{\sigma j} Z e_{\sigma i}`. For distinct vertices this corner is nonzero exactly when $`i` and
+$`j` are adjacent: it contains the arrow of an edge, and it vanishes otherwise. So $`\sigma` is a
+graph automorphism, and composing $`\varphi` with the inverse of the relabelling isomorphism
+$`Z_k(G, c) \simeq Z_k(G, \operatorname{relabel}(c, \sigma))` gives a vertex-fixing isomorphism
+$`Z_k(G, \operatorname{relabel}(c, \sigma)) \simeq Z_k(G, c')`, which forces
+$`\operatorname{relabel}(c, \sigma)` and $`c'` to be gauge equivalent.
 
 When the coefficient ring has only trivial idempotents, an isomorphism which maps every vertex
-idempotent into their span automatically permutes them. The images `φ(e_i)` are nonzero orthogonal
-idempotents in that span. Their vertex coordinates lie in the product algebra `V → k`, where an
-idempotent is the indicator function of a set of vertices. The sets attached to the `e_i` are then
-nonempty, pairwise disjoint and as many as the vertices, hence singletons.
-These results classify vertex-permuting and vertex-span-preserving algebra isomorphisms; they do
-not assert a classification of arbitrary graded isomorphisms.
+idempotent into their span automatically permutes them. The images $`\varphi(e_i)` are nonzero
+orthogonal idempotents in that span. Their vertex coordinates lie in the product algebra $`V \to k`,
+where an idempotent is the indicator function of a set of vertices. The sets attached to the $`e_i`
+are then nonempty, pairwise disjoint and as many as the vertices, hence singletons. These results
+classify vertex-permuting and vertex-span-preserving algebra isomorphisms; they do not assert a
+classification of arbitrary graded isomorphisms.
 
 ## Main results
 
-* `AlgEquiv.adj_iff_of_vertexPermuting`: the permutation of the vertices induced by an isomorphism
-  of skew-zigzag relation quotients is a graph automorphism.
-* `AlgEquiv.exists_iso_isGaugeEquivalent_relabel_of_vertexPermuting`: an isomorphism permuting the
-  vertex idempotents by `σ` makes `σ` a graph automorphism along which the relabelled parameter is
-  gauge equivalent to the target parameter.
-* `AlgEquiv.exists_equiv_apply_vertexIdempotent_of_mem_span`: over a ring with only trivial
+* {forward}`AlgEquiv.adj_iff_of_vertexPermuting`: the permutation of the vertices induced by an
+  isomorphism of skew-zigzag relation quotients is a graph automorphism.
+* {forward}`AlgEquiv.exists_iso_isGaugeEquivalent_relabel_of_vertexPermuting`: an isomorphism
+  permuting the vertex idempotents by $`\sigma` makes $`\sigma` a graph automorphism along which the
+  relabelled parameter is gauge equivalent to the target parameter.
+* {forward}`AlgEquiv.exists_equiv_apply_vertexIdempotent_of_mem_span`: over a ring with only trivial
   idempotents, an isomorphism mapping the vertex idempotents into their span permutes them.
-* `TauCeti.SkewZigzagParameter.exists_isGaugeEquivalent_relabel_iff_exists_vertexPermuting_algEquiv`
-  and `exists_isGaugeEquivalent_relabel_iff_exists_algEquiv_mem_span`: the relation quotients are
-  isomorphic by an isomorphism permuting the vertex idempotents, or over a ring with only trivial
-  idempotents by one preserving their span, exactly when the parameters are gauge equivalent up to a
-  graph automorphism.
-* `exists_isGaugeEquivalent_relabel_iff_exists_algEquiv_vertexImages_mem_grade_zero`, in the same
-  namespace: the span criterion expressed using the quotient's degree-zero piece.
-* `exists_firstCohomologyRelabel_eq_iff_exists_vertexPermuting_algEquiv` and
-  `exists_firstCohomologyRelabel_eq_iff_exists_algEquiv_mem_span`, in the same namespace: the same
-  classification by the orbits of the graph automorphisms on `H¹(G, kˣ)`.
+* {forward}`TauCeti.SkewZigzagParameter.exists_isGaugeEquivalent_relabel_iff_exists_vertexPermuting_algEquiv`
+  and
+  {forward (full := TauCeti.SkewZigzagParameter.exists_isGaugeEquivalent_relabel_iff_exists_algEquiv_mem_span)}`exists_isGaugeEquivalent_relabel_iff_exists_algEquiv_mem_span`:
+  the relation quotients are isomorphic by an isomorphism permuting the vertex idempotents, or over
+  a ring with only trivial idempotents by one preserving their span, exactly when the parameters are
+  gauge equivalent up to a graph automorphism.
+* {forward (full := TauCeti.SkewZigzagParameter.exists_isGaugeEquivalent_relabel_iff_exists_algEquiv_vertexImages_mem_grade_zero)}`exists_isGaugeEquivalent_relabel_iff_exists_algEquiv_vertexImages_mem_grade_zero`,
+  in the same namespace: the span criterion expressed using the quotient's degree-zero piece.
+* {forward (full := TauCeti.SkewZigzagParameter.exists_firstCohomologyRelabel_eq_iff_exists_vertexPermuting_algEquiv)}`exists_firstCohomologyRelabel_eq_iff_exists_vertexPermuting_algEquiv`
+  and
+  {forward (full := TauCeti.SkewZigzagParameter.exists_firstCohomologyRelabel_eq_iff_exists_algEquiv_mem_span)}`exists_firstCohomologyRelabel_eq_iff_exists_algEquiv_mem_span`,
+  in the same namespace: the same classification by the orbits of the graph automorphisms on
+  $`H^1(G, k^x)`.
 
 ## References
 
-C. Couture, *Skew-Zigzag Algebras*, Section 4, Theorem 4.12, https://arxiv.org/abs/1509.08405,
+C. Couture, _Skew-Zigzag Algebras_, Section 4, Theorem 4.12, https://arxiv.org/abs/1509.08405,
 which identifies the graded isomorphism classes of skew-zigzag algebras with the orbits of the
-graph automorphisms on the graph cohomology `H¹(G, kˣ)`.
+graph automorphisms on the graph cohomology $`H^1(G, k^x)`.
 -/
 
 public section
@@ -100,7 +108,8 @@ private noncomputable def skewTrivialCoeff :
     trivialCoeff_eq_zero_of_isSkewZigzagRelator hx
 
 variable (c) in
-/-- The vertex idempotent at `i` has coefficient one at `i` and zero at every other vertex. -/
+/-- The vertex idempotent at {lean}`i` has coefficient one at {lean}`i` and zero at every other
+vertex. -/
 private theorem skewTrivialCoeff_vertexIdempotent [DecidableEq V] (i j : V) :
     skewTrivialCoeff c (skewZigzagMk k G c (vertexIdempotent k (vertex G i))) (vertex G j) =
       if i = j then 1 else 0 := by
@@ -111,9 +120,9 @@ private theorem skewTrivialCoeff_vertexIdempotent [DecidableEq V] (i j : V) :
 
 /-! ### Isomorphisms permuting the vertex idempotents -/
 
-/-- **An isomorphism permuting the vertex idempotents preserves adjacency.** If an algebra
-isomorphism between skew-zigzag relation quotients sends each vertex idempotent `e_i` to `e_{σ i}`
-for an injective `σ`, then `σ` maps edges to edges. -/
+/-- *An isomorphism permuting the vertex idempotents preserves adjacency.* If an algebra isomorphism
+between skew-zigzag relation quotients sends each vertex idempotent $`e_i` to $`e_{\sigma i}` for an
+injective {lean}`σ`, then {lean}`σ` maps edges to edges. -/
 private theorem adj_of_vertexPermuting [Nontrivial k]
     (φ : skewZigzagQuotient k G c ≃ₐ[k] skewZigzagQuotient k G c') {σ : V → V}
     (hσ : Function.Injective σ)
@@ -128,9 +137,9 @@ private theorem adj_of_vertexPermuting [Nontrivial k]
     map_eq_zero_iff φ φ.injective] at hcorner
   exact skewZigzagMk_ofArrow_ne_zero k G c _ hcorner
 
-/-- **The vertex permutation of an isomorphism is a graph automorphism.** If an algebra isomorphism
-between skew-zigzag relation quotients sends each vertex idempotent `e_i` to `e_{σ i}`, then `σ`
-preserves and reflects adjacency. -/
+/-- *The vertex permutation of an isomorphism is a graph automorphism.* If an algebra isomorphism
+between skew-zigzag relation quotients sends each vertex idempotent $`e_i` to $`e_{\sigma i}`, then
+{lean}`σ` preserves and reflects adjacency. -/
 theorem _root_.AlgEquiv.adj_iff_of_vertexPermuting [Nontrivial k]
     (φ : skewZigzagQuotient k G c ≃ₐ[k] skewZigzagQuotient k G c') (σ : V ≃ V)
     (hφ : ∀ i : V, φ (skewZigzagMk k G c (vertexIdempotent k (vertex G i))) =
@@ -142,10 +151,10 @@ theorem _root_.AlgEquiv.adj_iff_of_vertexPermuting [Nontrivial k]
     rw [AlgEquiv.symm_apply_eq, hφ, Equiv.apply_symm_apply]
   simpa using adj_of_vertexPermuting φ.symm σ.symm.injective hφsymm h
 
-/-- **An isomorphism permuting the vertex idempotents is a relabelling up to gauge.** If an algebra
-isomorphism between the skew-zigzag relation quotients of `c` and `c'` sends each vertex idempotent
-`e_i` to `e_{σ i}`, then `σ` is a graph automorphism, and relabelling `c` along it gives a parameter
-gauge equivalent to `c'`. -/
+/-- *An isomorphism permuting the vertex idempotents is a relabelling up to gauge.* If an algebra
+isomorphism between the skew-zigzag relation quotients of {lean}`c` and {lean}`c'` sends each vertex
+idempotent $`e_i` to $`e_{\sigma i}`, then {lean}`σ` is a graph automorphism, and relabelling
+{lean}`c` along it gives a parameter gauge equivalent to {lean}`c'`. -/
 theorem _root_.AlgEquiv.exists_iso_isGaugeEquivalent_relabel_of_vertexPermuting [Nontrivial k]
     (φ : skewZigzagQuotient k G c ≃ₐ[k] skewZigzagQuotient k G c') (σ : V ≃ V)
     (hφ : ∀ i : V, φ (skewZigzagMk k G c (vertexIdempotent k (vertex G i))) =
@@ -164,11 +173,10 @@ theorem _root_.AlgEquiv.exists_iso_isGaugeEquivalent_relabel_of_vertexPermuting 
       pathAlgebraEquiv_vertexIdempotent]
   rw [AlgEquiv.trans_apply, hsymm, hφ, RelIso.coe_fn_mk]
 
-/-- **An isomorphism preserving the span of the vertex idempotents permutes them.** If the
-coefficient ring has only trivial idempotents and an algebra isomorphism between skew-zigzag
-relation quotients maps each vertex idempotent into
-the span of the vertex idempotents, then it sends each `e_i` to `e_{σ i}` for a permutation `σ` of
-the vertices. -/
+/-- *An isomorphism preserving the span of the vertex idempotents permutes them.* If the coefficient
+ring has only trivial idempotents and an algebra isomorphism between skew-zigzag relation quotients
+maps each vertex idempotent into the span of the vertex idempotents, then it sends each $`e_i` to
+$`e_{\sigma i}` for a permutation $`\sigma` of the vertices. -/
 theorem _root_.AlgEquiv.exists_equiv_apply_vertexIdempotent_of_mem_span [Nontrivial k]
     (hidempotents : ∀ e : k, IsIdempotentElem e → e = 0 ∨ e = 1)
     (φ : skewZigzagQuotient k G c ≃ₐ[k] skewZigzagQuotient k G c')
@@ -231,10 +239,11 @@ theorem _root_.AlgEquiv.exists_equiv_apply_vertexIdempotent_of_mem_span [Nontriv
 
 namespace SkewZigzagParameter
 
-/-- **Gauge classes up to graph automorphisms are the isomorphism classes permuting the vertex
-idempotents.** Over a nontrivial commutative ring, a relabelling of `c` along a graph automorphism
-is gauge equivalent to `c'` exactly when the relation quotients of `c` and `c'` are isomorphic by an
-algebra isomorphism sending each vertex idempotent `e_i` to `e_{σ i}` for a permutation `σ`. -/
+/-- *Gauge classes up to graph automorphisms are the isomorphism classes permuting the vertex
+idempotents.* Over a nontrivial commutative ring, a relabelling of {lean}`c` along a graph
+automorphism is gauge equivalent to {lean}`c'` exactly when the relation quotients of {lean}`c` and
+{lean}`c'` are isomorphic by an algebra isomorphism sending each vertex idempotent $`e_i` to
+$`e_{\sigma i}` for a permutation $`\sigma`. -/
 theorem exists_isGaugeEquivalent_relabel_iff_exists_vertexPermuting_algEquiv [Nontrivial k] :
     (∃ τ : G ≃g G, (c.relabel τ).IsGaugeEquivalent c') ↔
       ∃ φ : skewZigzagQuotient k G c ≃ₐ[k] skewZigzagQuotient k G c', ∃ σ : V ≃ V,
@@ -248,11 +257,11 @@ theorem exists_isGaugeEquivalent_relabel_iff_exists_vertexPermuting_algEquiv [No
   · obtain ⟨τ, -, h⟩ := φ.exists_iso_isGaugeEquivalent_relabel_of_vertexPermuting σ hφ
     exact ⟨τ, h⟩
 
-/-- **Gauge classes up to graph automorphisms are the isomorphism classes preserving vertex span.**
-If the coefficient ring has only trivial idempotents, a relabelling of `c` along a graph
-automorphism is gauge equivalent to `c'` exactly when the relation quotients of `c` and `c'` are
-isomorphic by an algebra isomorphism mapping every
-vertex idempotent into the span of the vertex idempotents. -/
+/-- *Gauge classes up to graph automorphisms are the isomorphism classes preserving vertex span.* If
+the coefficient ring has only trivial idempotents, a relabelling of {lean}`c` along a graph
+automorphism is gauge equivalent to {lean}`c'` exactly when the relation quotients of {lean}`c` and
+{lean}`c'` are isomorphic by an algebra isomorphism mapping every vertex idempotent into the span of
+the vertex idempotents. -/
 theorem exists_isGaugeEquivalent_relabel_iff_exists_algEquiv_mem_span [Nontrivial k]
     (hidempotents : ∀ e : k, IsIdempotentElem e → e = 0 ∨ e = 1) :
     (∃ τ : G ≃g G, (c.relabel τ).IsGaugeEquivalent c') ↔
@@ -278,10 +287,10 @@ theorem exists_isGaugeEquivalent_relabel_iff_exists_algEquiv_vertexImages_mem_gr
   simpa only [skewZigzagGrade_zero_eq_span_range_vertexIdempotent] using
     exists_isGaugeEquivalent_relabel_iff_exists_algEquiv_mem_span hidempotents
 
-/-- **Couture's classification up to graph automorphisms, permuting form.** Over a nontrivial
-commutative ring, the cohomology classes of `c` and `c'` lie in one orbit of the graph automorphisms
-on `H¹(G, kˣ)` exactly when the relation quotients of `c` and `c'` are isomorphic by an algebra
-isomorphism permuting the vertex idempotents. -/
+/-- *Couture's classification up to graph automorphisms, permuting form.* Over a nontrivial
+commutative ring, the cohomology classes of {lean}`c` and {lean}`c'` lie in one orbit of the graph
+automorphisms on $`H^1(G, k^x)` exactly when the relation quotients of {lean}`c` and {lean}`c'` are
+isomorphic by an algebra isomorphism permuting the vertex idempotents. -/
 theorem exists_firstCohomologyRelabel_eq_iff_exists_vertexPermuting_algEquiv [Nontrivial k] :
     (∃ τ : G ≃g G,
         SimpleGraph.firstCohomologyRelabel kˣ τ (cohomologyClass k G c) = cohomologyClass k G c') ↔
@@ -291,11 +300,11 @@ theorem exists_firstCohomologyRelabel_eq_iff_exists_vertexPermuting_algEquiv [No
   simp_rw [← cohomologyClass_relabel, cohomologyClass_eq_iff]
   exact exists_isGaugeEquivalent_relabel_iff_exists_vertexPermuting_algEquiv
 
-/-- **Couture's classification up to graph automorphisms.** If the coefficient ring has only
-trivial idempotents, the cohomology classes of `c` and `c'` lie in one orbit of the graph
-automorphisms on `H¹(G, kˣ)` exactly when the
-relation quotients of `c` and `c'` are isomorphic by an algebra isomorphism mapping every vertex
-idempotent into the span of the vertex idempotents. -/
+/-- *Couture's classification up to graph automorphisms.* If the coefficient ring has only trivial
+idempotents, the cohomology classes of {lean}`c` and {lean}`c'` lie in one orbit of the graph
+automorphisms on $`H^1(G, k^x)` exactly when the relation quotients of {lean}`c` and {lean}`c'` are
+isomorphic by an algebra isomorphism mapping every vertex idempotent into the span of the vertex
+idempotents. -/
 theorem exists_firstCohomologyRelabel_eq_iff_exists_algEquiv_mem_span [Nontrivial k]
     (hidempotents : ∀ e : k, IsIdempotentElem e → e = 0 ∨ e = 1) :
     (∃ τ : G ≃g G,

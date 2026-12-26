@@ -7,71 +7,84 @@ module
 
 public import Mathlib.RepresentationTheory.Rep.Res
 public import Mathlib.RepresentationTheory.Invariants
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Intertwining maps along a homomorphism of monoids
 
-Mathlib's `Representation.IsIntertwiningMap` compares two representations of one and the same
-monoid. For a homomorphism `f : G →* H`, a linear map intertwining `ρ : Representation R G V` with
-`σ.comp f`, for `σ : Representation R H W`, is the same datum as a morphism of `G`-representations
-`M ⟶ Res(f)(N)`, and, when `f` is an isomorphism, also as a morphism `Res(f⁻¹)(M) ⟶ N` of
-`H`-representations. This file supplies those two adapters, the identity, composition and
-inversion lemmas for intertwining maps along a homomorphism of monoids, and the compatibility of
-such a map along an isomorphism of finite groups with the norms `∑ g, ρ g`.
+Mathlib's {name}`Representation.IsIntertwiningMap` compares two representations of one and the same
+monoid. For a homomorphism $`f : G \to H`, a linear map intertwining a representation $`\rho` of
+$`G` on $`V` over $`R` (a {name}`Representation`) with $`\sigma \circ f`, for a representation
+$`\sigma` of $`H` on $`W` over $`R`, is the same datum as a morphism of $`G`-representations
+$`M \longrightarrow \operatorname{Res}(f)(N)`, and, when $`f` is an isomorphism, also as a morphism
+$`\operatorname{Res}(f^{-1})(M) \longrightarrow N` of $`H`-representations. This file supplies those
+two adapters, the identity, composition and inversion lemmas for intertwining maps along a
+homomorphism of monoids, and the compatibility of such a map along an isomorphism of finite groups
+with the norms $`\sum_g \rho(g)`.
 
-These are the general representation-theoretic inputs of a change-of-group map in group homology
-and cohomology: `groupHomology.chainsMap` consumes the first adapter and
-`groupCohomology.cochainsMap` the second.
+These are the general representation-theoretic inputs of a change-of-group map in group homology and
+cohomology:
+{name (scope := "Mathlib.RepresentationTheory.Homological.GroupHomology.Functoriality")}`groupHomology.chainsMap`
+consumes the first adapter and
+{name (scope := "Mathlib.RepresentationTheory.Homological.GroupCohomology.Functoriality")}`groupCohomology.cochainsMap`
+the second.
 
 The file also records that restricting a trivial representation along a homomorphism of monoids
-gives a trivial representation, so that `Rep.res f A` carries an `IsTrivial` instance whenever `A`
-does.
+gives a trivial representation, so that {name}`Rep.res` applied to $`f` and $`A` carries an
+{name}`Rep.IsTrivial` instance whenever $`A` does.
 
 Restriction along composites agrees with successive restriction as an equality of functors,
 and restriction along a monoid isomorphism is an equivalence of representation categories.
 
 ## Main definitions
 
-* `Representation.IsIntertwiningMap.toRes`: an intertwining map along `f : G →* H` read as
-  a morphism `M ⟶ Res(f)(N)` of `G`-representations.
-* `Representation.IsIntertwiningMap.ofRes`: an intertwining map along an isomorphism
-  `e : G ≃* H` read as a morphism `Res(e⁻¹)(M) ⟶ N` of `H`-representations.
-* `MulEquiv.resFunctorEquiv`: the equivalence induced by restriction along a monoid isomorphism.
-* `Rep.resInclusionHom`: the identity of the restriction of a representation to a subgroup `K`,
-  as a morphism into the restriction to `K` of its restriction to a larger subgroup `L`.
+* {forward}`Representation.IsIntertwiningMap.toRes`: an intertwining map along $`f : G \to H` read
+  as a morphism $`M \longrightarrow \operatorname{Res}(f)(N)` of $`G`-representations.
+* {forward}`Representation.IsIntertwiningMap.ofRes`: an intertwining map along an isomorphism
+  $`e : G \simeq_{*} H` read as a morphism $`\operatorname{Res}(e^{-1})(M) \longrightarrow N` of
+  $`H`-representations.
+* {forward}`MulEquiv.resFunctorEquiv`: the equivalence induced by restriction along a monoid
+  isomorphism.
+* {forward}`Rep.resInclusionHom`: the identity of the restriction of a representation to a subgroup
+  $`K`, as a morphism into the restriction to $`K` of its restriction to a larger subgroup $`L`.
 
 ## Main results
 
-* `Rep.resMap_comp` and `Rep.resMap_eqToHom`: restriction of morphisms respects composition and
-  equality transports.
-* `MonoidHom.resFunctor_comp`: restriction along a composite is successive restriction.
-* `MonoidHom.resFunctor_id`: restriction along the identity is the identity functor.
-* `Representation.isTrivial_comp`: the restriction of a trivial representation along a
-  homomorphism of monoids is trivial; in particular `Rep.res f A` is trivial when `A` is.
-* `Representation.invariants_le_invariants_comp`: an invariant vector remains invariant under
-  restriction along any homomorphism of groups.
-* `Representation.isIntertwiningMap_conj`: the action of a group element intertwines the
+* {forward}`Rep.resMap_comp` and {forward}`Rep.resMap_eqToHom`: restriction of morphisms respects
+  composition and equality transports.
+* {forward}`MonoidHom.resFunctor_comp`: restriction along a composite is successive restriction.
+* {forward}`MonoidHom.resFunctor_id`: restriction along the identity is the identity functor.
+* {forward}`Representation.isTrivial_comp`: the restriction of a trivial representation along a
+  homomorphism of monoids is trivial; in particular {name}`Rep.res` applied to $`f` and $`A` is
+  trivial when $`A` is.
+* {forward}`Representation.invariants_le_invariants_comp`: an invariant vector remains invariant
+  under restriction along any homomorphism of groups.
+* {forward}`Representation.isIntertwiningMap_conj`: the action of a group element intertwines the
   representation with its conjugate.
-* `Representation.IsIntertwiningMap.trans` and `Representation.IsIntertwiningMap.symm`:
-  intertwining maps along homomorphisms of monoids compose, and invert along an isomorphism when
-  their linear part is an equivalence.
-* `Representation.IsIntertwiningMap.comp_norm`: an intertwining map along an isomorphism of
+* {forward}`Representation.IsIntertwiningMap.trans` and
+  {forward}`Representation.IsIntertwiningMap.symm`: intertwining maps along homomorphisms of monoids
+  compose, and invert along an isomorphism when their linear part is an equivalence.
+* {forward}`Representation.IsIntertwiningMap.comp_norm`: an intertwining map along an isomorphism of
   finite groups intertwines the two norms.
-* `Representation.IsIntertwiningMap.tensor`: the tensor product of two intertwining maps along
-  one homomorphism of monoids is intertwining along it.
-* `Rep.isIntertwiningMap_tensor_res`: restriction and tensor products are compatible along a
-  homomorphism of monoids.
-* `Rep.isIntertwiningMap_trivial`: the identity intertwines trivial representations along any
-  homomorphism of monoids.
-* `Representation.isIntertwiningMap_id`: the identity map of a representation is intertwining
-  along the identity isomorphism of its monoid.
-* `Rep.isIntertwiningMap_res`: the identity map is intertwining along `f` between a restricted
-  representation and the representation it restricts.
-* `Rep.isIntertwiningMap_hom_res`: the linear part of a morphism `M ⟶ Res(f)(N)` is intertwining
-  along `f`, the converse of `Representation.IsIntertwiningMap.toRes`.
-* `Rep.isIntertwiningMap_res_res` and `Rep.isIntertwiningMap_res_res_toRes_naturality`: the identity
-  map is intertwining between the restrictions along two factorisations of one homomorphism,
-  naturally in the representation.
+* {forward}`Representation.IsIntertwiningMap.tensor`: the tensor product of two intertwining maps
+  along one homomorphism of monoids is intertwining along it.
+* {forward}`Rep.isIntertwiningMap_tensor_res`: restriction and tensor products are compatible along
+  a homomorphism of monoids.
+* {forward}`Rep.isIntertwiningMap_trivial`: the identity intertwines trivial representations along
+  any homomorphism of monoids.
+* {forward}`Representation.isIntertwiningMap_id`: the identity map of a representation is
+  intertwining along the identity isomorphism of its monoid.
+* {forward}`Rep.isIntertwiningMap_res`: the identity map is intertwining along $`f` between a
+  restricted representation and the representation it restricts.
+* {forward}`Rep.isIntertwiningMap_hom_res`: the linear part of a morphism
+  $`M \longrightarrow \operatorname{Res}(f)(N)` is intertwining along $`f`, the converse of
+  {forward}`Representation.IsIntertwiningMap.toRes`.
+* {forward}`Rep.isIntertwiningMap_res_res` and
+  {forward}`Rep.isIntertwiningMap_res_res_toRes_naturality`: the identity map is intertwining
+  between the restrictions along two factorisations of one homomorphism, naturally in the
+  representation.
 -/
 
 public noncomputable section
@@ -92,7 +105,7 @@ namespace IsIntertwiningMap
 variable {ρ : Representation R G V} {σ : Representation R H W} {τ : Representation R K U}
   {f : G →* H} {e : G ≃* H} {φ : V →ₗ[R] W}
 
-/-- **Intertwining maps along homomorphisms of monoids compose.** -/
+/-- *Intertwining maps along homomorphisms of monoids compose.* -/
 theorem trans (hφ : ρ.IsIntertwiningMap (σ.comp f) φ)
     {g : H →* K} {ψ : W →ₗ[R] U}
     (hψ : σ.IsIntertwiningMap (τ.comp g) ψ) :
@@ -105,7 +118,7 @@ theorem trans (hφ : ρ.IsIntertwiningMap (σ.comp f) φ)
     simp only [LinearMap.comp_apply, MonoidHom.coe_comp, Function.comp_apply,
       hφ', hψ']⟩
 
-/-- **The inverse of an intertwining map along an isomorphism of monoids is intertwining**, when
+/-- *The inverse of an intertwining map along an isomorphism of monoids is intertwining*, when
 its linear part is an equivalence. -/
 theorem symm {e' : V ≃ₗ[R] W}
     (he : ρ.IsIntertwiningMap (σ.comp (e : G →* H)) (e' : V →ₗ[R] W)) :
@@ -149,8 +162,8 @@ variable {R : Type u} {G : Type uG} {H : Type uH} {V : Type uV} {W : Type uW}
   [Semiring R] [Group G] [Group H] [Fintype G] [Fintype H]
   [AddCommMonoid V] [Module R V] [AddCommMonoid W] [Module R W]
 
-/-- **An intertwining map along an isomorphism of finite groups intertwines the two norms.** The
-group isomorphism permutes the summands of `∑ g, ρ g`. -/
+/-- *An intertwining map along an isomorphism of finite groups intertwines the two norms.* The
+group isomorphism permutes the summands of {lean}`∑ g, ρ g`. -/
 theorem IsIntertwiningMap.comp_norm {ρ : Representation R G V} {σ : Representation R H W}
     {e : G ≃* H} {φ : V →ₗ[R] W} (hφ : ρ.IsIntertwiningMap (σ.comp (e : G →* H)) φ) :
     φ ∘ₗ ρ.norm = σ.norm ∘ₗ φ := by
@@ -161,7 +174,8 @@ theorem IsIntertwiningMap.comp_norm {ρ : Representation R G V} {σ : Representa
 
 end Norm
 
-/-- The action of `g` intertwines `ρ` with its pullback along inner conjugation by `g`. -/
+/-- The action of {lean}`g` intertwines {lean}`ρ` with its pullback along inner conjugation by
+{lean}`g`. -/
 theorem isIntertwiningMap_conj {R G V : Type*} [Semiring R] [Group G]
     [AddCommMonoid V] [Module R V] (ρ : Representation R G V) (g : G) :
     ρ.IsIntertwiningMap (ρ.comp (MulAut.conj g : G →* G)) (ρ g) := by
@@ -180,23 +194,26 @@ variable {R : Type u} {G : Type uG} {H : Type uH} [Semiring R] [Monoid G] [Monoi
 
 namespace Rep
 
-/-- The identity of `N`, read as a map from the restriction `Res(f)(N)` to `N`, is an intertwining
-map along `f`. -/
+/-- The identity of {lean}`N`, read as a map from the restriction $`\operatorname{Res}(f)(N)` to
+{lean}`N`, is an intertwining map along {lean}`f`. -/
 theorem isIntertwiningMap_res (N : Rep.{uV} R H) (f : G →* H) :
     (Rep.res f N).ρ.IsIntertwiningMap (N.ρ.comp f)
       ((LinearEquiv.refl R N.V : N.V →ₗ[R] N.V) : (Rep.res f N).V →ₗ[R] N.V) :=
   ⟨fun g v ↦ by simp⟩
 
-/-- The identity of `V` intertwines the trivial representations on `V` along any homomorphism of
-monoids. -/
+/-- The identity of {name}`V` intertwines the trivial representations on {name}`V` along any
+homomorphism of monoids. -/
 theorem isIntertwiningMap_trivial (V : Type uV) [AddCommGroup V] [Module R V] (f : G →* H) :
     (Rep.trivial R G V).ρ.IsIntertwiningMap ((Rep.trivial R H V).ρ.comp f)
       (LinearEquiv.refl R V : V →ₗ[R] V) :=
   isIntertwiningMap_res (Rep.trivial R H V) f
 
-/-- The identity of `N` is intertwining along `g₁` from `Res(f₁)(Res(f₂)(N))` to `Res(g₂)(N)` when
-`g₂ ∘ g₁ = f₂ ∘ f₁`; its `toRes` is the comparison morphism
-`Res(f₁)(Res(f₂)(N)) ⟶ Res(g₁)(Res(g₂)(N))` of `K`-representations. -/
+/-- The identity of {lean}`N` is intertwining along {lean}`g₁` from
+$`\operatorname{Res}(f_1)(\operatorname{Res}(f_2)(N))` to $`\operatorname{Res}(g_2)(N)` when
+$`g_2 \circ g_1 = f_2 \circ f_1`; its
+{forward (full := Representation.IsIntertwiningMap.toRes)}`toRes` is the comparison morphism
+$`\operatorname{Res}(f_1)(\operatorname{Res}(f_2)(N)) \longrightarrow \operatorname{Res}(g_1)(\operatorname{Res}(g_2)(N))`
+of {lean}`K`-representations. -/
 theorem isIntertwiningMap_res_res {K : Type uK} {L : Type uL} [Monoid K] [Monoid L]
     (N : Rep.{uV} R H) {f₁ : K →* G} {f₂ : G →* H} {g₁ : K →* L} {g₂ : L →* H}
     (hfg : g₂.comp g₁ = f₂.comp f₁) :
@@ -212,13 +229,18 @@ namespace Representation
 
 namespace IsIntertwiningMap
 
-/-- An intertwining map along `f : G →* H` read as a morphism `M ⟶ Res(f)(N)` of
-`G`-representations. This is the datum that `groupHomology.chainsMap` consumes. -/
+/-- An intertwining map along {lean}`f : G →* H` read as a morphism
+$`M \longrightarrow \operatorname{Res}(f)(N)` of {lean}`G`-representations. This is the datum that
+{name (scope := "Mathlib.RepresentationTheory.Homological.GroupHomology.Functoriality")}`groupHomology.chainsMap`
+consumes. -/
 def toRes {f : G →* H} (hφ : M.ρ.IsIntertwiningMap (N.ρ.comp f) φ) : M ⟶ Rep.res f N :=
   Rep.ofHom ⟨φ, fun g ↦ by ext v; exact hφ.isIntertwining g v⟩
 
-/-- An intertwining map along an isomorphism `e : G ≃* H` read as a morphism `Res(e⁻¹)(M) ⟶ N` of
-`H`-representations. This is the datum that `groupCohomology.cochainsMap` consumes. -/
+/-- An intertwining map along an isomorphism {lean}`e : G ≃* H` read as a morphism
+$`\operatorname{Res}(e^{-1})(M) \longrightarrow N` of {lean}`H`-representations. This is the datum
+that
+{name (scope := "Mathlib.RepresentationTheory.Homological.GroupCohomology.Functoriality")}`groupCohomology.cochainsMap`
+consumes. -/
 def ofRes {e : G ≃* H} (hφ : M.ρ.IsIntertwiningMap (N.ρ.comp (e : G →* H)) φ) :
     Rep.res (e.symm : H →* G) M ⟶ N :=
   Rep.ofHom ⟨φ, fun h ↦ by ext v; simpa using hφ.isIntertwining (e.symm h) v⟩
@@ -227,8 +249,9 @@ def ofRes {e : G ≃* H} (hφ : M.ρ.IsIntertwiningMap (N.ρ.comp (e : G →* H)
     (hφ : M.ρ.IsIntertwiningMap (N.ρ.comp f) φ) :
     (toRes hφ).hom.toLinearMap = φ := by simp [toRes]
 
-/-- `toRes hφ` acts on vectors as `φ`. The coercion is stated at `IntertwiningMap M.ρ (N.ρ.comp f)`,
-`simp`'s normal form of `IntertwiningMap M.ρ (Rep.res f N).ρ`, so that `simp` can use this lemma. -/
+/-- {lean}`toRes hφ` acts on vectors as {lean}`φ`. The coercion is stated at
+{lean}`IntertwiningMap M.ρ (N.ρ.comp f)`, {tactic}`simp`'s normal form of
+{lean}`IntertwiningMap M.ρ (Rep.res f N).ρ`, so that {tactic}`simp` can use this lemma. -/
 @[simp] theorem toRes_hom_apply {f : G →* H} (hφ : M.ρ.IsIntertwiningMap (N.ρ.comp f) φ) (v : M.V) :
     @DFunLike.coe (IntertwiningMap M.ρ (N.ρ.comp f)) _ _ _ (toRes hφ).hom v = φ v := by simp [toRes]
 
@@ -241,16 +264,18 @@ end IsIntertwiningMap
 end Representation
 
 open CategoryTheory in
-/-- The linear part of a morphism `M ⟶ Res(f)(N)` is an intertwining map along `f`. This is the
-converse of `Representation.IsIntertwiningMap.toRes`. -/
+/-- The linear part of a morphism $`M \longrightarrow \operatorname{Res}(f)(N)` is an intertwining
+map along {lean}`f`. This is the converse of {name}`Representation.IsIntertwiningMap.toRes`. -/
 theorem Rep.isIntertwiningMap_hom_res {f : G →* H} (φ : M ⟶ Rep.res f N) :
     M.ρ.IsIntertwiningMap (N.ρ.comp f) φ.hom.toLinearMap :=
   ⟨fun g v ↦ Rep.hom_comm_apply φ g v⟩
 
 open CategoryTheory in
-/-- The comparison morphisms `(isIntertwiningMap_res_res N hfg).toRes` from `Res(f₁)(Res(f₂)(N))`
-to `Res(g₁)(Res(g₂)(N))` are natural in `N`. The square is oriented like the `comm₁₂` field
-`τ₁ ≫ S₂.f = S₁.f ≫ τ₂` of a morphism of short complexes. -/
+/-- The comparison morphisms {lean}`(Rep.isIntertwiningMap_res_res N hfg).toRes` from
+$`\operatorname{Res}(f_1)(\operatorname{Res}(f_2)(N))` to
+$`\operatorname{Res}(g_1)(\operatorname{Res}(g_2)(N))` are natural in {lean}`N`. The square is
+oriented like the {name (full := CategoryTheory.ShortComplex.Hom.comm₁₂)}`comm₁₂` field
+$`\tau_1 \gg f_{S_2} = f_{S_1} \gg \tau_2` of a morphism of short complexes. -/
 @[reassoc]
 theorem Rep.isIntertwiningMap_res_res_toRes_naturality {K : Type uK} {L : Type uL} [Monoid K]
     [Monoid L] {f₁ : K →* G} {f₂ : G →* H} {g₁ : K →* L} {g₂ : L →* H}
@@ -270,17 +295,18 @@ variable {R : Type u} {G : Type uG} [Semiring R] [Group G]
 
 namespace Rep
 
-/-- The identity of the restriction of `A` to a subgroup `K`, viewed as a morphism into the
-restriction to `K` (along `Subgroup.inclusion h`) of the restriction of `A` to a larger subgroup
-`L`. The two representations of `K` have the same underlying module and action. -/
+/-- The identity of the restriction of {lean}`A` to a subgroup {lean}`K`, viewed as a morphism into
+the restriction to {lean}`K` (along {lean}`Subgroup.inclusion h`) of the restriction of {lean}`A` to
+a larger subgroup {lean}`L`. The two representations of {lean}`K` have the same underlying module
+and action. -/
 def resInclusionHom (A : Rep.{uV} R G) {K L : Subgroup G} (h : K ≤ L) :
     res K.subtype A ⟶ res (Subgroup.inclusion h) (res L.subtype A) :=
   𝟙 (res K.subtype A)
 
-/-- `resInclusionHom A h` acts on vectors as the identity. The coercion is stated at
-`IntertwiningMap (A.ρ.comp K.subtype) ((A.ρ.comp L.subtype).comp (Subgroup.inclusion h))`, `simp`'s
-normal form of the coercion of a morphism between the two restrictions, so that `simp` can use
-this lemma. -/
+/-- {lean}`resInclusionHom A h` acts on vectors as the identity. The coercion is stated at
+{lean}`Representation.IntertwiningMap (A.ρ.comp K.subtype) ((A.ρ.comp L.subtype).comp (Subgroup.inclusion h))`,
+{tactic}`simp`'s normal form of the coercion of a morphism between the two restrictions, so that
+{tactic}`simp` can use this lemma. -/
 @[simp]
 theorem resInclusionHom_hom_apply (A : Rep.{uV} R G) {K L : Subgroup G} (h : K ≤ L) (v : A.V) :
     @DFunLike.coe (Representation.IntertwiningMap (A.ρ.comp K.subtype)
@@ -297,10 +323,10 @@ section Tensor
 
 variable {R : Type u} {G : Type uG} {H : Type uH} [CommSemiring R] [Monoid G] [Monoid H]
 
-/-- The tensor product of two intertwining maps along one homomorphism of monoids `f` is
-intertwining along `f`. This is Mathlib's `Representation.IntertwiningMap.tensor`, stated for
-intertwining maps along a homomorphism, over a commutative semiring and with no restriction on
-the universes of the four modules. -/
+/-- The tensor product of two intertwining maps along one homomorphism of monoids {lean}`f` is
+intertwining along {lean}`f`. This is Mathlib's {name}`Representation.IntertwiningMap.tensor`,
+stated for intertwining maps along a homomorphism, over a commutative semiring and with no
+restriction on the universes of the four modules. -/
 theorem Representation.IsIntertwiningMap.tensor
     {V₁ : Type uV₁} {V₂ : Type uV₂} {W₁ : Type uW₁} {W₂ : Type uW₂}
     [AddCommMonoid V₁] [Module R V₁] [AddCommMonoid V₂] [Module R V₂]
@@ -318,7 +344,7 @@ variable {R : Type u} [CommRing R]
 open CategoryTheory MonoidalCategory
 
 /-- Restriction and tensor products are compatible: the tensor product of the identity maps
-from the restricted representations to their originals intertwines the actions along `f`. -/
+from the restricted representations to their originals intertwines the actions along {lean}`f`. -/
 theorem Rep.isIntertwiningMap_tensor_res (N₁ N₂ : Rep.{u} R H) (f : G →* H) :
     (Rep.res f N₁ ⊗ Rep.res f N₂).ρ.IsIntertwiningMap ((N₁ ⊗ N₂).ρ.comp f)
       (TensorProduct.map ((LinearEquiv.refl R N₁.V : N₁.V →ₗ[R] N₁.V) :
@@ -336,14 +362,15 @@ variable {k : Type u} [Semiring k] {G : Type uG} {H : Type uH} [Monoid G] [Monoi
 
 namespace Rep
 
-/-- `Rep.resMap` respects composition, matching the beta-reduced form of `(Rep.resFunctor φ).map`.
+/-- {name}`Rep.resMap` respects composition, matching the beta-reduced form of
+{lean}`(Rep.resFunctor (k := k) φ).map`.
 -/
 @[reassoc, simp]
 theorem resMap_comp {M N P : Rep.{uV} k H} (φ : G →* H) (u : M ⟶ N) (v : N ⟶ P) :
     Rep.resMap φ (u ≫ v) = Rep.resMap φ u ≫ Rep.resMap φ v :=
   (Rep.resFunctor φ).map_comp u v
 
-/-- `Rep.resMap` carries `eqToHom` to `eqToHom` on restricted representations. -/
+/-- {name}`Rep.resMap` carries {name}`eqToHom` to {name}`eqToHom` on restricted representations. -/
 @[simp]
 theorem resMap_eqToHom {M N : Rep.{uV} k H} (φ : G →* H) (h : M = N) :
     Rep.resMap φ (eqToHom h) = eqToHom (congrArg (Rep.res φ) h) :=
@@ -361,10 +388,10 @@ section Functor
 
 variable {k : Type u} [Semiring k] {H K L : Type*} [Monoid H] [Monoid K] [Monoid L]
 
-/-- Restricting representations along a composite homomorphism is restricting twice over.
-Mathlib has no equality of this shape (`Action.resComp` is the natural isomorphism for `Action`),
-so we record the equality form, which keeps the reduction out of proofs that state equalities of
-restriction functors. -/
+/-- Restricting representations along a composite homomorphism is restricting twice over. Mathlib
+has no equality of this shape ({name}`Action.resComp` is the natural isomorphism for
+{name}`Action`), so we record the equality form, which keeps the reduction out of proofs that state
+equalities of restriction functors. -/
 theorem _root_.MonoidHom.resFunctor_comp (φ : K →* L) (ψ : H →* K) :
     Rep.resFunctor (k := k) (φ.comp ψ) = Rep.resFunctor φ ⋙ Rep.resFunctor ψ :=
   rfl
@@ -374,13 +401,14 @@ theorem _root_.MonoidHom.resFunctor_id :
     Rep.resFunctor (k := k) (MonoidHom.id H) = 𝟭 (Rep k H) :=
   rfl
 
-/-- Restriction along a monoid isomorphism is an equivalence of categories, with inverse
-restriction along the inverse isomorphism.  This is the `Rep` analogue of Mathlib's
-`Action.resEquiv`, which does not apply because `Rep` is a structure rather than an `Action`.
+/-- Restriction along a monoid isomorphism is an equivalence of categories, with inverse restriction
+along the inverse isomorphism. This is the {name}`Rep` analogue of Mathlib's
+{name}`Action.resEquiv`, which does not apply because {name}`Rep` is a structure rather than an
+{name}`Action`.
 
-Its two functors are identified with restriction by `MulEquiv.resFunctorEquiv_functor` and
-`MulEquiv.resFunctorEquiv_inverse`, and its counit is the identity by
-`MulEquiv.resFunctorEquiv_counitIso`. -/
+Its two functors are identified with restriction by {forward}`MulEquiv.resFunctorEquiv_functor` and
+{forward}`MulEquiv.resFunctorEquiv_inverse`, and its counit is the identity by
+{forward}`MulEquiv.resFunctorEquiv_counitIso`. -/
 def _root_.MulEquiv.resFunctorEquiv (e : H ≃* K) : Rep k K ≌ Rep k H :=
   -- Mathlib's `MulEquiv.toMonoidHom_comp_toMonoidHom_symm` and its mirror, restated for
   -- `MulEquiv.toMonoidHom`: the coercion in those lemmas is `toMonoidHom` definitionally but not

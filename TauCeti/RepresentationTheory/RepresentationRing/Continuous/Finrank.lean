@@ -8,44 +8,50 @@ module
 public import TauCeti.RepresentationTheory.FDRep.Continuous.LinearCharacter
 public import TauCeti.RepresentationTheory.RepresentationRing.Continuous.Restriction
 public import TauCeti.RepresentationTheory.RepresentationRing.Finrank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The representation ring of continuous representations of the trivial group
 
-For a topological monoid `G` over a topological field `k`, the virtual dimension of a virtual
+For a topological monoid $`G` over a topological field $`k`, the virtual dimension of a virtual
 continuous representation is that of its underlying virtual representation,
-`TauCeti.repRingFinrank k G (TauCeti.contRepRingToRepRing k G x)`. This file computes the two
-facts about it that concern the trivial group.
+{name}`TauCeti.repRingFinrank` (over $`k` and $`G`) of {name}`TauCeti.contRepRingToRepRing` (over
+$`k` and $`G`) applied to $`x`. This file computes the two facts about it that concern the trivial
+group.
 
-* **`R(1) = ℤ`.** A subsingleton monoid is discrete, so all its finite-dimensional representations
-  are continuous, forgetting continuity is an isomorphism, and the virtual dimension identifies the
-  representation ring with `ℤ` (`TauCeti.contRepRingFinrankEquiv`).
-* **Restriction to the trivial group is the virtual dimension**
-  (`TauCeti.contRepRingFinrankEquiv_contRepRingRes`). It is not injective as soon as `G` has a
-  nontrivial continuous linear character (`TauCeti.not_injective_contRepRingRes`), for instance the
-  sign character of the group `ℤˣ` of order two over a field of characteristic other than `2`
-  (`TauCeti.not_injective_contRepRingRes_units_int`), where the sign representation and the trivial
-  line have the same dimension but different classes.
+* *$`R(1) = \mathbb{Z}`.* A subsingleton monoid is discrete, so all its finite-dimensional
+  representations are continuous, forgetting continuity is an isomorphism, and the virtual dimension
+  identifies the representation ring with $`\mathbb{Z}`
+  ({forward}`TauCeti.contRepRingFinrankEquiv`).
+* *Restriction to the trivial group is the virtual dimension*
+  ({forward}`TauCeti.contRepRingFinrankEquiv_contRepRingRes`). It is not injective as soon as $`G`
+  has a nontrivial continuous linear character ({forward}`TauCeti.not_injective_contRepRingRes`),
+  for instance the sign character of the group $`\mathbb{Z}^x` of order two over a field of
+  characteristic other than $`2` ({forward}`TauCeti.not_injective_contRepRingRes_units_int`), where
+  the sign representation and the trivial line have the same dimension but different classes.
 
 ## Main definitions
 
-* `TauCeti.contRepRingFinrankEquiv`: for a subsingleton monoid, the ring isomorphism
-  `R(G) ≃+* ℤ` given by the virtual dimension.
+* {forward}`TauCeti.contRepRingFinrankEquiv`: for a subsingleton monoid, the ring isomorphism
+  $`R(G) \simeq_{+*} \mathbb{Z}` given by the virtual dimension.
 
 ## Main statements
 
-* `TauCeti.contRepRingFinrankEquiv_apply`: the isomorphism `R(G) ≃+* ℤ` is the virtual dimension
-  of the underlying virtual representation.
-* `TauCeti.contRepRingFinrankEquiv_contRepRingRes`: restriction to a subsingleton monoid is the
-  virtual dimension.
-* `TauCeti.not_injective_contRepRingRes` and `TauCeti.not_injective_contRepRingRes_units_int`:
-  restriction to the trivial group is not injective in the presence of a nontrivial continuous
-  linear character, in particular for `ℤˣ`.
+* {forward}`TauCeti.contRepRingFinrankEquiv_apply`: the isomorphism $`R(G) \simeq_{+*} \mathbb{Z}`
+  is the virtual dimension of the underlying virtual representation.
+* {forward}`TauCeti.contRepRingFinrankEquiv_contRepRingRes`: restriction to a subsingleton monoid is
+  the virtual dimension.
+* {forward}`TauCeti.not_injective_contRepRingRes` and
+  {forward}`TauCeti.not_injective_contRepRingRes_units_int`: restriction to the trivial group is not
+  injective in the presence of a nontrivial continuous linear character, in particular for
+  $`\mathbb{Z}^x`.
 
 ## References
 
-* G. Segal, *The representation ring of a compact Lie group*, Publ. Math. IHÉS 34 (1968),
-  113–128, §1, for the augmentation `R(G) → ℤ` and restriction to subgroups.
+* G. Segal, _The representation ring of a compact Lie group_, Publ. Math. IHÉS 34 (1968),
+  113–128, §1, for the augmentation $`R(G) \to \mathbb{Z}` and restriction to subgroups.
 -/
 
 public section
@@ -64,14 +70,15 @@ section Subsingleton
 variable [Subsingleton G]
 
 variable (k G) in
-/-- **The representation ring of the trivial group is `ℤ`**: for a subsingleton monoid, forgetting
-continuity followed by the virtual dimension is a ring isomorphism `R(G) ≃+* ℤ`. A subsingleton
-monoid is discrete, so every finite-dimensional representation is continuous. -/
+/-- *The representation ring of the trivial group is $`\mathbb{Z}`*: for a subsingleton monoid,
+forgetting continuity followed by the virtual dimension is a ring isomorphism
+$`R(G) \simeq_{+*} \mathbb{Z}`. A subsingleton monoid is discrete, so every finite-dimensional
+representation is continuous. -/
 noncomputable def contRepRingFinrankEquiv : contRepRing k G ≃+* ℤ :=
   (contRepRingEquivRepRing k G).trans (repRingFinrankEquiv k G)
 
-/-- The isomorphism `R(G) ≃+* ℤ` of a subsingleton monoid is the virtual dimension of the
-underlying virtual representation. -/
+/-- The isomorphism $`R(G) \simeq_{+*} \mathbb{Z}` of a subsingleton monoid is the virtual dimension
+of the underlying virtual representation. -/
 @[simp]
 theorem contRepRingFinrankEquiv_apply (x : contRepRing k G) :
     contRepRingFinrankEquiv k G x = repRingFinrank k G (contRepRingToRepRing k G x) := by
@@ -79,18 +86,19 @@ theorem contRepRingFinrankEquiv_apply (x : contRepRing k G) :
 
 end Subsingleton
 
-/-- **Restriction to the trivial group is the virtual dimension**: read through `R(H) ≃+* ℤ` for a
-subsingleton monoid `H`, restriction along a continuous homomorphism `φ : H →ₜ* G` sends a virtual
-continuous representation of `G` to its virtual dimension. -/
+/-- *Restriction to the trivial group is the virtual dimension*: read through
+$`R(H) \simeq_{+*} \mathbb{Z}` for a subsingleton monoid {lean}`H`, restriction along a continuous
+homomorphism {lean}`φ : H →ₜ* G` sends a virtual continuous representation of {lean}`G` to its
+virtual dimension. -/
 theorem contRepRingFinrankEquiv_contRepRingRes [Subsingleton H] (φ : H →ₜ* G)
     (x : contRepRing k G) :
     contRepRingFinrankEquiv k H (contRepRingRes k φ x) =
       repRingFinrank k G (contRepRingToRepRing k G x) := by
   simp [contRepRingToRepRing_contRepRingRes]
 
-/-- **Restriction to the trivial group is not injective** in the presence of a nontrivial
-continuous linear character `χ` of `G`: the virtual representation `[χ] - 1` has virtual dimension
-zero, so it restricts to zero, but it is not zero. -/
+/-- *Restriction to the trivial group is not injective* in the presence of a nontrivial continuous
+linear character {lean}`χ` of {lean}`G`: the virtual representation $`[\chi] - 1` has virtual
+dimension zero, so it restricts to zero, but it is not zero. -/
 theorem not_injective_contRepRingRes [Subsingleton H] (φ : H →ₜ* G) {χ : G →* kˣ}
     (hχc : Continuous fun g => (χ g : k)) (hχ : χ ≠ 1) :
     ¬ Function.Injective (contRepRingRes k φ) := by
@@ -104,9 +112,9 @@ theorem not_injective_contRepRingRes [Subsingleton H] (φ : H →ₜ* G) {χ : G
       simp [FDRep.finrank_ofLinearCharacter]
   exact of_ofLinearCharacter_ne_one hχ (by rw [← hV, h1, map_one])
 
-/-- **For the group `ℤˣ` of order two, restriction to the trivial group is not injective** over a
-field of characteristic other than `2`: the sign representation and the trivial line have the same
-dimension but different classes. -/
+/-- *For the group $`\mathbb{Z}^x` of order two, restriction to the trivial group is not injective*
+over a field of characteristic other than $`2`: the sign representation and the trivial line have
+the same dimension but different classes. -/
 theorem not_injective_contRepRingRes_units_int [Subsingleton H] (φ : H →ₜ* ℤˣ)
     (hk : ringChar k ≠ 2) : ¬ Function.Injective (contRepRingRes k φ) := by
   refine not_injective_contRepRingRes φ (χ := Units.map (Int.castRingHom k).toMonoidHom)

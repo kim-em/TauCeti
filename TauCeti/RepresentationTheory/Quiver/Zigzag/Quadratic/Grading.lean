@@ -9,6 +9,8 @@ public import TauCeti.RepresentationTheory.Quiver.Zigzag.Quadratic.Dual
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.Quadratic.Grading
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.Signless.Grading
 
+set_option doc.verso true
+
 /-!
 # The graded quadratic dual of a zigzag presentation
 
@@ -24,10 +26,10 @@ one-vertex or one-edge zigzag algebra. In particular it does not assert Koszulit
 
 ## References
 
-* Huerfano--Khovanov, *A category for the adjoint representation*, Section 6.1, for the
+* Huerfano--Khovanov, _A category for the adjoint representation_, Section 6.1, for the
   zigzag quadratic-dual calculation. The underlying algebra comparison is
-  `TauCeti.quadraticDualQuadraticZigzagEquivSignless`.
-* Polishchuk--Positselski, *Quadratic algebras*, Chapter 1, Section 2, for graded quadratic
+  {name}`TauCeti.quadraticDualQuadraticZigzagEquivSignless`.
+* Polishchuk--Positselski, _Quadratic algebras_, Chapter 1, Section 2, for graded quadratic
   duality over a semisimple vertex algebra.
 -/
 
@@ -63,8 +65,8 @@ theorem quadraticDualQuadraticZigzagEquivSignless_symm_mem_grade {n : ℕ}
   rw [quadraticDualQuadraticZigzagEquivSignless_symm_signlessPreprojectiveMk]
   exact quadraticDualMk_mem_grade _ _ _ (reverseOpAlgEquiv_mem_opGrade _ _ hy)
 
-/-- The quadratic-dual comparison preserves and reflects each induced path-length piece.
-This is a named rewrite: `mem_signlessPreprojectiveGrade_iff` already simplifies its left side. -/
+/-- The quadratic-dual comparison preserves and reflects each induced path-length piece. This is a
+named rewrite: {name}`mem_signlessPreprojectiveGrade_iff` already simplifies its left side. -/
 theorem quadraticDualQuadraticZigzagEquivSignless_mem_grade_iff {n : ℕ} {x : D} :
     E x ∈ SGrade n ↔ x ∈ DGrade n := by
   constructor
@@ -74,15 +76,15 @@ theorem quadraticDualQuadraticZigzagEquivSignless_mem_grade_iff {n : ℕ} {x : D
   · exact quadraticDualQuadraticZigzagEquivSignless_mem_grade k G
 
 /-- The inverse comparison preserves and reflects each path-length piece.
-This is a named rewrite: `mem_quadraticDualGrade_iff` already simplifies its left side. -/
+This is a named rewrite: {name}`mem_quadraticDualGrade_iff` already simplifies its left side. -/
 theorem quadraticDualQuadraticZigzagEquivSignless_symm_mem_grade_iff {n : ℕ}
     {x : signlessPreprojectiveAlgebra k (DoubledQuiver G)} :
     (E).symm x ∈ DGrade n ↔ x ∈ SGrade n := by
   rw [← quadraticDualQuadraticZigzagEquivSignless_mem_grade_iff k G,
     AlgEquiv.apply_symm_apply]
 
-/-- The image of the degree-`n` quadratic-dual submodule is exactly the degree-`n` signless
-preprojective submodule. -/
+/-- The image of the degree-{lean}`n` quadratic-dual submodule is exactly the degree-{lean}`n`
+signless preprojective submodule. -/
 @[simp]
 theorem map_quadraticDualGrade_quadraticZigzagEquivSignless (n : ℕ) :
     (DGrade n).map (E).toLinearMap = SGrade n := by

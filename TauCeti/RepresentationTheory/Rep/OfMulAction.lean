@@ -14,63 +14,71 @@ public import TauCeti.GroupTheory.QuotientGroup.Basic
 public import TauCeti.RepresentationTheory.FreeOfBasis
 import TauCeti.GroupTheory.GroupAction.Free
 import TauCeti.RepresentationTheory.OfMulAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps and equivalences of permutation representations
 
-`MulActionHom.toRepRes` linearly extends a map equivariant along a monoid homomorphism
-to a morphism of permutation representations with restricted target action. It respects
-identity and composition. `Rep.ofMulAction_hom_ext` tests morphism equality on basis vectors.
-The permutation representation on an empty set is zero (`Rep.isZero_ofMulAction_of_isEmpty`).
+{forward}`MulActionHom.toRepRes` linearly extends a map equivariant along a monoid homomorphism to a
+morphism of permutation representations with restricted target action. It respects identity and
+composition. {forward}`Rep.ofMulAction_hom_ext` tests morphism equality on basis vectors. The
+permutation representation on an empty set is zero ({forward}`Rep.isZero_ofMulAction_of_isEmpty`).
 
-For a monoid `G`, equivariantly equivalent `G`-sets carry equivalent permutation
+For a monoid $`G`, equivariantly equivalent $`G`-sets carry equivalent permutation
 representations, and the permutation representation on a disjoint union is the product of
 the representations on its two pieces.
 
-For a group `G` and a subgroup `H`, the permutation representation `k[G ⧸ H]` interpolates
-between the two extremes `H = ⊤` and `H = ⊥`.  This file identifies those extremes: the cosets
-of the whole group carry the trivial representation, and the cosets of the trivial subgroup
+For a group $`G` and a subgroup $`H`, the permutation representation $`k[G / H]` interpolates
+between the two extremes $`H = \top` and $`H = \bot`. This file identifies those extremes: the
+cosets of the whole group carry the trivial representation, and the cosets of the trivial subgroup
 carry the left regular representation.
 
-Both identifications go through `ofMulActionIsoCongr`, which turns a `G`-equivariant equivalence
-of `G`-sets into an isomorphism of the permutation representations they carry.
+Both identifications go through
+{forward (full := TauCeti.ofMulActionIsoCongr)}`ofMulActionIsoCongr`, which turns a $`G`-equivariant
+equivalence of $`G`-sets into an isomorphism of the permutation representations they carry.
 
-For a free action of a group `G` on `X`, every point is a unique translate of the chosen
-representative of its orbit, so the permutation representation `k[X]` is free over the group
+For a free action of a group $`G` on $`X`, every point is a unique translate of the chosen
+representative of its orbit, so the permutation representation $`k[X]` is free over the group
 ring, with basis the chosen representatives of the orbits. In particular it is a projective
-object of `Rep k G`.
+object of $`\operatorname{Rep}(k, G)`.
 
-For a point `x` of a `G`-set `X`, the basis vector `[x]` is fixed by the stabilizer of `x`, so
-`r ↦ r • [x]` and `m ↦ [x] ⊗ m` are morphisms of representations of that stabilizer, from `k` to
-`k[X]` and from `M` to `k[X] ⊗ M`. In the other direction, `F ↦ F [x]` is a morphism from
-`Hom(k[X], M)` to `M`. Shapiro's lemma for transitive permutation representations is stated through
-them.
+For a point $`x` of a $`G`-set $`X`, the basis vector $`[x]` is fixed by the stabilizer of $`x`, so
+$`r \mapsto r \cdot [x]` and $`m \mapsto [x] \otimes m` are morphisms of representations of that
+stabilizer, from $`k` to $`k[X]` and from $`M` to $`k[X] \otimes M`. In the other direction,
+$`F \mapsto F [x]` is a morphism from $`\operatorname{Hom}(k[X], M)` to $`M`. Shapiro's lemma for
+transitive permutation representations is stated through them.
 
 ## Main definitions
 
-* `TauCeti.ofMulActionIsoCongr`: an equivariant equivalence of `G`-sets induces an isomorphism
-  of permutation representations.
-* `TauCeti.ofMulActionSumEquiv`: the permutation representation on a disjoint union is the
+* {forward}`TauCeti.ofMulActionIsoCongr`: an equivariant equivalence of $`G`-sets induces an
+  isomorphism of permutation representations.
+* {forward}`TauCeti.ofMulActionSumEquiv`: the permutation representation on a disjoint union is the
   product of the permutation representations on the pieces.
-* `TauCeti.quotientIsoCongr`: equal subgroups give isomorphic permutation representations.
-* `TauCeti.quotientTopIsoTrivial`: `k[G ⧸ ⊤] ≅ k` with the trivial action.
-* `TauCeti.quotientBotIsoLeftRegular`: `k[G ⧸ ⊥] ≅ k[G]` with the left regular action.
-* `TauCeti.ofMulActionIsoFree`: for a free action, `k[X]` is the free representation on the
-  orbits.
-* `TauCeti.stabilizerSingleHom k G x`: the morphism `k ⟶ Res_{Stab x} k[X]`, `r ↦ r • [x]`, of
-  representations of the stabilizer of `x`.
-* `TauCeti.stabilizerSingleTensorHom x M`: the morphism
-  `Res_{Stab x} M ⟶ Res_{Stab x} (k[X] ⊗ M)`, `m ↦ [x] ⊗ m`.
-* `TauCeti.stabilizerEvalHom x M`: the morphism
-  `Res_{Stab x} Hom(k[X], M) ⟶ Res_{Stab x} M`, `F ↦ F [x]`.
+* {forward}`TauCeti.quotientIsoCongr`: equal subgroups give isomorphic permutation representations.
+* {forward}`TauCeti.quotientTopIsoTrivial`: $`k[G / \top] \cong k` with the trivial action.
+* {forward}`TauCeti.quotientBotIsoLeftRegular`: $`k[G / \bot] \cong k[G]` with the left regular
+  action.
+* {forward}`TauCeti.ofMulActionIsoFree`: for a free action, $`k[X]` is the free representation on
+  the orbits.
+* {forward}`TauCeti.stabilizerSingleHom` applied to $`k`, $`G` and $`x`: the morphism
+  $`k \longrightarrow \operatorname{Res}_{\operatorname{Stab} x} k[X]`, $`r \mapsto r \cdot [x]`, of
+  representations of the stabilizer of $`x`.
+* {forward}`TauCeti.stabilizerSingleTensorHom` applied to $`x` and $`M`: the morphism
+  $`\operatorname{Res}_{\operatorname{Stab} x} M \longrightarrow \operatorname{Res}_{\operatorname{Stab} x} (k[X] \otimes M)`,
+  $`m \mapsto [x] \otimes m`.
+* {forward}`TauCeti.stabilizerEvalHom` applied to $`x` and $`M`: the morphism
+  $`\operatorname{Res}_{\operatorname{Stab} x} \operatorname{Hom}(k[X], M) \longrightarrow \operatorname{Res}_{\operatorname{Stab} x} M`,
+  $`F \mapsto F [x]`.
 
 ## Main results
 
-* `TauCeti.projective_ofMulAction`: the permutation representation of a free action is
+* {forward}`TauCeti.projective_ofMulAction`: the permutation representation of a free action is
   projective.
 
 The equivalences and isomorphisms come with lemmas reading them and their inverses on basis
-elements. For the coset representations, these bases are indexed by `G ⧸ H`.
+elements. For the coset representations, these bases are indexed by $`G / H`.
 
 -/
 
@@ -170,7 +178,7 @@ section Semiring
 
 variable (k : Type u) [Semiring k] {X : Type w} {Y : Type w'} [MulAction G X] [MulAction G Y]
 
-/-- A `G`-equivariant equivalence of `G`-sets induces an equivalence of the permutation
+/-- A {lean}`G`-equivariant equivalence of {lean}`G`-sets induces an equivalence of the permutation
 representations on their free modules. -/
 noncomputable def ofMulActionEquivCongr (e : X ≃ Y) (he : ∀ (g : G) (x : X), e (g • x) = g • e x) :
     (Representation.ofMulAction k G X).Equiv (Representation.ofMulAction k G Y) :=
@@ -189,7 +197,7 @@ theorem ofMulActionEquivCongr_symm_apply_single (e : X ≃ Y)
       MonoidAlgebra.single (e.symm y) r := by
   simp [ofMulActionEquivCongr]
 
-/-- The permutation representation on a disjoint union of `G`-sets is the product of the
+/-- The permutation representation on a disjoint union of {lean}`G`-sets is the product of the
 permutation representations on the two pieces. -/
 noncomputable def ofMulActionSumEquiv :
     (Representation.ofMulAction k G (X ⊕ Y)).Equiv
@@ -230,7 +238,7 @@ end Semiring
 -- objects of the same category, so here `X` and `Y` share a universe.
 variable (k : Type u) [Ring k] {X Y : Type w} [MulAction G X] [MulAction G Y]
 
-/-- A `G`-equivariant equivalence of `G`-sets induces an isomorphism of the permutation
+/-- A {lean}`G`-equivariant equivalence of {lean}`G`-sets induces an isomorphism of the permutation
 representations they carry. -/
 noncomputable def ofMulActionIsoCongr (e : X ≃ Y) (he : ∀ (g : G) (x : X), e (g • x) = g • e x) :
     Rep.ofMulAction k G X ≅ Rep.ofMulAction k G Y :=
@@ -297,7 +305,7 @@ theorem quotientIsoCongr_inv_hom_single_mk {H K : Subgroup G} (h : H = K) (x : G
       MonoidAlgebra.single (x : G ⧸ H) r :=
   quotientIsoCongr_inv_hom_single k h _ r
 
-/-- The permutation representation of `G` on the cosets of the trivial subgroup is the left
+/-- The permutation representation of {lean}`G` on the cosets of the trivial subgroup is the left
 regular representation. -/
 noncomputable def quotientBotIsoLeftRegular :
     Rep.ofMulAction k G (G ⧸ (⊥ : Subgroup G)) ≅ Rep.leftRegular k G :=
@@ -337,7 +345,7 @@ section QuotientTop
 -- `H = G ⧸ ⊤` that forces `G` into the universe of `k` as well.
 variable (k : Type u) [Ring k] {G : Type u} [Group G]
 
-/-- The permutation representation of `G` on the cosets of the whole group is the trivial
+/-- The permutation representation of {lean}`G` on the cosets of the whole group is the trivial
 representation: there is only one coset. -/
 noncomputable def quotientTopIsoTrivial :
     Rep.ofMulAction k G (G ⧸ (⊤ : Subgroup G)) ≅ Rep.trivial k G k :=
@@ -367,9 +375,9 @@ open _root_.MulAction (stabilizer mem_stabilizer_iff)
 
 variable (k : Type u) [CommRing k] (G : Type u) [Group G] {X : Type u} [MulAction G X]
 
-/-- For a point `x` of a `G`-set `X`, the morphism of representations of the stabilizer of `x`
-from the trivial representation `k` to the permutation representation `k[X]`, sending `r` to
-`r • [x]`. -/
+/-- For a point {lean}`x` of a {lean}`G`-set {lean}`X`, the morphism of representations of the
+stabilizer of {lean}`x` from the trivial representation {lean}`k` to the permutation representation
+$`k[X]`, sending $`r` to $`r \cdot [x]`. -/
 noncomputable def stabilizerSingleHom (x : X) :
     Rep.trivial k (stabilizer G x) k ⟶ Rep.res (stabilizer G x).subtype (Rep.ofMulAction k G X) :=
   Rep.ofHom
@@ -392,8 +400,9 @@ theorem stabilizerSingleHom_hom_apply (x : X) (r : k) :
 
 variable {k G}
 
-/-- For a point `x` of a `G`-set `X` and a representation `M` of `G`, the morphism of
-representations of the stabilizer of `x` from `M` to `k[X] ⊗ M`, sending `m` to `[x] ⊗ m`. -/
+/-- For a point {lean}`x` of a {lean}`G`-set {lean}`X` and a representation {lean}`M` of {lean}`G`,
+the morphism of representations of the stabilizer of {lean}`x` from {lean}`M` to $`k[X] \otimes M`,
+sending $`m` to $`[x] \otimes m`. -/
 noncomputable def stabilizerSingleTensorHom (x : X) (M : Rep.{u} k G) :
     Rep.res (stabilizer G x).subtype M ⟶
       Rep.res (stabilizer G x).subtype (Rep.ofMulAction k G X ⊗ M) :=
@@ -417,8 +426,9 @@ theorem stabilizerSingleTensorHom_hom_apply (x : X) (M : Rep.{u} k G) (m : M) :
     (stabilizerSingleTensorHom x M).hom m = MonoidAlgebra.single x (1 : k) ⊗ₜ[k] m := by
   simp [stabilizerSingleTensorHom]
 
-/-- For a point `x` of a `G`-set `X` and a representation `M` of `G`, the morphism of
-representations of the stabilizer of `x` from `Hom(k[X], M)` to `M`, sending `F` to `F [x]`. -/
+/-- For a point {lean}`x` of a {lean}`G`-set {lean}`X` and a representation {lean}`M` of {lean}`G`,
+the morphism of representations of the stabilizer of {lean}`x` from $`\operatorname{Hom}(k[X], M)`
+to {lean}`M`, sending $`F` to $`F [x]`. -/
 noncomputable def stabilizerEvalHom (x : X) (M : Rep.{u} k G) :
     Rep.res (stabilizer G x).subtype ((Rep.ihom (Rep.ofMulAction k G X)).obj M) ⟶
       Rep.res (stabilizer G x).subtype M :=
@@ -433,7 +443,7 @@ noncomputable def stabilizerEvalHom (x : X) (M : Rep.{u} k G) :
           M.ρ g (F (MonoidAlgebra.single x 1))
         rw [Representation.linHom_ofMulAction_apply_single, hx] }
 
-/-- `TauCeti.stabilizerEvalHom` sends `F` to `F [x]`. -/
+/-- {name}`TauCeti.stabilizerEvalHom` sends {lean}`F` to $`F [x]`. -/
 @[simp]
 theorem stabilizerEvalHom_hom_apply (x : X) (M : Rep.{u} k G) (F : MonoidAlgebra k X →ₗ[k] M) :
     (stabilizerEvalHom x M).hom F = F (MonoidAlgebra.single x 1) :=
@@ -448,9 +458,10 @@ open _root_.MulAction (orbitRel selfEquivOrbitsQuotientProd)
 variable (k : Type u) [CommRing k] {G : Type u} [Group G] (X : Type u) [MulAction G X]
   [IsCancelSMul G X]
 
-/-- **The permutation representation of a free action is free over the group ring**, with
-basis the chosen representatives `q.out` of the orbits: the generator `single q (single g r)` of
-the free representation corresponds to `single (g • q.out) r`. -/
+/-- *The permutation representation of a free action is free over the group ring*, with basis the
+chosen representatives {name}`Quotient.out` $`q` of the orbits: the generator
+$`\operatorname{single}(q, \operatorname{single}(g, r))` of the free representation corresponds to
+$`\operatorname{single}(g \cdot \operatorname{out}(q), r)`. -/
 noncomputable def ofMulActionIsoFree :
     Rep.ofMulAction k G X ≅ Rep.free k G (orbitRel.Quotient G X) :=
   (Rep.mkIso ((Representation.ofMulAction k G X).freeEquivOfBasis (MonoidAlgebra.basis X k)
@@ -458,8 +469,9 @@ noncomputable def ofMulActionIsoFree :
       (selfEquivOrbitsQuotientProd IsCancelSMul.stabilizer_eq_bot).symm) fun g h q ↦ by
         simp [mul_smul])).symm
 
-/-- The generator `single q (single g r)` of the free representation corresponds to the basis
-vector `single (g • q.out) r` of the permutation representation. -/
+/-- The generator $`\operatorname{single}(q, \operatorname{single}(g, r))` of the free
+representation corresponds to the basis vector
+$`\operatorname{single}(g \cdot \operatorname{out}(q), r)` of the permutation representation. -/
 @[simp]
 theorem ofMulActionIsoFree_inv_hom_single (q : orbitRel.Quotient G X) (g : G) (r : k) :
     (dsimp% only ((ofMulActionIsoFree k X).inv.hom
@@ -468,8 +480,9 @@ theorem ofMulActionIsoFree_inv_hom_single (q : orbitRel.Quotient G X) (g : G) (r
   rw [ofMulActionIsoFree, Iso.symm_inv, Rep.mkIso_hom_hom_apply]
   simp
 
-/-- The basis vector `single (g • q.out) r` of the permutation representation corresponds to the
-generator `single q (single g r)` of the free representation. -/
+/-- The basis vector $`\operatorname{single}(g \cdot \operatorname{out}(q), r)` of the permutation
+representation corresponds to the generator $`\operatorname{single}(q, \operatorname{single}(g, r))`
+of the free representation. -/
 @[simp]
 theorem ofMulActionIsoFree_hom_hom_single (q : orbitRel.Quotient G X) (g : G) (r : k) :
     (dsimp% only ((ofMulActionIsoFree k X).hom.hom (MonoidAlgebra.single (g • q.out) r))) =
@@ -487,9 +500,9 @@ section Cardinality
 variable (k : Type u) [Semiring k] [StrongRankCondition k] {G : Type v} [Monoid G]
   {X Y : Type w} [MulAction G X] [MulAction G Y]
 
-/-- **Equivalent permutation representations come from `G`-sets of the same size.** This needs no
-assumption on the characteristic: an equivalence of representations is in particular a linear
-equivalence, and `k[X]` is free of rank `#X` over any coefficient semiring with the strong rank
+/-- *Equivalent permutation representations come from {lean}`G`-sets of the same size.* This needs
+no assumption on the characteristic: an equivalence of representations is in particular a linear
+equivalence, and $`k[X]` is free of rank $`\#X` over any coefficient semiring with the strong rank
 condition. -/
 theorem natCard_eq_of_nonempty_equiv_ofMulAction
     (h : Nonempty ((Representation.ofMulAction k G X).Equiv

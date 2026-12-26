@@ -10,33 +10,40 @@ public import TauCeti.Algebra.Lie.HighestWeight.Basis
 public import TauCeti.Algebra.Lie.Orthogonal.TypeD.Killing
 public import TauCeti.RepresentationTheory.Spin.HalfSpin.Weight
 public import TauCeti.RepresentationTheory.Spin.Polarization.TypeD.Borel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Highest weights of the type-D half-spin representations
 
-For the standard split type-`Dₙ` Lie basis, the all-coordinate exterior vector and the vector
+For the standard split type-$`D_n` Lie basis, the all-coordinate exterior vector and the vector
 obtained by erasing the final coordinate are highest-weight vectors. Their weights are the dual
-basis vectors at the fork nodes `0` and `1` of `CartanMatrix.D n`, respectively. Thus they are
-the two spin fundamental weights.
+basis vectors at the fork nodes $`0` and $`1` of {forward_lean}`CartanMatrix.D n`, respectively.
+Thus they are the two spin fundamental weights.
 
-The parity of `n` determines which restricted half-spin representation contains each vector. The
-all-coordinate vector belongs to `S⁺` in even rank and to `S⁻` in odd rank; erasing one coordinate
-reverses the assignment. The four restricted theorems below record this convention explicitly,
-so an application cannot exchange the fork weights by silently choosing a parity convention.
+The parity of $`n` determines which restricted half-spin representation contains each vector. The
+all-coordinate vector belongs to $`S^+` in even rank and to $`S^-` in odd rank; erasing one
+coordinate reverses the assignment. The four restricted theorems below record this convention
+explicitly, so an application cannot exchange the fork weights by silently choosing a parity
+convention.
 
 ## Main results
 
-* `TauCeti.typeDWeightEquiv_spinWeight_apply_cartanGenerator` compares the orthonormal
+* {forward}`TauCeti.typeDWeightEquiv_spinWeight_apply_cartanGenerator` compares the orthonormal
   sign-vector functional with its integral coordinates on the numbered simple coroots.
-* `TauCeti.SpinPolarizationData.isHighestWeightVector_typeDSpinLieRep_exteriorBasis_univ` and
-  its `univ_erase_last` counterpart exhibit the two fork highest vectors in the full spin module.
-* The four `typeDSpinPlusLieRep` and `typeDSpinMinusLieRep` variants exhibit the same vectors in
-  the parity summand selected by the rank.
+* {forward}`TauCeti.SpinPolarizationData.isHighestWeightVector_typeDSpinLieRep_exteriorBasis_univ`
+  and its
+  {forward}`TauCeti.SpinPolarizationData.isHighestWeightVector_typeDSpinLieRep_exteriorBasis_univ_erase_last`
+  counterpart exhibit the two fork highest vectors in the full spin module.
+* The four {name (full := TauCeti.SpinPolarizationData.typeDSpinPlusLieRep)}`typeDSpinPlusLieRep`
+  and {name (full := TauCeti.SpinPolarizationData.typeDSpinMinusLieRep)}`typeDSpinMinusLieRep`
+  variants exhibit the same vectors in the parity summand selected by the rank.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate IV.
-* W. Fulton and J. Harris, *Representation Theory: A First Course* (1991), Section 20.2.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate IV.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_ (1991), Section 20.2.
 -/
 
 public section
@@ -55,7 +62,7 @@ section CommRing
 
 variable {K : Type u} [CommRing K] [Invertible (2 : K)] {n : ℕ}
 
-/-- Evaluating a spin sign-vector functional on a numbered type-`D` Cartan generator gives its
+/-- Evaluating a spin sign-vector functional on a numbered type-$`D` Cartan generator gives its
 corresponding integral fundamental-weight coordinate. -/
 @[simp 1100]
 theorem typeDWeightEquiv_spinWeight_apply_cartanGenerator
@@ -92,7 +99,7 @@ private theorem typeDWeightEquiv_spinWeight_eq_dualBasis
   rw [hcartan, typeDWeightEquiv_spinWeight_apply_cartanGenerator hn, hs, Pi.single_apply]
   simp [eq_comm]
 
-/-- The all-coordinate spin weight is the dual Cartan basis vector at the fork node `0`. -/
+/-- The all-coordinate spin weight is the dual Cartan basis vector at the fork node $`0`. -/
 theorem typeDWeightEquiv_spinWeight_univ (hn : 4 ≤ n) :
     typeDWeightEquiv (spinWeight K (Finset.univ : Finset (Fin n))) =
       (TypeDStd.lieBasis (K := K) n hn).cartanBasis.dualBasis
@@ -101,7 +108,7 @@ theorem typeDWeightEquiv_spinWeight_univ (hn : 4 ≤ n) :
   exact DynkinType.typeDSpinWeight_univ_eq_single (by omega)
 
 /-- Erasing the final coordinate gives the dual Cartan basis vector at the fork node
-`1`. -/
+$`1`. -/
 theorem typeDWeightEquiv_spinWeight_univ_erase_last (hn : 4 ≤ n) :
     typeDWeightEquiv
         (spinWeight K ((Finset.univ : Finset (Fin n)).erase
@@ -122,8 +129,8 @@ variable {K : Type u} [Field K] [CharZero K]
   {Q : QuadraticForm K V} (P : SpinPolarizationData Q)
   {n : ℕ} (b : Module.Basis (Fin n) K P.W) [Invertible (2 : K)]
 
-/-- The all-coordinate exterior vector is a highest-weight vector of fork weight at node `0` for
-the full type-`D` spin representation. -/
+/-- The all-coordinate exterior vector is a highest-weight vector of fork weight at node $`0` for
+the full type-$`D` spin representation. -/
 theorem isHighestWeightVector_typeDSpinLieRep_exteriorBasis_univ
     (hn : 4 ≤ n) (hline : P.line = ⊥) :
     letI := TypeDStd.isKilling_typeD (K := K) n hn
@@ -157,7 +164,7 @@ theorem isHighestWeightVector_typeDSpinLieRep_exteriorBasis_univ
     exact P.typeDSpinLieRep_lieBasis_e_exteriorBasis_univ_eq_zero b hn hline i
 
 /-- The exterior vector obtained by erasing the final coordinate is a highest-weight vector of
-fork weight at node `1` for the full type-`D` spin representation. -/
+fork weight at node $`1` for the full type-$`D` spin representation. -/
 theorem isHighestWeightVector_typeDSpinLieRep_exteriorBasis_univ_erase_last
     (hn : 4 ≤ n) (hline : P.line = ⊥) :
     letI := TypeDStd.isKilling_typeD (K := K) n hn
@@ -193,8 +200,8 @@ theorem isHighestWeightVector_typeDSpinLieRep_exteriorBasis_univ_erase_last
 
 /-! ## Highest vectors in the half-spin modules -/
 
-/-- In even rank, the all-coordinate vector is the highest vector of fork weight at node `0` in
-`S⁺`. -/
+/-- In even rank, the all-coordinate vector is the highest vector of fork weight at node $`0` in
+$`S^+`. -/
 theorem isHighestWeightVector_typeDSpinPlusLieRep_exteriorBasis_univ_of_even
     (hn : 4 ≤ n) (hline : P.line = ⊥) (heven : Even n) :
     letI := TypeDStd.isKilling_typeD (K := K) n hn
@@ -234,8 +241,8 @@ theorem isHighestWeightVector_typeDSpinPlusLieRep_exteriorBasis_univ_of_even
     rw [P.coe_typeDSpinPlusLieRep_apply]
     exact hv.2.2 x hx
 
-/-- In odd rank, the all-coordinate vector is the highest vector of fork weight at node `0` in
-`S⁻`. -/
+/-- In odd rank, the all-coordinate vector is the highest vector of fork weight at node $`0` in
+$`S^-`. -/
 theorem isHighestWeightVector_typeDSpinMinusLieRep_exteriorBasis_univ_of_odd
     (hn : 4 ≤ n) (hline : P.line = ⊥) (hodd : Odd n) :
     letI := TypeDStd.isKilling_typeD (K := K) n hn
@@ -276,7 +283,7 @@ theorem isHighestWeightVector_typeDSpinMinusLieRep_exteriorBasis_univ_of_odd
     exact hv.2.2 x hx
 
 /-- In odd rank, erasing the final coordinate gives the highest vector of fork weight at node
-`1` in `S⁺`. -/
+$`1` in $`S^+`. -/
 theorem isHighestWeightVector_typeDSpinPlusLieRep_exteriorBasis_univ_erase_last_of_odd
     (hn : 4 ≤ n) (hline : P.line = ⊥) (hodd : Odd n) :
     letI := TypeDStd.isKilling_typeD (K := K) n hn
@@ -319,7 +326,7 @@ theorem isHighestWeightVector_typeDSpinPlusLieRep_exteriorBasis_univ_erase_last_
     exact hv.2.2 x hx
 
 /-- In even rank, erasing the final coordinate gives the highest vector of fork weight at node
-`1` in `S⁻`. -/
+$`1` in $`S^-`. -/
 theorem isHighestWeightVector_typeDSpinMinusLieRep_exteriorBasis_univ_erase_last_of_even
     (hn : 4 ≤ n) (hline : P.line = ⊥) (heven : Even n) :
     letI := TypeDStd.isKilling_typeD (K := K) n hn

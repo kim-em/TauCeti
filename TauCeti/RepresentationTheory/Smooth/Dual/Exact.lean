@@ -10,19 +10,22 @@ public import TauCeti.RepresentationTheory.Smooth.Dual.Functor
 public import TauCeti.RepresentationTheory.Smooth.Abelian
 public import Mathlib.CategoryTheory.Adjunction.Limits
 
+set_option doc.verso true
+
 /-!
 # Exactness of the smooth dual
 
-This file contains categorical short-exactness and `PreservesHomology` results for the smooth
-dual functor over a field, when compact open subgroups of invertible pro-order are cofinal.
-The smooth-dual adjunction supplies exactness and preservation of epimorphisms through its
-left-adjoint finite-colimit interface. Cofinal compact-open averaging supplies the remaining
-monomorphism condition in the opposite category. `Smooth.Dual.LeftExact` separately treats
-unbundled right exact pairs whose original representations need not be smooth.
+This file contains categorical short-exactness and
+{name (full := CategoryTheory.Functor.PreservesHomology)}`PreservesHomology` results for the smooth
+dual functor over a field, when compact open subgroups of invertible pro-order are cofinal. The
+smooth-dual adjunction supplies exactness and preservation of epimorphisms through its left-adjoint
+finite-colimit interface. Cofinal compact-open averaging supplies the remaining monomorphism
+condition in the opposite category. The companion left-exactness file of the smooth dual separately
+treats unbundled right exact pairs whose original representations need not be smooth.
 
 ## References
 
-* J. Bernstein, *Representations of p-adic groups*, Chapter I, §2.2, Lemma 5.
+* J. Bernstein, _Representations of p-adic groups_, Chapter I, §2.2, Lemma 5.
 -/
 
 public section

@@ -9,42 +9,48 @@ public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.Kernel
 public import TauCeti.RepresentationTheory.ClassicalGroups.Symplectic
 public import TauCeti.RepresentationTheory.Spin.ReversalPairing
 import TauCeti.RepresentationTheory.Spin.Exceptional.Five.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The reversal pairing of `Spin₅` and the standard symplectic form
+# The reversal pairing of $`\operatorname{Spin}_5` and the standard symplectic form
 
-For a polarization `V = W ⊕ W' ⊕ L` of a five-dimensional quadratic space, the four-dimensional
-spinor module `S = ⋀ W` carries the reversal pairing `⟨s, t⟩ = [reverse s ∧ t]_top` of a basis
-`w₁, w₂` of `W`, which is Spin-invariant (`TauCeti.reversalPairing_coord_univ_spinRep`). When
-`2 ≠ 0` in `K`, the group `Spin(Q)` is isomorphic to `Sp₄(K)` by an isomorphism `f` under which
-the spin representation is the standard representation of `Sp₄`, along a linear equivalence
-`E : S ≃ K⁴`
-(`exists_spinGroup_mulEquiv_symplecticGroup_and_spinRep_equiv_stdSymplecticRep_of_finrank_eq_five`).
+For a polarization $`V = W \oplus W' \oplus L` of a five-dimensional quadratic space, the
+four-dimensional spinor module $`S = \bigwedge W` carries the reversal pairing
+$`\langle s, t\rangle = [\operatorname{reverse}(s) \land t]_{\mathrm{top}}` of a basis $`w_1, w_2`
+of $`W`, which is Spin-invariant ({name}`TauCeti.reversalPairing_coord_univ_spinRep`). When
+$`2 \ne 0` in $`K`, the group $`\operatorname{Spin}(Q)` is isomorphic to $`\operatorname{Sp}_4(K)`
+by an isomorphism $`f` under which the spin representation is the standard representation of
+$`\operatorname{Sp}_4`, along a linear equivalence $`E : S \simeq K^4`
+({name (full := TauCeti.exists_spinGroup_mulEquiv_symplecticGroup_and_spinRep_equiv_stdSymplecticRep_of_finrank_eq_five)}`exists_spinGroup_mulEquiv_symplecticGroup_and_spinRep_equiv_stdSymplecticRep_of_finrank_eq_five`).
 
-This file compares the two symplectic structures on `S`. Every bilinear form on `K⁴` invariant
-under `Sp₄(K)` is a multiple of the standard form `ω(x, y) = xᵀ J y`
-(`TauCeti.exists_eq_smul_stdSymplecticBilinForm`), so every Spin-invariant bilinear form on `S`
-is a multiple of `ω(E s, E t)`. For the reversal pairing the multiple is nonzero, since
-`⟨1, w₁ ∧ w₂⟩ = 1`. Consequently, when `2 ≠ 0`, the Spin-invariant bilinear forms on `S` form a
-line, spanned by the reversal pairing. The scalar `-1` of `Spin(Q)` acts on `S` by `-1`, so `f`
-sends it to the central element `-I` of `Sp₄(K)`; when `2 ≠ 0` it does not act trivially, as it
-does on `V`.
+This file compares the two symplectic structures on $`S`. Every bilinear form on $`K^4` invariant
+under $`\operatorname{Sp}_4(K)` is a multiple of the standard form $`\omega(x, y) = x^T J y`
+({name}`TauCeti.exists_eq_smul_stdSymplecticBilinForm`), so every Spin-invariant bilinear form on
+$`S` is a multiple of $`\omega(E s, E t)`. For the reversal pairing the multiple is nonzero, since
+$`\langle1, w_1 \land w_2\rangle = 1`. Consequently, when $`2 \ne 0`, the Spin-invariant bilinear
+forms on $`S` form a line, spanned by the reversal pairing. The scalar $`-1` of
+$`\operatorname{Spin}(Q)` acts on $`S` by $`-1`, so $`f` sends it to the central element $`-I` of
+$`\operatorname{Sp}_4(K)`; when $`2 \ne 0` it does not act trivially, as it does on $`V`.
 
 ## Main results
 
-* `TauCeti.exists_eq_mul_stdSymplecticBilinForm_of_isInvariantForm`: along `(f, E)`, a
-  Spin-invariant bilinear form on `S` is a multiple of the standard symplectic form.
-* `TauCeti.exists_reversalPairing_eq_mul_stdSymplecticBilinForm`: along `(f, E)`, the reversal
-  pairing is a nonzero multiple of the standard symplectic form.
-* `TauCeti.coe_apply_spinGroup_negOne`: `f` sends the scalar `-1` of `Spin(Q)` to `-I`.
-* `TauCeti.exists_eq_smul_reversalPairing_of_finrank_eq_five` and
-  `TauCeti.invariantForms_spinRep_eq_span_reversalPairing_of_finrank_eq_five`: in dimension five
-  with `2 ≠ 0`, every Spin-invariant bilinear form on `S` is a multiple of the reversal pairing.
+* {forward}`TauCeti.exists_eq_mul_stdSymplecticBilinForm_of_isInvariantForm`: along $`(f, E)`, a
+  Spin-invariant bilinear form on $`S` is a multiple of the standard symplectic form.
+* {forward}`TauCeti.exists_reversalPairing_eq_mul_stdSymplecticBilinForm`: along $`(f, E)`, the
+  reversal pairing is a nonzero multiple of the standard symplectic form.
+* {forward}`TauCeti.coe_apply_spinGroup_negOne`: $`f` sends the scalar $`-1` of
+  $`\operatorname{Spin}(Q)` to $`-I`.
+* {forward}`TauCeti.exists_eq_smul_reversalPairing_of_finrank_eq_five` and
+  {forward}`TauCeti.invariantForms_spinRep_eq_span_reversalPairing_of_finrank_eq_five`: in dimension
+  five with $`2 \ne 0`, every Spin-invariant bilinear form on $`S` is a multiple of the reversal
+  pairing.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, Lecture 20, §20.1.
-* C. Chevalley, *The Algebraic Theory of Spinors* (1954), Chapter III.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, Lecture 20, §20.1.
+* C. Chevalley, _The Algebraic Theory of Spinors_ (1954), Chapter III.
 -/
 
 public section
@@ -59,12 +65,13 @@ variable {K : Type u} [Field K] {V : Type v} [AddCommGroup V] [Module K V]
   {Q : QuadraticForm K V} {P : SpinPolarizationData Q} {n : ℕ}
   {f : spinGroup Q ≃* Matrix.symplecticGroup (Fin n) K}
 
-/-- **Spin-invariant forms are multiples of the transported standard symplectic form.** Along an
-isomorphism `f : Spin(Q) ≃ Sp₂ₙ(K)` and an equivalence `E` of the spin representation with the
-standard representation of `Sp₂ₙ(K)` through `f`, every Spin-invariant bilinear form on the
-spinor module is a multiple of the standard symplectic form `ω(E s, E t)`. In dimension five over
-a field with `2 ≠ 0`, such `f` and `E` exist with `n = 2`, by
-`exists_spinGroup_mulEquiv_symplecticGroup_and_spinRep_equiv_stdSymplecticRep_of_finrank_eq_five`.
+/-- *Spin-invariant forms are multiples of the transported standard symplectic form.* Along an
+isomorphism $`f` from $`\operatorname{Spin}(Q)` to $`\operatorname{Sp}_{2n}(K)` and an equivalence
+{lean}`E` of the spin representation with the standard representation of
+$`\operatorname{Sp}_{2n}(K)` through {lean}`f`, every Spin-invariant bilinear form on the spinor
+module is a multiple of the standard symplectic form $`\omega(E s, E t)`. In dimension five over a
+field with $`2 \ne 0`, such {lean}`f` and {lean}`E` exist with $`n = 2`, by
+{name}`exists_spinGroup_mulEquiv_symplecticGroup_and_spinRep_equiv_stdSymplecticRep_of_finrank_eq_five`.
 -/
 theorem exists_eq_mul_stdSymplecticBilinForm_of_isInvariantForm
     (E : (spinRep Q P).Equiv ((stdSymplecticRep K n).comp f.toMonoidHom))
@@ -84,13 +91,14 @@ theorem exists_eq_mul_stdSymplecticBilinForm_of_isInvariantForm
     LinearMap.smul_apply, smul_eq_mul] at h
   rwa [he, he] at h
 
-/-- **The reversal pairing is a nonzero multiple of the transported standard symplectic form.**
-Along an isomorphism `f : Spin(Q) ≃ Sp₂ₙ(K)` and an equivalence `E` of the spin representation
-with the standard representation of `Sp₂ₙ(K)` through `f`, the reversal pairing
-`[reverse s ∧ t]_top` of a basis of the rank-two isotropic summand `W` is a nonzero multiple of
-the standard symplectic form `ω(E s, E t)`. In dimension five over a field with `2 ≠ 0`, such `f`
-and `E` exist with `n = 2`, by
-`exists_spinGroup_mulEquiv_symplecticGroup_and_spinRep_equiv_stdSymplecticRep_of_finrank_eq_five`.
+/-- *The reversal pairing is a nonzero multiple of the transported standard symplectic form.* Along
+an isomorphism $`f` from $`\operatorname{Spin}(Q)` to $`\operatorname{Sp}_{2n}(K)` and an
+equivalence {lean}`E` of the spin representation with the standard representation of
+$`\operatorname{Sp}_{2n}(K)` through {lean}`f`, the reversal pairing
+$`[\operatorname{reverse}(s) \land t]_{\mathrm{top}}` of a basis of the rank-two isotropic summand
+$`W` is a nonzero multiple of the standard symplectic form $`\omega(E s, E t)`. In dimension five
+over a field with $`2 \ne 0`, such {lean}`f` and {lean}`E` exist with $`n = 2`, by
+{name}`exists_spinGroup_mulEquiv_symplecticGroup_and_spinRep_equiv_stdSymplecticRep_of_finrank_eq_five`.
 -/
 theorem exists_reversalPairing_eq_mul_stdSymplecticBilinForm
     (E : (spinRep Q P).Equiv ((stdSymplecticRep K n).comp f.toMonoidHom))
@@ -105,9 +113,10 @@ theorem exists_reversalPairing_eq_mul_stdSymplecticBilinForm
   rw [ExteriorAlgebra.reversalPairing_coord_univ_one_ι_zero_mul_ι_one, h0, zero_mul] at h
   exact one_ne_zero h
 
-/-- **`-1` goes to `-I`.** An isomorphism `f : Spin(Q) ≃ Sp₂ₙ(K)` along which the spin
-representation is the standard representation of `Sp₂ₙ(K)` sends the scalar `-1` of `Spin(Q)`,
-which acts on the spinor module by `-1`, to the central element `-I`. -/
+/-- *$`-1` goes to $`-I`.* An isomorphism $`f` from $`\operatorname{Spin}(Q)` to
+$`\operatorname{Sp}_{2n}(K)` along which the spin representation is the standard representation of
+$`\operatorname{Sp}_{2n}(K)` sends the scalar $`-1` of $`\operatorname{Spin}(Q)`, which acts on the
+spinor module by $`-1`, to the central element $`-I`. -/
 theorem coe_apply_spinGroup_negOne
     (E : (spinRep Q P).Equiv ((stdSymplecticRep K n).comp f.toMonoidHom)) (hQ : Q ≠ 0) :
     (f (spinGroup.negOne Q hQ) : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) K) = -1 := by
@@ -121,10 +130,10 @@ theorem coe_apply_spinGroup_negOne
   rw [Matrix.neg_mulVec, Matrix.one_mulVec]
   exact h.symm
 
-/-- **The invariant forms on the spinors of `Spin₅`.** For a polarization of a five-dimensional
-quadratic space over a field with `2 ≠ 0`, every Spin-invariant bilinear form on the spinor
-module `⋀ W` is a scalar multiple of the reversal pairing `[reverse s ∧ t]_top` of a basis of
-`W`. -/
+/-- *The invariant forms on the spinors of $`\operatorname{Spin}_5`.* For a polarization of a
+five-dimensional quadratic space over a field with $`2 \ne 0`, every Spin-invariant bilinear form on
+the spinor module $`\bigwedge W` is a scalar multiple of the reversal pairing
+$`[\operatorname{reverse}(s) \land t]_{\mathrm{top}}` of a basis of $`W`. -/
 theorem exists_eq_smul_reversalPairing_of_finrank_eq_five [NeZero (2 : K)]
     (hV : finrank K V = 5) (b : Basis (Fin 2) K P.W)
     {B : LinearMap.BilinForm K (ExteriorAlgebra K P.W)}
@@ -139,10 +148,10 @@ theorem exists_eq_smul_reversalPairing_of_finrank_eq_five [NeZero (2 : K)]
   rw [hc, LinearMap.smul_apply, LinearMap.smul_apply, hrev, smul_eq_mul]
   field_simp
 
-/-- **The invariant forms on the spinors of `Spin₅` form a line**: for a polarization of a
-five-dimensional quadratic space over a field with `2 ≠ 0`, the Spin-invariant bilinear forms on
-the spinor module `⋀ W` are the multiples of the reversal pairing `[reverse s ∧ t]_top` of a basis
-of `W`. -/
+/-- *The invariant forms on the spinors of $`\operatorname{Spin}_5` form a line*: for a polarization
+of a five-dimensional quadratic space over a field with $`2 \ne 0`, the Spin-invariant bilinear
+forms on the spinor module $`\bigwedge W` are the multiples of the reversal pairing
+$`[\operatorname{reverse}(s) \land t]_{\mathrm{top}}` of a basis of $`W`. -/
 theorem invariantForms_spinRep_eq_span_reversalPairing_of_finrank_eq_five [NeZero (2 : K)]
     (hV : finrank K V = 5) (b : Basis (Fin 2) K P.W) :
     Representation.invariantForms (spinRep Q P) =

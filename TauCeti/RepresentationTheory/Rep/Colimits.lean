@@ -7,20 +7,25 @@ module
 
 public import Mathlib.CategoryTheory.Limits.IsLimit
 public import Mathlib.RepresentationTheory.Rep.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The legs of a colimit of representations span its point
 
-The ranges of the legs of a colimit cocone in `Rep A G` span its point: the images of the legs
-span a subrepresentation, and the projection `Rep.mkQ` onto the quotient by it vanishes on every
-leg, so is zero. This is the `Rep` analogue of `TauCeti.ModuleCat.iSup_range_eq_top_of_isColimit`.
-It is proved inside `Rep A G`, so it holds for diagrams of every shape, in any universe, without
-asking the forgetful functor to `ModuleCat A` to preserve the colimit.
+The ranges of the legs of a colimit cocone in $`\operatorname{Rep}(A, G)` span its point: the images
+of the legs span a subrepresentation, and the projection {name}`Rep.mkQ` onto the quotient by it
+vanishes on every leg, so is zero. This is the {name}`Rep` analogue of
+{name (scope := "TauCeti.Algebra.Category.ModuleCat.Colimits")}`TauCeti.ModuleCat.iSup_range_eq_top_of_isColimit`.
+It is proved inside $`\operatorname{Rep}(A, G)`, so it holds for diagrams of every shape, in any
+universe, without asking the forgetful functor to $`\operatorname{ModuleCat}(A)` to preserve the
+colimit.
 
 ## Main results
 
-* `TauCeti.Rep.iSup_range_eq_top_of_isColimit`: the ranges of the legs of a colimit cocone in
-  `Rep A G` span its point.
+* {forward}`TauCeti.Rep.iSup_range_eq_top_of_isColimit`: the ranges of the legs of a colimit cocone
+  in $`\operatorname{Rep}(A, G)` span its point.
 -/
 
 @[expose] public section
@@ -37,7 +42,7 @@ variable {A : Type u} [Ring A] {G : Type v} [Monoid G]
 
 -- The codomain `c.pt` is named because the leg `c.ι.app j` is typed with codomain
 -- `((Functor.const J).obj c.pt).obj j`, which depends on `j` until it is unfolded.
-/-- The ranges of the legs of a colimit cocone in `Rep A G` span its point. -/
+/-- The ranges of the legs of a colimit cocone in {lean}`Rep A G` span its point. -/
 theorem iSup_range_eq_top_of_isColimit {J : Type*} [Category* J] {F : J ⥤ _root_.Rep.{w} A G}
     {c : Cocone F} (hc : IsColimit c) :
     ⨆ j, LinearMap.range (_root_.Rep.Hom.hom (B := c.pt) (c.ι.app j)).toLinearMap = ⊤ := by

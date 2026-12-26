@@ -9,26 +9,29 @@ public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 public import TauCeti.RepresentationTheory.SU2.WignerSmallD.Addition
 
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Orthogonality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The product formula for Legendre polynomials
 
-Integrating the Legendre addition theorem over the free angle `α ∈ [0, π]` leaves only the
+Integrating the Legendre addition theorem over the free angle $`\alpha \in [0, \pi]` leaves only the
 zero-weight term, which gives the product formula
-`P_l(cos θ₁) P_l(cos θ₂) = π⁻¹ ∫_0^π P_l(cos θ₁ cos θ₂ - sin θ₁ sin θ₂ cos φ) dφ`,
+$`P_l(\cos \theta_1) P_l(\cos \theta_2) = \pi^{-1} \int_0^\pi P_l(\cos \theta_1 \cos \theta_2 - \sin \theta_1 \sin \theta_2 \cos \varphi) \, d\varphi`,
 for all real angles. The corresponding average of the matrix elements over the maximal torus is
-`TauCeti.SU2.integral_matrixElement_mul_torusExp_mul`
-(`TauCeti/RepresentationTheory/SU2/MatrixElement/TorusAverage.lean`).
+{name (scope := "TauCeti.RepresentationTheory.SU2.MatrixElement.TorusAverage")}`TauCeti.SU2.integral_matrixElement_mul_torusExp_mul`
+({module -checked}`TauCeti.RepresentationTheory.SU2.MatrixElement.TorusAverage`).
 
 ## Main results
 
-* `TauCeti.SU2.legendre_product`: the product formula for Legendre polynomials.
+* {forward}`TauCeti.SU2.legendre_product`: the product formula for Legendre polynomials.
 
 ## References
 
-* N. Ja. Vilenkin, A. U. Klimyk, *Representation of Lie Groups and Special Functions*, Vol. 1,
+* N. Ja. Vilenkin, A. U. Klimyk, _Representation of Lie Groups and Special Functions_, Vol. 1,
   Kluwer, 1991, §6.6.3, (10), p. 329.
-* A. Wawrzyńczyk, *Group Representations and Special Functions*, Reidel, 1984, (8.3.9),
+* A. Wawrzyńczyk, _Group Representations and Special Functions_, Reidel, 1984, (8.3.9),
   p. 292.
 -/
 
@@ -39,8 +42,9 @@ open scoped Real
 
 namespace TauCeti.SU2
 
-/-- **The product formula for Legendre polynomials.** For all real angles,
-`P_l(cos θ₁) P_l(cos θ₂) = π⁻¹ ∫_0^π P_l(cos θ₁ cos θ₂ - sin θ₁ sin θ₂ cos φ) dφ`. -/
+/-- *The product formula for Legendre polynomials.* For all real angles,
+$`P_l(\cos \theta_1) P_l(\cos \theta_2) = \pi^{-1} \int_0^\pi P_l(\cos \theta_1 \cos \theta_2 - \sin \theta_1 \sin \theta_2 \cos \varphi) \, d\varphi`.
+-/
 theorem legendre_product (l : ℕ) (θ₁ θ₂ : ℝ) :
     (jacobi (0 : ℝ) 0 l).eval (Real.cos θ₁) * (jacobi (0 : ℝ) 0 l).eval (Real.cos θ₂) =
       π⁻¹ * ∫ φ in (0 : ℝ)..π, (jacobi (0 : ℝ) 0 l).eval

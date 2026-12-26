@@ -10,47 +10,57 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.TitsSyste
 public import TauCeti.LinearAlgebra.Projectivization.Hyperplane
 public import TauCeti.AlgebraicTopology.AlexanderSpanier.Basic
 public import TauCeti.RepresentationTheory.Smooth.GeneralizedSteinberg
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cocycles on tuples of hyperplanes
 
-Let `K` be a topological field and `𝓗` the space `TauCeti.Hyperplane K ι` of linear hyperplanes
-of `ι → K`, on which `GL ι K` acts by `g • H = g (H)`. For `r : ℕ`, the group `GL ι K` acts by
-translation on the locally constant functions `f` on `𝓗^{r+1}` with values in an `R`-module `M`,
-`(g • f)(H₀, …, H_r) = f(g⁻¹ H₀, …, g⁻¹ H_r)`. The *hyperplane cocycles* of degree `r` are the
-functions `f` that satisfy the cocycle identity
-`∑_{i=0}^{r+1} (-1)^i f(H₀, …, H_{i-1}, H_{i+1}, …, H_{r+1}) = 0` (the `i`-th entry omitted)
-and vanish on every tuple whose equations are linearly dependent. They form a subrepresentation.
+Let $`K` be a topological field and $`\mathcal{H}` the space $`\operatorname{Hyperplane}(K, \iota)`
+of linear hyperplanes of $`\iota \to K`, on which $`\operatorname{GL} \iota K` acts by
+$`g \cdot H = g (H)`. For $`r : \mathbb{N}`, the group $`\operatorname{GL} \iota K` acts by
+translation on the locally constant functions $`f` on $`\mathcal{H}^{r+1}` with values in an
+$`R`-module $`M`, $`(g \cdot f)(H_0, \ldots, H_r) = f(g^{-1} H_0, \ldots, g^{-1} H_r)`. The
+_hyperplane cocycles_ of degree $`r` are the functions $`f` that satisfy the cocycle identity
+$`\sum_{i=0}^{r+1} (-1)^i f(H_0, \ldots, H_{i-1}, H_{i+1}, \ldots, H_{r+1}) = 0` (the $`i`-th entry
+omitted) and vanish on every tuple whose equations are linearly dependent. They form a
+subrepresentation.
 
-For `K` a finite extension of `ℚ_p` and `ι = Fin (d + 1)`, Schneider and Stuhler, and Iovita and
-Spiess, identify the integral cocycles of degree `r ≤ d` with the generalized Steinberg
-representation `Sp_r(ℤ)` of `GL_{d+1}(K)`; through this presentation the duals of the `Sp_r`
-compute the cohomology of the Drinfeld half-spaces. This file proves the parts of that picture
-that need no geometry of `K`:
+For $`K` a finite extension of $`\mathbb{Q}_p` and {forward_lean}`ι = Fin (d + 1)`, Schneider and
+Stuhler, and Iovita and Spiess, identify the integral cocycles of degree $`r \le d` with the
+generalized Steinberg representation $`\operatorname{Sp}_r(\mathbb{Z})` of
+$`\operatorname{GL}_{d+1}(K)`; through this presentation the duals of the $`\operatorname{Sp}_r`
+compute the cohomology of the Drinfeld half-spaces. This file proves the parts of that picture that
+need no geometry of $`K`:
 
-* in degree `r ≥ card ι` every tuple of `r + 1` equations is dependent, so there are no nonzero
-  cocycles (`TauCeti.hyperplaneCocycles_eq_bot`), matching the convention `Sp_r = 0` for `r > d`;
-* every cocycle of positive degree is the coboundary of a function of one variable fewer,
-  obtained by fixing the first hyperplane (`TauCeti.apply_eq_sum_cons_of_mem_hyperplaneCocycles`,
-  through the cone identity `TauCeti.AlexanderSpanier.sum_neg_one_pow_smul_cons_comp_succAbove`);
-  in degree `1` this reads `f(H₀, H₁) = f(H, H₁) - f(H, H₀)`;
-* in degree `0` the cocycles are the constant functions, so they form `M` with the trivial action
-  (`TauCeti.hyperplaneCocyclesZeroEquiv`), which is the generalized Steinberg representation for
-  the set of all simple reflections (`TauCeti.nonempty_equiv_hyperplaneCocycles_zero`).
+* in degree $`r \ge \operatorname{card} \iota` every tuple of $`r + 1` equations is dependent, so
+  there are no nonzero cocycles ({forward}`TauCeti.hyperplaneCocycles_eq_bot`), matching the
+  convention $`\operatorname{Sp}_r = 0` for $`r > d`;
+* every cocycle of positive degree is the coboundary of a function of one variable fewer, obtained
+  by fixing the first hyperplane ({forward}`TauCeti.apply_eq_sum_cons_of_mem_hyperplaneCocycles`,
+  through the cone identity
+  {name}`TauCeti.AlexanderSpanier.sum_neg_one_pow_smul_cons_comp_succAbove`); in degree $`1` this
+  reads $`f(H_0, H_1) = f(H, H_1) - f(H, H_0)`;
+* in degree $`0` the cocycles are the constant functions, so they form $`M` with the trivial action
+  ({forward}`TauCeti.hyperplaneCocyclesZeroEquiv`), which is the generalized Steinberg
+  representation for the set of all simple reflections
+  ({forward}`TauCeti.nonempty_equiv_hyperplaneCocycles_zero`).
 
 ## Main definitions
 
-* `TauCeti.hyperplaneCocycles R M K ι r`: the subrepresentation of hyperplane cocycles of degree
-  `r` of the translation representation `TauCeti.locallyConstantRep`.
-* `TauCeti.hyperplaneCocyclesZeroEquiv R M K ι`: the cocycles of degree `0` are `M` with the
-  trivial action.
+* {forward}`TauCeti.hyperplaneCocycles` of $`R`, $`M`, $`K`, $`\iota`, $`r`: the subrepresentation
+  of hyperplane cocycles of degree $`r` of the translation representation
+  {name}`TauCeti.locallyConstantRep`.
+* {forward}`TauCeti.hyperplaneCocyclesZeroEquiv` of $`R`, $`M`, $`K`, $`\iota`: the cocycles of
+  degree $`0` are $`M` with the trivial action.
 
 ## References
 
-* P. Schneider, U. Stuhler, *The cohomology of p-adic symmetric spaces*, Invent. Math. 105 (1991).
-* A. Iovita, M. Spiess, *Logarithmic differential forms on p-adic symmetric spaces*, Duke Math. J.
+* P. Schneider, U. Stuhler, _The cohomology of p-adic symmetric spaces_, Invent. Math. 105 (1991).
+* A. Iovita, M. Spiess, _Logarithmic differential forms on p-adic symmetric spaces_, Duke Math. J.
   110 (2001).
-* P. Colmez, G. Dospinescu, W. Nizioł, *Cohomology of p-adic Stein spaces*, Invent. Math. 219
+* P. Colmez, G. Dospinescu, W. Nizioł, _Cohomology of p-adic Stein spaces_, Invent. Math. 219
   (2020), §5.4.1 and Proposition 5.6.
 -/
 
@@ -67,10 +77,12 @@ section Semiring
 variable (R M K ι : Type*) [Semiring R] [AddCommGroup M] [Module R M] [Field K] [TopologicalSpace K]
   [ContinuousAdd K] [ContinuousMul K] [Fintype ι] [DecidableEq ι]
 
-/-- The **hyperplane cocycles** of degree `r`: the locally constant `f : 𝓗^{r+1} → M` with
-`∑_{i=0}^{r+1} (-1)^i f(H₀, …, H_{i-1}, H_{i+1}, …, H_{r+1}) = 0` for all `H₀, …, H_{r+1}` and with
-`f(H₀, …, H_r) = 0` whenever the equations of `H₀, …, H_r` are linearly dependent, as a
-subrepresentation of the translation representation of `GL ι K`. -/
+/-- The *hyperplane cocycles* of degree {lean}`r`: the locally constant
+$`f : \mathcal{H}^{r+1} \to M` with
+$`\sum_{i=0}^{r+1} (-1)^i f(H_0, \ldots, H_{i-1}, H_{i+1}, \ldots, H_{r+1}) = 0` for all
+$`H_0, \ldots, H_{r+1}` and with $`f(H_0, \ldots, H_r) = 0` whenever the equations of
+$`H_0, \ldots, H_r` are linearly dependent, as a subrepresentation of the translation representation
+of {lean}`GL ι K`. -/
 def hyperplaneCocycles (r : ℕ) :
     Subrepresentation (locallyConstantRep R (GL ι K) (Fin (r + 1) → Hyperplane K ι) M) where
   toSubmodule :=
@@ -102,8 +114,8 @@ theorem mem_hyperplaneCocycles_iff {r : ℕ}
           ¬ Projectivization.Independent (fun i ↦ (H i).toProjectivization) → f H = 0 :=
   Iff.rfl
 
-/-- In degree `r ≥ card ι`, any `r + 1` equations are linearly dependent, so **there are no
-nonzero hyperplane cocycles**. -/
+/-- In degree $`r \ge \operatorname{card} \iota`, any $`r + 1` equations are linearly dependent, so
+*there are no nonzero hyperplane cocycles*. -/
 theorem hyperplaneCocycles_eq_bot {r : ℕ} (hr : Fintype.card ι < r + 1) :
     hyperplaneCocycles R M K ι r = ⊥ := by
   refine Subrepresentation.toSubmodule_injective <| (Submodule.eq_bot_iff _).2 fun f hf ↦
@@ -112,9 +124,10 @@ theorem hyperplaneCocycles_eq_bot {r : ℕ} (hr : Fintype.card ι < r + 1) :
   simp only [Fintype.card_fin, Module.finrank_fintype_fun_eq_card] at this
   omega
 
-/-- **A hyperplane cocycle of positive degree is a coboundary**: fixing a hyperplane `H₀`, a
-cocycle `f` of degree `r + 1` is the coboundary of `(H₁, …, H_{r+1}) ↦ f(H₀, H₁, …, H_{r+1})`. In
-degree `1` this reads `f(H₀', H₁') = f(H₀, H₁') - f(H₀, H₀')`. -/
+/-- *A hyperplane cocycle of positive degree is a coboundary*: fixing a hyperplane {lean}`H₀`, a
+cocycle {lean}`f` of degree $`r + 1` is the coboundary of
+$`(H_1, \ldots, H_{r+1}) \mapsto f(H_0, H_1, \ldots, H_{r+1})`. In degree $`1` this reads
+$`f(H_0', H_1') = f(H_0, H_1') - f(H_0, H_0')`. -/
 theorem apply_eq_sum_cons_of_mem_hyperplaneCocycles {r : ℕ}
     {f : LocallyConstant (Fin (r + 2) → Hyperplane K ι) M}
     (hf : f ∈ hyperplaneCocycles R M K ι (r + 1)) (H₀ : Hyperplane K ι)
@@ -124,7 +137,7 @@ theorem apply_eq_sum_cons_of_mem_hyperplaneCocycles {r : ℕ}
   rw [(mem_hyperplaneCocycles_iff.1 hf).1, eq_comm, sub_eq_zero] at h
   exact h
 
-/-- **The hyperplane cocycles of degree `0` are the constant functions.** -/
+/-- *The hyperplane cocycles of degree $`0` are the constant functions.* -/
 theorem mem_hyperplaneCocycles_zero_iff {f : LocallyConstant (Fin 1 → Hyperplane K ι) M} :
     f ∈ hyperplaneCocycles R M K ι 0 ↔ ∃ m : M, f = LocallyConstant.const _ m := by
   refine ⟨fun hf ↦ ?_, ?_⟩
@@ -146,8 +159,8 @@ theorem mem_hyperplaneCocycles_zero_iff {f : LocallyConstant (Fin 1 → Hyperpla
 
 variable (R M K ι)
 
-/-- **The hyperplane cocycles of degree `0` are `M` with the trivial action**, a value `m`
-corresponding to the constant function `m`. -/
+/-- *The hyperplane cocycles of degree $`0` are {lean}`M` with the trivial action*, a value $`m`
+corresponding to the constant function $`m`. -/
 def hyperplaneCocyclesZeroEquiv [Nonempty ι] :
     (Representation.trivial R (GL ι K) M).Equiv (hyperplaneCocycles R M K ι 0).toRepresentation :=
   let H₀ : Hyperplane K ι :=
@@ -169,7 +182,7 @@ theorem coe_hyperplaneCocyclesZeroEquiv_apply [Nonempty ι] (m : M) :
       LocallyConstant (Fin 1 → Hyperplane K ι) M) = LocallyConstant.const _ m :=
   (rfl)
 
-/-- The inverse of `TauCeti.hyperplaneCocyclesZeroEquiv` is evaluation at any tuple. -/
+/-- The inverse of {name}`TauCeti.hyperplaneCocyclesZeroEquiv` is evaluation at any tuple. -/
 theorem hyperplaneCocyclesZeroEquiv_symm_apply [Nonempty ι] (f : hyperplaneCocycles R M K ι 0)
     (H : Fin 1 → Hyperplane K ι) :
     (hyperplaneCocyclesZeroEquiv R M K ι).symm f =
@@ -186,10 +199,10 @@ section Ring
 variable (R M K ι : Type*) [Ring R] [AddCommGroup M] [Module R M] [Field K] [TopologicalSpace K]
   [ContinuousAdd K] [ContinuousMul K]
 
-/-- **The degree-`0` case of the Schneider–Stuhler presentation**: for `J` the set of all simple
-reflections of the standard Tits system of `GL_{d+1}(K)`, the generalized Steinberg
-representation `Sp_J(M)` is isomorphic to the hyperplane cocycles of degree `0`, both being `M`
-with the trivial action. -/
+/-- *The degree-$`0` case of the Schneider–Stuhler presentation*: for $`J` the set of all simple
+reflections of the standard Tits system of $`\operatorname{GL}_{d+1}(K)`, the generalized Steinberg
+representation $`\operatorname{Sp}_J(M)` is isomorphic to the hyperplane cocycles of degree $`0`,
+both being {lean}`M` with the trivial action. -/
 theorem nonempty_equiv_hyperplaneCocycles_zero (d : ℕ) :
     Nonempty (((glTitsSystem K d).generalizedSteinberg R M Set.univ).Equiv
       (hyperplaneCocycles R M K (Fin (d + 1)) 0).toRepresentation) :=

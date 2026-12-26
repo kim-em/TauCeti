@@ -11,12 +11,14 @@ public import TauCeti.RepresentationTheory.Species.BimoduleDual
 import Mathlib.LinearAlgebra.Dimension.Constructions
 import TauCeti.LinearAlgebra.TensorProduct.Balanced.Pi
 
+set_option doc.verso true
+
 /-!
 # Tensoring along a species arrow
 
-An `(E,D)`-bimodule `M` sends a finite-dimensional left `D`-space `X` to the left
-`E`-space `M ⊗[D] X`. A basis of `X` identifies the result with a finite product
-of copies of `M`. Thus left finiteness of `M` suffices to define the functor on
+An $`(E,D)`-bimodule $`M` sends a finite-dimensional left $`D`-space $`X` to the left
+$`E`-space $`M \otimes_{D} X`. A basis of $`X` identifies the result with a finite product
+of copies of $`M`. Thus left finiteness of $`M` suffices to define the functor on
 finite-dimensional spaces. The balanced tensor product uses the underlying
 abelian groups, so the endpoints need no common ground field.
 

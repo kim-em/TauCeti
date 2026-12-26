@@ -7,42 +7,47 @@ module
 
 public import TauCeti.Geometry.Lie.Subgroup.Torus
 public import TauCeti.RepresentationTheory.SU2.LieGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The maximal torus of the Lie group `SU(2)`
+# The maximal torus of the Lie group $`\operatorname{SU}(2)`
 
-Let `G = SU(2)` be the Lie group `TauCeti.GLSpecialUnitary (Fin 2) ℂ`, with its native Lie
-algebra of left-invariant derivations, and let `T` be its diagonal torus
-`{diag(e^{is}, e^{-is})}` (`TauCeti.SU2.nativeTorus`), the image of the maximal torus
-`TauCeti.SU2.torus` of the matrix group. This file proves that `T` is a maximal torus of the Lie
-group `G` in the sense of `TauCeti.Lie.IsMaximalTorus`
-(`TauCeti.SU2.isMaximalTorus_nativeTorus`).
+Let $`G = \operatorname{SU}(2)` be the Lie group {lean}`TauCeti.GLSpecialUnitary (Fin 2) ℂ`, with
+its native Lie algebra of left-invariant derivations, and let $`T` be its diagonal torus
+$`\{\operatorname{diag}(e^{is}, e^{-is})\}` ({forward}`TauCeti.SU2.nativeTorus`), the image of the
+maximal torus {name}`TauCeti.SU2.torus` of the matrix group. This file proves that $`T` is a maximal
+torus of the Lie group $`G` in the sense of {name}`TauCeti.Lie.IsMaximalTorus`
+({forward}`TauCeti.SU2.isMaximalTorus_nativeTorus`).
 
-`T` is the one-parameter subgroup of `X = diag(i, -i)` (`TauCeti.SU2.torusGenerator`): its
-elements are the `exp(s X)` (`TauCeti.SU2.mem_nativeTorus_iff_exists_lieExp`). This one-parameter
-subgroup is continuous and has period `2π`, so `T` is compact and connected. A commutative
-subgroup of `G` containing `T` corresponds to a commutative subgroup of the matrix group containing
-`TauCeti.SU2.torus`, which is its own centralizer (`TauCeti.SU2.eq_torus_of_isMulCommutative`), so
-`T` is maximal. Finally `X` lies in the Lie algebra `𝔱` of `T`, and spans it: an element of `𝔱`
-commutes with `X`, and the cross product with `X` vanishes only on its multiples, the vectors
-linearly dependent with it.
+$`T` is the one-parameter subgroup of $`X = \operatorname{diag}(i, -i)`
+({name}`TauCeti.SU2.torusGenerator`): its elements are the $`\exp(s X)`
+({forward}`TauCeti.SU2.mem_nativeTorus_iff_exists_lieExp`). This one-parameter subgroup is
+continuous and has period $`2\pi`, so $`T` is compact and connected. A commutative subgroup of $`G`
+containing $`T` corresponds to a commutative subgroup of the matrix group containing
+{name}`TauCeti.SU2.torus`, which is its own centralizer
+({name}`TauCeti.SU2.eq_torus_of_isMulCommutative`), so $`T` is maximal. Finally $`X` lies in the Lie
+algebra $`\mathfrak{t}` of $`T`, and spans it: an element of $`\mathfrak{t}` commutes with $`X`, and
+the cross product with $`X` vanishes only on its multiples, the vectors linearly dependent with it.
 
 ## Main definitions
 
-* `TauCeti.SU2.nativeTorus`: the diagonal torus of the Lie group `SU(2)`.
+* {forward}`TauCeti.SU2.nativeTorus`: the diagonal torus of the Lie group $`\operatorname{SU}(2)`.
 
 ## Main results
 
-* `TauCeti.SU2.mem_nativeTorus_iff_exists_lieExp`: the diagonal torus is the one-parameter
-  subgroup of `X = diag(i, -i)`.
-* `TauCeti.SU2.isMaximalTorus_nativeTorus`: the diagonal torus is a maximal torus.
-* `TauCeti.SU2.torusGenerator_mem_lieSubalgebraOfSubgroup_nativeTorus`: `X = diag(i, -i)` lies in
-  the Lie algebra `𝔱` of the torus.
-* `TauCeti.SU2.toSubmodule_lieSubalgebraOfSubgroup_nativeTorus`: `𝔱` is the line through `X`.
+* {forward}`TauCeti.SU2.mem_nativeTorus_iff_exists_lieExp`: the diagonal torus is the one-parameter
+  subgroup of $`X = \operatorname{diag}(i, -i)`.
+* {forward}`TauCeti.SU2.isMaximalTorus_nativeTorus`: the diagonal torus is a maximal torus.
+* {forward}`TauCeti.SU2.torusGenerator_mem_lieSubalgebraOfSubgroup_nativeTorus`:
+  $`X = \operatorname{diag}(i, -i)` lies in the Lie algebra $`\mathfrak{t}` of the torus.
+* {forward}`TauCeti.SU2.toSubmodule_lieSubalgebraOfSubgroup_nativeTorus`: $`\mathfrak{t}` is the
+  line through $`X`.
 
 ## References
 
-* T. Bröcker and T. tom Dieck, *Representations of Compact Lie Groups*, Springer GTM 98 (1985),
+* T. Bröcker and T. tom Dieck, _Representations of Compact Lie Groups_, Springer GTM 98 (1985),
   Chapter IV, Section 1.
 -/
 
@@ -69,33 +74,35 @@ open scoped Matrix.Norms.Operator
 
 open Lie
 
-/-- The diagonal torus `{diag(z, z⁻¹) : |z| = 1}` of the Lie group `SU(2)`, the special unitary
-subgroup of `GL(2, ℂ)`: the image of the maximal torus `TauCeti.SU2.torus` of the matrix group
-`SU(2)` under the identification `TauCeti.GLSpecialUnitary.continuousMulEquiv`. -/
+/-- The diagonal torus $`\{\operatorname{diag}(z, z^{-1}) : |z| = 1\}` of the Lie group
+$`\operatorname{SU}(2)`, the special unitary subgroup of $`\operatorname{GL}(2, \mathbb{C})`: the
+image of the maximal torus {name}`TauCeti.SU2.torus` of the matrix group $`\operatorname{SU}(2)`
+under the identification {name}`TauCeti.GLSpecialUnitary.continuousMulEquiv`. -/
 def nativeTorus : Subgroup (GLSpecialUnitary (Fin 2) ℂ) :=
   torus.map (GLSpecialUnitary.continuousMulEquiv (Fin 2) ℂ).symm.toMonoidHom
 
-/-- The diagonal torus of the Lie group `SU(2)` is the image of the torus of the matrix group. -/
+/-- The diagonal torus of the Lie group $`\operatorname{SU}(2)` is the image of the torus of the
+matrix group. -/
 theorem nativeTorus_eq_map :
     nativeTorus = torus.map (GLSpecialUnitary.continuousMulEquiv (Fin 2) ℂ).symm.toMonoidHom :=
   (rfl)
 
-/-- An element of the Lie group `SU(2)` lies in its diagonal torus exactly when the corresponding
-element of the matrix group lies in `TauCeti.SU2.torus`. -/
+/-- An element of the Lie group $`\operatorname{SU}(2)` lies in its diagonal torus exactly when the
+corresponding element of the matrix group lies in {name}`TauCeti.SU2.torus`. -/
 @[simp]
 theorem mem_nativeTorus_iff {g : GLSpecialUnitary (Fin 2) ℂ} :
     g ∈ nativeTorus ↔ GLSpecialUnitary.continuousMulEquiv (Fin 2) ℂ g ∈ torus :=
   Subgroup.mem_map_equiv
 
-/-- The one-parameter subgroup of `diag(i, -i)` lies in the diagonal torus. -/
+/-- The one-parameter subgroup of $`\operatorname{diag}(i, -i)` lies in the diagonal torus. -/
 theorem lieExp_smul_torusGenerator_mem_nativeTorus (s : ℝ) :
     lieExp (s • torusGenerator) ∈ nativeTorus := by
   rw [lieExp_smul_torusGenerator, mem_nativeTorus_iff,
     ContinuousMulEquiv.apply_symm_apply]
   exact torusExp_mem_torus s
 
-/-- **The diagonal torus is the one-parameter subgroup of `diag(i, -i)`**: its elements are the
-`exp(s diag(i, -i)) = diag(e^{is}, e^{-is})`. -/
+/-- *The diagonal torus is the one-parameter subgroup of $`\operatorname{diag}(i, -i)`*: its
+elements are the $`\exp(s \operatorname{diag}(i, -i)) = \operatorname{diag}(e^{is}, e^{-is})`. -/
 theorem mem_nativeTorus_iff_exists_lieExp {g : GLSpecialUnitary (Fin 2) ℂ} :
     g ∈ nativeTorus ↔ ∃ s : ℝ, lieExp (s • torusGenerator) = g := by
   refine ⟨fun hg ↦ ?_, ?_⟩
@@ -104,13 +111,14 @@ theorem mem_nativeTorus_iff_exists_lieExp {g : GLSpecialUnitary (Fin 2) ℂ} :
   · rintro ⟨s, rfl⟩
     exact lieExp_smul_torusGenerator_mem_nativeTorus s
 
-/-- The diagonal torus is the range of the one-parameter subgroup of `diag(i, -i)`. -/
+/-- The diagonal torus is the range of the one-parameter subgroup of $`\operatorname{diag}(i, -i)`.
+-/
 theorem coe_nativeTorus :
     (nativeTorus : Set (GLSpecialUnitary (Fin 2) ℂ)) =
       range fun s : ℝ ↦ lieExp (s • torusGenerator) :=
   Set.ext fun _ ↦ mem_nativeTorus_iff_exists_lieExp
 
-/-- The one-parameter subgroup of `diag(i, -i)` has period `2π`. -/
+/-- The one-parameter subgroup of $`\operatorname{diag}(i, -i)` has period $`2\pi`. -/
 private theorem periodic_lieExp_smul_torusGenerator :
     Function.Periodic (fun s : ℝ ↦ lieExp (s • torusGenerator)) (2 * Real.pi) := fun s ↦ by
   have h2π : torusExp (2 * Real.pi) = 1 := torusExp_eq_one_iff.mpr ⟨1, by simp⟩
@@ -121,7 +129,8 @@ instance : IsMulCommutative nativeTorus := by
   rw [nativeTorus_eq_map]
   infer_instance
 
-/-- The diagonal torus of the Lie group `SU(2)` is a torus: compact, connected and commutative. -/
+/-- The diagonal torus of the Lie group $`\operatorname{SU}(2)` is a torus: compact, connected and
+commutative. -/
 theorem isTorus_nativeTorus : IsTorus nativeTorus where
   isCompact := by
     rw [coe_nativeTorus, ← periodic_lieExp_smul_torusGenerator.image_Icc Real.two_pi_pos 0]
@@ -131,7 +140,7 @@ theorem isTorus_nativeTorus : IsTorus nativeTorus where
     exact isConnected_range (continuous_lieExp_smul torusGenerator)
   isMulCommutative := inferInstance
 
-/-- **The diagonal torus is a maximal torus of the Lie group `SU(2)`.** -/
+/-- *The diagonal torus is a maximal torus of the Lie group $`\operatorname{SU}(2)`.* -/
 theorem isMaximalTorus_nativeTorus : IsMaximalTorus nativeTorus := by
   -- A commutative subgroup containing the diagonal torus corresponds to a commutative subgroup of
   -- the matrix group containing `TauCeti.SU2.torus`, which is its own centralizer.
@@ -144,14 +153,15 @@ theorem isMaximalTorus_nativeTorus : IsMaximalTorus nativeTorus := by
   rw [mem_nativeTorus_iff, ← eq_torus_of_isMulCommutative hle']
   exact Subgroup.mem_map_of_mem _ hg
 
-/-- `X = diag(i, -i)` lies in the Lie algebra `𝔱` of the diagonal torus. -/
+/-- $`X = \operatorname{diag}(i, -i)` lies in the Lie algebra $`\mathfrak{t}` of the diagonal torus.
+-/
 theorem torusGenerator_mem_lieSubalgebraOfSubgroup_nativeTorus :
     torusGenerator ∈ lieSubalgebraOfSubgroup nativeTorus :=
   mem_lieSubalgebraOfSubgroup_of_forall lieExp_smul_torusGenerator_mem_nativeTorus
 
-/-- **The Lie algebra of the diagonal torus is the line through `X = diag(i, -i)`.** An element of
-`𝔱` commutes with `X = -2 (-iσ₃/2)`, and the cross product with the third basis vector vanishes
-only on its multiples. -/
+/-- *The Lie algebra of the diagonal torus is the line through $`X = \operatorname{diag}(i, -i)`.*
+An element of $`\mathfrak{t}` commutes with $`X = -2 (-i\sigma_3/2)`, and the cross product with the
+third basis vector vanishes only on its multiples. -/
 theorem toSubmodule_lieSubalgebraOfSubgroup_nativeTorus :
     (lieSubalgebraOfSubgroup nativeTorus).toSubmodule = ℝ ∙ torusGenerator := by
   refine le_antisymm (fun X hX ↦ ?_) ((Submodule.span_singleton_le_iff_mem _ _).2

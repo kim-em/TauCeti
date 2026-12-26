@@ -18,43 +18,53 @@ import TauCeti.RepresentationTheory.Iwahori.Parahoric.Descent
 import TauCeti.RepresentationTheory.Iwahori.Parahoric.Shift
 import TauCeti.RepresentationTheory.Smooth.Iwahori.Exponent.Action
 import TauCeti.RepresentationTheory.Smooth.Iwahori.ParahoricShift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sorted unramified exponents are seen by spherical vectors
 
-Let `K` be a discretely valued field (`Valued K ℤᵐ⁰`) with valuation subring `𝒪`, uniformizer `ϖ`
-and residue field of cardinality `q`, and let `I₁ ⊆ Iw ⊆ GL_m(𝒪)` be the pro-`p` Iwahori and
-Iwahori subgroups. Let `ρ` be a smooth representation of `GL_m(K)` over a normed field `R` in which
-`1 < ‖q‖`, and let `ℓ` be a pro-`p` Iwahori exponent for the modulus-normalized torus character
-`TauCeti.normalizedTorusChar δ θ`, where `δ` and all `θ i` are trivial on units, `q · δ(ϖ) = 1`, and
-`i ↦ ‖θ i ϖ‖` is non-increasing.
+Let $`K` be a discretely valued field ($`\operatorname{Valued}(K, \mathbb{Z}^{m0})`) with valuation
+subring $`\mathcal{O}`, uniformizer $`\varpi` and residue field of cardinality $`q`, and let
+$`I_1 \subseteq \operatorname{Iw} \subseteq \operatorname{GL}_m(\mathcal{O})` be the pro-$`p`
+Iwahori and Iwahori subgroups. Let $`\rho` be a smooth representation of $`\operatorname{GL}_m(K)`
+over a normed field $`R` in which $`1 < \|q\|`, and let $`\mathcal{l}` be a pro-$`p` Iwahori
+exponent for the modulus-normalized torus character {name}`TauCeti.normalizedTorusChar` of
+$`\delta` and $`\theta`, where $`\delta` and all $`\theta i` are trivial on units,
+$`q \cdot \delta(\varpi) = 1`, and $`i \mapsto \|\theta i \varpi\|` is non-increasing.
 
 ## Main results
 
-* `TauCeti.apply_unitDiag_eq_one_of_eq_normalizedTorusChar`: a character agreeing with
-  `normalizedTorusChar δ θ` for unramified `δ` and `θ i` is trivial on integral unit diagonals.
-* `Representation.IsExponent.eq_zero_of_forall_mem_invariants_eq_zero`: if `ℓ` vanishes on the
-  `GL_m(𝒪)`-fixed vectors, then `ℓ = 0`.
+* {forward}`TauCeti.apply_unitDiag_eq_one_of_eq_normalizedTorusChar`: a character agreeing with
+  $`\operatorname{normalizedTorusChar}(\delta, \theta)` for unramified $`\delta` and $`\theta i` is
+  trivial on integral unit diagonals.
+* {forward}`Representation.IsExponent.eq_zero_of_forall_mem_invariants_eq_zero`: if $`\mathcal{l}`
+  vanishes on the $`\operatorname{GL}_m(\mathcal{O})`-fixed vectors, then $`\mathcal{l} = 0`.
 
 ## References
 
-* W. Casselman, *The unramified principal series of `p`-adic groups. I. The spherical function*,
-  Compositio Math. **40** (1980), 387–406, Propositions 2.4, 2.5 and 3.6.
-* T. J. Haines, R. E. Kottwitz, and A. Prasad, *Iwahori–Hecke algebras*, J. Ramanujan Math. Soc.
-  **25** (2010), 113–145, §1.
+* W. Casselman, _The unramified principal series of $`p`-adic groups. I. The spherical function_,
+  Compositio Math. *40* (1980), 387–406, Propositions 2.4, 2.5 and 3.6.
+* T. J. Haines, R. E. Kottwitz, and A. Prasad, _Iwahori–Hecke algebras_, J. Ramanujan Math. Soc.
+  *25* (2010), 113–145, §1.
 
 ## Provenance
 
-Adapted from `New.IsExponent.eq_zero_of_eq_zero_on_spherical` in
-`src/Lib/LocalGL/Iwahori/SphericalExponents.lean` of the community Riemann Hypothesis repository
-(https://github.com/leanprover-community/riemann-hypothesis at commit `bc0e48a9c6`, Apache 2.0,
-descended from https://github.com/lsernau/grh-lean, Copyright 2026 Anthropic, PBC). The parahoric
-descent of that proof is `Representation.map_eq_zero_of_iwahori_invariants_of_antitone_norm`, its
-shift operators are `Representation.diagGL_mulSingle_inv_mem_invariants_parahoricSubgroupMinCol`,
+Adapted from the source's lemma that an exponent vanishing on spherical vectors vanishes in
+[src/Lib/LocalGL/Iwahori/SphericalExponents.lean][SphericalExponents] of the community Riemann
+Hypothesis repository (https://github.com/leanprover-community/riemann-hypothesis at commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a], Apache 2.0, descended from
+https://github.com/lsernau/grh-lean, Copyright 2026 Anthropic, PBC). The parahoric descent of that
+proof is {name}`Representation.map_eq_zero_of_iwahori_invariants_of_antitone_norm`, its shift
+operators are {name}`Representation.diagGL_mulSingle_inv_mem_invariants_parahoricSubgroupMinCol`,
 and the uniformizer shift is
-`Representation.IsExponent.map_apply_permutationGL_apply_diagGL_mulSingle_inv_normalizedTorusChar`;
-this file supplies the Iwahori invariance and assembles these, over a normed field `R` in place of
-`ℂ` and a finite linear order `m` in place of `Fin N`.
+{name}`Representation.IsExponent.map_apply_permutationGL_apply_diagGL_mulSingle_inv_normalizedTorusChar`;
+this file supplies the Iwahori invariance and assembles these, over a normed field $`R` in place of
+$`\mathbb{C}` and a finite linear order $`m` in place of {forward_lean}`Fin N`.
+
+[SphericalExponents]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/LocalGL/Iwahori/SphericalExponents.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -69,8 +79,9 @@ namespace TauCeti
 variable [CommMonoid R] [Valued K ℤᵐ⁰] {δ : Kˣ →* Rˣ} {θ : m → Kˣ →* Rˣ}
   {ξ : (Valued.v (R := K)).valuationSubring.valuation.dominantDiagSubmonoid m →* R}
 
-/-- If `ξ` agrees on dominant diagonal matrices with `normalizedTorusChar δ θ`, where `δ` and
-every `θ i` are trivial on units, then `ξ` is trivial on the integral unit diagonal matrices. -/
+/-- If {lean}`ξ` agrees on dominant diagonal matrices with {lean}`normalizedTorusChar δ θ`, where
+{lean}`δ` and every $`\theta i` are trivial on units, then {lean}`ξ` is trivial on the integral unit
+diagonal matrices. -/
 theorem apply_unitDiag_eq_one_of_eq_normalizedTorusChar
     (hξ : ∀ (t : m → Kˣ)
       (ht : Monotone fun i ↦ (Valued.v (R := K)).valuationSubring.valuation (t i : K)),
@@ -106,10 +117,12 @@ variable {W : Type*} [NormedField R] [Valued K ℤᵐ⁰] [AddCommGroup V] [Modu
       (GeneralLinearGroup.map (algebraMap _ K)))}
   {ϖ : Kˣ} {ℓ : V →ₗ[R] W}
 
-/-- Let `ℓ` be a pro-`p` Iwahori exponent for `normalizedTorusChar δ θ` over a normed field `R` in
-which the residue cardinality `q` has `1 < ‖q‖`, where `δ` and every `θ i` are trivial on units,
-`q · δ ϖ = 1` for a uniformizer `ϖ`, and `‖θ i ϖ‖` is non-increasing in `i`. If `ℓ` vanishes on the
-`GL_m(𝒪)`-fixed vectors, then `ℓ = 0`. -/
+/-- Let {lean}`ℓ` be a pro-$`p` Iwahori exponent for
+$`\operatorname{normalizedTorusChar}(\delta, \theta)` over a normed field {lean}`R` in which the
+residue cardinality $`q` has $`1 < \|q\|`, where {lean}`δ` and every $`\theta i` are trivial on
+units, $`q \cdot \delta \varpi = 1` for a uniformizer {lean}`ϖ`, and $`\|\theta i \varpi\|` is
+non-increasing in $`i`. If {lean}`ℓ` vanishes on the $`\operatorname{GL}_m(\mathcal{O})`-fixed
+vectors, then $`\mathcal{l} = 0`. -/
 theorem IsExponent.eq_zero_of_forall_mem_invariants_eq_zero
     [CompactSpace ((TauCeti.iwahori m (Valued.v (R := K)).valuationSubring).map
       (GeneralLinearGroup.map (algebraMap _ K)))]

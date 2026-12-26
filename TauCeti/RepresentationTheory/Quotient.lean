@@ -9,42 +9,47 @@ public import Mathlib.GroupTheory.GroupAction.Quotient
 public import Mathlib.RepresentationTheory.Basic
 import TauCeti.GroupTheory.QuotientGroup.Basic
 import TauCeti.GroupTheory.QuotientGroup.KerEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Faithful quotient representations and factorization along surjections
 
-Mathlib's `Representation.ofQuotient` descends a representation through a normal subgroup
+Mathlib's {name}`Representation.ofQuotient` descends a representation through a normal subgroup
 acting trivially. The kernel always acts trivially, and quotienting by it gives a faithful
-representation on the original module, with the caller's scalar and additive structures.
-Likewise, a normal subgroup `N` acts trivially on the coset permutation module `R[G ⧸ N]`
-(`Representation.instIsTrivialOfMulActionQuotientCompSubtype`). More generally, when the kernel of
-a surjective group homomorphism `φ : G →* H` acts trivially, transporting `ofQuotient` across the
-first isomorphism theorem factors the representation through `φ` (`Representation.ofSurjective`).
+representation on the original module, with the caller's scalar and additive structures. Likewise, a
+normal subgroup $`N` acts trivially on the coset permutation module $`R[G / N]`
+({forward}`Representation.instIsTrivialOfMulActionQuotientCompSubtype`). More generally, when the
+kernel of a surjective group homomorphism $`\varphi` from $`G` to $`H` acts trivially, transporting
+{name}`Representation.ofQuotient` across the first isomorphism theorem factors the representation
+through $`\varphi` ({forward}`Representation.ofSurjective`).
 
-Factoring through a quotient also extends representations across a normal subgroup: a
-representation of `H₁ ≤ G₁ ≤ G` trivial on the elements of `H₁` in a normal subgroup `N` of `G` with
-`N ∩ G₁ ≤ H₁` extends to `H = N H₁`, trivially on `N`
-(`Representation.exists_extension_of_forall_mem_trivial`).
+Factoring through a quotient also extends representations across a normal subgroup: a representation
+of $`H_1 \le G_1 \le G` trivial on the elements of $`H_1` in a normal subgroup $`N` of $`G` with
+$`N \cap G_1 \le H_1` extends to $`H = N H_1`, trivially on $`N`
+({forward}`Representation.exists_extension_of_forall_mem_trivial`).
 
-The kernel of the trivial representation is the whole group (`Representation.ker_trivial`), and
-the kernel of a product is the intersection of the kernels (`Representation.ker_prod`).
+The kernel of the trivial representation is the whole group ({forward}`Representation.ker_trivial`),
+and the kernel of a product is the intersection of the kernels ({forward}`Representation.ker_prod`).
 
 ## Main declarations
 
-* `Representation.ker_trivial` and `Representation.ker_prod`: kernels of trivial and product
-  representations.
-* `Representation.isTrivial_comp_ker`: restriction to the kernel is trivial.
-* `Representation.instIsTrivialOfMulActionQuotientCompSubtype`: a normal subgroup `N` acts
-  trivially on `R[G ⧸ N]`.
-* `Representation.ofQuotient_comp_mk'`: restricting `ofQuotient` along the quotient map recovers
-  the original representation.
-* `Representation.injective_ofQuotient_iff`: `ofQuotient` is faithful iff the subgroup is the
-  entire kernel.
-* `Representation.ofSurjective`: factor a representation through a surjective group homomorphism
-  whose kernel acts trivially, with characteristic lemmas `Representation.ofSurjective_apply` and
-  `Representation.ofSurjective_comp`.
-* `Representation.exists_extension_of_forall_mem_trivial`: a representation of `H₁ ≤ G₁` trivial
-  on `H₁ ∩ N`, for `N` normal with `N ∩ G₁ ≤ H₁`, extends to `N H₁`, trivially on `N`.
+* {forward}`Representation.ker_trivial` and {forward}`Representation.ker_prod`: kernels of trivial
+  and product representations.
+* {forward}`Representation.isTrivial_comp_ker`: restriction to the kernel is trivial.
+* {forward}`Representation.instIsTrivialOfMulActionQuotientCompSubtype`: a normal subgroup $`N` acts
+  trivially on $`R[G / N]`.
+* {forward}`Representation.ofQuotient_comp_mk'`: restricting {name}`Representation.ofQuotient` along
+  the quotient map recovers the original representation.
+* {forward}`Representation.injective_ofQuotient_iff`: {name}`Representation.ofQuotient` is faithful
+  iff the subgroup is the entire kernel.
+* {forward}`Representation.ofSurjective`: factor a representation through a surjective group
+  homomorphism whose kernel acts trivially, with characteristic lemmas
+  {forward}`Representation.ofSurjective_apply` and {forward}`Representation.ofSurjective_comp`.
+* {forward}`Representation.exists_extension_of_forall_mem_trivial`: a representation of
+  $`H_1 \le G_1` trivial on $`H_1 \cap N`, for $`N` normal with $`N \cap G_1 \le H_1`, extends to
+  $`N H_1`, trivially on $`N`.
 -/
 
 public section
@@ -73,8 +78,8 @@ theorem ker_prod {N : Type*} [AddCommMonoid N] [Module R N] (σ : Representation
 instance isTrivial_comp_ker : IsTrivial (ρ.comp ρ.ker.subtype) where
   out g := MonoidHom.mem_ker.mp g.property
 
-/-- For a normal subgroup `N` of `G`, the restriction of the coset permutation representation
-`R[G ⧸ N]` to `N` is trivial. -/
+/-- For a normal subgroup {lean}`N` of {lean}`G`, the restriction of the coset permutation
+representation $`R[G / N]` to {lean}`N` is trivial. -/
 instance instIsTrivialOfMulActionQuotientCompSubtype (N : Subgroup G) [N.Normal] :
     IsTrivial ((ofMulAction R G (G ⧸ N)).comp N.subtype) where
   out n := by
@@ -108,7 +113,7 @@ noncomputable def ofSurjective {H : Type*} [Group H] (φ : G →* H) (hφ : Func
     Representation R H M :=
   (ρ.ofQuotient φ.ker).comp (QuotientGroup.quotientKerEquivOfSurjective φ hφ).symm.toMonoidHom
 
-/-- Evaluating `ρ.ofSurjective φ hφ` on `φ g` recovers the action of `g`. -/
+/-- Evaluating {lean}`ρ.ofSurjective φ hφ` on {lean}`φ g` recovers the action of {lean}`g`. -/
 @[simp]
 theorem ofSurjective_apply {H : Type*} [Group H] (φ : G →* H) (hφ : Function.Surjective φ)
     [IsTrivial (ρ.comp φ.ker.subtype)] (g : G) :
@@ -116,19 +121,20 @@ theorem ofSurjective_apply {H : Type*} [Group H] (φ : G →* H) (hφ : Function
   ext v
   simp [ofSurjective]
 
-/-- Restricting `ρ.ofSurjective φ hφ` along `φ` recovers `ρ`. -/
+/-- Restricting {lean}`ρ.ofSurjective φ hφ` along {lean}`φ` recovers {lean}`ρ`. -/
 @[simp]
 theorem ofSurjective_comp {H : Type*} [Group H] (φ : G →* H) (hφ : Function.Surjective φ)
     [IsTrivial (ρ.comp φ.ker.subtype)] :
     (ρ.ofSurjective φ hφ).comp φ = ρ :=
   MonoidHom.ext (ρ.ofSurjective_apply φ hφ)
 
-/-- **Extending a representation across a normal subgroup.** Let `N` be a normal subgroup of `G`
-and `H₁` a subgroup of a subgroup `G₁` with `N ∩ G₁ ≤ H₁`. A representation `σ` of `H₁` trivial on
-the elements of `H₁` lying in `N` extends to `H = N H₁`: there is a subgroup `H ≥ N` with
-`H ∩ G₁ = H₁` and a representation of `H` trivial on `N` and restricting to `σ`. Here `H` is the
-preimage of the image of `H₁` in `G ⧸ N`, and it acts through that image
-(`Representation.ofSurjective`). -/
+/-- *Extending a representation across a normal subgroup.* Let {lean}`N` be a normal subgroup of
+{lean}`G` and {lean}`H₁` a subgroup of a subgroup {lean}`G₁` with $`N \cap G_1 \le H_1`. A
+representation {lean}`σ` of {lean}`H₁` trivial on the elements of {lean}`H₁` lying in {lean}`N`
+extends to $`H = N H_1`: there is a subgroup $`H \ge N` with $`H \cap G_1 = H_1` and a
+representation of $`H` trivial on {lean}`N` and restricting to {lean}`σ`. Here $`H` is the preimage
+of the image of {lean}`H₁` in $`G / N`, and it acts through that image
+({name}`Representation.ofSurjective`). -/
 theorem exists_extension_of_forall_mem_trivial {G₁ : Subgroup G} {H₁ : Subgroup G₁}
     {N : Subgroup G} [N.Normal] (hN : ∀ g₁ : G₁, (g₁ : G) ∈ N → g₁ ∈ H₁)
     (σ : Representation R H₁ M) (hσ : ∀ h : H₁, ((h : G₁) : G) ∈ N → σ h = 1) :

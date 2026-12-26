@@ -7,36 +7,44 @@ module
 
 public import TauCeti.Algebra.Lie.Weights.Basis
 public import TauCeti.RepresentationTheory.Spin.Polarization.TypeB.Representation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cartan weight spaces of the type-B spin module
 
-The diagonal Cartan of the split odd orthogonal Lie algebra acts diagonally on the exterior
-spinor basis. Its weights are the half-integral sign vectors, transported to the dual Cartan
-by `typeBWeightEquiv`. Each weight occurs with multiplicity one, and there are no other
-generalized weights. These statements use the canonical Lie-module weight spaces, so they
-can be used directly in highest-weight theory.
+The diagonal Cartan of the split odd orthogonal Lie algebra acts diagonally on the exterior spinor
+basis. Its weights are the half-integral sign vectors, transported to the dual Cartan by
+{name}`TauCeti.typeBWeightEquiv`. Each weight occurs with multiplicity one, and there are no other
+generalized weights. These statements use the canonical Lie-module weight spaces, so they can be
+used directly in highest-weight theory.
 
-The comparison with `spinWeightSpace` identifies the matrix Cartan action with the simultaneous
-eigenspaces of the diagonal Clifford bivectors. The equality of honest and generalized weight
-spaces follows from the existing weight-basis API; it requires neither algebraic closedness nor
-characteristic zero.
+The comparison with {name}`TauCeti.spinWeightSpace` identifies the matrix Cartan action with the
+simultaneous eigenspaces of the diagonal Clifford bivectors. The equality of honest and generalized
+weight spaces follows from the existing weight-basis API; it requires neither algebraic closedness
+nor characteristic zero.
 
 ## Main results
 
-* `typeBSpinLieRep_apply_cartan_exteriorBasis`: the sign-vector eigenvalue formula.
-* `weightSpace_typeBSpinLieRep_eq_spinWeightSpace`: the comparison with Clifford eigenspaces.
-* `genWeightSpace_typeBSpinLieRep_eq_spinWeightSpace`: the same comparison for generalized weights.
-* `genWeightSpace_typeBSpinLieRep_spinWeight`: every occurring weight space is a basis-vector line.
-* `genWeightSpace_typeBSpinLieRep_ne_bot_iff`: the complete set of occurring weights.
+* {forward (full := TauCeti.SpinPolarizationData.typeBSpinLieRep_apply_cartan_exteriorBasis)}`typeBSpinLieRep_apply_cartan_exteriorBasis`:
+  the sign-vector eigenvalue formula.
+* {forward (full := TauCeti.SpinPolarizationData.weightSpace_typeBSpinLieRep_eq_spinWeightSpace)}`weightSpace_typeBSpinLieRep_eq_spinWeightSpace`:
+  the comparison with Clifford eigenspaces.
+* {forward (full := TauCeti.SpinPolarizationData.genWeightSpace_typeBSpinLieRep_eq_spinWeightSpace)}`genWeightSpace_typeBSpinLieRep_eq_spinWeightSpace`:
+  the same comparison for generalized weights.
+* {forward (full := TauCeti.SpinPolarizationData.genWeightSpace_typeBSpinLieRep_spinWeight)}`genWeightSpace_typeBSpinLieRep_spinWeight`:
+  every occurring weight space is a basis-vector line.
+* {forward (full := TauCeti.SpinPolarizationData.genWeightSpace_typeBSpinLieRep_ne_bot_iff)}`genWeightSpace_typeBSpinLieRep_ne_bot_iff`:
+  the complete set of occurring weights.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course* (1991), Section 20.2.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate II.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_ (1991), Section 20.2.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate II.
 
 The Cartan-action calculation follows the type-D comparison in
-`TauCeti.RepresentationTheory.Spin.Polarization.TypeD.CartanWeights`.
+{module -checked}`TauCeti.RepresentationTheory.Spin.Polarization.TypeD.CartanWeights`.
 -/
 
 public section

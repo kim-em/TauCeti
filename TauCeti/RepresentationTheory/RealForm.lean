@@ -9,87 +9,99 @@ public import Mathlib.RepresentationTheory.Character
 public import Mathlib.RingTheory.Finiteness.Descent
 public import TauCeti.LinearAlgebra.Complex.Conjugation
 public import TauCeti.RepresentationTheory.InvariantForm.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real forms of a complex representation
 
-A **real form** of a representation `ρ` of `G` on a complex vector space `V` is a real
-representation `σ` on a real vector space `W` whose complexification is `ρ`: a `ℂ`-linear
-isomorphism `ℂ ⊗[ℝ] W ≃ₗ[ℂ] V` intertwining `1 ⊗ σ g` with `ρ g`.  Only the values on the pure
-tensors `1 ⊗ₜ w` are asked for, which is enough because those generate `ℂ ⊗[ℝ] W` over `ℂ`:
-`Representation.isRealForm_iff_nonempty_equiv` upgrades the condition to an equivalence of
-representations `(Representation.baseChange ℂ σ).Equiv ρ`, which is the statement that `ρ` *is* the
-complexification of `σ`.  A representation is **realizable over `ℝ`** when it admits a real form.
+A *real form* of a representation $`\rho` of $`G` on a complex vector space $`V` is a real
+representation $`\sigma` on a real vector space $`W` whose complexification is $`\rho`: a
+$`\mathbb{C}`-linear isomorphism $`\mathbb{C} \otimes_{\mathbb{R}} W \simeq_{\mathbb{C}} V`
+intertwining $`1 \otimes \sigma g` with $`\rho g`. Only the values on the pure tensors
+$`1 \otimes w` are asked for, which is enough because those generate
+$`\mathbb{C} \otimes_{\mathbb{R}} W` over $`\mathbb{C}`:
+{forward}`Representation.isRealForm_iff_nonempty_equiv` upgrades the condition to an equivalence of
+representations a {name}`Representation.Equiv` from {name}`Representation.baseChange` of $`\sigma`
+to $`\mathbb{C}` onto $`\rho`, which is the statement that $`\rho` _is_ the complexification of
+$`\sigma`. A representation is *realizable over $`\mathbb{R}`* when it admits a real form.
 
-`Representation.IsRealForm` allows any carrier for the real form, while
-`Representation.IsRealizableOverReal` pins it to `Fin (finrank ℂ V) → ℝ`, so that the predicate
+{forward}`Representation.IsRealForm` allows any carrier for the real form, while
+{forward}`Representation.IsRealizableOverReal` pins it to
+$`\operatorname{Fin}(\operatorname{finrank}_{\mathbb{C}}(V)) \to \mathbb{R}`, so that the predicate
 needs no type existential; nothing is lost by pinning it, because
-`Representation.IsRealForm.isRealizableOverReal` transports a real form of a finite-dimensional
-representation to the pinned carrier along a real basis (the carrier of the real form is then
-finite-dimensional too, by `Representation.IsRealForm.finiteDimensional_iff`).  The pinned
-predicate needs no finite-dimensionality hypothesis either: the pinned carrier is
-finite-dimensional, so it already implies `FiniteDimensional ℂ V`
-(`Representation.IsRealizableOverReal.finiteDimensional`).  For an infinite-dimensional `V` it is
-therefore simply false, and `Representation.IsRealForm` is the notion to use there.
+{forward}`Representation.IsRealForm.isRealizableOverReal` transports a real form of a
+finite-dimensional representation to the pinned carrier along a real basis (the carrier of the real
+form is then finite-dimensional too, by {forward}`Representation.IsRealForm.finiteDimensional_iff`).
+The pinned predicate needs no finite-dimensionality hypothesis either: the pinned carrier is
+finite-dimensional, so it already implies $`\operatorname{FiniteDimensional}(\mathbb{C}, V)`
+({forward}`Representation.IsRealizableOverReal.finiteDimensional`). For an infinite-dimensional $`V`
+it is therefore simply false, and {forward}`Representation.IsRealForm` is the notion to use there.
 
 Everything here is for a representation of an arbitrary monoid: the real-form vocabulary and its
 transports never invert a group element, and the passage to the Frobenius-Schur indicator that
-consumes them -- `Representation.frobeniusSchurIndicator_eq_one_of_isRealizableOverReal`, in
-`TauCeti.RepresentationTheory.CharacterTable.FrobeniusSchur.RealForm` -- asks for a finite group
-only where it sums over the group.
+consumes them --
+{name (scope := "TauCeti.RepresentationTheory.CharacterTable.FrobeniusSchur.RealForm")}`Representation.frobeniusSchurIndicator_eq_one_of_isRealizableOverReal`,
+in {module -checked}`TauCeti.RepresentationTheory.CharacterTable.FrobeniusSchur.RealForm` -- asks
+for a finite group only where it sums over the group.
 
-A real form is a statement about an auxiliary carrier `W`; the equivalent statement *inside* `V` is
-a **real structure**, a conjugation `K` of `V` -- a conjugate-linear involution -- commuting with
-the action.  Its real points `TauCeti.realPoints K` carry a real representation whose
-complexification is `ρ` (`Representation.IsRealStructure.isRealForm`), and conversely a real form
-transports the conjugation `c ⊗ₜ w ↦ conj c ⊗ₜ w` of `ℂ ⊗[ℝ] W` to `V`
-(`Representation.IsRealForm.exists_isRealStructure`).  So the two notions agree
-(`Representation.isRealizableOverReal_iff_exists_isRealStructure`).  This is the form in which
-realizability is *produced*: the route to it for an irreducible representation with
-Frobenius-Schur indicator `1` is to build the conjugation out of an invariant symmetric bilinear
+A real form is a statement about an auxiliary carrier $`W`; the equivalent statement _inside_ $`V`
+is a *real structure*, a conjugation $`K` of $`V` -- a conjugate-linear involution -- commuting with
+the action. Its real points {name}`TauCeti.realPoints` of $`K` carry a real representation whose
+complexification is $`\rho` ({forward}`Representation.IsRealStructure.isRealForm`), and conversely a
+real form transports the conjugation $`c \otimes w \mapsto \operatorname{conj}(c) \otimes w` of
+$`\mathbb{C} \otimes_{\mathbb{R}} W` to $`V`
+({forward}`Representation.IsRealForm.exists_isRealStructure`). So the two notions agree
+({forward}`Representation.isRealizableOverReal_iff_exists_isRealStructure`). This is the form in
+which realizability is _produced_: the route to it for an irreducible representation with
+Frobenius-Schur indicator $`1` is to build the conjugation out of an invariant symmetric bilinear
 form and an invariant Hermitian inner product, and a real form on a carrier is not something one
-writes down directly.  That route is taken in
-`TauCeti/RepresentationTheory/InvariantForm/StructureMap.lean`, and read off as a criterion on the
-indicator in `TauCeti/RepresentationTheory/CharacterTable/FrobeniusSchur/Realizability.lean`.
+writes down directly. That route is taken in
+{module -checked}`TauCeti.RepresentationTheory.InvariantForm.StructureMap`, and read off as a
+criterion on the indicator in
+{module -checked}`TauCeti.RepresentationTheory.CharacterTable.FrobeniusSchur.Realizability`.
 
 ## Main definitions
 
-* `Representation.IsRealForm`: `σ` is a real form of `ρ`.
-* `Representation.IsRealizableOverReal`: `ρ` admits a real form on a carrier pinned by the
-  dimension of `V`.
-* `Representation.IsRealStructure`: `K` is a real structure on `ρ`, that is, a conjugation of `V`
-  commuting with the action; it is stated over any commutative star ring, `ℂ` being the case
-  the rest of the file treats.
-* `Representation.IsRealStructure.rep`: the real representation it induces on the real points.
+* {forward}`Representation.IsRealForm`: $`\sigma` is a real form of $`\rho`.
+* {forward}`Representation.IsRealizableOverReal`: $`\rho` admits a real form on a carrier pinned by
+  the dimension of $`V`.
+* {forward}`Representation.IsRealStructure`: $`K` is a real structure on $`\rho`, that is, a
+  conjugation of $`V` commuting with the action; it is stated over any commutative star ring,
+  $`\mathbb{C}` being the case the rest of the file treats.
+* {forward}`Representation.IsRealStructure.rep`: the real representation it induces on the real
+  points.
 
 ## Main results
 
-* `Representation.isRealForm_iff_nonempty_equiv`: a real form is exactly an equivalence of
-  representations from the complexification of `σ` to `ρ`.
-* `Representation.IsRealStructure.isRealForm`: **the real points of a real structure are a real
-  form**, and `Representation.IsRealForm.exists_isRealStructure` is the converse.
-* `Representation.IsRealStructure.isRealizableOverReal`: a real structure on a finite-dimensional
-  `ρ` realizes it over `ℝ` in the pinned sense.
-* `Representation.isRealizableOverReal_iff_exists_isRealStructure`: over a finite-dimensional `V`,
-  realizability over `ℝ` is exactly the existence of a real structure.
-* `Representation.IsRealStructure.finrank_realPoints`: the real points of a real structure have
-  `ℝ`-dimension `finrank ℂ V`.
-* `Representation.IsRealForm.char_eq`: the character of a representation with a real
+* {forward}`Representation.isRealForm_iff_nonempty_equiv`: a real form is exactly an equivalence of
+  representations from the complexification of $`\sigma` to $`\rho`.
+* {forward}`Representation.IsRealStructure.isRealForm`: *the real points of a real structure are a
+  real form*, and {forward}`Representation.IsRealForm.exists_isRealStructure` is the converse.
+* {forward}`Representation.IsRealStructure.isRealizableOverReal`: a real structure on a
+  finite-dimensional $`\rho` realizes it over $`\mathbb{R}` in the pinned sense.
+* {forward}`Representation.isRealizableOverReal_iff_exists_isRealStructure`: over a
+  finite-dimensional $`V`, realizability over $`\mathbb{R}` is exactly the existence of a real
+  structure.
+* {forward}`Representation.IsRealStructure.finrank_realPoints`: the real points of a real structure
+  have $`\mathbb{R}`-dimension $`\operatorname{finrank}(\mathbb{C}, V)`.
+* {forward}`Representation.IsRealForm.char_eq`: the character of a representation with a real
   form is the character of that real form, in particular real-valued
-  (`Representation.IsRealForm.conj_char`).
-* `Representation.IsRealForm.exists_isInvariantForm_isSymm_ne_zero`: a real form transports a
-  nonzero invariant symmetric real form to a nonzero invariant symmetric complex form.
-* `Representation.IsRealForm.finiteDimensional_iff`: a real form is finite-dimensional exactly when
-  the representation it is a form of is.
-* `Representation.IsRealForm.isRealizableOverReal`: a real form of a finite-dimensional
-  representation makes `ρ` realizable over `ℝ` in the pinned sense.
-* `Representation.IsRealizableOverReal.finiteDimensional`: a representation realizable over `ℝ` is
-  finite-dimensional.
+  ({forward}`Representation.IsRealForm.conj_char`).
+* {forward}`Representation.IsRealForm.exists_isInvariantForm_isSymm_ne_zero`: a real form transports
+  a nonzero invariant symmetric real form to a nonzero invariant symmetric complex form.
+* {forward}`Representation.IsRealForm.finiteDimensional_iff`: a real form is finite-dimensional
+  exactly when the representation it is a form of is.
+* {forward}`Representation.IsRealForm.isRealizableOverReal`: a real form of a finite-dimensional
+  representation makes $`\rho` realizable over $`\mathbb{R}` in the pinned sense.
+* {forward}`Representation.IsRealizableOverReal.finiteDimensional`: a representation realizable over
+  $`\mathbb{R}` is finite-dimensional.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, GTM 42 (1977), §13.2.
-* I. M. Isaacs, *Character Theory of Finite Groups* (1976), Chapter 4.
+* J.-P. Serre, _Linear Representations of Finite Groups_, GTM 42 (1977), §13.2.
+* I. M. Isaacs, _Character Theory of Finite Groups_ (1976), Chapter 4.
 -/
 
 public section
@@ -115,14 +127,17 @@ variable {ρ : Representation ℂ G V} {σ : Representation ℝ G W}
 
 /-! ### Real forms -/
 
-/-- `σ` is a **real form** of `ρ` when the complexification `ℂ ⊗[ℝ] W` of the space of `σ` is
-`ℂ`-linearly isomorphic to the space of `ρ` by an isomorphism intertwining the two actions.  The
-condition is stated on the pure tensors `1 ⊗ₜ w`, which generate `ℂ ⊗[ℝ] W` over `ℂ`. -/
+/-- {lean}`σ` is a *real form* of {lean}`ρ` when the complexification
+$`\mathbb{C} \otimes_{\mathbb{R}} W` of the space of {lean}`σ` is $`\mathbb{C}`-linearly isomorphic
+to the space of {lean}`ρ` by an isomorphism intertwining the two actions. The condition is stated on
+the pure tensors $`1 \otimes w`, which generate $`\mathbb{C} \otimes_{\mathbb{R}} W` over
+$`\mathbb{C}`.
+-/
 def IsRealForm (ρ : Representation ℂ G V) (σ : Representation ℝ G W) : Prop :=
   ∃ e : (ℂ ⊗[ℝ] W) ≃ₗ[ℂ] V, ∀ (g : G) (w : W), e (1 ⊗ₜ[ℝ] σ g w) = ρ g (e (1 ⊗ₜ[ℝ] w))
 
-/-- `Representation.IsRealForm` unfolded: an intertwining `ℂ`-linear isomorphism from the
-complexification. -/
+/-- {name}`Representation.IsRealForm` unfolded: an intertwining $`\mathbb{C}`-linear isomorphism
+from the complexification. -/
 theorem isRealForm_iff :
     IsRealForm ρ σ ↔
       ∃ e : (ℂ ⊗[ℝ] W) ≃ₗ[ℂ] V, ∀ (g : G) (w : W),
@@ -130,9 +145,10 @@ theorem isRealForm_iff :
   (Iff.rfl)
 
 /-- The intertwining condition on pure tensors upgrades to the whole complexification: an
-isomorphism intertwining on `1 ⊗ₜ w` carries the base change of `σ g` to `ρ g`.  Both sides are
-`ℂ`-linear, so it is enough to check them on the generators `a ⊗ₜ w`.  This is the content of
-`Representation.isRealForm_iff_nonempty_equiv`, which is the public form of the statement. -/
+isomorphism intertwining on $`1 \otimes w` carries the base change of {lean}`σ g` to {lean}`ρ g`.
+Both sides are $`\mathbb{C}`-linear, so it is enough to check them on the generators $`a \otimes w`.
+This is the content of {forward}`Representation.isRealForm_iff_nonempty_equiv`, which is the public
+form of the statement. -/
 private theorem map_baseChange_of_map_one_tmul {e : (ℂ ⊗[ℝ] W) ≃ₗ[ℂ] V}
     (he : ∀ (g : G) (w : W), e (1 ⊗ₜ[ℝ] σ g w) = ρ g (e (1 ⊗ₜ[ℝ] w))) (g : G)
     (u : ℂ ⊗[ℝ] W) : e (Representation.baseChange ℂ σ g u) = ρ g (e u) := by
@@ -143,10 +159,10 @@ private theorem map_baseChange_of_map_one_tmul {e : (ℂ ⊗[ℝ] W) ≃ₗ[ℂ]
     rw [LinearMap.baseChange_tmul, TensorProduct.tmul_eq_smul_one_tmul a (σ g w),
       TensorProduct.tmul_eq_smul_one_tmul a w, map_smul, map_smul, map_smul, he g w]
 
-/-- **A real form is an equivalence of representations from the complexification.**  This is the
-characterization of `Representation.IsRealForm` against `Representation.baseChange`: checking the
-intertwining condition on the pure tensors `1 ⊗ₜ w` is the same as producing a
-`Representation.Equiv` out of the whole complexification. -/
+/-- *A real form is an equivalence of representations from the complexification.* This is the
+characterization of {name}`Representation.IsRealForm` against {name}`Representation.baseChange`:
+checking the intertwining condition on the pure tensors $`1 \otimes w` is the same as producing a
+{name}`Representation.Equiv` out of the whole complexification. -/
 theorem isRealForm_iff_nonempty_equiv :
     IsRealForm ρ σ ↔ Nonempty ((Representation.baseChange ℂ σ).Equiv ρ) := by
   constructor
@@ -157,7 +173,7 @@ theorem isRealForm_iff_nonempty_equiv :
     simpa [Equiv.toLinearEquiv_apply] using φ.isIntertwining (g := g) (v := 1 ⊗ₜ[ℝ] w)
 
 /-- The character of a representation with a real form is the character of that real form.  In
-particular it takes real values (`Representation.IsRealForm.conj_char`). -/
+particular it takes real values ({forward}`Representation.IsRealForm.conj_char`). -/
 theorem IsRealForm.char_eq (h : IsRealForm ρ σ) (g : G) :
     ρ.character g = (σ.character g : ℂ) := by
   obtain ⟨φ⟩ := isRealForm_iff_nonempty_equiv.mp h
@@ -175,13 +191,14 @@ theorem IsRealForm.finrank_eq (h : IsRealForm ρ σ) :
   obtain ⟨e, -⟩ := h
   rw [← e.finrank_eq, Module.finrank_baseChange]
 
-/-- **A real form is finite-dimensional exactly when the representation it is a form of is.**
-Finiteness passes from `W` to `V` because `V` is the complexification `ℂ ⊗[ℝ] W` up to isomorphism,
-and back down because `ℂ` is faithfully flat over `ℝ`
-(`Module.Finite.of_finite_tensorProduct_of_faithfullyFlat`).  Both directions are available with no
-finiteness in the ambient context, so a consumer holding finiteness on either side gets it on the
-other; comparing dimensions instead (`Representation.IsRealForm.finrank_eq`) would say nothing when
-the common dimension is `0`. -/
+/-- *A real form is finite-dimensional exactly when the representation it is a form of is.*
+Finiteness passes from {lean}`W` to {lean}`V` because {lean}`V` is the complexification
+$`\mathbb{C} \otimes_{\mathbb{R}} W` up to isomorphism, and back down because $`\mathbb{C}` is
+faithfully flat over $`\mathbb{R}`
+({name}`Module.Finite.of_finite_tensorProduct_of_faithfullyFlat`). Both directions are available
+with no finiteness in the ambient context, so a consumer holding finiteness on either side gets it
+on the other; comparing dimensions instead ({name}`Representation.IsRealForm.finrank_eq`) would say
+nothing when the common dimension is $`0`. -/
 theorem IsRealForm.finiteDimensional_iff (h : IsRealForm ρ σ) :
     FiniteDimensional ℝ W ↔ FiniteDimensional ℂ V := by
   obtain ⟨e, -⟩ := h
@@ -192,9 +209,9 @@ theorem IsRealForm.finiteDimensional_iff (h : IsRealForm ρ σ) :
     have : Module.Finite ℂ (ℂ ⊗[ℝ] W) := Module.Finite.equiv e.symm
     exact Module.Finite.of_finite_tensorProduct_of_faithfullyFlat ℂ
 
-/-- **A real form transports invariant symmetric forms.**  The base change to `ℂ` of a nonzero
-invariant symmetric form on the real side, read through the isomorphism, is a nonzero invariant
-symmetric form on the complex side. -/
+/-- *A real form transports invariant symmetric forms.* The base change to $`\mathbb{C}` of a
+nonzero invariant symmetric form on the real side, read through the isomorphism, is a nonzero
+invariant symmetric form on the complex side. -/
 theorem IsRealForm.exists_isInvariantForm_isSymm_ne_zero (h : IsRealForm ρ σ) {B : BilinForm ℝ W}
     (hB : IsInvariantForm σ B) (hsymm : B.IsSymm) (hB0 : B ≠ 0) :
     ∃ C : BilinForm ℂ V, IsInvariantForm ρ C ∧ C.IsSymm ∧ C ≠ 0 := by
@@ -218,46 +235,48 @@ theorem IsRealForm.exists_isInvariantForm_isSymm_ne_zero (h : IsRealForm ρ σ) 
 /-! ### Realizability over the reals -/
 
 variable (ρ) in
-/-- **Realizability over `ℝ`**: `ρ` admits a real form on the carrier `Fin (finrank ℂ V) → ℝ`.
-Pinning the carrier avoids a type existential; a real form on an arbitrary carrier is
-`Representation.IsRealForm`, and every result about the indicator is proved from that more general
-notion.
+/-- *Realizability over $`\mathbb{R}`*: {lean}`ρ` admits a real form on the carrier
+{lean}`Fin (finrank ℂ V) → ℝ`. Pinning the carrier avoids a type existential; a real form on an
+arbitrary carrier is {name}`Representation.IsRealForm`, and every result about the indicator is
+proved from that more general notion.
 
 Pinning the carrier by the dimension costs nothing: the pinned carrier is finite-dimensional, so a
-real form on it already forces `V` to be finite-dimensional
-(`Representation.IsRealizableOverReal.finiteDimensional`), and conversely every real form on a
-finite-dimensional carrier transports to the pinned one
-(`Representation.IsRealForm.isRealizableOverReal`).  For an infinite-dimensional `V` the predicate
-is therefore simply false -- `finrank ℂ V` is then `0` and the pinned carrier is the zero space --
-and `Representation.IsRealForm` is the notion to use there. -/
+real form on it already forces {lean}`V` to be finite-dimensional
+({forward}`Representation.IsRealizableOverReal.finiteDimensional`), and conversely every real form
+on a finite-dimensional carrier transports to the pinned one
+({forward}`Representation.IsRealForm.isRealizableOverReal`). For an infinite-dimensional {lean}`V`
+the predicate is therefore simply false -- {lean}`finrank ℂ V` is then $`0` and the pinned carrier
+is the zero space -- and {name}`Representation.IsRealForm` is the notion to use there. -/
 def IsRealizableOverReal : Prop :=
   ∃ σ : Representation ℝ G (Fin (finrank ℂ V) → ℝ), IsRealForm ρ σ
 
-/-- `Representation.IsRealizableOverReal` unfolded: it is the existence of a real form on the
+/-- {name}`Representation.IsRealizableOverReal` unfolded: it is the existence of a real form on the
 pinned carrier, and this is the elimination principle for it. -/
 theorem isRealizableOverReal_iff :
     IsRealizableOverReal ρ ↔
       ∃ σ : Representation ℝ G (Fin (finrank ℂ V) → ℝ), IsRealForm ρ σ :=
   (Iff.rfl)
 
-/-- **A representation realizable over `ℝ` is finite-dimensional.**  The pinned carrier
-`Fin (finrank ℂ V) → ℝ` is finite-dimensional, so `V`, being the complexification of it, is too.
-This is what makes pinning the carrier by the dimension faithful. -/
+/-- *A representation realizable over $`\mathbb{R}` is finite-dimensional.* The pinned carrier
+{lean}`Fin (finrank ℂ V) → ℝ` is finite-dimensional, so {lean}`V`, being the complexification of it,
+is too. This is what makes pinning the carrier by the dimension faithful. -/
 theorem IsRealizableOverReal.finiteDimensional (h : IsRealizableOverReal ρ) :
     FiniteDimensional ℂ V := by
   obtain ⟨_, hσ⟩ := h
   exact hσ.finiteDimensional_iff.mp inferInstance
 
-/-- **A real form on an arbitrary carrier realizes `ρ` over `ℝ`.**  Reading `σ` in a real basis of
-`W` moves it to the pinned carrier: complexification does not change the dimension
-(`Representation.IsRealForm.finrank_eq`), so a basis of `W` is indexed by `Fin (finrank ℂ V)`, and
-conjugating `σ` by the resulting coordinate isomorphism turns the real form into one on
-`Fin (finrank ℂ V) → ℝ`.  This is what makes `Representation.IsRealizableOverReal` usable from a
-real form carried by whatever space it naturally lives on.
+/-- *A real form on an arbitrary carrier realizes {lean}`ρ` over $`\mathbb{R}`.* Reading {lean}`σ`
+in a real basis of {lean}`W` moves it to the pinned carrier: complexification does not change the
+dimension ({name}`Representation.IsRealForm.finrank_eq`), so a basis of {lean}`W` is indexed by
+{lean}`Fin (finrank ℂ V)`, and conjugating {lean}`σ` by the resulting coordinate isomorphism turns
+the real form into one on {lean}`Fin (finrank ℂ V) → ℝ`. This is what makes
+{name}`Representation.IsRealizableOverReal` usable from a real form carried by whatever space it
+naturally lives on.
 
-Finiteness is asked of `V`, the representation the conclusion speaks about; the carrier `W` of the
-real form inherits it through `Representation.IsRealForm.finiteDimensional_iff`, which also takes a
-consumer who has finiteness on the real side the other way. -/
+Finiteness is asked of {lean}`V`, the representation the conclusion speaks about; the carrier
+{lean}`W` of the real form inherits it through
+{name}`Representation.IsRealForm.finiteDimensional_iff`, which also takes a consumer who has
+finiteness on the real side the other way. -/
 theorem IsRealForm.isRealizableOverReal [FiniteDimensional ℂ V] (h : IsRealForm ρ σ) :
     IsRealizableOverReal ρ := by
   have : FiniteDimensional ℝ W := h.finiteDimensional_iff.mpr inferInstance
@@ -283,14 +302,17 @@ section RealStructure
 
 variable {k V : Type*} [CommSemiring k] [StarRing k] [AddCommMonoid V] [Module k V]
 
-/-- A **real structure** on a representation over a commutative star ring `k`: an involution `K`
-of the underlying space, semilinear for `starRingEnd k`, that commutes with the action.  For
-`k = ℂ` it is a conjugation of `V` -- a conjugate-linear involution -- and the predicate is the
-intrinsic form of `Representation.IsRealForm`, phrased inside `V` instead of on an auxiliary real
-carrier; it is the form in which realizability over `ℝ` is produced.
+/-- A *real structure* on a representation over a commutative star ring {lean}`k`: an involution
+{lean}`K` of the underlying space, semilinear for {lean}`starRingEnd k`, that commutes with the
+action. For $`k = \mathbb{C}` it is a conjugation of {lean}`V` -- a conjugate-linear involution --
+and the predicate is the intrinsic form of {name}`Representation.IsRealForm`, phrased inside
+{lean}`V` instead of on an auxiliary real carrier; it is the form in which realizability over
+$`\mathbb{R}` is produced.
 
-The conjugation is carried unbundled, matching `Representation.IsInvariantForm`; for `k = ℂ` the
-two fields are exactly the data of a `TauCeti.Hodge.Conjugation` together with equivariance. -/
+The conjugation is carried unbundled, matching {name}`Representation.IsInvariantForm`; for
+$`k = \mathbb{C}` the two fields are exactly the data of a
+{name (scope := "TauCeti.Geometry.Hodge.Conjugation")}`TauCeti.Hodge.Conjugation` together with
+equivariance. -/
 structure IsRealStructure (ρ : Representation k G V) (K : V →ₛₗ[starRingEnd k] V) : Prop where
   /-- The conjugation is an involution. -/
   involutive : Function.Involutive ⇑K
@@ -309,18 +331,19 @@ variable {K : V →ₛₗ[starRingEnd ℂ] V} (h : IsRealStructure ρ K)
 include h
 
 /-- The action preserves the real points of a real structure: that is exactly the commutation
-`K (ρ g v) = ρ g (K v)` read on a fixed vector.  It is stated for the `ℝ`-linear restriction
-`ρ.restrictScalars ℝ` of the action, which is the shape `Representation.subrepresentation`
-consumes in `Representation.IsRealStructure.rep`. -/
+{lean}`K (ρ g v) = ρ g (K v)` read on a fixed vector. It is stated for the $`\mathbb{R}`-linear
+restriction {lean}`ρ.restrictScalars ℝ` of the action, which is the shape
+{name}`Representation.subrepresentation` consumes in {forward}`Representation.IsRealStructure.rep`.
+-/
 theorem apply_mem_realPoints (g : G) :
     ∀ v ∈ realPoints K, ρ.restrictScalars ℝ g v ∈ realPoints K := by
   intro v hv
   rw [mem_realPoints] at hv
   rw [restrictScalars_apply, mem_realPoints, h.isIntertwining, hv]
 
-/-- **The real representation carried by the real points** of a real structure: reading `ρ` with
-only its `ℝ`-linearity (`Representation.restrictScalars`), the real points are an invariant
-subspace, and `Representation.subrepresentation` restricts the action to them. -/
+/-- *The real representation carried by the real points* of a real structure: reading {lean}`ρ` with
+only its $`\mathbb{R}`-linearity ({name}`Representation.restrictScalars`), the real points are an
+invariant subspace, and {name}`Representation.subrepresentation` restricts the action to them. -/
 def rep : Representation ℝ G (realPoints K) :=
   (ρ.restrictScalars ℝ).subrepresentation (realPoints K) h.apply_mem_realPoints
 
@@ -328,30 +351,33 @@ def rep : Representation ℝ G (realPoints K) :=
 theorem coe_rep_apply (g : G) (w : realPoints K) : (h.rep g w : V) = ρ g (w : V) := by
   rw [rep, subrepresentation_apply, LinearMap.coe_restrict_apply, restrictScalars_apply]
 
-/-- **The real points of a real structure are a real form.**  The `ℂ`-linear isomorphism is
-`TauCeti.realPointsEquiv`, which says that `V` is the complexification of the real points, and it
-intertwines the two actions because `ρ g` acts on a real point by its restriction. -/
+/-- *The real points of a real structure are a real form.* The $`\mathbb{C}`-linear isomorphism is
+{name}`TauCeti.realPointsEquiv`, which says that {lean}`V` is the complexification of the real
+points, and it intertwines the two actions because $`\rho g` acts on a real point by its
+restriction. -/
 theorem isRealForm : IsRealForm ρ h.rep :=
   ⟨realPointsEquiv h.involutive, fun g w => by
     rw [realPointsEquiv_tmul, realPointsEquiv_tmul, one_smul, one_smul, coe_rep_apply]⟩
 
-/-- **A real structure realizes `ρ` over `ℝ`** in the pinned sense, once `V` is
+/-- *A real structure realizes {lean}`ρ` over $`\mathbb{R}`* in the pinned sense, once {lean}`V` is
 finite-dimensional. -/
 theorem isRealizableOverReal [FiniteDimensional ℂ V] : IsRealizableOverReal ρ :=
   h.isRealForm.isRealizableOverReal
 
-/-- The real points of a real structure have the `ℝ`-dimension that `V` has over `ℂ`; with
-Mathlib's `finrank_real_of_complex` this says they halve the real dimension of `V`.  Equivariance
-plays no part, so this is the conjugation-level `TauCeti.finrank_realPoints` read on a real
-structure. -/
+/-- The real points of a real structure have the $`\mathbb{R}`-dimension that {lean}`V` has over
+$`\mathbb{C}`; with Mathlib's
+{name (scope := "Mathlib.LinearAlgebra.Complex.FiniteDimensional")}`finrank_real_of_complex` this
+says they halve the real dimension of {lean}`V`. Equivariance plays no part, so this is the
+conjugation-level {name}`TauCeti.finrank_realPoints` read on a real structure. -/
 theorem finrank_realPoints : finrank ℝ (realPoints K) = finrank ℂ V :=
   TauCeti.finrank_realPoints h.involutive
 
 end IsRealStructure
 
-/-- **A real form produces a real structure.**  Transport the conjugation `c ⊗ₜ w ↦ conj c ⊗ₜ w` of
-the complexification (`TauCeti.tmulConj`) along the isomorphism `ℂ ⊗[ℝ] W ≃ₗ[ℂ] V`.  It commutes
-with the action because the action on the complexification is `1 ⊗ σ g`, which leaves the first
+/-- *A real form produces a real structure.* Transport the conjugation
+$`c \otimes w \mapsto \operatorname{conj}(c) \otimes w` of the complexification
+({name}`TauCeti.tmulConj`) along the isomorphism {lean}`ℂ ⊗[ℝ] W ≃ₗ[ℂ] V`. It commutes with the
+action because the action on the complexification is $`1 \otimes \sigma g`, which leaves the first
 tensor factor -- the one being conjugated -- alone. -/
 theorem IsRealForm.exists_isRealStructure (h : IsRealForm ρ σ) :
     ∃ K : V →ₛₗ[starRingEnd ℂ] V, IsRealStructure ρ K := by
@@ -371,9 +397,11 @@ theorem IsRealForm.exists_isRealStructure (h : IsRealForm ρ σ) :
     simp only [LinearEquiv.conjugationOfComplexification_apply]
     rw [hsymm, hu, hφ]
 
-/-- **Realizability over `ℝ` is the existence of a real structure.**  This is the working form of
-realizability: the two implications are `Representation.IsRealStructure.isRealizableOverReal` and
-`Representation.IsRealForm.exists_isRealStructure` applied to a real form on the pinned carrier. -/
+/-- *Realizability over $`\mathbb{R}` is the existence of a real structure.* This is the working
+form of realizability: the two implications are
+{name}`Representation.IsRealStructure.isRealizableOverReal` and
+{name}`Representation.IsRealForm.exists_isRealStructure` applied to a real form on the pinned
+carrier. -/
 theorem isRealizableOverReal_iff_exists_isRealStructure [FiniteDimensional ℂ V] :
     IsRealizableOverReal ρ ↔ ∃ K : V →ₛₗ[starRingEnd ℂ] V, IsRealStructure ρ K := by
   refine ⟨fun h => ?_, fun ⟨_, hK⟩ => hK.isRealizableOverReal⟩

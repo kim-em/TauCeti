@@ -11,6 +11,8 @@ public import TauCeti.Algebra.Lie.Orthogonal.TypeD.Serre.PositiveSimpleRootSpan
 public import TauCeti.RepresentationTheory.Spin.Polarization.TypeD.ForkWeights
 public import TauCeti.RepresentationTheory.Spin.Polarization.TypeD.Representation
 
+set_option doc.verso true
+
 /-!
 # Positive simple-root data for the type-D spin representation
 
@@ -19,9 +21,10 @@ standard half-spin vectors. Their annihilation by this span is the generator-lev
 showing that they are highest-weight vectors once the span is identified with the positive
 nilradical of a compatible Borel subalgebra.
 
-It also records the corresponding annihilation equations for the raising generators of the
-concrete split orthogonal Lie algebra basis. Together with the Cartan-action calculation in
-`CartanWeights.lean`, these are the concrete Lie-basis premises for the two fork highest weights.
+It also records the corresponding annihilation equations for the raising generators of the concrete
+split orthogonal Lie algebra basis. Together with the Cartan-action calculation in
+{module}`TauCeti.RepresentationTheory.Spin.Polarization.TypeD.CartanWeights`, these are the concrete
+Lie-basis premises for the two fork highest weights.
 -/
 
 open CliffordAlgebra
@@ -41,7 +44,7 @@ variable {K : Type u} [Field K] {V : Type v} [AddCommGroup V] [Module K V]
   {Q : QuadraticForm K V} (P : SpinPolarizationData Q)
   {n : ℕ} (b : Module.Basis (Fin n) K P.W) [Invertible (2 : K)]
 
-/-- Every raising generator in the standard split type-`D` Lie basis annihilates the
+/-- Every raising generator in the standard split type-$`D` Lie basis annihilates the
 all-coordinate exterior-basis vector. -/
 theorem typeDSpinLieRep_lieBasis_e_exteriorBasis_univ_eq_zero
     (hn : 4 ≤ n) (hline : P.line = ⊥) (i : Fin n) :
@@ -51,7 +54,7 @@ theorem typeDSpinLieRep_lieBasis_e_exteriorBasis_univ_eq_zero
     P.typeDQuadraticEquiv_rootGenerator]
   exact P.spinAction_typeDSimpleRootBivector_exteriorBasis_univ_eq_zero b (by omega) i
 
-/-- Every raising generator in the standard split type-`D` Lie basis annihilates the
+/-- Every raising generator in the standard split type-$`D` Lie basis annihilates the
 exterior-basis vector obtained by erasing the final coordinate. -/
 theorem typeDSpinLieRep_lieBasis_e_exteriorBasis_univ_erase_last_eq_zero
     (hn : 4 ≤ n) (hline : P.line = ⊥) (i : Fin n) :
@@ -68,7 +71,7 @@ end Field
 variable {V : Type*} [AddCommGroup V] [Module ℚ V] {Q : QuadraticForm ℚ V}
   (P : SpinPolarizationData Q) {n : ℕ} (b : Module.Basis (Fin n) ℚ P.W)
 
-/-- For the transported type-`D` spin representation, annihilation by every positive simple
+/-- For the transported type-$`D` spin representation, annihilation by every positive simple
 generator implies annihilation by their Lie span. -/
 theorem typeDSpinSerreRepresentation_positiveSimpleRootLieSpan_le_lieAnnihilator
     (hn : 4 ≤ n) {v : ExteriorAlgebra ℚ P.W}
@@ -94,7 +97,7 @@ theorem typeDSpinSerreRepresentation_positiveSimpleRootLieSpan_le_lieAnnihilator
   exact by simpa [LieRingModule.compLieHom_apply] using hv i
 
 /-- The all-coordinate exterior-basis vector is annihilated by the positive simple-root Lie span
-in the transported type-`D` spin representation. -/
+in the transported type-$`D` spin representation. -/
 theorem typeDSpinSerreRepresentation_positiveSimpleRootLieSpan_le_lieAnnihilator_univ
     (hn : 4 ≤ n) :
     letI : LieRingModule (Matrix.ToLieAlgebra ℚ (CartanMatrix.D n))
@@ -113,7 +116,7 @@ theorem typeDSpinSerreRepresentation_positiveSimpleRootLieSpan_le_lieAnnihilator
   exact P.typeDSpinRep_serreE_exteriorBasis_univ_eq_zero b hn i
 
 /-- The exterior-basis vector obtained by erasing the final coordinate from the all-coordinate
-vector is annihilated by the positive simple-root Lie span in the transported type-`D` spin
+vector is annihilated by the positive simple-root Lie span in the transported type-$`D` spin
 representation. -/
 theorem typeDSpinSerreRepresentation_positiveSimpleRootLieSpan_le_lieAnnihilator_univ_erase_last
     (hn : 4 ≤ n) :

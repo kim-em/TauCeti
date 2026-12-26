@@ -7,63 +7,80 @@ module
 
 public import TauCeti.RepresentationTheory.SU2.Basic
 import TauCeti.Analysis.Complex.Circle.HalfAngle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Euler coordinates on `SU(2)`
+# Euler coordinates on $`\operatorname{SU}(2)`
 
-The **Euler element** of the angles `(α, β, γ)` is
+The *Euler element* of the angles $`(\alpha, \beta, \gamma)` is
 
-`euler α β γ = g_α b_β g_γ`, `g_α = diag(e^{iα/2}, e^{-iα/2})`,
-`b_β = [[cos(β/2), sin(β/2)], [-sin(β/2), cos(β/2)]]`,
+$`\operatorname{euler}(\alpha, \beta, \gamma) = g_{\alpha} b_{\beta} g_{\gamma}`,
+$`g_{\alpha} = \operatorname{diag}(e^{i\alpha/2}, e^{-i\alpha/2})`,
+$`b_{\beta} = [[\cos(\beta/2), \sin(\beta/2)], [-\sin(\beta/2), \cos(\beta/2)]]`,
 
-the spin-one-half value of Edmonds's operator `exp(iαJ_z) exp(iβJ_y) exp(iγJ_z)` (Edmonds
-(4.1.9) and (4.1.13)). The torus factors are `TauCeti.SU2.torusExp (α/2)`.
+the spin-one-half value of Edmonds's operator
+$`\exp(i\alpha J_z) \exp(i\beta J_y) \exp(i\gamma J_z)` (Edmonds (4.1.9) and (4.1.13)). The torus
+factors are {forward_lean}`TauCeti.SU2.torusExp (α/2)`.
 
 ## Main definitions
 
-* `TauCeti.SU2.eulerMiddle β`: the middle factor `b_β`.
-* `TauCeti.SU2.eulerMiddleX θ`: the one-parameter subgroup `exp(iθJ_x)`.
-* `TauCeti.SU2.euler α β γ`: the Euler element.
-* `TauCeti.SU2.eulerX φ θ ψ`: the Euler element of Vilenkin and Klimyk.
-* `TauCeti.SU2.eulerBox`: the box `0 ≤ α < 2π`, `0 < β < π`, `-2π ≤ γ < 2π`.
+* {forward_lean}`TauCeti.SU2.eulerMiddle β`: the middle factor $`b_{\beta}`.
+* {forward_lean}`TauCeti.SU2.eulerMiddleX θ`: the one-parameter subgroup $`\exp(i\theta J_x)`.
+* {forward_lean}`TauCeti.SU2.euler α β γ`: the Euler element.
+* {forward_lean}`TauCeti.SU2.eulerX φ θ ψ`: the Euler element of Vilenkin and Klimyk.
+* {forward}`TauCeti.SU2.eulerBox`: the box $`0 \le \alpha < 2\pi`, $`0 < \beta < \pi`,
+  $`-2\pi \le \gamma < 2\pi`.
 
 ## Main results
 
-* `TauCeti.SU2.coe_euler`: the four entries of `euler α β γ`.
-* `TauCeti.SU2.eulerMiddleX_eq_euler`: the `J_x` factor in Edmonds's Euler angles.
-* `TauCeti.SU2.coe_eulerX`: the four entries of `eulerX φ θ ψ`.
-* `TauCeti.SU2.eulerX_eq_euler`, `TauCeti.SU2.euler_eq_eulerX`: the conversion between the two
-  conventions.
-* `TauCeti.SU2.eulerX_inv`: `(eulerX φ θ ψ)⁻¹ = eulerX (-ψ) (-θ) (-φ)`.
-* `TauCeti.SU2.normSq_euler_apply_zero_zero`, `TauCeti.SU2.cos_eq_two_mul_normSq_euler_sub_one`:
-  the squared modulus of the top-left entry determines the cosine of the middle angle.
-* `TauCeti.SU2.eulerMiddle_mul_euler_apply_zero_zero`,
-  `TauCeti.SU2.normSq_eulerMiddle_mul_euler_apply_zero_zero`: the top-left entry of
-  `eulerMiddle β₁ * euler α₂ β₂ γ₂` and its squared modulus.
-* `TauCeti.SU2.cos_of_euler_mul`: the middle angle of a product, by the spherical law of cosines.
-* `TauCeti.SU2.trace_euler`: the trace `2 cos(β/2) cos((α + γ)/2)` of `euler α β γ`.
-* `TauCeti.SU2.eulerMiddle_add`, `TauCeti.SU2.eulerMiddle_neg`, `TauCeti.SU2.euler_inv`: the
-  middle factors form a one-parameter subgroup, and `(euler α β γ)⁻¹ = euler (-γ) (-β) (-α)`.
-* `TauCeti.SU2.exists_euler_eq`: every element of `SU(2)` is `euler α β γ` with `0 ≤ α < 2π`,
-  `0 ≤ β ≤ π`, `-2π ≤ γ < 2π`.
-* `TauCeti.SU2.bijOn_euler`: on `eulerBox` the Euler map is a bijection onto the elements whose
-  top row has two nonzero entries.
-* `TauCeti.SU2.continuous_euler`: the Euler parametrization is continuous.
+* {forward}`TauCeti.SU2.coe_euler`: the four entries of
+  {forward_lean (ns := TauCeti.SU2)}`euler α β γ`.
+* {forward}`TauCeti.SU2.eulerMiddleX_eq_euler`: the $`J_x` factor in Edmonds's Euler angles.
+* {forward}`TauCeti.SU2.coe_eulerX`: the four entries of
+  {forward_lean (ns := TauCeti.SU2)}`eulerX φ θ ψ`.
+* {forward}`TauCeti.SU2.eulerX_eq_euler`, {forward}`TauCeti.SU2.euler_eq_eulerX`: the conversion
+  between the two conventions.
+* {forward}`TauCeti.SU2.eulerX_inv`:
+  {forward_lean (ns := TauCeti.SU2)}`(eulerX φ θ ψ)⁻¹ = eulerX (-ψ) (-θ) (-φ)`.
+* {forward}`TauCeti.SU2.normSq_euler_apply_zero_zero`,
+  {forward}`TauCeti.SU2.cos_eq_two_mul_normSq_euler_sub_one`: the squared modulus of the top-left
+  entry determines the cosine of the middle angle.
+* {forward}`TauCeti.SU2.eulerMiddle_mul_euler_apply_zero_zero`,
+  {forward}`TauCeti.SU2.normSq_eulerMiddle_mul_euler_apply_zero_zero`: the top-left entry of
+  {forward_lean (ns := TauCeti.SU2)}`eulerMiddle β₁ * euler α₂ β₂ γ₂` and its squared modulus.
+* {forward}`TauCeti.SU2.cos_of_euler_mul`: the middle angle of a product, by the spherical law of
+  cosines.
+* {forward}`TauCeti.SU2.trace_euler`: the trace $`2 \cos(\beta/2) \cos((\alpha + \gamma)/2)` of
+  {forward_lean (ns := TauCeti.SU2)}`euler α β γ`.
+* {forward}`TauCeti.SU2.eulerMiddle_add`, {forward}`TauCeti.SU2.eulerMiddle_neg`,
+  {forward}`TauCeti.SU2.euler_inv`: the middle factors form a one-parameter subgroup, and
+  {forward_lean (ns := TauCeti.SU2)}`(euler α β γ)⁻¹ = euler (-γ) (-β) (-α)`.
+* {forward}`TauCeti.SU2.exists_euler_eq`: every element of $`\operatorname{SU}(2)` is
+  {forward_lean (ns := TauCeti.SU2)}`euler α β γ` with $`0 \le \alpha < 2\pi`,
+  $`0 \le \beta \le \pi`, $`-2\pi \le \gamma < 2\pi`.
+* {forward}`TauCeti.SU2.bijOn_euler`: on {forward (full := TauCeti.SU2.eulerBox)}`eulerBox` the
+  Euler map is a bijection onto the elements whose top row has two nonzero entries.
+* {forward}`TauCeti.SU2.continuous_euler`: the Euler parametrization is continuous.
 
-One angle ranges over an interval of length `4π`: shifting `γ` by `2π` negates the underlying
-matrix of `euler α β γ`, and shifting it by `4π` restores it.
+One angle ranges over an interval of length $`4\pi`: shifting $`\gamma` by $`2\pi` negates the
+underlying matrix of {forward_lean (ns := TauCeti.SU2)}`euler α β γ`, and shifting it by $`4\pi`
+restores it.
 
 ## References
 
-* J. Dieudonné, *Special Functions and Linear Representations of Lie Groups*, CBMS Regional
+* J. Dieudonné, _Special Functions and Linear Representations of Lie Groups_, CBMS Regional
   Conference Series 42, AMS, 1980, §2, p. 7 (the angle of a product).
-* A. R. Edmonds, *Angular Momentum in Quantum Mechanics*, Princeton, 1957, §1.3 and §4.1.
-* N. Ja. Vilenkin and A. U. Klimyk, *Representation of Lie Groups and Special Functions*, Vol. 1,
+* A. R. Edmonds, _Angular Momentum in Quantum Mechanics_, Princeton, 1957, §1.3 and §4.1.
+* N. Ja. Vilenkin and A. U. Klimyk, _Representation of Lie Groups and Special Functions_, Vol. 1,
   §6.1.1.
 
-The definitions and the proofs of `exists_euler_eq` and `bijOn_euler` are ported from lean-SFVK,
-`SFVK/SU2/Basic/Coordinates.lean`, `SFVK/SU2/Coordinates.lean` and
-`SFVKMathlib/Analysis/Complex/EulerPhases.lean`.
+The definitions and the proofs of {forward (full := TauCeti.SU2.exists_euler_eq)}`exists_euler_eq`
+and {forward (full := TauCeti.SU2.bijOn_euler)}`bijOn_euler` are ported
+from [lean-SFVK](https://github.com/bjbraams/lean-SFVK), SFVK/SU2/Basic/Coordinates.lean,
+SFVK/SU2/Coordinates.lean and
+SFVKMathlib/Analysis/Complex/EulerPhases.lean.
 -/
 
 public section
@@ -75,8 +92,8 @@ namespace TauCeti.SU2
 
 /-! ### The Euler factors -/
 
-/-- Edmonds's middle Euler factor `exp(iβJ_y)` at spin one half (Edmonds (4.1.13)):
-`[[cos(β/2), sin(β/2)], [-sin(β/2), cos(β/2)]]`. -/
+/-- Edmonds's middle Euler factor $`\exp(i\beta J_y)` at spin one half (Edmonds (4.1.13)):
+$`[[\cos(\beta/2), \sin(\beta/2)], [-\sin(\beta/2), \cos(\beta/2)]]`. -/
 noncomputable def eulerMiddle (β : ℝ) : SU2 :=
   ofPair (Real.cos (β / 2)) (Real.sin (β / 2)) (by
     rw [normSq_ofReal, normSq_ofReal]
@@ -90,7 +107,7 @@ theorem coe_eulerMiddle (β : ℝ) :
         -(Real.sin (β / 2) : ℂ), (Real.cos (β / 2) : ℂ)] := by
   simp only [eulerMiddle, coe_ofPair, Complex.conj_ofReal]
 
-/-- The middle factor at angle `0` is the identity. -/
+/-- The middle factor at angle $`0` is the identity. -/
 @[simp]
 theorem eulerMiddle_zero : eulerMiddle 0 = 1 := by
   apply Subtype.ext
@@ -108,13 +125,13 @@ theorem eulerMiddle_add (β β' : ℝ) : eulerMiddle (β + β') = eulerMiddle β
   ext i j
   fin_cases i <;> fin_cases j <;> simp <;> ring
 
-/-- The middle factor at `-β` is the inverse of the middle factor at `β`. -/
+/-- The middle factor at $`-\beta` is the inverse of the middle factor at {lean}`β`. -/
 @[simp]
 theorem eulerMiddle_neg (β : ℝ) : eulerMiddle (-β) = (eulerMiddle β)⁻¹ :=
   eq_inv_of_mul_eq_one_left (by rw [← eulerMiddle_add, neg_add_cancel, eulerMiddle_zero])
 
-/-- **The Euler element** of Edmonds's angles `(α, β, γ)`, the spin-one-half value of
-`exp(iαJ_z) exp(iβJ_y) exp(iγJ_z)`. -/
+/-- *The Euler element* of Edmonds's angles $`(\alpha, \beta, \gamma)`, the spin-one-half value of
+$`\exp(i\alpha J_z) \exp(i\beta J_y) \exp(i\gamma J_z)`. -/
 noncomputable def euler (α β γ : ℝ) : SU2 :=
   torusExp (α / 2) * eulerMiddle β * torusExp (γ / 2)
 
@@ -123,22 +140,22 @@ theorem euler_def (α β γ : ℝ) :
     euler α β γ = torusExp (α / 2) * eulerMiddle β * torusExp (γ / 2) :=
   (rfl)
 
-/-- With middle angle `0`, the Euler element is the torus element of the half-sum angle. -/
+/-- With middle angle $`0`, the Euler element is the torus element of the half-sum angle. -/
 @[simp]
 theorem euler_zero_middle (α γ : ℝ) : euler α 0 γ = torusExp ((α + γ) / 2) := by
   rw [euler_def, eulerMiddle_zero, mul_one, ← torusExp_add, add_div]
 
-/-- With the first and third angles `0`, the Euler element is the middle factor. -/
+/-- With the first and third angles $`0`, the Euler element is the middle factor. -/
 @[simp]
 theorem euler_zero_outer (β : ℝ) : euler 0 β 0 = eulerMiddle β := by
   rw [euler_def, zero_div, torusExp_zero, one_mul, mul_one]
 
-/-- **The inverse of an Euler element**: `(euler α β γ)⁻¹ = euler (-γ) (-β) (-α)`. -/
+/-- *The inverse of an Euler element*: {lean}`(euler α β γ)⁻¹ = euler (-γ) (-β) (-α)`. -/
 theorem euler_inv (α β γ : ℝ) : (euler α β γ)⁻¹ = euler (-γ) (-β) (-α) := by
   rw [euler_def, euler_def, _root_.mul_inv_rev, _root_.mul_inv_rev, ← torusExp_neg, ← torusExp_neg,
     ← eulerMiddle_neg, neg_div, neg_div, mul_assoc]
 
-/-- The parameter box `0 ≤ α < 2π`, `0 < β < π`, `-2π ≤ γ < 2π`. -/
+/-- The parameter box $`0 \le \alpha < 2\pi`, $`0 < \beta < \pi`, $`-2\pi \le \gamma < 2\pi`. -/
 noncomputable def eulerBox : Set (ℝ × ℝ × ℝ) :=
   Ico 0 (2 * π) ×ˢ Ioo 0 π ×ˢ Ico (-(2 * π)) (2 * π)
 
@@ -153,7 +170,7 @@ theorem mem_eulerBox {p : ℝ × ℝ × ℝ} :
       p.2.2 ∈ Ico (-(2 * π)) (2 * π) := by
   simp only [eulerBox_def, mem_prod]
 
-/-- **The Euler matrix.** The entries of `euler α β γ`. -/
+/-- *The Euler matrix.* The entries of {lean}`euler α β γ`. -/
 @[simp]
 theorem coe_euler (α β γ : ℝ) :
     (euler α β γ : Matrix (Fin 2) (Fin 2) ℂ) =
@@ -170,7 +187,7 @@ theorem coe_euler (α β γ : ℝ) :
   ext i j
   fin_cases i <;> fin_cases j <;> simp [Matrix.mul_diagonal, Matrix.diagonal_mul] <;> ring
 
-/-- The squared modulus of the top-left entry of `euler α β γ` is `cos² (β / 2)`. -/
+/-- The squared modulus of the top-left entry of {lean}`euler α β γ` is $`\cos^2 (\beta / 2)`. -/
 theorem normSq_euler_apply_zero_zero (α β γ : ℝ) :
     normSq ((euler α β γ : Matrix (Fin 2) (Fin 2) ℂ) 0 0) = Real.cos (β / 2) ^ 2 := by
   have he : I * ((α + γ) / 2) = ((α + γ) / 2 : ℝ) * I := by
@@ -181,15 +198,15 @@ theorem normSq_euler_apply_zero_zero (α β γ : ℝ) :
   rw [normSq_eq_norm_sq, norm_exp_ofReal_mul_I]
   ring
 
-/-- The middle Euler angle from the top-left entry: `cos β = 2 |g₀₀|² - 1` for
-`g = euler α β γ`. -/
+/-- The middle Euler angle from the top-left entry: $`\cos \beta = 2 |g_{00}|^2 - 1` for
+{forward_lean}`g = euler α β γ`. -/
 theorem cos_eq_two_mul_normSq_euler_sub_one (α β γ : ℝ) :
     Real.cos β = 2 * normSq ((euler α β γ : Matrix (Fin 2) (Fin 2) ℂ) 0 0) - 1 := by
   rw [normSq_euler_apply_zero_zero, ← Real.cos_two_mul, mul_div_cancel₀ β two_ne_zero]
 
-/-- The top-left entry of `eulerMiddle β₁ * euler α₂ β₂ γ₂` is the phase `e^{i γ₂ / 2}` times
-`(c₁ c₂ - s₁ s₂) C + i (c₁ c₂ + s₁ s₂) S`, where `c`, `s`, `C` and `S` are the cosines and sines
-of `β₁ / 2`, `β₂ / 2` and `α₂ / 2`. -/
+/-- The top-left entry of {lean}`eulerMiddle β₁ * euler α₂ β₂ γ₂` is the phase $`e^{i \gamma_2 / 2}`
+times $`(c_1 c_2 - s_1 s_2) C + i (c_1 c_2 + s_1 s_2) S`, where $`c`, $`s`, $`C` and $`S` are the
+cosines and sines of $`\beta_1 / 2`, $`\beta_2 / 2` and $`\alpha_2 / 2`. -/
 theorem eulerMiddle_mul_euler_apply_zero_zero (β₁ α₂ β₂ γ₂ : ℝ) :
     ((eulerMiddle β₁ * euler α₂ β₂ γ₂ : SU2) : Matrix (Fin 2) (Fin 2) ℂ) 0 0 =
       exp ((γ₂ / 2 : ℝ) * I) *
@@ -218,8 +235,8 @@ theorem eulerMiddle_mul_euler_apply_zero_zero (β₁ α₂ β₂ γ₂ : ℝ) :
     ofReal_add, ofReal_sub]
   ring
 
-/-- The squared modulus of the top-left entry of `eulerMiddle β₁ * euler α₂ β₂ γ₂` is
-`(1 + cos β₁ cos β₂ - sin β₁ sin β₂ cos α₂) / 2`. -/
+/-- The squared modulus of the top-left entry of {lean}`eulerMiddle β₁ * euler α₂ β₂ γ₂` is
+$`(1 + \cos \beta_1 \cos \beta_2 - \sin \beta_1 \sin \beta_2 \cos \alpha_2) / 2`. -/
 theorem normSq_eulerMiddle_mul_euler_apply_zero_zero (β₁ α₂ β₂ γ₂ : ℝ) :
     normSq (((eulerMiddle β₁ * euler α₂ β₂ γ₂ : SU2) : Matrix (Fin 2) (Fin 2) ℂ) 0 0) =
       (1 + Real.cos β₁ * Real.cos β₂ - Real.sin β₁ * Real.sin β₂ * Real.cos α₂) / 2 := by
@@ -238,8 +255,9 @@ theorem normSq_eulerMiddle_mul_euler_apply_zero_zero (β₁ α₂ β₂ γ₂ : 
         2 * Real.cos (β₁ / 2) * Real.cos (β₂ / 2) * Real.sin (β₁ / 2) * Real.sin (β₂ / 2)) * h₃ +
       Real.sin (β₂ / 2) ^ 2 * h₁ + (1 - Real.cos (β₁ / 2) ^ 2) * h₂
 
-/-- **The angle of a product.** If `eulerMiddle β₁ * euler α₂ β₂ γ₂ = euler α β γ`, then
-`cos β = cos β₁ cos β₂ - sin β₁ sin β₂ cos α₂` (Dieudonné, §2). -/
+/-- *The angle of a product.* If {lean}`eulerMiddle β₁ * euler α₂ β₂ γ₂ = euler α β γ`, then
+$`\cos \beta = \cos \beta_1 \cos \beta_2 - \sin \beta_1 \sin \beta_2 \cos \alpha_2` (Dieudonné, §2).
+-/
 theorem cos_of_euler_mul {β₁ α₂ β₂ γ₂ α β γ : ℝ}
     (h : eulerMiddle β₁ * euler α₂ β₂ γ₂ = euler α β γ) :
     Real.cos β = Real.cos β₁ * Real.cos β₂ - Real.sin β₁ * Real.sin β₂ * Real.cos α₂ := by
@@ -247,7 +265,7 @@ theorem cos_of_euler_mul {β₁ α₂ β₂ γ₂ α β γ : ℝ}
     normSq_eulerMiddle_mul_euler_apply_zero_zero]
   ring
 
-/-- **The trace of the Euler matrix** is `2 cos(β/2) cos((α + γ)/2)`. -/
+/-- *The trace of the Euler matrix* is $`2 \cos(\beta/2) \cos((\alpha + \gamma)/2)`. -/
 theorem trace_euler (α β γ : ℝ) :
     Matrix.trace (euler α β γ : Matrix (Fin 2) (Fin 2) ℂ) =
       ((2 * Real.cos (β / 2) * Real.cos ((α + γ) / 2) : ℝ) : ℂ) := by
@@ -257,16 +275,16 @@ theorem trace_euler (α β γ : ℝ) :
   push_cast
   ring
 
-/-! ### The one-parameter subgroup `exp(itJ_x)` -/
+/-! ### The one-parameter subgroup $`\exp(i t J_x)` -/
 
-/-- The middle factor `[[cos(θ/2), i sin(θ/2)], [i sin(θ/2), cos(θ/2)]]` of Vilenkin and
-Klimyk, which is `exp(iθJ_x)` at spin one half. -/
+/-- The middle factor $`[[\cos(\theta/2), i \sin(\theta/2)], [i \sin(\theta/2), \cos(\theta/2)]]` of
+Vilenkin and Klimyk, which is $`\exp(i\theta J_x)` at spin one half. -/
 noncomputable def eulerMiddleX (θ : ℝ) : SU2 :=
   ofPair (Real.cos (θ / 2)) (I * Real.sin (θ / 2)) (by
     rw [normSq_ofReal, normSq_mul, normSq_I, normSq_ofReal, one_mul]
     nlinarith [Real.cos_sq_add_sin_sq (θ / 2)])
 
-/-- The entries of `eulerMiddleX θ`. -/
+/-- The entries of {lean}`eulerMiddleX θ`. -/
 @[simp]
 theorem coe_eulerMiddleX (θ : ℝ) :
     (eulerMiddleX θ : Matrix (Fin 2) (Fin 2) ℂ) =
@@ -274,14 +292,14 @@ theorem coe_eulerMiddleX (θ : ℝ) :
         I * Real.sin (θ / 2), (Real.cos (θ / 2) : ℂ)] := by
   simp only [eulerMiddleX, coe_ofPair, map_mul, conj_I, Complex.conj_ofReal, neg_mul, neg_neg]
 
-/-- The factor `exp(iθJ_x)` at angle `0` is the identity. -/
+/-- The factor $`\exp(i\theta J_x)` at angle $`0` is the identity. -/
 @[simp]
 theorem eulerMiddleX_zero : eulerMiddleX 0 = 1 := by
   apply Subtype.ext
   rw [coe_eulerMiddleX, OneMemClass.coe_one, Matrix.one_fin_two]
   simp
 
-/-- The factors `exp(iθJ_x)` form a one-parameter subgroup. -/
+/-- The factors $`\exp(i\theta J_x)` form a one-parameter subgroup. -/
 @[simp]
 theorem eulerMiddleX_add (θ θ' : ℝ) :
     eulerMiddleX (θ + θ') = eulerMiddleX θ * eulerMiddleX θ' := by
@@ -298,13 +316,13 @@ theorem eulerMiddleX_add (θ θ' : ℝ) :
   · ring
   · linear_combination (-(sin ((θ : ℂ) / 2) * sin ((θ' : ℂ) / 2))) * I_mul_I
 
-/-- The factor `exp(iθJ_x)` at `-θ` is the inverse of the factor at `θ`. -/
+/-- The factor $`\exp(i\theta J_x)` at $`-\theta` is the inverse of the factor at {lean}`θ`. -/
 @[simp]
 theorem eulerMiddleX_neg (θ : ℝ) : eulerMiddleX (-θ) = (eulerMiddleX θ)⁻¹ :=
   eq_inv_of_mul_eq_one_left (by rw [← eulerMiddleX_add, neg_add_cancel, eulerMiddleX_zero])
 
-/-- `exp(iθJ_x)` is `exp(iθJ_y)` conjugated by the torus element of angle `π / 4`: in Euler
-angles, `eulerMiddleX θ = euler (π / 2) θ (-(π / 2))`. -/
+/-- $`\exp(i\theta J_x)` is $`\exp(i\theta J_y)` conjugated by the torus element of angle
+$`\pi / 4`: in Euler angles, {lean}`eulerMiddleX θ = euler (π / 2) θ (-(π / 2))`. -/
 theorem eulerMiddleX_eq_euler (θ : ℝ) : eulerMiddleX θ = euler (π / 2) θ (-(π / 2)) := by
   have h₀ : I * ((((π / 2 : ℝ) : ℂ) + ((-(π / 2) : ℝ) : ℂ)) / 2) = 0 := by
     push_cast
@@ -320,9 +338,10 @@ theorem eulerMiddleX_eq_euler (θ : ℝ) : eulerMiddleX θ = euler (π / 2) θ (
     simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one]
     rw [h₁, exp_pi_div_two_mul_I, mul_comm]
 
-/-- **The Euler element of Vilenkin and Klimyk**, `exp(iφJ_z) exp(iθJ_x) exp(iψJ_z)` at spin one
-half: the middle factor is the one-parameter subgroup `eulerMiddleX` of `J_x`, where
-`TauCeti.SU2.euler` has that of `J_y`. -/
+/-- *The Euler element of Vilenkin and Klimyk*,
+$`\exp(i\varphi J_z) \exp(i\theta J_x) \exp(i\psi J_z)` at spin one half: the middle factor is the
+one-parameter subgroup {name}`eulerMiddleX` of $`J_x`, where {name}`TauCeti.SU2.euler` has that of
+$`J_y`. -/
 noncomputable def eulerX (φ θ ψ : ℝ) : SU2 :=
   torusExp (φ / 2) * eulerMiddleX θ * torusExp (ψ / 2)
 
@@ -331,19 +350,19 @@ theorem eulerX_def (φ θ ψ : ℝ) :
     eulerX φ θ ψ = torusExp (φ / 2) * eulerMiddleX θ * torusExp (ψ / 2) :=
   (rfl)
 
-/-- **The two Euler conventions** differ by a quarter turn of the outer angles:
-`eulerX φ θ ψ = euler (φ + π/2) θ (ψ - π/2)`. -/
+/-- *The two Euler conventions* differ by a quarter turn of the outer angles:
+{lean}`eulerX φ θ ψ = euler (φ + π/2) θ (ψ - π/2)`. -/
 theorem eulerX_eq_euler (φ θ ψ : ℝ) : eulerX φ θ ψ = euler (φ + π / 2) θ (ψ - π / 2) := by
   rw [eulerX_def, eulerMiddleX_eq_euler, euler_def, euler_def, add_div, sub_eq_neg_add, add_div,
     torusExp_add, torusExp_add]
   simp only [mul_assoc]
 
 /-- The Euler element in the convention of Edmonds in terms of that of Vilenkin and Klimyk:
-`euler α β γ = eulerX (α - π/2) β (γ + π/2)`. -/
+{lean}`euler α β γ = eulerX (α - π/2) β (γ + π/2)`. -/
 theorem euler_eq_eulerX (α β γ : ℝ) : euler α β γ = eulerX (α - π / 2) β (γ + π / 2) := by
   rw [eulerX_eq_euler, sub_add_cancel, add_sub_cancel_right]
 
-/-- The entries of `eulerX φ θ ψ`. -/
+/-- The entries of {lean}`eulerX φ θ ψ`. -/
 @[simp]
 theorem coe_eulerX (φ θ ψ : ℝ) :
     (eulerX φ θ ψ : Matrix (Fin 2) (Fin 2) ℂ) =
@@ -364,39 +383,39 @@ theorem coe_eulerX (φ θ ψ : ℝ) :
   ext i j
   fin_cases i <;> fin_cases j <;> simp <;> ring
 
-/-- With middle angle `0`, the Euler element is the torus element of the half-sum angle. -/
+/-- With middle angle $`0`, the Euler element is the torus element of the half-sum angle. -/
 @[simp]
 theorem eulerX_zero_middle (φ ψ : ℝ) : eulerX φ 0 ψ = torusExp ((φ + ψ) / 2) := by
   rw [eulerX_def, eulerMiddleX_zero, mul_one, ← torusExp_add, add_div]
 
-/-- With the first and third angles `0`, the Euler element is the middle factor. -/
+/-- With the first and third angles $`0`, the Euler element is the middle factor. -/
 @[simp]
 theorem eulerX_zero_outer (θ : ℝ) : eulerX 0 θ 0 = eulerMiddleX θ := by
   rw [eulerX_def, zero_div, torusExp_zero, one_mul, mul_one]
 
-/-- **The inverse of an Euler element**: `(eulerX φ θ ψ)⁻¹ = eulerX (-ψ) (-θ) (-φ)`. -/
+/-- *The inverse of an Euler element*: {lean}`(eulerX φ θ ψ)⁻¹ = eulerX (-ψ) (-θ) (-φ)`. -/
 theorem eulerX_inv (φ θ ψ : ℝ) : (eulerX φ θ ψ)⁻¹ = eulerX (-ψ) (-θ) (-φ) := by
   rw [eulerX_def, eulerX_def, _root_.mul_inv_rev, _root_.mul_inv_rev, ← torusExp_neg,
     ← torusExp_neg, ← eulerMiddleX_neg, neg_div, neg_div, mul_assoc]
 
 /-! ### Covering and bijectivity -/
 
-/-- The top-left entry of `euler α β γ` through `Circle.exp`. -/
+/-- The top-left entry of {lean}`euler α β γ` through {name}`Circle.exp`. -/
 private theorem euler_topLeft (α β γ : ℝ) :
     (euler α β γ : Matrix (Fin 2) (Fin 2) ℂ) 0 0 =
       (Real.cos (β / 2) : ℂ) * (Circle.exp ((α + γ) / 2) : ℂ) := by
   rw [coe_euler, Circle.coe_exp]
   simp [mul_comm I]
 
-/-- The top-right entry of `euler α β γ` through `Circle.exp`. -/
+/-- The top-right entry of {lean}`euler α β γ` through {name}`Circle.exp`. -/
 private theorem euler_topRight (α β γ : ℝ) :
     (euler α β γ : Matrix (Fin 2) (Fin 2) ℂ) 0 1 =
       (Real.sin (β / 2) : ℂ) * (Circle.exp ((α - γ) / 2) : ℂ) := by
   rw [coe_euler, Circle.coe_exp]
   simp [mul_comm I]
 
-/-- **Euler angles cover SU(2).** Every element is `euler α β γ` with `0 ≤ α < 2π`, `0 ≤ β ≤ π`,
-`-2π ≤ γ < 2π`. -/
+/-- *Euler angles cover SU(2).* Every element is {forward_lean}`euler α β γ` with
+$`0 \le \alpha < 2\pi`, $`0 \le \beta \le \pi`, $`-2\pi \le \gamma < 2\pi`. -/
 theorem exists_euler_eq (g : SU2) :
     ∃ α β γ, α ∈ Ico 0 (2 * π) ∧ β ∈ Icc 0 π ∧ γ ∈ Ico (-(2 * π)) (2 * π) ∧
       euler α β γ = g := by
@@ -419,7 +438,7 @@ theorem exists_euler_eq (g : SU2) :
   · rw [euler_topLeft, hcos, ha, Circle.coe_exp, norm_mul_exp_arg_mul_I]
   · rw [euler_topRight, hsin, hb, Circle.coe_exp, norm_mul_exp_arg_mul_I]
 
-/-- **Euler angles are a bijection on the generic set.** On `eulerBox` the parametrization is a
+/-- *Euler angles are a bijection on the generic set.* On {name}`eulerBox` the parametrization is a
 bijection onto the elements whose first row has two nonzero entries. -/
 theorem bijOn_euler :
     BijOn (fun p : ℝ × ℝ × ℝ ↦ euler p.1 p.2.1 p.2.2) eulerBox

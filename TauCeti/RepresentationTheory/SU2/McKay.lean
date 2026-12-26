@@ -9,25 +9,27 @@ public import TauCeti.RepresentationTheory.McKay.Matrix
 public import TauCeti.RepresentationTheory.SU2.Defining
 import TauCeti.RepresentationTheory.RankTwo
 
-/-!
-# The McKay matrix of a finite subgroup of `SU(2)`
+set_option doc.verso true
 
-A subgroup `H` of `SU(2)` acts on `ℂ²` through `Subgroup.su2DefiningRepresentation`, a faithful
-two-dimensional representation whose action has determinant one
-(`Subgroup.det_su2DefiningRepresentation`). For finite `H`, its McKay matrix `M`
-(`Representation.mcKayMatrix`), with `(i, j)` entry the multiplicity of the `j`-th irreducible
-representation of `H` in the tensor product of `ℂ²` with the `i`-th one, is therefore symmetric,
-has the vector `δ` of degrees of the irreducible representations as an eigenvector with
-eigenvalue `2`, and the McKay form `2 • 1 - M` is positive semidefinite with kernel the line
-spanned by `δ`. These are the inputs from which the McKay graph of `H` is identified with an
-affine Dynkin diagram, `δ` being its vector of marks.
+/-!
+# The McKay matrix of a finite subgroup of $`\operatorname{SU}(2)`
+
+A subgroup $`H` of $`\operatorname{SU}(2)` acts on $`\mathbb{C}^2` through
+{name}`Subgroup.su2DefiningRepresentation`, a faithful two-dimensional representation whose action
+has determinant one ({name}`Subgroup.det_su2DefiningRepresentation`). For finite $`H`, its McKay
+matrix $`M` ({name}`Representation.mcKayMatrix`), with $`(i, j)` entry the multiplicity of the
+$`j`-th irreducible representation of $`H` in the tensor product of $`\mathbb{C}^2` with the $`i`-th
+one, is therefore symmetric, has the vector $`\delta` of degrees of the irreducible representations
+as an eigenvector with eigenvalue $`2`, and the McKay form $`2 \cdot 1 - M` is positive semidefinite
+with kernel the line spanned by $`\delta`. These are the inputs from which the McKay graph of $`H`
+is identified with an affine Dynkin diagram, $`\delta` being its vector of marks.
 
 ## References
 
-* J. McKay, *Graphs, singularities, and finite groups*, Proc. Sympos. Pure Math. 37 (1980),
+* J. McKay, _Graphs, singularities, and finite groups_, Proc. Sympos. Pure Math. 37 (1980),
   183–186.
-* R. Steinberg, *Finite subgroups of `SU₂`, Dynkin diagrams and affine Coxeter elements*,
-  Pacific J. Math. 118 (1985), 587–598, §1.
+* R. Steinberg, _Finite subgroups of $`\operatorname{SU}_2`, Dynkin diagrams and affine Coxeter
+  elements_, Pacific J. Math. 118 (1985), 587–598, §1.
 -/
 
 public section
@@ -41,22 +43,22 @@ variable (H : Subgroup SU2)
 
 variable [Invertible (Nat.card H : ℂ)]
 
-/-- **The McKay matrix of a finite subgroup of `SU(2)` is symmetric.** -/
+/-- *The McKay matrix of a finite subgroup of $`\operatorname{SU}(2)` is symmetric.* -/
 theorem isSymm_mcKayMatrix_su2DefiningRepresentation :
     H.su2DefiningRepresentation.mcKayMatrix.IsSymm :=
   H.su2DefiningRepresentation.isSymm_mcKayMatrix_of_finrank_eq_two (finrank_fin_fun ℂ)
     det_su2DefiningRepresentation
 
-/-- **`M δ = 2 δ` for a finite subgroup of `SU(2)`**: the degrees of the irreducible
-representations form an eigenvector of the McKay matrix with eigenvalue `2`. -/
+/-- *$`M \delta = 2 \delta` for a finite subgroup of $`\operatorname{SU}(2)`*: the degrees of the
+irreducible representations form an eigenvector of the McKay matrix with eigenvalue $`2`. -/
 theorem mcKayMatrix_su2DefiningRepresentation_mulVec_characterDegree :
     H.su2DefiningRepresentation.mcKayMatrix *ᵥ characterDegree ℂ =
       2 • characterDegree (G := H) ℂ := by
   rw [Representation.mcKayMatrix_mulVec_characterDegree, finrank_fin_fun]
 
-/-- **The McKay form of a finite subgroup of `SU(2)` is positive semidefinite**: `2 • 1 - M` is
-positive semidefinite over every linearly ordered commutative ring with trivial star, such as `ℤ`
-or `ℝ`. -/
+/-- *The McKay form of a finite subgroup of $`\operatorname{SU}(2)` is positive semidefinite*:
+$`2 \cdot 1 - M` is positive semidefinite over every linearly ordered commutative ring with trivial
+star, such as $`\mathbb{Z}` or $`\mathbb{R}`. -/
 theorem posSemidef_two_smul_one_sub_mcKayMatrix_su2DefiningRepresentation {K : Type*} [CommRing K]
     [LinearOrder K] [IsStrictOrderedRing K] [StarRing K] [TrivialStar K] :
     ((2 : K) • (1 : Matrix _ _ K) -
@@ -65,9 +67,9 @@ theorem posSemidef_two_smul_one_sub_mcKayMatrix_su2DefiningRepresentation {K : T
     fun g ↦ Representation.character_inv_of_finrank_eq_two _ (finrank_fin_fun ℂ)
       (det_su2DefiningRepresentation g)
 
-/-- **The kernel of the McKay form of a finite subgroup of `SU(2)`**: over a linearly ordered
-field, `(2 • 1 - M) x = 0` exactly when `x` is a multiple of the vector `δ` of degrees of the
-irreducible representations. -/
+/-- *The kernel of the McKay form of a finite subgroup of $`\operatorname{SU}(2)`*: over a linearly
+ordered field, $`(2 \cdot 1 - M) x = 0` exactly when {lean}`x` is a multiple of the vector $`\delta`
+of degrees of the irreducible representations. -/
 theorem two_smul_one_sub_mcKayMatrix_su2DefiningRepresentation_mulVec_eq_zero_iff {K : Type*}
     [Field K] [LinearOrder K] [IsStrictOrderedRing K] (x : Fin (Nat.card (ConjClasses H)) → K) :
     ((2 : K) • (1 : Matrix _ _ K) -

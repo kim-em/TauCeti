@@ -9,46 +9,54 @@ public import Mathlib.Algebra.Polynomial.Laurent
 public import TauCeti.RepresentationTheory.Compact.Circle
 public import TauCeti.RepresentationTheory.RepresentationRing.Compact
 import TauCeti.Topology.Instances.AddCircle.DiscontinuousCharacter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The representation ring of the circle group is the ring of Laurent polynomials
 
-For a positive period `T`, the circle group `Multiplicative (AddCircle T)` is a compact abelian
-group whose continuous finite-dimensional irreducible representations over `ℂ` are the Fourier
-characters `fourierRep T n`, `n : ℤ` (`TauCeti/RepresentationTheory/Compact/Circle.lean`). This file
-computes its representation ring `TauCeti.contRepRing ℂ (Multiplicative (AddCircle T))`, the ring
-`R(S¹)` of equivariant K-theory at a point: it is the ring `ℤ[t, t⁻¹]` of integer Laurent
-polynomials, with `t ^ n` the class of `fourierRep T n`
-(`TauCeti.contRepRingAddCircleEquiv`).
+For a positive period $`T`, the circle group
+$`\operatorname{Multiplicative}(\operatorname{AddCircle}(T))` is a compact abelian group whose
+continuous finite-dimensional irreducible representations over $`\mathbb{C}` are the Fourier
+characters {forward_lean (ns := TauCeti)}`fourierRep T n`, $`n : \mathbb{Z}`
+({module}`TauCeti.RepresentationTheory.Compact.Circle`). This file computes its representation ring
+over $`\mathbb{C}` ({name}`TauCeti.contRepRing`), the ring $`R(S^1)` of equivariant K-theory
+at a point: it is the ring $`\mathbb{Z}[t, t^{-1}]` of integer Laurent polynomials, with $`t^n` the
+class of {forward_lean (ns := TauCeti)}`fourierRep T n`
+({forward}`TauCeti.contRepRingAddCircleEquiv`).
 
-The isomorphism sends `t ^ n` to the class of `fourierRep T n`; this is a ring homomorphism
-because the tensor product of two Fourier characters is the Fourier character of the sum of their
-indices. Both bijectivity statements are read off characters, which detect the representation ring
-of a compact group (`TauCeti.repRingCharacter_contRepRingToRepRing_injective`):
+The isomorphism sends $`t^n` to the class of {forward_lean (ns := TauCeti)}`fourierRep T n`; this is
+a ring homomorphism because the tensor product of two Fourier characters is the Fourier character of
+the sum of their indices. Both bijectivity statements are read off characters, which detect the
+representation ring of a compact group
+({name}`TauCeti.repRingCharacter_contRepRingToRepRing_injective`):
 
 * it is injective because the Fourier monomials, being distinct characters of the group, are
-  linearly independent functions (`TauCeti.linearIndependent_fourier`);
+  linearly independent functions ({name}`TauCeti.linearIndependent_fourier`);
 * it is surjective because the character of every continuous finite-dimensional representation is
   a nonnegative integer combination of Fourier monomials
-  (`Representation.exists_character_eq_sum_fourier`).
+  ({name}`Representation.exists_character_eq_sum_fourier`).
 
 ## Main definitions
 
-* `TauCeti.contRepRingAddCircleEquiv T`: the ring isomorphism `R(S¹) ≃+* ℤ[t, t⁻¹]`.
+* {forward}`TauCeti.contRepRingAddCircleEquiv` of period $`T`: the ring isomorphism
+  $`R(S^1) \simeq_{+*} \mathbb{Z}[t, t^{-1}]`.
 
 ## Main statements
 
-* `TauCeti.contRepRingAddCircleEquiv_symm_T` and `TauCeti.contRepRingAddCircleEquiv_of_fourierRep`:
-  the isomorphism matches `t ^ n` with the class of `fourierRep T n`.
-* `TauCeti.not_surjective_contRepRingToRepRing_addCircle`: forgetting continuity
-  `R(S¹) → repRing ℂ S¹` is not surjective, because the abstract circle group has a discontinuous
-  character.
+* {forward}`TauCeti.contRepRingAddCircleEquiv_symm_T` and
+  {forward}`TauCeti.contRepRingAddCircleEquiv_of_fourierRep`: the isomorphism matches $`t^n` with
+  the class of {forward_lean (ns := TauCeti)}`fourierRep T n`.
+* {forward}`TauCeti.not_surjective_contRepRingToRepRing_addCircle`: forgetting continuity
+  $`R(S^1) \to \operatorname{repRing}(\mathbb{C}, S^1)` is not surjective, because the abstract
+  circle group has a discontinuous character.
 
 ## References
 
-* G. Segal, *Equivariant K-theory*, Publ. Math. IHÉS 34 (1968), §2, for the representation ring of
+* G. Segal, _Equivariant K-theory_, Publ. Math. IHÉS 34 (1968), §2, for the representation ring of
   a compact group.
-* T. Bröcker and T. tom Dieck, *Representations of Compact Lie Groups*, Springer GTM 98 (1985),
+* T. Bröcker and T. tom Dieck, _Representations of Compact Lie Groups_, Springer GTM 98 (1985),
   Chapter II, for representation rings of compact Lie groups and the characters of the circle.
 -/
 
@@ -58,7 +66,7 @@ namespace TauCeti
 
 variable (T : ℝ) [hT : Fact (0 < T)]
 
-/-- The class `[fourierRep T n]` in the representation ring of the circle group. -/
+/-- The class {lean}`[fourierRep T n]` in the representation ring of the circle group. -/
 private noncomputable def fourierClass (n : ℤ) : contRepRing ℂ (Multiplicative (AddCircle T)) :=
   SplitK0.of (ContFDRep.ofContRepresentation (fourierRep T n) (continuous_fourierRep T n))
 
@@ -71,8 +79,8 @@ private theorem character_fourierClass (n : ℤ) :
     Representation.char_ofLinearCharacter]
 
 include hT in
-/-- `n ↦ [fourierRep T n]` is multiplicative, as `fourier (m + n) = fourier m * fourier n`; this
-is checked on characters. -/
+/-- $`n \mapsto [\operatorname{fourierRep}(T, n)]` is multiplicative, as
+{forward_lean}`fourier (m + n) = fourier m * fourier n`; this is checked on characters. -/
 private noncomputable def fourierClassHom :
     Multiplicative ℤ →* contRepRing ℂ (Multiplicative (AddCircle T)) where
   toFun n := fourierClass T n.toAdd
@@ -89,7 +97,8 @@ private theorem fourierClassHom_apply (n : Multiplicative ℤ) :
     fourierClassHom T n = fourierClass T n.toAdd :=
   rfl
 
-/-- The ring homomorphism `ℤ[t, t⁻¹] → R(S¹)` sending `t ^ n` to `[fourierRep T n]`. -/
+/-- The ring homomorphism $`\mathbb{Z}[t, t^{-1}] \to R(S^1)` sending $`t^n` to
+{forward_lean}`[fourierRep T n]`. -/
 private noncomputable def laurentPolynomialToContRepRing :
     LaurentPolynomial ℤ →+* contRepRing ℂ (Multiplicative (AddCircle T)) :=
   (AddMonoidAlgebra.lift ℤ (contRepRing ℂ (Multiplicative (AddCircle T))) ℤ
@@ -152,18 +161,18 @@ private theorem laurentPolynomialToContRepRing_bijective :
     Function.Bijective (laurentPolynomialToContRepRing T) :=
   ⟨laurentPolynomialToContRepRing_injective T, laurentPolynomialToContRepRing_surjective T⟩
 
-/-- **The representation ring of the circle group is the ring of Laurent polynomials.** For a
-positive period `T`, the representation ring `R(S¹)` of continuous finite-dimensional complex
-representations of `Multiplicative (AddCircle T)` is isomorphic to `ℤ[t, t⁻¹]`, the class of the
-Fourier character `fourierRep T n` corresponding to `t ^ n`
-(`TauCeti.contRepRingAddCircleEquiv_of_fourierRep`). -/
+/-- *The representation ring of the circle group is the ring of Laurent polynomials.* For a positive
+period {lean}`T`, the representation ring $`R(S^1)` of continuous finite-dimensional complex
+representations of {lean}`Multiplicative (AddCircle T)` is isomorphic to $`\mathbb{Z}[t, t^{-1}]`,
+the class of the Fourier character {forward_lean}`fourierRep T n` corresponding to $`t^n`
+({forward}`TauCeti.contRepRingAddCircleEquiv_of_fourierRep`). -/
 noncomputable def contRepRingAddCircleEquiv :
     contRepRing ℂ (Multiplicative (AddCircle T)) ≃+* LaurentPolynomial ℤ :=
   (RingEquiv.ofBijective (laurentPolynomialToContRepRing T)
     (laurentPolynomialToContRepRing_bijective T)).symm
 
-/-- The inverse of `TauCeti.contRepRingAddCircleEquiv` sends `t ^ n` to the class of the Fourier
-character `fourierRep T n`. -/
+/-- The inverse of {name}`TauCeti.contRepRingAddCircleEquiv` sends $`t^n` to the class of the
+Fourier character {lean}`fourierRep T n`. -/
 @[simp]
 theorem contRepRingAddCircleEquiv_symm_T (n : ℤ) :
     (contRepRingAddCircleEquiv T).symm (LaurentPolynomial.T n) =
@@ -171,8 +180,8 @@ theorem contRepRingAddCircleEquiv_symm_T (n : ℤ) :
   rw [contRepRingAddCircleEquiv, RingEquiv.symm_symm, RingEquiv.ofBijective_apply,
     laurentPolynomialToContRepRing_T, fourierClass]
 
-/-- `TauCeti.contRepRingAddCircleEquiv` sends the class of the Fourier character `fourierRep T n`
-to `t ^ n`. -/
+/-- {name}`TauCeti.contRepRingAddCircleEquiv` sends the class of the Fourier character
+{lean}`fourierRep T n` to $`t^n`. -/
 @[simp]
 theorem contRepRingAddCircleEquiv_of_fourierRep (n : ℤ) :
     contRepRingAddCircleEquiv T
@@ -180,13 +189,13 @@ theorem contRepRingAddCircleEquiv_of_fourierRep (n : ℤ) :
       LaurentPolynomial.T n := by
   rw [← contRepRingAddCircleEquiv_symm_T, RingEquiv.apply_symm_apply]
 
-/-- **Forgetting continuity is not surjective for the circle group.** The circle group
-`Multiplicative (AddCircle T)` has a character `χ` that is not continuous
-(`AddCircle.exists_monoidHom_circle_not_continuous`). The class of its one-dimensional
-representation in `repRing ℂ` has the discontinuous character `χ`, so it is not the image of a
-class of `R(S¹)`
-(`TauCeti.splitK0Of_notMem_range_contRepRingToRepRing_of_not_continuous_character`).
-Unlike for a discrete group (`TauCeti.contRepRingEquivRepRing`), `R(S¹)` is a proper part of the
+/-- *Forgetting continuity is not surjective for the circle group.* The circle group
+{lean}`Multiplicative (AddCircle T)` has a character $`\chi` that is not continuous
+({name}`AddCircle.exists_monoidHom_circle_not_continuous`). The class of its one-dimensional
+representation in {lean}`repRing ℂ` has the discontinuous character $`\chi`, so it is not the image
+of a class of $`R(S^1)`
+({name}`TauCeti.splitK0Of_notMem_range_contRepRingToRepRing_of_not_continuous_character`). Unlike
+for a discrete group ({name}`TauCeti.contRepRingEquivRepRing`), $`R(S^1)` is a proper part of the
 representation ring of the abstract circle group. -/
 theorem not_surjective_contRepRingToRepRing_addCircle :
     ¬Function.Surjective (contRepRingToRepRing ℂ (Multiplicative (AddCircle T))) := by

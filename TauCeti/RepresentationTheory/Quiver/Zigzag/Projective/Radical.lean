@@ -8,39 +8,43 @@ module
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Projective.Basic
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Socle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Radical layers of vertex projectives over a zigzag algebra
 
-For a finite simple graph without isolated vertices, the vertex projective `P_i = Z e_i` has
-Loewy length three.  Its first radical power is spanned by the arrows leaving `i` together with
-the volume at `i`; its second radical power is the volume line; and its third radical power is
+For a finite simple graph without isolated vertices, the vertex projective $`P_i = Z e_i` has
+Loewy length three.  Its first radical power is spanned by the arrows leaving $`i` together with
+the volume at $`i`; its second radical power is the volume line; and its third radical power is
 zero.  Consequently the head and socle layers are one-dimensional, while the middle layer has
-dimension equal to the degree of `i`.
+dimension equal to the degree of $`i`.
 
-The powers here are defined intrinsically by the algebra radical acting on `P_i`.
+The powers here are defined intrinsically by the algebra radical acting on $`P_i`.
 
 ## Main definitions
 
-* `TauCeti.zigzagProjectiveRadicalPower`: the submodule `J^n P_i`.
-* `TauCeti.zigzagProjectiveRadicalLayer`: the quotient `J^n P_i / J^(n+1) P_i`.
+* {forward}`TauCeti.zigzagProjectiveRadicalPower`: the submodule $`J^n P_i`.
+* {forward}`TauCeti.zigzagProjectiveRadicalLayer`: the quotient $`J^n P_i / J^{n+1} P_i`.
 
 ## Main results
 
-* `TauCeti.mem_zigzagProjectiveRadicalPower_one_iff`: `J P_i` is the positive-degree part of
-  `P_i`.
-* `TauCeti.mem_zigzagProjectiveRadicalPower_two_iff`: `J^2 P_i` is the volume line.
-* `TauCeti.zigzagProjectiveRadicalPower_three_eq_bot`: `J^3 P_i = 0`.
-* `TauCeti.isSimpleModule_zigzagProjectiveRadicalLayer_zero`: the head is simple.
-* `TauCeti.socle_zigzagProjective_eq_radicalPower_two`: the socle is `J² P_i`.
-* `TauCeti.finrank_zigzagProjectiveRadicalLayer_zero`,
-  `TauCeti.finrank_zigzagProjectiveRadicalLayer_one`, and
-  `TauCeti.finrank_zigzagProjectiveRadicalLayer_two`: the dimensions `1`, `deg(i)`, and `1`.
+* {forward}`TauCeti.mem_zigzagProjectiveRadicalPower_one_iff`: $`J P_i` is the positive-degree part
+  of $`P_i`.
+* {forward}`TauCeti.mem_zigzagProjectiveRadicalPower_two_iff`: $`J^2 P_i` is the volume line.
+* {forward}`TauCeti.zigzagProjectiveRadicalPower_three_eq_bot`: $`J^3 P_i = 0`.
+* {forward}`TauCeti.isSimpleModule_zigzagProjectiveRadicalLayer_zero`: the head is simple.
+* {forward}`TauCeti.socle_zigzagProjective_eq_radicalPower_two`: the socle is $`J^2 P_i`.
+* {forward}`TauCeti.finrank_zigzagProjectiveRadicalLayer_zero`,
+  {forward}`TauCeti.finrank_zigzagProjectiveRadicalLayer_one`, and
+  {forward}`TauCeti.finrank_zigzagProjectiveRadicalLayer_two`: the dimensions $`1`, $`\deg(i)`, and
+  $`1`.
 
 ## References
 
-See R. Huerfano and M. Khovanov, *A category for the adjoint representation*, Section 3, and
-M. Ehrig and D. Tubbenhauer, *Algebraic properties of zigzag algebras*, Section 2.
+See R. Huerfano and M. Khovanov, _A category for the adjoint representation_, Section 3, and
+M. Ehrig and D. Tubbenhauer, _Algebraic properties of zigzag algebras_, Section 2.
 -/
 
 public section
@@ -59,13 +63,13 @@ section Powers
 
 variable [Finite V]
 
-/-- The `n`-th radical power of the vertex projective `P_i = Z e_i`, namely `J^n P_i`. -/
+/-- The {lean}`n`-th radical power of the vertex projective $`P_i = Z e_i`, namely $`J^n P_i`. -/
 noncomputable def zigzagProjectiveRadicalPower (i : V) (n : ℕ) :
     Submodule Z (zigzagProjective k G i) :=
   Ring.jacobson Z ^ n • (⊤ : Submodule Z (zigzagProjective k G i))
 
-/-- An element of `P_i` belongs to `J^n P_i` exactly when its underlying algebra element belongs
-to `J^n`. -/
+/-- An element of $`P_i` belongs to $`J^n P_i` exactly when its underlying algebra element belongs
+to $`J^n`. -/
 theorem mem_zigzagProjectiveRadicalPower_iff (i : V) (n : ℕ)
     (x : zigzagProjective k G i) :
     x ∈ zigzagProjectiveRadicalPower k G i n ↔
@@ -105,7 +109,7 @@ theorem zigzagProjectiveRadicalPower_antitone (i : V) :
   rw [mem_zigzagProjectiveRadicalPower_iff] at hx ⊢
   exact Ideal.pow_le_pow_right hmn hx
 
-/-- The `n`-th radical layer of the vertex projective, `J^n P_i / J^(n+1) P_i`. -/
+/-- The {lean}`n`-th radical layer of the vertex projective, $`J^n P_i / J^{n+1} P_i`. -/
 noncomputable abbrev zigzagProjectiveRadicalLayer (i : V) (n : ℕ) :=
   zigzagProjectiveRadicalPower k G i n ⧸
     (zigzagProjectiveRadicalPower k G i n.succ).submoduleOf
@@ -113,7 +117,7 @@ noncomputable abbrev zigzagProjectiveRadicalLayer (i : V) (n : ℕ) :=
 
 variable {k G}
 
-/-- The first radical power of `P_i` consists exactly of the elements whose underlying algebra
+/-- The first radical power of $`P_i` consists exactly of the elements whose underlying algebra
 element has positive path length. -/
 @[simp]
 theorem mem_zigzagProjectiveRadicalPower_one_iff (hns : ∀ i : V, ∃ j, G.Adj i j)
@@ -124,7 +128,7 @@ theorem mem_zigzagProjectiveRadicalPower_one_iff (hns : ∀ i : V, ∃ j, G.Adj 
     ← restrictScalars_jacobson_nonisolatedZigzagQuotient_eq_zigzagPositiveSpan hns]
   exact Iff.rfl
 
-/-- The second radical power of `P_i` consists exactly of the elements whose underlying algebra
+/-- The second radical power of $`P_i` consists exactly of the elements whose underlying algebra
 element lies in the span of the volume classes. -/
 @[simp]
 theorem mem_zigzagProjectiveRadicalPower_two_iff (hns : ∀ i : V, ∃ j, G.Adj i j)
@@ -146,7 +150,7 @@ theorem zigzagProjectiveRadicalPower_three_eq_bot (hns : ∀ i : V, ∃ j, G.Adj
 
 variable (k G)
 
-/-- The volume vector in the vertex projective `P_i`. -/
+/-- The volume vector in the vertex projective $`P_i`. -/
 noncomputable def zigzagProjectiveVolume (i : V) : zigzagProjective k G i :=
   zigzagProjectiveBasisFun k G i (.inr (.inr ()))
 
@@ -162,8 +166,8 @@ theorem coe_zigzagProjectiveVolume (i : V) :
       zigzagVolume k G i := by
   rw [zigzagProjectiveVolume, coe_zigzagProjectiveBasisFun_inr_inr]
 
-/-- The head-coordinate map on `P_i`. It reads the coefficient of `e_i`, equivalently the value
-at `i` of the vertex-coefficient homomorphism of the zigzag algebra. -/
+/-- The head-coordinate map on $`P_i`. It reads the coefficient of $`e_i`, equivalently the value
+at {lean}`i` of the vertex-coefficient homomorphism of the zigzag algebra. -/
 noncomputable def zigzagProjectiveHeadCoeff (i : V) : zigzagProjective k G i →ₗ[k] k :=
   (LinearMap.proj (vertex G i)).comp <|
     (zigzagTrivialCoeff k G).toLinearMap.comp
@@ -189,7 +193,7 @@ theorem zigzagProjectiveHeadCoeff_surjective (i : V) :
   refine ⟨c • zigzagProjectiveGenerator k G i, ?_⟩
   rw [map_smul, zigzagProjectiveHeadCoeff_generator, smul_eq_mul, mul_one]
 
-/-- The one-dimensional volume line inside `P_i`. -/
+/-- The one-dimensional volume line inside $`P_i`. -/
 noncomputable def zigzagProjectiveVolumeLine (i : V) :
     Submodule k (zigzagProjective k G i) :=
   k ∙ zigzagProjectiveVolume k G i
@@ -222,7 +226,7 @@ private theorem mul_zigzagVertexIdempotent_mem_span_singleton_of_mem_zigzagVolum
   · intro c x _ hx
     simpa only [smul_mul_assoc] using Submodule.smul_mem _ c hx
 
-/-- The second radical power of `P_i`, after restriction to the coefficient field, is exactly
+/-- The second radical power of $`P_i`, after restriction to the coefficient field, is exactly
 the line spanned by its volume vector. -/
 theorem restrictScalars_zigzagProjectiveRadicalPower_two_eq_volumeLine
     (hns : ∀ i : V, ∃ j, G.Adj i j) (i : V) :
@@ -265,7 +269,7 @@ theorem restrictScalars_zigzagProjectiveRadicalPower_two_eq_volumeLine
 
 /-! ### The first radical power and the head coordinate -/
 
-/-- The kernel of the head-coordinate map is the first radical power of `P_i`. -/
+/-- The kernel of the head-coordinate map is the first radical power of $`P_i`. -/
 theorem ker_zigzagProjectiveHeadCoeff_eq_restrictScalars_radicalPower_one
     (hns : ∀ i : V, ∃ j, G.Adj i j) (i : V) :
     LinearMap.ker (zigzagProjectiveHeadCoeff k G i) =
@@ -303,7 +307,7 @@ section Finite
 
 variable {k G} [Fintype V] [DecidableRel G.Adj]
 
-/-- The first radical power of `P_i` has dimension `deg(i) + 1`: its basis consists of the
+/-- The first radical power of $`P_i` has dimension $`\deg(i) + 1`: its basis consists of the
 outgoing arrows and the volume vector. -/
 theorem finrank_restrictScalars_zigzagProjectiveRadicalPower_one
     (hns : ∀ i : V, ∃ j, G.Adj i j) (i : V) :
@@ -330,7 +334,7 @@ section Dimensions
 
 variable {k G} [Finite V]
 
-/-- The second radical power of `P_i` is one-dimensional. -/
+/-- The second radical power of $`P_i` is one-dimensional. -/
 theorem finrank_restrictScalars_zigzagProjectiveRadicalPower_two
     (hns : ∀ i : V, ∃ j, G.Adj i j) (i : V) :
     Module.finrank k (zigzagProjectiveRadicalPower k G i 2) = 1 := by
@@ -345,7 +349,7 @@ theorem finrank_restrictScalars_zigzagProjectiveRadicalPower_two
   obtain ⟨j, hij⟩ := hns i
   exact zigzagVolume_ne_zero k G hij hcoe
 
-/-- The second radical power of `P_i` is a simple module over the zigzag algebra. -/
+/-- The second radical power of $`P_i` is a simple module over the zigzag algebra. -/
 theorem isSimpleModule_zigzagProjectiveRadicalPower_two
     (hns : ∀ i : V, ∃ j, G.Adj i j) (i : V) :
     IsSimpleModule (nonisolatedZigzagQuotient k G)
@@ -354,8 +358,8 @@ theorem isSimpleModule_zigzagProjectiveRadicalPower_two
     is_simple_module_of_finrank_eq_one
       (finrank_restrictScalars_zigzagProjectiveRadicalPower_two hns i)
 
-/-- The socle of `P_i` is its second radical power, the simple line spanned by the volume at
-`i`. -/
+/-- The socle of $`P_i` is its second radical power, the simple line spanned by the volume at
+{lean}`i`. -/
 theorem socle_zigzagProjective_eq_radicalPower_two
     (hns : ∀ i : V, ∃ j, G.Adj i j) (i : V) :
     socle (nonisolatedZigzagQuotient k G) (zigzagProjective k G i) =
@@ -396,7 +400,7 @@ theorem finrank_restrictScalars_zigzagProjectiveRadicalPower_of_three_le
 
 section Layers
 
-/-- Rank-nullity for consecutive radical powers: the dimension of `J^n P_i / J^(n+1) P_i`
+/-- Rank-nullity for consecutive radical powers: the dimension of $`J^n P_i / J^{n+1} P_i`
 plus the dimension of the lower power is the dimension of the upper power. -/
 theorem finrank_zigzagProjectiveRadicalLayer_add_finrank_succ
     (hns : ∀ i : V, ∃ j, G.Adj i j) (i : V) (n : ℕ) :
@@ -427,7 +431,7 @@ theorem finrank_zigzagProjectiveRadicalLayer_add_finrank_succ
   rw [hquotient, hsub] at hdim
   exact hdim
 
-/-- The head layer `P_i / J P_i` is one-dimensional. -/
+/-- The head layer $`P_i / J P_i` is one-dimensional. -/
 theorem finrank_zigzagProjectiveRadicalLayer_zero
     (hns : ∀ i : V, ∃ j, G.Adj i j) (i : V) :
     Module.finrank k (zigzagProjectiveRadicalLayer k G i 0) = 1 := by
@@ -447,7 +451,7 @@ theorem finrank_zigzagProjectiveRadicalLayer_zero
   rw [finrank_restrictScalars_zigzagProjectiveRadicalPower_one hns, hzero] at hdim
   omega
 
-/-- The head `P_i / J P_i` is a simple module over the zigzag algebra. Its one-dimensional
+/-- The head $`P_i / J P_i` is a simple module over the zigzag algebra. Its one-dimensional
 coefficient-field structure forces every nonzero vector to generate it already under scalars. -/
 theorem isSimpleModule_zigzagProjectiveRadicalLayer_zero
     (hns : ∀ i : V, ∃ j, G.Adj i j) (i : V) :
@@ -457,7 +461,7 @@ theorem isSimpleModule_zigzagProjectiveRadicalLayer_zero
     is_simple_module_of_finrank_eq_one
       (finrank_zigzagProjectiveRadicalLayer_zero hns i)
 
-/-- The socle layer `J² P_i / J³ P_i` is one-dimensional. -/
+/-- The socle layer $`J^2 P_i / J^3 P_i` is one-dimensional. -/
 theorem finrank_zigzagProjectiveRadicalLayer_two
     (hns : ∀ i : V, ∃ j, G.Adj i j) (i : V) :
     Module.finrank k (zigzagProjectiveRadicalLayer k G i 2) = 1 := by
@@ -476,7 +480,8 @@ section LayerOne
 
 variable {k G}
 
-/-- The middle radical layer `J P_i / J² P_i` has one dimension for each edge incident to `i`. -/
+/-- The middle radical layer $`J P_i / J^2 P_i` has one dimension for each edge incident to
+{lean}`i`. -/
 theorem finrank_zigzagProjectiveRadicalLayer_one
     [Fintype V] [DecidableRel G.Adj]
     (hns : ∀ i : V, ∃ j, G.Adj i j) (i : V) :

@@ -16,55 +16,59 @@ import TauCeti.LinearAlgebra.Matrix.ToLin
 import TauCeti.LinearAlgebra.Matrix.Transvection.Basic
 import TauCeti.RepresentationTheory.Spin.Exceptional.Six.Hyperbolic
 import TauCeti.RepresentationTheory.Spin.Polarization.TypeD.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The vector representation of `Spin₆` as an exterior square
+# The vector representation of $`\operatorname{Spin}_6` as an exterior square
 
-Let `V = W ⊕ W'` be a polarized six-dimensional quadratic space over a field of characteristic
-different from two, and let `S⁺ = ⋀ᵉᵛᵉⁿ W` be its even half-spin module. The half-spin action
-identifies `Spin(Q)` with `SL(S⁺) ≅ SL₄`
-(`TauCeti.spinGroupEquivSpecialLinearGroupOfFinrankEqSix`). This file proves that under this
-identification the vector representation of `Spin(Q)` on `V` is the exterior square of the
-half-spin representation. This is the vector half of the exceptional isomorphism
-`D₃ = A₃`, distinct from the identification of `S⁺` with the standard module.
+Let $`V = W \oplus W'` be a polarized six-dimensional quadratic space over a field of characteristic
+different from two, and let $`S^+ = \bigwedge^{\mathrm{even}} W` be its even half-spin module. The
+half-spin action identifies $`\operatorname{Spin}(Q)` with
+$`\operatorname{SL}(S^+) \cong \operatorname{SL}_4`
+({name}`TauCeti.spinGroupEquivSpecialLinearGroupOfFinrankEqSix`). This file proves that under this
+identification the vector representation of $`\operatorname{Spin}(Q)` on $`V` is the exterior square
+of the half-spin representation. This is the vector half of the exceptional isomorphism
+$`D_3 = A_3`, distinct from the identification of $`S^+` with the standard module.
 
-For a basis `e₀, e₁, e₂` of `W` with polar-dual vectors `f₀, f₁, f₂` in `W'`, the even monomials
-`1, e₀e₁, e₀e₂, e₁e₂` form a basis of `S⁺`. The comparison
-`TauCeti.spinSixVectorEquivExteriorSquare : V ≃ ⋀²S⁺` sends `eₐ` to the wedge of the two
-monomials containing `eₐ`, and `fₐ` to the wedge of `1` with the monomial avoiding `eₐ`, up to
-order:
+For a basis $`e_0, e_1, e_2` of $`W` with polar-dual vectors $`f_0, f_1, f_2` in $`W'`, the even
+monomials $`1, e_0e_1, e_0e_2, e_1e_2` form a basis of $`S^+`. The comparison
+{forward}`TauCeti.spinSixVectorEquivExteriorSquare`, an isomorphism $`V \simeq \bigwedge^2 S^+`,
+sends $`e_a` to the wedge of the two monomials containing $`e_a`, and $`f_a` to the wedge of $`1`
+with the monomial avoiding $`e_a`, up to order:
 
-```text
+```
 e₀ ↦ e₀e₁ ∧ e₀e₂,  e₁ ↦ e₀e₁ ∧ e₁e₂,  e₂ ↦ e₀e₂ ∧ e₁e₂,
 f₀ ↦ e₁e₂ ∧ 1,     f₁ ↦ 1 ∧ e₀e₂,      f₂ ↦ e₀e₁ ∧ 1.
 ```
 
 ## The argument
 
-The canonical Spin lifts `TauCeti.spinSixTransvectionLift` of the twelve elementary
-transvections of `S⁺` act on `V` by Eichler transvections with explicit isotropic vectors. On
+The canonical Spin lifts {name}`TauCeti.spinSixTransvectionLift` of the twelve elementary
+transvections of $`S^+` act on $`V` by Eichler transvections with explicit isotropic vectors. On
 each of them the comparison intertwines the vector action with the exterior square of the
 half-spin action; this is a finite computation in the basis above. These lifts generate the
 Spin group, because the half-spin matrix map is injective and the elementary transvections
-generate `SL₄`. Two homomorphisms agreeing on generators agree everywhere.
+generate $`\operatorname{SL}_4`. Two homomorphisms agreeing on generators agree everywhere.
 
 ## Main definitions
 
-* `TauCeti.spinSixVectorEquivExteriorSquare`: the comparison `V ≃ ⋀²S⁺` defined by the formulas
-  above.
+* {forward}`TauCeti.spinSixVectorEquivExteriorSquare`: the comparison $`V \simeq \bigwedge^2 S^+`
+  defined by the formulas above.
 
 ## Main results
 
-* `TauCeti.spinSixVectorEquivExteriorSquare_spinVectorAction`: the comparison intertwines the
-  vector action of a Spin element with the exterior square of its half-spin action.
-* `TauCeti.spin6_vector_equiv_exteriorSquare`: under the polarized equivalence
-  `Spin(Q) ≃ SL₄`, the vector representation is the exterior square of the standard
-  representation of `SL₄`.
+* {forward}`TauCeti.spinSixVectorEquivExteriorSquare_spinVectorAction`: the comparison intertwines
+  the vector action of a Spin element with the exterior square of its half-spin action.
+* {forward}`TauCeti.spin6_vector_equiv_exteriorSquare`: under the polarized equivalence
+  $`\operatorname{Spin}(Q) \simeq \operatorname{SL}_4`, the vector representation is the exterior
+  square of the standard representation of $`\operatorname{SL}_4`.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course* (1991), Lecture 20, §20.1.
-* C. Chevalley, *The Algebraic Theory of Spinors* (1954), Chapter II.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_ (1991), Lecture 20, §20.1.
+* C. Chevalley, _The Algebraic Theory of Spinors_ (1954), Chapter II.
 -/
 
 public section
@@ -83,7 +87,7 @@ variable {V : Type*} [AddCommGroup V] [Module K V] {Q : QuadraticForm K V}
 
 /-! ### The comparison in standard coordinates -/
 
-/-- The wedge-basis index of each vector of the hyperbolic basis `e₀, e₁, e₂, f₀, f₁, f₂`. -/
+/-- The wedge-basis index of each vector of the hyperbolic basis $`e_0, e_1, e_2, f_0, f_1, f_2`. -/
 private def wedgeIndex : (Fin 3 ⊕ Fin 3) ≃ (Fin 3 ⊕ Fin 3) :=
   (Equiv.sumComm _ _).trans (Equiv.sumCongr Fin.revPerm Fin.revPerm)
 
@@ -91,11 +95,13 @@ private def wedgeIndex : (Fin 3 ⊕ Fin 3) ≃ (Fin 3 ⊕ Fin 3) :=
 private def wedgeIndexSign : Fin 3 ⊕ Fin 3 → Kˣ := Sum.elim 1 (-1)
 
 variable (K) in
-/-- The basis of `⋀²(K⁴)` matching the hyperbolic basis `e₀, e₁, e₂, f₀, f₁, f₂`. -/
+/-- The basis of $`\bigwedge^2(K^4)` matching the hyperbolic basis $`e_0, e_1, e_2, f_0, f_1, f_2`.
+-/
 private noncomputable def wedgeTarget : Basis (Fin 3 ⊕ Fin 3) K (⋀[K]^2 (Fin 4 → K)) :=
   ((spinSixWedgeBasis K).reindex wedgeIndex.symm).unitsSMul wedgeIndexSign
 
-/-- The comparison `V ≃ ⋀²(K⁴)` in the coordinates of the even-monomial basis of `S⁺`. -/
+/-- The comparison $`V \simeq \bigwedge^2(K^4)` in the coordinates of the even-monomial basis of
+$`S^+`. -/
 private noncomputable def vectorCoordEquiv : V ≃ₗ[K] ⋀[K]^2 (Fin 4 → K) :=
   (P.typeDBasis b hline).equiv (wedgeTarget K) (Equiv.refl _)
 
@@ -122,19 +128,20 @@ private theorem polar_dualVector_basis (i j : Fin 3) :
 
 /-! ### The comparison with the exterior square of the half-spin module -/
 
-/-- **The vector space of a polarized six-dimensional quadratic space is the exterior square of
-the even half-spin module.** Write `e₀, e₁, e₂` for the basis `b` of `W`, `f₀, f₁, f₂` for its
-polar-dual vectors in `W'`, and `1, e₀e₁, e₀e₂, e₁e₂` for the even-monomial basis of `S⁺`. The
-equivalence sends `eₐ` to the wedge of the two monomials containing `eₐ`, and `fₐ` to a wedge of
-`1` with the monomial avoiding `eₐ`; see `TauCeti.spinSixVectorEquivExteriorSquare_basis` and
-`TauCeti.spinSixVectorEquivExteriorSquare_dualVector`. It intertwines the vector action of Spin
-with the exterior square of the half-spin action
-(`TauCeti.spinSixVectorEquivExteriorSquare_spinVectorAction`). -/
+/-- *The vector space of a polarized six-dimensional quadratic space is the exterior square of the
+even half-spin module.* Write $`e_0, e_1, e_2` for the basis {lean}`b` of $`W`, $`f_0, f_1, f_2` for
+its polar-dual vectors in $`W'`, and $`1, e_0e_1, e_0e_2, e_1e_2` for the even-monomial basis of
+$`S^+`. The equivalence sends $`e_a` to the wedge of the two monomials containing $`e_a`, and $`f_a`
+to a wedge of $`1` with the monomial avoiding $`e_a`; see
+{forward}`TauCeti.spinSixVectorEquivExteriorSquare_basis` and
+{forward}`TauCeti.spinSixVectorEquivExteriorSquare_dualVector`. It intertwines the vector action of
+Spin with the exterior square of the half-spin action
+({forward}`TauCeti.spinSixVectorEquivExteriorSquare_spinVectorAction`). -/
 noncomputable def spinSixVectorEquivExteriorSquare : V ≃ₗ[K] ⋀[K]^2 (spinPlus Q P) :=
   (vectorCoordEquiv P hline b).trans
     ((b.spinSixEvenMonomialBasis (spinPlus_def P)).equivFun.symm.exteriorPower 2)
 
-/-- The comparison is the coordinate comparison followed by the even-monomial basis of `S⁺`. -/
+/-- The comparison is the coordinate comparison followed by the even-monomial basis of $`S^+`. -/
 private theorem spinSixVectorEquivExteriorSquare_apply (v : V) :
     spinSixVectorEquivExteriorSquare P hline b v =
       exteriorPower.map 2 (b.spinSixEvenMonomialBasis (spinPlus_def P)).equivFun.symm.toLinearMap
@@ -142,7 +149,8 @@ private theorem spinSixVectorEquivExteriorSquare_apply (v : V) :
   rw [spinSixVectorEquivExteriorSquare, LinearEquiv.trans_apply]
   exact LinearMap.congr_fun (LinearEquiv.exteriorPower_toLinearMap _ 2) _
 
-/-- The comparison sends `e₀, e₁, e₂` to `e₀e₁ ∧ e₀e₂`, `e₀e₁ ∧ e₁e₂` and `e₀e₂ ∧ e₁e₂`. -/
+/-- The comparison sends $`e_0, e_1, e_2` to $`e_0e_1 \land e_0e_2`, $`e_0e_1 \land e_1e_2` and
+$`e_0e_2 \land e_1e_2`. -/
 @[simp]
 theorem spinSixVectorEquivExteriorSquare_basis (a : Fin 3) :
     spinSixVectorEquivExteriorSquare P hline b (b a : V) =
@@ -153,7 +161,8 @@ theorem spinSixVectorEquivExteriorSquare_basis (a : Fin 3) :
     exteriorPower.map_apply_ιMulti_two]
   simp only [LinearEquiv.coe_toLinearMap, Basis.equivFun_symm_single]
 
-/-- The comparison sends `f₀, f₁, f₂` to `e₁e₂ ∧ 1`, `1 ∧ e₀e₂` and `e₀e₁ ∧ 1`. -/
+/-- The comparison sends $`f_0, f_1, f_2` to $`e_1e_2 \land 1`, $`1 \land e_0e_2` and
+$`e_0e_1 \land 1`. -/
 @[simp]
 theorem spinSixVectorEquivExteriorSquare_dualVector (a : Fin 3) :
     spinSixVectorEquivExteriorSquare P hline b (P.dualVector b a : V) =
@@ -266,9 +275,10 @@ private theorem liftIntertwines {i j : Fin 4} (hij : i ≠ j) (c : K) :
   · exact (hij rfl).elim
 
 omit [Invertible (2 : K)] in
-/-- If a linear automorphism `A` of `V` acts in the coordinates of `vectorCoordEquiv` by the
-exterior square of a matrix `T`, and `T` is the matrix of `φ` in the even-monomial basis, then the
-comparison intertwines `A` with the exterior square of `φ`. -/
+/-- If a linear automorphism {lean}`A` of {lean}`V` acts in the coordinates of
+{name}`vectorCoordEquiv` by the exterior square of a matrix {lean}`T`, and {lean}`T` is the matrix
+of {lean}`φ` in the even-monomial basis, then the comparison intertwines {lean}`A` with the exterior
+square of {lean}`φ`. -/
 private theorem spinSixVectorEquivExteriorSquare_apply_of_toMatrix_eq (A : V ≃ₗ[K] V)
     (φ : Module.End K (spinPlus Q P)) {T : Matrix (Fin 4) (Fin 4) K}
     (hA : (vectorCoordEquiv P hline b).toLinearMap ∘ₗ A.toLinearMap =
@@ -299,9 +309,9 @@ private theorem spinSixVectorEquivExteriorSquare_spinVectorAction_lift {i j : Fi
     (liftIntertwines P hline b hij c)
     (toMatrix_spinPlusAction_spinSixTransvectionLift P hline b hij c) x
 
-/-- The half-spin matrices in the even-monomial basis give an injective homomorphism from Spin
-to `SL₄` taking each canonical transvection lift to its transvection, so these lifts generate
-the Spin group. -/
+/-- The half-spin matrices in the even-monomial basis give an injective homomorphism from Spin to
+$`\operatorname{SL}_4` taking each canonical transvection lift to its transvection, so these lifts
+generate the Spin group. -/
 private theorem closure_range_spinSixTransvectionLift :
     Subgroup.closure (Set.range fun t : Matrix.TransvectionStruct (Fin 4) K ↦
       spinSixTransvectionLift P hline b t.hij t.c) = ⊤ := by
@@ -340,8 +350,8 @@ private theorem closure_range_spinSixTransvectionLift :
   obtain ⟨h, hh, hgh⟩ := (Subgroup.mem_map).mp (hmap ▸ Subgroup.mem_top (ψ g))
   rwa [hψ hgh] at hh
 
-/-- **The vector representation of `Spin₆` is the exterior square of the half-spin
-representation.** The comparison `TauCeti.spinSixVectorEquivExteriorSquare` sends the vector
+/-- *The vector representation of $`\operatorname{Spin}_6` is the exterior square of the half-spin
+representation.* The comparison {name}`TauCeti.spinSixVectorEquivExteriorSquare` sends the vector
 action of a Spin element to the exterior square of its action on the even half-spin module. -/
 theorem spinSixVectorEquivExteriorSquare_spinVectorAction (g : spinGroup Q) (v : V) :
     spinSixVectorEquivExteriorSquare P hline b (spinVectorAction Q g v) =
@@ -373,12 +383,14 @@ theorem spinSixVectorEquivExteriorSquare_spinVectorAction (g : spinGroup Q) (v :
     LinearEquiv.symm_apply_apply, Representation.exteriorPower_apply, MonoidHom.coe_comp,
     Function.comp_apply, AlgHom.coe_toMonoidHom] using h
 
-/-- **The vector representation of `Spin₆` is the exterior square of the standard
-representation of `SL₄`.** For a polarized six-dimensional quadratic space over a field of
-characteristic different from two, take the equivalence `f : Spin(Q) ≃ SL₄` given by the action
-on the even half-spin module, `TauCeti.spinGroupEquivSpecialLinearGroupOfFinrankEqSix`. There is
-a linear equivalence `E : V ≃ ⋀²(K⁴)` with `E (g • v) = (⋀² f g) (E v)` for every Spin element
-`g` acting on `V` through `spinToSpecialOrthogonal`. -/
+/-- *The vector representation of $`\operatorname{Spin}_6` is the exterior square of the standard
+representation of $`\operatorname{SL}_4`.* For a polarized six-dimensional quadratic space over a
+field of characteristic different from two, take the equivalence
+$`f : \operatorname{Spin}(Q) \simeq \operatorname{SL}_4` given by the action on the even half-spin
+module, {name}`TauCeti.spinGroupEquivSpecialLinearGroupOfFinrankEqSix`. There is a linear
+equivalence $`E : V \simeq \bigwedge^2(K^4)` with
+$`E(g \cdot v) = (\textstyle\bigwedge^2 f(g))(E(v))` for every Spin element $`g` acting on {lean}`V`
+through {name}`spinToSpecialOrthogonal`. -/
 theorem spin6_vector_equiv_exteriorSquare (hV : finrank K V = 6) :
     ∃ E : V ≃ₗ[K] ⋀[K]^2 (Fin 4 → K), ∀ (g : spinGroup Q) (v : V),
       E ((spinToSpecialOrthogonal Q g : V ≃ₗ[K] V) v) =

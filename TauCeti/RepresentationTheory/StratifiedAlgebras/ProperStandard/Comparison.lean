@@ -7,6 +7,8 @@ module
 
 public import TauCeti.RepresentationTheory.StratifiedAlgebras.ProperStandard.Hom
 
+set_option doc.verso true
+
 /-!
 # When a standard is proper
 
@@ -73,7 +75,7 @@ theorem isIso_properStandardπ_iff_hom :
       rw [← hf, h j hji hij f hz, comp_zero]
     · exact hom_jacobson_standardQuotient_eq_zero D.P i j hji g
 
-/-- **Comparison criterion for preorders.** Division endomorphisms control the diagonal.
+/-- *Comparison criterion for preorders.* Division endomorphisms control the diagonal.
 For other labels in the stratum one must also test vanishing of incoming morphisms. -/
 theorem isIso_properStandardπ_iff_division_and_hom :
     IsIso (properStandardπ D i) ↔

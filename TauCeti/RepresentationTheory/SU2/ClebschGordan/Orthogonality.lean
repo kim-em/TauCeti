@@ -15,62 +15,71 @@ import TauCeti.RepresentationTheory.SU2.ClebschGordan.Ladder
 import TauCeti.RepresentationTheory.SU2.ClebschGordan.Recursion
 import TauCeti.RepresentationTheory.SU2.ClebschGordan.SpecialValues
 
+set_option doc.verso true
+
 /-!
 # Orthogonality of the Clebsch–Gordan coefficients
 
-The Clebsch–Gordan coefficients `(j₁ m₁ j₂ m₂ | j₁ j₂ j m)` (`TauCeti.SU2.clebschGordan`) are the
-entries of the real change of basis between the product basis `e_{m₁} ⊗ e_{m₂}` of the tensor
-product of the representations of spins `j₁` and `j₂` of `SU(2)` and its coupled basis `w_{jm}`.
+The Clebsch–Gordan coefficients $`(j_1 m_1 j_2 m_2 | j_1 j_2 j m)`
+({name}`TauCeti.SU2.clebschGordan`) are the entries of the real change of basis between the
+product basis $`e_{m_1} \otimes e_{m_2}` of the tensor product of the representations of spins
+$`j_1` and $`j_2` of $`\mathrm{SU}(2)` and its coupled basis $`w_{jm}`.
 Both bases are orthonormal, so this matrix is orthogonal. This file proves the two resulting
 orthogonality relations for the coefficients given by Racah's formula, in the conventions of
-Edmonds [Edmonds]:
+Edmonds \[Edmonds\]:
 
-* `TauCeti.SU2.sum_clebschGordan_mul_clebschGordan`: orthogonality in the coupled indices
-  [Edmonds, (3.5.4)],
-  `Σ_{m₁ m₂} (j₁ m₁ j₂ m₂ | j m) (j₁ m₁ j₂ m₂ | j' m') = δ_{j j'} δ_{m m'}` for an admissible
-  triple `(j₁, j₂, j)`; it says that the coupled vectors are orthonormal.
-* `TauCeti.SU2.sum_clebschGordan_mul_clebschGordan_right`: orthogonality in the product indices
-  [Edmonds, (3.5.3)], `Σ_{j m} (j₁ m₁ j₂ m₂ | j m) (j₁ m₁' j₂ m₂' | j m) = δ_{m₁ m₁'} δ_{m₂ m₂'}`.
-* `TauCeti.SU2.sum_clebschGordan_mul_raising`: the raising operator is adjoint to the lowering
-  operator, which maps the coefficients `c_{j, m+1}` to `√((j + m + 1)(j - m)) c_{jm}`, against any
-  vector `F`.
-* `TauCeti.SU2.sum_mul_clebschGordan_mul_eq_of_raising`: a vector of weight `j` killed by raising
-  is determined by its component along the top coefficients `(j₁ m₁ j₂ m₂ | j j)`, read at
-  `m₁ = j₁`.
+* {forward}`TauCeti.SU2.sum_clebschGordan_mul_clebschGordan`: orthogonality in the coupled indices
+  \[Edmonds, (3.5.4)\],
+  $`\sum_{m_1 m_2} (j_1 m_1 j_2 m_2 | j m) (j_1 m_1 j_2 m_2 | j' m') = \delta_{j j'} \delta_{m m'}`
+  for an admissible triple $`(j_1, j_2, j)`; it says that the coupled vectors are orthonormal.
+* {forward}`TauCeti.SU2.sum_clebschGordan_mul_clebschGordan_right`: orthogonality in the product
+  indices \[Edmonds, (3.5.3)\],
+  $`\sum_{j m} (j_1 m_1 j_2 m_2 | j m) (j_1 m_1' j_2 m_2' | j m) = \delta_{m_1 m_1'} \delta_{m_2 m_2'}`.
+* {forward}`TauCeti.SU2.sum_clebschGordan_mul_raising`: the raising operator is adjoint to the
+  lowering operator, which maps the coefficients $`c_{j, m+1}` to
+  $`\sqrt{(j + m + 1)(j - m)} c_{jm}`, against any vector $`F`.
+* {forward}`TauCeti.SU2.sum_mul_clebschGordan_mul_eq_of_raising`: a vector of weight $`j` killed
+  by raising is determined by its component along the top coefficients $`(j_1 m_1 j_2 m_2 | j j)`,
+  read at $`m_1 = j_1`.
 
 Spins and magnetic quantum numbers are encoded by natural numbers as in
-`TauCeti.RepresentationTheory.SU2.ClebschGordan.Basic`: `j = d / 2` and `m = i - d / 2`.
+{module}`TauCeti.RepresentationTheory.SU2.ClebschGordan.Basic`: $`j = d / 2` and $`m = i - d / 2`.
 
 ## Implementation notes
 
 The orthogonality in the coupled indices is proved from the recursions of
-`TauCeti.RepresentationTheory.SU2.ClebschGordan.Recursion`, without the representation theory of
-`SU(2)`. Read the coefficients of spin `j` and weight `m` as a vector `c_{jm}` indexed by
-`(m₁, m₂)`. The lowering recursion says that the lowering operator `J₋` of the tensor product maps
-`c_{j, m+1}` to `√((j + m + 1)(j - m)) c_{jm}`, and the raising recursion, together with its
-boundary cases at the lowest weights `m₁ = -j₁` and `m₂ = -j₂`, says that the transpose of `J₋`,
-the raising operator, maps `c_{jm}` back to `√((j + m + 1)(j - m)) c_{j, m+1}`. Comparing
-`⟪c_{jm}, J₋ c_{j', m'+1}⟫` with `⟪J₊ c_{jm}, c_{j', m'+1}⟫` shows that the inner products of
-equal weight `m = m'` are multiplied by the different eigenvalues `j (j + 1) - m (m + 1)` and
-`j' (j' + 1) - m (m + 1)` of `J₋ J₊`, so they vanish for `j ≠ j'`, and that the norm of `c_{jm}`
-does not depend on `m`. At the top weight `m = j` a single term contributes to Racah's sum
-[Edmonds, (3.6.5)], and the squared norm is `1` by the upper-index Vandermonde convolution
-`Nat.sum_antidiagonal_choose_add_mul_choose_add`.
+{module}`TauCeti.RepresentationTheory.SU2.ClebschGordan.Recursion`, without the representation
+theory of $`\mathrm{SU}(2)`. Read the coefficients of spin $`j` and weight $`m` as a vector
+$`c_{jm}` indexed by $`(m_1, m_2)`. The lowering recursion says that the lowering operator $`J_-`
+of the tensor product maps $`c_{j, m+1}` to $`\sqrt{(j + m + 1)(j - m)} c_{jm}`, and the raising
+recursion, together with its boundary cases at the lowest weights $`m_1 = -j_1` and
+$`m_2 = -j_2`, says that the transpose of $`J_-`, the raising operator, maps $`c_{jm}` back to
+$`\sqrt{(j + m + 1)(j - m)} c_{j, m+1}`. Comparing $`\langle c_{jm}, J_- c_{j', m'+1} \rangle`
+with $`\langle J_+ c_{jm}, c_{j', m'+1} \rangle` shows that the inner products of equal weight
+$`m = m'` are multiplied by the different eigenvalues $`j (j + 1) - m (m + 1)` and
+$`j' (j' + 1) - m (m + 1)` of $`J_- J_+`, so they vanish for $`j \ne j'`, and that the norm of
+$`c_{jm}` does not depend on $`m`. At the top weight $`m = j` a single term contributes to Racah's
+sum \[Edmonds, (3.6.5)\], and the squared norm is $`1` by the upper-index Vandermonde convolution
+{name}`Nat.sum_antidiagonal_choose_add_mul_choose_add`.
 
 The orthogonality in the product indices follows because the matrix of coefficients is square,
-by the dimension count `TauCeti.SU2.sum_isTriad_succ`, so its orthonormal rows make orthonormal
-columns.
+by the dimension count {name}`TauCeti.SU2.sum_isTriad_succ`, so its orthonormal rows make
+orthonormal columns.
 
 ## References
 
-* [Edmonds] A. R. Edmonds, *Angular Momentum in Quantum Mechanics*, Princeton University Press,
+* \[Edmonds\] A. R. Edmonds, _Angular Momentum in Quantum Mechanics_, Princeton University Press,
   1957, §§3.5–3.6. Equation numbers and pages refer to the 1957 printing.
-* N. Ja. Vilenkin, A. U. Klimyk, *Representation of Lie Groups and Special Functions*, Vol. 1,
+* N. Ja. Vilenkin, A. U. Klimyk, _Representation of Lie Groups and Special Functions_, Vol. 1,
   Kluwer, 1991, §8.1.2, (10)–(11).
 
 The statements of the two orthogonality relations follow the prior formalization lean-SFVK of
-B. J. Braams (<https://github.com/bjbraams/lean-SFVK>, Apache-2.0), commit `2a512fe`, file
-`SFVK/ClebschGordan/Coefficients.lean`, where they are stated without proof.
+B. J. Braams ({url}`https://github.com/bjbraams/lean-SFVK`, Apache-2.0), commit
+[2a512fe][SFVK-commit], file [SFVK/ClebschGordan/Coefficients.lean][SFVK-file], where they are
+stated without proof.
+
+[SFVK-commit]: https://github.com/bjbraams/lean-SFVK/commit/2a512fe0a4ca428354d567c630a2df45d4d2f742
+[SFVK-file]: https://github.com/bjbraams/lean-SFVK/blob/2a512fe0a4ca428354d567c630a2df45d4d2f742/SFVK/ClebschGordan/Coefficients.lean
 -/
 
 public section
@@ -79,11 +88,12 @@ namespace TauCeti.SU2
 
 open Finset
 
-/-! ### The ladder operators on the coefficients -/
+/-! # The ladder operators on the coefficients -/
 
-/-- **Raising is adjoint to lowering**: against any vector `F` on the box `[0, x] × [0, y]`, the
-coefficients of weight `m` paired with `J₊ F` are the lowered coefficients `√((j + m)(j - m + 1))`
-times those of weight `m - 1`, paired with `F`; at `m = -j` both sides are `0`. -/
+/-- *Raising is adjoint to lowering*: against any vector {lean}`F` on the box
+$`[0, x] \times [0, y]`, the coefficients of weight $`m` paired with $`J_+ F` are the lowered
+coefficients $`\sqrt{(j + m)(j - m + 1)}` times those of weight $`m - 1`, paired with {lean}`F`; at
+$`m = -j` both sides are $`0`. -/
 theorem sum_clebschGordan_mul_raising (x y g l : ℕ) (F : ℕ → ℕ → ℝ) :
     ∑ q ∈ range (x + 1), ∑ r ∈ range (y + 1), clebschGordan x y g q r l *
         (Real.sqrt ((q * (x + 1 - q) : ℕ) : ℝ) * F (q - 1) r +
@@ -114,8 +124,8 @@ theorem sum_clebschGordan_mul_raising (x y g l : ℕ) (F : ℕ → ℕ → ℝ) 
   rw [← mul_add, ← clebschGordan_lowering_truncated]
   ring
 
-/-- The ladder step: `√((j' + m' + 1)(j' - m')) ⟪c_{jm}, c_{j'm'}⟫` equals
-`√((j + m + 1)(j - m)) ⟪c_{j,m+1}, c_{j',m'+1}⟫`, for all indices. -/
+/-- The ladder step: $`\sqrt{(j' + m' + 1)(j' - m')} \langle c_{jm}, c_{j'm'} \rangle` equals
+$`\sqrt{(j + m + 1)(j - m)} \langle c_{j,m+1}, c_{j',m'+1} \rangle`, for all indices. -/
 private theorem sqrt_mul_sum_clebschGordan_mul (d₁ d₂ d d' i i' : ℕ) :
     Real.sqrt (((i' + 1) * (d' - i') : ℕ) : ℝ) *
         ∑ i₁ ∈ range (d₁ + 1), ∑ i₂ ∈ range (d₂ + 1),
@@ -128,9 +138,9 @@ private theorem sqrt_mul_sum_clebschGordan_mul (d₁ d₂ d d' i i' : ℕ) :
   simp only [mul_comm (clebschGordan d₁ d₂ d _ _ _), ← h, mul_sum]
   exact sum_congr rfl fun _ _ ↦ sum_congr rfl fun _ _ ↦ by ring
 
-/-- The ladder step applied in both orders: the inner product `⟪c_{jm}, c_{j'm'}⟫` is annihilated
-by the difference of the eigenvalues `(j' + m' + 1)(j' - m')` and `(j + m + 1)(j - m)` of
-`J₋ J₊`. -/
+/-- The ladder step applied in both orders: the inner product $`\langle c_{jm}, c_{j'm'} \rangle` is
+annihilated by the difference of the eigenvalues $`(j' + m' + 1)(j' - m')` and $`(j + m + 1)(j - m)`
+of $`J_- J_+`. -/
 private theorem sub_mul_sum_clebschGordan_mul (d₁ d₂ d d' i i' : ℕ) :
     ((((i' + 1) * (d' - i') : ℕ) : ℝ) - (((i + 1) * (d - i) : ℕ) : ℝ)) *
         ∑ i₁ ∈ range (d₁ + 1), ∑ i₂ ∈ range (d₂ + 1),
@@ -147,9 +157,9 @@ private theorem sub_mul_sum_clebschGordan_mul (d₁ d₂ d d' i i' : ℕ) :
     (∑ i₁ ∈ range (d₁ + 1), ∑ i₂ ∈ range (d₂ + 1),
       clebschGordan d₁ d₂ d i₁ i₂ i * clebschGordan d₁ d₂ d' i₁ i₂ i') * hA
 
-/-! ### Orthogonality in the coupled indices -/
+/-! # Orthogonality in the coupled indices -/
 
-/-- Coefficients of different weights `m = i - d / 2` and `m' = i' - d' / 2` are orthogonal. -/
+/-- Coefficients of different weights $`m = i - d / 2` and $`m' = i' - d' / 2` are orthogonal. -/
 private theorem sum_clebschGordan_mul_clebschGordan_of_ne {d₁ d₂ d d' i i' : ℕ}
     (hm : 2 * i + d' ≠ 2 * i' + d) :
     ∑ i₁ ∈ range (d₁ + 1), ∑ i₂ ∈ range (d₂ + 1),
@@ -159,7 +169,7 @@ private theorem sum_clebschGordan_mul_clebschGordan_of_ne {d₁ d₂ d d' i i' :
     · rw [clebschGordan_eq_zero_of_ne (i := i') (by omega), mul_zero]
     · rw [clebschGordan_eq_zero_of_ne hm₁, zero_mul]
 
-/-- Coefficients of different spins `j ≠ j'` are orthogonal. -/
+/-- Coefficients of different spins $`j \ne j'` are orthogonal. -/
 private theorem sum_clebschGordan_mul_clebschGordan_of_ne_left {d₁ d₂ d d' i i' : ℕ}
     (hd : d ≠ d') :
     ∑ i₁ ∈ range (d₁ + 1), ∑ i₂ ∈ range (d₂ + 1),
@@ -176,8 +186,8 @@ private theorem sum_clebschGordan_mul_clebschGordan_of_ne_left {d₁ d₂ d d' i
     exact (eq_and_eq_of_succ_mul_sub_eq hi hi' hm (Nat.cast_inj.1 heq).symm).1
   · exact sum_clebschGordan_mul_clebschGordan_of_ne hm
 
-/-- At the top weight, the coefficients of the admissible triple `(a + L, b + L, a + b)` have
-squared norm `1`. -/
+/-- At the top weight, the coefficients of the admissible triple $`(a + L, b + L, a + b)` have
+squared norm $`1`. -/
 private theorem sum_mul_self_clebschGordan_top (a b L : ℕ) :
     ∑ i₁ ∈ range (a + L + 1), ∑ i₂ ∈ range (b + L + 1),
       clebschGordan (a + L) (b + L) (a + b) i₁ i₂ (a + b) *
@@ -212,8 +222,8 @@ private theorem sum_mul_self_clebschGordan_top (a b L : ℕ) :
         rw [Nat.cast_add_choose]
         field_simp
 
-/-- The squared norm of the coefficients of spin `j` and weight `m` does not depend on `m`: it is
-the squared norm at the top weight `m = j`. -/
+/-- The squared norm of the coefficients of spin $`j` and weight $`m` does not depend on $`m`: it is
+the squared norm at the top weight $`m = j`. -/
 private theorem sum_mul_self_clebschGordan_eq_top {d₁ d₂ d : ℕ} (k : ℕ) {i : ℕ}
     (hk : i + k = d) :
     ∑ i₁ ∈ range (d₁ + 1), ∑ i₂ ∈ range (d₂ + 1),
@@ -227,9 +237,10 @@ private theorem sum_mul_self_clebschGordan_eq_top {d₁ d₂ d : ℕ} (k : ℕ) 
     exact mul_left_cancel₀ (sqrt_succ_mul_sub_pos (p := i) (n := d) (by omega)).ne'
       (sqrt_mul_sum_clebschGordan_mul d₁ d₂ d d i i)
 
-/-- **Orthogonality in the coupled indices** [Edmonds, (3.5.4)]: for an admissible triple
-`(j₁, j₂, j)` and `|m| ≤ j`,
-`Σ_{m₁ m₂} (j₁ m₁ j₂ m₂ | j₁ j₂ j m) (j₁ m₁ j₂ m₂ | j₁ j₂ j' m') = δ_{j j'} δ_{m m'}`. -/
+/-- *Orthogonality in the coupled indices* \[Edmonds, (3.5.4)\]: for an admissible triple
+$`(j_1, j_2, j)` and $`|m| \le j`,
+$`\sum_{m_1 m_2} (j_1 m_1 j_2 m_2 | j_1 j_2 j m) (j_1 m_1 j_2 m_2 | j_1 j_2 j' m') = \delta_{j j'} \delta_{m m'}`.
+-/
 theorem sum_clebschGordan_mul_clebschGordan {d₁ d₂ d d' i i' : ℕ} (h : IsTriad d₁ d₂ d)
     (hi : i ≤ d) :
     ∑ i₁ ∈ range (d₁ + 1), ∑ i₂ ∈ range (d₂ + 1),
@@ -250,13 +261,14 @@ theorem sum_clebschGordan_mul_clebschGordan {d₁ d₂ d d' i i' : ℕ} (h : IsT
     · exact sum_eq_zero fun _ _ ↦ sum_eq_zero fun _ _ ↦ by
         rw [clebschGordan_eq_zero_of_lt (not_le.1 hi'), mul_zero]
 
-/-! ### Highest-weight vectors -/
+/-! # Highest-weight vectors -/
 
-/-- **A highest-weight vector at the top of the first spin**: let `Y` on the box `[0, d₁] × [0, d₂]`
-be killed by raising, `√(p (d₁ + 1 - p)) Y(p - 1, l) + √(l (d₂ + 1 - l)) Y(p, l - 1) = 0`, and
-vanish unless `m₂ ≤ j₂` and `m₁ + m₂ = j`. Its component along the top coefficients
-`(j₁ m₁ j₂ m₂ | j j)`, times the coefficient at `m₁ = j₁`, is `Y` at `m₁ = j₁`. With an
-inadmissible triple `(j₁, j₂, j)` both sides are `0`. -/
+/-- *A highest-weight vector at the top of the first spin*: let {lean}`Y` on the box
+$`[0, d_1] \times [0, d_2]` be killed by raising,
+$`\sqrt{p (d_1 + 1 - p)} Y(p - 1, l) + \sqrt{l (d_2 + 1 - l)} Y(p, l - 1) = 0`, and vanish unless
+$`m_2 \le j_2` and $`m_1 + m_2 = j`. Its component along the top coefficients
+$`(j_1 m_1 j_2 m_2 | j j)`, times the coefficient at $`m_1 = j_1`, is {lean}`Y` at $`m_1 = j_1`.
+With an inadmissible triple $`(j_1, j_2, j)` both sides are $`0`. -/
 theorem sum_mul_clebschGordan_mul_eq_of_raising {d₁ d₂ d : ℕ} {Y : ℕ → ℕ → ℝ}
     (hY : ∀ p l, Real.sqrt ((p * (d₁ + 1 - p) : ℕ) : ℝ) * Y (p - 1) l +
       Real.sqrt ((l * (d₂ + 1 - l) : ℕ) : ℝ) * Y p (l - 1) = 0)
@@ -288,11 +300,12 @@ theorem sum_mul_clebschGordan_mul_eq_of_raising {d₁ d₂ d : ℕ} {Y : ℕ →
   have := hw _ _ hne
   omega
 
-/-! ### Orthogonality in the product indices -/
+/-! # Orthogonality in the product indices -/
 
-/-- **Orthogonality in the product indices** [Edmonds, (3.5.3)]: for `|m₁| ≤ j₁` and `|m₂| ≤ j₂`,
-`Σ_{j m} (j₁ m₁ j₂ m₂ | j₁ j₂ j m) (j₁ m₁' j₂ m₂' | j₁ j₂ j m) = δ_{m₁ m₁'} δ_{m₂ m₂'}`, the sum
-over all `j ≤ j₁ + j₂` and `|m| ≤ j`. -/
+/-- *Orthogonality in the product indices* \[Edmonds, (3.5.3)\]: for $`|m_1| \le j_1`
+and $`|m_2| \le j_2`,
+$`\sum_{j m} (j_1 m_1 j_2 m_2 | j_1 j_2 j m) (j_1 m_1' j_2 m_2' | j_1 j_2 j m) = \delta_{m_1 m_1'} \delta_{m_2 m_2'}`,
+the sum over all $`j \le j_1 + j_2` and $`|m| \le j`. -/
 theorem sum_clebschGordan_mul_clebschGordan_right {d₁ d₂ i₁ i₂ i₁' i₂' : ℕ} (h₁ : i₁ ≤ d₁)
     (h₂ : i₂ ≤ d₂) :
     ∑ d ∈ range (d₁ + d₂ + 1), ∑ i ∈ range (d + 1),

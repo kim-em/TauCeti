@@ -8,60 +8,65 @@ module
 public import TauCeti.Combinatorics.SimpleGraph.Cohomology.Holonomy
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Potential
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Skew.VertexFixing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cohomology class of a skew-zigzag parameter
 
-A skew-zigzag parameter `c` of a simple graph `G` labels each ordered pair of incident edges by a
+A skew-zigzag parameter $`c` of a simple graph $`G` labels each ordered pair of incident edges by a
 unit-valued ratio between the two backtracks they carry. This file identifies the gauge classes of
-such parameters with the first cohomology `H¹(G, kˣ)` of the graph.
+such parameters with the first cohomology $`H^1(G, k^x)` of the graph.
 
 The identification goes through local edge coordinates. Every parameter can be written as
-`ratio(h, h') = τ h / τ h'` for a unit `τ h` on each oriented edge, and the `1`-cochain
-`h ↦ τ h / τ h.symm` has a cohomology class which does not depend on the choice of `τ`; this is
-the **cohomology class** of `c`. Parameters form a group under the ratio-by-ratio product and the
-class is a group homomorphism. Its kernel consists of the gauge-trivial parameters, and every
-class is attained: the edge coordinate `τ` can be put on one orientation of every edge, so no
-square roots of units are needed. Hence:
+$`\operatorname{ratio}(h, h') = \tau(h) / \tau(h')` for a unit $`\tau h` on each oriented edge, and
+the $`1`-cochain $`h \mapsto \tau(h) / \tau(\bar{h})`, with $`\bar{h}` the reverse of the edge $`h`,
+has a cohomology class which does not depend on the choice of $`\tau`; this is the *cohomology
+class* of $`c`. Parameters form a group under the ratio-by-ratio product and the class is a group
+homomorphism. Its kernel consists of the gauge-trivial parameters, and every class is attained: the
+edge coordinate $`\tau` can be put on one orientation of every edge, so no square roots of units are
+needed. Hence:
 
-```text
+```
 gauge classes of skew-zigzag parameters of G  ≃  H¹(G, kˣ),
 ```
 
-over any commutative monoid `k`. Over a commutative ring and for a finite graph, the gauge classes
+over any commutative monoid $`k`. Over a commutative ring and for a finite graph, the gauge classes
 are the vertex-fixing isomorphism classes of the skew-zigzag relation quotients, so the cohomology
 class classifies those quotients up to vertex-fixing isomorphism.
 
 ## Main definitions
 
-* `TauCeti.SkewZigzagParameter.cohomologyClass`: the cohomology class of a skew-zigzag parameter,
-  as a group homomorphism to `H¹(G, kˣ)`.
-* `TauCeti.SkewZigzagParameter.gaugeClassEquivFirstCohomology`: the gauge classes of skew-zigzag
-  parameters are in bijection with `H¹(G, kˣ)`.
+* {forward}`TauCeti.SkewZigzagParameter.cohomologyClass`: the cohomology class of a skew-zigzag
+  parameter, as a group homomorphism to $`H^1(G, k^x)`.
+* {forward}`TauCeti.SkewZigzagParameter.gaugeClassEquivFirstCohomology`: the gauge classes of
+  skew-zigzag parameters are in bijection with $`H^1(G, k^x)`.
 
 ## Main results
 
-* `TauCeti.SkewZigzagParameter.cohomologyClass_apply`: the cohomology class of a parameter is
-  the class of its `1`-cochain of transition factors.
-* `TauCeti.SkewZigzagParameter.walkTransition_eq_holonomy`: the transition factor of a walk is
-  the holonomy of that cochain along the walk.
-* `TauCeti.SkewZigzagParameter.cohomologyClass_eq_mk_of_ratio_eq_div`: the cohomology class of a
-  parameter written in edge coordinates `τ` is the class of `h ↦ τ h / τ h.symm`.
-* `TauCeti.SkewZigzagParameter.cohomologyClass_eq_one_iff`: a parameter has trivial class exactly
-  when it is gauge trivial.
-* `TauCeti.SkewZigzagParameter.cohomologyClass_eq_iff`: two parameters have the same class exactly
-  when they are gauge equivalent.
-* `TauCeti.SkewZigzagParameter.cohomologyClass_surjective`: every class in `H¹(G, kˣ)` is the class
-  of a parameter.
-* `TauCeti.SkewZigzagParameter.cohomologyClass_eq_iff_exists_vertexFixing_algEquiv`: over a
+* {forward}`TauCeti.SkewZigzagParameter.cohomologyClass_apply`: the cohomology class of a parameter
+  is the class of its $`1`-cochain of transition factors.
+* {forward}`TauCeti.SkewZigzagParameter.walkTransition_eq_holonomy`: the transition factor of a walk
+  is the holonomy of that cochain along the walk.
+* {forward}`TauCeti.SkewZigzagParameter.cohomologyClass_eq_mk_of_ratio_eq_div`: the cohomology class
+  of a parameter written in edge coordinates $`\tau` is the class of
+  $`h \mapsto \tau(h) / \tau(\bar{h})`.
+* {forward}`TauCeti.SkewZigzagParameter.cohomologyClass_eq_one_iff`: a parameter has trivial class
+  exactly when it is gauge trivial.
+* {forward}`TauCeti.SkewZigzagParameter.cohomologyClass_eq_iff`: two parameters have the same class
+  exactly when they are gauge equivalent.
+* {forward}`TauCeti.SkewZigzagParameter.cohomologyClass_surjective`: every class in $`H^1(G, k^x)`
+  is the class of a parameter.
+* {forward}`TauCeti.SkewZigzagParameter.cohomologyClass_eq_iff_exists_vertexFixing_algEquiv`: over a
   commutative ring and for a finite graph, two parameters have the same class exactly when their
   relation quotients are isomorphic by an isomorphism fixing every vertex idempotent.
 
 ## References
 
-C. Couture, *Skew-Zigzag Algebras*, Section 4, Theorem 4.8, https://arxiv.org/abs/1509.08405,
+C. Couture, _Skew-Zigzag Algebras_, Section 4, Theorem 4.8, https://arxiv.org/abs/1509.08405,
 which identifies the vertex-fixing graded isomorphism classes of skew-zigzag algebras with the
-graph cohomology `H¹(G, kˣ)`.
+graph cohomology $`H^1(G, k^x)`.
 -/
 
 public section
@@ -82,7 +87,8 @@ section EdgeCoordinate
 
 variable [Monoid k]
 
-/-- The parameter with prescribed edge coordinates `τ`, whose ratios are `τ h / τ h'`. -/
+/-- The parameter with prescribed edge coordinates {lean}`τ`, whose ratios are $`\tau h / \tau h'`.
+-/
 def ofEdgeCoordinate (τ : ∀ ⦃i j : V⦄, G.Adj i j → kˣ) : SkewZigzagParameter k G where
   ratio _ _ _ h h' := τ h / τ h'
   ratio_self _ _ h := div_self' (τ h)
@@ -101,7 +107,7 @@ variable [CommMonoid k]
 
 /-! ### The cohomology class -/
 
-/-- The `1`-cochain of transition factors of a parameter. It depends on the chosen reference edges
+/-- The $`1`-cochain of transition factors of a parameter. It depends on the chosen reference edges
 of the local coordinates, but only up to a coboundary. -/
 private noncomputable def transitionCochain : SkewZigzagParameter k G →* G.oneCochains kˣ :=
   MonoidHom.mk'
@@ -111,7 +117,7 @@ private noncomputable def transitionCochain : SkewZigzagParameter k G →* G.one
 private theorem transitionCochain_apply (c : SkewZigzagParameter k G) (d : G.Dart) :
     (transitionCochain c : G.Dart → kˣ) d = transition c d.adj := (rfl)
 
-/-- The transition factor of a walk is the holonomy along it of the `1`-cochain of transition
+/-- The transition factor of a walk is the holonomy along it of the $`1`-cochain of transition
 factors. -/
 theorem walkTransition_eq_holonomy (c : SkewZigzagParameter k G) {v w : V} (q : G.Walk v w) :
     walkTransition c q = q.holonomy ⟨fun d ↦ transition c d.adj,
@@ -119,22 +125,25 @@ theorem walkTransition_eq_holonomy (c : SkewZigzagParameter k G) {v w : V} (q : 
   rw [walkTransition_def, Walk.holonomy_apply]
 
 variable (k G) in
-/-- The **cohomology class** of a skew-zigzag parameter in the first cohomology `H¹(G, kˣ)` of
-the graph: the class of the `1`-cochain `h ↦ τ h / τ h.symm` for any edge coordinates `τ` with
-`ratio(h, h') = τ h / τ h'` (see `cohomologyClass_eq_mk_of_ratio_eq_div`). -/
+/-- The *cohomology class* of a skew-zigzag parameter in the first cohomology $`H^1(G, k^x)` of the
+graph: the class of the $`1`-cochain $`h \mapsto \tau(h) / \tau(\bar{h})`, with $`\bar{h}` the
+reverse of the edge $`h`, for any edge coordinates $`\tau` with
+$`\operatorname{ratio}(h, h') = \tau(h) / \tau(h')` (see
+{forward}`cohomologyClass_eq_mk_of_ratio_eq_div`). -/
 noncomputable def cohomologyClass : SkewZigzagParameter k G →* G.FirstCohomology kˣ :=
   (FirstCohomology.mk G kˣ).comp transitionCochain
 
-/-- The cohomology class of a parameter is the class of its `1`-cochain of transition factors
-`h ↦ transition c h`. -/
+/-- The cohomology class of a parameter is the class of its $`1`-cochain of transition factors
+{lean}`fun {v w : V} (h : G.Adj v w) => transition c h`. -/
 theorem cohomologyClass_apply (c : SkewZigzagParameter k G) :
     cohomologyClass k G c =
       FirstCohomology.mk G kˣ ⟨fun d ↦ transition c d.adj,
         mem_oneCochains_iff.mpr fun d ↦ transition_symm c d.adj⟩ := (rfl)
 
-/-- For edge coordinates `τ` of a parameter, the transition factors differ from the quotients
-`τ h / τ h.symm` by the coboundary of a function on the vertices: at every vertex with an incident
-edge the local coordinates and `τ` differ by a common factor. -/
+/-- For edge coordinates {lean}`τ` of a parameter, the transition factors differ from the quotients
+{lean}`fun {v w : V} (h : G.Adj v w) => τ h / τ h.symm` by the coboundary of a function on the
+vertices: at every vertex with an incident edge the local coordinates and {lean}`τ` differ by a
+common factor. -/
 private theorem exists_transition_eq_of_ratio_eq_div (c : SkewZigzagParameter k G)
     (τ : ∀ ⦃i j : V⦄, G.Adj i j → kˣ)
     (hτ : ∀ ⦃i j j' : V⦄ (h : G.Adj i j) (h' : G.Adj i j'), c.ratio h h' = τ h / τ h') :
@@ -152,9 +161,10 @@ private theorem exists_transition_eq_of_ratio_eq_div (c : SkewZigzagParameter k 
   rw [transition_def, hχ' h, hχ' h.symm]
   rw [inv_div_inv, div_mul_div_comm, mul_comm (χ' v), mul_comm (χ' w)]
 
-/-- **The cohomology class of a parameter in edge coordinates**: if `ratio(h, h') = τ h / τ h'`
-for every two edges at a common vertex, the class of the parameter is the class of the
-`1`-cochain `h ↦ τ h / τ h.symm`. -/
+/-- *The cohomology class of a parameter in edge coordinates*: if
+$`\operatorname{ratio}(h, h') = \tau(h) / \tau(h')` for every two edges at a common vertex, the
+class of the parameter is the class of the $`1`-cochain $`h \mapsto \tau(h) / \tau(\bar{h})`, with
+$`\bar{h}` the reverse of the edge $`h`,. -/
 theorem cohomologyClass_eq_mk_of_ratio_eq_div (c : SkewZigzagParameter k G)
     (τ : ∀ ⦃i j : V⦄, G.Adj i j → kˣ)
     (hτ : ∀ ⦃i j j' : V⦄ (h : G.Adj i j) (h' : G.Adj i j'), c.ratio h h' = τ h / τ h') :
@@ -165,7 +175,7 @@ theorem cohomologyClass_eq_mk_of_ratio_eq_div (c : SkewZigzagParameter k G)
   refine (FirstCohomology.mk_eq_mk_iff.mpr ⟨χ, Subtype.ext <| funext fun d ↦ ?_⟩).symm
   rw [transitionCochain_apply, hχ d.adj, Subgroup.coe_mul, Pi.mul_apply, coboundary_apply]
 
-/-- **A parameter has trivial cohomology class exactly when it is gauge trivial.** -/
+/-- *A parameter has trivial cohomology class exactly when it is gauge trivial.* -/
 theorem cohomologyClass_eq_one_iff {c : SkewZigzagParameter k G} :
     cohomologyClass k G c = 1 ↔ IsGaugeEquivalent 1 c := by
   constructor
@@ -184,7 +194,7 @@ theorem cohomologyClass_eq_one_iff {c : SkewZigzagParameter k G} :
     simp only [coboundary_apply, Pi.one_apply, div_self']
     rw [hs d.adj, div_self']
 
-/-- **Two parameters have the same cohomology class exactly when they are gauge equivalent.** -/
+/-- *Two parameters have the same cohomology class exactly when they are gauge equivalent.* -/
 theorem cohomologyClass_eq_iff {c c' : SkewZigzagParameter k G} :
     cohomologyClass k G c = cohomologyClass k G c' ↔ c.IsGaugeEquivalent c' := by
   rw [isGaugeEquivalent_iff_isGaugeEquivalent_one_div, ← cohomologyClass_eq_one_iff, map_div,
@@ -199,7 +209,7 @@ theorem cohomologyClass_gauge (c : SkewZigzagParameter k G)
 
 /-! ### Every class is attained -/
 
-/-- **Every class in `H¹(G, kˣ)` is the cohomology class of a skew-zigzag parameter.** -/
+/-- *Every class in $`H^1(G, k^x)` is the cohomology class of a skew-zigzag parameter.* -/
 theorem cohomologyClass_surjective : Function.Surjective (cohomologyClass k G) := by
   classical
   intro x
@@ -236,7 +246,7 @@ private theorem orbitRel_of_isGaugeEquivalent {c c' : SkewZigzagParameter k G}
   MulAction.orbitRel_apply.mpr (MulAction.mem_orbit_iff.mpr ⟨u, hu.symm⟩)
 
 variable (k G) in
-/-- **The gauge classes of skew-zigzag parameters are in bijection with `H¹(G, kˣ)`**, a class
+/-- *The gauge classes of skew-zigzag parameters are in bijection with $`H^1(G, k^x)`*, a class
 being sent to the cohomology class of any of its parameters. -/
 noncomputable def gaugeClassEquivFirstCohomology :
     MulAction.orbitRel.Quotient (∀ ⦃x y : DoubledQuiver G⦄, (x ⟶ y) → kˣ)
@@ -253,8 +263,8 @@ noncomputable def gaugeClassEquivFirstCohomology :
 theorem gaugeClassEquivFirstCohomology_mk (c : SkewZigzagParameter k G) :
     gaugeClassEquivFirstCohomology k G (Quotient.mk _ c) = cohomologyClass k G c := (rfl)
 
-/-- **Couture's classification**: over a commutative ring, two skew-zigzag parameters of a finite
-graph have the same cohomology class in `H¹(G, kˣ)` exactly when their relation quotients are
+/-- *Couture's classification*: over a commutative ring, two skew-zigzag parameters of a finite
+graph have the same cohomology class in $`H^1(G, k^x)` exactly when their relation quotients are
 isomorphic by an algebra isomorphism fixing every vertex idempotent. -/
 theorem cohomologyClass_eq_iff_exists_vertexFixing_algEquiv {k : Type w} [CommRing k] [Finite V]
     {c c' : SkewZigzagParameter k G} :

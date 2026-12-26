@@ -8,22 +8,24 @@ module
 public import TauCeti.RingTheory.Ideal.Quotient.Principal
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Projective.Basic
 
+set_option doc.verso true
+
 /-!
 # Zigzag projectives as quotients of path-algebra projectives
 
-Write `A = kQ` for the path algebra of the doubled graph, `I` for the zigzag relation ideal, and
-`Z = A/I`. The vertex projective `Z eᵢ` is canonically the quotient of `A eᵢ` by `I eᵢ`.
+Write $`A = kQ` for the path algebra of the doubled graph, $`I` for the zigzag relation ideal, and
+$`Z = A/I`. The vertex projective $`Z e_i` is canonically the quotient of $`A e_i` by $`I e_i`.
 This file gives the surjective presentation, identifies its kernel with right multiples of the
-relations, and constructs the resulting `A`-linear isomorphism. Thus the comparison respects
+relations, and constructs the resulting $`A`-linear isomorphism. Thus the comparison respects
 left path action over any commutative coefficient ring. In the associated quiver representation,
 a path acts by left multiplication by its zigzag class.
 
 These statements concern the relation quotient. For the public componentwise zigzag algebra,
 they apply to each component with an edge; singleton components instead use the dual numbers.
 
-See Assem--Simson--Skowroński, *Elements of the Representation Theory of Associative Algebras I*,
+See Assem--Simson--Skowroński, _Elements of the Representation Theory of Associative Algebras I_,
 Chapter III, Section 2, for bound-quiver projectives, and Huerfano--Khovanov,
-*A category for the adjoint representation*, Section 3, for zigzag algebras.
+_A category for the adjoint representation_, Section 3, for zigzag algebras.
 -/
 
 public section
@@ -34,16 +36,18 @@ open PathAlgebra DoubledQuiver
 
 variable (k : Type*) [CommRing k] {V : Type*} (G : SimpleGraph V) [Finite V]
 
-/-- The relations on the path-algebra vertex projective `kQ eᵢ`: the submodule `I eᵢ`, obtained
-by multiplying elements of the zigzag relation ideal on the right by the vertex idempotent. -/
+/-- The relations on the path-algebra vertex projective $`\operatorname{kQ}(e_i)`: the submodule
+$`I e_i`, obtained by multiplying elements of the zigzag relation ideal on the right by the vertex
+idempotent. -/
 noncomputable def zigzagProjectivePathRelations (i : V) :
     Submodule (pathAlgebra k (DoubledQuiver G))
       (Ideal.span {vertexIdempotent k (vertex G i)} : Ideal (pathAlgebra k (DoubledQuiver G))) :=
   LinearMap.range (spanSingletonRelationMap (vertexIdempotent k (vertex G i))
     (zigzagIdeal k G).asIdeal)
 
-/-- Membership in the path-projective relations is precisely membership in the zigzag ideal.
-The fixed-point condition `x eᵢ = x` already holds because `x` belongs to `kQ eᵢ`. -/
+/-- Membership in the path-projective relations is precisely membership in the zigzag ideal. The
+fixed-point condition $`x e_i = x` already holds because {lean}`x` belongs to
+$`\operatorname{kQ}(e_i)`. -/
 @[simp]
 theorem mem_zigzagProjectivePathRelations_iff (i : V)
     (x : (Ideal.span {vertexIdempotent k (vertex G i)} :
@@ -61,8 +65,9 @@ private theorem quotient_span_eq_projective (i : V) :
   rw [zigzagProjective_def, zigzagVertexIdempotent, zigzagMk_apply]
   rfl
 
-/-- The canonical presentation of `Z eᵢ` by the path-algebra vertex projective `kQ eᵢ`.
-The target is acted on by the path algebra through the zigzag quotient map. -/
+/-- The canonical presentation of $`Z e_i` by the path-algebra vertex projective
+$`\operatorname{kQ}(e_i)`. The target is acted on by the path algebra through the zigzag quotient
+map. -/
 noncomputable def zigzagProjectivePresentation (i : V) :
     (Ideal.span {vertexIdempotent k (vertex G i)} : Ideal (pathAlgebra k (DoubledQuiver G)))
       →ₗ[pathAlgebra k (DoubledQuiver G)] zigzagProjective k G i :=
@@ -81,7 +86,7 @@ theorem coe_zigzagProjectivePresentation (i : V)
     LinearEquiv.restrictScalars_apply, LinearEquiv.coe_ofEq_apply, zigzagMk_apply]
   exact coe_spanSingletonQuotientMap _ _ _
 
-/-- The vertex generator of the path projective maps to the vertex generator of `Z eᵢ`. -/
+/-- The vertex generator of the path projective maps to the vertex generator of $`Z e_i`. -/
 @[simp]
 theorem zigzagProjectivePresentation_generator (i : V) :
     zigzagProjectivePresentation k G i (spanSingletonGenerator (vertexIdempotent k (vertex G i))) =
@@ -96,7 +101,7 @@ theorem zigzagProjectivePresentation_surjective (i : V) :
   (LinearEquiv.ofEq _ _ (quotient_span_eq_projective k G i)).surjective.comp
     (spanSingletonQuotientMap_surjective _ _)
 
-/-- The kernel of the path-algebra presentation is exactly `I eᵢ`. -/
+/-- The kernel of the path-algebra presentation is exactly $`I e_i`. -/
 theorem ker_zigzagProjectivePresentation (i : V) :
     LinearMap.ker (zigzagProjectivePresentation k G i) = zigzagProjectivePathRelations k G i := by
   ext x
@@ -104,8 +109,8 @@ theorem ker_zigzagProjectivePresentation (i : V) :
     ← coe_zigzagProjectivePresentation]
   exact Subtype.val_inj.symm
 
-/-- The exact bound-quiver comparison `kQ eᵢ / I eᵢ ≅ Z eᵢ`. It is linear over the path
-algebra, so restriction of scalars also gives the comparison over `k`. -/
+/-- The exact bound-quiver comparison $`\operatorname{kQ}(e_i) / I(e_i) \cong Z(e_i)`. It is linear
+over the path algebra, so restriction of scalars also gives the comparison over {lean}`k`. -/
 noncomputable def zigzagProjectivePathQuotientEquiv (i : V) :
     ((Ideal.span {vertexIdempotent k (vertex G i)} : Ideal (pathAlgebra k (DoubledQuiver G)))
       ⧸ zigzagProjectivePathRelations k G i) ≃ₗ[pathAlgebra k (DoubledQuiver G)]

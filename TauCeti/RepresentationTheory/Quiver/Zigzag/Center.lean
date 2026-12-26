@@ -10,63 +10,68 @@ public import TauCeti.Algebra.Subalgebra.Center.Basic
 public import TauCeti.Combinatorics.SimpleGraph.Connectivity.Connected
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Componentwise.Basic
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Multiplication
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The centre of a zigzag algebra
 
-The zigzag relation quotient `TauCeti.nonisolatedZigzagQuotient` of a finite simple graph `G`
-without isolated vertices has the vertex idempotents `e_i`, the oriented edges `a_d` and the volume
-classes `x_i` as a basis, and `TauCeti.zigzagMk_ofArrow_mul_ofArrow_symm` and its companions
-compute every product of two of them. This file reads the centre off that multiplication table.
+The zigzag relation quotient {name}`TauCeti.nonisolatedZigzagQuotient` of a finite simple graph $`G`
+without isolated vertices has the vertex idempotents $`e_i`, the oriented edges $`a_d` and the
+volume classes $`x_i` as a basis, and {name}`TauCeti.zigzagMk_ofArrow_mul_ofArrow_symm` and its
+companions compute every product of two of them. This file reads the centre off that multiplication
+table.
 
 Every volume class is central: the idempotent at its base is a two-sided unit for it, and the
 arrows, the other idempotents and the other volume classes annihilate it on both sides. A
-combination `∑ i, f i • e_i` of vertex idempotents is central exactly when `f` is constant along
-the edges of `G`, since an arrow `a_d` meets that combination through `f d.snd` on one side and
-through `f d.fst` on the other. Those two families exhaust the centre: a central element `z`
-satisfies `e_i * z * e_j = z * e_i * e_j = 0` for `i ≠ j`, so it is the sum of its diagonal corners
-`e_i * z * e_i`, and each corner lies in the span of `e_i` and `x_i` because an arrow has distinct
-endpoints and so does not survive a corner.
+combination $`\sum_i f(i) \cdot e_i` of vertex idempotents is central exactly when $`f` is constant
+along the edges of $`G`, since an arrow $`a_d` meets that combination through $`f(d_{\mathrm{snd}})`
+on one side and through $`f(d_{\mathrm{fst}})` on the other. Those two families exhaust the centre:
+a central element $`z` satisfies $`e_i \cdot z \cdot e_j = z \cdot e_i \cdot e_j = 0` for
+$`i \ne j`, so it is the sum of its diagonal corners $`e_i \cdot z \cdot e_i`, and each corner lies
+in the span of $`e_i` and $`x_i` because an arrow has distinct endpoints and so does not survive a
+corner.
 
-For a connected graph the coefficient family `f` is constant, its combination is a multiple of
-`1 = ∑ i, e_i`, and the centre has `1` together with the volume classes as a basis; in particular
-its dimension is `|V| + 1`. The independence of that family is proved by pushing it through the
-coordinates of `TauCeti.zigzagBasis` at one fixed vertex and at the volume classes, where it
-becomes the standard basis of `Option V → k`.
+For a connected graph the coefficient family $`f` is constant, its combination is a multiple of
+$`1 = \sum_i e_i`, and the centre has $`1` together with the volume classes as a basis; in
+particular its dimension is $`|V| + 1`. The independence of that family is proved by pushing it
+through the coordinates of {name}`TauCeti.zigzagBasis` at one fixed vertex and at the volume
+classes, where it becomes the standard basis of {forward_lean}`Option V → k`.
 
 ## Main definitions
 
-* `TauCeti.zigzagCenterFun`: the family consisting of `1` and the volume classes, indexed by
-  `Option V`.
-* `TauCeti.zigzagCenterBasis`: that family, as a basis of the centre of the zigzag algebra of a
-  connected graph.
+* {forward}`TauCeti.zigzagCenterFun`: the family consisting of $`1` and the volume classes, indexed
+  by {forward_lean}`Option V`.
+* {forward}`TauCeti.zigzagCenterBasis`: that family, as a basis of the centre of the zigzag algebra
+  of a connected graph.
 
 ## Main results
 
-* `TauCeti.mem_center_of_commute_zigzagBasisFun`: commuting with the vertex idempotents, the arrows
-  and the volume classes is enough to be central.
-* `TauCeti.zigzagVolume_mem_center`: the volume classes are central.
-* `TauCeti.sum_smul_zigzagMk_vertexIdempotent_mem_center` and
-  `TauCeti.sum_smul_zigzagMk_vertexIdempotent_mem_center_iff`: a combination of vertex idempotents
-  is central exactly when its coefficients are constant along the edges.
-* `TauCeti.mem_center_nonisolatedZigzagQuotient_iff`: the centre consists exactly of the sums of
-  such a combination and a combination of volume classes.
-* `TauCeti.span_range_zigzagCenterFun_eq_center` and
-  `TauCeti.linearIndependent_zigzagCenterFun`: for a connected graph the unit and the volume
-  classes span the centre and are independent.
-* `TauCeti.finrank_center_nonisolatedZigzagQuotient`: the centre of the zigzag algebra of a
-  connected graph with at least two vertices has dimension `|V| + 1`.
-* `TauCeti.finrank_center_zigzagComponentAlgebra`: the centre of one component factor of the
-  public componentwise zigzag algebra has dimension `|C| + 1`.
-* `TauCeti.finrank_center_zigzagAlgebra`: the centre of the public componentwise zigzag algebra of
-  an arbitrary finite graph has dimension `|V|` plus the number of connected components.
-* `TauCeti.finrank_center_zigzagAlgebra_of_connected`: the same dimension formula for a connected
-  graph, where it reads `|V| + 1`.
+* {forward}`TauCeti.mem_center_of_commute_zigzagBasisFun`: commuting with the vertex idempotents,
+  the arrows and the volume classes is enough to be central.
+* {forward}`TauCeti.zigzagVolume_mem_center`: the volume classes are central.
+* {forward}`TauCeti.sum_smul_zigzagMk_vertexIdempotent_mem_center` and
+  {forward}`TauCeti.sum_smul_zigzagMk_vertexIdempotent_mem_center_iff`: a combination of vertex
+  idempotents is central exactly when its coefficients are constant along the edges.
+* {forward}`TauCeti.mem_center_nonisolatedZigzagQuotient_iff`: the centre consists exactly of the
+  sums of such a combination and a combination of volume classes.
+* {forward}`TauCeti.span_range_zigzagCenterFun_eq_center` and
+  {forward}`TauCeti.linearIndependent_zigzagCenterFun`: for a connected graph the unit and the
+  volume classes span the centre and are independent.
+* {forward}`TauCeti.finrank_center_nonisolatedZigzagQuotient`: the centre of the zigzag algebra of a
+  connected graph with at least two vertices has dimension $`|V| + 1`.
+* {forward}`TauCeti.finrank_center_zigzagComponentAlgebra`: the centre of one component factor of
+  the public componentwise zigzag algebra has dimension $`|C| + 1`.
+* {forward}`TauCeti.finrank_center_zigzagAlgebra`: the centre of the public componentwise zigzag
+  algebra of an arbitrary finite graph has dimension $`|V|` plus the number of connected components.
+* {forward}`TauCeti.finrank_center_zigzagAlgebra_of_connected`: the same dimension formula for a
+  connected graph, where it reads $`|V| + 1`.
 
 ## References
 
-See Huerfano--Khovanov, *A category for the adjoint representation*, Section 3, and
-Ehrig--Tubbenhauer, *Algebraic properties of zigzag algebras*, Section 2.
+See Huerfano--Khovanov, _A category for the adjoint representation_, Section 3, and
+Ehrig--Tubbenhauer, _Algebraic properties of zigzag algebras_, Section 2.
 -/
 
 public section
@@ -99,7 +104,7 @@ theorem mem_center_of_commute_zigzagBasisFun {z : nonisolatedZigzagQuotient k G}
 
 /-! ### The volume classes are central -/
 
-/-- **The volume class of a vertex is central.** The idempotent at its base is a two-sided unit for
+/-- *The volume class of a vertex is central.* The idempotent at its base is a two-sided unit for
 it, the other idempotents kill it on both sides, and the arrows and the other volume classes
 annihilate it on both sides. -/
 @[simp]
@@ -197,8 +202,8 @@ private theorem zigzagVolume_mul_sum_smul_vertexIdempotent [Fintype V] (f : V �
 
 end Criterion
 
-/-- **A combination of vertex idempotents whose coefficients are constant along the edges is
-central.** An arrow sees the coefficient at its head on one side and the coefficient at its tail on
+/-- *A combination of vertex idempotents whose coefficients are constant along the edges is
+central.* An arrow sees the coefficient at its head on one side and the coefficient at its tail on
 the other, and an idempotent or a volume class sees the coefficient at its own vertex on both
 sides. -/
 theorem sum_smul_zigzagMk_vertexIdempotent_mem_center [Fintype V] (f : V → k)
@@ -214,8 +219,8 @@ theorem sum_smul_zigzagMk_vertexIdempotent_mem_center [Fintype V] (f : V → k)
   · rw [zigzagBasisFun_inr_inr, sum_smul_vertexIdempotent_mul_zigzagVolume,
       zigzagVolume_mul_sum_smul_vertexIdempotent]
 
-/-- **A combination of vertex idempotents is central exactly when its coefficients are constant
-along the edges.** -/
+/-- *A combination of vertex idempotents is central exactly when its coefficients are constant
+along the edges.* -/
 @[simp]
 theorem sum_smul_zigzagMk_vertexIdempotent_mem_center_iff [Fintype V] (f : V → k) :
     (∑ i, f i • zigzagMk k G (vertexIdempotent k (vertex G i)))
@@ -240,7 +245,7 @@ private theorem one_eq_sum_zigzagMk_vertexIdempotent [Fintype V] :
     (fun v : DoubledQuiver G => zigzagMk k G (vertexIdempotent k v))
     fun i => by rw [vertexEquiv_apply]).symm
 
-/-- **A diagonal corner is spanned by the idempotent and the volume class of its vertex.** An
+/-- *A diagonal corner is spanned by the idempotent and the volume class of its vertex.* An
 arrow has distinct endpoints, so it does not survive a corner, and the idempotents away from the
 corner vertex are killed on one side or the other. -/
 private theorem corner_mem_span [Finite V] (i : V) (y : nonisolatedZigzagQuotient k G) :
@@ -279,9 +284,9 @@ private theorem corner_mem_span [Finite V] (i : V) (y : nonisolatedZigzagQuotien
   | add x y _ _ hx hy => rw [mul_add, add_mul]; exact Submodule.add_mem _ hx hy
   | smul c x _ hx => rw [mul_smul_comm, smul_mul_assoc]; exact Submodule.smul_mem _ _ hx
 
-/-- **A central element is the sum of its diagonal corners.** An off-diagonal corner
-`e_i * z * e_j` of a central element is `z * e_i * e_j`, and distinct vertex idempotents are
-orthogonal. -/
+/-- *A central element is the sum of its diagonal corners.* An off-diagonal corner
+$`e_i \cdot z \cdot e_j` of a central element is $`z \cdot e_i \cdot e_j`, and distinct vertex
+idempotents are orthogonal. -/
 private theorem sum_corner_eq_self [Fintype V] {z : nonisolatedZigzagQuotient k G}
     (hz : z ∈ Subalgebra.center k (nonisolatedZigzagQuotient k G)) :
     ∑ i, zigzagMk k G (vertexIdempotent k (vertex G i)) * z
@@ -308,7 +313,7 @@ private theorem sum_corner_eq_self [Fintype V] {z : nonisolatedZigzagQuotient k 
 
 /-! ### The centre -/
 
-/-- **The centre of the zigzag relation quotient.** For a finite simple graph, an
+/-- *The centre of the zigzag relation quotient.* For a finite simple graph, an
 element is central exactly when it is the sum of a combination of vertex idempotents whose
 coefficients are constant along the edges and a combination of volume classes. -/
 theorem mem_center_nonisolatedZigzagQuotient_iff [Fintype V]
@@ -349,8 +354,8 @@ section Connected
 
 variable [Finite V]
 
-/-- The family consisting of the unit and one volume class per vertex, indexed by `Option V`. For
-a connected graph it is a basis of the centre: the unit takes the place of the sum of the vertex
+/-- The family consisting of the unit and one volume class per vertex, indexed by {lean}`Option V`.
+For a connected graph it is a basis of the centre: the unit takes the place of the sum of the vertex
 idempotents, which is, up to a scalar, the only edge-constant combination of them. -/
 noncomputable def zigzagCenterFun : Option V → nonisolatedZigzagQuotient k G
   | none => 1
@@ -370,8 +375,8 @@ theorem zigzagCenterFun_mem_center (o : Option V) :
   | none => rw [zigzagCenterFun_none]; exact one_mem _
   | some i => rw [zigzagCenterFun_some]; exact zigzagVolume_mem_center k G i
 
-/-- **The unit and the volume classes span the centre of the zigzag relation quotient of a
-preconnected graph.** -/
+/-- *The unit and the volume classes span the centre of the zigzag relation quotient of a
+preconnected graph.* -/
 theorem span_range_zigzagCenterFun_eq_center (hconn : G.Preconnected) :
     Submodule.span k (Set.range (zigzagCenterFun k G))
       = Subalgebra.toSubmodule (Subalgebra.center k (nonisolatedZigzagQuotient k G)) := by
@@ -394,9 +399,9 @@ theorem span_range_zigzagCenterFun_eq_center (hconn : G.Preconnected) :
       (Submodule.sum_mem _ fun i _ =>
         Submodule.smul_mem _ _ (Submodule.subset_span ⟨some i, rfl⟩))
 
-/-- **The unit and the volume classes are independent.** Their coordinates against
-`TauCeti.zigzagBasis` at one fixed vertex and at the volume classes are the standard basis of
-`Option V → k`. -/
+/-- *The unit and the volume classes are independent.* Their coordinates against
+{name}`TauCeti.zigzagBasis` at one fixed vertex and at the volume classes are the standard basis of
+{lean}`Option V → k`. -/
 theorem linearIndependent_zigzagCenterFun [Nonempty V] (hns : ∀ i : V, ∃ j, G.Adj i j) :
     LinearIndependent k (zigzagCenterFun k G) := by
   classical
@@ -446,7 +451,7 @@ theorem linearIndependent_zigzagCenterFun [Nonempty V] (hns : ∀ i : V, ∃ j, 
   rw [hfun]
   exact Module.Basis.linearIndependent _
 
-/-- **The basis of the centre of a connected zigzag algebra.** For a preconnected finite simple
+/-- *The basis of the centre of a connected zigzag algebra.* For a preconnected finite simple
 graph with at least two vertices the unit and the volume classes are a basis of the centre of the
 zigzag relation quotient. -/
 noncomputable def zigzagCenterBasis [Nontrivial V] (hconn : G.Preconnected) :
@@ -464,8 +469,8 @@ theorem zigzagCenterBasis_apply [Nontrivial V] (hconn : G.Preconnected) (o : Opt
 
 end Connected
 
-/-- **The dimension of the centre of a zigzag algebra.** A preconnected finite simple graph with
-at least two vertices has centre of dimension `|V| + 1`: the unit, together with one volume class
+/-- *The dimension of the centre of a zigzag algebra.* A preconnected finite simple graph with
+at least two vertices has centre of dimension $`|V| + 1`: the unit, together with one volume class
 at each vertex. -/
 theorem finrank_center_nonisolatedZigzagQuotient [Nontrivial k] [Fintype V] [Nontrivial V]
     (hconn : G.Preconnected) :
@@ -545,7 +550,7 @@ instance instFiniteCenterZigzagComponentAlgebra (C : G.ConnectedComponent) :
     exact Module.Finite.equiv
       (centerZigzagComponentAlgebraSubsingletonLinearEquiv k G C).symm
 
-/-- **The dimension of the centre of a component factor.** A component with an edge has the unit
+/-- *The dimension of the centre of a component factor.* A component with an edge has the unit
 and one volume class at each of its vertices as a basis of its centre, while a singleton component
 carries the commutative dual numbers, whose centre is all two dimensions of it. -/
 @[simp]
@@ -566,8 +571,8 @@ theorem finrank_center_zigzagComponentAlgebra [Nontrivial k] (C : G.ConnectedCom
     rw [(centerZigzagComponentAlgebraSubsingletonLinearEquiv k G C).finrank_eq, finrank_ulift,
       Module.finrank_prod, Module.finrank_self, Nat.card_unique]
 
-/-- **The dimension of the centre of the public zigzag algebra.** For every finite simple graph the
-centre has dimension `|V|` plus the number of connected components: each component contributes its
+/-- *The dimension of the centre of the public zigzag algebra.* For every finite simple graph the
+centre has dimension $`|V|` plus the number of connected components: each component contributes its
 own unit together with one volume class at each of its vertices. -/
 @[simp]
 theorem finrank_center_zigzagAlgebra [Nontrivial k] :
@@ -588,7 +593,7 @@ theorem finrank_center_zigzagAlgebra [Nontrivial k] :
   rw [Finset.sum_add_distrib, hvertex]
   simp [Nat.card_eq_fintype_card]
 
-/-- **The centre of the public zigzag algebra of a connected graph has dimension `|V| + 1`.**
+/-- *The centre of the public zigzag algebra of a connected graph has dimension $`|V| + 1`.*
 This includes the one-vertex case, where the public algebra is the dual numbers. -/
 theorem finrank_center_zigzagAlgebra_of_connected [Nontrivial k]
     (hconn : G.Connected) :

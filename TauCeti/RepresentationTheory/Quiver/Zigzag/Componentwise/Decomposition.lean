@@ -7,6 +7,9 @@ module
 
 public import Mathlib.LinearAlgebra.StdBasis
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Componentwise.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The vertex–arrow–volume basis of the public zigzag algebra
@@ -16,15 +19,15 @@ idempotent and one volume for every vertex, including isolated vertices, and one
 every dart. On a singleton component the volume is the infinitesimal generator of the dual
 numbers. On all other components it is the canonical backtrack class.
 
-`zigzagAlgebraBasis` assembles the component bases with `Pi.basis` and reindexes them by
-`ZigzagBasisIndex G`. Its coordinate theorem computes a coefficient by projecting to the
-appropriate component. The projection lemmas describe both the supported component and
-vanishing on the other components.
+{forward (full := TauCeti.zigzagAlgebraBasis)}`zigzagAlgebraBasis` assembles the component bases
+with {name}`Pi.basis` and reindexes them by {forward_lean (ns := TauCeti)}`ZigzagBasisIndex G`. Its
+coordinate theorem computes a coefficient by projecting to the appropriate component. The projection
+lemmas describe both the supported component and vanishing on the other components.
 
 ## References
 
-See Huerfano–Khovanov, *A category for the adjoint representation*, Section 3, and
-Ehrig–Tubbenhauer, *Algebraic properties of zigzag algebras*, Section 2.
+See Huerfano–Khovanov, _A category for the adjoint representation_, Section 3, and
+Ehrig–Tubbenhauer, _Algebraic properties of zigzag algebras_, Section 2.
 -/
 
 public section

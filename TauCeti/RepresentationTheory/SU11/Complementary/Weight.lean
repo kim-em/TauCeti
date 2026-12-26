@@ -11,50 +11,58 @@ import TauCeti.Algebra.CharZero.IntCast
 import TauCeti.Algebra.Order.Field.Basic
 import TauCeti.Algebra.Ring.Parity
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The weights of the complementary series of `SU(1,1)`
+# The weights of the complementary series of $`\operatorname{SU}(1,1)`
 
-For real `τ` and an integer `n`, the weight `w(n) = Γ(τ - n + 1) / Γ(-τ - n)` is the weight of the
-invariant Hermitian form `Σₙ w(n) conj(a n) b n` on the circle model of the complementary series
-of `SU(1,1)` with `-1 < τ < 0`, where `a n` and `b n` are the Fourier coefficients of the two
-functions (Vilenkin–Klimyk, §6.4.6). For `τ` not an integer all Gamma
-values in it are finite and nonzero; then the weights are even in `n` and satisfy the recursion
-`w(n + 1) / w(n) = (n + 1 + τ) / (n - τ)`, so that, with `ν = -(2τ + 1)`,
-`w(j) / w(0) = ∏_{k=1}^{j} (2k - 1 - ν) / (2k - 1 + ν)`. For `-1 < τ < 0` they are positive, and at
-`τ = -1/2` they all equal `1`.
+For real $`\tau` and an integer $`n`, the weight $`w(n) = \Gamma(\tau - n + 1) / \Gamma(-\tau - n)`
+is the weight of the invariant Hermitian form $`\sum_n w(n) \overline{a(n)} b(n)` on the circle
+model of the complementary series of $`\operatorname{SU}(1,1)` with $`-1 < \tau < 0`, where $`a(n)`
+and $`b(n)` are the Fourier coefficients of the two functions (Vilenkin–Klimyk, §6.4.6). For $`\tau`
+not an integer all Gamma values in it are finite and nonzero; then the weights are even in $`n` and
+satisfy the recursion $`w(n + 1) / w(n) = (n + 1 + \tau) / (n - \tau)`, so that, with
+$`\nu = -(2\tau + 1)`, $`w(j) / w(0) = \prod_{k=1}^j (2k - 1 - \nu) / (2k - 1 + \nu)`. For
+$`-1 < \tau < 0` they are positive, and at $`\tau = -1/2` they all equal $`1`.
 
 ## Main definitions
 
-* `TauCeti.complementaryWeight τ n`: the weight `Γ(τ - n + 1) / Γ(-τ - n)`.
+* {forward_lean}`TauCeti.complementaryWeight τ n`: the weight
+  $`\Gamma(\tau - n + 1) / \Gamma(-\tau - n)`.
 
 ## Main results
 
-* `TauCeti.complementaryWeight_neg`: `w(-n) = w(n)` for `τ` not an integer.
-* `TauCeti.complementaryWeight_add_one`: `w(n + 1) = (n + 1 + τ) / (n - τ) · w(n)` for every
-  real `τ`.
-* `TauCeti.Gamma_mul_Gamma_eq_complementaryWeight`: `Γ(τ - k + 1) Γ(τ + k + 1)` in terms of
-  `w(k)`, for `τ` not an integer.
-* `TauCeti.complementaryWeight_neg_one_half`: `w(n) = 1` at `τ = -1/2`.
-* `TauCeti.complementaryWeight_pos`: for `-1 < τ < 0` the weights are positive and even, and all
-  equal `1` at `τ = -1/2`.
-* `TauCeti.complementaryWeight_div_complementaryWeight_zero`: `w(j) / w(0)` as a product, for
-  `τ` not an integer; `TauCeti.complementaryWeight_ratio` is its case `-1 < τ < 0`.
+* {forward}`TauCeti.complementaryWeight_neg`: $`w(-n) = w(n)` for $`\tau` not an integer.
+* {forward}`TauCeti.complementaryWeight_add_one`:
+  $`w(n + 1) = (n + 1 + \tau) / (n - \tau) \cdot w(n)` for every real $`\tau`.
+* {forward}`TauCeti.Gamma_mul_Gamma_eq_complementaryWeight`:
+  $`\Gamma(\tau - k + 1) \Gamma(\tau + k + 1)` in terms of $`w(k)`, for $`\tau` not an integer.
+* {forward}`TauCeti.complementaryWeight_neg_one_half`: $`w(n) = 1` at $`\tau = -1/2`.
+* {forward}`TauCeti.complementaryWeight_pos`: for $`-1 < \tau < 0` the weights are positive and
+  even, and all equal $`1` at $`\tau = -1/2`.
+* {forward}`TauCeti.complementaryWeight_div_complementaryWeight_zero`: $`w(j) / w(0)` as a product,
+  for $`\tau` not an integer; {forward}`TauCeti.complementaryWeight_ratio` is its case
+  $`-1 < \tau < 0`.
 
 ## Implementation notes
 
-Evenness is the reflection formula `Γ(s) Γ(1 - s) = π / sin(πs)` at `s = τ - n + 1` and at
-`s = -τ - n`, whose sines agree since the two points add up to the odd integer `1 - 2n`.
+Evenness is the reflection formula $`\Gamma(s) \Gamma(1 - s) = \pi / \sin(\pi s)` at
+$`s = \tau - n + 1` and at $`s = -\tau - n`, whose sines agree since the two points add up to the
+odd integer $`1 - 2n`.
 
 ## References
 
-* N. Ja. Vilenkin, A. U. Klimyk, *Representation of Lie Groups and Special Functions*, Vol. 1,
+* N. Ja. Vilenkin, A. U. Klimyk, _Representation of Lie Groups and Special Functions_, Vol. 1,
   Kluwer, 1991, §6.4.6 (5)–(11), pp. 308–309.
-* W. Miller, *Lie Theory and Special Functions*, Academic Press, 1968, §5-18, (5.168)–(5.170).
+* W. Miller, _Lie Theory and Special Functions_, Academic Press, 1968, §5-18, (5.168)–(5.170).
 
-`TauCeti.Gamma_mul_Gamma_eq_complementaryWeight` is adapted from B. Braams, `lean-SFVK`
-(<https://github.com/bjbraams/lean-SFVK>), file `SFVK/SU11/MatrixElements.lean`
-(`boostMatrixElement_complementary_weight`).
+{forward}`TauCeti.Gamma_mul_Gamma_eq_complementaryWeight` is adapted from B. Braams,
+[bjbraams/lean-SFVK](https://github.com/bjbraams/lean-SFVK)
+({url}`https://github.com/bjbraams/lean-SFVK`), file
+[SFVK/SU11/MatrixElements.lean](https://github.com/bjbraams/lean-SFVK/blob/main/SFVK/SU11/MatrixElements.lean)
+(the source's lemma on the complementary-series weight of the boost matrix elements).
 -/
 
 public section
@@ -65,9 +73,9 @@ open Real
 
 namespace TauCeti
 
-/-- The weight `Γ(τ - n + 1) / Γ(-τ - n)` of the invariant form of the complementary series of
-`SU(1,1)`, meaningful for `-1 < τ < 0`. For integer `τ`, one or both arguments of `Γ` may be
-poles, depending on `n`. -/
+/-- The weight $`\Gamma(\tau - n + 1) / \Gamma(-\tau - n)` of the invariant form of the
+complementary series of $`\operatorname{SU}(1,1)`, meaningful for $`-1 < \tau < 0`. For integer
+{lean}`τ`, one or both arguments of $`\Gamma` may be poles, depending on {lean}`n`. -/
 def complementaryWeight (τ : ℝ) (n : ℤ) : ℝ :=
   Gamma (τ - n + 1) / Gamma (-τ - n)
 
@@ -76,7 +84,7 @@ theorem complementaryWeight_def (τ : ℝ) (n : ℤ) :
     complementaryWeight τ n = Gamma (τ - n + 1) / Gamma (-τ - n) :=
   (rfl)
 
-/-- For `τ` not an integer, every complementary-series weight is nonzero. -/
+/-- For {lean}`τ` not an integer, every complementary-series weight is nonzero. -/
 theorem complementaryWeight_ne_zero {τ : ℝ} (hτ : ∀ m : ℤ, τ ≠ m) (n : ℤ) :
     complementaryWeight τ n ≠ 0 := by
   rw [complementaryWeight_def]
@@ -84,7 +92,7 @@ theorem complementaryWeight_ne_zero {τ : ℝ} (hτ : ∀ m : ℤ, τ ≠ m) (n 
     (Gamma_ne_zero fun m h ↦ hτ (n - m - 1) (by push_cast; linarith))
     (Gamma_ne_zero fun m h ↦ hτ (m - n) (by push_cast; linarith))
 
-/-- **Evenness.** For `τ` not an integer, `w(-n) = w(n)`. -/
+/-- *Evenness.* For {lean}`τ` not an integer, $`w(-n) = w(n)`. -/
 @[simp] theorem complementaryWeight_neg {τ : ℝ} (hτ : ∀ m : ℤ, τ ≠ m) (n : ℤ) :
     complementaryWeight τ (-n) = complementaryWeight τ n := by
   -- `Γ(a) Γ(1 - a) = Γ(b) Γ(1 - b)` for `a = τ - n + 1`, `b = -τ - n`, since `a + b = 1 - 2n`
@@ -103,9 +111,9 @@ theorem complementaryWeight_ne_zero {τ : ℝ} (hτ : ∀ m : ℤ, τ ≠ m) (n 
     show 1 - (-τ - n) = τ - ((-n : ℤ) : ℝ) + 1 by push_cast; ring] at key
   linear_combination -key
 
-/-- **The recursion of the weights.** `w(n + 1) = (n + 1 + τ) / (n - τ) · w(n)` for every real
-`τ`; when `τ = n` or `τ = -n - 1` both sides are `0` (a pole of `Γ` in the numerator of `w(n + 1)`,
-or in its denominator). -/
+/-- *The recursion of the weights.* $`w(n + 1) = (n + 1 + \tau) / (n - \tau) \cdot w(n)` for every
+real {lean}`τ`; when $`\tau = n` or $`\tau = -n - 1` both sides are $`0` (a pole of $`\Gamma` in the
+numerator of $`w(n + 1)`, or in its denominator). -/
 theorem complementaryWeight_add_one (τ : ℝ) (n : ℤ) :
     complementaryWeight τ (n + 1) = (n + 1 + τ) / (n - τ) * complementaryWeight τ n := by
   -- write the Gamma arguments of `w(n + 1)` as `τ - n` and `-τ - n - 1`, the arguments that the
@@ -130,8 +138,9 @@ theorem complementaryWeight_add_one (τ : ℝ) (n : ℤ) :
       ((n - τ) * (-τ - n - 1)) * Gamma (-τ - n - 1) by ring,
     mul_div_mul_left _ _ (mul_ne_zero h₃ h₂)]
 
-/-- **The Gamma factors of the reflection `τ ↦ -τ - 1`** in terms of the weights:
-`Γ(τ - k + 1) Γ(τ + k + 1) = (-1)ᵏ w(k) π / sin (π (τ + 1))` for `τ` not an integer. -/
+/-- *The Gamma factors of the reflection $`\tau \mapsto -\tau - 1`* in terms of the weights:
+$`\Gamma(\tau - k + 1) \Gamma(\tau + k + 1) = (-1)^k w(k) \pi / \sin (\pi (\tau + 1))` for {lean}`τ`
+not an integer. -/
 theorem Gamma_mul_Gamma_eq_complementaryWeight {τ : ℝ} (hτ : ∀ m : ℤ, τ ≠ m) (k : ℤ) :
     Gamma (τ - k + 1) * Gamma (τ + k + 1) =
       (-1) ^ k * complementaryWeight τ k * (π / sin (π * (τ + 1))) := by
@@ -150,7 +159,7 @@ theorem Gamma_mul_Gamma_eq_complementaryWeight {τ : ℝ} (hτ : ∀ m : ℤ, τ
     Gamma (τ - k + 1) * Gamma (τ + k + 1) * Gamma (-τ - k) * sin (π * (τ + 1)) *
       neg_one_zpow_mul_neg_one_zpow (β := ℝ) k
 
-/-- At `τ = -1/2` all weights equal `1`. -/
+/-- At $`\tau = -1/2` all weights equal $`1`. -/
 @[simp] theorem complementaryWeight_neg_one_half (n : ℤ) :
     complementaryWeight (-1 / 2) n = 1 := by
   -- at `τ = -1/2` the two Gamma arguments coincide
@@ -158,8 +167,8 @@ theorem Gamma_mul_Gamma_eq_complementaryWeight {τ : ℝ} (hτ : ∀ m : ℤ, τ
   refine div_self (Gamma_ne_zero fun m h ↦ ?_)
   exact intCast_add_one_half_ne_intCast (K := ℝ) (-n) (-(m : ℤ)) (by push_cast; linarith)
 
-/-- **Complementary weights.** For `-1 < τ < 0` the weights `w(n)` are positive and even in `n`;
-at `τ = -1/2` they all equal `1`. -/
+/-- *Complementary weights.* For $`-1 < \tau < 0` the weights $`w(n)` are positive and even in
+{lean}`n`; at $`\tau = -1/2` they all equal $`1`. -/
 theorem complementaryWeight_pos (τ : ℝ) (hτ : τ ∈ Set.Ioo (-1) 0) (n : ℤ) :
     0 < complementaryWeight τ n ∧ complementaryWeight τ (-n) = complementaryWeight τ n ∧
       complementaryWeight (-1 / 2) n = 1 := by
@@ -176,8 +185,8 @@ theorem complementaryWeight_pos (τ : ℝ) (hτ : τ ∈ Set.Ioo (-1) 0) (n : �
     exact key m
   · exact key m
 
-/-- **The ratio to the weight at `0`.** For `τ` not an integer,
-`w(j) / w(0) = ∏_{k=1}^{j} (k + τ) / (k - 1 - τ)`. -/
+/-- *The ratio to the weight at $`0`.* For {lean}`τ` not an integer,
+$`w(j) / w(0) = \prod_{k=1}^j (k + \tau) / (k - 1 - \tau)`. -/
 theorem complementaryWeight_div_complementaryWeight_zero {τ : ℝ} (hτ : ∀ m : ℤ, τ ≠ m)
     (j : ℕ) : complementaryWeight τ j / complementaryWeight τ 0 =
       ∏ k ∈ Finset.Icc 1 j, ((k : ℝ) + τ) / (k - 1 - τ) := by
@@ -188,8 +197,8 @@ theorem complementaryWeight_div_complementaryWeight_zero {τ : ℝ} (hτ : ∀ m
     push_cast
     ring
 
-/-- **The ratio in terms of `ν`.** For `-1 < τ < 0`, with `ν = -(2τ + 1)`,
-`w(j) / w(0) = ∏_{k=1}^{j} (2k - 1 - ν) / (2k - 1 + ν)`. -/
+/-- *The ratio in terms of $`\nu`.* For $`-1 < \tau < 0`, with $`\nu = -(2\tau + 1)`,
+$`w(j) / w(0) = \prod_{k=1}^j (2k - 1 - \nu) / (2k - 1 + \nu)`. -/
 theorem complementaryWeight_ratio (τ : ℝ) (hτ : τ ∈ Set.Ioo (-1) 0) (j : ℕ) :
     let ν := -(2 * τ + 1)
     complementaryWeight τ j / complementaryWeight τ 0 =

@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Algebra.Module.Cotrace.Coreflection
 
+set_option doc.verso true
+
 /-!
 # Costandard submodules
 
@@ -17,8 +19,11 @@ A map into E i factors through the costandard precisely when its composites into
 excluded family vanish. In particular, every map from a left orthogonal module factors.
 Injectivity of the excluded targets ensures that the costandard itself is left orthogonal.
 
-The projective-side constructions `TauCeti.StratifiedAlgebras.standardQuotient` and
-`TauCeti.StratifiedAlgebras.standardQuotientHomEquiv` are the model for this API.
+The projective-side constructions
+{name (scope := "TauCeti.RepresentationTheory.StratifiedAlgebras.Standard.Basic")}`TauCeti.StratifiedAlgebras.standardQuotient`
+and
+{name (scope := "TauCeti.RepresentationTheory.StratifiedAlgebras.Standard.Basic")}`TauCeti.StratifiedAlgebras.standardQuotientHomEquiv`
+are the model for this API.
 
 ## References
 

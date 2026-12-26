@@ -8,39 +8,45 @@ module
 public import Mathlib.CategoryTheory.Abelian.Subcategory
 public import TauCeti.CategoryTheory.ObjectProperty.Kernels
 public import TauCeti.RepresentationTheory.Smooth.Category
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth representations form an abelian category
 
-Let `A` be a ring and `G` a topological group with separately continuous multiplication. The
-property "smooth" on `Rep A G` contains the zero representation and is closed under subobjects,
-quotients and binary products, hence under kernels, cokernels and finite products. By Mathlib's
-`CategoryTheory.ObjectProperty` results on subcategories of abelian categories
-(`Mathlib.CategoryTheory.Abelian.Subcategory`), the full subcategory `SmoothRep A G` is abelian,
-its kernels and cokernels are computed in `Rep A G`, and the inclusion `SmoothRep A G ⥤ Rep A G`
-preserves them. A morphism of smooth representations is a monomorphism (epimorphism) exactly when
-it is injective (surjective).
+Let $`A` be a ring and $`G` a topological group with separately continuous multiplication. The
+property "smooth" on {name}`Rep` $`A` $`G` contains the zero representation and is closed under
+subobjects, quotients and binary products, hence under kernels, cokernels and finite products. By
+Mathlib's {name}`CategoryTheory.ObjectProperty` results on subcategories of abelian categories
+({module}`Mathlib.CategoryTheory.Abelian.Subcategory`), the full subcategory
+{forward}`TauCeti.SmoothRep` $`A` $`G` is abelian, its kernels and cokernels are computed in
+{name}`Rep` $`A` $`G`, and the inclusion
+$`\operatorname{SmoothRep}(A, G) \to \operatorname{Rep}(A, G)` preserves them. A morphism of smooth
+representations is a monomorphism (epimorphism) exactly when it is injective (surjective).
 
 A subobject keeps open stabilizers because an injective intertwining map does not shrink the
-stabilizer of a vector (`Representation.IsSmooth.of_injective`); a quotient does because the
-stabilizer of the image of `v` contains that of `v` (`Representation.IsSmooth.of_surjective`, which
-uses the separately continuous multiplication); and a vector of a binary product is fixed by the
-intersection of the stabilizers of its two components (`Representation.instIsSmoothProd`).
+stabilizer of a vector ({name}`Representation.IsSmooth.of_injective`); a quotient does because the
+stabilizer of the image of $`v` contains that of $`v`
+({name}`Representation.IsSmooth.of_surjective`, which uses the separately continuous
+multiplication); and a vector of a binary product is fixed by the intersection of the stabilizers of
+its two components ({name}`Representation.instIsSmoothProd`).
 
 ## Main results
 
-* `TauCeti.SmoothRep.isClosedUnderSubobjects`, `TauCeti.SmoothRep.isClosedUnderQuotients`,
-  `TauCeti.SmoothRep.containsZero`, `TauCeti.SmoothRep.isClosedUnderFiniteProducts`: the closure
-  properties of smoothness on `Rep A G`.
-* `TauCeti.SmoothRep.abelian`: `SmoothRep A G` is an abelian category. Its inclusion into
-  `Rep A G` preserves finite limits and colimits, by the general instances
-  `CategoryTheory.ObjectProperty.preservesFiniteLimits_ι` and
-  `CategoryTheory.ObjectProperty.preservesFiniteColimits_ι`, so it is exact.
-* `TauCeti.SmoothRep.mono_iff_injective`, `TauCeti.SmoothRep.epi_iff_surjective`.
+* {forward}`TauCeti.SmoothRep.isClosedUnderSubobjects`,
+  {forward}`TauCeti.SmoothRep.isClosedUnderQuotients`, {forward}`TauCeti.SmoothRep.containsZero`,
+  {forward}`TauCeti.SmoothRep.isClosedUnderFiniteProducts`: the closure properties of smoothness on
+  {name}`Rep` $`A` $`G`.
+* {forward}`TauCeti.SmoothRep.abelian`: {forward}`TauCeti.SmoothRep` $`A` $`G` is an abelian
+  category. Its inclusion into {name}`Rep` $`A` $`G` preserves finite limits and colimits, by the
+  general instances {name}`CategoryTheory.ObjectProperty.preservesFiniteLimits_ι` and
+  {name}`CategoryTheory.ObjectProperty.preservesFiniteColimits_ι`, so it is exact.
+* {forward}`TauCeti.SmoothRep.mono_iff_injective`, {forward}`TauCeti.SmoothRep.epi_iff_surjective`.
 
 ## References
 
-* J. Bernstein, *Representations of p-adic groups*, Harvard lectures 1992, written by
+* J. Bernstein, _Representations of p-adic groups_, Harvard lectures 1992, written by
   K. Rumelhart, Chapter I, §1.1 and §2.
 -/
 
@@ -56,7 +62,7 @@ namespace SmoothRep
 
 variable (A : Type u) [Ring A] (G : Type v) [Group G] [TopologicalSpace G]
 
-/-- **Smoothness passes to subobjects**: a representation with a monomorphism into a smooth
+/-- *Smoothness passes to subobjects*: a representation with a monomorphism into a smooth
 representation is smooth. -/
 instance isClosedUnderSubobjects : (isSmoothProperty.{w} A G).IsClosedUnderSubobjects where
   prop_of_mono f _ hY :=
@@ -67,7 +73,7 @@ instance isClosedUnderSubobjects : (isSmoothProperty.{w} A G).IsClosedUnderSubob
 instance containsZero : (isSmoothProperty.{w} A G).ContainsZero where
   exists_zero := ⟨Rep.trivial A G PUnit, (Rep.isZero_iff _).2 inferInstance, inferInstance⟩
 
-/-- **Smoothness passes to binary products**: the limit point of a binary product diagram of
+/-- *Smoothness passes to binary products*: the limit point of a binary product diagram of
 smooth representations is smooth, as it is isomorphic to the product representation. -/
 instance isClosedUnderBinaryProducts : (isSmoothProperty.{w} A G).IsClosedUnderBinaryProducts where
   limitsOfShape_le := by
@@ -80,16 +86,16 @@ instance isClosedUnderBinaryProducts : (isSmoothProperty.{w} A G).IsClosedUnderB
         (Rep.binaryBiconeIsBilimit _ _).isLimit)).hom
       (inferInstanceAs (IsSmooth ((p.diag.obj ⟨.left⟩).ρ.prod (p.diag.obj ⟨.right⟩).ρ)))
 
-/-- **Smoothness passes to finite products.** -/
+/-- *Smoothness passes to finite products.* -/
 instance isClosedUnderFiniteProducts : (isSmoothProperty.{w} A G).IsClosedUnderFiniteProducts :=
   .mk'
 
-/-- The inclusion `SmoothRep A G ⥤ Rep A G` preserves kernels. -/
+/-- The inclusion {lean}`SmoothRep A G ⥤ Rep A G` preserves kernels. -/
 instance preservesKernels_ι {V W : SmoothRep.{w} A G} (f : V ⟶ W) :
     PreservesLimit (parallelPair f 0) (ι.{w} A G) :=
   (isSmoothProperty A G).preservesKernels_ι f
 
-/-- The inclusion `SmoothRep A G ⥤ Rep A G` preserves monomorphisms. -/
+/-- The inclusion {lean}`SmoothRep A G ⥤ Rep A G` preserves monomorphisms. -/
 instance preservesMonomorphisms_ι : (ι.{w} A G).PreservesMonomorphisms :=
   (isSmoothProperty A G).preservesMonomorphisms_ι_of_isNormalEpiCategory
 
@@ -102,24 +108,24 @@ theorem mono_iff_injective {V W : SmoothRep.{w} A G} (f : V ⟶ W) :
 
 variable [SeparatelyContinuousMul G]
 
-/-- **Smoothness passes to quotients**: the target of an epimorphism from a smooth
+/-- *Smoothness passes to quotients*: the target of an epimorphism from a smooth
 representation is smooth. -/
 instance isClosedUnderQuotients : (isSmoothProperty.{w} A G).IsClosedUnderQuotients where
   prop_of_epi f _ hX :=
     haveI : IsSmooth _ := hX
     IsSmooth.of_surjective f.hom ((Rep.epi_iff_surjective f).1 inferInstance)
 
-/-- **Smooth representations form an abelian category**, a full subcategory of `Rep A G` closed
+/-- *Smooth representations form an abelian category*, a full subcategory of {lean}`Rep A G` closed
 under kernels, cokernels and finite products. -/
 noncomputable instance abelian : Abelian (SmoothRep.{w} A G) :=
   inferInstanceAs (Abelian (isSmoothProperty.{w} A G).FullSubcategory)
 
-/-- The inclusion `SmoothRep A G ⥤ Rep A G` preserves cokernels. -/
+/-- The inclusion {lean}`SmoothRep A G ⥤ Rep A G` preserves cokernels. -/
 instance preservesCokernels_ι {V W : SmoothRep.{w} A G} (f : V ⟶ W) :
     PreservesColimit (parallelPair f 0) (ι.{w} A G) :=
   (isSmoothProperty A G).preservesCokernels_ι f
 
-/-- The inclusion `SmoothRep A G ⥤ Rep A G` preserves epimorphisms. -/
+/-- The inclusion {lean}`SmoothRep A G ⥤ Rep A G` preserves epimorphisms. -/
 instance preservesEpimorphisms_ι : (ι.{w} A G).PreservesEpimorphisms :=
   (isSmoothProperty A G).preservesEpimorphisms_ι_of_isNormalMonoCategory
 

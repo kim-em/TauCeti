@@ -9,6 +9,9 @@ public import TauCeti.Algebra.DualNumber.Grading
 public import TauCeti.Algebra.Module.GradedModule.Internal
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Grading
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Componentwise.Decomposition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The grading of the componentwise zigzag algebra
@@ -19,17 +22,17 @@ it is the dual-number grading with the infinitesimal generator in degree two. Th
 vertex–arrow–volume basis is homogeneous in degrees zero, one and two, respectively.
 
 The graded pieces are submodules of the public algebra itself. Their internal direct-sum
-property and multiplicativity supply a `GradedAlgebra`, including for disconnected graphs
+property and multiplicativity supply a {name}`GradedAlgebra`, including for disconnected graphs
 and graphs with isolated vertices. As for the relation quotient, the grading is also extended by
 zero to integer degrees, in which internal grading shifts are stated.
 
-The signed `GradedAlgebra` bundle follows `TauCeti.zigzagIntegerGradedAlgebra` for the
-relation quotient. `TauCeti.zigzagAlgebraInternalGrading` packages these same signed pieces
+The signed {name}`GradedAlgebra` bundle follows {name}`TauCeti.zigzagIntegerGradedAlgebra` for the
+relation quotient. {forward}`TauCeti.zigzagAlgebraInternalGrading` packages these same signed pieces
 for internally graded modules and bimodule tensor products. On a connected graph with at least
-two vertices, `TauCeti.zigzagAlgebraEquivNonisolated` preserves and reflects both the
+two vertices, {name}`TauCeti.zigzagAlgebraEquivNonisolated` preserves and reflects both the
 nonnegative and integer-indexed gradings.
 
-See Huerfano–Khovanov, *A category for the adjoint representation*, Section 3, for the
+See Huerfano–Khovanov, _A category for the adjoint representation_, Section 3, for the
 path grading and singleton convention.
 -/
 
@@ -41,7 +44,7 @@ universe u w
 
 variable (k : Type w) [CommRing k] {V : Type u} [Finite V] (G : SimpleGraph V)
 
-/-- The degree-`n` submodule of a component algebra, transported from its quotient or
+/-- The degree-{lean}`n` submodule of a component algebra, transported from its quotient or
 its dual-number presentation. -/
 noncomputable def zigzagComponentGrade (C : G.ConnectedComponent) (n : ℕ) :
     Submodule k (zigzagComponentAlgebra k G C) := by
@@ -104,7 +107,7 @@ theorem zigzagComponentGrade_eq_bot_of_three_le (C : G.ConnectedComponent)
       zigzagGrade_eq_bot_of_three_le k C.toSimpleGraph hn, Submodule.mem_bot] at hx
     exact (zigzagComponentAlgebraEquivNonisolated k G C).map_eq_zero_iff.mp hx
 
-/-- The componentwise degree-`n` submodule of the public zigzag algebra. -/
+/-- The componentwise degree-{lean}`n` submodule of the public zigzag algebra. -/
 noncomputable def zigzagAlgebraGrade (n : ℕ) : Submodule k (zigzagAlgebra k G) :=
   ⨅ C, (zigzagComponentGrade k G C n).comap (zigzagComponentProjection k G C).toLinearMap
 
@@ -231,11 +234,11 @@ algebra equivalence. -/
 noncomputable def zigzagAlgebraGradedAlgebra : GradedAlgebra (zigzagAlgebraGrade k G) :=
   DirectSum.IsInternal.gradedAlgebra (isInternal_zigzagAlgebraGrade k G)
 
-/-! ### Integer-indexed grading -/
+/-! ## Integer-indexed grading -/
 
-/-- The componentwise grading of the public zigzag algebra, extended by zero from `ℕ` to `ℤ`, as
-`TauCeti.zigzagIntegerGrade` extends that of the relation quotient. This signed indexing is
-needed to state internal grading shifts. -/
+/-- The componentwise grading of the public zigzag algebra, extended by zero from $`\mathbb{N}` to
+$`\mathbb{Z}`, as {name}`TauCeti.zigzagIntegerGrade` extends that of the relation quotient. This
+signed indexing is needed to state internal grading shifts. -/
 noncomputable def zigzagAlgebraIntegerGrade (d : ℤ) : Submodule k (zigzagAlgebra k G) :=
   Graded.extendByZero (zigzagAlgebraGrade k G) d
 
@@ -267,8 +270,8 @@ theorem zigzagAlgebraIntegerGrade_eq_bot_of_not_mem {d : ℤ}
     simp only [Finset.mem_insert, Finset.mem_singleton] at hd
     omega
 
-/-- **The integer extension of the componentwise grading is an internal direct sum**: the pieces
-in nonnegative degrees are those of `TauCeti.zigzagAlgebraGrade`, and those in negative degrees
+/-- *The integer extension of the componentwise grading is an internal direct sum*: the pieces in
+nonnegative degrees are those of {name}`TauCeti.zigzagAlgebraGrade`, and those in negative degrees
 vanish. -/
 theorem isInternal_zigzagAlgebraIntegerGrade :
     DirectSum.IsInternal (zigzagAlgebraIntegerGrade k G) :=

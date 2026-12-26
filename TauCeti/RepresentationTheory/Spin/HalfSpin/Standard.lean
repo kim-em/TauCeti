@@ -9,6 +9,9 @@ public import Mathlib.LinearAlgebra.Basis.Defs
 public import TauCeti.RepresentationTheory.ClassicalGroups.Restriction
 public import TauCeti.RepresentationTheory.Spin.HalfSpin.Basic
 import TauCeti.RepresentationTheory.Intertwining
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrix models of the even half-spin representation
@@ -19,9 +22,9 @@ dimension of the quadratic space and the size of the matrices.
 
 ## Main result
 
-* `TauCeti.nonempty_spinPlusSubrep_equiv_stdSLRep_of_matrix_action`: a matrix formula for the
-  even half-spin action identifies it with the pulled-back standard representation.
-* `TauCeti.nonempty_spinMinusSubrep_equiv_stdSLRep_of_matrix_action`: the same for the odd
+* {forward}`TauCeti.nonempty_spinPlusSubrep_equiv_stdSLRep_of_matrix_action`: a matrix formula for
+  the even half-spin action identifies it with the pulled-back standard representation.
+* {forward}`TauCeti.nonempty_spinMinusSubrep_equiv_stdSLRep_of_matrix_action`: the same for the odd
   half-spin action.
 -/
 

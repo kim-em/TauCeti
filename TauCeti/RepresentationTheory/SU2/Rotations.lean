@@ -11,16 +11,20 @@ public import Mathlib.Logic.Equiv.Fin.Rotate
 import Mathlib.Data.Matrix.Reflection
 import TauCeti.LinearAlgebra.Matrix.SpecialOrthogonalGroup.Basic
 public import TauCeti.RepresentationTheory.SU2.RotationTorus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinate rotations in three dimensions
 
-The matrices `rotationZ` and `rotationY` use the counterclockwise convention of Edmonds,
-*Angular Momentum in Quantum Mechanics*, §1.3. We use `Matrix.specialOrthogonalGroup`
-to express membership in `SO(3)`. The construction starts from
-`TauCeti.SU2.rotationTorusHom` and uses `finRotate` to relate the two axes.
-We record the zero-angle, angle-addition and transpose laws for both rotations,
-and the action of quarter turns on the standard basis vectors.
+The matrices {forward (full := TauCeti.rotationZ)}`rotationZ` and
+{forward (full := TauCeti.rotationY)}`rotationY` use the counterclockwise convention of Edmonds,
+_Angular Momentum in Quantum Mechanics_, §1.3. We use {name}`Matrix.specialOrthogonalGroup` to
+express membership in $`\operatorname{SO}(3)`. The construction starts from
+{name}`TauCeti.SU2.rotationTorusHom` and uses {name}`finRotate` to relate the two axes. We record
+the zero-angle, angle-addition and transpose laws for both rotations, and the action of quarter
+turns on the standard basis vectors.
 -/
 
 public section
@@ -29,19 +33,19 @@ open Matrix
 
 namespace TauCeti
 
-/-- The counterclockwise rotation about the third coordinate axis through the angle `θ`. -/
+/-- The counterclockwise rotation about the third coordinate axis through the angle {lean}`θ`. -/
 noncomputable def rotationZ (θ : ℝ) : Matrix (Fin 3) (Fin 3) ℝ :=
   SU2.rotationTorusHom (Circle.exp (-θ))
 
-/-- Unfolding lemma for `TauCeti.rotationZ`: it is the underlying matrix of
-`TauCeti.SU2.rotationTorusHom (Circle.exp (-θ))`. -/
+/-- Unfolding lemma for {name}`TauCeti.rotationZ`: it is the underlying matrix of
+{lean}`TauCeti.SU2.rotationTorusHom (Circle.exp (-θ))`. -/
 theorem rotationZ_def (θ : ℝ) : rotationZ θ = SU2.rotationTorusHom (Circle.exp (-θ)) := (rfl)
 
-/-- The counterclockwise rotation about the second coordinate axis through the angle `θ`. -/
+/-- The counterclockwise rotation about the second coordinate axis through the angle {lean}`θ`. -/
 noncomputable def rotationY (θ : ℝ) : Matrix (Fin 3) (Fin 3) ℝ :=
   !![Real.cos θ, 0, Real.sin θ; 0, 1, 0; -Real.sin θ, 0, Real.cos θ]
 
-/-- The entries of `rotationZ θ` in the standard basis. -/
+/-- The entries of {lean}`rotationZ θ` in the standard basis. -/
 @[simp]
 theorem rotationZ_apply (θ : ℝ) (i j : Fin 3) :
     rotationZ θ i j = !![Real.cos θ, -Real.sin θ, 0; Real.sin θ, Real.cos θ, 0; 0, 0, 1] i j := by
@@ -49,7 +53,7 @@ theorem rotationZ_apply (θ : ℝ) (i j : Fin 3) :
   simp only [Circle.coe_exp, Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im,
     Real.cos_neg, Real.sin_neg, neg_neg]
 
-/-- The entries of `rotationY θ` in the standard basis. -/
+/-- The entries of {lean}`rotationY θ` in the standard basis. -/
 @[simp]
 theorem rotationY_apply (θ : ℝ) (i j : Fin 3) :
     rotationY θ i j = !![Real.cos θ, 0, Real.sin θ; 0, 1, 0; -Real.sin θ, 0, Real.cos θ] i j := by
@@ -60,8 +64,8 @@ theorem rotationZ_sub_two_pi (θ : ℝ) : rotationZ (θ - 2 * Real.pi) = rotatio
   ext i j
   simp only [rotationZ_apply, Real.cos_sub_two_pi, Real.sin_sub_two_pi]
 
-/-- Relabelling the coordinate axes cyclically by `finRotate 3` turns `rotationZ θ`
-into `rotationY θ`. -/
+/-- Relabelling the coordinate axes cyclically by {lean}`finRotate 3` turns {lean}`rotationZ θ`
+into {lean}`rotationY θ`. -/
 theorem rotationZ_submatrix_finRotate (θ : ℝ) :
     (rotationZ θ).submatrix (finRotate 3) (finRotate 3) = rotationY θ := by
   ext i j
@@ -77,49 +81,49 @@ theorem rotationZ_mul (a b : ℝ) : rotationZ a * rotationZ b = rotationZ (a + b
 theorem rotationY_mul (a b : ℝ) : rotationY a * rotationY b = rotationY (a + b) := by
   simp only [← rotationZ_submatrix_finRotate, submatrix_mul_equiv, rotationZ_mul]
 
-/-- The zero-angle rotation `rotationZ 0` is the identity matrix. -/
+/-- The zero-angle rotation {lean}`rotationZ 0` is the identity matrix. -/
 @[simp]
 theorem rotationZ_zero : rotationZ 0 = 1 := by
   rw [rotationZ, neg_zero, Circle.exp_zero, map_one, Submonoid.coe_one]
 
-/-- The zero-angle rotation `rotationY 0` is the identity matrix. -/
+/-- The zero-angle rotation {lean}`rotationY 0` is the identity matrix. -/
 @[simp]
 theorem rotationY_zero : rotationY 0 = 1 := by
   rw [← rotationZ_submatrix_finRotate, rotationZ_zero, submatrix_one_equiv]
 
-/-- Transposing `rotationZ θ` reverses its angle. -/
+/-- Transposing {lean}`rotationZ θ` reverses its angle. -/
 @[simp]
 theorem rotationZ_transpose (θ : ℝ) : (rotationZ θ)ᵀ = rotationZ (-θ) := by
   ext i j
   fin_cases i <;> fin_cases j <;> simp
 
-/-- Transposing `rotationY θ` reverses its angle. -/
+/-- Transposing {lean}`rotationY θ` reverses its angle. -/
 @[simp]
 theorem rotationY_transpose (θ : ℝ) : (rotationY θ)ᵀ = rotationY (-θ) := by
   rw [← rotationZ_submatrix_finRotate, transpose_submatrix, rotationZ_transpose,
     rotationZ_submatrix_finRotate]
 
-/-- The rotation `rotationZ θ` is special orthogonal. -/
+/-- The rotation {lean}`rotationZ θ` is special orthogonal. -/
 @[simp]
 theorem rotationZ_mem_specialOrthogonalGroup (θ : ℝ) :
     rotationZ θ ∈ specialOrthogonalGroup (Fin 3) ℝ := by
   rw [rotationZ]
   exact (SU2.rotationTorusHom (Circle.exp (-θ))).property
 
-/-- The rotation `rotationY θ` is special orthogonal. -/
+/-- The rotation {lean}`rotationY θ` is special orthogonal. -/
 @[simp]
 theorem rotationY_mem_specialOrthogonalGroup (θ : ℝ) :
     rotationY θ ∈ specialOrthogonalGroup (Fin 3) ℝ := by
   simpa only [← rotationZ_submatrix_finRotate, SpecialOrthogonalGroup.submatrix_equiv_mem_iff]
     using rotationZ_mem_specialOrthogonalGroup θ
 
-/-- The first column of a positive quarter turn about the third axis is `e₂`. -/
+/-- The first column of a positive quarter turn about the third axis is $`e_2`. -/
 @[simp]
 theorem rotationZ_pi_div_two_col_zero : (rotationZ (Real.pi / 2)).col 0 = Pi.single 1 1 := by
   funext i
   fin_cases i <;> simp [Matrix.col_apply]
 
-/-- The third column of a positive quarter turn about the second axis is `e₁`. -/
+/-- The third column of a positive quarter turn about the second axis is $`e_1`. -/
 @[simp]
 theorem rotationY_pi_div_two_col_two : (rotationY (Real.pi / 2)).col 2 = Pi.single 0 1 := by
   funext i

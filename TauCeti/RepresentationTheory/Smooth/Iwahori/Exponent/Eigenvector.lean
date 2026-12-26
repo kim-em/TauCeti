@@ -12,21 +12,24 @@ public import TauCeti.Topology.Algebra.Matrix.GeneralLinearGroup.Iwahori
 import TauCeti.RepresentationTheory.Smooth.Exponent.Eigenvector
 import TauCeti.RepresentationTheory.Smooth.UOperator.Iwahori
 
-/-!
-# Joint `U`-operator eigenvectors from pro-`p` Iwahori exponents
+set_option doc.verso true
 
-Specializes `Representation.IsExponent.exists_uOperator_eigenvector_of_subrepresentation` to
-`GL_m(K)` at pro-`p` Iwahori level `I₁` and the dominant diagonal submonoid `T⁺`, where the
-`U_t`-operators commute automatically via `Representation.iwahoriUOperatorHom`.
+/-!
+# Joint $`U`-operator eigenvectors from pro-$`p` Iwahori exponents
+
+Specializes {name}`Representation.IsExponent.exists_uOperator_eigenvector_of_subrepresentation` to
+$`\operatorname{GL}_m(K)` at pro-$`p` Iwahori level $`I_1` and the dominant diagonal submonoid
+$`T^+`, where the $`U_t`-operators commute automatically via
+{name}`Representation.iwahoriUOperatorHom`.
 
 ## References
 
-* W. Casselman, *Introduction to the theory of admissible representations of `p`-adic reductive
+* W. Casselman, *Introduction to the theory of admissible representations of $`p`-adic reductive
   groups* (unpublished notes, 1995).
-* Adapted from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-  `cf8d57980d503952316f62ee86a46790e7d60e8c`, Apache 2.0, Copyright 2026 Anthropic, PBC),
-  `src/Lib/LocalGL/Iwahori/SortedExponents.lean`
-  (`New.exists_sorted_isIwahoriEigen_of_diagGL_smul`).
+* Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
+  cf8d57980d503952316f62ee86a46790e7d60e8c, Apache 2.0, Copyright 2026 Anthropic, PBC),
+  [src/Lib/LocalGL/Iwahori/SortedExponents.lean](https://github.com/lsernau/grh-lean/blob/cf8d57980d503952316f62ee86a46790e7d60e8c/src/Lib/LocalGL/Iwahori/SortedExponents.lean)
+  (the source's lemma New.exists\_sorted\_isIwahoriEigen\_of\_diagGL\_smul).
 -/
 
 public section
@@ -46,9 +49,10 @@ variable {R K Γ₀ V W : Type*} [Field R] [Field K] [LinearOrderedCommGroupWith
     (GeneralLinearGroup.map (algebraMap _ K)))}
   {ξ : (Valued.v (R := K)).valuationSubring.valuation.dominantDiagSubmonoid m →* R} {ℓ : V →ₗ[R] W}
 
-/-- At pro-`p` Iwahori level `I₁` on `GL_m(K)`, any exponent `ℓ` for `(I₁, T⁺, ξ)` nonvanishing on
-a subrepresentation `W₀` with finite-dimensional `I₁`-invariants produces a nonzero `I₁`-invariant
-`y ∈ W₀` with `U_t y = ξ t • y` for all dominant diagonal `t ∈ T⁺`. -/
+/-- At pro-$`p` Iwahori level $`I_1` on $`\operatorname{GL}_m(K)`, any exponent {lean}`ℓ` for
+$`(I_1, T^+, \xi)` nonvanishing on a subrepresentation {lean}`W₀` with finite-dimensional
+$`I_1`-invariants produces a nonzero $`I_1`-invariant $`y \in W_0` with $`U_t y = \xi t \cdot y` for
+all dominant diagonal $`t \in T^+`. -/
 theorem IsExponent.exists_uOperator_eigenvector_of_subrepresentation_iwahoriOne
     (hℓ : IsExponent ρ _ hI _ ξ ℓ) (W₀ : Subrepresentation ρ)
     [Module.Finite R (W₀.toSubmodule.submoduleOf (invariants (ρ.comp

@@ -29,8 +29,8 @@ The unit complex of the graded bimodule setting of the zigzag algebra, the regul
 bimodule in cohomological degree zero, is
 {forward (full := TauCeti.zigzagBraidUnitComplex)}`zigzagBraidUnitComplex`;
 {forward (full := TauCeti.zigzagBraidUnitComplexHomotopyEquiv)}`zigzagBraidUnitComplexHomotopyEquiv`
-identifies it with the unit complex of that setting. The $`\hom` and the `inv` of that equivalence
-are characterised by
+identifies it with the unit complex of that setting. The $`\hom` and the
+{name (full := HomotopyEquiv.inv)}`inv` of that equivalence are characterised by
 {forward (full := TauCeti.zigzagBraidUnitComplexHomotopyEquiv_hom)}`zigzagBraidUnitComplexHomotopyEquiv_hom`
 and
 {forward (full := TauCeti.zigzagBraidUnitComplexHomotopyEquiv_inv)}`zigzagBraidUnitComplexHomotopyEquiv_inv`.

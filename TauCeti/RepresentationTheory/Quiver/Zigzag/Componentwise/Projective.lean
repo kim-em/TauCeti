@@ -9,19 +9,21 @@ public import TauCeti.Algebra.Category.GradedModuleCat.CartanMap.Ideal
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Componentwise.Grading
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Componentwise.Multiplication
 
+set_option doc.verso true
+
 /-!
 # Graded vertex projectives of the componentwise zigzag algebra
 
-For the public algebra `Z = zigzagAlgebra k G`, the ideal `Z e_i` is a finite graded
-projective in the signed componentwise grading. Its Laurent Grothendieck class represents
-an internal shift by multiplication by `qᵈ`.
+For the public algebra $`Z = \operatorname{zigzagAlgebra}(k, G)`, the ideal $`Z e_i` is a finite
+graded projective in the signed componentwise grading. Its Laurent Grothendieck class represents an
+internal shift by multiplication by $`q^d`.
 
 These objects use the actual componentwise algebra. At an isolated vertex they retain
 the degree-two infinitesimal of the dual-number factor. The relation-quotient objects
-`zigzagGradedProjective` belong to a different algebra.
+zigzag graded projective belong to a different algebra.
 
-The construction uses `GradedModuleCat.ofIdeal` and the existing graded projective
-Grothendieck group and its shift computation.
+The construction uses {name (full := TauCeti.GradedModuleCat.ofIdeal)}`GradedModuleCat.ofIdeal` and
+the existing graded projective Grothendieck group and its shift computation.
 -/
 
 public section
@@ -43,7 +45,7 @@ theorem isHomogeneous_span_zigzagAlgebraBasis_inl (i : V) :
   exact Ideal.homogeneous_span _ _ fun _ hx ↦
     ⟨0, (Set.mem_singleton_iff.1 hx) ▸ zigzagAlgebraBasis_inl_mem_integerGrade_zero k G i⟩
 
-/-- The graded principal left ideal `Z e_i` of the public componentwise algebra. -/
+/-- The graded principal left ideal $`Z e_i` of the public componentwise algebra. -/
 abbrev zigzagAlgebraGradedProjective (i : V) :
     GradedModuleCat.{max u w} (zigzagAlgebraIntegerGrade k G) :=
   let _ := zigzagAlgebraIntegerGradedAlgebra k G

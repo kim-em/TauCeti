@@ -9,29 +9,33 @@ public import Mathlib.Algebra.Algebra.Opposite
 public import Mathlib.RingTheory.TensorProduct.Basic
 public import TauCeti.LinearAlgebra.TensorProduct.Basic
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Componentwise.Trace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Casimir element of the componentwise zigzag algebra
 
-Let `Z` be the zigzag algebra `TauCeti.zigzagAlgebra` of a finite simple graph. Its vertex, arrow
-and volume basis `TauCeti.zigzagAlgebraBasis` is dual, for the symmetric Frobenius pairing
-`(x, y) ↦ tr (x * y)` of `TauCeti.zigzagAlgebraTrace`, to its reindexing by
-`TauCeti.zigzagDualIndex`. This file defines the **Casimir element** `∑_b b ⊗ b^∨` of that pairing
-in the enveloping algebra `Z ⊗[k] Zᵐᵒᵖ` and proves that it commutes with `Z`, as the Casimir
-element of any trace does (`LinearMap.sum_mul_tmul_eq_sum_tmul_mul`).
+Let $`Z` be the zigzag algebra {name}`TauCeti.zigzagAlgebra` of a finite simple graph. Its vertex,
+arrow and volume basis {name}`TauCeti.zigzagAlgebraBasis` is dual, for the symmetric Frobenius
+pairing $`(x, y) \mapsto tr (x \cdot y)` of {name}`TauCeti.zigzagAlgebraTrace`, to its reindexing by
+{name}`TauCeti.zigzagDualIndex`. This file defines the *Casimir element* $`\sum_b b \otimes b^\vee`
+of that pairing in the enveloping algebra $`Z \otimes_{k} Z^{mop}` and proves that it commutes with
+$`Z`, as the Casimir element of any trace does ({name}`LinearMap.sum_mul_tmul_eq_sum_tmul_mul`).
 
 ## Main definitions
 
-* `TauCeti.zigzagCasimir`: the Casimir element `∑_b b ⊗ b^∨` of the trace pairing.
+* {forward}`TauCeti.zigzagCasimir`: the Casimir element $`\sum_b b \otimes b^\vee` of the trace
+  pairing.
 
 ## Main results
 
-* `TauCeti.zigzagCasimir_eq_sum`: the Casimir element as a sum over the basis.
-* `TauCeti.tmul_one_mul_zigzagCasimir`: the Casimir element commutes with `Z`.
+* {forward}`TauCeti.zigzagCasimir_eq_sum`: the Casimir element as a sum over the basis.
+* {forward}`TauCeti.tmul_one_mul_zigzagCasimir`: the Casimir element commutes with $`Z`.
 
 ## References
 
-* L. Kadison, *New examples of Frobenius extensions*, University Lecture Series 14, AMS, 1999
+* L. Kadison, _New examples of Frobenius extensions_, University Lecture Series 14, AMS, 1999
   (dual bases and Casimir elements of Frobenius algebras).
 -/
 
@@ -55,9 +59,9 @@ local notation "𝒵ᵉ" =>
 
 variable [Finite V]
 
-/-- **The Casimir element of the zigzag algebra**, `∑_b b ⊗ b^∨` in `Z ⊗[k] Zᵐᵒᵖ`, with `b` running
-over the vertex, arrow and volume basis and `b^∨` over its dual basis for the trace pairing,
-indexed by `TauCeti.zigzagDualIndex`. -/
+/-- *The Casimir element of the zigzag algebra*, $`\sum_b b \otimes b^\vee` in
+$`Z \otimes_{k} Z^{mop}`, with $`b` running over the vertex, arrow and volume basis and $`b^\vee`
+over its dual basis for the trace pairing, indexed by {name}`TauCeti.zigzagDualIndex`. -/
 noncomputable def zigzagCasimir : 𝒵ᵉ := by
   classical
   let _ : Fintype V := Fintype.ofFinite V
@@ -73,8 +77,8 @@ theorem zigzagCasimir_eq_sum [Fintype V] [DecidableRel G.Adj] :
   rw [zigzagCasimir]
   convert rfl
 
-/-- **The Casimir element commutes with the zigzag algebra**: `(a ⊗ 1) C = (1 ⊗ a) C`, that is,
-`a C = C a` for the bimodule structure of `Z ⊗[k] Zᵐᵒᵖ`. -/
+/-- *The Casimir element commutes with the zigzag algebra*: $`(a \otimes 1) C = (1 \otimes a) C`,
+that is, $`a C = C a` for the bimodule structure of $`Z \otimes_{k} Z^{mop}`. -/
 theorem tmul_one_mul_zigzagCasimir (a : 𝒵) :
     (a ⊗ₜ[k] (1 : 𝒵ᵐᵒᵖ)) * zigzagCasimir k G = ((1 : 𝒵) ⊗ₜ[k] op a) * zigzagCasimir k G := by
   classical

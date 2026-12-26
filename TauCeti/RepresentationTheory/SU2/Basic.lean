@@ -14,93 +14,112 @@ import TauCeti.Algebra.Group.Subgroup.Centralizer
 import TauCeti.LinearAlgebra.Matrix.Adjugate.FinTwo
 public import TauCeti.LinearAlgebra.UnitaryGroup
 public import TauCeti.Topology.Algebra.UnitaryGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `SU(2)` and its maximal torus
+# $`\operatorname{SU}(2)` and its maximal torus
 
-`SU(2)` is `Matrix.specialUnitaryGroup (Fin 2) ℂ`, the basic example of a compact non-abelian
-group. Its compactness and topological group structure come from
-`TauCeti/Topology/Algebra/UnitaryGroup.lean`, where they are proved for every special unitary
-matrix group; Hausdorffness is inherited from the ambient matrix topology, `SU(2)` carrying the
-subtype topology.
+$`\operatorname{SU}(2)` is {lean}`Matrix.specialUnitaryGroup (Fin 2) ℂ`, the basic example of a
+compact non-abelian group. Its compactness and topological group structure come from
+{module}`TauCeti.Topology.Algebra.UnitaryGroup`, where they are proved for every special unitary
+matrix group; Hausdorffness is inherited from the ambient matrix topology, $`\operatorname{SU}(2)`
+carrying the subtype topology.
 
-This file builds the **maximal torus** `T ⊂ SU(2)`, the diagonal circle subgroup
+This file builds the *maximal torus* $`T \subset \operatorname{SU}(2)`, the diagonal circle subgroup
 
-`T = { diag (z, z⁻¹) : |z| = 1 }`,
+$`T = \{ \operatorname{diag}(z, z^{-1}) : |z| = 1 \}`,
 
-and identifies it with Mathlib's `Circle` as a topological group. Three facts pin it down:
+and identifies it with Mathlib's {name}`Circle` as a topological group. Three facts pin it down:
 
-* `TauCeti.SU2.mem_torus_iff`: an element of `SU(2)` lies in `T` exactly when it is diagonal, so
-  `T` really is *the* diagonal subgroup and not merely some circle inside `SU(2)`;
-* `TauCeti.SU2.centralizer_torus`: `T` is its own centralizer, whence
-  `TauCeti.SU2.eq_torus_of_isMulCommutative`: `T` is a maximal abelian subgroup, which is what earns
-  it the name "maximal torus";
-* `TauCeti.SU2.mem_torus_iff_exists_torusExp`: every element of `T` is `diag (e^{iθ}, e^{-iθ})`,
-  the parametrisation the Weyl integration and character formulas for `SU(2)` are stated in.
+* {forward}`TauCeti.SU2.mem_torus_iff`: an element of $`\operatorname{SU}(2)` lies in $`T` exactly
+  when it is diagonal, so $`T` really is _the_ diagonal subgroup and not merely some circle inside
+  $`\operatorname{SU}(2)`;
+* {forward}`TauCeti.SU2.centralizer_torus`: $`T` is its own centralizer, whence
+  {forward}`TauCeti.SU2.eq_torus_of_isMulCommutative`: $`T` is a maximal abelian subgroup, which is
+  what earns it the name "maximal torus";
+* {forward}`TauCeti.SU2.mem_torus_iff_exists_torusExp`: every element of $`T` is
+  $`\operatorname{diag}(e^{i\theta}, e^{-i\theta})`, the parametrisation the Weyl integration and
+  character formulas for $`\operatorname{SU}(2)` are stated in.
 
-The centralizer computation is run at a *single* well-chosen torus element: already
-`TauCeti.SU2.centralizer_torusHom` says that `diag (z, z⁻¹)` with `z² ≠ 1` has centralizer exactly
-`T`. Together with `TauCeti.SU2.eq_or_eq_inv_of_conj_torusHom`, which says that conjugating a torus
-element back into `T` can only return it or its inverse, this is the rigidity that the Weyl group
-of `SU(2)` is computed from in `TauCeti/RepresentationTheory/SU2/Weyl/Basic.lean`.
+The centralizer computation is run at a _single_ well-chosen torus element: already
+{forward}`TauCeti.SU2.centralizer_torusHom` says that $`\operatorname{diag}(z, z^{-1})` with
+$`z^2 \ne 1` has centralizer exactly $`T`. Together with
+{forward}`TauCeti.SU2.eq_or_eq_inv_of_conj_torusHom`, which says that conjugating a torus element
+back into $`T` can only return it or its inverse, this is the rigidity that the Weyl group of
+$`\operatorname{SU}(2)` is computed from in
+{module -checked}`TauCeti.RepresentationTheory.SU2.Weyl.Basic`.
 
-It also records the structural identity `TauCeti.SU2.coe_add_star`: an element of `SU(2)` and its
-conjugate transpose add up to `(tr g) • 1`, so the Hermitian part of an element of `SU(2)` is a
-scalar matrix; tracing it shows the trace is real (`TauCeti.SU2.isSelfAdjoint_trace`). Conjugate
-elements have the same trace (`TauCeti.SU2.trace_eq_of_isConj`). On the torus the trace is
-`TauCeti.SU2.trace_torusMatrix`: `tr (diag (z, z⁻¹)) = z + z⁻¹`, in the angle parametrisation
-`TauCeti.SU2.trace_torusExp`: `tr (diag (e^{iθ}, e^{-iθ})) = 2 cos θ`, and
-`TauCeti.SU2.eq_or_eq_inv_of_trace_torusMatrix_eq` says that this value determines `z` up to
-inversion. That the trace is a *complete* conjugacy invariant is proved in
-`TauCeti/RepresentationTheory/SU2/ConjugacyClasses.lean`.
+It also records the structural identity {forward}`TauCeti.SU2.coe_add_star`: an element of
+$`\operatorname{SU}(2)` and its conjugate transpose add up to $`(tr g) \cdot 1`, so the Hermitian
+part of an element of $`\operatorname{SU}(2)` is a scalar matrix; tracing it shows the trace is real
+({forward}`TauCeti.SU2.isSelfAdjoint_trace`). Conjugate elements have the same trace
+({forward}`TauCeti.SU2.trace_eq_of_isConj`). On the torus the trace is
+{forward}`TauCeti.SU2.trace_torusMatrix`: $`tr(\operatorname{diag}(z, z^{-1})) = z + z^{-1}`, in the
+angle parametrisation {forward}`TauCeti.SU2.trace_torusExp`:
+$`\operatorname{tr}(\operatorname{diag}(e^{i\theta}, e^{-i\theta})) = 2 \cos \theta`, and
+{forward}`TauCeti.SU2.eq_or_eq_inv_of_trace_torusMatrix_eq` says that this value determines $`z` up
+to inversion. That the trace is a _complete_ conjugacy invariant is proved in
+{module -checked}`TauCeti.RepresentationTheory.SU2.ConjugacyClasses`.
 
 ## Main definitions
 
-* `TauCeti.SU2`: the group `SU(2)`.
-* `TauCeti.SU2.torusHom`: the circle parametrisation `z ↦ diag (z, z⁻¹)` of the maximal torus.
-* `TauCeti.SU2.torus`: the maximal torus of `SU(2)`, the range of `torusHom`.
-* `TauCeti.SU2.torusContinuousMulEquiv`: the isomorphism of topological groups `Circle ≃ₜ* T`.
-* `TauCeti.SU2.torusExp`: the torus element `diag (e^{iθ}, e^{-iθ})`.
-* `TauCeti.SU2.ofPair a b h`: the element `[[a, b], [-conj b, conj a]]` for `|a|² + |b|² = 1`.
+* {forward}`TauCeti.SU2`: the group $`\operatorname{SU}(2)`.
+* {forward}`TauCeti.SU2.torusHom`: the circle parametrisation
+  $`z \mapsto \operatorname{diag}(z, z^{-1})` of the maximal torus.
+* {forward}`TauCeti.SU2.torus`: the maximal torus of $`\operatorname{SU}(2)`, the range of
+  {forward (full := TauCeti.SU2.torusHom)}`torusHom`.
+* {forward}`TauCeti.SU2.torusContinuousMulEquiv`: the isomorphism of topological groups
+  $`\operatorname{Circle} \simeq_{t*} T`.
+* {forward}`TauCeti.SU2.torusExp`: the torus element
+  $`\operatorname{diag}(e^{i\theta}, e^{-i\theta})`.
+* {forward_lean}`TauCeti.SU2.ofPair a b h`: the element
+  $`[[a, b], [-\operatorname{conj}(b), \operatorname{conj}(a)]]` for $`|a|^2 + |b|^2 = 1`.
 
 ## Elements from their top row
 
-The lower row of an element of `SU(2)` is `(-conj b, conj a)` for its top row `(a, b)`
-(`TauCeti.SU2.coe_eq_fin_two_topRow`), so an element is determined by its top row
-(`TauCeti.SU2.eq_of_topRow_eq`), the top row satisfies `|a|² + |b|² = 1`
-(`TauCeti.SU2.normSq_apply_zero_zero_add_normSq_apply_zero_one`,
-`TauCeti.SU2.norm_apply_zero_zero_sq_add_norm_apply_zero_one_sq`), and every element is
-`ofPair` of its top row (`TauCeti.SU2.ofPair_topRow`).
+The lower row of an element of $`\operatorname{SU}(2)` is
+$`(-\operatorname{conj}(b), \operatorname{conj}(a))` for its top row $`(a, b)`
+({forward}`TauCeti.SU2.coe_eq_fin_two_topRow`), so an element is determined by its top row
+({forward}`TauCeti.SU2.eq_of_topRow_eq`), the top row satisfies $`|a|^2 + |b|^2 = 1`
+({forward}`TauCeti.SU2.normSq_apply_zero_zero_add_normSq_apply_zero_one`,
+{forward}`TauCeti.SU2.norm_apply_zero_zero_sq_add_norm_apply_zero_one_sq`), and every element is
+{forward (full := TauCeti.SU2.ofPair)}`ofPair` of its top row
+({forward}`TauCeti.SU2.ofPair_topRow`).
 
-The top-row API and `ofPair` are adapted from lean-SFVK
-(<https://github.com/bjbraams/lean-SFVK>), `SFVK/SU2/Basic/Coordinates.lean` and
-`SFVK/SU2/Coordinates.lean`.
+The top-row API and {forward (full := TauCeti.SU2.ofPair)}`ofPair` are adapted from lean-SFVK
+({url}`https://github.com/bjbraams/lean-SFVK`),
+[SFVK/SU2/Basic/Coordinates.lean](https://github.com/bjbraams/lean-SFVK/blob/main/SFVK/SU2/Basic/Coordinates.lean) and
+[SFVK/SU2/Coordinates.lean](https://github.com/bjbraams/lean-SFVK/blob/main/SFVK/SU2/Coordinates.lean).
 -/
 
 public section
 
 namespace TauCeti
 
-/-- `SU(2)`, the special unitary group of `2 × 2` complex matrices. It is a compact Hausdorff
-topological group: the compactness and topological group instances come from
-`TauCeti/Topology/Algebra/UnitaryGroup.lean`, and Hausdorffness from the ambient matrix
-topology. -/
+/-- $`\operatorname{SU}(2)`, the special unitary group of $`2 \times 2` complex matrices. It is a
+compact Hausdorff topological group: the compactness and topological group instances come from
+{module}`TauCeti.Topology.Algebra.UnitaryGroup`, and Hausdorffness from the ambient matrix topology.
+-/
 abbrev SU2 : Type := Matrix.specialUnitaryGroup (Fin 2) ℂ
 
 namespace SU2
 
-/-- An element of `SU(2)` and its conjugate transpose add up to `(tr g) • 1`: the conjugate
-transpose of `g` is its adjugate, and a `2 × 2` matrix plus its adjugate is the trace times the
-identity. Equivalently, the Hermitian part of `g` is a scalar matrix. -/
+/-- An element of $`\operatorname{SU}(2)` and its conjugate transpose add up to $`(tr g) \cdot 1`:
+the conjugate transpose of {lean}`g` is its adjugate, and a $`2 \times 2` matrix plus its adjugate
+is the trace times the identity. Equivalently, the Hermitian part of {lean}`g` is a scalar matrix.
+-/
 theorem coe_add_star (g : SU2) :
     (g : Matrix (Fin 2) (Fin 2) ℂ) + star (g : Matrix (Fin 2) (Fin 2) ℂ)
       = Matrix.trace (g : Matrix (Fin 2) (Fin 2) ℂ) • 1 := by
   simp [Matrix.specialUnitaryGroup.star_eq_adjugate,
     Matrix.adjugate_fin_two_eq_trace_smul_one_sub]
 
-/-- **The trace of an element of `SU(2)` is real.** Taking traces in
-`TauCeti.SU2.coe_add_star`, `g + g* = (tr g) • 1`, gives `tr g + conj (tr g)` on the left and
-`2 tr g` on the right. -/
+/-- *The trace of an element of $`\operatorname{SU}(2)` is real.* Taking traces in
+{name}`TauCeti.SU2.coe_add_star`, $`g + g^* = (tr g) \cdot 1`, gives
+$`\operatorname{tr} g + \operatorname{conj}(\operatorname{tr} g)` on the left and
+$`2 \operatorname{tr} g` on the right. -/
 theorem isSelfAdjoint_trace (g : SU2) :
     IsSelfAdjoint (Matrix.trace (g : Matrix (Fin 2) (Fin 2) ℂ)) := by
   have h := congrArg Matrix.trace (coe_add_star g)
@@ -109,7 +128,7 @@ theorem isSelfAdjoint_trace (g : SU2) :
   rw [isSelfAdjoint_iff]
   linear_combination h
 
-/-- Conjugate elements of `SU(2)` have the same trace. -/
+/-- Conjugate elements of $`\operatorname{SU}(2)` have the same trace. -/
 theorem trace_eq_of_isConj {g h : SU2} (hgh : IsConj g h) :
     Matrix.trace (g : Matrix (Fin 2) (Fin 2) ℂ)
       = Matrix.trace (h : Matrix (Fin 2) (Fin 2) ℂ) := by
@@ -119,9 +138,10 @@ theorem trace_eq_of_isConj {g h : SU2} (hgh : IsConj g h) :
     (Matrix.trace_units_conj (Units.map (Submonoid.subtype _) (toUnits u))
       (g : Matrix (Fin 2) (Fin 2) ℂ)).symm
 
-/-! ### The diagonal matrices `diag (z, z⁻¹)` -/
+/-! ### The diagonal matrices $`\operatorname{diag}(z, z^{-1})` -/
 
-/-- The diagonal matrix `diag (z, z⁻¹)` attached to a point `z` of the unit circle. -/
+/-- The diagonal matrix $`\operatorname{diag}(z, z^{-1})` attached to a point {lean}`z` of the unit
+circle. -/
 noncomputable def torusMatrix (z : Circle) : Matrix (Fin 2) (Fin 2) ℂ :=
   Matrix.diagonal ![(z : ℂ), ((z : ℂ))⁻¹]
 
@@ -156,7 +176,8 @@ theorem torusMatrix_mul (z w : Circle) :
   ext i
   fin_cases i <;> simp [mul_comm]
 
-/-- Negating the point of the circle negates the torus matrix: `diag (-z, (-z)⁻¹) = -diag (z, z⁻¹)`.
+/-- Negating the point of the circle negates the torus matrix:
+$`\operatorname{diag}(-z, (-z)^{-1}) = -\operatorname{diag}(z, z^{-1})`.
 -/
 @[simp]
 theorem torusMatrix_neg (z : Circle) : torusMatrix (-z) = -torusMatrix z := by
@@ -171,7 +192,7 @@ theorem star_torusMatrix (z : Circle) : star (torusMatrix z) = torusMatrix z⁻�
   ext i
   fin_cases i <;> simp [hz]
 
-/-- The trace of the torus matrix `diag (z, z⁻¹)` is `z + z⁻¹`. -/
+/-- The trace of the torus matrix $`\operatorname{diag}(z, z^{-1})` is $`z + z^{-1}`. -/
 @[simp]
 theorem trace_torusMatrix (z : Circle) :
     (torusMatrix z).trace = (z : ℂ) + ((z : ℂ))⁻¹ := by
@@ -198,7 +219,9 @@ theorem continuous_torusMatrix : Continuous torusMatrix := by
 
 /-! ### The maximal torus -/
 
-/-- The circle parametrisation `z ↦ diag (z, z⁻¹)` of the maximal torus of `SU(2)`. -/
+/-- The circle parametrisation $`z \mapsto \operatorname{diag}(z, z^{-1})` of the maximal torus of
+$`\operatorname{SU}(2)`.
+-/
 noncomputable def torusHom : Circle →* SU2 where
   toFun z := ⟨torusMatrix z, torusMatrix_mem z⟩
   map_one' := Subtype.ext torusMatrix_one
@@ -212,26 +235,27 @@ theorem coe_torusHom (z : Circle) : (torusHom z : Matrix (Fin 2) (Fin 2) ℂ) = 
 theorem continuous_torusHom : Continuous torusHom :=
   continuous_induced_rng.mpr continuous_torusMatrix
 
-/-- The **maximal torus** of `SU(2)`: the diagonal circle subgroup. -/
+/-- The *maximal torus* of $`\operatorname{SU}(2)`: the diagonal circle subgroup. -/
 noncomputable def torus : Subgroup SU2 := torusHom.range
 
 theorem torusHom_mem_torus (z : Circle) : torusHom z ∈ torus := ⟨z, rfl⟩
 
-/-- The maximal torus of `SU(2)` is connected: it is the image of the circle under the continuous
-map `TauCeti.SU2.torusHom`. -/
+/-- The maximal torus of $`\operatorname{SU}(2)` is connected: it is the image of the circle under
+the continuous map {name}`TauCeti.SU2.torusHom`. -/
 theorem isConnected_torus : IsConnected (torus : Set SU2) := by
   rw [torus, MonoidHom.coe_range]
   exact isConnected_range continuous_torusHom
 
-/-- An element of `SU(2)` lies in the maximal torus exactly when it is `diag (z, z⁻¹)` for a point
-`z` of the unit circle. This is the definition of `TauCeti.SU2.torus` as a range, restated as the
-membership lemma that puts a hand on the circle parameter of a torus element. -/
+/-- An element of $`\operatorname{SU}(2)` lies in the maximal torus exactly when it is
+$`\operatorname{diag}(z, z^{-1})` for a point $`z` of the unit circle. This is the definition of
+{name}`TauCeti.SU2.torus` as a range, restated as the membership lemma that puts a hand on the
+circle parameter of a torus element. -/
 theorem mem_torus_iff_exists_torusHom {g : SU2} : g ∈ torus ↔ ∃ z : Circle, torusHom z = g :=
   torusHom.mem_range
 
-/-- An element of `SU(2)` lies in the maximal torus exactly when it is a diagonal matrix: unitarity
-makes the `(0, 0)` entry a point of the unit circle, and the determinant condition then forces the
-`(1, 1)` entry to be its inverse. -/
+/-- An element of $`\operatorname{SU}(2)` lies in the maximal torus exactly when it is a diagonal
+matrix: unitarity makes the $`(0, 0)` entry a point of the unit circle, and the determinant
+condition then forces the $`(1, 1)` entry to be its inverse. -/
 @[simp]
 theorem mem_torus_iff {g : SU2} :
     g ∈ torus ↔ Matrix.IsDiag (g : Matrix (Fin 2) (Fin 2) ℂ) := by
@@ -271,18 +295,19 @@ theorem torusHom_injective : Function.Injective torusHom := fun z w h => by
   have h00 := congrArg (fun g : SU2 => (g : Matrix (Fin 2) (Fin 2) ℂ) 0 0) h
   exact Circle.ext (by simpa using h00)
 
-/-- The circle parameter `-1` gives the central element `-1` of `SU(2)`. -/
+/-- The circle parameter $`-1` gives the central element $`-1` of $`\operatorname{SU}(2)`. -/
 theorem coe_torusHom_neg_one : (torusHom (-1) : Matrix (Fin 2) (Fin 2) ℂ) = -1 := by
   rw [coe_torusHom, torusMatrix_neg, torusMatrix_one]
 
-/-- The central element `-1 = torusHom (-1)` of `SU(2)` has order two. -/
+/-- The central element $`-1 = \operatorname{torusHom}(-1)` of $`\operatorname{SU}(2)` has order
+two. -/
 theorem orderOf_torusHom_neg_one : orderOf (torusHom (-1)) = 2 := by
   rw [orderOf_injective torusHom torusHom_injective,
     ← orderOf_injective Circle.coeHom Subtype.coe_injective]
   -- `Circle.coeHom (-1)` is `-1 : ℂ` by definition.
   exact orderOf_neg_one.trans (by simp)
 
-/-- The maximal torus of `SU(2)` *is* the circle group, as a topological group. -/
+/-- The maximal torus of $`\operatorname{SU}(2)` _is_ the circle group, as a topological group. -/
 noncomputable def torusContinuousMulEquiv : Circle ≃ₜ* torus where
   __ := MonoidHom.ofInjective torusHom_injective
   continuous_toFun := continuous_torusHom.subtype_mk _
@@ -298,8 +323,9 @@ instance : CompactSpace torus := torusContinuousMulEquiv.toHomeomorph.compactSpa
 theorem torusContinuousMulEquiv_apply (z : Circle) :
     (torusContinuousMulEquiv z : SU2) = torusHom z := (rfl)
 
-/-- The inverse of `torusContinuousMulEquiv` reads off the circle parameter of an element of the
-maximal torus: it is the point of `Circle` that `torusHom` sends back to that element. -/
+/-- The inverse of {name}`torusContinuousMulEquiv` reads off the circle parameter of an element of
+the maximal torus: it is the point of {name}`Circle` that {name}`torusHom` sends back to that
+element. -/
 @[simp]
 theorem torusHom_torusContinuousMulEquiv_symm (g : torus) :
     torusHom (torusContinuousMulEquiv.symm g) = (g : SU2) :=
@@ -314,9 +340,10 @@ instance : IsMulCommutative torus :=
 /-! ### Maximality -/
 
 /-- The imaginary unit as a point of the unit circle. The torus element it names,
-`diag (i, -i)`, is the one the centralizer of the maximal torus is computed at: it is the
-simplest `z` with `z² ≠ 1`, which is exactly what `TauCeti.SU2.centralizer_torusHom` asks for. It
-is a proof witness, not `SU(2)` API, so it stays local to this file. -/
+$`\operatorname{diag}(i, -i)`, is the one the centralizer of the maximal torus is computed at: it is
+the simplest $`z` with $`z^2 \ne 1`, which is exactly what
+{forward}`TauCeti.SU2.centralizer_torusHom` asks for. It is a proof witness, not
+$`\operatorname{SU}(2)` API, so it stays local to this file. -/
 private def circleI : Circle := ⟨Complex.I, mem_sphere_zero_iff_norm.mpr (by simp)⟩
 
 private theorem coe_circleI : (circleI : ℂ) = Complex.I := (rfl)
@@ -325,10 +352,11 @@ private theorem circleI_sq_ne_one : (circleI : ℂ) ^ 2 ≠ 1 := by
   rw [coe_circleI, Complex.I_sq]
   norm_num
 
-/-- **An element of `SU(2)` commuting with a single torus element `diag (z, z⁻¹)` with `z² ≠ 1`
-already lies in the maximal torus.** Reading off the off-diagonal entries of
-`diag (z, z⁻¹) g = g diag (z, z⁻¹)` gives `g₀₁ (z - z⁻¹) = 0` and `g₁₀ (z⁻¹ - z) = 0`, and
-`z² ≠ 1` gives `z ≠ z⁻¹` (`TauCeti.sub_inv_eq_zero_iff`). -/
+/-- *An element of $`\operatorname{SU}(2)` commuting with a single torus element
+$`\operatorname{diag}(z, z^{-1})` with $`z^2 \ne 1` already lies in the maximal torus.* Reading off
+the off-diagonal entries of $`\operatorname{diag}(z, z^{-1}) g = g \operatorname{diag}(z, z^{-1})`
+gives $`g_{01} (z - z^{-1}) = 0` and $`g_{10} (z^{-1} - z) = 0`, and $`z^2 \ne 1` gives
+$`z \ne z^{-1}` ({name}`TauCeti.sub_inv_eq_zero_iff`). -/
 theorem mem_torus_of_commute_torusHom {z : Circle} (hz : (z : ℂ) ^ 2 ≠ 1) {g : SU2}
     (h : torusHom z * g = g * torusHom z) : g ∈ torus := by
   have hsub : (z : ℂ) - ((z : ℂ))⁻¹ ≠ 0 := (sub_inv_eq_zero_iff z.coe_ne_zero).not.mpr hz
@@ -355,9 +383,9 @@ theorem mem_torus_of_commute_torusHom {z : Circle} (hz : (z : ℂ) ^ 2 ≠ 1) {g
   refine mem_torus_iff.mpr fun i j hij => ?_
   fin_cases i <;> fin_cases j <;> simp_all
 
-/-- **A single torus element `diag (z, z⁻¹)` with `z² ≠ 1` already has centralizer the maximal
-torus.** This sharpens `TauCeti.SU2.centralizer_torus`, which centralizes the whole of `T` rather
-than one well-chosen element of it. -/
+/-- *A single torus element $`\operatorname{diag}(z, z^{-1})` with $`z^2 \ne 1` already has
+centralizer the maximal torus.* This sharpens {forward}`TauCeti.SU2.centralizer_torus`, which
+centralizes the whole of $`T` rather than one well-chosen element of it. -/
 theorem centralizer_torusHom {z : Circle} (hz : (z : ℂ) ^ 2 ≠ 1) :
     Subgroup.centralizer ({torusHom z} : Set SU2) = torus := by
   refine le_antisymm (fun g hg => ?_) (fun g hg => ?_)
@@ -367,16 +395,16 @@ theorem centralizer_torusHom {z : Circle} (hz : (z : ℂ) ^ 2 ≠ 1) :
     rintro h rfl
     rw [← map_mul, ← map_mul, mul_comm]
 
-/-- **The maximal torus contains a regular element**: some single element `diag (z, z⁻¹)` of `T`
-has centralizer exactly `T`. This is `TauCeti.SU2.centralizer_torusHom` at a point of the circle
-satisfying its rigidity hypothesis `z² ≠ 1`; the particular witness, `z = i`, is a proof detail of
-this file, and a downstream computation that must detect `T` by a single element needs only the
-existence. -/
+/-- *The maximal torus contains a regular element*: some single element
+$`\operatorname{diag}(z, z^{-1})` of $`T` has centralizer exactly $`T`. This is
+{name}`TauCeti.SU2.centralizer_torusHom` at a point of the circle satisfying its rigidity hypothesis
+$`z^2 \ne 1`; the particular witness, $`z = i`, is a proof detail of this file, and a downstream
+computation that must detect $`T` by a single element needs only the existence. -/
 theorem exists_centralizer_torusHom_eq_torus :
     ∃ z : Circle, Subgroup.centralizer ({torusHom z} : Set SU2) = torus :=
   ⟨circleI, centralizer_torusHom circleI_sq_ne_one⟩
 
-/-- The maximal torus is its own centralizer in `SU(2)`. -/
+/-- The maximal torus is its own centralizer in $`\operatorname{SU}(2)`. -/
 theorem centralizer_torus : Subgroup.centralizer (torus : Set SU2) = torus := by
   refine le_antisymm (fun g hg => ?_) (fun g hg => ?_)
   · -- `g` commutes with `diag (i, -i)`, whose centralizer is already the torus.
@@ -387,17 +415,17 @@ theorem centralizer_torus : Subgroup.centralizer (torus : Set SU2) = torus := by
     obtain ⟨z, rfl⟩ := hg
     rw [← map_mul, ← map_mul, mul_comm]
 
-/-- The maximal torus is a maximal abelian subgroup of `SU(2)`: a commutative subgroup containing
-it is equal to it. -/
+/-- The maximal torus is a maximal abelian subgroup of $`\operatorname{SU}(2)`: a commutative
+subgroup containing it is equal to it. -/
 theorem eq_torus_of_isMulCommutative {H : Subgroup SU2} [IsMulCommutative H] (hH : torus ≤ H) :
     H = torus :=
   Subgroup.eq_of_centralizer_eq_self_of_le_of_isMulCommutative centralizer_torus hH
 
 /-! ### Conjugating a torus element back into the torus -/
 
-/-- **The trace separates the torus elements up to inversion:** `z` and `z⁻¹` are the only two
-points of the circle at which `diag (z, z⁻¹)` has a given trace, being the two roots of
-`X² - (z + z⁻¹) X + 1`. -/
+/-- *The trace separates the torus elements up to inversion:* {lean}`z` and $`z^{-1}` are the only
+two points of the circle at which $`\operatorname{diag}(z, z^{-1})` has a given trace, being the two
+roots of $`X^2 - (z + z^{-1}) X + 1`. -/
 theorem eq_or_eq_inv_of_trace_torusMatrix_eq {z w : Circle}
     (h : (torusMatrix w).trace = (torusMatrix z).trace) : w = z ∨ w = z⁻¹ := by
   rw [trace_torusMatrix, trace_torusMatrix] at h
@@ -405,9 +433,9 @@ theorem eq_or_eq_inv_of_trace_torusMatrix_eq {z w : Circle}
   · exact Or.inl (Circle.ext hc)
   · exact Or.inr (Circle.ext (by rw [Circle.coe_inv]; exact hc))
 
-/-- **Conjugating a torus element back into the maximal torus returns it or its inverse.**
-Conjugation preserves the trace (`TauCeti.SU2.trace_eq_of_isConj`), and the trace separates torus
-elements up to inversion (`TauCeti.SU2.eq_or_eq_inv_of_trace_torusMatrix_eq`). -/
+/-- *Conjugating a torus element back into the maximal torus returns it or its inverse.* Conjugation
+preserves the trace ({name}`TauCeti.SU2.trace_eq_of_isConj`), and the trace separates torus elements
+up to inversion ({name}`TauCeti.SU2.eq_or_eq_inv_of_trace_torusMatrix_eq`). -/
 theorem eq_or_eq_inv_of_conj_torusHom {z w : Circle} {g : SU2}
     (h : g * torusHom z * g⁻¹ = torusHom w) : w = z ∨ w = z⁻¹ :=
   eq_or_eq_inv_of_trace_torusMatrix_eq
@@ -415,11 +443,13 @@ theorem eq_or_eq_inv_of_conj_torusHom {z w : Circle} {g : SU2}
 
 /-! ### The angle parametrisation -/
 
-/-- The torus element `diag (e^{iθ}, e^{-iθ})` of `SU(2)`. -/
+/-- The torus element $`\operatorname{diag}(e^{i\theta}, e^{-i\theta})` of $`\operatorname{SU}(2)`.
+-/
 noncomputable def torusExp (θ : ℝ) : SU2 := torusHom (Circle.exp θ)
 
-/-- Unfolding lemma for `TauCeti.SU2.torusExp`: it is `torusHom (Circle.exp θ)`. Since `torusExp`
-is not `@[expose]`d, this is how lemmas about `torusHom` are brought to bear on it. -/
+/-- Unfolding lemma for {name}`TauCeti.SU2.torusExp`: it is {lean}`torusHom (Circle.exp θ)`. Since
+{name}`torusExp` is not {attr}`@[expose]`d, this is how lemmas about {name}`torusHom` are brought to
+bear on it. -/
 theorem torusExp_def (θ : ℝ) : torusExp θ = torusHom (Circle.exp θ) := (rfl)
 
 @[simp]
@@ -431,15 +461,17 @@ theorem coe_torusExp (θ : ℝ) :
   ext i
   fin_cases i <;> simp [← Complex.exp_neg]
 
-/-- `torusExp π = diag(e^{iπ}, e^{-iπ})` is the matrix `-1`. -/
+/-- $`\operatorname{torusExp}(\pi) = \operatorname{diag}(e^{i\pi}, e^{-i\pi})` is the matrix $`-1`.
+-/
 theorem coe_torusExp_pi : (torusExp Real.pi : Matrix (Fin 2) (Fin 2) ℂ) = -1 := by
   rw [coe_torusExp]
   ext i j
   fin_cases i <;> fin_cases j <;> simp [Complex.exp_neg, Complex.exp_pi_mul_I]
 
-/-- The trace of the torus element `diag (e^{iθ}, e^{-iθ})` is `2 cos θ`. This is not a `simp`
-lemma: `TauCeti.SU2.coe_torusExp` already rewrites the underlying matrix to a diagonal one, so its
-left-hand side is not in simp-normal form. -/
+/-- The trace of the torus element $`\operatorname{diag}(e^{i\theta}, e^{-i\theta})` is
+$`2 \cos \theta`. This is not a {tactic}`simp` lemma: {name}`TauCeti.SU2.coe_torusExp` already
+rewrites the underlying matrix to a diagonal one, so its left-hand side is not in simp-normal form.
+-/
 theorem trace_torusExp (θ : ℝ) :
     Matrix.trace ((torusExp θ : SU2) : Matrix (Fin 2) (Fin 2) ℂ) = 2 * (Real.cos θ : ℂ) := by
   -- `TauCeti.SU2.coe_torusExp` reduces the trace to `e^{iθ} + e^{-iθ}`, which is `Complex.two_cos`.
@@ -458,8 +490,8 @@ theorem torusExp_zero : torusExp 0 = 1 := by rw [torusExp, Circle.exp_zero, map_
 theorem torusExp_neg (θ : ℝ) : torusExp (-θ) = (torusExp θ)⁻¹ :=
   eq_inv_of_mul_eq_one_left (by rw [← torusExp_add, neg_add_cancel, torusExp_zero])
 
-/-- The torus element `diag (e^{iθ}, e^{-iθ})` is the identity exactly when `θ` is an integer
-multiple of `2π`. -/
+/-- The torus element $`\operatorname{diag}(e^{i\theta}, e^{-i\theta})` is the identity exactly when
+{lean}`θ` is an integer multiple of $`2\pi`. -/
 theorem torusExp_eq_one_iff {θ : ℝ} : torusExp θ = 1 ↔ ∃ n : ℤ, θ = n * (2 * Real.pi) := by
   rw [torusExp, ← map_one torusHom, torusHom_injective.eq_iff, Circle.exp_eq_one]
 
@@ -468,7 +500,8 @@ theorem continuous_torusExp : Continuous torusExp :=
   (continuous_torusHom.comp Circle.exp.continuous).congr fun θ => by
     rw [Function.comp_apply, torusExp]
 
-/-- Every element of the maximal torus is `diag (e^{iθ}, e^{-iθ})` for some angle `θ`. -/
+/-- Every element of the maximal torus is $`\operatorname{diag}(e^{i\theta}, e^{-i\theta})` for some
+angle $`\theta`. -/
 theorem mem_torus_iff_exists_torusExp {g : SU2} : g ∈ torus ↔ ∃ θ : ℝ, g = torusExp θ := by
   constructor
   · rintro ⟨z, rfl⟩
@@ -484,8 +517,8 @@ section TopRow
 open Complex
 open scoped ComplexConjugate
 
-/-- The element `[[a, b], [-conj b, conj a]]` of `SU(2)` defined by a pair with
-`|a|² + |b|² = 1`. -/
+/-- The element {lean}`[[a, b], [-conj b, conj a]]` of $`\operatorname{SU}(2)` defined by a pair
+with $`|a|^2 + |b|^2 = 1`. -/
 def ofPair (a b : ℂ) (h : normSq a + normSq b = 1) : SU2 :=
   ⟨!![a, b; -conj b, conj a], by
     have hdet : (!![a, b; -conj b, conj a] : Matrix (Fin 2) (Fin 2) ℂ).det = 1 := by
@@ -500,19 +533,19 @@ def ofPair (a b : ℂ) (h : normSq a + normSq b = 1) : SU2 :=
     refine Matrix.mem_specialUnitaryGroup_iff.mpr ⟨Matrix.mem_unitaryGroup_iff.mpr ?_, hdet⟩
     rw [hstar, Matrix.mul_adjugate, hdet, one_smul]⟩
 
-/-- The entries of `ofPair a b h`. -/
+/-- The entries of {lean}`ofPair a b h`. -/
 @[simp]
 theorem coe_ofPair (a b : ℂ) (h : normSq a + normSq b = 1) :
     (ofPair a b h : Matrix (Fin 2) (Fin 2) ℂ) = !![a, b; -conj b, conj a] :=
   (rfl)
 
-/-- The pair `(1, 0)` gives the identity. -/
+/-- The pair $`(1, 0)` gives the identity. -/
 @[simp]
 theorem ofPair_one_zero : ofPair 1 0 (by simp) = 1 := by
   apply Subtype.ext
   rw [coe_ofPair, map_one, map_zero, neg_zero, OneMemClass.coe_one, Matrix.one_fin_two]
 
-/-- The lower row of an element of `SU(2)` is determined by its top row. -/
+/-- The lower row of an element of $`\operatorname{SU}(2)` is determined by its top row. -/
 theorem coe_eq_fin_two_topRow (g : SU2) :
     (g : Matrix (Fin 2) (Fin 2) ℂ) =
       !![(g : Matrix (Fin 2) (Fin 2) ℂ) 0 0, (g : Matrix (Fin 2) (Fin 2) ℂ) 0 1;
@@ -521,15 +554,15 @@ theorem coe_eq_fin_two_topRow (g : SU2) :
   ext i j
   fin_cases i <;> fin_cases j <;> simp [ha, hb]
 
-/-- **Top-row extensionality.** An element of `SU(2)` is determined by its top row. -/
+/-- *Top-row extensionality.* An element of $`\operatorname{SU}(2)` is determined by its top row. -/
 theorem eq_of_topRow_eq {g h : SU2}
     (ha : (g : Matrix (Fin 2) (Fin 2) ℂ) 0 0 = (h : Matrix (Fin 2) (Fin 2) ℂ) 0 0)
     (hb : (g : Matrix (Fin 2) (Fin 2) ℂ) 0 1 = (h : Matrix (Fin 2) (Fin 2) ℂ) 0 1) : g = h := by
   apply Subtype.ext
   rw [coe_eq_fin_two_topRow g, coe_eq_fin_two_topRow h, ha, hb]
 
-/-- **Top-row normalization.** The two top entries of an element of `SU(2)` satisfy
-`|a|² + |b|² = 1`. -/
+/-- *Top-row normalization.* The two top entries of an element of $`\operatorname{SU}(2)` satisfy
+$`|a|^2 + |b|^2 = 1`. -/
 theorem normSq_apply_zero_zero_add_normSq_apply_zero_one (g : SU2) :
     normSq ((g : Matrix (Fin 2) (Fin 2) ℂ) 0 0) + normSq ((g : Matrix (Fin 2) (Fin 2) ℂ) 0 1) =
       1 := by
@@ -538,13 +571,15 @@ theorem normSq_apply_zero_zero_add_normSq_apply_zero_one (g : SU2) :
   rw [Matrix.det_fin_two_of, mul_neg, sub_neg_eq_add, mul_conj, mul_conj] at hd
   exact_mod_cast hd
 
-/-- The two top entries of an element of `SU(2)` have squared norms summing to one. -/
+/-- The two top entries of an element of $`\operatorname{SU}(2)` have squared norms summing to one.
+-/
 theorem norm_apply_zero_zero_sq_add_norm_apply_zero_one_sq (g : SU2) :
     ‖(g : Matrix (Fin 2) (Fin 2) ℂ) 0 0‖ ^ 2 + ‖(g : Matrix (Fin 2) (Fin 2) ℂ) 0 1‖ ^ 2 = 1 := by
   rw [← normSq_eq_norm_sq, ← normSq_eq_norm_sq]
   exact normSq_apply_zero_zero_add_normSq_apply_zero_one g
 
-/-- **Reconstruction from the top row.** Every element of `SU(2)` is `ofPair` of its top row. -/
+/-- *Reconstruction from the top row.* Every element of $`\operatorname{SU}(2)` is {name}`ofPair` of
+its top row. -/
 @[simp]
 theorem ofPair_topRow (g : SU2) :
     ofPair ((g : Matrix (Fin 2) (Fin 2) ℂ) 0 0) ((g : Matrix (Fin 2) (Fin 2) ℂ) 0 1)

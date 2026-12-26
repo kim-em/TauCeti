@@ -10,19 +10,21 @@ public import TauCeti.RepresentationTheory.StratifiedAlgebras.Standard.Head
 public import TauCeti.CategoryTheory.ObjectProperty.Extensions
 import TauCeti.CategoryTheory.Preadditive.Projective.Cover
 
+set_option doc.verso true
+
 /-!
 # Standard modules as projective covers on lower sets
 
-The standard module at `i` is projective in the Serre subcategory supported at labels
-`j ≤ i` for any relation. If `i ≤ i`, its head map is a projective cover there.
+The standard module at $`i` is projective in the Serre subcategory supported at labels
+$`j \le i` for any relation. If $`i \le i`, its head map is a projective cover there.
 An endomorphism is then invertible exactly when its composite with the head map is nonzero.
 
 ## References
 
-* V. Dlab and C. M. Ringel,
-  [The module theoretical approach to quasi-hereditary algebras](https://www.math.uni-bielefeld.de/~ringel/opus/good-d-r.pdf),
-  Lemma 1.6(i)–(ii). We prove the division criterion over an arbitrary ring with labelled
-  covers, requiring finite length only for the standard module in question.
+* V. Dlab and C. M. Ringel, [The module theoretical approach to quasi-hereditary
+  algebras](https://www.math.uni-bielefeld.de/~ringel/opus/good-d-r.pdf), Lemma 1.6(i)–(ii). We
+  prove the division criterion over an arbitrary ring with labelled covers, requiring finite length
+  only for the standard module in question.
 -/
 
 public section
@@ -38,14 +40,14 @@ variable {R : Type u} [Ring R] {I : Type w} [LE I]
 
 -- The bundles keep their carriers definitionally so that a morphism in the lower
 -- category has the original module morphism as its underlying map.
-/-- The standard module as an object in the full subcategory supported at labels `j ≤ i`. -/
+/-- The standard module as an object in the full subcategory supported at labels $`j \le i`. -/
 noncomputable abbrev standardInLower : (D.supportedOn {j | j ≤ i}).FullSubcategory :=
   ⟨standardQuotient D.P i, supportedOn_standardQuotient D i⟩
 
 @[simp]
 theorem standardInLower_obj : (standardInLower D i).obj = standardQuotient D.P i := rfl
 
-/-- The standard module is projective among modules supported at labels `j ≤ i`. -/
+/-- The standard module is projective among modules supported at labels $`j \le i`. -/
 instance : Projective (standardInLower D i) := by
   let P := fun j : {j // ¬j ≤ i} ↦ D.P j
   refine Projective.of_iso ?_ ((Module.traceQuotientReflector P).projective_obj (D.P i))
@@ -118,7 +120,7 @@ section Multiplicity
 variable [IsNoetherian R (standardQuotient D.P i)] [IsArtinian R (standardQuotient D.P i)]
 
 include hi in
-/-- **Division-endomorphism criterion** (Dlab–Ringel, Lemma 1.6(i)–(ii)).
+/-- *Division-endomorphism criterion* (Dlab–Ringel, Lemma 1.6(i)–(ii)).
 Every nonzero endomorphism of a finite-length standard module is invertible if and only if
 its head occurs exactly once as a composition factor. -/
 theorem forall_isIso_of_ne_zero_iff_jordanHolderMultiplicity_eq_one :

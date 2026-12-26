@@ -7,6 +7,8 @@ module
 
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Quadratic.Dual
 
+set_option doc.verso true
+
 /-!
 # An explicit basis of quadratic zigzag relations
 
@@ -21,7 +23,7 @@ the supplied neighbor choice requires every vertex to have a neighbor. The empty
 This concerns the quadratic relation space, including for small graphs; it does not assert that
 the strict zigzag algebra has a quadratic presentation in the exceptional small cases.
 
-The defining relations follow Huerfano--Khovanov, *A category for the adjoint representation*,
+The defining relations follow Huerfano--Khovanov, _A category for the adjoint representation_,
 Sections 3 and 6.1, https://arxiv.org/abs/math/0002060.
 -/
 

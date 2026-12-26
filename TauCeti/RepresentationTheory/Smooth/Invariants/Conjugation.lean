@@ -7,12 +7,15 @@ module
 
 public import TauCeti.RepresentationTheory.Smooth.Invariants
 import TauCeti.RepresentationTheory.Stabilizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariants under conjugation
 
-`TauCeti.SmoothRep.invariantsConjLinearEquiv_naturality` expresses naturality of the
-linear equivalence `Representation.invariantsConjLinearEquiv` given by the action of a group
+{forward}`TauCeti.SmoothRep.invariantsConjLinearEquiv_naturality` expresses naturality of the
+linear equivalence {name}`Representation.invariantsConjLinearEquiv` given by the action of a group
 element.
 -/
 
@@ -29,8 +32,8 @@ universe u v
 variable {A : Type u} [CommRing A] {G : Type v} [Group G] [TopologicalSpace G]
 
 /-- The conjugation equivalences on subgroup invariants are natural in smooth representation
-morphisms: restricting `f` and then acting by `g` equals acting by `g` and then restricting `f`
-to the conjugate subgroup. -/
+morphisms: restricting {lean}`f` and then acting by {lean}`g` equals acting by {lean}`g` and then
+restricting {lean}`f` to the conjugate subgroup. -/
 @[reassoc]
 theorem invariantsConjLinearEquiv_naturality {V W : SmoothRep A G} (f : V ⟶ W)
     (g : G) (U : Subgroup G) :

@@ -7,22 +7,25 @@ module
 
 public import TauCeti.RepresentationTheory.Spin.Polarization.TypeD.Split
 public import TauCeti.RepresentationTheory.Spin.HalfSpin.Weight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Half-spin parity in the split type-D model
 
-The split type-`D` spinor model has two distinguished exterior-basis vectors: the vector with every
+The split type-$`D` spinor model has two distinguished exterior-basis vectors: the vector with every
 coordinate occupied and the vector obtained by erasing the final coordinate.  The generic
 half-spin API identifies the summand of an exterior-basis vector from the parity of its degree.
 This file records that identification for those two vectors, so their Cartan weights and their
 half-spin summands can be used together by the highest-weight construction.
 
 The four equivalences below are the only specialization needed: the all-coordinate vector lies in
-the even or odd summand according to the parity of `n`, while erasing the final coordinate flips
-that parity.  The index bound is only needed to form the final element of `Fin n`.
+the even or odd summand according to the parity of $`n`, while erasing the final coordinate flips
+that parity.  The index bound is only needed to form the final element of {forward_lean}`Fin n`.
 
 The conventions agree with the parity decomposition of the exterior algebra in Fulton and Harris,
-*Representation Theory: A First Course*, §20.2.
+_Representation Theory: A First Course_, §20.2.
 -/
 
 public section
@@ -31,21 +34,21 @@ open CliffordAlgebra
 
 namespace TauCeti
 
-/-- The all-coordinate split type-`D` basis vector lies in `S⁺` exactly when the rank is even. -/
+/-- The all-coordinate split type-$`D` basis vector lies in $`S^+` exactly when the rank is even. -/
 theorem typeDSplitBasis_mem_spinPlus_univ_iff_even (n : ℕ) :
     (typeDSplitBasis n).ExteriorAlgebra (Finset.univ : Finset (Fin n)) ∈
       spinPlus _ (typeDSplitPolarization n) ↔ Even n := by
   rw [basis_mem_spinPlus_iff]
   simp
 
-/-- The all-coordinate split type-`D` basis vector lies in `S⁻` exactly when the rank is odd. -/
+/-- The all-coordinate split type-$`D` basis vector lies in $`S^-` exactly when the rank is odd. -/
 theorem typeDSplitBasis_mem_spinMinus_univ_iff_odd (n : ℕ) :
     (typeDSplitBasis n).ExteriorAlgebra (Finset.univ : Finset (Fin n)) ∈
       spinMinus _ (typeDSplitPolarization n) ↔ Odd n := by
   rw [basis_mem_spinMinus_iff]
   simp
 
-/-- Erasing the final coordinate puts the split type-`D` basis vector in `S⁺` exactly when the
+/-- Erasing the final coordinate puts the split type-$`D` basis vector in $`S^+` exactly when the
 rank is odd. -/
 theorem typeDSplitBasis_mem_spinPlus_univ_erase_last_iff_odd {n : ℕ} (hn : 1 ≤ n) :
     (typeDSplitBasis n).ExteriorAlgebra
@@ -56,7 +59,7 @@ theorem typeDSplitBasis_mem_spinPlus_univ_erase_last_iff_odd {n : ℕ} (hn : 1 �
     (P := typeDSplitPolarization n) (b := typeDSplitBasis n) hlast]
   exact typeDSplitBasis_mem_spinMinus_univ_iff_odd n
 
-/-- Erasing the final coordinate puts the split type-`D` basis vector in `S⁻` exactly when the
+/-- Erasing the final coordinate puts the split type-$`D` basis vector in $`S^-` exactly when the
 rank is even. -/
 theorem typeDSplitBasis_mem_spinMinus_univ_erase_last_iff_even {n : ℕ} (hn : 1 ≤ n) :
     (typeDSplitBasis n).ExteriorAlgebra

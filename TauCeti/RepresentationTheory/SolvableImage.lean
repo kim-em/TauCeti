@@ -12,21 +12,25 @@ import TauCeti.GroupTheory.Solvable.Basic
 import TauCeti.LinearAlgebra.ExtensionBasis
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.Solvable
 import TauCeti.RepresentationTheory.Subrepresentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Representations with solvable image and rank-two irreducibility
 
-The image of a representation `ρ : Representation k G V` is the subgroup `ρ.asGroupHom.range` of
-the automorphism group of `V`. If all the operators `ρ g` are upper triangular in one basis, this
-image embeds in the upper-triangular subgroup of `GL_n(k)`, so it is solvable.
+The image of a representation $`\rho` of type {name}`Representation` $`k` $`G` $`V` is the subgroup
+$`\operatorname{range}(\rho)` of the automorphism group of $`V`. If all the operators $`\rho g` are
+upper triangular in one basis, this image embeds in the upper-triangular subgroup of
+$`\operatorname{GL}_n(k)`, so it is solvable.
 
 On a two-dimensional vector space a proper nonzero subrepresentation is a line, and in a basis
-starting with a vector of that line every `ρ g` is upper triangular. Hence a two-dimensional
+starting with a vector of that line every $`\rho g` is upper triangular. Hence a two-dimensional
 representation whose image is not solvable is irreducible. The converse fails: an irreducible
 dihedral representation has solvable image.
 
-Nonsolvability of the image also passes to a normal subgroup `N` of `G` with solvable quotient:
-the image of `N` is normal in the image of `G`, with quotient a quotient of `G ⧸ N`. So a
+Nonsolvability of the image also passes to a normal subgroup $`N` of $`G` with solvable quotient:
+the image of $`N` is normal in the image of $`G`, with quotient a quotient of $`G / N`. So a
 two-dimensional representation with nonsolvable image stays irreducible on such a subgroup, for
 instance on the absolute Galois group of a solvable extension. This is how the hypothesis of
 nonsolvable residual image is used in the modularity lifting theorems for two-dimensional
@@ -34,18 +38,18 @@ residual Galois representations, where it survives the solvable base changes of 
 
 ## Main results
 
-* `Representation.isSolvable_range_asGroupHom_of_isUpperTriangular`: a representation that is
-  upper triangular in some basis has solvable image.
-* `Subrepresentation.isSolvable_range_asGroupHom_of_finrank_eq_two`: a two-dimensional
+* {forward}`Representation.isSolvable_range_asGroupHom_of_isUpperTriangular`: a representation that
+  is upper triangular in some basis has solvable image.
+* {forward}`Subrepresentation.isSolvable_range_asGroupHom_of_finrank_eq_two`: a two-dimensional
   representation with a proper nonzero subrepresentation has solvable image.
-* `Representation.isIrreducible_of_not_isSolvable_range_asGroupHom`: a two-dimensional
+* {forward}`Representation.isIrreducible_of_not_isSolvable_range_asGroupHom`: a two-dimensional
   representation with nonsolvable image is irreducible.
-* `Representation.not_isSolvable_range_asGroupHom_comp_subtype`: restriction to a normal subgroup
-  with solvable quotient keeps the image nonsolvable.
+* {forward}`Representation.not_isSolvable_range_asGroupHom_comp_subtype`: restriction to a normal
+  subgroup with solvable quotient keeps the image nonsolvable.
 
 ## References
 
-* L. V. Dieulefait, A. M. Pacetti, *A simplified proof of Serre's conjecture*,
+* L. V. Dieulefait, A. M. Pacetti, _A simplified proof of Serre's conjecture_,
   arXiv:2108.07577v2, Theorem 1.5 and its proof, p. 4.
 -/
 
@@ -62,7 +66,7 @@ section CommRing
 variable [CommRing k] [Module k V]
 
 /-- A representation whose operators all have upper-triangular matrices in one basis has
-solvable image: the image embeds in the upper-triangular subgroup of `GL_n(k)`. -/
+solvable image: the image embeds in the upper-triangular subgroup of $`\operatorname{GL}_n(k)`. -/
 theorem isSolvable_range_asGroupHom_of_isUpperTriangular (ρ : Representation k G V)
     {ι : Type*} [Fintype ι] [LinearOrder ι] (b : Basis ι k V)
     (h : ∀ g, (LinearMap.toMatrixAlgEquiv b (ρ g)).IsUpperTriangular) :

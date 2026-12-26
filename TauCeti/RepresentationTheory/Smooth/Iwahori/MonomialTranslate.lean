@@ -15,34 +15,40 @@ public import TauCeti.RepresentationTheory.Smooth.Exponent
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.Iwahori.Parahoric.Conj
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.Iwahori.Valuation
 import TauCeti.RingTheory.Valuation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Values of pro-`p` Iwahori exponents on monomial translates
+# Values of pro-$`p` Iwahori exponents on monomial translates
 
-Let `K` be a valued field with valuation subring `𝒪` and maximal ideal `𝔪`, `m` a finite linearly
-ordered index type, and `I₁ ⊆ GL_m(K)` the image of `TauCeti.iwahoriOne m 𝒪`. For a smooth
-`R`-linear representation `ρ` of `GL_m(K)` with `I₁` compact of invertible pro-order over `R` and
-an exponent `ℓ : V →ₗ[R] W` for `I₁` and the dominant diagonal submonoid `T⁺` with character `ξ`:
+Let $`K` be a valued field with valuation subring $`\mathcal{O}` and maximal ideal $`\mathfrak{m}`,
+$`m` a finite linearly ordered index type, and $`I_1 \subseteq \operatorname{GL}_m(K)` the image of
+{name}`TauCeti.iwahoriOne` for $`m` and $`\mathcal{O}`. For a smooth $`R`-linear representation
+$`\rho` of $`\operatorname{GL}_m(K)` with $`I_1` compact of invertible pro-order over $`R` and
+an exponent an $`R`-linear map $`\ell` from $`V` to $`W` for $`I_1` and the dominant diagonal
+submonoid $`T^+` with character $`\xi`:
 
-* `Representation.IsExponent.map_apply_diagGL_apply_diagGL_mul_permutationGL`: if `y : V` is fixed
-  by the congruence-1 elements of `TauCeti.parahoricSubgroup τ 𝔪` and `(s, σ, τ)` satisfy the
-  valuation condition, then the averaging projector `e_{I₁}` drops out at
-  `ρ (GeneralLinearGroup.diagonal s * permutationGL σ) y` for every dominant `d`.
-* `Representation.IsExponent.map_apply_diagGL_mul_permutationGL`: when `ξ` extends to a character
-  `ξ' : (m → Kˣ) →* R`,
-  `ℓ (ρ (GeneralLinearGroup.diagonal t * permutationGL σ) y) = ξ' t • ℓ (ρ (permutationGL σ) y)`.
+* {forward}`Representation.IsExponent.map_apply_diagGL_apply_diagGL_mul_permutationGL`: if $`y : V`
+  is fixed by the congruence-1 elements of $`\operatorname{parahoricSubgroup}(\tau, \mathfrak{m})`
+  and $`(s, \sigma, \tau)` satisfy the valuation condition, then the averaging projector $`e_{I_1}`
+  drops out at $`\rho(\operatorname{diagonal}(s) \cdot \operatorname{permutationGL}(\sigma))(y)` for
+  every dominant $`d`.
+* {forward}`Representation.IsExponent.map_apply_diagGL_mul_permutationGL`: when $`\xi` extends to a
+  character a monoid homomorphism $`\xi'` from $`m \to K^\times` to $`R`,
+  $`\ell(\rho(\operatorname{diagonal}(t) \cdot \operatorname{permutationGL}(\sigma))(y)) = \xi'(t) \bullet \ell(\rho(\operatorname{permutationGL}(\sigma))(y))`.
 
 ## References
 
-* W. Casselman, *The unramified principal series of `p`-adic groups. I. The spherical function*,
-  Compositio Math. **40** (1980), 387–406.
-* T. Haines, R. Kottwitz, and A. Prasad, *Iwahori–Hecke algebras*, J. Ramanujan Math. Soc. **25**
+* W. Casselman, _The unramified principal series of $`p`-adic groups. I. The spherical function_,
+  Compositio Math. *40* (1980), 387–406.
+* T. Haines, R. Kottwitz, and A. Prasad, _Iwahori–Hecke algebras_, J. Ramanujan Math. Soc. *25*
   (2010), 113–145.
-* Adapted from `src/Lib/LocalGL/Iwahori/QuadraticRelation.lean` in grh-lean
+* Adapted from the file src/Lib/LocalGL/Iwahori/QuadraticRelation.lean in grh-lean
   (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC):
-  `New.IsExponent.apply_diagGL_apply_diagGL_mul_permGL` and
-  `New.IsExponent.apply_monomial_translate`, generalised to any valued field, finite linear order,
-  commutative ring `R`, and `R`-module codomain `W`.
+  the source's lemma dropping the averaging projector at a diagonal-times-permutation translate and
+  the source's monomial-translate lemma, generalised to any valued field, finite linear order,
+  commutative ring $`R`, and $`R`-module codomain $`W`.
 -/
 
 public section
@@ -63,11 +69,13 @@ variable {R K Γ₀ V W m α : Type*} [CommRing R] [Field K] [LinearOrderedCommG
   {ξ : (Valued.v (R := K)).valuationSubring.valuation.dominantDiagSubmonoid m →* R}
   {ℓ : V →ₗ[R] W} {τ : m → α} {y : V}
 
-/-- Dropping the pro-`p` Iwahori averaging projector at a monomial translate: if `ℓ` is an exponent
-for `I₁` and `T⁺` with character `ξ`, `y` is fixed by the elements of `parahoricSubgroup τ 𝔪` with
-diagonal entries `≡ 1` mod `𝔪`, `d` is dominant, and `s` satisfies the valuation condition for `σ`
-and `τ`, then, writing `D = GeneralLinearGroup.diagonal`,
-`ℓ (ρ (D d) (ρ (D s * permutationGL σ) y)) = ξ (D d) • ℓ (...)`. -/
+/-- Dropping the pro-$`p` Iwahori averaging projector at a monomial translate: if {lean}`ℓ` is an
+exponent for $`I_1` and $`T^+` with character {lean}`ξ`, {lean}`y` is fixed by the elements of
+$`\operatorname{parahoricSubgroup}(\tau, \mathfrak{m})` with diagonal entries $`\equiv 1` mod
+$`\mathfrak{m}`, {lean}`d` is dominant, and {lean}`s` satisfies the valuation condition for
+{lean}`σ` and {lean}`τ`, then, writing $`D` for {name}`GeneralLinearGroup.diagonal`,
+$`\ell(\rho(D(d))(\rho(D(s) \cdot \operatorname{permutationGL}(\sigma))(y))) = \xi(D(d)) \bullet \ell(\ldots)`.
+-/
 theorem IsExponent.map_apply_diagGL_apply_diagGL_mul_permutationGL
     (hℓ : IsExponent ρ ((TauCeti.iwahoriOne m (Valued.v (R := K)).valuationSubring).map
       (GeneralLinearGroup.map (algebraMap _ K))) hI
@@ -130,11 +138,13 @@ theorem IsExponent.map_apply_diagGL_apply_diagGL_mul_permutationGL
       TauCeti.coe_permutationGL_mul_diagGL_inv_mul_mul_apply_self] using hbdiag (σ i)
   simpa [g₀, h, mul_assoc, map_mul] using congrArg (ρ g₀) hfix
 
-/-- Evaluating a pro-`p` Iwahori exponent on a monomial translate: if `ℓ` is an exponent for `I₁`
-and `T⁺` whose character extends to `ξ' : (m → Kˣ) →* R`, `y` is fixed by the elements of
-`parahoricSubgroup τ 𝔪` with diagonal entries `≡ 1` mod `𝔪`, and `t` satisfies the valuation
-condition for `σ` and `τ`, then
-`ℓ (ρ (GeneralLinearGroup.diagonal t * permutationGL σ) y) = ξ' t • ℓ (ρ (permutationGL σ) y)`. -/
+/-- Evaluating a pro-$`p` Iwahori exponent on a monomial translate: if {lean}`ℓ` is an exponent for
+$`I_1` and $`T^+` whose character extends to {lean}`ξ' : (m → Kˣ) →* R`, {lean}`y` is fixed by the
+elements of $`\operatorname{parahoricSubgroup}(\tau, \mathfrak{m})` with diagonal entries
+$`\equiv 1` mod $`\mathfrak{m}`, and {lean}`t` satisfies the valuation condition for {lean}`σ` and
+{lean}`τ`, then
+{lean}`ℓ (ρ (GeneralLinearGroup.diagonal t * permutationGL σ) y) = ξ' t • ℓ (ρ (permutationGL σ) y)`.
+-/
 theorem IsExponent.map_apply_diagGL_mul_permutationGL
     {ξ' : (m → Kˣ) →* R}
     (hξ : ∀ (t : m → Kˣ)

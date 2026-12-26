@@ -15,52 +15,64 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Translate
 public import TauCeti.GroupTheory.PositiveDefinite.GramSum
 import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 import Mathlib.NumberTheory.LegendreSymbol.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functions of positive type and singular minors
 
-A function `Θ` on a group `G` has *positive type* if `Θ (a⁻¹ * b) = ⟪u a, u b⟫` for vectors `u a`
-of a complex inner product space. This file bounds the `Θ`-mass of the group elements at which a
-bilinear minor `det (A₁ᵀ π(s) A₀)` vanishes, for a representation `π` of a finite group by
-matrices over a finite field.
+A function $`\Theta` on a group $`G` has _positive type_ if
+$`\Theta(a^{-1} b) = \langle u(a), u(b) \rangle` for vectors $`u(a)` of a complex inner product
+space. This file bounds the $`\Theta`-mass of the group elements at which a bilinear minor
+$`\det (A_1^T \pi(s) A_0)` vanishes, for a representation $`\pi` of a finite group by matrices over
+a finite field.
 
-Let `π : G →* GL_d(𝔽_q)` and let `A₀, A₁` be `d × e` matrices. Suppose `Θ ≥ 0` has positive type
-and that, for every nonzero `v ∈ 𝔽_q^e`, the `Θ`-mass of the stabiliser of the column `A₀ v` under
-`π` and that of the row `(A₁ v)ᵀ` under right multiplication by `π` are at most `Y ≥ 0`. Then
-`q · Θ {s | det (A₁ᵀ π(s) A₀) = 0} ≤ 2 Θ(G) + q^e q^(d/2) Y`
-(`card_mul_sum_det_eq_zero_le`).
+Let $`\pi` be a group homomorphism from $`G` to $`\operatorname{GL}_d(\mathbb{F}_q)` and let
+$`A_0, A_1` be $`d \times e` matrices. Suppose $`\Theta \ge 0` has positive type and that, for every
+nonzero $`v \in \mathbb{F}_q^e`, the $`\Theta`-mass of the stabiliser of the column $`A_0 v` under
+$`\pi` and that of the row $`(A_1 v)^T` under right multiplication by $`\pi` are at most $`Y \ge 0`.
+Then $`q \cdot \Theta\{s \mid \det(A_1^T \pi(s) A_0) = 0\} \le 2\,\Theta(G) + q^e q^{d/2} Y`
+({forward (full := TauCeti.PositiveType.card_mul_sum_det_eq_zero_le)}`card_mul_sum_det_eq_zero_le`).
 
-The proof counts the left kernel of `Z = A₁ᵀ π(s) A₀`, which has at least `q` elements when
-`det Z = 0`, by orthogonality of a primitive additive character `ψ`: it is
-`q^(-e) ∑_y ∑_v ψ (yᵀ Z v)`. Summing against `Θ` first, the terms with `y = 0` or `v = 0` give
-`Θ(G)` each. For `y, v ≠ 0` the sum `∑_s ψ ((A₁ y)ᵀ π(s) (A₀ v)) Θ(s)` is, up to `q^(d/2) / #G`,
-an inner product of two vectors of `ℂ^(𝔽_q^d) ⊗ H` whose squared norms are `#G` times the
-`Θ`-masses of the two stabilisers, so it is at most `q^(d/2) Y`.
+The proof counts the left kernel of $`Z = A_1^T \pi(s) A_0`, which has at least $`q` elements when
+$`\det Z = 0`, by orthogonality of a primitive additive character $`\psi`: it is
+$`q^{-e} \sum_y \sum_v \psi(y^T Z v)`. Summing against $`\Theta` first, the terms with $`y = 0` or
+$`v = 0` give $`\Theta(G)` each. For $`y, v \ne 0` the sum
+$`\sum_s \psi ((A_1 y)^T \pi(s) (A_0 v)) \Theta(s)` is, up to $`q^{d/2} / \#G`, an inner product of
+two vectors of $`\mathbb{C}^{\mathbb{F}_q^d} \otimes H` whose squared norms are $`\#G` times the
+$`\Theta`-masses of the two stabilisers, so it is at most $`q^{d/2} Y`.
 
 ## Main results
 
-* `TauCeti.PositiveType.card_mul_sum_det_eq_zero_le`: the bound on the mass of the singular
+* {forward}`TauCeti.PositiveType.card_mul_sum_det_eq_zero_le`: the bound on the mass of the singular
   minors.
-* `TauCeti.PositiveType.card_mul_sum_det_submatrix_eq_zero_le`: the corresponding bound for
+* {forward}`TauCeti.PositiveType.card_mul_sum_det_submatrix_eq_zero_le`: the corresponding bound for
   principal submatrices, with stabiliser hypotheses on the full frames.
 
 ## Stabilisers under the contragredient
 
-The stabiliser of `x` under the contragredient `π′(s) = (π(s)ᵀ)⁻¹`, `π′(s) x = x`, is the set of
-`s` with `xᵀ π(s) = xᵀ`, that is `x ᵥ* π s = x`; this file uses the latter form, which needs no
-inverse transpose on `GL_d`.
+The stabiliser of $`x` under the contragredient $`\pi'(s) = (\pi(s)^T)^{-1}`, $`\pi'(s) x = x`, is
+the set of $`s` with $`x^T \pi(s) = x^T`, that is $`x \, \pi(s) = x`; this file uses the latter
+form, which needs no inverse transpose on $`\operatorname{GL}_d`.
 
 ## Provenance
 
-Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit `72fead1`, Apache 2.0,
-Copyright 2026 Anthropic, PBC), file `src/New/Spanning/SecondMoment/PositiveType.lean`,
-declarations `New.re_sum_addChar_dotProduct_mul_le`, `New.inner_addChar_invTranspose_smul_single`
-and `New.card_mul_sum_det_eq_zero_le`. The general helpers adapted from the same file live in
-`TauCeti.GroupTheory.PositiveDefinite.GramSum`, `TauCeti.InformationTheory.Coding.CharacterSum`
-and `TauCeti.LinearAlgebra.Matrix.Determinant.LeftKernel`, each with its own provenance note. Here
-the contragredient stabiliser is written as the row condition `x ᵥ* π s = x` (see
-`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Translate`) in place of grh-lean's
-`New.invTransposeGL`.
+Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit [72fead1][grhlean-72fead1],
+Apache 2.0, Copyright 2026 Anthropic, PBC), file
+[src/New/Spanning/SecondMoment/PositiveType.lean][PositiveType], declarations the source's bound on
+the real part of the additive-character sum of dot products, the source's lemma on the inner product
+of an additive-character vector with an inverse-transpose translate of a point mass and the
+source's bound on the mass of the singular locus. The general helpers adapted from the same file
+live in {module}`TauCeti.GroupTheory.PositiveDefinite.GramSum`,
+{module}`TauCeti.InformationTheory.Coding.CharacterSum` and
+{module}`TauCeti.LinearAlgebra.Matrix.Determinant.LeftKernel`, each with its own provenance note.
+Here the contragredient stabiliser is written as the row condition $`x \, \pi(s) = x` (see
+{module}`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Translate`) in place of grh-lean's
+inverse-transpose map on $`\operatorname{GL}_d`.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[PositiveType]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/SecondMoment/PositiveType.lean
 -/
 
 public section
@@ -77,16 +89,17 @@ variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
 
 variable {k n : Type*} [Field k] [Fintype k] [DecidableEq k] [Fintype n] [DecidableEq n]
 
-/-- The Fourier vector of `x` paired with the point mass at `w` is `ψ (x ⬝ᵥ w) / √(q ^ |n|)`. -/
+/-- The Fourier vector of {lean}`x` paired with the point mass at {lean}`w` is
+$`\psi(x \cdot w) / \sqrt{q^{|n|}}`. -/
 private theorem inner_addChar_single {ψ : AddChar k ℂ} (r : ℝ) (x w : n → k) :
     ⟪(WithLp.toLp 2 fun ζ : n → k ↦ ψ (-(x ⬝ᵥ ζ)) / r : EuclideanSpace ℂ (n → k)),
       EuclideanSpace.single w (1 : ℂ)⟫_ℂ = ψ (x ⬝ᵥ w) / r := by
   simp [EuclideanSpace.inner_single_right, ← AddChar.map_neg_eq_conj]
 
-/-- **The off-axis character sum.** Let `Θ` have positive type and `ψ` be a primitive additive
-character of a finite field with `q` elements. If the `Θ`-mass of the row stabiliser
-`{s | x ᵥ* π s = x}` and that of the column stabiliser `{s | π s *ᵥ z = z}` are at most `Y`, then
-`Re ∑_s ψ (x ⬝ᵥ π(s) z) Θ(s) ≤ q^(|n|/2) Y`. -/
+/-- *The off-axis character sum.* Let {lean}`Θ` have positive type and {lean}`ψ` be a primitive
+additive character of a finite field with $`q` elements. If the {lean}`Θ`-mass of the row stabiliser
+{lean}`{s | x ᵥ* π s = x}` and that of the column stabiliser {lean}`{s | π s *ᵥ z = z}` are at most
+{lean}`Y`, then $`\operatorname{Re} \sum_s \psi(x \cdot \pi(s) z)\, \Theta(s) \le q^{|n|/2} Y`. -/
 private theorem re_sum_addChar_mul_le {ψ : AddChar k ℂ} (hψ : ψ.IsPrimitive) (π : G →* GL n k)
     {Θ : G → ℝ} {u : G → H} (hu : ∀ a b, ⟪u a, u b⟫_ℂ = Θ (a⁻¹ * b)) {x z : n → k} {Y : ℝ}
     (hx : ∑ s with x ᵥ* (π s : Matrix n n k) = x, Θ s ≤ Y)
@@ -128,8 +141,8 @@ private theorem re_sum_addChar_mul_le {ψ : AddChar k ℂ} (hψ : ψ.IsPrimitive
   nlinarith [mul_le_mul_of_nonneg_left h_le hr.le]
 
 omit [Group G] in
-/-- Counting left kernels: `q` times the `Θ`-mass of the `s` with `det Z(s) = 0` is at most the
-sum over `y` of the `Θ`-mass of the `s` with `y ᵥ* Z(s) = 0`. -/
+/-- Counting left kernels: $`q` times the {lean}`Θ`-mass of the $`s` with $`\det Z(s) = 0` is at
+most the sum over $`y` of the {lean}`Θ`-mass of the $`s` with $`y^T Z(s) = 0`. -/
 private theorem card_mul_sum_det_eq_zero_le_sum_sum {m : Type*} [Fintype m] [DecidableEq m]
     (Z : G → Matrix m m k) {Θ : G → ℝ} (hΘ : ∀ s, 0 ≤ Θ s) :
     (Fintype.card k : ℝ) * ∑ s with (Z s).det = 0, Θ s ≤
@@ -146,14 +159,16 @@ private theorem card_mul_sum_det_eq_zero_le_sum_sum {m : Type*} [Fintype m] [Dec
         simp only [sum_filter, natCast_card_filter, sum_mul, boole_mul]
         exact sum_comm
 
-/-- **Functions of positive type and singular minors.** Let `π` be a representation of a finite
-group `G` by `n × n` matrices over a field with `q` elements, let `A₀, A₁` be `n × m` matrices, and
-let `Θ ≥ 0` have positive type, `Θ (a⁻¹ * b) = ⟪u a, u b⟫`. Suppose that for every nonzero
-`v : kᵐ` the `Θ`-mass of the `s` with `π(s) (A₀ v) = A₀ v` and that of the `s` with
-`(A₁ v)ᵀ π(s) = (A₁ v)ᵀ` are at most `Y ≥ 0`. Then
-`q · Θ {s | det (A₁ᵀ π(s) A₀) = 0} ≤ 2 Θ(G) + q ^ |m| · q ^ (|n| / 2) · Y`.
+/-- *Functions of positive type and singular minors.* Let {lean}`π` be a representation of a finite
+group {lean}`G` by $`n \times n` matrices over a field with $`q` elements, let $`A_0, A_1` be
+$`n \times m` matrices, and let $`\Theta \ge 0` have positive type,
+$`\Theta(a^{-1} b) = \langle u(a), u(b) \rangle`. Suppose that for every nonzero $`v : k^m` the
+{lean}`Θ`-mass of the $`s` with $`\pi(s) (A_0 v) = A_0 v` and that of the $`s` with
+$`(A_1 v)^T \pi(s) = (A_1 v)^T` are at most $`Y \ge 0`. Then
+$`q \cdot \Theta\{s \mid \det(A_1^T \pi(s) A_0) = 0\} \le 2\,\Theta(G) + q^{|m|} \cdot q^{|n|/2} \cdot Y`.
 
-The second stabiliser is the stabiliser of `A₁ v` under the contragredient `s ↦ (π(s)ᵀ)⁻¹`. -/
+The second stabiliser is the stabiliser of $`A_1 v` under the contragredient
+$`s \mapsto (\pi(s)^T)^{-1}`. -/
 theorem card_mul_sum_det_eq_zero_le {m : Type*} [Fintype m] [DecidableEq m] (π : G →* GL n k)
     (A₀ A₁ : Matrix n m k) {Θ : G → ℝ} (hΘ : ∀ s, 0 ≤ Θ s) {u : G → H}
     (hu : ∀ a b, ⟪u a, u b⟫_ℂ = Θ (a⁻¹ * b)) {Y : ℝ} (hY : 0 ≤ Y)

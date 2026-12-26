@@ -7,13 +7,15 @@ module
 
 public import TauCeti.RepresentationTheory.SU2.Weyl.Integration
 
+set_option doc.verso true
+
 /-!
 # Haar probability in the conjugacy angle
 
-In the coordinate given by `TauCeti.SU2.conjugacyAngle`, Haar probability on `SU(2)` has density
-`(2/π) sin² θ` on `[0, π]`.
+In the coordinate given by {name}`TauCeti.SU2.conjugacyAngle`, Haar probability on
+$`\operatorname{SU}(2)` has density $`(2/\pi) \sin^2 \theta` on $`[0, \pi]`.
 
-See K. S. Kedlaya, *Notes on analytic number theory*, §24.5.
+See K. S. Kedlaya, _Notes on analytic number theory_, §24.5.
 -/
 
 public section
@@ -23,7 +25,7 @@ open MeasureTheory
 namespace TauCeti.SU2
 
 /-- Integrating a real continuous test function of the angle against Haar probability gives the
-integral against the density `(2/π) sin² θ` on the closed Weyl chamber. -/
+integral against the density $`(2/\pi) \sin^2 \theta` on the closed Weyl chamber. -/
 theorem integral_comp_conjugacyAngle {f : ℝ → ℝ}
     (hf : ContinuousOn f (Set.Icc 0 Real.pi)) :
     ∫ g, f (conjugacyAngle g) ∂haarProb SU2 =

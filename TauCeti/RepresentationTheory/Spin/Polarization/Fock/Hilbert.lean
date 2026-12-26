@@ -11,67 +11,82 @@ public import TauCeti.LinearAlgebra.BilinearForm.Complexification
 public import TauCeti.LinearAlgebra.ExteriorAlgebra.Dimension
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Hermitian.Geometric
 import TauCeti.Geometry.Symplectic.Finrank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The native Hermitian Fock module
 
-For an orthogonal complex structure `J` on a finite-dimensional Euclidean space `V` with quadratic
-form `Q v = -‖v‖²`, let `W = (J.spinPolarizationData hQJ hQnd).W` be the holomorphic polarization
-and let `h = LinearMap.BilinForm.sesqComplexification (innerₗ V)` be the sesquilinear
-complexification of the Euclidean inner product. The normalized Fock action acts on the exterior
-algebra `⋀ W`, and its Hermitian form makes the increasing wedges of an orthonormal polarization
-basis orthonormal. Here this form supplies a native norm and complex inner product on that same
-exterior algebra, so its Clifford action can be used with native adjoints, continuous linear maps
-and the unitary half-spin action.
+For an orthogonal complex structure $`J` on a finite-dimensional Euclidean space $`V` with quadratic
+form $`Q(v) = -\|v\|^2`, let $`W`, given by
+{name}`TauCeti.AlmostComplexStructure.spinPolarizationData` of $`J` (with hypotheses hQJ and hQnd),
+be the holomorphic polarization and let $`h =` {name}`LinearMap.BilinForm.sesqComplexification` of
+{name}`innerₗ` on $`V` be the sesquilinear complexification of the Euclidean inner product. The
+normalized Fock action acts on the exterior algebra $`\bigwedge W`, and its Hermitian form makes the
+increasing wedges of an orthonormal polarization basis orthonormal. Here this form supplies a native
+norm and complex inner product on that same exterior algebra, so its Clifford action can be used
+with native adjoints, continuous linear maps and the unitary half-spin action.
 
-`fockInnerProductCore` chooses an orthonormal polarization basis to construct the form.
-`fockInnerProductCore_inner` identifies it with the wedge Gram form for every such basis;
-in particular the resulting metric is independent of that choice. On decomposable wedges of
-any degree `p` (including degree zero and degrees above the rank) it evaluates as the Gram
-determinant `det (h_ℂ (xᵢ, yⱼ))` of the sesquilinear complexification `h_ℂ` of the Euclidean
-inner product restricted to `W` (`inner_fock_ιMulti_ιMulti`), while distinct exterior powers are
-orthogonal (`inner_fock_eq_zero_of_mem_exteriorPower`). Install the named
-`fockNormedAddCommGroup` and `fockInnerProductSpace` locally, in that order. No global
-norm or inner product instance on an exterior algebra is introduced.
+{forward (full := TauCeti.AlmostComplexStructure.fockInnerProductCore)}`fockInnerProductCore`
+chooses an orthonormal polarization basis to construct the form.
+{forward (full := TauCeti.AlmostComplexStructure.fockInnerProductCore_inner)}`fockInnerProductCore_inner`
+identifies it with the wedge Gram form for every such basis; in particular the resulting metric is
+independent of that choice. On decomposable wedges of any degree $`p` (including degree zero and
+degrees above the rank) it evaluates as the Gram determinant $`\det (h_{\mathbb{C}} (x_i, y_j))` of
+the sesquilinear complexification $`h_{\mathbb{C}}` of the Euclidean inner product restricted to
+$`W`
+({forward (full := TauCeti.AlmostComplexStructure.inner_fock_ιMulti_ιMulti)}`inner_fock_ιMulti_ιMulti`),
+while distinct exterior powers are orthogonal
+({forward (full := TauCeti.AlmostComplexStructure.inner_fock_eq_zero_of_mem_exteriorPower)}`inner_fock_eq_zero_of_mem_exteriorPower`).
+Install the named
+{forward (full := TauCeti.AlmostComplexStructure.fockNormedAddCommGroup)}`fockNormedAddCommGroup`
+and {forward (full := TauCeti.AlmostComplexStructure.fockInnerProductSpace)}`fockInnerProductSpace`
+locally, in that order. No global norm or inner product instance on an exterior algebra is
+introduced.
 
-The vacuum has norm one, distinct exterior powers `⋀^p W` and `⋀^q W` are orthogonal, and on
-decomposable `p`-vectors the native inner product is the `p × p` Gram determinant of the
-complexified Euclidean inner product `LinearMap.BilinForm.sesqComplexification (innerₗ V)`
-restricted to `W` (`inner_fock_ιMulti_ιMulti`), identifying the metric with the exterior Gram form
-of `(LinearMap.BilinForm.sesqComplexification (innerₗ V)).domRestrict₁₂ W W`
-(`inner_fock_eq_sesqExteriorAlgebra`). The normalized real Clifford action has native adjoint
-`c(a)* = c(star a)`, so `c(v)* = -c(v)` for real vectors, with the normalization already built into
-the Fock action; thus the real Fock action satisfies the geometric convention
-`AlgHom.IsGeometricClifford`. These identities supply the Hermitian hypothesis of the half-spin
-representation and its restriction to either chirality eigenspace.
+The vacuum has norm one, distinct exterior powers $`\bigwedge^p W` and $`\bigwedge^q W` are
+orthogonal, and on decomposable $`p`-vectors the native inner product is the $`p \times p` Gram
+determinant of the complexified Euclidean inner product
+{name}`LinearMap.BilinForm.sesqComplexification` of {name}`innerₗ` on $`V` restricted to $`W`
+({forward (full := TauCeti.AlmostComplexStructure.inner_fock_ιMulti_ιMulti)}`inner_fock_ιMulti_ιMulti`),
+identifying the metric with the exterior Gram form of the restriction
+({name}`LinearMap.domRestrict₁₂`) of that complexified form to $`W \times W`
+({forward (full := TauCeti.AlmostComplexStructure.inner_fock_eq_sesqExteriorAlgebra)}`inner_fock_eq_sesqExteriorAlgebra`).
+The normalized real Clifford action has native adjoint $`c(a)^* = c(\operatorname{star}(a))`, so
+$`c(v)^* = -c(v)` for real vectors, with the normalization already built into the Fock action; thus
+the real Fock action satisfies the geometric convention {name}`AlgHom.IsGeometricClifford`. These
+identities supply the Hermitian hypothesis of the half-spin representation and its restriction to
+either chirality eigenspace.
 
 ## Main definitions
 
-* `TauCeti.AlmostComplexStructure.fockInnerProductCore`,
-  `TauCeti.AlmostComplexStructure.fockNormedAddCommGroup`, and
-  `TauCeti.AlmostComplexStructure.fockInnerProductSpace`: the native norm and complex inner product
-  of the normalized Fock module `⋀ W`.
+* {forward}`TauCeti.AlmostComplexStructure.fockInnerProductCore`,
+  {forward}`TauCeti.AlmostComplexStructure.fockNormedAddCommGroup`, and
+  {forward}`TauCeti.AlmostComplexStructure.fockInnerProductSpace`: the native norm and complex inner
+  product of the normalized Fock module $`\bigwedge W`.
 
 ## Main results
 
-* `TauCeti.AlmostComplexStructure.inner_fock_eq_sesqExteriorAlgebra`: the native Fock inner product
-  is the exterior Gram metric of `h.domRestrict₁₂ W W`.
-* `TauCeti.AlmostComplexStructure.inner_fock_ιMulti_ιMulti` and
-  `TauCeti.AlmostComplexStructure.inner_fock_eq_zero_of_mem_exteriorPower`: the
+* {forward}`TauCeti.AlmostComplexStructure.inner_fock_eq_sesqExteriorAlgebra`: the native Fock inner
+  product is the exterior Gram metric of the complexified inner product restricted to
+  $`W \times W` ({name}`LinearMap.domRestrict₁₂`).
+* {forward}`TauCeti.AlmostComplexStructure.inner_fock_ιMulti_ιMulti` and
+  {forward}`TauCeti.AlmostComplexStructure.inner_fock_eq_zero_of_mem_exteriorPower`: the
   Gram-determinant formula in every degree and orthogonality of distinct exterior powers.
-* `TauCeti.AlmostComplexStructure.adjoint_fockAction`,
-  `TauCeti.AlmostComplexStructure.adjoint_realFockAction`, and
-  `TauCeti.AlmostComplexStructure.adjoint_realFockAction_ι`: native adjoints of the complexified and
-  real Fock actions.
-* `TauCeti.AlmostComplexStructure.isGeometricClifford_realFockAction`: the real Fock action
-  satisfies `AlgHom.IsGeometricClifford`.
+* {forward}`TauCeti.AlmostComplexStructure.adjoint_fockAction`,
+  {forward}`TauCeti.AlmostComplexStructure.adjoint_realFockAction`, and
+  {forward}`TauCeti.AlmostComplexStructure.adjoint_realFockAction_ι`: native adjoints of the
+  complexified and real Fock actions.
+* {forward}`TauCeti.AlmostComplexStructure.isGeometricClifford_realFockAction`: the real Fock action
+  satisfies {name}`AlgHom.IsGeometricClifford`.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I §5.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I §5.
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
   four-manifolds*, Mathematical Notes 44, Princeton University Press, 1996, §3.1.
-* L. Nicolaescu, *Lectures on the Geometry of Manifolds*, 3rd ed., World Scientific (2020),
+* L. Nicolaescu, _Lectures on the Geometry of Manifolds_, 3rd ed., World Scientific (2020),
   §2.2.4 and §12.1.
 -/
 
@@ -130,12 +145,12 @@ theorem fockInnerProductCore_inner {ι : Type*} [Fintype ι] [LinearOrder ι]
     (J.fockMetricBasis hQJ hQnd hQ) (J.fockMetricBasis_polar hQJ hQnd hQ) b hb) s t
 
 /-- The native normed additive group of the normalized Fock module. Use this as a local
-instance before installing `fockInnerProductSpace`. -/
+instance before installing {forward}`fockInnerProductSpace`. -/
 abbrev fockNormedAddCommGroup : NormedAddCommGroup S :=
   (J.fockInnerProductCore hQJ hQnd hQ).toNormedAddCommGroup
 
 /-- The native complex inner product space of the normalized Fock module. Its norm is
-`fockNormedAddCommGroup`, and its inner product is the basis-independent wedge Gram form. -/
+{name}`fockNormedAddCommGroup`, and its inner product is the basis-independent wedge Gram form. -/
 abbrev fockInnerProductSpace :
     letI := J.fockNormedAddCommGroup hQJ hQnd hQ
     InnerProductSpace ℂ S :=
@@ -165,9 +180,10 @@ theorem orthonormal_fock {ι : Type*} [Finite ι] [LinearOrder ι] (b : Basis ι
   exact orthonormal_iff_ite.mpr fun i j ↦ by
     rw [J.inner_fock hQJ hQnd hQ b hb, toLinearMapₛₗ₂_apply_basis, Matrix.one_apply]
 
-/-- **The native Fock inner product is the exterior Gram metric of `h.domRestrict₁₂ W W`**, where
-`h = LinearMap.BilinForm.sesqComplexification (innerₗ V)` is the sesquilinear complexification of
-the real Euclidean inner product. -/
+/-- *The native Fock inner product is the exterior Gram metric of $`h` restricted to
+$`W \times W`* ({name}`LinearMap.domRestrict₁₂`), where
+$`h =` {lean}`LinearMap.BilinForm.sesqComplexification (innerₗ V)` is the sesquilinear
+complexification of the real Euclidean inner product. -/
 theorem inner_fock_eq_sesqExteriorAlgebra (s t : S) :
     letI := J.fockNormedAddCommGroup hQJ hQnd hQ
     letI := J.fockInnerProductSpace hQJ hQnd hQ
@@ -215,10 +231,10 @@ theorem inner_fock_eq_zero_of_mem_exteriorPower {p q : ℕ} (hpq : p ≠ q) {s t
   rw [J.inner_fock_eq_sesqExteriorAlgebra hQJ hQnd hQ]
   exact LinearMap.sesqExteriorAlgebra_eq_zero_of_mem_exteriorPower_of_ne _ hpq hs ht
 
-/-- **The Gram-determinant formula for the native Fock metric**: in every degree `p` (including
-degree zero, where the empty determinant is `1`, and degrees above the rank), the native Fock
-inner product of two decomposable wedges in `⋀ W` is the Gram determinant of the sesquilinear
-complexification of the Euclidean inner product restricted to `W`. -/
+/-- *The Gram-determinant formula for the native Fock metric*: in every degree {lean}`p` (including
+degree zero, where the empty determinant is $`1`, and degrees above the rank), the native Fock inner
+product of two decomposable wedges in $`\bigwedge W` is the Gram determinant of the sesquilinear
+complexification of the Euclidean inner product restricted to $`W`. -/
 theorem inner_fock_ιMulti_ιMulti (p : ℕ) (x y : Fin p → W) :
     letI := J.fockNormedAddCommGroup hQJ hQnd hQ
     letI := J.fockInnerProductSpace hQJ hQnd hQ
@@ -233,7 +249,7 @@ theorem inner_fock_ιMulti_ιMulti (p : ℕ) (x y : Fin p → W) :
   simp only [LinearMap.domRestrict₁₂_apply]
 
 /-- In degree one, the native Fock inner product restricts to
-`LinearMap.BilinForm.sesqComplexification (innerₗ V)` on `W`. -/
+{lean}`LinearMap.BilinForm.sesqComplexification (innerₗ V)` on $`W`. -/
 @[simp]
 theorem inner_fock_ι_ι (x y : W) :
     letI := J.fockNormedAddCommGroup hQJ hQnd hQ
@@ -245,8 +261,9 @@ theorem inner_fock_ι_ι (x y : W) :
   rw [J.inner_fock_eq_sesqExteriorAlgebra hQJ hQnd hQ, LinearMap.sesqExteriorAlgebra_ι_ι,
     LinearMap.domRestrict₁₂_apply]
 
-/-- The squared norm of a decomposable `p`-vector in the native Fock metric, cast to `ℂ`, is its
-Gram determinant under `LinearMap.BilinForm.sesqComplexification (innerₗ V)`. -/
+/-- The squared norm of a decomposable {lean}`p`-vector in the native Fock metric, cast to
+$`\mathbb{C}`, is its Gram determinant under
+{lean}`LinearMap.BilinForm.sesqComplexification (innerₗ V)`. -/
 theorem norm_fock_ιMulti_sq (p : ℕ) (x : Fin p → W) :
     letI := J.fockNormedAddCommGroup hQJ hQnd hQ
     letI := J.fockInnerProductSpace hQJ hQnd hQ
@@ -259,7 +276,7 @@ theorem norm_fock_ιMulti_sq (p : ℕ) (x : Fin p → W) :
     (J.inner_fock_ιMulti_ιMulti hQJ hQnd hQ p x x)
 
 /-- The native adjoint of the complexified Fock action uses conjugate-linear Clifford
-conjugation. The complex-linear Clifford `star` is not its Hermitian adjoint. -/
+conjugation. The complex-linear Clifford {name}`star` is not its Hermitian adjoint. -/
 @[simp↓]
 theorem adjoint_fockAction (a : CliffordAlgebra (Q.baseChange ℂ)) :
     letI := J.fockNormedAddCommGroup hQJ hQnd hQ
@@ -299,8 +316,8 @@ theorem adjoint_realFockAction_ι (v : V) :
   let := J.fockInnerProductSpace hQJ hQnd hQ
   rw [J.adjoint_realFockAction hQJ hQnd hQ, star_ι, map_neg]
 
-/-- The native Hermitian Fock module satisfies the geometric convention: `Q v = -‖v‖²`, and real
-vectors act skew-Hermitianly. -/
+/-- The native Hermitian Fock module satisfies the geometric convention: $`Q(v) = -\|v\|^2`, and
+real vectors act skew-Hermitianly. -/
 theorem isGeometricClifford_realFockAction :
     letI := J.fockNormedAddCommGroup hQJ hQnd hQ
     letI := J.fockInnerProductSpace hQJ hQnd hQ

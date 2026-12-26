@@ -11,97 +11,108 @@ public import TauCeti.Algebra.Category.GradedModuleCat.CartanMap.Matrix
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Admissible
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Projective.Graded
 import TauCeti.CategoryTheory.Preadditive.Indecomposable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The graded Cartan map of a zigzag algebra
 
-Let `Z` be the zigzag relation quotient of a finite simple graph, graded by path length, and let
-`P_j = Z e_j` be its graded vertex projectives. Each `P_j` is a finite graded module with
-projective underlying module, so it has a class `[P_j]` in the graded Grothendieck group
-`K₀^gr(proj Z)`, and the graded Cartan map `TauCeti.gradedCartanMap` sends it to its class in
-`G₀^gr(mod Z)`. This file reads that image through the idempotent coordinates
-`TauCeti.gradedIdempotentCoordinate` of the vertex idempotents `e_i`, which send the class of a
-finite graded module `M` to `∑ₚ dim_k(e_i • Mₚ) qᵖ`.
+Let $`Z` be the zigzag relation quotient of a finite simple graph, graded by path length, and let
+$`P_j = Z e_j` be its graded vertex projectives. Each $`P_j` is a finite graded module with
+projective underlying module, so it has a class $`[P_j]` in the graded Grothendieck group
+$`K_0^{\mathrm{gr}}(\operatorname{proj} Z)`, and the graded Cartan map
+{name}`TauCeti.gradedCartanMap` sends it to its class in $`G_0^{\mathrm{gr}}(\operatorname{mod} Z)`.
+This file reads that image through the idempotent coordinates
+{name}`TauCeti.gradedIdempotentCoordinate` of the vertex idempotents $`e_i`, which send the class of
+a finite graded module $`M` to $`\sum_p \dim_k(e_i \cdot M_p) q^p`.
 
-Since `e_i • (P_j)ₚ` is the degree-`p` part of the corner `e_i Z e_j`, the `e_i`-coordinate of
-the image of `[P_j]` is the entry `C_G(q)_{ij}` of the graded Cartan matrix
-`TauCeti.zigzagGradedCartanMatrix`. When the graph has no isolated vertex this entry is `1 + q²`
-on the diagonal, `q` on an edge and zero otherwise, so the coordinates of the graded Cartan map
-on the vertex projectives form the matrix
+Since $`e_i \cdot (P_j)_p` is the degree-$`p` part of the corner $`e_i Z e_j`, the $`e_i`-coordinate
+of the image of $`[P_j]` is the entry $`C_G(q)_{ij}` of the graded Cartan matrix
+{name}`TauCeti.zigzagGradedCartanMatrix`. When the graph has no isolated vertex this entry is
+$`1 + q^2` on the diagonal, $`q` on an edge and zero otherwise, so the coordinates of the graded
+Cartan map on the vertex projectives form the matrix
 
-```text
+```
 C_G(q) = (1 + q²) I + q A_G.
 ```
 
-The determinant of `C_G(q)` is a nonzero polynomial, as its value at `q = 0` is `1`. Hence the
-images of the classes `[P_j]` are linearly independent over `ℤ[q,q⁻¹]` in `G₀^gr(mod Z)`, and so
-are the classes `[P_j]` themselves in `K₀^gr(proj Z)`. This holds for every finite graph,
-including graphs with isolated vertices, where the corner at an isolated vertex is spanned by its
-idempotent.
+The determinant of $`C_G(q)` is a nonzero polynomial, as its value at $`q = 0` is $`1`. Hence the
+images of the classes $`[P_j]` are linearly independent over $`\mathbb{Z}[q,q^{-1}]` in
+$`G_0^{\mathrm{gr}}(\operatorname{mod} Z)`, and so are the classes $`[P_j]` themselves in
+$`K_0^{\mathrm{gr}}(\operatorname{proj} Z)`. This holds for every finite graph, including graphs
+with isolated vertices, where the corner at an isolated vertex is spanned by its idempotent.
 
-Every finite graded indecomposable projective is a shift of a vertex projective: the complete
-vertex idempotents split the regular module, and each vertex projective has a one-dimensional
-degree-zero endomorphism space. The classes `[P_j]` therefore form a basis of `K₀^gr(proj Z)`.
+Every finite graded indecomposable projective is a shift of a vertex projective: the complete vertex
+idempotents split the regular module, and each vertex projective has a one-dimensional degree-zero
+endomorphism space. The classes $`[P_j]` therefore form a basis of
+$`K_0^{\mathrm{gr}}(\operatorname{proj} Z)`.
 
-The path-length grading of `Z` is nonnegative, and its degree-zero piece is spanned by the
-complete orthogonal family of vertex idempotents. The graded simple `S_i`, the quotient of `P_i`
-by its paths of positive length, is therefore simple, every simple finite graded `Z`-module is a
-shift `S_i{d}`, and the classes `[S_i]` form a basis of `G₀^gr(mod Z)` over `ℤ[q,q⁻¹]` whose
-coordinates are the idempotent coordinates (`TauCeti.gradedIdempotentHeadBasis`). In this basis
-the image of `[P_j]` is the `j`th column of the graded Cartan matrix:
+The path-length grading of $`Z` is nonnegative, and its degree-zero piece is spanned by the complete
+orthogonal family of vertex idempotents. The graded simple $`S_i`, the quotient of $`P_i` by its
+paths of positive length, is therefore simple, every simple finite graded $`Z`-module is a shift
+$`S_i\{d\}`, and the classes $`[S_i]` form a basis of $`G_0^{\mathrm{gr}}(\operatorname{mod} Z)`
+over $`\mathbb{Z}[q,q^{-1}]` whose coordinates are the idempotent coordinates
+({name}`TauCeti.gradedIdempotentHeadBasis`). In this basis the image of $`[P_j]` is the $`j`th
+column of the graded Cartan matrix:
 
-```text
+```
 c^gr [P_j] = ∑ᵢ C_G(q)_{ij} [S_i].
 ```
 
 These statements concern the relation quotient. On a component with an edge it is the ordinary
-zigzag algebra; singleton components of the public algebra `TauCeti.zigzagAlgebra` instead use
-the dual numbers.
+zigzag algebra; singleton components of the public algebra
+{name (scope := "TauCeti.RepresentationTheory.Quiver.Zigzag.Componentwise.Basic")}`TauCeti.zigzagAlgebra`
+instead use the dual numbers.
 
 ## Main definitions
 
-* `TauCeti.zigzagGradedProjectiveClassBasis`: the vertex-projective class basis of the actual
-  Laurent Grothendieck group of finite graded projectives.
+* {forward}`TauCeti.zigzagGradedProjectiveClassBasis`: the vertex-projective class basis of the
+  actual Laurent Grothendieck group of finite graded projectives.
 
-* `TauCeti.zigzagGradedProjectiveClass`: the class `[P_j]` in `K₀^gr(proj Z)`.
-* `TauCeti.zigzagGradedSimple`: the graded vertex simple `S_i`.
-* `TauCeti.zigzagGradedSimpleClassBasis`: the basis `[S_i]` of `G₀^gr(mod Z)`.
+* {forward}`TauCeti.zigzagGradedProjectiveClass`: the class $`[P_j]` in
+  $`K_0^{\mathrm{gr}}(\operatorname{proj} Z)`.
+* {forward}`TauCeti.zigzagGradedSimple`: the graded vertex simple $`S_i`.
+* {forward}`TauCeti.zigzagGradedSimpleClassBasis`: the basis $`[S_i]` of
+  $`G_0^{\mathrm{gr}}(\operatorname{mod} Z)`.
 
 ## Main results
 
-* `TauCeti.map_subtype_smul_zigzagProjectiveGrade`: `e_i • (P_j)ₚ` is the degree-`p` part of
-  the corner `e_i Z e_j`.
-* `TauCeti.smulGradedDimension_zigzagGradedProjective`: the graded dimension of `e_i • P_j` is
-  the graded Cartan entry `C_G(q)_{ij}`.
-* `TauCeti.gradedIdempotentCoordinate_gradedCartanMap_zigzagGradedProjectiveClass_eq_toLaurent`:
-  the `e_i`-coordinate of the image of `[P_j]` under the graded Cartan map is `C_G(q)_{ij}`.
-* `TauCeti.gradedIdempotentCoordinate_gradedCartanMap_zigzagGradedProjectiveClass`: its value
-  `(1 + q²) δᵢⱼ + q A_{ij}` when no vertex is isolated.
-* `TauCeti.linearIndependent_gradedCartanMap_zigzagGradedProjectiveClass` and
-  `TauCeti.linearIndependent_zigzagGradedProjectiveClass`: the images of the vertex-projective
-  classes in `G₀^gr(mod Z)`, and the classes themselves in `K₀^gr(proj Z)`, are linearly
-  independent over `ℤ[q,q⁻¹]`.
-* `TauCeti.zigzagGradedSimpleMk_mem_piece`: the head projection `P_i → S_i` preserves degrees.
-* `TauCeti.simple_zigzagGradedSimple` and
-  `TauCeti.isExhaustiveGradedSimpleFamily_zigzagGradedSimple`: the `S_i` are simple, and every
-  simple finite graded module is a shift of one of them.
-* `TauCeti.gradedCartanMap_zigzagGradedProjectiveClass_eq_sum`: the image of `[P_j]` is
-  `∑ᵢ C_G(q)_{ij} [S_i]`.
-* `TauCeti.zigzagGradedSimpleClassBasis_repr_gradedCartanMap_zigzagGradedProjectiveClass`: its
-  `[S_i]`-coordinate is `(1 + q²) δᵢⱼ + q A_{ij}` when no vertex is isolated.
-* `TauCeti.isExhaustiveGradedIndecomposableProjectiveFamily_zigzagGradedProjective`: every
+* {forward}`TauCeti.map_subtype_smul_zigzagProjectiveGrade`: $`e_i \cdot (P_j)_p` is the degree-$`p`
+  part of the corner $`e_i Z e_j`.
+* {forward}`TauCeti.smulGradedDimension_zigzagGradedProjective`: the graded dimension of
+  $`e_i \cdot P_j` is the graded Cartan entry $`C_G(q)_{ij}`.
+* {forward}`TauCeti.gradedIdempotentCoordinate_gradedCartanMap_zigzagGradedProjectiveClass_eq_toLaurent`:
+  the $`e_i`-coordinate of the image of $`[P_j]` under the graded Cartan map is $`C_G(q)_{ij}`.
+* {forward}`TauCeti.gradedIdempotentCoordinate_gradedCartanMap_zigzagGradedProjectiveClass`: its
+  value $`(1 + q^2) \delta_{ij} + q A_{ij}` when no vertex is isolated.
+* {forward}`TauCeti.linearIndependent_gradedCartanMap_zigzagGradedProjectiveClass` and
+  {forward}`TauCeti.linearIndependent_zigzagGradedProjectiveClass`: the images of the
+  vertex-projective classes in $`G_0^{\mathrm{gr}}(\operatorname{mod} Z)`, and the classes
+  themselves in $`K_0^{\mathrm{gr}}(\operatorname{proj} Z)`, are linearly independent over
+  $`\mathbb{Z}[q,q^{-1}]`.
+* {forward}`TauCeti.zigzagGradedSimpleMk_mem_piece`: the head projection $`P_i \to S_i` preserves
+  degrees.
+* {forward}`TauCeti.simple_zigzagGradedSimple` and
+  {forward}`TauCeti.isExhaustiveGradedSimpleFamily_zigzagGradedSimple`: the $`S_i` are simple, and
+  every simple finite graded module is a shift of one of them.
+* {forward}`TauCeti.gradedCartanMap_zigzagGradedProjectiveClass_eq_sum`: the image of $`[P_j]` is
+  $`\sum_i C_G(q)_{ij} [S_i]`.
+* {forward}`TauCeti.zigzagGradedSimpleClassBasis_repr_gradedCartanMap_zigzagGradedProjectiveClass`:
+  its $`[S_i]`-coordinate is $`(1 + q^2) \delta_{ij} + q A_{ij}` when no vertex is isolated.
+* {forward}`TauCeti.isExhaustiveGradedIndecomposableProjectiveFamily_zigzagGradedProjective`: every
   finite graded indecomposable projective is an internal shift of a vertex projective.
-* `TauCeti.indecomposable_zigzagGradedProjective`: each vertex projective is indecomposable
+* {forward}`TauCeti.indecomposable_zigzagGradedProjective`: each vertex projective is indecomposable
   in the category of finite graded projectives.
-* `TauCeti.gradedCartanMatrix_zigzag`: the graded Cartan matrix is the matrix of the graded
+* {forward}`TauCeti.gradedCartanMatrix_zigzag`: the graded Cartan matrix is the matrix of the graded
   Cartan map in the vertex-projective and vertex-simple class bases.
 
 ## References
 
-* Huerfano--Khovanov, *A category for the adjoint representation*, Section 3, for the quantum
+* Huerfano--Khovanov, _A category for the adjoint representation_, Section 3, for the quantum
   Cartan matrix of a zigzag algebra.
-* Ehrig--Tubbenhauer, *Algebraic properties of zigzag algebras*, Section 2.
-* Dancso--Licata, *Koszul algebras and flow lattices*, Section 2.2, for the graded Cartan matrix
+* Ehrig--Tubbenhauer, _Algebraic properties of zigzag algebras_, Section 2.
+* Dancso--Licata, _Koszul algebras and flow lattices_, Section 2.2, for the graded Cartan matrix
   as the matrix of the graded Cartan map.
 -/
 
@@ -123,7 +134,7 @@ variable [Finite V]
 /-! ### The vertex projectives as finite graded projectives -/
 
 /-- A graded vertex projective is a finite graded module with projective underlying module, so it
-has a class in `K₀^gr(proj Z)`. -/
+has a class in $`K_0^{\mathrm{gr}}(\operatorname{proj} Z)`. -/
 theorem gradedFiniteProjectiveModules_zigzagGradedProjective (j : V) :
     gradedFiniteProjectiveModules (zigzagIntegerGrade k G) (zigzagGradedProjective k G j) := by
   let _ := zigzagIntegerGradedAlgebra k G
@@ -133,14 +144,14 @@ theorem gradedFiniteProjectiveModules_zigzagGradedProjective (j : V) :
     gradedFiniteProjectiveModules_ofIdeal_span_singleton
       (isIdempotentElem_zigzagVertexIdempotent k G j) hI
 
-/-- The class `[P_j]` of the graded vertex projective `P_j = Z e_j` in the graded Grothendieck
-group `K₀^gr(proj Z)` of finite graded projective modules. -/
+/-- The class $`[P_j]` of the graded vertex projective $`P_j = Z e_j` in the graded Grothendieck
+group $`K_0^{\mathrm{gr}}(\operatorname{proj} Z)` of finite graded projective modules. -/
 noncomputable def zigzagGradedProjectiveClass (j : V) :
     LaurentK0.{max u w} (gradedFiniteProjectiveModulesExactStructure (zigzagIntegerGrade k G)) :=
   LaurentK0.of _ ⟨zigzagGradedProjective k G j,
     gradedFiniteProjectiveModules_zigzagGradedProjective k G j⟩
 
-/-- The class `[P_j]` is the Grothendieck class of the graded vertex projective. -/
+/-- The class $`[P_j]` is the Grothendieck class of the graded vertex projective. -/
 theorem zigzagGradedProjectiveClass_def (j : V) :
     zigzagGradedProjectiveClass k G j =
       LaurentK0.of _ ⟨zigzagGradedProjective k G j,
@@ -149,8 +160,8 @@ theorem zigzagGradedProjectiveClass_def (j : V) :
 
 /-! ### Idempotent pieces of the vertex projectives -/
 
-/-- **The idempotent pieces of a vertex projective are graded corners**: `e_i • (P_j)ₚ`, viewed
-inside `Z`, is the degree-`p` part of the corner `e_i Z e_j`. -/
+/-- *The idempotent pieces of a vertex projective are graded corners*: $`e_i \cdot (P_j)_p`, viewed
+inside $`Z`, is the degree-{lean}`p` part of the corner $`e_i Z e_j`. -/
 theorem map_subtype_smul_zigzagProjectiveGrade (i j : V) (p : ℤ) :
     (zigzagVertexIdempotent k G i • zigzagProjectiveGrade k G j p).map
         ((zigzagProjective k G j).subtype.restrictScalars k) =
@@ -178,14 +189,15 @@ theorem map_subtype_smul_zigzagProjectiveGrade (i j : V) (p : ℤ) :
         (isIdempotentElem_zigzagVertexIdempotent k G j),
         mem_zigzagIntegerGradedCorner_iff, mem_zigzagCorner_iff]
 
-/-- The dimension of `e_i • (P_j)ₚ` is the dimension of the degree-`p` corner of `e_i Z e_j`. -/
+/-- The dimension of $`e_i \cdot (P_j)_p` is the dimension of the degree-{lean}`p` corner of
+$`e_i Z e_j`. -/
 theorem finrank_smul_zigzagProjectiveGrade (i j : V) (p : ℤ) :
     Module.finrank k ↥(zigzagVertexIdempotent k G i • zigzagProjectiveGrade k G j p) =
       Module.finrank k (zigzagIntegerGradedCorner k G i j p) := by
   rw [← map_subtype_smul_zigzagProjectiveGrade]
   exact (Submodule.equivMapOfInjective _ Subtype.val_injective _).finrank_eq
 
-/-- Graded corners vanish outside degrees `0`, `1` and `2`. -/
+/-- Graded corners vanish outside degrees $`0`, $`1` and $`2`. -/
 private theorem finrank_zigzagIntegerGradedCorner_eq_zero (i j : V) {p : ℤ}
     (hp : p ∉ (Finset.range 3).map Nat.castEmbedding) :
     Module.finrank k (zigzagIntegerGradedCorner k G i j p) = 0 := by
@@ -197,7 +209,7 @@ private theorem finrank_zigzagIntegerGradedCorner_eq_zero (i j : V) {p : ℤ}
     rw [zigzagIntegerGradedCorner_ofNat]
     exact finrank_zigzagGradedCorner_of_three_le k G i j hp
 
-/-- **The graded dimension of `e_i • P_j` is the graded Cartan entry** `C_G(q)_{ij}`. -/
+/-- *The graded dimension of $`e_i \cdot P_j` is the graded Cartan entry* $`C_G(q)_{ij}`. -/
 theorem smulGradedDimension_zigzagGradedProjective (i j : V) :
     (zigzagGradedProjective k G j).smulGradedDimension (zigzagVertexIdempotent k G i) =
       Polynomial.toLaurent (zigzagGradedCartanMatrix k G i j) := by
@@ -225,8 +237,9 @@ theorem smulGradedDimension_zigzagGradedProjective (i j : V) :
 
 /-! ### The graded Cartan map on the vertex projectives -/
 
-/-- **The coordinates of the graded Cartan map are the graded Cartan matrix.** The
-`e_i`-coordinate of the image of `[P_j]` in `G₀^gr(mod Z)` is the entry `C_G(q)_{ij}`. -/
+/-- *The coordinates of the graded Cartan map are the graded Cartan matrix.* The $`e_i`-coordinate
+of the image of $`[P_j]` in $`G_0^{\mathrm{gr}}(\operatorname{mod} Z)` is the entry $`C_G(q)_{ij}`.
+-/
 theorem gradedIdempotentCoordinate_gradedCartanMap_zigzagGradedProjectiveClass_eq_toLaurent
     (i j : V) :
     gradedIdempotentCoordinate (isIdempotentElem_zigzagVertexIdempotent k G i)
@@ -236,9 +249,9 @@ theorem gradedIdempotentCoordinate_gradedCartanMap_zigzagGradedProjectiveClass_e
   rw [zigzagGradedProjectiveClass_def, gradedCartanMap_of, gradedIdempotentCoordinate_of,
     smulGradedDimension_zigzagGradedProjective]
 
-/-- **The graded Cartan map of a zigzag algebra has matrix `(1 + q²) I + q A_G`** in the
+/-- *The graded Cartan map of a zigzag algebra has matrix $`(1 + q^2) I + q A_G`* in the
 idempotent coordinates on the vertex projectives, for a graph without isolated vertices: the
-`e_i`-coordinate of the image of `[P_j]` is `1 + q²` for `i = j`, `q` on an edge and zero
+$`e_i`-coordinate of the image of $`[P_j]` is $`1 + q^2` for $`i = j`, $`q` on an edge and zero
 otherwise. -/
 theorem gradedIdempotentCoordinate_gradedCartanMap_zigzagGradedProjectiveClass
     [DecidableEq V] [DecidableRel G.Adj] (hns : ∀ i : V, ∃ j, G.Adj i j) (i j : V) :
@@ -250,9 +263,9 @@ theorem gradedIdempotentCoordinate_gradedCartanMap_zigzagGradedProjectiveClass
     ← zigzagProjectiveQHom_eq_toLaurent k G hns, ← zigzagProjectiveQHomMatrix_apply_eq_qHom,
     zigzagProjectiveQHomMatrix_apply k G hns]
 
-/-- **The images of the vertex-projective classes under the graded Cartan map are linearly
-independent** over `ℤ[q,q⁻¹]`: their idempotent coordinates form the graded Cartan matrix, whose
-determinant is a nonzero polynomial. -/
+/-- *The images of the vertex-projective classes under the graded Cartan map are linearly
+independent* over $`\mathbb{Z}[q,q^{-1}]`: their idempotent coordinates form the graded Cartan
+matrix, whose determinant is a nonzero polynomial. -/
 theorem linearIndependent_gradedCartanMap_zigzagGradedProjectiveClass :
     LinearIndependent (LaurentPolynomial ℤ)
       (gradedCartanMap (zigzagIntegerGrade k G) ∘ zigzagGradedProjectiveClass k G) := by
@@ -274,8 +287,9 @@ theorem linearIndependent_gradedCartanMap_zigzagGradedProjectiveClass :
   rw [← RingHom.mapMatrix_apply, ← RingHom.map_det, Polynomial.toLaurent_ne_zero]
   exact det_zigzagGradedCartanMatrix_ne_zero k G
 
-/-- **The vertex-projective classes are linearly independent in `K₀^gr(proj Z)`** over
-`ℤ[q,q⁻¹]`, since their images under the graded Cartan map are. -/
+/-- *The vertex-projective classes are linearly independent in
+$`K_0^{\mathrm{gr}}(\operatorname{proj} Z)`* over $`\mathbb{Z}[q,q^{-1}]`, since their images under
+the graded Cartan map are. -/
 theorem linearIndependent_zigzagGradedProjectiveClass :
     LinearIndependent (LaurentPolynomial ℤ) (zigzagGradedProjectiveClass k G) :=
   (linearIndependent_gradedCartanMap_zigzagGradedProjectiveClass k G).of_comp _
@@ -290,8 +304,8 @@ private theorem zigzagIntegerGrade_zero_le_span :
   rw [h0]
   exact (zigzagGrade_zero_eq_span_range_vertexIdempotent k G).le
 
-/-- **The graded simple module `S_i`** at a vertex: the head of the graded vertex projective
-`P_i = Z e_i`, its quotient by the span of the paths of positive length starting at `i`. -/
+/-- *The graded simple module $`S_i`* at a vertex: the head of the graded vertex projective
+$`P_i = Z e_i`, its quotient by the span of the paths of positive length starting at {lean}`i`. -/
 noncomputable def zigzagGradedSimple (i : V) :
     GradedModuleCat.{max u w} (zigzagIntegerGrade k G) :=
   let _ := zigzagIntegerGradedAlgebra k G
@@ -347,7 +361,7 @@ theorem zigzagGradedSimpleMk_eq_zero_iff (i : V)
     LinearMap.map_eq_zero_iff _ hi, gradedPositiveMulQuotientMk_eq_zero_iff]
 
 /-- The head projection preserves degrees: the class of a homogeneous representative of degree
-`p` lies in the degree-`p` piece of the graded vertex simple. -/
+{lean}`p` lies in the degree-{lean}`p` piece of the graded vertex simple. -/
 theorem zigzagGradedSimpleMk_mem_piece (i : V) {p : ℤ}
     (x : (Ideal.span {zigzagVertexIdempotent k G i} : Ideal (nonisolatedZigzagQuotient k G)))
     (hx : (x : nonisolatedZigzagQuotient k G) ∈ zigzagIntegerGrade k G p) :
@@ -362,7 +376,7 @@ theorem gradedFiniteModules_zigzagGradedSimple (i : V) :
   let _ := zigzagIntegerGradedAlgebra k G
   gradedFiniteModules_gradedPositiveMulQuotient _ _
 
-/-- **The graded vertex simples are simple graded modules.** -/
+/-- *The graded vertex simples are simple graded modules.* -/
 theorem simple_zigzagGradedSimple (i : V) : Simple (zigzagGradedSimple k G i) :=
   let _ := zigzagIntegerGradedAlgebra k G
   let _ := Fintype.ofFinite V
@@ -377,9 +391,9 @@ instance (i : V) : Module.Finite k (zigzagGradedSimple k G i) :=
     gradedFiniteModules_iff.1 (gradedFiniteModules_zigzagGradedSimple k G i)
   Module.Finite.trans (nonisolatedZigzagQuotient k G) _
 
-/-- **The graded dimension of `e_j • S_i` is `δ_{ji}`**: the graded vertex simple `S_i` is
-one-dimensional, concentrated in degree zero, and the vertex idempotent `e_j` acts on it by
-`δ_{ji}`. -/
+/-- *The graded dimension of $`e_j \cdot S_i` is $`\delta_{ji}`*: the graded vertex simple $`S_i` is
+one-dimensional, concentrated in degree zero, and the vertex idempotent $`e_j` acts on it by
+$`\delta_{ji}`. -/
 @[simp]
 theorem smulGradedDimension_zigzagGradedSimple [DecidableEq V] (j i : V) :
     (zigzagGradedSimple k G i).smulGradedDimension (zigzagVertexIdempotent k G j) =
@@ -391,7 +405,7 @@ theorem smulGradedDimension_zigzagGradedSimple [DecidableEq V] (j i : V) :
     (zigzagVertexIdempotent_mem_zigzagIntegerGrade_zero k G)
     (zigzagIntegerGrade_zero_le_span k G) j i (zigzagVertexIdempotent_ne_zero k G i)
 
-/-- **Every simple finite graded `Z`-module is a shift `S_i{d}` of a graded vertex simple.** -/
+/-- *Every simple finite graded $`Z`-module is a shift $`S_i\{d\}` of a graded vertex simple.* -/
 theorem isExhaustiveGradedSimpleFamily_zigzagGradedSimple :
     IsExhaustiveGradedSimpleFamily fun i : V =>
       (⟨zigzagGradedSimple k G i, gradedFiniteModules_zigzagGradedSimple k G i⟩ :
@@ -404,8 +418,8 @@ theorem isExhaustiveGradedSimpleFamily_zigzagGradedSimple :
     (zigzagVertexIdempotent_mem_zigzagIntegerGrade_zero k G)
     (zigzagIntegerGrade_zero_le_span k G)
 
-/-- **The simple-class basis of `G₀^gr(mod Z)`** over `ℤ[q,q⁻¹]`: its vector at `i` is the class
-`[S_i]` of the graded vertex simple. -/
+/-- *The simple-class basis of $`G_0^{\mathrm{gr}}(\operatorname{mod} Z)`* over
+$`\mathbb{Z}[q,q^{-1}]`: its vector at $`i` is the class $`[S_i]` of the graded vertex simple. -/
 noncomputable def zigzagGradedSimpleClassBasis :
     Module.Basis V (LaurentPolynomial ℤ)
       (LaurentK0.{max u w} (gradedFiniteModulesExactStructure (zigzagIntegerGrade k G))) :=
@@ -416,7 +430,8 @@ noncomputable def zigzagGradedSimpleClassBasis :
     (zigzagVertexIdempotent_mem_zigzagIntegerGrade_zero k G)
     (zigzagIntegerGrade_zero_le_span k G) (zigzagVertexIdempotent_ne_zero k G)
 
-/-- The basis vector of `TauCeti.zigzagGradedSimpleClassBasis` at `i` is the class `[S_i]`. -/
+/-- The basis vector of {name}`TauCeti.zigzagGradedSimpleClassBasis` at {lean}`i` is the class
+$`[S_i]`. -/
 @[simp]
 theorem zigzagGradedSimpleClassBasis_apply (i : V) :
     zigzagGradedSimpleClassBasis k G i =
@@ -425,8 +440,8 @@ theorem zigzagGradedSimpleClassBasis_apply (i : V) :
   let _ := Fintype.ofFinite V
   gradedIdempotentHeadBasis_apply _ _ _ _ _ i
 
-/-- The coordinates in the basis `[S_i]` are the idempotent coordinates of the vertex
-idempotents: the `i`th coordinate of `[M]` is `∑ₚ dim_k(e_i • Mₚ) qᵖ`. -/
+/-- The coordinates in the basis $`[S_i]` are the idempotent coordinates of the vertex
+idempotents: the {lean}`i`th coordinate of $`[M]` is $`\sum_p \dim_k(e_i \cdot M_p) q^p`. -/
 @[simp]
 theorem zigzagGradedSimpleClassBasis_repr_apply
     (x : LaurentK0.{max u w} (gradedFiniteModulesExactStructure (zigzagIntegerGrade k G)))
@@ -440,9 +455,9 @@ theorem zigzagGradedSimpleClassBasis_repr_apply
 
 /-! ### The graded Cartan map in the simple basis -/
 
-/-- **The graded Cartan matrix records the composition factors of the vertex projectives.** The
-`[S_i]`-coordinate of the image of `[P_j]` in `G₀^gr(mod Z)` is the graded Cartan entry
-`C_G(q)_{ij}`. -/
+/-- *The graded Cartan matrix records the composition factors of the vertex projectives.* The
+$`[S_i]`-coordinate of the image of $`[P_j]` in $`G_0^{\mathrm{gr}}(\operatorname{mod} Z)` is the
+graded Cartan entry $`C_G(q)_{ij}`. -/
 theorem zigzagGradedSimpleClassBasis_repr_gradedCartanMap_zigzagGradedProjectiveClass_eq_toLaurent
     (i j : V) :
     (zigzagGradedSimpleClassBasis k G).repr
@@ -453,8 +468,9 @@ theorem zigzagGradedSimpleClassBasis_repr_gradedCartanMap_zigzagGradedProjective
 
 end Finite
 
-/-- **The image of `[P_j]` under the graded Cartan map** is `∑ᵢ C_G(q)_{ij} [S_i]` in
-`G₀^gr(mod Z)`: the `j`th column of the graded Cartan matrix in the simple basis. -/
+/-- *The image of $`[P_j]` under the graded Cartan map* is $`\sum_i C_G(q)_{ij} [S_i]` in
+$`G_0^{\mathrm{gr}}(\operatorname{mod} Z)`: the {lean}`j`th column of the graded Cartan matrix in
+the simple basis. -/
 theorem gradedCartanMap_zigzagGradedProjectiveClass_eq_sum [Fintype V] (j : V) :
     gradedCartanMap (zigzagIntegerGrade k G) (zigzagGradedProjectiveClass k G j) =
       ∑ i, Polynomial.toLaurent (zigzagGradedCartanMatrix k G i j) •
@@ -468,9 +484,9 @@ section Finite
 
 variable [Finite V]
 
-/-- **The graded Cartan matrix `(1 + q²) I + q A_G` in the simple basis**, for a graph without
-isolated vertices: the `[S_i]`-coordinate of the image of `[P_j]` is `1 + q²` for `i = j`, `q` on
-an edge and zero otherwise. -/
+/-- *The graded Cartan matrix $`(1 + q^2) I + q A_G` in the simple basis*, for a graph without
+isolated vertices: the $`[S_i]`-coordinate of the image of $`[P_j]` is $`1 + q^2` for $`i = j`, $`q`
+on an edge and zero otherwise. -/
 theorem zigzagGradedSimpleClassBasis_repr_gradedCartanMap_zigzagGradedProjectiveClass
     [DecidableEq V] [DecidableRel G.Adj] (hns : ∀ i : V, ∃ j, G.Adj i j) (i j : V) :
     (zigzagGradedSimpleClassBasis k G).repr
@@ -523,8 +539,8 @@ theorem isExhaustiveGradedIndecomposableProjectiveFamily_zigzagGradedProjective 
         simpa only [zigzagGradedProjective, zigzagProjective_def] using
           indecomposable_zigzagGradedProjective k G i)
 
-/-- The vertex-projective classes form a basis of the actual graded projective Grothendieck
-group over `ℤ[q,q⁻¹]`. Internal shifts are represented by Laurent scalar multiplication. -/
+/-- The vertex-projective classes form a basis of the actual graded projective Grothendieck group
+over $`\mathbb{Z}[q,q^{-1}]`. Internal shifts are represented by Laurent scalar multiplication. -/
 noncomputable def zigzagGradedProjectiveClassBasis :
     Module.Basis V (LaurentPolynomial ℤ)
       (LaurentK0.{max u w}
@@ -533,7 +549,7 @@ noncomputable def zigzagGradedProjectiveClassBasis :
     (span_range_laurentK0_projective_of_eq_top _
       (isExhaustiveGradedIndecomposableProjectiveFamily_zigzagGradedProjective k G)).ge
 
-/-- The basis vector at `i` is the class of the graded vertex projective `Z e_i`. -/
+/-- The basis vector at {lean}`i` is the class of the graded vertex projective $`Z e_i`. -/
 @[simp]
 theorem zigzagGradedProjectiveClassBasis_apply (i : V) :
     zigzagGradedProjectiveClassBasis k G i = zigzagGradedProjectiveClass k G i :=

@@ -7,55 +7,68 @@ module
 
 public import TauCeti.GroupTheory.TitsSystem.Parabolic.Basic
 public import TauCeti.RepresentationTheory.Smooth.LocallyConstant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generalized Steinberg representations
 
-Let `T` be a Tits system `(B, N)` of a topological group `G`, and for a set `J` of simple
-reflections let `P_J` be the standard parabolic subgroup `TauCeti.TitsSystem.standardParabolic`
-and `X_J = G ⧸ P_J`. For `J ⊆ J'` the inclusion `P_J ≤ P_{J'}` gives a `G`-equivariant surjection
-`X_J → X_{J'}`. The *generalized Steinberg representation* with coefficients in an `R`-module `M`
-is the quotient
-`Sp_J(M) = LC(X_J, M) / ∑_{s ∉ J} LC(X_{J ∪ {s}}, M)`
-of the locally constant functions on `X_J` by the functions pulled back from the larger flag
-varieties `X_{J ∪ {s}}`, with `G` acting by left translation `(g • f)(x) = f(g⁻¹ • x)`.
+Let $`T` be a Tits system $`(B, N)` of a topological group $`G`, and for a set $`J` of simple
+reflections let $`P_J` be the standard parabolic subgroup
+{name}`TauCeti.TitsSystem.standardParabolic` and $`X_J = G / P_J`. For $`J \subseteq J'` the
+inclusion $`P_J \le P_{J'}` gives a $`G`-equivariant surjection $`X_J \to X_{J'}`. The _generalized
+Steinberg representation_ with coefficients in an $`R`-module $`M` is the quotient
+$`\operatorname{Sp}_J(M) = \operatorname{LC}(X_J, M) / \sum_{s \notin J} \operatorname{LC}(X_{J \cup \{s\}}, M)`
+of the locally constant functions on $`X_J` by the functions pulled back from the larger flag
+varieties $`X_{J \cup \{s\}}`, with $`G` acting by left translation
+$`(g \cdot f)(x) = f(g^{-1} \cdot x)`.
 
-For `G = GL_{d+1}(K)` with its standard Tits system `TauCeti.glTitsSystem K d` (upper triangular
-`B`, simple reflections the adjacent transpositions), `J = ∅` gives the Steinberg representation
-`LC(G ⧸ B, M) / ∑_s LC(G ⧸ P_{s}, M)`, and `J` the set of all simple reflections gives `M` with
-the trivial action. For `d = 1` there is a single simple reflection `s` and `∅ = {s}ᶜ`, so
-`Sp_∅(M) = LC(G ⧸ B, M) / M`, where `G ⧸ B` is the projective line over `K`. For `K` a finite
-extension of `ℚ_p`, the duals of these representations compute the cohomology of the Drinfeld
-half-spaces (Schneider–Stuhler; Colmez–Dospinescu–Nizioł, *Cohomology of p-adic Stein spaces*,
-§5.2).
+For $`G = \operatorname{GL}_{d+1}(K)` with its standard Tits system
+$`\operatorname{glTitsSystem}(K, d)` (upper triangular $`B`, simple reflections the adjacent
+transpositions), $`J = \emptyset` gives the Steinberg representation
+$`\operatorname{LC}(G / B, M) / \sum_s \operatorname{LC}(G / P_{\{s\}}, M)`, and $`J` the set of all
+simple reflections gives $`M` with the trivial action. For $`d = 1` there is a single simple
+reflection $`s` and $`\emptyset = \{s\}^c`, so
+$`\operatorname{Sp}_\emptyset(M) = \operatorname{LC}(G / B, M) / M`, where $`G / B` is the
+projective line over $`K`. For $`K` a finite extension of $`\mathbb{Q}_p`, the duals of these
+representations compute the cohomology of the Drinfeld half-spaces (Schneider–Stuhler;
+Colmez–Dospinescu–Nizioł, _Cohomology of p-adic Stein spaces_, §5.2).
 
 ## Main definitions
 
-* `TauCeti.TitsSystem.steinbergRelations T R M J`: the relation submodule
-  `∑_{s ∉ J} LC(X_{J ∪ {s}}, M)` of `LC(X_J, M)`.
-* `TauCeti.TitsSystem.generalizedSteinberg T R M J`: the quotient representation `Sp_J(M)`.
-* `TauCeti.TitsSystem.generalizedSteinbergMap T J φ`: the intertwining map `Sp_J(M) → Sp_J(N)`
-  induced by a linear map `φ : M → N` of coefficients.
-* `TauCeti.TitsSystem.generalizedSteinbergUnivEquiv T R M`: `Sp_J(M)` for `J` the set of all
-  simple reflections is `M` with the trivial action.
+* {forward}`TauCeti.TitsSystem.steinbergRelations` applied to $`T`, $`R`, $`M`, $`J`: the relation
+  submodule $`\sum_{s \notin J} \operatorname{LC}(X_{J \cup \{s\}}, M)` of
+  $`\operatorname{LC}(X_J, M)`.
+* {forward}`TauCeti.TitsSystem.generalizedSteinberg` applied to $`T`, $`R`, $`M`, $`J`: the quotient
+  representation $`\operatorname{Sp}_J(M)`.
+* $`\operatorname{generalizedSteinbergMap}(T, J, \varphi)`: the intertwining map
+  $`\operatorname{Sp}_J(M) \to \operatorname{Sp}_J(N)` induced by a linear map $`\varphi : M \to N`
+  of coefficients.
+* {forward}`TauCeti.TitsSystem.generalizedSteinbergUnivEquiv` applied to $`T`, $`R`, $`M`:
+  $`\operatorname{Sp}_J(M)` for $`J` the set of all simple reflections is $`M` with the trivial
+  action.
 
 ## Main results
 
-* `TauCeti.TitsSystem.steinbergRelations_le_comap`: the relations are stable under translation.
-* `TauCeti.TitsSystem.locallyConstantRepQuotientComap_mem_steinbergRelations`: for `J ⊂ J'`, every
-  function pulled back from `X_{J'}` is a relation for `J`; so the map `Sp_{J'}(M) → Sp_J(M)`
-  induced by pullback is zero unless `J = J'`.
-* `TauCeti.TitsSystem.const_mem_steinbergRelations`: for `J` not the set of all simple
+* {forward}`TauCeti.TitsSystem.steinbergRelations_le_comap`: the relations are stable under
+  translation.
+* {forward}`TauCeti.TitsSystem.locallyConstantRepQuotientComap_mem_steinbergRelations`: for
+  $`J \subset J'`, every function pulled back from $`X_{J'}` is a relation for $`J`; so the map
+  $`\operatorname{Sp}_{J'}(M) \to \operatorname{Sp}_J(M)` induced by pullback is zero unless
+  $`J = J'`.
+* {forward}`TauCeti.TitsSystem.const_mem_steinbergRelations`: for $`J` not the set of all simple
   reflections, constant functions are relations.
-* `TauCeti.TitsSystem.steinbergRelations_compl_singleton`: when a single simple reflection is
-  missing from `J`, the relations are exactly the constant functions, so `Sp_J(M) = LC(X_J, M) / M`.
-* `TauCeti.TitsSystem.isSmooth_generalizedSteinberg`: when `G ⧸ B` is compact, `Sp_J(M)` is a
-  smooth representation.
+* {forward}`TauCeti.TitsSystem.steinbergRelations_compl_singleton`: when a single simple reflection
+  is missing from $`J`, the relations are exactly the constant functions, so
+  $`\operatorname{Sp}_J(M) = \operatorname{LC}(X_J, M) / M`.
+* {forward}`TauCeti.TitsSystem.isSmooth_generalizedSteinberg`: when $`G / B` is compact,
+  $`\operatorname{Sp}_J(M)` is a smooth representation.
 
 ## References
 
-* P. Schneider, U. Stuhler, *The cohomology of p-adic symmetric spaces*, Invent. Math. 105 (1991).
-* P. Colmez, G. Dospinescu, W. Nizioł, *Cohomology of p-adic Stein spaces*, Invent. Math. 219
+* P. Schneider, U. Stuhler, _The cohomology of p-adic symmetric spaces_, Invent. Math. 105 (1991).
+* P. Colmez, G. Dospinescu, W. Nizioł, _Cohomology of p-adic Stein spaces_, Invent. Math. 219
   (2020), §5.2.1.
 -/
 
@@ -74,9 +87,9 @@ section Relations
 
 variable [Semiring R] [AddCommMonoid M] [Module R M]
 
-/-- The relation submodule `∑_{s ∉ J} LC(G ⧸ P_{J ∪ {s}}, M)` of `LC(G ⧸ P_J, M)`: the functions
-pulled back along the projections `G ⧸ P_J → G ⧸ P_{J ∪ {s}}` for the simple reflections
-`s ∉ J`. -/
+/-- The relation submodule $`\sum_{s \notin J} \operatorname{LC}(G / P_{J \cup \{s\}}, M)` of
+$`\operatorname{LC}(G / P_J, M)`: the functions pulled back along the projections
+$`G / P_J \to G / P_{J \cup \{s\}}` for the simple reflections $`s \notin J`. -/
 def steinbergRelations (J : Set T.simple) :
     Submodule R (LocallyConstant (G ⧸ T.standardParabolic J) M) :=
   ⨆ (s : T.simple) (_ : s ∉ J), LinearMap.range
@@ -86,7 +99,7 @@ def steinbergRelations (J : Set T.simple) :
 variable {T R M}
 
 /-- The relation submodule is the least submodule containing the pullbacks from
-`G ⧸ P_{J ∪ {s}}` for every simple reflection `s ∉ J`. -/
+$`G / P_{J \cup \{s\}}` for every simple reflection $`s \notin J`. -/
 theorem steinbergRelations_le_iff {J : Set T.simple}
     {N : Submodule R (LocallyConstant (G ⧸ T.standardParabolic J) M)} :
     T.steinbergRelations R M J ≤ N ↔ ∀ s ∉ J, ∀ f,
@@ -97,8 +110,8 @@ theorem steinbergRelations_le_iff {J : Set T.simple}
       rintro _ ⟨f, rfl⟩
       exact h s hs f⟩
 
-/-- For `J ⊂ J'`, every function pulled back from `G ⧸ P_{J'}` is a relation for `J`: it is
-already pulled back from `G ⧸ P_{J ∪ {s}}` for any `s ∈ J' \ J`. -/
+/-- For $`J \subset J'`, every function pulled back from $`G / P_{J'}` is a relation for {lean}`J`:
+it is already pulled back from $`G / P_{J \cup \{s\}}` for any $`s \in J' \setminus J`. -/
 theorem locallyConstantRepQuotientComap_mem_steinbergRelations {J J' : Set T.simple}
     (h : J ⊂ J') (f : LocallyConstant (G ⧸ T.standardParabolic J') M) :
     locallyConstantRepQuotientComap R M (T.standardParabolic_monotone h.subset) f ∈
@@ -109,19 +122,19 @@ theorem locallyConstantRepQuotientComap_mem_steinbergRelations {J J' : Set T.sim
     (T.standardParabolic_monotone (Set.subset_insert s J)) (T.standardParabolic_monotone hs)]
   exact Submodule.mem_iSup_of_mem s (Submodule.mem_iSup_of_mem hsJ ⟨_, rfl⟩)
 
-/-- For `J` not the set of all simple reflections, constant functions are relations. -/
+/-- For {lean}`J` not the set of all simple reflections, constant functions are relations. -/
 theorem const_mem_steinbergRelations {J : Set T.simple} (hJ : J ≠ Set.univ) (m : M) :
     LocallyConstant.const _ m ∈ T.steinbergRelations R M J := by
   simpa using locallyConstantRepQuotientComap_mem_steinbergRelations (R := R)
     (Set.ssubset_univ_iff.2 hJ) (LocallyConstant.const _ m)
 
-/-- For `J` the set of all simple reflections there are no relations. -/
+/-- For $`J` the set of all simple reflections there are no relations. -/
 @[simp]
 theorem steinbergRelations_univ : T.steinbergRelations R M Set.univ = ⊥ := by
   simp [steinbergRelations]
 
-/-- When a single simple reflection `s` is missing from `J`, the relations are exactly the
-constant functions: the only larger flag variety is `G ⧸ P_{J ∪ {s}} = G ⧸ G`, a point. -/
+/-- When a single simple reflection {lean}`s` is missing from $`J`, the relations are exactly the
+constant functions: the only larger flag variety is $`G / P_{J \cup \{s\}} = G / G`, a point. -/
 theorem steinbergRelations_compl_singleton (s : T.simple) :
     T.steinbergRelations R M {s}ᶜ = LinearMap.range (LocallyConstant.constₗ R) := by
   refine le_antisymm (steinbergRelations_le_iff.2 fun t ht f ↦ ?_) ?_
@@ -136,7 +149,7 @@ theorem steinbergRelations_compl_singleton (s : T.simple) :
   · rintro _ ⟨m, rfl⟩
     exact const_mem_steinbergRelations (by simp [Set.ext_iff]) m
 
-/-- Composition with an `R`-linear map `φ : M → N` of coefficients sends relations to
+/-- Composition with an {lean}`R`-linear map $`\varphi : M \to N` of coefficients sends relations to
 relations, since it commutes with pullback. -/
 theorem steinbergRelations_le_comap_locallyConstantRepMap {N : Type*} [AddCommMonoid N]
     [Module R N] (J : Set T.simple) (φ : M →ₗ[R] N) :
@@ -148,8 +161,8 @@ theorem steinbergRelations_le_comap_locallyConstantRepMap {N : Type*} [AddCommMo
     exact locallyConstantRepQuotientComap_mem_steinbergRelations (Set.ssubset_insert hs) _
 
 variable (T R M) in
-/-- The relations are stable under translation by every `g ∈ G`: the projections
-`G ⧸ P_J → G ⧸ P_{J ∪ {s}}` are `G`-equivariant. -/
+/-- The relations are stable under translation by every $`g \in G`: the projections
+$`G / P_J \to G / P_{J \cup \{s\}}` are {lean}`G`-equivariant. -/
 theorem steinbergRelations_le_comap (J : Set T.simple) (g : G) :
     T.steinbergRelations R M J ≤
       (T.steinbergRelations R M J).comap (locallyConstantRep R G _ M g) :=
@@ -161,10 +174,11 @@ end Relations
 
 variable [Ring R] [AddCommGroup M] [Module R M]
 
-/-- **The generalized Steinberg representation**
-`Sp_J(M) = LC(G ⧸ P_J, M) / ∑_{s ∉ J} LC(G ⧸ P_{J ∪ {s}}, M)`, with `G` acting by left translation.
-For `J = ∅` it is the Steinberg representation; for `J` the set of all simple reflections it is
-`M` with the trivial action (`TauCeti.TitsSystem.generalizedSteinbergUnivEquiv`). -/
+/-- *The generalized Steinberg representation*
+$`\operatorname{Sp}_J(M) = \operatorname{LC}(G / P_J, M) / \sum_{s \notin J} \operatorname{LC}(G / P_{J \cup \{s\}}, M)`,
+with {lean}`G` acting by left translation. For $`J = \emptyset` it is the Steinberg representation;
+for {lean}`J` the set of all simple reflections it is {lean}`M` with the trivial action
+({forward}`TauCeti.TitsSystem.generalizedSteinbergUnivEquiv`). -/
 def generalizedSteinberg (J : Set T.simple) :
     Representation R G
       (LocallyConstant (G ⧸ T.standardParabolic J) M ⧸ T.steinbergRelations R M J) :=
@@ -184,8 +198,10 @@ section Map
 variable {N P : Type*} [AddCommGroup N] [Module R N] [AddCommGroup P] [Module R P]
 
 variable (T) in
-/-- **Functoriality in the coefficients**: an `R`-linear map `φ : M → N` induces an intertwining
-map `Sp_J(M) → Sp_J(N)`, by composition of locally constant functions with `φ`. -/
+/-- *Functoriality in the coefficients*: an {lean}`R`-linear map $`\varphi : M \to N` induces an
+intertwining map $`\operatorname{Sp}_J(M) \to \operatorname{Sp}_J(N)`, by composition of locally
+constant functions with {lean}`φ`.
+-/
 def generalizedSteinbergMap (J : Set T.simple) (φ : M →ₗ[R] N) :
     (T.generalizedSteinberg R M J).IntertwiningMap (T.generalizedSteinberg R N J) where
   toLinearMap := Submodule.mapQ _ _ (locallyConstantRepMap R G _ φ).toLinearMap
@@ -219,8 +235,9 @@ theorem generalizedSteinbergMap_comp (J : Set T.simple) (ψ : N →ₗ[R] P) (φ
 end Map
 
 variable (T R M) in
-/-- For `J` the set of all simple reflections, `P_J = G` and `G ⧸ P_J` is a point, so there are
-no relations and `Sp_J(M)` is `M` with the trivial action, by evaluation at the point. -/
+/-- For $`J` the set of all simple reflections, $`P_J = G` and $`G / P_J` is a point, so there are
+no relations and $`\operatorname{Sp}_J(M)` is {lean}`M` with the trivial action, by evaluation at
+the point. -/
 def generalizedSteinbergUnivEquiv :
     (T.generalizedSteinberg R M Set.univ).Equiv (Representation.trivial R G M) :=
   let ev : LocallyConstant (G ⧸ T.standardParabolic Set.univ) M ≃ₗ[R] M :=
@@ -249,8 +266,8 @@ theorem generalizedSteinbergUnivEquiv_symm_apply (m : M) :
       Submodule.Quotient.mk (LocallyConstant.const _ m) :=
   (rfl)
 
-/-- When `G ⧸ B` is compact, every flag variety `G ⧸ P_J` is compact and **the generalized
-Steinberg representation is smooth**: every vector is fixed by an open subgroup. -/
+/-- When $`G / B` is compact, every flag variety $`G / P_J` is compact and *the generalized
+Steinberg representation is smooth*: every vector is fixed by an open subgroup. -/
 instance isSmooth_generalizedSteinberg [ContinuousMul G] [CompactSpace (G ⧸ T.subgroupB)]
     (J : Set T.simple) : (T.generalizedSteinberg R M J).IsSmooth :=
   have := Subgroup.compactSpace_quotient_of_le (T.subgroupB_le_standardParabolic J)

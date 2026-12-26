@@ -14,75 +14,87 @@ public import TauCeti.Geometry.Symplectic.Complex.OrthonormalBasis
 -- `*`-representation criterion (`CliffordAlgebra.Hermitian.Complex`) are used only inside proofs.
 import TauCeti.LinearAlgebra.CliffordAlgebra.OrthonormalBasis
 import TauCeti.LinearAlgebra.CliffordAlgebra.Hermitian.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hermitian metric of the normalized Fock module
 
-Let `Q` be a nondegenerate quadratic form on a finite-dimensional real vector space `V` and `J` an
-almost complex structure preserving `Q`. In the geometric convention `Q (v) = -g (v, v)`, the
-metric `g` induces on the `i`-eigenspace `W` of the complexified complex structure the Hermitian
+Let $`Q` be a nondegenerate quadratic form on a finite-dimensional real vector space $`V` and $`J`
+an almost complex structure preserving $`Q`. In the geometric convention $`Q(v) = -g(v, v)`, the
+metric $`g` induces on the $`i`-eigenspace $`W` of the complexified complex structure the Hermitian
 form
 
-  `h (x, y) = g_ℂ (conj x, y) = -(1/2) polar Q_ℂ (conj x, y)`,
+  $`h(x, y) = g_{\mathbb{C}}(\operatorname{conj}(x), y) = -(1/2) \operatorname{polar}(Q_{\mathbb{C}}, (\operatorname{conj}(x), y))`,
 
-conjugate-linear in `x`, where `conj x = TauCeti.tmulConj V x` lies in the `-i`-eigenspace `W'`,
-and `h = (g.sesqComplexification).domRestrict₁₂ W W`. Its exterior Gram form
-`H = h.sesqExteriorAlgebra` (`LinearMap.sesqExteriorAlgebra`) pairs pure wedges in every degree
-`p` (including degree zero and the top degree) by the Gram determinant
-`H (x₁ ∧ … ∧ x_p) (y₁ ∧ … ∧ y_p) = det (h (xᵢ, yⱼ))` with distinct exterior powers orthogonal.
-When `b` is a basis of `W` orthonormal for `h` (`polar Q_ℂ (conj bᵢ, bⱼ) = -2 δᵢⱼ`), `H` coincides
-with the Hermitian form on `⋀ W` making the increasing wedge basis `b.ExteriorAlgebra` orthonormal.
+conjugate-linear in $`x`, where $`\operatorname{conj}(x)`, that is {name}`TauCeti.tmulConj` applied
+to $`V` and $`x`, lies in the $`-i`-eigenspace $`W'`, and $`h` the restriction
+({name}`LinearMap.domRestrict₁₂`) to $`W \times W` of
+{name}`LinearMap.BilinForm.sesqComplexification` applied to $`g`. Its exterior Gram form
+$`H = \operatorname{sesqExteriorAlgebra}(h)` ({name}`LinearMap.sesqExteriorAlgebra`) pairs pure
+wedges in every degree $`p` (including degree zero and the top degree) by the Gram determinant
+$`H (x_1 \land \ldots \land x_p) (y_1 \land \ldots \land y_p) = \det (h (x_i, y_j))` with distinct
+exterior powers orthogonal. When $`b` is a basis of $`W` orthonormal for $`h`
+($`\operatorname{polar}(Q_{\mathbb{C}}, (\operatorname{conj}(b_i), b_j)) = -2 \delta_{ij}`), $`H`
+coincides with the Hermitian form on $`\bigwedge W` making the increasing wedge basis
+{name}`Module.Basis.ExteriorAlgebra` of $`b` orthonormal.
 
-This file proves directly for the basis-free exterior Gram form `H` — and therefore also for any
-orthonormal wedge-basis realization — that **the normalized Fock action is a `*`-representation for
-`H`**: `H (c(a) s) t = H s (c(a^*) t)` for every element `a` of the complexified Clifford algebra,
-where `a^*` is the conjugate-linear Clifford involution `CliffordAlgebra.conjStar`. In particular
-Clifford multiplication `c(v)` by a real vector is skew-Hermitian. The underlying statement is the
-adjointness of creation and annihilation: exterior multiplication by `x ∈ W` is adjoint to the
-contraction `ι(conj x)` against `g_ℂ`, that is to `-(1/2)` times the contraction
-`TauCeti.SpinPolarizationData.contract` against the polar form. Since the normalized Fock action
-is `c(x) = √2 ε(x)` on `W` and `c(y) = (1/√2)` times contraction on `W'`, both halves of
-`c(v) = √2 (ε(v^(1,0)) - ι(v^(0,1)))` carry the same factor, and the wedge basis is orthonormal.
+This file proves directly for the basis-free exterior Gram form $`H` — and therefore also for any
+orthonormal wedge-basis realization — that *the normalized Fock action is a $`*`-representation for
+$`H`*: $`H(c(a) s, t) = H(s, c(a^*) t)` for every element $`a` of the complexified Clifford algebra,
+where $`a^*` is the conjugate-linear Clifford involution {name}`CliffordAlgebra.conjStar`. In
+particular Clifford multiplication $`c(v)` by a real vector is skew-Hermitian. The underlying
+statement is the adjointness of creation and annihilation: exterior multiplication by $`x \in W` is
+adjoint to the contraction $`\iota(\operatorname{conj}(x))` against $`g_{\mathbb{C}}`, that is to
+$`-(1/2)` times the contraction {name}`TauCeti.SpinPolarizationData.contract` against the polar
+form. Since the normalized Fock action is $`c(x) = \sqrt{2} \varepsilon(x)` on $`W` and
+$`c(y) = (1/\sqrt{2})` times contraction on $`W'`, both halves of
+$`c(v) = \sqrt{2} (\varepsilon(v^{1,0}) - \iota(v^{0,1}))` carry the same factor, and the wedge
+basis is orthonormal.
 
-The native action `TauCeti.spinAction`, which is `ε(v^(1,0)) - 2 ι(v^(0,1))`, is instead a
-`*`-representation for the pullback `H (T s) (T t)` of `H` along the degree scaling `T` by `√2`
-that intertwines the two actions. On `⋀^p W` that native metric is `2 ^ p` times `H`, so the wedge
-basis is orthogonal for it with squared norms `2 ^ p`.
+The native action {name}`TauCeti.spinAction`, which is $`\varepsilon(v^{1,0}) - 2 \iota(v^{0,1})`,
+is instead a $`*`-representation for the pullback $`H(T(s), T(t))` of $`H` along the degree scaling
+$`T` by $`\sqrt{2}` that intertwines the two actions. On $`\bigwedge^p W` that native metric is
+$`2^p` times $`H`, so the wedge basis is orthogonal for it with squared norms $`2^p`.
 
-For a Euclidean space with `Q (v) = -‖v‖²` and an orthogonal complex structure, such a basis
-exists: it is `√2 u₁^(1,0), …, √2 u_ℓ^(1,0)` for an adapted orthonormal basis
-`(u₁, J u₁, …, u_ℓ, J u_ℓ)` of `V`.
+For a Euclidean space with $`Q(v) = -\|v\|^2` and an orthogonal complex structure, such a basis
+exists: it is $`\sqrt{2} u_1^{1,0}, \ldots, \sqrt{2} u_{\mathcal{l}}^{1,0}` for an adapted
+orthonormal basis $`(u_1, J u_1, \ldots, u_{\mathcal{l}}, J u_{\mathcal{l}})` of $`V`.
 
 ## Main results
 
-* `TauCeti.AlmostComplexStructure.pairingEquiv_tmulConj_eq_domRestrict₁₂`: the polar pairing with
-  `conj x ∈ W'` is `-2` times `(g.sesqComplexification).domRestrict₁₂ W W x`.
-* `TauCeti.AlmostComplexStructure.sesqExteriorAlgebra_domRestrict₁₂_wedge_left` and
-  `TauCeti.AlmostComplexStructure.sesqExteriorAlgebra_domRestrict₁₂_contract_left`: creation and
-  annihilation are adjoint for the basis-free exterior Gram form `H`.
-* `TauCeti.AlmostComplexStructure.sesqExteriorAlgebra_domRestrict₁₂_fockAction_ι_one_tmul_left`,
-  `TauCeti.AlmostComplexStructure.sesqExteriorAlgebra_domRestrict₁₂_fockAction_left`, and
-  `TauCeti.AlmostComplexStructure.sesqExteriorAlgebra_domRestrict₁₂_realFockAction_left`:
-  the normalized Fock action is a `*`-representation for the exterior Gram form `H` and real
+* {forward}`TauCeti.AlmostComplexStructure.pairingEquiv_tmulConj_eq_domRestrict₁₂`: the polar
+  pairing with $`\operatorname{conj}(x) \in W'` is $`-2` times the restriction
+  ({name}`LinearMap.domRestrict₁₂`) to $`W \times W` of
+  {name}`LinearMap.BilinForm.sesqComplexification` of $`g`, applied to $`x`.
+* {forward}`TauCeti.AlmostComplexStructure.sesqExteriorAlgebra_domRestrict₁₂_wedge_left` and
+  {forward}`TauCeti.AlmostComplexStructure.sesqExteriorAlgebra_domRestrict₁₂_contract_left`:
+  creation and annihilation are adjoint for the basis-free exterior Gram form $`H`.
+* {forward}`TauCeti.AlmostComplexStructure.sesqExteriorAlgebra_domRestrict₁₂_fockAction_ι_one_tmul_left`,
+  {forward}`TauCeti.AlmostComplexStructure.sesqExteriorAlgebra_domRestrict₁₂_fockAction_left`, and
+  {forward}`TauCeti.AlmostComplexStructure.sesqExteriorAlgebra_domRestrict₁₂_realFockAction_left`:
+  the normalized Fock action is a $`*`-representation for the exterior Gram form $`H` and real
   vectors act skew-Hermitianly, without choosing a basis.
-* `TauCeti.AlmostComplexStructure.toLinearMapₛₗ₂_apply_eq_polar`,
-  `TauCeti.AlmostComplexStructure.toLinearMapₛₗ₂_eq_domRestrict₁₂_sesqComplexification`, and
-  `TauCeti.AlmostComplexStructure.toLinearMapₛₗ₂_exteriorAlgebra_eq_sesqExteriorAlgebra`: an
-  orthonormal basis of `W` identifies the wedge-basis form with the exterior Gram form `H`.
-* `TauCeti.AlmostComplexStructure.toLinearMapₛₗ₂_fockAction_left`: the normalized Fock action is
-  a `*`-representation for the wedge-basis metric of an orthonormal polarization basis.
-* `TauCeti.AlmostComplexStructure.toLinearMapₛₗ₂_degreeScaling_of_mem_exteriorPower` and
-  `TauCeti.AlmostComplexStructure.toLinearMapₛₗ₂_degreeScaling_spinAction_left`: the `2 ^ p`
-  degree-`p` scaling factor and `*`-representation property for the native action.
-* `TauCeti.AlmostComplexStructure.toLinearMapₛₗ₂_exteriorAlgebra_eq`: the metric does not depend
-  on the orthonormal basis.
-* `TauCeti.AlmostComplexStructure.exists_basis_polar_tmulConj`: orthonormal bases exist for
-  `Q (v) = -‖v‖²`.
+* {forward}`TauCeti.AlmostComplexStructure.toLinearMapₛₗ₂_apply_eq_polar`,
+  {forward}`TauCeti.AlmostComplexStructure.toLinearMapₛₗ₂_eq_domRestrict₁₂_sesqComplexification`,
+  and
+  {forward}`TauCeti.AlmostComplexStructure.toLinearMapₛₗ₂_exteriorAlgebra_eq_sesqExteriorAlgebra`:
+  an orthonormal basis of $`W` identifies the wedge-basis form with the exterior Gram form $`H`.
+* {forward}`TauCeti.AlmostComplexStructure.toLinearMapₛₗ₂_fockAction_left`: the normalized Fock
+  action is a $`*`-representation for the wedge-basis metric of an orthonormal polarization basis.
+* {forward}`TauCeti.AlmostComplexStructure.toLinearMapₛₗ₂_degreeScaling_of_mem_exteriorPower` and
+  {forward}`TauCeti.AlmostComplexStructure.toLinearMapₛₗ₂_degreeScaling_spinAction_left`: the $`2^p`
+  degree-$`p` scaling factor and $`*`-representation property for the native action.
+* {forward}`TauCeti.AlmostComplexStructure.toLinearMapₛₗ₂_exteriorAlgebra_eq`: the metric does not
+  depend on the orthonormal basis.
+* {forward}`TauCeti.AlmostComplexStructure.exists_basis_polar_tmulConj`: orthonormal bases exist for
+  $`Q(v) = -\|v\|^2`.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I §5.
-* L. Nicolaescu, *Lectures on the Geometry of Manifolds*, 3rd ed., World Scientific (2020),
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I §5.
+* L. Nicolaescu, _Lectures on the Geometry of Manifolds_, 3rd ed., World Scientific (2020),
   §2.2.4 and §12.1.
 -/
 
@@ -103,9 +115,11 @@ variable {V : Type*} [AddCommGroup V] [Module ℝ V] (J : AlmostComplexStructure
 
 include hg hQg
 
-/-- **Polar pairing vs the Hermitian form on `W`**: when `Q (v) = -g (v, v)` for a symmetric real
-bilinear form `g`, the polar pairing of `conj x ∈ W'` on `W` is `-2` times
-`((g.sesqComplexification).domRestrict₁₂ W W) x`. -/
+/-- *Polar pairing vs the Hermitian form on $`W`*: when $`Q(v) = -g(v, v)` for a symmetric real
+bilinear form {lean}`g`, the polar pairing of $`\operatorname{conj}(x) \in W'` on $`W` is $`-2`
+times
+{lean}`((LinearMap.BilinForm.sesqComplexification g).domRestrict₁₂ (J.spinPolarizationData hQJ hQ).W (J.spinPolarizationData hQJ hQ).W) x`.
+-/
 theorem pairingEquiv_tmulConj_eq_domRestrict₁₂ (x : (J.spinPolarizationData hQJ hQ).W) :
     (J.spinPolarizationData hQJ hQ).pairingEquiv
         ⟨tmulConj V x, J.tmulConj_mem_spinPolarizationData_W' hQJ hQ x.property⟩ =
@@ -116,8 +130,8 @@ theorem pairingEquiv_tmulConj_eq_domRestrict₁₂ (x : (J.spinPolarizationData 
     QuadraticForm.polar_baseChange_tmulConj_eq_two_mul_sesqComplexification hg.neg hQg]
   simp [LinearMap.domRestrict₁₂_apply]
 
-/-- **Creation is adjoint to annihilation for the exterior Gram metric**: exterior multiplication by
-`x ∈ W` is adjoint to `-(1/2)` times polar contraction with `conj x ∈ W'`. -/
+/-- *Creation is adjoint to annihilation for the exterior Gram metric*: exterior multiplication by
+$`x \in W` is adjoint to $`-(1/2)` times polar contraction with $`\operatorname{conj}(x) \in W'`. -/
 theorem sesqExteriorAlgebra_domRestrict₁₂_wedge_left (x : (J.spinPolarizationData hQJ hQ).W)
     (s t : ExteriorAlgebra ℂ (J.spinPolarizationData hQJ hQ).W) :
     ((LinearMap.BilinForm.sesqComplexification g).domRestrict₁₂
@@ -132,8 +146,8 @@ theorem sesqExteriorAlgebra_domRestrict₁₂_wedge_left (x : (J.spinPolarizatio
   simp only [map_smul, LinearMap.smul_apply, smul_smul]
   norm_num
 
-/-- **Annihilation is adjoint to creation for the exterior Gram metric**: polar contraction with
-`y ∈ W'` is adjoint to `-2` times exterior multiplication by `conj y ∈ W`. -/
+/-- *Annihilation is adjoint to creation for the exterior Gram metric*: polar contraction with
+$`y \in W'` is adjoint to $`-2` times exterior multiplication by $`\operatorname{conj}(y) \in W`. -/
 theorem sesqExteriorAlgebra_domRestrict₁₂_contract_left (y : (J.spinPolarizationData hQJ hQ).W')
     (s t : ExteriorAlgebra ℂ (J.spinPolarizationData hQJ hQ).W) :
     ((LinearMap.BilinForm.sesqComplexification g).domRestrict₁₂
@@ -200,8 +214,8 @@ private theorem sesqExteriorAlgebra_domRestrict₁₂_fockAction_ι_coe_W'_left
     Complex.conj_ofReal, map_ofNat, smul_eq_mul]
   ring
 
-/-- **Real vectors act skew-Hermitianly for the exterior Gram metric**:
-`H (c(v) s) t = -H s (c(v) t)`. -/
+/-- *Real vectors act skew-Hermitianly for the exterior Gram metric*:
+$`H(c(v) s, t) = -H(s, c(v) t)`. -/
 theorem sesqExteriorAlgebra_domRestrict₁₂_fockAction_ι_one_tmul_left (v : V)
     (s t : ExteriorAlgebra ℂ (J.spinPolarizationData hQJ hQ).W) :
     ((LinearMap.BilinForm.sesqComplexification g).domRestrict₁₂
@@ -224,9 +238,9 @@ theorem sesqExteriorAlgebra_domRestrict₁₂_fockAction_ι_one_tmul_left (v : V
     J.sesqExteriorAlgebra_domRestrict₁₂_fockAction_ι_coe_W_left hQJ hQ hg hQg,
     J.sesqExteriorAlgebra_domRestrict₁₂_fockAction_ι_coe_W'_left hQJ hQ hg hQg]
 
-/-- **The normalized Fock action is a `*`-representation for the exterior Gram metric**: when
-`Q (v) = -g (v, v)` for symmetric `g`, `H (c(a) s) t = H s (c(a^*) t)` on all of `⋀ W` without any
-choice of basis. -/
+/-- *The normalized Fock action is a $`*`-representation for the exterior Gram metric*: when
+$`Q(v) = -g(v, v)` for symmetric {lean}`g`, $`H(c(a) s, t) = H(s, c(a^*) t)` on all of
+$`\bigwedge W` without any choice of basis. -/
 theorem sesqExteriorAlgebra_domRestrict₁₂_fockAction_left (a : CliffordAlgebra (Q.baseChange ℂ))
     (s t : ExteriorAlgebra ℂ (J.spinPolarizationData hQJ hQ).W) :
     ((LinearMap.BilinForm.sesqComplexification g).domRestrict₁₂
@@ -238,8 +252,8 @@ theorem sesqExteriorAlgebra_domRestrict₁₂_fockAction_left (a : CliffordAlgeb
   CliffordAlgebra.sesqForm_map_eq_map_conjStar (J.fockAction hQJ hQ) _
     (J.sesqExteriorAlgebra_domRestrict₁₂_fockAction_ι_one_tmul_left hQJ hQ hg hQg) a s t
 
-/-- **The real Fock action is a `*`-representation for the exterior Gram metric**:
-`H (c(a) s) t = H s (c(star a) t)` for every `a : CliffordAlgebra Q`. -/
+/-- *The real Fock action is a $`*`-representation for the exterior Gram metric*:
+$`H(c(a) s, t) = H(s, c(\operatorname{star}(a)) t)` for every {lean}`a : CliffordAlgebra Q`. -/
 theorem sesqExteriorAlgebra_domRestrict₁₂_realFockAction_left (a : CliffordAlgebra Q)
     (s t : ExteriorAlgebra ℂ (J.spinPolarizationData hQJ hQ).W) :
     ((LinearMap.BilinForm.sesqComplexification g).domRestrict₁₂
@@ -264,10 +278,12 @@ variable (hb : ∀ i j, polar (Q.baseChange ℂ) (tmulConj V (b i : ℂ ⊗[ℝ]
   if i = j then -2 else 0)
 include hb
 
-/-- **An orthonormal basis of `W` is orthonormal for the intrinsic Hermitian form**: if
-`polar Q_ℂ (conj bᵢ, bⱼ) = -2 δᵢⱼ`, then the form making `b` orthonormal is
-`h (x, y) = -(1/2) polar Q_ℂ (conj x, y)`. In the geometric convention `Q (v) = -g (v, v)` this is
-`h (x, y) = g_ℂ (conj x, y)`. -/
+/-- *An orthonormal basis of $`W` is orthonormal for the intrinsic Hermitian form*: if
+$`\operatorname{polar}(Q_{\mathbb{C}}, (\operatorname{conj}(b_i), b_j)) = -2 \delta_{ij}`, then the
+form making {lean}`b` orthonormal is
+$`h(x, y) = -(1/2) \operatorname{polar}(Q_{\mathbb{C}}, (\operatorname{conj}(x), y))`. In the
+geometric convention $`Q(v) = -g(v, v)` this is
+$`h(x, y) = g_{\mathbb{C}}(\operatorname{conj}(x), y)`. -/
 theorem toLinearMapₛₗ₂_apply_eq_polar (x y : (J.spinPolarizationData hQJ hQ).W) :
     toLinearMapₛₗ₂ (starRingEnd ℂ) b b (1 : Matrix ι ι ℂ) x y =
       -(2 : ℂ)⁻¹ * polar (Q.baseChange ℂ) (tmulConj V x) y := by
@@ -283,10 +299,14 @@ theorem toLinearMapₛₗ₂_apply_eq_polar (x y : (J.spinPolarizationData hQJ h
   simp only [hB, LinearMap.smul_apply, B, LinearMap.compl₂_apply, LinearMap.comp_apply,
     Submodule.subtype_apply, polarBilin_apply_apply, smul_eq_mul]
 
-/-- **Orthonormal basis form vs `(g.sesqComplexification).domRestrict₁₂ W W`**: when `b` is
-polar-orthonormal (`polar Q_ℂ (conj bᵢ, bⱼ) = -2 δᵢⱼ`) and `Q (v) = -g (v, v)` for a symmetric real
-bilinear form `g`, the form making `b` orthonormal is the restriction
-`(g.sesqComplexification).domRestrict₁₂ W W`. -/
+/-- *Orthonormal basis form vs the restriction of
+{lean}`LinearMap.BilinForm.sesqComplexification g` to {lean}`(J.spinPolarizationData hQJ hQ).W`*:
+when {lean}`b` is polar-orthonormal
+($`\operatorname{polar}(Q_{\mathbb{C}}, (\operatorname{conj}(b_i), b_j)) = -2 \delta_{ij}`) and
+$`Q(v) = -g(v, v)` for a symmetric real bilinear form {lean}`g`, the form making {lean}`b`
+orthonormal is the restriction
+{lean}`(LinearMap.BilinForm.sesqComplexification g).domRestrict₁₂ (J.spinPolarizationData hQJ hQ).W (J.spinPolarizationData hQJ hQ).W`.
+-/
 theorem toLinearMapₛₗ₂_eq_domRestrict₁₂_sesqComplexification {g : LinearMap.BilinForm ℝ V}
     (hg : g.IsSymm) (hQg : ∀ v, Q v = -g v v) :
     toLinearMapₛₗ₂ (starRingEnd ℂ) b b (1 : Matrix ι ι ℂ) =
@@ -312,10 +332,12 @@ variable (hb : ∀ i j, polar (Q.baseChange ℂ) (tmulConj V (b i : ℂ ⊗[ℝ]
   if i = j then -2 else 0)
 include hb
 
-/-- **Wedge-basis Fock metric vs exterior Gram metric**: when `b` is polar-orthonormal
-(`polar Q_ℂ (conj bᵢ, bⱼ) = -2 δᵢⱼ`) and `Q (v) = -g (v, v)` for a symmetric real bilinear form
-`g`, the Hermitian form making the increasing wedge basis `b.ExteriorAlgebra` orthonormal equals
-the exterior Gram form of `(g.sesqComplexification).domRestrict₁₂ W W` on all of `⋀ W`. -/
+/-- *Wedge-basis Fock metric vs exterior Gram metric*: when {lean}`b` is polar-orthonormal
+($`\operatorname{polar}(Q_{\mathbb{C}}, (\operatorname{conj}(b_i), b_j)) = -2 \delta_{ij}`) and
+$`Q(v) = -g(v, v)` for a symmetric real bilinear form {lean}`g`, the Hermitian form making the
+increasing wedge basis {lean}`b.ExteriorAlgebra` orthonormal equals the exterior Gram form of
+{lean}`(LinearMap.BilinForm.sesqComplexification g).domRestrict₁₂ (J.spinPolarizationData hQJ hQ).W (J.spinPolarizationData hQJ hQ).W`
+on all of $`\bigwedge W`. -/
 theorem toLinearMapₛₗ₂_exteriorAlgebra_eq_sesqExteriorAlgebra {g : LinearMap.BilinForm ℝ V}
     (hg : g.IsSymm) (hQg : ∀ v, Q v = -g v v) :
     toLinearMapₛₗ₂ (starRingEnd ℂ) b.ExteriorAlgebra b.ExteriorAlgebra
@@ -326,10 +348,10 @@ theorem toLinearMapₛₗ₂_exteriorAlgebra_eq_sesqExteriorAlgebra {g : LinearM
     congrArg LinearMap.sesqExteriorAlgebra
       (J.toLinearMapₛₗ₂_eq_domRestrict₁₂_sesqComplexification hQJ hQ b hb hg hQg)
 
-/-- **The normalized Fock action is a `*`-representation**: for an orthonormal basis `b` of `W`
-and the metric `H` making its wedge basis orthonormal, `H (c(a) s) t = H s (c(a^*) t)` for every
-element `a` of the complexified Clifford algebra, where `a^*` is the conjugate-linear Clifford
-involution `CliffordAlgebra.conjStar`. -/
+/-- *The normalized Fock action is a $`*`-representation*: for an orthonormal basis {lean}`b` of
+$`W` and the metric $`H` making its wedge basis orthonormal, $`H(c(a) s, t) = H(s, c(a^*) t)` for
+every element {lean}`a` of the complexified Clifford algebra, where $`a^*` is the conjugate-linear
+Clifford involution {name}`CliffordAlgebra.conjStar`. -/
 theorem toLinearMapₛₗ₂_fockAction_left (a : CliffordAlgebra (Q.baseChange ℂ))
     (s t : ExteriorAlgebra ℂ (J.spinPolarizationData hQJ hQ).W) :
     toLinearMapₛₗ₂ (starRingEnd ℂ) b.ExteriorAlgebra b.ExteriorAlgebra
@@ -344,8 +366,9 @@ theorem toLinearMapₛₗ₂_fockAction_left (a : CliffordAlgebra (Q.baseChange 
   rw [J.toLinearMapₛₗ₂_exteriorAlgebra_eq_sesqExteriorAlgebra hQJ hQ b hb hg hQg]
   exact J.sesqExteriorAlgebra_domRestrict₁₂_fockAction_left hQJ hQ hg hQg a s t
 
-/-- **The Fock metric does not depend on the orthonormal basis**: two bases of `W` orthonormal for
-`h (x, y) = -(1/2) polar Q_ℂ (conj x, y)` give the same metric on `⋀ W`. -/
+/-- *The Fock metric does not depend on the orthonormal basis*: two bases of $`W` orthonormal for
+$`h(x, y) = -(1/2) \operatorname{polar}(Q_{\mathbb{C}}, (\operatorname{conj}(x), y))` give the same
+metric on $`\bigwedge W`. -/
 theorem toLinearMapₛₗ₂_exteriorAlgebra_eq {ι' : Type*} [Fintype ι'] [LinearOrder ι']
     (b' : Basis ι' ℂ (J.spinPolarizationData hQJ hQ).W)
     (hb' : ∀ i j, polar (Q.baseChange ℂ) (tmulConj V (b' i : ℂ ⊗[ℝ] V)) (b' j) =
@@ -367,18 +390,19 @@ section NativeMetric
 
 /-! ### The metric of the native action
 
-The degree scaling `T` by `√2` intertwines the native action `TauCeti.spinAction` with the
-normalized Fock action, so the native action is a `*`-representation for the pullback
-`H (T s) (T t)` of the normalized Fock metric. On `⋀^p W` that pullback is `2 ^ p` times `H`. -/
+The degree scaling $`T` by $`\sqrt{2}` intertwines the native action {name}`TauCeti.spinAction` with
+the normalized Fock action, so the native action is a $`*`-representation for the pullback
+$`H(T(s), T(t))` of the normalized Fock metric. On $`\bigwedge^p W` that pullback is $`2^p` times
+$`H`. -/
 
 variable {V : Type*} [AddCommGroup V] [Module ℝ V] (J : AlmostComplexStructure V)
   {Q : QuadraticForm ℝ V} [FiniteDimensional ℝ V] (hQJ : ∀ v, Q (J v) = Q v)
   (hQ : Q.Nondegenerate) {r : ℂˣ} (hr : (r : ℂ) = Real.sqrt 2)
 include hr
 
-/-- **The native Fock metric has degree-`p` factor `2 ^ p`**: for the metric `H` making the wedge
-basis of `b` orthonormal and the degree scaling `T` by `√2`, the pullback `H (T s) (T t)` is
-`2 ^ p` times `H s t` for `s` in `⋀^p W`. -/
+/-- *The native Fock metric has degree-{lean}`p` factor $`2^p`*: for the metric $`H` making the
+wedge basis of {lean}`b` orthonormal and the degree scaling $`T` by $`\sqrt{2}`, the pullback
+$`H(T(s), T(t))` is $`2^p` times $`H(s, t)` for {lean}`s` in $`\bigwedge^p W`. -/
 theorem toLinearMapₛₗ₂_degreeScaling_of_mem_exteriorPower {ι : Type*} [Fintype ι] [LinearOrder ι]
     (b : Basis ι ℂ (J.spinPolarizationData hQJ hQ).W) {p : ℕ}
     {s : ExteriorAlgebra ℂ (J.spinPolarizationData hQJ hQ).W}
@@ -394,10 +418,11 @@ theorem toLinearMapₛₗ₂_degreeScaling_of_mem_exteriorPower {ι : Type*} [Fi
   rw [b.toLinearMapₛₗ₂_exteriorAlgebra_one (starRingEnd ℂ),
     LinearMap.sesqExteriorAlgebra_degreeScaling_degreeScaling_of_mem_exteriorPower _ r hs t, hr2]
 
-/-- **The native action is a `*`-representation for the native Fock metric**: for an orthonormal
-basis `b` of `W`, the metric `H` making its wedge basis orthonormal and the degree scaling `T` by
-`√2`, the native action `TauCeti.spinAction` satisfies
-`H (T (a • s)) (T t) = H (T s) (T (a^* • t))`, where `a^*` is `CliffordAlgebra.conjStar`. -/
+/-- *The native action is a $`*`-representation for the native Fock metric*: for an orthonormal
+basis {lean}`b` of $`W`, the metric $`H` making its wedge basis orthonormal and the degree scaling
+$`T` by $`\sqrt{2}`, the native action {name}`TauCeti.spinAction` satisfies
+$`H(T(a \cdot s), T(t)) = H(T(s), T(a^* \cdot t))`, where $`a^*` is
+{name}`CliffordAlgebra.conjStar`. -/
 theorem toLinearMapₛₗ₂_degreeScaling_spinAction_left {ι : Type*} [Fintype ι] [LinearOrder ι]
     (b : Basis ι ℂ (J.spinPolarizationData hQJ hQ).W)
     (hb : ∀ i j, polar (Q.baseChange ℂ) (tmulConj V (b i : ℂ ⊗[ℝ] V)) (b j) =
@@ -427,9 +452,11 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
   (J : AlmostComplexStructure V) {Q : QuadraticForm ℝ V} (hQJ : ∀ v, Q (J v) = Q v)
   (hQnd : Q.Nondegenerate)
 
-/-- **Orthonormal bases of `W` exist** for the geometric form `Q (v) = -‖v‖²` of a Euclidean space
-of dimension `2ℓ`: there is a basis `b` of `W` with `polar Q_ℂ (conj bᵢ, bⱼ) = -2 δᵢⱼ`, namely
-`bₖ = √2 uₖ^(1,0)` for an orthonormal basis `(u₁, J u₁, …, u_ℓ, J u_ℓ)` of `V` adapted to `J`. -/
+/-- *Orthonormal bases of $`W` exist* for the geometric form $`Q(v) = -\|v\|^2` of a Euclidean space
+of dimension $`2\mathcal{l}`: there is a basis $`b` of $`W` with
+$`\operatorname{polar}(Q_{\mathbb{C}}, (\operatorname{conj}(b_i), b_j)) = -2 \delta_{ij}`, namely
+$`b_k = \sqrt{2} u_k^{1,0}` for an orthonormal basis
+$`(u_1, J u_1, \ldots, u_{\mathcal{l}}, J u_{\mathcal{l}})` of {lean}`V` adapted to {name}`J`. -/
 theorem exists_basis_polar_tmulConj (hQ : ∀ v, Q v = -‖v‖ ^ 2) (ℓ : ℕ)
     (hdim : finrank ℝ V = 2 * ℓ) :
     ∃ b : Basis (Fin ℓ) ℂ (J.spinPolarizationData hQJ hQnd).W,

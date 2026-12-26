@@ -9,15 +9,17 @@ public import TauCeti.RepresentationTheory.Smooth.Averaging
 public import TauCeti.RepresentationTheory.Smooth.BaseChange
 import TauCeti.LinearAlgebra.Projection.BaseChange
 
+set_option doc.verso true
+
 /-!
 # Scalar extension of smooth invariants at invertible pro-order
 
-For a compact group `K` of invertible pro-order in `A`, taking `K`-fixed vectors in a smooth
-representation commutes with extension to any commutative `A`-algebra `B`. In particular this
-identifies the fixed vectors after specialization along a quotient of the coefficient ring.
-The comparison is the base change of the inclusion of the invariant submodule, and its inverse
-is induced by `Representation.smoothAverage` with its codomain restricted to the invariants. Both
-come from `LinearMap.IsProj.baseChangeEquiv`.
+For a compact group $`K` of invertible pro-order in $`A`, taking $`K`-fixed vectors in a smooth
+representation commutes with extension to any commutative $`A`-algebra $`B`. In particular this
+identifies the fixed vectors after specialization along a quotient of the coefficient ring. The
+comparison is the base change of the inclusion of the invariant submodule, and its inverse is
+induced by {name}`Representation.smoothAverage` with its codomain restricted to the invariants. Both
+come from {name}`LinearMap.IsProj.baseChangeEquiv`.
 -/
 
 public section

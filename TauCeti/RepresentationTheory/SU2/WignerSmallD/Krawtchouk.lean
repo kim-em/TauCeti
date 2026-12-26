@@ -10,39 +10,43 @@ public import TauCeti.RepresentationTheory.SU2.WignerSmallD.Basic
 import TauCeti.Algebra.Ring.Parity
 import TauCeti.Analysis.Real.Sqrt
 import TauCeti.Data.Nat.Choose.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Krawtchouk polynomials and Wigner's small `d`-functions
+# Krawtchouk polynomials and Wigner's small $`d`-functions
 
-The Krawtchouk polynomial `K_s(x; p, N) = F(-s, -x; -N; 1/p)` is the terminating sum
-`Σ_{k ≤ s} (-s)_k (-x)_k / ((-N)_k k!) p^{-k}` (DLMF 18.20.6). For `s, x ≤ N` it is symmetric in
-`s` and `x`, and `C(N, x) K_s(x)` is the coefficient of `t^x` in
-`(1 + (1 - 1/p) t)^s (1 + t)^{N - s}`. Comparing with Edmonds's sum for `d^j_{m'm}(β)` in
-ascending powers of `sin (β/2)` shows that the matrix elements of the middle Euler factor are
-Krawtchouk polynomials of the column index with `p = sin² (β/2)`, and the orthogonality of the
-columns of the unitary matrix `D^j(eulerMiddle β)` becomes the orthogonality of the Krawtchouk
-polynomials for the binomial distribution.
+The Krawtchouk polynomial $`K_s(x; p, N) = F(-s, -x; -N; 1/p)` is the terminating sum
+$`\Sigma_{k \le s} (-s)_k (-x)_k / ((-N)_k k!) p^{-k}` (DLMF 18.20.6). For $`s, x \le N` it is
+symmetric in $`s` and $`x`, and $`C(N, x) K_s(x)` is the coefficient of $`t^x` in
+$`(1 + (1 - 1/p) t)^s (1 + t)^{N - s}`. Comparing with Edmonds's sum for $`d^j_{m'm}(\beta)` in
+ascending powers of $`\sin (\beta/2)` shows that the matrix elements of the middle Euler factor are
+Krawtchouk polynomials of the column index with $`p = \sin^2 (\beta/2)`, and the orthogonality of
+the columns of the unitary matrix $`D^j(\operatorname{eulerMiddle}(\beta))` becomes the
+orthogonality of the Krawtchouk polynomials for the binomial distribution.
 
 The polynomial and its elementary identities are defined in
-`TauCeti.Analysis.SpecialFunctions.Krawtchouk`.
+{module}`TauCeti.Analysis.SpecialFunctions.Krawtchouk`.
 
 ## Main results
 
-* `TauCeti.SU2.wignerSmallD_mul_cos_pow_eq_krawtchoukPolynomial`: for `sin(β/2) ≠ 0`,
-  `d_{ik}(β) c^d = (-1)^k √(C(d, i) C(d, k)) s^{i+k} c^{2d-i-k} K_i(k; s², d)`.
-* `TauCeti.SU2.wignerSmallD_eq_krawtchouk`: for `sin(β/2) ≠ 0` (e.g. `0 < β < π`) and
-  `i, k ≤ d`,
-  `d_{ik}(β) c^d = (-1)^k d! / √(i! k! (d-i)! (d-k)!) s^{i+k} c^{2d-i-k} K_i(k; s², d)` with
-  `s = sin(β/2)`, `c = cos(β/2)`.
-* `TauCeti.SU2.krawtchouk_orthogonal`: for `0 < p < 1` and `s, q ≤ N`,
-  `Σ_x C(N, x) p^x (1 - p)^{N-x} K_s(x) K_q(x) = δ_{sq} ((1 - p)/p)^s / C(N, s)`.
+* {forward}`TauCeti.SU2.wignerSmallD_mul_cos_pow_eq_krawtchoukPolynomial`: for
+  $`\sin(\beta/2) \ne 0`,
+  $`d_{ik}(\beta) c^d = (-1)^k \sqrt{C(d, i) C(d, k)} s^{i+k} c^{2d-i-k} K_i(k; s^2, d)`.
+* {forward}`TauCeti.SU2.wignerSmallD_eq_krawtchouk`: for $`\sin(\beta/2) \ne 0` (e.g.
+  $`0 < \beta < \pi`) and $`i, k \le d`,
+  $`d_{ik}(\beta) c^d = (-1)^k d! / \sqrt{i! k! (d-i)! (d-k)!} s^{i+k} c^{2d-i-k} K_i(k; s^2, d)`
+  with $`s = \sin(\beta/2)`, $`c = \cos(\beta/2)`.
+* {forward}`TauCeti.SU2.krawtchouk_orthogonal`: for $`0 < p < 1` and $`s, q \le N`,
+  $`\Sigma_x C(N, x) p^x (1 - p)^{N-x} K_s(x) K_q(x) = \delta_{sq} ((1 - p)/p)^s / C(N, s)`.
 
 ## References
 
-* N. Ja. Vilenkin and A. U. Klimyk, *Representation of Lie Groups and Special Functions*,
+* N. Ja. Vilenkin and A. U. Klimyk, _Representation of Lie Groups and Special Functions_,
   Vol. 1, Kluwer, 1991, §6.8.1, pp. 346–348.
-* *NIST Digital Library of Mathematical Functions*, equation 18.20.6 and Table 18.19.1,
-  <https://dlmf.nist.gov/18.20>.
+* _NIST Digital Library of Mathematical Functions_, equation 18.20.6 and Table 18.19.1,
+  {url}`https://dlmf.nist.gov/18.20`.
 -/
 
 public section
@@ -52,8 +56,8 @@ open scoped Nat Real
 
 namespace TauCeti.SU2
 
-/-- The prefactor of Edmonds's sum for `d^j_{m'm}(β)` in terms of `√(C(d, i) C(d, k))`, for
-`d = k + e` and `i = k + n`. -/
+/-- The prefactor of Edmonds's sum for $`d^j_{m'm}(\beta)` in terms of $`\sqrt{C(d, i) C(d, k)}`,
+for $`d = k + e` and $`i = k + n`. -/
 private theorem sqrt_choose_div_choose (k n e : ℕ) :
     √(((k + n).choose n : ℝ) / e.choose n) =
       √(((k + e).choose (k + n) : ℝ) * (k + e).choose k) * ((k + e).choose (k + n) : ℝ)⁻¹ := by
@@ -74,7 +78,8 @@ private theorem sqrt_choose_div_choose (k n e : ℕ) :
     linear_combination ((k + e).choose (k + n) : ℝ) * hmul
   rw [hratio, Real.sqrt_div' _ (sq_nonneg _), Real.sqrt_sq (Nat.cast_nonneg _), div_eq_mul_inv]
 
-/-- The case `k ≤ i` of `TauCeti.SU2.wignerSmallD_mul_cos_pow_eq_krawtchoukPolynomial`. -/
+/-- The case $`k \le i` of {forward}`TauCeti.SU2.wignerSmallD_mul_cos_pow_eq_krawtchoukPolynomial`.
+-/
 private theorem wignerSmallD_mul_cos_pow_eq_krawtchoukPolynomial_of_le {d i k : ℕ} (hki : k ≤ i)
     (hi : i ≤ d) {β : ℝ} (hs : Real.sin (β / 2) ≠ 0) :
     wignerSmallD d i k β * Real.cos (β / 2) ^ d =
@@ -120,10 +125,10 @@ private theorem wignerSmallD_mul_cos_pow_eq_krawtchoukPolynomial_of_le {d i k : 
   · rw [Nat.choose_eq_zero_of_lt (n := k) (by omega)]
     simp
 
-/-- **Matrix elements as Krawtchouk polynomials of the column index.** For
-`s = sin(β/2) ≠ 0`, with `c = cos(β/2)`:
-`d_{ik}(β) c^d = (-1)^k √(C(d, i) C(d, k)) s^{i+k} c^{2d-i-k} K_i(k; s², d)`. If `i > d` or
-`k > d`, both sides are `0`. -/
+/-- *Matrix elements as Krawtchouk polynomials of the column index.* For $`s = \sin(\beta/2) \ne 0`,
+with $`c = \cos(\beta/2)`:
+$`d_{ik}(\beta) c^d = (-1)^k \sqrt{C(d, i) C(d, k)} s^{i+k} c^{2d-i-k} K_i(k; s^2, d)`. If $`i > d`
+or $`k > d`, both sides are $`0`. -/
 theorem wignerSmallD_mul_cos_pow_eq_krawtchoukPolynomial (d i k : ℕ) {β : ℝ}
     (hs : Real.sin (β / 2) ≠ 0) :
     wignerSmallD d i k β * Real.cos (β / 2) ^ d =
@@ -147,9 +152,9 @@ theorem wignerSmallD_mul_cos_pow_eq_krawtchoukPolynomial (d i k : ℕ) {β : ℝ
   have hsign : (-1 : ℝ) ^ i * (-1) ^ i = 1 := neg_one_pow_mul_neg_one_pow i
   grind only
 
-/-- **Matrix elements as Krawtchouk polynomials of the column index.** For `i, k ≤ d` and
-`s = sin(β/2) ≠ 0` (for instance `0 < β < π`), with `c = cos(β/2)`:
-`d_{ik}(β) c^d = (-1)^k d! / √(i! k! (d-i)! (d-k)!) s^{i+k} c^{2d-i-k} K_i(k; s², d)`. -/
+/-- *Matrix elements as Krawtchouk polynomials of the column index.* For $`i, k \le d` and
+$`s = \sin(\beta/2) \ne 0` (for instance $`0 < \beta < \pi`), with $`c = \cos(\beta/2)`:
+$`d_{ik}(\beta) c^d = (-1)^k d! / \sqrt{i! k! (d-i)! (d-k)!} s^{i+k} c^{2d-i-k} K_i(k; s^2, d)`. -/
 theorem wignerSmallD_eq_krawtchouk (d i k : ℕ) (hi : i ≤ d) (hk : k ≤ d) {β : ℝ}
     (hs : Real.sin (β / 2) ≠ 0) :
     wignerSmallD d i k β * Real.cos (β / 2) ^ d =
@@ -164,7 +169,7 @@ theorem wignerSmallD_eq_krawtchouk (d i k : ℕ) (hi : i ≤ d) (hk : k ≤ d) {
   congr 2
   ring
 
-/-- Convert a weighted Krawtchouk product into a product of small `d`-matrix entries. -/
+/-- Convert a weighted Krawtchouk product into a product of small $`d`-matrix entries. -/
 private theorem krawtchouk_weight_mul_eq_wignerSmallD_mul (N s q x : ℕ)
     (hs : s ≤ N) (hq : q ≤ N) {p β : ℝ} (hp : p ∈ Set.Ioo 0 1)
     (hsin : Real.sin (β / 2) = √p) (hcos : Real.cos (β / 2) = √(1 - p)) :
@@ -196,9 +201,9 @@ private theorem krawtchouk_weight_mul_eq_wignerSmallD_mul (N s q x : ℕ)
   field_simp
   ring
 
-/-- **Krawtchouk orthogonality, from unitarity.** For `0 < p < 1` and `s, q ≤ N`,
-`Σ_x C(N, x) p^x (1 - p)^{N-x} K_s(x) K_q(x) = δ_{sq} ((1 - p)/p)^s / C(N, s)`: the columns of the
-orthogonal matrix `d^{N/2}(β)` with `sin² (β/2) = p` are orthonormal. -/
+/-- *Krawtchouk orthogonality, from unitarity.* For $`0 < p < 1` and $`s, q \le N`,
+$`\Sigma_x C(N, x) p^x (1 - p)^{N-x} K_s(x) K_q(x) = \delta_{sq} ((1 - p)/p)^s / C(N, s)`: the
+columns of the orthogonal matrix $`d^{N/2}(\beta)` with $`\sin^2 (\beta/2) = p` are orthonormal. -/
 theorem krawtchouk_orthogonal (N s q : ℕ) (hs : s ≤ N) (hq : q ≤ N) {p : ℝ}
     (hp : p ∈ Set.Ioo 0 1) :
     ∑ x ∈ Finset.range (N + 1), (N.choose x : ℝ) * p ^ x * (1 - p) ^ (N - x) *

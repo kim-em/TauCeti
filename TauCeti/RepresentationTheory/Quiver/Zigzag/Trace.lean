@@ -11,60 +11,67 @@ public import Mathlib.LinearAlgebra.PerfectPairing.Basic
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Multiplication
 import Mathlib.Algebra.Group.Subgroup.Even
 import TauCeti.Algebra.BigOperators.Finset.Involution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The symmetric Frobenius trace of a zigzag algebra
 
 The zigzag algebra of a simple graph with no isolated vertex is a symmetric Frobenius algebra. This
-file constructs the trace that witnesses it: the linear functional `TauCeti.zigzagTrace` which is
-`1` on every volume class and `0` on the vertex idempotents and on the arrows, and proves that the
-pairing `(x, y) ↦ tr (x * y)` is symmetric, associative and perfect.
+file constructs the trace that witnesses it: the linear functional {forward}`TauCeti.zigzagTrace`
+which is $`1` on every volume class and $`0` on the vertex idempotents and on the arrows, and proves
+that the pairing $`(x, y) \mapsto tr (x \cdot y)` is symmetric, associative and perfect.
 
-Both the symmetry and the nondegeneracy come from one computation. Write `ι` for the involution
-`TauCeti.zigzagDualIndex` of the basis indices, which exchanges the idempotent and the volume class
-at a vertex and reverses a dart. The multiplication table shows that the trace of a product of two
-basis classes is `1` when the second index is `ι` of the first and `0` otherwise: the only products
-with a volume component are `e_i x_i = x_i = x_i e_i` and `a_d a_{d.symm} = x_{d.snd}`. So the Gram
-matrix of the pairing in the vertex, arrow and volume basis is the permutation matrix of `ι`.
-Symmetry is then the fact that `ι` is an involution. The dual-basis identity
-`TauCeti.zigzagTracePairing_apply_zigzagBasisFun_zigzagDualIndex` says that pairing an element
-against `ι b` reads off its `b`-th coordinate. Since `ι` is a bijection, the pairing therefore
-carries the vertex, arrow and volume basis to the dual basis reindexed along `ι`, so it is perfect
-over the commutative base ring: `TauCeti.zigzagTracePairing_isPerfPair`, whence the isomorphism
-`LinearMap.toPerfPair (TauCeti.zigzagTracePairing k G hns) : Z(G) ≃ₗ[k] Module.Dual k Z(G)` onto the
-dual. It also implies `TauCeti.zigzagTracePairing_nondegenerate`, where Mathlib's
-`LinearMap.BilinForm.Nondegenerate` records the weaker separating condition.
+Both the symmetry and the nondegeneracy come from one computation. Write $`\iota` for the involution
+{forward}`TauCeti.zigzagDualIndex` of the basis indices, which exchanges the idempotent and the
+volume class at a vertex and reverses a dart. The multiplication table shows that the trace of a
+product of two basis classes is $`1` when the second index is $`\iota` of the first and $`0`
+otherwise: the only products with a volume component are $`e_i x_i = x_i = x_i e_i` and
+$`a_d a_{\operatorname{symm}(d)} = x_{\operatorname{snd}(d)}`. So the Gram matrix of the pairing in
+the vertex, arrow and volume basis is the permutation matrix of $`\iota`. Symmetry is then the fact
+that $`\iota` is an involution. The dual-basis identity
+{forward}`TauCeti.zigzagTracePairing_apply_zigzagBasisFun_zigzagDualIndex` says that pairing an
+element against $`\iota b` reads off its $`b`-th coordinate. Since $`\iota` is a bijection, the
+pairing therefore carries the vertex, arrow and volume basis to the dual basis reindexed along
+$`\iota`, so it is perfect over the commutative base ring:
+{forward}`TauCeti.zigzagTracePairing_isPerfPair`, whence the $`k`-linear isomorphism
+{name}`LinearMap.toPerfPair` of the pairing, $`Z(G) \simeq_{k} \operatorname{Dual}_k Z(G)`, onto the
+dual. It also implies {forward}`TauCeti.zigzagTracePairing_nondegenerate`, where Mathlib's
+{name}`LinearMap.BilinForm.Nondegenerate` records the weaker separating condition.
 
 Thus perfectness together with symmetry and associativity gives the symmetric Frobenius property
 over an arbitrary commutative ring; the permutation Gram matrix requires no scalar to be inverted.
-What is *not* proved here is self-injectivity, which needs that isomorphism onto the dual promoted
+What is _not_ proved here is self-injectivity, which needs that isomorphism onto the dual promoted
 to one of bimodules and an injectivity criterion for modules over a general base.
 
 ## Main definitions
 
-* `TauCeti.zigzagDualIndex`: the involution of the basis indices pairing an idempotent with a volume
-  class and a dart with its reverse.
-* `TauCeti.zigzagTrace`: the Frobenius trace, the sum of the volume coordinates.
-* `TauCeti.zigzagTracePairing`: the bilinear form `(x, y) ↦ tr (x * y)`.
+* {forward}`TauCeti.zigzagDualIndex`: the involution of the basis indices pairing an idempotent with
+  a volume class and a dart with its reverse.
+* {forward}`TauCeti.zigzagTrace`: the Frobenius trace, the sum of the volume coordinates.
+* {forward}`TauCeti.zigzagTracePairing`: the bilinear form $`(x, y) \mapsto tr (x \cdot y)`.
 
 ## Main results
 
-* `TauCeti.zigzagTrace_mul_comm`: the trace is a trace, `tr (x * y) = tr (y * x)`.
-* `TauCeti.zigzagTracePairing_isSymm` and `TauCeti.zigzagTracePairing_nondegenerate`: the pairing is
-  symmetric and nondegenerate.
-* `TauCeti.zigzagTracePairing_mul_assoc`: the pairing is associative, `(xy, z) = (x, yz)`.
-* `TauCeti.zigzagTracePairing_apply_zigzagBasisFun_zigzagDualIndex`: the classes indexed by `ι` are
-  the dual basis of the pairing.
-* `TauCeti.zigzagTracePairing_isPerfPair`: the pairing is perfect, so `LinearMap.toPerfPair` is an
-  isomorphism of the zigzag algebra onto its `k`-linear dual.
-* `TauCeti.zigzagTrace_mul_eq_sum_dart` and `TauCeti.even_zigzagTrace_mul_self`: for elements with
-  vanishing vertex-idempotent coordinates, `tr (u * v)` is the dart-reversal coordinate sum, and
-  `tr (u * u)` is even over every commutative ring.
+* {forward}`TauCeti.zigzagTrace_mul_comm`: the trace is a trace,
+  $`\operatorname{tr} (x \cdot y) = \operatorname{tr} (y \cdot x)`.
+* {forward}`TauCeti.zigzagTracePairing_isSymm` and
+  {forward}`TauCeti.zigzagTracePairing_nondegenerate`: the pairing is symmetric and nondegenerate.
+* {forward}`TauCeti.zigzagTracePairing_mul_assoc`: the pairing is associative, $`(xy, z) = (x, yz)`.
+* {forward}`TauCeti.zigzagTracePairing_apply_zigzagBasisFun_zigzagDualIndex`: the classes indexed by
+  $`\iota` are the dual basis of the pairing.
+* {forward}`TauCeti.zigzagTracePairing_isPerfPair`: the pairing is perfect, so
+  {name}`LinearMap.toPerfPair` is an isomorphism of the zigzag algebra onto its $`k`-linear dual.
+* {forward}`TauCeti.zigzagTrace_mul_eq_sum_dart` and {forward}`TauCeti.even_zigzagTrace_mul_self`:
+  for elements with vanishing vertex-idempotent coordinates, $`\operatorname{tr} (u \cdot v)` is the
+  dart-reversal coordinate sum, and $`\operatorname{tr} (u \cdot u)` is even over every commutative
+  ring.
 
 ## References
 
-See Huerfano--Khovanov, *A category for the adjoint representation*, Section 3, and
-Ehrig--Tubbenhauer, *Algebraic properties of zigzag algebras*, Section 2.
+See Huerfano--Khovanov, _A category for the adjoint representation_, Section 3, and
+Ehrig--Tubbenhauer, _Algebraic properties of zigzag algebras_, Section 2.
 -/
 
 public section
@@ -81,7 +88,7 @@ variable (k : Type w) [CommRing k] {V : Type u} (G : SimpleGraph V)
 
 /-- The involution of the zigzag basis indices under which the trace pairing is a permutation
 matrix: it exchanges the idempotent and the volume class at a vertex, and sends a dart to its
-reverse. The basis class it names is the one pairing to `1` with the given basis class. -/
+reverse. The basis class it names is the one pairing to $`1` with the given basis class. -/
 def zigzagDualIndex : ZigzagBasisIndex G → ZigzagBasisIndex G
   | .inl i => .inr (.inr i)
   | .inr (.inl d) => .inr (.inl d.symm)
@@ -117,12 +124,13 @@ theorem zigzagDualIndex_injective : Function.Injective (zigzagDualIndex G) :=
 
 variable [Finite V] (hns : ∀ i : V, ∃ j, G.Adj i j)
 
-/-- **The Frobenius trace of a zigzag algebra**: the sum of the coordinates of an element in the
-volume classes. It is `1` on each volume class and `0` on the vertex idempotents and the arrows. -/
+/-- *The Frobenius trace of a zigzag algebra*: the sum of the coordinates of an element in the
+volume classes. It is $`1` on each volume class and $`0` on the vertex idempotents and the arrows.
+-/
 noncomputable def zigzagTrace : nonisolatedZigzagQuotient k G →ₗ[k] k :=
   (zigzagBasis k G hns).constr k (Sum.elim (fun _ => 0) (Sum.elim (fun _ => 0) fun _ => 1))
 
-/-- The trace on the vertex, arrow and volume basis: it is `1` on the volume block and `0` on the
+/-- The trace on the vertex, arrow and volume basis: it is $`1` on the volume block and $`0` on the
 other two. -/
 theorem zigzagTrace_zigzagBasisFun (b : ZigzagBasisIndex G) :
     zigzagTrace k G hns (zigzagBasisFun k G b)
@@ -149,7 +157,7 @@ theorem zigzagTrace_zigzagVolume (i : V) : zigzagTrace k G hns (zigzagVolume k G
 
 /-! ### The trace pairing -/
 
-/-- **The Frobenius pairing of a zigzag algebra**, `(x, y) ↦ tr (x * y)`. -/
+/-- *The Frobenius pairing of a zigzag algebra*, $`(x, y) \mapsto tr (x \cdot y)`. -/
 noncomputable def zigzagTracePairing : LinearMap.BilinForm k (nonisolatedZigzagQuotient k G) :=
   (LinearMap.mul k (nonisolatedZigzagQuotient k G)).compr₂ (zigzagTrace k G hns)
 
@@ -157,7 +165,7 @@ noncomputable def zigzagTracePairing : LinearMap.BilinForm k (nonisolatedZigzagQ
 theorem zigzagTracePairing_apply (x y : nonisolatedZigzagQuotient k G) :
     zigzagTracePairing k G hns x y = zigzagTrace k G hns (x * y) := (rfl)
 
-/-- **The trace pairing is associative**: it is computed from the product of all three factors, so
+/-- *The trace pairing is associative*: it is computed from the product of all three factors, so
 the bracketing is immaterial. -/
 theorem zigzagTracePairing_mul_assoc (x y z : nonisolatedZigzagQuotient k G) :
     zigzagTracePairing k G hns (x * y) z = zigzagTracePairing k G hns x (y * z) := by
@@ -166,9 +174,9 @@ theorem zigzagTracePairing_mul_assoc (x y z : nonisolatedZigzagQuotient k G) :
 /-! ### The Gram matrix of the pairing -/
 
 open scoped Classical in
-/-- **The Gram matrix of the trace pairing is the permutation matrix of `zigzagDualIndex`.** The
-trace of a product of two basis classes is `1` exactly when the second index is the dual of the
-first, and `0` otherwise. -/
+/-- *The Gram matrix of the trace pairing is the permutation matrix of {name}`zigzagDualIndex`.* The
+trace of a product of two basis classes is $`1` exactly when the second index is the dual of the
+first, and $`0` otherwise. -/
 theorem zigzagTracePairing_zigzagBasisFun (b c : ZigzagBasisIndex G) :
     zigzagTracePairing k G hns (zigzagBasisFun k G b) (zigzagBasisFun k G c)
       = if c = zigzagDualIndex G b then 1 else 0 := by
@@ -215,7 +223,7 @@ theorem zigzagTracePairing_zigzagBasisFun (b c : ZigzagBasisIndex G) :
 
 /-! ### Symmetry, the dual basis, and nondegeneracy -/
 
-/-- **The trace pairing is symmetric.** Its Gram matrix is the permutation matrix of an
+/-- *The trace pairing is symmetric.* Its Gram matrix is the permutation matrix of an
 involution. -/
 theorem zigzagTracePairing_isSymm : (zigzagTracePairing k G hns).IsSymm :=
   (LinearMap.BilinForm.isSymm_iff_basis (zigzagBasis k G hns)).2 fun b c => by
@@ -224,14 +232,14 @@ theorem zigzagTracePairing_isSymm : (zigzagTracePairing k G hns).IsSymm :=
       zigzagTracePairing_zigzagBasisFun]
     exact if_congr (eq_comm.trans (zigzagDualIndex_involutive G).eq_iff) rfl rfl
 
-/-- **The trace is a trace**: `tr (x * y) = tr (y * x)`. The Gram matrix of the pairing is the
-permutation matrix of an involution, hence symmetric. -/
+/-- *The trace is a trace*: $`\operatorname{tr} (x \cdot y) = \operatorname{tr} (y \cdot x)`. The
+Gram matrix of the pairing is the permutation matrix of an involution, hence symmetric. -/
 theorem zigzagTrace_mul_comm (x y : nonisolatedZigzagQuotient k G) :
     zigzagTrace k G hns (x * y) = zigzagTrace k G hns (y * x) := by
   exact (zigzagTracePairing_isSymm k G hns).eq x y
 
-/-- **The dual basis of the trace pairing.** Pairing an element against the basis class of the dual
-index of `b` reads off its `b`-th coordinate. -/
+/-- *The dual basis of the trace pairing.* Pairing an element against the basis class of the dual
+index of {lean}`b` reads off its {lean}`b`-th coordinate. -/
 theorem zigzagTracePairing_apply_zigzagBasisFun_zigzagDualIndex
     (x : nonisolatedZigzagQuotient k G) (b : ZigzagBasisIndex G) :
     zigzagTracePairing k G hns x (zigzagBasisFun k G (zigzagDualIndex G b))
@@ -248,7 +256,7 @@ theorem zigzagTracePairing_apply_zigzagBasisFun_zigzagDualIndex
   rw [Module.Basis.coord_apply] at hx
   exact hx
 
-/-- **The trace pairing is nondegenerate.** Its Gram matrix is the permutation matrix of a
+/-- *The trace pairing is nondegenerate.* Its Gram matrix is the permutation matrix of a
 bijection, so an element orthogonal to every basis class has every coordinate zero. -/
 theorem zigzagTracePairing_nondegenerate : (zigzagTracePairing k G hns).Nondegenerate := by
   have hleft : (zigzagTracePairing k G hns).SeparatingLeft := by
@@ -261,12 +269,12 @@ theorem zigzagTracePairing_nondegenerate : (zigzagTracePairing k G hns).Nondegen
 
 /-! ### The isomorphism onto the dual -/
 
-/-- **The trace pairing is perfect.** It carries the vertex, arrow and volume basis to the dual
-basis reindexed along the involution `zigzagDualIndex`, so both of its induced maps to the dual are
-bijective; no scalar is inverted, so a commutative base ring suffices. The isomorphism onto the
-dual this gives, the packaging the Frobenius property is used through, is Mathlib's
-`LinearMap.toPerfPair (zigzagTracePairing k G hns) : _ ≃ₗ[k] Module.Dual k _`, evaluated by
-`LinearMap.toPerfPair_apply`. -/
+/-- *The trace pairing is perfect.* It carries the vertex, arrow and volume basis to the dual basis
+reindexed along the involution {name}`zigzagDualIndex`, so both of its induced maps to the dual are
+bijective; no scalar is inverted, so a commutative base ring suffices. The isomorphism onto the dual
+this gives, the packaging the Frobenius property is used through, is Mathlib's
+{lean}`LinearMap.toPerfPair (zigzagTracePairing k G hns) : _ ≃ₗ[k] Module.Dual k _`, evaluated by
+{name}`LinearMap.toPerfPair_apply`. -/
 instance zigzagTracePairing_isPerfPair : (zigzagTracePairing k G hns).IsPerfPair := by
   classical
   have : Finite G.Dart := Finite.of_injective _ (SimpleGraph.Dart.toProd_injective (G := G))
@@ -295,9 +303,10 @@ private theorem zigzagTracePairing_apply_zigzagBasis
     ← zigzagTracePairing_apply_zigzagBasisFun_zigzagDualIndex,
     zigzagDualIndex_zigzagDualIndex]
 
-/-- On elements `u, v` whose vertex-idempotent coordinates vanish in `zigzagBasis k G hns`, the
-Frobenius trace of `u * v` is the sum over all darts `d` of the `d`-coordinate of `u` times the
-`d.symm`-coordinate of `v`. In particular this applies to elements of path length one. -/
+/-- On elements $`u, v` whose vertex-idempotent coordinates vanish in {lean}`zigzagBasis k G hns`,
+the Frobenius trace of $`u \cdot v` is the sum over all darts $`d` of the $`d`-coordinate of
+{lean}`u` times the {name}`SimpleGraph.Dart.symm` $`d`-coordinate of {lean}`v`. In particular this
+applies to elements of path length one. -/
 theorem zigzagTrace_mul_eq_sum_dart [Fintype G.Dart]
     {u v : nonisolatedZigzagQuotient k G}
     (hu : ∀ i : V, (zigzagBasis k G hns).coord (.inl i) u = 0)
@@ -318,10 +327,11 @@ theorem zigzagTrace_mul_eq_sum_dart [Fintype G.Dart]
   refine Finset.sum_congr rfl fun d _ ↦ ?_
   simp only [Function.Involutive.coe_toPerm, SimpleGraph.Dart.symm_symm, mul_comm]
 
-/-- **The Frobenius trace of the square of an element with vanishing vertex-idempotent coordinates
-is even.** Reversing darts is a fixed-point-free involution on `G.Dart` pairing the `d` and
-`d.symm` summands of `TauCeti.zigzagTrace_mul_eq_sum_dart`, so `tr (u * u) ∈ 2 k` over every
-commutative ring, including characteristic `2`. -/
+/-- *The Frobenius trace of the square of an element with vanishing vertex-idempotent coordinates is
+even.* Reversing darts is a fixed-point-free involution on {lean}`G.Dart` pairing the $`d` and
+{name}`SimpleGraph.Dart.symm` $`d` summands of {name}`TauCeti.zigzagTrace_mul_eq_sum_dart`, so
+$`\operatorname{tr}(u \cdot u) \in 2k` over every commutative ring, including characteristic $`2`.
+-/
 theorem even_zigzagTrace_mul_self
     {u : nonisolatedZigzagQuotient k G}
     (hu : ∀ i : V, (zigzagBasis k G hns).coord (.inl i) u = 0) :

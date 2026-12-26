@@ -8,12 +8,14 @@ module
 public import TauCeti.RepresentationTheory.RepresentationRing.Continuous
 public import TauCeti.RepresentationTheory.FDRep.Continuous.Prod
 
+set_option doc.verso true
+
 /-!
 # Product classes in the continuous representation ring
 
-The class of a componentwise product of continuous finite-dimensional representations is the
-sum of their classes in `contRepRing`. The comparison uses the actual representation isomorphism
-to a categorical biproduct, followed by the defining `SplitK0` relation.
+The class of a componentwise product of continuous finite-dimensional representations is the sum of
+their classes in {name}`TauCeti.contRepRing`. The comparison uses the actual representation
+isomorphism to a categorical biproduct, followed by the defining {name}`TauCeti.SplitK0` relation.
 -/
 
 public section

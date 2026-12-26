@@ -13,50 +13,63 @@ public import TauCeti.RepresentationTheory.Smooth.Averaging
 import TauCeti.RepresentationTheory.Iwahori.Basic
 import TauCeti.RingTheory.Valuation.ValuationSubring
 import TauCeti.Topology.Algebra.Matrix.GeneralLinearGroup.Iwahori
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Iwahori–Hecke quadratic relation at pro-`p` Iwahori level
+# The Iwahori–Hecke quadratic relation at pro-$`p` Iwahori level
 
-Let `K` be a valued field with valuation subring `𝒪` and finite residue field `k` of cardinality
-`q`, and let `I₁ ⊆ GL_m(K)` be the image of the pro-`p` Iwahori subgroup `TauCeti.iwahoriOne m 𝒪`.
-For an adjacent pair `a ⋖ b` in a finite linear order `m`, let `s = permutationGL (Equiv.swap a b)`
-be the corresponding simple reflection.
+Let $`K` be a valued field with valuation subring $`\mathcal{O}` and finite residue field $`k` of
+cardinality $`q`, and let $`I_1 \subseteq \operatorname{GL}_m(K)` be the image of the pro-$`p`
+Iwahori subgroup {name}`TauCeti.iwahoriOne`. For an adjacent pair $`a \lessdot b` in a finite linear
+order $`m`, let $`s` be the corresponding simple reflection, {name}`TauCeti.permutationGL` of
+{name}`Equiv.swap` $`a\ b`.
 
-The rank-two factorization in `GL₂(K)` (embedded in `GL_m(K)` at indices `a, b`),
-`s · x_{ab}(u) = x_{ab}(u⁻¹) · diag(-u⁻¹, u) · x_{ba}(u⁻¹)` (`u ∈ Kˣ`), separates the `q` residue
-classes of `𝒪` into the single class of `0` (which conjugates across `s` into `I₁`) and the `q - 1`
-unit classes (which factor into `I₁`, a unit diagonal matrix, and a lower transvection). Over any
-commutative ring `R`, when `I₁` is compact and has invertible pro-order over `R`
-(`TauCeti.HasUnitProOrder R I₁`), averaging over `I₁` yields the pro-`p` Iwahori quadratic relation
-for any smooth `R`-linear representation `ρ` of `GL_m(K)` and any `I₁`-invariant `R`-linear map
-`φ : V →ₗ[R] W` into an arbitrary `R`-module `W`:
-`q • φ (ρ s (smoothAverage_{I₁} x)) = φ (ρ s x) + ∑ r : kˣ, c r`,
-whenever `x` is fixed by the lower transvections `x_{ba}(r)` (`r ∈ 𝒪`) and `φ (ρ d x) = c r` on the
-unit diagonal matrices `d = diag(-u⁻¹, u)` with `residue u = r`.
+The rank-two factorization in $`\operatorname{GL}_2(K)` (embedded in $`\operatorname{GL}_m(K)` at
+indices $`a, b`),
+$`s \cdot x_{ab}(u) = x_{ab}(u^{-1}) \cdot \operatorname{diag}(-u^{-1}, u) \cdot x_{ba}(u^{-1})`
+($`u \in K^x`), separates the $`q` residue classes of $`\mathcal{O}` into the single class of $`0`
+(which conjugates across $`s` into $`I_1`) and the $`q - 1` unit classes (which factor into $`I_1`,
+a unit diagonal matrix, and a lower transvection). Over any commutative ring $`R`, when $`I_1` is
+compact and has invertible pro-order over $`R` ({name}`TauCeti.HasUnitProOrder`), averaging over
+$`I_1` yields the pro-$`p` Iwahori quadratic relation for any smooth $`R`-linear representation
+$`\rho` of $`\operatorname{GL}_m(K)` and any $`I_1`-invariant $`R`-linear map $`\varphi : V \to W`
+into an arbitrary $`R`-module $`W`:
+$`q \cdot \varphi(\rho(s, \operatorname{smoothAverage}_{I_1}(x))) = \varphi(\rho(s, x)) + \sum_{r \in k^\times} c(r)`,
+whenever $`x` is fixed by the lower transvections $`x_{ba}(r)` ($`r \in \mathcal{O}`) and
+$`\varphi(\rho(d, x)) = c(r)` on the unit diagonal matrices $`d = \operatorname{diag}(-u^{-1}, u)`
+with $`\operatorname{residue}(u) = r`.
 
-Specialising to constant `c` recovers the `(q - 1) • c` form, while specialising to `φ = e_{I₁}`
-and `x = ρ s v` (`v ∈ V^{I₁}`) gives the quadratic relation on `V^{I₁}`:
-`q • T_s (T_s v) = v + ∑ r : kˣ, ρ (diag(-uLift(r)⁻¹, uLift(r))) (T_s v)`.
+Specialising to constant $`c` recovers the $`(q - 1) \cdot c` form, while specialising to
+$`\varphi = e_{I_1}` and $`x = \rho s v` ($`v \in V^{I_1}`) gives the quadratic relation on
+$`V^{I_1}`:
+$`q \cdot T_s(T_s(v)) = v + \sum_{r \in k^\times} \rho(\operatorname{diag}(-\operatorname{uLift}(r)^{-1}, \operatorname{uLift}(r)), T_s(v))`.
 
 ## Main results
 
-* `Representation.card_residueField_nsmul_apply_permutationGL_swap_smoothAverage_sum`: the general
-  residue-indexed quadratic relation
-  `q • φ (ρ s (smoothAverage_{I₁} x)) = φ (ρ s x) + ∑ r : kˣ, c r`.
-* `Representation.card_residueField_nsmul_apply_permutationGL_swap_smoothAverage`: the constant-`c`
-  quadratic relation `q • φ (ρ s (smoothAverage_{I₁} x)) = φ (ρ s x) + (q - 1) • c`.
-* `Representation.card_residueField_nsmul_smoothAverage_permutationGL_swap_sq`: the quadratic
-  relation `q • T_s (T_s v) = v + ∑ r : kˣ, ρ (diag(-uLift(r)⁻¹, uLift(r))) (T_s v)` on `V^{I₁}`.
+* {forward}`Representation.card_residueField_nsmul_apply_permutationGL_swap_smoothAverage_sum`: the
+  general residue-indexed quadratic relation
+  $`q \cdot \varphi(\rho(s, \operatorname{smoothAverage}_{I_1}(x))) = \varphi(\rho(s, x)) + \sum_{r \in k^\times} c(r)`.
+* {forward}`Representation.card_residueField_nsmul_apply_permutationGL_swap_smoothAverage`: the
+  constant-$`c` quadratic relation
+  $`q \cdot \varphi(\rho(s, \operatorname{smoothAverage}_{I_1}(x))) = \varphi(\rho(s, x)) + (q - 1) \cdot c`.
+* {forward}`Representation.card_residueField_nsmul_smoothAverage_permutationGL_swap_sq`: the
+  quadratic relation
+  $`q \cdot T_s(T_s(v)) = v + \sum_{r \in k^\times} \rho(\operatorname{diag}(-\operatorname{uLift}(r)^{-1}, \operatorname{uLift}(r)), T_s(v))`
+  on $`V^{I_1}`.
 
 ## References
 
 * N. Iwahori and H. Matsumoto, *On some Bruhat decomposition and the structure of the Hecke rings
-  of `p`-adic Chevalley groups*, Publ. Math. IHÉS **25** (1965), 5–48.
-* W. Casselman, *Introduction to the theory of admissible representations of `p`-adic reductive
+  of $`p`-adic Chevalley groups*, Publ. Math. IHÉS *25* (1965), 5–48.
+* W. Casselman, *Introduction to the theory of admissible representations of $`p`-adic reductive
   groups* (unpublished notes, 1995).
-* Adapted from `src/Lib/LocalGL/Iwahori/QuadraticRelation.lean` in grh-lean
-  (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC):
-  `New.exists_swap_conj_mem_proIwahori`, `New.quadratic_relation`.
+* Adapted from
+  [src/Lib/LocalGL/Iwahori/QuadraticRelation.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/LocalGL/Iwahori/QuadraticRelation.lean)
+  in grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC): the
+  source's lemma conjugating across the swap into the pro-Iwahori subgroup, the source's quadratic
+  relation theorem.
 -/
 
 public section
@@ -116,10 +129,11 @@ private theorem apply_permutationGL_swap_mul_transvectionUnit {R V W : Type*} [S
     exact hc u (hu_val.symm ▸ hw_eq) (Units.mk0 (IsLocalRing.residue 𝒪 w) h0)
       (by simp [u, 𝒪])
 
-/-- The general residue-indexed Iwahori–Hecke quadratic relation at pro-`p` Iwahori level:
-`q • φ (ρ s (smoothAverage_{I₁} x)) = φ (ρ s x) + ∑ r : kˣ, c r`,
-whenever `x` is fixed by all integral lower transvections `x_{ba}(r)` (`r ∈ 𝒪`) and
-`φ (ρ (diag(-u⁻¹, u)) x) = c r` for every unit `u ∈ Kˣ` of valuation `1` lifting `r ∈ kˣ`. -/
+/-- The general residue-indexed Iwahori–Hecke quadratic relation at pro-$`p` Iwahori level:
+$`q \cdot \varphi(\rho(s, \operatorname{smoothAverage}_{I_1}(x))) = \varphi(\rho(s, x)) + \sum_{r \in k^\times} c(r)`,
+whenever {lean}`x` is fixed by all integral lower transvections $`x_{ba}(r)` ($`r \in \mathcal{O}`)
+and $`\varphi(\rho(\operatorname{diag}(-u^{-1}, u), x)) = c(r)` for every unit $`u \in K^x` of
+valuation $`1` lifting $`r \in k^x`. -/
 theorem card_residueField_nsmul_apply_permutationGL_swap_smoothAverage_sum {R V W : Type*}
     [CommRing R] [AddCommGroup V] [Module R V] [AddCommMonoid W] [Module R W]
     [Fintype (IsLocalRing.ResidueField (Valued.v (R := K)).valuationSubring)]
@@ -195,14 +209,18 @@ theorem card_residueField_nsmul_apply_permutationGL_swap_smoothAverage_sum {R V 
   simp only [map_one, one_apply_eq_self] at h1
   simpa only [h_mean, h1, LinearMap.comp_apply, map_nsmul] using havg
 
-/-- The Iwahori–Hecke quadratic relation at pro-`p` Iwahori level: let `ρ` be a smooth `R`-linear
-representation of `GL_m(K)` (`IsSmooth ρ`), let `I₁ ⊆ GL_m(K)` be the pro-`p` Iwahori subgroup
-assumed compact with invertible pro-order over `R` (`TauCeti.HasUnitProOrder R I₁`), and let `k`
-be the residue field of `𝒪` of cardinality `q` (finite by compactness of `I₁`). For adjacent
-indices `a ⋖ b`, the simple reflection `s = permutationGL (Equiv.swap a b)`, an `I₁`-invariant
-`R`-linear map `φ : V →ₗ[R] W`, and a vector `x : V` fixed by all integral lower transvections
-`x_{ba}(r)` (`r ∈ 𝒪`) with `φ (ρ d x) = c` for every unit diagonal matrix `d = diag(-u⁻¹, u)`
-(`v u = 1`), `q • φ (ρ s (smoothAverage_{I₁} x)) = φ (ρ s x) + (q - 1) • c`. -/
+/-- The Iwahori–Hecke quadratic relation at pro-$`p` Iwahori level: let {lean}`ρ` be a smooth
+{lean}`R`-linear representation of $`\operatorname{GL}_m(K)` ({lean}`IsSmooth ρ`), let
+$`I_1 \subseteq \operatorname{GL}_m(K)` be the pro-$`p` Iwahori subgroup assumed compact with
+invertible pro-order over {lean}`R` ({name}`TauCeti.HasUnitProOrder`), and let $`k` be the residue
+field of $`\mathcal{O}` of cardinality $`q` (finite by compactness of $`I_1`). For adjacent indices
+{lean}`a ⋖ b`, the simple reflection
+$`s` = {lean}`TauCeti.permutationGL (k := K) (Equiv.swap a b)`, an $`I_1`-invariant {lean}`R`-linear
+map {lean}`φ : V →ₗ[R] W`, and a vector $`x : V` fixed by all integral lower
+transvections $`x_{ba}(r)` ($`r \in \mathcal{O}`) with $`\varphi(\rho(d, x)) = c` for every unit
+diagonal matrix $`d = \operatorname{diag}(-u^{-1}, u)` ($`v(u) = 1`),
+$`q \cdot \varphi(\rho(s, \operatorname{smoothAverage}_{I_1}(x))) = \varphi(\rho(s, x)) + (q - 1) \cdot c`.
+-/
 theorem card_residueField_nsmul_apply_permutationGL_swap_smoothAverage {R V W : Type*}
     [CommRing R] [AddCommGroup V] [Module R V] [AddCommMonoid W] [Module R W]
     (ρ : Representation R (GL m K) V) [IsSmooth ρ]
@@ -232,10 +250,13 @@ theorem card_residueField_nsmul_apply_permutationGL_swap_smoothAverage {R V W : 
     (fun _ ↦ c) hφ hx (fun u hu _ _ ↦ hc u hu)
   simpa [Finset.sum_const, Fintype.card_units, Nat.card_eq_fintype_card] using h
 
-/-- **Pro-`p` Iwahori quadratic relation on `V^{I₁}`.** For adjacent `a ⋖ b`, simple reflection
-`s = permutationGL (Equiv.swap a b)`, and any residue-class lift `uLift : kˣ → Kˣ` with
-`Valued.v (uLift r) = 1` and `residue (uLift r) = r`, the operator `T_s v = e_{I₁} (ρ s v)` on
-`V^{I₁}` satisfies `q • T_s (T_s v) = v + ∑ r : kˣ, ρ (diag(-uLift(r)⁻¹, uLift(r))) (T_s v)`. -/
+/-- *Pro-$`p` Iwahori quadratic relation on $`V^{I_1}`.* For adjacent {lean}`a ⋖ b`, simple
+reflection $`s` = {lean}`TauCeti.permutationGL (k := K) (Equiv.swap a b)`, and any residue-class
+lift $`\operatorname{uLift} : k^\times \to K^\times` with $`v(\operatorname{uLift}(r)) = 1` and
+$`\operatorname{residue}(\operatorname{uLift}(r)) = r`, the operator $`T_s v = e_{I_1} (\rho s v)`
+on $`V^{I_1}` satisfies
+$`q \cdot T_s(T_s(v)) = v + \sum_{r \in k^\times} \rho(\operatorname{diag}(-\operatorname{uLift}(r)^{-1}, \operatorname{uLift}(r)), T_s(v))`.
+-/
 theorem card_residueField_nsmul_smoothAverage_permutationGL_swap_sq {R V : Type*}
     [CommRing R] [AddCommGroup V] [Module R V]
     [Fintype (IsLocalRing.ResidueField (Valued.v (R := K)).valuationSubring)]

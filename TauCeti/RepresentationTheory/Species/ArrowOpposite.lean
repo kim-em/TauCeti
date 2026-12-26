@@ -9,15 +9,16 @@ public import TauCeti.Algebra.Module.Opposite
 public import TauCeti.RepresentationTheory.Species.FiniteDualization
 import TauCeti.LinearAlgebra.Basis.Semilinear
 
+set_option doc.verso true
+
 /-!
 # Opposite arrows and iterated duals
 
-To pass from left modules to the right-module convention of Dowbor, Ringel
-and Simson, replace an `(E,D)`-bimodule `X` by the `(Dᵐᵒᵖ,Eᵐᵒᵖ)`-bimodule
-`X.op` with the two actions exchanged. Its left duals are the opposites of
-the right duals of `X`, up to an isomorphism at every iterate. Thus the right
-dimensions of these left duals can be computed as left dimensions of right
-duals of the original arrow.
+To pass from left modules to the right-module convention of Dowbor, Ringel and Simson, replace an
+$`(E,D)`-bimodule $`X` by the $`(D^{mop},E^{mop})`-bimodule {name}`TauCeti.Species.Arrow.op` of $`X`
+with the two actions exchanged. Its left duals are the opposites of the right duals of $`X`, up to
+an isomorphism at every iterate. Thus the right dimensions of these left duals can be computed as
+left dimensions of right duals of the original arrow.
 
 ## Reference
 
@@ -131,7 +132,7 @@ theorem finrank_right_op :
   exact X.opOpIso.toLeft.finrank_eqₛₗ
 
 /-- The left dual of the opposite is the opposite of the right dual.
-Changing values from `Dᵐᵒᵖ` to `D` leaves the precomposition action unchanged. -/
+Changing values from $`D^{mop}` to $`D` leaves the precomposition action unchanged. -/
 def leftDualOpIso : X.op.leftDual.Iso X.rightDual.op where
   left := .refl _
   right := .refl _
@@ -160,13 +161,13 @@ theorem leftDualOpIso_left : X.leftDualOpIso.left = RingEquiv.refl X.leftᵐᵒ�
 @[simp]
 theorem leftDualOpIso_right : X.leftDualOpIso.right = RingEquiv.refl X.rightᵐᵒᵖ := (rfl)
 
-/-- The comparison takes `unop` of each value of the functional. -/
+/-- The comparison takes {name}`MulOpposite.unop` of each value of the functional. -/
 @[simp↓]
 theorem leftDualOpIso_map_apply (φ : Module.Dual X.rightᵐᵒᵖ X.carrier) (x : X.carrier) :
     X.leftDualOpIso.map φ x = (φ x).unop :=
   opDualCodomainEquiv_symm_apply X.right X.carrier φ x
 
-/-- The inverse comparison takes `op` of each value of the functional. -/
+/-- The inverse comparison takes {name}`op` of each value of the functional. -/
 @[simp↓]
 theorem leftDualOpIso_map_symm_apply (ψ : X.carrier →ₗ[X.rightᵐᵒᵖ] X.right) (x : X.carrier) :
     X.leftDualOpIso.map.symm ψ x = MulOpposite.op (ψ x) :=

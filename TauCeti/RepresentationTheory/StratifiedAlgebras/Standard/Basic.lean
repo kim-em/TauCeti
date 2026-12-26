@@ -8,34 +8,36 @@ module
 public import TauCeti.Algebra.Module.Trace.Quotient
 import Mathlib.LinearAlgebra.Isomorphisms
 
+set_option doc.verso true
+
 /-!
 # Standard quotients of an ordered family of modules
 
-For a family `P`, the standard quotient at `i` is the quotient of `P i` by the traces
-of all `P j` for which `j ≤ i` fails. When the excluded modules are projective, this
-quotient receives no nonzero maps from any of them. Every map from `P i` into a module
+For a family $`P`, the standard quotient at $`i` is the quotient of $`P(i)` by the traces
+of all $`P(j)` for which $`j \le i` fails. When the excluded modules are projective, this
+quotient receives no nonzero maps from any of them. Every map from $`P(i)` into a module
 with that vanishing property factors uniquely through the standard quotient.
 
 For labelled projective covers this construction gives the standard modules of a stratified
-algebra. It uses native `ModuleCat` objects without finite generation or cover hypotheses.
+algebra. It uses native {name}`ModuleCat` objects without finite generation or cover hypotheses.
 It extends the finite-dimensional, totally ordered setting of Ágoston–Dlab–Lukács to an
-arbitrary ring and an arbitrary `LE` relation; its intended application is a preorder.
+arbitrary ring and an arbitrary {name}`LE` relation; its intended application is a preorder.
 Pointwise isomorphisms of the family and surjective relabellings preserving the relevant
 order comparisons preserve the standard quotients, compatibly with their projections.
-If `P i` is projective, its standard quotients for two relations are isomorphic exactly
+If $`P(i)` is projective, its standard quotients for two relations are isomorphic exactly
 when their kernels coincide. The other modules in the family need not be projective.
 
 ## References
 
-* I. Ágoston, V. Dlab and E. Lukács, *Stratified algebras*, C. R. Math. Rep. Acad. Sci.
+* I. Ágoston, V. Dlab and E. Lukács, _Stratified algebras_, C. R. Math. Rep. Acad. Sci.
   Canada 20 (1998), Definitions 1.1–1.2 and the following trace description.
   [Author preprint](https://agostoni.web.elte.hu/papers/stratified.pdf).
   The source defines right standard modules and gives the analogous left-module convention.
   Here we use left modules.
-* V. Dlab and C. M. Ringel,
-  [The module theoretical approach to quasi-hereditary algebras](https://www.math.uni-bielefeld.de/~ringel/opus/good-d-r.pdf),
-  Lemma 1.2(b) on directed Hom. The implication here only assumes projectivity at the source
-  label and works for an arbitrary family over a ring.
+* V. Dlab and C. M. Ringel, [The module theoretical approach to quasi-hereditary
+  algebras](https://www.math.uni-bielefeld.de/~ringel/opus/good-d-r.pdf), Lemma 1.2(b) on directed
+  Hom. The implication here only assumes projectivity at the source label and works for an arbitrary
+  family over a ring.
 -/
 
 public section
@@ -51,7 +53,7 @@ variable {R : Type u} [Ring R] {I : Type w} [LE I]
 
 -- Implicit reducibility identifies quotients by the standard kernel with the shared
 -- trace quotient in the types of the native quotient maps.
-/-- The sum of the traces in `P i` of the modules whose labels are not at most `i`. -/
+/-- The sum of the traces in {lean}`P i` of the modules whose labels are not at most {lean}`i`. -/
 @[expose, implicit_reducible] noncomputable def standardKernel : Submodule R (P i) :=
   Module.traceFamily R (fun j : {j // ¬j ≤ i} ↦ ↥(P j)) (P i)
 
@@ -62,7 +64,7 @@ theorem standardKernel_def :
   rfl
 
 /-- The trace of any family of excluded labels lies in the standard kernel.
-For a preorder this applies in particular to the labels strictly above `i`. -/
+For a preorder this applies in particular to the labels strictly above {lean}`i`. -/
 theorem traceFamily_le_standardKernel {J : Type w'} (e : J → I) (he : ∀ j, ¬ e j ≤ i) :
     Module.traceFamily R (fun j ↦ ↥(P (e j))) (P i) ≤ standardKernel P i := by
   rw [standardKernel_def]
@@ -126,7 +128,7 @@ theorem standardQuotientπ_traceQuotientMap {N : ModuleCat.{v} R} (g : P i ⟶ N
       g ≫ Module.traceQuotientπ (fun j : {j // ¬j ≤ i} ↦ P j) N := by
   rw [← traceQuotientπ_eq_standardQuotientπ, Module.traceQuotientπ_map]
 
-/-- If every map from an excluded module to `P i` vanishes, the trace comparison inverts the
+/-- If every map from an excluded module to {lean}`P i` vanishes, the trace comparison inverts the
 standard projection. -/
 @[reassoc (attr := simp)]
 theorem standardQuotientπ_traceQuotientIso_hom
@@ -183,7 +185,7 @@ theorem existsUnique_standardQuotientπ_comp_eq (N : ModuleCat.{v} R)
     (fun j ↦ hN j j.property) g
 
 /-- Precomposition with the quotient projection identifies maps out of the standard quotient
-with maps out of `P i`, when the target receives no maps from the excluded labels. -/
+with maps out of {lean}`P i`, when the target receives no maps from the excluded labels. -/
 noncomputable def standardQuotientHomEquiv (N : ModuleCat.{v} R)
     (hN : ∀ j, ¬j ≤ i → ∀ f : P j ⟶ N, f = 0) :
     (standardQuotient P i ⟶ N) ≃+ (P i ⟶ N) :=
@@ -214,7 +216,7 @@ theorem standardQuotientHomEquiv_symm_apply (N : ModuleCat.{v} R)
   exact Module.traceQuotientHomEquiv_symm_apply _ _ _ _ g
 
 /-- An excluded projective module has no nonzero map to the standard quotient. Projectivity
-is required only of this excluded source, not of `P i` or the rest of the family. -/
+is required only of this excluded source, not of {lean}`P i` or the rest of the family. -/
 theorem hom_standardQuotient_eq_zero (j : I) (hji : ¬j ≤ i)
     [Projective (P j)] (f : P j ⟶ standardQuotient P i) : f = 0 :=
   Module.hom_traceQuotient_eq_zero (fun j : {j // ¬j ≤ i} ↦ P j) (P i) ⟨j, hji⟩ f
@@ -253,8 +255,8 @@ theorem standardQuotientπ_standardQuotientIsoOfKerEq_hom {N : ModuleCat.{v} R}
   ext x
   simp
 
-/-- For a projective at `i`, an embedding of another standard quotient into the one
-at `i` forces reverse inclusion of their defining kernels in `P i`. -/
+/-- For a projective at {lean}`i`, an embedding of another standard quotient into the one
+at {lean}`i` forces reverse inclusion of their defining kernels in {lean}`P i`. -/
 theorem standardKernel_le_of_mono_standardQuotient (s : I → I → Prop) [Projective (P i)]
     (e : @standardQuotient R _ I ⟨s⟩ P i ⟶ standardQuotient P i) [Mono e] :
     standardKernel P i ≤ @standardKernel R _ I ⟨s⟩ P i := by

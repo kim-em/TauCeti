@@ -43,8 +43,9 @@ and its three siblings read those values off the relations.
 The relations of the image complexes $`H(\operatorname{zigzagBraidComplex}(i))` under the degreewise
 action of an additive functor $`H` of graded bimodule categories are the degreewise transfer
 {name (full := TauCeti.KhovanovSeidelRelations.transferDegreewise)}`KhovanovSeidelRelations.transferDegreewise`
-of the zigzag braid relations,
-{lean}`(TauCeti.zigzagBraidComplexRelations k G).transferDegreewise η ε (fun _ => .refl _) (fun _ => .refl _)`,
+of the zigzag braid relations
+{forward (full := TauCeti.zigzagBraidComplexRelations)}`zigzagBraidComplexRelations` of $`k` and
+$`G` along the transfer data $`\eta` and $`\varepsilon`,
 applied with the identity homotopy equivalences for the source family and its inverse; the
 projection lemmas
 {name (full := TauCeti.KhovanovSeidelRelations.transferDegreewise_inverseForward)}`transferDegreewise_inverseForward`

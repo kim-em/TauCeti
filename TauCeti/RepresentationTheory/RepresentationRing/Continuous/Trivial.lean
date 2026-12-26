@@ -7,23 +7,26 @@ module
 
 public import TauCeti.RepresentationTheory.Continuous.StronglyContinuous
 public import TauCeti.RepresentationTheory.RepresentationRing.Continuous.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Trivial representations in the continuous representation ring
 
-A monoid acting trivially on a finite-dimensional normed space `V` gives the class
-`dim V • 1` in the representation ring `TauCeti.contRepRing 𝕜 G`: the trivial line is the unit of
-the ring, and a trivial representation is a direct sum of `dim V` trivial lines. So the image of
-`ℤ` in `R(G)` consists of the virtual trivial representations, the elements that come from the
-representation ring of the trivial group by letting `G` act trivially.
+A monoid acting trivially on a finite-dimensional normed space $`V` gives the class
+$`\dim V \cdot 1` in the representation ring {name}`TauCeti.contRepRing` of 𝕜 and $`G`: the trivial
+line is the unit of the ring, and a trivial representation is a direct sum of $`\dim V` trivial
+lines. So the image of $`\mathbb{Z}` in $`R(G)` consists of the virtual trivial representations, the
+elements that come from the representation ring of the trivial group by letting $`G` act trivially.
 
 ## Main statements
 
-* `ContRepresentation.contRepRing_of_trivial_self`: the trivial line represents `1`.
-* `ContRepresentation.contRepRing_of_trivial`: a trivial representation on `V` represents
-  `finrank 𝕜 V`.
-* `ContRepresentation.contRepRing_of_of_forall_apply_eq_self`: so does any continuous
-  representation on `V` in which every element acts as the identity.
+* {forward}`ContRepresentation.contRepRing_of_trivial_self`: the trivial line represents $`1`.
+* {forward}`ContRepresentation.contRepRing_of_trivial`: a trivial representation on $`V` represents
+  $`\operatorname{finrank}(\mathbb{k}, V)`.
+* {forward}`ContRepresentation.contRepRing_of_of_forall_apply_eq_self`: so does any continuous
+  representation on $`V` in which every element acts as the identity.
 -/
 
 public section
@@ -35,7 +38,7 @@ namespace ContRepresentation
 variable {𝕜 G : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] [Monoid G]
   [TopologicalSpace G]
 
-/-- **The trivial line is the unit** of the representation ring of continuous representations. -/
+/-- *The trivial line is the unit* of the representation ring of continuous representations. -/
 theorem contRepRing_of_trivial_self (h : Continuous (trivial 𝕜 G 𝕜)) :
     (SplitK0.of (ContFDRep.ofContRepresentation (trivial 𝕜 G 𝕜) h) : contRepRing 𝕜 G) = 1 := by
   rw [SplitK0.one_def]
@@ -43,9 +46,9 @@ theorem contRepRing_of_trivial_self (h : Continuous (trivial 𝕜 G 𝕜)) :
     eqToIso (ContFDRep.ofContRepresentation_obj _ _) ≪≫
       (FDRep.ofShrinkEquiv (trivial 𝕜 G 𝕜).toRepresentation).toFDRepIso
 
-/-- **A trivial representation is `dim V` copies of the trivial line**: in the representation ring
+/-- *A trivial representation is $`\dim V` copies of the trivial line*: in the representation ring
 of continuous representations, the class of the trivial representation on a finite-dimensional
-normed space `V` is `finrank 𝕜 V`. -/
+normed space {lean}`V` is $`\operatorname{finrank}(\mathbb{k}, V)`. -/
 @[simp]
 theorem contRepRing_of_trivial {V : Type*} [NormedAddCommGroup V] [NormedSpace 𝕜 V]
     [FiniteDimensional 𝕜 V] (h : Continuous (trivial 𝕜 G V)) :
@@ -70,9 +73,9 @@ theorem contRepRing_of_trivial {V : Type*} [NormedAddCommGroup V] [NormedSpace �
   rw [SplitK0.of_congr (ContFDRep.ofContRepresentationIso e (fun _ _ ↦ by simp) h
     (continuous_trivial 𝕜 G _)), key]
 
-/-- **A representation acting trivially is `dim V` copies of the trivial line**: if every element
-of `G` acts as the identity, the class of a continuous representation `π` on a finite-dimensional
-normed space `V` is `finrank 𝕜 V`. -/
+/-- *A representation acting trivially is $`\dim V` copies of the trivial line*: if every element of
+{lean}`G` acts as the identity, the class of a continuous representation {lean}`π` on a
+finite-dimensional normed space {lean}`V` is $`\operatorname{finrank}(\mathbb{k}, V)`. -/
 theorem contRepRing_of_of_forall_apply_eq_self {V : Type*} [NormedAddCommGroup V]
     [NormedSpace 𝕜 V] [FiniteDimensional 𝕜 V] (π : ContRepresentation 𝕜 G V) (hπ : Continuous π)
     (h : ∀ g v, π g v = v) :

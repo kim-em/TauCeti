@@ -9,6 +9,8 @@ public import TauCeti.Algebra.Category.GradedModuleCat.Shift
 public import TauCeti.Algebra.Homology.EulerCharacteristic.ExtEuler.Graded.Basic
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Projective.Graded
 
+set_option doc.verso true
+
 /-!
 # Graded Ext-Euler evaluation on zigzag vertex projectives
 
@@ -16,21 +18,21 @@ For a finite simple graph without isolated vertices, the vertex projectives form
 Euler-admissible pairs. Projectivity supplies the uniform cohomological vanishing bound, while
 their categorical shifted Hom spaces have finite Laurent support. The graded Ext-Euler
 characteristic is therefore the projective q-Hom polynomial, and its entries are those of the
-quantum Cartan matrix `(1 + q²)I + qA`.
+quantum Cartan matrix $`(1 + q^2)I + qA`.
 
 The internal shifts here are the integer powers of the grading-shift autoequivalence of the
-graded-module category. Their comparison with the explicit shifts of graded pieces preserves
-the convention `χ_q(P_i,P_j) = ∑_d q⁻ᵈ dim Hom(P_i,P_j{d})`. No infinite projective resolution
-or Ext-Euler assertion for arbitrary zigzag modules is involved.
+graded-module category. Their comparison with the explicit shifts of graded pieces preserves the
+convention $`\chi_q(P_i,P_j) = \sum_d q^{-d} \dim \operatorname{Hom}(P_i,P_j\{d\})`. No infinite
+projective resolution or Ext-Euler assertion for arbitrary zigzag modules is involved.
 
 These projectives belong to the relation quotient. The no-isolated-vertex hypothesis ensures
 that this quotient has the ordinary zigzag conventions on every component.
 
 ## References
 
-* Huerfano--Khovanov, *A category for the adjoint representation*, Section 3.
-* Ehrig--Tubbenhauer, *Algebraic properties of zigzag algebras*, Section 2.
-* Dancso--Licata, *Koszul algebras and flow lattices*, Section 2.2, for the graded Euler
+* Huerfano--Khovanov, _A category for the adjoint representation_, Section 3.
+* Ehrig--Tubbenhauer, _Algebraic properties of zigzag algebras_, Section 2.
+* Dancso--Licata, _Koszul algebras and flow lattices_, Section 2.2, for the graded Euler
   characteristic and target-shift convention.
 -/
 
@@ -57,7 +59,7 @@ theorem isGradedEulerAdmissible_zigzagGradedProjective
 
 /-- The graded Ext-Euler characteristic of vertex projectives is their projective q-Hom
 polynomial, hence the corresponding entry of the quantum Cartan matrix. This holds for every
-choice of the category's `HasExt` instance. -/
+choice of the category's {name}`HasExt` instance. -/
 theorem gradedExtEuler_zigzagGradedProjective
     (hns : ∀ i : V, ∃ j, G.Adj i j) (i j : V) :
     gradedExtEuler k (GradedModuleCat.shift (zigzagIntegerGrade k G))

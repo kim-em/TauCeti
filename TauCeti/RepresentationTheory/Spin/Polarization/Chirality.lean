@@ -17,64 +17,69 @@ import TauCeti.LinearAlgebra.CliffordAlgebra.Grading
 import TauCeti.LinearAlgebra.CliffordAlgebra.OrthonormalBasis
 import TauCeti.LinearAlgebra.End.Basic
 import TauCeti.RepresentationTheory.Spin.Dimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chirality of the Fock module of an oriented Euclidean space
 
-Let `V` be an oriented real inner product space of dimension `n`, `Q v = -‖v‖²`, and `J` an
-orthogonal complex structure on `V`, so that `n = 2ℓ` is even. The `i`-eigenspace `W` of the
-complexified `J` polarizes `Q.baseChange ℂ`, and the normalized Fock action
-`c(v) = √2 (ε(v^(1,0)) - ι(v^(0,1)))` makes the exterior algebra `⋀ W` a module over the
-complexified Clifford algebra (`TauCeti.AlmostComplexStructure.fockAction`). This is the native
-model of the spinor module of `V`.
+Let $`V` be an oriented real inner product space of dimension $`n`, $`Q(v) = -\|v\|^2`, and $`J` an
+orthogonal complex structure on $`V`, so that $`n = 2\mathcal{l}` is even. The $`i`-eigenspace $`W`
+of the complexified $`J` polarizes $`Q` base-changed to $`\mathbb{C}`
+({name}`QuadraticForm.baseChange`), and the normalized Fock action
+$`c(v) = \sqrt{2} (\varepsilon(v^{1,0}) - \iota(v^{0,1}))` makes the exterior algebra $`\bigwedge W`
+a module over the complexified Clifford algebra ({name}`TauCeti.AlmostComplexStructure.fockAction`).
+This is the native model of the spinor module of $`V`.
 
-On the other hand, the orientation of `V` defines the normalized complex volume element
-`Γ = i ^ ℓ c(e₁) ⋯ c(e₂ℓ)` (`CliffordAlgebra.complexVolume`), whose `±1` eigenspaces are the
-half-spinors of the geometric model. This file compares the two when the orientation is the one
-induced by `J`, that is, when some positively oriented orthonormal basis has the form
-`(u₁, J u₁, …, u_ℓ, J u_ℓ)`: then **`Γ` acts on `⋀ W` by exterior parity**, the grade involution
-of the exterior algebra. Consequently the positive half-spinors are the even forms, which contain
-the vacuum `1`, the negative half-spinors are the odd forms, and both have complex dimension
-`2 ^ (ℓ - 1)` when `ℓ ≠ 0`. Reversing the orientation negates `Γ`
-(`CliffordAlgebra.complexVolume_neg_orientation`) and so interchanges the two labels.
+On the other hand, the orientation of $`V` defines the normalized complex volume element
+$`\Gamma = i^{\mathcal{l}} c(e_1) \cdots c(e_2\mathcal{l})` ({name}`CliffordAlgebra.complexVolume`),
+whose $`\pm1` eigenspaces are the half-spinors of the geometric model. This file compares the two
+when the orientation is the one induced by $`J`, that is, when some positively oriented orthonormal
+basis has the form $`(u_1, J u_1, \ldots, u_{\mathcal{l}}, J u_{\mathcal{l}})`: then *$`\Gamma` acts
+on $`\bigwedge W` by exterior parity*, the grade involution of the exterior algebra. Consequently
+the positive half-spinors are the even forms, which contain the vacuum $`1`, the negative
+half-spinors are the odd forms, and both have complex dimension $`2^{\mathcal{l} - 1}` when
+$`\mathcal{l} \ne 0`. Reversing the orientation negates $`\Gamma`
+({name}`CliffordAlgebra.complexVolume_neg_orientation`) and so interchanges the two labels.
 
-In dimension four `Γ` is the chirality element `-c(e₁) c(e₂) c(e₃) c(e₄)`
-(`CliffordAlgebra.chirality`) of the geometric model used by the Seiberg–Witten files, and the
-comparison is restated for its action on `⋀ W` through the real Clifford algebra
-(`TauCeti.AlmostComplexStructure.realFockAction`). Every orthogonal complex structure on a
+In dimension four $`\Gamma` is the chirality element $`-c(e_1) c(e_2) c(e_3) c(e_4)`
+({name}`CliffordAlgebra.chirality`) of the geometric model used by the Seiberg–Witten files, and the
+comparison is restated for its action on $`\bigwedge W` through the real Clifford algebra
+({name}`TauCeti.AlmostComplexStructure.realFockAction`). Every orthogonal complex structure on a
 four-space admits an adapted basis
-(`TauCeti.AlmostComplexStructure.exists_adapted_orthonormalBasis`), so one of the two orientations
-of `V` is always of this kind.
+({name (scope := "TauCeti.Geometry.Symplectic.Complex.OrthonormalBasis")}`TauCeti.AlmostComplexStructure.exists_adapted_orthonormalBasis`),
+so one of the two orientations of $`V` is always of this kind.
 
 ## Main results
 
-* `TauCeti.AlmostComplexStructure.fockAction_complexVolume_apply_one`: the vacuum is a positive
-  half-spinor, `Γ 1 = 1`.
-* `TauCeti.AlmostComplexStructure.fockAction_complexVolume`: `Γ` acts on `⋀ W` by the grade
-  involution `CliffordAlgebra.involute`.
-* `TauCeti.AlmostComplexStructure.eigenspace_fockAction_complexVolume_one` and
-  `TauCeti.AlmostComplexStructure.eigenspace_fockAction_complexVolume_neg_one`: the `+1` and `-1`
-  eigenspaces of `Γ` are the even and odd half-spin summands `TauCeti.spinPlus` and
-  `TauCeti.spinMinus`.
-* `TauCeti.AlmostComplexStructure.finrank_eigenspace_fockAction_complexVolume_one` and
-  `TauCeti.AlmostComplexStructure.finrank_eigenspace_fockAction_complexVolume_neg_one`: both
-  half-spinor spaces have complex dimension `2 ^ (ℓ - 1)`.
-* `TauCeti.AlmostComplexStructure.realFockAction_chirality`,
-  `TauCeti.AlmostComplexStructure.positiveHalfSpinors_realFockAction` and
-  `TauCeti.AlmostComplexStructure.eigenspace_realFockAction_chirality_neg_one`: the
+* {forward}`TauCeti.AlmostComplexStructure.fockAction_complexVolume_apply_one`: the vacuum is a
+  positive half-spinor, $`\Gamma 1 = 1`.
+* {forward}`TauCeti.AlmostComplexStructure.fockAction_complexVolume`: $`\Gamma` acts on
+  $`\bigwedge W` by the grade involution {name}`CliffordAlgebra.involute`.
+* {forward}`TauCeti.AlmostComplexStructure.eigenspace_fockAction_complexVolume_one` and
+  {forward}`TauCeti.AlmostComplexStructure.eigenspace_fockAction_complexVolume_neg_one`: the $`+1`
+  and $`-1` eigenspaces of $`\Gamma` are the even and odd half-spin summands
+  {name}`TauCeti.spinPlus` and {name}`TauCeti.spinMinus`.
+* {forward}`TauCeti.AlmostComplexStructure.finrank_eigenspace_fockAction_complexVolume_one` and
+  {forward}`TauCeti.AlmostComplexStructure.finrank_eigenspace_fockAction_complexVolume_neg_one`:
+  both half-spinor spaces have complex dimension $`2^{\mathcal{l} - 1}`.
+* {forward}`TauCeti.AlmostComplexStructure.realFockAction_chirality`,
+  {forward}`TauCeti.AlmostComplexStructure.positiveHalfSpinors_realFockAction` and
+  {forward}`TauCeti.AlmostComplexStructure.eigenspace_realFockAction_chirality_neg_one`: the
   four-dimensional chirality element acts by exterior parity, with the even and odd forms as its
   eigenspaces, each of complex dimension two.
 
 ## Implementation notes
 
-The vacuum is fixed by `Γ` because `c(u) c(J u) 1 = i Q(u) = -i` for every unit vector `u`, and
-`i ^ ℓ (-i) ^ ℓ = 1`. The identity then propagates along exterior multiplication: a vector of `W`
-acts by `√2` times exterior multiplication and anticommutes with `Γ`, as every complex vector does
-in even dimension.
+The vacuum is fixed by $`\Gamma` because $`c(u) c(J u) 1 = i Q(u) = -i` for every unit vector $`u`,
+and $`i^{\mathcal{l}} (-i)^{\mathcal{l}} = 1`. The identity then propagates along exterior
+multiplication: a vector of $`W` acts by $`\sqrt{2}` times exterior multiplication and anticommutes
+with $`\Gamma`, as every complex vector does in even dimension.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I §5.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I §5.
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
   four-manifolds*, Mathematical Notes 44, Princeton University Press, 1996, §3.1.
 -/
@@ -102,7 +107,7 @@ private theorem even_of_almostComplexStructure (J : AlmostComplexStructure V) : 
 variable [FiniteDimensional ℝ V] {Q : QuadraticForm ℝ V} (o : Orientation ℝ V (Fin n))
   (J : AlmostComplexStructure V) (hQJ : ∀ v, Q (J v) = Q v) (hQnd : Q.Nondegenerate)
 
-/-- `Γ` anticommutes with exterior multiplication by a vector of `W`. -/
+/-- $`\Gamma` anticommutes with exterior multiplication by a vector of $`W`. -/
 private theorem fockAction_complexVolume_ι_mul (x : (J.spinPolarizationData hQJ hQnd).W)
     (s : ExteriorAlgebra ℂ (J.spinPolarizationData hQJ hQnd).W) :
     J.fockAction hQJ hQnd (complexVolume Q o) (ExteriorAlgebra.ι ℂ x * s) =
@@ -117,9 +122,10 @@ private theorem fockAction_complexVolume_ι_mul (x : (J.spinPolarizationData hQJ
 variable {o} (hQ : ∀ v, Q v = -‖v‖ ^ 2)
 include hQ
 
-/-- **The vacuum is a positive half-spinor**: if the orientation of `V` is induced by `J`, in the
-sense that some positively oriented orthonormal basis has the form `(u₁, J u₁, …, u_ℓ, J u_ℓ)`,
-then `Γ` fixes the vacuum `1` of `⋀ W`. -/
+/-- *The vacuum is a positive half-spinor*: if the orientation of {lean}`V` is induced by {lean}`J`,
+in the sense that some positively oriented orthonormal basis has the form
+$`(u_1, J u_1, \ldots, u_{\mathcal{l}}, J u_{\mathcal{l}})`, then $`\Gamma` fixes the vacuum $`1` of
+$`\bigwedge W`. -/
 theorem fockAction_complexVolume_apply_one (b : OrthonormalBasis (Fin n) ℝ V)
     (hb : b.toBasis.orientation = o)
     (hbJ : ∀ (k : ℕ) (hk : 2 * k + 1 < n), b ⟨2 * k + 1, hk⟩ = J (b ⟨2 * k, by omega⟩)) :
@@ -138,10 +144,10 @@ theorem fockAction_complexVolume_apply_one (b : OrthonormalBasis (Fin n) ℝ V)
       realFockAction_ι_mul_ι_apply_apply_one, hQb]
     simp
 
-/-- **`Γ` is exterior parity on the Fock module.** If the orientation of `V` is induced by `J`, in
-the sense that some positively oriented orthonormal basis has the form
-`(u₁, J u₁, …, u_ℓ, J u_ℓ)`, then the normalized complex volume element `Γ` acts on `⋀ W` by the
-grade involution. -/
+/-- *$`\Gamma` is exterior parity on the Fock module.* If the orientation of {lean}`V` is induced by
+{lean}`J`, in the sense that some positively oriented orthonormal basis has the form
+$`(u_1, J u_1, \ldots, u_{\mathcal{l}}, J u_{\mathcal{l}})`, then the normalized complex volume
+element $`\Gamma` acts on $`\bigwedge W` by the grade involution. -/
 theorem fockAction_complexVolume (b : OrthonormalBasis (Fin n) ℝ V)
     (hb : b.toBasis.orientation = o)
     (hbJ : ∀ (k : ℕ) (hk : 2 * k + 1 < n), b ⟨2 * k + 1, hk⟩ = J (b ⟨2 * k, by omega⟩)) :
@@ -153,8 +159,8 @@ theorem fockAction_complexVolume (b : OrthonormalBasis (Fin n) ℝ V)
   | add x y hx hy => rw [map_add, map_add, hx, hy]
   | ι_mul x m hx => simp [J.fockAction_complexVolume_ι_mul o hQJ hQnd, hx]
 
-/-- **The positive half-spinors of the Fock module are the even forms**, for the orientation
-induced by `J`. -/
+/-- *The positive half-spinors of the Fock module are the even forms*, for the orientation
+induced by {lean}`J`. -/
 theorem eigenspace_fockAction_complexVolume_one (b : OrthonormalBasis (Fin n) ℝ V)
     (hb : b.toBasis.orientation = o)
     (hbJ : ∀ (k : ℕ) (hk : 2 * k + 1 < n), b ⟨2 * k + 1, hk⟩ = J (b ⟨2 * k, by omega⟩)) :
@@ -164,8 +170,8 @@ theorem eigenspace_fockAction_complexVolume_one (b : OrthonormalBasis (Fin n) �
   rw [Module.End.mem_eigenspace_iff, J.fockAction_complexVolume hQJ hQnd hQ b hb hbJ,
     AlgHom.toLinearMap_apply, one_smul, involute_eq_self_iff, mem_spinPlus]
 
-/-- **The negative half-spinors of the Fock module are the odd forms**, for the orientation
-induced by `J`. -/
+/-- *The negative half-spinors of the Fock module are the odd forms*, for the orientation
+induced by {lean}`J`. -/
 theorem eigenspace_fockAction_complexVolume_neg_one (b : OrthonormalBasis (Fin n) ℝ V)
     (hb : b.toBasis.orientation = o)
     (hbJ : ∀ (k : ℕ) (hk : 2 * k + 1 < n), b ⟨2 * k + 1, hk⟩ = J (b ⟨2 * k, by omega⟩)) :
@@ -175,8 +181,8 @@ theorem eigenspace_fockAction_complexVolume_neg_one (b : OrthonormalBasis (Fin n
   rw [Module.End.mem_eigenspace_iff, J.fockAction_complexVolume hQJ hQnd hQ b hb hbJ,
     AlgHom.toLinearMap_apply, neg_one_smul, involute_eq_neg_iff, mem_spinMinus]
 
-/-- In positive dimension `n` the positive half-spinors of the Fock module have complex dimension
-`2 ^ (n / 2 - 1)`. -/
+/-- In positive dimension {lean}`n` the positive half-spinors of the Fock module have complex
+dimension $`2^{n / 2 - 1}`. -/
 theorem finrank_eigenspace_fockAction_complexVolume_one (hn : n ≠ 0)
     (b : OrthonormalBasis (Fin n) ℝ V) (hb : b.toBasis.orientation = o)
     (hbJ : ∀ (k : ℕ) (hk : 2 * k + 1 < n), b ⟨2 * k + 1, hk⟩ = J (b ⟨2 * k, by omega⟩)) :
@@ -188,8 +194,8 @@ theorem finrank_eigenspace_fockAction_complexVolume_one (hn : n ≠ 0)
     finrank_spinPlus _,
     J.finrank_spinPolarizationData_W hQJ hQnd, Fact.out (p := finrank ℝ V = n)]
 
-/-- In positive dimension `n` the negative half-spinors of the Fock module have complex dimension
-`2 ^ (n / 2 - 1)`. -/
+/-- In positive dimension {lean}`n` the negative half-spinors of the Fock module have complex
+dimension $`2^{n / 2 - 1}`. -/
 theorem finrank_eigenspace_fockAction_complexVolume_neg_one (hn : n ≠ 0)
     (b : OrthonormalBasis (Fin n) ℝ V) (hb : b.toBasis.orientation = o)
     (hbJ : ∀ (k : ℕ) (hk : 2 * k + 1 < n), b ⟨2 * k + 1, hk⟩ = J (b ⟨2 * k, by omega⟩)) :
@@ -213,12 +219,13 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [Fact (fin
   (hQ : ∀ v, Q v = -‖v‖ ^ 2)
 include hQ
 
-/-- The dimension `Fact` makes the oriented four-space finite-dimensional. -/
+/-- The dimension {name}`Fact` makes the oriented four-space finite-dimensional. -/
 local instance : FiniteDimensional ℝ V := .of_fact_finrank_eq_succ 3
 
-/-- **Chirality is exterior parity on the Fock module.** If the orientation of `V` is induced by
-`J`, in the sense that some positively oriented orthonormal basis has the form
-`(u₁, J u₁, u₂, J u₂)`, then the chirality element `Γ` acts on `⋀ W` by the grade involution. -/
+/-- *Chirality is exterior parity on the Fock module.* If the orientation of {lean}`V` is induced by
+{lean}`J`, in the sense that some positively oriented orthonormal basis has the form
+$`(u_1, J u_1, u_2, J u_2)`, then the chirality element $`\Gamma` acts on $`\bigwedge W` by the
+grade involution. -/
 theorem realFockAction_chirality (b : OrthonormalBasis (Fin 4) ℝ V)
     (hb : b.toBasis.orientation = o) (hb₁ : b 1 = J (b 0)) (hb₃ : b 3 = J (b 2)) :
     J.realFockAction hQJ hQnd (chirality Q o) = involute.toLinearMap := by
@@ -228,8 +235,8 @@ theorem realFockAction_chirality (b : OrthonormalBasis (Fin 4) ℝ V)
   obtain rfl | rfl : k = 0 ∨ k = 1 := by omega
   exacts [hb₁, hb₃]
 
-/-- **The positive half-spinors of the Fock module are the even forms** `⋀⁰ W ⊕ ⋀² W`, for the
-orientation induced by `J`. -/
+/-- *The positive half-spinors of the Fock module are the even forms*
+$`\bigwedge^0 W \oplus \bigwedge^2 W`, for the orientation induced by {lean}`J`. -/
 theorem positiveHalfSpinors_realFockAction (b : OrthonormalBasis (Fin 4) ℝ V)
     (hb : b.toBasis.orientation = o) (hb₁ : b 1 = J (b 0)) (hb₃ : b 3 = J (b 2)) :
     positiveHalfSpinors o (J.realFockAction hQJ hQnd) =
@@ -238,8 +245,8 @@ theorem positiveHalfSpinors_realFockAction (b : OrthonormalBasis (Fin 4) ℝ V)
   rw [mem_positiveHalfSpinors, J.realFockAction_chirality hQJ hQnd hQ b hb hb₁ hb₃,
     AlgHom.toLinearMap_apply, involute_eq_self_iff, mem_spinPlus]
 
-/-- **The negative half-spinors of the Fock module are the odd forms** `⋀¹ W`, for the
-orientation induced by `J`. -/
+/-- *The negative half-spinors of the Fock module are the odd forms* $`\bigwedge^1 W`, for the
+orientation induced by {lean}`J`. -/
 theorem eigenspace_realFockAction_chirality_neg_one (b : OrthonormalBasis (Fin 4) ℝ V)
     (hb : b.toBasis.orientation = o) (hb₁ : b 1 = J (b 0)) (hb₃ : b 3 = J (b 2)) :
     Module.End.eigenspace (J.realFockAction hQJ hQnd (chirality Q o)) (-1) =

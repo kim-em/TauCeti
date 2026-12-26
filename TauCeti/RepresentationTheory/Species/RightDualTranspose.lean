@@ -8,17 +8,20 @@ module
 public import TauCeti.LinearAlgebra.TensorProduct.Balanced.RightDual.Transpose
 public import TauCeti.RepresentationTheory.Species.BimoduleDual
 
+set_option doc.verso true
+
 /-!
 # The reversed arrow at a sink
 
-For a representation `M ⊗[D] X → Y` of a single `(E,D)`-arrow, take the kernel
-`K` at the sink. The inclusion of `K` transposes to a map `Mᴿ ⊗[E] K → X` along
-`Arrow.rightDual`. Right-linear forms detect a nonzero tensor, so the common
-annihilator in `K` is zero. The bimodule and vertex spaces may have arbitrary dimension.
+For a representation $`M \otimes_{D} X \to Y` of a single $`(E,D)`-arrow, take the kernel $`K` at
+the sink. The inclusion of $`K` transposes to a map $`M^{R} \otimes_{E} K \to X` along
+{name (full := TauCeti.Species.Arrow.rightDual)}`Arrow.rightDual`. Right-linear forms detect a
+nonzero tensor, so the common annihilator in $`K` is zero. The bimodule and vertex spaces may have
+arbitrary dimension.
 
 ## References
 
-* S. Oppermann, *Auslander-Reiten Theory of Representation-Directed Artinian Rings*,
+* S. Oppermann, _Auslander-Reiten Theory of Representation-Directed Artinian Rings_,
   Construction 5.6, p. 26.
 * P. Dowbor, C. M. Ringel and D. Simson, *Hereditary artinian rings of finite
   representation type*, §1, p. 233. Their right-module convention uses the left

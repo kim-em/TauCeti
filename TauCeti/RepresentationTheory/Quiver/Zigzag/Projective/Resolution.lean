@@ -9,52 +9,63 @@ public import Mathlib.Algebra.Category.ModuleCat.Projective
 public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import Mathlib.CategoryTheory.Preadditive.Projective.Resolution
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Projective.Syzygy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Periodic projective resolutions along degree-one edges of a zigzag graph
 
-Let `d` be a dart in a finite graph without isolated vertices, with both endpoints of degree one.
-The dart spans an `A₂` connected component, and the simple head at its tail has the explicit
+Let $`d` be a dart in a finite graph without isolated vertices, with both endpoints of degree one.
+The dart spans an $`A_2` connected component, and the simple head at its tail has the explicit
 projective resolution
 
-```text
-⋯ ⟶ P_i --x_i--> P_i --a_{d.symm}--> P_j --x_j--> P_j --a_d--> P_i ⟶ S_i ⟶ 0,
-```
+$$`\cdots \to P_i \xrightarrow{x_i} P_i \xrightarrow{a_{\operatorname{symm}(d)}} P_j
+\xrightarrow{x_j} P_j \xrightarrow{a_d} P_i \to S_i \to 0,`
 
 The resolution is periodic of period four.  Each map is right multiplication by the displayed
 arrow or volume class.  At every vertex the image of each map is the kernel of the next
-by the computations of `TauCeti.RepresentationTheory.Quiver.Zigzag.Projective.Syzygy`:
+by the computations of {module}`TauCeti.RepresentationTheory.Quiver.Zigzag.Projective.Syzygy`:
 
-* `x_j : P_j → P_j` has image `J² P_j` and kernel `J P_j`;
-* the arrow `P_{d.snd} → P_{d.fst}` has image `J P_{d.fst}` and kernel `J² P_{d.snd}`.
+* $`x_j : P_j \to P_j` has image $`J^2 P_j` and kernel $`J P_j`;
+* the arrow $`P_{\operatorname{snd}(d)} \to P_{\operatorname{fst}(d)}` has image
+  $`J P_{\operatorname{fst}(d)}` and kernel $`J^2 P_{\operatorname{snd}(d)}`.
 
-The resolution is used through its characterising API: the `n`-th term is
-`P_{zigzagPeriodicVertex d n}` via the `XIso`, while the `[simp]` lemmas `_complex_d` and
-`_π_f_zero` identify the differentials and augmentation.
+The resolution is used through its characterising API: the $`n`-th term is
+$`P_{\operatorname{zigzagPeriodicVertex}(d, n)}` via
+{forward}`TauCeti.zigzagPeriodicProjectiveResolutionXIso`, while the {attr}`simp` lemmas
+{forward}`TauCeti.zigzagPeriodicProjectiveResolution_complex_d` and
+{forward}`TauCeti.zigzagPeriodicProjectiveResolution_π_f_zero` identify the differentials and
+augmentation.
 
 ## Main definitions
 
-* `TauCeti.zigzagPeriodicVertex`: the vertices `d.fst, d.snd, d.snd, d.fst, …` of the terms.
-* `TauCeti.zigzagPeriodicDifferential`: the differentials, alternating arrows and volumes.
-* `TauCeti.zigzagPeriodicProjectiveResolution`: the periodic projective resolution of the simple
-  head at the tail of an edge whose endpoints have degree one, with its terms identified by
-  `TauCeti.zigzagPeriodicProjectiveResolutionXIso`.
+* {forward}`TauCeti.zigzagPeriodicVertex`: the vertices
+  $`\operatorname{fst}(d), \operatorname{snd}(d), \operatorname{snd}(d), \operatorname{fst}(d), \ldots`
+  of the terms.
+* {forward}`TauCeti.zigzagPeriodicDifferential`: the differentials, alternating arrows and volumes.
+* {forward}`TauCeti.zigzagPeriodicProjectiveResolution`: the periodic projective resolution of the
+  simple head at the tail of an edge whose endpoints have degree one, with its terms identified by
+  {forward}`TauCeti.zigzagPeriodicProjectiveResolutionXIso`.
 
 ## Main results
 
-* `TauCeti.range_zigzagPeriodicDifferential_succ_eq_ker`: exactness of the periodic complex.
-* `TauCeti.zigzagPeriodicProjectiveResolution_complex_d` and
-  `TauCeti.zigzagPeriodicProjectiveResolution_π_f_zero`: the differentials and the augmentation.
+* {forward}`TauCeti.range_zigzagPeriodicDifferential_succ_eq_ker`: exactness of the periodic
+  complex.
+* {forward}`TauCeti.zigzagPeriodicProjectiveResolution_complex_d` and
+  {forward}`TauCeti.zigzagPeriodicProjectiveResolution_π_f_zero`: the differentials and the
+  augmentation.
 
 ## References
 
-* Ruth Stella Huerfano and Mikhail Khovanov, *A category for the adjoint representation*,
+* Ruth Stella Huerfano and Mikhail Khovanov, _A category for the adjoint representation_,
   Journal of Algebra 246 (2001), Section 3, for the low-rank zigzag algebras.
 * Yuxuan Liu and Ruidong Wang, *A-infinity deformations of zigzag algebras via Ginzburg dg
-  algebras*, Section 2, for the `A₂` convention.
-* The construction follows `TauCeti.dualNumberProjectiveResolution` in
-  `TauCeti.Algebra.Homology.Ext.DualNumbers`, the analogous periodic resolution of the residue
-  module of the dual numbers.
+  algebras*, Section 2, for the $`A_2` convention.
+* The construction follows
+  {name (scope := "TauCeti.Algebra.Homology.Ext.DualNumbers")}`TauCeti.dualNumberProjectiveResolution`
+  in {module -checked}`TauCeti.Algebra.Homology.Ext.DualNumbers`, the analogous periodic resolution
+  of the residue module of the dual numbers.
 -/
 
 open CategoryTheory
@@ -71,8 +82,8 @@ variable {V : Type u} {G : SimpleGraph V}
 
 /-! ### The periodic complex -/
 
-/-- The vertices of the terms of the periodic resolution along a dart `d`: the sequence
-`d.fst, d.snd, d.snd, d.fst`, repeated with period four. -/
+/-- The vertices of the terms of the periodic resolution along a dart {lean}`d`: the sequence
+{lean}`d.fst`, {lean}`d.snd`, {lean}`d.snd`, {lean}`d.fst`, repeated with period four. -/
 @[expose]
 def zigzagPeriodicVertex (d : G.Dart) : ℕ → V
   | 0 => d.fst
@@ -105,9 +116,9 @@ section Finite
 
 variable [Finite V]
 
-/-- The differentials of the periodic resolution along a dart `d`: right multiplication by the
-arrow of `d`, the volume at `d.snd`, the arrow of the reverse dart and the volume at `d.fst`,
-repeated with period four. -/
+/-- The differentials of the periodic resolution along a dart {lean}`d`: right multiplication by the
+arrow of {lean}`d`, the volume at {lean}`d.snd`, the arrow of the reverse dart and the volume at
+{lean}`d.fst`, repeated with period four. -/
 noncomputable def zigzagPeriodicDifferential (d : G.Dart) : ∀ n : ℕ,
     zigzagProjective k G (zigzagPeriodicVertex d (n + 1)) →ₗ[Z]
       zigzagProjective k G (zigzagPeriodicVertex d n)
@@ -148,7 +159,7 @@ theorem zigzagPeriodicDifferential_comp_succ (d : G.Dart) : ∀ n : ℕ,
   | 3 => zigzagProjectiveVolumeMul_comp_zigzagProjectiveArrowMul k G d
   | n + 4 => zigzagPeriodicDifferential_comp_succ d n
 
-/-- The periodic complex of vertex projectives along a dart `d`, before augmentation. -/
+/-- The periodic complex of vertex projectives along a dart {lean}`d`, before augmentation. -/
 private noncomputable def zigzagPeriodicComplex (d : G.Dart) : ChainComplex (ModuleCat Z) ℕ :=
   ChainComplex.of (fun n => ModuleCat.of Z (zigzagProjective k G (zigzagPeriodicVertex d n)))
     (fun n => ModuleCat.ofHom (zigzagPeriodicDifferential k d n))
@@ -164,7 +175,8 @@ private theorem zigzagPeriodicComplex_d (d : G.Dart) (n : ℕ) :
 
 /-! ### The augmentation and the resolution -/
 
-/-- The augmentation of the periodic complex onto the simple head `P_{d.fst} / J P_{d.fst}`. -/
+/-- The augmentation of the periodic complex onto the simple head
+$`P_{\operatorname{fst}(d)} / J P_{\operatorname{fst}(d)}`. -/
 private noncomputable def zigzagPeriodicComplexπ (d : G.Dart) :
     zigzagPeriodicComplex k d ⟶ (ChainComplex.single₀ (ModuleCat Z)).obj
       (ModuleCat.of Z (zigzagProjectiveRadicalLayer k G d.fst 0)) :=
@@ -183,8 +195,8 @@ section Fintype
 
 variable [Fintype V] [DecidableRel G.Adj]
 
-/-- **Exactness of the periodic complex.** If both endpoints of `d` have degree one, the image of
-each differential is the kernel of the previous one. -/
+/-- *Exactness of the periodic complex.* If both endpoints of {lean}`d` have degree one, the image
+of each differential is the kernel of the previous one. -/
 theorem range_zigzagPeriodicDifferential_succ_eq_ker (hns : ∀ i : V, ∃ j, G.Adj i j)
     (d : G.Dart) (hfst : G.degree d.fst = 1) (hsnd : G.degree d.snd = 1) : ∀ n : ℕ,
     LinearMap.range (zigzagPeriodicDifferential k d (n + 1)) =
@@ -199,14 +211,16 @@ theorem range_zigzagPeriodicDifferential_succ_eq_ker (hns : ∀ i : V, ∃ j, G.
       (ker_zigzagProjectiveVolumeMul hns d.fst).symm
   | n + 4 => range_zigzagPeriodicDifferential_succ_eq_ker hns d hfst hsnd n
 
-/-- **The periodic projective resolution along an `A₂` component.** Let `d` be a dart of a finite
-graph without isolated vertices whose two endpoints both have degree one.  Then the simple head
-`S = P_{d.fst} / J P_{d.fst}` has the projective resolution
+/-- *The periodic projective resolution along an $`A_2` component.* Let {lean}`d` be a dart of a
+finite graph without isolated vertices whose two endpoints both have degree one. Then the simple
+head $`S = P_{\operatorname{fst}(d)} / J P_{\operatorname{fst}(d)}` has the projective resolution
 
-`⋯ ⟶ P_{d.snd} --x--> P_{d.snd} --a_d--> P_{d.fst} ⟶ S ⟶ 0`
+$`\cdots \to P_{\operatorname{snd}(d)} \xrightarrow{x} P_{\operatorname{snd}(d)} \xrightarrow{a_d} P_{\operatorname{fst}(d)} \to S \to 0`
 
-with terms `P_{d.fst}, P_{d.snd}, P_{d.snd}, P_{d.fst}, …` and differentials right
-multiplication by `a_d`, `x_{d.snd}`, `a_{d.symm}` and `x_{d.fst}`, repeated with period four. -/
+with terms
+$`P_{\operatorname{fst}(d)}, P_{\operatorname{snd}(d)}, P_{\operatorname{snd}(d)}, P_{\operatorname{fst}(d)}, \ldots`
+and differentials right multiplication by $`a_d`, $`x_{\operatorname{snd}(d)}`,
+$`a_{\operatorname{symm}(d)}` and $`x_{\operatorname{fst}(d)}`, repeated with period four. -/
 noncomputable def zigzagPeriodicProjectiveResolution (hns : ∀ i : V, ∃ j, G.Adj i j)
     (d : G.Dart) (hfst : G.degree d.fst = 1) (hsnd : G.degree d.snd = 1) :
     ProjectiveResolution (ModuleCat.of Z (zigzagProjectiveRadicalLayer k G d.fst 0)) where
@@ -237,16 +251,16 @@ noncomputable def zigzagPeriodicProjectiveResolution (hns : ∀ i : V, ∃ j, G.
         HomologicalComplex.shortComplexFunctor'_obj_g]
       exact range_zigzagPeriodicDifferential_succ_eq_ker k hns d hfst hsnd m
 
-/-- The `n`-th term of the periodic resolution is the vertex projective at
-`zigzagPeriodicVertex d n`. -/
+/-- The {lean}`n`-th term of the periodic resolution is the vertex projective at
+{lean}`zigzagPeriodicVertex d n`. -/
 noncomputable def zigzagPeriodicProjectiveResolutionXIso (hns : ∀ i : V, ∃ j, G.Adj i j)
     (d : G.Dart) (hfst : G.degree d.fst = 1) (hsnd : G.degree d.snd = 1) (n : ℕ) :
     (zigzagPeriodicProjectiveResolution k hns d hfst hsnd).complex.X n ≅
       ModuleCat.of Z (zigzagProjective k G (zigzagPeriodicVertex d n)) :=
   Iso.refl _
 
-/-- The differentials of the periodic resolution are the maps `zigzagPeriodicDifferential`, read
-through `TauCeti.zigzagPeriodicProjectiveResolutionXIso`. -/
+/-- The differentials of the periodic resolution are the maps {name}`zigzagPeriodicDifferential`,
+read through {name}`TauCeti.zigzagPeriodicProjectiveResolutionXIso`. -/
 @[simp]
 theorem zigzagPeriodicProjectiveResolution_complex_d (hns : ∀ i : V, ∃ j, G.Adj i j)
     (d : G.Dart) (hfst : G.degree d.fst = 1) (hsnd : G.degree d.snd = 1) (n : ℕ) :
@@ -257,8 +271,9 @@ theorem zigzagPeriodicProjectiveResolution_complex_d (hns : ∀ i : V, ∃ j, G.
   -- the two isomorphisms are identities, so the right-hand side is the differential itself
   zigzagPeriodicComplex_d k d n
 
-/-- The augmentation of the periodic resolution is the head quotient of `P_{d.fst}`, read through
-`TauCeti.zigzagPeriodicProjectiveResolutionXIso`. -/
+/-- The augmentation of the periodic resolution is the head quotient of
+$`P_{\operatorname{fst}(d)}`, read through {name}`TauCeti.zigzagPeriodicProjectiveResolutionXIso`.
+-/
 @[simp]
 theorem zigzagPeriodicProjectiveResolution_π_f_zero (hns : ∀ i : V, ∃ j, G.Adj i j)
     (d : G.Dart) (hfst : G.degree d.fst = 1) (hsnd : G.degree d.snd = 1) :

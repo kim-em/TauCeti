@@ -11,52 +11,65 @@ public import TauCeti.RepresentationTheory.Spin.OddStructure
 import TauCeti.LinearAlgebra.CliffordAlgebra.Even.Intertwiner
 import TauCeti.LinearAlgebra.CliffordAlgebra.Grading
 import TauCeti.LinearAlgebra.CliffordAlgebra.OrthonormalBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Odd spinor modules as restricted half-spinors
 
-Let `V` be an oriented real inner product space of odd dimension `n = 2ℓ + 1` with
-`Q v = -‖v‖²`, and let `V ⊕ ℝ` be the `L²` product with the form `Q₁ (m, r) = Q m - r²`, again
-`Q₁ x = -‖x‖²`, and the new unit vector `e₀ = (0, 1)`. The complexified dimension-raising map
-`ψ : Cℓ(ℂ ⊗ V, Q_ℂ) → Cℓ(ℂ ⊗ (V ⊕ ℝ), Q₁_ℂ)`, `c(v) ↦ c(e₀) c(v)`, lands in the even part, so
-`Cℓ(ℂ ⊗ V, Q_ℂ)` acts through `ψ` on each half-spinor space `S^μ`, the `μ`-eigenspace of the
-chirality element `Γ` of `V ⊕ ℝ`, of every module `S` over `Cℓ(ℂ ⊗ (V ⊕ ℝ), Q₁_ℂ)`
-(`CliffordAlgebra.EquivEven.eigenspaceComplexVolumeAction`).
+Let $`V` be an oriented real inner product space of odd dimension $`n = 2\mathcal{l} + 1` with
+$`Q(v) = -\|v\|^2`, and let $`V \oplus \mathbb{R}` be the $`L^2` product with the form
+$`Q_1 (m, r) = Q m - r^2`, again $`Q_1(x) = -\|x\|^2`, and the new unit vector $`e_0 = (0, 1)`. The
+complexified dimension-raising map
+$`\psi : \operatorname{C\ell}(\mathbb{C} \otimes V, Q_{\mathbb{C}}) \to \operatorname{C\ell}(\mathbb{C} \otimes (V \oplus \mathbb{R}), Q_{1,\mathbb{C}})`,
+$`c(v) \mapsto c(e_0) c(v)`, lands in the even part, so
+$`\operatorname{C\ell}(\mathbb{C} \otimes V, Q_{\mathbb{C}})` acts through $`\psi` on each
+half-spinor space $`S^{\mu}`, the $`\mu`-eigenspace of the chirality element $`\Gamma` of
+$`V \oplus \mathbb{R}`, of every module $`S` over
+$`\operatorname{C\ell}(\mathbb{C} \otimes (V \oplus \mathbb{R}), Q_{1,\mathbb{C}})`
+({name}`CliffordAlgebra.EquivEven.eigenspaceComplexVolumeAction`).
 
-This file identifies these restricted half-spinors of a spinor module `S` of `V ⊕ ℝ`, one on
-which `Cℓ(ℂ ⊗ (V ⊕ ℝ), Q₁_ℂ)` acts as the whole of `End_ℂ S`, with the odd spinor modules of `V`.
-Take a polarization of `ℂ ⊗ V` and a positively oriented orthonormal basis
-`(e₁, f₁, …, e_ℓ, f_ℓ, u)` of `V` adapted to it, as in
-`TauCeti.SpinPolarizationData.spinAction_complexVolume`, so that the central volume element
-`ω_ℂ` of `V` acts on the spinor module `⋀ W` by `i λ`, where `λ = ±i` is the line coordinate of
-`u`. Orient `V ⊕ ℝ` by `(e₁, f₁, …, u, e₀)`. Then `ω_ℂ` acts on `S^μ` through `ψ` by `-μ`
-(`CliffordAlgebra.EquivEven.eigenspaceComplexVolumeAction_complexVolume`), and for the matching
-label `i λ = -μ` there is a linear isomorphism
+This file identifies these restricted half-spinors of a spinor module $`S` of
+$`V \oplus \mathbb{R}`, one on which
+$`\operatorname{C\ell}(\mathbb{C} \otimes (V \oplus \mathbb{R}), Q_{1,\mathbb{C}})` acts as the
+whole of $`\operatorname{End}_{\mathbb{C}} S`, with the odd spinor modules of $`V`. Take a
+polarization of $`\mathbb{C} \otimes V` and a positively oriented orthonormal basis
+$`(e_1, f_1, \ldots, e_{\mathcal{l}}, f_{\mathcal{l}}, u)` of $`V` adapted to it, as in
+{name}`TauCeti.SpinPolarizationData.spinAction_complexVolume`, so that the central volume element
+$`\omega_{\mathbb{C}}` of $`V` acts on the spinor module $`\bigwedge W` by $`i \lambda`, where
+$`\lambda = \pm i` is the line coordinate of $`u`. Orient $`V \oplus \mathbb{R}` by
+$`(e_1, f_1, \ldots, u, e_0)`. Then $`\omega_{\mathbb{C}}` acts on $`S^{\mu}` through $`\psi` by
+$`-\mu` ({name}`CliffordAlgebra.EquivEven.eigenspaceComplexVolumeAction_complexVolume`), and for the
+matching label $`i \lambda = -\mu` there is a linear isomorphism
 
-  `T : ⋀ W ≃ S^μ`,  `T (x · s) = ψ(x) · T s`,
+  $`T : \bigwedge W \simeq S^{\mu}`,  $`T (x \cdot s) = \psi(x) \cdot T s`,
 
-unique up to a scalar. Thus the odd module labelled `ω_ℂ = 1` (`λ = -i`) is the restriction of
-the negative half-spinors `S⁻` of `V ⊕ ℝ`, and the odd module labelled `ω_ℂ = -1` (`λ = i`) is the
-restriction of the positive half-spinors `S⁺`. Orienting `V ⊕ ℝ` instead by
-`(e₀, e₁, f₁, …, u)`, the opposite orientation since `n + 1` is even, interchanges the two:
-`ω_ℂ` acts on `S^μ` by `μ`, and `⋀ W ≃ S^μ` for `i λ = μ`.
+unique up to a scalar. Thus the odd module labelled $`\omega_{\mathbb{C}} = 1` ($`\lambda = -i`) is
+the restriction of the negative half-spinors $`S^-` of $`V \oplus \mathbb{R}`, and the odd module
+labelled $`\omega_{\mathbb{C}} = -1` ($`\lambda = i`) is the restriction of the positive
+half-spinors $`S^+`. Orienting $`V \oplus \mathbb{R}` instead by $`(e_0, e_1, f_1, \ldots, u)`, the
+opposite orientation since $`n + 1` is even, interchanges the two: $`\omega_{\mathbb{C}}` acts on
+$`S^{\mu}` by $`\mu`, and $`\bigwedge W \simeq S^{\mu}` for $`i \lambda = \mu`.
 
-The proof compares even parts. The even Clifford algebra of `V` acts on `⋀ W` as the whole of
-`End_ℂ (⋀ W)` (`TauCeti.SpinPolarizationData.evenCliffordEquivEnd`), both spaces have dimension
-`2 ^ ℓ`, and a rescaling of the odd element `ω_ℂ` acts by the identity on both, so
-`CliffordAlgebra.exists_linearEquiv_apply_eq_apply_of_mem_odd` applies.
+The proof compares even parts. The even Clifford algebra of $`V` acts on $`\bigwedge W` as the whole
+of $`\operatorname{End}_{\mathbb{C}}(\bigwedge W)`
+({name}`TauCeti.SpinPolarizationData.evenCliffordEquivEnd`), both spaces have dimension
+$`2^{\mathcal{l}}`, and a rescaling of the odd element $`\omega_{\mathbb{C}}` acts by the identity
+on both, so {name}`CliffordAlgebra.exists_linearEquiv_apply_eq_apply_of_mem_odd` applies.
 
 ## Main results
 
-* `TauCeti.SpinPolarizationData.exists_linearEquiv_eigenspaceComplexVolume`: for `V ⊕ ℝ` oriented
-  by `(e₁, …, eₙ, e₀)`, the adapted odd spinor module `⋀ W` is isomorphic to the restricted
-  half-spinors `S^μ` with `i λ = -μ`, uniquely up to a scalar.
-* `TauCeti.SpinPolarizationData.exists_linearEquiv_eigenspaceComplexVolume_of_cons`: the same for
-  the orientation `(e₀, e₁, …, eₙ)`, with `i λ = μ`.
+* {forward}`TauCeti.SpinPolarizationData.exists_linearEquiv_eigenspaceComplexVolume`: for
+  $`V \oplus \mathbb{R}` oriented by $`(e_1, \ldots, e_n, e_0)`, the adapted odd spinor module
+  $`\bigwedge W` is isomorphic to the restricted half-spinors $`S^{\mu}` with $`i \lambda = -\mu`,
+  uniquely up to a scalar.
+* {forward}`TauCeti.SpinPolarizationData.exists_linearEquiv_eigenspaceComplexVolume_of_cons`: the
+  same for the orientation $`(e_0, e_1, \ldots, e_n)`, with $`i \lambda = \mu`.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §3 and §5.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §3 and §5.
 -/
 
 public section
@@ -91,9 +104,10 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
 
 include hQ hQ₁ hb hbW hbW' hS
 
-/-- The comparison behind both orientations: if `ω_ℂ` acts on `S^μ` through `ψ` by the same
-scalar `i λ` by which it acts on `⋀ W`, then `⋀ W ≃ S^μ` as `Cℓ(ℂ ⊗ V, Q_ℂ)`-modules, uniquely up
-to a scalar. -/
+/-- The comparison behind both orientations: if $`\omega_{\mathbb{C}}` acts on $`S^{\mu}` through
+$`\psi` by the same scalar $`i \lambda` by which it acts on $`\bigwedge W`, then
+$`\bigwedge W \simeq S^{\mu}` as
+$`\operatorname{C\ell}(\mathbb{C} \otimes V, Q_{\mathbb{C}})`-modules, uniquely up to a scalar. -/
 private theorem exists_linearEquiv_of_eigenspaceComplexVolumeAction_complexVolume {μ : ℂ}
     (hμ : μ = 1 ∨ μ = -1)
     (h : eigenspaceComplexVolumeAction (E := S) hQ₁ o' μ (complexVolume Q o) =
@@ -135,16 +149,18 @@ private theorem exists_linearEquiv_of_eigenspaceComplexVolumeAction_complexVolum
   obtain ⟨T, hT⟩ := exists_linearEquiv_apply_eq_apply_of_mem_odd hρ hω h₁ h₂ hdim
   exact ⟨T, hT, fun U hU ↦ exists_eq_smul_of_apply_eq_apply hρ.2 hT hU⟩
 
-/-- **The odd spinor modules are the restricted half-spinors of `V ⊕ ℝ`.** Let
-`(e₁, f₁, …, e_ℓ, f_ℓ, u)` be a positively oriented orthonormal basis of `V` adapted to the
-polarization, so that `ω_ℂ` acts on `⋀ W` by `i λ` with `λ = ±i` the line coordinate of `u`, and
-orient `V ⊕ ℝ` by `(e₁, f₁, …, u, e₀)`. If `i λ = -μ`, then for every spinor module `S` of
-`V ⊕ ℝ` there is a linear isomorphism `T` from `⋀ W` onto the half-spinor space `S^μ` intertwining
-the Fock action with the action through `ψ`, and every linear map intertwining them is a scalar
-multiple of `T`.
+/-- *The odd spinor modules are the restricted half-spinors of $`V \oplus \mathbb{R}`.* Let
+$`(e_1, f_1, \ldots, e_{\mathcal{l}}, f_{\mathcal{l}}, u)` be a positively oriented orthonormal
+basis of {lean}`V` adapted to the polarization, so that $`\omega_{\mathbb{C}}` acts on
+$`\bigwedge W` by $`i \lambda` with $`\lambda = \pm i` the line coordinate of $`u`, and orient
+$`V \oplus \mathbb{R}` by $`(e_1, f_1, \ldots, u, e_0)`. If $`i \lambda = -\mu`, then for every
+spinor module {lean}`S` of $`V \oplus \mathbb{R}` there is a linear isomorphism $`T` from
+$`\bigwedge W` onto the half-spinor space $`S^{\mu}` intertwining the Fock action with the action
+through $`\psi`, and every linear map intertwining them is a scalar multiple of $`T`.
 
-For `λ = -i`, the module labelled `ω_ℂ = 1`, this identifies `⋀ W` with the negative half-spinors
-`S⁻`; for `λ = i`, the module labelled `ω_ℂ = -1`, with the positive half-spinors `S⁺`. -/
+For $`\lambda = -i`, the module labelled $`\omega_{\mathbb{C}} = 1`, this identifies $`\bigwedge W`
+with the negative half-spinors $`S^-`; for $`\lambda = i`, the module labelled
+$`\omega_{\mathbb{C}} = -1`, with the positive half-spinors $`S^+`. -/
 theorem exists_linearEquiv_eigenspaceComplexVolume
     (ho' : ((b.prod (OrthonormalBasis.singleton (Fin 1) ℝ)).reindex
       finSumFinEquiv).toBasis.orientation = o') {μ : ℂ}
@@ -163,12 +179,13 @@ theorem exists_linearEquiv_eigenspaceComplexVolume
   · rw [eigenspaceComplexVolumeAction_complexVolume hQ₁ o o' (odd_two_mul_add_one ℓ) b hb
       (b.isOrthoᵢ_associated hQ) ho', hμ]
 
-/-- **Putting `e₀` first interchanges the labels.** With the basis and polarization as in
-`TauCeti.SpinPolarizationData.exists_linearEquiv_eigenspaceComplexVolume`, but `V ⊕ ℝ` oriented
-by `(e₀, e₁, f₁, …, u)`, the opposite orientation: if `i λ = μ`, then `⋀ W` is isomorphic to the
-half-spinor space `S^μ` of every spinor module `S` of `V ⊕ ℝ` through `ψ`, uniquely up to a
-scalar. Now the module labelled `ω_ℂ = 1` is the restriction of `S⁺` and the module labelled
-`ω_ℂ = -1` is the restriction of `S⁻`. -/
+/-- *Putting $`e_0` first interchanges the labels.* With the basis and polarization as in
+{name}`TauCeti.SpinPolarizationData.exists_linearEquiv_eigenspaceComplexVolume`, but
+$`V \oplus \mathbb{R}` oriented by $`(e_0, e_1, f_1, \ldots, u)`, the opposite orientation: if
+$`i \lambda = \mu`, then $`\bigwedge W` is isomorphic to the half-spinor space $`S^{\mu}` of every
+spinor module {lean}`S` of $`V \oplus \mathbb{R}` through $`\psi`, uniquely up to a scalar. Now the
+module labelled $`\omega_{\mathbb{C}} = 1` is the restriction of $`S^+` and the module labelled
+$`\omega_{\mathbb{C}} = -1` is the restriction of $`S^-`. -/
 theorem exists_linearEquiv_eigenspaceComplexVolume_of_cons
     (ho' : ((b.prod (OrthonormalBasis.singleton (Fin 1) ℝ)).reindex
       (((Equiv.sumComm _ _).trans finSumFinEquiv).trans

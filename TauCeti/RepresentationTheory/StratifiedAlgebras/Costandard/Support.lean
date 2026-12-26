@@ -10,6 +10,8 @@ public import TauCeti.Algebra.Module.ProjectiveCover.Support
 public import TauCeti.RepresentationTheory.StratifiedAlgebras.Costandard.Basic
 import TauCeti.CategoryTheory.Abelian.SimpleDetection
 
+set_option doc.verso true
+
 /-!
 # Support and composition factors of costandards
 

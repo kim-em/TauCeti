@@ -7,57 +7,60 @@ module
 
 public import TauCeti.Algebra.Lie.Orthogonal.TypeD.Serre.Equiv
 public import TauCeti.RepresentationTheory.Spin.Polarization.TypeD.Serre.Comparison
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The type-D Serre presentation of the quadratic Clifford Lie algebra
 
-Let `P` be an even polarization of a quadratic space over a field of characteristic zero, with a
-basis `b` of its exterior summand indexed by `Fin n`, `4 ≤ n`. Composing the matrix Serre
-presentation `TauCeti.TypeDStd.serreEquiv` with the quadratic equivalence
-`TauCeti.SpinPolarizationData.typeDQuadraticEquiv` identifies the Lie algebra presented by Serre's
-relations for `CartanMatrix.D n` with the quadratic Lie subalgebra of the Clifford algebra
-(`TauCeti.SpinPolarizationData.typeDSerreQuadraticEquiv`). It sends the presented Cartan, raising
-and lowering generators to the numbered Clifford representatives
-`TauCeti.SpinPolarizationData.typeDSimpleCorootBivector`,
-`TauCeti.SpinPolarizationData.typeDSimpleRootBivector` and
-`TauCeti.SpinPolarizationData.typeDSimpleNegativeRootBivector`, with the chain and fork signs fixed
-by `TauCeti.SpinPolarizationData.typeDQuadraticEquiv_comp_serreRepresentation`.
+Let $`P` be an even polarization of a quadratic space over a field of characteristic zero, with a
+basis $`b` of its exterior summand indexed by {forward_lean}`Fin n`, $`4 \le n`. Composing the
+matrix Serre presentation {name}`TauCeti.TypeDStd.serreEquiv` with the quadratic equivalence
+{name}`TauCeti.SpinPolarizationData.typeDQuadraticEquiv` identifies the Lie algebra presented by
+Serre's relations for {forward_lean}`CartanMatrix.D n` with the quadratic Lie subalgebra of the
+Clifford algebra ({forward}`TauCeti.SpinPolarizationData.typeDSerreQuadraticEquiv`). It sends the
+presented Cartan, raising and lowering generators to the numbered Clifford representatives
+{name}`TauCeti.SpinPolarizationData.typeDSimpleCorootBivector`,
+{name}`TauCeti.SpinPolarizationData.typeDSimpleRootBivector` and
+{name}`TauCeti.SpinPolarizationData.typeDSimpleNegativeRootBivector`, with the chain and fork signs
+fixed by {name}`TauCeti.SpinPolarizationData.typeDQuadraticEquiv_comp_serreRepresentation`.
 
-A symmetry `σ` of the Cartan matrix induces the automorphism
-`TauCeti.SpinPolarizationData.typeDDiagramAut` of the quadratic Lie subalgebra, the matrix
-diagram automorphism `TauCeti.TypeDStd.diagramAut` conjugated by the quadratic equivalence. It is
-also the transport of `TauCeti.serreDiagramAut` along the Serre presentation, and it permutes the
-numbered Clifford representatives along `σ`. It preserves the Cartan subalgebra spanned by the
-coroot representatives and the Borel subalgebra generated as a Lie subalgebra by these and the
-simple positive root representatives. For `D₄` the triality permutation gives the automorphism
-`TauCeti.SpinPolarizationData.typeDTrialityAut`, of order dividing three.
+A symmetry $`\sigma` of the Cartan matrix induces the automorphism
+{forward}`TauCeti.SpinPolarizationData.typeDDiagramAut` of the quadratic Lie subalgebra, the matrix
+diagram automorphism {name}`TauCeti.TypeDStd.diagramAut` conjugated by the quadratic equivalence. It
+is also the transport of {name}`TauCeti.serreDiagramAut` along the Serre presentation, and it
+permutes the numbered Clifford representatives along $`\sigma`. It preserves the Cartan subalgebra
+spanned by the coroot representatives and the Borel subalgebra generated as a Lie subalgebra by
+these and the simple positive root representatives. For $`D_4` the triality permutation gives the
+automorphism {forward}`TauCeti.SpinPolarizationData.typeDTrialityAut`, of order dividing three.
 
 ## Main definitions
 
-* `TauCeti.SpinPolarizationData.typeDSerreQuadraticEquiv`: the Serre presentation of the
+* {forward}`TauCeti.SpinPolarizationData.typeDSerreQuadraticEquiv`: the Serre presentation of the
   quadratic Clifford Lie algebra.
-* `TauCeti.SpinPolarizationData.typeDDiagramAut`: the diagram automorphism of the quadratic
+* {forward}`TauCeti.SpinPolarizationData.typeDDiagramAut`: the diagram automorphism of the quadratic
   Clifford Lie algebra induced by a symmetry of the Cartan matrix.
-* `TauCeti.SpinPolarizationData.typeDTrialityAut`: the triality automorphism in rank four.
+* {forward}`TauCeti.SpinPolarizationData.typeDTrialityAut`: the triality automorphism in rank four.
 
 ## Main results
 
-* `TauCeti.SpinPolarizationData.typeDSerreQuadraticEquiv_serreE` and its companions: the values
-  on the presented generators.
-* `TauCeti.SpinPolarizationData.typeDDiagramAut_eq`: the diagram automorphism is the transport of
-  the Serre diagram automorphism along the presentation.
-* `TauCeti.SpinPolarizationData.typeDDiagramAut_simpleRootBivector` and its companions: it
+* {forward}`TauCeti.SpinPolarizationData.typeDSerreQuadraticEquiv_serreE` and its companions: the
+  values on the presented generators.
+* {forward}`TauCeti.SpinPolarizationData.typeDDiagramAut_eq`: the diagram automorphism is the
+  transport of the Serre diagram automorphism along the presentation.
+* {forward}`TauCeti.SpinPolarizationData.typeDDiagramAut_simpleRootBivector` and its companions: it
   permutes the numbered Clifford representatives.
-* `TauCeti.SpinPolarizationData.map_typeDDiagramAut_cartan` and
-  `TauCeti.SpinPolarizationData.map_typeDDiagramAut_borel`: it preserves the Cartan and Borel
-  subalgebras.
-* `TauCeti.SpinPolarizationData.typeDTrialityAut_typeDTrialityAut_typeDTrialityAut`: triality has
-  order dividing three.
+* {forward}`TauCeti.SpinPolarizationData.map_typeDDiagramAut_cartan` and
+  {forward}`TauCeti.SpinPolarizationData.map_typeDDiagramAut_borel`: it preserves the Cartan and
+  Borel subalgebras.
+* {forward}`TauCeti.SpinPolarizationData.typeDTrialityAut_typeDTrialityAut_typeDTrialityAut`:
+  triality has order dividing three.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate IV.
-* W. Fulton and J. Harris, *Representation Theory: A First Course* (1991), Sections 20.1–20.3.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate IV.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_ (1991), Sections 20.1–20.3.
 -/
 
 public section
@@ -93,8 +96,8 @@ private theorem typeDQuadraticEquiv_rootGenerator_inr_eq (i : Fin n) :
         P.typeDSimpleNegativeRootBivector_mem_quadraticLieSubalgebra b (by omega) i⟩ :=
   Subtype.ext (by simp)
 
-/-- **The type-`D` Serre presentation of the quadratic Clifford Lie algebra**: the isomorphism
-from the Lie algebra presented by Serre's relations for `CartanMatrix.D n` to the quadratic Lie
+/-- *The type-$`D` Serre presentation of the quadratic Clifford Lie algebra*: the isomorphism from
+the Lie algebra presented by Serre's relations for {lean}`CartanMatrix.D n` to the quadratic Lie
 subalgebra, through the split orthogonal matrix algebra. -/
 noncomputable def typeDSerreQuadraticEquiv :
     Matrix.ToLieAlgebra K (CartanMatrix.D n) ≃ₗ⁅K⁆ quadraticLieSubalgebra Q :=
@@ -170,9 +173,9 @@ section Diagram
 
 variable {σ : Equiv.Perm (Fin n)} (hσ : (CartanMatrix.D n).submatrix σ σ = CartanMatrix.D n)
 
-/-- **The diagram automorphism of the quadratic Clifford Lie algebra** induced by a permutation
-`σ` of the nodes preserving `CartanMatrix.D n`: the matrix diagram automorphism
-`TauCeti.TypeDStd.diagramAut`, conjugated by the quadratic equivalence. -/
+/-- *The diagram automorphism of the quadratic Clifford Lie algebra* induced by a permutation
+{lean}`σ` of the nodes preserving {lean}`CartanMatrix.D n`: the matrix diagram automorphism
+{name}`TauCeti.TypeDStd.diagramAut`, conjugated by the quadratic equivalence. -/
 noncomputable def typeDDiagramAut : quadraticLieSubalgebra Q ≃ₗ⁅K⁆ quadraticLieSubalgebra Q :=
   ((P.typeDQuadraticEquiv b hline).symm.trans (TypeDStd.diagramAut n hn hσ)).trans
     (P.typeDQuadraticEquiv b hline)
@@ -185,8 +188,8 @@ theorem typeDDiagramAut_apply (x : quadraticLieSubalgebra Q) :
         (TypeDStd.diagramAut n hn hσ ((P.typeDQuadraticEquiv b hline).symm x)) :=
   (rfl)
 
-/-- **The diagram automorphism is the Serre diagram automorphism transported along the Serre
-presentation** of the quadratic Clifford Lie algebra. -/
+/-- *The diagram automorphism is the Serre diagram automorphism transported along the Serre
+presentation* of the quadratic Clifford Lie algebra. -/
 theorem typeDDiagramAut_eq :
     P.typeDDiagramAut b hn hline hσ =
       ((P.typeDSerreQuadraticEquiv b hn hline).symm.trans
@@ -195,7 +198,7 @@ theorem typeDDiagramAut_eq :
     simp [typeDDiagramAut_apply, TypeDStd.diagramAut_apply, typeDSerreQuadraticEquiv]
 
 /-- The diagram automorphism permutes the numbered Clifford coroot representatives along
-`σ`. -/
+{lean}`σ`. -/
 theorem typeDDiagramAut_simpleCorootBivector (i : Fin n) :
     P.typeDDiagramAut b hn hline hσ
         ⟨P.typeDSimpleCorootBivector b (by omega) i,
@@ -207,7 +210,7 @@ theorem typeDDiagramAut_simpleCorootBivector (i : Fin n) :
   simp [typeDDiagramAut]
 
 /-- The diagram automorphism permutes the numbered positive Clifford root representatives along
-`σ`. -/
+{lean}`σ`. -/
 @[simp]
 theorem typeDDiagramAut_simpleRootBivector (i : Fin n) :
     P.typeDDiagramAut b hn hline hσ
@@ -220,7 +223,7 @@ theorem typeDDiagramAut_simpleRootBivector (i : Fin n) :
   simp [typeDDiagramAut]
 
 /-- The diagram automorphism permutes the numbered negative Clifford root representatives along
-`σ`. -/
+{lean}`σ`. -/
 @[simp]
 theorem typeDDiagramAut_simpleNegativeRootBivector (i : Fin n) :
     P.typeDDiagramAut b hn hline hσ
@@ -280,10 +283,10 @@ section Triality
 
 variable (b : Module.Basis (Fin 4) K P.W) (hline : P.line = ⊥)
 
-/-- **The triality automorphism of the quadratic Clifford Lie algebra of an even polarization of
-rank four**: the diagram automorphism `TauCeti.SpinPolarizationData.typeDDiagramAut` of the
-triality permutation `TauCeti.trialityPermD4`, cycling the three outer nodes `0 → 2 → 3 → 0` of
-`D₄` and fixing the central node `1`. -/
+/-- *The triality automorphism of the quadratic Clifford Lie algebra of an even polarization of rank
+four*: the diagram automorphism {name}`TauCeti.SpinPolarizationData.typeDDiagramAut` of the triality
+permutation {name}`TauCeti.trialityPermD4`, cycling the three outer nodes $`0 \to 2 \to 3 \to 0` of
+$`D_4` and fixing the central node $`1`. -/
 noncomputable def typeDTrialityAut : quadraticLieSubalgebra Q ≃ₗ⁅K⁆ quadraticLieSubalgebra Q :=
   P.typeDDiagramAut b le_rfl hline submatrix_cartanMatrix_D4_trialityPermD4
 
@@ -301,7 +304,7 @@ theorem typeDTrialityAut_apply (x : quadraticLieSubalgebra Q) :
   rw [P.typeDTrialityAut_eq_typeDDiagramAut b hline submatrix_cartanMatrix_D4_trialityPermD4,
     typeDDiagramAut_apply, TypeDStd.trialityAut_eq_diagramAut]
 
-/-- Triality permutes the numbered Clifford coroot representatives along `trialityPermD4`. -/
+/-- Triality permutes the numbered Clifford coroot representatives along {name}`trialityPermD4`. -/
 theorem typeDTrialityAut_simpleCorootBivector (i : Fin 4) :
     P.typeDTrialityAut b hline
         ⟨P.typeDSimpleCorootBivector b (by omega) i,
@@ -312,7 +315,7 @@ theorem typeDTrialityAut_simpleCorootBivector (i : Fin 4) :
   P.typeDDiagramAut_simpleCorootBivector b le_rfl hline _ i
 
 /-- Triality permutes the numbered positive Clifford root representatives along
-`trialityPermD4`. -/
+{name}`trialityPermD4`. -/
 @[simp]
 theorem typeDTrialityAut_simpleRootBivector (i : Fin 4) :
     P.typeDTrialityAut b hline
@@ -324,7 +327,7 @@ theorem typeDTrialityAut_simpleRootBivector (i : Fin 4) :
   P.typeDDiagramAut_simpleRootBivector b le_rfl hline _ i
 
 /-- Triality permutes the numbered negative Clifford root representatives along
-`trialityPermD4`. -/
+{name}`trialityPermD4`. -/
 @[simp]
 theorem typeDTrialityAut_simpleNegativeRootBivector (i : Fin 4) :
     P.typeDTrialityAut b hline
@@ -335,7 +338,7 @@ theorem typeDTrialityAut_simpleNegativeRootBivector (i : Fin 4) :
           (trialityPermD4 i)⟩ :=
   P.typeDDiagramAut_simpleNegativeRootBivector b le_rfl hline _ i
 
-/-- **Triality of the quadratic Clifford Lie algebra has order dividing three.** -/
+/-- *Triality of the quadratic Clifford Lie algebra has order dividing three.* -/
 @[simp]
 theorem typeDTrialityAut_typeDTrialityAut_typeDTrialityAut (x : quadraticLieSubalgebra Q) :
     P.typeDTrialityAut b hline (P.typeDTrialityAut b hline (P.typeDTrialityAut b hline x)) = x := by

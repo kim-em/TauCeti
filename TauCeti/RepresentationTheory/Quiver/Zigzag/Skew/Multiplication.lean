@@ -6,40 +6,43 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Skew.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The multiplication table of a skew-zigzag algebra
 
-The skew-zigzag relation quotient `TauCeti.skewZigzagQuotient` of a finite simple graph is spanned
-by the vertex idempotents `e_i`, the oriented edges `a_d`, and the volume classes
-`TauCeti.skewZigzagVolume`, each taken relative to a chosen incident edge. This file computes the
-products of two of these classes.
+The skew-zigzag relation quotient {name}`TauCeti.skewZigzagQuotient` of a finite simple graph is
+spanned by the vertex idempotents $`e_i`, the oriented edges $`a_d`, and the volume classes
+{name}`TauCeti.skewZigzagVolume`, each taken relative to a chosen incident edge. This file computes
+the products of two of these classes.
 
 The table has the same shape as the ordinary one in
-`TauCeti.RepresentationTheory.Quiver.Zigzag.Multiplication`. The idempotents are orthogonal local
-units; an arrow is absorbed by the idempotent at its head on the left and at its tail on the right;
-a volume class is absorbed by the idempotent at its base on either side. Two arrows multiply to the
-volume class along the first of them when the later factor is its reverse, and to zero otherwise.
-Every product reaching path length three vanishes. The skew parameter only enters when a volume
-class is compared with one taken along a different incident edge, through
-`TauCeti.skewZigzagMk_backtrackElem_eq_smul_skewZigzagVolume`; no statement below needs it.
+{module -checked}`TauCeti.RepresentationTheory.Quiver.Zigzag.Multiplication`. The idempotents are
+orthogonal local units; an arrow is absorbed by the idempotent at its head on the left and at its
+tail on the right; a volume class is absorbed by the idempotent at its base on either side. Two
+arrows multiply to the volume class along the first of them when the later factor is its reverse,
+and to zero otherwise. Every product reaching path length three vanishes. The skew parameter only
+enters when a volume class is compared with one taken along a different incident edge, through
+{name}`TauCeti.skewZigzagMk_backtrackElem_eq_smul_skewZigzagVolume`; no statement below needs it.
 
 ## Main results
 
-* `TauCeti.skewZigzagMk_ofArrow_mul_ofArrow_symm` and
-  `TauCeti.skewZigzagMk_ofArrow_mul_ofArrow_of_ne`: two arrows multiply to a volume class when the
-  second is the reverse of the first, and to zero otherwise.
-* `TauCeti.skewZigzagMk_vertexIdempotent_mul_skewZigzagVolume` and its three companions: the
-  idempotent at the base of a volume class is a two-sided unit for it, and the other idempotents
+* {forward}`TauCeti.skewZigzagMk_ofArrow_mul_ofArrow_symm` and
+  {forward}`TauCeti.skewZigzagMk_ofArrow_mul_ofArrow_of_ne`: two arrows multiply to a volume class
+  when the second is the reverse of the first, and to zero otherwise.
+* {forward}`TauCeti.skewZigzagMk_vertexIdempotent_mul_skewZigzagVolume` and its three companions:
+  the idempotent at the base of a volume class is a two-sided unit for it, and the other idempotents
   kill it.
-* `TauCeti.skewZigzagMk_ofArrow_mul_skewZigzagVolume`,
-  `TauCeti.skewZigzagVolume_mul_skewZigzagMk_ofArrow` and
-  `TauCeti.skewZigzagVolume_mul_skewZigzagVolume`: every product reaching path length three
+* {forward}`TauCeti.skewZigzagMk_ofArrow_mul_skewZigzagVolume`,
+  {forward}`TauCeti.skewZigzagVolume_mul_skewZigzagMk_ofArrow` and
+  {forward}`TauCeti.skewZigzagVolume_mul_skewZigzagVolume`: every product reaching path length three
   vanishes.
 
 ## References
 
-See C. Couture, *Skew-Zigzag Algebras*, Section 3, https://arxiv.org/abs/1509.08405.
+See C. Couture, _Skew-Zigzag Algebras_, Section 3, https://arxiv.org/abs/1509.08405.
 -/
 
 public section
@@ -131,9 +134,9 @@ theorem skewZigzagVolume_mul_skewZigzagMk_vertexIdempotent_of_ne {i v : V}
 
 /-! ### Products of two arrows -/
 
-/-- **Traversing a dart and returning is a volume class.** In the later-factor-first convention
-the reverse dart is traversed first, so the composite is the volume class at the head of `d` taken
-along the edge back to the tail of `d`. -/
+/-- *Traversing a dart and returning is a volume class.* In the later-factor-first convention the
+reverse dart is traversed first, so the composite is the volume class at the head of {lean}`d` taken
+along the edge back to the tail of {lean}`d`. -/
 theorem skewZigzagMk_ofArrow_mul_ofArrow_symm (d : G.Dart) :
     skewZigzagMk k G c (ofArrow (arrow G d.adj)) *
         skewZigzagMk k G c (ofArrow (arrow G d.symm.adj)) =
@@ -145,7 +148,7 @@ theorem skewZigzagMk_ofArrow_mul_ofArrow_symm (d : G.Dart) :
   -- both backtracks run along the reverse of `d`; only the spelling of their endpoints differs
   rfl
 
-/-- **Two arrows that are not reverse to one another multiply to zero.** Either they do not meet, in
+/-- *Two arrows that are not reverse to one another multiply to zero.* Either they do not meet, in
 which case the product already vanishes in the path algebra, or they meet and the composite is a
 length-two path with distinct endpoints, which the skew-zigzag relations kill. -/
 theorem skewZigzagMk_ofArrow_mul_ofArrow_of_ne {d e : G.Dart} (h : e ≠ d.symm) :

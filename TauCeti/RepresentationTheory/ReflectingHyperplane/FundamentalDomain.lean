@@ -15,65 +15,75 @@ import Mathlib.Algebra.Module.Submodule.Union
 import Mathlib.Order.Filter.Finite
 import Mathlib.RepresentationTheory.Stabilizer
 import TauCeti.LinearAlgebra.Reflection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed chambers as strict fundamental domains
 
-Let `α i`, for `i` in a finite type, be linear forms on a real vector space `V`, cutting `V` by the
-hyperplanes `ker α i`. For a point `x₀`, the **closed chamber** `TauCeti.closedChamber α x₀` of
-`TauCeti.Geometry.Convex.Cone.ClosedChamber` is the set of `x` lying weakly on the same side as
-`x₀` of every hyperplane, `0 ≤ α i x * α i x₀`, and the **open chamber**
-`TauCeti.openChamber α x₀` is cut out by the strict inequalities. A point is **regular** when it
-lies on no hyperplane; the open chamber of a regular point is the set of regular points of its
-closed chamber.
+Let $`\alpha i`, for $`i` in a finite type, be linear forms on a real vector space $`V`, cutting
+$`V` by the hyperplanes $`\ker \alpha i`. For a point $`x_0`, the *closed chamber*
+$`\operatorname{closedChamber}(\alpha, x_0)` of {module}`TauCeti.Geometry.Convex.Cone.ClosedChamber`
+is the set of $`x` lying weakly on the same side as $`x_0` of every hyperplane,
+$`0 \le \alpha(i, x) \cdot \alpha(i, x_0)`, and the *open chamber*
+$`\operatorname{openChamber}(\alpha, x_0)` is cut out by the strict inequalities. A point is
+*regular* when it lies on no hyperplane; the open chamber of a regular point is the set of regular
+points of its closed chamber.
 
-Let `ρ` be a representation of a finite group `G` on `V` such that
+Let $`\rho` be a representation of a finite group $`G` on $`V` such that
 
-* for every `i` some `ρ g` is the reflection `x ↦ x - α i x • c` along a coroot `c` with
-  `α i c = 2` that is orthogonal to `ker α i` for a positive definite bilinear form `B`, and
+* for every $`i` some $`\rho g` is the reflection $`x \mapsto x - \alpha i x \cdot c` along a coroot
+  $`c` with $`\alpha i c = 2` that is orthogonal to $`\ker \alpha i` for a positive definite
+  bilinear form $`B`, and
 * only the identity fixes a regular point.
 
 This is the situation of the Weyl group of a maximal torus of a compact connected Lie group acting
-on the Lie algebra of the torus, with the real roots as the forms. For a regular `x₀`, the closed
-chamber of `x₀` is then a **strict fundamental domain**: every orbit meets it in exactly one point
-(`Representation.existsUnique_mem_closedChamber_orbitRel`). For a topology on `V` in which every
-`ρ g` and every `α i` is continuous, the inclusion of the closed chamber therefore induces a
-homeomorphism onto the orbit space `V / G` (`Representation.closedChamberHomeomorph`).
+on the Lie algebra of the torus, with the real roots as the forms. For a regular $`x_0`, the closed
+chamber of $`x_0` is then a *strict fundamental domain*: every orbit meets it in exactly one point
+({forward}`Representation.existsUnique_mem_closedChamber_orbitRel`). For a topology on $`V` in which
+every $`\rho g` and every $`\alpha i` is continuous, the inclusion of the closed chamber therefore
+induces a homeomorphism onto the orbit space $`V / G`
+({forward}`Representation.closedChamberHomeomorph`).
 
 The three steps are these.
 
-* **Existence** (`Representation.exists_apply_mem_closedChamber`). Choose `g` maximizing the
-  height `B (x₀, ρ g x)`. If `ρ g x` were strictly on the wrong side of `ker α i`, reflecting it
-  would raise the height by a positive multiple of `-α i (ρ g x) α i x₀`. Neither `x₀` regular nor
-  the freeness hypothesis is needed here.
-* **Freeness on open chambers** (`Representation.eq_one_of_apply_mem_openChamber`). Every `ρ g`
-  preserves the regular points: if `ρ g x` lay on `ker α i`, the reflection in that hyperplane would
-  fix it, and a conjugate of the reflection would fix `x`. A segment of an open chamber consists of
-  regular points, so `ρ g` maps an open chamber that it moves into itself onto that open chamber.
-  The sum of the `⟨g⟩`-orbit of a point of the chamber is then a regular point fixed by `g`.
-* **Uniqueness on the closed chamber**
-  (`Representation.apply_eq_self_of_apply_mem_closedChamber`). Let `x` and `y = ρ g x` both lie in
-  the closed chamber. Applying existence to the stabilizer of `y`, which contains the reflections in
-  the walls through `y`, gives `h` fixing `y` with `ρ (h g) x₀` on the side of `x₀` of those walls.
-  For small `t > 0`, `ρ (h g)` maps the regular point `x + t x₀` of the open chamber to
-  `y + t ρ (h g) x₀`, which lies in the open chamber again. So `h g = 1` by freeness, and `g` fixes
-  `y`, hence `y = x`.
+* *Existence* ({forward}`Representation.exists_apply_mem_closedChamber`). Choose $`g` maximizing the
+  height $`B(x_0, \rho g x)`. If $`\rho g x` were strictly on the wrong side of $`\ker \alpha i`,
+  reflecting it would raise the height by a positive multiple of
+  $`-\alpha(i, \rho g x) \cdot \alpha(i, x_0)`. Neither $`x_0` regular nor the freeness hypothesis
+  is needed here.
+* *Freeness on open chambers* ({forward}`Representation.eq_one_of_apply_mem_openChamber`). Every
+  $`\rho g` preserves the regular points: if $`\rho g x` lay on $`\ker \alpha i`, the reflection in
+  that hyperplane would fix it, and a conjugate of the reflection would fix $`x`. A segment of an
+  open chamber consists of regular points, so $`\rho g` maps an open chamber that it moves into
+  itself onto that open chamber. The sum of the $`\langle g\rangle`-orbit of a point of the chamber
+  is then a regular point fixed by $`g`.
+* *Uniqueness on the closed chamber*
+  ({forward}`Representation.apply_eq_self_of_apply_mem_closedChamber`). Let $`x` and $`y = \rho g x`
+  both lie in the closed chamber. Applying existence to the stabilizer of $`y`, which contains the
+  reflections in the walls through $`y`, gives $`h` fixing $`y` with $`\rho(h g) x_0` on the side of
+  $`x_0` of those walls. For small $`t > 0`, $`\rho(h g)` maps the regular point $`x + t x_0` of the
+  open chamber to $`y + t \rho(h g) x_0`, which lies in the open chamber again. So $`h g = 1` by
+  freeness, and $`g` fixes $`y`, hence $`y = x`.
 
-The same two arguments show that the reflections generate `G`
-(`Representation.closure_setOf_eq_reflection_eq_top`): for `g ∈ G` and a regular `x₀`, existence
-inside the subgroup generated by the reflections gives `h` in it with `ρ (h g) x₀` in the open
-chamber of `x₀`, so `h g = 1` by freeness.
+The same two arguments show that the reflections generate $`G`
+({forward}`Representation.closure_setOf_eq_reflection_eq_top`): for $`g \in G` and a regular $`x_0`,
+existence inside the subgroup generated by the reflections gives $`h` in it with $`\rho(h g) x_0` in
+the open chamber of $`x_0`, so $`h g = 1` by freeness.
 
-No root system structure is used: the forms need not be permuted by `G`, and no base or positive
-system is chosen. Compare `Representation.chamber`, the open chambers of the reflecting hyperplanes
-of a finite orthogonal group on an inner product space, and
-`TauCeti.existsUnique_mem_orbit_inter_dominantChamber`, the dominant chamber of a crystallographic
-root system.
+No root system structure is used: the forms need not be permuted by $`G`, and no base or positive
+system is chosen. Compare
+{name (scope := "TauCeti.RepresentationTheory.ReflectingHyperplane.Chamber")}`Representation.chamber`,
+the open chambers of the reflecting hyperplanes of a finite orthogonal group on an inner product
+space, and
+{name (scope := "TauCeti.LinearAlgebra.RootSystem.FundamentalDomain")}`TauCeti.existsUnique_mem_orbit_inter_dominantChamber`,
+the dominant chamber of a crystallographic root system.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4–6*, Springer (2002), Ch. V, § 3.
-* J. E. Humphreys, *Reflection Groups and Coxeter Groups*, Cambridge University Press (1990),
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4–6_, Springer (2002), Ch. V, § 3.
+* J. E. Humphreys, _Reflection Groups and Coxeter Groups_, Cambridge University Press (1990),
   § 1.12.
 -/
 
@@ -85,8 +95,9 @@ namespace TauCeti
 
 variable {ι V : Type*} [AddCommGroup V] [Module ℝ V] {α : ι → Module.Dual ℝ V} {x₀ x y : V}
 
-/-- The **open chamber** of `x₀` for the hyperplanes `ker α i`: the points lying strictly on the
-same side as `x₀` of every hyperplane. It is empty unless `x₀` lies on no hyperplane. -/
+/-- The *open chamber* of {lean}`x₀` for the hyperplanes $`\ker \alpha i`: the points lying strictly
+on the same side as {lean}`x₀` of every hyperplane. It is empty unless {lean}`x₀` lies on no
+hyperplane. -/
 def openChamber (α : ι → Module.Dual ℝ V) (x₀ : V) : Set V :=
   {x | ∀ i, 0 < α i x * α i x₀}
 
@@ -134,7 +145,7 @@ theorem convex_openChamber : Convex ℝ (openChamber α x₀) := by
   · rw [zero_add] at hab
     simpa [hab] using hy i
 
-/-- Moving a point of the closed chamber towards `x₀` enters the open chamber. -/
+/-- Moving a point of the closed chamber towards {lean}`x₀` enters the open chamber. -/
 theorem add_smul_mem_openChamber (hx : x ∈ closedChamber α x₀) (hx₀ : ∀ i, α i x₀ ≠ 0) {t : ℝ}
     (ht : 0 < t) : x + t • x₀ ∈ openChamber α x₀ := fun i ↦ by
   simp only [map_add, map_smul, smul_eq_mul]
@@ -161,8 +172,9 @@ theorem closure_openChamber [TopologicalSpace V] [ContinuousAdd V] [ContinuousSM
   exact mem_closure_of_tendsto h (eventually_nhdsWithin_of_forall fun t ht ↦
     add_smul_mem_openChamber hx hx₀ ht)
 
-/-- A point `y` of the closed chamber of a regular `x₀` moves into the closed chamber in every
-direction `v` lying on the side of `x₀` of the walls through `y`, for small positive times. -/
+/-- A point {lean}`y` of the closed chamber of a regular {lean}`x₀` moves into the closed chamber in
+every direction {lean}`v` lying on the side of {lean}`x₀` of the walls through {lean}`y`, for small
+positive times. -/
 private theorem exists_pos_add_smul_mem_closedChamber [Finite ι] {y v : V}
     (hy : y ∈ closedChamber α x₀) (hx₀ : ∀ i, α i x₀ ≠ 0)
     (hv : ∀ i ∈ {i | α i y = 0}, 0 ≤ α i v * α i x₀) :
@@ -196,9 +208,9 @@ variable {ι G V : Type*} [Group G] [AddCommGroup V] [Module ℝ V] (ρ : Repres
 
 /-! ### Existence of a representative in the closed chamber -/
 
-/-- **Existence inside a subgroup.** If a subgroup `H` of a finite group contains the
-`B`-orthogonal reflections in the walls `ker α i` for `i ∈ S`, then every `H`-orbit has a point on
-the side of `x₀` of each of these walls. -/
+/-- *Existence inside a subgroup.* If a subgroup {lean}`H` of a finite group contains the
+{lean}`B`-orthogonal reflections in the walls $`\ker \alpha i` for $`i \in S`, then every
+{lean}`H`-orbit has a point on the side of {lean}`x₀` of each of these walls. -/
 private theorem exists_mem_forall_mem_le_mul [Finite G] (hB : ∀ v, v ≠ 0 → 0 < B v v)
     (H : Subgroup G) (S : Set ι)
     (hrefl : ∀ i ∈ S, ∃ (c : V) (hc : α i c = 2), (∀ x, α i x = 0 → B x c = 0) ∧
@@ -216,10 +228,10 @@ private theorem exists_mem_forall_mem_le_mul [Finite G] (hB : ∀ v, v ≠ 0 →
     Module.bilinForm_apply_reflection_right hc horth] at hle
   nlinarith [mul_pos (neg_pos.2 hneg) hcc]
 
-/-- **Every orbit meets the closed chamber.** Let `ρ` be a representation of a finite group
-containing, for every `i`, the reflection in `ker α i` along a coroot orthogonal to `ker α i` for
-a positive definite form `B`. Then for every `x₀` and `x`, some `ρ g x` lies in the closed chamber
-of `x₀`. -/
+/-- *Every orbit meets the closed chamber.* Let {lean}`ρ` be a representation of a finite group
+containing, for every $`i`, the reflection in $`\ker \alpha i` along a coroot orthogonal to
+$`\ker \alpha i` for a positive definite form {lean}`B`. Then for every {lean}`x₀` and {lean}`x`,
+some $`\rho g x` lies in the closed chamber of {lean}`x₀`. -/
 theorem exists_apply_mem_closedChamber [Finite G] (hB : ∀ v, v ≠ 0 → 0 < B v v)
     (hrefl : ∀ i, ∃ (c : V) (hc : α i c = 2), (∀ x, α i x = 0 → B x c = 0) ∧
       ∃ g, ρ g = (Module.reflection hc).toLinearMap)
@@ -231,9 +243,9 @@ theorem exists_apply_mem_closedChamber [Finite G] (hB : ∀ v, v ≠ 0 → 0 < B
 
 /-! ### Freeness on the open chambers -/
 
-/-- **The group preserves the regular points.** If `ρ` contains the reflection in every
-hyperplane `ker α i` and only the identity fixes a regular point, then `ρ g` maps regular points to
-regular points. -/
+/-- *The group preserves the regular points.* If {lean}`ρ` contains the reflection in every
+hyperplane $`\ker \alpha i` and only the identity fixes a regular point, then {lean}`ρ g` maps
+regular points to regular points. -/
 theorem apply_ne_zero_of_forall_apply_ne_zero
     (hrefl : ∀ i, ∃ (c : V) (hc : α i c = 2), ∃ g, ρ g = (Module.reflection hc).toLinearMap)
     (hfree : ∀ g x, (∀ i, α i x ≠ 0) → ρ g x = x → g = 1) (g : G) {x : V}
@@ -285,10 +297,10 @@ private theorem apply_mem_openChamber_of_apply_mem_openChamber (f : V →ₗ[ℝ
   rw [hzero] at hval
   exact (mul_eq_zero.1 hval).resolve_right (apply_ne_zero_of_mem_openChamber_base hz i)
 
-/-- **Only the identity moves a point of an open chamber into that open chamber.** Let `ρ` be a
-representation of a finite group containing the reflection in every hyperplane `ker α i`, such
-that only the identity fixes a regular point. If `z` and `ρ g z` lie in the open chamber of `x₀`,
-then `g = 1`. -/
+/-- *Only the identity moves a point of an open chamber into that open chamber.* Let {lean}`ρ` be a
+representation of a finite group containing the reflection in every hyperplane $`\ker \alpha i`,
+such that only the identity fixes a regular point. If {lean}`z` and {lean}`ρ g z` lie in the open
+chamber of {lean}`x₀`, then $`g = 1`. -/
 theorem eq_one_of_apply_mem_openChamber [Finite G]
     (hrefl : ∀ i, ∃ (c : V) (hc : α i c = 2), ∃ g, ρ g = (Module.reflection hc).toLinearMap)
     (hfree : ∀ g x, (∀ i, α i x ≠ 0) → ρ g x = x → g = 1) {g : G} {z : V}
@@ -323,10 +335,10 @@ theorem eq_one_of_apply_mem_openChamber [Finite G]
 
 /-! ### Generation by the reflections -/
 
-/-- **The reflections generate the group.** Let `ρ` be a representation of a finite group
-containing, for every `i`, the reflection in `ker α i` along a coroot orthogonal to `ker α i` for
-a positive definite form `B`, and such that only the identity fixes a regular point. Then the
-elements acting by such reflections generate the group. -/
+/-- *The reflections generate the group.* Let {lean}`ρ` be a representation of a finite group
+containing, for every $`i`, the reflection in $`\ker \alpha i` along a coroot orthogonal to
+$`\ker \alpha i` for a positive definite form {lean}`B`, and such that only the identity fixes a
+regular point. Then the elements acting by such reflections generate the group. -/
 theorem closure_setOf_eq_reflection_eq_top [Finite G] [Finite ι] (hB : ∀ v, v ≠ 0 → 0 < B v v)
     (hrefl : ∀ i, ∃ (c : V) (hc : α i c = 2), (∀ x, α i x = 0 → B x c = 0) ∧
       ∃ g, ρ g = (Module.reflection hc).toLinearMap)
@@ -355,11 +367,11 @@ theorem closure_setOf_eq_reflection_eq_top [Finite G] [Finite ι] (hB : ∀ v, v
 
 /-! ### Uniqueness of the representative in the closed chamber -/
 
-/-- **A group element moving a point of the closed chamber into the closed chamber fixes it.** Let
-`ρ` be a representation of a finite group containing, for every `i`, the reflection in `ker α i`
-along a coroot orthogonal to `ker α i` for a positive definite form `B`, and such that only the
-identity fixes a regular point. If `x₀` is regular and `x` and `ρ g x` lie in the closed chamber of
-`x₀`, then `ρ g x = x`. -/
+/-- *A group element moving a point of the closed chamber into the closed chamber fixes it.* Let
+{lean}`ρ` be a representation of a finite group containing, for every $`i`, the reflection in
+$`\ker \alpha i` along a coroot orthogonal to $`\ker \alpha i` for a positive definite form
+{lean}`B`, and such that only the identity fixes a regular point. If {lean}`x₀` is regular and
+{lean}`x` and {lean}`ρ g x` lie in the closed chamber of {lean}`x₀`, then {lean}`ρ g x = x`. -/
 theorem apply_eq_self_of_apply_mem_closedChamber [Finite G] [Finite ι]
     (hB : ∀ v, v ≠ 0 → 0 < B v v)
     (hrefl : ∀ i, ∃ (c : V) (hc : α i c = 2), (∀ x, α i x = 0 → B x c = 0) ∧
@@ -394,11 +406,11 @@ theorem apply_eq_self_of_apply_mem_closedChamber [Finite G] [Finite ι]
   rw [hhg, inv_self_apply] at hh
   exact hh.symm
 
-/-- **The closed chamber of a regular point is a strict fundamental domain.** Let `ρ` be a
-representation of a finite group containing, for every `i`, the reflection in `ker α i` along a
-coroot orthogonal to `ker α i` for a positive definite form `B`, and such that only the identity
-fixes a regular point. If `x₀` lies on no hyperplane `ker α i`, every orbit meets the closed chamber
-of `x₀` in exactly one point. -/
+/-- *The closed chamber of a regular point is a strict fundamental domain.* Let {lean}`ρ` be a
+representation of a finite group containing, for every $`i`, the reflection in $`\ker \alpha i`
+along a coroot orthogonal to $`\ker \alpha i` for a positive definite form {lean}`B`, and such that
+only the identity fixes a regular point. If {lean}`x₀` lies on no hyperplane $`\ker \alpha i`, every
+orbit meets the closed chamber of {lean}`x₀` in exactly one point. -/
 theorem existsUnique_mem_closedChamber_orbitRel [Finite G] [Finite ι]
     (hB : ∀ v, v ≠ 0 → 0 < B v v)
     (hrefl : ∀ i, ∃ (c : V) (hc : α i c = 2), (∀ x, α i x = 0 → B x c = 0) ∧
@@ -416,10 +428,10 @@ theorem existsUnique_mem_closedChamber_orbitRel [Finite G] [Finite ι]
 
 variable [TopologicalSpace V]
 
-/-- **The closed chamber of a regular point is homeomorphic to the orbit space.** Under the
-hypotheses of `Representation.existsUnique_mem_closedChamber_orbitRel`, for a topology on `V` in
-which every `ρ g` and every `α i` is continuous, the inclusion of the closed chamber of `x₀` into
-`V` induces a homeomorphism onto the orbit space `V / G`. -/
+/-- *The closed chamber of a regular point is homeomorphic to the orbit space.* Under the hypotheses
+of {name}`Representation.existsUnique_mem_closedChamber_orbitRel`, for a topology on {lean}`V` in
+which every $`\rho g` and every $`\alpha i` is continuous, the inclusion of the closed chamber of
+{lean}`x₀` into {lean}`V` induces a homeomorphism onto the orbit space $`V / G`. -/
 noncomputable def closedChamberHomeomorph [Finite G] [Finite ι] (hB : ∀ v, v ≠ 0 → 0 < B v v)
     (hrefl : ∀ i, ∃ (c : V) (hc : α i c = 2), (∀ x, α i x = 0 → B x c = 0) ∧
       ∃ g, ρ g = (Module.reflection hc).toLinearMap)
@@ -438,8 +450,8 @@ noncomputable def closedChamberHomeomorph [Finite G] [Finite ι] (hB : ∀ v, v 
     ((ρ.isClosedMap_orbitRel_mk_of_finite hρ).comp
       (isClosed_closedChamber_of_continuous hα x₀).isClosedMap_subtypeVal)
 
-/-- The homeomorphism `Representation.closedChamberHomeomorph` sends a point of the closed chamber
-to its orbit. -/
+/-- The homeomorphism {name}`Representation.closedChamberHomeomorph` sends a point of the closed
+chamber to its orbit. -/
 @[simp]
 theorem closedChamberHomeomorph_apply [Finite G] [Finite ι] (hB : ∀ v, v ≠ 0 → 0 < B v v)
     (hrefl : ∀ i, ∃ (c : V) (hc : α i c = 2), (∀ x, α i x = 0 → B x c = 0) ∧

@@ -13,20 +13,25 @@ import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.Real.Span
 -- Private: the irreducibility theorems for groups spanning the even Clifford algebra are used only
 -- inside proofs.
 import TauCeti.RepresentationTheory.Spin.Irreducible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real Spin groups acting on complex spinors
 
-Let `Q` be an anisotropic real quadratic form, for instance the positive-definite form whose Spin
-group is the compact group `Spin(n)`. Extending scalars to a field `L` over `ℝ`, such as `ℂ`, and
-choosing polarization data `P` for `Q_L`, the real Spin group acts on the spinor module `⋀·W` of
-`P` through `CliffordAlgebra.spinGroupBaseChange`, the inclusion `spinGroup Q → spinGroup Q_L`.
+Let $`Q` be an anisotropic real quadratic form, for instance the positive-definite form whose Spin
+group is the compact group $`\operatorname{Spin}(n)`. Extending scalars to a field $`L` over
+$`\mathbb{R}`, such as $`\mathbb{C}`, and choosing polarization data $`P` for $`Q_L`, the real Spin
+group acts on the spinor module $`\bigwedge^{\bullet} W` of $`P` through
+{name}`CliffordAlgebra.spinGroupBaseChange`, the inclusion
+$`\operatorname{spinGroup}(Q) \to \operatorname{spinGroup}(Q_L)`.
 
 This action has the same invariant subspaces and intertwiners as the even Clifford algebra of
-`Q_L`: the `L`-linear span of the real Spin group is that whole even algebra
-(`QuadraticMap.Anisotropic.span_range_spinGroupBaseChange_eq_even`). Combined with
-`AlgHom.mem_invtSubmodule_toMonoidHom_comp_iff_of_span_eq_top` and
-`AlgHom.isIntertwiningMap_toMonoidHom_comp_iff_of_span_eq_top`, this span theorem transfers
+$`Q_L`: the $`L`-linear span of the real Spin group is that whole even algebra
+({name}`QuadraticMap.Anisotropic.span_range_spinGroupBaseChange_eq_even`). Combined with
+{name}`AlgHom.mem_invtSubmodule_toMonoidHom_comp_iff_of_span_eq_top` and
+{name}`AlgHom.isIntertwiningMap_toMonoidHom_comp_iff_of_span_eq_top`, this span theorem transfers
 invariant subspaces and intertwiners between the real group and the even algebra. The
 irreducibility theorems for groups spanning the even Clifford algebra therefore apply to it. In
 positive even dimension, the two half-spin representations of the real group are irreducible and
@@ -34,27 +39,29 @@ inequivalent; in odd dimension, the whole spin representation is irreducible. Th
 about the real group, and does not follow from the irreducibility of the complex Spin group: it
 says that the compact real form already sees all of the complex spin modules.
 
-The half-spin statements assume polarization data without a line remainder (`P.line = ⊥`), so
-that they concern even dimension. There, in dimension zero, the real Spin group is trivial,
-`S⁺ = L` and `S⁻ = 0`; the hypothesis `P.W ≠ ⊥` on the odd half excludes exactly this case. In
-dimension one the real Spin group is `{±1}`, acting by `±1` on the one-dimensional spinor module.
+The half-spin statements assume polarization data without a line remainder
+($`\operatorname{line}(P) = \bot`), so that they concern even dimension. There, in dimension zero,
+the real Spin group is trivial, $`S^+ = L` and $`S^- = 0`; the hypothesis $`W(P) \ne \bot` on the
+odd half excludes exactly this case. In dimension one the real Spin group is $`\{\pm 1\}`, acting by
+$`\pm1` on the one-dimensional spinor module.
 
 ## Main results
 
-* `TauCeti.isIrreducible_spinPlusSubrep_comp_spinGroupBaseChange` and
-  `TauCeti.isIrreducible_spinMinusSubrep_comp_spinGroupBaseChange`: the half-spin representations
-  of the real Spin group are irreducible, for `P.line = ⊥` and with `P.W ≠ ⊥` required for the odd
-  half.
-* `TauCeti.isEmpty_equiv_spinPlusSubrep_spinMinusSubrep_comp_spinGroupBaseChange`: the two
-  half-spin representations of the real Spin group are inequivalent, for `P.line = ⊥`.
-* `TauCeti.isIrreducible_spinRep_comp_spinGroupBaseChange`: in odd dimension the spin
+* {forward}`TauCeti.isIrreducible_spinPlusSubrep_comp_spinGroupBaseChange` and
+  {forward}`TauCeti.isIrreducible_spinMinusSubrep_comp_spinGroupBaseChange`: the half-spin
+  representations of the real Spin group are irreducible, for $`\operatorname{line}(P) = \bot` and
+  with $`W(P) \ne \bot` required for the odd half.
+* {forward}`TauCeti.isEmpty_equiv_spinPlusSubrep_spinMinusSubrep_comp_spinGroupBaseChange`: the two
+  half-spin representations of the real Spin group are inequivalent, for
+  $`\operatorname{line}(P) = \bot`.
+* {forward}`TauCeti.isIrreducible_spinRep_comp_spinGroupBaseChange`: in odd dimension the spin
   representation of the real Spin group is irreducible.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry*, Princeton University Press (1989),
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_, Princeton University Press (1989),
   Chapter I, §5.
-* W. Fulton and J. Harris, *Representation Theory: A First Course* (1991), §20.1–§20.2.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_ (1991), §20.1–§20.2.
 -/
 
 public section
@@ -70,9 +77,9 @@ section HalfSpin
 
 variable [FiniteDimensional ℝ V]
 
-/-- **The even half-spin representation of an anisotropic real Spin group is irreducible.** For
-polarization data of the scalar-extended form without a line remainder (`P.line = ⊥`), the real
-group acts on the even half-spinors through `CliffordAlgebra.spinGroupBaseChange`. -/
+/-- *The even half-spin representation of an anisotropic real Spin group is irreducible.* For
+polarization data of the scalar-extended form without a line remainder ({lean}`P.line = ⊥`), the
+real group acts on the even half-spinors through {name}`CliffordAlgebra.spinGroupBaseChange`. -/
 theorem isIrreducible_spinPlusSubrep_comp_spinGroupBaseChange (hQ : Q.Anisotropic)
     (hline : P.line = ⊥) :
     Representation.IsIrreducible
@@ -80,9 +87,9 @@ theorem isIrreducible_spinPlusSubrep_comp_spinGroupBaseChange (hQ : Q.Anisotropi
   isIrreducible_spinPlusSubrep_comp_of_span P _
     hQ.span_range_spinGroupBaseChange_eq_even hline
 
-/-- **The odd half-spin representation of an anisotropic real Spin group is irreducible** for
-polarization data without a line remainder (`P.line = ⊥`) whose odd summand is nonzero
-(`P.W ≠ ⊥`). In this even-dimensional setting, the second condition excludes exactly dimension
+/-- *The odd half-spin representation of an anisotropic real Spin group is irreducible* for
+polarization data without a line remainder ({lean}`P.line = ⊥`) whose odd summand is nonzero
+({lean}`P.W ≠ ⊥`). In this even-dimensional setting, the second condition excludes exactly dimension
 zero. -/
 theorem isIrreducible_spinMinusSubrep_comp_spinGroupBaseChange (hQ : Q.Anisotropic)
     (hline : P.line = ⊥) (hW : P.W ≠ ⊥) :
@@ -91,8 +98,8 @@ theorem isIrreducible_spinMinusSubrep_comp_spinGroupBaseChange (hQ : Q.Anisotrop
   isIrreducible_spinMinusSubrep_comp_of_span P _
     hQ.span_range_spinGroupBaseChange_eq_even hline hW
 
-/-- **The two half-spin representations of an anisotropic real Spin group are inequivalent** for
-polarization data without a line remainder (`P.line = ⊥`). -/
+/-- *The two half-spin representations of an anisotropic real Spin group are inequivalent* for
+polarization data without a line remainder ({lean}`P.line = ⊥`). -/
 theorem isEmpty_equiv_spinPlusSubrep_spinMinusSubrep_comp_spinGroupBaseChange
     (hQ : Q.Anisotropic) (hline : P.line = ⊥) :
     IsEmpty (Representation.Equiv
@@ -103,8 +110,8 @@ theorem isEmpty_equiv_spinPlusSubrep_spinMinusSubrep_comp_spinGroupBaseChange
 
 end HalfSpin
 
-/-- **In odd dimension the spin representation of an anisotropic real Spin group is
-irreducible**: the real group acts irreducibly on the whole spinor module of the scalar-extended
+/-- *In odd dimension the spin representation of an anisotropic real Spin group is
+irreducible*: the real group acts irreducibly on the whole spinor module of the scalar-extended
 form. -/
 theorem isIrreducible_spinRep_comp_spinGroupBaseChange (hQ : Q.Anisotropic)
     (hodd : Odd (finrank ℝ V)) :

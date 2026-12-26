@@ -7,44 +7,52 @@ module
 
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Hom
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Projective.Radical
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kernels and images of right multiplication between zigzag vertex projectives
 
 For a finite simple graph without isolated vertices, a homomorphism between vertex projectives
-`P_j = Z e_j → P_i = Z e_i` of the zigzag relation quotient is right multiplication by an element
-of the corner `e_j Z e_i`.  This file computes the kernel and the image, in terms of the radical
-filtration `P_i ⊇ J P_i ⊇ J² P_i ⊇ 0`, of the two kinds of homogeneous maps of positive degree:
+$`P_j = Z e_j \to P_i = Z e_i` of the zigzag relation quotient is right multiplication by an element
+of the corner $`e_j Z e_i`. This file computes the kernel and the image, in terms of the radical
+filtration $`P_i \supseteq J P_i \supseteq J^2 P_i \supseteq 0`, of the two kinds of homogeneous
+maps of positive degree:
 
-* right multiplication by the volume class `x_i`, an endomorphism of `P_i` of degree two, has
-  image the socle `J² P_i` and kernel the radical `J P_i`, at every vertex; and
-* right multiplication by the arrow of a dart `d`, a map `P_{d.snd} → P_{d.fst}` of degree one,
-  always has image in `J P_{d.fst}` and kills `J² P_{d.snd}`.  Its image is all of `J P_{d.fst}`
-  when the tail `d.fst` has degree one, and its kernel is exactly `J² P_{d.snd}` when the head
-  `d.snd` has degree one.
+* right multiplication by the volume class $`x_i`, an endomorphism of $`P_i` of degree two, has
+  image the socle $`J^2 P_i` and kernel the radical $`J P_i`, at every vertex; and
+* right multiplication by the arrow of a dart $`d`, a map
+  $`P_{\operatorname{snd}(d)} \to P_{\operatorname{fst}(d)}` of degree one, always has image in
+  $`J P_{\operatorname{fst}(d)}` and kills $`J^2 P_{\operatorname{snd}(d)}`. Its image is all of
+  $`J P_{\operatorname{fst}(d)}` when the tail $`\operatorname{fst}(d)` has degree one, and its
+  kernel is exactly $`J^2 P_{\operatorname{snd}(d)}` when the head $`\operatorname{snd}(d)` has
+  degree one.
 
-Together with the quotient `P_i → P_i / J P_i` onto the simple head, whose kernel is `J P_i`,
+Together with the quotient $`P_i \to P_i / J P_i` onto the simple head, whose kernel is $`J P_i`,
 these are the exactness statements behind the explicit projective resolutions of the simple
 modules of low-rank zigzag algebras.
 
 ## Main definitions
 
-* `TauCeti.zigzagProjectiveVolumeMul`: right multiplication by `x_i` on `P_i`.
-* `TauCeti.zigzagProjectiveArrowMul`: right multiplication by the arrow of `d`,
-  `P_{d.snd} → P_{d.fst}`.
-* `TauCeti.zigzagProjectiveToHead`: the quotient of `P_i` onto its head `P_i / J P_i`.
+* {forward}`TauCeti.zigzagProjectiveVolumeMul`: right multiplication by $`x_i` on $`P_i`.
+* {forward}`TauCeti.zigzagProjectiveArrowMul`: right multiplication by the arrow of $`d`,
+  $`P_{\operatorname{snd}(d)} \to P_{\operatorname{fst}(d)}`.
+* {forward}`TauCeti.zigzagProjectiveToHead`: the quotient of $`P_i` onto its head $`P_i / J P_i`.
 
 ## Main results
 
-* `TauCeti.range_zigzagProjectiveVolumeMul` and `TauCeti.ker_zigzagProjectiveVolumeMul`: the
-  image `J² P_i` and the kernel `J P_i` of the volume map.
-* `TauCeti.range_zigzagProjectiveArrowMul` and `TauCeti.ker_zigzagProjectiveArrowMul`: the image
-  `J P_{d.fst}` and the kernel `J² P_{d.snd}` of the arrow map, at vertices of degree one.
-* `TauCeti.ker_zigzagProjectiveToHead`: the kernel `J P_i` of the head quotient.
+* {forward}`TauCeti.range_zigzagProjectiveVolumeMul` and
+  {forward}`TauCeti.ker_zigzagProjectiveVolumeMul`: the image $`J^2 P_i` and the kernel $`J P_i` of
+  the volume map.
+* {forward}`TauCeti.range_zigzagProjectiveArrowMul` and
+  {forward}`TauCeti.ker_zigzagProjectiveArrowMul`: the image $`J P_{\operatorname{fst}(d)}` and the
+  kernel $`J^2 P_{\operatorname{snd}(d)}` of the arrow map, at vertices of degree one.
+* {forward}`TauCeti.ker_zigzagProjectiveToHead`: the kernel $`J P_i` of the head quotient.
 
 ## References
 
-See Huerfano--Khovanov, *A category for the adjoint representation*, Section 3, for the
+See Huerfano--Khovanov, _A category for the adjoint representation_, Section 3, for the
 projective modules of zigzag algebras and the maps between them.
 -/
 
@@ -66,8 +74,8 @@ variable [Finite V]
 
 /-! ### The maps -/
 
-/-- Right multiplication by the volume class `x_i`, as an endomorphism of the vertex projective
-`P_i = Z e_i`. -/
+/-- Right multiplication by the volume class $`x_i`, as an endomorphism of the vertex projective
+$`P_i = Z e_i`. -/
 noncomputable def zigzagProjectiveVolumeMul (i : V) :
     zigzagProjective k G i →ₗ[Z] zigzagProjective k G i :=
   (zigzagProjectiveHomEquivCorner k G i i).symm
@@ -78,8 +86,8 @@ theorem coe_zigzagProjectiveVolumeMul_apply (i : V) (y : zigzagProjective k G i)
     (zigzagProjectiveVolumeMul k G i y : Z) = y * zigzagVolume k G i :=
   coe_zigzagProjectiveHomEquivCorner_symm_apply k G _ y
 
-/-- Right multiplication by the arrow of a dart `d`, as a homomorphism of vertex projectives
-`P_{d.snd} → P_{d.fst}`. -/
+/-- Right multiplication by the arrow of a dart {lean}`d`, as a homomorphism of vertex projectives
+$`P_{\operatorname{snd}(d)} \to P_{\operatorname{fst}(d)}`. -/
 noncomputable def zigzagProjectiveArrowMul (d : G.Dart) :
     zigzagProjective k G d.snd →ₗ[Z] zigzagProjective k G d.fst :=
   (zigzagProjectiveHomEquivCorner k G d.snd d.fst).symm
@@ -102,8 +110,8 @@ theorem zigzagProjectiveArrowMul_mem_grade (d : G.Dart) {p : ℤ}
     exact zigzagMk_mem_zigzagGrade k G (PathAlgebra.ofArrow_mem_grade_one _)
   exact mul_mem_zigzagIntegerGrade k G ((mem_zigzagProjectiveGrade_iff k G).1 hx) ha
 
-/-- An arrow map after the volume map at its source vanishes: `x_{d.snd} a_d` has path length
-three. -/
+/-- An arrow map after the volume map at its source vanishes: $`x_{\operatorname{snd}(d)} a_d` has
+path length three. -/
 @[simp]
 theorem zigzagProjectiveArrowMul_comp_zigzagProjectiveVolumeMul (d : G.Dart) :
     zigzagProjectiveArrowMul k G d ∘ₗ zigzagProjectiveVolumeMul k G d.snd = 0 :=
@@ -112,8 +120,8 @@ theorem zigzagProjectiveArrowMul_comp_zigzagProjectiveVolumeMul (d : G.Dart) :
       coe_zigzagProjectiveVolumeMul_apply, mul_assoc, zigzagVolume_mul_zigzagMk_ofArrow,
       mul_zero, LinearMap.zero_apply, ZeroMemClass.coe_zero]
 
-/-- The volume map at the target of an arrow map, after it, vanishes: `a_d x_{d.fst}` has path
-length three. -/
+/-- The volume map at the target of an arrow map, after it, vanishes:
+$`a_d x_{\operatorname{fst}(d)}` has path length three. -/
 @[simp]
 theorem zigzagProjectiveVolumeMul_comp_zigzagProjectiveArrowMul (d : G.Dart) :
     zigzagProjectiveVolumeMul k G d.fst ∘ₗ zigzagProjectiveArrowMul k G d = 0 :=
@@ -122,8 +130,8 @@ theorem zigzagProjectiveVolumeMul_comp_zigzagProjectiveArrowMul (d : G.Dart) :
       coe_zigzagProjectiveArrowMul_apply, mul_assoc, zigzagMk_ofArrow_mul_zigzagVolume,
       mul_zero, LinearMap.zero_apply, ZeroMemClass.coe_zero]
 
-/-- The quotient of the vertex projective `P_i` onto its head `P_i / J P_i`, the radical layer
-`TauCeti.zigzagProjectiveRadicalLayer k G i 0`. -/
+/-- The quotient of the vertex projective $`P_i` onto its head $`P_i / J P_i`, the radical layer
+{lean}`TauCeti.zigzagProjectiveRadicalLayer k G i 0`. -/
 noncomputable def zigzagProjectiveToHead (i : V) :
     zigzagProjective k G i →ₗ[Z] zigzagProjectiveRadicalLayer k G i 0 :=
   ((zigzagProjectiveRadicalPower k G i 1).submoduleOf
@@ -138,13 +146,13 @@ theorem zigzagProjectiveToHead_surjective (i : V) :
 
 variable {k G}
 
-/-- The head quotient sends `y ∈ P_i = J⁰ P_i` to its class modulo `J P_i`. -/
+/-- The head quotient sends $`y \in P_i = J^0 P_i` to its class modulo $`J P_i`. -/
 @[simp]
 theorem zigzagProjectiveToHead_apply (i : V) (y : zigzagProjective k G i) :
     zigzagProjectiveToHead k G i y = Submodule.Quotient.mk ⟨y, by simp⟩ :=
   (rfl)
 
-/-- **The kernel of the head quotient is the radical `J P_i`.** -/
+/-- *The kernel of the head quotient is the radical $`J P_i`.* -/
 @[simp]
 theorem ker_zigzagProjectiveToHead (i : V) :
     LinearMap.ker (zigzagProjectiveToHead k G i) = zigzagProjectiveRadicalPower k G i 1 := by
@@ -162,7 +170,7 @@ theorem range_zigzagProjectiveArrowMul_le (d : G.Dart) :
     Submodule.pow_one]
   exact (Ring.jacobson Z).mul_mem_left _ (zigzagMk_ofArrow_mem_jacobson d)
 
-/-- The head quotient at `d.fst` kills the image of the arrow map of `d`. -/
+/-- The head quotient at {lean}`d.fst` kills the image of the arrow map of {lean}`d`. -/
 @[simp]
 theorem zigzagProjectiveToHead_comp_zigzagProjectiveArrowMul (d : G.Dart) :
     zigzagProjectiveToHead k G d.fst ∘ₗ zigzagProjectiveArrowMul k G d = 0 := by
@@ -184,7 +192,7 @@ section Finite
 
 variable [Finite V]
 
-/-- A product of an element of `J^m` and an element of `J^n` vanishes when `m + n = 3`. -/
+/-- A product of an element of $`J^m` and an element of $`J^n` vanishes when $`m + n = 3`. -/
 private theorem mul_eq_zero_of_mem_jacobson_pow {m n : ℕ} (hmn : m + n = 3) (hn : n ≠ 0)
     {x y : Z} (hx : x ∈ Ring.jacobson Z ^ m) (hy : y ∈ Ring.jacobson Z ^ n) : x * y = 0 := by
   have h : x * y ∈ Ring.jacobson Z ^ (m + n) := by
@@ -194,7 +202,7 @@ private theorem mul_eq_zero_of_mem_jacobson_pow {m n : ℕ} (hmn : m + n = 3) (h
 
 /-! ### The volume map -/
 
-/-- **The image of the volume map is the socle `J² P_i`.** -/
+/-- *The image of the volume map is the socle $`J^2 P_i`.* -/
 @[simp]
 theorem range_zigzagProjectiveVolumeMul (i : V) :
     LinearMap.range (zigzagProjectiveVolumeMul k G i) = zigzagProjectiveRadicalPower k G i 2 := by
@@ -212,7 +220,7 @@ theorem range_zigzagProjectiveVolumeMul (i : V) :
       Submodule.coe_smul_of_tower, coe_zigzagProjectiveGenerator, coe_zigzagProjectiveVolume,
       smul_mul_assoc, zigzagVertexIdempotent, zigzagMk_vertexIdempotent_mul_zigzagVolume]
 
-/-- **The kernel of the volume map is the radical `J P_i`.** -/
+/-- *The kernel of the volume map is the radical $`J P_i`.* -/
 @[simp]
 theorem ker_zigzagProjectiveVolumeMul (i : V) :
     LinearMap.ker (zigzagProjectiveVolumeMul k G i) = zigzagProjectiveRadicalPower k G i 1 := by
@@ -256,8 +264,9 @@ private theorem finiteDimensional_zigzagProjective (i : V) :
   let _ := Fintype.ofFinite V
   exact Module.Finite.of_basis (zigzagProjectiveBasis k G hns i)
 
-/-- The image of an arrow map is at least two-dimensional: it contains the arrow itself, the
-image of `e_{d.snd}`, and the volume class `x_{d.fst}`, the image of the reverse arrow. -/
+/-- The image of an arrow map is at least two-dimensional: it contains the arrow itself, the image
+of $`e_{\operatorname{snd}(d)}`, and the volume class $`x_{\operatorname{fst}(d)}`, the image of the
+reverse arrow. -/
 private theorem two_le_finrank_range_zigzagProjectiveArrowMul (d : G.Dart) :
     2 ≤ Module.finrank k
       ((LinearMap.range (zigzagProjectiveArrowMul k G d)).restrictScalars k) := by
@@ -296,7 +305,8 @@ section Fintype
 
 variable [Fintype V] [DecidableRel G.Adj]
 
-/-- **At a tail of degree one, the image of an arrow map is the radical `J P_{d.fst}`.** -/
+/-- *At a tail of degree one, the image of an arrow map is the radical
+$`J P_{\operatorname{fst}(d)}`.* -/
 @[simp]
 theorem range_zigzagProjectiveArrowMul (d : G.Dart) (hd : G.degree d.fst = 1) :
     LinearMap.range (zigzagProjectiveArrowMul k G d) =
@@ -312,7 +322,8 @@ theorem range_zigzagProjectiveArrowMul (d : G.Dart) (hd : G.degree d.fst = 1) :
     rw [h]
     exact two_le_finrank_range_zigzagProjectiveArrowMul (k := k) hns d
 
-/-- **At a head of degree one, the kernel of an arrow map is the socle `J² P_{d.snd}`.** -/
+/-- *At a head of degree one, the kernel of an arrow map is the socle
+$`J^2 P_{\operatorname{snd}(d)}`.* -/
 @[simp]
 theorem ker_zigzagProjectiveArrowMul (d : G.Dart) (hd : G.degree d.snd = 1) :
     LinearMap.ker (zigzagProjectiveArrowMul k G d) =

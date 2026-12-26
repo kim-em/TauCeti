@@ -7,50 +7,59 @@ module
 
 public import TauCeti.RepresentationTheory.Induction.Basic
 public import TauCeti.RepresentationTheory.Smooth.CompactInduction.Frobenius
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compact induction from an open subgroup is algebraic induction
 
-Let `H` be an open subgroup of a topological group `G` and `σ` a smooth representation of `H`
-over a commutative ring `A`. Mathlib's algebraic induction `Representation.ind H.subtype σ` is the
-coinvariants `(A[G] ⊗ σ)_H`. This file identifies it with the compact induction
-`σ.compactInduction`, which consists of the smooth functions `f` on `G` with `f (h g) = σ h (f g)`
-whose support is compact modulo `H`. The map from compact induction is the extension
-`Representation.IntertwiningMap.compactInductionLift` of `w ↦ ⟦1 ⊗ w⟧`, which sums over the
-finitely many cosets `H x` in the support of a function.
+Let $`H` be an open subgroup of a topological group $`G` and $`\sigma` a smooth representation of
+$`H` over a commutative ring $`A`. Mathlib's algebraic induction $`\operatorname{ind}(H, \sigma)` is
+the coinvariants $`(A[G] \otimes \sigma)_H`. This file identifies it with the compact induction the
+representation {name}`Representation.compactInduction` of $`\sigma`, which consists of the smooth
+functions $`f` on $`G` with $`f(h g) = \sigma(h)(f(g))` whose support is compact modulo $`H`. The
+map from compact induction is the extension
+{name}`Representation.IntertwiningMap.compactInductionLift` of $`w \mapsto [1 \otimes w]`, which
+sums over the finitely many cosets $`H x` in the support of a function.
 
-Both sides are characterized by Frobenius reciprocity: the map out of the algebraic induction is
-the adjoint of the identity-coset embedding of `σ`, and the map out of compact induction is its
-extension `Representation.IntertwiningMap.compactInductionLift` of the class `⟦1 ⊗ w⟧`.
+Both sides are characterized by Frobenius reciprocity: the map out of the algebraic induction is the
+adjoint of the identity-coset embedding of $`\sigma`, and the map out of compact induction is its
+extension {name}`Representation.IntertwiningMap.compactInductionLift` of the class $`[1 \otimes w]`.
 
 ## Main definitions
 
-* `Representation.indToCompactInduction`: the intertwining map `⟦x ⊗ w⟧ ↦ x⁻¹ • 1_H w`, where
-  `1_H w` is the identity-coset vector of `w`.
-* `Representation.compactInductionToInd`: the intertwining map out of compact induction that
-  sends the identity-coset vector of `w` to `⟦1 ⊗ w⟧`.
-* `Representation.compactInductionEquivInd`: the equivalence of representations of `G`
+* {forward}`Representation.indToCompactInduction`: the intertwining map
+  $`[x \otimes w] \mapsto x^{-1} \cdot 1_H w`, where $`1_H w` is the identity-coset vector of $`w`.
+* {forward}`Representation.compactInductionToInd`: the intertwining map out of compact induction
+  that sends the identity-coset vector of $`w` to $`[1 \otimes w]`.
+* {forward}`Representation.compactInductionEquivInd`: the equivalence of representations of $`G`
   between compact induction and algebraic induction.
 
 ## Main results
 
-* `Representation.indToCompactInduction_mk`: the value of `indToCompactInduction` on a class.
-* `Representation.compactInductionToInd_compactInductionOfSmooth`,
-  `Representation.compactInductionToInd_compactInductionUnit`: the value of
-  `compactInductionToInd` on an identity-coset vector.
-* `Representation.compactInductionToInd_eq_sum`: the explicit formula for `compactInductionToInd`
-  as a finite sum over cosets.
-* `Representation.compactInductionToInd_natural`: `compactInductionToInd` is natural in `σ`.
-* `Representation.indToCompactInduction_comp_compactInductionToInd`,
-  `Representation.compactInductionToInd_comp_indToCompactInduction`: the two comparison maps are
-  inverse to each other.
+* {forward}`Representation.indToCompactInduction_mk`: the value of
+  {forward (full := Representation.indToCompactInduction)}`indToCompactInduction` on a class.
+* {forward}`Representation.compactInductionToInd_compactInductionOfSmooth`,
+  {forward}`Representation.compactInductionToInd_compactInductionUnit`: the value of
+  {forward (full := Representation.compactInductionToInd)}`compactInductionToInd` on an
+  identity-coset vector.
+* {forward}`Representation.compactInductionToInd_eq_sum`: the explicit formula for
+  {forward (full := Representation.compactInductionToInd)}`compactInductionToInd` as a finite sum
+  over cosets.
+* {forward}`Representation.compactInductionToInd_natural`:
+  {forward (full := Representation.compactInductionToInd)}`compactInductionToInd` is natural in
+  $`\sigma`.
+* {forward}`Representation.indToCompactInduction_comp_compactInductionToInd`,
+  {forward}`Representation.compactInductionToInd_comp_indToCompactInduction`: the two comparison
+  maps are inverse to each other.
 
 ## References
 
 * W. Casselman, *Introduction to the theory of admissible representations of p-adic reductive
   groups* (unpublished notes, 1995), §2.4, Theorem 2.4.1(d).
-* C. Bushnell and G. Henniart, *The Local Langlands Conjecture for GL(2)*, Grundlehren der
-  mathematischen Wissenschaften **335**, Springer (2006), §2.5.
+* C. Bushnell and G. Henniart, _The Local Langlands Conjecture for GL(2)_, Grundlehren der
+  mathematischen Wissenschaften *335*, Springer (2006), §2.5.
 -/
 
 public section
@@ -63,9 +72,10 @@ variable {A G V W : Type*} [CommRing A] [Group G]
 
 variable [TopologicalSpace G] [SeparatelyContinuousMul G] [IsSmooth σ]
 
-/-- The comparison map from algebraic induction `(A[G] ⊗ σ)_H` to compact induction. It is the
-extension `IndV.lift` to algebraic induction of the identity-coset embedding `compactInductionUnit`
-of `σ`, and sends `⟦x ⊗ w⟧` to the translate of the identity-coset vector of `w` by `x⁻¹`. -/
+/-- The comparison map from algebraic induction $`(A[G] \otimes \sigma)_H` to compact induction. It
+is the extension {name}`IndV.lift` to algebraic induction of the identity-coset embedding
+{name}`compactInductionUnit` of {lean}`σ`, and sends $`[x \otimes w]` to the translate of the
+identity-coset vector of $`w` by $`x^{-1}`. -/
 noncomputable def indToCompactInduction (hH : IsOpen (H : Set G)) :
     (σ.ind H.subtype).IntertwiningMap σ.compactInduction.toRepresentation where
   toLinearMap := IndV.lift (B := σ.compactInduction.toSubmodule)
@@ -77,8 +87,8 @@ noncomputable def indToCompactInduction (hH : IsOpen (H : Set G)) :
     (compactInductionUnit (τ := σ) hH).toLinearMap
     fun g ↦ (compactInductionUnit (τ := σ) hH).isIntertwining' g
 
-/-- The comparison map from algebraic induction sends `⟦x ⊗ w⟧` to the translate by `x⁻¹` of the
-identity-coset vector of `w`. -/
+/-- The comparison map from algebraic induction sends $`[x \otimes w]` to the translate by $`x^{-1}`
+of the identity-coset vector of {lean}`w`. -/
 theorem indToCompactInduction_mk (hH : IsOpen (H : Set G)) (x : G) (w : V) :
     indToCompactInduction hH (IndV.mk H.subtype σ x w) =
       σ.compactInduction.toRepresentation x⁻¹ (compactInductionUnit hH w) := by
@@ -88,8 +98,8 @@ theorem indToCompactInduction_mk (hH : IsOpen (H : Set G)) (x : G) (w : V) :
     (compactInductionUnit (τ := σ) hH).toLinearMap
     (fun g ↦ (compactInductionUnit (τ := σ) hH).isIntertwining' g) x w
 
-/-- The comparison map on a generator of algebraic induction, in the form that `simp` uses:
-`IndV.mk` is an abbreviation that `simp` unfolds to the class of a pure tensor. -/
+/-- The comparison map on a generator of algebraic induction, in the form that {tactic}`simp` uses:
+{name}`IndV.mk` is an abbreviation that {tactic}`simp` unfolds to the class of a pure tensor. -/
 @[simp]
 theorem indToCompactInduction_coinvariantsMk (hH : IsOpen (H : Set G)) (x : G) (w : V) :
     indToCompactInduction hH (Coinvariants.mk
@@ -99,7 +109,8 @@ theorem indToCompactInduction_coinvariantsMk (hH : IsOpen (H : Set G)) (x : G) (
   indToCompactInduction_mk hH x w
 
 /-- The comparison map from compact induction to algebraic induction. It is the extension
-`compactInductionLift` to compact induction of the embedding `w ↦ ⟦1 ⊗ w⟧`. -/
+{name (full := Representation.IntertwiningMap.compactInductionLift)}`compactInductionLift` to
+compact induction of the embedding $`w \mapsto [1 \otimes w]`. -/
 noncomputable def compactInductionToInd (hH : IsOpen (H : Set G)) :
     σ.compactInduction.toRepresentation.IntertwiningMap (σ.ind H.subtype) :=
   IntertwiningMap.compactInductionLift (τ := σ) (ρ := σ.ind H.subtype)
@@ -107,8 +118,8 @@ noncomputable def compactInductionToInd (hH : IsOpen (H : Set G)) :
       isIntertwining' g := LinearMap.ext fun w ↦ (ind_apply_map_mk_one H.subtype σ g w).symm } hH
 
 omit [IsSmooth σ] in
-/-- The comparison map from compact induction sends the identity-coset vector of a vector `w` with
-open stabilizer to `⟦1 ⊗ w⟧`. The representation `σ` need not be smooth. -/
+/-- The comparison map from compact induction sends the identity-coset vector of a vector {lean}`w`
+with open stabilizer to $`[1 \otimes w]`. The representation {lean}`σ` need not be smooth. -/
 @[simp]
 theorem compactInductionToInd_compactInductionOfSmooth (hH : IsOpen (H : Set G)) {w : V}
     (hw : IsOpen (σ.stabilizer w : Set H)) :
@@ -116,8 +127,8 @@ theorem compactInductionToInd_compactInductionOfSmooth (hH : IsOpen (H : Set G))
   rw [compactInductionToInd, IntertwiningMap.compactInductionLift_apply_compactInductionOfSmooth,
     IntertwiningMap.coe_mk]
 
-/-- The comparison map from compact induction sends the identity-coset vector of `w` to
-`⟦1 ⊗ w⟧`. -/
+/-- The comparison map from compact induction sends the identity-coset vector of {lean}`w` to
+$`[1 \otimes w]`. -/
 @[simp]
 theorem compactInductionToInd_compactInductionUnit (hH : IsOpen (H : Set G)) (w : V) :
     compactInductionToInd hH (compactInductionUnit hH w) = IndV.mk H.subtype σ 1 w := by
@@ -125,9 +136,10 @@ theorem compactInductionToInd_compactInductionUnit (hH : IsOpen (H : Set G)) (w 
     compactInductionToInd_compactInductionOfSmooth]
 
 omit [IsSmooth σ] in
-/-- **The explicit formula.** The comparison map from compact induction sends a function `v` to the
-finite sum `∑ ⟦x⁻¹ ⊗ v (x⁻¹)⟧` over representatives `x` of the cosets `x H` with `v (x⁻¹) ≠ 0`. In
-Mathlib's convention `⟦x⁻¹ ⊗ w⟧` is the class that is written `x ⊗ w` in `A[G] ⊗_{A[H]} σ`. -/
+/-- *The explicit formula.* The comparison map from compact induction sends a function {lean}`v` to
+the finite sum $`\sum [x^{-1} \otimes v(x^{-1})]` over representatives $`x` of the cosets $`x H`
+with $`v (x^{-1}) \ne 0`. In Mathlib's convention $`[x^{-1} \otimes w]` is the class that is written
+$`x \otimes w` in $`A[G] \otimes_{A[H]} \sigma`. -/
 theorem compactInductionToInd_eq_sum (hH : IsOpen (H : Set G))
     (v : σ.compactInduction.toSubmodule) :
     compactInductionToInd hH v = ∑ q ∈ (finite_coindSupport_of_isOpen hH v).toFinset,
@@ -179,10 +191,11 @@ theorem compactInductionToInd_indToCompactInduction (hH : IsOpen (H : Set G))
     compactInductionToInd hH (indToCompactInduction hH z) = z :=
   DFunLike.congr_fun (compactInductionToInd_comp_indToCompactInduction hH) z
 
-/-- **Compact induction from an open subgroup is algebraic induction.** For an open subgroup `H`
-of `G` and a smooth representation `σ` of `H` over a commutative ring, compact induction
-`c-Ind_H^G σ` is equivalent, as a representation of `G`, to Mathlib's algebraic induction
-`(A[G] ⊗ σ)_H` along `H.subtype`. The forward map is `compactInductionToInd`. -/
+/-- *Compact induction from an open subgroup is algebraic induction.* For an open subgroup {lean}`H`
+of {lean}`G` and a smooth representation {lean}`σ` of {lean}`H` over a commutative ring, compact
+induction $`c-\operatorname{Ind}_H^G \sigma` is equivalent, as a representation of {lean}`G`, to
+Mathlib's algebraic induction $`(A[G] \otimes \sigma)_H` along {lean}`H.subtype`. The forward map is
+{name}`compactInductionToInd`. -/
 noncomputable def compactInductionEquivInd (hH : IsOpen (H : Set G)) :
     σ.compactInduction.toRepresentation.Equiv (σ.ind H.subtype) :=
   Representation.Equiv.mk
@@ -193,36 +206,36 @@ noncomputable def compactInductionEquivInd (hH : IsOpen (H : Set G)) :
         (indToCompactInduction_comp_compactInductionToInd hH)))
     fun g ↦ (compactInductionToInd hH).isIntertwining' g
 
-/-- The equivalence is the comparison map `compactInductionToInd`. -/
+/-- The equivalence is the comparison map {name}`compactInductionToInd`. -/
 @[simp]
 theorem coe_compactInductionEquivInd (hH : IsOpen (H : Set G)) :
     ⇑(compactInductionEquivInd (σ := σ) hH) = compactInductionToInd hH :=
   (rfl)
 
-/-- The inverse of the equivalence is the comparison map `indToCompactInduction`. -/
+/-- The inverse of the equivalence is the comparison map {name}`indToCompactInduction`. -/
 @[simp]
 theorem coe_compactInductionEquivInd_symm (hH : IsOpen (H : Set G)) :
     ⇑(compactInductionEquivInd (σ := σ) hH).symm = indToCompactInduction hH :=
   (rfl)
 
-/-- As an intertwining map, the equivalence is the comparison map `compactInductionToInd`. -/
+/-- As an intertwining map, the equivalence is the comparison map {name}`compactInductionToInd`. -/
 @[simp]
 theorem toIntertwiningMap_compactInductionEquivInd (hH : IsOpen (H : Set G)) :
     (compactInductionEquivInd (σ := σ) hH).toIntertwiningMap = compactInductionToInd hH :=
   (rfl)
 
 /-- As an intertwining map, the inverse of the equivalence is the comparison map
-`indToCompactInduction`. -/
+{name}`indToCompactInduction`. -/
 @[simp]
 theorem toIntertwiningMap_compactInductionEquivInd_symm (hH : IsOpen (H : Set G)) :
     (compactInductionEquivInd (σ := σ) hH).symm.toIntertwiningMap = indToCompactInduction hH :=
   (rfl)
 
 omit [IsSmooth σ] in
-/-- **Naturality in `σ`.** The comparison map from compact induction to algebraic induction
-commutes with an intertwining map `φ : σ → τ`, acting by `compactInductionMap φ` on compact
-induction and by `IntertwiningMap.ind` on algebraic induction. The representations `σ` and `τ`
-need not be smooth. -/
+/-- *Naturality in {lean}`σ`.* The comparison map from compact induction to algebraic induction
+commutes with an intertwining map $`\varphi : \sigma \to \tau`, acting by
+{lean}`compactInductionMap φ` on compact induction and by {name}`IntertwiningMap.ind` on algebraic
+induction. The representations {lean}`σ` and {lean}`τ` need not be smooth. -/
 theorem compactInductionToInd_natural (hH : IsOpen (H : Set G)) (φ : σ.IntertwiningMap τ) :
     (compactInductionToInd hH).comp (compactInductionMap φ) =
       (φ.ind H.subtype).comp (compactInductionToInd hH) := by

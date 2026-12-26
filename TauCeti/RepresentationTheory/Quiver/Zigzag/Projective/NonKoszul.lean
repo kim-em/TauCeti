@@ -8,6 +8,9 @@ module
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.ADE.FiniteDimensional
 public import TauCeti.RepresentationTheory.Quiver.Preprojective.HilbertSeries.FiniteDimensional
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Projective.LinearResolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The linear-resolution obstruction for finite ADE zigzag algebras
@@ -25,19 +28,19 @@ excluded because its generator has degree two and it is not the quadratic presen
 
 ## Main results
 
-* `TauCeti.exists_not_exists_isLinear_zigzagGradedSimple_of_finiteDimensional_preprojective`: a
-  finite-dimensional preprojective algebra obstructs linear resolutions of zigzag vertex simples.
-* `TauCeti.exists_not_exists_isLinear_zigzagGradedSimple_of_iso`: every finite graph on at least
-  two vertices isomorphic to a valid Dynkin diagram has a vertex simple without a linear graded
-  projective resolution.
+* {forward}`TauCeti.exists_not_exists_isLinear_zigzagGradedSimple_of_finiteDimensional_preprojective`:
+  a finite-dimensional preprojective algebra obstructs linear resolutions of zigzag vertex simples.
+* {forward}`TauCeti.exists_not_exists_isLinear_zigzagGradedSimple_of_iso`: every finite graph on at
+  least two vertices isomorphic to a valid Dynkin diagram has a vertex simple without a linear
+  graded projective resolution.
 
 ## References
 
-* A. Beilinson, V. Ginzburg and W. Soergel, *Koszul duality patterns in representation theory*,
+* A. Beilinson, V. Ginzburg and W. Soergel, _Koszul duality patterns in representation theory_,
   J. Amer. Math. Soc. 9 (1996), Sections 1.2 and 2.11.
-* S. Brenner, M. C. R. Butler and A. D. King, *Periodic algebras which are almost Koszul*,
+* S. Brenner, M. C. R. Butler and A. D. King, _Periodic algebras which are almost Koszul_,
   Algebr. Represent. Theory 5 (2002), Sections 3 and 4.
-* P. Etingof and C.-H. Eu, *Koszulity and the Hilbert series of preprojective algebras*,
+* P. Etingof and C.-H. Eu, _Koszulity and the Hilbert series of preprojective algebras_,
   Math. Res. Lett. 14 (2007), Sections 2 and 3.
 -/
 
@@ -52,8 +55,8 @@ universe u w
 variable (k : Type w) [Field k] {V : Type u} {G : SimpleGraph V}
   [Finite V] [Nonempty V]
 
-/-- **A finite-dimensional preprojective algebra obstructs linear resolutions of zigzag
-simples.** If some orientation of a nonempty finite graph without isolated vertices has a
+/-- *A finite-dimensional preprojective algebra obstructs linear resolutions of zigzag
+simples.* If some orientation of a nonempty finite graph without isolated vertices has a
 finite-dimensional preprojective algebra, then at least one graded vertex simple of the zigzag
 algebra has no linear graded projective resolution. -/
 theorem exists_not_exists_isLinear_zigzagGradedSimple_of_finiteDimensional_preprojective
@@ -70,8 +73,8 @@ theorem exists_not_exists_isLinear_zigzagGradedSimple_of_finiteDimensional_prepr
     coeff_inv_zigzagGradedCartanMatrix_map_aeval_neg_X_nonneg hns v hlinear n u
   omega
 
-/-- **Every finite graph on at least two vertices isomorphic to a valid Dynkin diagram has a
-zigzag vertex simple without a linear resolution.** -/
+/-- *Every finite graph on at least two vertices isomorphic to a valid Dynkin diagram has a
+zigzag vertex simple without a linear resolution.* -/
 theorem exists_not_exists_isLinear_zigzagGradedSimple_of_iso {V : Type u} {G : SimpleGraph V}
     [Finite V] [Nontrivial V] {t : DynkinType} (ht : t.Valid)
     (e : G ≃g diagramGraph t.cartanMatrix) :

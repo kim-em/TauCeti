@@ -8,6 +8,8 @@ module
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Center
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Componentwise.Grading
 
+set_option doc.verso true
+
 /-!
 # A homogeneous basis of the center of the public zigzag algebra
 
@@ -16,13 +18,13 @@ for each connected component and one degree-two basis vector for each vertex. Th
 the unit supported on that component; the latter is its vertex volume. At an isolated vertex
 the volume is the infinitesimal generator of the dual numbers, rather than a zero backtrack.
 
-We transport the connected quotient's center basis on components with an edge, use the
-whole dual-number algebra on singleton components, and assemble these bases with `Pi.basis`
-and `centerPiAlgEquiv`. Projection and coordinate formulas identify the resulting basis
+We transport the connected quotient's center basis on components with an edge, use the whole
+dual-number algebra on singleton components, and assemble these bases with {name}`Pi.basis` and
+{name}`TauCeti.centerPiAlgEquiv`. Projection and coordinate formulas identify the resulting basis
 without unfolding its construction.
 
-See Huerfano–Khovanov, *A category for the adjoint representation*, Section 3, and
-Ehrig–Tubbenhauer, *Algebraic properties of zigzag algebras*, Section 2.
+See Huerfano–Khovanov, _A category for the adjoint representation_, Section 3, and
+Ehrig–Tubbenhauer, _Algebraic properties of zigzag algebras_, Section 2.
 -/
 
 public section

@@ -12,38 +12,45 @@ import Mathlib.GroupTheory.Index
 import Mathlib.GroupTheory.Perm.Cycle.Type
 import TauCeti.LinearAlgebra.Matrix.SpecialOrthogonalGroup.Pole
 import TauCeti.RepresentationTheory.SU2.InvariantAxis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Finite subgroups of `SU(2)` of odd order
+# Finite subgroups of $`\operatorname{SU}(2)` of odd order
 
-The only element of order two in `SU(2)` is `-1` (`TauCeti.SU2.sq_eq_one_iff_mem_center`). By
-Cauchy's theorem a finite subgroup `H` of `SU(2)` therefore has even order exactly when it
-contains the center `{1, -1}` (`Subgroup.even_natCard_iff_SU2_center_le`). This file shows that
-each finite subgroup of odd order, that is, each finite subgroup not containing `-1`, is conjugate
-in `SU(2)` to the concrete cyclic model `TauCeti.SU2.cyclicSubgroup n` of its order `n`.
+The only element of order two in $`\operatorname{SU}(2)` is $`-1`
+({name}`TauCeti.SU2.sq_eq_one_iff_mem_center`). By Cauchy's theorem a finite subgroup $`H` of
+$`\operatorname{SU}(2)` therefore has even order exactly when it contains the center $`\{1, -1\}`
+({forward}`Subgroup.even_natCard_iff_SU2_center_le`). This file shows that each finite subgroup of
+odd order, that is, each finite subgroup not containing $`-1`, is conjugate in
+$`\operatorname{SU}(2)` to the concrete cyclic model {name}`TauCeti.SU2.cyclicSubgroup` $`n` of its
+order $`n`.
 
-The argument passes through the rotation group. The image `p(H)` of `H` under the double cover
-`p : SU(2) → SO(3)` is a finite group of rotations of odd order, and such a group fixes each
-of its poles (`TauCeti.Matrix.SpecialOrthogonalGroup.stabilizer_eq_top_of_odd_card`), so all of
-`p(H)` fixes one axis. A finite subgroup of `SU(2)` whose rotations fix an axis is conjugate to
-the cyclic model of its order
-(`Subgroup.exists_conj_smul_eq_SU2_cyclicSubgroup_of_forall_toSO3_mulVec_eq_self`).
+The argument passes through the rotation group. The image $`p(H)` of $`H` under the double cover
+$`p : \operatorname{SU}(2) \to \operatorname{SO}(3)` is a finite group of rotations of odd order,
+and such a group fixes each of its poles
+({name}`TauCeti.Matrix.SpecialOrthogonalGroup.stabilizer_eq_top_of_odd_card`), so all of $`p(H)`
+fixes one axis. A finite subgroup of $`\operatorname{SU}(2)` whose rotations fix an axis is
+conjugate to the cyclic model of its order
+({name}`Subgroup.exists_conj_smul_eq_SU2_cyclicSubgroup_of_forall_toSO3_mulVec_eq_self`).
 
-The rotation image of `H` must not be replaced by its full preimage here: for the cyclic model of
-order three, `p⁻¹(p(H))` is cyclic of order six.
+The rotation image of $`H` must not be replaced by its full preimage here: for the cyclic model of
+order three, $`p^{-1}(p(H))` is cyclic of order six.
 
 ## Main results
 
-* `Subgroup.even_natCard_iff_SU2_center_le`: a finite subgroup of `SU(2)` has even order exactly
-  when it contains `-1`.
-* `Subgroup.exists_conj_smul_eq_SU2_cyclicSubgroup_of_odd_natCard`: a subgroup of `SU(2)` of odd
-  order is conjugate in `SU(2)` to the cyclic model of its order.
-* `Subgroup.isCyclic_of_SU2_of_odd_natCard`: in particular it is cyclic.
+* {forward}`Subgroup.even_natCard_iff_SU2_center_le`: a finite subgroup of $`\operatorname{SU}(2)`
+  has even order exactly when it contains $`-1`.
+* {forward}`Subgroup.exists_conj_smul_eq_SU2_cyclicSubgroup_of_odd_natCard`: a subgroup of
+  $`\operatorname{SU}(2)` of odd order is conjugate in $`\operatorname{SU}(2)` to the cyclic model
+  of its order.
+* {forward}`Subgroup.isCyclic_of_SU2_of_odd_natCard`: in particular it is cyclic.
 
 ## References
 
-* T. A. Springer, *Invariant Theory*, Lecture Notes in Mathematics 585, Springer, 1977, §4.4.
-* M. Artin, *Algebra*, second edition, Pearson, 2011, Section 6.12.
+* T. A. Springer, _Invariant Theory_, Lecture Notes in Mathematics 585, Springer, 1977, §4.4.
+* M. Artin, _Algebra_, second edition, Pearson, 2011, Section 6.12.
 -/
 
 public section
@@ -55,7 +62,8 @@ namespace Subgroup
 
 open TauCeti TauCeti.SU2
 
-/-- A subgroup of `SU(2)` containing `-1` contains the whole center `{1, -1}`. -/
+/-- A subgroup of $`\operatorname{SU}(2)` containing $`-1` contains the whole center $`\{1, -1\}`.
+-/
 private theorem SU2_center_le_of_coe_eq_neg_one {H : Subgroup SU2} {g : SU2} (hgH : g ∈ H)
     (hg : (g : Matrix (Fin 2) (Fin 2) ℂ) = -1) : center SU2 ≤ H := fun z hz ↦ by
   rcases SU2.mem_center_iff.mp hz with hz | hz
@@ -63,8 +71,8 @@ private theorem SU2_center_le_of_coe_eq_neg_one {H : Subgroup SU2} {g : SU2} (hg
     exact H.one_mem
   · rwa [show z = g from Subtype.ext (hz.trans hg.symm)]
 
-/-- **Parity of a finite subgroup of `SU(2)`.** A finite subgroup of `SU(2)` has even order exactly
-when it contains the center `{1, -1}`. -/
+/-- *Parity of a finite subgroup of $`\operatorname{SU}(2)`.* A finite subgroup of
+$`\operatorname{SU}(2)` has even order exactly when it contains the center $`\{1, -1\}`. -/
 theorem even_natCard_iff_SU2_center_le (H : Subgroup SU2) [Finite H] :
     Even (Nat.card H) ↔ center SU2 ≤ H := by
   rw [even_iff_two_dvd]
@@ -87,10 +95,11 @@ theorem even_natCard_iff_SU2_center_le (H : Subgroup SU2) [Finite H] :
     have hdvd := H.orderOf_dvd_natCard (h hneg)
     rwa [orderOf_torusHom_neg_one] at hdvd
 
-/-- **Finite subgroups of `SU(2)` of odd order.** A finite subgroup `H` of `SU(2)` of odd order,
-equivalently one not containing `-1` (`Subgroup.even_natCard_iff_SU2_center_le`), is conjugate in
-`SU(2)` to the concrete cyclic model of its order: `u H u⁻¹ = cyclicSubgroup (Nat.card H)` for some
-`u ∈ SU(2)`. -/
+/-- *Finite subgroups of $`\operatorname{SU}(2)` of odd order.* A finite subgroup {lean}`H` of
+$`\operatorname{SU}(2)` of odd order, equivalently one not containing $`-1`
+({name}`Subgroup.even_natCard_iff_SU2_center_le`), is conjugate in $`\operatorname{SU}(2)` to the
+concrete cyclic model of its order: $`u H u^{-1}` = {lean}`cyclicSubgroup (Nat.card H)` for
+some $`u \in \operatorname{SU}(2)`. -/
 theorem exists_conj_smul_eq_SU2_cyclicSubgroup_of_odd_natCard (H : Subgroup SU2) [Finite H]
     (hH : Odd (Nat.card H)) : ∃ u : SU2, MulAut.conj u • H = cyclicSubgroup (Nat.card H) := by
   set K := H.map toSO3
@@ -114,7 +123,7 @@ theorem exists_conj_smul_eq_SU2_cyclicSubgroup_of_odd_natCard (H : Subgroup SU2)
       (congrArg Subtype.val (mem_stabilizer_iff.mp hk))
   exact exists_conj_smul_eq_SU2_cyclicSubgroup_of_forall_toSO3_mulVec_eq_self H hv hfix
 
-/-- **Subgroups of `SU(2)` of odd order are cyclic.** -/
+/-- *Subgroups of $`\operatorname{SU}(2)` of odd order are cyclic.* -/
 theorem isCyclic_of_SU2_of_odd_natCard (H : Subgroup SU2) (hH : Odd (Nat.card H)) :
     IsCyclic H := by
   have : Finite H := Nat.finite_of_card_ne_zero hH.pos.ne'

@@ -11,6 +11,8 @@ public import TauCeti.RingTheory.SimpleModule.Essential
 public import Mathlib.Algebra.Category.ModuleCat.Simple
 import TauCeti.Algebra.Module.Cotrace.Support
 
+set_option doc.verso true
+
 /-!
 # Costandard modules inside essential extensions
 
@@ -18,12 +20,14 @@ To test orthogonality of a simple, only the excluded modules need to be essentia
 extensions of the given simples.
 Whenever a map from a semisimple module has essential image and factors through the
 costandard, its image there is the socle.
-An essential embedding `u : S ⟶ E i` of a simple restricts to an essential embedding
-into the costandard when `u ≫ f = 0` for every map `f : E i ⟶ E j` with `¬j ≤ i`.
+An essential embedding $`u : S \to E_i` of a simple restricts to an essential embedding
+into the costandard when $`u \gg f = 0` for every map $`f : E_i \to E_j` with $`j \not\le i`.
 Its image is then the socle and the costandard is indecomposable. If the excluded
 modules are essential extensions of simples, it suffices that every representative
-isomorphic to `S` has an allowed label.
-By `forall_hom_eq_zero_of_not_le_iff_forall_nonempty_iso_le`, every map from `S` to an
+isomorphic to $`S` has an allowed label.
+By
+{forward}`TauCeti.StratifiedAlgebras.forall_hom_eq_zero_of_not_le_iff_forall_nonempty_iso_le`
+every map from $`S` to an
 excluded module is then zero.
 
 Isomorphisms between representatives extend to isomorphisms of their injective envelopes,

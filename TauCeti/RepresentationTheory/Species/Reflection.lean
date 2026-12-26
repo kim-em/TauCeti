@@ -8,24 +8,27 @@ module
 public import TauCeti.Algebra.Category.FGModuleCat.Vertex
 public import TauCeti.RepresentationTheory.Species.Tensor
 
+set_option doc.verso true
+
 /-!
 # Reflection for a single species arrow
 
-Let `M` be a left-finite `(E,D)`-bimodule and `F` its tensor functor.
-A representation is an object of `Comma F (𝟭 _)`, with structure map
-`M ⊗[D] X ⟶ Y`. We use `Comma (𝟭 _) F` for the reflected data
-`Z ⟶ M ⊗[D] X`, before transposing this map across a duality adjunction.
+Let $`M` be a left-finite $`(E,D)`-bimodule and $`F` its tensor functor. A representation is an
+object of $`\operatorname{Comma}(F, \mathbb{1})`, with structure map
+$`M \otimes_{D} X \longrightarrow Y`. We use $`\operatorname{Comma}(\mathbb{1}, F)` for the
+reflected data $`Z \longrightarrow M \otimes_{D} X`, before transposing this map across a duality
+adjunction.
 
-The equivalence `CategoryTheory.Comma.kernelCokernelEquivalence F` identifies
+The equivalence {name}`CategoryTheory.Comma.kernelCokernelEquivalence` applied to $`F` identifies
 the subcategories without a sink or source summand, respectively, by
-`FGModuleCat.epi_iff_not_retract_atSink` and `FGModuleCat.mono_iff_not_retract_atSource`.
-Both functors preserve indecomposability there.
+{name}`FGModuleCat.epi_iff_not_retract_atSink` and
+{name}`FGModuleCat.mono_iff_not_retract_atSource`. Both functors preserve indecomposability there.
 
 On these subcategories, the integral dimension vectors in source–sink order change by
-`(x,y) ↦ (a*x-y,x)` and `(z,x) ↦ (x,a*x-z)`, where `a` is the left dimension of `M`.
-For an indecomposable, the formally transformed coordinate is negative precisely at
-the exceptional vertex simple. There the actual reflection is zero. This test also
-holds for the zero bimodule.
+$`(x,y) \mapsto (a\cdot x-y,x)` and $`(z,x) \mapsto (x,a\cdot x-z)`, where $`a` is the left
+dimension of $`M`. For an indecomposable, the formally transformed coordinate is negative precisely
+at the exceptional vertex simple. There the actual reflection is zero. This test also holds for the
+zero bimodule.
 
 ## Reference
 
@@ -45,8 +48,8 @@ open CategoryTheory.Comma
 
 variable (M : Arrow.{u}) (h : M.FiniteLeft)
 
-/-- At an epic incoming map, kernel reflection sends `(x,y)` to `(a*x-y,x)`,
-where `a` is the left dimension of the arrow bimodule. -/
+/-- At an epic incoming map, kernel reflection sends $`(x,y)` to $`(a\cdot x-y,x)`,
+where $`a` is the left dimension of the arrow bimodule. -/
 theorem dimensionVector_kernelFunctor_obj (X : Comma (M.tensorFunctor h) (𝟭 _)) [Epi X.hom] :
     dimensionVector ((kernelFunctor (M.tensorFunctor h)).obj X) =
       (Module.finrank M.left M.carrier * X.dimensionVector.1 - X.dimensionVector.2,

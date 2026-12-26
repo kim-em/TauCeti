@@ -6,17 +6,20 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Relations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar-labelled skew-zigzag relation quotients
 
-A skew-zigzag relation quotient changes the ordinary relation identifying all backtracks at a
-vertex by allowing a unit-valued, hence invertible, scalar ratio between each ordered pair of
-incident edges.  A parameter
-therefore assigns a unit `ratio h h'` to two adjacencies with a common source, subject to the
-reflexive, inverse, and cocycle identities for these ratios.  The quotient imposes
+A skew-zigzag relation quotient changes the ordinary relation identifying all backtracks at a vertex
+by allowing a unit-valued, hence invertible, scalar ratio between each ordered pair of incident
+edges. A parameter therefore assigns a unit $`\operatorname{ratio}(h, h')` to two adjacencies with a
+common source, subject to the reflexive, inverse, and cocycle identities for these ratios. The
+quotient imposes
 
-```text
+```
 backtrack(h) = ratio(h,h') • backtrack(h').
 ```
 
@@ -26,29 +29,31 @@ ordinary zigzag relation ideal, so the two presentations agree there.
 
 ## Main definitions
 
-* `TauCeti.SkewZigzagParameter`: a unit-valued backtrack-ratio labelling.
-* the `One` instance on `TauCeti.SkewZigzagParameter`: the constant parameter, all of whose ratios
-  are one.
-* the `CommGroup` instance on `TauCeti.SkewZigzagParameter`: over a commutative monoid, parameters
-  multiply ratio by ratio.
-* `TauCeti.IsSkewZigzagRelator` and `TauCeti.skewZigzagIdeal`: the uniform skew relation family
-  and the two-sided ideal it generates, with `TauCeti.skewZigzagIdeal_eq_span` reading it as a
-  two-sided span.
-* `TauCeti.skewZigzagQuotient` and `TauCeti.skewZigzagMk`: the relation quotient and quotient map.
-* `TauCeti.skewZigzagQuotientOneEquiv`: the identification of the constant-parameter quotient with
-  the ordinary zigzag relation quotient.
+* {forward}`TauCeti.SkewZigzagParameter`: a unit-valued backtrack-ratio labelling.
+* the {name}`One` instance on {forward}`TauCeti.SkewZigzagParameter`: the constant parameter, all of
+  whose ratios are one.
+* the {name}`CommGroup` instance on {forward}`TauCeti.SkewZigzagParameter`: over a commutative
+  monoid, parameters multiply ratio by ratio.
+* {forward}`TauCeti.IsSkewZigzagRelator` and {forward}`TauCeti.skewZigzagIdeal`: the uniform skew
+  relation family and the two-sided ideal it generates, with
+  {forward}`TauCeti.skewZigzagIdeal_eq_span` reading it as a two-sided span.
+* {forward}`TauCeti.skewZigzagQuotient` and {forward}`TauCeti.skewZigzagMk`: the relation quotient
+  and quotient map.
+* {forward}`TauCeti.skewZigzagQuotientOneEquiv`: the identification of the constant-parameter
+  quotient with the ordinary zigzag relation quotient.
 
 ## Main results
 
-* `TauCeti.skewZigzagMk_backtrackElem_eq_smul`: the defining scalar backtrack relation in the
-  quotient.
-* `TauCeti.skewZigzagLift` and `TauCeti.skewZigzagLift_unique`: the quotient universal property.
-* `TauCeti.skewZigzagIdeal_one_eq_zigzagIdeal`: the constant parameter spans the ordinary zigzag
-  relation ideal.
+* {forward}`TauCeti.skewZigzagMk_backtrackElem_eq_smul`: the defining scalar backtrack relation in
+  the quotient.
+* {forward}`TauCeti.skewZigzagLift` and {forward}`TauCeti.skewZigzagLift_unique`: the quotient
+  universal property.
+* {forward}`TauCeti.skewZigzagIdeal_one_eq_zigzagIdeal`: the constant parameter spans the ordinary
+  zigzag relation ideal.
 
 ## References
 
-See C. Couture, *Skew-Zigzag Algebras*, Definition 3.1 and Definition 3.2,
+See C. Couture, _Skew-Zigzag Algebras_, Definition 3.1 and Definition 3.2,
 https://arxiv.org/abs/1509.08405.
 -/
 
@@ -66,7 +71,7 @@ fields below record the coefficient identities.  Gauge equivalence of parameters
 not imposed by this presentation. -/
 @[ext]
 structure SkewZigzagParameter (k : Type w) [Monoid k] {V : Type u} (G : SimpleGraph V) where
-  /-- The ratio from the backtrack indexed by `h` to the one indexed by `h'`. -/
+  /-- The ratio from the backtrack indexed by $`h` to the one indexed by $`h'`. -/
   ratio : ∀ ⦃i j j' : V⦄, G.Adj i j → G.Adj i j' → kˣ
   /-- A backtrack has ratio one with itself. -/
   ratio_self : ∀ ⦃i j : V⦄ (h : G.Adj i j), ratio h h = 1
@@ -85,7 +90,7 @@ section Ratio
 
 variable {k : Type w} [Monoid k] {V : Type u} {G : SimpleGraph V}
 
-/-- **Skew-zigzag ratios compose along incident edges.** -/
+/-- *Skew-zigzag ratios compose along incident edges.* -/
 @[simp]
 theorem ratio_mul_ratio (c : SkewZigzagParameter k G) {i j j' j'' : V}
     (h : G.Adj i j) (h' : G.Adj i j') (h'' : G.Adj i j'') :
@@ -159,7 +164,7 @@ theorem mul_ratio (c c' : SkewZigzagParameter k G) {i j j' : V} (h : G.Adj i j)
 theorem inv_ratio (c : SkewZigzagParameter k G) {i j j' : V} (h : G.Adj i j)
     (h' : G.Adj i j') : c⁻¹.ratio h h' = (c.ratio h h')⁻¹ := (rfl)
 
-/-- Over a commutative monoid, **skew-zigzag parameters form a commutative group** under the
+/-- Over a commutative monoid, *skew-zigzag parameters form a commutative group* under the
 ratio-by-ratio product, with the constant parameter as identity. -/
 instance : CommGroup (SkewZigzagParameter k G) where
   mul_assoc c c' c'' := by
@@ -289,9 +294,9 @@ end Ideal
 
 variable [Finite V] (c : SkewZigzagParameter k G)
 
-/-- The scalar-labelled skew-zigzag relation quotient of a doubled simple graph.  As with
-`nonisolatedZigzagQuotient`, this is a relation quotient rather than the eventual componentwise
-public zigzag algebra. -/
+/-- The scalar-labelled skew-zigzag relation quotient of a doubled simple graph. As with
+{name}`nonisolatedZigzagQuotient`, this is a relation quotient rather than the eventual
+componentwise public zigzag algebra. -/
 noncomputable abbrev skewZigzagQuotient : Type _ :=
   pathAlgebra k (DoubledQuiver G) ⧸ (skewZigzagIdeal k G c).asIdeal
 
@@ -333,7 +338,7 @@ theorem skewZigzagMk_ofPath_eq_zero_of_three_le (x : Quiver.TotalPath (DoubledQu
     (hx : 3 ≤ x.2.2.length) : skewZigzagMk k G c (ofPath x) = 0 :=
   skewZigzagMk_eq_zero_of_isSkewZigzagRelator k G c (IsSkewZigzagRelator.long_path x hx)
 
-/-- **The defining skew relation:** backtracks at one vertex differ by the prescribed unit-valued,
+/-- *The defining skew relation:* backtracks at one vertex differ by the prescribed unit-valued,
 hence invertible, scalar ratio. -/
 theorem skewZigzagMk_backtrackElem_eq_smul {i j j' : V} (h : G.Adj i j) (h' : G.Adj i j') :
     skewZigzagMk k G c (backtrackElem G k h) =
@@ -394,7 +399,7 @@ section One
 
 variable (k : Type w) [CommRing k] {V : Type u} (G : SimpleGraph V)
 
-/-- **The constant parameter imposes exactly the ordinary zigzag relations.** Its backtrack relators
+/-- *The constant parameter imposes exactly the ordinary zigzag relations.* Its backtrack relators
 say that two backtracks at a vertex are equal, which is the ordinary quadratic relator, and the
 non-returning and long-path families of the two presentations agree. -/
 theorem skewZigzagIdeal_one_eq_zigzagIdeal : skewZigzagIdeal k G 1 = zigzagIdeal k G := by
@@ -435,7 +440,7 @@ theorem skewZigzagIdeal_one_eq_zigzagIdeal : skewZigzagIdeal k G 1 = zigzagIdeal
 
 variable [Finite V]
 
-/-- **The constant parameter presents the ordinary zigzag algebra**: its skew relation is that all
+/-- *The constant parameter presents the ordinary zigzag algebra*: its skew relation is that all
 backtracks at a vertex are equal, which is the ordinary zigzag relation. -/
 noncomputable def skewZigzagQuotientOneEquiv :
     skewZigzagQuotient k G 1 ≃ₐ[k] nonisolatedZigzagQuotient k G :=

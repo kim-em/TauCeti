@@ -9,75 +9,79 @@ public import Mathlib.Algebra.Polynomial.Eval.Defs
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Grading
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Projective.Basic
 public import TauCeti.RingTheory.Idempotents.Corner.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The graded Cartan matrix of a zigzag algebra
 
-For a finite simple graph without isolated vertices, the vertex idempotents `e_i` of the zigzag
-relation quotient `Z` are primitive, so `Z e_i` is the indecomposable projective at `i` and the
-corner `e_i Z e_j` records the homomorphisms from `Z e_i` to `Z e_j`.  This file computes those
+For a finite simple graph without isolated vertices, the vertex idempotents $`e_i` of the zigzag
+relation quotient $`Z` are primitive, so $`Z e_i` is the indecomposable projective at $`i` and the
+corner $`e_i Z e_j` records the homomorphisms from $`Z e_i` to $`Z e_j`.  This file computes those
 corners degree by degree for the path-length grading and assembles the resulting graded Cartan
 matrix.
 
 The three nonzero graded corners are read off the vertex-arrow-volume basis: the vertex
-idempotent `e_i` spans the degree-zero corner at `(i, i)`, the arrow of the dart from `j` to `i`
-spans the degree-one corner at `(i, j)`, and the volume class `x_i` spans the degree-two corner
-at `(i, i)`.  Everything else vanishes, so
+idempotent $`e_i` spans the degree-zero corner at $`(i, i)`, the arrow of the dart from $`j` to $`i`
+spans the degree-one corner at $`(i, j)`, and the volume class $`x_i` spans the degree-two corner
+at $`(i, i)`.  Everything else vanishes, so
 
-```text
+```
 C_G(q) = (1 + q²) I + q A_G,
 ```
 
-with `A_G` the adjacency matrix of the graph.  At `q = 0` it is the identity, so its polynomial
-determinant is nonzero.  At `q = 1` it is the ungraded Cartan matrix `2I + A_G`, whose column sums
-are the dimensions of the vertex projectives; at `q = -1` it is the generalized Cartan matrix
-`2I - A_G` of the graph.
+with $`A_G` the adjacency matrix of the graph.  At $`q = 0` it is the identity, so its polynomial
+determinant is nonzero.  At $`q = 1` it is the ungraded Cartan matrix $`2I + A_G`, whose column sums
+are the dimensions of the vertex projectives; at $`q = -1` it is the generalized Cartan matrix
+$`2I - A_G` of the graph.
 
 ## Main definitions
 
-* `TauCeti.zigzagCorner`: the corner `e_i Z e_j`, as a `k`-submodule of the relation quotient.
-* `TauCeti.zigzagGradedCorner`: its degree-`n` piece for the path-length grading.
-* `TauCeti.zigzagGradedCartanMatrix`: the matrix of graded dimensions of the corners, a matrix of
-  polynomials in `q`.
+* {forward}`TauCeti.zigzagCorner`: the corner $`e_i Z e_j`, as a $`k`-submodule of the relation
+  quotient.
+* {forward}`TauCeti.zigzagGradedCorner`: its degree-$`n` piece for the path-length grading.
+* {forward}`TauCeti.zigzagGradedCartanMatrix`: the matrix of graded dimensions of the corners, a
+  matrix of polynomials in $`q`.
 
 ## Main results
 
-* `TauCeti.restrictScalars_zigzagProjective_eq_iSup_zigzagCorner`: the vertex projective `Z e_j`
-  is the sum of the corners `e_i Z e_j`.
-* `TauCeti.zigzagGradedCorner_zero_self_eq_span`,
-  `TauCeti.zigzagGradedCorner_one_eq_span_of_adj` and
-  `TauCeti.zigzagGradedCorner_two_self_eq_span`: the three nonvanishing graded corners, each
-  spanned by a single basis vector, together with the vanishing of all the others.
-* `TauCeti.zigzagGradedCartanMatrix_apply`: **the entrywise graded Cartan formula.**
-* `TauCeti.zigzagGradedCartanMatrix_eq`: the same formula in matrix notation,
-  `C_G(q) = (1 + q²) I + q A_G`.
-* `TauCeti.zigzagGradedCartanMatrix_map_eval_zero` and
-  `TauCeti.det_zigzagGradedCartanMatrix_ne_zero`: the specialization at `q = 0` is the identity,
-  so the determinant is a nonzero polynomial.
-* `TauCeti.zigzagGradedCartanMatrix_map_eval_one` and
-  `TauCeti.zigzagGradedCartanMatrix_map_eval_neg_one`: the two specializations `2I + A_G` and
-  `2I - A_G`.
-* `TauCeti.sum_eval_one_zigzagGradedCartanMatrix_eq_finrank_zigzagProjective`: the column sums at
-  `q = 1` are the dimensions of the vertex projectives.
+* {forward}`TauCeti.restrictScalars_zigzagProjective_eq_iSup_zigzagCorner`: the vertex projective
+  $`Z e_j` is the sum of the corners $`e_i Z e_j`.
+* {forward}`TauCeti.zigzagGradedCorner_zero_self_eq_span`,
+  {forward}`TauCeti.zigzagGradedCorner_one_eq_span_of_adj` and
+  {forward}`TauCeti.zigzagGradedCorner_two_self_eq_span`: the three nonvanishing graded corners,
+  each spanned by a single basis vector, together with the vanishing of all the others.
+* {forward}`TauCeti.zigzagGradedCartanMatrix_apply`: *the entrywise graded Cartan formula.*
+* {forward}`TauCeti.zigzagGradedCartanMatrix_eq`: the same formula in matrix notation,
+  $`C_G(q) = (1 + q^2) I + q A_G`.
+* {forward}`TauCeti.zigzagGradedCartanMatrix_map_eval_zero` and
+  {forward}`TauCeti.det_zigzagGradedCartanMatrix_ne_zero`: the specialization at $`q = 0` is the
+  identity, so the determinant is a nonzero polynomial.
+* {forward}`TauCeti.zigzagGradedCartanMatrix_map_eval_one` and
+  {forward}`TauCeti.zigzagGradedCartanMatrix_map_eval_neg_one`: the two specializations $`2I + A_G`
+  and $`2I - A_G`.
+* {forward}`TauCeti.sum_eval_one_zigzagGradedCartanMatrix_eq_finrank_zigzagProjective`: the column
+  sums at $`q = 1` are the dimensions of the vertex projectives.
 
 ## Implementation notes
 
-The graded Cartan entry is defined as the truncated sum `∑_{n < 3} dim (e_i Z e_j)_n q^n` rather
-than as a sum over all degrees.  The truncation loses nothing:
-`TauCeti.finrank_zigzagGradedCorner_of_three_le` proves that every corner of degree at least three
-vanishes, because the whole degree-`n` piece of the zigzag quotient does.
+The graded Cartan entry is defined as the truncated sum $`\sum_{n < 3} \dim (e_i Z e_j)_n q^n`
+rather than as a sum over all degrees. The truncation loses nothing:
+{forward}`TauCeti.finrank_zigzagGradedCorner_of_three_le` proves that every corner of degree at
+least three vanishes, because the whole degree-$`n` piece of the zigzag quotient does.
 
 The corners here are the graded homomorphism spaces of the vertex projectives only through the
-standard dictionary `Hom_Z(Z e_i, Z e_j) ≅ e_i Z e_j`, which this file does not construct; what it
-does prove about the projectives themselves is
-`TauCeti.restrictScalars_zigzagProjective_eq_iSup_zigzagCorner`, that `Z e_j` is the sum of the
-corners `e_i Z e_j` over `i`, together with the resulting numerical comparison
-`TauCeti.sum_eval_one_zigzagGradedCartanMatrix_eq_finrank_zigzagProjective`.
+standard dictionary $`\operatorname{Hom}_Z(Z e_i, Z e_j) \cong e_i Z e_j`, which this file does not
+construct; what it does prove about the projectives themselves is
+{forward}`TauCeti.restrictScalars_zigzagProjective_eq_iSup_zigzagCorner`, that $`Z e_j` is the sum
+of the corners $`e_i Z e_j` over $`i`, together with the resulting numerical comparison
+{forward}`TauCeti.sum_eval_one_zigzagGradedCartanMatrix_eq_finrank_zigzagProjective`.
 
 ## References
 
-See Huerfano--Khovanov, *A category for the adjoint representation*, Section 3, and
-Ehrig--Tubbenhauer, *Algebraic properties of zigzag algebras*, Section 2.
+See Huerfano--Khovanov, _A category for the adjoint representation_, Section 3, and
+Ehrig--Tubbenhauer, _Algebraic properties of zigzag algebras_, Section 2.
 -/
 
 public section
@@ -96,8 +100,8 @@ variable [Finite V]
 
 /-! ### The corners of a zigzag algebra -/
 
-/-- Cutting an element of the zigzag relation quotient down to the corner at `(i, j)`, that is,
-multiplying it by `e_i` on the left and by `e_j` on the right. -/
+/-- Cutting an element of the zigzag relation quotient down to the corner at $`(i, j)`, that is,
+multiplying it by $`e_i` on the left and by $`e_j` on the right. -/
 noncomputable def zigzagCornerMap (i j : V) :
     nonisolatedZigzagQuotient k G →ₗ[k] nonisolatedZigzagQuotient k G :=
   LinearMap.mulLeftRight k (zigzagVertexIdempotent k G i, zigzagVertexIdempotent k G j)
@@ -108,14 +112,14 @@ theorem zigzagCornerMap_apply (i j : V) (x : nonisolatedZigzagQuotient k G) :
       zigzagVertexIdempotent k G i * x * zigzagVertexIdempotent k G j :=
   LinearMap.mulLeftRight_apply _ _ _
 
-/-- **The corner `e_i Z e_j` of a zigzag algebra**, as a `k`-submodule of the relation quotient:
-the elements which `e_i` fixes on the left and `e_j` fixes on the right. -/
+/-- *The corner $`e_i Z e_j` of a zigzag algebra*, as a {lean}`k`-submodule of the relation
+quotient: the elements which $`e_i` fixes on the left and $`e_j` fixes on the right. -/
 noncomputable def zigzagCorner (i j : V) :
     Submodule k (nonisolatedZigzagQuotient k G) :=
   cornerSubmodule k (zigzagVertexIdempotent k G i) (zigzagVertexIdempotent k G j)
 
-/-- Membership in the corner `e_i Z e_j`: an element belongs to it exactly when multiplying it by
-`e_i` on the left and by `e_j` on the right fixes it. -/
+/-- Membership in the corner $`e_i Z e_j`: an element belongs to it exactly when multiplying it by
+$`e_i` on the left and by $`e_j` on the right fixes it. -/
 @[simp]
 theorem mem_zigzagCorner_iff {i j : V} {x : nonisolatedZigzagQuotient k G} :
     x ∈ zigzagCorner k G i j ↔
@@ -123,7 +127,7 @@ theorem mem_zigzagCorner_iff {i j : V} {x : nonisolatedZigzagQuotient k G} :
   mem_cornerSubmodule_iff k (zigzagMk_vertexIdempotent_mul_self k G i)
     (zigzagMk_vertexIdempotent_mul_self k G j)
 
-/-- The corner `e_i Z e_j` sits inside the vertex projective `Z e_j`. -/
+/-- The corner $`e_i Z e_j` sits inside the vertex projective $`Z e_j`. -/
 theorem mem_zigzagProjective_of_mem_zigzagCorner {i j : V}
     {x : nonisolatedZigzagQuotient k G} (hx : x ∈ zigzagCorner k G i j) :
     x ∈ zigzagProjective k G j := by
@@ -132,31 +136,31 @@ theorem mem_zigzagProjective_of_mem_zigzagCorner {i j : V}
   rw [mul_assoc, zigzagMk_vertexIdempotent_mul_self]
   exact (mem_zigzagCorner_iff k G).1 hx
 
-/-- The vertex idempotent at `i` lies in the corner at `(i, i)`. -/
+/-- The vertex idempotent at {lean}`i` lies in the corner at $`(i, i)`. -/
 theorem zigzagVertexIdempotent_mem_zigzagCorner (i : V) :
     zigzagVertexIdempotent k G i ∈ zigzagCorner k G i i := by
   rw [mem_zigzagCorner_iff]
   simp only [zigzagVertexIdempotent, zigzagMk_vertexIdempotent_mul_self]
 
-/-- The arrow of a dart lies in the corner at `(head, tail)`: in the later-factor-first convention
-the arrow of `d` is fixed on the left by the idempotent at the head of `d` and on the right by the
-idempotent at its tail. -/
+/-- The arrow of a dart lies in the corner at $`(\operatorname{head}, \operatorname{tail})`: in the
+later-factor-first convention the arrow of {lean}`d` is fixed on the left by the idempotent at the
+head of {lean}`d` and on the right by the idempotent at its tail. -/
 theorem zigzagMk_ofArrow_mem_zigzagCorner (d : G.Dart) :
     zigzagMk k G (ofArrow (arrow G d.adj)) ∈ zigzagCorner k G d.snd d.fst := by
   rw [mem_zigzagCorner_iff]
   simp only [zigzagVertexIdempotent, zigzagMk_vertexIdempotent_mul_ofArrow,
     zigzagMk_ofArrow_mul_vertexIdempotent]
 
-/-- The volume class at `i` lies in the corner at `(i, i)`. -/
+/-- The volume class at {lean}`i` lies in the corner at $`(i, i)`. -/
 theorem zigzagVolume_mem_zigzagCorner (i : V) :
     zigzagVolume k G i ∈ zigzagCorner k G i i := by
   rw [mem_zigzagCorner_iff]
   simp only [zigzagVertexIdempotent, zigzagMk_vertexIdempotent_mul_zigzagVolume,
     zigzagVolume_mul_zigzagMk_vertexIdempotent]
 
-/-- **The vertex projective `Z e_j` is the sum of the corners `e_i Z e_j`.** Cutting the
-vertex-arrow-volume basis down by `e_j` leaves the idempotent `e_j`, the arrows leaving `j`, and
-the volume class `x_j`, and each of them lies in one corner. -/
+/-- *The vertex projective $`Z e_j` is the sum of the corners $`e_i Z e_j`.* Cutting the
+vertex-arrow-volume basis down by $`e_j` leaves the idempotent $`e_j`, the arrows leaving {lean}`j`,
+and the volume class $`x_j`, and each of them lies in one corner. -/
 theorem restrictScalars_zigzagProjective_eq_iSup_zigzagCorner (j : V) :
     Submodule.restrictScalars k (zigzagProjective k G j) = ⨆ i, zigzagCorner k G i j := by
   refine le_antisymm (fun x hx => ?_) (iSup_le fun i _ hy =>
@@ -202,7 +206,7 @@ theorem restrictScalars_zigzagProjective_eq_iSup_zigzagCorner (j : V) :
 
 /-! ### The graded corners -/
 
-/-- **The degree-`n` part of the corner `e_i Z e_j`** for the path-length grading of the zigzag
+/-- *The degree-{lean}`n` part of the corner $`e_i Z e_j`* for the path-length grading of the zigzag
 relation quotient. -/
 noncomputable def zigzagGradedCorner (i j : V) (n : ℕ) :
     Submodule k (nonisolatedZigzagQuotient k G) :=
@@ -235,7 +239,7 @@ private theorem zigzagGradedCorner_le_span_image {i j : V} {n : ℕ}
   rw [← hx, ← Submodule.map_span]
   exact Submodule.mem_map_of_mem hgrade
 
-/-- **The degree-zero corner at a vertex is spanned by its idempotent.** -/
+/-- *The degree-zero corner at a vertex is spanned by its idempotent.* -/
 theorem zigzagGradedCorner_zero_self_eq_span (i : V) :
     zigzagGradedCorner k G i i 0 = Submodule.span k {zigzagVertexIdempotent k G i} := by
   refine le_antisymm ?_ ?_
@@ -254,7 +258,7 @@ theorem zigzagGradedCorner_zero_self_eq_span (i : V) :
     exact ⟨zigzagVertexIdempotent_mem_zigzagCorner k G i,
       zigzagMk_mem_zigzagGrade k G (PathAlgebra.vertexIdempotent_mem_grade_zero _)⟩
 
-/-- **The degree-zero corner between distinct vertices vanishes.** -/
+/-- *The degree-zero corner between distinct vertices vanishes.* -/
 theorem zigzagGradedCorner_zero_eq_bot_of_ne {i j : V} (h : i ≠ j) :
     zigzagGradedCorner k G i j 0 = ⊥ := by
   refine le_antisymm ?_ bot_le
@@ -270,8 +274,8 @@ theorem zigzagGradedCorner_zero_eq_bot_of_ne {i j : V} (h : i ≠ j) :
       zigzagMk_vertexIdempotent_mul_vertexIdempotent_of_ne k G (Ne.symm hv), zero_mul]
     exact Submodule.zero_mem _
 
-/-- **The degree-one corner over an edge is spanned by the arrow crossing it.** The corner at
-`(i, j)` sees the arrow which starts at `j` and ends at `i`. -/
+/-- *The degree-one corner over an edge is spanned by the arrow crossing it.* The corner at
+$`(i, j)` sees the arrow which starts at {lean}`j` and ends at {lean}`i`. -/
 theorem zigzagGradedCorner_one_eq_span_of_adj {i j : V} (h : G.Adj j i) :
     zigzagGradedCorner k G i j 1 = Submodule.span k {zigzagMk k G (ofArrow (arrow G h))} := by
   refine le_antisymm ?_ ?_
@@ -294,7 +298,7 @@ theorem zigzagGradedCorner_one_eq_span_of_adj {i j : V} (h : G.Adj j i) :
     exact ⟨zigzagMk_ofArrow_mem_zigzagCorner k G ⟨(j, i), h⟩,
       zigzagMk_mem_zigzagGrade k G (PathAlgebra.ofArrow_mem_grade_one _)⟩
 
-/-- **The degree-one corner over a nonedge vanishes.** -/
+/-- *The degree-one corner over a nonedge vanishes.* -/
 theorem zigzagGradedCorner_one_eq_bot_of_not_adj {i j : V} (h : ¬G.Adj j i) :
     zigzagGradedCorner k G i j 1 = ⊥ := by
   refine le_antisymm ?_ bot_le
@@ -311,7 +315,7 @@ theorem zigzagGradedCorner_one_eq_bot_of_not_adj {i j : V} (h : ¬G.Adj j i) :
       zigzagMk_vertexIdempotent_mul_ofArrow_of_ne k G e hi, zero_mul]
     exact Submodule.zero_mem _
 
-/-- **The degree-two corner at a vertex is spanned by its volume class.** -/
+/-- *The degree-two corner at a vertex is spanned by its volume class.* -/
 theorem zigzagGradedCorner_two_self_eq_span (i : V) :
     zigzagGradedCorner k G i i 2 = Submodule.span k {zigzagVolume k G i} := by
   refine le_antisymm ?_ ?_
@@ -331,7 +335,7 @@ theorem zigzagGradedCorner_two_self_eq_span (i : V) :
     rw [zigzagGrade_two_eq_span_range_zigzagVolume]
     exact Submodule.subset_span ⟨i, rfl⟩
 
-/-- **The degree-two corner between distinct vertices vanishes.** -/
+/-- *The degree-two corner between distinct vertices vanishes.* -/
 theorem zigzagGradedCorner_two_eq_bot_of_ne {i j : V} (h : i ≠ j) :
     zigzagGradedCorner k G i j 2 = ⊥ := by
   refine le_antisymm ?_ bot_le
@@ -347,7 +351,8 @@ theorem zigzagGradedCorner_two_eq_bot_of_ne {i j : V} (h : i ≠ j) :
       zigzagMk_vertexIdempotent_mul_zigzagVolume_of_ne k G (Ne.symm hv), zero_mul]
     exact Submodule.zero_mem _
 
-/-- **Every corner of degree at least three vanishes**, because the whole degree-`n` piece does. -/
+/-- *Every corner of degree at least three vanishes*, because the whole degree-{lean}`n` piece does.
+-/
 theorem zigzagGradedCorner_eq_bot_of_three_le (i j : V) {n : ℕ} (hn : 3 ≤ n) :
     zigzagGradedCorner k G i j n = ⊥ := by
   rw [zigzagGradedCorner, zigzagGrade_eq_bot_of_three_le k G hn, inf_bot_eq]
@@ -376,8 +381,8 @@ theorem finrank_zigzagGradedCorner_two_of_ne {i j : V} (h : i ≠ j) :
     Module.finrank k (zigzagGradedCorner k G i j 2) = 0 := by
   rw [zigzagGradedCorner_two_eq_bot_of_ne k G h, finrank_bot]
 
-/-- **The graded Cartan entries vanish in every degree at least three**: this is what makes the
-truncated sum defining `TauCeti.zigzagGradedCartanMatrix` lose nothing. -/
+/-- *The graded Cartan entries vanish in every degree at least three*: this is what makes the
+truncated sum defining {forward}`TauCeti.zigzagGradedCartanMatrix` lose nothing. -/
 theorem finrank_zigzagGradedCorner_of_three_le (i j : V) {n : ℕ} (hn : 3 ≤ n) :
     Module.finrank k (zigzagGradedCorner k G i j n) = 0 := by
   rw [zigzagGradedCorner_eq_bot_of_three_le k G i j hn, finrank_bot]
@@ -400,10 +405,10 @@ theorem finrank_zigzagGradedCorner_two_self_of_adj {i j : V} (h : G.Adj i j) :
 
 /-! ### The graded Cartan matrix -/
 
-/-- **The graded Cartan matrix of a zigzag algebra**: the entry at `(i, j)` is the graded dimension
-`∑_n dim_k (e_i Z e_j)_n q^n` of the corner at `(i, j)`, a polynomial in the internal degree `q`.
-The sum is truncated below degree three, which by
-`TauCeti.finrank_zigzagGradedCorner_of_three_le` discards only zeros. -/
+/-- *The graded Cartan matrix of a zigzag algebra*: the entry at $`(i, j)` is the graded dimension
+$`\sum_n \dim_k (e_i Z e_j)_n q^n` of the corner at $`(i, j)`, a polynomial in the internal degree
+$`q`. The sum is truncated below degree three, which by
+{name}`TauCeti.finrank_zigzagGradedCorner_of_three_le` discards only zeros. -/
 noncomputable def zigzagGradedCartanMatrix : Matrix V V ℤ[X] :=
   Matrix.of fun i j =>
     ∑ n ∈ Finset.range 3, (Module.finrank k (zigzagGradedCorner k G i j n) : ℤ[X]) * X ^ n
@@ -416,7 +421,7 @@ theorem zigzagGradedCartanMatrix_apply_eq_sum (i j : V) :
   rw [zigzagGradedCartanMatrix, Matrix.of_apply, Finset.sum_range_succ, Finset.sum_range_succ,
     Finset.sum_range_one, pow_zero, mul_one, pow_one]
 
-/-- **The graded Cartan entry away from the diagonal and from the edges vanishes.** -/
+/-- *The graded Cartan entry away from the diagonal and from the edges vanishes.* -/
 theorem zigzagGradedCartanMatrix_apply_of_ne_of_not_adj {i j : V} (hne : i ≠ j)
     (h : ¬G.Adj i j) : zigzagGradedCartanMatrix k G i j = 0 := by
   rw [zigzagGradedCartanMatrix_apply_eq_sum, finrank_zigzagGradedCorner_zero_of_ne k G hne,
@@ -425,7 +430,7 @@ theorem zigzagGradedCartanMatrix_apply_of_ne_of_not_adj {i j : V} (hne : i ≠ j
   push_cast
   ring
 
-/-- **The diagonal graded Cartan entry at a vertex with a neighbour is `1 + q²`**: the vertex
+/-- *The diagonal graded Cartan entry at a vertex with a neighbour is $`1 + q^2`*: the vertex
 idempotent in degree zero and the volume class in degree two. -/
 theorem zigzagGradedCartanMatrix_apply_self_of_adj {i j : V} (h : G.Adj i j) :
     zigzagGradedCartanMatrix k G i i = 1 + X ^ 2 := by
@@ -435,7 +440,7 @@ theorem zigzagGradedCartanMatrix_apply_self_of_adj {i j : V} (h : G.Adj i j) :
   push_cast
   ring
 
-/-- **The graded Cartan entry over an edge is `q`**: the single arrow crossing it. -/
+/-- *The graded Cartan entry over an edge is $`q`*: the single arrow crossing it. -/
 theorem zigzagGradedCartanMatrix_apply_of_adj {i j : V} (h : G.Adj i j) :
     zigzagGradedCartanMatrix k G i j = X := by
   have hne : i ≠ j := G.ne_of_adj h
@@ -463,7 +468,7 @@ section EvaluationAtZero
 
 variable [DecidableEq V]
 
-/-- **At `q = 0` the graded Cartan matrix is the identity matrix.** Only the degree-zero vertex
+/-- *At $`q = 0` the graded Cartan matrix is the identity matrix.* Only the degree-zero vertex
 idempotents survive this specialization. -/
 @[simp]
 theorem zigzagGradedCartanMatrix_map_eval_zero [Finite V] :
@@ -478,8 +483,8 @@ theorem zigzagGradedCartanMatrix_map_eval_zero [Finite V] :
 
 variable [Fintype V]
 
-/-- **The determinant of a finite zigzag graded Cartan matrix is a nonzero polynomial.** Its
-value at `q = 0` is the determinant of the identity matrix, hence `1`. -/
+/-- *The determinant of a finite zigzag graded Cartan matrix is a nonzero polynomial.* Its
+value at $`q = 0` is the determinant of the identity matrix, hence $`1`. -/
 theorem det_zigzagGradedCartanMatrix_ne_zero :
     (zigzagGradedCartanMatrix k G).det ≠ 0 := by
   intro hzero
@@ -506,8 +511,8 @@ section Decidable
 
 variable [Finite V] [DecidableEq V] [DecidableRel G.Adj]
 
-/-- **The entrywise graded Cartan formula.** The diagonal entries are `1 + q²`, the entries over an
-edge are `q`, and all the others vanish. -/
+/-- *The entrywise graded Cartan formula.* The diagonal entries are $`1 + q^2`, the entries over an
+edge are $`q`, and all the others vanish. -/
 theorem zigzagGradedCartanMatrix_apply (i j : V) :
     zigzagGradedCartanMatrix k G i j =
       (if i = j then 1 + X ^ 2 else 0) + if G.Adj i j then X else 0 := by
@@ -520,7 +525,7 @@ theorem zigzagGradedCartanMatrix_apply (i j : V) :
     · rw [zigzagGradedCartanMatrix_apply_of_adj k G h, ite_eq_left h]
     · rw [zigzagGradedCartanMatrix_apply_of_ne_of_not_adj k G hne h, ite_eq_right h]
 
-/-- **The graded Cartan matrix of a zigzag algebra is `(1 + q²) I + q A_G`.** -/
+/-- *The graded Cartan matrix of a zigzag algebra is $`(1 + q^2) I + q A_G`.* -/
 theorem zigzagGradedCartanMatrix_eq :
     zigzagGradedCartanMatrix k G =
       (1 + X ^ 2 : ℤ[X]) • (1 : Matrix V V ℤ[X]) + (X : ℤ[X]) • G.adjMatrix ℤ[X] := by
@@ -529,7 +534,7 @@ theorem zigzagGradedCartanMatrix_eq :
     Matrix.smul_apply, Matrix.one_apply, SimpleGraph.adjMatrix_apply]
   split_ifs <;> simp
 
-/-- **At `q = 1` the graded Cartan matrix is the ungraded one**, `2I + A_G`. -/
+/-- *At $`q = 1` the graded Cartan matrix is the ungraded one*, $`2I + A_G`. -/
 theorem zigzagGradedCartanMatrix_map_eval_one :
     (zigzagGradedCartanMatrix k G).map (eval 1) =
       (2 : ℤ) • (1 : Matrix V V ℤ) + G.adjMatrix ℤ := by
@@ -538,7 +543,7 @@ theorem zigzagGradedCartanMatrix_map_eval_one :
     Matrix.smul_apply, Matrix.one_apply, SimpleGraph.adjMatrix_apply]
   split_ifs <;> simp
 
-/-- **At `q = -1` the graded Cartan matrix is the generalized Cartan matrix `2I - A_G`** of the
+/-- *At $`q = -1` the graded Cartan matrix is the generalized Cartan matrix $`2I - A_G`* of the
 graph. -/
 theorem zigzagGradedCartanMatrix_map_eval_neg_one :
     (zigzagGradedCartanMatrix k G).map (eval (-1)) =
@@ -554,7 +559,7 @@ section Sum
 
 variable [Fintype V]
 
-/-- **The column sums of the ungraded Cartan matrix are `2 + deg(j)`.** -/
+/-- *The column sums of the ungraded Cartan matrix are $`2 + \deg(j)`.* -/
 theorem sum_eval_one_zigzagGradedCartanMatrix [DecidableRel G.Adj] (j : V) :
     ∑ i, eval 1 (zigzagGradedCartanMatrix k G i j) = 2 + (G.degree j : ℤ) := by
   classical
@@ -574,9 +579,9 @@ theorem sum_eval_one_zigzagGradedCartanMatrix [DecidableRel G.Adj] (j : V) :
     Finset.sum_ite_eq' (Finset.univ : Finset V) j fun _ => (2 : ℤ), hdeg,
     ite_eq_left (Finset.mem_univ j)]
 
-/-- **The column sums of the ungraded Cartan matrix are the dimensions of the vertex
-projectives.** The vertex projective `Z e_j` is the sum of the corners `e_i Z e_j` over the
-vertices `i`, and this is that decomposition read in dimensions. -/
+/-- *The column sums of the ungraded Cartan matrix are the dimensions of the vertex
+projectives.* The vertex projective $`Z e_j` is the sum of the corners $`e_i Z e_j` over the
+vertices $`i`, and this is that decomposition read in dimensions. -/
 theorem sum_eval_one_zigzagGradedCartanMatrix_eq_finrank_zigzagProjective (j : V) :
     ∑ i, eval 1 (zigzagGradedCartanMatrix k G i j) =
       (Module.finrank k (zigzagProjective k G j) : ℤ) := by

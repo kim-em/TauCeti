@@ -7,66 +7,72 @@ module
 
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.Rescale
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Skew.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gauge equivalence of skew-zigzag parameters
 
-A skew-zigzag parameter labels each ordered pair of incident edges of a simple graph `G` by the
+A skew-zigzag parameter labels each ordered pair of incident edges of a simple graph $`G` by the
 unit-valued ratio between the two backtracks they carry, and the associated relation quotient
-imposes `backtrack(h) = ratio(h,h') • backtrack(h')`. Rescaling every arrow of the doubled quiver
-by a unit is an automorphism of the doubled path algebra which fixes the vertex idempotents, so it
-carries one skew presentation to another. This file identifies the induced change of parameters and
-proves that it does not change the presented algebra.
+imposes
+$`\operatorname{backtrack}(h) = \operatorname{ratio}(h,h') \cdot \operatorname{backtrack}(h')`.
+Rescaling every arrow of the doubled quiver by a unit is an automorphism of the doubled path algebra
+which fixes the vertex idempotents, so it carries one skew presentation to another. This file
+identifies the induced change of parameters and proves that it does not change the presented
+algebra.
 
-Rescaling by a labelling `u` multiplies the backtrack along an edge by the *backtrack scale*
-`u(h) * u(h*)`, the product of the labels of the two orientations of that edge; the scale is
+Rescaling by a labelling $`u` multiplies the backtrack along an edge by the _backtrack scale_
+$`u(h) \cdot u(h^*)`, the product of the labels of the two orientations of that edge; the scale is
 therefore a function of the underlying unoriented edge. The parameter is changed by
 
-```text
+```
 (c.gauge u).ratio h h' = c.ratio h h' * (backtrackScale u h' / backtrackScale u h),
 ```
 
 which is again reflexive, inverse-symmetric, and a multiplicative cocycle. Two parameters related
 this way present isomorphic algebras, the isomorphism being the arrow rescaling itself, so gauge
 equivalence is a genuine equivalence relation on parameters through which the presented algebra
-factors. Specializing to the constant parameter `1`, which presents the ordinary zigzag relation
+factors. Specializing to the constant parameter $`1`, which presents the ordinary zigzag relation
 quotient, a gauge-trivial parameter presents the ordinary zigzag algebra.
 
 ## Main definitions
 
-* `TauCeti.DoubledQuiver.backtrackScale`: the factor by which an arrow rescaling multiplies the
-  backtrack along an edge.
-* `TauCeti.SkewZigzagParameter.gauge`: the gauge transform of a skew-zigzag parameter.
-* the `MulAction` instance on `TauCeti.SkewZigzagParameter`: gauge transforms as an action of the
-  pointwise group of unit-valued arrow labellings.
-* `TauCeti.SkewZigzagParameter.IsGaugeEquivalent`: the gauge equivalence relation on parameters,
-  the orbit relation of that action.
+* {forward}`TauCeti.DoubledQuiver.backtrackScale`: the factor by which an arrow rescaling multiplies
+  the backtrack along an edge.
+* {forward}`TauCeti.SkewZigzagParameter.gauge`: the gauge transform of a skew-zigzag parameter.
+* the {name}`MulAction` instance on {name}`TauCeti.SkewZigzagParameter`: gauge transforms as an
+  action of the pointwise group of unit-valued arrow labellings.
+* {forward}`TauCeti.SkewZigzagParameter.IsGaugeEquivalent`: the gauge equivalence relation on
+  parameters, the orbit relation of that action.
 
 ## Main results
 
-* `TauCeti.DoubledQuiver.backtrackScale_symm`: the backtrack scale depends only on the unoriented
-  edge.
-* `TauCeti.SkewZigzagParameter.isGaugeEquivalent_iff`: gauge equivalence in existential form.
-* `TauCeti.SkewZigzagParameter.IsGaugeEquivalent.equivalence`: gauge equivalence is an equivalence
-  relation.
-* `TauCeti.SkewZigzagParameter.gauge_eq_mul_gauge_one`: a gauge transform multiplies a parameter
-  by the gauge transform of the constant parameter.
-* `TauCeti.SkewZigzagParameter.isGaugeEquivalent_iff_isGaugeEquivalent_one_div`: two parameters are
-  gauge equivalent exactly when their quotient is gauge trivial.
-* `TauCeti.SkewZigzagParameter.isGaugeEquivalent_one_iff_exists_ratio_eq_div`: a parameter is
-  gauge trivial exactly when its ratios are quotients of a symmetric edge scale.
-* `TauCeti.skewZigzagQuotientGaugeEquiv`: **gauge independence**, a gauge transform of a parameter
-  presents an isomorphic algebra.
-* `TauCeti.nonempty_algEquiv_nonisolatedZigzagQuotient_of_isGaugeEquivalent_one`: a gauge-trivial
-  parameter presents the ordinary zigzag relation quotient.
+* {forward}`TauCeti.DoubledQuiver.backtrackScale_symm`: the backtrack scale depends only on the
+  unoriented edge.
+* {forward}`TauCeti.SkewZigzagParameter.isGaugeEquivalent_iff`: gauge equivalence in existential
+  form.
+* {forward}`TauCeti.SkewZigzagParameter.IsGaugeEquivalent.equivalence`: gauge equivalence is an
+  equivalence relation.
+* {forward}`TauCeti.SkewZigzagParameter.gauge_eq_mul_gauge_one`: a gauge transform multiplies a
+  parameter by the gauge transform of the constant parameter.
+* {forward}`TauCeti.SkewZigzagParameter.isGaugeEquivalent_iff_isGaugeEquivalent_one_div`: two
+  parameters are gauge equivalent exactly when their quotient is gauge trivial.
+* {forward}`TauCeti.SkewZigzagParameter.isGaugeEquivalent_one_iff_exists_ratio_eq_div`: a parameter
+  is gauge trivial exactly when its ratios are quotients of a symmetric edge scale.
+* {forward}`TauCeti.skewZigzagQuotientGaugeEquiv`: *gauge independence*, a gauge transform of a
+  parameter presents an isomorphic algebra.
+* {forward}`TauCeti.nonempty_algEquiv_nonisolatedZigzagQuotient_of_isGaugeEquivalent_one`: a
+  gauge-trivial parameter presents the ordinary zigzag relation quotient.
 
 ## References
 
-C. Couture, *Skew-Zigzag Algebras*, Section 4, https://arxiv.org/abs/1509.08405, which sets up the
+C. Couture, _Skew-Zigzag Algebras_, Section 4, https://arxiv.org/abs/1509.08405, which sets up the
 gauge relation on skew parameters and its cohomological classification.
 
 The gauge isomorphism of relation quotients follows
-`TauCeti.RepresentationTheory.Quiver.Preprojective.Gauge`.
+{module -checked}`TauCeti.RepresentationTheory.Quiver.Preprojective.Gauge`.
 -/
 
 public section
@@ -87,9 +93,9 @@ section Scale
 
 variable {M : Type*} [Mul M]
 
-/-- The **backtrack scale** of a labelling `u` of the arrows of a doubled quiver along an edge: the
-product of the labels of the two orientations of that edge. Rescaling by `u` multiplies the
-backtrack along the edge by this factor. -/
+/-- The *backtrack scale* of a labelling {lean}`u` of the arrows of a doubled quiver along an edge:
+the product of the labels of the two orientations of that edge. Rescaling by {lean}`u` multiplies
+the backtrack along the edge by this factor. -/
 def backtrackScale (u : ∀ ⦃x y : DoubledQuiver G⦄, (x ⟶ y) → M) {i j : V} (h : G.Adj i j) : M :=
   u (arrow G h) * u (arrow G h.symm)
 
@@ -116,7 +122,7 @@ section ScaleComm
 
 variable {M : Type*} [CommMonoid M]
 
-/-- **The backtrack scale is a function of the unoriented edge**: it is unchanged by reversing the
+/-- *The backtrack scale is a function of the unoriented edge*: it is unchanged by reversing the
 adjacency indexing it. -/
 theorem backtrackScale_symm (u : ∀ ⦃x y : DoubledQuiver G⦄, (x ⟶ y) → M) {i j : V}
     (h : G.Adj i j) : backtrackScale G u h.symm = backtrackScale G u h :=
@@ -130,7 +136,7 @@ section Rescale
 
 variable (k : Type w) [CommSemiring k] [Finite V]
 
-/-- **Rescaling multiplies a backtrack element by its backtrack scale**: the backtrack element is
+/-- *Rescaling multiplies a backtrack element by its backtrack scale*: the backtrack element is
 the product of an arrow with its reverse, and rescaling multiplies each of the two by its own
 label. -/
 theorem rescale_backtrackElem (u : ∀ ⦃x y : DoubledQuiver G⦄, (x ⟶ y) → k) {i j : V}
@@ -149,9 +155,9 @@ namespace SkewZigzagParameter
 
 variable {k : Type w} [CommMonoid k] {V : Type u} {G : SimpleGraph V}
 
-/-- The **gauge transform** of a skew-zigzag parameter by a unit-valued labelling `u` of the arrows
-of the doubled quiver: each ratio is multiplied by the ratio of the two backtrack scales it
-compares. This is exactly the change of parameters produced by rescaling the arrows by `u`. -/
+/-- The *gauge transform* of a skew-zigzag parameter by a unit-valued labelling {lean}`u` of the
+arrows of the doubled quiver: each ratio is multiplied by the ratio of the two backtrack scales it
+compares. This is exactly the change of parameters produced by rescaling the arrows by {lean}`u`. -/
 def gauge (c : SkewZigzagParameter k G) (u : ∀ ⦃x y : DoubledQuiver G⦄, (x ⟶ y) → kˣ) :
     SkewZigzagParameter k G where
   ratio _ _ _ h h' := c.ratio h h' * (backtrackScale G u h' / backtrackScale G u h)
@@ -184,13 +190,13 @@ theorem gauge_congr (c : SkewZigzagParameter k G)
   rw [gauge_ratio, gauge_ratio, backtrackScale, backtrackScale, backtrackScale, backtrackScale,
     hu, hu, hu, hu]
 
-/-- **Gauging by the constant labelling one changes nothing.** -/
+/-- *Gauging by the constant labelling one changes nothing.* -/
 @[simp]
 theorem gauge_one (c : SkewZigzagParameter k G) : c.gauge (fun _ _ _ => 1) = c := by
   ext i j j' a b
   rw [gauge_ratio, backtrackScale, backtrackScale, one_mul, div_self', mul_one]
 
-/-- **Gauge transforms compose by multiplying labellings.** -/
+/-- *Gauge transforms compose by multiplying labellings.* -/
 theorem gauge_gauge (c : SkewZigzagParameter k G)
     (u u' : ∀ ⦃x y : DoubledQuiver G⦄, (x ⟶ y) → kˣ) :
     (c.gauge u).gauge u' = c.gauge (fun _ _ e => u e * u' e) := by
@@ -199,7 +205,7 @@ theorem gauge_gauge (c : SkewZigzagParameter k G)
   simp only [backtrackScale]
   rw [mul_mul_mul_comm (u (arrow G b)), mul_mul_mul_comm (u (arrow G a))]
 
-/-- **The defining identity of the gauge transform**: multiplying a gauged ratio by the backtrack
+/-- *The defining identity of the gauge transform*: multiplying a gauged ratio by the backtrack
 scale of its first edge gives the original ratio times the backtrack scale of its second edge. This
 is the scalar identity behind gauge independence of the presented algebra: it equates the two ways
 of rescaling the backtrack relator of a pair of incident edges. -/
@@ -210,7 +216,7 @@ theorem backtrackScale_mul_gauge_ratio (c : SkewZigzagParameter k G)
       c.ratio h h' * backtrackScale G u h' := by
   rw [gauge_ratio, mul_left_comm, mul_div_cancel]
 
-/-- **Gauging by the pointwise inverse labelling undoes a gauge transform.** -/
+/-- *Gauging by the pointwise inverse labelling undoes a gauge transform.* -/
 @[simp]
 theorem gauge_gauge_inv (c : SkewZigzagParameter k G)
     (u : ∀ ⦃x y : DoubledQuiver G⦄, (x ⟶ y) → kˣ) :
@@ -220,9 +226,9 @@ theorem gauge_gauge_inv (c : SkewZigzagParameter k G)
 
 /-! ### The gauge action and gauge equivalence -/
 
-/-- **Gauge transforms are an action** of the pointwise group of unit-valued arrow labellings on
-skew-zigzag parameters: `gauge_one` and `gauge_gauge` are its two axioms. Gauge equivalence is the
-orbit relation of this action. -/
+/-- *Gauge transforms are an action* of the pointwise group of unit-valued arrow labellings on
+skew-zigzag parameters: {name}`gauge_one` and {name}`gauge_gauge` are its two axioms. Gauge
+equivalence is the orbit relation of this action. -/
 instance : MulAction (∀ ⦃x y : DoubledQuiver G⦄, (x ⟶ y) → kˣ) (SkewZigzagParameter k G) where
   smul u c := c.gauge u
   one_smul := gauge_one
@@ -234,13 +240,13 @@ instance : MulAction (∀ ⦃x y : DoubledQuiver G⦄, (x ⟶ y) → kˣ) (SkewZ
 theorem smul_eq_gauge (u : ∀ ⦃x y : DoubledQuiver G⦄, (x ⟶ y) → kˣ)
     (c : SkewZigzagParameter k G) : u • c = c.gauge u := (rfl)
 
-/-- Two skew-zigzag parameters are **gauge equivalent** when one is a gauge transform of the other,
+/-- Two skew-zigzag parameters are *gauge equivalent* when one is a gauge transform of the other,
 that is, when rescaling the arrows of the doubled quiver by units carries the first presentation to
 the second. This is the orbit relation of the gauge action. -/
 def IsGaugeEquivalent (c c' : SkewZigzagParameter k G) : Prop :=
   MulAction.orbitRel (∀ ⦃x y : DoubledQuiver G⦄, (x ⟶ y) → kˣ) (SkewZigzagParameter k G) c' c
 
-/-- **Gauge equivalence in existential form**: a gauging labelling carrying the first parameter to
+/-- *Gauge equivalence in existential form*: a gauging labelling carrying the first parameter to
 the second. -/
 theorem isGaugeEquivalent_iff {c c' : SkewZigzagParameter k G} :
     c.IsGaugeEquivalent c' ↔
@@ -264,20 +270,20 @@ theorem IsGaugeEquivalent.trans {c c' c'' : SkewZigzagParameter k G}
     (h : IsGaugeEquivalent c c') (h' : IsGaugeEquivalent c' c'') : IsGaugeEquivalent c c'' :=
   Setoid.trans' _ h' h
 
-/-- **Gauge equivalence of skew-zigzag parameters is an equivalence relation.** -/
+/-- *Gauge equivalence of skew-zigzag parameters is an equivalence relation.* -/
 theorem IsGaugeEquivalent.equivalence :
     Equivalence (IsGaugeEquivalent (k := k) (G := G)) :=
   ⟨IsGaugeEquivalent.refl, IsGaugeEquivalent.symm, IsGaugeEquivalent.trans⟩
 
-/-- **A gauge transform multiplies a parameter by the gauge transform of the constant
-parameter.** -/
+/-- *A gauge transform multiplies a parameter by the gauge transform of the constant
+parameter.* -/
 theorem gauge_eq_mul_gauge_one (c : SkewZigzagParameter k G)
     (u : ∀ ⦃x y : DoubledQuiver G⦄, (x ⟶ y) → kˣ) :
     c.gauge u = c * (1 : SkewZigzagParameter k G).gauge u := by
   ext i j j' h h'
   simp only [gauge_ratio, mul_ratio, one_ratio, one_mul]
 
-/-- **Two parameters are gauge equivalent exactly when their quotient is gauge trivial.** -/
+/-- *Two parameters are gauge equivalent exactly when their quotient is gauge trivial.* -/
 theorem isGaugeEquivalent_iff_isGaugeEquivalent_one_div {c c' : SkewZigzagParameter k G} :
     c.IsGaugeEquivalent c' ↔ IsGaugeEquivalent 1 (c' / c) := by
   rw [isGaugeEquivalent_iff, isGaugeEquivalent_iff]
@@ -305,9 +311,9 @@ private theorem backtrackScale_orientedLabelling (s : ∀ ⦃i j : V⦄, G.Adj i
   · exact absurd h (G.irrefl)
   · rw [ite_eq_right (asymm hji), ite_eq_left hji, one_mul, ← hs h]
 
-/-- **A parameter is gauge trivial exactly when its ratios are quotients of a symmetric edge
-scale**: a unit `s` on each edge, independent of its orientation, with
-`ratio(h, h') = s h / s h'` for every two edges `h`, `h'` at a common vertex. -/
+/-- *A parameter is gauge trivial exactly when its ratios are quotients of a symmetric edge
+scale*: a unit $`s` on each edge, independent of its orientation, with
+$`\operatorname{ratio}(h, h') = s(h) / s(h')` for every two edges $`h`, $`h'` at a common vertex. -/
 theorem isGaugeEquivalent_one_iff_exists_ratio_eq_div {c : SkewZigzagParameter k G} :
     IsGaugeEquivalent 1 c ↔ ∃ s : ∀ ⦃i j : V⦄, G.Adj i j → kˣ,
       (∀ ⦃i j : V⦄ (h : G.Adj i j), s h.symm = s h) ∧
@@ -364,8 +370,8 @@ open SkewZigzagParameter
 
 variable (k : Type w) [CommRing k] {V : Type u} (G : SimpleGraph V) [Finite V]
 
-/-- **Rescaling by a unit labelling carries the skew relators of a parameter into the relation ideal
-of its gauge transform**: a path relator is multiplied by its path weight, and the backtrack
+/-- *Rescaling by a unit labelling carries the skew relators of a parameter into the relation ideal
+of its gauge transform*: a path relator is multiplied by its path weight, and the backtrack
 relator of a pair of incident edges is multiplied by the backtrack scale at the first of them. -/
 private theorem skewZigzagMk_rescale_eq_zero (c c' : SkewZigzagParameter k G)
     (u : ∀ ⦃x y : DoubledQuiver G⦄, (x ⟶ y) → kˣ) (hc : c' = c.gauge u)
@@ -405,7 +411,7 @@ private theorem skewZigzagQuotientRescaleHom_skewZigzagMk (c c' : SkewZigzagPara
       = skewZigzagMk k G c' (rescale (fun _ _ e => ((u e : kˣ) : k)) x) :=
   skewZigzagLift_skewZigzagMk k G c _ _ x
 
-/-- **Gauge independence of the skew-zigzag relation quotient.** A parameter and its gauge transform
+/-- *Gauge independence of the skew-zigzag relation quotient.* A parameter and its gauge transform
 present isomorphic algebras: the isomorphism is the arrow rescaling by the gauging units, which
 fixes every vertex idempotent and multiplies each oriented edge by its unit. -/
 noncomputable def skewZigzagQuotientGaugeEquiv (c c' : SkewZigzagParameter k G)
@@ -422,7 +428,7 @@ noncomputable def skewZigzagQuotientGaugeEquiv (c c' : SkewZigzagParameter k G)
         skewZigzagQuotientRescaleHom_skewZigzagMk, AlgHom.id_apply,
         rescale_rescale_of_mul_eq_one _ _ (fun _ _ e => Units.inv_mul (u e)) x]))
 
-/-- **The gauge isomorphism is the arrow rescaling**: on an arbitrary quotient representative it
+/-- *The gauge isomorphism is the arrow rescaling*: on an arbitrary quotient representative it
 rescales and then takes the class in the gauged quotient. -/
 @[simp]
 theorem skewZigzagQuotientGaugeEquiv_skewZigzagMk (c c' : SkewZigzagParameter k G)
@@ -445,7 +451,7 @@ theorem skewZigzagQuotientGaugeEquiv_symm_skewZigzagMk
   rw [skewZigzagQuotientGaugeEquiv]
   exact skewZigzagQuotientRescaleHom_skewZigzagMk k G c' c _ _ x
 
-/-- **Gauge equivalent parameters present isomorphic algebras.** -/
+/-- *Gauge equivalent parameters present isomorphic algebras.* -/
 theorem nonempty_algEquiv_skewZigzagQuotient_of_isGaugeEquivalent
     {c c' : SkewZigzagParameter k G} (h : c.IsGaugeEquivalent c') :
     Nonempty (skewZigzagQuotient k G c ≃ₐ[k] skewZigzagQuotient k G c') := by
@@ -460,7 +466,7 @@ section One
 
 variable (k : Type w) [CommRing k] {V : Type u} (G : SimpleGraph V) [Finite V]
 
-/-- **A gauge-trivial skew-zigzag parameter presents the ordinary zigzag algebra.** Gauge
+/-- *A gauge-trivial skew-zigzag parameter presents the ordinary zigzag algebra.* Gauge
 equivalence is symmetric, so this is the comparison for every parameter in the gauge class of the
 constant one. -/
 theorem nonempty_algEquiv_nonisolatedZigzagQuotient_of_isGaugeEquivalent_one

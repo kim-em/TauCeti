@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Algebra.Homology.Additive
 public import Mathlib.RepresentationTheory.Rep.Res
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Underlying module complexes of representations
@@ -16,7 +19,7 @@ representations. The differentials are intertwining maps, so these actions are c
 For a noncommutative monoid they need not be morphisms of representations.
 
 Restriction of a representation changes only its action. The isomorphism
-`HomologicalComplex.repResForget₂Iso` identifies the underlying module complexes before
+{forward}`HomologicalComplex.repResForget₂Iso` identifies the underlying module complexes before
 and after restriction, naturally in maps of complexes.
 -/
 
@@ -92,7 +95,7 @@ theorem repResForget₂Iso_def :
         (H := forget₂ (Rep k H) (ModuleCat k)) (Iso.refl _) c).app D :=
   (rfl)
 
-/-- The underlying-module identification `repResForget₂Iso` is natural in morphisms of
+/-- The underlying-module identification {name}`repResForget₂Iso` is natural in morphisms of
 representation complexes. -/
 @[reassoc]
 theorem repResForget₂Iso_hom_naturality {D₁ D₂ : HomologicalComplex (Rep.{w} k H) c}

@@ -8,6 +8,9 @@ module
 public import TauCeti.RepresentationTheory.RepresentationRing.Basic
 public import TauCeti.RepresentationTheory.GrothendieckGroup.FDRep
 import TauCeti.RepresentationTheory.Maschke
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Green ring and exact Grothendieck ring in the Maschke case
@@ -17,12 +20,13 @@ sequence of finite-dimensional representations splits. Consequently the canonica
 from the Green ring to the exact Grothendieck ring is an isomorphism of rings. This permits
 computations with direct sums and tensor products to be used with exact-sequence relations.
 
-`repRingEquivExactK0` identifies the two rings and sends the split class of a representation
-to its exact class. No algebraic-closure or characteristic-zero hypothesis is needed.
+{forward (full := TauCeti.repRingEquivExactK0)}`repRingEquivExactK0` identifies the two rings and
+sends the split class of a representation to its exact class. No algebraic-closure or
+characteristic-zero hypothesis is needed.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, Springer GTM 42 (1977),
+* J.-P. Serre, _Linear Representations of Finite Groups_, Springer GTM 42 (1977),
   Chapter 1 (Maschke's theorem) and §14.1 (the Grothendieck ring).
 -/
 

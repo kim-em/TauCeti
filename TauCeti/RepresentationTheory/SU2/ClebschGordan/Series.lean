@@ -11,62 +11,82 @@ public import TauCeti.RepresentationTheory.SU2.WignerSmallD.Jacobi
 import TauCeti.Algebra.BigOperators.Finset.Range
 import TauCeti.Algebra.BigOperators.Finset.SumComm
 import TauCeti.RepresentationTheory.SU2.MatrixElement.Orthogonality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Clebsch–Gordan series
 
-The product of two matrix elements of the unitary models of `SU(2)` of spins `j₁ = d₁ / 2` and
-`j₂ = d₂ / 2` is a combination of the matrix elements of the spins `j ≤ j₁ + j₂`, with products
-of two Clebsch–Gordan coefficients as weights. Taking traces gives the Clebsch–Gordan series of
-the characters, integrating against a third matrix element gives the product of two 3-j
-symbols, and restricting to the zonal matrix elements gives the linearization of products of
-Legendre polynomials.
+The product of two matrix elements of the unitary models of $`\operatorname{SU}(2)` of spins
+$`j_1 = d_1 / 2` and $`j_2 = d_2 / 2` is a combination of the matrix elements of the spins
+$`j \le j_1 + j_2`, with products of two Clebsch–Gordan coefficients as weights. Taking traces gives
+the Clebsch–Gordan series of the characters, integrating against a third matrix element gives the
+product of two 3-j symbols, and restricting to the zonal matrix elements gives the linearization of
+products of Legendre polynomials.
 
 ## Main results
 
-* `TauCeti.SU2.matrixElement_mul_matrixElement`: the Clebsch–Gordan series
-  `D^{j₁}_{m₁'m₁} D^{j₂}_{m₂'m₂} = Σ (j₁ m₁' j₂ m₂' | j m') D^j_{m'm} (j₁ m₁ j₂ m₂ | j m)`
-  [Edmonds, (4.3.1)], summed over `j ≤ j₁ + j₂`, `m'` and `m`.
-* `TauCeti.SU2.wignerSmallD_mul_wignerSmallD`: the same series for the functions `d^j_{m'm}`.
-* `TauCeti.SU2.character_mul_character`: `χ_{j₁} χ_{j₂} = Σ_j χ_j` over the admissible `j`
-  [Wawrzyńczyk, (8.7.2)].
-* `TauCeti.SU2.integral_matrixElement_mul_mul_conj`: for the Haar probability measure,
-  `∫ D^{j₁}_{m₁'m₁} D^{j₂}_{m₂'m₂} conj D^{j₃}_{m₃'m₃}` is the product of two Clebsch–Gordan
-  coefficients divided by `2j₃ + 1` [Wawrzyńczyk, (8.7.8)].
-* `TauCeti.SU2.integral_matrixElement_mul_mul`: for the Haar probability measure,
-  `∫ D^{j₁}_{m₁'m₁} D^{j₂}_{m₂'m₂} D^{j₃}_{m₃'m₃} = (j₁ j₂ j₃; m₁' m₂' m₃') (j₁ j₂ j₃; m₁ m₂ m₃)`
-  [Edmonds, (4.6.2)].
-* `TauCeti.SU2.jacobi_mul_jacobi`: `P_{l₁} P_{l₂} = Σ_l (2l + 1) (l₁ l₂ l; 0 0 0)² P_l` for the
-  Legendre polynomials `P_l = P_l^{(0,0)}` (DLMF 34.3.19).
+* {forward}`TauCeti.SU2.matrixElement_mul_matrixElement`: the Clebsch–Gordan series
+  $`D^{j_1}_{m_1'm_1} D^{j_2}_{m_2'm_2} = \Sigma (j_1 m_1' j_2 m_2' | j m') D^j_{m'm} (j_1 m_1 j_2 m_2 | j m)`
+  \[Edmonds, (4.3.1)\], summed over $`j \le j_1 + j_2`, $`m'` and $`m`.
+* {forward}`TauCeti.SU2.wignerSmallD_mul_wignerSmallD`: the same series for the functions
+  $`d^j_{m'm}`.
+* {forward}`TauCeti.SU2.character_mul_character`: $`\chi_{j_1} \chi_{j_2} = \Sigma_j \chi_j` over
+  the admissible $`j` \[Wawrzyńczyk, (8.7.2)\].
+* {forward}`TauCeti.SU2.integral_matrixElement_mul_mul_conj`: for the Haar probability measure,
+  $`\int D^{j_1}_{m_1'm_1} D^{j_2}_{m_2'm_2} \overline{D^{j_3}_{m_3'm_3}}` is the product of two
+  Clebsch–Gordan coefficients divided by $`2j_3 + 1` \[Wawrzyńczyk, (8.7.8)\].
+* {forward}`TauCeti.SU2.integral_matrixElement_mul_mul`: for the Haar probability measure,
+  $`\int D^{j_1}_{m_1'm_1} D^{j_2}_{m_2'm_2} D^{j_3}_{m_3'm_3} = (j_1\, j_2\, j_3; m_1'\, m_2'\, m_3') (j_1\, j_2\, j_3; m_1\, m_2\, m_3)`
+  \[Edmonds, (4.6.2)\].
+* {forward}`TauCeti.SU2.jacobi_mul_jacobi`:
+  $`P_{l_1} P_{l_2} = \sum_l (2l + 1) (l_1\, l_2\, l; 0\, 0\, 0)^2 P_l` for the Legendre polynomials
+  $`P_l = P_l^{(0,0)}` (DLMF 34.3.19).
 
 ## Implementation notes
 
-The series is the matrix coefficient of `ContRepresentation.tprod` between two product basis
-vectors: the second is expanded in the coupled basis (`tmul_single_eq_sum_coupledVector`), each
-coupled vector transforms as a standard basis vector (`tprod_coupledVector`), and its product
-coordinates are the Clebsch–Gordan coefficients. The integral of three matrix elements follows by
-writing the third as a signed conjugate (`conj_matrixElement`) and using Schur orthogonality.
+The series is the matrix coefficient of {name}`ContRepresentation.tprod` between two product basis
+vectors: the second is expanded in the coupled basis
+({name (full := TauCeti.SU2.tmul_single_eq_sum_coupledVector)}`tmul_single_eq_sum_coupledVector`),
+each coupled vector transforms as a standard basis vector
+({name (full := TauCeti.SU2.tprod_coupledVector)}`tprod_coupledVector`), and its product coordinates
+are the Clebsch–Gordan coefficients. The integral of three matrix elements follows by writing the
+third as a signed conjugate ({name (full := TauCeti.SU2.conj_matrixElement)}`conj_matrixElement`)
+and using Schur orthogonality.
 
 ## References
 
-* A. R. Edmonds, *Angular Momentum in Quantum Mechanics*, Princeton University Press, 1957,
+* A. R. Edmonds, _Angular Momentum in Quantum Mechanics_, Princeton University Press, 1957,
   (4.3.1), p. 60, and (4.6.2), p. 62.
-* N. Ja. Vilenkin, A. U. Klimyk, *Representation of Lie Groups and Special Functions*, Vol. 1,
+* N. Ja. Vilenkin, A. U. Klimyk, _Representation of Lie Groups and Special Functions_, Vol. 1,
   Kluwer, 1991, §8.2.4, (1), p. 507.
-* A. Wawrzyńczyk, *Group Representations and Special Functions*, Reidel, 1984, (8.7.2), p. 305,
+* A. Wawrzyńczyk, _Group Representations and Special Functions_, Reidel, 1984, (8.7.2), p. 305,
   and (8.7.7)–(8.7.8), p. 306.
-* NIST Digital Library of Mathematical Functions, §34.3, (34.3.19), <https://dlmf.nist.gov/34.3>.
+* NIST Digital Library of Mathematical Functions, §34.3, (34.3.19),
+  {url}`https://dlmf.nist.gov/34.3`.
 
-The statements of `matrixElement_mul_matrixElement`, `character_mul_character` and
-`integral_matrixElement_mul_mul`, with these names, follow the prior formalization lean-SFVK of
-B. Braams (<https://github.com/bjbraams/lean-SFVK>, Apache-2.0), commit `2a512fe`, file
-`SFVK/ClebschGordan/Coupling.lean`. There `character_mul_character` is proved by another route,
-through the weights of the maximal torus, and the other two are stated without proof. The Legendre
-linearization is `legendrePolynomialP_mul_legendrePolynomialP` in `SFVK/ClebschGordan/ThreeJ.lean`
-of the same commit, for the Legendre polynomial of the prior formalization lean-DLMF of B. Braams
-(<https://github.com/bjbraams/lean-DLMF>, Apache-2.0). It is deduced there from `linearization` in
-the lean-DLMF file `DLMF/WignerSymbols/LegendreProducts.lean` (commit `28bd7999`), which specializes
-the product formula of the Gegenbauer polynomials. The proofs here are new.
+The statements of
+{forward (full := TauCeti.SU2.matrixElement_mul_matrixElement)}`matrixElement_mul_matrixElement`,
+{forward (full := TauCeti.SU2.character_mul_character)}`character_mul_character` and
+{forward (full := TauCeti.SU2.integral_matrixElement_mul_mul)}`integral_matrixElement_mul_mul`, with
+these names, follow the prior formalization lean-SFVK of B. Braams
+({url}`https://github.com/bjbraams/lean-SFVK`, Apache-2.0), commit [2a512fe][leanSFVK-2a512fe], file
+[SFVK/ClebschGordan/Coupling.lean][Coupling]. There
+{forward (full := TauCeti.SU2.character_mul_character)}`character_mul_character` is proved by
+another route, through the weights of the maximal torus, and the other two are stated without proof.
+The Legendre linearization is the source's product lemma for Legendre polynomials in
+[SFVK/ClebschGordan/ThreeJ.lean][ThreeJ] of the same commit, for the Legendre polynomial of the
+prior formalization lean-DLMF of B. Braams ({url}`https://github.com/bjbraams/lean-DLMF`,
+Apache-2.0). It is deduced there from the source's linearization lemma in the lean-DLMF file
+[DLMF/WignerSymbols/LegendreProducts.lean][LegendreProducts] (commit [28bd7999][leanDLMF-28bd799]),
+which specializes the product formula of the Gegenbauer polynomials. The proofs here are new.
+
+[leanSFVK-2a512fe]: https://github.com/bjbraams/lean-SFVK/tree/2a512fe0a4ca428354d567c630a2df45d4d2f742
+[Coupling]: https://github.com/bjbraams/lean-SFVK/blob/2a512fe0a4ca428354d567c630a2df45d4d2f742/SFVK/ClebschGordan/Coupling.lean
+[ThreeJ]: https://github.com/bjbraams/lean-SFVK/blob/2a512fe0a4ca428354d567c630a2df45d4d2f742/SFVK/ClebschGordan/ThreeJ.lean
+[LegendreProducts]: https://github.com/bjbraams/lean-DLMF/blob/28bd799902e10f02828e7b59a27fb5d6f5b23c14/DLMF/WignerSymbols/LegendreProducts.lean
+[leanDLMF-28bd799]: https://github.com/bjbraams/lean-DLMF/tree/28bd799902e10f02828e7b59a27fb5d6f5b23c14
 -/
 
 noncomputable section
@@ -80,9 +100,9 @@ namespace TauCeti.SU2
 
 /-! ### The Clebsch–Gordan series of the matrix elements -/
 
-/-- **The Clebsch–Gordan series** [Edmonds, (4.3.1); Wawrzyńczyk, (8.7.7)]:
-`D^{j₁}_{m₁'m₁} D^{j₂}_{m₂'m₂} = Σ_{j m' m} (j₁ m₁' j₂ m₂' | j m') D^j_{m'm} (j₁ m₁ j₂ m₂ | j m)`,
-summed over all `j ≤ j₁ + j₂`; the terms of the inadmissible `j` vanish. -/
+/-- *The Clebsch–Gordan series* \[Edmonds, (4.3.1); Wawrzyńczyk, (8.7.7)\]:
+$`D^{j_1}_{m_1'm_1} D^{j_2}_{m_2'm_2} = \sum_{j, m', m} (j_1 m_1' j_2 m_2' | j m') D^j_{m'm} (j_1 m_1 j_2 m_2 | j m)`,
+summed over all $`j \le j_1 + j_2`; the terms of the inadmissible $`j` vanish. -/
 theorem matrixElement_mul_matrixElement (d₁ d₂ : ℕ) (a₁ b₁ : Fin (d₁ + 1))
     (a₂ b₂ : Fin (d₂ + 1)) (g : SU2) :
     matrixElement d₁ a₁ b₁ g * matrixElement d₂ a₂ b₂ g =
@@ -111,10 +131,10 @@ theorem matrixElement_mul_matrixElement (d₁ d₂ : ℕ) (a₁ b₁ : Fin (d₁
     push_cast
     ring
 
-/-- **The Clebsch–Gordan series of the functions `d^j_{m'm}`**, the restriction of
-`matrixElement_mul_matrixElement` to the middle Euler factor:
-`d^{j₁}_{m₁'m₁}(β) d^{j₂}_{m₂'m₂}(β) = Σ_{j m' m} (j₁ m₁' j₂ m₂' | j m') d^j_{m'm}(β)
-(j₁ m₁ j₂ m₂ | j m)`. For an index out of range both sides are `0`. -/
+/-- *The Clebsch–Gordan series of the functions $`d^j_{m'm}`*, the restriction of
+{name}`matrixElement_mul_matrixElement` to the middle Euler factor:
+$`d^{j_1}_{m_1'm_1}(\beta) d^{j_2}_{m_2'm_2}(\beta) = \sum_{j m' m} (j_1 m_1' j_2 m_2' | j m') d^j_{m'm}(\beta) (j_1 m_1 j_2 m_2 | j m)`.
+For an index out of range both sides are $`0`. -/
 theorem wignerSmallD_mul_wignerSmallD (d₁ d₂ a₁ b₁ a₂ b₂ : ℕ) (β : ℝ) :
     wignerSmallD d₁ a₁ b₁ β * wignerSmallD d₂ a₂ b₂ β =
       ∑ d ∈ range (d₁ + d₂ + 1), ∑ k ∈ range (d + 1), ∑ l ∈ range (d + 1),
@@ -141,9 +161,9 @@ theorem wignerSmallD_mul_wignerSmallD (d₁ d₂ a₁ b₁ a₂ b₂ : ℕ) (β 
 
 /-! ### Characters -/
 
-/-- **The Clebsch–Gordan series of the characters** [Wawrzyńczyk, (8.7.2)]:
-`χ_{j₁} χ_{j₂} = Σ_j χ_j`, the sum over the admissible `j`, that is over
-`j = |j₁ - j₂|, |j₁ - j₂| + 1, …, j₁ + j₂`. -/
+/-- *The Clebsch–Gordan series of the characters* \[Wawrzyńczyk, (8.7.2)\]:
+$`\chi_{j_1} \chi_{j_2} = \sum_j \chi_j`, the sum over the admissible $`j`, that is over
+$`j = |j_1 - j_2|, |j_1 - j_2| + 1, \ldots, j_1 + j_2`. -/
 theorem character_mul_character (d₁ d₂ : ℕ) (g : SU2) :
     (∑ i, matrixElement d₁ i i g) * (∑ i, matrixElement d₂ i i g) =
       ∑ d ∈ (range (d₁ + d₂ + 1)).filter (IsTriad d₁ d₂), ∑ i : Fin (d + 1),
@@ -167,10 +187,10 @@ theorem character_mul_character (d₁ d₂ : ℕ) (g : SU2) :
 
 /-! ### Integrals of three matrix elements -/
 
-/-- **The integral of two matrix elements against a conjugate one** [Wawrzyńczyk, (8.7.8);
-Vilenkin–Klimyk, §8.2.4, (1)]: for the Haar probability measure,
-`∫ D^{j₁}_{m₁'m₁} D^{j₂}_{m₂'m₂} conj D^{j₃}_{m₃'m₃} dg
-= (j₁ m₁' j₂ m₂' | j₃ m₃') (j₁ m₁ j₂ m₂ | j₃ m₃) / (2j₃ + 1)`. -/
+/-- *The integral of two matrix elements against a conjugate one* \[Wawrzyńczyk, (8.7.8);
+Vilenkin–Klimyk, §8.2.4, (1)\]: for the Haar probability measure,
+$`\int D^{j_1}_{m_1'm_1} D^{j_2}_{m_2'm_2} \overline{D^{j_3}_{m_3'm_3}} \, dg = (j_1 m_1' j_2 m_2' | j_3 m_3') (j_1 m_1 j_2 m_2 | j_3 m_3) / (2j_3 + 1)`.
+-/
 theorem integral_matrixElement_mul_mul_conj (d₁ d₂ d₃ : ℕ) (a₁ b₁ : Fin (d₁ + 1))
     (a₂ b₂ : Fin (d₂ + 1)) (a₃ b₃ : Fin (d₃ + 1)) :
     ∫ g, matrixElement d₁ a₁ b₁ g * matrixElement d₂ a₂ b₂ g * conj (matrixElement d₃ a₃ b₃ g)
@@ -210,9 +230,11 @@ theorem integral_matrixElement_mul_mul_conj (d₁ d₂ d₃ : ℕ) (a₁ b₁ : 
       push_cast
       ring
 
-/-- **The integral of three matrix elements** [Edmonds, (4.6.2)]: for the Haar probability
-measure, `∫ D^{j₁}_{m₁'m₁} D^{j₂}_{m₂'m₂} D^{j₃}_{m₃'m₃} dg` is the product of the 3-j symbols
-`(j₁ j₂ j₃; m₁' m₂' m₃') (j₁ j₂ j₃; m₁ m₂ m₃)`. -/
+/-- *The integral of three matrix elements* \[Edmonds, (4.6.2)\]: for the Haar probability
+measure, $`\int D^{j_1}_{m_1'm_1} D^{j_2}_{m_2'm_2} D^{j_3}_{m_3'm_3} \, dg` is the product of
+the 3-j symbols
+$`\begin{pmatrix} j_1 & j_2 & j_3 \\ m_1' & m_2' & m_3' \end{pmatrix} \begin{pmatrix} j_1 & j_2 & j_3 \\ m_1 & m_2 & m_3 \end{pmatrix}`
+-/
 theorem integral_matrixElement_mul_mul (d₁ d₂ d₃ : ℕ) (a₁ b₁ : Fin (d₁ + 1))
     (a₂ b₂ : Fin (d₂ + 1)) (a₃ b₃ : Fin (d₃ + 1)) :
     ∫ g, matrixElement d₁ a₁ b₁ g * matrixElement d₂ a₂ b₂ g * matrixElement d₃ a₃ b₃ g
@@ -243,10 +265,10 @@ theorem integral_matrixElement_mul_mul (d₁ d₂ d₃ : ℕ) (a₁ b₁ : Fin (
 
 /-! ### Legendre polynomials -/
 
-/-- **Linearization of products of Legendre polynomials** (DLMF 34.3.19):
-`P_{l₁} P_{l₂} = Σ_l (2l + 1) (l₁ l₂ l; 0 0 0)² P_l`, the sum over `l ≤ l₁ + l₂`, for the Legendre
-polynomials `P_l = P_l^{(0,0)}`; the terms with `l` outside `|l₁ - l₂| ≤ l` or with `l₁ + l₂ + l`
-odd vanish. -/
+/-- *Linearization of products of Legendre polynomials* (DLMF 34.3.19):
+$`P_{l_1} P_{l_2} = \sum_l (2l + 1) (l_1\, l_2\, l; 0\, 0\, 0)^2 P_l`, the sum over
+$`l \le l_1 + l_2`, for the Legendre polynomials $`P_l = P_l^{(0,0)}`; the terms with $`l` outside
+$`|l_1 - l_2| \le l` or with $`l_1 + l_2 + l` odd vanish. -/
 theorem jacobi_mul_jacobi (l₁ l₂ : ℕ) :
     Polynomial.jacobi (0 : ℝ) 0 l₁ * Polynomial.jacobi (0 : ℝ) 0 l₂ =
       ∑ l ∈ range (l₁ + l₂ + 1),

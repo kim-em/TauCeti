@@ -7,49 +7,57 @@ module
 
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.Basic
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vertices, oriented edges, and backtracks in a doubled path algebra
 
-For a simple graph `G`, the zigzag relation quotient is obtained from the path algebra of
-`TauCeti.DoubledQuiver G` by relations among length-two paths and by killing longer paths.
-This file names the short paths and their path-algebra elements, and computes their products.
+For a simple graph $`G`, the zigzag relation quotient is obtained from the path algebra of
+{forward_lean}`TauCeti.DoubledQuiver G` by relations among length-two paths and by killing longer
+paths. This file names the short paths and their path-algebra elements, and computes their products.
 The public zigzag algebra uses a separate dual-numbers convention on isolated vertices.
 
 A length-one path is the arrow of an adjacency, and a length-two path from a vertex back to itself
-is a *backtrack*: it leaves along an edge and returns along the same edge. The two decomposition
+is a _backtrack_: it leaves along an edge and returns along the same edge. The two decomposition
 results below show that these are the only short paths, so that the zigzag relations, which are
 imposed on length-two paths, can be enumerated by adjacencies.
 
-Products are computed in Tau Ceti's *later-factor-first* convention: for a path `a` from `i` to `j`
-the vertex idempotents satisfy `e_j * a = a = a * e_i`, and traversing `h : G.Adj i j` and then
-returning is the product `ofArrow (arrow G h.symm) * ofArrow (arrow G h)`.
+Products are computed in Tau Ceti's _later-factor-first_ convention: for a path $`a` from $`i` to
+$`j` the vertex idempotents satisfy $`e_j \cdot a = a = a \cdot e_i`, and traversing
+{lean}`fun {V : Type} (G : SimpleGraph V) (i j : V) (h : G.Adj i j) => h` and then returning is the
+product
+$`\operatorname{ofArrow}(\operatorname{arrow}(G, h^{-1})) \cdot \operatorname{ofArrow}(\operatorname{arrow}(G, h))`
+(with $`h^{-1}` the reversed edge).
 
 ## Main definitions
 
-* `TauCeti.DoubledQuiver.arrowPath`: the length-one path along an adjacency.
-* `TauCeti.DoubledQuiver.backtrackPath`: the length-two path leaving along an edge and returning.
-* `TauCeti.DoubledQuiver.backtrackElem`: the path-algebra element of a backtrack.
+* {forward}`TauCeti.DoubledQuiver.arrowPath`: the length-one path along an adjacency.
+* {forward}`TauCeti.DoubledQuiver.backtrackPath`: the length-two path leaving along an edge and
+  returning.
+* {forward}`TauCeti.DoubledQuiver.backtrackElem`: the path-algebra element of a backtrack.
 
 ## Main results
 
-* `TauCeti.DoubledQuiver.exists_eq_comp_arrowPath` and
-  `TauCeti.DoubledQuiver.exists_eq_backtrackPath`: every length-two path is a composite of two
-  arrows, and every length-two path returning to its source is a backtrack.
-* `TauCeti.DoubledQuiver.isChain_map_vertices`: the vertices of a path of the doubled quiver form
-  a walk of the graph.
-* `TauCeti.DoubledQuiver.ofArrow_symm_mul_ofArrow`: a backtrack element is the product of an arrow
-  with its reverse.
-* the corner identities `TauCeti.DoubledQuiver.vertexIdempotent_mul_backtrackElem`,
-  `TauCeti.DoubledQuiver.backtrackElem_mul_vertexIdempotent`, and their vanishing counterparts
-  (including `TauCeti.DoubledQuiver.vertexIdempotent_mul_ofArrow_of_ne` and
-  `TauCeti.DoubledQuiver.ofArrow_mul_vertexIdempotent_of_ne`).
-* `TauCeti.DoubledQuiver.linearIndependent_vertexIdempotent_ofArrow_backtrackElem`: the vertex
-  idempotents, the oriented-edge elements, and the backtrack elements are linearly independent.
+* {forward}`TauCeti.DoubledQuiver.exists_eq_comp_arrowPath` and
+  {forward}`TauCeti.DoubledQuiver.exists_eq_backtrackPath`: every length-two path is a composite of
+  two arrows, and every length-two path returning to its source is a backtrack.
+* {forward}`TauCeti.DoubledQuiver.isChain_map_vertices`: the vertices of a path of the doubled
+  quiver form a walk of the graph.
+* {forward}`TauCeti.DoubledQuiver.ofArrow_symm_mul_ofArrow`: a backtrack element is the product of
+  an arrow with its reverse.
+* the corner identities {forward}`TauCeti.DoubledQuiver.vertexIdempotent_mul_backtrackElem`,
+  {forward}`TauCeti.DoubledQuiver.backtrackElem_mul_vertexIdempotent`, and their vanishing
+  counterparts (including {forward}`TauCeti.DoubledQuiver.vertexIdempotent_mul_ofArrow_of_ne` and
+  {forward}`TauCeti.DoubledQuiver.ofArrow_mul_vertexIdempotent_of_ne`).
+* {forward}`TauCeti.DoubledQuiver.linearIndependent_vertexIdempotent_ofArrow_backtrackElem`: the
+  vertex idempotents, the oriented-edge elements, and the backtrack elements are linearly
+  independent.
 
 ## References
 
-See Huerfano--Khovanov, *A category for the adjoint representation*, Section 3.
+See Huerfano--Khovanov, _A category for the adjoint representation_, Section 3.
 -/
 
 public section
@@ -77,8 +85,8 @@ theorem arrowPath_eq_toPath {i j : V} (h : G.Adj i j) :
 @[simp]
 theorem length_arrowPath {i j : V} (h : G.Adj i j) : (arrowPath G h).length = 1 := (rfl)
 
-/-- The backtrack at `i` along an edge to `j`: the length-two path which traverses the edge and
-returns along it. -/
+/-- The backtrack at {lean}`i` along an edge to {lean}`j`: the length-two path which traverses the
+edge and returns along it. -/
 def backtrackPath {i j : V} (h : G.Adj i j) : _root_.Quiver.Path (vertex G i) (vertex G i) :=
   (arrowPath G h).comp (arrowPath G h.symm)
 
@@ -136,7 +144,7 @@ theorem exists_eq_backtrackPath {i : V} (p : _root_.Quiver.Path (vertex G i) (ve
 
 /-! ### Vertices of paths of a doubled quiver -/
 
-/-- **The vertices of a path of a doubled quiver form a walk of the graph.** -/
+/-- *The vertices of a path of a doubled quiver form a walk of the graph.* -/
 theorem isChain_map_vertices {a b : DoubledQuiver G} (p : _root_.Quiver.Path a b) :
     (p.vertices.map (vertexEquiv G).symm).IsChain G.Adj := by
   induction p with
@@ -162,8 +170,8 @@ section Algebra
 
 variable (k : Type w) [Semiring k]
 
-/-- The path-algebra element of the backtrack at `i` along an edge to `j`. Its class in the
-zigzag relation quotient is the volume at `i`, independent of the chosen incident edge. -/
+/-- The path-algebra element of the backtrack at {lean}`i` along an edge to {lean}`j`. Its class in
+the zigzag relation quotient is the volume at {lean}`i`, independent of the chosen incident edge. -/
 noncomputable def backtrackElem {i j : V} (h : G.Adj i j) : pathAlgebra k (DoubledQuiver G) :=
   ofPath ⟨vertex G i, vertex G i, backtrackPath G h⟩
 
@@ -289,7 +297,7 @@ private theorem shortPathIndex_injective : Function.Injective (shortPathIndex G)
 
 /-- The vertex idempotents, the oriented-edge elements, and the backtrack elements are linearly
 independent in the path algebra of a doubled quiver: they are distinct basis paths, of lengths
-`0`, `1`, and `2` respectively. -/
+$`0`, $`1`, and $`2` respectively. -/
 theorem linearIndependent_vertexIdempotent_ofArrow_backtrackElem
     (k : Type w) [Semiring k] :
     LinearIndependent k

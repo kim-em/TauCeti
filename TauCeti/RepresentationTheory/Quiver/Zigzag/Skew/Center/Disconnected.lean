@@ -8,13 +8,15 @@ module
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Skew.Center.Basic
 public import Mathlib.LinearAlgebra.Basis.Prod
 
+set_option doc.verso true
+
 /-!
 # Centers of disconnected skew-zigzag algebras
 
 For a finite simple graph without isolated vertices, the center of its skew-zigzag relation
 quotient has one basis vector for each connected component and one for each vertex. The former
 is the sum of the vertex idempotents on that component, and the latter is a chosen backtrack
-volume. Thus the center is free of rank `|π₀(G)| + |V|`, independently of the skew parameter.
+volume. Thus the center is free of rank $`|\pi_0(G)| + |V|`, independently of the skew parameter.
 
 The coordinate equivalence below separates component-constant degree-zero coefficients from
 arbitrary volume coefficients. It is a linear equivalence, not an algebra equivalence with a
@@ -24,12 +26,12 @@ for this relation quotient. The empty graph is allowed.
 
 ## References
 
-* C. Couture, *Skew-Zigzag Algebras*, Section 3, https://arxiv.org/abs/1509.08405.
-* R. S. Huerfano and M. Khovanov, *A category for the adjoint representation*, Section 3,
+* C. Couture, _Skew-Zigzag Algebras_, Section 3, https://arxiv.org/abs/1509.08405.
+* R. S. Huerfano and M. Khovanov, _A category for the adjoint representation_, Section 3,
   https://arxiv.org/abs/math/0002060.
 
 The construction uses the centrality criterion and vertex–arrow–volume basis from
-`TauCeti.RepresentationTheory.Quiver.Zigzag.Skew.Center.Basic`.
+{module}`TauCeti.RepresentationTheory.Quiver.Zigzag.Skew.Center.Basic`.
 -/
 
 public section

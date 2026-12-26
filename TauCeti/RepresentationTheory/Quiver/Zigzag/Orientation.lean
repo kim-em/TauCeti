@@ -14,6 +14,9 @@ public import TauCeti.RepresentationTheory.Quiver.Zigzag.Basic
 public import TauCeti.RepresentationTheory.Quiver.Acyclic.Basic
 public import TauCeti.RepresentationTheory.Quiver.Symmetrify
 import Mathlib.Combinatorics.Quiver.Cast
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orienting a simple graph and recovering its doubled quiver
@@ -29,47 +32,52 @@ one convenient witness that every graph admits an orientation.
 
 ## Main definitions
 
-* `TauCeti.DoubledQuiver.Orientation`: a choice of one dart from each reversed pair.
-* `TauCeti.DoubledQuiver.Orientation.ofLinearOrder`: orient every edge from its smaller endpoint
-  to its larger endpoint.
-* `TauCeti.DoubledQuiver.Orientation.comap`: pull an orientation back along a graph homomorphism.
-  It is functorial (`comap_id`, `comap_comp`).
-* `TauCeti.DoubledQuiver.Orientation.sumDartEquiv`: every dart is a chosen dart or the reversal
-  of one, so a sum over the darts splits into the chosen darts and their reversals
-  (`TauCeti.DoubledQuiver.Orientation.sum_add_sum_symm`).
-* `TauCeti.DoubledQuiver.Orientation.edgeEquiv`: the chosen darts correspond to the edges, so an
-  orientation has as many darts as the graph has edges
-  (`TauCeti.DoubledQuiver.Orientation.card_carrier`).
-* `SimpleGraph.Coloring.sourceSink`: direct every edge toward the `true` endpoint of a
-  two-colouring.
-* `TauCeti.DoubledQuiver.OrientedQuiver`: the quiver of the chosen darts.
-* `TauCeti.DoubledQuiver.OrientedQuiver.homEquiv`: its arrows over a pair of graph vertices are
-  exactly the adjacency proofs whose dart the orientation selects.
-* `TauCeti.DoubledQuiver.OrientedQuiver.underlyingGraphIso`: the graph underlying the oriented
-  quiver is the graph itself.
-* `TauCeti.DoubledQuiver.OrientedQuiver.map`: a graph homomorphism that sends chosen darts to
-  chosen darts maps one oriented quiver to the other. It is functorial (`map_id`, `map_comp`) and
-  commutes with `forget` (`map_comp_forget`).
-* `TauCeti.DoubledQuiver.OrientedQuiver.card_hom_ofLinearOrder`,
-  `TauCeti.DoubledQuiver.OrientedQuiver.lt_of_path_of_length_pos_ofLinearOrder`,
-  `TauCeti.DoubledQuiver.OrientedQuiver.le_of_path_ofLinearOrder`, and
-  `TauCeti.DoubledQuiver.OrientedQuiver.isAcyclic_ofLinearOrder`: arrow counts, path monotonicity,
-  and acyclicity for the linear-order orientation.
-* `TauCeti.DoubledQuiver.OrientedQuiver.card_symmetrify_hom`: symmetrifying an orientation
+* {forward}`TauCeti.DoubledQuiver.Orientation`: a choice of one dart from each reversed pair.
+* {forward}`TauCeti.DoubledQuiver.Orientation.ofLinearOrder`: orient every edge from its smaller
+  endpoint to its larger endpoint.
+* {forward}`TauCeti.DoubledQuiver.Orientation.comap`: pull an orientation back along a graph
+  homomorphism. It is functorial
+  ({forward (full := TauCeti.DoubledQuiver.Orientation.comap_id)}`comap_id`,
+  {forward (full := TauCeti.DoubledQuiver.Orientation.comap_comp)}`comap_comp`).
+* {forward}`TauCeti.DoubledQuiver.Orientation.sumDartEquiv`: every dart is a chosen dart or the
+  reversal of one, so a sum over the darts splits into the chosen darts and their reversals
+  ({forward}`TauCeti.DoubledQuiver.Orientation.sum_add_sum_symm`).
+* {forward}`TauCeti.DoubledQuiver.Orientation.edgeEquiv`: the chosen darts correspond to the edges,
+  so an orientation has as many darts as the graph has edges
+  ({forward}`TauCeti.DoubledQuiver.Orientation.card_carrier`).
+* {forward}`SimpleGraph.Coloring.sourceSink`: direct every edge toward the {name}`true` endpoint of
+  a two-colouring.
+* {forward}`TauCeti.DoubledQuiver.OrientedQuiver`: the quiver of the chosen darts.
+* {forward}`TauCeti.DoubledQuiver.OrientedQuiver.homEquiv`: its arrows over a pair of graph vertices
+  are exactly the adjacency proofs whose dart the orientation selects.
+* {forward}`TauCeti.DoubledQuiver.OrientedQuiver.underlyingGraphIso`: the graph underlying the
+  oriented quiver is the graph itself.
+* {forward}`TauCeti.DoubledQuiver.OrientedQuiver.map`: a graph homomorphism that sends chosen darts
+  to chosen darts maps one oriented quiver to the other. It is functorial
+  ({forward (full := TauCeti.DoubledQuiver.OrientedQuiver.map_id)}`map_id`,
+  {forward (full := TauCeti.DoubledQuiver.OrientedQuiver.map_comp)}`map_comp`) and commutes with
+  {forward (full := TauCeti.DoubledQuiver.OrientedQuiver.forget)}`forget`
+  ({forward (full := TauCeti.DoubledQuiver.OrientedQuiver.map_comp_forget)}`map_comp_forget`).
+* {forward}`TauCeti.DoubledQuiver.OrientedQuiver.card_hom_ofLinearOrder`,
+  {forward}`TauCeti.DoubledQuiver.OrientedQuiver.lt_of_path_of_length_pos_ofLinearOrder`,
+  {forward}`TauCeti.DoubledQuiver.OrientedQuiver.le_of_path_ofLinearOrder`, and
+  {forward}`TauCeti.DoubledQuiver.OrientedQuiver.isAcyclic_ofLinearOrder`: arrow counts, path
+  monotonicity, and acyclicity for the linear-order orientation.
+* {forward}`TauCeti.DoubledQuiver.OrientedQuiver.card_symmetrify_hom`: symmetrifying an orientation
   recovers the adjacency counts of the graph.
-* `TauCeti.DoubledQuiver.OrientedQuiver.sum_card_hom_add_card_hom_mul`: a vertex weight summed
-  against the arrow counts of an orientation in both directions is its neighbour sum, via which a
-  positive superadditive weight on the oriented quiver excludes isolated vertices
-  (`TauCeti.DoubledQuiver.OrientedQuiver.exists_adj_of_pos_two_mul_le_sum`).
-* `TauCeti.DoubledQuiver.symmetrifyMap`: the canonical prefunctor from the symmetrification of an
-  oriented graph to its doubled quiver.
-* `TauCeti.DoubledQuiver.unsymmetrifyMap`: its inverse prefunctor.
-* `TauCeti.exists_forall_exists_nonempty_reorient_hom`: a neighbour choice without mutual choices
-  gives a reorientation of any orientation with no sinks.
+* {forward}`TauCeti.DoubledQuiver.OrientedQuiver.sum_card_hom_add_card_hom_mul`: a vertex weight
+  summed against the arrow counts of an orientation in both directions is its neighbour sum, via
+  which a positive superadditive weight on the oriented quiver excludes isolated vertices
+  ({forward}`TauCeti.DoubledQuiver.OrientedQuiver.exists_adj_of_pos_two_mul_le_sum`).
+* {forward}`TauCeti.DoubledQuiver.symmetrifyMap`: the canonical prefunctor from the symmetrification
+  of an oriented graph to its doubled quiver.
+* {forward}`TauCeti.DoubledQuiver.unsymmetrifyMap`: its inverse prefunctor.
+* {forward}`TauCeti.exists_forall_exists_nonempty_reorient_hom`: a neighbour choice without mutual
+  choices gives a reorientation of any orientation with no sinks.
 
 ## References
 
-The comparison uses Mathlib's universal property `Quiver.Symmetrify.lift`.
+The comparison uses Mathlib's universal property {name}`Quiver.Symmetrify.lift`.
 -/
 
 public section
@@ -141,8 +149,8 @@ theorem mem_ofLinearOrder_iff [LinearOrder V] (d : G.Dart) :
 
 variable {G} {W : Type*} {H : SimpleGraph W}
 
-/-- The pullback of an orientation of `H` along a graph homomorphism `f : G →g H`: a dart of `G`
-is chosen exactly when its image under `f` is chosen. -/
+/-- The pullback of an orientation of {lean}`H` along a graph homomorphism $`f : G \to g H`: a dart
+of {lean}`G` is chosen exactly when its image under {lean}`f` is chosen. -/
 def comap (f : G →g H) (o : Orientation H) : Orientation G where
   carrier := {d | f.mapDart d ∈ o}
   symm_mem_iff_notMem d := by
@@ -305,7 +313,7 @@ def arrow {i j : V} (h : G.Adj i j) (ho : (⟨(i, j), h⟩ : G.Dart) ∈ o) :
 
 /-- The arrows of the oriented quiver between two graph vertices are exactly the adjacency proofs
 whose dart is selected by the orientation. This is the characteristic description of the quiver
-structure, so consumers never need to unfold the `Quiver` instance. -/
+structure, so consumers never need to unfold the {name}`Quiver` instance. -/
 def homEquiv (i j : V) :
     (vertex G o i ⟶ vertex G o j) ≃ {h : G.Adj i j // (⟨(i, j), h⟩ : G.Dart) ∈ o} where
   toFun e := ⟨e.val, e.property⟩
@@ -347,7 +355,7 @@ theorem underlyingGraph_adj_vertex {i j : V} :
     · exact .inl ⟨arrow G o h ho⟩
     · exact .inr ⟨arrow G o h.symm ((o.symm_mem_iff_notMem _).2 ho)⟩
 
-/-- The graph underlying the oriented quiver of an orientation of `G` is `G`. -/
+/-- The graph underlying the oriented quiver of an orientation of {lean}`G` is {lean}`G`. -/
 def underlyingGraphIso : G ≃g Quiver.underlyingGraph (OrientedQuiver G o) where
   toEquiv := vertexEquiv G o
   map_rel_iff' := underlyingGraph_adj_vertex G o
@@ -360,8 +368,8 @@ theorem underlyingGraphIso_apply (i : V) : underlyingGraphIso G o i = vertex G o
 theorem underlyingGraphIso_symm_vertex (i : V) : (underlyingGraphIso G o).symm (vertex G o i) = i :=
   vertexEquiv_symm_vertex G o i
 
-/-- For the linear-order orientation, there is one arrow from `i` to `j` exactly when `i < j`
-and the vertices are adjacent. -/
+/-- For the linear-order orientation, there is one arrow from {lean}`i` to {lean}`j` exactly when
+$`i < j` and the vertices are adjacent. -/
 -- Keep `Nat.card` so this statement does not depend on a choice of finiteness enumeration.
 theorem card_hom_ofLinearOrder [LinearOrder V] (i j : V) [Decidable (i < j ∧ G.Adj i j)] :
     Nat.card (vertex G (Orientation.ofLinearOrder G) i ⟶
@@ -448,9 +456,10 @@ theorem card_symmetrify_hom [DecidableRel G.Adj] (i j : V) :
   rw [TauCeti.card_symmetrify_hom, Fintype.card_eq_nat_card, Fintype.card_eq_nat_card,
     card_hom_add_card_hom G o i j]
 
-/-- **A weight on a graph read on an orientation**: for every vertex `i`, the multigraph sum
-`∑_j (#(i ⟶ j) + #(j ⟶ i)) δ_j` over the vertices of the oriented quiver is the neighbour sum
-`∑_{j ∼ i} δ_j`, since an orientation has exactly one arrow over each edge. -/
+/-- *A weight on a graph read on an orientation*: for every vertex {lean}`i`, the multigraph sum
+$`\sum_j (\#(i \longrightarrow j) + \#(j \longrightarrow i)) \delta_j` over the vertices of the
+oriented quiver is the neighbour sum $`\sum_{j \sim i} \delta_j`, since an orientation has exactly
+one arrow over each edge. -/
 theorem sum_card_hom_add_card_hom_mul [Fintype V] [DecidableRel G.Adj] {S : Type*}
     [NonAssocSemiring S] (δ : V → S) (i : V) :
     ∑ j : OrientedQuiver G o, ((Fintype.card (vertex G o i ⟶ j) +
@@ -467,11 +476,11 @@ theorem sum_card_hom_add_card_hom_mul [Fintype V] [DecidableRel G.Adj] {S : Type
   refine (hsum.trans (Fintype.sum_equiv (vertexEquiv G o) _ _ fun j => ?_)).symm
   simp only [vertexEquiv_apply, vertexEquiv_symm_vertex, hc j]
 
-/-- **A positive superadditive weight on an oriented graph excludes isolated vertices.** Let `δ`
-be a weight on the vertices of an orientation of a finite simple graph, valued in a
-non-associative semiring whose addition is ordered, positive at every vertex, with
-`2 δ_i ≤ ∑_j (#(i ⟶ j) + #(j ⟶ i)) δ_j` at every vertex of the oriented quiver. Then every vertex
-of the graph has a neighbour. -/
+/-- *A positive superadditive weight on an oriented graph excludes isolated vertices.* Let {lean}`δ`
+be a weight on the vertices of an orientation of a finite simple graph, valued in a non-associative
+semiring whose addition is ordered, positive at every vertex, with
+$`2 \delta_i \le \sum_j (\#(i \longrightarrow j) + \#(j \longrightarrow i)) \delta_j` at every
+vertex of the oriented quiver. Then every vertex of the graph has a neighbour. -/
 theorem exists_adj_of_pos_two_mul_le_sum [Finite V]
     {S : Type*} [NonAssocSemiring S] [PartialOrder S] [IsOrderedAddMonoid S]
     (δ : OrientedQuiver G o → S) (hδ : ∀ i, 0 < δ i)
@@ -515,22 +524,23 @@ section map
 variable {G} {W : Type*} {H : SimpleGraph W} (f : G →g H) {o₁ : Orientation G}
   {o₂ : Orientation H}
 
-/-- A graph homomorphism `f : G →g H` that sends each dart chosen by `o₁` to a dart chosen by
-`o₂` maps the oriented quiver of `o₁` to the oriented quiver of `o₂`, sending each vertex `v` to
-`f v`. For example, `f` maps the quiver of `o₂.comap f` to the quiver of `o₂`. -/
+/-- A graph homomorphism $`f : G \to g H` that sends each dart chosen by {lean}`o₁` to a dart chosen
+by {lean}`o₂` maps the oriented quiver of {lean}`o₁` to the oriented quiver of {lean}`o₂`, sending
+each vertex $`v` to $`f(v)`. For example, {lean}`f` maps the quiver of {lean}`o₂.comap f` to the
+quiver of {lean}`o₂`. -/
 def map (h : ∀ d ∈ o₁, f.mapDart d ∈ o₂) : OrientedQuiver G o₁ ⥤q OrientedQuiver H o₂ where
   obj i := vertex H o₂ (f ((vertexEquiv G o₁).symm i))
   map e := arrow H o₂ (f.map_adj e.val)
     (by simpa only [SimpleGraph.Hom.mapDart_apply, Prod.map_apply] using h _ e.property)
 
-/-- The prefunctor `OrientedQuiver.map f h` acts on vertices by `f`. -/
+/-- The prefunctor {lean}`OrientedQuiver.map f h` acts on vertices by {lean}`f`. -/
 @[simp]
 theorem map_obj (h : ∀ d ∈ o₁, f.mapDart d ∈ o₂) (i : OrientedQuiver G o₁) :
     (map f h).obj i = vertex H o₂ (f ((vertexEquiv G o₁).symm i)) :=
   (rfl)
 
-/-- The prefunctor `OrientedQuiver.map f h` sends the arrow of a chosen dart from `i` to `j` to the
-arrow from `f i` to `f j`. -/
+/-- The prefunctor {lean}`OrientedQuiver.map f h` sends the arrow of a chosen dart from {lean}`i` to
+{lean}`j` to the arrow from {lean}`f i` to {lean}`f j`. -/
 @[simp]
 theorem map_arrow (h : ∀ d ∈ o₁, f.mapDart d ∈ o₂) {i j : V} (hij : G.Adj i j)
     (ho : (⟨(i, j), hij⟩ : G.Dart) ∈ o₁) :
@@ -558,8 +568,8 @@ theorem map_comp {X : Type*} {I : SimpleGraph X} (g : H →g I) {o₃ : Orientat
   obtain ⟨v, rfl⟩ := (vertexEquiv G o₁).surjective i
   simp
 
-/-- Forgetting the orientations turns `OrientedQuiver.map f h` into the doubled-quiver map of
-`f`. -/
+/-- Forgetting the orientations turns {lean}`OrientedQuiver.map f h` into the doubled-quiver map of
+{lean}`f`. -/
 theorem map_comp_forget (h : ∀ d ∈ o₁, f.mapDart d ∈ o₂) :
     map f h ⋙q forget H o₂ = forget G o₁ ⋙q DoubledQuiver.map f := by
   refine Prefunctor.ext (fun i ↦ ?_) fun _ _ _ ↦ Subsingleton.elim _ _
@@ -758,9 +768,10 @@ open DoubledQuiver
 
 variable {V : Type u} {G : SimpleGraph V}
 
-/-- If `f` chooses a neighbour at every vertex of `G` with no two vertices choosing each other, then
-some reorientation of any orientation of `G` has no sinks: turning around the arrows `j ⟶ i` with
-`f i = j` leaves every vertex `u` with the outgoing arrow `u ⟶ f u`. -/
+/-- If {lean}`f` chooses a neighbour at every vertex of {lean}`G` with no two vertices choosing each
+other, then some reorientation of any orientation of {lean}`G` has no sinks: turning around the
+arrows $`j \longrightarrow i` with $`f(i) = j` leaves every vertex $`u` with the outgoing arrow
+$`u \longrightarrow f u`. -/
 theorem exists_forall_exists_nonempty_reorient_hom (o : Orientation G) {f : V → V}
     (hf : ∀ u, G.Adj u (f u) ∧ f (f u) ≠ u) :
     ∃ σ : ∀ ⦃i j : OrientedQuiver G o⦄, (i ⟶ j) → Bool,
@@ -789,8 +800,8 @@ open TauCeti.DoubledQuiver
 
 variable {V : Type*} {G : SimpleGraph V}
 
-/-- The **source--sink orientation** supplied by a two-colouring: an edge is directed toward its
-endpoint of colour `true`. -/
+/-- The *source--sink orientation* supplied by a two-colouring: an edge is directed toward its
+endpoint of colour {name}`true`. -/
 def sourceSink (C : G.Coloring Bool) : Orientation G where
   carrier := {d | C d.snd = true}
   symm_mem_iff_notMem d := by
@@ -799,7 +810,8 @@ def sourceSink (C : G.Coloring Bool) : Orientation G where
     have h := C.valid d.adj
     cases hi : C d.fst <;> cases hj : C d.snd <;> simp_all
 
-/-- A dart belongs to the source--sink orientation exactly when its target has colour `true`. -/
+/-- A dart belongs to the source--sink orientation exactly when its target has colour {name}`true`.
+-/
 @[simp]
 theorem mem_sourceSink_iff (C : G.Coloring Bool) (d : G.Dart) :
     d ∈ C.sourceSink ↔ C d.snd = true :=

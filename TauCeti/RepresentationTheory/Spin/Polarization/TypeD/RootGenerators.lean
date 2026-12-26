@@ -8,23 +8,26 @@ module
 public import TauCeti.Algebra.Lie.Orthogonal.TypeD.Root.Generators
 public import TauCeti.RepresentationTheory.Spin.Polarization.TypeD.Basic
 public import TauCeti.RepresentationTheory.Spin.Polarization.TypeD.RootBivectors
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Type-D root generators in the quadratic Clifford model
 
-An even polarization identifies the split orthogonal Lie algebra of type `D` with the quadratic
+An even polarization identifies the split orthogonal Lie algebra of type $`D` with the quadratic
 Lie subalgebra of its Clifford algebra. This file evaluates that equivalence on the root and
-coroot generators, numbered as in `CartanMatrix.D`.
+coroot generators, numbered as in {name}`CartanMatrix.D`.
 
 In Bourbaki's numbering, for a chain node the positive and negative matrix generators become
 
-```text
+```
 eᵢ ↦ β(bᵢ, b'ᵢ₊₁),        fᵢ ↦ β(bᵢ₊₁, b'ᵢ),
 ```
 
 while the fork generators become
 
-```text
+```
 e ↦ β(bₙ₋₂, bₙ₋₁),        f ↦ β(b'ₙ₋₁, b'ₙ₋₂).
 ```
 
@@ -35,15 +38,15 @@ root weights.
 
 ## Main results
 
-* `TauCeti.SpinPolarizationData.typeDQuadraticEquiv_rootGenerator`: the signed family of matrix
-  root generators maps to the corresponding Clifford representatives.
-* `TauCeti.SpinPolarizationData.typeDQuadraticEquiv_cartanGenerator`: the numbered matrix coroot
-  maps to the Clifford simple-coroot representative.
+* {forward}`TauCeti.SpinPolarizationData.typeDQuadraticEquiv_rootGenerator`: the signed family of
+  matrix root generators maps to the corresponding Clifford representatives.
+* {forward}`TauCeti.SpinPolarizationData.typeDQuadraticEquiv_cartanGenerator`: the numbered matrix
+  coroot maps to the Clifford simple-coroot representative.
 
 ## References
 
-* N. Bourbaki, *Groupes et algèbres de Lie*, Chapters 4--6, Plate IV.
-* C. Chevalley, *The Algebraic Theory of Spinors*, Chapter II.
+* N. Bourbaki, _Groupes et algèbres de Lie_, Chapters 4--6, Plate IV.
+* C. Chevalley, _The Algebraic Theory of Spinors_, Chapter II.
 -/
 
 public section
@@ -58,7 +61,7 @@ variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
   {Q : QuadraticForm K V} (P : SpinPolarizationData Q)
   {n : ℕ} (b : Module.Basis (Fin n) K P.W) [Invertible (2 : K)]
 
-/-- Recognize the image of a type-`D` matrix as one Clifford bivector by comparing its action on
+/-- Recognize the image of a type-$`D` matrix as one Clifford bivector by comparing its action on
 the hyperbolic basis. -/
 private theorem typeDQuadraticEquiv_eq_bivector (hline : P.line = ⊥)
     (A : LieAlgebra.Orthogonal.typeD (Fin n) K) (x y : V)
@@ -171,8 +174,8 @@ private theorem typeDQuadraticEquiv_rootGenerator_inr_of_not_add_one_lt
       rw [typeDSimpleNegativeRootBivector_rev]
       exact (P.typeDBourbakiNegativeRootBivector_of_not_add_one_lt b (by omega) hi).symm
 
-/-- **The numbered type-`D` matrix root generators are the corresponding positive and negative
-Clifford root representatives.** This fixes all four chain/fork and sign cases at once. -/
+/-- *The numbered type-$`D` matrix root generators are the corresponding positive and negative
+Clifford root representatives.* This fixes all four chain/fork and sign cases at once. -/
 @[simp]
 theorem typeDQuadraticEquiv_rootGenerator (hn : 4 ≤ n) (hline : P.line = ⊥)
     (k : Fin n ⊕ Fin n) :
@@ -192,8 +195,8 @@ theorem typeDQuadraticEquiv_rootGenerator (hn : 4 ≤ n) (hline : P.line = ⊥)
       · simpa using P.typeDQuadraticEquiv_rootGenerator_inr_of_add_one_lt b hn hline hi
       · simpa using P.typeDQuadraticEquiv_rootGenerator_inr_of_not_add_one_lt b hn hline hi
 
-/-- **The numbered type-`D` matrix coroot maps to the corresponding Clifford simple-coroot
-representative.** In particular, the two root-generator normalizations have the same bracket. -/
+/-- *The numbered type-$`D` matrix coroot maps to the corresponding Clifford simple-coroot
+representative.* In particular, the two root-generator normalizations have the same bracket. -/
 @[simp]
 theorem typeDQuadraticEquiv_cartanGenerator (hn : 4 ≤ n) (hline : P.line = ⊥)
     (i : Fin n) :

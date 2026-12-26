@@ -15,49 +15,55 @@ import TauCeti.Analysis.SpecialFunctions.Bessel.J.Basic
 import TauCeti.Analysis.SpecialFunctions.Choose
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Limits
 import TauCeti.Analysis.SpecificLimits.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Contraction of Wigner's small `d`-functions to Bessel functions
+# Contraction of Wigner's small $`d`-functions to Bessel functions
 
-As the spin `l` grows with the magnetic quantum numbers `p`, `q` fixed and the angle scaled as
-`x / l`, Wigner's reduced matrix elements of `SU(2)` tend to Bessel functions of integer order:
+As the spin $`l` grows with the magnetic quantum numbers $`p`, $`q` fixed and the angle scaled as
+$`x / l`, Wigner's reduced matrix elements of $`\operatorname{SU}(2)` tend to Bessel functions of
+integer order:
 
-`d^l_{pq}(x / l) → J_{p-q}(x)` as `l → ∞`,
+$`d^l_{pq}(x / l) \to J_{p-q}(x)` as $`l \to \infty`,
 
-with `d^l_{pq}(β) = TauCeti.SU2.wignerSmallD (2 l) (l + p) (l + q) β`. This is the limit in
-which the matrix elements of the rotation group contract to those of the group of motions of
-the plane. For `p = q = 0` it is the Mehler–Heine limit `P_l(cos (x / l)) → J₀(x)` of the
-Legendre polynomials.
+with $`d^l_{pq}(\beta)` given by {name}`TauCeti.SU2.wignerSmallD` applied to $`2 l`, $`l + p`,
+$`l + q` and $`\beta`. This is the limit in which the matrix elements of the rotation group contract
+to those of the group of motions of the plane. For $`p = q = 0` it is the Mehler–Heine limit
+$`P_l(\cos (x / l)) \to J_0(x)` of the Legendre polynomials.
 
-For `q ≤ p`, Edmonds's finite sum for `d^l_{pq}`, reindexed by the power of `sin (β / 2)`, is
+For $`q \le p`, Edmonds's finite sum for $`d^l_{pq}`, reindexed by the power of $`\sin (\beta / 2)`,
+is
 
-`√(C(k + n, n) / C(e, n)) ∑ₜ (-1)ᵗ C(k, t) C(e, t + n) cos(β / 2)^(k + e - n - 2 t)
-sin(β / 2)^(n + 2 t)`
+$`\sqrt{C(k + n, n) / C(e, n)} \sum_t (-1)^t C(k, t) C(e, t + n) \cos(\beta / 2)^{k + e - n - 2 t} \sin(\beta / 2)^{n + 2 t}`
 
-with `k = l + q`, `e = l - q` and `n = p - q` (`TauCeti.SU2.wignerSmallD_add_add_eq_sum`). At
-`β = x / l` the term of index `t` tends to `(-1)ᵗ (x / 2)^(2 t + n) / (t! (t + n)!)`, the term of
-the power series of `J_n(x)`, and it is bounded by `|x|^(n + 2 t) / t!` uniformly in `l`, so the
-sums converge by dominated convergence (Tannery's theorem). The case `p < q` follows from the
-symmetry `d_{pq} = (-1)^(p - q) d_{qp}` and `J_{-n} = (-1)ⁿ J_n`.
+with $`k = l + q`, $`e = l - q` and $`n = p - q` ({name}`TauCeti.SU2.wignerSmallD_add_add_eq_sum`).
+At $`\beta = x / l` the term of index $`t` tends to $`(-1)^t (x / 2)^{2 t + n} / (t! (t + n)!)`, the
+term of the power series of $`J_n(x)`, and it is bounded by $`|x|^{n + 2 t} / t!` uniformly in $`l`,
+so the sums converge by dominated convergence (Tannery's theorem). The case $`p < q` follows from
+the symmetry $`d_{pq} = (-1)^{p - q} d_{qp}` and $`J_{-n} = (-1)^n J_n`.
 
 ## Main results
 
-* `TauCeti.SU2.tendsto_wignerSmallD_besselJ`: `d^l_{pq}(x / l) → J_{p-q}(x)` for all integers
-  `p`, `q` and every real `x`.
-* `Polynomial.tendsto_eval_jacobi_zero_zero_cos_besselJ`: `P_l(cos (x / l)) → J₀(x)`.
+* {forward}`TauCeti.SU2.tendsto_wignerSmallD_besselJ`: $`d^l_{pq}(x / l) \to J_{p-q}(x)` for all
+  integers $`p`, $`q` and every real $`x`.
+* {forward}`Polynomial.tendsto_eval_jacobi_zero_zero_cos_besselJ`: $`P_l(\cos (x / l)) \to J_0(x)`.
 
-The statement of the contraction follows `tendsto_wignerSmallD_besselJ` in
-`SFVK/MotionGroups/Contraction.lean` of B. Braams, `lean-SFVK`
-(<https://github.com/bjbraams/lean-SFVK>); the proof by dominated convergence of the finite sum
-is written for the Tau Ceti API, with AI assistance (Claude).
+The statement of the contraction follows
+{forward (full := TauCeti.SU2.tendsto_wignerSmallD_besselJ)}`tendsto_wignerSmallD_besselJ` in the
+file SFVK/MotionGroups/Contraction.lean of B. Braams,
+[lean-SFVK](https://github.com/bjbraams/lean-SFVK) ({url}`https://github.com/bjbraams/lean-SFVK`);
+the proof by dominated convergence of the finite sum is written for the Tau Ceti API, with AI
+assistance (Claude).
 
 ## References
 
-* N. Ja. Vilenkin and A. U. Klimyk, *Representation of Lie Groups and Special Functions*,
+* N. Ja. Vilenkin and A. U. Klimyk, _Representation of Lie Groups and Special Functions_,
   Volume 2, Kluwer, 1993, §9.3.4, p. 51.
-* A. R. Edmonds, *Angular Momentum in Quantum Mechanics*, Princeton University Press, 1957,
+* A. R. Edmonds, _Angular Momentum in Quantum Mechanics_, Princeton University Press, 1957,
   (4.1.15).
-* NIST *Digital Library of Mathematical Functions*, 18.11.5, <https://dlmf.nist.gov/18.11>.
+* NIST _Digital Library of Mathematical Functions_, 18.11.5, {url}`https://dlmf.nist.gov/18.11`.
 -/
 
 public section
@@ -67,9 +73,9 @@ open scoped Nat
 
 namespace TauCeti.SU2
 
-/-- The limit of one term of Edmonds's sum under the contraction scaling: for sequences `k`, `e`
-of upper indices with `k l / l → 1` and `e l / l → 1`, the term of index `t` at the angle `x / l`
-tends to `(-1)ᵗ (x / 2)^(2 t + n) / (t! (t + n)!)`. -/
+/-- The limit of one term of Edmonds's sum under the contraction scaling: for sequences {lean}`k`,
+{lean}`e` of upper indices with $`k l / l \to 1` and $`e l / l \to 1`, the term of index {lean}`t`
+at the angle $`x / l` tends to $`(-1)^t (x / 2)^{2 t + n} / (t! (t + n)!)`. -/
 private theorem tendsto_contractionTerm {k e : ℕ → ℕ}
     (hk : Tendsto (fun l ↦ (k l : ℝ) / l) atTop (𝓝 1))
     (he : Tendsto (fun l ↦ (e l : ℝ) / l) atTop (𝓝 1))
@@ -107,9 +113,9 @@ private theorem tendsto_contractionTerm {k e : ℕ → ℕ}
   field_simp
   ring
 
-/-- A bound for one term of Edmonds's sum at the angle `x / l`, uniform in `l`: if both upper
-indices are at most `M l`, the term of index `t` is at most `(M |x| / 2)^(n + 2 t) / t!` in
-absolute value, whatever the exponent `m` of the cosine. -/
+/-- A bound for one term of Edmonds's sum at the angle $`x / l`, uniform in {lean}`l`: if both upper
+indices are at most {lean}`M * (l : ℝ)`, the term of index {lean}`t` is at most
+$`(M |x| / 2)^{n + 2 t} / t!` in absolute value, whatever the exponent {lean}`m` of the cosine. -/
 private theorem abs_contractionTerm_le {k e l : ℕ} (hl : 0 < l) {M : ℝ} (hk : (k : ℝ) ≤ M * l)
     (he : (e : ℝ) ≤ M * l) (n t m : ℕ) (x : ℝ) :
     |(-1) ^ t * ((k.choose t * e.choose (t + n) : ℕ) : ℝ) * Real.cos (x / l / 2) ^ m *
@@ -141,7 +147,7 @@ private theorem abs_contractionTerm_le {k e l : ℕ} (hl : 0 < l) {M : ℝ} (hk 
       field_simp
 
 /-- Tannery's theorem for Edmonds's sum: under the contraction scaling, the normalized sum over
-all `t` tends to the power series of the Bessel function `J_n`. -/
+all $`t` tends to the power series of the Bessel function $`J_n`. -/
 private theorem tendsto_sqrt_mul_tsum_contractionTerm {k e : ℕ → ℕ}
     (hk : Tendsto (fun l ↦ (k l : ℝ) / l) atTop (𝓝 1))
     (he : Tendsto (fun l ↦ (e l : ℝ) / l) atTop (𝓝 1))
@@ -161,7 +167,7 @@ private theorem tendsto_sqrt_mul_tsum_contractionTerm {k e : ℕ → ℕ}
       exact abs_contractionTerm_le hl0 h1.le h2.le n t _ x)
   simpa only [one_mul] using (tendsto_sqrt_choose_div_choose hk he n).mul h
 
-/-- The contraction for `q ≤ p`, with the limit written as the power series of `J_{p-q}(x)`. -/
+/-- The contraction for $`q \le p`, with the limit written as the power series of $`J_{p-q}(x)`. -/
 private theorem tendsto_wignerSmallD_tsum {p q : ℤ} (hqp : q ≤ p) (x : ℝ) :
     Tendsto (fun l : ℕ ↦
         wignerSmallD (2 * l) ((l : ℤ) + p).toNat ((l : ℤ) + q).toNat (x / l)) atTop
@@ -189,7 +195,7 @@ private theorem tendsto_wignerSmallD_tsum {p q : ℤ} (hqp : q ≤ p) (x : ℝ) 
         have := mem_range.not.1 ht
         omega), mul_zero, Nat.cast_zero, mul_zero, zero_mul, zero_mul]]
 
-/-- The contraction for `q ≤ p`, with complex values. -/
+/-- The contraction for $`q \le p`, with complex values. -/
 private theorem tendsto_wignerSmallD_besselJ_of_le {p q : ℤ} (hqp : q ≤ p) (x : ℝ) :
     Tendsto (fun l : ℕ ↦
         (wignerSmallD (2 * l) ((l : ℤ) + p).toNat ((l : ℤ) + q).toNat (x / l) : ℂ)) atTop
@@ -199,11 +205,11 @@ private theorem tendsto_wignerSmallD_besselJ_of_le {p q : ℤ} (hqp : q ≤ p) (
   push_cast at h
   rwa [(Complex.hasSum_besselJ_natCast (p - q).toNat (x : ℂ)).tsum_eq] at h
 
-/-- **Contraction of Wigner's small `d`-functions to Bessel functions**: for fixed integers `p`,
-`q` and every real `x`, `d^l_{pq}(x / l) → J_{p-q}(x)` as `l → ∞`, where
-`d^l_{pq}(β) = wignerSmallD (2 l) (l + p) (l + q) β` is the matrix element of spin `l`. The
-indices `l + p` and `l + q` are natural numbers once `l ≥ |p|, |q|`; the values of the sequence
-at smaller `l` do not affect the limit. -/
+/-- *Contraction of Wigner's small $`d`-functions to Bessel functions*: for fixed integers
+{lean}`p`, {lean}`q` and every real {lean}`x`, $`d^l_{pq}(x / l) \to J_{p-q}(x)` as $`l \to \infty`,
+where $`d^l_{pq}(\beta) = \operatorname{wignerSmallD}(2 l, l + p, l + q, \beta)` is the matrix
+element of spin $`l`. The indices $`l + p` and $`l + q` are natural numbers once $`l \ge |p|, |q|`;
+the values of the sequence at smaller $`l` do not affect the limit. -/
 theorem tendsto_wignerSmallD_besselJ (p q : ℤ) (x : ℝ) :
     Tendsto (fun l : ℕ ↦
         (wignerSmallD (2 * l) ((l : ℤ) + p).toNat ((l : ℤ) + q).toNat (x / l) : ℂ)) atTop
@@ -228,8 +234,8 @@ end TauCeti.SU2
 
 namespace Polynomial
 
-/-- **The Mehler–Heine limit for Legendre polynomials**: `P_l(cos (x / l)) → J₀(x)` as `l → ∞`
-for every real `x`, with `P_l = Polynomial.jacobi 0 0 l`. -/
+/-- *The Mehler–Heine limit for Legendre polynomials*: $`P_l(\cos (x / l)) \to J_0(x)` as
+$`l \to \infty` for every real {lean}`x`, with $`P_l = \operatorname{jacobi}(0, 0, l)`. -/
 theorem tendsto_eval_jacobi_zero_zero_cos_besselJ (x : ℝ) :
     Tendsto (fun l : ℕ ↦ (((jacobi (0 : ℝ) 0 l).eval (Real.cos (x / l)) : ℝ) : ℂ)) atTop
       (𝓝 (Complex.besselJ 0 x)) := by

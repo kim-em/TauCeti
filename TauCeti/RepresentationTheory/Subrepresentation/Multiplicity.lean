@@ -8,21 +8,24 @@ module
 public import TauCeti.RepresentationTheory.Subrepresentation.Quotient
 public import TauCeti.RingTheory.CompositionSeries.Additivity
 public import TauCeti.RepresentationTheory.AsModule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Jordan–Hölder multiplicities of subrepresentations
 
-The Jordan–Hölder multiplicity of the module underlying a representation is additive
-over a subrepresentation and the quotient representation: if `σ` is a subrepresentation
-of `ρ`, then for every simple module `S`, the multiplicity of `S` in `ρ.asModule` is the
-sum of its multiplicities in the modules carried by `σ` and by the quotient
-representation. This is the module-theoretic additivity of
-`TauCeti.jordanHolderMultiplicity` along the short exact sequence of a subrepresentation
-and its quotient, stated at the level of representations.
+The Jordan–Hölder multiplicity of the module underlying a representation is additive over a
+subrepresentation and the quotient representation: if $`\sigma` is a subrepresentation of $`\rho`,
+then for every simple module $`S`, the multiplicity of $`S` in $`\rho`'s module
+{name}`Representation.asModule` is the sum of its multiplicities in the modules carried by $`\sigma`
+and by the quotient representation. This is the module-theoretic additivity of
+{name}`TauCeti.jordanHolderMultiplicity` along the short exact sequence of a subrepresentation and
+its quotient, stated at the level of representations.
 
 ## Main results
 
-* `Subrepresentation.jordanHolderMultiplicity_eq_toRepresentation_add_quotient`:
+* {forward}`Subrepresentation.jordanHolderMultiplicity_eq_toRepresentation_add_quotient`:
   additivity of Jordan–Hölder multiplicities over a subrepresentation/quotient pair.
 -/
 
@@ -36,7 +39,7 @@ variable {k G V : Type*} [Field k] [Monoid G] [AddCommGroup V] [Module k V]
   [FiniteDimensional k V] {ρ : Representation k G V} (σ : Subrepresentation ρ)
   {S : Type*} [AddCommGroup S] [Module (MonoidAlgebra k G) S]
 
-/-- The Jordan–Hölder multiplicity of `ρ.asModule` is the sum of the multiplicities of the
+/-- The Jordan–Hölder multiplicity of {lean}`ρ.asModule` is the sum of the multiplicities of the
 module carried by a subrepresentation and of the module carried by the quotient
 representation. -/
 theorem jordanHolderMultiplicity_eq_toRepresentation_add_quotient :

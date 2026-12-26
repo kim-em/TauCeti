@@ -10,42 +10,48 @@ import Mathlib.Data.Nat.Choose.Cast
 import TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.WellPoisedSums
 import TauCeti.RingTheory.Polynomial.Pochhammer
 
+set_option doc.verso true
+
 /-!
 # The 3-j symbol with vanishing magnetic quantum numbers
 
-For integer spins `l₁, l₂, l₃` the 3-j symbol `(l₁ l₂ l₃; 0 0 0)` vanishes when `l₁ + l₂ + l₃` is
-odd (`TauCeti.SU2.threeJ_zero_zero_zero_of_odd`). This file evaluates it when the sum is even,
-`l₁ + l₂ + l₃ = 2g` [Edmonds, (3.7.17)]:
+For integer spins $`l_1, l_2, l_3` the 3-j symbol $`(l_1\ l_2\ l_3;\ 0\ 0\ 0)` vanishes when
+$`l_1 + l_2 + l_3` is odd ({name}`TauCeti.SU2.threeJ_zero_zero_zero_of_odd`). This file evaluates
+it when the sum is even, $`l_1 + l_2 + l_3 = 2g` \[Edmonds, (3.7.17)\]:
 
-`(l₁ l₂ l₃; 0 0 0) = (-1)^g √((2g - 2l₁)! (2g - 2l₂)! (2g - 2l₃)! / (2g + 1)!)
-g! / ((g - l₁)! (g - l₂)! (g - l₃)!)`.
+$$`(l_1\ l_2\ l_3;\ 0\ 0\ 0) = (-1)^g \sqrt{\frac{(2g - 2l_1)!\,(2g - 2l_2)!\,(2g - 2l_3)!}{(2g + 1)!}} \frac{g!}{(g - l_1)!\,(g - l_2)!\,(g - l_3)!}`
 
-With `a = g - l₁`, `b = g - l₂` and `c = g - l₃`, Racah's single sum for this symbol is the
-alternating sum `∑ z, (-1)^z / (z! (2c - z)! (b + c - z)! (a + c - z)! (z + b - c)! (z + a - c)!)`.
-Multiplied by `(2c)! ((b + c)! (a + c)!)²` its summand is
-`(-1)^z C(2c, z) (-l₁)_z (-l₁)_{2c - z} (-l₂)_z (-l₂)_{2c - z}`, the summand of the polynomial
-Dixon sum of length `2c` (`TauCeti.sum_dixon_even`) at the parameters `-l₁` and `-l₂`, whose value
-`C(2c, c) c! (-l₁)_c (-l₂)_c (-g)_c` gives the closed form
-`(-1)^c g! / (a! b! c! l₁! l₂! l₃!)` of Racah's sum.
+With $`a = g - l_1`, $`b = g - l_2` and $`c = g - l_3`, Racah's single sum for this symbol is the
+alternating sum
+$`\sum_z \frac{(-1)^z}{z!\,(2c - z)!\,(b + c - z)!\,(a + c - z)!\,(z + b - c)!\,(z + a - c)!}`.
+Multiplied by $`(2c)!\,((b + c)!\,(a + c)!)^2` its summand is
+$`(-1)^z \binom{2c}{z} (-l_1)_z (-l_1)_{2c - z} (-l_2)_z (-l_2)_{2c - z}`, the summand of the
+polynomial Dixon sum of length $`2c` ({name}`TauCeti.sum_dixon_even`) at the parameters $`-l_1`
+and $`-l_2`, whose value $`\binom{2c}{c} c!\,(-l_1)_c (-l_2)_c (-g)_c` gives the closed form
+$`(-1)^c g! / (a!\,b!\,c!\,l_1!\,l_2!\,l_3!)` of Racah's sum.
 
 ## Main results
 
-* `TauCeti.SU2.sum_clebschGordanTerm_zero`: Racah's sum for vanishing magnetic numbers in closed
-  form.
-* `TauCeti.SU2.threeJ_zero_zero_zero_add`: the value of the symbol, parametrized by
-  `a, b, c`, with no hypotheses.
-* `TauCeti.SU2.threeJ_zero_zero_zero_of_even`: the value of the symbol for an admissible triple of
-  integer spins with even sum [Edmonds, (3.7.17)], (DLMF 34.3.5).
+* {forward}`TauCeti.SU2.sum_clebschGordanTerm_zero`: Racah's sum for vanishing magnetic numbers in
+  closed form.
+* {forward}`TauCeti.SU2.threeJ_zero_zero_zero_add`: the value of the symbol, parametrized by
+  $`a, b, c`, with no hypotheses.
+* {forward}`TauCeti.SU2.threeJ_zero_zero_zero_of_even`: the value of the symbol for an admissible
+  triple of integer spins with even sum \[Edmonds, (3.7.17)\], (DLMF 34.3.5).
 
 ## References
 
-* [Edmonds] A. R. Edmonds, *Angular Momentum in Quantum Mechanics*, Princeton University Press,
+* \[Edmonds\] A. R. Edmonds, _Angular Momentum in Quantum Mechanics_, Princeton University Press,
   1957, §3.7, (3.7.17), p. 50. Equation numbers and pages refer to the 1957 printing.
-* NIST Digital Library of Mathematical Functions, §34.3, (34.3.5), <https://dlmf.nist.gov/34.3>.
+* NIST Digital Library of Mathematical Functions, §34.3, (34.3.5),
+  {url}`https://dlmf.nist.gov/34.3`.
 
-The statement of `threeJ_zero_zero_zero_of_even` follows the prior formalization lean-SFVK of
-B. J. Braams (<https://github.com/bjbraams/lean-SFVK>, Apache-2.0), file
-`SFVK/ClebschGordan/ThreeJ.lean`; the proof, from Racah's sum and Dixon's identity, is new.
+The statement of {forward}`TauCeti.SU2.threeJ_zero_zero_zero_of_even` follows the prior
+formalization lean-SFVK of B. J. Braams ({url}`https://github.com/bjbraams/lean-SFVK`,
+Apache-2.0), file [SFVK/ClebschGordan/ThreeJ.lean][ThreeJ];
+the proof, from Racah's sum and Dixon's identity, is new.
+
+[ThreeJ]: https://github.com/bjbraams/lean-SFVK/blob/2a512fe0a4ca428354d567c630a2df45d4d2f742/SFVK/ClebschGordan/ThreeJ.lean
 -/
 
 public section
@@ -55,9 +61,9 @@ namespace TauCeti.SU2
 open Finset Polynomial
 open scoped Nat
 
-/-- Racah's summand for vanishing magnetic numbers, multiplied by `(2c)! ((b + c)! (a + c)!)²`,
-is the summand of the polynomial Dixon sum of length `2c` at the parameters `-(b + c)` and
-`-(a + c)`. -/
+/-- Racah's summand for vanishing magnetic numbers, multiplied by $`(2c)! ((b + c)! (a + c)!)^2`,
+is the summand of the polynomial Dixon sum of length $`2c` at the parameters $`-(b + c)` and
+$`-(a + c)`. -/
 private theorem clebschGordanTerm_zero_mul (a b c : ℕ) {z : ℕ} (hz : z ≤ 2 * c) :
     clebschGordanTerm (2 * (b + c)) (2 * (a + c)) (2 * (a + b)) (b + c) (a + c) z *
         (((2 * c)! * ((b + c)! * (a + c)!) ^ 2 : ℕ) : ℝ) =
@@ -97,7 +103,8 @@ private theorem clebschGordanTerm_zero_mul (a b c : ℕ) {z : ℕ} (hz : z ≤ 2
       simp
 
 /-- Racah's sum for vanishing magnetic numbers, in closed form: this is Dixon's identity
-`∑ₖ (-1)ᵏ C(a + b, a + k) C(b + c, b + k) C(c + a, c + k) = (a + b + c)! / (a! b! c!)`. -/
+$`\sum_k (-1)^k \binom{a + b}{a + k} \binom{b + c}{b + k} \binom{c + a}{c + k} = \frac{(a + b + c)!}{a!\, b!\, c!}`.
+-/
 theorem sum_clebschGordanTerm_zero (a b c : ℕ) :
     ∑ z ∈ range (2 * c + 1),
         clebschGordanTerm (2 * (b + c)) (2 * (a + c)) (2 * (a + b)) (b + c) (a + c) z =
@@ -148,10 +155,11 @@ private theorem threeJ_zero_prefactor (a b c : ℕ) :
   rw [ht, hsub, hsub, hsub, hsq, Nat.cast_pow, Real.sqrt_sq (by positivity)]
   ac_rfl
 
-/-- **Vanishing magnetic numbers, even sum**, parametrized by `a = g - l₁`, `b = g - l₂` and
-`c = g - l₃`, so that `(l₁, l₂, l₃) = (b + c, a + c, a + b)` runs over all triples of integer
-spins that satisfy the triangle inequalities and have the even sum `2g = 2 (a + b + c)`:
-`(l₁ l₂ l₃; 0 0 0) = (-1)^g √((2a)! (2b)! (2c)! / (2g + 1)!) g! / (a! b! c!)`. -/
+/-- *Vanishing magnetic numbers, even sum*, parametrized by $`a = g - l_1`, $`b = g - l_2` and
+$`c = g - l_3`, so that $`(l_1, l_2, l_3) = (b + c, a + c, a + b)` runs over all triples of integer
+spins that satisfy the triangle inequalities and have the even sum $`2g = 2 (a + b + c)`:
+$`\begin{pmatrix} l_1 & l_2 & l_3 \\ 0 & 0 & 0 \end{pmatrix} = (-1)^g \sqrt{\frac{(2a)!\, (2b)!\, (2c)!}{(2g + 1)!}} \, \frac{g!}{a!\, b!\, c!}`.
+-/
 theorem threeJ_zero_zero_zero_add (a b c : ℕ) :
     threeJ (2 * (b + c)) (2 * (a + c)) (2 * (a + b)) (b + c) (a + c) (a + b) =
       (-1) ^ (a + b + c) *
@@ -171,10 +179,10 @@ theorem threeJ_zero_zero_zero_add (a b c : ℕ) :
   push_cast
   field_simp
 
-/-- **Vanishing magnetic numbers, even sum** (Edmonds (3.7.17); DLMF 34.3.5): for integer spins
-`l₁, l₂, l₃` that form an admissible triple and have the even sum `l₁ + l₂ + l₃ = 2g`,
-`(l₁ l₂ l₃; 0 0 0) = (-1)^g √((2g - 2l₁)! (2g - 2l₂)! (2g - 2l₃)! / (2g + 1)!)
-g! / ((g - l₁)! (g - l₂)! (g - l₃)!)`. -/
+/-- *Vanishing magnetic numbers, even sum* (Edmonds (3.7.17); DLMF 34.3.5): for integer spins
+$`l_1, l_2, l_3` that form an admissible triple and have the even sum $`l_1 + l_2 + l_3 = 2g`,
+$`\begin{pmatrix} l_1 & l_2 & l_3 \\ 0 & 0 & 0 \end{pmatrix} = (-1)^g \sqrt{\frac{(2g - 2l_1)!\, (2g - 2l_2)!\, (2g - 2l_3)!}{(2g + 1)!}} \, \frac{g!}{(g - l_1)!\, (g - l_2)!\, (g - l_3)!}`.
+-/
 theorem threeJ_zero_zero_zero_of_even {l₁ l₂ l₃ g : ℕ} (h : IsTriad (2 * l₁) (2 * l₂) (2 * l₃))
     (hg : l₁ + l₂ + l₃ = 2 * g) :
     threeJ (2 * l₁) (2 * l₂) (2 * l₃) l₁ l₂ l₃ =

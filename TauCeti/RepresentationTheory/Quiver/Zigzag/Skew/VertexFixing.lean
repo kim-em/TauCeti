@@ -7,42 +7,46 @@ module
 
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Gauge
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Skew.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vertex-fixing isomorphisms of skew-zigzag algebras and gauge equivalence
 
-A skew-zigzag parameter `c` of a finite simple graph `G` labels each ordered pair of incident edges
-by a unit-valued ratio, and gauge equivalent parameters present isomorphic algebras through an
+A skew-zigzag parameter $`c` of a finite simple graph $`G` labels each ordered pair of incident
+edges by a unit-valued ratio, and gauge equivalent parameters present isomorphic algebras through an
 arrow rescaling, which fixes every vertex idempotent. This file proves the converse over a
 commutative ring: an algebra isomorphism
 
-```text
+```
 φ : Z_k(G, c) ≃ₐ[k] Z_k(G, c')
 ```
 
-fixing every vertex idempotent forces `c` and `c'` to be gauge equivalent. Hence
-the vertex-fixing isomorphism classes of skew-zigzag algebras of `G` are exactly the gauge classes
-of parameters. No grading hypothesis on `φ` is needed: an isomorphism fixing the idempotents
-preserves the corner `e_j Z e_i` between the endpoints of an edge, and that corner is the line
-spanned by the arrow `i ⟶ j`. So `φ` multiplies every arrow by a scalar, necessarily a unit, and
-applying `φ` to the defining relation `backtrack(h) = c.ratio h h' • backtrack(h')` shows that
-these units gauge `c` to `c'`.
+fixing every vertex idempotent forces $`c` and $`c'` to be gauge equivalent. Hence the vertex-fixing
+isomorphism classes of skew-zigzag algebras of $`G` are exactly the gauge classes of parameters. No
+grading hypothesis on $`\varphi` is needed: an isomorphism fixing the idempotents preserves the
+corner $`e_j Z e_i` between the endpoints of an edge, and that corner is the line spanned by the
+arrow $`i \longrightarrow j`. So $`\varphi` multiplies every arrow by a scalar, necessarily a unit,
+and applying $`\varphi` to the defining relation
+$`\operatorname{backtrack}(h) = \operatorname{ratio}_c(h, h') \cdot \operatorname{backtrack}(h')`
+shows that these units gauge $`c` to $`c'`.
 
 ## Main results
 
-* `AlgEquiv.existsUnique_unit_smul_of_vertexFixing`: a vertex-fixing
+* {forward}`AlgEquiv.existsUnique_unit_smul_of_vertexFixing`: a vertex-fixing
   isomorphism of skew-zigzag relation quotients multiplies each arrow by a unique unit.
-* `AlgEquiv.isGaugeEquivalent_of_vertexFixing`: a vertex-fixing
+* {forward}`AlgEquiv.isGaugeEquivalent_of_vertexFixing`: a vertex-fixing
   isomorphism of skew-zigzag relation quotients forces the parameters to be gauge equivalent.
-* `TauCeti.SkewZigzagParameter.isGaugeEquivalent_iff_exists_vertexFixing_algEquiv`: two parameters
-  are gauge equivalent exactly when their relation quotients are isomorphic by a vertex-fixing
-  isomorphism.
+* {forward}`TauCeti.SkewZigzagParameter.isGaugeEquivalent_iff_exists_vertexFixing_algEquiv`: two
+  parameters are gauge equivalent exactly when their relation quotients are isomorphic by a
+  vertex-fixing isomorphism.
 
 ## References
 
-C. Couture, *Skew-Zigzag Algebras*, Section 4, https://arxiv.org/abs/1509.08405, which identifies
+C. Couture, _Skew-Zigzag Algebras_, Section 4, https://arxiv.org/abs/1509.08405, which identifies
 the vertex-fixing graded isomorphism classes of skew-zigzag algebras with the gauge classes of their
-parameters, and those with the graph cohomology `H¹(G, kˣ)`.
+parameters, and those with the graph cohomology $`H^1(G, k^x)`.
 -/
 
 public section
@@ -79,7 +83,7 @@ private theorem exists_smul_of_algEquiv
   obtain ⟨r, hr⟩ := Submodule.mem_span_singleton.mp hmem
   exact ⟨r, hr.symm⟩
 
-/-- **A vertex-fixing isomorphism rescales arrows by units.** An algebra isomorphism between the
+/-- *A vertex-fixing isomorphism rescales arrows by units.* An algebra isomorphism between the
 relation quotients of two parameters that fixes every vertex idempotent multiplies each arrow by a
 unique unit. -/
 theorem _root_.AlgEquiv.existsUnique_unit_smul_of_vertexFixing
@@ -139,7 +143,7 @@ private theorem apply_skewZigzagMk_backtrackElem
     apply_skewZigzagMk_ofArrow φ hφ, smul_mul_smul_comm, ← map_mul, ofArrow_symm_mul_ofArrow,
     val_backtrackScale, backtrackScale_apply, mul_comm]
 
-/-- **A vertex-fixing isomorphism forces gauge equivalence.** If an
+/-- *A vertex-fixing isomorphism forces gauge equivalence.* If an
 algebra isomorphism between the relation quotients of two parameters over a commutative ring fixes
 every vertex idempotent, then the parameters are gauge equivalent, a gauge being given by the units
 by which the isomorphism multiplies the arrows. -/
@@ -161,7 +165,7 @@ theorem _root_.AlgEquiv.isGaugeEquivalent_of_vertexFixing
     exact Units.ext hscalar
   rw [mul_left_cancel hunits]
 
-/-- **Gauge classes are vertex-fixing isomorphism classes.** Two skew-zigzag parameters over a
+/-- *Gauge classes are vertex-fixing isomorphism classes.* Two skew-zigzag parameters over a
 commutative ring are gauge equivalent exactly when their relation quotients are isomorphic by an
 algebra isomorphism fixing every vertex idempotent. -/
 theorem isGaugeEquivalent_iff_exists_vertexFixing_algEquiv :

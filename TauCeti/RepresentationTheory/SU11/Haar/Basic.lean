@@ -15,39 +15,53 @@ import TauCeti.MeasureTheory.Group.Circle
 import TauCeti.MeasureTheory.Measure.ChangeOfVariables
 import TauCeti.MeasureTheory.Measure.Prod
 import TauCeti.RepresentationTheory.SU11.Haar.Radial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Haar measure of `SU(1,1)` in Euler angles
+# The Haar measure of $`\operatorname{SU}(1,1)` in Euler angles
 
-`SU11.eulerHaar` is the image under the Euler map `(α, t, γ) ↦ euler α t γ` of the measure
-`(8π²)⁻¹ sinh t dα dt dγ` on `eulerDomain = [0, 2π) × (0, ∞) × [-2π, 2π)`. It is a left Haar
-measure (`SU11.isHaarMeasure_eulerHaar`) and it is right invariant
-(`SU11.isMulRightInvariant_eulerHaar`), so `SU(1,1)` is unimodular; both facts are instances.
-This is the normalization of Vilenkin and Klimyk, *Representation of Lie Groups and Special
-Functions*, Vol. 1, §6.1.4 (2), p. 275, with the Euler angles of §6.1.1 (10)–(12), p. 271.
+{forward (full := TauCeti.SU11.eulerHaar)}`SU11.eulerHaar` is the image under the Euler map
+$`(\alpha, t, \gamma) \mapsto \operatorname{euler}(\alpha, t, \gamma)` of the measure
+$`(8\pi^2)^{-1} \sinh t \, d\alpha \, dt \, d\gamma` on
+$`\operatorname{eulerDomain} = [0, 2\pi) \times (0, \infty) \times [-2\pi, 2\pi)`. It is a left Haar
+measure ({forward (full := TauCeti.SU11.isHaarMeasure_eulerHaar)}`SU11.isHaarMeasure_eulerHaar`) and
+it is right invariant
+({forward (full := TauCeti.SU11.isMulRightInvariant_eulerHaar)}`SU11.isMulRightInvariant_eulerHaar`),
+so $`\operatorname{SU}(1,1)` is unimodular; both facts are instances. This is the normalization of
+Vilenkin and Klimyk, *Representation of Lie Groups and Special Functions*, Vol. 1, §6.1.4 (2), p.
+275, with the Euler angles of §6.1.1 (10)–(12), p. 271.
 
-The proof compares `eulerHaar` with the two-sided Haar measure `SU11.ambientShellMeasure` of
-`TauCeti/RepresentationTheory/SU11/Haar/Shell.lean`: in complex polar coordinates on both entries
-of a column, the shell measure separates into the radial density `sinh t dt / 16`
-(`TauCeti.SU11.lintegral_shell_radii`) and the
-product of the arclength measures of the two phases, and so does `eulerHaar`, through the
-half-sum and half-difference phases `(α ± γ) / 2` of `Circle`
-(`TauCeti.measurePreserving_circleExp_add_half_sub_half`). Hence
-`ambientShellMeasure = (π² / 4) • eulerHaar`.
+The proof compares {forward (full := TauCeti.SU11.eulerHaar)}`eulerHaar` with the two-sided Haar
+measure {name (full := TauCeti.SU11.ambientShellMeasure)}`SU11.ambientShellMeasure` of
+{module}`TauCeti.RepresentationTheory.SU11.Haar.Shell`: in complex polar coordinates on both entries
+of a column, the shell measure separates into the radial density $`\sinh t \, dt / 16`
+({name}`TauCeti.SU11.lintegral_shell_radii`) and the product of the arclength measures of the two
+phases, and so does {forward (full := TauCeti.SU11.eulerHaar)}`eulerHaar`, through the half-sum and
+half-difference phases $`(\alpha \pm \gamma) / 2` of {name}`Circle`
+({name}`TauCeti.measurePreserving_circleExp_add_half_sub_half`). Hence
+$`\operatorname{ambientShellMeasure} = (\pi^2 / 4) \cdot \operatorname{eulerHaar}`.
 
 ## Main results
 
-* `TauCeti.SU11.eulerHaar`: the Haar measure `(8π²)⁻¹ sinh t dα dt dγ` in Euler angles.
-* `TauCeti.SU11.lintegral_eulerHaar`, `TauCeti.SU11.integral_eulerHaar`: integration against
-  `eulerHaar` in Euler angles, for arbitrary integrands.
-* `TauCeti.SU11.ambientShellMeasure_eq_smul_eulerHaar`: the comparison with the shell measure.
-* `TauCeti.SU11.isHaarMeasure_eulerHaar`: `eulerHaar` is a left Haar measure.
-* `TauCeti.SU11.isMulRightInvariant_eulerHaar`: `eulerHaar` is right invariant.
-* `TauCeti.SU11.eulerHaar_setOf_norm_entryB_le`: the normalization: for `T ≥ 0` the elements with
-  boost parameter `t ≤ T` have measure `cosh T - 1`.
+* {forward}`TauCeti.SU11.eulerHaar`: the Haar measure
+  $`(8\pi^2)^{-1} \sinh t \, d\alpha \, dt \, d\gamma` in Euler angles.
+* {forward}`TauCeti.SU11.lintegral_eulerHaar`, {forward}`TauCeti.SU11.integral_eulerHaar`:
+  integration against {forward (full := TauCeti.SU11.eulerHaar)}`eulerHaar` in Euler angles, for
+  arbitrary integrands.
+* {forward}`TauCeti.SU11.ambientShellMeasure_eq_smul_eulerHaar`: the comparison with the shell
+  measure.
+* {forward}`TauCeti.SU11.isHaarMeasure_eulerHaar`:
+  {forward (full := TauCeti.SU11.eulerHaar)}`eulerHaar` is a left Haar measure.
+* {forward}`TauCeti.SU11.isMulRightInvariant_eulerHaar`:
+  {forward (full := TauCeti.SU11.eulerHaar)}`eulerHaar` is right invariant.
+* {forward}`TauCeti.SU11.eulerHaar_setOf_norm_entryB_le`: the normalization: for $`T \ge 0` the
+  elements with boost parameter $`t \le T` have measure $`\operatorname{cosh}(T) - 1`.
 
-The proof is adapted from B. Braams, `lean-SFVK`, `SFVK/SU11/Coordinates.lean` and
-`SFVKMathlib/Analysis/Complex/EulerPhases.lean` <https://github.com/bjbraams/lean-SFVK>.
+The proof is adapted from B. Braams, [lean-SFVK](https://github.com/bjbraams/lean-SFVK),
+SFVK/SU11/Coordinates.lean and SFVKMathlib/Analysis/Complex/EulerPhases.lean
+{url}`https://github.com/bjbraams/lean-SFVK`.
 -/
 
 public section
@@ -59,31 +73,32 @@ open scoped ComplexConjugate ENNReal Real
 
 namespace TauCeti.SU11
 
-/-- **The Haar measure of `SU(1,1)` in Euler angles**: the image of
-`(8π²)⁻¹ sinh t dα dt dγ` on `eulerDomain` under the Euler map. -/
+/-- *The Haar measure of $`\operatorname{SU}(1,1)` in Euler angles*: the image of
+$`(8\pi^2)^{-1} \sinh t \, d\alpha \, dt \, d\gamma` on {name}`eulerDomain` under the Euler map. -/
 def eulerHaar : Measure SU11 :=
   (ENNReal.ofReal (8 * π ^ 2)⁻¹ •
     (volume.restrict eulerDomain).withDensity (fun p ↦ ENNReal.ofReal (Real.sinh p.2.1))).map
       (fun p ↦ euler p.1 p.2.1 p.2.2)
 
-/-- `eulerHaar` is the image of `(8π²)⁻¹ sinh t dα dt dγ` on `eulerDomain`. -/
+/-- {name}`eulerHaar` is the image of $`(8\pi^2)^{-1} \sinh t \, d\alpha \, dt \, d\gamma` on
+{name}`eulerDomain`. -/
 theorem eulerHaar_def : eulerHaar =
     (ENNReal.ofReal (8 * π ^ 2)⁻¹ •
       (volume.restrict eulerDomain).withDensity (fun p ↦ ENNReal.ofReal (Real.sinh p.2.1))).map
         (fun p ↦ euler p.1 p.2.1 p.2.2) := (rfl)
 
-/-- `eulerDomain` is measurable. -/
+/-- {name}`eulerDomain` is measurable. -/
 @[measurability]
 theorem measurableSet_eulerDomain : MeasurableSet eulerDomain := by
   rw [eulerDomain_eq_prod]
   exact measurableSet_Ico.prod (measurableSet_Ioi.prod measurableSet_Ico)
 
-/-- The Euler map on `eulerDomain` is a measurable embedding, by injectivity. -/
+/-- The Euler map on {name}`eulerDomain` is a measurable embedding, by injectivity. -/
 theorem measurableEmbedding_euler :
     MeasurableEmbedding (eulerDomain.domRestrict fun p ↦ euler p.1 p.2.1 p.2.2) :=
   continuous_euler.continuousOn.measurableEmbedding measurableSet_eulerDomain bijOn_euler.injOn
 
-/-- `eulerHaar` as an image under the Euler map on the subtype `eulerDomain`. -/
+/-- {name}`eulerHaar` as an image under the Euler map on the subtype {name}`eulerDomain`. -/
 private theorem eulerHaar_eq_map_domRestrict : eulerHaar =
     ENNReal.ofReal (8 * π ^ 2)⁻¹ •
       ((volume.withDensity fun p : ℝ × ℝ × ℝ ↦ ENNReal.ofReal (Real.sinh p.2.1)).comap
@@ -93,9 +108,9 @@ private theorem eulerHaar_eq_map_domRestrict : eulerHaar =
     Measure.map_domRestrict_comap_withDensity _ measurableSet_eulerDomain
       measurableEmbedding_euler.measurable]
 
-/-- **Integration against `eulerHaar` in Euler angles**, for extended nonnegative functions. No
-measurability of `f` is required, since the Euler map is a measurable embedding on
-`eulerDomain`. -/
+/-- *Integration against {name}`eulerHaar` in Euler angles*, for extended nonnegative functions. No
+measurability of {lean}`f` is required, since the Euler map is a measurable embedding on
+{name}`eulerDomain`. -/
 theorem lintegral_eulerHaar (f : SU11 → ℝ≥0∞) :
     ∫⁻ g, f g ∂eulerHaar = ENNReal.ofReal (8 * π ^ 2)⁻¹ *
       ∫⁻ p in eulerDomain, ENNReal.ofReal (Real.sinh p.2.1) * f (euler p.1 p.2.1 p.2.2) := by
@@ -107,9 +122,9 @@ theorem lintegral_eulerHaar (f : SU11 → ℝ≥0∞) :
       measurableSet_eulerDomain (ae_of_all _ fun _ ↦ ENNReal.ofReal_lt_top)]
   simp only [Pi.mul_apply]
 
-/-- **Integration against `eulerHaar` in Euler angles**, for functions with values in a normed
-space. No integrability or measurability of `f` is required: if `f` is not integrable, both sides
-are `0`. -/
+/-- *Integration against {name}`eulerHaar` in Euler angles*, for functions with values in a normed
+space. No integrability or measurability of {lean}`f` is required: if {lean}`f` is not integrable,
+both sides are $`0`. -/
 theorem integral_eulerHaar {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (f : SU11 → E) :
     ∫ g, f g ∂eulerHaar = (8 * π ^ 2)⁻¹ •
       ∫ p in eulerDomain, Real.sinh p.2.1 • f (euler p.1 p.2.1 p.2.2) := by
@@ -123,15 +138,16 @@ theorem integral_eulerHaar {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E
   refine setIntegral_congr_fun measurableSet_eulerDomain fun ⟨α, t, γ⟩ hp ↦ ?_
   simp only [ENNReal.toReal_ofReal (Real.sinh_nonneg_iff.mpr (mem_eulerDomain.mp hp).2.1.le)]
 
-/-! ### Polar coordinates on `SU(1,1)` -/
+/-! ### Polar coordinates on $`\operatorname{SU}(1,1)` -/
 
-/-- The element with top row `(√(1 + q²) z, q w)`, for a radius `q` and phases `z`, `w`. -/
+/-- The element with top row $`(\sqrt{1 + q^2} z, q w)`, for a radius {lean}`q` and phases
+{lean}`z`, {lean}`w`. -/
 private def normalizedPolar (q : ℝ) (z w : Circle) : SU11 :=
   ofPair ((Real.sqrt (1 + q ^ 2) : ℂ) * (z : ℂ)) ((q : ℂ) * (w : ℂ)) (by
     simp only [norm_mul, Complex.norm_real, Real.norm_eq_abs, Circle.norm_coe, mul_one, sq_abs,
       Real.sq_sqrt (by positivity : 0 ≤ 1 + q ^ 2), add_sub_cancel_right])
 
-/-- The polar element with radius `sinh (t / 2)`. -/
+/-- The polar element with radius {forward_lean}`sinh (t / 2)`. -/
 private def boostPolar (p : ℝ × Circle × Circle) : SU11 :=
   normalizedPolar (Real.sinh (p.1 / 2)) p.2.1 p.2.2
 
@@ -145,7 +161,7 @@ private theorem measurable_boostPolar : Measurable boostPolar :=
   (continuous_normalizedPolar.comp (by fun_prop :
     Continuous fun p : ℝ × Circle × Circle ↦ (Real.sinh (p.1 / 2), p.2))).measurable
 
-/-- Euler coordinates are polar coordinates with radius `sinh (t / 2)` and the half-sum and
+/-- Euler coordinates are polar coordinates with radius {lean}`sinh (t / 2)` and the half-sum and
 half-difference phases. -/
 private theorem euler_eq_boostPolar (α t γ : ℝ) :
     euler α t γ = boostPolar (t, Circle.exp ((α + γ) / 2), Circle.exp ((α - γ) / 2)) := by
@@ -155,7 +171,7 @@ private theorem euler_eq_boostPolar (α t γ : ℝ) :
   · simp only [boostPolar, normalizedPolar, entryA_ofPair, hcosh, entryA_euler]
   · simp only [boostPolar, normalizedPolar, entryB_ofPair, entryB_euler]
 
-/-- The polar column with radii `x > y > 0` lies in the shell exactly when `x² < 1 + y²`. -/
+/-- The polar column with radii $`x > y > 0` lies in the shell exactly when $`x^2 < 1 + y^2`. -/
 private theorem polar_mem_ambientShell_iff {x y : ℝ} (hx : 0 < x) (hy : 0 < y) (φ ψ : ℝ) :
     ![Complex.polarCoord.symm (x, φ), Complex.polarCoord.symm (y, ψ)] ∈ ambientShell ↔
       x ∈ Ioo y (Real.sqrt (1 + y ^ 2)) := by
@@ -203,7 +219,7 @@ private theorem ambientProject_polar {x y : ℝ} (hy : 0 < y) (φ ψ : ℝ)
       Complex.ofReal_sin, map_mul, Complex.conj_ofReal]
     ring
 
-/-- The integral of `f` over the polar elements of radius `q` against the product of the
+/-- The integral of {lean}`f` over the polar elements of radius {lean}`q` against the product of the
 arclength measures of the two phases. -/
 private def phaseIntegral (f : SU11 → ℝ≥0∞) (q : ℝ) : ℝ≥0∞ :=
   ∫⁻ w, f (normalizedPolar q w.1 w.2) ∂circleArcLength.prod circleArcLength
@@ -212,7 +228,7 @@ private theorem measurable_phaseIntegral {f : SU11 → ℝ≥0∞} (hf : Measura
     Measurable (phaseIntegral f) :=
   (hf.comp continuous_normalizedPolar.measurable).lintegral_prod_right'
 
-/-- The column with entries in polar coordinates `p.1` and `p.2`. -/
+/-- The column with entries in polar coordinates {lean}`p.1` and {lean}`p.2`. -/
 private def polarColumn (p : (ℝ × ℝ) × (ℝ × ℝ)) : Fin 2 → ℂ :=
   ![Complex.polarCoord.symm p.1, Complex.polarCoord.symm p.2]
 
@@ -226,7 +242,7 @@ private theorem measurable_polarColumn : Measurable polarColumn := by
   · simp only [polarColumn, Matrix.cons_val_one, Matrix.cons_val_fin_one]
     exact h.measurable.comp measurable_snd
 
-/-- The shell integrand in the polar coordinates `((x, φ), (y, ψ))` of the two entries. -/
+/-- The shell integrand in the polar coordinates $`((x, \varphi), (y, \psi))` of the two entries. -/
 private def polarIntegrand (f : SU11 → ℝ≥0∞) (p : (ℝ × ℝ) × (ℝ × ℝ)) : ℝ≥0∞ :=
   ENNReal.ofReal p.1.1 * ENNReal.ofReal p.2.1 *
     ambientShell.indicator (fun z ↦ f (ambientProject z)) (polarColumn p)
@@ -284,8 +300,8 @@ private theorem lintegral_polarIntegrand_angles {f : SU11 → ℝ≥0∞} (hf : 
       fun hmem ↦ h ((polar_mem_ambientShell_iff hx hy θ.1 θ.2).1 hmem)
     simp only [polarIntegrand, indicator_of_notMem (hz _), mul_zero, lintegral_zero]
 
-/-- **The shell measure in polar coordinates**: radial density `16⁻¹ sinh t dt` and the product
-of the arclength measures of the phases. -/
+/-- *The shell measure in polar coordinates*: radial density $`16^{-1} \sinh t \, dt` and the
+product of the arclength measures of the phases. -/
 private theorem lintegral_ambientShellMeasure (f : SU11 → ℝ≥0∞) (hf : Measurable f) :
     ∫⁻ g, f g ∂ambientShellMeasure = ENNReal.ofReal 16⁻¹ *
       ∫⁻ t in Ioi (0 : ℝ), ENNReal.ofReal (Real.sinh t) * phaseIntegral f (Real.sinh (t / 2)) := by
@@ -331,7 +347,8 @@ private theorem lintegral_ambientShellMeasure (f : SU11 → ℝ≥0∞) (hf : Me
 
 /-! ### The Euler measure in polar coordinates -/
 
-/-- The `eulerHaar` integrand in the coordinates `(t, α, γ)`, with the boost parameter first. -/
+/-- The {name}`eulerHaar` integrand in the coordinates $`(t, \alpha, \gamma)`, with the boost
+parameter first. -/
 private def eulerHaarIntegrand (f : SU11 → ℝ≥0∞) (q : ℝ × ℝ × ℝ) : ℝ≥0∞ :=
   ENNReal.ofReal (Real.sinh q.1) *
     f (boostPolar (q.1, Circle.exp ((q.2.1 + q.2.2) / 2), Circle.exp ((q.2.1 - q.2.2) / 2)))
@@ -341,14 +358,15 @@ private theorem measurable_eulerHaarIntegrand {f : SU11 → ℝ≥0∞} (hf : Me
   (by fun_prop : Measurable fun q : ℝ × ℝ × ℝ ↦ ENNReal.ofReal (Real.sinh q.1)).mul
     (hf.comp (measurable_boostPolar.comp (Continuous.measurable (by fun_prop))))
 
-/-- The density `sinh t` times `f` at the Euler element is the integrand `eulerHaarIntegrand`. -/
+/-- The density {forward_lean}`sinh t` times {lean}`f` at the Euler element is the integrand
+{name}`eulerHaarIntegrand`. -/
 private theorem mul_euler_eq_eulerHaarIntegrand (f : SU11 → ℝ≥0∞) (p : ℝ × ℝ × ℝ) :
     ENNReal.ofReal (Real.sinh p.2.1) * f (euler p.1 p.2.1 p.2.2) =
       eulerHaarIntegrand f (p.2.1, p.1, p.2.2) := by
   simp only [eulerHaarIntegrand, euler_eq_boostPolar]
 
-/-- **`eulerHaar` in polar coordinates**: radial density `(4π²)⁻¹ sinh t dt` and the product of
-the arclength measures of the phases. -/
+/-- *{name}`eulerHaar` in polar coordinates*: radial density $`(4\pi^2)^{-1} \sinh t \, dt` and the
+product of the arclength measures of the phases. -/
 private theorem lintegral_eulerHaar_eq_phaseIntegral (f : SU11 → ℝ≥0∞) (hf : Measurable f) :
     ∫⁻ g, f g ∂eulerHaar = ENNReal.ofReal (4 * π ^ 2)⁻¹ *
       ∫⁻ t in Ioi (0 : ℝ), ENNReal.ofReal (Real.sinh t) * phaseIntegral f (Real.sinh (t / 2)) := by
@@ -381,8 +399,8 @@ private theorem lintegral_eulerHaar_eq_phaseIntegral (f : SU11 → ℝ≥0∞) (
   field_simp
   ring
 
-/-- **Normalization of `eulerHaar`.** For `T ≥ 0`, the elements `g(α, t, γ)` with `t ≤ T`, which
-are those with `‖b‖ ≤ sinh (T / 2)`, have measure `cosh T - 1`. -/
+/-- *Normalization of {name}`eulerHaar`.* For $`T \ge 0`, the elements $`g(\alpha, t, \gamma)` with
+$`t \le T`, which are those with $`\|b\| \le \sinh(T / 2)`, have measure {lean}`cosh T - 1`. -/
 theorem eulerHaar_setOf_norm_entryB_le {T : ℝ} (hT : 0 ≤ T) :
     eulerHaar {g | ‖g.entryB‖ ≤ Real.sinh (T / 2)} = ENNReal.ofReal (Real.cosh T - 1) := by
   set S := {g : SU11 | ‖g.entryB‖ ≤ Real.sinh (T / 2)}
@@ -430,7 +448,8 @@ theorem eulerHaar_setOf_norm_entryB_le {T : ℝ} (hT : 0 ≤ T) :
 
 /-! ### Comparison with the shell measure -/
 
-/-- **The shell measure is a multiple of `eulerHaar`**: `ambientShellMeasure = (π²/4) eulerHaar`. -/
+/-- *The shell measure is a multiple of {name}`eulerHaar`*:
+$`\operatorname{ambientShellMeasure} = (\pi^2/4) \operatorname{eulerHaar}`. -/
 theorem ambientShellMeasure_eq_smul_eulerHaar :
     ambientShellMeasure = ENNReal.ofReal (π ^ 2 / 4) • eulerHaar := by
   refine Measure.ext_of_lintegral _ fun f hf ↦ ?_
@@ -441,19 +460,19 @@ theorem ambientShellMeasure_eq_smul_eulerHaar :
   field_simp
   norm_num
 
-/-- `eulerHaar` is the multiple `(4/π²)` of the shell measure. -/
+/-- {name}`eulerHaar` is the multiple $`(4/\pi^2)` of the shell measure. -/
 private theorem eulerHaar_eq_smul_ambientShellMeasure :
     eulerHaar = (ENNReal.ofReal (π ^ 2 / 4))⁻¹ • ambientShellMeasure := by
   rw [ambientShellMeasure_eq_smul_eulerHaar, smul_smul, ENNReal.inv_mul_cancel
     (ENNReal.ofReal_pos.mpr (by positivity)).ne' ENNReal.ofReal_ne_top, one_smul]
 
-/-- **Haar measure of `SU(1,1)`.** `eulerHaar` is a left Haar measure. -/
+/-- *Haar measure of $`\operatorname{SU}(1,1)`.* {name}`eulerHaar` is a left Haar measure. -/
 instance isHaarMeasure_eulerHaar : eulerHaar.IsHaarMeasure := by
   rw [eulerHaar_eq_smul_ambientShellMeasure]
   exact Measure.IsHaarMeasure.smul _ (ENNReal.inv_ne_zero.mpr ENNReal.ofReal_ne_top)
     (ENNReal.inv_ne_top.mpr (ENNReal.ofReal_pos.mpr (by positivity)).ne')
 
-/-- **`SU(1,1)` is unimodular**: `eulerHaar` is right invariant. -/
+/-- *$`\operatorname{SU}(1,1)` is unimodular*: {name}`eulerHaar` is right invariant. -/
 instance isMulRightInvariant_eulerHaar : eulerHaar.IsMulRightInvariant := by
   rw [eulerHaar_eq_smul_ambientShellMeasure]
   infer_instance

@@ -9,14 +9,17 @@ public import TauCeti.RepresentationTheory.StratifiedAlgebras.ProperStandard.Hea
 public import TauCeti.RepresentationTheory.StratifiedAlgebras.Standard.End
 public import TauCeti.CategoryTheory.Abelian.Projective.SimpleHead
 
+set_option doc.verso true
+
 /-!
 # Maps between proper standards
 
-The comparison induces an additive Hom equivalence for targets with strictly lower
-radical. The simple head detects maps to a proper standard from all labels outside
-its strict lower set. This gives a ring isomorphism on endomorphisms without a
-finite-length or splitness assumption. As for `standardHeadEndHom`, the ring map
-comes from `IsEssentialEpi.simpleHeadEndHom`.
+The comparison induces an additive Hom equivalence for targets with strictly lower radical. The
+simple head detects maps to a proper standard from all labels outside its strict lower set. This
+gives a ring isomorphism on endomorphisms without a finite-length or splitness assumption. As for
+{name (full := TauCeti.StratifiedAlgebras.standardHeadEndHom)}`standardHeadEndHom`, the ring map
+comes from
+{name (full := TauCeti.IsEssentialEpi.simpleHeadEndHom)}`IsEssentialEpi.simpleHeadEndHom`.
 -/
 
 public section

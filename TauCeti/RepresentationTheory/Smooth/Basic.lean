@@ -17,88 +17,100 @@ import TauCeti.RepresentationTheory.Intertwining
 import TauCeti.RepresentationTheory.Quotient
 import TauCeti.Topology.Algebra.Group.OpenSubgroup.FiniteIndex
 import TauCeti.Topology.Algebra.Group.Subgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth representations and smooth vectors
 
-Let `G` be a topological group and `ρ` a representation of `G` on a module `V` over a semiring `A`,
-with no topology on `V`. The representation is *smooth* when every vector has an open stabilizer.
-For a locally profinite group, such as the rational points of a reductive group over a
-nonarchimedean local field, this says that every vector is fixed by a compact open subgroup, and
-these are the representations studied in the representation theory of `p`-adic groups.
+Let $`G` be a topological group and $`\rho` a representation of $`G` on a module $`V` over a
+semiring $`A`, with no topology on $`V`. The representation is _smooth_ when every vector has an
+open stabilizer. For a locally profinite group, such as the rational points of a reductive group
+over a nonarchimedean local field, this says that every vector is fixed by a compact open subgroup,
+and these are the representations studied in the representation theory of $`p`-adic groups.
 
-Over any semiring `A`, every representation has a largest smooth subrepresentation, its
-subrepresentation of *smooth vectors* `V^∞`, made of the vectors with open stabilizer; when `G` is
-weakly locally compact and nonarchimedean (in particular, for locally profinite groups), a vector
-lies in `V^∞` exactly when its stabilizer contains a compact open subgroup `U` of `G`. When `A` is
-a commutative ring and `V` is an additive commutative group (matching `Representation.invariants`),
-`V^∞` is correspondingly the union and supremum of the invariants `V^U` over the open subgroups
-`U` of `G`, and over the compact open subgroups `U` in the weakly locally compact nonarchimedean
-case.
+Over any semiring $`A`, every representation has a largest smooth subrepresentation, its
+subrepresentation of _smooth vectors_ $`V^{\infty}`, made of the vectors with open stabilizer; when
+$`G` is weakly locally compact and nonarchimedean (in particular, for locally profinite groups), a
+vector lies in $`V^{\infty}` exactly when its stabilizer contains a compact open subgroup $`U` of
+$`G`. When $`A` is a commutative ring and $`V` is an additive commutative group (matching
+{name}`Representation.invariants`), $`V^{\infty}` is correspondingly the union and supremum of the
+invariants $`V^U` over the open subgroups $`U` of $`G`, and over the compact open subgroups $`U` in
+the weakly locally compact nonarchimedean case.
 
 ## Main definitions
 
-* `Representation.IsSmooth ρ`: every vector of `V` has an open stabilizer.
-* `Representation.smoothVectors ρ`: the subrepresentation of vectors with open stabilizer.
-* `Representation.orbitLocallyConstant ρ v`: the orbit map `g ↦ ρ g v` of a vector of a smooth
-  representation, as a locally constant function (`Representation.isLocallyConstant_orbit`).
-* `Representation.IntertwiningMap.liftSmoothVectors`: unique lift of an intertwining map from a
-  smooth representation into `smoothVectors`.
-* `Representation.IntertwiningMap.restrictSmoothVectors`: restriction of an intertwining map to
-  `smoothVectors`.
-* `Representation.invariantsSmoothVectorsEquiv ρ hU`: for an open subgroup `U`, the
-  `U`-invariants of `V^∞` are the `U`-invariants of `V`.
+* {forward}`Representation.IsSmooth` of $`\rho`: every vector of $`V` has an open stabilizer.
+* {forward}`Representation.smoothVectors` of $`\rho`: the subrepresentation of vectors with open
+  stabilizer.
+* {forward}`Representation.orbitLocallyConstant` of $`\rho` and $`v`: the orbit map
+  $`g \mapsto \rho g v` of a vector of a smooth representation, as a locally constant function
+  ({forward}`Representation.isLocallyConstant_orbit`).
+* {forward}`Representation.IntertwiningMap.liftSmoothVectors`: unique lift of an intertwining map
+  from a smooth representation into {forward (full := Representation.smoothVectors)}`smoothVectors`.
+* {forward}`Representation.IntertwiningMap.restrictSmoothVectors`: restriction of an intertwining
+  map to {forward (full := Representation.smoothVectors)}`smoothVectors`.
+* {forward}`Representation.invariantsSmoothVectorsEquiv` ρ hU: for an open subgroup $`U`, the
+  $`U`-invariants of $`V^{\infty}` are the $`U`-invariants of $`V`.
 
 ## Main results
 
-* `Representation.isSmooth_iff_exists_isCompact_openSubgroup`: for a locally profinite group, a
-  representation is smooth when every vector is fixed by a compact open subgroup.
-* `Representation.coe_smoothVectors_eq_biUnion_invariants_isCompact`,
-  `Representation.toSubmodule_smoothVectors_eq_biSup_invariants_isCompact`: over a commutative ring
-  `A` and an additive commutative group `V`, for a locally profinite group, `V^∞` is the union and
-  supremum of the invariants of the compact open subgroups.
-* `Representation.toSubmodule_smoothVectors_eq_biSup_invariants`,
-  `Representation.biSup_invariants_eq_top_iff_isSmooth`: for any basis of neighbourhoods of `1`
-  made of subgroups, `V^∞` is the supremum of their invariants.
-* `Representation.le_smoothVectors_iff`: `V^∞` is the largest smooth subrepresentation.
-* `Representation.mem_smoothVectors_comp_subtype_iff`: for an open subgroup `K`, a vector is smooth
-  for `G` exactly when it is smooth for `K`.
-* `Representation.smoothVectors_eq_top_iff`: `V^∞ = V` exactly when the representation is smooth.
-* `Representation.isSmooth_of_iSup_range_eq_top`: a representation spanned by the images of
+* {forward}`Representation.isSmooth_iff_exists_isCompact_openSubgroup`: for a locally profinite
+  group, a representation is smooth when every vector is fixed by a compact open subgroup.
+* {forward}`Representation.coe_smoothVectors_eq_biUnion_invariants_isCompact`,
+  {forward}`Representation.toSubmodule_smoothVectors_eq_biSup_invariants_isCompact`: over a
+  commutative ring $`A` and an additive commutative group $`V`, for a locally profinite group,
+  $`V^{\infty}` is the union and supremum of the invariants of the compact open subgroups.
+* {forward}`Representation.toSubmodule_smoothVectors_eq_biSup_invariants`,
+  {forward}`Representation.biSup_invariants_eq_top_iff_isSmooth`: for any basis of neighbourhoods of
+  $`1` made of subgroups, $`V^{\infty}` is the supremum of their invariants.
+* {forward}`Representation.le_smoothVectors_iff`: $`V^{\infty}` is the largest smooth
+  subrepresentation.
+* {forward}`Representation.mem_smoothVectors_comp_subtype_iff`: for an open subgroup $`K`, a vector
+  is smooth for $`G` exactly when it is smooth for $`K`.
+* {forward}`Representation.smoothVectors_eq_top_iff`: $`V^{\infty} = V` exactly when the
+  representation is smooth.
+* {forward}`Representation.isSmooth_of_iSup_range_eq_top`: a representation spanned by the images of
   intertwining maps out of smooth representations is smooth.
-* `Representation.IsSmooth.of_injective`, `Representation.IsSmooth.of_surjective`: smoothness
-  passes to subrepresentations and quotients, and equivalent representations are smooth together
-  (`Representation.Equiv.isSmooth_iff`).
-* `Representation.IsSmooth.finiteIndex_stabilizer`: for a smooth representation of a compact group,
-  every stabilizer has finite index, and over a commutative ring every vector is fixed by an open
-  normal subgroup (`Representation.exists_openNormalSubgroup_mem_invariants`).
-* `Representation.IsSmooth.comp`, `Representation.isSmooth_ofQuotient_iff`: smoothness passes
-  to the restriction along a continuous homomorphism (in particular to subgroups), and descends
-  iff it holds on `G ⧸ S` for a trivially acting normal subgroup `S`.
-* `Representation.instIsSmoothProd`, `Representation.instIsSmoothPi`,
-  `Representation.instIsSmoothDirectSum`: binary products, finite products and direct sums of
-  smooth representations are smooth.
-* `Representation.instIsSmoothTprod`: the diagonal tensor product of two smooth representations
-  over a commutative semiring is smooth when multiplication on `G` is separately continuous.
-* `Representation.isSmooth_ofMulAction_iff`: over a nontrivial semiring, the permutation
-  representation on `A[X]` is smooth exactly when every point of `X` has an open stabilizer, as
-  for `X = G ⧸ U` with `U` open (`Representation.isSmooth_ofMulAction_quotient`).
-* `Representation.smoothVectors_leftRegular_eq_bot`: for a Hausdorff (indeed `T₁`) group that is
-  not discrete, the left regular representation on `A[G]` has no nonzero smooth vector.
-* `Representation.not_isSmooth_pi_ofMulAction_quotient`: over a nontrivial semiring, an infinite
-  product of coset permutation modules `∏ i, A[G ⧸ H i]` fails to be smooth when `⨅ i, H i` is
-  not open.
-* `Representation.continuous_iff_isSmooth`: when right translations on `G` are continuous and `V`
-  carries the discrete topology, joint continuity on `G × V` is equivalent to smoothness.
+* {forward}`Representation.IsSmooth.of_injective`, {forward}`Representation.IsSmooth.of_surjective`:
+  smoothness passes to subrepresentations and quotients, and equivalent representations are smooth
+  together ({forward}`Representation.Equiv.isSmooth_iff`).
+* {forward}`Representation.IsSmooth.finiteIndex_stabilizer`: for a smooth representation of a
+  compact group, every stabilizer has finite index, and over a commutative ring every vector is
+  fixed by an open normal subgroup
+  ({forward}`Representation.exists_openNormalSubgroup_mem_invariants`).
+* {forward}`Representation.IsSmooth.comp`, {forward}`Representation.isSmooth_ofQuotient_iff`:
+  smoothness passes to the restriction along a continuous homomorphism (in particular to subgroups),
+  and descends iff it holds on $`G / S` for a trivially acting normal subgroup $`S`.
+* {forward}`Representation.instIsSmoothProd`, {forward}`Representation.instIsSmoothPi`,
+  {forward}`Representation.instIsSmoothDirectSum`: binary products, finite products and direct sums
+  of smooth representations are smooth.
+* {forward}`Representation.instIsSmoothTprod`: the diagonal tensor product of two smooth
+  representations over a commutative semiring is smooth when multiplication on $`G` is separately
+  continuous.
+* {forward}`Representation.isSmooth_ofMulAction_iff`: over a nontrivial semiring, the permutation
+  representation on $`A[X]` is smooth exactly when every point of $`X` has an open stabilizer, as
+  for $`X = G / U` with $`U` open ({forward}`Representation.isSmooth_ofMulAction_quotient`).
+* {forward}`Representation.smoothVectors_leftRegular_eq_bot`: for a Hausdorff (indeed $`T_1`) group
+  that is not discrete, the left regular representation on $`A[G]` has no nonzero smooth vector.
+* {forward}`Representation.not_isSmooth_pi_ofMulAction_quotient`: over a nontrivial semiring, an
+  infinite product of coset permutation modules $`\prod_i A[G / H_i]` fails to be smooth when
+  $`\inf_i H_i` is not open.
+* {forward}`Representation.continuous_iff_isSmooth`: when right translations on $`G` are continuous
+  and $`V` carries the discrete topology, joint continuity on $`G \times V` is equivalent to
+  smoothness.
 
 ## References
 
-* J. Bernstein, *Representations of p-adic groups*, Harvard lectures 1992, written by
+* J. Bernstein, _Representations of p-adic groups_, Harvard lectures 1992, written by
   K. Rumelhart, Chapter I, §1.1, Definition 2 and Proposition 1, p. 7.
 * JX-Mo, [mathlib4#41525](https://github.com/leanprover-community/mathlib4/pull/41525) (file
-  `Mathlib/RepresentationTheory/Smooth/Basic.lean`), and the Lean Zulip discussion
-  “class and def (p-adic reps)”, whose design this file follows: `IsSmooth` as a `Prop`-valued
-  class asserting open stabilizers, and `smoothVectors` as a `Subrepresentation`.
+  [Mathlib/RepresentationTheory/Smooth/Basic.lean](https://github.com/leanprover-community/mathlib4/pull/41525/files)),
+  and the Lean Zulip discussion “class and def (p-adic reps)”, whose design this file follows:
+  {forward (full := Representation.IsSmooth)}`IsSmooth` as a {lean}`Prop`-valued class asserting
+  open stabilizers, and {forward (full := Representation.smoothVectors)}`smoothVectors` as a
+  {name}`Subrepresentation`.
 -/
 
 public section
@@ -119,8 +131,8 @@ variable [TopologicalSpace G]
 section IsSmooth
 
 variable (ρ) in
-/-- A representation of a topological group `G` is *smooth* when the stabilizer of every vector
-is open in `G`. -/
+/-- A representation of a topological group {lean}`G` is _smooth_ when the stabilizer of every
+vector is open in {lean}`G`. -/
 @[mk_iff]
 class IsSmooth : Prop where
   isOpen_stabilizer (v : V) : IsOpen (ρ.stabilizer v : Set G)
@@ -173,8 +185,8 @@ theorem stabilizer_torsionByIdeal (v : Submodule.torsionBySet A V I) :
 instance [IsSmooth ρ] : IsSmooth (ρ.torsionByIdeal I) :=
   ⟨fun v ↦ ρ.stabilizer_torsionByIdeal I v ▸ IsSmooth.isOpen_stabilizer (v : V)⟩
 
-/-- When `I` annihilates `V`, so that every vector is `I`-torsion, the representation on the
-`I`-torsion is smooth exactly when `ρ` is. -/
+/-- When {lean}`I` annihilates {lean}`V`, so that every vector is {lean}`I`-torsion, the
+representation on the {lean}`I`-torsion is smooth exactly when {lean}`ρ` is. -/
 theorem isSmooth_torsionByIdeal_iff (hI : I ≤ Module.annihilator A V) :
     IsSmooth (ρ.torsionByIdeal I) ↔ IsSmooth ρ := by
   refine ⟨fun _ ↦ ⟨fun v ↦ ?_⟩, fun _ ↦ inferInstance⟩
@@ -200,8 +212,8 @@ instance IsSmooth.finiteIndex_stabilizer [SeparatelyContinuousMul G] [CompactSpa
   have := (ρ.stabilizer v).quotient_finite_of_isOpen (IsSmooth.isOpen_stabilizer v)
   Subgroup.finiteIndex_of_finite_quotient
 
-/-- A representation trivial on a normal subgroup `S` is smooth on `G ⧸ S` (in the quotient
-topology) if and only if it is smooth on `G`. -/
+/-- A representation trivial on a normal subgroup {lean}`S` is smooth on $`G / S` (in the quotient
+topology) if and only if it is smooth on {lean}`G`. -/
 theorem isSmooth_ofQuotient_iff (S : Subgroup G) [S.Normal] [IsTrivial (ρ.comp S.subtype)] :
     IsSmooth (ρ.ofQuotient S) ↔ IsSmooth ρ := by
   refine ⟨fun _ ↦ ?_, fun _ ↦ ⟨fun v ↦ ?_⟩⟩
@@ -211,8 +223,8 @@ theorem isSmooth_ofQuotient_iff (S : Subgroup G) [S.Normal] [IsTrivial (ρ.comp 
       ← Subgroup.coe_comap, comap_mk'_stabilizer_ofQuotient]
     exact IsSmooth.isOpen_stabilizer v
 
-/-- Descending a smooth representation to `G ⧸ S` along a normal subgroup `S` acting trivially
-yields a smooth representation of `G ⧸ S` in the quotient topology. -/
+/-- Descending a smooth representation to $`G / S` along a normal subgroup {lean}`S` acting
+trivially yields a smooth representation of $`G / S` in the quotient topology. -/
 instance instIsSmoothOfQuotient [IsSmooth ρ] (S : Subgroup G) [S.Normal]
     [IsTrivial (ρ.comp S.subtype)] : IsSmooth (ρ.ofQuotient S) :=
   (isSmooth_ofQuotient_iff S).2 ‹_›
@@ -223,7 +235,7 @@ instance instIsSmoothProd [IsSmooth ρ] [IsSmooth σ] : IsSmooth (ρ.prod σ) wh
     rw [stabilizer_prod]
     exact (IsSmooth.isOpen_stabilizer x.fst).inter (IsSmooth.isOpen_stabilizer x.snd)
 
-/-- A finite product `Representation.pi ρ` of smooth representations is smooth. -/
+/-- A finite product {lean}`Representation.pi ρ` of smooth representations is smooth. -/
 instance instIsSmoothPi {ι : Type*} [Finite ι] {M : ι → Type*}
     [∀ i, AddCommMonoid (M i)] [∀ i, Module A (M i)] (ρ : ∀ i, Representation A G (M i))
     [∀ i, IsSmooth (ρ i)] : IsSmooth (Representation.pi ρ) where
@@ -254,10 +266,11 @@ instance [ρ.IsTrivial] : IsSmooth ρ :=
 instance [Subsingleton V] : IsSmooth ρ :=
   ⟨fun v ↦ by rw [stabilizer_eq_top_of_subsingleton ρ v]; exact isOpen_univ⟩
 
-/-- When `V` carries the discrete topology and right translations on `G` are continuous, a
-representation `ρ` is jointly continuous on `G × V` if and only if it is smooth.
+/-- When {lean}`V` carries the discrete topology and right translations on {lean}`G` are continuous,
+a representation {lean}`ρ` is jointly continuous on $`G \times V` if and only if it is smooth.
 
-Adapted from `continuousSMul_iff_stabilizer_isOpen` in `Mathlib.Topology.Algebra.MulAction`. -/
+Adapted from {name}`continuousSMul_iff_stabilizer_isOpen` in
+{module}`Mathlib.Topology.Algebra.MulAction`. -/
 theorem continuous_iff_isSmooth [ContinuousConstSMul Gᵐᵒᵖ G]
     [TopologicalSpace V] [DiscreteTopology V] (ρ : Representation A G V) :
     Continuous (fun p : G × V => ρ p.1 p.2) ↔ ρ.IsSmooth := by
@@ -278,8 +291,8 @@ section Orbit
 
 variable [ContinuousConstSMul G G] (ρ) [IsSmooth ρ]
 
-/-- The orbit map `g ↦ ρ g v` of a vector of a smooth representation is locally constant: on the
-open coset `x · Stab(v)` it is constant, equal to `ρ x v`. -/
+/-- The orbit map $`g \mapsto \rho g v` of a vector of a smooth representation is locally constant:
+on the open coset $`x \cdot \operatorname{Stab}(v)` it is constant, equal to $`\rho x v`. -/
 theorem isLocallyConstant_orbit (v : V) : IsLocallyConstant fun g : G => ρ g v := by
   rw [IsLocallyConstant.iff_exists_open]
   intro x
@@ -289,8 +302,8 @@ theorem isLocallyConstant_orbit (v : V) : IsLocallyConstant fun g : G => ρ g v 
   rw [Set.mem_preimage, SetLike.mem_coe, smul_eq_mul, mem_stabilizer] at hy
   rw [← mul_inv_cancel_left x y, map_mul, mul_apply_eq_comp, hy]
 
-/-- The orbit map `g ↦ ρ g v` of a vector of a smooth representation, as a locally constant
-function. -/
+/-- The orbit map $`g \mapsto \rho g v` of a vector of a smooth representation, as a locally
+constant function. -/
 def orbitLocallyConstant (v : V) : LocallyConstant G V :=
   ⟨fun g => ρ g v, ρ.isLocallyConstant_orbit v⟩
 
@@ -309,15 +322,15 @@ section SmoothVectors
 variable [SeparatelyContinuousMul G]
 
 /-- A vector has open stabilizer exactly when each of its translates does: the stabilizer of
-`ρ g v` is the conjugate `g (ρ.stabilizer v) g⁻¹`. -/
+{lean}`ρ g v` is the conjugate $`g \operatorname{stabilizer}_{\rho}(v) g^{-1}`. -/
 @[simp]
 theorem isOpen_stabilizer_apply_iff (g : G) {v : V} :
     IsOpen (ρ.stabilizer (ρ g v) : Set G) ↔ IsOpen (ρ.stabilizer v : Set G) := by
   rw [stabilizer_conj, Subgroup.isOpen_map_conj_iff]
 
 variable (ρ) in
-/-- The *smooth vectors* `V^∞` of a representation of a topological group: the vectors whose
-stabilizer is open. It is the largest smooth subrepresentation (`le_smoothVectors_iff`). -/
+/-- The _smooth vectors_ $`V^{\infty}` of a representation of a topological group: the vectors whose
+stabilizer is open. It is the largest smooth subrepresentation ({forward}`le_smoothVectors_iff`). -/
 def smoothVectors : Subrepresentation ρ where
   toSubmodule :=
     { carrier := {v | IsOpen (ρ.stabilizer v : Set G)}
@@ -332,20 +345,22 @@ theorem mem_smoothVectors_iff {v : V} :
     v ∈ ρ.smoothVectors ↔ IsOpen (ρ.stabilizer v : Set G) :=
   Iff.rfl
 
-/-- The carrier set of `ρ.smoothVectors` consists of the vectors with open stabilizer in `G`. -/
+/-- The carrier set of {lean}`ρ.smoothVectors` consists of the vectors with open stabilizer in
+{lean}`G`. -/
 theorem coe_smoothVectors (ρ : Representation A G V) :
     (ρ.smoothVectors : Set V) = {v : V | IsOpen (ρ.stabilizer v : Set G)} :=
   Set.ext fun _ ↦ mem_smoothVectors_iff
 
-/-- A vector lies in `V^∞` exactly when it is fixed by an open subgroup. -/
+/-- A vector lies in $`V^{\infty}` exactly when it is fixed by an open subgroup. -/
 theorem mem_smoothVectors_iff_exists_openSubgroup {v : V} :
     v ∈ ρ.smoothVectors ↔ ∃ U : OpenSubgroup G, (U : Subgroup G) ≤ ρ.stabilizer v :=
   ⟨fun hv ↦ ⟨⟨ρ.stabilizer v, hv⟩, le_rfl⟩, fun ⟨_, hU⟩ ↦ Subgroup.isOpen_of_openSubgroup _ hU⟩
 
 variable (ρ) in
-/-- **Smooth vectors under restriction to an open subgroup.** For an open subgroup `K` of `G`, a
-vector is smooth for the restriction of `ρ` to `K` exactly when it is smooth for `ρ`: its
-stabilizer in `K` is open in `K` exactly when its stabilizer in `G` is open in `G`. -/
+/-- *Smooth vectors under restriction to an open subgroup.* For an open subgroup {lean}`K` of
+{lean}`G`, a vector is smooth for the restriction of {lean}`ρ` to {lean}`K` exactly when it is
+smooth for {lean}`ρ`: its stabilizer in {lean}`K` is open in {lean}`K` exactly when its stabilizer
+in {lean}`G` is open in {lean}`G`. -/
 theorem mem_smoothVectors_comp_subtype_iff {K : Subgroup G} (hK : IsOpen (K : Set G)) {v : V} :
     v ∈ smoothVectors (ρ.comp K.subtype) ↔ v ∈ ρ.smoothVectors := by
   rw [mem_smoothVectors_iff, mem_smoothVectors_iff, stabilizer_comp]
@@ -401,8 +416,8 @@ instance instIsSmoothTprod {k M N : Type*} [CommSemiring k]
 theorem IsSmooth.mem_smoothVectors [IsSmooth ρ] (v : V) : v ∈ ρ.smoothVectors :=
   IsSmooth.isOpen_stabilizer v
 
-/-- **A representation spanned by smooth images is smooth.** If the ranges of a family of
-intertwining maps out of smooth representations span `W`, then `W` is smooth. -/
+/-- *A representation spanned by smooth images is smooth.* If the ranges of a family of
+intertwining maps out of smooth representations span {lean}`W`, then {lean}`W` is smooth. -/
 theorem isSmooth_of_iSup_range_eq_top {κ : Type*} {V : κ → Type*} [∀ k, AddCommMonoid (V k)]
     [∀ k, Module A (V k)] {ρ : ∀ k, Representation A G (V k)} [∀ k, IsSmooth (ρ k)]
     (f : ∀ k, (ρ k).IntertwiningMap σ)
@@ -414,33 +429,35 @@ theorem isSmooth_of_iSup_range_eq_top {κ : Type*} {V : κ → Type*} [∀ k, Ad
       exact (f k).apply_mem_smoothVectors (IsSmooth.mem_smoothVectors v)
   exact hle (hf ▸ Submodule.mem_top)
 
-/-- `V^∞` is smooth. -/
+/-- $`V^{\infty}` is smooth. -/
 instance : IsSmooth ρ.smoothVectors.toRepresentation :=
   ⟨fun v ↦ ρ.smoothVectors.stabilizer_toRepresentation v ▸ v.property⟩
 
-/-- An intertwining map from a smooth representation `ρ` into `σ` factors through
-`σ.smoothVectors`. -/
+/-- An intertwining map from a smooth representation {lean}`ρ` into {lean}`σ` factors through
+{lean}`σ.smoothVectors`. -/
 def IntertwiningMap.liftSmoothVectors [IsSmooth ρ] (f : ρ.IntertwiningMap σ) :
     ρ.IntertwiningMap σ.smoothVectors.toRepresentation :=
   f.codRestrict σ.smoothVectors fun v ↦
     Subrepresentation.mem_toSubmodule.mpr
       (f.apply_mem_smoothVectors (IsSmooth.mem_smoothVectors v))
 
-/-- Coercing `f.liftSmoothVectors v` to the ambient module evaluates `f` on `v`. -/
+/-- Coercing {lean}`f.liftSmoothVectors v` to the ambient module evaluates {lean}`f` on {lean}`v`.
+-/
 @[simp]
 theorem IntertwiningMap.coe_liftSmoothVectors_apply [IsSmooth ρ] (f : ρ.IntertwiningMap σ)
     (v : V) :
     ((f.liftSmoothVectors v : σ.smoothVectors.toSubmodule) : W) = f v := by
   simp [liftSmoothVectors]
 
-/-- Composing `f.liftSmoothVectors` with the inclusion of `σ.smoothVectors` recovers `f`. -/
+/-- Composing {lean}`f.liftSmoothVectors` with the inclusion of {lean}`σ.smoothVectors` recovers
+{lean}`f`. -/
 @[simp]
 theorem IntertwiningMap.subtype_comp_liftSmoothVectors [IsSmooth ρ] (f : ρ.IntertwiningMap σ) :
     σ.smoothVectors.subtype.comp f.liftSmoothVectors = f :=
   IntertwiningMap.ext <| LinearMap.ext fun _ ↦ by simp
 
-/-- `f.liftSmoothVectors` is the unique intertwining map into `σ.smoothVectors` whose composition
-with `σ.smoothVectors.subtype` is `f`. -/
+/-- {lean}`f.liftSmoothVectors` is the unique intertwining map into {lean}`σ.smoothVectors` whose
+composition with {lean}`σ.smoothVectors.subtype` is {lean}`f`. -/
 theorem IntertwiningMap.liftSmoothVectors_unique [IsSmooth ρ] (f : ρ.IntertwiningMap σ)
     (g : ρ.IntertwiningMap σ.smoothVectors.toRepresentation)
     (hg : σ.smoothVectors.subtype.comp g = f) :
@@ -448,33 +465,34 @@ theorem IntertwiningMap.liftSmoothVectors_unique [IsSmooth ρ] (f : ρ.Intertwin
   IntertwiningMap.ext <| LinearMap.ext fun v ↦ Subtype.ext <| by
     simpa using congrArg (fun h ↦ h v) hg
 
-/-- **Functoriality of smooth vectors:** an intertwining map `f : ρ → σ` restricts to an
-intertwining map `ρ.smoothVectors → σ.smoothVectors`. -/
+/-- *Functoriality of smooth vectors:* an intertwining map $`f : \rho \to \sigma` restricts to an
+intertwining map {lean}`ρ.smoothVectors → σ.smoothVectors`. -/
 def IntertwiningMap.restrictSmoothVectors (f : ρ.IntertwiningMap σ) :
     ρ.smoothVectors.toRepresentation.IntertwiningMap σ.smoothVectors.toRepresentation :=
   (f.comp ρ.smoothVectors.subtype).liftSmoothVectors
 
-/-- Coercing `f.restrictSmoothVectors v` to the ambient module evaluates `f` on `v`. -/
+/-- Coercing {lean}`f.restrictSmoothVectors v` to the ambient module evaluates {lean}`f` on
+{lean}`v`. -/
 @[simp]
 theorem IntertwiningMap.coe_restrictSmoothVectors_apply (f : ρ.IntertwiningMap σ)
     (v : ρ.smoothVectors.toSubmodule) :
     ((f.restrictSmoothVectors v : σ.smoothVectors.toSubmodule) : W) = f v := by
   simp [restrictSmoothVectors]
 
-/-- Composing `f.restrictSmoothVectors` with the inclusion of `σ.smoothVectors` equals the
-restriction of `f` to `ρ.smoothVectors`. -/
+/-- Composing {lean}`f.restrictSmoothVectors` with the inclusion of {lean}`σ.smoothVectors` equals
+the restriction of {lean}`f` to {lean}`ρ.smoothVectors`. -/
 @[simp]
 theorem IntertwiningMap.subtype_comp_restrictSmoothVectors (f : ρ.IntertwiningMap σ) :
     σ.smoothVectors.subtype.comp f.restrictSmoothVectors = f.comp ρ.smoothVectors.subtype :=
   (f.comp ρ.smoothVectors.subtype).subtype_comp_liftSmoothVectors
 
-/-- Restricting the identity intertwining map to `smoothVectors` yields the identity. -/
+/-- Restricting the identity intertwining map to {name}`smoothVectors` yields the identity. -/
 @[simp]
 theorem IntertwiningMap.restrictSmoothVectors_id (ρ : Representation A G V) :
     (IntertwiningMap.id ρ).restrictSmoothVectors = IntertwiningMap.id _ :=
   IntertwiningMap.ext <| LinearMap.ext fun _ ↦ Subtype.ext <| by simp
 
-/-- Restriction to `smoothVectors` commutes with composition of intertwining maps. -/
+/-- Restriction to {name}`smoothVectors` commutes with composition of intertwining maps. -/
 @[simp]
 theorem IntertwiningMap.restrictSmoothVectors_comp {U : Type*} [AddCommMonoid U] [Module A U]
     {τ : Representation A G U} (g : σ.IntertwiningMap τ) (f : ρ.IntertwiningMap σ) :
@@ -491,8 +509,8 @@ theorem isSmooth_of_isOpen_of_forall_apply_eq {N : Subgroup G} (hN : IsOpen (N :
     (hc : ∀ m ∈ N, ∀ v, ρ m v = v) : IsSmooth ρ :=
   ⟨fun v ↦ Subgroup.isOpen_mono (fun m hm ↦ mem_stabilizer.2 (hc m hm v)) hN⟩
 
-/-- `V^∞` is the largest smooth subrepresentation: a subrepresentation lies in it exactly when it
-is smooth. -/
+/-- $`V^{\infty}` is the largest smooth subrepresentation: a subrepresentation lies in it exactly
+when it is smooth. -/
 theorem le_smoothVectors_iff {ρ' : Subrepresentation ρ} :
     ρ' ≤ ρ.smoothVectors ↔ IsSmooth ρ'.toRepresentation := by
   rw [isSmooth_iff]
@@ -501,7 +519,7 @@ theorem le_smoothVectors_iff {ρ' : Subrepresentation ρ} :
     exact h v.property
   · simpa using h ⟨v, hv⟩
 
-/-- `V^∞ = V` exactly when the representation is smooth. -/
+/-- $`V^{\infty} = V` exactly when the representation is smooth. -/
 theorem smoothVectors_eq_top_iff : ρ.smoothVectors = ⊤ ↔ IsSmooth ρ := by
   rw [eq_top_iff, isSmooth_iff_forall_mem_smoothVectors]
   exact ⟨fun h v ↦ h Subrepresentation.mem_top, fun h v _ ↦ h v⟩
@@ -515,8 +533,8 @@ end SmoothVectors
 
 section SmoothVectorsLocallyProfinite
 
-/-- For a locally profinite group, a vector lies in `V^∞` exactly when it is fixed by a compact
-open subgroup. -/
+/-- For a locally profinite group, a vector lies in $`V^{\infty}` exactly when it is fixed by a
+compact open subgroup. -/
 theorem mem_smoothVectors_iff_exists_isCompact_openSubgroup [NonarchimedeanGroup G]
     [WeaklyLocallyCompactSpace G] {v : V} :
     v ∈ ρ.smoothVectors ↔ ∃ U : OpenSubgroup G, IsCompact (U : Set G) ∧
@@ -541,7 +559,7 @@ section Basis
 variable {A G V : Type*} [CommRing A] [Group G] [AddCommGroup V] [Module A V]
   {ρ : Representation A G V} [TopologicalSpace G] [SeparatelyContinuousMul G]
 
-/-- For any family of subgroups forming a basis of neighbourhoods of `1`, the smooth vectors are
+/-- For any family of subgroups forming a basis of neighbourhoods of $`1`, the smooth vectors are
 the supremum of the invariants of the members of the family. -/
 theorem toSubmodule_smoothVectors_eq_biSup_invariants {ι : Type*} {p : ι → Prop}
     {U : ι → Subgroup G} (hU : (𝓝 (1 : G)).HasBasis p fun i ↦ (U i : Set G)) :
@@ -555,8 +573,8 @@ theorem toSubmodule_smoothVectors_eq_biSup_invariants {ι : Type*} {p : ι → P
     exact (mem_smoothVectors_iff_exists_openSubgroup (ρ := ρ)).2
       ⟨⟨U i, hUi⟩, mem_invariants_comp_subtype_iff.1 hv⟩
 
-/-- For any family of subgroups forming a basis of neighbourhoods of `1`, a representation is
-smooth exactly when the invariants of the members of the family span `V`. -/
+/-- For any family of subgroups forming a basis of neighbourhoods of $`1`, a representation is
+smooth exactly when the invariants of the members of the family span {lean}`V`. -/
 theorem biSup_invariants_eq_top_iff_isSmooth {ι : Type*} {p : ι → Prop} {U : ι → Subgroup G}
     (hU : (𝓝 (1 : G)).HasBasis p fun i ↦ (U i : Set G)) :
     ⨆ (i) (_ : p i), invariants (ρ.comp (U i).subtype) = ⊤ ↔ IsSmooth ρ := by
@@ -567,9 +585,9 @@ end Basis
 
 /-! ### Invariants of open and compact open subgroups
 
-Because `Representation.invariants` requires a commutative ring acting on an additive commutative
-group, the invariant characterizations in this section assume `[CommRing A]` and
-`[AddCommGroup V]`. -/
+Because {name}`Representation.invariants` requires a commutative ring acting on an additive
+commutative group, the invariant characterizations in this section assume
+{forward_lean}`[CommRing A]` and {forward_lean}`[AddCommGroup V]`. -/
 
 section Invariants
 
@@ -580,8 +598,8 @@ section TopologicalGroup
 
 variable [TopologicalSpace G] [SeparatelyContinuousMul G]
 
-/-- Over a commutative ring, `v ∈ ρ.smoothVectors` if and only if `v ∈ V^U` for some open subgroup
-`U` of `G`. -/
+/-- Over a commutative ring, {lean}`v ∈ ρ.smoothVectors` if and only if $`v \in V^U` for some open
+subgroup $`U` of {lean}`G`. -/
 theorem mem_smoothVectors_iff_exists_openSubgroup_mem_invariants {v : V} :
     v ∈ ρ.smoothVectors ↔ ∃ U : OpenSubgroup G, v ∈ invariants (ρ.comp U.toSubgroup.subtype) := by
   simp_rw [mem_smoothVectors_iff_exists_openSubgroup, mem_invariants_comp_subtype_iff]
@@ -620,8 +638,8 @@ theorem smoothVectorsInvariantsEquiv_symm_apply (U : OpenSubgroup G)
     ((ρ.smoothVectorsInvariantsEquiv U).symm f).val.val = f.val := by
   simp [smoothVectorsInvariantsEquiv]
 
-/-- As a set, `ρ.smoothVectors` is the union of the `U`-invariants `V^U` over all open subgroups
-`U` of `G`. -/
+/-- As a set, {lean}`ρ.smoothVectors` is the union of the $`U`-invariants $`V^U` over all open
+subgroups $`U` of {lean}`G`. -/
 theorem coe_smoothVectors_eq_iUnion_invariants (ρ : Representation A G V) :
     (ρ.smoothVectors : Set V) =
       ⋃ U : OpenSubgroup G, (invariants (ρ.comp U.toSubgroup.subtype) : Set V) := by
@@ -629,8 +647,8 @@ theorem coe_smoothVectors_eq_iUnion_invariants (ρ : Representation A G V) :
   simp only [SetLike.mem_coe, mem_smoothVectors_iff_exists_openSubgroup_mem_invariants,
     Set.mem_iUnion]
 
-/-- The underlying `A`-submodule of `ρ.smoothVectors` is the supremum of the invariants of all
-open subgroups of `G`. -/
+/-- The underlying {lean}`A`-submodule of {lean}`ρ.smoothVectors` is the supremum of the invariants
+of all open subgroups of {lean}`G`. -/
 theorem toSubmodule_smoothVectors_eq_iSup_invariants (ρ : Representation A G V) :
     ρ.smoothVectors.toSubmodule =
       ⨆ U : OpenSubgroup G, invariants (ρ.comp U.toSubgroup.subtype) := by
@@ -639,14 +657,14 @@ theorem toSubmodule_smoothVectors_eq_iSup_invariants (ρ : Representation A G V)
     exact Submodule.mem_iSup_of_mem U hU
   · exact mem_smoothVectors_iff_exists_openSubgroup_mem_invariants.mpr ⟨U, hv⟩
 
-/-- For an open subgroup `U`, every vector of `V^U` is smooth. -/
+/-- For an open subgroup {lean}`U`, every vector of $`V^U` is smooth. -/
 theorem invariants_le_toSubmodule_smoothVectors {U : Subgroup G} (hU : IsOpen (U : Set G)) :
     invariants (ρ.comp U.subtype) ≤ ρ.smoothVectors.toSubmodule := fun _ hv ↦
   mem_smoothVectors_iff_exists_openSubgroup_mem_invariants.mpr ⟨⟨U, hU⟩, hv⟩
 
 variable (ρ) in
-/-- For an open subgroup `U`, the `U`-invariants of the smooth part of `ρ` are the `U`-invariants of
-`ρ`, since every `U`-invariant vector is smooth. -/
+/-- For an open subgroup {lean}`U`, the {lean}`U`-invariants of the smooth part of {lean}`ρ` are the
+{lean}`U`-invariants of {lean}`ρ`, since every {lean}`U`-invariant vector is smooth. -/
 noncomputable def invariantsSmoothVectorsEquiv {U : Subgroup G} (hU : IsOpen (U : Set G)) :
     invariants (ρ.smoothVectors.toRepresentation.comp U.subtype) ≃ₗ[A]
       invariants (ρ.comp U.subtype) where
@@ -658,14 +676,14 @@ noncomputable def invariantsSmoothVectorsEquiv {U : Subgroup G} (hU : IsOpen (U 
   right_inv _ := Subtype.ext <|
     Subrepresentation.coe_invariantsToRepresentationCompToInvariants_apply _ _ _
 
-/-- The isomorphism `invariantsSmoothVectorsEquiv` does not change the underlying vector. -/
+/-- The isomorphism {name}`invariantsSmoothVectorsEquiv` does not change the underlying vector. -/
 @[simp]
 theorem coe_invariantsSmoothVectorsEquiv_apply {U : Subgroup G} (hU : IsOpen (U : Set G))
     (v : invariants (ρ.smoothVectors.toRepresentation.comp U.subtype)) :
     (ρ.invariantsSmoothVectorsEquiv hU v : V) = v.val.val :=
   Subrepresentation.coe_invariantsToRepresentationCompToInvariants_apply _ _ _
 
-/-- The inverse of `invariantsSmoothVectorsEquiv` does not change the underlying vector. -/
+/-- The inverse of {name}`invariantsSmoothVectorsEquiv` does not change the underlying vector. -/
 @[simp]
 theorem coe_coe_invariantsSmoothVectorsEquiv_symm_apply {U : Subgroup G}
     (hU : IsOpen (U : Set G)) (v : invariants (ρ.comp U.subtype)) :
@@ -688,16 +706,16 @@ section LocallyProfinite
 
 variable [TopologicalSpace G] [NonarchimedeanGroup G] [WeaklyLocallyCompactSpace G]
 
-/-- In a weakly locally compact nonarchimedean group, `v ∈ V^∞` exactly when `v ∈ V^U` for some
-compact open subgroup `U`. -/
+/-- In a weakly locally compact nonarchimedean group, $`v \in V^{\infty}` exactly when $`v \in V^U`
+for some compact open subgroup $`U`. -/
 theorem mem_smoothVectors_iff_exists_isCompact_openSubgroup_mem_invariants {v : V} :
     v ∈ ρ.smoothVectors ↔ ∃ U : OpenSubgroup G, IsCompact (U : Set G) ∧
         v ∈ invariants (ρ.comp U.toSubgroup.subtype) := by
   simp_rw [mem_smoothVectors_iff_exists_isCompact_openSubgroup,
     mem_invariants_comp_subtype_iff]
 
-/-- For a locally profinite group, `V^∞ = ⋃ V^U`, the union of the invariants of the compact open
-subgroups `U`. -/
+/-- For a locally profinite group, $`V^{\infty} = \bigcup V^U`, the union of the invariants of the
+compact open subgroups $`U`. -/
 theorem coe_smoothVectors_eq_biUnion_invariants_isCompact (ρ : Representation A G V) :
     (ρ.smoothVectors : Set V) =
       ⋃ (U : OpenSubgroup G) (_ : IsCompact (U : Set G)),
@@ -706,8 +724,8 @@ theorem coe_smoothVectors_eq_biUnion_invariants_isCompact (ρ : Representation A
   simp only [SetLike.mem_coe, mem_smoothVectors_iff_exists_isCompact_openSubgroup_mem_invariants,
     Set.mem_iUnion, exists_prop]
 
-/-- For a locally profinite group, the underlying `A`-submodule of `V^∞` is the supremum of the
-invariants of the compact open subgroups `U`. -/
+/-- For a locally profinite group, the underlying {lean}`A`-submodule of $`V^{\infty}` is the
+supremum of the invariants of the compact open subgroups $`U`. -/
 theorem toSubmodule_smoothVectors_eq_biSup_invariants_isCompact (ρ : Representation A G V) :
     ρ.smoothVectors.toSubmodule =
       ⨆ (U : OpenSubgroup G) (_ : IsCompact (U : Set G)),
@@ -715,8 +733,8 @@ theorem toSubmodule_smoothVectors_eq_biSup_invariants_isCompact (ρ : Representa
   toSubmodule_smoothVectors_eq_biSup_invariants (U := fun H : OpenSubgroup G ↦ H.toSubgroup)
     NonarchimedeanGroup.nhds_one_hasBasis_isCompact_openSubgroup
 
-/-- For a locally profinite group, a representation is smooth exactly when `V = ⋃ V^U`, the
-union of the invariants of the compact open subgroups `U`. -/
+/-- For a locally profinite group, a representation is smooth exactly when $`V = \bigcup V^U`, the
+union of the invariants of the compact open subgroups $`U`. -/
 theorem isSmooth_iff_biUnion_invariants_isCompact_eq_univ :
     IsSmooth ρ ↔
       ⋃ (U : OpenSubgroup G) (_ : IsCompact (U : Set G)),
@@ -724,8 +742,8 @@ theorem isSmooth_iff_biUnion_invariants_isCompact_eq_univ :
   simp only [← coe_smoothVectors_eq_biUnion_invariants_isCompact,
     isSmooth_iff_forall_mem_smoothVectors, eq_univ_iff_forall, SetLike.mem_coe]
 
-/-- For a locally profinite group, `⨆ U, V^U = ⊤` over compact open subgroups `U` if and only if
-`ρ` is smooth. -/
+/-- For a locally profinite group, $`\sup_U V^U = \top` over compact open subgroups $`U` if and only
+if {lean}`ρ` is smooth. -/
 theorem biSup_invariants_isCompact_eq_top_iff_isSmooth (ρ : Representation A G V) :
     ⨆ (U : OpenSubgroup G) (_ : IsCompact (U : Set G)),
       invariants (ρ.comp U.toSubgroup.subtype) = ⊤ ↔ IsSmooth ρ :=
@@ -766,7 +784,7 @@ section OfMulAction
 
 variable {X : Type*} [MulAction G X]
 
-/-- The permutation representation on `A[X]` is smooth when every point of `X` has an open
+/-- The permutation representation on $`A[X]` is smooth when every point of {lean}`X` has an open
 stabilizer. -/
 theorem isSmooth_ofMulAction [SeparatelyContinuousMul G]
     (h : ∀ x : X, IsOpen (MulAction.stabilizer G x : Set G)) : IsSmooth (ofMulAction A G X) := by
@@ -777,22 +795,22 @@ theorem isSmooth_ofMulAction [SeparatelyContinuousMul G]
   | add u w hu hw => exact (ofMulAction A G X).smoothVectors.toSubmodule.add_mem hu hw
   | single x r => exact Subgroup.isOpen_mono (le_stabilizer_ofMulAction_single x r) (h x)
 
-/-- Over a nontrivial semiring, the permutation representation on `A[X]` is smooth exactly when
-every point of `X` has an open stabilizer. -/
+/-- Over a nontrivial semiring, the permutation representation on $`A[X]` is smooth exactly when
+every point of {lean}`X` has an open stabilizer. -/
 theorem isSmooth_ofMulAction_iff [SeparatelyContinuousMul G] [Nontrivial A] :
     IsSmooth (ofMulAction A G X) ↔ ∀ x : X, IsOpen (MulAction.stabilizer G x : Set G) :=
   ⟨fun _ x ↦ stabilizer_ofMulAction_single (A := A) (G := G) x one_ne_zero ▸
     IsSmooth.isOpen_stabilizer _, isSmooth_ofMulAction⟩
 
 /-- The permutation representation on a discrete set with a continuous action is smooth; for
-instance `A[G ⧸ U]` for an open subgroup `U`. -/
+instance $`A[G / U]` for an open subgroup $`U`. -/
 instance [SeparatelyContinuousMul G] [TopologicalSpace X] [DiscreteTopology X]
     [ContinuousSMul G X] : IsSmooth (ofMulAction A G X) :=
   isSmooth_ofMulAction (stabilizer_isOpen G)
 
-/-- The permutation representation `A[G ⧸ U]` on the cosets of an open subgroup is smooth: the
-stabilizer of the coset `g U` is the open subgroup `g U g⁻¹`. Unlike the instance for discrete
-`G`-sets with a continuous action, this needs only separately continuous multiplication. -/
+/-- The permutation representation $`A[G / U]` on the cosets of an open subgroup is smooth: the
+stabilizer of the coset $`g U` is the open subgroup $`g U g^{-1}`. Unlike the instance for discrete
+{lean}`G`-sets with a continuous action, this needs only separately continuous multiplication. -/
 instance isSmooth_ofMulAction_quotient [SeparatelyContinuousMul G] (U : OpenSubgroup G) :
     IsSmooth (ofMulAction A G (G ⧸ (U : Subgroup G))) :=
   isSmooth_ofMulAction fun x ↦ by
@@ -802,13 +820,13 @@ instance isSmooth_ofMulAction_quotient [SeparatelyContinuousMul G] (U : OpenSubg
       MulEquiv.toMonoidHom_eq_coe, Subgroup.isOpen_map_conj_iff]
     exact U.isOpen
 
-/-- Over a nontrivial semiring, the left regular representation on `A[G]` is smooth exactly when
-`G` is discrete. -/
+/-- Over a nontrivial semiring, the left regular representation on $`A[G]` is smooth exactly when
+{lean}`G` is discrete. -/
 theorem isSmooth_leftRegular_iff [SeparatelyContinuousMul G] [Nontrivial A] :
     IsSmooth (leftRegular A G) ↔ DiscreteTopology G := by
   simp [isSmooth_ofMulAction_iff, discreteTopology_iff_isOpen_singleton_one]
 
-/-- For a `T₁` group that is not discrete, the left regular representation on `A[G]` has no
+/-- For a $`T_1` group that is not discrete, the left regular representation on $`A[G]` has no
 nonzero smooth vector. -/
 theorem smoothVectors_leftRegular_eq_bot [SeparatelyContinuousMul G] [T1Space G]
     (hG : ¬ DiscreteTopology G) : (leftRegular A G).smoothVectors = ⊥ := by
@@ -822,9 +840,9 @@ theorem smoothVectors_leftRegular_eq_bot [SeparatelyContinuousMul G] [T1Space G]
   exact hG (discreteTopology_of_isOpen_singleton_one
     (isOpen_singleton_of_finite_mem_nhds 1 ((mem_smoothVectors_iff.1 hf).mem_nhds H.one_mem) hfin))
 
-/-- In a product `∏ i, A[G ⧸ H i]` of coset permutation representations over a nontrivial semiring
-`A`, if `⨅ i, H i` is not open in `G`, then the family of basepoints
-`fun i ↦ single ↑1 1` is not a smooth vector. -/
+/-- In a product $`\prod_i A[G / H_i]` of coset permutation representations over a nontrivial
+semiring {lean}`A`, if {lean}`⨅ i, H i` is not open in {lean}`G`, then the family of basepoints
+{lean}`fun i ↦ MonoidAlgebra.single ((1 : G) : G ⧸ H i) (1 : A)` is not a smooth vector. -/
 theorem notMem_smoothVectors_pi_ofMulAction_quotient [Nontrivial A] [SeparatelyContinuousMul G]
     {ι : Type*} {H : ι → Subgroup G}
     (hH : ¬ IsOpen (((⨅ i, H i : Subgroup G) : Set G))) :
@@ -832,8 +850,9 @@ theorem notMem_smoothVectors_pi_ofMulAction_quotient [Nontrivial A] [SeparatelyC
       (Representation.pi fun i ↦ ofMulAction A G (G ⧸ H i)).smoothVectors := by
   simpa [mem_smoothVectors_iff, stabilizer_pi_ofMulAction_quotient_basepoint] using hH
 
-/-- In a product `∏ i, A[G ⧸ H i]` of coset permutation representations over a nontrivial semiring
-`A`, if `⨅ i, H i` is not open in `G`, then the product representation is not smooth. -/
+/-- In a product $`\prod_i A[G / H_i]` of coset permutation representations over a nontrivial
+semiring {lean}`A`, if {lean}`⨅ i, H i` is not open in {lean}`G`, then the product representation is
+not smooth. -/
 theorem not_isSmooth_pi_ofMulAction_quotient [Nontrivial A] {ι : Type*} {H : ι → Subgroup G}
     (hH : ¬ IsOpen (((⨅ i, H i : Subgroup G) : Set G))) :
     ¬ IsSmooth (Representation.pi fun i ↦ ofMulAction A G (G ⧸ H i)) := fun h ↦

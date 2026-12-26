@@ -8,6 +8,8 @@ module
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Componentwise.Grading
 import all TauCeti.RepresentationTheory.Quiver.Zigzag.Componentwise.Basic
 
+set_option doc.verso true
+
 /-!
 # Graded graph invariance of the public zigzag algebra
 
@@ -20,7 +22,7 @@ The membership formulas below cover both the nonnegative and integer-indexed gra
 The image formula identifies the entire homogeneous submodules, so the comparison can
 be used to transport graded modules and their internal shifts without choosing incident edges.
 
-See Huerfano–Khovanov, *A category for the adjoint representation*, Section 3, for the
+See Huerfano–Khovanov, _A category for the adjoint representation_, Section 3, for the
 path grading and the exceptional singleton convention.
 -/
 

@@ -9,20 +9,22 @@ public import TauCeti.RepresentationTheory.SU2.Euler.Basic
 public import TauCeti.RepresentationTheory.SU2.Rotations
 public import TauCeti.RepresentationTheory.SU2.RotationTorus
 
+set_option doc.verso true
+
 /-!
 # Euler angles for SO(3)
 
-The Pauli double cover `TauCeti.SU2.toSO3` takes Edmonds's spin-one-half Euler element
+The Pauli double cover {name}`TauCeti.SU2.toSO3` takes Edmonds's spin-one-half Euler element
 to a product of rotations about the third, second and third axes. In fixed coordinates
 all three angles acquire minus signs. The image of the north pole records this sign
 convention for applications to spherical harmonics.
 
 Every rotation has such a decomposition. Passing from SU(2) to SO(3) shortens the
-range of the last angle from a full spinor period of `4π` to `2π`. We include the
-endpoint `β = π` to cover rotations taking the north pole to the south pole.
+range of the last angle from a full spinor period of $`4\pi` to $`2\pi`. We include the
+endpoint $`\beta = \pi` to cover rotations taking the north pole to the south pole.
 
-See A. R. Edmonds, *Angular Momentum in Quantum Mechanics* (1957), §1.3 and
-(4.1.9)–(4.1.13), and the earlier formalization in lean-SFVK, `SFVK/SU2/SO3.lean`.
+See A. R. Edmonds, _Angular Momentum in Quantum Mechanics_ (1957), §1.3 and
+(4.1.9)–(4.1.13), and the earlier formalization in lean-SFVK, its file on SU(2) and SO(3).
 -/
 
 public section
@@ -32,7 +34,7 @@ open Matrix Real Set
 namespace TauCeti
 namespace SU2
 
-/-- The diagonal spinor with phase `θ` rotates about the third axis by `-2θ`. -/
+/-- The diagonal spinor with phase {lean}`θ` rotates about the third axis by $`-2\theta`. -/
 theorem coe_toSO3_torusExp (θ : ℝ) :
     (toSO3 (torusExp θ) : Matrix (Fin 3) (Fin 3) ℝ) = rotationZ (-(2 * θ)) := by
   rw [torusExp_def, toSO3_torusHom, rotationZ_def, neg_neg, two_mul, Circle.exp_add, sq]
@@ -65,8 +67,8 @@ theorem coe_toSO3_euler (α β γ : ℝ) :
   simp only [euler_def, map_mul, Submonoid.coe_mul, coe_toSO3_torusExp,
     coe_toSO3_eulerMiddle, mul_div_cancel₀ _ (two_ne_zero : (2 : ℝ) ≠ 0)]
 
-/-- The north pole has polar angle `β` and azimuth `π - α` after the Euler rotation
-when `0 < β < π`. Its coordinates are independent of the last angle for all real angles. -/
+/-- The north pole has polar angle {lean}`β` and azimuth $`\pi - \alpha` after the Euler rotation
+when $`0 < \beta < \pi`. Its coordinates are independent of the last angle for all real angles. -/
 theorem toSO3_euler_mulVec_single_two (α β γ : ℝ) :
     (toSO3 (euler α β γ) : Matrix (Fin 3) (Fin 3) ℝ) *ᵥ Pi.single 2 1 =
       ![-sin β * cos α, sin β * sin α, cos β] := by
@@ -76,8 +78,8 @@ theorem toSO3_euler_mulVec_single_two (α β γ : ℝ) :
 
 end SU2
 
-/-- Every rotation admits a ZYZ Euler decomposition with both outer angles in
-`[0, 2π)` and the middle angle in `[0, π]`, in the convention of `SU2.coe_toSO3_euler`. -/
+/-- Every rotation admits a ZYZ Euler decomposition with both outer angles in $`[0, 2\pi)` and the
+middle angle in $`[0, \pi]`, in the convention of {name}`SU2.coe_toSO3_euler`. -/
 theorem exists_eq_rotationZ_mul_rotationY_mul_rotationZ
     (R : specialOrthogonalGroup (Fin 3) ℝ) :
     ∃ α β γ, α ∈ Ico 0 (2 * π) ∧ β ∈ Icc 0 π ∧ γ ∈ Ico 0 (2 * π) ∧

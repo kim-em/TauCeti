@@ -10,15 +10,17 @@ public import Mathlib.FieldTheory.IsSepClosed
 public import Mathlib.LinearAlgebra.QuadraticForm.Radical
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Reversal.Three
 
+set_option doc.verso true
+
 /-!
 # The chosen even Clifford matrix model in dimension three
 
-This file chooses the two-by-two matrix model of a nondegenerate three-dimensional quadratic
-space. Generic reversal results live in `LinearAlgebra/CliffordAlgebra/Reversal/Three.lean`.
+This file chooses the two-by-two matrix model of a nondegenerate three-dimensional quadratic space.
+Generic reversal results live in {module}`TauCeti.LinearAlgebra.CliffordAlgebra.Reversal.Three`.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, Lecture 20.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, Lecture 20.
 -/
 
 public section

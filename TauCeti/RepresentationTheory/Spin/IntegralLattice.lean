@@ -11,55 +11,59 @@ public import TauCeti.LinearAlgebra.ExteriorAlgebra.IntegralLattice
 -- Re-exports `TauCeti.RepresentationTheory.Spin.Polarization.CliffordAction`, which supplies the
 -- spin action itself.
 public import TauCeti.RepresentationTheory.Spin.Weight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integral lattice in the spinor module
 
 For a polarized rational quadratic space, the spinor module is the exterior algebra of the first
-isotropic summand. A basis `b` of that summand gives it the coordinate integral lattice
-`TauCeti.ExteriorAlgebra.integralLattice b`.
+isotropic summand. A basis $`b` of that summand gives it the coordinate integral lattice
+{name}`TauCeti.ExteriorAlgebra.integralLattice` of $`b`.
 
-This file packages the Clifford elements whose spin action preserves that lattice as a subring.
-The three primitive kinds of Clifford generator used in the Fock model belong to it: a basis
-vector of the first isotropic summand acts by exterior multiplication (creation), its polar-dual
-vector in the second summand acts by contraction by the corresponding coordinate (annihilation),
-and a vector of the orthogonal remainder with integral coordinate acts by that integer times the
-grade involution. Consequently every integral noncommutative polynomial in those operators
-preserves the spinor lattice. This is the integrality mechanism used when the type-`B` and type-`D`
-Chevalley root generators are written as quadratic combinations of them.
+This file packages the Clifford elements whose spin action preserves that lattice as a subring. The
+three primitive kinds of Clifford generator used in the Fock model belong to it: a basis vector of
+the first isotropic summand acts by exterior multiplication (creation), its polar-dual vector in the
+second summand acts by contraction by the corresponding coordinate (annihilation), and a vector of
+the orthogonal remainder with integral coordinate acts by that integer times the grade involution.
+Consequently every integral noncommutative polynomial in those operators preserves the spinor
+lattice. This is the integrality mechanism used when the type-$`B` and type-$`D` Chevalley root
+generators are written as quadratic combinations of them.
 
 A coroot is not itself one such product: a single diagonal bivector is a creation-annihilation
-product less the scalar `⅟2`, and the spinor weights it realizes are half-integers. But the half
-cancels in both combinations of diagonal bivectors that an orthogonal coroot realizes -- twice one
-of them and a difference of two -- so those are integral polynomials in the primitive operators
-after all.
+product less the scalar {lean}`(⅟2 : ℚ)`, and the spinor weights it realizes are half-integers. But
+the half cancels in both combinations of diagonal bivectors that an orthogonal coroot realizes --
+twice one of them and a difference of two -- so those are integral polynomials in the primitive
+operators after all.
 
 The identification of the orthogonal matrix model and its numbered root vectors with these
-quadratic Clifford elements is carrier-specific and happens elsewhere; for type `B` it is
-`TauCeti/RepresentationTheory/Spin/Polarization/TypeB/RootGenerators.lean`.
+quadratic Clifford elements is carrier-specific and happens elsewhere; for type $`B` it is
+{module -checked}`TauCeti.RepresentationTheory.Spin.Polarization.TypeB.RootGenerators`.
 
 ## Main definition and results
 
-* `TauCeti.SpinPolarizationData.integralSpinActionSubring`: the Clifford elements whose action
-  preserves the coordinate integral lattice.
-* `TauCeti.SpinPolarizationData.integralSpinAction`: their induced integral representation on
-  that lattice.
-* `TauCeti.SpinPolarizationData.ι_basis_mem_integralSpinActionSubring`: creation operators are
-  integral.
-* `TauCeti.SpinPolarizationData.ι_dualVector_mem_integralSpinActionSubring`: annihilation
+* {forward}`TauCeti.SpinPolarizationData.integralSpinActionSubring`: the Clifford elements whose
+  action preserves the coordinate integral lattice.
+* {forward}`TauCeti.SpinPolarizationData.integralSpinAction`: their induced integral representation
+  on that lattice.
+* {forward}`TauCeti.SpinPolarizationData.ι_basis_mem_integralSpinActionSubring`: creation operators
+  are integral.
+* {forward}`TauCeti.SpinPolarizationData.ι_dualVector_mem_integralSpinActionSubring`: annihilation
   operators are integral.
-* `TauCeti.SpinPolarizationData.ι_line_mem_integralSpinActionSubring` and
-  `TauCeti.SpinPolarizationData.ι_line_mem_integralSpinActionSubring_of_norm_one`: a remainder
-  vector with integral coordinate is integral, which is the third primitive generator of an odd
-  polarization; unit quadratic norm is one way to know the coordinate is integral.
-* `TauCeti.SpinPolarizationData.diagonalBivector_sub_diagonalBivector_mem_integralSpinActionSubring`
-  and `TauCeti.SpinPolarizationData.two_smul_diagonalBivector_mem_integralSpinActionSubring`: the
-  two combinations of diagonal bivectors realized by an orthogonal coroot are integral.
+* {forward}`TauCeti.SpinPolarizationData.ι_line_mem_integralSpinActionSubring` and
+  {forward}`TauCeti.SpinPolarizationData.ι_line_mem_integralSpinActionSubring_of_norm_one`: a
+  remainder vector with integral coordinate is integral, which is the third primitive generator of
+  an odd polarization; unit quadratic norm is one way to know the coordinate is integral.
+* {forward}`TauCeti.SpinPolarizationData.diagonalBivector_sub_diagonalBivector_mem_integralSpinActionSubring`
+  and
+  {forward}`TauCeti.SpinPolarizationData.two_smul_diagonalBivector_mem_integralSpinActionSubring`:
+  the two combinations of diagonal bivectors realized by an orthogonal coroot are integral.
 
 ## References
 
-* C. Chevalley, *The Algebraic Theory of Spinors*, Chapter II.
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, §20.1.
+* C. Chevalley, _The Algebraic Theory of Spinors_, Chapter II.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, §20.1.
 -/
 
 public section
@@ -155,7 +159,7 @@ theorem ι_dualVector_mem_integralSpinActionSubring (i : ι) :
 
 /-- A vector of the orthogonal remainder with integral coordinate acts integrally on the spinor
 lattice: its Clifford action is that integer times the grade involution. This is the third
-primitive generator entering the odd, type-`B` polarization, alongside the creation and
+primitive generator entering the odd, type-$`B` polarization, alongside the creation and
 annihilation operators of the two isotropic summands. -/
 theorem ι_line_mem_integralSpinActionSubring (w : P.line) (m : ℤ)
     (hm : P.lineCoordinate w = (m : ℚ)) :
@@ -165,8 +169,8 @@ theorem ι_line_mem_integralSpinActionSubring (w : P.line) (m : ℤ)
   rw [spinAction_ι_lineOperator, hm, Int.cast_smul_eq_zsmul]
   exact Submodule.smul_mem _ m (TauCeti.ExteriorAlgebra.involute_mem_integralLattice b hx)
 
-/-- **A remainder vector of unit quadratic norm acts integrally on the spinor lattice**: its
-coordinate squares to `1`, hence is `±1`. -/
+/-- *A remainder vector of unit quadratic norm acts integrally on the spinor lattice*: its
+coordinate squares to $`1`, hence is $`\pm1`. -/
 theorem ι_line_mem_integralSpinActionSubring_of_norm_one (w : P.line) (hw : Q (w : V) = 1) :
     CliffordAlgebra.ι Q (w : V) ∈ P.integralSpinActionSubring b := by
   have hsq : P.lineCoordinate w * P.lineCoordinate w = 1 := by rw [P.lineCoordinate_sq, hw]
@@ -176,13 +180,13 @@ theorem ι_line_mem_integralSpinActionSubring_of_norm_one (w : P.line) (hw : Q (
 
 /-! ### The two Cartan combinations
 
-A single diagonal bivector `H i` is *not* integral: it is the creation-annihilation product
-`ι wᵢ * ι w'ᵢ` less the scalar `⅟2`, because the two vectors pair to `1`. The half disappears from
-both combinations that an orthogonal coroot realizes, which is why each of them is again an
-integral polynomial in the primitive operators. -/
+A single diagonal bivector $`H(i)` is _not_ integral: it is the creation-annihilation product
+$`\iota(w_i) \cdot \iota(w'_i)` less the scalar {lean}`(⅟2 : ℚ)`, because the two vectors pair to
+$`1`. The half disappears from both combinations that an orthogonal coroot realizes, which is why
+each of them is again an integral polynomial in the primitive operators. -/
 
-/-- **Twice a diagonal bivector preserves the coordinate integral lattice**: the two halves add up
-to the integer `1`, leaving twice a creation-annihilation product less the identity. This is the
+/-- *Twice a diagonal bivector preserves the coordinate integral lattice*: the two halves add up
+to the integer $`1`, leaving twice a creation-annihilation product less the identity. This is the
 combination realized by the short coroot of an odd orthogonal Lie algebra. -/
 theorem two_smul_diagonalBivector_mem_integralSpinActionSubring (i : ι) :
     (2 : ℚ) • P.diagonalBivector b i ∈ P.integralSpinActionSubring b := by
@@ -198,7 +202,7 @@ theorem two_smul_diagonalBivector_mem_integralSpinActionSubring (i : ι) :
   rw [hH]
   exact sub_mem (add_mem hmul hmul) (one_mem _)
 
-/-- **A difference of two diagonal bivectors preserves the coordinate integral lattice**: the two
+/-- *A difference of two diagonal bivectors preserves the coordinate integral lattice*: the two
 halves cancel, leaving a difference of two creation-annihilation products. This is the combination
 realized by the long coroot of an orthogonal Lie algebra. -/
 theorem diagonalBivector_sub_diagonalBivector_mem_integralSpinActionSubring (i j : ι) :

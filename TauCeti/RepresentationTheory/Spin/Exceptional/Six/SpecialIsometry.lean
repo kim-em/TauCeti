@@ -8,22 +8,24 @@ module
 public import TauCeti.RepresentationTheory.Spin.Exceptional.Six.Kernel
 public import TauCeti.LinearAlgebra.ExteriorPower.Determinant
 
+set_option doc.verso true
+
 /-!
-# The special orthogonal exterior-square action of `SL₄`
+# The special orthogonal exterior-square action of $`\operatorname{SL}_4`
 
-Over a nontrivial commutative ring, the exterior-square action of `SL₄` on `⋀²(K⁴)` has
-determinant one: the determinant of an exterior-square action in rank four is the cube
-of the original determinant.
+Over a nontrivial commutative ring, the exterior-square action of $`\operatorname{SL}_4` on
+$`\bigwedge^2(K^4)` has determinant one: the determinant of an exterior-square action in rank four
+is the cube of the original determinant.
 
-We lift the action to the special isometry group of the wedge form, retaining its
-scalar `±1` kernel over a domain, of order two away from characteristic two. Over `ℂ`,
-this is the `SL₄ → SO₆` homomorphism needed for the exceptional comparison `Spin₆ ≅ SL₄`.
-Surjectivity and comparison with the spin cover
+We lift the action to the special isometry group of the wedge form, retaining its scalar $`\pm1`
+kernel over a domain, of order two away from characteristic two. Over $`\mathbb{C}`, this is the
+$`\operatorname{SL}_4 \to \operatorname{SO}_6` homomorphism needed for the exceptional comparison
+$`\operatorname{Spin}_6 \cong \operatorname{SL}_4`. Surjectivity and comparison with the spin cover
 are separate steps.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course* (1991), Lecture 20.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_ (1991), Lecture 20.
 -/
 
 public section
@@ -36,7 +38,7 @@ section Ring
 
 variable [Nontrivial K]
 
-/-- The exterior-square orthogonal action of `SL₄` has determinant one. -/
+/-- The exterior-square orthogonal action of $`\operatorname{SL}_4` has determinant one. -/
 @[simp]
 theorem spinSixSpecialLinearToIsometryGroup_det
     (g : Matrix.SpecialLinearGroup (Fin 4) K) :
@@ -54,7 +56,7 @@ theorem spinSixSpecialLinearToIsometryGroup_det
   rw [LinearMap.det_exteriorPower_map _ two_pos, Matrix.toLin'_apply', Matrix.det_mulVecLin,
       g.property, one_pow]
 
-/-- The exterior-square action of `SL₄`, as a homomorphism to the determinant-one
+/-- The exterior-square action of $`\operatorname{SL}_4`, as a homomorphism to the determinant-one
 isometries of the wedge form. -/
 noncomputable def spinSixSpecialLinearToSpecialIsometryGroup :
     Matrix.SpecialLinearGroup (Fin 4) K →*
@@ -99,7 +101,7 @@ end Ring
 
 variable [IsDomain K]
 /-- Over a domain, the kernel of the determinant-one exterior-square action consists of
-the scalar matrices `±1`, which coincide in characteristic two. -/
+the scalar matrices $`\pm1`, which coincide in characteristic two. -/
 @[simp]
 theorem spinSixSpecialLinearToSpecialIsometryGroup_eq_one_iff
     (g : Matrix.SpecialLinearGroup (Fin 4) K) :
@@ -108,7 +110,8 @@ theorem spinSixSpecialLinearToSpecialIsometryGroup_eq_one_iff
   rw [← MonoidHom.mem_ker, ker_spinSixSpecialLinearToSpecialIsometryGroup,
     MonoidHom.mem_ker, spinSixSpecialLinearToIsometryGroup_eq_one_iff]
 
-/-- The special orthogonal exterior-square action of `SL₄` has kernel of order two. -/
+/-- The special orthogonal exterior-square action of $`\operatorname{SL}_4` has kernel of order two.
+-/
 theorem card_ker_spinSixSpecialLinearToSpecialIsometryGroup [NeZero (2 : K)] :
     Nat.card (spinSixSpecialLinearToSpecialIsometryGroup K).ker = 2 := by
   rw [ker_spinSixSpecialLinearToSpecialIsometryGroup,

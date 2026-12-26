@@ -8,53 +8,61 @@ module
 public import TauCeti.RepresentationTheory.SU2.WignerSmallD.Basic
 public import TauCeti.Analysis.SpecialFunctions.Jacobi.Trigonometric
 import TauCeti.RingTheory.Polynomial.Jacobi.Derivative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Jacobi and Legendre forms of Wigner's small `d`-functions
+# Jacobi and Legendre forms of Wigner's small $`d`-functions
 
-Edmonds's reduced matrix element `d^j_{m'm}(β)` (`TauCeti.SU2.wignerSmallD d i k β`, with `d = 2j`,
-`i = j + m'`, `k = j + m`) is a Jacobi polynomial in `cos β` times half-angle powers
-(Edmonds (4.1.23)): with `a = |m' - m|`, `b = |m' + m|` and `r = j - max(|m'|, |m|)`,
+Edmonds's reduced matrix element $`d^j_{m'm}(\beta)`
+({forward_lean}`TauCeti.SU2.wignerSmallD d i k β`, with $`d = 2j`, $`i = j + m'`, $`k = j + m`) is a
+Jacobi polynomial in $`\cos \beta` times half-angle powers (Edmonds (4.1.23)): with $`a = |m' - m|`,
+$`b = |m' + m|` and $`r = j - \max(|m'|, |m|)`,
 
-`d^j_{m'm}(β) = (-1)^{max(m - m', 0)} √(r!(d-r)!/((r+a)!(r+b)!)) sin(β/2)^a cos(β/2)^b
-P_r^{(a,b)}(cos β)`
+$`d^j_{m'm}(\beta) = (-1)^{\max(m - m', 0)} \sqrt{\frac{r!\,(d-r)!}{(r+a)!\,(r+b)!}} \sin(\beta/2)^a \cos(\beta/2)^b P_r^{(a,b)}(\cos \beta)`
 
-for all admissible indices `i, k ≤ d` and every real `β`, where
-`P_r^{(a,b)} = Polynomial.jacobi a b r`. At integral spin `l` and `m = 0` the parameters are
-`a = b = |m'|`, and the Jacobi form gives the Legendre
-polynomial `d^l_{00}(β) = P_l(cos β)` and the signed derivative form
-`d^l_{n0}(β) = √((l-n)!/(l+n)!) sin^n β P_l^{(n)}(cos β)` for every real `β`.
-For `0 ≤ β ≤ π` and `n ≤ l`, this is `d^l_{n0}(β) = √((l-n)!/(l+n)!) P_l^n(cos β)` with
-Edmonds's Ferrers function, without the Condon–Shortley phase (Edmonds (4.1.24), (4.1.26)).
+for all admissible indices $`i, k \le d` and every real $`\beta`, where $`P_r^{(a,b)}` given by
+{name}`Polynomial.jacobi` with parameters $`a`, $`b` and degree $`r`. At integral spin $`l` and
+$`m = 0` the parameters are $`a = b = |m'|`, and the Jacobi form gives the Legendre polynomial
+$`d^l_{00}(\beta) = P_l(\cos \beta)` and the signed derivative form
+$`d^l_{n0}(\beta) = \sqrt{\frac{(l-n)!}{(l+n)!}} \sin^n \beta \, P_l^{(n)}(\cos \beta)` for every
+real $`\beta`. For $`0 \le \beta \le \pi` and $`n \le l`, this is
+$`d^l_{n0}(\beta) = \sqrt{\frac{(l-n)!}{(l+n)!}} P_l^n(\cos \beta)` with Edmonds's Ferrers function,
+without the Condon–Shortley phase (Edmonds (4.1.24), (4.1.26)).
 
 ## Main results
 
-* `TauCeti.SU2.wignerSmallD_eq_jacobi`: the Jacobi form, for `i, k ≤ d`.
-* `TauCeti.SU2.wignerSmallD_two_mul_self`: `d^l_{00}(β) = P_l(cos β)`.
-* `TauCeti.SU2.wignerSmallD_eq_ferrers`: the signed derivative form
-  `d^l_{n0}(β) = √((l-n)!/(l+n)!) sin^n β P_l^{(n)}(cos β)` for every real `β`.
+* {forward}`TauCeti.SU2.wignerSmallD_eq_jacobi`: the Jacobi form, for $`i, k \le d`.
+* {forward}`TauCeti.SU2.wignerSmallD_two_mul_self`: $`d^l_{00}(\beta) = P_l(\cos \beta)`.
+* {forward}`TauCeti.SU2.wignerSmallD_eq_ferrers`: the signed derivative form
+  $`d^l_{n0}(\beta) = \sqrt{\frac{(l-n)!}{(l+n)!}} \sin^n \beta \, P_l^{(n)}(\cos \beta)` for every
+  real $`\beta`.
 
 ## Implementation notes
 
-In the case `m' ≥ m`, `m' + m ≥ 0` (that is `k ≤ i`, `d ≤ i + k`) the finite sum defining
-`wignerSmallD` and the binomial expansion of `P_r^{(a,b)}(cos β)` (DLMF 18.5.8, with
-`cos β - 1 = -2 sin²(β/2)` and `cos β + 1 = 2 cos²(β/2)`) agree term by term; the other cases
-follow from the symmetries `d_{m'm} = (-1)^{m'-m} d_{mm'} = (-1)^{m'-m} d_{-m',-m}`
-(`TauCeti.SU2.wignerSmallD_swap`, `TauCeti.SU2.wignerSmallD_reflect`), which leave `a`, `b` and
-`r` unchanged. The associated Legendre form uses the derivative formula
-`Polynomial.derivative_jacobi` (DLMF 18.9.15) `n` times.
+In the case $`m' \ge m`, $`m' + m \ge 0` (that is $`k \le i`, $`d \le i + k`) the finite sum
+defining {forward_lean (ns := TauCeti.SU2)}`wignerSmallD` and the binomial expansion of
+$`P_r^{(a,b)}(\cos \beta)` (DLMF 18.5.8, with $`\cos \beta - 1 = -2 \sin^2(\beta/2)` and
+$`\cos \beta + 1 = 2 \cos^2(\beta/2)`) agree term by term; the other cases follow from the
+symmetries $`d_{m'm} = (-1)^{m'-m} d_{mm'} = (-1)^{m'-m} d_{-m',-m}`
+({name}`TauCeti.SU2.wignerSmallD_swap`, {name}`TauCeti.SU2.wignerSmallD_reflect`), which leave $`a`,
+$`b` and $`r` unchanged. The associated Legendre form uses the derivative formula
+{name}`Polynomial.derivative_jacobi` (DLMF 18.9.15) $`n` times.
 
 The statements and the case analysis of the normalization are adapted from
-`wignerSmallD_eq_jacobi`, `wignerSmallD_two_mul_self`, `wignerSmallD_eq_ferrers` and
-`factorial_product_eq` (the normalization case analysis) in
-`SFVK/SU2/SpecialFunctions.lean` of B. Braams, `lean-SFVK`
-(<https://github.com/bjbraams/lean-SFVK>).
+{forward (full := TauCeti.SU2.wignerSmallD_eq_jacobi)}`wignerSmallD_eq_jacobi`,
+{forward (full := TauCeti.SU2.wignerSmallD_two_mul_self)}`wignerSmallD_two_mul_self`,
+{forward (full := TauCeti.SU2.wignerSmallD_eq_ferrers)}`wignerSmallD_eq_ferrers` and
+the source's auxiliary factorial-product lemma (the normalization case analysis) in the file
+SFVK/SU2/SpecialFunctions.lean of B. Braams, lean-SFVK ({url}`https://github.com/bjbraams/lean-SFVK`).
 
 ## References
 
-* A. R. Edmonds, *Angular Momentum in Quantum Mechanics*, Princeton University Press, 1957,
+* A. R. Edmonds, _Angular Momentum in Quantum Mechanics_, Princeton University Press, 1957,
   (4.1.23)–(4.1.26), pp. 58–59.
-* NIST *Digital Library of Mathematical Functions*, 18.5.8 and 18.9.15, <https://dlmf.nist.gov/18>.
+* NIST _Digital Library of Mathematical Functions_, 18.5.8 and 18.9.15,
+  {url}`https://dlmf.nist.gov/18`.
 -/
 
 public section
@@ -64,14 +72,17 @@ open scoped Nat
 
 namespace TauCeti.SU2
 
-/-- The right side of the Jacobi form without its sign, in terms of the parameters `a`, `b` and the
-degree `r`: `√(r!(d-r)!/((r+a)!(r+b)!)) sin(β/2)^a cos(β/2)^b P_r^{(a,b)}(cos β)`. -/
+/-- The right side of the Jacobi form without its sign, in terms of the parameters {lean}`a`,
+{lean}`b` and the degree {lean}`r`:
+$`\sqrt{\frac{r!\,(d-r)!}{(r+a)!\,(r+b)!}} \sin(\beta/2)^a \cos(\beta/2)^b P_r^{(a,b)}(\cos \beta)`.
+-/
 private noncomputable def jacobiForm (d a b r : ℕ) (β : ℝ) : ℝ :=
   Real.sqrt ((r ! * (d - r)! : ℕ) / ((r + a)! * (r + b)! : ℕ)) * Real.sin (β / 2) ^ a *
     Real.cos (β / 2) ^ b * (jacobi (a : ℝ) (b : ℝ) r).eval (Real.cos β)
 
-/-- The Jacobi form in the case `k ≤ i ≤ d`, `d ≤ i + k` (Edmonds's case `m' ≥ m`, `m' + m ≥ 0`):
-there `a = i - k`, `b = i + k - d`, `r = d - i`, and the two finite sums agree termwise. -/
+/-- The Jacobi form in the case $`k \le i \le d`, $`d \le i + k` (Edmonds's case $`m' \ge m`,
+$`m' + m \ge 0`): there $`a = i - k`, $`b = i + k - d`, $`r = d - i`, and the two finite sums agree
+termwise. -/
 private theorem wignerSmallD_eq_jacobiForm_of_le {d i k : ℕ} (hi : i ≤ d) (hki : k ≤ i)
     (hd : d ≤ i + k) (β : ℝ) :
     wignerSmallD d i k β = jacobiForm d (i - k) (i + k - d) (d - i) β := by
@@ -91,10 +102,11 @@ private theorem wignerSmallD_eq_jacobiForm_of_le {d i k : ℕ} (hi : i ≤ d) (h
   push_cast
   ring
 
-/-- The Jacobi form with the sign separated: for `i, k ≤ d`, `d^j_{m'm}(β)` is `(-1)^{max(k-i, 0)}`
-times `jacobiForm` at `a = |i - k|`, `b = |d - i - k|`, `r = min(i, k, d - i, d - k)`. For
-`d ≤ i + k` this is the case `k ≤ i` above or, when `i ≤ k`, follows from it by the symmetry
-`d_{m'm} = (-1)^{m'-m} d_{mm'}`; the case `i + k ≤ d` follows by `d_{m'm} = (-1)^{m'-m} d_{-m',-m}`.
+/-- The Jacobi form with the sign separated: for $`i, k \le d`, $`d^j_{m'm}(\beta)` is
+$`(-1)^{\max(k-i, 0)}` times {name}`jacobiForm` at $`a = |i - k|`, $`b = |d - i - k|`,
+$`r = \min(i, k, d - i, d - k)`. For $`d \le i + k` this is the case $`k \le i` above or, when
+$`i \le k`, follows from it by the symmetry $`d_{m'm} = (-1)^{m'-m} d_{mm'}`; the case
+$`i + k \le d` follows by $`d_{m'm} = (-1)^{m'-m} d_{-m',-m}`.
 -/
 private theorem wignerSmallD_eq_jacobiForm {d i k : ℕ} (hi : i ≤ d) (hk : k ≤ d) (β : ℝ) :
     wignerSmallD d i k β = (-1) ^ (k - i) * jacobiForm d (Int.natAbs ((i : ℤ) - k))
@@ -130,12 +142,12 @@ private theorem wignerSmallD_eq_jacobiForm {d i k : ℕ} (hi : i ≤ d) (hk : k 
   congr 1
   exact neg_one_pow_congr (by simp only [Nat.even_iff]; omega)
 
-/-- **The Jacobi form** of Wigner's small `d`-function (Edmonds (4.1.23), extended to all
-admissible indices `i, k ≤ d`). With `a = |i - k| = |m' - m|`,
-`b = |d - i - k| = |m' + m|` and
-`r = min(i, k, d - i, d - k) = j - max(|m'|, |m|)`,
-`d^j_{m'm}(β) = (-1)^{max(k - i, 0)} √(r!(d-r)!/((r+a)!(r+b)!)) sin(β/2)^a cos(β/2)^b
-P_r^{(a,b)}(cos β)` for every real `β`, with `P_r^{(a,b)} = Polynomial.jacobi a b r`. -/
+/-- *The Jacobi form* of Wigner's small {lean}`d`-function (Edmonds (4.1.23), extended to all
+admissible indices $`i, k \le d`). With $`a = |i - k| = |m' - m|`, $`b = |d - i - k| = |m' + m|` and
+$`r = \min(i, k, d - i, d - k) = j - \max(|m'|, |m|)`,
+$`d^j_{m'm}(\beta) = (-1)^{\max(k - i, 0)} \sqrt{\frac{r!\,(d-r)!}{(r+a)!\,(r+b)!}} \sin(\beta/2)^a \cos(\beta/2)^b P_r^{(a,b)}(\cos \beta)`
+for every real {lean}`β`, where $`P_r^{(a,b)}` is {name}`Polynomial.jacobi` with parameters
+$`a`, $`b` and degree $`r`. -/
 theorem wignerSmallD_eq_jacobi (d i k : ℕ) (hi : i ≤ d) (hk : k ≤ d) (β : ℝ) :
     let a := Int.natAbs ((i : ℤ) - k)
     let b := Int.natAbs ((d : ℤ) - i - k)
@@ -149,9 +161,9 @@ theorem wignerSmallD_eq_jacobi (d i k : ℕ) (hi : i ≤ d) (hk : k ≤ d) (β :
   rw [wignerSmallD_eq_jacobiForm hi hk, jacobiForm]
   simp only [mul_assoc]
 
-/-- **Legendre polynomials are the zonal matrix elements** (Edmonds (4.1.26)): for integral spin
-`l`, `d^l_{00}(β) = P_l(cos β)` for every real `β`, with the Legendre polynomial
-`P_l = Polynomial.jacobi 0 0 l`. -/
+/-- *Legendre polynomials are the zonal matrix elements* (Edmonds (4.1.26)): for integral spin
+{lean}`l`, $`d^l_{00}(\beta) = P_l(\cos \beta)` for every real {lean}`β`, with the Legendre
+polynomial $`P_l` given by {name}`Polynomial.jacobi` with parameters $`0`, $`0` and degree $`l`. -/
 theorem wignerSmallD_two_mul_self (l : ℕ) (β : ℝ) :
     wignerSmallD (2 * l) l l β = (jacobi (0 : ℝ) 0 l).eval (Real.cos β) := by
   have ha : Int.natAbs ((l : ℤ) - l) = 0 := by omega
@@ -163,12 +175,15 @@ theorem wignerSmallD_two_mul_self (l : ℕ) (β : ℝ) :
   rw [div_self (by positivity), Real.sqrt_one]
   simp
 
-/-- **Signed derivative form** of Wigner's small `d`-function: for integral spin `l`, every `n` and
-every real `β`, `d^l_{n0}(β) = √((l-n)!/(l+n)!) sin^n β P_l^{(n)}(cos β)`, with the Legendre
-polynomial `P_l = Polynomial.jacobi 0 0 l`. For `0 ≤ β ≤ π` and `n ≤ l`, this gives
-`d^l_{n0}(β) = √((l-n)!/(l+n)!) P_l^n(cos β)` with Edmonds's Ferrers function, without the
-Condon–Shortley phase (Edmonds (4.1.24)). Its derivative expression uses `|sin β|^n`, which differs
-from `sin^n β` for odd `n` when `sin β < 0`. For `n > l` both sides vanish. -/
+/-- *Signed derivative form* of Wigner's small $`d`-function: for integral spin {lean}`l`, every
+{lean}`n` and every real {lean}`β`,
+$`d^l_{n0}(\beta) = \sqrt{\frac{(l-n)!}{(l+n)!}} \sin^n \beta \, P_l^{(n)}(\cos \beta)`, with the
+Legendre polynomial $`P_l` given by {name}`Polynomial.jacobi` with parameters $`0`, $`0` and degree
+$`l`. For $`0 \le \beta \le \pi` and $`n \le l`, this gives
+$`d^l_{n0}(\beta) = \sqrt{\frac{(l-n)!}{(l+n)!}} P_l^n(\cos \beta)` with Edmonds's Ferrers function,
+without the Condon–Shortley phase (Edmonds (4.1.24)). Its derivative expression uses
+$`|\sin \beta|^n`, which differs from $`\sin^n \beta` for odd {lean}`n` when $`\sin \beta < 0`. For
+$`n > l` both sides vanish. -/
 theorem wignerSmallD_eq_ferrers (l n : ℕ) (β : ℝ) :
     wignerSmallD (2 * l) (l + n) l β =
       Real.sqrt ((l - n).factorial / (l + n).factorial) * Real.sin β ^ n *

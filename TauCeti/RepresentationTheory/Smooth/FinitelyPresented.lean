@@ -8,54 +8,62 @@ module
 public import TauCeti.RepresentationTheory.Smooth.FinitelyGenerated
 import TauCeti.Algebra.Module.Torsion.Basic
 import TauCeti.RingTheory.Artinian.Torsion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finitely presented smooth representations
 
-Let `G` be a topological group and `A` a commutative ring. A representation `ρ` of `G` on an
-`A`-module `V` is *finitely presented in the smooth sense* (`Representation.IsFinitelyPresented`)
-when there are compact open subgroups `U₁, U₂` of `G`, smooth representations `W₁, W₂` of `U₁, U₂`
-on `A`-modules of finite length, and an exact sequence of representations of `G`
-`c-Ind_{U₁}^G W₁ → c-Ind_{U₂}^G W₂ → V → 0`.
+Let $`G` be a topological group and $`A` a commutative ring. A representation $`\rho` of $`G` on an
+$`A`-module $`V` is _finitely presented in the smooth sense_
+({forward}`Representation.IsFinitelyPresented`) when there are compact open subgroups $`U_1, U_2` of
+$`G`, smooth representations $`W_1, W_2` of $`U_1, U_2` on $`A`-modules of finite length, and an
+exact sequence of representations of $`G`
+$`c-\operatorname{Ind}_{U_1}^G W_1 \to c-\operatorname{Ind}_{U_2}^G W_2 \to V \to 0`.
 
 This is the finiteness notion of Colmez–Dospinescu–Nizioł and Shotton for smooth torsion
-representations of `p`-adic groups over the integers `𝒪` of a finite extension of `ℚ_p`. It is
-not finite presentation over the group algebra `A[G]`: for `G = ℚ_p` and `A = 𝔽_p`, the
-representation `𝔽_p[ℚ_p ⧸ ℤ_p] = c-Ind_{ℤ_p}^{ℚ_p} 𝔽_p` is finitely presented in the smooth sense,
-while the kernel of `𝔽_p[ℚ_p] → 𝔽_p[ℚ_p ⧸ ℤ_p]` is not finitely generated. The coefficient modules
-`W₁, W₂` are taken in the universe of `A`, as every module of finite length is isomorphic to a
-quotient of `A^n`.
+representations of $`p`-adic groups over the integers $`\mathcal{O}` of a finite extension of
+$`\mathbb{Q}_p`. It is not finite presentation over the group algebra $`A[G]`: for
+$`G = \mathbb{Q}_p` and $`A = \mathbb{F}_p`, the representation
+$`\mathbb{F}_p[\mathbb{Q}_p / \mathbb{Z}_p] = c-\operatorname{Ind}_{\mathbb{Z}_p}^{\mathbb{Q}_p} \mathbb{F}_p`
+is finitely presented in the smooth sense, while the kernel of
+$`\mathbb{F}_p[\mathbb{Q}_p] \to \mathbb{F}_p[\mathbb{Q}_p / \mathbb{Z}_p]` is not finitely
+generated. The coefficient modules $`W_1, W_2` are taken in the universe of $`A`, as every module of
+finite length is isomorphic to a quotient of $`A^n`.
 
 A finitely presented representation is a quotient of a compact induction of a smooth finite-length
-module (`Representation.IsFinitelyPresented.exists_surjective`). Hence it is smooth, finitely
-generated over `A[G]` (by `Representation.finite_asModule_compactInduction`) and, over a domain
-that is not a field such as `𝒪`, torsion, since a module of finite length over such a ring is
-torsion and so is every compact induction of a torsion module
-(`Representation.isTorsion_compactInduction`).
+module ({forward}`Representation.IsFinitelyPresented.exists_surjective`). Hence it is smooth,
+finitely generated over $`A[G]` (by {name}`Representation.finite_asModule_compactInduction`) and,
+over a domain that is not a field such as $`\mathcal{O}`, torsion, since a module of finite length
+over such a ring is torsion and so is every compact induction of a torsion module
+({name}`Representation.isTorsion_compactInduction`).
 
 ## Main definitions
 
-* `Representation.IsFinitelyPresented ρ`: `ρ` is the cokernel of an intertwining map between
-  compact inductions from compact open subgroups of smooth representations of finite length.
+* {forward}`Representation.IsFinitelyPresented` of $`\rho`: $`\rho` is the cokernel of an
+  intertwining map between compact inductions from compact open subgroups of smooth
+  representations of finite length.
 
 ## Main results
 
-* `Representation.isFinitelyPresented_compactInduction`: compact induction of a smooth
+* {forward}`Representation.isFinitelyPresented_compactInduction`: compact induction of a smooth
   finite-length representation of a compact open subgroup is finitely presented.
-* `Representation.isFinitelyPresented_of_subsingleton`: if `G` has a compact open subgroup, the
-  zero representation is finitely presented.
-* `Representation.IsFinitelyPresented.of_equiv`, `Representation.Equiv.isFinitelyPresented_iff`:
-  equivalent representations are finitely presented together.
-* `Representation.IsFinitelyPresented.isSmooth`,
-  `Representation.IsFinitelyPresented.finite_asModule`,
-  `Representation.IsFinitelyPresented.isTorsion`: a finitely presented representation is smooth,
-  finitely generated over `A[G]`, and, over a domain that is not a field, torsion.
+* {forward}`Representation.isFinitelyPresented_of_subsingleton`: if $`G` has a compact open
+  subgroup, the zero representation is finitely presented.
+* {forward}`Representation.IsFinitelyPresented.of_equiv`,
+  {forward}`Representation.Equiv.isFinitelyPresented_iff`: equivalent representations are finitely
+  presented together.
+* {forward}`Representation.IsFinitelyPresented.isSmooth`,
+  {forward}`Representation.IsFinitelyPresented.finite_asModule`,
+  {forward}`Representation.IsFinitelyPresented.isTorsion`: a finitely presented representation is
+  smooth, finitely generated over $`A[G]`, and, over a domain that is not a field, torsion.
 
 ## References
 
 * P. Colmez, G. Dospinescu and W. Nizioł, *Factorisation de la cohomologie étale p-adique de la
   tour de Drinfeld*, Forum Math. Pi 11 (2023), e16, §1.1.2, p. 10.
-* J. Shotton, *The category of finitely presented smooth mod p representations of GL₂(F)*,
+* J. Shotton, _The category of finitely presented smooth mod p representations of GL₂(F)_,
   Documenta Mathematica 25 (2020), 143–157, Definition 2.3.
 -/
 
@@ -71,10 +79,11 @@ variable {A : Type u} {G : Type v} {V : Type w} [CommRing A] [Group G] [Topologi
   [SeparatelyContinuousMul G] [AddCommMonoid V] [Module A V] {ρ : Representation A G V}
 
 variable (ρ) in
-/-- A representation is **finitely presented** in the smooth sense when it is the cokernel of an
-intertwining map `c-Ind_{U₁}^G W₁ → c-Ind_{U₂}^G W₂` between compact inductions from compact
-open subgroups `U₁, U₂` of smooth representations `W₁, W₂` on `A`-modules of finite length. This
-is not finite presentation over the group algebra `A[G]`. -/
+/-- A representation is *finitely presented* in the smooth sense when it is the cokernel of an
+intertwining map $`c-\operatorname{Ind}_{U_1}^G W_1 \to c-\operatorname{Ind}_{U_2}^G W_2` between
+compact inductions from compact open subgroups $`U_1, U_2` of smooth representations $`W_1, W_2` on
+{lean}`A`-modules of finite length. This is not finite presentation over the group algebra $`A[G]`.
+-/
 @[expose] def IsFinitelyPresented : Prop :=
   ∃ (U₁ U₂ : OpenSubgroup G) (W₁ : TauCeti.SmoothRep.{u} A (U₁ : Subgroup G))
     (W₂ : TauCeti.SmoothRep.{u} A (U₂ : Subgroup G)),
@@ -85,8 +94,8 @@ is not finite presentation over the group algebra `A[G]`. -/
         (g : IntertwiningMap W₂.obj.ρ.compactInduction.toRepresentation ρ),
         Function.Exact f g ∧ Function.Surjective g
 
-/-- **Compact inductions of finite length are finitely presented.** Compact induction from a
-compact open subgroup of a smooth representation on an `A`-module of finite length is finitely
+/-- *Compact inductions of finite length are finitely presented.* Compact induction from a
+compact open subgroup of a smooth representation on an {lean}`A`-module of finite length is finitely
 presented, with the zero map as relations. -/
 theorem isFinitelyPresented_compactInduction {U : OpenSubgroup G} (hU : IsCompact (U : Set G))
     {W : Type u} [AddCommGroup W] [Module A W] (σ : Representation A (U : Subgroup G) W)
@@ -97,7 +106,7 @@ theorem isFinitelyPresented_compactInduction {U : OpenSubgroup G} (hU : IsCompac
   simp only [IntertwiningMap.id_apply, IntertwiningMap.coe_zero, Set.range_zero,
     Set.mem_singleton_iff]
 
-/-- If `G` has a compact open subgroup, the zero representation is finitely presented, as the
+/-- If {lean}`G` has a compact open subgroup, the zero representation is finitely presented, as the
 compact induction of the zero module. -/
 theorem isFinitelyPresented_of_subsingleton [Subsingleton V]
     (hG : ∃ U : OpenSubgroup G, IsCompact (U : Set G)) : IsFinitelyPresented ρ := by
@@ -143,15 +152,15 @@ theorem isSmooth (h : IsFinitelyPresented ρ) : IsSmooth ρ := by
   obtain ⟨_, _, -, -, g, hg⟩ := h.exists_surjective
   exact IsSmooth.of_surjective g hg
 
-/-- A finitely presented representation is finitely generated over the group algebra `A[G]`. -/
+/-- A finitely presented representation is finitely generated over the group algebra $`A[G]`. -/
 theorem finite_asModule (h : IsFinitelyPresented ρ) : Module.Finite A[G] ρ.asModule := by
   obtain ⟨U, W, -, hW, g, hg⟩ := h.exists_surjective
   have : IsNoetherian A W.obj.V := (isFiniteLength_iff_isNoetherian_isArtinian.1 hW).1
   have := finite_asModule_compactInduction U.isOpen W.obj.ρ
   exact finite_asModule_of_surjective g hg
 
-/-- Over a domain that is not a field, such as the integers of a finite extension of `ℚ_p`, a
-finitely presented representation is torsion. -/
+/-- Over a domain that is not a field, such as the integers of a finite extension of
+$`\mathbb{Q}_p`, a finitely presented representation is torsion. -/
 theorem isTorsion [IsDomain A] (hA : ¬IsField A) (h : IsFinitelyPresented ρ) :
     Module.IsTorsion A V := by
   obtain ⟨U, W, -, hW, g, hg⟩ := h.exists_surjective

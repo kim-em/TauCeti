@@ -11,50 +11,60 @@ public import TauCeti.RepresentationTheory.Intertwining
 public import TauCeti.RepresentationTheory.Semisimple.Restriction
 public import TauCeti.RepresentationTheory.Semisimplification
 import TauCeti.RepresentationTheory.Subrepresentation.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semisimplicity of induced representations
 
-Let `N ≤ H ≤ G` with `N` normal in `G`, and let `ρ` be a finite-dimensional semisimple
-representation of `H` over a field `k`. If the index `[G : N]` is invertible in `k` (so finite),
-the induced representation `Ind_H^G ρ` is semisimple
-(`Representation.isSemisimpleRepresentation_ind`). Neither `G` nor `H` need be finite, and `ρ` need
-not factor through a finite quotient of `H`.
+Let $`N \le H \le G` with $`N` normal in $`G`, and let $`\rho` be a finite-dimensional semisimple
+representation of $`H` over a field $`k`. If the index $`[G : N]` is invertible in $`k` (so finite),
+the induced representation $`\operatorname{Ind}_H^G \rho` is semisimple
+({forward}`Representation.isSemisimpleRepresentation_ind`). Neither $`G` nor $`H` need be finite,
+and $`\rho` need not factor through a finite quotient of $`H`.
 
-The proof restricts to `N` and then ascends by the relative Maschke theorem
-(`Representation.isSemisimpleRepresentation_of_comp_subtype`). For `s ∈ G`, the generators
-`⟦s ⊗ a⟧` of `Ind_H^G ρ` span an `N`-stable subspace, the image of the `N`-equivariant map
-`a ↦ ⟦s ⊗ a⟧` out of `ρ` restricted along `n ↦ s n s⁻¹`
-(`Representation.indV_mk_comp_conjNormal`). That restriction is semisimple because the restriction
-of `ρ` to the normal subgroup `N` of `H` is
-(`Representation.isSemisimpleRepresentation_comp_subtype`), and these images span `Ind_H^G ρ`
-(`Representation.iSup_range_indV_mk_eq_top`). This step, that `Res_N Ind_H^G ρ` is semisimple
-whenever `Res_N ρ` is, needs neither finite index nor finite dimension and is stated separately
-(`Representation.isSemisimpleRepresentation_ind_comp_subtype`). This is the averaging argument
-run over `G ⧸ N` after Mackey's formula `Res_N Ind_H^G ρ = ⊕_{s ∈ G/H} {}^s (Res_N ρ)`, in the
-form that needs only the spanning images rather than the direct sum. The two facts about the
+The proof restricts to $`N` and then ascends by the relative Maschke theorem
+({name}`Representation.isSemisimpleRepresentation_of_comp_subtype`). For $`s \in G`, the generators
+$`[\![s \otimes a]\!]` of $`\operatorname{Ind}_H^G \rho` span an $`N`-stable subspace, the image of
+the $`N`-equivariant map $`a \mapsto [\![s \otimes a]\!]` out of $`\rho` restricted along
+$`n \mapsto s n s^{-1}` ({name}`Representation.indV_mk_comp_conjNormal`). That restriction is
+semisimple because the restriction of $`\rho` to the normal subgroup $`N` of $`H` is
+({name}`Representation.isSemisimpleRepresentation_comp_subtype`), and these images span
+$`\operatorname{Ind}_H^G \rho` ({name}`Representation.iSup_range_indV_mk_eq_top`). This step, that
+$`\operatorname{Res}_N \operatorname{Ind}_H^G \rho` is semisimple whenever
+$`\operatorname{Res}_N \rho` is, needs neither finite index nor finite dimension and is stated
+separately ({forward}`Representation.isSemisimpleRepresentation_ind_comp_subtype`). This is the
+averaging argument run over $`G / N` after Mackey's formula
+$`\operatorname{Res}_N \operatorname{Ind}_H^G \rho = \bigoplus_{s \in G/H} {}^s (\operatorname{Res}_N \rho)`,
+in the form that needs only the spanning images rather than the direct sum. The two facts about the
 generator maps hold over any commutative ring and live with the rest of the generator API in
-`TauCeti.RepresentationTheory.Induction.Basic`.
+{module}`TauCeti.RepresentationTheory.Induction.Basic`.
 
-Over any field and for any finite-index `H`, the semisimplification of `Ind_H^G ρ` depends only on
-that of `ρ`: `(Ind_H^G ρ)^ss ≅ (Ind_H^G (ρ^ss))^ss`
-(`Representation.nonempty_equiv_semisimplification_ind_semisimplification`). Induction from a
-finite-index subgroup is exact, so `Ind_H^G` of a composition series of `ρ` is a filtration of
-`Ind_H^G ρ` whose subquotients are induced from the composition factors. Under the hypotheses on
-`N ≤ H` above, `Ind_H^G (ρ^ss)` is semisimple, so induction commutes with semisimplification:
-`(Ind_H^G ρ)^ss ≅ Ind_H^G (ρ^ss)` (`Representation.nonempty_equiv_semisimplification_ind`).
+Over any field and for any finite-index $`H`, the semisimplification of
+$`\operatorname{Ind}_H^G \rho` depends only on that of $`\rho`:
+$`(\operatorname{Ind}_H^G \rho)^{ss} \cong (\operatorname{Ind}_H^G (\rho^{ss}))^{ss}`
+({forward}`Representation.nonempty_equiv_semisimplification_ind_semisimplification`). Induction from
+a finite-index subgroup is exact, so $`\operatorname{Ind}_H^G` of a composition series of $`\rho` is
+a filtration of $`\operatorname{Ind}_H^G \rho` whose subquotients are induced from the composition
+factors. Under the hypotheses on $`N \le H` above, $`\operatorname{Ind}_H^G (\rho^{ss})` is
+semisimple, so induction commutes with semisimplification:
+$`(\operatorname{Ind}_H^G \rho)^{ss} \cong \operatorname{Ind}_H^G (\rho^{ss})`
+({forward}`Representation.nonempty_equiv_semisimplification_ind`).
 
 ## Main results
 
-* `Representation.isSemisimpleRepresentation_ind_comp_subtype`: if the restriction of `ρ` to `N`
-  is semisimple, so is the restriction of `Ind_H^G ρ` to `N`, with no finiteness assumption.
-* `Representation.isSemisimpleRepresentation_ind`: induction from a subgroup containing a normal
-  subgroup of invertible index preserves semisimplicity.
-* `Representation.nonempty_equiv_semisimplification_ind_semisimplification`: for any finite-index
-  `H`, `(Ind_H^G ρ)^ss ≅ (Ind_H^G (ρ^ss))^ss`.
-* `Representation.nonempty_equiv_semisimplification_ind`: when `H` contains a normal subgroup `N`
-  of `G` with `[G : N]` invertible in `k`, the semisimplification of `Ind_H^G ρ` is `Ind_H^G` of
-  the semisimplification of `ρ`.
+* {forward}`Representation.isSemisimpleRepresentation_ind_comp_subtype`: if the restriction of
+  $`\rho` to $`N` is semisimple, so is the restriction of $`\operatorname{Ind}_H^G \rho` to $`N`,
+  with no finiteness assumption.
+* {forward}`Representation.isSemisimpleRepresentation_ind`: induction from a subgroup containing a
+  normal subgroup of invertible index preserves semisimplicity.
+* {forward}`Representation.nonempty_equiv_semisimplification_ind_semisimplification`: for any
+  finite-index $`H`,
+  $`(\operatorname{Ind}_H^G \rho)^{ss} \cong (\operatorname{Ind}_H^G (\rho^{ss}))^{ss}`.
+* {forward}`Representation.nonempty_equiv_semisimplification_ind`: when $`H` contains a normal
+  subgroup $`N` of $`G` with $`[G : N]` invertible in $`k`, the semisimplification of
+  $`\operatorname{Ind}_H^G \rho` is $`\operatorname{Ind}_H^G` of the semisimplification of $`\rho`.
 -/
 
 public section
@@ -64,9 +74,10 @@ namespace Representation
 variable {k G U : Type*} [Field k] [Group G] [AddCommGroup U] [Module k U]
   {H N : Subgroup G} [N.Normal]
 
-/-- **Restricting an induced representation to a normal subgroup preserves semisimplicity.** Let
-`N ≤ H ≤ G` with `N` normal in `G`. If the restriction of `ρ` to `N` is semisimple, then so is the
-restriction of `Ind_H^G ρ` to `N`. No finiteness of the index or of the dimension is needed. -/
+/-- *Restricting an induced representation to a normal subgroup preserves semisimplicity.* Let
+$`N \le H \le G` with {lean}`N` normal in {lean}`G`. If the restriction of {lean}`ρ` to {lean}`N` is
+semisimple, then so is the restriction of $`\operatorname{Ind}_H^G \rho` to {lean}`N`. No finiteness
+of the index or of the dimension is needed. -/
 theorem isSemisimpleRepresentation_ind_comp_subtype (ρ : Representation k H U) (hNH : N ≤ H)
     [hres : IsSemisimpleRepresentation (ρ.comp (Subgroup.inclusion hNH))] :
     IsSemisimpleRepresentation ((ind H.subtype ρ).comp N.subtype) := by
@@ -85,10 +96,10 @@ theorem isSemisimpleRepresentation_ind_comp_subtype (ρ : Representation k H U) 
     exact (f s).isSemisimpleRepresentation_range
   exact isSemisimpleRepresentation_of_iSup_eq_top hf (iSup_range_indV_mk_eq_top _ ρ)
 
-/-- **Induction preserves semisimplicity when a normal subgroup of invertible index is contained in
-the inducing subgroup.** Let `N ≤ H ≤ G` with `N` normal in `G` and `[G : N]` invertible in `k` (so
-finite). The induced representation of a finite-dimensional semisimple representation of `H` is
-semisimple. -/
+/-- *Induction preserves semisimplicity when a normal subgroup of invertible index is contained in
+the inducing subgroup.* Let $`N \le H \le G` with {lean}`N` normal in {lean}`G` and $`[G : N]`
+invertible in {lean}`k` (so finite). The induced representation of a finite-dimensional semisimple
+representation of {lean}`H` is semisimple. -/
 theorem isSemisimpleRepresentation_ind (ρ : Representation k H U) (hNH : N ≤ H)
     [NeZero (N.index : k)] [FiniteDimensional k U] [ρ.IsSemisimpleRepresentation] :
     (ind H.subtype ρ).IsSemisimpleRepresentation := by
@@ -105,11 +116,13 @@ theorem isSemisimpleRepresentation_ind (ρ : Representation k H U) (hNH : N ≤ 
   have := isSemisimpleRepresentation_ind_comp_subtype ρ hNH
   exact isSemisimpleRepresentation_of_comp_subtype _ N
 
-/-- **The semisimplification of an induced representation depends only on the semisimplification
-of the inducing one.** For a finite-index subgroup `H` and a finite-dimensional representation `ρ`
-of `H`, over any field, `(Ind_H^G ρ)^ss ≅ (Ind_H^G (ρ^ss))^ss`. Induction from a finite-index
-subgroup is exact, so `Ind_H^G` of a composition series of `ρ` is a filtration of `Ind_H^G ρ` whose
-subquotients are induced from the composition factors of `ρ`. -/
+/-- *The semisimplification of an induced representation depends only on the semisimplification of
+the inducing one.* For a finite-index subgroup {lean}`H` and a finite-dimensional representation
+{lean}`ρ` of {lean}`H`, over any field,
+$`(\operatorname{Ind}_H^G \rho)^{ss} \cong (\operatorname{Ind}_H^G (\rho^{ss}))^{ss}`. Induction
+from a finite-index subgroup is exact, so $`\operatorname{Ind}_H^G` of a composition series of
+{lean}`ρ` is a filtration of $`\operatorname{Ind}_H^G \rho` whose subquotients are induced from the
+composition factors of {lean}`ρ`. -/
 theorem nonempty_equiv_semisimplification_ind_semisimplification (ρ : Representation k H U)
     [H.FiniteIndex] [FiniteDimensional k U] :
     Nonempty ((ind H.subtype ρ).semisimplification.Equiv
@@ -151,10 +164,11 @@ theorem nonempty_equiv_semisimplification_ind_semisimplification (ρ : Represent
     Function.Exact.inl_snd
   exact ⟨e₁.trans ((eX.prodCongr eQ).trans (e₄.symm.trans e₃.symm))⟩
 
-/-- **Induction commutes with semisimplification** when a normal subgroup of invertible index is
-contained in the inducing subgroup. Let `N ≤ H ≤ G` with `N` normal in `G` and `[G : N]` invertible
-in `k`. For a finite-dimensional representation `ρ` of `H`, the semisimplification of `Ind_H^G ρ`
-is equivalent to `Ind_H^G` of the semisimplification of `ρ`. -/
+/-- *Induction commutes with semisimplification* when a normal subgroup of invertible index is
+contained in the inducing subgroup. Let $`N \le H \le G` with {lean}`N` normal in {lean}`G` and
+$`[G : N]` invertible in {lean}`k`. For a finite-dimensional representation {lean}`ρ` of {lean}`H`,
+the semisimplification of $`\operatorname{Ind}_H^G \rho` is equivalent to $`\operatorname{Ind}_H^G`
+of the semisimplification of {lean}`ρ`. -/
 theorem nonempty_equiv_semisimplification_ind (ρ : Representation k H U) (hNH : N ≤ H)
     [H.FiniteIndex] [NeZero (N.index : k)] [FiniteDimensional k U] :
     Nonempty ((ind H.subtype ρ).semisimplification.Equiv

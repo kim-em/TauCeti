@@ -9,24 +9,26 @@ public import Mathlib.Analysis.InnerProductSpace.TensorProduct
 public import TauCeti.RepresentationTheory.SU2.ClebschGordan.Orthogonality
 import TauCeti.Algebra.BigOperators.Finset.Range
 
+set_option doc.verso true
+
 /-!
 # The orthonormal coupled basis
 
-The coupled vector of spin `d / 2` and magnetic index `i` is the sum of the product basis
+The coupled vector of spin $`d / 2` and magnetic index $`i` is the sum of the product basis
 vectors weighted by the real Clebsch–Gordan coefficients. The orthogonality relations for
 these coefficients give an orthonormal basis of the algebraic tensor product of the two
 Euclidean model spaces. Its coordinate map is the unitary change from product coordinates to
 coupled coordinates; in particular, it supplies the expansion of any tensor in coupled vectors.
 
-The admissible spins are indexed without repetition by `k ≤ min d₁ d₂`, with
-`d = d₁ + d₂ - 2k`. This file concerns the vectors and their inner products; their transformation
+The admissible spins are indexed without repetition by $`k \le \min d_1 d_2`, with
+$`d = d_1 + d_2 - 2k`. This file concerns the vectors and their inner products; their transformation
 under the group action is a separate assertion.
 
 ## References
 
-* A. R. Edmonds, *Angular Momentum in Quantum Mechanics*, Princeton University Press, 1957,
+* A. R. Edmonds, _Angular Momentum in Quantum Mechanics_, Princeton University Press, 1957,
   (3.5.1)–(3.5.4), pp. 37–38.
-* N. Ja. Vilenkin, A. U. Klimyk, *Representation of Lie Groups and Special Functions*, Vol. 1,
+* N. Ja. Vilenkin, A. U. Klimyk, _Representation of Lie Groups and Special Functions_, Vol. 1,
   Kluwer, 1991, §8.1.2, (4)–(6), p. 500.
 -/
 
@@ -39,8 +41,8 @@ open Finset
 
 namespace TauCeti.SU2
 
-/-- The coupled vector of spin `d / 2` and magnetic number `i - d / 2`, in the tensor product
-of the unitary model spaces of spins `d₁ / 2` and `d₂ / 2` [Edmonds, (3.5.1)]. -/
+/-- The coupled vector of spin $`d / 2` and magnetic number $`i - d / 2`, in the tensor product
+of the unitary model spaces of spins $`d_1 / 2` and $`d_2 / 2` \[Edmonds, (3.5.1)\]. -/
 def coupledVector (d₁ d₂ d i : ℕ) :
     EuclideanSpace ℂ (Fin (d₁ + 1)) ⊗[ℂ] EuclideanSpace ℂ (Fin (d₂ + 1)) :=
   ∑ i₁ : Fin (d₁ + 1), ∑ i₂ : Fin (d₂ + 1),
@@ -75,7 +77,7 @@ theorem coupledVector_eq_zero_of_lt {d₁ d₂ d i : ℕ} (h : d < i) :
   simp [coupledVector_def, clebschGordan_eq_zero_of_lt h]
 
 /-- The coupled vectors are orthonormal on admissible spins and magnetic indices
-[Edmonds, (3.5.4)]. The second vector may have arbitrary natural indices. -/
+\[Edmonds, (3.5.4)\]. The second vector may have arbitrary natural indices. -/
 theorem inner_coupledVector {d₁ d₂ d d' i i' : ℕ} (hd : IsTriad d₁ d₂ d) (hi : i ≤ d) :
     ⟪coupledVector d₁ d₂ d i, coupledVector d₁ d₂ d' i'⟫_ℂ =
       if d = d' ∧ i = i' then 1 else 0 := by
@@ -88,7 +90,7 @@ theorem inner_coupledVector {d₁ d₂ d d' i i' : ℕ} (hd : IsTriad d₁ d₂ 
   simp only [← Fin.sum_univ_eq_sum_range] at hsum
   simpa only [apply_ite, Complex.ofReal_one, Complex.ofReal_zero] using hsum
 
-/-- The coupled vectors of an admissible spin have norm `1`. -/
+/-- The coupled vectors of an admissible spin have norm $`1`. -/
 theorem norm_coupledVector {d₁ d₂ d i : ℕ} (h : IsTriad d₁ d₂ d) (hi : i ≤ d) :
     ‖coupledVector d₁ d₂ d i‖ = 1 := by
   have hin : ⟪coupledVector d₁ d₂ d i, coupledVector d₁ d₂ d i⟫_ℂ = 1 := by
@@ -96,8 +98,8 @@ theorem norm_coupledVector {d₁ d₂ d i : ℕ} (h : IsTriad d₁ d₂ d) (hi :
   rw [norm_eq_sqrt_re_inner (𝕜 := ℂ), hin]
   simp
 
-/-- The coupled basis index: an admissible spin `d₁ + d₂ - 2k` and a magnetic index in that
-spin. The parametrization by `k` lists every admissible spin exactly once. -/
+/-- The coupled basis index: an admissible spin $`d_1 + d_2 - 2k` and a magnetic index in that
+spin. The parametrization by $`k` lists every admissible spin exactly once. -/
 abbrev CoupledIndex (d₁ d₂ : ℕ) :=
   (k : Fin (min d₁ d₂ + 1)) × Fin (d₁ + d₂ - 2 * (k : ℕ) + 1)
 
@@ -124,7 +126,7 @@ theorem card_coupledIndex (d₁ d₂ : ℕ) :
   simp only [CoupledIndex, Fintype.card_sigma, Fintype.card_fin]
   simpa only [← Fin.sum_univ_eq_sum_range] using sum_range_min_add_one_sub_two_mul d₁ d₂
 
-/-- The admissible coupled vectors span the entire tensor product [Edmonds, (3.5.2)]. -/
+/-- The admissible coupled vectors span the entire tensor product \[Edmonds, (3.5.2)\]. -/
 theorem span_coupledVector (d₁ d₂ : ℕ) :
     Submodule.span ℂ (Set.range (fun p : CoupledIndex d₁ d₂ ↦
       coupledVector d₁ d₂ (d₁ + d₂ - 2 * (p.1 : ℕ)) p.2)) = ⊤ := by
@@ -136,7 +138,7 @@ theorem span_coupledVector (d₁ d₂ : ℕ) :
   simpa using (basisOfOrthonormalOfCardEqFinrank (orthonormal_coupledVector d₁ d₂) hcard).span_eq
 
 /-- The orthonormal coupled basis of the tensor product of the two unitary model spaces.
-Its coordinate map `repr` is the unitary change to coupled coordinates. -/
+Its coordinate map {name}`repr` is the unitary change to coupled coordinates. -/
 def coupledBasis (d₁ d₂ : ℕ) : OrthonormalBasis (CoupledIndex d₁ d₂) ℂ
     (EuclideanSpace ℂ (Fin (d₁ + 1)) ⊗[ℂ] EuclideanSpace ℂ (Fin (d₂ + 1))) :=
   OrthonormalBasis.mk (orthonormal_coupledVector d₁ d₂) (span_coupledVector d₁ d₂).ge
@@ -156,7 +158,7 @@ def coupledBasis (d₁ d₂ : ℕ) : OrthonormalBasis (CoupledIndex d₁ d₂) �
   simp
 
 /-- The inverse Clebsch–Gordan expansion: every product basis vector is the sum of coupled
-vectors weighted by the same real coefficients [Edmonds, (3.5.2)]. -/
+vectors weighted by the same real coefficients \[Edmonds, (3.5.2)\]. -/
 theorem tmul_single_eq_sum_coupledVector (d₁ d₂ : ℕ)
     (i₁ : Fin (d₁ + 1)) (i₂ : Fin (d₂ + 1)) :
     EuclideanSpace.single i₁ 1 ⊗ₜ[ℂ] EuclideanSpace.single i₂ 1 =

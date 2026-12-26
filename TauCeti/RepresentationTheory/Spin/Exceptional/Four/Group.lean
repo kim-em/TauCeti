@@ -10,33 +10,39 @@ public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.LowRank.QuaternionProdu
 
 import TauCeti.LinearAlgebra.CliffordAlgebra.Even.Center
 import TauCeti.LinearAlgebra.QuadraticForm.OrthogonalBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The four-dimensional Spin group over a square-closed field
 
 For a nondegenerate four-dimensional quadratic space over a field of characteristic different from
 two in which every element is a square, the Spin group is noncanonically isomorphic to a product of
-two copies of `SL₂`. In particular, this applies over a separably closed field.
+two copies of $`\operatorname{SL}_2`. In particular, this applies over a separably closed field.
 
 The even Clifford center is a split quadratic algebra because its discriminant has a square root.
 The resulting quaternion-product model identifies Spin with two quaternion norm-one groups. Each
-quaternion algebra splits because its first parameter is a square, and its norm-one group is `SL₂`.
+quaternion algebra splits because its first parameter is a square, and its norm-one group is
+$`\operatorname{SL}_2`.
 
-The equivalence is stated as `Nonempty`: its construction chooses an orthogonal basis, a splitting
-of the even Clifford center, a quaternion presentation, and a matrix splitting of that quaternion
-algebra.
+The equivalence is stated as {name}`Nonempty`: its construction chooses an orthogonal basis, a
+splitting of the even Clifford center, a quaternion presentation, and a matrix splitting of that
+quaternion algebra.
 
 ## Main result
 
-* The `_of_forall_isSquare` variant identifies a regular four-dimensional Spin group with
-  `SL₂ × SL₂` when every field element is a square.
-* `TauCeti.nonempty_spinGroup_mulEquiv_specialLinearGroup_prod_of_finrank_eq_four` identifies a
-  regular four-dimensional Spin group with `SL₂ × SL₂` over a separably closed field.
+* {forward}`TauCeti.nonempty_spinGroup_mulEquiv_specialLinearGroup_prod_of_finrank_eq_four_of_forall_isSquare`
+  identifies a regular four-dimensional Spin group with
+  $`\operatorname{SL}_2 \times \operatorname{SL}_2` when every field element is a square.
+* {forward}`TauCeti.nonempty_spinGroup_mulEquiv_specialLinearGroup_prod_of_finrank_eq_four`
+  identifies a regular four-dimensional Spin group with
+  $`\operatorname{SL}_2 \times \operatorname{SL}_2` over a separably closed field.
 
 ## References
 
-* M.-A. Knus, A. Merkurjev, M. Rost and J.-P. Tignol, *The Book of Involutions* (1998), §15.
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §4.
+* M.-A. Knus, A. Merkurjev, M. Rost and J.-P. Tignol, _The Book of Involutions_ (1998), §15.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §4.
 -/
 
 public section
@@ -47,8 +53,8 @@ open Module
 
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
 
-/-- A nondegenerate four-dimensional quadratic space over a field in which every element is a
-square has Spin group noncanonically isomorphic to `SL₂ × SL₂`. -/
+/-- A nondegenerate four-dimensional quadratic space over a field in which every element is a square
+has Spin group noncanonically isomorphic to $`\operatorname{SL}_2 \times \operatorname{SL}_2`. -/
 theorem nonempty_spinGroup_mulEquiv_specialLinearGroup_prod_of_finrank_eq_four_of_forall_isSquare
     [NeZero (2 : K)] (hsq : ∀ x : K, IsSquare x) (Q : QuadraticForm K V)
     (hQ : Q.Nondegenerate) (hV : finrank K V = 4) :
@@ -69,8 +75,9 @@ theorem nonempty_spinGroup_mulEquiv_specialLinearGroup_prod_of_finrank_eq_four_o
     QuaternionAlgebra.nonempty_unitaryEquivSpecialLinear_of_isSquare a b (hsq a)
   exact ⟨eSpin.trans (eQuat.prodCongr eQuat)⟩
 
-/-- A nondegenerate four-dimensional quadratic space over a separably closed field of
-characteristic different from two has Spin group noncanonically isomorphic to `SL₂ × SL₂`. -/
+/-- A nondegenerate four-dimensional quadratic space over a separably closed field of characteristic
+different from two has Spin group noncanonically isomorphic to
+$`\operatorname{SL}_2 \times \operatorname{SL}_2`. -/
 theorem nonempty_spinGroup_mulEquiv_specialLinearGroup_prod_of_finrank_eq_four
     [NeZero (2 : K)] [IsSepClosed K] (Q : QuadraticForm K V)
     (hQ : Q.Nondegenerate) (hV : finrank K V = 4) :

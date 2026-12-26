@@ -11,72 +11,85 @@ public import TauCeti.RepresentationTheory.Rep.Ihom
 import TauCeti.RepresentationTheory.Rep.Free
 import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 import TauCeti.CategoryTheory.Exact.KernelCokernelPair
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Change of groups, maps out of tensor coinvariants, and coefficient exactness
 
-Let `f : G →* H` be a group homomorphism and `φ : A ⟶ Res(f)(B)` a compatible map of coefficient
-representations. A morphism `v : X ⟶ Res(f)(Y)` of `G`-representations induces the linear map
-`MonoidHom.coinvariantsTensorMap f φ v : (A ⊗ X)_G ⟶ (B ⊗ Y)_H` on Mathlib's tensor coinvariants,
-which sends the class of `a ⊗ x` to the class of `φ a ⊗ v x`. It is natural in `X` and `Y`.
+Let $`f : G \to H` be a group homomorphism and
+$`\varphi : A \longrightarrow \operatorname{Res}(f)(B)` a compatible map of coefficient
+representations. A morphism $`v : X \longrightarrow \operatorname{Res}(f)(Y)` of
+$`G`-representations induces the linear map
+$`\operatorname{coinvariantsTensorMap}(f, \varphi, v) : (A \otimes X)_G \longrightarrow (B \otimes Y)_H`
+({forward}`MonoidHom.coinvariantsTensorMap`) on Mathlib's tensor coinvariants, which sends the class
+of $`a \otimes x` to the class of $`\varphi a \otimes v x`. It is natural in $`X` and $`Y`.
 
 This is the degreewise construction underlying change of groups on the tensor coinvariants of
-complexes, `MonoidHom.coinvariantsTensorChainMap`.
+complexes,
+{name (scope := "TauCeti.RepresentationTheory.Homological.GroupHomology.ChangeOfGroups")}`MonoidHom.coinvariantsTensorChainMap`.
 
 Tensor coinvariants with a projective representation are exact in the other representation
-(`CategoryTheory.ShortComplex.ShortExact.map_coinvariantsTensor_projective`). For a free
+({forward}`CategoryTheory.ShortComplex.ShortExact.map_coinvariantsTensor_projective`). For a free
 representation the natural identification with finitely supported coefficient families proves
-exactness. A projective representation is a retract of a free one, so the result holds without
-any flatness assumption on the coefficient representations, and tensor coinvariants with a
-projective representation preserve homology
-(`Rep.preservesHomology_coinvariantsTensor_flip_obj_of_projective`). This supplies coefficient long
-exact sequences for projective-resolution computations of group homology.
+exactness. A projective representation is a retract of a free one, so the result holds without any
+flatness assumption on the coefficient representations, and tensor coinvariants with a projective
+representation preserve homology
+({forward}`Rep.preservesHomology_coinvariantsTensor_flip_obj_of_projective`). This supplies
+coefficient long exact sequences for projective-resolution computations of group homology.
 
-For a `k`-module `N`, a `k`-linear map `X_G ⟶ N` out of the coinvariants is the same as a
-morphism of representations `X ⟶ N` to the trivial representation (`Rep.coinvariantsAdjunction`);
-`Rep.coinvariantsHomLinearEquiv` is the `k`-linear form of this bijection, for representations of
-any monoid. For a representation `A` of a group, a morphism of representations `A ⊗ X ⟶ N` is in
-turn the same as a morphism `X ⟶ Homₖ(A, N)` into the internal hom
-(`Rep.MonoidalClosed.linearHomEquiv`). The composite `k`-linear equivalence is
-`Rep.coinvariantsTensorHomLinearEquiv`; it sends `f` to `x ↦ (a ↦ f ⟦a ⊗ x⟧)` and is natural in
-all three variables: in `X`, in `N` (postcomposition with a linear map corresponds to the induced
-map of internal homs) and, contravariantly, in `A` (precomposition with the map induced by
-`f : A ⟶ A'` corresponds to Mathlib's `MonoidalClosed.pre f`). It also commutes with change of
-group, with precomposition by the compatible coefficient map on the internal-hom side
-(`MonoidHom.coinvariantsTensorHomLinearEquiv_naturality`). Being a left adjoint followed by a left
-adjoint, `X ↦ (A ⊗ X)_G` preserves colimits (`Rep.preservesColimits_coinvariantsTensor_obj`).
-The associator of the tensor product gives the natural isomorphism
-`(D ⊗ (A ⊗ X))_G ≅ ((D ⊗ A) ⊗ X)_G` (`Rep.tensorLeftCompCoinvariantsTensorObjIso`).
+For a $`k`-module $`N`, a $`k`-linear map $`X_G \longrightarrow N` out of the coinvariants is the
+same as a morphism of representations $`X \longrightarrow N` to the trivial representation
+({name}`Rep.coinvariantsAdjunction`); {forward}`Rep.coinvariantsHomLinearEquiv` is the $`k`-linear
+form of this bijection, for representations of any monoid. For a representation $`A` of a group, a
+morphism of representations $`A \otimes X \longrightarrow N` is in turn the same as a morphism
+$`X \longrightarrow \operatorname{Hom}_k(A, N)` into the internal hom
+({name}`Rep.MonoidalClosed.linearHomEquiv`). The composite $`k`-linear equivalence is
+{forward}`Rep.coinvariantsTensorHomLinearEquiv`; it sends $`f` to
+$`x \mapsto (a \mapsto f([a \otimes x]))` and is natural in all three variables: in $`X`, in $`N`
+(postcomposition with a linear map corresponds to the induced map of internal homs) and,
+contravariantly, in $`A` (precomposition with the map induced by $`f : A \longrightarrow A'`
+corresponds to Mathlib's {name (full := CategoryTheory.MonoidalClosed.pre)}`MonoidalClosed.pre`
+$`f`). It also commutes with change of group, with precomposition by the compatible coefficient map
+on the internal-hom side ({forward}`MonoidHom.coinvariantsTensorHomLinearEquiv_naturality`). Being a
+left adjoint followed by a left adjoint, $`X \mapsto (A \otimes X)_G` preserves colimits
+({forward}`Rep.preservesColimits_coinvariantsTensor_obj`). The associator of the tensor product
+gives the natural isomorphism $`(D \otimes (A \otimes X))_G \cong ((D \otimes A) \otimes X)_G`
+({forward}`Rep.tensorLeftCompCoinvariantsTensorObjIso`).
 
-Tensor coinvariants `(A ⊗ B)_G` are additive in each variable; Mathlib provides additivity in `B`,
-and this file adds it in `A`, both as a functor to the functors of `B` and for each fixed `B`.
+Tensor coinvariants $`(A \otimes B)_G` are additive in each variable; Mathlib provides additivity in
+$`B`, and this file adds it in $`A`, both as a functor to the functors of $`B` and for each fixed
+$`B`.
 
 ## Main definitions
 
-* `MonoidHom.coinvariantsTensorMap`: the map `(A ⊗ X)_G ⟶ (B ⊗ Y)_H` induced by `f`, `φ`
-  and `v`.
-* `Rep.coinvariantsHomLinearEquiv`: `Hom(X_G, N) ≃ₗ[k] Hom_G(X, N)`.
-* `Rep.coinvariantsTensorHomLinearEquiv`: `Hom((A ⊗ X)_G, N) ≃ₗ[k] Hom_G(X, Homₖ(A, N))`.
-* `Rep.tensorLeftCompCoinvariantsTensorObjIso`: the natural isomorphism
-  `(D ⊗ (A ⊗ X))_G ≅ ((D ⊗ A) ⊗ X)_G` given by the associator.
-* `Rep.tensorLeftCompCoinvariantsTensorTrivialIso`: `(k ⊗ (A ⊗ X))_G ≅ (A ⊗ X)_G`, naturally in
-  `X`.
+* {forward}`MonoidHom.coinvariantsTensorMap`: the map
+  $`(A \otimes X)_G \longrightarrow (B \otimes Y)_H` induced by $`f`, $`\varphi` and $`v`.
+* {forward}`Rep.coinvariantsHomLinearEquiv`: the $`k`-linear equivalence
+  $`\operatorname{Hom}(X_G, N) \simeq \operatorname{Hom}_G(X, N)`.
+* {forward}`Rep.coinvariantsTensorHomLinearEquiv`: the $`k`-linear equivalence
+  $`\operatorname{Hom}((A \otimes X)_G, N) \simeq \operatorname{Hom}_G(X, \operatorname{Hom}_k(A, N))`.
+* {forward}`Rep.tensorLeftCompCoinvariantsTensorObjIso`: the natural isomorphism
+  $`(D \otimes (A \otimes X))_G \cong ((D \otimes A) \otimes X)_G` given by the associator.
+* {forward}`Rep.tensorLeftCompCoinvariantsTensorTrivialIso`:
+  $`(k \otimes (A \otimes X))_G \cong (A \otimes X)_G`, naturally in $`X`.
 
 ## Main results
 
-* `MonoidHom.coinvariantsTensorMap_mk`: its value on a tensor class.
-* `MonoidHom.coinvariantsTensorMap_naturality`: naturality in the representations.
-* `Rep.coinvariantsTensorHomLinearEquiv_comp`: naturality of
-  `Rep.coinvariantsTensorHomLinearEquiv` in the representation.
-* `Rep.coinvariantsTensorHomLinearEquiv_comp_ofHom`,
-  `Rep.coinvariantsTensorHomLinearEquiv_coinvariantsTensor_map_app_comp`: its naturality in the
-  module and in the coefficient representation.
+* {forward}`MonoidHom.coinvariantsTensorMap_mk`: its value on a tensor class.
+* {forward}`MonoidHom.coinvariantsTensorMap_naturality`: naturality in the representations.
+* {forward}`Rep.coinvariantsTensorHomLinearEquiv_comp`: naturality of
+  {forward}`Rep.coinvariantsTensorHomLinearEquiv` in the representation.
+* {forward}`Rep.coinvariantsTensorHomLinearEquiv_comp_ofHom`,
+  {forward}`Rep.coinvariantsTensorHomLinearEquiv_coinvariantsTensor_map_app_comp`: its naturality in
+  the module and in the coefficient representation.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, GTM 87, Springer, 1982, Chapter III, §8 and Section III.2.
+* K. S. Brown, _Cohomology of Groups_, GTM 87, Springer, 1982, Chapter III, §8 and Section III.2.
 
-The tensor coinvariants functor `Rep.coinvariantsTensor` is Mathlib's construction by Amelia
+The tensor coinvariants functor {name}`Rep.coinvariantsTensor` is Mathlib's construction by Amelia
 Livingston.
 -/
 
@@ -93,9 +106,11 @@ namespace MonoidHom
 variable {k G H : Type u} [CommRing k] [Group G] [Group H] {A : Rep.{u} k G} {B : Rep.{u} k H}
   (f : G →* H) (φ : A ⟶ res f B)
 
-/-- **Change of groups on tensor coinvariants.** For `f : G →* H`, a compatible coefficient map
-`φ : A ⟶ Res(f)(B)` and a morphism `v : X ⟶ Res(f)(Y)`, this is the map `(A ⊗ X)_G ⟶ (B ⊗ Y)_H`
-sending the class of `a ⊗ x` to the class of `φ a ⊗ v x`. -/
+/-- *Change of groups on tensor coinvariants.* For {lean}`f : G →* H`, a compatible coefficient map
+$`\varphi : A \longrightarrow \operatorname{Res}(f)(B)` and a morphism
+$`v : X \longrightarrow \operatorname{Res}(f)(Y)`, this is the map
+$`(A \otimes X)_G \longrightarrow (B \otimes Y)_H` sending the class of $`a \otimes x` to the class
+of $`\varphi a \otimes v x`. -/
 def coinvariantsTensorMap {X : Rep.{u} k G} {Y : Rep.{u} k H} (v : X ⟶ res f Y) :
     ((coinvariantsTensor k G).obj A).obj X ⟶ ((coinvariantsTensor k H).obj B).obj Y :=
   ModuleCat.ofHom <| Coinvariants.lift _
@@ -113,7 +128,7 @@ def coinvariantsTensorMap {X : Rep.{u} k G} {Y : Rep.{u} k H} (v : X ⟶ res f Y
       simp only [IntertwiningMap.toLinearMap_apply, h₁, h₂]
       exact Coinvariants.mk_self_apply (B.ρ.tprod Y.ρ) (f g) (φ.hom a ⊗ₜ[k] v.hom x)
 
-/-- The map sends the class of `a ⊗ x` to the class of `φ a ⊗ v x`. -/
+/-- The map sends the class of $`a \otimes x` to the class of $`\varphi a \otimes v x`. -/
 -- Match before simplification changes the presentation of the tensor carrier.
 @[simp↓]
 theorem coinvariantsTensorMap_mk {X : Rep.{u} k G} {Y : Rep.{u} k H} (v : X ⟶ res f Y)
@@ -155,25 +170,26 @@ theorem coinvariantsTensor_obj_map_coinvariantsTensorMk (A : Rep.{u} k G)
       coinvariantsTensorMk A Y a (f.hom x) :=
   (rfl)
 
-/-- **Maps out of coinvariants are invariant maps**: the bijection of the adjunction
-`Rep.coinvariantsAdjunction` between `k`-linear maps `X_G ⟶ N` and morphisms of representations
-`X ⟶ N` to the trivial representation is `k`-linear. -/
+/-- *Maps out of coinvariants are invariant maps*: the bijection of the adjunction
+{name}`Rep.coinvariantsAdjunction` between {lean}`k`-linear maps $`X_G \longrightarrow N` and
+morphisms of representations $`X \longrightarrow N` to the trivial representation is
+{lean}`k`-linear. -/
 def coinvariantsHomLinearEquiv (X : Rep.{u} k G) :
     ((coinvariantsFunctor k G).obj X ⟶ ModuleCat.of k N) ≃ₗ[k] (X ⟶ Rep.trivial k G N) :=
   { (coinvariantsAdjunction k G).homEquiv X (ModuleCat.of k N) with
     map_add' _ _ := by ext; simp [Rep.add_hom, Adjunction.homEquiv_unit]
     map_smul' _ _ := by ext; simp [Rep.smul_hom, Adjunction.homEquiv_unit] }
 
-/-- The invariant map corresponding to `f : X_G ⟶ N` is `f` composed with the projection to the
-coinvariants. -/
+/-- The invariant map corresponding to $`f : X_G \longrightarrow N` is {lean}`f` composed with the
+projection to the coinvariants. -/
 @[simp]
 theorem coinvariantsHomLinearEquiv_apply_hom_apply {X : Rep.{u} k G}
     (f : (coinvariantsFunctor k G).obj X ⟶ ModuleCat.of k N) (x : X) :
     (coinvariantsHomLinearEquiv N X f).hom x = f (Representation.Coinvariants.mk X.ρ x) :=
   (rfl)
 
-/-- The map out of the coinvariants corresponding to `φ : X ⟶ N` sends the class of `x` to
-`φ x`. -/
+/-- The map out of the coinvariants corresponding to $`\varphi : X \longrightarrow N` sends the
+class of {lean}`x` to {lean}`φ x`. -/
 -- Match before simplification changes the presentation of the coinvariants carrier.
 @[simp↓]
 theorem coinvariantsHomLinearEquiv_symm_apply_mk {X : Rep.{u} k G} (φ : X ⟶ Rep.trivial k G N)
@@ -183,9 +199,10 @@ theorem coinvariantsHomLinearEquiv_symm_apply_mk {X : Rep.{u} k G} (φ : X ⟶ R
   rw [LinearEquiv.apply_symm_apply] at h
   exact h.symm
 
-/-- **Tensor coinvariants against the trivial line absorb a left tensor factor.** For a
-representation `A`, the functor `X ↦ (k ⊗ (A ⊗ X))_G` is `X ↦ (A ⊗ X)_G`, through the associator
-and the left unitor of the trivial line `k`, the unit of the tensor product. -/
+/-- *Tensor coinvariants against the trivial line absorb a left tensor factor.* For a representation
+{lean}`A`, the functor $`X \mapsto (k \otimes (A \otimes X))_G` is $`X \mapsto (A \otimes X)_G`,
+through the associator and the left unitor of the trivial line {lean}`k`, the unit of the tensor
+product. -/
 def tensorLeftCompCoinvariantsTensorTrivialIso (A : Rep.{u} k G) :
     tensorLeft A ⋙ (coinvariantsTensor k G).obj (trivial k G k) ≅
       (coinvariantsTensor k G).obj A :=
@@ -197,8 +214,8 @@ def tensorLeftCompCoinvariantsTensorTrivialIso (A : Rep.{u} k G) :
       rw [whiskerRightIso_hom, whiskerRightIso_hom, associator_inv_naturality_right_assoc,
         whisker_exchange, Category.assoc]
 
-/-- The identification `tensorLeftCompCoinvariantsTensorTrivialIso` sends the class of
-`r ⊗ (a ⊗ x)` to the class of `r • a ⊗ x`. -/
+/-- The identification {name}`tensorLeftCompCoinvariantsTensorTrivialIso` sends the class of
+$`r \otimes (a \otimes x)` to the class of $`r \cdot a \otimes x`. -/
 -- Match before simplification changes the presentation of the tensor carrier.
 @[simp↓]
 theorem tensorLeftCompCoinvariantsTensorTrivialIso_hom_app_coinvariantsTensorMk
@@ -208,8 +225,8 @@ theorem tensorLeftCompCoinvariantsTensorTrivialIso_hom_app_coinvariantsTensorMk
       coinvariantsTensorMk A X (r • a) x :=
   (rfl)
 
-/-- Tensor coinvariants `(A ⊗ B)_G` are additive in the first representation `A`, as a functor
-to the functors of `B`; Mathlib provides additivity in `B`. -/
+/-- Tensor coinvariants $`(A \otimes B)_G` are additive in the first representation $`A`, as a
+functor to the functors of $`B`; Mathlib provides additivity in $`B`. -/
 instance : (coinvariantsTensor k G).Additive where
   map_add {A B f g} := by
     ext : 2
@@ -217,18 +234,19 @@ instance : (coinvariantsTensor k G).Additive where
     ext
     simp
 
-/-- Tensor coinvariants `(A ⊗ B)_G` are additive in the first representation `A` for a fixed `B`.
+/-- Tensor coinvariants $`(A \otimes B)_G` are additive in the first representation $`A` for a fixed
+{lean}`B`.
 -/
 instance (B : Rep.{u} k G) : ((coinvariantsTensor k G).flip.obj B).Additive where
 
-/-- **Tensor coinvariants of a twisted representation**: for representations `D` and `A` of `G`,
-`(D ⊗ (A ⊗ X))_G ≅ ((D ⊗ A) ⊗ X)_G` naturally in `X`, by the associator of the tensor product
-(Mathlib's `MonoidalCategory.tensorLeftTensor`). -/
+/-- *Tensor coinvariants of a twisted representation*: for representations {lean}`D` and {lean}`A`
+of {lean}`G`, $`(D \otimes (A \otimes X))_G \cong ((D \otimes A) \otimes X)_G` naturally in $`X`, by
+the associator of the tensor product (Mathlib's {name}`MonoidalCategory.tensorLeftTensor`). -/
 def tensorLeftCompCoinvariantsTensorObjIso (D A : Rep.{u} k G) :
     tensorLeft A ⋙ (coinvariantsTensor k G).obj D ≅ (coinvariantsTensor k G).obj (D ⊗ A) :=
   Functor.isoWhiskerRight (tensorLeftTensor D A).symm (coinvariantsFunctor k G)
 
-/-- The component of `Rep.tensorLeftCompCoinvariantsTensorObjIso` at `X` is the map on
+/-- The component of {name}`Rep.tensorLeftCompCoinvariantsTensorObjIso` at {lean}`X` is the map on
 coinvariants induced by the inverse associator. -/
 @[simp]
 theorem tensorLeftCompCoinvariantsTensorObjIso_hom_app (D A X : Rep.{u} k G) :
@@ -236,8 +254,8 @@ theorem tensorLeftCompCoinvariantsTensorObjIso_hom_app (D A X : Rep.{u} k G) :
       (coinvariantsFunctor k G).map (α_ D A X).inv := by
   simp [tensorLeftCompCoinvariantsTensorObjIso]
 
-/-- The inverse of `Rep.tensorLeftCompCoinvariantsTensorObjIso` at `X` is the map on coinvariants
-induced by the associator. -/
+/-- The inverse of {name}`Rep.tensorLeftCompCoinvariantsTensorObjIso` at {lean}`X` is the map on
+coinvariants induced by the associator. -/
 @[simp]
 theorem tensorLeftCompCoinvariantsTensorObjIso_inv_app (D A X : Rep.{u} k G) :
     (tensorLeftCompCoinvariantsTensorObjIso D A).inv.app X =
@@ -251,11 +269,12 @@ section Group
 variable {k G : Type u} [CommRing k] [Group G] (A : Rep.{u} k G) (N : Type u) [AddCommGroup N]
   [Module k N]
 
-/-- **Maps out of tensor coinvariants are morphisms into the internal hom**: for representations
-`A` and `X` of `G` and a `k`-module `N`, the `k`-linear maps `(A ⊗ X)_G ⟶ N` correspond
-`k`-linearly to the morphisms of representations `X ⟶ Homₖ(A, N)`, where `N` carries the trivial
-action. The map `f` corresponds to `x ↦ (a ↦ f ⟦a ⊗ x⟧)`
-(`Rep.coinvariantsTensorHomLinearEquiv_apply_hom_apply_apply`). -/
+/-- *Maps out of tensor coinvariants are morphisms into the internal hom*: for representations
+{lean}`A` and {lean}`X` of {lean}`G` and a {lean}`k`-module {lean}`N`, the {lean}`k`-linear maps
+$`(A \otimes X)_G \longrightarrow N` correspond {lean}`k`-linearly to the morphisms of
+representations $`X \longrightarrow \operatorname{Hom}_k(A, N)`, where {lean}`N` carries the trivial
+action. The map $`f` corresponds to $`x \mapsto (a \mapsto f([a \otimes x]))`
+({forward}`Rep.coinvariantsTensorHomLinearEquiv_apply_hom_apply_apply`). -/
 def coinvariantsTensorHomLinearEquiv (X : Rep.{u} k G) :
     (((coinvariantsTensor k G).obj A).obj X ⟶ ModuleCat.of k N) ≃ₗ[k]
       (X ⟶ (Rep.ihom A).obj (Rep.trivial k G N)) :=
@@ -263,7 +282,8 @@ def coinvariantsTensorHomLinearEquiv (X : Rep.{u} k G) :
 
 variable {A N}
 
-/-- The morphism corresponding to a map `f : (A ⊗ X)_G ⟶ N` sends `x` to `a ↦ f ⟦a ⊗ x⟧`. -/
+/-- The morphism corresponding to a map $`f : (A \otimes X)_G \longrightarrow N` sends {lean}`x` to
+$`a \mapsto f([a \otimes x])`. -/
 -- Match before simplification changes the presentation of the tensor carrier.
 @[simp↓]
 theorem coinvariantsTensorHomLinearEquiv_apply_hom_apply_apply {X : Rep.{u} k G}
@@ -273,7 +293,8 @@ theorem coinvariantsTensorHomLinearEquiv_apply_hom_apply_apply {X : Rep.{u} k G}
       f (coinvariantsTensorMk A X a x) :=
   (rfl)
 
-/-- The map corresponding to a morphism `φ : X ⟶ Homₖ(A, N)` sends `⟦a ⊗ x⟧` to `φ x a`. -/
+/-- The map corresponding to a morphism $`\varphi : X \longrightarrow \operatorname{Hom}_k(A, N)`
+sends $`[a \otimes x]` to $`\varphi x a`. -/
 -- Match before simplification changes the presentation of the tensor carrier.
 @[simp↓]
 theorem coinvariantsTensorHomLinearEquiv_symm_apply_coinvariantsTensorMk {X : Rep.{u} k G}
@@ -285,8 +306,9 @@ theorem coinvariantsTensorHomLinearEquiv_symm_apply_coinvariantsTensorMk {X : Re
   rw [LinearEquiv.apply_symm_apply] at h
   exact h.symm
 
-/-- **The correspondence is natural in the representation**: precomposing a map out of
-`(A ⊗ X')_G` with the map induced by `g : X ⟶ X'` corresponds to precomposing with `g`. -/
+/-- *The correspondence is natural in the representation*: precomposing a map out of
+$`(A \otimes X')_G` with the map induced by $`g : X \longrightarrow X'` corresponds to precomposing
+with {lean}`g`. -/
 theorem coinvariantsTensorHomLinearEquiv_comp {X X' : Rep.{u} k G} (g : X ⟶ X')
     (f : ((coinvariantsTensor k G).obj A).obj X' ⟶ ModuleCat.of k N) :
     coinvariantsTensorHomLinearEquiv A N X (((coinvariantsTensor k G).obj A).map g ≫ f) =
@@ -298,9 +320,9 @@ theorem coinvariantsTensorHomLinearEquiv_comp {X X' : Rep.{u} k G} (g : X ⟶ X'
       g ≫ (ihom.adjunction A).homEquiv _ _ ((coinvariantsAdjunction k G).homEquiv _ _ f)
   rw [Adjunction.homEquiv_naturality_left, Adjunction.homEquiv_naturality_left]
 
-/-- **The correspondence is natural in the module**: postcomposing a map out of `(A ⊗ X)_G` with a
-linear map `g : N →ₗ[k] N'` corresponds to postcomposing with the map `Homₖ(A, N) ⟶ Homₖ(A, N')`
-induced by `g`. -/
+/-- *The correspondence is natural in the module*: postcomposing a map out of $`(A \otimes X)_G`
+with a linear map {lean}`g : N →ₗ[k] N'` corresponds to postcomposing with the map
+$`\operatorname{Hom}_k(A, N) \longrightarrow \operatorname{Hom}_k(A, N')` induced by {lean}`g`. -/
 theorem coinvariantsTensorHomLinearEquiv_comp_ofHom {N' : Type u} [AddCommGroup N']
     [Module k N'] {X : Rep.{u} k G} (f : ((coinvariantsTensor k G).obj A).obj X ⟶ ModuleCat.of k N)
     (g : N →ₗ[k] N') :
@@ -315,9 +337,11 @@ theorem coinvariantsTensorHomLinearEquiv_comp_ofHom {N' : Type u} [AddCommGroup 
         (ihom A).map ((trivialFunctor k G).map (ModuleCat.ofHom g))
   rw [Adjunction.homEquiv_naturality_right, Adjunction.homEquiv_naturality_right]
 
-/-- **The correspondence is natural in the coefficient representation**: precomposing a map out
-of `(A' ⊗ X)_G` with the map `(A ⊗ X)_G ⟶ (A' ⊗ X)_G` induced by `f : A ⟶ A'` corresponds to
-postcomposing with the map `Homₖ(A', N) ⟶ Homₖ(A, N)` given by precomposition with `f`. -/
+/-- *The correspondence is natural in the coefficient representation*: precomposing a map out of
+$`(A' \otimes X)_G` with the map $`(A \otimes X)_G \longrightarrow (A' \otimes X)_G` induced by
+$`f : A \longrightarrow A'` corresponds to postcomposing with the map
+$`\operatorname{Hom}_k(A', N) \longrightarrow \operatorname{Hom}_k(A, N)` given by precomposition
+with {lean}`f`. -/
 theorem coinvariantsTensorHomLinearEquiv_coinvariantsTensor_map_app_comp {A' : Rep.{u} k G}
     {X : Rep.{u} k G} (f : A ⟶ A')
     (φ : ((coinvariantsTensor k G).obj A').obj X ⟶ ModuleCat.of k N) :
@@ -335,10 +359,10 @@ theorem coinvariantsTensorHomLinearEquiv_coinvariantsTensor_map_app_comp {A' : R
   exact (MonoidalClosed.curry_pre_app f _).symm
 
 variable (A) in
-/-- **Tensor coinvariants preserve colimits** in the second representation: `X ↦ (A ⊗ X)_G` is
-tensoring with `A`, a left adjoint since the representations of a group form a closed monoidal
-category, followed by taking coinvariants, which is left adjoint to the trivial representation
-(`Rep.coinvariantsAdjunction`). -/
+/-- *Tensor coinvariants preserve colimits* in the second representation:
+$`X \mapsto (A \otimes X)_G` is tensoring with {lean}`A`, a left adjoint since the representations
+of a group form a closed monoidal category, followed by taking coinvariants, which is left adjoint
+to the trivial representation ({name}`Rep.coinvariantsAdjunction`). -/
 instance preservesColimits_coinvariantsTensor_obj :
     Limits.PreservesColimits ((coinvariantsTensor k G).obj A) :=
   inferInstanceAs (Limits.PreservesColimits (tensorLeft A ⋙ coinvariantsFunctor k G))
@@ -438,7 +462,7 @@ variable {k G : Type u} [CommRing k] [Group G]
 
 /-- Tensor coinvariants with a projective representation preserve homology in the other
 representation: they preserve short exact sequences
-(`CategoryTheory.ShortComplex.ShortExact.map_coinvariantsTensor_projective`). -/
+({name}`CategoryTheory.ShortComplex.ShortExact.map_coinvariantsTensor_projective`). -/
 instance preservesHomology_coinvariantsTensor_flip_obj_of_projective (P : Rep.{u} k G)
     [Projective P] : ((coinvariantsTensor k G).flip.obj P).PreservesHomology :=
   -- An additive functor between abelian categories preserving short exact sequences (the first
@@ -455,7 +479,7 @@ variable {k G H : Type u} [CommRing k] [Group G] [Group H]
   (N : Type u) [AddCommGroup N] [Module k N]
 
 /-- The tensor-coinvariant adjunction commutes with change of group: precomposition with the map
-on tensor classes becomes precomposition with the map of representations and with `φ`. -/
+on tensor classes becomes precomposition with the map of representations and with {lean}`φ`. -/
 theorem coinvariantsTensorHomLinearEquiv_naturality {X : Rep.{u} k G} {Y : Rep.{u} k H}
     (v : X ⟶ res f Y)
     (ℓ : ((coinvariantsTensor k H).obj B).obj Y ⟶ ModuleCat.of k N) :

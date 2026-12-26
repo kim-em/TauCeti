@@ -9,6 +9,8 @@ public import Mathlib.RepresentationTheory.Character
 import TauCeti.LinearAlgebra.Trace.Pi
 import TauCeti.RepresentationTheory.Rep.DirectSum.Basic
 
+set_option doc.verso true
+
 /-!
 # Characters of finite direct sums
 

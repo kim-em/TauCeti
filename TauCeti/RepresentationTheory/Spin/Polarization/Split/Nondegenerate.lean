@@ -9,25 +9,32 @@ public import TauCeti.LinearAlgebra.QuadraticForm.HalfDiscriminant
 public import TauCeti.RepresentationTheory.Spin.Polarization.Split.Even
 public import TauCeti.RepresentationTheory.Spin.Polarization.Split.Odd
 import TauCeti.LinearAlgebra.Matrix.Determinant.FromBlocks
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nondegeneracy of the standard split forms
 
-The standard split forms `TauCeti.splitEvenForm` and `TauCeti.splitOddForm` are nondegenerate in
-the sense of `QuadraticForm.IsDiscrNondegenerate` over every commutative ring, with no
-invertibility of `2`. In the basis of `M* × M` given by the dual coordinate functionals and the
-coordinate vectors, the polar form of `(f, x) ↦ f x` has Gram matrix `fromBlocks 0 1 1 0`, of
-determinant `±1`. The form `((f, x), z) ↦ f x + z²` is `xᵀ A x` for the block-diagonal matrix with
-blocks `fromBlocks 0 1 0 0` and `1`, so its half-discriminant is `det (fromBlocks 0 1 1 0) * 1`.
+The standard split forms {name}`TauCeti.splitEvenForm` and {name}`TauCeti.splitOddForm` are
+nondegenerate in the sense of {name}`QuadraticForm.IsDiscrNondegenerate` over every commutative
+ring, with no invertibility of $`2`. In the basis of $`M^* \times M` given by the dual coordinate
+functionals and the coordinate vectors, the polar form of $`(f, x) \mapsto f x` has Gram matrix
+$`\operatorname{fromBlocks}(0, 1, 1, 0)`, of determinant $`\pm1`. The form
+$`((f, x), z) \mapsto f x + z^2` is $`x^T A x` for the block-diagonal matrix with blocks
+$`\operatorname{fromBlocks}(0, 1, 0, 0)` and $`1`, so its half-discriminant is
+$`\det(\operatorname{fromBlocks}(0, 1, 1, 0)) \cdot 1`.
 
 ## Main results
 
-* `TauCeti.isDiscrNondegenerate_splitEvenForm`: the standard split even form is nondegenerate.
-* `TauCeti.isDiscrNondegenerate_splitOddForm`: the standard split odd form is nondegenerate.
+* {forward}`TauCeti.isDiscrNondegenerate_splitEvenForm`: the standard split even form is
+  nondegenerate.
+* {forward}`TauCeti.isDiscrNondegenerate_splitOddForm`: the standard split odd form is
+  nondegenerate.
 
 ## References
 
-* B. Conrad, *Reductive group schemes*, Appendix C.1.
+* B. Conrad, _Reductive group schemes_, Appendix C.1.
 -/
 
 public section

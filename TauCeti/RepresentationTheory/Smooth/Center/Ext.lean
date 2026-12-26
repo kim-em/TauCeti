@@ -10,12 +10,14 @@ public import TauCeti.RepresentationTheory.Smooth.Abelian
 public import TauCeti.RepresentationTheory.Smooth.Center.Basic
 public import TauCeti.RepresentationTheory.Smooth.Character
 
+set_option doc.verso true
+
 /-!
 # Ext between smooth characters
 
 For smooth representations the two actions of the smooth centre on Ext agree by
-`CategoryTheory.CatCenter.mk₀_app_comp` and `CategoryTheory.CatCenter.comp_mk₀_app`.
-In particular `CategoryTheory.CatCenter.sub_smul_ext_eq_zero` applies to any two smooth
+{name}`CategoryTheory.CatCenter.mk₀_app_comp` and {name}`CategoryTheory.CatCenter.comp_mk₀_app`.
+In particular {name}`CategoryTheory.CatCenter.sub_smul_ext_eq_zero` applies to any two smooth
 representations on which a smooth central endomorphism acts by scalars.
 
 For an abelian group, each group element gives such an endomorphism on character lines.
@@ -24,7 +26,7 @@ differ by a unit at some element. Over a field it suffices that they be distinct
 
 ## References
 
-* F. Calegari and D. Geraghty, *Modularity lifting beyond the Taylor–Wiles method*,
+* F. Calegari and D. Geraghty, _Modularity lifting beyond the Taylor–Wiles method_,
   arXiv:1207.4224v2, §9.2.1, proof of Lemma 9.12, p. 91.
 -/
 

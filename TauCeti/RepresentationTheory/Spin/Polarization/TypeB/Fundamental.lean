@@ -9,31 +9,34 @@ import TauCeti.Algebra.Lie.HighestWeight.Irreducible
 public import TauCeti.Algebra.Lie.HighestWeight.Verma
 import TauCeti.RepresentationTheory.Spin.Polarization.Irreducible
 public import TauCeti.RepresentationTheory.Spin.Polarization.TypeB.LastFundamentalWeight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The type-B spin fundamental representation
 
-The spin module of the split odd orthogonal Lie algebra is the irreducible highest-weight module
-at the terminal short node. More precisely, for the Cartan, Borel, and abstract root-system base
-fixed by `TauCeti.typeBLieBasis`, the module `ExteriorAlgebra K P.W` is isomorphic to the canonical
-irreducible quotient `L(ωₗ)` of the Verma module whose weight is the last vector of the dual simple-
-coroot basis.
+The spin module of the split odd orthogonal Lie algebra is the irreducible highest-weight module at
+the terminal short node. More precisely, for the Cartan, Borel, and abstract root-system base fixed
+by {name}`TauCeti.typeBLieBasis`, the module $`\operatorname{ExteriorAlgebra}(K, W)` is isomorphic
+to the canonical irreducible quotient $`L(\omega_l)` of the Verma module whose weight is the last
+vector of the dual simple- coroot basis.
 
 The all-coordinate exterior spinor supplies the highest-weight vector. Its Cartan weight is the
 last fundamental weight, and every positive simple-root generator annihilates it; the Lie-basis
 Borel comparison promotes those concrete equations to the abstract highest-weight predicate.
-Irreducibility of the spin module then makes the identification with `L(ωₗ)` unique up to a
+Irreducibility of the spin module then makes the identification with $`L(\omega_l)` unique up to a
 noncanonical Lie-module equivalence.
 
 ## Main result
 
-* `TauCeti.SpinPolarizationData.nonempty_lieModuleEquiv_typeBSpin_irreducibleQuotient`
-  identifies the type-`B` spin module with `L(ωₗ)`.
+* {forward}`TauCeti.SpinPolarizationData.nonempty_lieModuleEquiv_typeBSpin_irreducibleQuotient`
+  identifies the type-$`B` spin module with $`L(\omega_l)`.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate II.
-* W. Fulton and J. Harris, *Representation Theory: A First Course* (1991), Section 20.2.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate II.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_ (1991), Section 20.2.
 -/
 
 public section
@@ -52,9 +55,9 @@ variable {K : Type u} [Field K] [CharZero K]
   {n : ℕ} (b : Module.Basis (Fin (n + 1)) K P.W)
   (z : P.line) (hz : Q (z : V) = 1) [Invertible (2 : K)]
 
-/-- **The type-`B` spin module is the irreducible highest-weight module `L(ωₗ)`.** Here `ωₗ`
-is the dual Cartan basis vector at the terminal short node of `typeBLieBasis`, so the equivalence
-uses its compatible Borel and abstract type-`B` root-system base. -/
+/-- *The type-$`B` spin module is the irreducible highest-weight module $`L(\omega_l)`.* Here
+$`\omega_l` is the dual Cartan basis vector at the terminal short node of {name}`typeBLieBasis`, so
+the equivalence uses its compatible Borel and abstract type-$`B` root-system base. -/
 theorem nonempty_lieModuleEquiv_typeBSpin_irreducibleQuotient :
     letI := (typeBLieBasis (K := K) n).isCartanSubalgebra
     letI := (typeBLieBasis (K := K) n).isTriangularizable

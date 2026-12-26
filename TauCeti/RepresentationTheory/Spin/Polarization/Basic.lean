@@ -11,6 +11,9 @@ import Mathlib.Algebra.GroupWithZero.Action.Regular
 import Mathlib.Algebra.Module.LinearMap.DivisionRing
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import TauCeti.LinearAlgebra.QuadraticForm.Isometry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polarization data for quadratic spaces
@@ -22,52 +25,55 @@ each isotropic summand, and a basis of the first summand has a Kronecker-dual fa
 the second.
 
 The decomposition also counts dimensions. Over any commutative ring the remainder embeds in the
-scalar line, so is at most a line; over a field the two isotropic summands are moreover dual to
-each other, so equidimensional. Hence `dim V = 2 · dim W + dim line` with `dim line ≤ 1`, and the
-parity of `dim V` decides which, giving `dim W = l` both in dimension `2l` (type `Dₗ`) and in
-dimension `2l + 1` (type `Bₗ`).
+scalar line, so is at most a line; over a field the two isotropic summands are moreover dual to each
+other, so equidimensional. Hence $`\dim V = 2 \cdot \dim W + \dim \operatorname{line}` with
+$`\dim \operatorname{line} \le 1`, and the parity of $`\dim V` decides which, giving $`\dim W = l`
+both in dimension $`2l` (type $`D_l`) and in dimension $`2l + 1` (type $`B_l`).
 
 ## Main definitions
 
-* `TauCeti.SpinPolarizationData` records the decomposition and its consumer-facing coordinates.
-* `TauCeti.SpinPolarizationData.dualVector`: given a basis of the first isotropic summand, the
-  vector of the second summand matching a coordinate functional of that basis.
-* `TauCeti.SpinPolarizationData.dualBasis`: the resulting basis of the second isotropic summand.
+* {forward}`TauCeti.SpinPolarizationData` records the decomposition and its consumer-facing
+  coordinates.
+* {forward}`TauCeti.SpinPolarizationData.dualVector`: given a basis of the first isotropic summand,
+  the vector of the second summand matching a coordinate functional of that basis.
+* {forward}`TauCeti.SpinPolarizationData.dualBasis`: the resulting basis of the second isotropic
+  summand.
 
 ## Main results
 
-* `TauCeti.SpinPolarizationData.ext_of_lineCoordinate`: polarization data are determined by their
-  three summands and the remainder coordinate.
-* `TauCeti.SpinPolarizationData.polar_W_eq_zero` and
-  `TauCeti.SpinPolarizationData.polar_W'_eq_zero`: the polar form vanishes on each isotropic
-  summand.
-* `TauCeti.SpinPolarizationData.isOrtho_W_line` and
-  `TauCeti.SpinPolarizationData.isOrtho_line_W'`: the orthogonal remainder is orthogonal to each
+* {forward}`TauCeti.SpinPolarizationData.ext_of_lineCoordinate`: polarization data are determined by
+  their three summands and the remainder coordinate.
+* {forward}`TauCeti.SpinPolarizationData.polar_W_eq_zero` and
+  {forward}`TauCeti.SpinPolarizationData.polar_W'_eq_zero`: the polar form vanishes on each
   isotropic summand.
-* `TauCeti.SpinPolarizationData.polar_dualVector`: the dual vectors pair with the chosen basis by
-  the Kronecker delta.
-* `TauCeti.SpinPolarizationData.isOrtho_basis_dualVector`: off the diagonal a basis vector is
-  orthogonal to a dual vector.
-* `TauCeti.SpinPolarizationData.dualBasis_apply`: the dual basis has `dualVector` as its underlying
-  family.
-* `TauCeti.SpinPolarizationData.finrank_line_le_one`: over any commutative ring the remainder is
-  at most a line.
-* `TauCeti.SpinPolarizationData.finrank_W'_eq_finrank_W` and
-  `TauCeti.SpinPolarizationData.finrank_eq_two_mul_finrank_W_add_finrank_line`: over a field the
-  isotropic summands are equidimensional, and a finite-dimensional polarized space has dimension
-  `2 · dim W + dim line`.
-* `TauCeti.SpinPolarizationData.line_eq_bot_of_even_finrank`,
-  `TauCeti.SpinPolarizationData.even_finrank_of_line_eq_bot` and
-  `TauCeti.SpinPolarizationData.finrank_W_eq_of_finrank_eq_two_mul`: in even dimension the remainder
-  vanishes, and conversely, and the isotropic summand has half the dimension.
-* `TauCeti.SpinPolarizationData.finrank_W_eq_of_finrank_eq_two_mul_add_one` and
-  `TauCeti.SpinPolarizationData.finrank_line_eq_one_of_finrank_eq_two_mul_add_one`: in dimension
-  `2l + 1` the isotropic summand again has dimension `l`, and the remainder is exactly a line.
-* `TauCeti.SpinPolarizationData.lineCoordinate_surjective_of_ne_bot`: over a field the coordinate
-  of a nonzero remainder takes every scalar value.
-* `TauCeti.SpinPolarizationData.nondegenerate` and
-  `TauCeti.SpinPolarizationData.nondegenerate_of_line_eq_bot`: a polarized quadratic form is
-  nondegenerate, as soon as `2` is a regular scalar of a reduced ring in general and
+* {forward}`TauCeti.SpinPolarizationData.isOrtho_W_line` and
+  {forward}`TauCeti.SpinPolarizationData.isOrtho_line_W'`: the orthogonal remainder is orthogonal to
+  each isotropic summand.
+* {forward}`TauCeti.SpinPolarizationData.polar_dualVector`: the dual vectors pair with the chosen
+  basis by the Kronecker delta.
+* {forward}`TauCeti.SpinPolarizationData.isOrtho_basis_dualVector`: off the diagonal a basis vector
+  is orthogonal to a dual vector.
+* {forward}`TauCeti.SpinPolarizationData.dualBasis_apply`: the dual basis has
+  {forward (full := TauCeti.SpinPolarizationData.dualVector)}`dualVector` as its underlying family.
+* {forward}`TauCeti.SpinPolarizationData.finrank_line_le_one`: over any commutative ring the
+  remainder is at most a line.
+* {forward}`TauCeti.SpinPolarizationData.finrank_W'_eq_finrank_W` and
+  {forward}`TauCeti.SpinPolarizationData.finrank_eq_two_mul_finrank_W_add_finrank_line`: over a
+  field the isotropic summands are equidimensional, and a finite-dimensional polarized space has
+  dimension $`2 \cdot \dim W + \dim \operatorname{line}`.
+* {forward}`TauCeti.SpinPolarizationData.line_eq_bot_of_even_finrank`,
+  {forward}`TauCeti.SpinPolarizationData.even_finrank_of_line_eq_bot` and
+  {forward}`TauCeti.SpinPolarizationData.finrank_W_eq_of_finrank_eq_two_mul`: in even dimension the
+  remainder vanishes, and conversely, and the isotropic summand has half the dimension.
+* {forward}`TauCeti.SpinPolarizationData.finrank_W_eq_of_finrank_eq_two_mul_add_one` and
+  {forward}`TauCeti.SpinPolarizationData.finrank_line_eq_one_of_finrank_eq_two_mul_add_one`: in
+  dimension $`2l + 1` the isotropic summand again has dimension $`l`, and the remainder is exactly a
+  line.
+* {forward}`TauCeti.SpinPolarizationData.lineCoordinate_surjective_of_ne_bot`: over a field the
+  coordinate of a nonzero remainder takes every scalar value.
+* {forward}`TauCeti.SpinPolarizationData.nondegenerate` and
+  {forward}`TauCeti.SpinPolarizationData.nondegenerate_of_line_eq_bot`: a polarized quadratic form
+  is nondegenerate, as soon as $`2` is a regular scalar of a reduced ring in general and
   unconditionally when there is no remainder.
 -/
 
@@ -77,11 +83,14 @@ namespace TauCeti
 
 universe u v v₁ v₂ w
 
-/-- A **polarization** of a quadratic space `(V, Q)`: a decomposition `V = W ⊕ W' ⊕ line` into two
-isotropic submodules, paired by the polar form so that `W'` is identified with the dual of `W` and
-no nonzero vector of `W` pairs to zero with all of `W'`, and an orthogonal remainder embedded in
-the scalar line by a coordinate whose square is `Q`. It is the data from which the
-exterior model `⋀·W` of a spin representation is built. -/
+/-- A *polarization* of a quadratic space $`(V, Q)`: a decomposition
+$`V = W \oplus W' \oplus \operatorname{line}` into two isotropic submodules, paired by the polar
+form so that {forward (full := TauCeti.SpinPolarizationData.W')}`W'` is identified with the dual of
+{forward (full := TauCeti.SpinPolarizationData.W)}`W` and no nonzero vector of
+{forward (full := TauCeti.SpinPolarizationData.W)}`W` pairs to zero with all of
+{forward (full := TauCeti.SpinPolarizationData.W')}`W'`, and an orthogonal remainder embedded in the
+scalar line by a coordinate whose square is {lean}`Q`. It is the data from which the exterior model
+$`\bigwedge^{\bullet} W` of a spin representation is built. -/
 @[ext]
 structure SpinPolarizationData {K : Type u} [CommRing K] {V : Type v}
     [AddCommGroup V] [Module K V] (Q : QuadraticForm K V) where
@@ -89,7 +98,8 @@ structure SpinPolarizationData {K : Type u} [CommRing K] {V : Type v}
   W : Submodule K V
   /-- The complementary isotropic subspace used for contraction. -/
   W' : Submodule K V
-  /-- The orthogonal remainder, embedded in the scalar line by `lineCoordinate`. -/
+  /-- The orthogonal remainder, embedded in the scalar line by
+  {forward (full := TauCeti.SpinPolarizationData.lineCoordinate)}`lineCoordinate`. -/
   line : Submodule K V
   /-- The direct-sum coordinates of the quadratic space. -/
   decompositionEquiv : ((W × W') × line) ≃ₗ[K] V
@@ -166,7 +176,7 @@ theorem pairing_separatingRight {K : Type u} [CommRing K] {V : Type v}
   ext x
   simp only [P.pairingEquiv_apply, hy x, map_zero, LinearMap.zero_apply]
 
-/-- **Polarization data are determined by their summands and remainder coordinate.** The
+/-- *Polarization data are determined by their summands and remainder coordinate.* The
 decomposition and pairing equivalences are forced by their defining equations, so two
 polarizations with the same three summands agree once their remainder coordinates do. The
 coordinate itself is not forced by the summands: its negative is again a remainder coordinate. -/
@@ -220,15 +230,15 @@ theorem isOrtho_line_W' (z : P.line) (y : P.W') : Q.IsOrtho (z : V) (y : V) := b
 
 variable {ι : Type*} [DecidableEq ι] (b : Module.Basis ι K P.W)
 
-/-- The vector of the second isotropic summand `W'` dual to the `i`-th basis vector of `W`: the
-polarization pairing identifies `W'` with the dual of `W`, and this is the vector matching the
-`i`-th coordinate functional. -/
+/-- The vector of the second isotropic summand {name}`W'` dual to the {lean}`i`-th basis vector of
+{name}`W`: the polarization pairing identifies {name}`W'` with the dual of {name}`W`, and this is
+the vector matching the {lean}`i`-th coordinate functional. -/
 noncomputable def dualVector (i : ι) : P.W' :=
   P.pairingEquiv.symm (b.coord i)
 
 omit [DecidableEq ι] in
-/-- The dual vector of the `i`-th basis vector pairs with `W` as the `i`-th coordinate
-functional. -/
+/-- The dual vector of the {lean}`i`-th basis vector pairs with {name}`W` as the {lean}`i`-th
+coordinate functional. -/
 @[simp]
 theorem pairingEquiv_dualVector (i : ι) : P.pairingEquiv (P.dualVector b i) = b.coord i :=
   P.pairingEquiv.apply_symm_apply _
@@ -237,7 +247,7 @@ section DualBasis
 
 variable [Finite ι]
 
-/-- The basis of the second isotropic summand dual to `b` under the polarization pairing. -/
+/-- The basis of the second isotropic summand dual to {lean}`b` under the polarization pairing. -/
 noncomputable def dualBasis : Module.Basis ι K P.W' :=
   b.dualBasis.map P.pairingEquiv.symm
 
@@ -251,7 +261,7 @@ theorem dualBasis_apply (i : ι) : P.dualBasis b i = P.dualVector b i := by
 
 end DualBasis
 
-/-- The dual vectors pair with the basis of `W` by the Kronecker delta. -/
+/-- The dual vectors pair with the basis of {name}`W` by the Kronecker delta. -/
 @[simp]
 theorem polar_dualVector (i j : ι) :
     QuadraticMap.polar Q (b j : V) (P.dualVector b i : V) = if j = i then 1 else 0 := by
@@ -259,14 +269,14 @@ theorem polar_dualVector (i j : ι) :
   simp [Module.Basis.coord_apply, Finsupp.single_apply, eq_comm]
 
 omit [DecidableEq ι] in
-/-- A basis vector of `W` pairs with its own dual vector to `1`. -/
+/-- A basis vector of {name}`W` pairs with its own dual vector to $`1`. -/
 theorem polar_dualVector_self (i : ι) :
     QuadraticMap.polar Q (b i : V) (P.dualVector b i : V) = 1 := by
   classical
   simp
 
 omit [DecidableEq ι] in
-/-- Off the diagonal a basis vector of `W` is orthogonal to a dual vector. -/
+/-- Off the diagonal a basis vector of {name}`W` is orthogonal to a dual vector. -/
 theorem isOrtho_basis_dualVector {i j : ι} (hij : i ≠ j) :
     Q.IsOrtho (b i : V) (P.dualVector b j : V) := by
   classical
@@ -322,7 +332,7 @@ theorem polar_apply_line (z : P₂.line) (hline : P₁.line = ⊥) (hb : ∀ i, 
 
 end Transport
 
-/-- **A vector orthogonal to the whole space lies in the orthogonal remainder.** -/
+/-- *A vector orthogonal to the whole space lies in the orthogonal remainder.* -/
 private theorem mem_line_of_polarBilin_eq_zero {K : Type u} [CommRing K] {V : Type v}
     [AddCommGroup V] [Module K V] {Q : QuadraticForm K V}
     (P : SpinPolarizationData Q) {v : V} (hv : Q.polarBilin v = 0) : v ∈ P.line := by
@@ -359,11 +369,11 @@ theorem nondegenerate_of_line_eq_bot {K : Type u} [CommRing K] {V : Type v}
     (LinearMap.ker_eq_bot'.2 fun v hv => ?_)
   simpa [hline] using P.mem_line_of_polarBilin_eq_zero hv
 
-/-- **A polarization has nondegenerate quadratic form**, whatever its orthogonal remainder, over a
-reduced ring in which `2` is a regular scalar. So over such a ring nondegeneracy never needs to be
+/-- *A polarization has nondegenerate quadratic form*, whatever its orthogonal remainder, over a
+reduced ring in which $`2` is a regular scalar. So over such a ring nondegeneracy never needs to be
 assumed alongside polarization data. When the remainder vanishes,
-`TauCeti.SpinPolarizationData.nondegenerate_of_line_eq_bot` gives the same conclusion with neither
-hypothesis. -/
+{name}`TauCeti.SpinPolarizationData.nondegenerate_of_line_eq_bot` gives the same conclusion with
+neither hypothesis. -/
 theorem nondegenerate {K : Type u} [CommRing K] [IsReduced K]
     {V : Type v} [AddCommGroup V] [Module K V] {Q : QuadraticForm K V}
     (P : SpinPolarizationData Q) (h2 : IsSMulRegular K (2 : K)) : Q.Nondegenerate := by
@@ -383,7 +393,7 @@ theorem nondegenerate {K : Type u} [CommRing K] [IsReduced K]
   exact congrArg Subtype.val (P.lineCoordinate_injective (by simpa using hcoord) :
     z = (0 : P.line))
 
-/-- **The orthogonal remainder of a polarization is at most a line**, over any commutative
+/-- *The orthogonal remainder of a polarization is at most a line*, over any commutative
 ring. -/
 theorem finrank_line_le_one {K : Type u} [CommRing K] {V : Type v} [AddCommGroup V]
     [Module K V] {Q : QuadraticForm K V} (P : SpinPolarizationData Q) :
@@ -402,17 +412,17 @@ variable {K : Type u} [Field K] {V : Type v} [AddCommGroup V] [Module K V]
 
 /-! ### The dimensions of the three summands
 
-A polarization is a decomposition `V = W ⊕ W' ⊕ L` in which the polar form identifies `W'` with
-the dual of `W` and `L` sits inside the scalar line. The first fact makes the two isotropic summands
-equidimensional and the second, `finrank_line_le_one` above, bounds the remainder by one
-dimension, so the dimension of `V` determines the dimension of `W` up to the parity of
-`finrank V`. -/
+A polarization is a decomposition $`V = W \oplus W' \oplus L` in which the polar form identifies
+{forward}`W'` with the dual of {forward}`W` and $`L` sits inside the scalar line. The first fact
+makes the two isotropic summands equidimensional and the second, {forward}`finrank_line_le_one`
+above, bounds the remainder by one dimension, so the dimension of $`V` determines the dimension of
+{forward}`W` up to the parity of {forward_lean}`finrank V`. -/
 
-/-- **The two isotropic summands of a polarization have the same dimension.** -/
+/-- *The two isotropic summands of a polarization have the same dimension.* -/
 theorem finrank_W'_eq_finrank_W : finrank K P.W' = finrank K P.W := by
   rw [P.pairingEquiv.finrank_eq, Subspace.dual_finrank_eq]
 
-/-- **A nonzero orthogonal remainder is coordinatized onto the scalars**: its coordinate takes every
+/-- *A nonzero orthogonal remainder is coordinatized onto the scalars*: its coordinate takes every
 value in the base field. -/
 theorem lineCoordinate_surjective_of_ne_bot (hline : P.line ≠ ⊥) :
     Function.Surjective P.lineCoordinate :=
@@ -421,16 +431,16 @@ theorem lineCoordinate_surjective_of_ne_bot (hline : P.line ≠ ⊥) :
 
 variable [FiniteDimensional K V]
 
-/-- **The dimension of a polarized quadratic space**: twice the dimension of the isotropic summand
-`W`, plus the dimension of the remainder. Together with `finrank_line_le_one` this pins
-`finrank W` to `finrank V / 2`. -/
+/-- *The dimension of a polarized quadratic space*: twice the dimension of the isotropic summand
+{name}`W`, plus the dimension of the remainder. Together with {name}`finrank_line_le_one` this pins
+$`\operatorname{finrank}(W)` to {lean}`finrank V / 2`. -/
 theorem finrank_eq_two_mul_finrank_W_add_finrank_line :
     finrank K V = 2 * finrank K P.W + finrank K P.line := by
   rw [← P.decompositionEquiv.finrank_eq, finrank_prod, finrank_prod, P.finrank_W'_eq_finrank_W]
   ring
 
-/-- **In even dimension a polarization has no remainder.** This is the hypothesis under which the
-exterior parity of `⋀·W` splits the spin representation into its two half-spin
+/-- *In even dimension a polarization has no remainder.* This is the hypothesis under which the
+exterior parity of $`\bigwedge^{\bullet} W` splits the spin representation into its two half-spin
 representations. -/
 theorem line_eq_bot_of_even_finrank (h : Even (finrank K V)) : P.line = ⊥ := by
   obtain ⟨m, hm⟩ := h
@@ -439,12 +449,12 @@ theorem line_eq_bot_of_even_finrank (h : Even (finrank K V)) : P.line = ⊥ := b
   exact Submodule.finrank_eq_zero.1 (by omega)
 
 omit [FiniteDimensional K V] in
-/-- **A polarization with no remainder has even dimension.** For finite-dimensional `V` this is the
-converse of `SpinPolarizationData.line_eq_bot_of_even_finrank`, so the even-dimensional theory can
-be stated with the single hypothesis `P.line = ⊥` that the parity splitting of the spinor module
-needs. No finiteness hypothesis is required: an infinite-dimensional `V` has `finrank K V = 0`,
-which is even, so in that case the conclusion carries no information about an even finite
-dimension. -/
+/-- *A polarization with no remainder has even dimension.* For finite-dimensional {lean}`V` this is
+the converse of {name}`SpinPolarizationData.line_eq_bot_of_even_finrank`, so the even-dimensional
+theory can be stated with the single hypothesis {lean}`P.line = ⊥` that the parity splitting of the
+spinor module needs. No finiteness hypothesis is required: an infinite-dimensional {lean}`V` has
+{lean}`finrank K V = 0`, which is even, so in that case the conclusion carries no information about
+an even finite dimension. -/
 theorem even_finrank_of_line_eq_bot (hline : P.line = ⊥) : Even (finrank K V) := by
   by_cases hV : FiniteDimensional K V
   swap
@@ -455,11 +465,12 @@ theorem even_finrank_of_line_eq_bot (hline : P.line = ⊥) : Even (finrank K V) 
   exact ⟨finrank K P.W, by omega⟩
 
 omit [FiniteDimensional K V] in
-/-- **In even dimension the isotropic summand has half the dimension.** The isotropic summand `W`
-of a polarization of a `2l`-dimensional space has dimension `l`. For finite-dimensional `V` this
-is the type `Dₗ` case, where the spinor module `⋀·W` has dimension `2ˡ`. No finiteness hypothesis
-is required: an infinite-dimensional `V` has `finrank K V = 0`, forcing `l = 0`, and then `W` is
-infinite-dimensional too, so `finrank K P.W = 0`; this degenerate case says nothing about the
+/-- *In even dimension the isotropic summand has half the dimension.* The isotropic summand
+{name}`W` of a polarization of a $`2l`-dimensional space has dimension {lean}`l`. For
+finite-dimensional {lean}`V` this is the type $`D_l` case, where the spinor module
+$`\bigwedge^{\bullet} W` has dimension $`2^l`. No finiteness hypothesis is required: an
+infinite-dimensional {lean}`V` has {lean}`finrank K V = 0`, forcing $`l = 0`, and then {name}`W` is
+infinite-dimensional too, so {lean}`finrank K P.W = 0`; this degenerate case says nothing about the
 spinor module. -/
 theorem finrank_W_eq_of_finrank_eq_two_mul {l : ℕ} (hV : finrank K V = 2 * l) :
     finrank K P.W = l := by
@@ -478,10 +489,11 @@ theorem finrank_W_eq_of_finrank_eq_two_mul {l : ℕ} (hV : finrank K V = 2 * l) 
   omega
 
 omit [FiniteDimensional K V] in
-/-- **In odd dimension the isotropic summand again has half the dimension, rounded down.** The
-isotropic summand `W` of a polarization of a `2l + 1`-dimensional space has dimension `l`, the odd
-dimension being taken up by the remainder. This is the type `Bₗ` case, where the spinor module
-`⋀·W` again has dimension `2ˡ` but the parity splitting is not one of representations. -/
+/-- *In odd dimension the isotropic summand again has half the dimension, rounded down.* The
+isotropic summand {name}`W` of a polarization of a $`2l + 1`-dimensional space has dimension
+{lean}`l`, the odd dimension being taken up by the remainder. This is the type $`B_l` case, where
+the spinor module $`\bigwedge^{\bullet} W` again has dimension $`2^l` but the parity splitting is
+not one of representations. -/
 theorem finrank_W_eq_of_finrank_eq_two_mul_add_one {l : ℕ} (hV : finrank K V = 2 * l + 1) :
     finrank K P.W = l := by
   have : FiniteDimensional K V := Module.finite_of_finrank_pos (by omega)
@@ -490,9 +502,9 @@ theorem finrank_W_eq_of_finrank_eq_two_mul_add_one {l : ℕ} (hV : finrank K V =
   omega
 
 omit [FiniteDimensional K V] in
-/-- **In odd dimension the remainder is exactly a line.** It is spanned by an anisotropic vector,
+/-- *In odd dimension the remainder is exactly a line.* It is spanned by an anisotropic vector,
 whose action mixes the two exterior parities of the spinor module, which is why they are not
-subrepresentations in the type `Bₗ` case. -/
+subrepresentations in the type $`B_l` case. -/
 theorem finrank_line_eq_one_of_finrank_eq_two_mul_add_one {l : ℕ} (hV : finrank K V = 2 * l + 1) :
     finrank K P.line = 1 := by
   have : FiniteDimensional K V := Module.finite_of_finrank_pos (by omega)

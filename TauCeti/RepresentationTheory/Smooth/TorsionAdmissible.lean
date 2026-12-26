@@ -10,62 +10,71 @@ public import TauCeti.RepresentationTheory.Smooth.LocallyAdmissible
 import TauCeti.RepresentationTheory.Invariants
 import TauCeti.RingTheory.Artinian.FiniteLength
 import TauCeti.RingTheory.Length
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Torsion-admissible representations
 
-Let `G` be a topological group, `A` a commutative ring, `a ∈ A` and `ρ` a representation of `G`
-on an `A`-module `V`. The representation is *torsion-admissible* with respect to `a`
-(`Representation.IsTorsionAdmissible a ρ`) when, for every compact open subgroup `U` of `G` and
-every `j : ℕ`, the vectors `V^U[a^j]` fixed by `U` and killed by `a^j` form an `A`-module of finite
-length. For `A` the integers `𝒪` of a finite extension of `ℚ_p` and `a = p`, or equivalently a
-uniformiser of `𝒪` (`Representation.IsTorsionAdmissible.of_dvd_pow`), this is the admissibility of
-smooth `p`-power torsion representations of `p`-adic groups used by Colmez, Dospinescu and Nizioł.
+Let $`G` be a topological group, $`A` a commutative ring, $`a \in A` and $`\rho` a representation of
+$`G` on an $`A`-module $`V`. The representation is _torsion-admissible_ with respect to $`a`
+($`\operatorname{IsTorsionAdmissible}(a, \rho)`) when, for every compact open subgroup $`U` of $`G`
+and every $`j : \mathbb{N}`, the vectors $`V^U[a^j]` fixed by $`U` and killed by $`a^j` form an
+$`A`-module of finite length. For $`A` the integers $`\mathcal{O}` of a finite extension of
+$`\mathbb{Q}_p` and $`a = p`, or equivalently a uniformiser of $`\mathcal{O}`
+({forward}`Representation.IsTorsionAdmissible.of_dvd_pow`), this is the admissibility of smooth
+$`p`-power torsion representations of $`p`-adic groups used by Colmez, Dospinescu and Nizioł.
 
-It differs from `Representation.IsAdmissible`, which asks every `V^U` to be finitely generated:
-for a group with a compact open subgroup, the divisible module `ℚ_p/ℤ_p` with trivial action is
-torsion-admissible over `ℤ_p` (`Representation.isTorsionAdmissible_iff_of_isTrivial`) without
-being admissible. On smooth representations killed by a fixed power `a^n` with `A ⧸ (a^n)`
-Artinian, such as the smooth representations over `𝒪/p^n`, the two notions agree
-(`Representation.isTorsionAdmissible_iff_isAdmissible`). Hence, when every `A ⧸ (a^n)` is
-Artinian, the cyclic subrepresentations of a smooth `a`-power torsion representation are
+It differs from {name}`Representation.IsAdmissible`, which asks every $`V^U` to be finitely
+generated: for a group with a compact open subgroup, the divisible module
+$`\mathbb{Q}_p/\mathbb{Z}_p` with trivial action is torsion-admissible over $`\mathbb{Z}_p`
+({forward}`Representation.isTorsionAdmissible_iff_of_isTrivial`) without being admissible. On smooth
+representations killed by a fixed power $`a^n` with $`A / (a^n)` Artinian, such as the smooth
+representations over $`\mathcal{O}/p^n`, the two notions agree
+({forward}`Representation.isTorsionAdmissible_iff_isAdmissible`). Hence, when every $`A / (a^n)` is
+Artinian, the cyclic subrepresentations of a smooth $`a`-power torsion representation are
 torsion-admissible exactly when the representation is locally admissible
-(`Representation.isLocallyAdmissible_iff_forall_isTorsionAdmissible`).
+({forward}`Representation.isLocallyAdmissible_iff_forall_isTorsionAdmissible`).
 
 ## Main definitions
 
-* `Representation.IsTorsionAdmissible a ρ`: every `V^U[a^j]`, for `U` compact open and `j : ℕ`,
-  has finite length over `A`.
-* `Representation.IntertwiningMap.invariantsInfTorsionByMap`: the linear map `V^U[b] → W^U[b]`
-  induced by an intertwining map, injective when the intertwining map is
-  (`Representation.IntertwiningMap.invariantsInfTorsionByMap_injective`).
+* $`\operatorname{IsTorsionAdmissible}(a, \rho)`: every $`V^U[a^j]`, for $`U` compact open and
+  $`j : \mathbb{N}`, has finite length over $`A`.
+* {forward}`Representation.IntertwiningMap.invariantsInfTorsionByMap`: the linear map
+  $`V^U[b] \to W^U[b]` induced by an intertwining map, injective when the intertwining map is
+  ({forward}`Representation.IntertwiningMap.invariantsInfTorsionByMap_injective`).
 
 ## Main results
 
-* `Representation.IsTorsionAdmissible.of_forall_le`,
-  `Representation.IsTorsionAdmissible.of_hasBasis`,
-  `Representation.isTorsionAdmissible_iff_of_hasBasis`: it suffices to test a family of subgroups
-  refining every compact open subgroup, such as a basis of neighbourhoods of `1`.
-* `Representation.IsTorsionAdmissible.of_injective`: torsion admissibility passes back along an
-  injective intertwining map, so to subrepresentations
-  (`Subrepresentation.isTorsionAdmissible_toRepresentation`), and equivalent representations are
-  torsion-admissible together (`Representation.Equiv.isTorsionAdmissible_iff`).
-* `Representation.IsTorsionAdmissible.prod`, `Representation.IsTorsionAdmissible.directSum`: finite
-  direct sums of torsion-admissible representations are torsion-admissible.
-* `Representation.IsTorsionAdmissible.comp`: restriction along a continuous open homomorphism, in
-  particular to an open subgroup, preserves torsion admissibility.
-* `Representation.IsTorsionAdmissible.of_dvd_pow`: torsion admissibility for `b` implies it for
-  every `a` dividing a power of `b`.
-* `Representation.IsTorsionAdmissible.of_isFiniteLength`: a representation on a module of finite
-  length is torsion-admissible.
-* `Representation.isTorsionAdmissible_iff_of_isTrivial`: for a group with a compact open subgroup,
-  a trivial representation is torsion-admissible exactly when every `V[a^j]` has finite length.
-* `Representation.isTorsionAdmissible_iff_forall_finite_invariants`,
-  `Representation.isTorsionAdmissible_iff_isAdmissible`: on a representation killed by `a^n` with
-  `A ⧸ (a^n)` Artinian, torsion admissibility means finitely generated compact open invariants.
-* `Representation.isLocallyAdmissible_iff_forall_isTorsionAdmissible`: when every `A ⧸ (a^n)` is
-  Artinian, a smooth `a`-power torsion representation is locally admissible exactly when all its
-  cyclic subrepresentations are torsion-admissible.
+* {forward}`Representation.IsTorsionAdmissible.of_forall_le`,
+  {forward}`Representation.IsTorsionAdmissible.of_hasBasis`,
+  {forward}`Representation.isTorsionAdmissible_iff_of_hasBasis`: it suffices to test a family of
+  subgroups refining every compact open subgroup, such as a basis of neighbourhoods of $`1`.
+* {forward}`Representation.IsTorsionAdmissible.of_injective`: torsion admissibility passes back
+  along an injective intertwining map, so to subrepresentations
+  ({forward}`Subrepresentation.isTorsionAdmissible_toRepresentation`), and equivalent
+  representations are torsion-admissible together
+  ({forward}`Representation.Equiv.isTorsionAdmissible_iff`).
+* {forward}`Representation.IsTorsionAdmissible.prod`,
+  {forward}`Representation.IsTorsionAdmissible.directSum`: finite direct sums of torsion-admissible
+  representations are torsion-admissible.
+* {forward}`Representation.IsTorsionAdmissible.comp`: restriction along a continuous open
+  homomorphism, in particular to an open subgroup, preserves torsion admissibility.
+* {forward}`Representation.IsTorsionAdmissible.of_dvd_pow`: torsion admissibility for $`b` implies
+  it for every $`a` dividing a power of $`b`.
+* {forward}`Representation.IsTorsionAdmissible.of_isFiniteLength`: a representation on a module of
+  finite length is torsion-admissible.
+* {forward}`Representation.isTorsionAdmissible_iff_of_isTrivial`: for a group with a compact open
+  subgroup, a trivial representation is torsion-admissible exactly when every $`V[a^j]` has finite
+  length.
+* {forward}`Representation.isTorsionAdmissible_iff_forall_finite_invariants`,
+  {forward}`Representation.isTorsionAdmissible_iff_isAdmissible`: on a representation killed by
+  $`a^n` with $`A / (a^n)` Artinian, torsion admissibility means finitely generated compact open
+  invariants.
+* {forward}`Representation.isLocallyAdmissible_iff_forall_isTorsionAdmissible`: when every
+  $`A / (a^n)` is Artinian, a smooth $`a`-power torsion representation is locally admissible exactly
+  when all its cyclic subrepresentations are torsion-admissible.
 
 ## References
 
@@ -87,9 +96,9 @@ variable {A G V W : Type*} [CommRing A] [Group G] [TopologicalSpace G]
   {ρ : Representation A G V} {σ : Representation A G W}
 
 variable (a ρ) in
-/-- A representation of a topological group is *torsion-admissible* with respect to `a` when, for
-every compact open subgroup `U` and every `j : ℕ`, the vectors `V^U[a^j]` fixed by `U` and killed
-by `a ^ j` form a module of finite length. -/
+/-- A representation of a topological group is _torsion-admissible_ with respect to {lean}`a` when,
+for every compact open subgroup $`U` and every $`j : \mathbb{N}`, the vectors $`V^U[a^j]` fixed by
+$`U` and killed by $`a^j` form a module of finite length. -/
 @[mk_iff]
 class IsTorsionAdmissible : Prop where
   isFiniteLength (U : OpenSubgroup G) (hU : IsCompact (U : Set G)) (j : ℕ) :
@@ -99,8 +108,8 @@ class IsTorsionAdmissible : Prop where
 namespace IntertwiningMap
 
 omit [TopologicalSpace G] in
-/-- The linear map `V^U[b] → W^U[b]` induced by an intertwining map `V → W`, for a subgroup `U`
-and `b : A`. -/
+/-- The linear map $`V^U[b] \to W^U[b]` induced by an intertwining map $`V \to W`, for a subgroup
+{lean}`U` and $`b : A`. -/
 noncomputable def invariantsInfTorsionByMap (f : ρ.IntertwiningMap σ) (U : Subgroup G) (b : A) :
     ↥(invariants (ρ.comp U.subtype) ⊓ Submodule.torsionBy A V b) →ₗ[A]
       ↥(invariants (σ.comp U.subtype) ⊓ Submodule.torsionBy A W b) :=
@@ -117,7 +126,7 @@ theorem coe_invariantsInfTorsionByMap_apply (f : ρ.IntertwiningMap σ) (U : Sub
   (rfl)
 
 omit [TopologicalSpace G] in
-/-- The map induced on `V^U[b]` by an injective intertwining map is injective. -/
+/-- The map induced on $`V^U[b]` by an injective intertwining map is injective. -/
 theorem invariantsInfTorsionByMap_injective (f : ρ.IntertwiningMap σ) (hf : Injective f)
     (U : Subgroup G) (b : A) : Injective (f.invariantsInfTorsionByMap U b) :=
   fun _ _ h ↦ Subtype.ext (hf (by simpa using congrArg Subtype.val h))
@@ -126,9 +135,9 @@ end IntertwiningMap
 
 /-! ### Testing on a family of subgroups -/
 
-/-- **Torsion admissibility on a refining family.** A representation is torsion-admissible as soon
-as `V^U[a^j]` has finite length for every member `U` of a family of subgroups refining every
-compact open subgroup, since `V^K[a^j]` is a submodule of `V^U[a^j]` for `U ≤ K`. -/
+/-- *Torsion admissibility on a refining family.* A representation is torsion-admissible as soon
+as $`V^U[a^j]` has finite length for every member {lean}`U` of a family of subgroups refining every
+compact open subgroup, since $`V^K[a^j]` is a submodule of $`V^U[a^j]` for $`U \le K`. -/
 theorem IsTorsionAdmissible.of_forall_le {ι : Type*} {p : ι → Prop} {U : ι → Subgroup G}
     (hU : ∀ K : OpenSubgroup G, IsCompact (K : Set G) → ∃ i, p i ∧ U i ≤ (K : Subgroup G))
     (hfin : ∀ i, p i → ∀ j : ℕ,
@@ -141,9 +150,9 @@ theorem IsTorsionAdmissible.of_forall_le {ι : Type*} {p : ι → Prop} {U : ι 
     inf_le_inf_right _ (invariants_comp_subtype_antitone hle)
   exact (hfin i hi j).of_injective (Submodule.inclusion_injective hinv)
 
-/-- **Torsion admissibility on a basis.** A representation is torsion-admissible as soon as
-`V^U[a^j]` has finite length for every member `U` of a basis of neighbourhoods of `1` made of
-subgroups. -/
+/-- *Torsion admissibility on a basis.* A representation is torsion-admissible as soon as
+$`V^U[a^j]` has finite length for every member {lean}`U` of a basis of neighbourhoods of $`1` made
+of subgroups. -/
 theorem IsTorsionAdmissible.of_hasBasis {ι : Type*} {p : ι → Prop} {U : ι → Subgroup G}
     (hU : (nhds (1 : G)).HasBasis p fun i ↦ (U i : Set G))
     (hfin : ∀ i, p i → ∀ j : ℕ,
@@ -152,8 +161,8 @@ theorem IsTorsionAdmissible.of_hasBasis {ι : Type*} {p : ι → Prop} {U : ι �
   of_forall_le (fun K _ ↦ (hU.mem_iff.1 K.mem_nhds_one).imp fun _ ⟨hi, hsub⟩ ↦
     ⟨hi, SetLike.coe_subset_coe.1 hsub⟩) hfin
 
-/-- A representation is torsion-admissible exactly when `V^U[a^j]` has finite length for every
-member `U` of a basis of neighbourhoods of `1` made of compact open subgroups. -/
+/-- A representation is torsion-admissible exactly when $`V^U[a^j]` has finite length for every
+member {lean}`U` of a basis of neighbourhoods of $`1` made of compact open subgroups. -/
 theorem isTorsionAdmissible_iff_of_hasBasis {ι : Type*} {p : ι → Prop} {U : ι → OpenSubgroup G}
     (hU : (nhds (1 : G)).HasBasis p fun i ↦ (U i : Set G))
     (hUc : ∀ i, p i → IsCompact (U i : Set G)) :
@@ -183,8 +192,8 @@ theorem Equiv.isTorsionAdmissible_iff (e : Equiv ρ σ) :
   ⟨fun _ ↦ IsTorsionAdmissible.of_injective e.symm.toIntertwiningMap e.symm.injective,
     fun _ ↦ IsTorsionAdmissible.of_injective e.toIntertwiningMap e.injective⟩
 
-/-- The direct sum of two torsion-admissible representations is torsion-admissible: `(V × W)^U[b]`
-embeds in `V^U[b] × W^U[b]`. -/
+/-- The direct sum of two torsion-admissible representations is torsion-admissible:
+$`(V \times W)^U[b]` embeds in $`V^U[b] \times W^U[b]`. -/
 instance IsTorsionAdmissible.prod [IsTorsionAdmissible a ρ] [IsTorsionAdmissible a σ] :
     IsTorsionAdmissible a (ρ.prod σ) := by
   refine ⟨fun U hU j ↦ ?_⟩
@@ -196,7 +205,7 @@ instance IsTorsionAdmissible.prod [IsTorsionAdmissible a ρ] [IsTorsionAdmissibl
       (by simpa using congrArg (fun z ↦ (z.2 : W)) h)
 
 /-- The direct sum of a finite family of torsion-admissible representations is torsion-admissible:
-`(⨁ i, V i)^U[b]` embeds in `∏ i, (V i)^U[b]`. -/
+$`(\bigoplus i, V i)^U[b]` embeds in $`\prod_i (V_i)^U[b]`. -/
 instance IsTorsionAdmissible.directSum {ι : Type*} [Finite ι] {V : ι → Type*}
     [∀ i, AddCommGroup (V i)] [∀ i, Module A (V i)] (ρ : ∀ i, Representation A G (V i))
     [∀ i, IsTorsionAdmissible a (ρ i)] : IsTorsionAdmissible a (directSum ρ) := by
@@ -211,8 +220,8 @@ instance IsTorsionAdmissible.directSum {ι : Type*} [Finite ι] {V : ι → Type
     fun x y h ↦ Subtype.ext <| DirectSum.ext_component A fun i ↦
       congrArg Subtype.val (congrFun h i)
 
-/-- The restriction of a torsion-admissible representation along a continuous open homomorphism
-is torsion-admissible: the image of a compact open subgroup is a compact open subgroup of `G`. -/
+/-- The restriction of a torsion-admissible representation along a continuous open homomorphism is
+torsion-admissible: the image of a compact open subgroup is a compact open subgroup of {lean}`G`. -/
 theorem IsTorsionAdmissible.comp [IsTorsionAdmissible a ρ] {H : Type*} [Group H]
     [TopologicalSpace H] {φ : H →* G} (hφ : Continuous φ) (hφo : IsOpenMap φ) :
     IsTorsionAdmissible a (ρ.comp φ) := by
@@ -234,9 +243,10 @@ instance IsTorsionAdmissible.comp_openSubgroup [IsTorsionAdmissible a ρ] (H : O
 
 /-! ### Change of element and basic examples -/
 
-/-- Torsion admissibility with respect to `b` implies it with respect to every `a` dividing a power
-of `b`, as `V[a^j] ⊆ V[b^(m * j)]`. For the integers of a finite extension of `ℚ_p`, a uniformiser
-and `p` each divide a power of the other, so the two conditions agree. -/
+/-- Torsion admissibility with respect to {lean}`b` implies it with respect to every {lean}`a`
+dividing a power of {lean}`b`, as $`V[a^j] \subseteq V[b^{m \cdot j}]`. For the integers of a finite
+extension of $`\mathbb{Q}_p`, a uniformiser and $`p` each divide a power of the other, so the two
+conditions agree. -/
 theorem IsTorsionAdmissible.of_dvd_pow {b : A} [IsTorsionAdmissible b ρ] {m : ℕ}
     (h : a ∣ b ^ m) : IsTorsionAdmissible a ρ := by
   refine ⟨fun U hU j ↦ ?_⟩
@@ -258,9 +268,9 @@ torsion-admissible. -/
 instance IsTorsionAdmissible.of_subsingleton [Subsingleton V] : IsTorsionAdmissible a ρ :=
   .of_isFiniteLength .of_subsingleton
 
-/-- For a group with a compact open subgroup, a trivial representation is torsion-admissible
-exactly when every `V[a^j]` has finite length. For instance `ℚ_p/ℤ_p` with trivial action is
-torsion-admissible over `ℤ_p`, although it is not finitely generated. -/
+/-- For a group with a compact open subgroup, a trivial representation is torsion-admissible exactly
+when every $`V[a^j]` has finite length. For instance $`\mathbb{Q}_p/\mathbb{Z}_p` with trivial
+action is torsion-admissible over $`\mathbb{Z}_p`, although it is not finitely generated. -/
 theorem isTorsionAdmissible_iff_of_isTrivial [ρ.IsTrivial]
     (hG : ∃ U : OpenSubgroup G, IsCompact (U : Set G)) :
     IsTorsionAdmissible a ρ ↔ ∀ j : ℕ, IsFiniteLength A (Submodule.torsionBy A V (a ^ j)) := by
@@ -281,7 +291,7 @@ section Artinian
 
 variable {n : ℕ} [IsArtinianRing (A ⧸ Ideal.span {a ^ n})]
 
-/-- On a representation killed by `a ^ n` with `A ⧸ (a ^ n)` Artinian, torsion admissibility
+/-- On a representation killed by $`a^n` with $`A / (a^n)` Artinian, torsion admissibility
 means that the invariants of every compact open subgroup are finitely generated. -/
 theorem isTorsionAdmissible_iff_forall_finite_invariants (hV : Module.IsTorsionBy A V (a ^ n)) :
     IsTorsionAdmissible a ρ ↔ ∀ U : OpenSubgroup G, IsCompact (U : Set G) →
@@ -300,7 +310,7 @@ theorem isTorsionAdmissible_iff_forall_finite_invariants (hV : Module.IsTorsionB
     exact (TauCeti.isFiniteLength_of_isTorsionBySet hU).of_injective
       (Submodule.inclusion_injective inf_le_left)
 
-/-- On a smooth representation killed by `a ^ n` with `A ⧸ (a ^ n)` Artinian, torsion
+/-- On a smooth representation killed by $`a^n` with $`A / (a^n)` Artinian, torsion
 admissibility is admissibility. -/
 theorem isTorsionAdmissible_iff_isAdmissible [IsSmooth ρ] (hV : Module.IsTorsionBy A V (a ^ n)) :
     IsTorsionAdmissible a ρ ↔ IsAdmissible ρ := by
@@ -309,9 +319,9 @@ theorem isTorsionAdmissible_iff_isAdmissible [IsSmooth ρ] (hV : Module.IsTorsio
 
 end Artinian
 
-/-- When every `A ⧸ (a ^ n)` is Artinian, a smooth representation in which every vector is killed
-by a power of `a` is locally admissible exactly when the subrepresentation generated by each vector
-is torsion-admissible. -/
+/-- When every $`A / (a^n)` is Artinian, a smooth representation in which every vector is killed by
+a power of {lean}`a` is locally admissible exactly when the subrepresentation generated by each
+vector is torsion-admissible. -/
 theorem isLocallyAdmissible_iff_forall_isTorsionAdmissible [IsSmooth ρ]
     (hA : ∀ n : ℕ, IsArtinianRing (A ⧸ Ideal.span {a ^ n})) (hV : ∀ v : V, ∃ n : ℕ, a ^ n • v = 0) :
     IsLocallyAdmissible ρ ↔

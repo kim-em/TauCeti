@@ -8,36 +8,42 @@ module
 public import TauCeti.RepresentationTheory.Spin.Polarization.TypeD.RootBivectors
 
 import TauCeti.LinearAlgebra.Matrix.ToLin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Root operators on the four-dimensional spinor model
 
-For an isotropic summand with basis indexed by `Fin 2`, the spinor module has exterior basis
-indexed by the four subsets of `Fin 2`. Its even half has coordinates `empty` and `{0, 1}`, while
-its odd half has coordinates `{0}` and `{1}`. The two simple-root pairs of type `D2` act on these
-two halves independently.
+For an isotropic summand with basis indexed by {lean}`Fin 2`, the spinor module has exterior basis
+indexed by the four subsets of {lean}`Fin 2`. Its even half has coordinates
+{lean}`(Finset.empty : Finset (Fin 2))` and {lean}`({0, 1} : Finset (Fin 2))`, while its odd half
+has coordinates {lean}`({0} : Finset (Fin 2))` and {lean}`({1} : Finset (Fin 2))`. The two
+simple-root pairs of type $`D_2` act on these two halves independently.
 
 The exterior basis records its top wedge only up to the shuffle unit used by its construction.
-`TauCeti.spinFourExteriorBasis` absorbs that unit once, so its top coordinate is literally the
-ordered product of the two exterior generators. In this basis the positive and negative root
-bivectors are literal matrix units: the chain root moves `{1}` to `{0}`, and the fork root moves
-the vacuum to `{0, 1}`; the negative roots reverse those moves. Thus one root pair occupies the
-odd block and the other occupies the even block.
+{forward}`TauCeti.spinFourExteriorBasis` absorbs that unit once, so its top coordinate is literally
+the ordered product of the two exterior generators. In this basis the positive and negative root
+bivectors are literal matrix units: the chain root moves {lean}`({1} : Finset (Fin 2))` to
+{lean}`({0} : Finset (Fin 2))`, and the fork root moves the vacuum to
+{lean}`({0, 1} : Finset (Fin 2))`; the negative roots reverse those moves. Thus one root pair
+occupies the odd block and the other occupies the even block.
 
-These formulas isolate the two elementary `sl2` actions inside the spinor model. In particular,
-adding scalar multiples of the root operators to the identity produces the elementary matrix
-directions needed to identify the two half-spin factors.
+These formulas isolate the two elementary $`\mathfrak{sl}_2` actions inside the spinor model. In
+particular, adding scalar multiples of the root operators to the identity produces the elementary
+matrix directions needed to identify the two half-spin factors.
 
 ## Main definitions and results
 
-* `TauCeti.spinFourExteriorBasis`: the oriented exterior basis in isotropic rank two.
-* `TauCeti.toMatrix_spinAction_typeDSimpleRootBivector_fin_two`: the two positive root matrices.
-* `TauCeti.toMatrix_spinAction_typeDSimpleNegativeRootBivector_fin_two`: the two negative root
+* {forward}`TauCeti.spinFourExteriorBasis`: the oriented exterior basis in isotropic rank two.
+* {forward}`TauCeti.toMatrix_spinAction_typeDSimpleRootBivector_fin_two`: the two positive root
   matrices.
+* {forward}`TauCeti.toMatrix_spinAction_typeDSimpleNegativeRootBivector_fin_two`: the two negative
+  root matrices.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, Lecture 20.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, Lecture 20.
 -/
 
 public section
@@ -60,10 +66,11 @@ private noncomputable def spinFourBasisUnit (s : Finset (Fin 2)) : Kˣ :=
   else 1
 
 /-- The exterior basis in isotropic rank two, oriented so that its top vector is
-`ExteriorAlgebra.ι K (b 0) * ExteriorAlgebra.ι K (b 1)`.
+{lean}`ExteriorAlgebra.ι K (b 0) * ExteriorAlgebra.ι K (b 1)`.
 
-The even half-spin coordinates are `empty` and `{0, 1}`; the odd half-spin coordinates are `{0}`
-and `{1}`. -/
+The even half-spin coordinates are {lean}`(Finset.empty : Finset (Fin 2))` and
+{lean}`({0, 1} : Finset (Fin 2))`; the odd half-spin coordinates are {lean}`({0} : Finset (Fin 2))`
+and {lean}`({1} : Finset (Fin 2))`. -/
 noncomputable def spinFourExteriorBasis (P : SpinPolarizationData Q)
     (b : Basis (Fin 2) K P.W) :
     Basis (Finset (Fin 2)) K (ExteriorAlgebra K P.W) :=
@@ -212,8 +219,8 @@ private theorem toMatrix_spinAction_typeDSimpleNegativeRootBivector_fin_two_fork
     · simp
     · simp
 
-/-- In the oriented rank-two exterior basis, the two positive type-`D` root bivectors, numbered as
-in `CartanMatrix.D 2`, are the elementary matrices on the even and odd half-spin blocks,
+/-- In the oriented rank-two exterior basis, the two positive type-$`D` root bivectors, numbered as
+in {lean}`CartanMatrix.D 2`, are the elementary matrices on the even and odd half-spin blocks,
 respectively. -/
 @[simp]
 theorem toMatrix_spinAction_typeDSimpleRootBivector_fin_two
@@ -226,9 +233,9 @@ theorem toMatrix_spinAction_typeDSimpleRootBivector_fin_two
   · simpa using toMatrix_spinAction_typeDSimpleRootBivector_fin_two_fork P b
   · simpa using toMatrix_spinAction_typeDSimpleRootBivector_fin_two_chain P b
 
-/-- In the oriented rank-two exterior basis, the two negative type-`D` root bivectors, numbered as
-in `CartanMatrix.D 2`, are the reverse elementary matrices on the even and odd half-spin blocks,
-respectively. -/
+/-- In the oriented rank-two exterior basis, the two negative type-$`D` root bivectors, numbered as
+in {lean}`CartanMatrix.D 2`, are the reverse elementary matrices on the even and odd half-spin
+blocks, respectively. -/
 @[simp]
 theorem toMatrix_spinAction_typeDSimpleNegativeRootBivector_fin_two
     (P : SpinPolarizationData Q)

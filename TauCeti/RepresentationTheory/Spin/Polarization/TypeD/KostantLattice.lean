@@ -12,47 +12,52 @@ public import TauCeti.RepresentationTheory.Spin.Polarization.TypeD.Serre.Relatio
 
 import TauCeti.LinearAlgebra.Eigenspace.Binomial
 import TauCeti.RingTheory.DividedPowers.Associative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The type-D spinor lattice is Kostant-stable
 
-This file turns the type-`Dₙ` Clifford Serre system into a rational representation of the
-type-`D` Serre presentation and proves that its coordinate spinor lattice is stable under the
+This file turns the type-$`D_n` Clifford Serre system into a rational representation of the
+type-$`D` Serre presentation and proves that its coordinate spinor lattice is stable under the
 Serre Kostant form.
 
-The positive and negative simple-root representatives act by square-zero endomorphisms and
-preserve the exterior coordinate lattice. The simple-coroot representatives act diagonally on
-the exterior basis with the integral weights `TauCeti.DynkinType.typeDSpinWeight`; consequently
-all of their binomial coefficients preserve the same lattice. These two facts give stability
-under every generator of the Serre Kostant form.
+The positive and negative simple-root representatives act by square-zero endomorphisms and preserve
+the exterior coordinate lattice. The simple-coroot representatives act diagonally on the exterior
+basis with the integral weights {name}`TauCeti.DynkinType.typeDSpinWeight`; consequently all of
+their binomial coefficients preserve the same lattice. These two facts give stability under every
+generator of the Serre Kostant form.
 
-The full exterior algebra, rather than either parity summand alone, is used because its weights
-span the full simply connected type-`D` character lattice. A Kostant-stable lattice with that
-property is the integral input from which the simply connected Chevalley--Demazure group of type `D`
-is built; no such group is constructed here.
+The full exterior algebra, rather than either parity summand alone, is used because its weights span
+the full simply connected type-$`D` character lattice. A Kostant-stable lattice with that property
+is the integral input from which the simply connected Chevalley--Demazure group of type $`D` is
+built; no such group is constructed here.
 
 ## Main declarations
 
-* `TauCeti.SpinPolarizationData.typeDSpinSerreRepresentation`: the type-`D` Serre presentation
-  acting on the spinor module.
-* `TauCeti.SpinPolarizationData.typeDSpinRep`: its extension to the universal enveloping algebra.
-* `TauCeti.SpinPolarizationData.typeDSpinRep_rootGenerator_sq`: the represented root operators
-  are square-zero.
-* `TauCeti.SpinPolarizationData.typeDSpinRep_rootGenerator_mem_evenOdd`: they preserve exterior
-  parity, hence each half-spin summand.
-* `TauCeti.SpinPolarizationData.isCartanWeightVector_typeDSpinRep_integralLatticeBasis`: the
-  integral exterior basis is a weight basis with weights `typeDSpinWeight`.
-* `TauCeti.SpinPolarizationData.typeDSpinRep_serreKostantForm_apply_mem_integralLattice`: the
-  Serre Kostant form preserves the coordinate spinor lattice.
+* {forward}`TauCeti.SpinPolarizationData.typeDSpinSerreRepresentation`: the type-$`D` Serre
+  presentation acting on the spinor module.
+* {forward}`TauCeti.SpinPolarizationData.typeDSpinRep`: its extension to the universal enveloping
+  algebra.
+* {forward}`TauCeti.SpinPolarizationData.typeDSpinRep_rootGenerator_sq`: the represented root
+  operators are square-zero.
+* {forward}`TauCeti.SpinPolarizationData.typeDSpinRep_rootGenerator_mem_evenOdd`: they preserve
+  exterior parity, hence each half-spin summand.
+* {forward}`TauCeti.SpinPolarizationData.isCartanWeightVector_typeDSpinRep_integralLatticeBasis`:
+  the integral exterior basis is a weight basis with weights
+  {name}`TauCeti.DynkinType.typeDSpinWeight`.
+* {forward}`TauCeti.SpinPolarizationData.typeDSpinRep_serreKostantForm_apply_mem_integralLattice`:
+  the Serre Kostant form preserves the coordinate spinor lattice.
 
 ## References
 
-* C. Chevalley, *The Algebraic Theory of Spinors*, Chapter II.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§26--27.
-* N. Bourbaki, *Groupes et algèbres de Lie*, Chapters 4--6, Plate IV.
+* C. Chevalley, _The Algebraic Theory of Spinors_, Chapter II.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§26--27.
+* N. Bourbaki, _Groupes et algèbres de Lie_, Chapters 4--6, Plate IV.
 
-The organization parallels the type-`B` spinor-lattice construction in Tau Ceti PR #5269; the
-fork coroot and the need for both half-spin parities are the type-`D` features.
+The organization parallels the type-$`B` spinor-lattice construction in Tau Ceti PR #5269; the
+fork coroot and the need for both half-spin parities are the type-$`D` features.
 -/
 
 public section
@@ -72,7 +77,7 @@ variable {V : Type u} [AddCommGroup V] [Module ℚ V] {Q : QuadraticForm ℚ V}
 
 /-! ## The rational spin representation -/
 
-/-- The rational type-`D` Serre presentation acting on the spinor module through its canonical
+/-- The rational type-$`D` Serre presentation acting on the spinor module through its canonical
 Clifford Serre system. -/
 noncomputable def typeDSpinSerreRepresentation :
     Matrix.ToLieAlgebra ℚ (CartanMatrix.D n) →ₗ⁅ℚ⁆
@@ -80,14 +85,14 @@ noncomputable def typeDSpinSerreRepresentation :
   (spinAction Q P).toLieHom.comp
     (TauCeti.serreLift (P.isSerreSystem_typeDSimpleRootBivector b hn))
 
-/-- A Cartan generator acts through the corresponding type-`D` simple-coroot Clifford element. -/
+/-- A Cartan generator acts through the corresponding type-$`D` simple-coroot Clifford element. -/
 @[simp]
 theorem typeDSpinSerreRepresentation_serreH (i : Fin n) :
     P.typeDSpinSerreRepresentation b hn (TauCeti.serreH ℚ (CartanMatrix.D n) i) =
       spinAction Q P (P.typeDSimpleCorootBivector b (by omega) i) := by
   simp [typeDSpinSerreRepresentation]
 
-/-- A positive Serre generator acts through the corresponding type-`D` root Clifford element. -/
+/-- A positive Serre generator acts through the corresponding type-$`D` root Clifford element. -/
 @[simp]
 theorem typeDSpinSerreRepresentation_serreE (i : Fin n) :
     P.typeDSpinSerreRepresentation b hn (TauCeti.serreE ℚ (CartanMatrix.D n) i) =
@@ -101,7 +106,7 @@ theorem typeDSpinSerreRepresentation_serreF (i : Fin n) :
       spinAction Q P (P.typeDSimpleNegativeRootBivector b (by omega) i) := by
   simp [typeDSpinSerreRepresentation]
 
-/-- The type-`D` spin representation extended to the universal enveloping algebra. -/
+/-- The type-$`D` spin representation extended to the universal enveloping algebra. -/
 noncomputable def typeDSpinRep :
     _root_.UniversalEnvelopingAlgebra ℚ
         (Matrix.ToLieAlgebra ℚ (CartanMatrix.D n)) →ₐ[ℚ]
@@ -153,8 +158,8 @@ theorem typeDSpinRep_serreF_eq_spinAction (i : Fin n) :
       spinAction Q P (P.typeDSimpleNegativeRootBivector b (by omega) i) := by
   rw [P.typeDSpinRep_ι b hn, P.typeDSpinSerreRepresentation_serreF b hn]
 
-/-- **The represented root generators preserve exterior parity.** Each acts through a
-simple-root Clifford bivector, a product of two vectors of `W` or `W'`, which maps each
+/-- *The represented root generators preserve exterior parity.* Each acts through a
+simple-root Clifford bivector, a product of two vectors of {name}`W` or {name}`W'`, which maps each
 half-spin summand into itself. -/
 theorem typeDSpinRep_rootGenerator_mem_evenOdd (k : Fin n ⊕ Fin n)
     {j : ZMod 2} {s : ExteriorAlgebra ℚ P.W} (hs : s ∈ evenOdd (0 : QuadraticForm ℚ P.W) j) :
@@ -180,8 +185,9 @@ theorem typeDSpinRep_rootGenerator_mem_evenOdd (k : Fin n ⊕ Fin n)
     · exact P.spinAction_ι_mul_ι_mem_evenOdd (hW _) (hW' _) hs
     · exact P.spinAction_ι_mul_ι_mem_evenOdd (hW' _) (hW' _) hs
 
-/-- At the chain node `i.rev`, for a coordinate `i` with `i + 1 < n`, the positive type-`D` root
-generator moves the singleton exterior-basis vector at `i + 1` to the singleton at `i`. -/
+/-- At the chain node {lean}`i.rev`, for a coordinate {lean}`i` with $`i + 1 < n`, the positive
+type-$`D` root generator moves the singleton exterior-basis vector at $`i + 1` to the singleton at
+{lean}`i`. -/
 theorem typeDSpinRep_serreE_exteriorBasis_singleton {i : Fin n}
     (hnext : (i : ℕ) + 1 < n) :
     P.typeDSpinRep b hn
@@ -195,8 +201,9 @@ theorem typeDSpinRep_serreE_exteriorBasis_singleton {i : Fin n}
     TauCeti.ExteriorAlgebra.basis_singleton, CliffordAlgebra.contractLeft_ι]
   simp [TauCeti.ExteriorAlgebra.basis_singleton]
 
-/-- At the chain node `i.rev`, for a coordinate `i` with `i + 1 < n`, the negative type-`D` root
-generator moves the singleton exterior-basis vector at `i` to the singleton at `i + 1`. -/
+/-- At the chain node {lean}`i.rev`, for a coordinate {lean}`i` with $`i + 1 < n`, the negative
+type-$`D` root generator moves the singleton exterior-basis vector at {lean}`i` to the singleton at
+$`i + 1`. -/
 theorem typeDSpinRep_serreF_exteriorBasis_singleton {i : Fin n}
     (hnext : (i : ℕ) + 1 < n) :
     P.typeDSpinRep b hn
@@ -211,8 +218,8 @@ theorem typeDSpinRep_serreF_exteriorBasis_singleton {i : Fin n}
     CliffordAlgebra.contractLeft_ι]
   simp [TauCeti.ExteriorAlgebra.basis_singleton]
 
-/-- At the fork node `i.rev = 0`, the positive type-`D` root generator creates the last two
-coordinates from the exterior vacuum. -/
+/-- At the fork node {lean}`(i.rev : ℕ) = 0`, the positive type-$`D` root generator creates the last
+two coordinates from the exterior vacuum. -/
 theorem typeDSpinRep_serreE_exteriorBasis_empty {i : Fin n}
     (hlast : ¬(i : ℕ) + 1 < n) :
     P.typeDSpinRep b hn
@@ -241,8 +248,8 @@ theorem typeDSpinRep_serreE_exteriorBasis_empty {i : Fin n}
     omega)] at h
   exact h
 
-/-- At the fork node `i.rev = 0`, the negative type-`D` root generator annihilates the last two
-coordinates to the exterior vacuum. -/
+/-- At the fork node {lean}`(i.rev : ℕ) = 0`, the negative type-$`D` root generator annihilates the
+last two coordinates to the exterior vacuum. -/
 theorem typeDSpinRep_serreF_exteriorBasis_pair {i : Fin n}
     (hlast : ¬(i : ℕ) + 1 < n) :
     P.typeDSpinRep b hn
@@ -294,7 +301,7 @@ theorem typeDSpinRep_rootGenerator_apply_mem_integralLattice
 
 /-! ## Cartan weights and binomial operators -/
 
-/-- Every exterior-basis vector is a Cartan weight vector for the type-`D` spin representation,
+/-- Every exterior-basis vector is a Cartan weight vector for the type-$`D` spin representation,
 with its integral simply connected spin weight. -/
 theorem isCartanWeightVector_typeDSpinRep_exteriorBasis (s : Finset (Fin n)) :
     TauCeti.UniversalEnvelopingAlgebra.IsCartanWeightVector
@@ -306,7 +313,7 @@ theorem isCartanWeightVector_typeDSpinRep_exteriorBasis (s : Finset (Fin n)) :
   simpa only [algebraMap_int_eq, Int.coe_castRingHom] using
     (P.spinAction_typeDSimpleCorootBivector_basis b (by omega) i s)
 
-/-- The integral exterior basis is a Cartan weight basis for the type-`D` spin representation. -/
+/-- The integral exterior basis is a Cartan weight basis for the type-$`D` spin representation. -/
 theorem isCartanWeightVector_typeDSpinRep_integralLatticeBasis (s : Finset (Fin n)) :
     TauCeti.UniversalEnvelopingAlgebra.IsCartanWeightVector
       (TauCeti.serreH ℚ (CartanMatrix.D n)) (P.typeDSpinRep b hn)
@@ -342,7 +349,7 @@ theorem typeDSpinRep_ringChoose_serreH_apply_mem_integralLattice
 
 /-! ## Stability under the Serre Kostant form -/
 
-/-- **The coordinate spinor lattice is admissible for the type-`D` Serre Kostant form.** -/
+/-- *The coordinate spinor lattice is admissible for the type-$`D` Serre Kostant form.* -/
 theorem typeDSpinRep_serreKostantForm_apply_mem_integralLattice
     {u : _root_.UniversalEnvelopingAlgebra ℚ
       (Matrix.ToLieAlgebra ℚ (CartanMatrix.D n))}

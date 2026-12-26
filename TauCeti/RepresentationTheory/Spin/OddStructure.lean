@@ -14,76 +14,84 @@ import TauCeti.RingTheory.CentralIdempotent
 import TauCeti.LinearAlgebra.QuadraticForm.OrthogonalBasis
 import Mathlib.RingTheory.SimpleRing.Matrix
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The structure theorem for an odd-dimensional Clifford algebra
 
 Over a separably closed field of characteristic not two, the Clifford algebra of a nondegenerate
-quadratic form on a space of dimension `2 * l + 1` is a **product of two matrix algebras**,
+quadratic form on a space of dimension $`2 \cdot l + 1` is a *product of two matrix algebras*,
 
-`CliffordAlgebra Q ≃ₐ[F] M_{2^l}(F) × M_{2^l}(F)`.
+$`\operatorname{CliffordAlgebra}(Q) \simeq_{F\text{-alg}} M_{2^l}(F) \times M_{2^l}(F)`.
 
 Two results already in place bracket this statement, and the file supplies what joins them. The
 volume element of an orthogonal basis of odd length is central, odd, and squares to a nonzero
 scalar, so after rescaling it splits the algebra as two copies of its even subalgebra
-(`CliffordAlgebra.nonempty_algEquiv_even_prod_of_odd_finrank`); and the Fock action of a
-polarization is onto the endomorphism algebra of the spinor module `S = ⋀·W`
-(`TauCeti.spinAction_surjective`), which in dimension `2 * l + 1` has dimension `2 ^ l`. What was
-missing was the identification of the even subalgebra itself with `M_{2^l}(F)`, and that is the
-substance here.
+({name}`CliffordAlgebra.nonempty_algEquiv_even_prod_of_odd_finrank`); and the Fock action of a
+polarization is onto the endomorphism algebra of the spinor module $`S = \bigwedge^{\bullet} W`
+({name}`TauCeti.spinAction_surjective`), which in dimension $`2 \cdot l + 1` has dimension $`2^l`.
+What was missing was the identification of the even subalgebra itself with $`M_{2^l}(F)`, and that
+is the substance here.
 
 The argument avoids reducing an odd-dimensional form to an even-dimensional one. Write
-`A = even Q`, so that the splitting is a surjection `A × A ↠ M_{2^l}(F)` obtained by following it
-with the Fock action. The image of `(1, 0)` is a central idempotent of a simple ring, hence `0` or
-`1` (`TauCeti.centralIdempotents_eq_pair`), and in either case one of the two coordinate maps
-`a ↦ φ (a, 0)`, `a ↦ φ (0, a)` is already a surjective algebra map `A →ₐ[F] M_{2^l}(F)`: that is
-`AlgHom.exists_algHom_surjective_of_prod`. A dimension count closes it. The even subalgebra has
-half the dimension of the whole (`CliffordAlgebra.finrank_even`), so
-`dim A = 2 ^ (2 * l + 1 - 1) = 2 ^ l · 2 ^ l` is the dimension of the target and the surjection is
-injective as well.
+$`A = \operatorname{even}(Q)`, so that the splitting is a surjection
+$`A \times A \twoheadrightarrow M_{2^l}(F)` obtained by following it with the Fock action. The image
+of $`(1, 0)` is a central idempotent of a simple ring, hence $`0` or $`1`
+({name}`TauCeti.centralIdempotents_eq_pair`), and in either case one of the two coordinate maps
+$`a \mapsto \varphi (a, 0)`, $`a \mapsto \varphi (0, a)` is already a surjective algebra map of
+$`F`-algebras from $`A` to $`M_{2^l}(F)`: that is {name}`AlgHom.exists_algHom_surjective_of_prod`. A
+dimension count closes it. The even subalgebra has half the dimension of the whole
+({name}`CliffordAlgebra.finrank_even`), so $`\dim A = 2^{2 \cdot l + 1 - 1} = 2^l \cdot 2^l` is the
+dimension of the target and the surjection is injective as well.
 
 The splitting itself is general Clifford-algebra theory and lives with the rest of it, in
-`TauCeti/LinearAlgebra/CliffordAlgebra/OddSplitting.lean`.
+{module}`TauCeti.LinearAlgebra.CliffordAlgebra.OddSplitting`.
 
 The isomorphisms are not canonical — they depend on a choice of orthogonal basis, of polarization,
-and of a basis of the spinor module — so the statements are `Nonempty`, as the even-dimensional
-`CliffordAlgebra.nonempty_algEquiv_matrix_of_finrank_eq_two_mul` is.
+and of a basis of the spinor module — so the statements are {name}`Nonempty`, as the
+even-dimensional {name}`CliffordAlgebra.nonempty_algEquiv_matrix_of_finrank_eq_two_mul` is.
 
-Once a polarization *is* fixed there is a canonical isomorphism to be had, and the last section
-records it. Only the basis of the spinor module was arbitrary above, so dropping it leaves the
-Fock action itself: `TauCeti.evenSpinAction` is a bijection from `even Q` onto
-`Module.End F (⋀·W)`. That needs neither the matrix identification nor a separably closed field.
-The whole Fock action is onto (`TauCeti.spinAction_surjective`), and in odd dimension the even
-half already reaches as far: the volume element `ω` is central, so its image commutes with all of
-`Module.End F (⋀·W)` and is a scalar, and `ω` is odd with `ω² = c ≠ 0`, so each generator is
-`ι v = c⁻¹ (ι v * ω) * ω` with `ι v * ω` even. A dimension count then makes the surjection
-injective. That statement, `TauCeti.SpinPolarizationData.evenCliffordEquivEnd`, is the
-odd-dimensional companion of the even `TauCeti.SpinPolarizationData.cliffordEquivEnd`, one grade
-down: in even dimension the *whole* Clifford algebra is `Module.End F (⋀·W)`, in odd dimension
+Once a polarization _is_ fixed there is a canonical isomorphism to be had, and the last section
+records it. Only the basis of the spinor module was arbitrary above, so dropping it leaves the Fock
+action itself: {name}`TauCeti.evenSpinAction` is a bijection from $`\operatorname{even}(Q)` onto
+$`\operatorname{End}_F(\bigwedge^{\bullet} W)`. That needs neither the matrix identification nor a
+separably closed field. The whole Fock action is onto ({name}`TauCeti.spinAction_surjective`), and
+in odd dimension the even half already reaches as far: the volume element $`\omega` is central, so
+its image commutes with all of $`\operatorname{End}_F(\bigwedge^{\bullet} W)` and is a scalar, and
+$`\omega` is odd with $`\omega^2 = c \ne 0`, so each generator is
+$`\iota(v) = c^{-1}(\iota(v) \cdot \omega) \cdot \omega` with $`\iota(v) \cdot \omega` even. A
+dimension count then makes the surjection injective. That statement,
+{forward}`TauCeti.SpinPolarizationData.evenCliffordEquivEnd`, is the odd-dimensional companion of
+the even {name}`TauCeti.SpinPolarizationData.cliffordEquivEnd`, one grade down: in even dimension
+the _whole_ Clifford algebra is $`\operatorname{End}_F(\bigwedge^{\bullet} W)`, in odd dimension
 only its even half is, the whole algebra being two copies of that half.
 
 ## Main results
 
-* `CliffordAlgebra.nonempty_algEquiv_even_matrix_of_finrank_eq_two_mul_add_one`: **the even
-  subalgebra is a matrix algebra** `M_{2^l}(F)` in dimension `2 * l + 1`.
-* `CliffordAlgebra.nonempty_algEquiv_matrix_prod_of_finrank_eq_two_mul_add_one`: **the structure
-  theorem in odd dimension**, `CliffordAlgebra Q ≃ₐ[F] M_{2^l}(F) × M_{2^l}(F)`.
-* `TauCeti.evenSpinAction_surjective` and `TauCeti.SpinPolarizationData.evenCliffordEquivEnd`:
-  **the odd structure theorem in operator form**, that the Fock action identifies `even Q` with
-  `Module.End F (⋀·W)`, over any field of characteristic not two.
-* `TauCeti.SpinPolarizationData.finrank_exteriorAlgebra_W_of_finrank_eq_two_mul_add_one` and
-  `TauCeti.SpinPolarizationData.finrank_even_eq_finrank_end_of_odd_finrank`: the dimension
-  bookkeeping the operator form rests on.
-* `TauCeti.SpinPolarizationData.not_injective_spinAction_of_odd_finrank`: in odd dimension a single
-  Fock action is not faithful, over any field.
-* `TauCeti.spinAction_injOn_even`: the Fock action is faithful on the even subalgebra in either
-  parity of the dimension.
+* {forward}`CliffordAlgebra.nonempty_algEquiv_even_matrix_of_finrank_eq_two_mul_add_one`: *the even
+  subalgebra is a matrix algebra* $`M_{2^l}(F)` in dimension $`2 \cdot l + 1`.
+* {forward}`CliffordAlgebra.nonempty_algEquiv_matrix_prod_of_finrank_eq_two_mul_add_one`: *the
+  structure theorem in odd dimension*,
+  $`\operatorname{CliffordAlgebra}(Q) \simeq_{F\text{-alg}} M_{2^l}(F) \times M_{2^l}(F)`.
+* {forward}`TauCeti.evenSpinAction_surjective` and
+  {forward}`TauCeti.SpinPolarizationData.evenCliffordEquivEnd`: *the odd structure theorem in
+  operator form*, that the Fock action identifies $`\operatorname{even}(Q)` with
+  $`\operatorname{End}_F(\bigwedge^{\bullet} W)`, over any field of characteristic not two.
+* {forward}`TauCeti.SpinPolarizationData.finrank_exteriorAlgebra_W_of_finrank_eq_two_mul_add_one`
+  and {forward}`TauCeti.SpinPolarizationData.finrank_even_eq_finrank_end_of_odd_finrank`: the
+  dimension bookkeeping the operator form rests on.
+* {forward}`TauCeti.SpinPolarizationData.not_injective_spinAction_of_odd_finrank`: in odd dimension
+  a single Fock action is not faithful, over any field.
+* {forward}`TauCeti.spinAction_injOn_even`: the Fock action is faithful on the even subalgebra in
+  either parity of the dimension.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry*, Princeton University Press (1989), Chapter I,
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_, Princeton University Press (1989), Chapter I,
   Theorem 4.3.
-* W. Fulton and J. Harris, *Representation Theory: A First Course* (1991), §20.1, Proposition 20.15
+* W. Fulton and J. Harris, _Representation Theory: A First Course_ (1991), §20.1, Proposition 20.15
   and the discussion of the odd case following it.
 -/
 
@@ -103,8 +111,8 @@ variable {F : Type u} [Field F] {V : Type v} [AddCommGroup V] [Module F V]
   [FiniteDimensional F V] {Q : QuadraticForm F V} (P : SpinPolarizationData Q)
 
 omit [FiniteDimensional F V] in
-/-- **The spinor module has dimension `2 ^ l`** when the polarized quadratic space has dimension
-`2 * l + 1`. The isotropic summand has dimension `l` in odd dimension as well as in even
+/-- *The spinor module has dimension $`2^l`* when the polarized quadratic space has dimension
+$`2 \cdot l + 1`. The isotropic summand has dimension {lean}`l` in odd dimension as well as in even
 dimension, the extra dimension being taken up by the anisotropic remainder, so the two parities
 give spinor modules of the same size. -/
 theorem finrank_exteriorAlgebra_W_of_finrank_eq_two_mul_add_one {l : ℕ}
@@ -112,14 +120,14 @@ theorem finrank_exteriorAlgebra_W_of_finrank_eq_two_mul_add_one {l : ℕ}
   have : FiniteDimensional F V := Module.finite_of_finrank_pos (by omega)
   rw [TauCeti.ExteriorAlgebra.finrank_eq_two_pow, P.finrank_W_eq_of_finrank_eq_two_mul_add_one hV]
 
-/-- **The even Clifford subalgebra and the operator algebra of the spinor module have equal
-dimension** in odd dimension: writing `finrank F V = 2 * l + 1`, that is `2 ^ (2 * l + 1 - 1)` on
-the left and `(2 ^ l) ^ 2` on the right.
+/-- *The even Clifford subalgebra and the operator algebra of the spinor module have equal
+dimension* in odd dimension: writing $`\operatorname{finrank}(F, V) = 2 \cdot l + 1`, that is
+$`2^{2 \cdot l + 1 - 1}` on the left and $`(2^l)^2` on the right.
 
 This is the odd-dimensional analogue of the even-dimensional count behind
-`TauCeti.spinAction_injective_of_line_eq_bot`, and the shift of one power of two is exactly the
-difference between the two parities: in even dimension the *whole* Clifford algebra matches the
-operator algebra of `⋀·W`, while in odd dimension only its even half does. -/
+{name}`TauCeti.spinAction_injective_of_line_eq_bot`, and the shift of one power of two is exactly
+the difference between the two parities: in even dimension the _whole_ Clifford algebra matches the
+operator algebra of $`\bigwedge^{\bullet} W`, while in odd dimension only its even half does. -/
 theorem finrank_even_eq_finrank_end_of_odd_finrank
     (hodd : Odd (finrank F V)) :
     finrank F ↥(CliffordAlgebra.even Q) =
@@ -134,8 +142,8 @@ theorem finrank_even_eq_finrank_end_of_odd_finrank
     two_mul, pow_add]
 
 omit [FiniteDimensional F V] in
-/-- **A single Fock action is not faithful in odd dimension**: the Clifford algebra has dimension
-`2 ^ (2 * l + 1)`, while the operator algebra of the spinor module has dimension `(2 ^ l) ^ 2`. -/
+/-- *A single Fock action is not faithful in odd dimension*: the Clifford algebra has dimension
+$`2^{2 \cdot l + 1}`, while the operator algebra of the spinor module has dimension $`(2^l)^2`. -/
 theorem not_injective_spinAction_of_odd_finrank (hodd : Odd (finrank F V)) :
     ¬ Function.Injective (spinAction Q P) := by
   intro hinj
@@ -166,12 +174,12 @@ variable {F : Type u} [Field F] [NeZero (2 : F)]
 
 variable [IsSepClosed F]
 
-/-- **The even subalgebra of an odd-dimensional Clifford algebra is a matrix algebra.** The Fock
-action of a polarization is onto the endomorphism algebra of the spinor module, of dimension
-`2 ^ l`; composed with the two-block splitting it becomes a surjection from a product of two copies
-of `even Q`, which `AlgHom.exists_algHom_surjective_of_prod` turns into a surjection out of a
-single copy. Both sides have dimension `2 ^ l · 2 ^ l` — the even subalgebra by
-`CliffordAlgebra.finrank_even` — so that surjection is an isomorphism. -/
+/-- *The even subalgebra of an odd-dimensional Clifford algebra is a matrix algebra.* The Fock
+action of a polarization is onto the endomorphism algebra of the spinor module, of dimension $`2^l`;
+composed with the two-block splitting it becomes a surjection from a product of two copies of
+{lean}`even Q`, which {name}`AlgHom.exists_algHom_surjective_of_prod` turns into a surjection out of
+a single copy. Both sides have dimension $`2^l \cdot 2^l` — the even subalgebra by
+{name}`CliffordAlgebra.finrank_even` — so that surjection is an isomorphism. -/
 theorem nonempty_algEquiv_even_matrix_of_finrank_eq_two_mul_add_one {l : ℕ}
     (hQ : Q.Nondegenerate) (hV : finrank F V = 2 * l + 1) :
     Nonempty (↥(even Q) ≃ₐ[F] Matrix (Fin (2 ^ l)) (Fin (2 ^ l)) F) := by
@@ -200,15 +208,15 @@ theorem nonempty_algEquiv_even_matrix_of_finrank_eq_two_mul_add_one {l : ℕ}
       hψ⟩⟩
 
 omit [FiniteDimensional F V] in
-/-- **The structure theorem in odd dimension**: over a separably closed field of characteristic not
-two, the Clifford algebra of a nondegenerate quadratic form on a space of dimension `2 * l + 1` is
-the product of two copies of the matrix algebra `M_{2^l}(F)`.
+/-- *The structure theorem in odd dimension*: over a separably closed field of characteristic not
+two, the Clifford algebra of a nondegenerate quadratic form on a space of dimension $`2 \cdot l + 1`
+is the product of two copies of the matrix algebra $`M_{2^l}(F)`.
 
 This is the odd-dimensional companion of
-`CliffordAlgebra.nonempty_algEquiv_matrix_of_finrank_eq_two_mul`, and the two blocks are not an
-artefact of the proof: the product displayed here has `(1, 0)` as a central idempotent other than
-`0` and `1`, so the algebra is not simple, whereas in even dimension it is
-(`TauCeti.SpinPolarizationData.isSimpleRing_cliffordAlgebra`). -/
+{name}`CliffordAlgebra.nonempty_algEquiv_matrix_of_finrank_eq_two_mul`, and the two blocks are not
+an artefact of the proof: the product displayed here has $`(1, 0)` as a central idempotent other
+than $`0` and $`1`, so the algebra is not simple, whereas in even dimension it is
+({name}`TauCeti.SpinPolarizationData.isSimpleRing_cliffordAlgebra`). -/
 theorem nonempty_algEquiv_matrix_prod_of_finrank_eq_two_mul_add_one {l : ℕ}
     (hQ : Q.Nondegenerate) (hV : finrank F V = 2 * l + 1) :
     Nonempty (CliffordAlgebra Q ≃ₐ[F]
@@ -235,9 +243,10 @@ open CliffordAlgebra Module
 
 section OperatorForm
 
-/-- An element squaring to a nonzero scalar is right-invertible, with `c⁻¹ • ω` as the inverse:
-`x * ω * (c⁻¹ • ω) = x`. This is the algebraic content of the factorization
-`ι v = c⁻¹ (ι v * ω) * ω` by which the volume element pulls an odd generator into the even part. -/
+/-- An element squaring to a nonzero scalar is right-invertible, with $`c^{-1} \cdot \omega` as the
+inverse: $`x \cdot \omega \cdot (c^{-1} \cdot \omega) = x`. This is the algebraic content of the
+factorization $`\iota(v) = c^{-1}(\iota(v) \cdot \omega) \cdot \omega` by which the volume element
+pulls an odd generator into the even part. -/
 private theorem mul_mul_inv_smul_self_of_mul_self_eq {F : Type*} [Field F] {A : Type*}
     [Semiring A] [Algebra F A] {ω : A} {c : F} (hc : c ≠ 0)
     (hsq : ω * ω = algebraMap F A c) (x : A) : x * ω * (c⁻¹ • ω) = x :=
@@ -251,17 +260,18 @@ variable {F : Type u} [Field F] [NeZero (2 : F)]
 
 include hodd
 
-/-- **The even Clifford action on the spinor module is onto in odd dimension.** The whole Fock
-action is onto by `TauCeti.spinAction_surjective`, and in odd dimension the even half already
-reaches everything the odd half does: the volume element `ω` of an orthogonal basis is central,
-odd, and squares to a nonzero scalar, so its image is a scalar operator, and every generator
-factors as `ι v = c⁻¹ (ι v * ω) * ω` with `ι v * ω` even.
+/-- *The even Clifford action on the spinor module is onto in odd dimension.* The whole Fock action
+is onto by {name}`TauCeti.spinAction_surjective`, and in odd dimension the even half already reaches
+everything the odd half does: the volume element $`\omega` of an orthogonal basis is central, odd,
+and squares to a nonzero scalar, so its image is a scalar operator, and every generator factors as
+$`\iota(v) = c^{-1}(\iota(v) \cdot \omega) \cdot \omega` with $`\iota(v) \cdot \omega` even.
 
-This is the sharp form of the odd-dimensional structure theorem: unlike the whole Clifford
-algebra, which needs both spinor modules to act faithfully, the even subalgebra already sees all
-of `Module.End F (⋀·W)`. Neither nondegeneracy nor a separably closed field is assumed: the
-polarization data carries the first (`TauCeti.SpinPolarizationData.nondegenerate`) and the
-argument never normalizes `ω`, which is what the second was for. -/
+This is the sharp form of the odd-dimensional structure theorem: unlike the whole Clifford algebra,
+which needs both spinor modules to act faithfully, the even subalgebra already sees all of
+$`\operatorname{End}_F(\bigwedge^{\bullet} W)`. Neither nondegeneracy nor a separably closed field
+is assumed: the polarization data carries the first
+({name}`TauCeti.SpinPolarizationData.nondegenerate`) and the argument never normalizes $`\omega`,
+which is what the second was for. -/
 theorem evenSpinAction_surjective : Function.Surjective (evenSpinAction Q P) := by
   have : FiniteDimensional F V := Module.finite_of_finrank_pos hodd.pos
   have _ : Invertible (2 : F) := invertibleOfNonzero (NeZero.ne (2 : F))
@@ -302,7 +312,7 @@ theorem evenSpinAction_surjective : Function.Surjective (evenSpinAction Q P) := 
   exact (AlgHom.mem_range _).1 (hle ((adjoin_range_ι (Q := Q)).ge Algebra.mem_top))
 
 omit hodd in
-/-- **The even Clifford action on the spinor module is faithful** for a finite-dimensional
+/-- *The even Clifford action on the spinor module is faithful* for a finite-dimensional
 polarized quadratic space over a field of characteristic not two, in either parity of the
 dimension. In even dimension the whole Clifford action is faithful; in odd dimension the even
 action is onto an algebra of the same dimension. -/
@@ -318,14 +328,14 @@ theorem evenSpinAction_injective [FiniteDimensional F V] :
       (P.finrank_even_eq_finrank_end_of_odd_finrank hodd)).2
       (evenSpinAction_surjective P hodd)
 
-/-- **The odd structure theorem in operator form**: for a polarized quadratic space of odd
-dimension over a field of characteristic not two, the Fock action is an isomorphism of
-`F`-algebras from the even Clifford subalgebra onto the endomorphism algebra of the spinor module
-`S = ⋀·W`.
+/-- *The odd structure theorem in operator form*: for a polarized quadratic space of odd dimension
+over a field of characteristic not two, the Fock action is an isomorphism of {lean}`F`-algebras from
+the even Clifford subalgebra onto the endomorphism algebra of the spinor module
+$`S = \bigwedge^{\bullet} W`.
 
 This is the odd-dimensional companion of
-`TauCeti.SpinPolarizationData.cliffordEquivEnd`, one grade down: there the *whole* algebra is
-`Module.End F S`, here only its even half is, the whole algebra being two copies of it. -/
+{name}`TauCeti.SpinPolarizationData.cliffordEquivEnd`, one grade down: there the _whole_ algebra is
+$`\operatorname{End}_F(S)`, here only its even half is, the whole algebra being two copies of it. -/
 noncomputable def SpinPolarizationData.evenCliffordEquivEnd :
     ↥(even Q) ≃ₐ[F] Module.End F (ExteriorAlgebra F P.W) := by
   have : FiniteDimensional F V := Module.finite_of_finrank_pos hodd.pos

@@ -12,57 +12,73 @@ public import TauCeti.RepresentationTheory.SU2.MatrixElement.Orthogonality
 import Mathlib.MeasureTheory.Measure.FiniteMeasureExt
 import TauCeti.Analysis.SpecialFunctions.Integrals.FourierCharacter
 import TauCeti.Topology.MetricSpace.Polish.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Haar measure of `SU(2)` in Euler angles
+# The Haar measure of $`\operatorname{SU}(2)` in Euler angles
 
-The **Euler-angle measure** is `(16π²)⁻¹ sin β dα dβ dγ` on the box `eulerBox`
-(`0 ≤ α < 2π`, `0 < β < π`, `-2π ≤ γ < 2π`). Its image under the Euler parametrization
-`(α, β, γ) ↦ euler α β γ` is the normalized Haar measure of `SU(2)` (Vilenkin–Klimyk, Vol. 1,
-§6.1.4, (1)). Consequently every Haar integral on `SU(2)` is
-`(16π²)⁻¹ ∫_box f(euler α β γ) sin β`.
+The *Euler-angle measure* is $`(16\pi^2)^{-1} \sin\beta \, d\alpha \, d\beta \, d\gamma` on the box
+{forward_lean (ns := TauCeti.SU2)}`eulerBox` ($`0 \le \alpha < 2\pi`, $`0 < \beta < \pi`,
+$`-2\pi \le \gamma < 2\pi`). Its image under the Euler parametrization
+{lean}`fun ((α, β, γ) : ℝ × ℝ × ℝ) ↦ TauCeti.SU2.euler α β γ` is the normalized Haar measure of
+$`\operatorname{SU}(2)` (Vilenkin–Klimyk, Vol. 1, §6.1.4, (1)). Consequently every Haar integral on
+$`\operatorname{SU}(2)` is
+$`(16\pi^2)^{-1} \int_{\mathrm{box}} f(\operatorname{euler}(\alpha, \beta, \gamma)) \sin\beta`.
 
-Both measures are finite, so they agree once they integrate a point-separating star subalgebra
-of bounded continuous functions alike
-(`MeasureTheory.ext_of_forall_mem_subalgebra_integral_eq_of_polish`).
-The subalgebra is spanned by the monomials `g₀₀^a conj(g₀₀)^b g₀₁^c conj(g₀₁)^d` in the top row
-of `g`. Multiplication by the torus on either side multiplies such a monomial by a phase, so on
-both sides only the balanced monomials (`a = b`, `c = d`) have nonzero integral: on the Haar side by
+Both measures are finite, so they agree once they integrate a point-separating star subalgebra of
+bounded continuous functions alike
+({name}`MeasureTheory.ext_of_forall_mem_subalgebra_integral_eq_of_polish`). The subalgebra is
+spanned by the monomials
+$`g_{00}^a \operatorname{conj}(g_{00})^b g_{01}^c \operatorname{conj}(g_{01})^d` in the top row of
+$`g`. Multiplication by the torus on either side multiplies such a monomial by a phase, so on both
+sides only the balanced monomials ($`a = b`, $`c = d`) have nonzero integral: on the Haar side by
 invariance, in Euler angles because the angular integrals of nonconstant characters vanish. Using
-`|g₀₀|² + |g₀₁|² = 1` the balanced monomials reduce to the moments of `|g₀₀|²`, which are
-`(n + 1)⁻¹` on both sides: for Haar measure by Schur orthogonality of the highest-weight matrix
-element `D^{n/2}_{n/2, n/2}(g) = g₀₀^n`, in Euler angles by an elementary integral in `β`.
+$`|g_{00}|^2 + |g_{01}|^2 = 1` the balanced monomials reduce to the moments of $`|g_{00}|^2`, which
+are $`(n + 1)^{-1}` on both sides: for Haar measure by Schur orthogonality of the highest-weight
+matrix element $`D^{n/2}_{n/2, n/2}(g) = g_{00}^n`, in Euler angles by an elementary integral in
+$`\beta`.
 
 ## Main definitions
 
-* `TauCeti.SU2.eulerMeasure`: the measure `(16π²)⁻¹ sin β dα dβ dγ` on `eulerBox`.
+* {forward}`TauCeti.SU2.eulerMeasure`: the measure
+  $`(16\pi^2)^{-1} \sin\beta \, d\alpha \, d\beta \, d\gamma` on
+  {forward_lean (ns := TauCeti.SU2)}`eulerBox`.
 
 ## Main results
 
-* `TauCeti.SU2.integral_eulerMeasure`: an integral against `eulerMeasure` is
-  `(16π²)⁻¹ ∫_box sin β • F(α, β, γ)`.
-* `TauCeti.SU2.integral_eulerMeasure_mul_mul`: the integral of `F(α) G(β) H(γ)` against
-  `eulerMeasure` splits into three one-dimensional integrals.
-* `TauCeti.SU2.haarProb_eq_map_eulerMeasure`: the normalized Haar measure of `SU(2)` is the
-  image of `eulerMeasure` under the Euler parametrization.
-* `TauCeti.SU2.isProbabilityMeasure_eulerMeasure`: `eulerMeasure` is a probability measure.
-* `TauCeti.SU2.integral_haarProb_eq_setIntegral_eulerBox`,
-  `TauCeti.SU2.integral_haarProb_eq_smul_setIntegral_eulerBox`: the Haar integral of an a.e.
-  strongly measurable function in Euler angles.
-* `TauCeti.SU2.map_pauliRotation_haarProb`: the image of the normalized Haar measure of `SU(2)`
-  under the Pauli rotation is the normalized Haar measure of `SO(3)`, viewed in the `3 × 3` real
-  matrices.
+* {forward}`TauCeti.SU2.integral_eulerMeasure`: an integral against
+  {forward (full := TauCeti.SU2.eulerMeasure)}`eulerMeasure` is
+  $`(16\pi^2)^{-1} \int_{\mathrm{box}} \sin\beta \cdot F(\alpha, \beta, \gamma)`.
+* {forward}`TauCeti.SU2.integral_eulerMeasure_mul_mul`: the integral of
+  $`F(\alpha) G(\beta) H(\gamma)` against {forward (full := TauCeti.SU2.eulerMeasure)}`eulerMeasure`
+  splits into three one-dimensional integrals.
+* {forward}`TauCeti.SU2.haarProb_eq_map_eulerMeasure`: the normalized Haar measure of
+  $`\operatorname{SU}(2)` is the image of {forward (full := TauCeti.SU2.eulerMeasure)}`eulerMeasure`
+  under the Euler parametrization.
+* {forward}`TauCeti.SU2.isProbabilityMeasure_eulerMeasure`:
+  {forward (full := TauCeti.SU2.eulerMeasure)}`eulerMeasure` is a probability measure.
+* {forward}`TauCeti.SU2.integral_haarProb_eq_setIntegral_eulerBox`,
+  {forward}`TauCeti.SU2.integral_haarProb_eq_smul_setIntegral_eulerBox`: the Haar integral of an
+  a.e. strongly measurable function in Euler angles.
+* {forward}`TauCeti.SU2.map_pauliRotation_haarProb`: the image of the normalized Haar measure of
+  $`\operatorname{SU}(2)` under the Pauli rotation is the normalized Haar measure of
+  $`\operatorname{SO}(3)`, viewed in the $`3 \times 3` real matrices.
 
 ## References
 
-* N. Ja. Vilenkin and A. U. Klimyk, *Representation of Lie Groups and Special Functions*, Vol. 1,
+* N. Ja. Vilenkin and A. U. Klimyk, _Representation of Lie Groups and Special Functions_, Vol. 1,
   Kluwer, 1991, §6.1.4, (1), p. 275.
-* J. Wawrzyńczyk, *Group Representations and Special Functions*, Reidel, 1984, (8.3.4), p. 291.
-* A. R. Edmonds, *Angular Momentum in Quantum Mechanics*, Princeton University Press, 1957,
-  (4.6.1), p. 62 (the `SO(3)` form, with `γ ∈ [0, 2π]` and the factor `(8π²)⁻¹`).
+* J. Wawrzyńczyk, _Group Representations and Special Functions_, Reidel, 1984, (8.3.4), p. 291.
+* A. R. Edmonds, _Angular Momentum in Quantum Mechanics_, Princeton University Press, 1957, (4.6.1),
+  p. 62 (the $`\operatorname{SO}(3)` form, with $`\gamma \in [0, 2\pi]` and the factor
+  $`(8\pi^2)^{-1}`).
 
-The proof of `haarProb_eq_map_eulerMeasure` is adapted from B. Braams, `lean-SFVK`,
-`SFVK/SU2/Coordinates.lean` (<https://github.com/bjbraams/lean-SFVK>).
+The proof of
+{forward (full := TauCeti.SU2.haarProb_eq_map_eulerMeasure)}`haarProb_eq_map_eulerMeasure` is
+adapted from B. Braams, [bjbraams/lean-SFVK](https://github.com/bjbraams/lean-SFVK), the file
+SFVK/SU2/Coordinates.lean ({url}`https://github.com/bjbraams/lean-SFVK`).
 -/
 
 public section
@@ -74,7 +90,8 @@ namespace TauCeti.SU2
 
 /-! ### The Euler-angle measure -/
 
-/-- The Euler-angle measure `(16π²)⁻¹ sin β dα dβ dγ` on `eulerBox`. -/
+/-- The Euler-angle measure $`(16\pi^2)^{-1} \sin\beta \, d\alpha \, d\beta \, d\gamma` on
+{name}`eulerBox`. -/
 noncomputable def eulerMeasure : Measure (ℝ × ℝ × ℝ) :=
   ENNReal.ofReal (16 * π ^ 2)⁻¹ •
     (volume.restrict eulerBox).withDensity fun p ↦ ENNReal.ofReal (Real.sin p.2.1)
@@ -105,8 +122,8 @@ private theorem isFiniteMeasure_eulerMeasure : IsFiniteMeasure eulerMeasure := b
       exact ENNReal.mul_lt_top ENNReal.ofReal_lt_top
         (ENNReal.mul_lt_top ENNReal.ofReal_lt_top ENNReal.ofReal_lt_top)
 
-/-- An integral against the Euler-angle measure is a set integral over `eulerBox` with the weight
-`(16π²)⁻¹ sin β`. -/
+/-- An integral against the Euler-angle measure is a set integral over {name}`eulerBox` with the
+weight $`(16\pi^2)^{-1} \sin \beta`. -/
 theorem integral_eulerMeasure {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (F : ℝ × ℝ × ℝ → E) :
     ∫ p, F p ∂eulerMeasure =
@@ -120,9 +137,10 @@ theorem integral_eulerMeasure {E : Type*} [NormedAddCommGroup E] [NormedSpace �
   have hβ := (mem_eulerBox.mp hp).2.1
   rw [ENNReal.toReal_ofReal (Real.sin_nonneg_of_nonneg_of_le_pi hβ.1.le hβ.2.le)]
 
-/-- **Fubini for the Euler-angle measure.** The integral against `eulerMeasure` of a product
-`F(α) G(β) H(γ)` of functions of one angle each is `(16π²)⁻¹` times the product of the integrals
-of `F` over `[0, 2π)`, of `G(β) sin β` over `(0, π)` and of `H` over `[-2π, 2π)`. -/
+/-- *Fubini for the Euler-angle measure.* The integral against {name}`eulerMeasure` of a product
+$`F(\alpha) G(\beta) H(\gamma)` of functions of one angle each is $`(16\pi^2)^{-1}` times the
+product of the integrals of {lean}`F` over $`[0, 2\pi)`, of $`G(\beta) \sin \beta` over $`(0, \pi)`
+and of {lean}`H` over $`[-2\pi, 2\pi)`. -/
 theorem integral_eulerMeasure_mul_mul (F G H : ℝ → ℂ) :
     ∫ p, F p.1 * G p.2.1 * H p.2.2 ∂eulerMeasure =
       ((16 * π ^ 2)⁻¹ : ℝ) * (∫ α in Ico 0 (2 * π), F α) *
@@ -139,7 +157,8 @@ theorem integral_eulerMeasure_mul_mul (F G H : ℝ → ℂ) :
 
 /-! ### Coordinate monomials -/
 
-/-- The monomial `g₀₀^a conj(g₀₀)^b g₀₁^c conj(g₀₁)^d` in the top row of `g`. -/
+/-- The monomial $`g_{00}^a \operatorname{conj}(g_{00})^b g_{01}^c \operatorname{conj}(g_{01})^d` in
+the top row of {lean}`g`. -/
 private noncomputable def coordinateMonomial (a b c d : ℕ) (g : SU2) : ℂ :=
   (g : Matrix (Fin 2) (Fin 2) ℂ) 0 0 ^ a * conj ((g : Matrix (Fin 2) (Fin 2) ℂ) 0 0) ^ b *
     (g : Matrix (Fin 2) (Fin 2) ℂ) 0 1 ^ c * conj ((g : Matrix (Fin 2) (Fin 2) ℂ) 0 1) ^ d
@@ -195,8 +214,8 @@ private theorem coordinateMonomial_torusExp_mul_mul_torusExp (a b c d : ℕ) (θ
 
 /-! ### Coordinate monomials in Euler angles -/
 
-/-- In Euler angles a coordinate monomial separates into a phase in `α`, a function of `β` and
-a phase in `γ`. -/
+/-- In Euler angles a coordinate monomial separates into a phase in $`\alpha`, a function of
+$`\beta` and a phase in $`\gamma`. -/
 private theorem coordinateMonomial_euler (a b c d : ℕ) (p : ℝ × ℝ × ℝ) :
     coordinateMonomial a b c d (euler p.1 p.2.1 p.2.2) =
       exp (leftWeight a b c d * (p.1 / 2 : ℝ) * I) *
@@ -246,7 +265,7 @@ private theorem integral_coordinateMonomial_euler_eq_zero {a b c d : ℕ}
         integral_cexp_intCast_mul_mul_I, ite_eq_right hr, smul_zero]
     rw [hγ, mul_zero]
 
-/-- The Euler-angle moments of `|g₀₀|²` are `(n + 1)⁻¹`. -/
+/-- The Euler-angle moments of $`|g_{00}|^2` are $`(n + 1)^{-1}`. -/
 private theorem integral_coordinateMonomial_euler_radial (n : ℕ) :
     ∫ p, coordinateMonomial n n 0 0 (euler p.1 p.2.1 p.2.2) ∂eulerMeasure = ((n : ℂ) + 1)⁻¹ := by
   have hpoint (p : ℝ × ℝ × ℝ) : coordinateMonomial n n 0 0 (euler p.1 p.2.1 p.2.2) =
@@ -310,14 +329,14 @@ private theorem integral_coordinateMonomial_haar_eq_zero {a b c d : ℕ}
     simpa only [torusExp_zero, mul_one, ofReal_zero, mul_zero, zero_mul, exp_zero,
       ofReal_div, ofReal_intCast, hπ _ hl, neg_one_mul] using h
 
-/-- A balanced coordinate monomial is a product of powers of `|g₀₀|²` and `|g₀₁|²`. -/
+/-- A balanced coordinate monomial is a product of powers of $`|g_{00}|^2` and $`|g_{01}|^2`. -/
 private theorem coordinateMonomial_balanced (a b : ℕ) (g : SU2) :
     coordinateMonomial a a b b g =
       (normSq ((g : Matrix (Fin 2) (Fin 2) ℂ) 0 0) : ℂ) ^ a *
         (normSq ((g : Matrix (Fin 2) (Fin 2) ℂ) 0 1) : ℂ) ^ b := by
   rw [coordinateMonomial, ← mul_pow, mul_conj, mul_assoc, ← mul_pow, mul_conj]
 
-/-- Using `|g₀₁|² = 1 - |g₀₀|²`, a balanced monomial lowers its second exponent. -/
+/-- Using $`|g_{01}|^2 = 1 - |g_{00}|^2`, a balanced monomial lowers its second exponent. -/
 private theorem coordinateMonomial_balanced_succ (a b : ℕ) (g : SU2) :
     coordinateMonomial a a (b + 1) (b + 1) g =
       coordinateMonomial a a b b g - coordinateMonomial (a + 1) (a + 1) b b g := by
@@ -330,7 +349,7 @@ private theorem coordinateMonomial_balanced_succ (a b : ℕ) (g : SU2) :
 
 /-! ### Haar measure in Euler angles -/
 
-/-- The image of the Euler-angle measure on `SU(2)`. -/
+/-- The image of the Euler-angle measure on $`\operatorname{SU}(2)`. -/
 private noncomputable def eulerPushforward : Measure SU2 :=
   eulerMeasure.map fun p : ℝ × ℝ × ℝ ↦ euler p.1 p.2.1 p.2.2
 
@@ -338,7 +357,7 @@ private instance : IsFiniteMeasure eulerPushforward :=
   have := isFiniteMeasure_eulerMeasure
   Measure.isFiniteMeasure_map _ _
 
-/-- A continuous function integrates against `eulerPushforward` through Euler angles. -/
+/-- A continuous function integrates against {name}`eulerPushforward` through Euler angles. -/
 private theorem integral_eulerPushforward {f : SU2 → ℂ} (hf : Continuous f) :
     ∫ g, f g ∂eulerPushforward = ∫ p, f (euler p.1 p.2.1 p.2.2) ∂eulerMeasure :=
   integral_map continuous_euler.aemeasurable hf.aestronglyMeasurable
@@ -408,8 +427,8 @@ private theorem star_coordinateMonomials_subset :
     coordinateMonomial, Complex.star_def, map_mul, map_pow, conj_conj]
   ring
 
-/-- **Haar measure in Euler angles.** The normalized Haar measure of `SU(2)` is the image of
-`eulerMeasure` under the Euler parametrization. -/
+/-- *Haar measure in Euler angles.* The normalized Haar measure of $`\operatorname{SU}(2)` is the
+image of {name}`eulerMeasure` under the Euler parametrization. -/
 theorem haarProb_eq_map_eulerMeasure :
     haarProb SU2 = eulerMeasure.map fun p ↦ euler p.1 p.2.1 p.2.2 := by
   -- `SU(2)` is Polish, as a closed subset of the `2 × 2` complex matrices
@@ -448,7 +467,9 @@ theorem haarProb_eq_map_eulerMeasure :
     | smul c f _ hf =>
       simp only [FunLike.coe_smul, Pi.smul_apply, integral_smul, hf]
 
-/-- The Euler-angle measure is a probability measure: `∫ sin β` over `eulerBox` is `16π²`. -/
+/-- The Euler-angle measure is a probability measure: $`\int \sin\beta` over {name}`eulerBox` is
+$`16\pi^2`.
+-/
 instance isProbabilityMeasure_eulerMeasure : IsProbabilityMeasure eulerMeasure := by
   constructor
   have h := congrArg (fun μ : Measure SU2 ↦ μ univ) haarProb_eq_map_eulerMeasure
@@ -456,8 +477,10 @@ instance isProbabilityMeasure_eulerMeasure : IsProbabilityMeasure eulerMeasure :
     measure_univ] at h
   exact h.symm
 
-/-- **The Haar integral in Euler angles**, for functions with values in a real normed space: for
-every a.e. strongly measurable `f`, `∫ f = (16π²)⁻¹ ∫_box sin β • f(euler α β γ)`. -/
+/-- *The Haar integral in Euler angles*, for functions with values in a real normed space: for every
+a.e. strongly measurable {lean}`f`,
+$`\int f = (16\pi^2)^{-1} \int_{\mathrm{box}} \sin\beta \cdot f(\operatorname{euler}(\alpha, \beta, \gamma))`.
+-/
 theorem integral_haarProb_eq_smul_setIntegral_eulerBox {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {f : SU2 → E} (hf : AEStronglyMeasurable f (haarProb SU2)) :
     ∫ g, f g ∂haarProb SU2 =
@@ -465,8 +488,10 @@ theorem integral_haarProb_eq_smul_setIntegral_eulerBox {E : Type*} [NormedAddCom
   rw [haarProb_eq_map_eulerMeasure] at hf ⊢
   rw [integral_map continuous_euler.aemeasurable hf, integral_eulerMeasure]
 
-/-- **The Haar integral in Euler angles.** For every a.e. strongly measurable complex-valued `f`,
-in particular for every Haar-integrable `f`, `∫ f = (16π²)⁻¹ ∫_box f(euler α β γ) sin β`. -/
+/-- *The Haar integral in Euler angles.* For every a.e. strongly measurable complex-valued
+{lean}`f`, in particular for every Haar-integrable {lean}`f`,
+$`\int f = (16\pi^2)^{-1} \int_{\mathrm{box}} f(\operatorname{euler}(\alpha, \beta, \gamma)) \sin\beta`.
+-/
 theorem integral_haarProb_eq_setIntegral_eulerBox {f : SU2 → ℂ}
     (hf : AEStronglyMeasurable f (haarProb SU2)) :
     ∫ g, f g ∂haarProb SU2 =
@@ -475,11 +500,12 @@ theorem integral_haarProb_eq_setIntegral_eulerBox {f : SU2 → ℂ}
   congr 1
   exact integral_congr_ae (ae_of_all _ fun p ↦ (Complex.real_smul ..).trans (mul_comm _ _))
 
-/-! ### The Haar measure of `SO(3)` -/
+/-! ### The Haar measure of $`\operatorname{SO}(3)` -/
 
-/-- **Haar measure of `SO(3)`.** The image of the normalized Haar measure of `SU(2)` under the
-Pauli rotation `g ↦ pauliRotation g`, with `g` viewed in the unitary group, is the image of the
-normalized Haar measure of `SO(3)` in the `3 × 3` real matrices. -/
+/-- *Haar measure of $`\operatorname{SO}(3)`.* The image of the normalized Haar measure of
+$`\operatorname{SU}(2)` under the Pauli rotation {lean}`fun g ↦ pauliRotation g`, with $`g` viewed
+in the unitary group, is the image of the normalized Haar measure of $`\operatorname{SO}(3)` in the
+$`3 \times 3` real matrices. -/
 theorem map_pauliRotation_haarProb :
     (haarProb SU2).map (fun g : SU2 ↦
         pauliRotation (Submonoid.inclusion Matrix.specialUnitaryGroup_le_unitaryGroup g)) =

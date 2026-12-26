@@ -7,14 +7,17 @@ module
 
 public import Mathlib.LinearAlgebra.Basis.Bilinear
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The multiplication table of a zigzag algebra
 
-The zigzag relation quotient `TauCeti.nonisolatedZigzagQuotient` of a simple graph `G` is spanned by
-the vertex idempotents `e_i`, the oriented edges `a_d` of the darts of `G`, and the volume classes
-`x_i`; `TauCeti.zigzagBasis` shows these are a basis when no vertex is isolated. This file computes
-every product of two of them, which is what makes the algebra explicit.
+The zigzag relation quotient {name}`TauCeti.nonisolatedZigzagQuotient` of a simple graph $`G` is
+spanned by the vertex idempotents $`e_i`, the oriented edges $`a_d` of the darts of $`G`, and the
+volume classes $`x_i`; {name}`TauCeti.zigzagBasis` shows these are a basis when no vertex is
+isolated. This file computes every product of two of them, which is what makes the algebra explicit.
 
 The table is short. The idempotents are orthogonal and act as the local units they are; an arrow is
 absorbed by the idempotent at its head on the left and by the one at its tail on the right; a volume
@@ -24,36 +27,40 @@ survives the relations only if it returns to its source. Everything else vanishe
 in path length at least three is killed by the long generators, and a product of two paths that do
 not meet is already zero in the path algebra.
 
-In Tau Ceti's *later-factor-first* convention the product `a_d * a_e` traverses `e` first, so it is
-nonzero exactly when `e = d.symm`, and then it is the volume class at `d.snd`, the vertex where the
-composite begins and ends.
+In Tau Ceti's _later-factor-first_ convention the product $`a_d \cdot a_e` traverses $`e` first, so
+it is nonzero exactly when $`e` is {name}`SimpleGraph.Dart.symm` of $`d`, and then it is the volume
+class at the head of $`d` (the second component of {name}`SimpleGraph.Dart.toProd`), the vertex
+where the composite begins and ends.
 
-All the statements are unconditional: at an isolated vertex the volume class is the junk value `0`,
-and each identity below degenerates to a true statement about `0` there.
+All the statements are unconditional: at an isolated vertex the volume class is the junk value $`0`,
+and each identity below degenerates to a true statement about $`0` there.
 
 ## Main results
 
-* `TauCeti.zigzagMk_ofArrow_mul_ofArrow_symm` and `TauCeti.zigzagMk_ofArrow_mul_ofArrow_of_ne`: two
-  arrows multiply to a volume class when the second is the reverse of the first, and to zero
-  otherwise.
-* `TauCeti.zigzagMk_ofArrow_mul` and `TauCeti.mul_zigzagMk_ofArrow`: left and right
-  multiplication by an arrow read off two coordinates in the vertex-arrow-volume basis.
-* `TauCeti.zigzagMk_vertexIdempotent_mul_zigzagVolume` and its three companions: the idempotent at
-  the base of a volume class is a two-sided unit for it, and the other idempotents kill it.
-* `TauCeti.zigzagMk_ofArrow_mul_zigzagVolume`, `TauCeti.zigzagVolume_mul_zigzagMk_ofArrow` and
-  `TauCeti.zigzagVolume_mul_zigzagVolume`: every product reaching path length three vanishes.
-* `TauCeti.zigzagBasis_mul`: the whole table, as products of basis vectors.
-* `TauCeti.zigzagBasis_coord_volume_mul`: the volume coordinates of a product, which see the
-  idempotent and volume coordinates at its base and the backtracks there.
-* `TauCeti.zigzagBasis_coord_dart_mul`: the arrow coordinates of a product, which only see the
-  idempotents at the two ends of the arrow.
-* `TauCeti.zigzagVolume_mul` and `TauCeti.mul_zigzagVolume`: a volume class absorbs only the
-  idempotent coordinate at its base.
+* {forward}`TauCeti.zigzagMk_ofArrow_mul_ofArrow_symm` and
+  {forward}`TauCeti.zigzagMk_ofArrow_mul_ofArrow_of_ne`: two arrows multiply to a volume class when
+  the second is the reverse of the first, and to zero otherwise.
+* {forward}`TauCeti.zigzagMk_ofArrow_mul` and {forward}`TauCeti.mul_zigzagMk_ofArrow`: left and
+  right multiplication by an arrow read off two coordinates in the vertex-arrow-volume basis.
+* {forward}`TauCeti.zigzagMk_vertexIdempotent_mul_zigzagVolume` and its three companions: the
+  idempotent at the base of a volume class is a two-sided unit for it, and the other idempotents
+  kill it.
+* {forward}`TauCeti.zigzagMk_ofArrow_mul_zigzagVolume`,
+  {forward}`TauCeti.zigzagVolume_mul_zigzagMk_ofArrow` and
+  {forward}`TauCeti.zigzagVolume_mul_zigzagVolume`: every product reaching path length three
+  vanishes.
+* {forward}`TauCeti.zigzagBasis_mul`: the whole table, as products of basis vectors.
+* {forward}`TauCeti.zigzagBasis_coord_volume_mul`: the volume coordinates of a product, which see
+  the idempotent and volume coordinates at its base and the backtracks there.
+* {forward}`TauCeti.zigzagBasis_coord_dart_mul`: the arrow coordinates of a product, which only see
+  the idempotents at the two ends of the arrow.
+* {forward}`TauCeti.zigzagVolume_mul` and {forward}`TauCeti.mul_zigzagVolume`: a volume class
+  absorbs only the idempotent coordinate at its base.
 
 ## References
 
-See Huerfano--Khovanov, *A category for the adjoint representation*, Section 3, and
-Ehrig--Tubbenhauer, *Algebraic properties of zigzag algebras*, Section 2.
+See Huerfano--Khovanov, _A category for the adjoint representation_, Section 3, and
+Ehrig--Tubbenhauer, _Algebraic properties of zigzag algebras_, Section 2.
 -/
 
 public section
@@ -68,7 +75,7 @@ variable (k : Type w) [CommRing k] {V : Type u} (G : SimpleGraph V)
 
 open Classical in
 /-- The product index for the vertex--dart--volume basis of the public componentwise
-zigzag algebra. `none` denotes a zero product in that algebra. In the nonisolated
+zigzag algebra. {name}`none` denotes a zero product in that algebra. In the nonisolated
 relation quotient, a returned volume index at an isolated vertex still denotes
 the zero junk value. The left factor is traversed second. -/
 noncomputable def zigzagBasisMul : ZigzagBasisIndex G → ZigzagBasisIndex G →
@@ -145,7 +152,7 @@ theorem zigzagBasisMul_volume_volume (i j : V) :
 variable [Finite V]
 
 /-- The volume class of a vertex with no neighbour is zero: it carries no backtrack. This is the
-form of `TauCeti.zigzagVolume_eq_zero_of_isIsolated` that the case splits below produce. -/
+form of {name}`TauCeti.zigzagVolume_eq_zero_of_isIsolated` that the case splits below produce. -/
 private theorem zigzagVolume_eq_zero_of_not_exists_adj {i : V} (h : ¬∃ j, G.Adj i j) :
     zigzagVolume k G i = 0 :=
   zigzagVolume_eq_zero_of_isIsolated k G fun w hw => h ⟨w, hw⟩
@@ -231,8 +238,9 @@ theorem zigzagVolume_mul_zigzagMk_vertexIdempotent_of_ne {v i : V} (h : v ≠ i)
 
 /-! ### Products of two arrows -/
 
-/-- **Traversing a dart and returning is its volume class.** In the later-factor-first convention
-the reverse dart is traversed first, so the composite is the backtrack based at the head of `d`. -/
+/-- *Traversing a dart and returning is its volume class.* In the later-factor-first convention the
+reverse dart is traversed first, so the composite is the backtrack based at the head of {lean}`d`.
+-/
 theorem zigzagMk_ofArrow_mul_ofArrow_symm (d : G.Dart) :
     zigzagMk k G (ofArrow (arrow G d.adj)) * zigzagMk k G (ofArrow (arrow G d.symm.adj))
       = zigzagVolume k G d.snd := by
@@ -243,7 +251,7 @@ theorem zigzagMk_ofArrow_mul_ofArrow_symm (d : G.Dart) :
   -- the backtrack is based at the tail of the reverse dart, which is the head of `d`
   simp
 
-/-- **Two arrows that are not reverse to one another multiply to zero.** Either they do not meet, in
+/-- *Two arrows that are not reverse to one another multiply to zero.* Either they do not meet, in
 which case the product already vanishes in the path algebra, or they meet and the composite is a
 length-two path with distinct endpoints, which the zigzag relations kill. -/
 theorem zigzagMk_ofArrow_mul_ofArrow_of_ne {d e : G.Dart} (h : e ≠ d.symm) :
@@ -312,9 +320,9 @@ section
 
 variable {k G}
 
-/-- **Left multiplication by an arrow reads off two coordinates.**  Multiplying by the arrow of a
-dart `d` keeps only the idempotent at the tail of `d`, which returns the arrow itself, and the
-reverse arrow, which returns the volume class at the head of `d`. -/
+/-- *Left multiplication by an arrow reads off two coordinates.* Multiplying by the arrow of a dart
+{lean}`d` keeps only the idempotent at the tail of {lean}`d`, which returns the arrow itself, and
+the reverse arrow, which returns the volume class at the head of {lean}`d`. -/
 theorem zigzagMk_ofArrow_mul (hns : ∀ i : V, ∃ j, G.Adj i j) (d : G.Dart)
     (x : nonisolatedZigzagQuotient k G) :
     zigzagMk k G (ofArrow (arrow G d.adj)) * x =
@@ -356,9 +364,9 @@ theorem zigzagMk_ofArrow_mul (hns : ∀ i : V, ∃ j, G.Adj i j) (d : G.Dart)
   simpa only [LinearMap.add_apply, LinearMap.smulRight_apply, LinearMap.mulLeft_apply]
     using congrArg (fun f => f x) key
 
-/-- **Right multiplication by an arrow reads off two coordinates.**  Multiplying by the arrow of a
-dart `d` on the right keeps only the idempotent at the head of `d`, which returns the arrow itself,
-and the reverse arrow, which returns the volume class at the tail of `d`. -/
+/-- *Right multiplication by an arrow reads off two coordinates.* Multiplying by the arrow of a dart
+{lean}`d` on the right keeps only the idempotent at the head of {lean}`d`, which returns the arrow
+itself, and the reverse arrow, which returns the volume class at the tail of {lean}`d`. -/
 theorem mul_zigzagMk_ofArrow (hns : ∀ i : V, ∃ j, G.Adj i j) (d : G.Dart)
     (x : nonisolatedZigzagQuotient k G) :
     x * zigzagMk k G (ofArrow (arrow G d.adj)) =
@@ -400,9 +408,9 @@ theorem mul_zigzagMk_ofArrow (hns : ∀ i : V, ∃ j, G.Adj i j) (d : G.Dart)
 
 /-! ### Products and coordinates in the vertex-arrow-volume basis -/
 
-/-- **The multiplication table in the vertex-arrow-volume basis**: the product of two basis
-vectors is the basis vector indexed by `TauCeti.zigzagBasisMul`, or zero when that index is
-`none`. -/
+/-- *The multiplication table in the vertex-arrow-volume basis*: the product of two basis
+vectors is the basis vector indexed by {name}`TauCeti.zigzagBasisMul`, or zero when that index is
+{name}`none`. -/
 theorem zigzagBasis_mul (hns : ∀ i : V, ∃ j, G.Adj i j) (b c : ZigzagBasisIndex G) :
     zigzagBasis k G hns b * zigzagBasis k G hns c =
       (zigzagBasisMul G b c).elim 0 (zigzagBasis k G hns) := by
@@ -432,10 +440,11 @@ theorem zigzagBasis_mul (hns : ∀ i : V, ∃ j, G.Adj i j) (b c : ZigzagBasisIn
     | exact zigzagVolume_mul_zigzagMk_ofArrow k G _ _
     | exact zigzagVolume_mul_zigzagVolume k G _ _
 
-/-- **The arrow coordinates of a product.** The coefficient of the arrow of a dart `d` in `x * y`
-pairs the idempotent coordinate of `x` at the head of `d` with the `d`-coordinate of `y`, and the
-`d`-coordinate of `x` with the idempotent coordinate of `y` at the tail of `d`: an arrow is a
-product only of itself with the idempotents at its two ends. -/
+/-- *The arrow coordinates of a product.* The coefficient of the arrow of a dart {lean}`d` in
+$`x \cdot y` pairs the idempotent coordinate of {lean}`x` at the head of {lean}`d` with the
+{lean}`d`-coordinate of {lean}`y`, and the {lean}`d`-coordinate of {lean}`x` with the idempotent
+coordinate of {lean}`y` at the tail of {lean}`d`: an arrow is a product only of itself with the
+idempotents at its two ends. -/
 theorem zigzagBasis_coord_dart_mul (hns : ∀ i : V, ∃ j, G.Adj i j) (d : G.Dart)
     (x y : nonisolatedZigzagQuotient k G) :
     (zigzagBasis k G hns).coord (.inr (.inl d)) (x * y) =
@@ -463,8 +472,8 @@ theorem zigzagBasis_coord_dart_mul (hns : ∀ i : V, ∃ j, G.Adj i j) (d : G.Da
   simpa only [LinearMap.compr₂_apply, LinearMap.mul_apply', LinearMap.add_apply,
     LinearMap.compl₁₂_apply] using LinearMap.congr_fun₂ key x y
 
-/-- The volume coordinate at `v` of a product of two basis vectors: `zigzagBasis_coord_volume_mul`
-for basis vectors. -/
+/-- The volume coordinate at {lean}`v` of a product of two basis vectors:
+{forward}`zigzagBasis_coord_volume_mul` for basis vectors. -/
 private theorem zigzagBasis_coord_volume_zigzagBasis_mul [Fintype G.Dart] [DecidableEq V]
     (hns : ∀ i : V, ∃ j, G.Adj i j) (v : V) (b c : ZigzagBasisIndex G) :
     (zigzagBasis k G hns).coord (.inr (.inr v)) (zigzagBasis k G hns b * zigzagBasis k G hns c) =
@@ -523,10 +532,11 @@ private theorem zigzagBasis_coord_volume_zigzagBasis_mul [Fintype G.Dart] [Decid
     simp only [Option.elim_some, Option.elim_none, map_zero, zigzagBasis_coord_apply,
       reduceCtorEq, Sum.inr.injEq, ↓reduceIte]
 
-/-- **The volume coordinates of a product.** The coefficient of the volume class at `v` in `x * y`
-pairs the idempotent and volume coordinates at `v` of the two factors, and adds the products of
-the coordinates of the arrows of the backtracks `d, d.symm` with head `v`: the volume class at `v`
-is a product only of itself with the idempotent at `v`, and of each backtrack at `v`. -/
+/-- *The volume coordinates of a product.* The coefficient of the volume class at {lean}`v` in
+$`x \cdot y` pairs the idempotent and volume coordinates at {lean}`v` of the two factors, and adds
+the products of the coordinates of the arrows of the backtracks $`d` and
+{name}`SimpleGraph.Dart.symm` of $`d` with head {lean}`v`: the volume class at {lean}`v` is a
+product only of itself with the idempotent at {lean}`v`, and of each backtrack at {lean}`v`. -/
 theorem zigzagBasis_coord_volume_mul [Fintype G.Dart] [DecidableEq V]
     (hns : ∀ i : V, ∃ j, G.Adj i j) (v : V) (x y : nonisolatedZigzagQuotient k G) :
     (zigzagBasis k G hns).coord (.inr (.inr v)) (x * y) =
@@ -599,7 +609,7 @@ theorem zigzagBasis_coord_dart_zigzagVolume (hns : ∀ i : V, ∃ j, G.Adj i j) 
   rw [← zigzagBasisFun_inr_inr, ← zigzagBasis_apply k G hns, zigzagBasis_coord_apply]
   simp
 
-/-- The volume coordinate at `v` of the volume class at `v'`. -/
+/-- The volume coordinate at {lean}`v` of the volume class at {lean}`v'`. -/
 theorem zigzagBasis_coord_zigzagVolume [DecidableEq V] (hns : ∀ i : V, ∃ j, G.Adj i j)
     (v v' : V) :
     (zigzagBasis k G hns).coord (.inr (.inr v)) (zigzagVolume k G v') =

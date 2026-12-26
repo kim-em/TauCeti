@@ -16,59 +16,65 @@ import TauCeti.RepresentationTheory.Induction.Mackey.Topology
 import TauCeti.RepresentationTheory.Smooth.Averaging
 import TauCeti.RepresentationTheory.Smooth.Induction.Invariants
 import TauCeti.Topology.Algebra.Group.ContinuousAut.CompactOpenSubgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exactness of smooth and compact induction
 
-Let `G` be a locally profinite group (a nonarchimedean, weakly locally compact topological group),
-`H` a subgroup of `G` and `A` a commutative ring. This file proves that the induction functors on
+Let $`G` be a locally profinite group (a nonarchimedean, weakly locally compact topological group),
+$`H` a subgroup of $`G` and $`A` a commutative ring. This file proves that the induction functors on
 smooth representations are exact under the standard hypotheses:
 
-* compact induction `c-Ind_H^G` is exact, for every subgroup `H`;
-* smooth induction `Ind_H^G` is exact when `G ⧸ H` is compact, since it then agrees with compact
-  induction;
-* smooth induction `Ind_H^G` is exact when `H` is closed and every compact open subgroup of `H`
-  has invertible pro-order in `A` (for instance over a field of characteristic zero).
+* compact induction $`c-\operatorname{Ind}_H^G` is exact, for every subgroup $`H`;
+* smooth induction $`\operatorname{Ind}_H^G` is exact when $`G / H` is compact, since it then agrees
+  with compact induction;
+* smooth induction $`\operatorname{Ind}_H^G` is exact when $`H` is closed and every compact open
+  subgroup of $`H` has invertible pro-order in $`A` (for instance over a field of characteristic
+  zero).
 
 Smooth induction is moreover always left exact, being right adjoint to restriction.
 
-Each statement comes from a lifting property. Let `φ : σ → τ` be a map of representations of `H`
-and `F : G → τ` an induced function whose values lie in the range of `φ`. Choose a compact open
-subgroup `K` of `G` fixing `F`, and representatives `c` of the double cosets `H c K`. The value
-`F c` is fixed by `H ∩ c K c⁻¹`, and any function `F' : G → σ` invariant under an open subgroup
-`K'` is determined by its values at representatives of `H \ G / K'`, which only need to be fixed
-by the subgroups `H ∩ c' K' c'⁻¹`.
+Each statement comes from a lifting property. Let $`\varphi : \sigma \to \tau` be a map of
+representations of $`H` and $`F : G \to \tau` an induced function whose values lie in the range of
+$`\varphi`. Choose a compact open subgroup $`K` of $`G` fixing $`F`, and representatives $`c` of the
+double cosets $`H c K`. The value $`F(c)` is fixed by $`H \cap c K c^{-1}`, and any function
+$`F' : G \to \sigma` invariant under an open subgroup $`K'` is determined by its values at
+representatives of $`H \backslash G / K'`, which only need to be fixed by the subgroups
+$`H \cap c' K' c'^{-1}`.
 
-* Under the pro-order hypothesis, `H ∩ c K c⁻¹` is compact open in `H`: averaging a lift of `F c`
-  over it gives a lift fixed by it, since `φ` commutes with the averaging projector
-  (`Representation.exists_mem_smoothVectors_coind_forall_apply_eq_of_hasUnitProOrder`).
-* For compact induction, only finitely many double cosets meet the support of `F`. A lift `x` of
-  `F c` is fixed by `H ∩ c K' c⁻¹` for some open subgroup `K' ≤ K`, which may be chosen normalized
-  by `K` and to work for these finitely many `c` at once. Every representative `c'` of
-  `H \ G / K'` lies in some `h c K` with `h ∈ H`, and the translate `h • x` is a lift of `F c'`
-  fixed by `H ∩ c' K' c'⁻¹`. The support of the resulting function lies in that of `F`, so it is
-  compact modulo `H` (`Representation.exists_mem_compactInduction_forall_apply_eq`).
+* Under the pro-order hypothesis, $`H \cap c K c^{-1}` is compact open in $`H`: averaging a lift of
+  $`F(c)` over it gives a lift fixed by it, since $`\varphi` commutes with the averaging projector
+  ({forward}`Representation.exists_mem_smoothVectors_coind_forall_apply_eq_of_hasUnitProOrder`).
+* For compact induction, only finitely many double cosets meet the support of $`F`. A lift $`x` of
+  $`F(c)` is fixed by $`H \cap c K' c^{-1}` for some open subgroup $`K' \le K`, which may be chosen
+  normalized by $`K` and to work for these finitely many $`c` at once. Every representative $`c'` of
+  $`H \backslash G / K'` lies in some $`h c K` with $`h \in H`, and the translate $`h \cdot x` is a
+  lift of $`F(c')` fixed by $`H \cap c' K' c'^{-1}`. The support of the resulting function lies in
+  that of $`F`, so it is compact modulo $`H`
+  ({forward}`Representation.exists_mem_compactInduction_forall_apply_eq`).
 
 Exactness of a complex of smooth representations is computed on the underlying modules
-(`TauCeti.SmoothRep.exact_iff_function_exact`), so these lifting properties give exactness.
+({name}`TauCeti.SmoothRep.exact_iff_function_exact`), so these lifting properties give exactness.
 
 ## Main results
 
-* `TauCeti.SmoothRep.preservesFiniteLimits_indFunctor`: smooth induction is left exact.
-* `TauCeti.SmoothRep.exact_map_cIndFunctor`, `TauCeti.SmoothRep.preservesHomology_cIndFunctor`:
-  compact induction is exact.
-* `TauCeti.SmoothRep.exact_map_indFunctor_of_compactSpace`,
-  `TauCeti.SmoothRep.preservesHomology_indFunctor_of_compactSpace`: smooth induction is exact
-  when `G ⧸ H` is compact.
-* `TauCeti.SmoothRep.exact_map_indFunctor_of_hasUnitProOrder`,
-  `TauCeti.SmoothRep.preservesHomology_indFunctor_of_hasUnitProOrder`: smooth induction from a
-  closed subgroup whose compact open subgroups have invertible pro-order is exact.
+* {forward}`TauCeti.SmoothRep.preservesFiniteLimits_indFunctor`: smooth induction is left exact.
+* {forward}`TauCeti.SmoothRep.exact_map_cIndFunctor`,
+  {forward}`TauCeti.SmoothRep.preservesHomology_cIndFunctor`: compact induction is exact.
+* {forward}`TauCeti.SmoothRep.exact_map_indFunctor_of_compactSpace`,
+  {forward}`TauCeti.SmoothRep.preservesHomology_indFunctor_of_compactSpace`: smooth induction is
+  exact when $`G / H` is compact.
+* {forward}`TauCeti.SmoothRep.exact_map_indFunctor_of_hasUnitProOrder`,
+  {forward}`TauCeti.SmoothRep.preservesHomology_indFunctor_of_hasUnitProOrder`: smooth induction
+  from a closed subgroup whose compact open subgroups have invertible pro-order is exact.
 
 ## References
 
-* J. N. Bernstein and A. V. Zelevinsky, *Induced representations of reductive p-adic groups. I*,
+* J. N. Bernstein and A. V. Zelevinsky, _Induced representations of reductive p-adic groups. I_,
   Ann. Sci. ÉNS 10 (1977), §1.9 (a), (e), p. 445.
-* C. Bushnell and G. Henniart, *The local Langlands conjecture for GL(2)*, §2.4, Proposition,
+* C. Bushnell and G. Henniart, _The local Langlands conjecture for GL(2)_, §2.4, Proposition,
   pp. 18–19, and §2.5, Exercise 1.
 -/
 
@@ -88,10 +94,11 @@ section Induction
 
 variable [NonarchimedeanGroup G] [WeaklyLocallyCompactSpace G]
 
-/-- **Lifting through smooth induction.** Let `H` be a closed subgroup of a locally profinite
-group `G` whose compact open subgroups have invertible pro-order in `A`, and `φ : σ → τ` a map of
-representations of `H` with `σ` smooth. A smooth coinduced function `F : G → τ` with values in the
-range of `φ` is `φ ∘ F'` for a smooth coinduced function `F' : G → σ`. -/
+/-- *Lifting through smooth induction.* Let {lean}`H` be a closed subgroup of a locally profinite
+group {lean}`G` whose compact open subgroups have invertible pro-order in {lean}`A`, and
+$`\varphi : \sigma \to \tau` a map of representations of {lean}`H` with {lean}`σ` smooth. A smooth
+coinduced function $`F : G \to \tau` with values in the range of {lean}`φ` is $`\varphi \circ F'`
+for a smooth coinduced function $`F' : G \to \sigma`. -/
 theorem exists_mem_smoothVectors_coind_forall_apply_eq_of_hasUnitProOrder [IsSmooth σ]
     (hH : IsClosed (H : Set G))
     (hA : ∀ U : OpenSubgroup H, IsCompact (U : Set H) → HasUnitProOrder A U)
@@ -135,8 +142,8 @@ end Induction
 
 section CompactInduction
 
-/-- The stabilizer of a smooth vector: for `c ∈ G`, there is an identity neighbourhood `W` of `G`
-such that every `h ∈ H` with `c⁻¹ h c ∈ W` fixes `v`. -/
+/-- The stabilizer of a smooth vector: for $`c \in G`, there is an identity neighbourhood $`W` of
+{lean}`G` such that every $`h \in H` with $`c^{-1} h c \in W` fixes {lean}`v`. -/
 private theorem exists_mem_nhds_one_forall_apply_eq [SeparatelyContinuousMul G] [IsSmooth σ]
     (v : V) (c : G) : ∃ W ∈ 𝓝 (1 : G), ∀ h : H, c⁻¹ * h * c ∈ W → σ h v = v := by
   obtain ⟨U, hU, hUv⟩ := isOpen_induced_iff.1 (IsSmooth.isOpen_stabilizer (ρ := σ) v)
@@ -152,10 +159,11 @@ private theorem exists_mem_nhds_one_forall_apply_eq [SeparatelyContinuousMul G] 
 
 variable [NonarchimedeanGroup G] [WeaklyLocallyCompactSpace G]
 
-/-- **Lifting through compact induction.** Let `G` be a locally profinite group, `H` a subgroup
-and `φ : σ → τ` a map of representations of `H` with `σ` smooth. A smooth coinduced function
-`F : G → τ` whose support is compact modulo `H` and whose values lie in the range of `φ` is
-`φ ∘ F'` for a smooth coinduced function `F' : G → σ` whose support is compact modulo `H`. -/
+/-- *Lifting through compact induction.* Let {lean}`G` be a locally profinite group, {lean}`H` a
+subgroup and $`\varphi : \sigma \to \tau` a map of representations of {lean}`H` with {lean}`σ`
+smooth. A smooth coinduced function $`F : G \to \tau` whose support is compact modulo {lean}`H` and
+whose values lie in the range of {lean}`φ` is $`\varphi \circ F'` for a smooth coinduced function
+$`F' : G \to \sigma` whose support is compact modulo {lean}`H`. -/
 theorem exists_mem_compactInduction_forall_apply_eq [IsSmooth σ] (φ : σ.IntertwiningMap τ)
     {F : τ.coindV H.subtype} (hF : F ∈ τ.compactInduction)
     (hφF : ∀ g, F.val g ∈ LinearMap.range φ.toLinearMap) :
@@ -207,10 +215,11 @@ theorem exists_mem_compactInduction_forall_apply_eq [IsSmooth σ] (φ : σ.Inter
   · obtain ⟨a, hg', e⟩ := hF' g
     rw [e, φ.isIntertwining, hx, τ.coindV_val_eq_of_mem_invariants hFK _ _ hg']
 
-/-- **Lifting through smooth induction from a cocompact subgroup.** Let `H` be a subgroup of a
-locally profinite group `G` with `G ⧸ H` compact, and `φ : σ → τ` a map of representations of `H`
-with `σ` smooth. A smooth coinduced function `F : G → τ` with values in the range of `φ` is
-`φ ∘ F'` for a smooth coinduced function `F' : G → σ`. -/
+/-- *Lifting through smooth induction from a cocompact subgroup.* Let {lean}`H` be a subgroup of a
+locally profinite group {lean}`G` with $`G / H` compact, and $`\varphi : \sigma \to \tau` a map of
+representations of {lean}`H` with {lean}`σ` smooth. A smooth coinduced function $`F : G \to \tau`
+with values in the range of {lean}`φ` is $`\varphi \circ F'` for a smooth coinduced function
+$`F' : G \to \sigma`. -/
 theorem exists_mem_smoothVectors_coind_forall_apply_eq_of_compactSpace [IsSmooth σ]
     [CompactSpace (G ⧸ H)] (φ : σ.IntertwiningMap τ) {F : τ.coindV H.subtype}
     (hF : F ∈ (τ.coind H.subtype).smoothVectors)
@@ -230,10 +239,11 @@ universe u v w
 
 variable {A : Type u} [CommRing A] {G : Type v} [Group G] [TopologicalSpace G]
 
-/-- Let `Φ` be a functor on smooth representations of a subgroup `H` whose values are spaces of
-coinduced functions on `G`, embedded by `ι` and acted on by postcomposition. Then `Φ` sends an
-exact sequence `X₁ → X₂ → X₃` to an exact sequence as soon as every function in `Φ X₂` with values
-in the image of `X₁ → X₂` is the postcomposition of a function in `Φ X₁`. -/
+/-- Let {lean}`Φ` be a functor on smooth representations of a subgroup {lean}`H` whose values are
+spaces of coinduced functions on {lean}`G`, embedded by {name}`ι` and acted on by postcomposition.
+Then {lean}`Φ` sends an exact sequence $`X_1 \to X_2 \to X_3` to an exact sequence as soon as every
+function in $`\Phi X_2` with values in the image of $`X_1 \to X_2` is the postcomposition of a
+function in $`\Phi X_1`. -/
 private theorem exact_map_of_lift [SeparatelyContinuousMul G] {H : Subgroup G}
     {Φ : SmoothRep.{max v w} A H ⥤ SmoothRep.{max v w} A G} [Φ.PreservesZeroMorphisms]
     (ι : ∀ X, (Φ.obj X).obj →ₗ[A] X.obj.ρ.coindV H.subtype) (hι : ∀ X, Function.Injective (ι X))
@@ -261,15 +271,15 @@ section Induction
 
 variable [SeparatelyContinuousMul G] (A) (H : Subgroup G)
 
-/-- **Smooth induction is left exact**, being right adjoint to restriction. -/
+/-- *Smooth induction is left exact*, being right adjoint to restriction. -/
 instance preservesFiniteLimits_indFunctor : PreservesFiniteLimits (indFunctor.{u, v, w} A H) :=
   have := (resIndAdjunction A H).rightAdjoint_preservesLimits.{0, 0}
   PreservesLimitsOfSize.preservesFiniteLimits.{0, 0} _
 
 variable {A H}
 
-/-- Smooth induction sends an exact sequence `X₁ → X₂ → X₃` to an exact sequence as soon as every
-smooth coinduced function with values in the image of `X₁ → X₂` lifts to `X₁`. -/
+/-- Smooth induction sends an exact sequence $`X_1 \to X_2 \to X_3` to an exact sequence as soon as
+every smooth coinduced function with values in the image of $`X_1 \to X_2` lifts to $`X_1`. -/
 private theorem exact_map_indFunctor_of_lift {S : ShortComplex (SmoothRep.{max v w} A H)}
     (hS : S.Exact)
     (hlift : ∀ F ∈ (S.X₂.obj.ρ.coind H.subtype).smoothVectors,
@@ -284,9 +294,9 @@ private theorem exact_map_indFunctor_of_lift {S : ShortComplex (SmoothRep.{max v
 
 variable [NonarchimedeanGroup G] [WeaklyLocallyCompactSpace G]
 
-/-- **Smooth induction is exact** from a closed subgroup `H` of a locally profinite group whose
-compact open subgroups have invertible pro-order in `A`: it sends exact sequences of smooth
-representations of `H` to exact sequences. -/
+/-- *Smooth induction is exact* from a closed subgroup {lean}`H` of a locally profinite group whose
+compact open subgroups have invertible pro-order in {lean}`A`: it sends exact sequences of smooth
+representations of {lean}`H` to exact sequences. -/
 theorem exact_map_indFunctor_of_hasUnitProOrder (hH : IsClosed (H : Set G))
     (hA : ∀ U : OpenSubgroup H, IsCompact (U : Set H) → HasUnitProOrder A U)
     {S : ShortComplex (SmoothRep.{max v w} A H)} (hS : S.Exact) :
@@ -295,23 +305,23 @@ theorem exact_map_indFunctor_of_hasUnitProOrder (hH : IsClosed (H : Set G))
     Representation.exists_mem_smoothVectors_coind_forall_apply_eq_of_hasUnitProOrder hH hA _ hF
       hφF
 
-/-- **Smooth induction preserves homology** from a closed subgroup `H` of a locally profinite group
-whose compact open subgroups have invertible pro-order in `A`. -/
+/-- *Smooth induction preserves homology* from a closed subgroup {lean}`H` of a locally profinite
+group whose compact open subgroups have invertible pro-order in {lean}`A`. -/
 theorem preservesHomology_indFunctor_of_hasUnitProOrder (hH : IsClosed (H : Set G))
     (hA : ∀ U : OpenSubgroup H, IsCompact (U : Set H) → HasUnitProOrder A U) :
     (indFunctor.{u, v, w} A H).PreservesHomology := by
   refine ((Functor.exact_tfae (indFunctor.{u, v, w} A H)).out 2 3).1 ?_
   exact fun _ hS ↦ exact_map_indFunctor_of_hasUnitProOrder hH hA hS
 
-/-- **Smooth induction from a cocompact subgroup is exact**: if `G ⧸ H` is compact, smooth
-induction sends exact sequences of smooth representations of `H` to exact sequences. -/
+/-- *Smooth induction from a cocompact subgroup is exact*: if $`G / H` is compact, smooth
+induction sends exact sequences of smooth representations of {lean}`H` to exact sequences. -/
 theorem exact_map_indFunctor_of_compactSpace [CompactSpace (G ⧸ H)]
     {S : ShortComplex (SmoothRep.{max v w} A H)} (hS : S.Exact) :
     (S.map (indFunctor A H)).Exact :=
   exact_map_indFunctor_of_lift hS fun _ hF hφF ↦
     Representation.exists_mem_smoothVectors_coind_forall_apply_eq_of_compactSpace _ hF hφF
 
-/-- **Smooth induction from a cocompact subgroup preserves homology.** -/
+/-- *Smooth induction from a cocompact subgroup preserves homology.* -/
 instance preservesHomology_indFunctor_of_compactSpace [CompactSpace (G ⧸ H)] :
     (indFunctor.{u, v, w} A H).PreservesHomology := by
   refine ((Functor.exact_tfae (indFunctor.{u, v, w} A H)).out 2 3).1 ?_
@@ -323,8 +333,8 @@ section CompactInduction
 
 variable [NonarchimedeanGroup G] [WeaklyLocallyCompactSpace G] {H : Subgroup G}
 
-/-- **Compact induction is exact**: for any subgroup `H` of a locally profinite group, compact
-induction sends exact sequences of smooth representations of `H` to exact sequences. -/
+/-- *Compact induction is exact*: for any subgroup {lean}`H` of a locally profinite group, compact
+induction sends exact sequences of smooth representations of {lean}`H` to exact sequences. -/
 theorem exact_map_cIndFunctor {S : ShortComplex (SmoothRep.{max v w} A H)} (hS : S.Exact) :
     (S.map (cIndFunctor A H)).Exact :=
   exact_map_of_lift (Φ := cIndFunctor A H) (fun _ ↦ Submodule.subtype _)
@@ -333,7 +343,7 @@ theorem exact_map_cIndFunctor {S : ShortComplex (SmoothRep.{max v w} A H)} (hS :
         S.f.hom.hom F.property hF
       ⟨⟨F', hF'⟩, e⟩
 
-/-- **Compact induction preserves homology** from any subgroup of a locally profinite group. -/
+/-- *Compact induction preserves homology* from any subgroup of a locally profinite group. -/
 instance preservesHomology_cIndFunctor : (cIndFunctor.{u, v, w} A H).PreservesHomology := by
   refine ((Functor.exact_tfae (cIndFunctor.{u, v, w} A H)).out 2 3).1 ?_
   exact fun _ hS ↦ exact_map_cIndFunctor hS

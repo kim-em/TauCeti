@@ -7,21 +7,23 @@ module
 
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Componentwise.Corner.Trace
 
+set_option doc.verso true
+
 /-!
 # Weighted graded traces and perfect corner pairings
 
 Arbitrary vertex coefficients give graded trace cyclicity in complementary internal degrees
-`d` and `2 - d`, requiring opposite weights only at the selected adjacent endpoints. A unit
+$`d` and $`2 - d`, requiring opposite weights only at the selected adjacent endpoints. A unit
 at each vertex scales the corner trace pairing without changing its perfectness.
-The sign is `(-1) ^ (d * (2 - d))`: the degree-one reverse-arrow pairing is antisymmetric,
+The sign is $`(-1)^{d \cdot (2 - d)}`: the degree-one reverse-arrow pairing is antisymmetric,
 while the degree-zero/degree-two vertex-volume pairings are symmetric. Alternating weights
 on a path supply the edge condition, also in characteristic two.
 
 ## References
 
-* B. Keller, *Calabi-Yau triangulated categories*, Proposition 2.2(b), for graded trace cyclicity.
+* B. Keller, _Calabi-Yau triangulated categories_, Proposition 2.2(b), for graded trace cyclicity.
 * The corner classifications and trace pairings in
-  `TauCeti.RepresentationTheory.Quiver.Zigzag.Componentwise.Corner.Trace`.
+  {module}`TauCeti.RepresentationTheory.Quiver.Zigzag.Componentwise.Corner.Trace`.
 -/
 
 public section

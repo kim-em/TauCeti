@@ -7,34 +7,40 @@ module
 
 public import TauCeti.RepresentationTheory.Smooth.Basic
 public import TauCeti.RepresentationTheory.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Change of coefficients for smooth representations
 
-Let `A → B` be a homomorphism of commutative rings and `ρ` a representation of a topological group
-`G` on an `A`-module `V`. The base change `B ⊗_A V` (`Representation.baseChange`) of a smooth
-representation is smooth: the stabilizer of `b ⊗ v` contains the open stabilizer of `v`.
+Let $`A \to B` be a homomorphism of commutative rings and $`\rho` a representation of a topological
+group $`G` on an $`A`-module $`V`. The base change $`B \otimes_A V`
+({name}`Representation.baseChange`) of a smooth representation is smooth: the stabilizer of
+$`b \otimes v` contains the open stabilizer of $`v`.
 
-For a compact group `G` and `B` flat over `A`, the comparison map `B ⊗_A V^G → (B ⊗_A V)^G`
-(`Representation.invariantsBaseChangeMap`) of a smooth representation is bijective, and hence so is
-the map `B ⊗_A V^U → (B ⊗_A V)^U` for a compact subgroup `U` of any topological group. Injectivity
-is flatness alone. For surjectivity, an invariant vector of `B ⊗_A V` is a finite sum `∑ bₖ ⊗ vₖ`,
-and the `vₖ` are fixed by an open subgroup `W`. Then `W` has finite index in the compact group `G`,
-and so does its normal core `N`. The vector lies in `B ⊗_A V^N`, it is invariant under the finite
-group `G/N` there by flatness, and flat base change commutes with the invariants of a finite group
-(`Representation.invariantsBaseChangeMap_bijective`), while `(V^N)^{G/N} ⊆ V^G`.
+For a compact group $`G` and $`B` flat over $`A`, the comparison map
+$`B \otimes_A V^G \to (B \otimes_A V)^G` ({name}`Representation.invariantsBaseChangeMap`) of a
+smooth representation is bijective, and hence so is the map $`B \otimes_A V^U \to (B \otimes_A V)^U`
+for a compact subgroup $`U` of any topological group. Injectivity is flatness alone. For
+surjectivity, an invariant vector of $`B \otimes_A V` is a finite sum $`\sum b_k \otimes v_k`, and
+the $`v_k` are fixed by an open subgroup $`W`. Then $`W` has finite index in the compact group $`G`,
+and so does its normal core $`N`. The vector lies in $`B \otimes_A V^N`, it is invariant under the
+finite group $`G/N` there by flatness, and flat base change commutes with the invariants of a finite
+group ({name}`Representation.invariantsBaseChangeMap_bijective`), while
+$`(V^N)^{G/N} \subseteq V^G`.
 
 ## Main results
 
-* `Representation.stabilizer_le_stabilizer_baseChange_tmul`: the stabilizer of `b ⊗ v` contains
-  the stabilizer of `v`.
-* `Representation.isSmooth_baseChange`: base change preserves smoothness.
-* `Representation.exists_isOpen_mem_range_lTensor_invariants`: every vector of `M ⊗_A V` comes from
-  the invariants of an open subgroup.
-* `Representation.invariantsBaseChangeMap_bijective_of_compactSpace`: for a compact group `G` and
-  flat `B`, `B ⊗_A V^G → (B ⊗_A V)^G` is bijective.
-* `Representation.invariantsBaseChangeMap_comp_subtype_bijective_of_isCompact`: for a compact
-  subgroup `U` and flat `B`, `B ⊗_A V^U → (B ⊗_A V)^U` is bijective.
+* {forward}`Representation.stabilizer_le_stabilizer_baseChange_tmul`: the stabilizer of
+  $`b \otimes v` contains the stabilizer of $`v`.
+* {forward}`Representation.isSmooth_baseChange`: base change preserves smoothness.
+* {forward}`Representation.exists_isOpen_mem_range_lTensor_invariants`: every vector of
+  $`M \otimes_A V` comes from the invariants of an open subgroup.
+* {forward}`Representation.invariantsBaseChangeMap_bijective_of_compactSpace`: for a compact group
+  $`G` and flat $`B`, $`B \otimes_A V^G \to (B \otimes_A V)^G` is bijective.
+* {forward}`Representation.invariantsBaseChangeMap_comp_subtype_bijective_of_isCompact`: for a
+  compact subgroup $`U` and flat $`B`, $`B \otimes_A V^U \to (B \otimes_A V)^U` is bijective.
 -/
 
 public section
@@ -50,14 +56,14 @@ section Smooth
 variable {A B G V : Type*} [CommSemiring A] [Semiring B] [Algebra A B] [Group G]
   [AddCommMonoid V] [Module A V] {ρ : Representation A G V}
 
-/-- The stabilizer of `b ⊗ v` in the base change contains the stabilizer of `v`. -/
+/-- The stabilizer of $`b \otimes v` in the base change contains the stabilizer of {lean}`v`. -/
 theorem stabilizer_le_stabilizer_baseChange_tmul (b : B) (v : V) :
     ρ.stabilizer v ≤ (baseChange B ρ).stabilizer (b ⊗ₜ[A] v) := fun g hg ↦ by
   rw [mem_stabilizer, baseChange_apply, LinearMap.baseChange_tmul, mem_stabilizer.1 hg]
 
 variable [TopologicalSpace G] [SeparatelyContinuousMul G]
 
-/-- **Base change preserves smoothness.** -/
+/-- *Base change preserves smoothness.* -/
 instance isSmooth_baseChange [IsSmooth ρ] : IsSmooth (baseChange B ρ) := by
   rw [isSmooth_iff_forall_mem_smoothVectors]
   intro x
@@ -76,9 +82,9 @@ section Invariants
 variable {A G V : Type*} [CommRing A] [Group G] [AddCommGroup V] [Module A V]
   {ρ : Representation A G V}
 
-/-- **Every vector of `M ⊗_A V` comes from the invariants of an open subgroup**, when `V` is
-smooth: a finite sum `∑ mₖ ⊗ vₖ` lies in `M ⊗_A V^W` for `W` the intersection of the stabilizers of
-the `vₖ`. -/
+/-- *Every vector of $`M \otimes_A V` comes from the invariants of an open subgroup*, when {lean}`V`
+is smooth: a finite sum $`\sum m_k \otimes v_k` lies in $`M \otimes_A V^W` for $`W` the intersection
+of the stabilizers of the $`v_k`. -/
 theorem exists_isOpen_mem_range_lTensor_invariants {M : Type*} [AddCommMonoid M] [Module A M]
     [TopologicalSpace G] [IsSmooth ρ] (x : M ⊗[A] V) :
     ∃ W : Subgroup G, IsOpen (W : Set G) ∧
@@ -96,8 +102,8 @@ theorem exists_isOpen_mem_range_lTensor_invariants {M : Type*} [AddCommMonoid M]
 variable {B : Type*} [CommRing B] [Algebra A B] [TopologicalSpace G] [SeparatelyContinuousMul G]
   [Module.Flat A B] [IsSmooth ρ]
 
-/-- For a compact group `G` and `B` flat over `A`, the comparison map `B ⊗_A V^G → (B ⊗_A V)^G` of
-a smooth representation is surjective. -/
+/-- For a compact group {lean}`G` and {lean}`B` flat over {lean}`A`, the comparison map
+$`B \otimes_A V^G \to (B \otimes_A V)^G` of a smooth representation is surjective. -/
 theorem invariantsBaseChangeMap_surjective_of_compactSpace [CompactSpace G] :
     Function.Surjective (invariantsBaseChangeMap (A := B) ρ) := by
   classical
@@ -139,26 +145,26 @@ theorem invariantsBaseChangeMap_surjective_of_compactSpace [CompactSpace G] :
   rw [coe_invariantsBaseChangeMap, ← LinearMap.lTensor_comp_apply,
     LinearMap.subtype_comp_codRestrict, LinearMap.lTensor_comp_apply, hz', hy']
 
-/-- **Flat change of coefficients commutes with the invariants of a compact group.** For a smooth
-representation `V` of a compact group `G` and `B` flat over `A`, the comparison map
-`B ⊗_A V^G → (B ⊗_A V)^G` is bijective. -/
+/-- *Flat change of coefficients commutes with the invariants of a compact group.* For a smooth
+representation {lean}`V` of a compact group {lean}`G` and {lean}`B` flat over {lean}`A`, the
+comparison map $`B \otimes_A V^G \to (B \otimes_A V)^G` is bijective. -/
 theorem invariantsBaseChangeMap_bijective_of_compactSpace [CompactSpace G] :
     Function.Bijective (invariantsBaseChangeMap (A := B) ρ) :=
   ⟨invariantsBaseChangeMap_injective _, invariantsBaseChangeMap_surjective_of_compactSpace⟩
 
 variable {U : Subgroup G}
 
-/-- For a compact subgroup `U` and `B` flat over `A`, the comparison map
-`B ⊗_A V^U → (B ⊗_A V)^U` of a smooth representation is surjective. -/
+/-- For a compact subgroup {lean}`U` and {lean}`B` flat over {lean}`A`, the comparison map
+$`B \otimes_A V^U \to (B \otimes_A V)^U` of a smooth representation is surjective. -/
 theorem invariantsBaseChangeMap_comp_subtype_surjective_of_isCompact (hU : IsCompact (U : Set G)) :
     Function.Surjective (invariantsBaseChangeMap (A := B) (ρ.comp U.subtype)) :=
   have : CompactSpace U := isCompact_iff_compactSpace.mp hU
   have : SeparatelyContinuousMul U := U.toSubmonoid.separatelyContinuousMul
   invariantsBaseChangeMap_surjective_of_compactSpace
 
-/-- **Flat change of coefficients commutes with the invariants of a compact subgroup.** For a
-smooth representation `V`, a compact subgroup `U` and `B` flat over `A`, the comparison map
-`B ⊗_A V^U → (B ⊗_A V)^U` is bijective. -/
+/-- *Flat change of coefficients commutes with the invariants of a compact subgroup.* For a smooth
+representation {lean}`V`, a compact subgroup {lean}`U` and {lean}`B` flat over {lean}`A`, the
+comparison map $`B \otimes_A V^U \to (B \otimes_A V)^U` is bijective. -/
 theorem invariantsBaseChangeMap_comp_subtype_bijective_of_isCompact (hU : IsCompact (U : Set G)) :
     Function.Bijective (invariantsBaseChangeMap (A := B) (ρ.comp U.subtype)) :=
   ⟨invariantsBaseChangeMap_injective _,

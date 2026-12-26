@@ -8,46 +8,54 @@ module
 public import TauCeti.Analysis.Matrix.Normal
 public import TauCeti.Analysis.Matrix.UnitaryGroup.Basic
 public import TauCeti.RepresentationTheory.SU2.Weyl.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Every element of `SU(2)` is conjugate into the maximal torus
+# Every element of $`\operatorname{SU}(2)` is conjugate into the maximal torus
 
-The maximal torus `T` of `SU(2)` built in `TauCeti/RepresentationTheory/SU2/Basic.lean` meets
-every conjugacy class: for every `g : SU(2)` there is `u : SU(2)` with `u g u⁻¹ ∈ T`. This is the
-input to the classification of the irreducible representations of `SU(2)`, and it makes a class
-function on `SU(2)` determined by its restriction to the circle.
+The maximal torus $`T` of $`\operatorname{SU}(2)` built in
+{module}`TauCeti.RepresentationTheory.SU2.Basic` meets every conjugacy class: for every
+$`g : \operatorname{SU}(2)` there is $`u : \operatorname{SU}(2)` with $`u g u^{-1} \in T`. This is
+the input to the classification of the irreducible representations of $`\operatorname{SU}(2)`, and
+it makes a class function on $`\operatorname{SU}(2)` determined by its restriction to the circle.
 
 The proof is unitary diagonalisation. A special unitary matrix is normal, so the spectral theorem
-for normal matrices (`Matrix.exists_mem_unitaryGroup_star_mul_mul_eq_diagonal`) diagonalises it by
-a unitary matrix. That unitary need not have determinant one, but it can be rescaled by a scalar of
-modulus one until it does (`Matrix.exists_circle_smul_mem_specialUnitaryGroup`), and rescaling by a
-scalar does not change the conjugation it induces.
+for normal matrices ({name}`Matrix.exists_mem_unitaryGroup_star_mul_mul_eq_diagonal`) diagonalises
+it by a unitary matrix. That unitary need not have determinant one, but it can be rescaled by a
+scalar of modulus one until it does ({name}`Matrix.exists_circle_smul_mem_specialUnitaryGroup`), and
+rescaling by a scalar does not change the conjugation it induces.
 
 ## Main results
 
-* `TauCeti.SU2.exists_conj_mem_torus`: **torus conjugacy**, every element of `SU(2)` is conjugate
-  into the maximal torus.
-* `TauCeti.SU2.exists_smul_eq_self_quotient_torus`: the same statement read on the flag manifold
-  `SU(2) ⧸ T`, every left translation of `SU(2) ⧸ T` having a fixed point.
-* `TauCeti.SU2.exists_isConj_torusHom` and `TauCeti.SU2.exists_isConj_torusExp`: the same
-  statement read through the parametrisations of `T`, every element of `SU(2)` being conjugate to
-  `diag (z, z⁻¹)` for some `z` on the circle, equivalently to `diag (e^{iθ}, e^{-iθ})` for some
-  angle `θ`.
-* `TauCeti.SU2.isConj_inv_of_mem_torus` and `TauCeti.SU2.isConj_torusExp_neg`: the Weyl reflection,
-  every element of the torus is conjugate in `SU(2)` to its inverse. This is the conjugation by
-  the quarter turn `TauCeti.SU2.weylElement` of `TauCeti/RepresentationTheory/SU2/Weyl/Basic.lean`
-  (`TauCeti.SU2.weylElement_conj_torusHom`), read as an existential. With torus conjugacy it says
-  every conjugacy class of `SU(2)` meets `T` in a nonempty set closed under inversion. The
-  converse, that conjugate elements of `T` are equal or inverse, is
-  `TauCeti.SU2.eq_or_eq_inv_of_conj_torusHom` of `TauCeti/RepresentationTheory/SU2/Basic.lean`.
-* `TauCeti.SU2.isConj_torusHom_iff`: putting those two together, each conjugacy class of `SU(2)`
-  meets `T` in exactly one orbit `{z, z⁻¹}` of the Weyl group computed in
-  `TauCeti/RepresentationTheory/SU2/Weyl/Basic.lean`.
-* `TauCeti.SU2.eq_of_conjInvariant_of_eqOn_torus` and
-  `TauCeti.SU2.exists_conjInvariant_torusHom_eq`: restricting a class function on `SU(2)` to `T`
-  is injective, and its image is exactly the functions on `T` invariant under the Weyl action.
-  This is the identification of the class functions of `SU(2)` with the `W`-invariant functions
-  on `T`.
+* {forward}`TauCeti.SU2.exists_conj_mem_torus`: *torus conjugacy*, every element of
+  $`\operatorname{SU}(2)` is conjugate into the maximal torus.
+* {forward}`TauCeti.SU2.exists_smul_eq_self_quotient_torus`: the same statement read on the flag
+  manifold $`\operatorname{SU}(2) / T`, every left translation of $`\operatorname{SU}(2) / T` having
+  a fixed point.
+* {forward}`TauCeti.SU2.exists_isConj_torusHom` and {forward}`TauCeti.SU2.exists_isConj_torusExp`:
+  the same statement read through the parametrisations of $`T`, every element of
+  $`\operatorname{SU}(2)` being conjugate to $`\operatorname{diag}(z, z^{-1})` for some $`z` on the
+  circle, equivalently to $`\operatorname{diag}(e^{i\theta}, e^{-i\theta})` for some angle
+  $`\theta`.
+* {forward}`TauCeti.SU2.isConj_inv_of_mem_torus` and {forward}`TauCeti.SU2.isConj_torusExp_neg`: the
+  Weyl reflection, every element of the torus is conjugate in $`\operatorname{SU}(2)` to its
+  inverse. This is the conjugation by the quarter turn {name}`TauCeti.SU2.weylElement` of
+  {module}`TauCeti.RepresentationTheory.SU2.Weyl.Basic`
+  ({name}`TauCeti.SU2.weylElement_conj_torusHom`), read as an existential. With torus conjugacy it
+  says every conjugacy class of $`\operatorname{SU}(2)` meets $`T` in a nonempty set closed under
+  inversion. The converse, that conjugate elements of $`T` are equal or inverse, is
+  {name}`TauCeti.SU2.eq_or_eq_inv_of_conj_torusHom` of
+  {module}`TauCeti.RepresentationTheory.SU2.Basic`.
+* {forward}`TauCeti.SU2.isConj_torusHom_iff`: putting those two together, each conjugacy class of
+  $`\operatorname{SU}(2)` meets $`T` in exactly one orbit $`\{z, z^{-1}\}` of the Weyl group
+  computed in {module}`TauCeti.RepresentationTheory.SU2.Weyl.Basic`.
+* {forward}`TauCeti.SU2.eq_of_conjInvariant_of_eqOn_torus` and
+  {forward}`TauCeti.SU2.exists_conjInvariant_torusHom_eq`: restricting a class function on
+  $`\operatorname{SU}(2)` to $`T` is injective, and its image is exactly the functions on $`T`
+  invariant under the Weyl action. This is the identification of the class functions of
+  $`\operatorname{SU}(2)` with the $`W`-invariant functions on $`T`.
 -/
 
 public section
@@ -58,9 +66,10 @@ namespace SU2
 
 /-! ### Torus conjugacy -/
 
-/-- **A unitary that diagonalises `g` rescales to a special unitary one.** Multiplying a unitary by
-a unit-modulus scalar leaves the conjugate `star u * g * u` unchanged, and some such multiple is
-special unitary, so `g` is conjugate into the torus inside `SU(2)`. -/
+/-- *A unitary that diagonalises {lean}`g` rescales to a special unitary one.* Multiplying a unitary
+by a unit-modulus scalar leaves the conjugate $`\operatorname{star}(u) \cdot g \cdot u` unchanged,
+and some such multiple is special unitary, so {lean}`g` is conjugate into the torus inside
+$`\operatorname{SU}(2)`. -/
 private theorem exists_conj_mem_torus_of_isDiag_star_left_conjugate (g : SU2)
     {U : Matrix.unitaryGroup (Fin 2) ℂ}
     (hdiagG : (star (U : Matrix (Fin 2) (Fin 2) ℂ) * (g : Matrix (Fin 2) (Fin 2) ℂ)
@@ -82,8 +91,9 @@ private theorem exists_conj_mem_torus_of_isDiag_star_left_conjugate (g : SU2)
   simp only [star_smul, Matrix.smul_mul, Matrix.mul_smul, smul_smul, hcmul, one_smul]
   exact hdiagG
 
-/-- **Torus conjugacy for `SU(2)`**: every element of `SU(2)` is conjugate into the maximal torus.
-Equivalently, every special unitary `2 × 2` matrix is diagonalised by a special unitary matrix. -/
+/-- *Torus conjugacy for $`\operatorname{SU}(2)`*: every element of $`\operatorname{SU}(2)` is
+conjugate into the maximal torus. Equivalently, every special unitary $`2 \times 2` matrix is
+diagonalised by a special unitary matrix. -/
 theorem exists_conj_mem_torus (g : SU2) : ∃ u : SU2, u * g * u⁻¹ ∈ torus := by
   have : IsStarNormal (g : Matrix (Fin 2) (Fin 2) ℂ) :=
     Unitary.coe_isStarNormal
@@ -93,24 +103,27 @@ theorem exists_conj_mem_torus (g : SU2) : ∃ u : SU2, u * g * u⁻¹ ∈ torus 
   exact exists_conj_mem_torus_of_isDiag_star_left_conjugate g (U := ⟨U, hU⟩)
     (hd ▸ Matrix.isDiag_diagonal d)
 
-/-- **Every left translation of `SU(2) ⧸ T` has a fixed point**: for every `k ∈ SU(2)` there is a
-coset `[g]` with `k [g] = [g]`, that is, with `g⁻¹ k g ∈ T`. This is the torus conjugacy
-`TauCeti.SU2.exists_conj_mem_torus` read on the flag manifold `SU(2) ⧸ T`. -/
+/-- *Every left translation of $`\operatorname{SU}(2) / T` has a fixed point*: for every
+$`k \in \operatorname{SU}(2)` there is a coset $`[g]` with $`k [g] = [g]`, that is, with
+$`g^{-1} k g \in T`. This is the torus conjugacy {name}`TauCeti.SU2.exists_conj_mem_torus` read on
+the flag manifold $`\operatorname{SU}(2) / T`. -/
 theorem exists_smul_eq_self_quotient_torus (k : SU2) : ∃ y : SU2 ⧸ torus, k • y = y := by
   obtain ⟨u, hu⟩ := exists_conj_mem_torus k
   refine ⟨(u⁻¹ : SU2), ?_⟩
   rwa [MulAction.Quotient.smul_coe, smul_eq_mul, eq_comm, QuotientGroup.eq, inv_inv, ← mul_assoc]
 
-/-- Every element of `SU(2)` is conjugate to the torus element `diag (z, z⁻¹)` for some point `z`
-of the circle: `TauCeti.SU2.exists_conj_mem_torus` read through the parametrisation
-`TauCeti.SU2.torusHom` of the maximal torus. -/
+/-- Every element of $`\operatorname{SU}(2)` is conjugate to the torus element
+$`\operatorname{diag}(z, z^{-1})` for some point $`z` of the circle:
+{name}`TauCeti.SU2.exists_conj_mem_torus` read through the parametrisation
+{name}`TauCeti.SU2.torusHom` of the maximal torus. -/
 theorem exists_isConj_torusHom (g : SU2) : ∃ z : Circle, IsConj g (torusHom z) := by
   obtain ⟨u, hu⟩ := exists_conj_mem_torus g
   obtain ⟨z, hz⟩ := mem_torus_iff_exists_torusHom.mp hu
   exact ⟨z, isConj_iff.mpr ⟨u, hz.symm⟩⟩
 
-/-- Every element of `SU(2)` is conjugate to the torus element `diag (e^{iθ}, e^{-iθ})` for some
-angle `θ`. This is `TauCeti.SU2.exists_isConj_torusHom` in the angle parametrisation. -/
+/-- Every element of $`\operatorname{SU}(2)` is conjugate to the torus element
+$`\operatorname{diag}(e^{i\theta}, e^{-i\theta})` for some angle $`\theta`. This is
+{name}`TauCeti.SU2.exists_isConj_torusHom` in the angle parametrisation. -/
 theorem exists_isConj_torusExp (g : SU2) : ∃ θ : ℝ, IsConj g (torusExp θ) := by
   obtain ⟨z, hz⟩ := exists_isConj_torusHom g
   obtain ⟨θ, rfl⟩ := Circle.exp_surjective z
@@ -118,26 +131,28 @@ theorem exists_isConj_torusExp (g : SU2) : ∃ θ : ℝ, IsConj g (torusExp θ) 
 
 /-! ### The Weyl reflection -/
 
-/-- The Weyl group of `SU(2)` acts on the maximal torus by inversion: every element of the torus
-is conjugate in `SU(2)` to its inverse, by the quarter turn `TauCeti.SU2.weylElement` that swaps
-the two coordinate axes. Together with `TauCeti.SU2.exists_conj_mem_torus` this says that every
-conjugacy class of `SU(2)` meets the torus in a nonempty set closed under inversion. -/
+/-- The Weyl group of $`\operatorname{SU}(2)` acts on the maximal torus by inversion: every element
+of the torus is conjugate in $`\operatorname{SU}(2)` to its inverse, by the quarter turn
+{name}`TauCeti.SU2.weylElement` that swaps the two coordinate axes. Together with
+{name}`TauCeti.SU2.exists_conj_mem_torus` this says that every conjugacy class of
+$`\operatorname{SU}(2)` meets the torus in a nonempty set closed under inversion. -/
 theorem isConj_inv_of_mem_torus {g : SU2} (hg : g ∈ torus) : IsConj g g⁻¹ := by
   obtain ⟨z, rfl⟩ := mem_torus_iff_exists_torusHom.mp hg
   exact isConj_iff.mpr ⟨weylElement, by rw [weylElement_conj_torusHom, map_inv]⟩
 
 /-- Every element of the maximal torus is conjugate to its inverse in the angle parametrisation:
-`diag (e^{iθ}, e^{-iθ})` and `diag (e^{-iθ}, e^{iθ})` are conjugate in `SU(2)`. -/
+$`\operatorname{diag}(e^{i\theta}, e^{-i\theta})` and
+$`\operatorname{diag}(e^{-i\theta}, e^{i\theta})` are conjugate in $`\operatorname{SU}(2)`. -/
 theorem isConj_torusExp_neg (θ : ℝ) : IsConj (torusExp θ) (torusExp (-θ)) := by
   rw [torusExp_neg]
   exact isConj_inv_of_mem_torus (torusExp_mem_torus θ)
 
 /-! ### Conjugacy on the maximal torus -/
 
-/-- **Each conjugacy class of `SU(2)` meets the maximal torus in exactly one Weyl orbit:** two
-torus elements are conjugate in `SU(2)` precisely when they are equal or inverse. The forward
-direction is `TauCeti.SU2.eq_or_eq_inv_of_conj_torusHom` and the backward direction is the Weyl
-reflection `TauCeti.SU2.isConj_inv_of_mem_torus`. -/
+/-- *Each conjugacy class of $`\operatorname{SU}(2)` meets the maximal torus in exactly one Weyl
+orbit:* two torus elements are conjugate in $`\operatorname{SU}(2)` precisely when they are equal or
+inverse. The forward direction is {name}`TauCeti.SU2.eq_or_eq_inv_of_conj_torusHom` and the backward
+direction is the Weyl reflection {name}`TauCeti.SU2.isConj_inv_of_mem_torus`. -/
 theorem isConj_torusHom_iff {z w : Circle} :
     IsConj (torusHom z) (torusHom w) ↔ w = z ∨ w = z⁻¹ := by
   refine ⟨fun h => ?_, ?_⟩
@@ -150,8 +165,8 @@ theorem isConj_torusHom_iff {z w : Circle} :
 
 /-! ### Class functions -/
 
-/-- A class function on `SU(2)` is determined by its restriction to the maximal torus: two
-conjugation-invariant functions that agree on `T` agree everywhere. -/
+/-- A class function on $`\operatorname{SU}(2)` is determined by its restriction to the maximal
+torus: two conjugation-invariant functions that agree on $`T` agree everywhere. -/
 theorem eq_of_conjInvariant_of_eqOn_torus {α : Type*} {f₁ f₂ : SU2 → α}
     (h₁ : ∀ u g : SU2, f₁ (u * g * u⁻¹) = f₁ g) (h₂ : ∀ u g : SU2, f₂ (u * g * u⁻¹) = f₂ g)
     (h : Set.EqOn f₁ f₂ (torus : Set SU2)) : f₁ = f₂ := by
@@ -160,14 +175,14 @@ theorem eq_of_conjInvariant_of_eqOn_torus {α : Type*} {f₁ f₂ : SU2 → α}
   rw [← h₁ u g, ← h₂ u g]
   exact h hu
 
-/-- **Every Weyl-invariant function on the maximal torus is the restriction of a class function
-on `SU(2)`:** a function on the circle that takes the same value at `z` and at `z⁻¹` extends to a
-conjugation-invariant function on `SU(2)`. The extension sends `g` to the value of the given
-function at any torus element `g` is conjugate to
-(`TauCeti.SU2.exists_isConj_torusHom`), which is well defined because two such torus elements are
-equal or inverse (`TauCeti.SU2.isConj_torusHom_iff`). Together with the uniqueness statement
-`TauCeti.SU2.eq_of_conjInvariant_of_eqOn_torus` this identifies the class functions of `SU(2)`
-with the `W`-invariant functions on `T`. -/
+/-- *Every Weyl-invariant function on the maximal torus is the restriction of a class function on
+$`\operatorname{SU}(2)`:* a function on the circle that takes the same value at $`z` and at
+$`z^{-1}` extends to a conjugation-invariant function on $`\operatorname{SU}(2)`. The extension
+sends $`g` to the value of the given function at any torus element $`g` is conjugate to
+({name}`TauCeti.SU2.exists_isConj_torusHom`), which is well defined because two such torus elements
+are equal or inverse ({name}`TauCeti.SU2.isConj_torusHom_iff`). Together with the uniqueness
+statement {name}`TauCeti.SU2.eq_of_conjInvariant_of_eqOn_torus` this identifies the class functions
+of $`\operatorname{SU}(2)` with the $`W`-invariant functions on $`T`. -/
 theorem exists_conjInvariant_torusHom_eq {α : Type*} {φ : Circle → α}
     (hφ : ∀ z : Circle, φ z⁻¹ = φ z) :
     ∃ f : SU2 → α, (∀ u g : SU2, f (u * g * u⁻¹) = f g) ∧ ∀ z : Circle, f (torusHom z) = φ z := by

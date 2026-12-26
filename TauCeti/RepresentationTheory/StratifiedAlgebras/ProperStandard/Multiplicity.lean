@@ -7,6 +7,8 @@ module
 
 public import TauCeti.RepresentationTheory.StratifiedAlgebras.ProperStandard.Head
 
+set_option doc.verso true
+
 /-!
 # Composition multiplicities of proper standards
 
@@ -19,9 +21,9 @@ for the entire stratum. For a partial order it suffices to check the diagonal en
 * I. Ágoston, V. Dlab and E. Lukács,
   [Stratified algebras](https://agostoni.web.elte.hu/papers/stratified.pdf),
   Definition 1.1, for the totally ordered case.
-* A. Frisk,
-  [Two-step tilting for standardly stratified algebras](https://admjournal.luguniv.edu.ua/index.php/adm/article/download/998/527),
-  §2.1, (wPS3), p. 40, for the strictly lower support condition in a preorder.
+* A. Frisk, [Two-step tilting for standardly stratified
+  algebras](https://admjournal.luguniv.edu.ua/index.php/adm/article/download/998/527), §2.1, (wPS3),
+  p. 40, for the strictly lower support condition in a preorder.
 -/
 
 public section
@@ -64,7 +66,7 @@ theorem jordanHolderMultiplicity_properStandard_eq_zero {j : I} (hj : ¬ j < i) 
 
 end Preorder
 
-/-- **Largest quotient with head multiplicity one.** For a partial order, a nonzero
+/-- *Largest quotient with head multiplicity one.* For a partial order, a nonzero
 finite-length quotient of the standard factors uniquely through the proper standard
 exactly when the labelled simple occurs once. -/
 theorem existsUnique_properStandardπ_comp_eq_iff_jordanHolderMultiplicity_eq_one

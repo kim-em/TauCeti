@@ -8,51 +8,56 @@ module
 public import Mathlib.Basic.Finite.Sum
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Basis
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Skew.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The basis and dimension of a skew-zigzag relation quotient
 
-A skew-zigzag parameter `c` labels each ordered pair of incident edges of a finite simple graph by
-a unit-valued ratio, and `TauCeti.skewZigzagQuotient` imposes `backtrack(h) = c.ratio h h' •
-backtrack(h')` on top of the relations killing non-returning quadratic paths and paths of length at
-least three. For a graph with no isolated vertices, this file proves that the resulting algebra has
-the same vertex, arrow and volume basis as the ordinary zigzag relation quotient, and hence the
-same dimension `2|V| + 2|E|`.
+A skew-zigzag parameter $`c` labels each ordered pair of incident edges of a finite simple graph by
+a unit-valued ratio, and {name}`TauCeti.skewZigzagQuotient` imposes
+$`\operatorname{backtrack}(h) = \operatorname{ratio}_c(h, h') \cdot \operatorname{backtrack}(h')` on
+top of the relations killing non-returning quadratic paths and paths of length at least three. For a
+graph with no isolated vertices, this file proves that the resulting algebra has the same vertex,
+arrow and volume basis as the ordinary zigzag relation quotient, and hence the same dimension
+$`2|V| + 2|E|`.
 
-For a general skew parameter, the backtracks based at a vertex are unit multiples of one another,
-so the volume class may depend on a chosen incident edge. The full basis therefore requires a
-choice `t` of one incident edge at every vertex. Its third block is the class of the backtrack along
-the chosen edge. The resulting basis also gives a linear isomorphism with the ordinary relation
+For a general skew parameter, the backtracks based at a vertex are unit multiples of one another, so
+the volume class may depend on a chosen incident edge. The full basis therefore requires a choice
+$`t` of one incident edge at every vertex. Its third block is the class of the backtrack along the
+chosen edge. The resulting basis also gives a linear isomorphism with the ordinary relation
 quotient.
 
 ## Main definitions
 
-* `TauCeti.skewZigzagVolume`: the volume class of a vertex relative to a chosen incident edge.
-* `TauCeti.skewZigzagBasisFun`: the vertex, arrow and chosen-volume family.
-* `TauCeti.skewZigzagBasis`: that family, as a basis of the skew-zigzag relation quotient.
-* `TauCeti.skewZigzagQuotientLinearEquiv`: the induced linear isomorphism with the ordinary zigzag
-  relation quotient.
+* {forward}`TauCeti.skewZigzagVolume`: the volume class of a vertex relative to a chosen incident
+  edge.
+* {forward}`TauCeti.skewZigzagBasisFun`: the vertex, arrow and chosen-volume family.
+* {forward}`TauCeti.skewZigzagBasis`: that family, as a basis of the skew-zigzag relation quotient.
+* {forward}`TauCeti.skewZigzagQuotientLinearEquiv`: the induced linear isomorphism with the ordinary
+  zigzag relation quotient.
 
 ## Main results
 
-* `TauCeti.linearIndependent_skewZigzagBasisFun` and
-  `TauCeti.span_range_skewZigzagBasisFun_eq_top`: the family is independent and spans.
-* `TauCeti.skewZigzagMk_backtrackElem_ne_zero` and `TauCeti.skewZigzagVolume_ne_zero`: no backtrack
-  class vanishes.
-* `TauCeti.skewZigzagMk_ofArrow_ne_zero`: no arrow class vanishes.
-* `TauCeti.skewZigzagMk_ofArrow_smul_left_injective`: scalar multiplication of an arrow class is
-  injective, so the coefficient of an element of an arrow's span is unique.
-* `TauCeti.skewZigzagMk_vertexIdempotent_mul_mul_vertexIdempotent_mem_span`: the corner between
-  the endpoints of an arrow is spanned by that arrow.
-* `TauCeti.skewZigzagMk_vertexIdempotent_mul_mul_vertexIdempotent_eq_zero`: the corner between two
-  distinct nonadjacent vertices vanishes.
-* `TauCeti.finrank_skewZigzagQuotient`: when there are no isolated vertices, the dimension is
-  `2|V| + 2|E|`, as in the ordinary case.
+* {forward}`TauCeti.linearIndependent_skewZigzagBasisFun` and
+  {forward}`TauCeti.span_range_skewZigzagBasisFun_eq_top`: the family is independent and spans.
+* {forward}`TauCeti.skewZigzagMk_backtrackElem_ne_zero` and
+  {forward}`TauCeti.skewZigzagVolume_ne_zero`: no backtrack class vanishes.
+* {forward}`TauCeti.skewZigzagMk_ofArrow_ne_zero`: no arrow class vanishes.
+* {forward}`TauCeti.skewZigzagMk_ofArrow_smul_left_injective`: scalar multiplication of an arrow
+  class is injective, so the coefficient of an element of an arrow's span is unique.
+* {forward}`TauCeti.skewZigzagMk_vertexIdempotent_mul_mul_vertexIdempotent_mem_span`: the corner
+  between the endpoints of an arrow is spanned by that arrow.
+* {forward}`TauCeti.skewZigzagMk_vertexIdempotent_mul_mul_vertexIdempotent_eq_zero`: the corner
+  between two distinct nonadjacent vertices vanishes.
+* {forward}`TauCeti.finrank_skewZigzagQuotient`: when there are no isolated vertices, the dimension
+  is $`2|V| + 2|E|`, as in the ordinary case.
 
 ## References
 
-See C. Couture, *Skew-Zigzag Algebras*, Section 3, https://arxiv.org/abs/1509.08405, and S.
-Huerfano and M. Khovanov, *A category for the adjoint representation*, Section 3,
+See C. Couture, _Skew-Zigzag Algebras_, Section 3, https://arxiv.org/abs/1509.08405, and S.
+Huerfano and M. Khovanov, _A category for the adjoint representation_, Section 3,
 https://arxiv.org/abs/math/0002060.
 -/
 
@@ -261,7 +266,7 @@ private theorem skewRescale_sandwich_long (s : IncidentChoice G) {a b m n e f : 
   skewRescale_sandwich_ofPath k G c s p r q (by omega)
     (skewRescale_mem_of_three_le k G c s r hr)
 
-/-- **The rescaling turns a skew backtrack relator into an ordinary one.** Sandwiched between two
+/-- *The rescaling turns a skew backtrack relator into an ordinary one.* Sandwiched between two
 trivial paths the relator becomes a unit multiple of the difference of the two backtracks, by the
 cocycle identity for the ratios; sandwiched between anything longer both of its terms become paths
 of length at least three. -/
@@ -327,7 +332,7 @@ private theorem skewRescale_mul_relator_mul (s : IncidentChoice G)
       exact smul_mem_zigzagIdeal k G _ (smul_mem_zigzagIdeal k G _
         (skewRescale_ofPath_mul_relator_mul_ofPath k G c s hx pu pv))
 
-/-- **The rescaling carries the skew relation ideal into the ordinary one.** -/
+/-- *The rescaling carries the skew relation ideal into the ordinary one.* -/
 private theorem skewRescale_mem_zigzagIdeal (s : IncidentChoice G)
     {x : pathAlgebra k (DoubledQuiver G)} (hx : x ∈ skewZigzagIdeal k G c) :
     skewRescale k G c s x ∈ zigzagIdeal k G := by
@@ -356,7 +361,7 @@ theorem skewZigzagVolume_def {i : V} (e : {j : V // G.Adj i j}) :
     skewZigzagVolume k G c e = skewZigzagMk k G c (backtrackElem G k e.property) := (rfl)
 
 /-- The class of any backtrack is the prescribed unit multiple of the volume class of its base
-vertex. The reference edge `e` must be supplied explicitly: it cannot be inferred from the
+vertex. The reference edge {lean}`e` must be supplied explicitly: it cannot be inferred from the
 backtrack on the left-hand side, so this is intentionally not a global simp lemma. -/
 theorem skewZigzagMk_backtrackElem_eq_smul_skewZigzagVolume {i j : V}
     (e : {j' : V // G.Adj i j'}) (h : G.Adj i j) :
@@ -424,7 +429,7 @@ private theorem skewRescale_ofPath_skewBasisPath (b : ZigzagBasisIndex G) :
   · rw [skewBasisPath, skewRescale_ofPath, pathScale_dartBacktrack, dartScale_baseDart,
       Units.val_one, one_smul]
 
-/-- **The vertex, arrow and volume classes of a skew-zigzag quotient are independent.** -/
+/-- *The vertex, arrow and volume classes of a skew-zigzag quotient are independent.* -/
 theorem linearIndependent_skewZigzagBasisFun :
     LinearIndependent k (skewZigzagBasisFun k G c t) := by
   rw [linearIndependent_iff]
@@ -454,7 +459,7 @@ theorem linearIndependent_skewZigzagBasisFun :
   rw [hcomp', ← Finsupp.apply_linearCombination, AlgHom.toLinearMap_apply]
   exact (zigzagMk_eq_zero_iff k G).mpr hzz
 
-/-- **The vertex, arrow and volume classes of a skew-zigzag quotient span.** -/
+/-- *The vertex, arrow and volume classes of a skew-zigzag quotient span.* -/
 theorem span_range_skewZigzagBasisFun_eq_top :
     Submodule.span k (Set.range (skewZigzagBasisFun k G c t)) = ⊤ := by
   have key : ∀ x : Quiver.TotalPath (DoubledQuiver G), skewZigzagMk k G c (ofPath x) ∈
@@ -496,7 +501,7 @@ theorem span_range_skewZigzagBasisFun_eq_top :
   rw [eq_top_iff, ← htop]
   exact Submodule.span_le.2 (Set.range_subset_iff.2 fun x => SetLike.mem_coe.2 (key x))
 
-/-- **The basis of a skew-zigzag relation quotient.** For a finite simple graph with a choice of an
+/-- *The basis of a skew-zigzag relation quotient.* For a finite simple graph with a choice of an
 incident edge at every vertex, the vertex idempotents, the oriented edges, and the volume classes
 of the chosen edges are a basis of the skew-zigzag relation quotient, whatever the parameter. -/
 noncomputable def skewZigzagBasis :
@@ -534,7 +539,7 @@ theorem skewZigzagBasis_coord_apply (b b' : ZigzagBasisIndex G) :
       if b' = b then 1 else 0 := by
   rw [Module.Basis.coord_apply, Module.Basis.repr_self_apply]
 
-/-- **No backtrack dies in a skew-zigzag relation quotient**, whatever the parameter or the other
+/-- *No backtrack dies in a skew-zigzag relation quotient*, whatever the parameter or the other
 components of the graph. -/
 theorem skewZigzagMk_backtrackElem_ne_zero [Nontrivial k] {i j : V} (hij : G.Adj i j) :
     skewZigzagMk k G c (backtrackElem G k hij) ≠ 0 := by
@@ -555,7 +560,7 @@ theorem skewZigzagVolume_ne_zero [Nontrivial k] {i : V} (e : {j : V // G.Adj i j
     skewZigzagVolume k G c e ≠ 0 := by
   simpa only [skewZigzagVolume] using skewZigzagMk_backtrackElem_ne_zero k G c e.property
 
-/-- **No arrow dies in a skew-zigzag relation quotient**: followed by its reverse it gives a
+/-- *No arrow dies in a skew-zigzag relation quotient*: followed by its reverse it gives a
 backtrack class, which is nonzero. -/
 theorem skewZigzagMk_ofArrow_ne_zero [Nontrivial k] {x y : DoubledQuiver G} (e : x ⟶ y) :
     skewZigzagMk k G c (ofArrow e) ≠ 0 := by
@@ -587,7 +592,7 @@ theorem skewZigzagMk_backtrackElem_smul_left_injective {i j : V} (hij : G.Adj i 
   have hcoeff := zigzagVolume_smul_left_injective k G hij hzero
   exact (c.ratio hij (s i ⟨j, hij⟩).property).isUnit.mul_right_cancel hcoeff
 
-/-- **Scalar coefficients of an arrow are unique**: scalar multiplication of an arrow class of a
+/-- *Scalar coefficients of an arrow are unique*: scalar multiplication of an arrow class of a
 skew-zigzag relation quotient is injective, even over a commutative ring with zero divisors. -/
 theorem skewZigzagMk_ofArrow_smul_left_injective {x y : DoubledQuiver G} (e : x ⟶ y) :
     Function.Injective fun r : k ↦ r • skewZigzagMk k G c (ofArrow e) := by
@@ -603,8 +608,8 @@ theorem skewZigzagMk_ofArrow_smul_left_injective {x y : DoubledQuiver G} (e : x 
 
 /-! ### Corners -/
 
-/-- An element of the corner `e_y Z e_x` lies in every submodule containing the classes of all
-paths from `x` to `y`. -/
+/-- An element of the corner $`e_y Z e_x` lies in every submodule containing the classes of all
+paths from {lean}`x` to {lean}`y`. -/
 private theorem skewZigzagMk_vertexIdempotent_mul_mul_vertexIdempotent_mem_of_forall
     {x y : DoubledQuiver G} {S : Submodule k (skewZigzagQuotient k G c)}
     (hS : ∀ p : _root_.Quiver.Path x y, skewZigzagMk k G c (ofPath ⟨_, _, p⟩) ∈ S)
@@ -632,9 +637,10 @@ private theorem skewZigzagMk_vertexIdempotent_mul_mul_vertexIdempotent_mem_of_fo
     · rw [vertexIdempotent_mul_ofPath_of_ne _ hb, zero_mul, map_zero]
       exact Submodule.zero_mem _
 
-/-- A path whose tail is `vertex G i` and whose head is `vertex G j`, for an edge `h : G.Adj i j`,
-is a multiple of the arrow of `h` in the skew-zigzag quotient: it cannot have length zero since
-`i ≠ j`, it is the arrow if it has length one, and it dies otherwise. -/
+/-- A path whose tail is {lean}`vertex G i` and whose head is {lean}`vertex G j`, for an edge
+{lean}`h : G.Adj i j`, is a multiple of the arrow of {lean}`h` in the skew-zigzag quotient: it
+cannot have length zero since $`i \ne j`, it is the arrow if it has length one, and it dies
+otherwise. -/
 private theorem skewZigzagMk_ofPath_mem_span {i j : V} (h : G.Adj i j)
     (p : _root_.Quiver.Path (vertex G i) (vertex G j)) :
     skewZigzagMk k G c (ofPath ⟨_, _, p⟩) ∈ k ∙ skewZigzagMk k G c (ofArrow (arrow G h)) := by
@@ -651,9 +657,9 @@ private theorem skewZigzagMk_ofPath_mem_span {i j : V} (h : G.Adj i j)
   · rw [skewZigzagMk_ofPath_eq_zero_of_three_le k G c ⟨_, _, p⟩ hge]
     exact Submodule.zero_mem _
 
-/-- **The corner of an arrow is spanned by the arrow.** For an arrow `e : x ⟶ y` of the doubled
-quiver, cutting any element of a skew-zigzag relation quotient down by the vertex idempotent at the
-head on the left and at the tail on the right gives a scalar multiple of the arrow. -/
+/-- *The corner of an arrow is spanned by the arrow.* For an arrow $`e : x \longrightarrow y` of the
+doubled quiver, cutting any element of a skew-zigzag relation quotient down by the vertex idempotent
+at the head on the left and at the tail on the right gives a scalar multiple of the arrow. -/
 theorem skewZigzagMk_vertexIdempotent_mul_mul_vertexIdempotent_mem_span {x y : DoubledQuiver G}
     (e : x ⟶ y) (z : skewZigzagQuotient k G c) :
     skewZigzagMk k G c (vertexIdempotent k y) * z * skewZigzagMk k G c (vertexIdempotent k x) ∈
@@ -678,9 +684,9 @@ private theorem skewZigzagMk_ofPath_eq_zero_of_not_adj {i j : V} (hij : i ≠ j)
     · exact skewZigzagMk_ofPath_eq_zero_of_ne k G c p hp ((vertex_injective G).ne hij)
   · exact skewZigzagMk_ofPath_eq_zero_of_three_le k G c ⟨_, _, p⟩ hge
 
-/-- **The corner between two distinct nonadjacent vertices vanishes.** Cutting any element of a
-skew-zigzag relation quotient down by the vertex idempotent at `j` on the left and at `i` on the
-right gives zero when `i ≠ j` are not joined by an edge. -/
+/-- *The corner between two distinct nonadjacent vertices vanishes.* Cutting any element of a
+skew-zigzag relation quotient down by the vertex idempotent at {lean}`j` on the left and at
+{lean}`i` on the right gives zero when $`i \ne j` are not joined by an edge. -/
 @[simp]
 theorem skewZigzagMk_vertexIdempotent_mul_mul_vertexIdempotent_eq_zero {i j : V} (hij : i ≠ j)
     (h : ¬G.Adj i j) (z : skewZigzagQuotient k G c) :
@@ -694,8 +700,8 @@ end Basis
 
 /-! ### The dimension and the comparison with the ordinary quotient -/
 
-/-- **The dimension of a skew-zigzag relation quotient.** A finite simple graph with no isolated
-vertex has `dim = 2|V| + 2|E|` for every skew parameter, as in the ordinary case. -/
+/-- *The dimension of a skew-zigzag relation quotient.* A finite simple graph with no isolated
+vertex has $`\dim = 2|V| + 2|E|` for every skew parameter, as in the ordinary case. -/
 theorem finrank_skewZigzagQuotient [Nontrivial k] [Fintype V] [DecidableRel G.Adj]
     (hns : ∀ i : V, ∃ j, G.Adj i j) :
     Module.finrank k (skewZigzagQuotient k G c)
@@ -706,7 +712,7 @@ theorem finrank_skewZigzagQuotient [Nontrivial k] [Fintype V] [DecidableRel G.Ad
   simp only [ZigzagBasisIndex, Fintype.card_sum, G.dart_card_eq_twice_card_edges]
   ring
 
-/-- **The dimension of a skew-zigzag quotient of a preconnected graph.** -/
+/-- *The dimension of a skew-zigzag quotient of a preconnected graph.* -/
 theorem finrank_skewZigzagQuotient_of_preconnected [Nontrivial k] [Fintype V] [Nontrivial V]
     [DecidableRel G.Adj] (hconn : G.Preconnected) :
     Module.finrank k (skewZigzagQuotient k G c)
@@ -718,7 +724,7 @@ section Equiv
 
 variable [Finite V] (t : ∀ i : V, {j : V // G.Adj i j})
 
-/-- **A skew-zigzag relation quotient is a linear twist of the ordinary one**: the linear
+/-- *A skew-zigzag relation quotient is a linear twist of the ordinary one*: the linear
 isomorphism matching the two vertex, arrow and volume bases. This constructs an isomorphism of the
 underlying modules only; no algebra equivalence is constructed here. -/
 noncomputable def skewZigzagQuotientLinearEquiv :

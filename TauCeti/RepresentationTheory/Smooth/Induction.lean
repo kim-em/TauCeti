@@ -9,62 +9,72 @@ public import TauCeti.RepresentationTheory.Coinduced
 public import TauCeti.RepresentationTheory.Smooth.Category
 public import TauCeti.RepresentationTheory.Smooth.Res
 import TauCeti.RepresentationTheory.Coinduced.Spherical
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth induction and Frobenius reciprocity
 
-Let `G` be a topological group, `H` a subgroup of `G` and `σ` a smooth representation of `H` over
-a ring `A`. The *smooth induction* `Ind_H^G σ` is the smooth part of Mathlib's
-algebraic coinduction `Representation.coind H.subtype σ`: the functions `f : G → V` with
-`f (h * g) = σ h (f g)` for `h ∈ H` that are right invariant under some open subgroup of `G`, with
-`G` acting by right translation, `(g' • f) g = f (g * g')`. No modulus character enters; this is
-unnormalized induction.
+Let $`G` be a topological group, $`H` a subgroup of $`G` and $`\sigma` a smooth representation of
+$`H` over a ring $`A`. The _smooth induction_ $`\operatorname{Ind}_H^G \sigma` is the smooth part of
+Mathlib's algebraic coinduction {name}`Representation.coind` of $`\sigma` along
+{name}`Subgroup.subtype`: the functions $`f : G \to V` with $`f(h \cdot g) = \sigma(h, f(g))` for
+$`h \in H` that are right invariant under some open subgroup of $`G`, with $`G` acting by right
+translation, $`(g' \cdot f)(g) = f(g \cdot g')`. No modulus character enters; this is unnormalized
+induction.
 
-Over a commutative ring, smooth induction satisfies **Frobenius reciprocity**: for a smooth
-representation `π` of `G`, an `H`-map `f : π|_H → σ` corresponds to the `G`-map `π → Ind_H^G σ`
-sending `v` to `g ↦ f (π g v)`, and conversely a `G`-map into `Ind_H^G σ` corresponds to its
-composite with evaluation at `1`, naturally in `π` and `σ`. This is Mathlib's reciprocity between
-restriction and coinduction in `Rep`, followed by corestriction to the smooth vectors, through
-which every map from a smooth representation factors.
+Over a commutative ring, smooth induction satisfies *Frobenius reciprocity*: for a smooth
+representation $`\pi` of $`G`, an $`H`-map $`f : \pi|_H \to \sigma` corresponds to the $`G`-map
+$`\pi \to \operatorname{Ind}_H^G \sigma` sending $`v` to $`g \mapsto f(\pi(g, v))`, and conversely a
+$`G`-map into $`\operatorname{Ind}_H^G \sigma` corresponds to its composite with evaluation at $`1`,
+naturally in $`\pi` and $`\sigma`. This is Mathlib's reciprocity between restriction and coinduction
+in {name}`Rep`, followed by corestriction to the smooth vectors, through which every map from a
+smooth representation factors.
 
-Evaluation at `1` is an `H`-map `Ind_H^G σ → σ`. It vanishes on no nonzero
-`G`-subrepresentation of `Ind_H^G σ`, since `(g • f) 1 = f g`. When `G` has a basis of open
-subgroups at `1` (a nonarchimedean group, such as a locally profinite group), it is surjective: a
-vector `v` of `σ` fixed by `H ∩ K` for an open subgroup `K` of `G` is the value at `1` of the
-function supported on `H * K` with value `σ h v` on `h * K`.
+Evaluation at $`1` is an $`H`-map $`\operatorname{Ind}_H^G \sigma \to \sigma`. It vanishes on no
+nonzero $`G`-subrepresentation of $`\operatorname{Ind}_H^G \sigma`, since $`(g \cdot f) 1 = f g`.
+When $`G` has a basis of open subgroups at $`1` (a nonarchimedean group, such as a locally profinite
+group), it is surjective: a vector $`v` of $`\sigma` fixed by $`H \cap K` for an open subgroup $`K`
+of $`G` is the value at $`1` of the function supported on $`H \cdot K` with value $`\sigma h v` on
+$`h \cdot K`.
 
 ## Main definitions
 
-* `TauCeti.SmoothRep.indFunctor A H`: smooth induction `SmoothRep A H ⥤ SmoothRep A G`, the smooth
-  part of coinduction along the inclusion of `H`. It is additive, and `A`-linear for commutative
-  `A` (`TauCeti.SmoothRep.linear_indFunctor`).
-* `TauCeti.SmoothRep.resIndHomEquiv π σ`: Frobenius reciprocity
-  `Hom_H(π|_H, σ) ≃ Hom_G(π, Ind_H^G σ)`.
-* `TauCeti.SmoothRep.indEvalOne H σ`: evaluation at `1`, the `H`-map `Ind_H^G σ → σ`.
-* `TauCeti.SmoothRep.resIndAdjunction A H`: Frobenius reciprocity as the adjunction
-  `Res_H^G ⊣ Ind_H^G`, whose counit is evaluation at `1`
-  (`TauCeti.SmoothRep.resIndAdjunction_counit_app_hom`).
+* {forward}`TauCeti.SmoothRep.indFunctor` $`A` $`H`: smooth induction a functor from
+  $`\operatorname{SmoothRep}(A, H)` to $`\operatorname{SmoothRep}(A, G)`, the smooth part of
+  coinduction along the inclusion of $`H`. It is additive, and $`A`-linear for commutative $`A`
+  ({forward}`TauCeti.SmoothRep.linear_indFunctor`).
+* {forward}`TauCeti.SmoothRep.resIndHomEquiv` applied to π and σ: Frobenius reciprocity
+  $`\operatorname{Hom}_H(\pi|_H, \sigma) \simeq \operatorname{Hom}_G(\pi, \operatorname{Ind}_H^G \sigma)`.
+* {forward}`TauCeti.SmoothRep.indEvalOne` applied to H and σ: evaluation at $`1`, the $`H`-map
+  $`\operatorname{Ind}_H^G \sigma \to \sigma`.
+* {forward}`TauCeti.SmoothRep.resIndAdjunction` $`A` $`H`: Frobenius reciprocity as the adjunction
+  $`\operatorname{Res}_H^G \dashv \operatorname{Ind}_H^G`, whose counit is evaluation at $`1`
+  ({forward}`TauCeti.SmoothRep.resIndAdjunction_counit_app_hom`).
 
 ## Main results
 
-* `TauCeti.SmoothRep.resIndHomEquiv_apply_hom_hom_apply_val_val` and
-  `TauCeti.SmoothRep.resIndHomEquiv_symm_apply`: the two directions of Frobenius reciprocity,
-  `f ↦ (v ↦ (g ↦ f (π g v)))` and composition with evaluation at `1`.
-* `TauCeti.SmoothRep.hom_hom_apply_val_val_eq_hom_hom_ρ_apply_val_val_one`: a morphism to
-  `Ind_H^G σ` is determined by its values at `1`.
-* `TauCeti.SmoothRep.resIndHomEquiv_symm_comp` and `TauCeti.SmoothRep.resIndHomEquiv_comp`:
-  naturality of Frobenius reciprocity in `π` and in `σ`.
-* `TauCeti.SmoothRep.eq_bot_of_forall_mem_indEvalOne_eq_zero`: evaluation at `1` vanishes on no
-  nonzero subrepresentation of `Ind_H^G σ`.
-* `Representation.exists_mem_smoothVectors_coind_val_one_eq` and
-  `TauCeti.SmoothRep.indEvalOne_surjective`: for a nonarchimedean group, evaluation at `1` is
-  surjective.
+* {forward}`TauCeti.SmoothRep.resIndHomEquiv_apply_hom_hom_apply_val_val` and
+  {forward}`TauCeti.SmoothRep.resIndHomEquiv_symm_apply`: the two directions of Frobenius
+  reciprocity, $`f \mapsto (v \mapsto (g \mapsto f(\pi(g, v))))` and composition with evaluation at
+  $`1`.
+* {forward}`TauCeti.SmoothRep.hom_hom_apply_val_val_eq_hom_hom_ρ_apply_val_val_one`: a morphism to
+  $`\operatorname{Ind}_H^G \sigma` is determined by its values at $`1`.
+* {forward}`TauCeti.SmoothRep.resIndHomEquiv_symm_comp` and
+  {forward}`TauCeti.SmoothRep.resIndHomEquiv_comp`: naturality of Frobenius reciprocity in $`\pi`
+  and in $`\sigma`.
+* {forward}`TauCeti.SmoothRep.eq_bot_of_forall_mem_indEvalOne_eq_zero`: evaluation at $`1` vanishes
+  on no nonzero subrepresentation of $`\operatorname{Ind}_H^G \sigma`.
+* {forward}`Representation.exists_mem_smoothVectors_coind_val_one_eq` and
+  {forward}`TauCeti.SmoothRep.indEvalOne_surjective`: for a nonarchimedean group, evaluation at $`1`
+  is surjective.
 
 ## References
 
 * W. Casselman, *Introduction to the theory of admissible representations of p-adic reductive
   groups*, §2.4, Theorem 2.4.1.
-* C. Bushnell and G. Henniart, *The local Langlands conjecture for GL(2)*, §2.4.
+* C. Bushnell and G. Henniart, _The local Langlands conjecture for GL(2)_, §2.4.
 -/
 
 public section
@@ -80,10 +90,11 @@ section Surjective
 
 variable [TopologicalSpace G] [NonarchimedeanGroup G]
 
-/-- **Evaluation at `1` on smooth coinduction is surjective onto the smooth vectors.** If `G` is
-nonarchimedean and the stabilizer of `v` in `H` is open, then `v` is the value at `1` of a smooth
-vector of the coinduction from `H`: the function supported on `H * K`, with value `σ h v` on
-`h * K`, for an open subgroup `K` of `G` with `H ∩ K` fixing `v`. -/
+/-- *Evaluation at $`1` on smooth coinduction is surjective onto the smooth vectors.* If {lean}`G`
+is nonarchimedean and the stabilizer of {lean}`v` in {lean}`H` is open, then {lean}`v` is the value
+at $`1` of a smooth vector of the coinduction from {lean}`H`: the function supported on
+$`H \cdot K`, with value $`\sigma h v` on $`h \cdot K`, for an open subgroup $`K` of {lean}`G` with
+$`H \cap K` fixing {lean}`v`. -/
 theorem exists_mem_smoothVectors_coind_val_one_eq {v : V}
     (hv : IsOpen (σ.stabilizer v : Set H)) :
     ∃ f ∈ (σ.coind H.subtype).smoothVectors, f.val 1 = v := by
@@ -114,10 +125,10 @@ section Induction
 
 variable (A : Type u) [Ring A] (H : Subgroup G)
 
-/-- **Smooth induction** `Ind_H^G`, the functor `SmoothRep A H ⥤ SmoothRep A G` taking a smooth
-representation `σ` of `H` to the smooth part of its coinduction to `G`: the left
-`H`-covariant functions `G → σ` with open stabilizer under right translation. On morphisms it is
-postcomposition. -/
+/-- *Smooth induction* $`\operatorname{Ind}_H^G`, the functor {lean}`SmoothRep A H ⥤ SmoothRep A G`
+taking a smooth representation $`\sigma` of {lean}`H` to the smooth part of its coinduction to
+{lean}`G`: the left {lean}`H`-covariant functions $`G \to \sigma` with open stabilizer under right
+translation. On morphisms it is postcomposition. -/
 -- An abbreviation, so that the object reduces to the smooth vectors of coinduction.
 noncomputable abbrev indFunctor : SmoothRep.{max v w} A H ⥤ SmoothRep.{max v w} A G where
   obj X := SmoothRep.of (V := (X.obj.ρ.coind H.subtype).smoothVectors.toSubmodule)
@@ -147,14 +158,15 @@ theorem indFunctor_obj_ρ_apply_val_val (X : SmoothRep.{max v w} A H) (g : G)
     (f : ((indFunctor A H).obj X).obj) (x : G) :
     ((((indFunctor A H).obj X).obj.ρ g) f).val.val x = f.val.val (x * g) := (rfl)
 
-/-- A morphism `φ` to a smooth induction is determined by its values at `1`: the value of `φ x` at
-`g` is the value of `φ (π g x)` at `1`. -/
+/-- A morphism {lean}`φ` to a smooth induction is determined by its values at $`1`: the value of
+{lean}`φ x` at {lean}`g` is the value of $`\varphi(\pi(g, x))` at $`1`. -/
 theorem hom_hom_apply_val_val_eq_hom_hom_ρ_apply_val_val_one {X : SmoothRep.{max v w} A G}
     {Y : SmoothRep.{max v w} A H} (φ : X ⟶ (indFunctor A H).obj Y) (x : X.obj) (g : G) :
     (φ.hom.hom x).val.val g = (φ.hom.hom (X.obj.ρ g x)).val.val 1 := by
   rw [Rep.hom_comm_apply, indFunctor_obj_ρ_apply_val_val, one_mul]
 
-/-- Two vectors of `Ind_H^G σ` are equal if they are equal as functions on `G`. -/
+/-- Two vectors of $`\operatorname{Ind}_H^G \sigma` are equal if they are equal as functions on
+{lean}`G`. -/
 @[ext]
 theorem indFunctor_obj_ext {X : SmoothRep.{max v w} A H} {f f' : ((indFunctor A H).obj X).obj}
     (h : ∀ g, f.val.val g = f'.val.val g) : f = f' :=
@@ -174,8 +186,9 @@ instance additive_indFunctor : (indFunctor.{u, v, w} A H).Additive where
     simp [h, Rep.add_hom]
 
 variable {A} in
-/-- **Evaluation at `1`**, the `H`-map `Ind_H^G σ → σ`. Over a commutative ring it corresponds to
-the identity of `Ind_H^G σ` under Frobenius reciprocity (`resIndHomEquiv_symm_apply`). -/
+/-- *Evaluation at $`1`*, the {lean}`H`-map $`\operatorname{Ind}_H^G \sigma \to \sigma`. Over a
+commutative ring it corresponds to the identity of $`\operatorname{Ind}_H^G \sigma` under Frobenius
+reciprocity ({forward}`resIndHomEquiv_symm_apply`). -/
 noncomputable def indEvalOne (Y : SmoothRep.{max v w} A H) :
     Rep.res H.subtype ((indFunctor A H).obj Y).obj ⟶ Y.obj :=
   Rep.ofHom ⟨LinearMap.proj 1 ∘ₗ (Y.obj.ρ.coindV H.subtype).subtype ∘ₗ
@@ -185,12 +198,13 @@ noncomputable def indEvalOne (Y : SmoothRep.{max v w} A H) :
 
 variable {A H}
 
-/-- Evaluation at `1` sends `f` to `f 1`. -/
+/-- Evaluation at $`1` sends {lean}`f` to $`f(1)`. -/
 theorem indEvalOne_hom_apply (Y : SmoothRep.{max v w} A H)
     (f : ((indFunctor A H).obj Y).obj) : (indEvalOne H Y).hom f = f.val.val 1 :=
   (rfl)
 
-/-- **Evaluation at `1` is nonzero on every nonzero subrepresentation of `Ind_H^G σ`.** -/
+/-- *Evaluation at $`1` is nonzero on every nonzero subrepresentation of
+$`\operatorname{Ind}_H^G \sigma`.* -/
 theorem eq_bot_of_forall_mem_indEvalOne_eq_zero (Y : SmoothRep.{max v w} A H)
     (P : Subrepresentation ((indFunctor A H).obj Y).obj.ρ)
     (hP : ∀ f ∈ P, (indEvalOne H Y).hom f = 0) : P = ⊥ := by
@@ -203,7 +217,8 @@ theorem eq_bot_of_forall_mem_indEvalOne_eq_zero (Y : SmoothRep.{max v w} A H)
   rw [indEvalOne_hom_apply, indFunctor_obj_ρ_apply_val_val, one_mul] at h
   simpa using h
 
-/-- **Evaluation at `1` on `Ind_H^G σ` is surjective** when `G` is nonarchimedean. -/
+/-- *Evaluation at $`1` on $`\operatorname{Ind}_H^G \sigma` is surjective* when {lean}`G` is
+nonarchimedean. -/
 theorem indEvalOne_surjective [NonarchimedeanGroup G] (Y : SmoothRep.{max v w} A H) :
     Function.Surjective (indEvalOne H Y).hom := fun v ↦ by
   obtain ⟨f, hf, hf1⟩ := Y.obj.ρ.exists_mem_smoothVectors_coind_val_one_eq
@@ -229,33 +244,36 @@ instance linear_indFunctor : (indFunctor.{u, v, w} A H).Linear A where
 
 variable {A H}
 
-/-- **Frobenius reciprocity for smooth induction.** For a smooth representation `π` of `G` and a
-smooth representation `σ` of `H`, an `H`-map `f : π|_H → σ` corresponds to the `G`-map
-`v ↦ (g ↦ f (π g v))` into `Ind_H^G σ`; conversely a `G`-map `F` into `Ind_H^G σ` corresponds to
-`v ↦ F v 1`. It is the restriction–coinduction reciprocity `Rep.resCoindHomEquiv`, followed by
-the adjunction `smoothPartAdjunction` between the inclusion of smooth representations and the
-smooth part. -/
+/-- *Frobenius reciprocity for smooth induction.* For a smooth representation $`\pi` of {lean}`G`
+and a smooth representation $`\sigma` of {lean}`H`, an {lean}`H`-map $`f : \pi|_H \to \sigma`
+corresponds to the {lean}`G`-map $`v \mapsto (g \mapsto f(\pi(g, v)))` into
+$`\operatorname{Ind}_H^G \sigma`; conversely a {lean}`G`-map $`F` into
+$`\operatorname{Ind}_H^G \sigma` corresponds to $`v \mapsto F v 1`. It is the
+restriction–coinduction reciprocity {name}`Rep.resCoindHomEquiv`, followed by the adjunction
+{name}`smoothPartAdjunction` between the inclusion of smooth representations and the smooth part. -/
 noncomputable def resIndHomEquiv (X : SmoothRep.{max v w} A G) (Y : SmoothRep.{max v w} A H) :
     (Rep.res H.subtype X.obj ⟶ Y.obj) ≃ (X ⟶ (indFunctor A H).obj Y) :=
   (Rep.resCoindHomEquiv.{w} H.subtype X.obj Y.obj).toEquiv.trans
     ((smoothPartAdjunction A G).homEquiv X (Rep.coind H.subtype Y.obj))
 
-/-- Frobenius reciprocity sends an `H`-map `f : π|_H → σ` to `v ↦ (g ↦ f (π g v))`. -/
+/-- Frobenius reciprocity sends an {lean}`H`-map $`f : \pi|_H \to \sigma` to
+$`v \mapsto (g \mapsto f(\pi(g, v)))`.
+-/
 theorem resIndHomEquiv_apply_hom_hom_apply_val_val {X : SmoothRep.{max v w} A G}
     {Y : SmoothRep.{max v w} A H} (f : Rep.res H.subtype X.obj ⟶ Y.obj) (x : X.obj) (g : G) :
     ((resIndHomEquiv X Y f).hom.hom x).val.val g = f.hom (X.obj.ρ g x) := by
   rw [resIndHomEquiv, Equiv.trans_apply, Adjunction.homEquiv_unit]
   simp [Rep.resCoindHomEquiv_apply.{w}, Rep.resCoindToHom_hom_apply_coe.{u, v, v, w}]
 
-/-- Inverse Frobenius reciprocity evaluates at `1`: a `G`-map `F : π → Ind_H^G σ` corresponds
-to the `H`-map `v ↦ F v 1`. -/
+/-- Inverse Frobenius reciprocity evaluates at $`1`: a {lean}`G`-map
+$`F : \pi \to \operatorname{Ind}_H^G \sigma` corresponds to the {lean}`H`-map $`v \mapsto F v 1`. -/
 theorem resIndHomEquiv_symm_apply_hom_apply {X : SmoothRep.{max v w} A G}
     {Y : SmoothRep.{max v w} A H} (F : X ⟶ (indFunctor A H).obj Y) (x : X.obj) :
     ((resIndHomEquiv X Y).symm F).hom x = (F.hom.hom x).val.val 1 := by
   rw [resIndHomEquiv, Equiv.symm_trans_apply, Adjunction.homEquiv_counit]
   simp
 
-/-- Frobenius reciprocity is natural in the representation `π` of `G`. -/
+/-- Frobenius reciprocity is natural in the representation $`\pi` of {lean}`G`. -/
 theorem resIndHomEquiv_symm_comp {X' X : SmoothRep.{max v w} A G} {Y : SmoothRep.{max v w} A H}
     (f : X' ⟶ X) (F : X ⟶ (indFunctor A H).obj Y) :
     (resIndHomEquiv X' Y).symm (f ≫ F) =
@@ -264,7 +282,7 @@ theorem resIndHomEquiv_symm_comp {X' X : SmoothRep.{max v w} A G} {Y : SmoothRep
     Adjunction.homEquiv_naturality_left_symm]
   exact (Rep.resCoindAdjunction.{w} A H.subtype).homEquiv_naturality_left_symm _ _
 
-/-- Frobenius reciprocity is natural in the representation `σ` of `H`. -/
+/-- Frobenius reciprocity is natural in the representation $`\sigma` of {lean}`H`. -/
 theorem resIndHomEquiv_comp {X : SmoothRep.{max v w} A G} {Y Y' : SmoothRep.{max v w} A H}
     (f : Rep.res H.subtype X.obj ⟶ Y.obj) (g : Y ⟶ Y') :
     resIndHomEquiv X Y' (f ≫ g.hom) = resIndHomEquiv X Y f ≫ (indFunctor A H).map g := by
@@ -277,7 +295,7 @@ theorem resIndHomEquiv_comp {X : SmoothRep.{max v w} A G} {Y Y' : SmoothRep.{max
   ext
   simp
 
-/-- Inverse Frobenius reciprocity is composition with evaluation at `1`. -/
+/-- Inverse Frobenius reciprocity is composition with evaluation at $`1`. -/
 theorem resIndHomEquiv_symm_apply {X : SmoothRep.{max v w} A G} {Y : SmoothRep.{max v w} A H}
     (F : X ⟶ (indFunctor A H).obj Y) :
     (resIndHomEquiv X Y).symm F = Rep.resMap H.subtype F.hom ≫ indEvalOne H Y := by
@@ -285,9 +303,10 @@ theorem resIndHomEquiv_symm_apply {X : SmoothRep.{max v w} A G} {Y : SmoothRep.{
   exact resIndHomEquiv_symm_apply_hom_apply F x
 
 variable (A H) in
-/-- **Frobenius reciprocity for smooth induction**, as an adjunction: restriction from `G` to `H`
-is left adjoint to smooth induction `Ind_H^G : SmoothRep A H ⥤ SmoothRep A G`. Its bijection on
-morphisms is `resIndHomEquiv` (`resIndAdjunction_homEquiv_apply`). -/
+/-- *Frobenius reciprocity for smooth induction*, as an adjunction: restriction from {lean}`G` to
+{lean}`H` is left adjoint to smooth induction $`\operatorname{Ind}_H^G` :
+{lean}`SmoothRep A H ⥤ SmoothRep A G`. Its bijection on morphisms is {name}`resIndHomEquiv`
+({forward}`resIndAdjunction_homEquiv_apply`). -/
 noncomputable def resIndAdjunction :
     resFunctor A (⟨H.subtype, continuous_subtypeVal⟩ : H →ₜ* G) ⊣ indFunctor.{u, v, w} A H :=
   Adjunction.mkOfHomEquiv
@@ -295,7 +314,7 @@ noncomputable def resIndAdjunction :
       homEquiv_naturality_left_symm f g := ObjectProperty.hom_ext _ (resIndHomEquiv_symm_comp f g)
       homEquiv_naturality_right f g := resIndHomEquiv_comp f.hom g }
 
-/-- The bijection on morphisms of `resIndAdjunction` is `resIndHomEquiv`. -/
+/-- The bijection on morphisms of {name}`resIndAdjunction` is {name}`resIndHomEquiv`. -/
 @[simp]
 theorem resIndAdjunction_homEquiv_apply {X : SmoothRep.{max v w} A G}
     {Y : SmoothRep.{max v w} A H}
@@ -305,8 +324,8 @@ theorem resIndAdjunction_homEquiv_apply {X : SmoothRep.{max v w} A G}
   exact (Equiv.trans_apply _ _ f).trans (congrArg _
     (((ObjectProperty.fullyFaithfulι _).homEquiv_apply f).trans (ObjectProperty.ι_map _)))
 
-/-- The inverse bijection on morphisms of `resIndAdjunction` is the inverse of
-`resIndHomEquiv`. -/
+/-- The inverse bijection on morphisms of {name}`resIndAdjunction` is the inverse of
+{name}`resIndHomEquiv`. -/
 @[simp]
 theorem resIndAdjunction_homEquiv_symm_apply_hom {X : SmoothRep.{max v w} A G}
     {Y : SmoothRep.{max v w} A H} (F : X ⟶ (indFunctor A H).obj Y) :
@@ -314,7 +333,7 @@ theorem resIndAdjunction_homEquiv_symm_apply_hom {X : SmoothRep.{max v w} A G}
   apply (resIndHomEquiv X Y).injective
   rw [← resIndAdjunction_homEquiv_apply, Equiv.apply_symm_apply, Equiv.apply_symm_apply]
 
-/-- The counit of `resIndAdjunction` is evaluation at `1`. -/
+/-- The counit of {name}`resIndAdjunction` is evaluation at $`1`. -/
 @[simp]
 theorem resIndAdjunction_counit_app_hom (Y : SmoothRep.{max v w} A H) :
     ((resIndAdjunction A H).counit.app Y).hom = indEvalOne H Y := by
@@ -322,7 +341,7 @@ theorem resIndAdjunction_counit_app_hom (Y : SmoothRep.{max v w} A H) :
   ext x
   exact resIndHomEquiv_symm_apply_hom_apply (𝟙 _) x
 
-/-- The counit of `resIndAdjunction` sends `f` to `f 1`. -/
+/-- The counit of {name}`resIndAdjunction` sends {lean}`f` to $`f(1)`. -/
 theorem resIndAdjunction_counit_app_hom_hom_apply (Y : SmoothRep.{max v w} A H)
     (f : ((indFunctor A H).obj Y).obj) :
     ((resIndAdjunction A H).counit.app Y).hom.hom f = f.val.val 1 := by

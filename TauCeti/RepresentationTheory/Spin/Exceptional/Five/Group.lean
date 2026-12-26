@@ -13,23 +13,25 @@ import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Conjugation
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.InnerAut
 import TauCeti.RepresentationTheory.Spin.OddStructure
 
+set_option doc.verso true
+
 /-!
 # The five-dimensional Spin group and its standard representation
 
-For a five-dimensional quadratic space with polarization data over a field with `2 ≠ 0`, the
-even Clifford algebra acts faithfully on the four-dimensional spinor module. Clifford reversal is
-a symplectic involution, identifying the Spin group with `Sp₄`. The matrix model supplied by the
-symplectic involution need not use the Fock basis, but Skolem–Noether conjugates it to that basis.
-The inverse conjugating matrix then identifies the spin representation with the standard
-representation of `Sp₄`.
-Over a separably closed field with `2 ≠ 0`, every nondegenerate five-dimensional quadratic space
-admits polarization data via `SpinPolarizationData.ofNondegenerate`, so its spin representation is
-the standard representation of `Sp₄`.
+For a five-dimensional quadratic space with polarization data over a field with $`2 \ne 0`, the even
+Clifford algebra acts faithfully on the four-dimensional spinor module. Clifford reversal is a
+symplectic involution, identifying the Spin group with $`\operatorname{Sp}_4`. The matrix model
+supplied by the symplectic involution need not use the Fock basis, but Skolem–Noether conjugates it
+to that basis. The inverse conjugating matrix then identifies the spin representation with the
+standard representation of $`\operatorname{Sp}_4`. Over a separably closed field with $`2 \ne 0`,
+every nondegenerate five-dimensional quadratic space admits polarization data via
+{name (full := TauCeti.SpinPolarizationData.ofNondegenerate)}`SpinPolarizationData.ofNondegenerate`,
+so its spin representation is the standard representation of $`\operatorname{Sp}_4`.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, Lecture 20.
-* M.-A. Knus and M. Ojanguren, *Théorie de la descente et algèbres d'Azumaya*, Chapter IV.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, Lecture 20.
+* M.-A. Knus and M. Ojanguren, _Théorie de la descente et algèbres d'Azumaya_, Chapter IV.
 -/
 
 public section
@@ -73,9 +75,9 @@ private theorem equivFun_spinRep_apply [NeZero (2 : K)]
   simpa only [spinFiveEquivMatrix, Matrix.mulVecLin_apply, LinearEquiv.coe_toLinearMap] using
     haction
 
-/-- For a five-dimensional quadratic space with polarization data over a field with `2 ≠ 0`,
-there is an equivalence from its Spin group to `Sp₄` under which the spin representation is the
-standard four-dimensional representation. -/
+/-- For a five-dimensional quadratic space with polarization data over a field with $`2 \ne 0`,
+there is an equivalence from its Spin group to $`\operatorname{Sp}_4` under which the spin
+representation is the standard four-dimensional representation. -/
 theorem
     exists_spinGroup_mulEquiv_symplecticGroup_and_spinRep_equiv_stdSymplecticRep_of_finrank_eq_five
     [NeZero (2 : K)] (P : SpinPolarizationData Q) (hV : finrank K V = 5) :
@@ -128,7 +130,7 @@ theorem
 
 /-- A nondegenerate five-dimensional quadratic space over a separably closed field of
 characteristic different from two admits polarization data identifying its Spin group with
-`Sp₄`, under which the spin representation is standard. -/
+$`\operatorname{Sp}_4`, under which the spin representation is standard. -/
 theorem
     exists_spinGroup_mulEquiv_symplecticGroup_and_spinRep_equiv_stdSymplecticRep_of_isSepClosed
     [NeZero (2 : K)] [IsSepClosed K] (hQ : Q.Nondegenerate) (hV : finrank K V = 5) :

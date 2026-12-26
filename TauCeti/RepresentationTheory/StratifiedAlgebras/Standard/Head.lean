@@ -8,10 +8,12 @@ module
 public import TauCeti.RepresentationTheory.StratifiedAlgebras.Standard.Support
 import TauCeti.CategoryTheory.Abelian.Projective.Cover
 
+set_option doc.verso true
+
 /-!
 # Simple heads of standard modules
 
-At each label `i` satisfying `i ≤ i`, the standard module has a simple head with the same
+At each label $`i` satisfying $`i \le i`, the standard module has a simple head with the same
 label. Its head map is an essential epimorphism with kernel the Jacobson radical.
 Consequently these standards are indecomposable and have distinct isomorphism classes.
 Every map from a standard to a differently labelled simple vanishes.
@@ -23,9 +25,9 @@ to diagonal multiplicity one.
 
 ## References
 
-* V. Dlab and C. M. Ringel,
-  [The module theoretical approach to quasi-hereditary algebras](https://www.math.uni-bielefeld.de/~ringel/opus/good-d-r.pdf),
-  Lemma 1.1. The simple-head property here holds for labelled covers over an arbitrary ring.
+* V. Dlab and C. M. Ringel, [The module theoretical approach to quasi-hereditary
+  algebras](https://www.math.uni-bielefeld.de/~ringel/opus/good-d-r.pdf), Lemma 1.1. The simple-head
+  property here holds for labelled covers over an arbitrary ring.
 -/
 
 public section
@@ -58,7 +60,7 @@ theorem hom_standardQuotient_simple_eq_zero {j : I} (hne : i ≠ j)
 
 variable (hi : i ≤ i)
 
-/-- The map from the standard module at `i` to the simple with the same label. -/
+/-- The map from the standard module at {lean}`i` to the simple with the same label. -/
 noncomputable def standardHead : standardQuotient D.P i ⟶ D.L i :=
   standardQuotientLift D.P i (D.L i)
     ((D.supportedOn_iff _ _).1 ((D.supportedOn_simple_iff {j | j ≤ i} i).2 hi))
@@ -157,7 +159,7 @@ theorem mkQ_standardHeadIso_hom :
   simp [standardHeadIso]
 
 include hi in
-/-- The standard module at a label `i` satisfying `i ≤ i` is indecomposable. -/
+/-- The standard module at a label {lean}`i` satisfying $`i \le i` is indecomposable. -/
 theorem isIndecomposableModule_standardQuotient :
     IsIndecomposableModule R (standardQuotient D.P i) :=
   isIndecomposableModule_of_isSuperfluous_ker
@@ -175,8 +177,8 @@ theorem isZero_standardQuotient_iff : IsZero (standardQuotient D.P i) ↔ ¬ i �
       (hom_standardQuotient_eq_zero D.P i i h _)
 
 include hi in
-/-- A standard at a label `i` satisfying `i ≤ i` determines its label up to equality.
-Any isomorphic standard is also nonzero, so its label satisfies `j ≤ j` as well. -/
+/-- A standard at a label {lean}`i` satisfying $`i \le i` determines its label up to equality.
+Any isomorphic standard is also nonzero, so its label satisfies $`j \le j` as well. -/
 @[simp]
 theorem nonempty_iso_standardQuotient_iff (j : I) :
     Nonempty (standardQuotient D.P i ≅ standardQuotient D.P j) ↔ i = j := by

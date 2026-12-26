@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.Subalgebra.Center.Basic
 public import TauCeti.Combinatorics.SimpleGraph.Connectivity.Connected
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Skew.Multiplication
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The centre of a skew-zigzag algebra
@@ -25,20 +28,22 @@ along its edge.
 
 ## Main results
 
-* `TauCeti.mem_center_of_commute_vertexIdempotent_ofArrow`: commuting with the vertex idempotents
-  and the arrows is enough to be central.
-* `TauCeti.skewZigzagVolume_mem_center`: every volume class is central, along any incident edge.
-* `TauCeti.mem_center_skewZigzagQuotient_iff`: characterizes all central elements.
-* `TauCeti.skewZigzagCenterBasis`: the unit and chosen volume classes form a basis of the centre.
-* `TauCeti.finrank_center_skewZigzagQuotient`: over a nontrivial coefficient ring, the centre has
-  dimension `|V| + 1`.
+* {forward}`TauCeti.mem_center_of_commute_vertexIdempotent_ofArrow`: commuting with the vertex
+  idempotents and the arrows is enough to be central.
+* {forward}`TauCeti.skewZigzagVolume_mem_center`: every volume class is central, along any incident
+  edge.
+* {forward}`TauCeti.mem_center_skewZigzagQuotient_iff`: characterizes all central elements.
+* {forward}`TauCeti.skewZigzagCenterBasis`: the unit and chosen volume classes form a basis of the
+  centre.
+* {forward}`TauCeti.finrank_center_skewZigzagQuotient`: over a nontrivial coefficient ring, the
+  centre has dimension $`|V| + 1`.
 
 ## References
 
-See C. Couture, *Skew-Zigzag Algebras*, Sections 3 and 4,
-https://arxiv.org/abs/1509.08405. The proof follows the ordinary zigzag-centre calculation already
-formalized in `TauCeti.RepresentationTheory.Quiver.Zigzag.Center`, with the parameter-dependent
-volume basis from `TauCeti.RepresentationTheory.Quiver.Zigzag.Skew.Basis`.
+See C. Couture, _Skew-Zigzag Algebras_, Sections 3 and 4, https://arxiv.org/abs/1509.08405. The
+proof follows the ordinary zigzag-centre calculation already formalized in
+{module -checked}`TauCeti.RepresentationTheory.Quiver.Zigzag.Center`, with the parameter-dependent
+volume basis from {module}`TauCeti.RepresentationTheory.Quiver.Zigzag.Skew.Basis`.
 -/
 
 public section
@@ -97,7 +102,7 @@ private theorem smul_skewZigzagBasisFun_eq_zero
 
 /-! ### The volume classes are central -/
 
-/-- **The volume class of a vertex is central, whichever incident edge it is taken along.** The
+/-- *The volume class of a vertex is central, whichever incident edge it is taken along.* The
 idempotent at its base is a two-sided unit for it, the other idempotents kill it on both sides, and
 the arrows annihilate it on both sides. -/
 @[simp]
@@ -166,8 +171,8 @@ private theorem ofArrow_mul_sum_smul_vertexIdempotent [Fintype V] (f : V → k) 
   · intro hj
     exact absurd (Finset.mem_univ d.fst) hj
 
-/-- **A combination of vertex idempotents whose coefficients are constant along the edges is
-central.** An arrow sees the coefficient at its head on one side and the coefficient at its tail on
+/-- *A combination of vertex idempotents whose coefficients are constant along the edges is
+central.* An arrow sees the coefficient at its head on one side and the coefficient at its tail on
 the other, and an idempotent sees the coefficient at its own vertex on both sides. -/
 theorem sum_smul_skewZigzagMk_vertexIdempotent_mem_center [Fintype V] (f : V → k)
     (hf : ∀ ⦃i j : V⦄, G.Adj i j → f i = f j) :
@@ -178,10 +183,9 @@ theorem sum_smul_skewZigzagMk_vertexIdempotent_mem_center [Fintype V] (f : V →
       vertexIdempotent_mul_sum_smul_vertexIdempotent]
   · rw [sum_smul_vertexIdempotent_mul_ofArrow, ofArrow_mul_sum_smul_vertexIdempotent, hf d.adj]
 
-/-- **A combination of vertex idempotents is central exactly when its coefficients are constant
-along the edges.** The converse of
-`TauCeti.sum_smul_skewZigzagMk_vertexIdempotent_mem_center` needs the arrows to be independent,
-hence the hypothesis that no vertex is isolated. -/
+/-- *A combination of vertex idempotents is central exactly when its coefficients are constant along
+the edges.* The converse of {name}`TauCeti.sum_smul_skewZigzagMk_vertexIdempotent_mem_center` needs
+the arrows to be independent, hence the hypothesis that no vertex is isolated. -/
 @[simp]
 theorem sum_smul_skewZigzagMk_vertexIdempotent_mem_center_iff [Fintype V]
     (hns : ∀ i : V, ∃ j, G.Adj i j) (f : V → k) :
@@ -211,7 +215,7 @@ private theorem one_eq_sum_skewZigzagMk_vertexIdempotent [Fintype V] :
     (fun v : DoubledQuiver G => skewZigzagMk k G c (vertexIdempotent k v))
     fun i => by rw [vertexEquiv_apply]).symm
 
-/-- **A diagonal corner is spanned by the idempotent and the volume class of its vertex.** An
+/-- *A diagonal corner is spanned by the idempotent and the volume class of its vertex.* An
 arrow has distinct endpoints, so it does not survive a corner, and the idempotents away from the
 corner vertex are killed on one side or the other. -/
 private theorem corner_mem_span (i : V) (y : skewZigzagQuotient k G c) :
@@ -250,9 +254,9 @@ private theorem corner_mem_span (i : V) (y : skewZigzagQuotient k G c) :
   | add x y _ _ hx hy => rw [mul_add, add_mul]; exact Submodule.add_mem _ hx hy
   | smul c x _ hx => rw [mul_smul_comm, smul_mul_assoc]; exact Submodule.smul_mem _ _ hx
 
-/-- **A central element is the sum of its diagonal corners.** An off-diagonal corner
-`e_i * z * e_j` of a central element is `z * e_i * e_j`, and distinct vertex idempotents are
-orthogonal. -/
+/-- *A central element is the sum of its diagonal corners.* An off-diagonal corner
+$`e_i \cdot z \cdot e_j` of a central element is $`z \cdot e_i \cdot e_j`, and distinct vertex
+idempotents are orthogonal. -/
 private theorem sum_corner_eq_self [Fintype V] {z : skewZigzagQuotient k G c}
     (hz : z ∈ Subalgebra.center k (skewZigzagQuotient k G c)) :
     ∑ i, skewZigzagMk k G c (vertexIdempotent k (vertex G i)) * z
@@ -279,7 +283,7 @@ private theorem sum_corner_eq_self [Fintype V] {z : skewZigzagQuotient k G c}
 
 /-! ### The centre -/
 
-/-- **The centre of a skew-zigzag algebra.** For a finite simple graph with no isolated vertex, an
+/-- *The centre of a skew-zigzag algebra.* For a finite simple graph with no isolated vertex, an
 element is central exactly when it is the sum of a combination of vertex idempotents whose
 coefficients are constant along the edges and a combination of volume classes. -/
 theorem mem_center_skewZigzagQuotient_iff [Fintype V] (t : ∀ i : V, {j : V // G.Adj i j})
@@ -318,8 +322,8 @@ theorem mem_center_skewZigzagQuotient_iff [Fintype V] (t : ∀ i : V, {j : V // 
 
 /-! ### The centre of a connected zigzag algebra -/
 
-/-- The family consisting of the unit and one volume class per vertex, indexed by `Option V`. For
-a connected graph it is a basis of the centre: the unit takes the place of the sum of the vertex
+/-- The family consisting of the unit and one volume class per vertex, indexed by {lean}`Option V`.
+For a connected graph it is a basis of the centre: the unit takes the place of the sum of the vertex
 idempotents, which is, up to a scalar, the only edge-constant combination of them. -/
 noncomputable def skewZigzagCenterFun : Option V → skewZigzagQuotient k G c
   | none => 1
@@ -340,9 +344,9 @@ theorem skewZigzagCenterFun_mem_center (o : Option V) :
   | none => rw [skewZigzagCenterFun_none]; exact one_mem _
   | some i => rw [skewZigzagCenterFun_some]; exact skewZigzagVolume_mem_center k G c (t i)
 
-/-- **The unit and the volume classes span the centre of a connected skew-zigzag algebra.** The
+/-- *The unit and the volume classes span the centre of a connected skew-zigzag algebra.* The
 coefficients of a central combination of vertex idempotents are constant along the edges, hence
-constant, so that combination is a multiple of `1 = ∑ i, e_i`. -/
+constant, so that combination is a multiple of $`1 = \sum_i e_i`. -/
 theorem span_range_skewZigzagCenterFun_eq_center [Nontrivial V] (hconn : G.Preconnected) :
     Submodule.span k (Set.range (skewZigzagCenterFun k G c t))
       = Subalgebra.toSubmodule (Subalgebra.center k (skewZigzagQuotient k G c)) := by
@@ -363,9 +367,9 @@ theorem span_range_skewZigzagCenterFun_eq_center [Nontrivial V] (hconn : G.Preco
       (Submodule.sum_mem _ fun i _ =>
         Submodule.smul_mem _ _ (Submodule.subset_span ⟨some i, rfl⟩))
 
-/-- **The unit and the volume classes are independent.** Their coordinates against
-`TauCeti.skewZigzagBasis` at one fixed vertex and at the volume classes are the standard basis of
-`Option V → k`. -/
+/-- *The unit and the volume classes are independent.* Their coordinates against
+{name}`TauCeti.skewZigzagBasis` at one fixed vertex and at the volume classes are the standard basis
+of {lean}`Option V → k`. -/
 theorem linearIndependent_skewZigzagCenterFun [Nonempty V] (t : ∀ i : V, {j : V // G.Adj i j}) :
     LinearIndependent k (skewZigzagCenterFun k G c t) := by
   classical
@@ -416,7 +420,7 @@ theorem linearIndependent_skewZigzagCenterFun [Nonempty V] (t : ∀ i : V, {j : 
   rw [hfun]
   exact Module.Basis.linearIndependent _
 
-/-- **The basis of the centre of a connected skew-zigzag algebra.** For a preconnected finite simple
+/-- *The basis of the centre of a connected skew-zigzag algebra.* For a preconnected finite simple
 graph with at least two vertices the unit and the volume classes are a basis of the centre of the
 zigzag relation quotient. -/
 noncomputable def skewZigzagCenterBasis [Nontrivial V] (hconn : G.Preconnected) :
@@ -432,8 +436,8 @@ theorem skewZigzagCenterBasis_apply [Nontrivial V] (hconn : G.Preconnected) (o :
   rw [skewZigzagCenterBasis, Module.Basis.map_apply, Module.Basis.span_apply]
   rfl
 
-/-- **The dimension of the centre of a skew-zigzag algebra.** A preconnected finite simple graph
-with at least two vertices has centre of dimension `|V| + 1`: the unit, together with one volume
+/-- *The dimension of the centre of a skew-zigzag algebra.* A preconnected finite simple graph
+with at least two vertices has centre of dimension $`|V| + 1`: the unit, together with one volume
 class at each vertex. -/
 theorem finrank_center_skewZigzagQuotient [Nontrivial k] [Fintype V] [Nontrivial V]
     (hconn : G.Preconnected) :

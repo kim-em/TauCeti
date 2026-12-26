@@ -9,45 +9,49 @@ public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
 public import Mathlib.LinearAlgebra.SesquilinearForm.Orthogonal
 public import Mathlib.RepresentationTheory.Irreducible
 public import TauCeti.RepresentationTheory.Subrepresentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthogonal complements of subrepresentations
 
-For a representation `ρ` of a group `G` on an `A`-module `V` and a sesquilinear pairing
-`B : V →ₛₗ[σ₁] V →ₛₗ[σ₂] W` preserved by `ρ` up to scalars, `B (ρ g u) (ρ g v) = χ g • B u v` for
-some function `χ : G → A`, the left orthogonal complement `{w : V | ∀ v ∈ M, B w v = 0}` of a
-subrepresentation `M : Subrepresentation ρ` is again a subrepresentation of `ρ`, with underlying
-submodule `M.toSubmodule.orthogonalBilin B.flip`. The invariant case is `χ = 1`; the case of a
-form preserved up to a character `χ : G →* Aˣ` (a similitude, such as the Weil pairing on a Tate
-module, which the Galois group preserves up to the cyclotomic character) is the reason for
+For a representation $`\rho` of a group $`G` on an $`A`-module $`V` and a sesquilinear pairing
+`B : V →ₛₗ[σ₁] V →ₛₗ[σ₂] W` preserved by $`\rho` up to scalars, `B (ρ g u) (ρ g v) = χ g • B u v`
+for some function $`\chi : G \to A`, the left orthogonal complement `{w : V | ∀ v ∈ M, B w v = 0}`
+of a subrepresentation `M : Subrepresentation ρ` is again a subrepresentation of $`\rho`, with
+underlying submodule `M.toSubmodule.orthogonalBilin B.flip`. The invariant case is $`\chi = 1`; the
+case of a form preserved up to a character `χ : G →* Aˣ` (a similitude, such as the Weil pairing on
+a Tate module, which the Galois group preserves up to the cyclotomic character) is the reason for
 allowing a scalar.
 
 For a nondegenerate bilinear form on a finite-dimensional space over a field the left orthogonal
-complement of `M` has complementary dimension. Consequently, a nonzero subrepresentation of
+complement of $`M` has complementary dimension. Consequently, a nonzero subrepresentation of
 minimal dimension in a representation that is not irreducible has at most half the dimension of
 the whole space: its orthogonal complement is a nonzero subrepresentation, so it is at least as
-large as `M`. No symmetry of the form is needed.
+large as $`M`. No symmetry of the form is needed.
 
 ## Main definitions
 
-* `Subrepresentation.leftOrthogonal`: the left orthogonal complement of a subrepresentation under a
-  pairing preserved by `ρ` up to scalars, as a subrepresentation of `ρ`.
+* {forward}`Subrepresentation.leftOrthogonal`: the left orthogonal complement of a subrepresentation
+  under a pairing preserved by $`\rho` up to scalars, as a subrepresentation of $`\rho`.
 
 ## Main results
 
-* `Subrepresentation.toSubmodule_leftOrthogonal`: the underlying submodule of
+* {forward}`Subrepresentation.toSubmodule_leftOrthogonal`: the underlying submodule of
   `M.leftOrthogonal B hB` is `M.toSubmodule.orthogonalBilin B.flip`.
-* `Subrepresentation.mem_leftOrthogonal`: `w ∈ M.leftOrthogonal B hB ↔ ∀ v ∈ M, B w v = 0`.
-* `Subrepresentation.finrank_leftOrthogonal`: for a nondegenerate bilinear form, the left
-  orthogonal complement of `M` has dimension `finrank V - finrank M`.
-* `Subrepresentation.two_mul_finrank_le_finrank_of_ne_top` and
-  `Subrepresentation.two_mul_finrank_le_finrank_of_not_isIrreducible`: a nonzero subrepresentation
-  of minimal dimension, in a representation that is not irreducible, has at most half its
-  dimension.
+* {forward}`Subrepresentation.mem_leftOrthogonal`: `w ∈ M.leftOrthogonal B hB ↔ ∀ v ∈ M, B w v = 0`.
+* {forward}`Subrepresentation.finrank_leftOrthogonal`: for a nondegenerate bilinear form, the left
+  orthogonal complement of $`M` has dimension
+  $`\operatorname{finrank}(V) - \operatorname{finrank}(M)`.
+* {forward}`Subrepresentation.two_mul_finrank_le_finrank_of_ne_top` and
+  {forward}`Subrepresentation.two_mul_finrank_le_finrank_of_not_isIrreducible`: a nonzero
+  subrepresentation of minimal dimension, in a representation that is not irreducible, has at most
+  half its dimension.
 
 ## References
 
-* B. Lawrence and A. Venkatesh, *Diophantine problems and p-adic period mappings*,
+* B. Lawrence and A. Venkatesh, _Diophantine problems and p-adic period mappings_,
   Invent. Math. 221 (2020), proof of Lemma 6.1.
 -/
 
@@ -60,9 +64,9 @@ section Pairing
 variable {A G V W : Type*} [CommSemiring A] [Group G] [AddCommMonoid V] [Module A V]
   [AddCommMonoid W] [Module A W] {ρ : Representation A G V} {σ₁ σ₂ : A →+* A} {χ : G → A}
 
-/-- The left orthogonal complement `{w : V | ∀ v ∈ M, B w v = 0}` of a subrepresentation `M` with
-respect to a pairing `B : V →ₛₗ[σ₁] V →ₛₗ[σ₂] W` preserved by `ρ` up to the scalars `χ g`, as a
-subrepresentation of `ρ`. -/
+/-- The left orthogonal complement {lean}`{w : V | ∀ v ∈ M, B w v = 0}` of a subrepresentation
+{lean}`M` with respect to a pairing {lean}`B : V →ₛₗ[σ₁] V →ₛₗ[σ₂] W` preserved by {lean}`ρ` up to
+the scalars $`\chi g`, as a subrepresentation of {lean}`ρ`. -/
 def leftOrthogonal (B : V →ₛₗ[σ₁] V →ₛₗ[σ₂] W) (hB : ∀ g u v, B (ρ g u) (ρ g v) = χ g • B u v)
     (M : Subrepresentation ρ) : Subrepresentation ρ where
   toSubmodule := M.toSubmodule.orthogonalBilin B.flip
@@ -73,16 +77,16 @@ def leftOrthogonal (B : V →ₛₗ[σ₁] V →ₛₗ[σ₂] W) (hB : ∀ g u v
     rw [LinearMap.flip_apply] at h ⊢
     rw [← Representation.self_inv_apply ρ g v, hB, h, smul_zero]
 
-/-- The underlying submodule of `M.leftOrthogonal B hB` is
-`M.toSubmodule.orthogonalBilin B.flip`. -/
+/-- The underlying submodule of {lean}`M.leftOrthogonal B hB` is
+{lean}`M.toSubmodule.orthogonalBilin B.flip`. -/
 @[simp]
 theorem toSubmodule_leftOrthogonal (B : V →ₛₗ[σ₁] V →ₛₗ[σ₂] W)
     (hB : ∀ g u v, B (ρ g u) (ρ g v) = χ g • B u v) (M : Subrepresentation ρ) :
     (M.leftOrthogonal B hB).toSubmodule = M.toSubmodule.orthogonalBilin B.flip :=
   (rfl)
 
-/-- A vector lies in `M.leftOrthogonal B hB` if and only if it pairs to zero on the left with every
-vector of `M`. -/
+/-- A vector lies in {lean}`M.leftOrthogonal B hB` if and only if it pairs to zero on the left with
+every vector of {lean}`M`. -/
 @[simp]
 theorem mem_leftOrthogonal {B : V →ₛₗ[σ₁] V →ₛₗ[σ₂] W}
     {hB : ∀ g u v, B (ρ g u) (ρ g v) = χ g • B u v} {M : Subrepresentation ρ} {w : V} :
@@ -105,10 +109,10 @@ theorem finrank_leftOrthogonal [FiniteDimensional k V] (hB : B.Nondegenerate)
     finrank k (M.leftOrthogonal B hρB).toSubmodule = finrank k V - finrank k M.toSubmodule :=
   B.flip.finrank_orthogonal hB.flip M.toSubmodule
 
-/-- **Minimal subrepresentations under a form preserved up to scalars.** Let `B` be a
-nondegenerate bilinear form on a representation `ρ`, preserved by `ρ` up to the scalars `χ g`.
-If `M` is a proper subrepresentation whose dimension is at most that of every nonzero
-subrepresentation, then `M` has at most half the dimension of the whole space. -/
+/-- *Minimal subrepresentations under a form preserved up to scalars.* Let {lean}`B` be a
+nondegenerate bilinear form on a representation {lean}`ρ`, preserved by {lean}`ρ` up to the scalars
+$`\chi g`. If {lean}`M` is a proper subrepresentation whose dimension is at most that of every
+nonzero subrepresentation, then {lean}`M` has at most half the dimension of the whole space. -/
 theorem two_mul_finrank_le_finrank_of_ne_top (hB : B.Nondegenerate)
     (hρB : ∀ g u v, B (ρ g u) (ρ g v) = χ g • B u v) {M : Subrepresentation ρ} (hM : M ≠ ⊤)
     (hmin : ∀ N : Subrepresentation ρ, N ≠ ⊥ → finrank k M.toSubmodule ≤ finrank k N.toSubmodule) :
@@ -132,11 +136,11 @@ theorem two_mul_finrank_le_finrank_of_ne_top (hB : B.Nondegenerate)
   have := hmin _ hne
   omega
 
-/-- **Minimal subrepresentations under a form preserved up to scalars**, for a representation that
-is not irreducible. Let `B` be a nondegenerate bilinear form on a representation `ρ`, preserved
-by `ρ` up to the scalars `χ g`. If `ρ` is not irreducible, then a subrepresentation whose
-dimension is at most that of every nonzero subrepresentation has at most half the dimension of
-the whole space. -/
+/-- *Minimal subrepresentations under a form preserved up to scalars*, for a representation that is
+not irreducible. Let {lean}`B` be a nondegenerate bilinear form on a representation {lean}`ρ`,
+preserved by {lean}`ρ` up to the scalars $`\chi g`. If {lean}`ρ` is not irreducible, then a
+subrepresentation whose dimension is at most that of every nonzero subrepresentation has at most
+half the dimension of the whole space. -/
 theorem two_mul_finrank_le_finrank_of_not_isIrreducible (hB : B.Nondegenerate)
     (hρB : ∀ g u v, B (ρ g u) (ρ g v) = χ g • B u v) (hρ : ¬ ρ.IsIrreducible)
     {M : Subrepresentation ρ}

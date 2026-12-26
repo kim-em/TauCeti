@@ -8,27 +8,29 @@ module
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Componentwise.Corner.Trace
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Componentwise.Projective
 
+set_option doc.verso true
+
 /-!
 # Shifted projective homomorphisms and the componentwise trace
 
-Evaluation at the vertex idempotent identifies graded maps `P_i ⟶ P_j{s}` with the degree
-`-s` part of the corner `e_i Z e_j`. The inverse is right multiplication by the corner vector.
+Evaluation at the vertex idempotent identifies graded maps $`P_i \to P_j\{s\}` with the degree
+$`-s` part of the corner $`e_i Z e_j`. The inverse is right multiplication by the corner vector.
 Composition, with the target shift applied to the second map, corresponds to multiplication of
 these vectors in the public componentwise zigzag algebra.
 
-The corner trace pairing therefore pairs `Hom(P_i, P_j{s})` perfectly with
-`Hom(P_j, P_i{-2-s})`. Its value is the trace of the composed underlying module map evaluated
-at the vertex generator. All shifts here are internal grading shifts.
+The corner trace pairing therefore pairs $`\operatorname{Hom}(P_i, P_j\{s\})` perfectly with
+$`\operatorname{Hom}(P_j, P_i\{-2-s\})`. Its value is the trace of the composed underlying module
+map evaluated at the vertex generator. All shifts here are internal grading shifts.
 
 The dictionary uses the existing graded idempotent evaluation equivalence
-`TauCeti.GradedModuleCat.ofIdealSpanSingletonHomEquiv` and its corner-piece calculation.
+{name}`TauCeti.GradedModuleCat.ofIdealSpanSingletonHomEquiv` and its corner-piece calculation.
 Perfectness is transported from the signed graded corner pairing using Mathlib's
-`LinearMap.IsPerfPair.compl₁₂`; the induced dual equivalence is `LinearMap.toPerfPair`.
+{name}`LinearMap.IsPerfPair.compl₁₂`; the induced dual equivalence is {name}`LinearMap.toPerfPair`.
 
 ## References
 
-* Huerfano--Khovanov, *A category for the adjoint representation*, Sections 3 and 4.6.
-* Ehrig--Tubbenhauer, *Algebraic properties of zigzag algebras*, Section 2.
+* Huerfano--Khovanov, _A category for the adjoint representation_, Sections 3 and 4.6.
+* Ehrig--Tubbenhauer, _Algebraic properties of zigzag algebras_, Section 2.
 -/
 
 public section
@@ -62,8 +64,8 @@ private theorem map_shifted_projective_zero (i j : V) (s : ℤ) :
     (zigzagAlgebraBasis_inl_mem_integerGrade_zero k G i)
     (isHomogeneous_span_zigzagAlgebraBasis_inl k G j) (-s)
 
-/-- Evaluation at the vertex generator identifies maps into internal shift `s` with the signed
-degree-`(-s)` corner of the public componentwise algebra. -/
+/-- Evaluation at the vertex generator identifies maps into internal shift {lean}`s` with the signed
+degree-$`(-s)` corner of the public componentwise algebra. -/
 def zigzagAlgebraGradedProjectiveHomEquivCorner (i j : V) (s : ℤ) :
     H i j s ≃ₗ[k] ↥(C i j (-s)) :=
   let _ := zigzagAlgebraIntegerGradedAlgebra k G
@@ -129,7 +131,7 @@ private def reverseHomEquivCorner (i j : V) (s : ℤ) :
     (LinearEquiv.ofEq _ _ (by congr 1; omega))
 
 /-- The componentwise trace pairs shifted graded projective maps in complementary internal
-shifts `s` and `-2-s`. -/
+shifts {lean}`s` and $`-2-s`. -/
 def zigzagAlgebraGradedProjectiveHomTracePairing (i j : V) (s : ℤ) :
     H i j s →ₗ[k] H j i (-2 - s) →ₗ[k] k :=
   (zigzagAlgebraGradedCornerTracePairing k G i j (-s)).compl₁₂
@@ -149,7 +151,7 @@ theorem zigzagAlgebraGradedProjectiveHomTracePairing_apply (i j : V) (s : ℤ)
     LinearEquiv.coe_ofEq_apply, coe_zigzagAlgebraGradedProjectiveHomEquivCorner_apply]
 
 /-- The same pairing evaluates the shifted composite at the source generator and takes its
-trace. The composite has internal target shift `(-2-s)+s = -2`. -/
+trace. The composite has internal target shift $`(-2-s)+s = -2`. -/
 theorem zigzagAlgebraGradedProjectiveHomTracePairing_eq_trace_comp (i j : V) (s : ℤ)
     (f : H i j s) (g : H j i (-2 - s)) :
     zigzagAlgebraGradedProjectiveHomTracePairing k G i j s f g =

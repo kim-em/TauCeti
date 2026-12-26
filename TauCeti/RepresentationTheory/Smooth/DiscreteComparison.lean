@@ -7,38 +7,43 @@ module
 
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.SmoothDiscrete.Basic
 public import TauCeti.RepresentationTheory.Smooth.Category
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth representations as discrete continuous representations
 
-Give the ring `A` the discrete topology and let `G` be a topological group. A smooth
-representation `V` of `G` over `A` becomes an object of `TopRep A G` by giving its underlying
-module the discrete topology: every operator is then continuous, and the point stabilizers are
-open because `V` is smooth. This file shows that this is an equivalence of categories
-`TauCeti.SmoothRep.equivSmoothDiscreteTopRep : SmoothRep A G ≌ SmoothDiscreteTopRep A G`, which
-keeps underlying modules, actions and morphisms.
+Give the ring $`A` the discrete topology and let $`G` be a topological group. A smooth
+representation $`V` of $`G` over $`A` becomes an object of $`\operatorname{TopRep}(A, G)` by giving
+its underlying module the discrete topology: every operator is then continuous, and the point
+stabilizers are open because $`V` is smooth. This file shows that this is an equivalence of
+categories {forward}`TauCeti.SmoothRep.equivSmoothDiscreteTopRep` between {name}`TauCeti.SmoothRep`
+$`A` $`G` and {name}`TauCeti.SmoothDiscreteTopRep` $`A` $`G`, which keeps underlying modules,
+actions and morphisms.
 
-The equivalence factors through the category `TauCeti.DiscreteRep A G` of discrete `G`-modules
-with continuous `G`-action: `TauCeti.SmoothRep.equivDiscreteRep` puts the discrete topology on a
-smooth representation and reads its action as a `DistribMulAction`, and Tau Ceti's
-`TauCeti.discreteRepEquivSmoothTopRep` carries that to the smooth discrete objects of
-`TopRep A G`. On a discrete module smoothness and continuity of the action are the same condition
-(Mathlib's `continuousSMul_iff_stabilizer_isOpen`).
+The equivalence factors through the category {name}`TauCeti.DiscreteRep` $`A` $`G` of discrete
+$`G`-modules with continuous $`G`-action: {forward}`TauCeti.SmoothRep.equivDiscreteRep` puts the
+discrete topology on a smooth representation and reads its action as a {name}`DistribMulAction`, and
+Tau Ceti's {name}`TauCeti.discreteRepEquivSmoothTopRep` carries that to the smooth discrete objects
+of $`\operatorname{TopRep}(A, G)`. On a discrete module smoothness and continuity of the action are
+the same condition (Mathlib's {name}`continuousSMul_iff_stabilizer_isOpen`).
 
 ## Main definitions
 
-* `TauCeti.SmoothRep.toDiscreteRep`, `TauCeti.SmoothRep.ofDiscreteRep`: the two functors between
-  `SmoothRep A G` and `DiscreteRep A G`.
-* `TauCeti.SmoothRep.equivDiscreteRep`: the equivalence `SmoothRep A G ≌ DiscreteRep A G`.
-* `TauCeti.SmoothRep.equivSmoothDiscreteTopRep`: the equivalence
-  `SmoothRep A G ≌ SmoothDiscreteTopRep A G`.
-* `TauCeti.SmoothRep.equivSmoothDiscreteTopRepCompForget₂`,
-  `TauCeti.SmoothRep.equivSmoothDiscreteTopRepCompForget`: the equivalence is compatible with the
-  forgetful functors to `A`-modules and to types.
+* {forward}`TauCeti.SmoothRep.toDiscreteRep`, {forward}`TauCeti.SmoothRep.ofDiscreteRep`: the two
+  functors between {name}`TauCeti.SmoothRep` $`A` $`G` and {name}`TauCeti.DiscreteRep` $`A` $`G`.
+* {forward}`TauCeti.SmoothRep.equivDiscreteRep`: the equivalence between {name}`TauCeti.SmoothRep`
+  $`A` $`G` and {name}`TauCeti.DiscreteRep` $`A` $`G`.
+* {forward}`TauCeti.SmoothRep.equivSmoothDiscreteTopRep`: the equivalence
+  between {name}`TauCeti.SmoothRep` $`A` $`G` and {name}`TauCeti.SmoothDiscreteTopRep` $`A` $`G`.
+* {forward}`TauCeti.SmoothRep.equivSmoothDiscreteTopRepCompForget₂`,
+  {forward}`TauCeti.SmoothRep.equivSmoothDiscreteTopRepCompForget`: the equivalence is compatible
+  with the forgetful functors to $`A`-modules and to types.
 
 ## References
 
-* J. Bernstein, *Representations of p-adic groups*, Harvard lectures 1992, written by
+* J. Bernstein, _Representations of p-adic groups_, Harvard lectures 1992, written by
   K. Rumelhart, Chapter I, §1.3, Important Example and Fact, p. 10.
 -/
 
@@ -58,14 +63,14 @@ section OfDiscreteRep
 
 variable {A G}
 
-/-- A discrete `G`-module with continuous action is a smooth representation: the stabilizer of a
-point of a discrete space under a continuous action is open. -/
+/-- A discrete {lean}`G`-module with continuous action is a smooth representation: the stabilizer of
+a point of a discrete space under a continuous action is open. -/
 instance isSmooth_discreteRep_ρ (X : DiscreteRep.{u, v, w} A G) : IsSmooth X.ρ :=
   ⟨fun v ↦ stabilizer_isOpen G v⟩
 
 variable (A G) in
-/-- Discrete `G`-modules with continuous action as smooth representations: forget the topology
-and keep the representation `X.ρ`. -/
+/-- Discrete {lean}`G`-modules with continuous action as smooth representations: forget the topology
+and keep the representation {name}`TauCeti.DiscreteRep.ρ` of $`X`. -/
 def ofDiscreteRep : DiscreteRep.{u, v, w} A G ⥤ SmoothRep.{w} A G where
   obj X := of X.ρ
   map f := ObjectProperty.homMk (Rep.ofHom f)
@@ -74,17 +79,17 @@ def ofDiscreteRep : DiscreteRep.{u, v, w} A G ⥤ SmoothRep.{w} A G where
   map_id _ := rfl
   map_comp _ _ := rfl
 
-/-- `ofDiscreteRep` keeps the underlying module. -/
+/-- {name}`ofDiscreteRep` keeps the underlying module. -/
 @[simp] lemma ofDiscreteRep_obj_obj_V (X : DiscreteRep.{u, v, w} A G) :
     ((ofDiscreteRep A G).obj X).obj.V = X.V :=
   (rfl)
 
-/-- `ofDiscreteRep` keeps the action. -/
+/-- {name}`ofDiscreteRep` keeps the action. -/
 @[simp] lemma ofDiscreteRep_obj_obj_ρ_apply (X : DiscreteRep.{u, v, w} A G) (g : G) (x : X.V) :
     ((ofDiscreteRep A G).obj X).obj.ρ g x = g • x :=
   (rfl)
 
-/-- `ofDiscreteRep` sends a morphism to its underlying linear map. -/
+/-- {name}`ofDiscreteRep` sends a morphism to its underlying linear map. -/
 @[simp] lemma ofDiscreteRep_map_hom_hom_apply {X Y : DiscreteRep.{u, v, w} A G} (f : X ⟶ Y)
     (x : X.V) : ((ofDiscreteRep A G).map f).hom.hom x = f.toLinearMap x :=
   (rfl)
@@ -93,9 +98,10 @@ end OfDiscreteRep
 
 variable [DiscreteTopology A] [IsTopologicalGroup G]
 
-/-- Smooth representations as discrete `G`-modules with continuous action: the discrete topology
-on the underlying module, the action `g • v = ρ(g) v`, and every morphism acting as itself. The
-action is continuous because the module is discrete and every point stabilizer is open. -/
+/-- Smooth representations as discrete {lean}`G`-modules with continuous action: the discrete
+topology on the underlying module, the action $`g \cdot v = \rho(g) v`, and every morphism acting as
+itself. The action is continuous because the module is discrete and every point stabilizer is open.
+-/
 def toDiscreteRep : SmoothRep.{w} A G ⥤ DiscreteRep.{u, v, w} A G where
   obj V :=
     letI : TopologicalSpace V.obj := ⊥
@@ -117,34 +123,36 @@ def toDiscreteRep : SmoothRep.{w} A G ⥤ DiscreteRep.{u, v, w} A G where
 
 variable {A G}
 
-/-- `toDiscreteRep` keeps the underlying module. -/
+/-- {name}`toDiscreteRep` keeps the underlying module. -/
 @[simp] lemma toDiscreteRep_obj_V (V : SmoothRep.{w} A G) :
     ((toDiscreteRep A G).obj V).V = V.obj :=
   (rfl)
 
-/-- In `(toDiscreteRep A G).obj V`, the action of `g` is the operator `ρ(g)` of `V`. -/
+/-- In {lean}`(toDiscreteRep A G).obj V`, the action of {lean}`g` is the operator $`\rho(g)` of
+{lean}`V`. -/
 @[simp] lemma toDiscreteRep_obj_smul (V : SmoothRep.{w} A G) (g : G)
     (v : ((toDiscreteRep A G).obj V).V) : g • v = V.obj.ρ g (v : V.obj) :=
   (rfl)
 
-/-- The representation carried by `(toDiscreteRep A G).obj V` is the representation of `V`. -/
+/-- The representation carried by {lean}`(toDiscreteRep A G).obj V` is the representation of
+{lean}`V`. -/
 @[simp] lemma toDiscreteRep_obj_ρ (V : SmoothRep.{w} A G) :
     ((toDiscreteRep A G).obj V).ρ = V.obj.ρ :=
   (rfl)
 
-/-- `toDiscreteRep` sends a morphism to its underlying linear map. -/
+/-- {name}`toDiscreteRep` sends a morphism to its underlying linear map. -/
 @[simp] lemma toDiscreteRep_map_toLinearMap_apply {V W : SmoothRep.{w} A G} (f : V ⟶ W)
     (v : V.obj) : ((toDiscreteRep A G).map f).toLinearMap v = f.hom.hom v :=
   (rfl)
 
 variable (A G)
 
-/-- **Smooth representations are the discrete `G`-modules with continuous action.** Over a
-discrete ring `A`, putting the discrete topology on a smooth representation is an equivalence
-between `SmoothRep A G` and `DiscreteRep A G`. Both round trips return the module and the action
-they started from: every component of the unit is an identity morphism, and every component of
-the counit is the identity intertwining map, the round trip replacing the topology of a discrete
-module by `⊥`. -/
+/-- *Smooth representations are the discrete {lean}`G`-modules with continuous action.* Over a
+discrete ring {lean}`A`, putting the discrete topology on a smooth representation is an equivalence
+between {lean}`SmoothRep A G` and {lean}`DiscreteRep A G`. Both round trips return the module and
+the action they started from: every component of the unit is an identity morphism, and every
+component of the counit is the identity intertwining map, the round trip replacing the topology of a
+discrete module by {lean}`(⊥ : TopologicalSpace G)`. -/
 @[simps! functor inverse unitIso_hom_app unitIso_inv_app counitIso_hom_app counitIso_inv_app]
 def equivDiscreteRep : SmoothRep.{w} A G ≌ DiscreteRep.{u, v, w} A G where
   functor := toDiscreteRep A G
@@ -171,82 +179,84 @@ def equivDiscreteRep : SmoothRep.{w} A G ≌ DiscreteRep.{u, v, w} A G where
   -- `rfl`.
   functor_unitIso_comp _ := rfl
 
-/-- `toDiscreteRep` is an equivalence of categories, with inverse `ofDiscreteRep`. -/
+/-- {name}`toDiscreteRep` is an equivalence of categories, with inverse {name}`ofDiscreteRep`. -/
 instance isEquivalence_toDiscreteRep : (toDiscreteRep.{w} A G).IsEquivalence :=
   (equivDiscreteRep A G).isEquivalence_functor
 
-/-- `ofDiscreteRep` is an equivalence of categories, with inverse `toDiscreteRep`. -/
+/-- {name}`ofDiscreteRep` is an equivalence of categories, with inverse {name}`toDiscreteRep`. -/
 instance isEquivalence_ofDiscreteRep : (ofDiscreteRep.{w} A G).IsEquivalence :=
   (equivDiscreteRep A G).isEquivalence_inverse
 
-/-- **Smooth representations as discrete continuous representations.** Over a discrete ring `A`,
-sending a smooth representation to the same module with the discrete topology and the same action
-is an equivalence between `SmoothRep A G` and the smooth discrete objects of `TopRep A G`. It is
-the composite of `equivDiscreteRep` with Tau Ceti's `discreteRepEquivSmoothTopRep`. -/
+/-- *Smooth representations as discrete continuous representations.* Over a discrete ring {lean}`A`,
+sending a smooth representation to the same module with the discrete topology and the same action is
+an equivalence between {lean}`SmoothRep A G` and the smooth discrete objects of {lean}`TopRep A G`.
+It is the composite of {name}`equivDiscreteRep` with Tau Ceti's
+{name}`discreteRepEquivSmoothTopRep`. -/
 def equivSmoothDiscreteTopRep : SmoothRep.{w} A G ≌ SmoothDiscreteTopRep.{u, v, w} A G :=
   (equivDiscreteRep A G).trans (discreteRepEquivSmoothTopRep A G)
 
 variable {A G}
 
-/-- The functor of `equivSmoothDiscreteTopRep` keeps the underlying module. -/
+/-- The functor of {name}`equivSmoothDiscreteTopRep` keeps the underlying module. -/
 @[simp] lemma equivSmoothDiscreteTopRep_functor_obj_obj_V (V : SmoothRep.{w} A G) :
     ((equivSmoothDiscreteTopRep A G).functor.obj V).obj.V = V.obj :=
   (rfl)
 
-/-- The functor of `equivSmoothDiscreteTopRep` keeps the action. -/
+/-- The functor of {name}`equivSmoothDiscreteTopRep` keeps the action. -/
 @[simp] lemma equivSmoothDiscreteTopRep_functor_obj_obj_ρ_apply (V : SmoothRep.{w} A G) (g : G)
     (v : V.obj) : ((equivSmoothDiscreteTopRep A G).functor.obj V).obj.ρ g v = V.obj.ρ g v :=
   (rfl)
 
-/-- The functor of `equivSmoothDiscreteTopRep` sends a morphism `f` to the morphism acting as
-`f`. -/
+/-- The functor of {name}`equivSmoothDiscreteTopRep` sends a morphism {lean}`f` to the morphism
+acting as {lean}`f`. -/
 @[simp] lemma equivSmoothDiscreteTopRep_functor_map_hom_hom_apply {V W : SmoothRep.{w} A G}
     (f : V ⟶ W) (v : V.obj) :
     ((equivSmoothDiscreteTopRep A G).functor.map f).hom.hom v = f.hom.hom v :=
   (rfl)
 
-/-- The inverse of `equivSmoothDiscreteTopRep` keeps the underlying module. -/
+/-- The inverse of {name}`equivSmoothDiscreteTopRep` keeps the underlying module. -/
 @[simp] lemma equivSmoothDiscreteTopRep_inverse_obj_obj_V
     (X : SmoothDiscreteTopRep.{u, v, w} A G) :
     ((equivSmoothDiscreteTopRep A G).inverse.obj X).obj.V = X.obj.V :=
   (rfl)
 
-/-- The inverse of `equivSmoothDiscreteTopRep` keeps the action. -/
+/-- The inverse of {name}`equivSmoothDiscreteTopRep` keeps the action. -/
 @[simp] lemma equivSmoothDiscreteTopRep_inverse_obj_obj_ρ_apply
     (X : SmoothDiscreteTopRep.{u, v, w} A G) (g : G) (x : X.obj.V) :
     ((equivSmoothDiscreteTopRep A G).inverse.obj X).obj.ρ g x = X.obj.ρ g x :=
   (rfl)
 
-/-- The inverse of `equivSmoothDiscreteTopRep` sends a morphism `f` to the morphism acting as
-`f`. -/
+/-- The inverse of {name}`equivSmoothDiscreteTopRep` sends a morphism {lean}`f` to the morphism
+acting as {lean}`f`. -/
 @[simp] lemma equivSmoothDiscreteTopRep_inverse_map_hom_hom_apply
     {X Y : SmoothDiscreteTopRep.{u, v, w} A G} (f : X ⟶ Y) (x : X.obj.V) :
     ((equivSmoothDiscreteTopRep A G).inverse.map f).hom.hom x = f.hom.hom x :=
   (rfl)
 
-/-- Every component of the unit of `equivSmoothDiscreteTopRep` is an identity morphism. -/
+/-- Every component of the unit of {name}`equivSmoothDiscreteTopRep` is an identity morphism. -/
 @[simp] lemma equivSmoothDiscreteTopRep_unitIso_hom_app (V : SmoothRep.{w} A G) :
     (equivSmoothDiscreteTopRep A G).unitIso.hom.app V = 𝟙 V :=
   (rfl)
 
-/-- Every component of the inverse of the unit of `equivSmoothDiscreteTopRep` is an identity
+/-- Every component of the inverse of the unit of {name}`equivSmoothDiscreteTopRep` is an identity
 morphism. -/
 @[simp] lemma equivSmoothDiscreteTopRep_unitIso_inv_app (V : SmoothRep.{w} A G) :
     (equivSmoothDiscreteTopRep A G).unitIso.inv.app V = 𝟙 V :=
   (rfl)
 
-/-- Every component of the counit of `equivSmoothDiscreteTopRep` acts as the identity of the
+/-- Every component of the counit of {name}`equivSmoothDiscreteTopRep` acts as the identity of the
 underlying module. This is not a simp lemma: the elaborated left-hand side carries the source and
-target objects as `Functor.comp_obj` and `Functor.id_obj` terms, which `simp` rewrites first. -/
+target objects as {name}`Functor.comp_obj` and {name}`Functor.id_obj` terms, which {tactic}`simp`
+rewrites first. -/
 lemma equivSmoothDiscreteTopRep_counitIso_hom_app_hom_hom_apply
     (X : SmoothDiscreteTopRep.{u, v, w} A G) (x : X.obj.V) :
     ((equivSmoothDiscreteTopRep A G).counitIso.hom.app X).hom.hom x = x :=
   (rfl)
 
-/-- Every component of the inverse of the counit of `equivSmoothDiscreteTopRep` acts as the
+/-- Every component of the inverse of the counit of {name}`equivSmoothDiscreteTopRep` acts as the
 identity of the underlying module. Like
-`TauCeti.SmoothRep.equivSmoothDiscreteTopRep_counitIso_hom_app_hom_hom_apply`, this is not a simp
-lemma. -/
+{name}`TauCeti.SmoothRep.equivSmoothDiscreteTopRep_counitIso_hom_app_hom_hom_apply`, this is not a
+simp lemma. -/
 lemma equivSmoothDiscreteTopRep_counitIso_inv_app_hom_hom_apply
     (X : SmoothDiscreteTopRep.{u, v, w} A G) (x : X.obj.V) :
     ((equivSmoothDiscreteTopRep A G).counitIso.inv.app X).hom.hom x = x :=
@@ -254,10 +264,11 @@ lemma equivSmoothDiscreteTopRep_counitIso_inv_app_hom_hom_apply
 
 variable (A G)
 
-/-- **Compatibility with forgetting to `A`-modules.** The equivalence
-`equivSmoothDiscreteTopRep` commutes with the forgetful functors to `ModuleCat A`, by the identity
-of underlying modules. On `TopRep A G` the forgetful functor passes through Mathlib's
-`Action (TopModuleCat A) G`, as Mathlib has no direct `forget₂` from `TopRep A G`. -/
+/-- *Compatibility with forgetting to {lean}`A`-modules.* The equivalence
+{name}`equivSmoothDiscreteTopRep` commutes with the forgetful functors to {lean}`ModuleCat A`, by
+the identity of underlying modules. On {lean}`TopRep A G` the forgetful functor passes through
+Mathlib's {lean}`Action (TopModuleCat A) G`, as Mathlib has no direct {name}`forget₂` from
+{lean}`TopRep A G`. -/
 @[simps! hom_app inv_app]
 def equivSmoothDiscreteTopRepCompForget₂ :
     (equivSmoothDiscreteTopRep A G).functor ⋙ smoothDiscreteι A G ⋙ TopRep.toActionTopModFunc ⋙
@@ -268,7 +279,7 @@ def equivSmoothDiscreteTopRepCompForget₂ :
   -- components are identities and naturality holds by `rfl`.
   NatIso.ofComponents (fun _ ↦ Iso.refl _) fun _ ↦ rfl
 
-/-- **Compatibility with forgetting.** The equivalence `equivSmoothDiscreteTopRep` commutes with
+/-- *Compatibility with forgetting.* The equivalence {name}`equivSmoothDiscreteTopRep` commutes with
 the forgetful functors to types, by the identity of underlying sets. -/
 @[simps! hom_app inv_app]
 def equivSmoothDiscreteTopRepCompForget :

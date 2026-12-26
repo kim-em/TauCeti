@@ -9,12 +9,14 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Biproducts
 public import Mathlib.RepresentationTheory.Rep.Basic
 public import TauCeti.RepresentationTheory.Intertwining.DirectSum
 
+set_option doc.verso true
+
 /-!
 # Biproducts and direct sums of representations
 
 The inclusions into the concrete direct sum identify it with the categorical biproduct
 whenever the latter exists. This lets decompositions given on underlying modules be used
-with the universal property of a biproduct in `Rep`.
+with the universal property of a biproduct in {name}`Rep`.
 -/
 
 public section

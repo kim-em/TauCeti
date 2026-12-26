@@ -9,36 +9,47 @@ public import TauCeti.RepresentationTheory.ClassicalGroups.Rational.Analytic
 public import TauCeti.RepresentationTheory.SU2.Exhaustion
 public import TauCeti.Geometry.Manifold.Instances.SpecialLinearGroup
 import TauCeti.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Holomorphic extensions of the symmetric-power models
 
-The continuous `SU(2)` model of degree `d` on `ℂ^{d+1}` is the restriction of a holomorphic
-`SL₂(ℂ)` representation on that same space, extending further to `GL₂(ℂ)`. The extended action
-takes values in the invertible continuous linear operators, carrying the native complex
-Lie-group structure of units.
+The continuous $`\operatorname{SU}(2)` model of degree $`d` on $`\mathbb{C}^{d+1}` is the
+restriction of a holomorphic $`\operatorname{SL}_2(\mathbb{C})` representation on that same space,
+extending further to $`\operatorname{GL}_2(\mathbb{C})`. The extended action takes values in the
+invertible continuous linear operators, carrying the native complex Lie-group structure of units.
 
 ## Main declarations
 
-* `TauCeti.SU2.symPowerSLHolomorphicExtension`: the native holomorphic `SL₂(ℂ)` action.
-* `TauCeti.SU2.symPowerSLHolomorphicExtension_def`: restriction of the general-linear action.
-* `TauCeti.SU2.symPowerSLHolomorphicExtension_apply`: its action in the weight basis.
-* `TauCeti.SU2.symPowerSLHolomorphicExtension_comp_toSL`: agreement with the `SU(2)` model.
-* `TauCeti.SU2.contMDiff_symPowerSLHolomorphicExtension`: complex analyticity.
-* `TauCeti.SU2.symPowerModelGL`: the algebraic `GL₂(ℂ)` action in the model's weight basis.
-* `TauCeti.SU2.symPowerModelGL_apply`: its action on vectors.
-* `TauCeti.SU2.isPolynomialRep_symPowerModelGL`: polynomiality of the algebraic model.
-* `TauCeti.SU2.symPowerHolomorphicExtension`: the operator-valued `GL₂(ℂ)` homomorphism.
-* `TauCeti.SU2.symPowerHolomorphicExtension_apply`: its action in the weight basis.
-* `TauCeti.SU2.symPowerHolomorphicExtension_comp_toGL`: agreement with the `SU(2)` model.
-* `TauCeti.SU2.contMDiff_symPowerHolomorphicExtension`: complex analyticity of the extension.
+* {forward}`TauCeti.SU2.symPowerSLHolomorphicExtension`: the native holomorphic
+  $`\operatorname{SL}_2(\mathbb{C})` action.
+* {forward}`TauCeti.SU2.symPowerSLHolomorphicExtension_def`: restriction of the general-linear
+  action.
+* {forward}`TauCeti.SU2.symPowerSLHolomorphicExtension_apply`: its action in the weight basis.
+* {forward}`TauCeti.SU2.symPowerSLHolomorphicExtension_comp_toSL`: agreement with the
+  $`\operatorname{SU}(2)` model.
+* {forward}`TauCeti.SU2.contMDiff_symPowerSLHolomorphicExtension`: complex analyticity.
+* {forward}`TauCeti.SU2.symPowerModelGL`: the algebraic $`\operatorname{GL}_2(\mathbb{C})` action in
+  the model's weight basis.
+* {forward}`TauCeti.SU2.symPowerModelGL_apply`: its action on vectors.
+* {forward}`TauCeti.SU2.isPolynomialRep_symPowerModelGL`: polynomiality of the algebraic model.
+* {forward}`TauCeti.SU2.symPowerHolomorphicExtension`: the operator-valued
+  $`\operatorname{GL}_2(\mathbb{C})` homomorphism.
+* {forward}`TauCeti.SU2.symPowerHolomorphicExtension_apply`: its action in the weight basis.
+* {forward}`TauCeti.SU2.symPowerHolomorphicExtension_comp_toGL`: agreement with the
+  $`\operatorname{SU}(2)` model.
+* {forward}`TauCeti.SU2.contMDiff_symPowerHolomorphicExtension`: complex analyticity of the
+  extension.
 
 ## References
 
-* T. Bröcker and T. tom Dieck, *Representations of Compact Lie Groups*, Springer GTM 98 (1985),
+* T. Bröcker and T. tom Dieck, _Representations of Compact Lie Groups_, Springer GTM 98 (1985),
   Chapter III, §8, Propositions (8.6)–(8.7), pp.154–155, for holomorphic extensions and the
   classical complexifications. Here the symmetric-power action extends to the larger group
-  `GL₂(ℂ)`; its restriction to `SU(2)` is identified explicitly.
+  $`\operatorname{GL}_2(\mathbb{C})`; its restriction to $`\operatorname{SU}(2)` is identified
+  explicitly.
 -/
 
 public section
@@ -53,7 +64,8 @@ variable (d : ℕ)
 
 local notation "V" => EuclideanSpace ℂ (Fin (d + 1))
 
-/-- The algebraic symmetric-power `GL₂(ℂ)` representation in the model's weight basis. -/
+/-- The algebraic symmetric-power $`\operatorname{GL}_2(\mathbb{C})` representation in the model's
+weight basis. -/
 def symPowerModelGL : Representation ℂ (GL (Fin 2) ℂ) V :=
   ((weightEquiv d).conjRingEquiv.toMonoidHom).comp (symPowerRep ℂ 2 d)
 
@@ -74,8 +86,9 @@ theorem isPolynomialRep_symPowerModelGL : IsPolynomialRep (symPowerModelGL d) :=
         simp [symPowerModelGL_apply] }
   exact (isPolynomialRep_symPowerRep 2 d).of_surjective F (weightEquiv d).surjective
 
-/-- The polynomial `GL₂(ℂ)` extension of the degree-`d` symmetric-power `SU(2)` model,
-with values in the invertible continuous operators on `ℂ^{d+1}`. -/
+/-- The polynomial $`\operatorname{GL}_2(\mathbb{C})` extension of the degree-{lean}`d`
+symmetric-power $`\operatorname{SU}(2)` model, with values in the invertible continuous operators on
+$`\mathbb{C}^{d+1}`. -/
 def symPowerHolomorphicExtension :
     GL (Fin 2) ℂ →* (V →L[ℂ] V)ˣ :=
   ((Module.End.toContinuousLinearMap V).toMonoidHom.comp (symPowerModelGL d)).toHomUnits
@@ -87,7 +100,7 @@ theorem symPowerHolomorphicExtension_apply (g : GL (Fin 2) ℂ) (v : V) :
       weightEquiv d (symPowerRep ℂ 2 d g ((weightEquiv d).symm v)) := by
   simp [symPowerHolomorphicExtension, Module.End.toContinuousLinearMap_apply]
 
-/-- Restricting the extension to `SU(2)` returns the original model action. -/
+/-- Restricting the extension to $`\operatorname{SU}(2)` returns the original model action. -/
 @[simp]
 theorem symPowerHolomorphicExtension_comp_toGL :
     (symPowerHolomorphicExtension d).comp toGL = (symPowerModel d).toMonoidHom.toHomUnits := by
@@ -103,7 +116,8 @@ theorem contMDiff_symPowerHolomorphicExtension :
       (symPowerHolomorphicExtension d) := by
   exact (isPolynomialRep_symPowerModelGL d).isRationalRep.contMDiff_toHomUnits
 
-/-- The degree-`d` symmetric-power representation of the native complex special linear group. -/
+/-- The degree-{lean}`d` symmetric-power representation of the native complex special linear group.
+-/
 def symPowerSLHolomorphicExtension : SpecialLinearGroup (Fin 2) ℂ →* (V →L[ℂ] V)ˣ :=
   (symPowerHolomorphicExtension d).comp SpecialLinearGroup.toGL
 
@@ -120,7 +134,8 @@ theorem symPowerSLHolomorphicExtension_apply (g : SpecialLinearGroup (Fin 2) ℂ
   simp only [symPowerSLHolomorphicExtension_def, MonoidHom.comp_apply,
     symPowerHolomorphicExtension_apply]
 
-/-- Restricting the holomorphic special-linear action to `SU(2)` gives the original model. -/
+/-- Restricting the holomorphic special-linear action to $`\operatorname{SU}(2)` gives the original
+model. -/
 @[simp]
 theorem symPowerSLHolomorphicExtension_comp_toSL :
     (symPowerSLHolomorphicExtension d).comp Matrix.specialUnitaryGroup.toSL =

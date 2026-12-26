@@ -9,80 +9,91 @@ public import TauCeti.RepresentationTheory.SU2.ClebschGordan.Basic
 import TauCeti.Analysis.SpecialFunctions.Gamma.Reciprocal.Factorial
 import TauCeti.RepresentationTheory.SU2.ClebschGordan.Ladder
 import TauCeti.RepresentationTheory.SU2.ClebschGordan.Symmetry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Recursion relations for the Clebsch–Gordan coefficients
 
-The Clebsch–Gordan coefficients `(j₁ m₁ j₂ m₂ | j₁ j₂ j m)` (`TauCeti.SU2.clebschGordan`)
-satisfy two three-term recursions [Edmonds, (3.5.9)–(3.5.10)]. They say that the lowering and
-raising operators `J_∓ = J_∓^{(1)} + J_∓^{(2)}` of the tensor product act on the coupled vector
-`w_{jm} = Σ (j₁ m₁ j₂ m₂ | j m) e_{m₁} ⊗ e_{m₂}` as on the standard basis vector `e_m`, which is
-how the coupled vectors are seen to transform as the representation of spin `j`. This file proves
-both recursions for the coefficients given by Racah's formula, for all indices, together with two
-further three-term recursions in the form of DLMF §34.3: the Casimir recursion, which follows from
-the first two, and a recursion that lowers both coupled spins by `½`.
+The Clebsch–Gordan coefficients $`(j_1 m_1 j_2 m_2 | j_1 j_2 j m)`
+({name}`TauCeti.SU2.clebschGordan`) satisfy two three-term recursions \[Edmonds, (3.5.9)–(3.5.10)\].
+They say that the lowering and raising operators $`J_\mp = J_\mp^{(1)} + J_\mp^{(2)}` of the tensor
+product act on the coupled vector $`w_{jm} = \Sigma (j_1 m_1 j_2 m_2 | j m) e_{m_1} \otimes e_{m_2}`
+as on the standard basis vector $`e_m`, which is how the coupled vectors are seen to transform as
+the representation of spin $`j`. This file proves both recursions for the coefficients given by
+Racah's formula, for all indices, together with two further three-term recursions in the form of
+DLMF §34.3: the Casimir recursion, which follows from the first two, and a recursion that lowers
+both coupled spins by $`\tfrac{1}{2}`.
 
-In indices `m_r = i_r - d_r / 2`, the matrix entries `√((j ∓ m)(j ± m + 1))` of the raising and
-lowering operators are `√((i + 1)(d - i))`, and both recursions are written with the index `i`
-shifted by one so that no index goes negative.
+In indices $`m_r = i_r - d_r / 2`, the matrix entries $`\sqrt{(j \mp m)(j \pm m + 1)}` of the
+raising and lowering operators are $`\sqrt{(i + 1)(d - i)}`, and both recursions are written with
+the index $`i` shifted by one so that no index goes negative.
 
 ## Main results
 
-* `TauCeti.SU2.clebschGordan_lowering`: the lowering recursion [Edmonds, (3.5.9)],
-  `√((j + m + 1)(j - m)) (m₁ m₂ | j m) = √((j₁ + m₁ + 1)(j₁ - m₁)) (m₁ + 1, m₂ | j, m + 1)
-  + √((j₂ + m₂ + 1)(j₂ - m₂)) (m₁, m₂ + 1 | j, m + 1)`.
-* `TauCeti.SU2.clebschGordan_raising`: the raising recursion [Edmonds, (3.5.10)],
-  `√((j + m + 1)(j - m)) (m₁ + 1, m₂ + 1 | j, m + 1) = √((j₁ + m₁ + 1)(j₁ - m₁)) (m₁, m₂ + 1 | j m)
-  + √((j₂ + m₂ + 1)(j₂ - m₂)) (m₁ + 1, m₂ | j m)`.
-* `TauCeti.SU2.clebschGordan_raising_zero_left`, `TauCeti.SU2.clebschGordan_raising_zero_right`:
-  the raising recursion at the lowest weight `m₁ = -j₁`, respectively `m₂ = -j₂`, of one of the
-  two spins, where only one term remains on the right.
-* `TauCeti.SU2.clebschGordan_casimir`: the Casimir recursion (DLMF 34.3.14, in Clebsch–Gordan
-  form), `(j(j + 1) - j₁(j₁ + 1) - j₂(j₂ + 1) - 2 m₁ m₂) (m₁ m₂ | j m)` as a combination of
-  `(m₁ + 1, m₂ - 1 | j m)` and `(m₁ - 1, m₂ + 1 | j m)`; it is the lowering recursion followed by
-  the raising recursion, the coupled vector being an eigenvector of the Casimir operator.
-* `TauCeti.SU2.sum_clebschGordan_mul_casimir`: the operator `2 J₁·J₂ = J² - J₁² - J₂²` is
-  symmetric and acts on the coefficients of spin `j` by `j(j + 1) - j₁(j₁ + 1) - j₂(j₂ + 1)`.
-* `TauCeti.SU2.sqrt_mul_clebschGordan_succ_succ`: the recursion in the spins (DLMF 34.3.13, in
-  Clebsch–Gordan form), relating the coefficient with spins `j₁ + ½`, `j₂ + ½` to two with spins
-  `j₁`, `j₂` and the same `j m`.
-* `TauCeti.SU2.clebschGordan_raising_truncated`, `TauCeti.SU2.clebschGordan_lowering_truncated`:
-  the raising and lowering recursions for all indices, with a factor `0` in front of a
-  coefficient whose index would be negative.
-* `TauCeti.SU2.clebschGordan_raising_top`: raising annihilates the top weight `m = j`.
+* {forward}`TauCeti.SU2.clebschGordan_lowering`: the lowering recursion \[Edmonds, (3.5.9)\],
+  $`\sqrt{(j + m + 1)(j - m)}\, (m_1 m_2 | j m) = \sqrt{(j_1 + m_1 + 1)(j_1 - m_1)}\, (m_1 + 1, m_2 | j, m + 1) + \sqrt{(j_2 + m_2 + 1)(j_2 - m_2)}\, (m_1, m_2 + 1 | j, m + 1)`.
+* {forward}`TauCeti.SU2.clebschGordan_raising`: the raising recursion \[Edmonds, (3.5.10)\],
+  $`\sqrt{(j + m + 1)(j - m)}\, (m_1 + 1, m_2 + 1 | j, m + 1) = \sqrt{(j_1 + m_1 + 1)(j_1 - m_1)}\, (m_1, m_2 + 1 | j m) + \sqrt{(j_2 + m_2 + 1)(j_2 - m_2)}\, (m_1 + 1, m_2 | j m)`.
+* {forward}`TauCeti.SU2.clebschGordan_raising_zero_left`,
+  {forward}`TauCeti.SU2.clebschGordan_raising_zero_right`: the raising recursion at the lowest
+  weight $`m_1 = -j_1`, respectively $`m_2 = -j_2`, of one of the two spins, where only one term
+  remains on the right.
+* {forward}`TauCeti.SU2.clebschGordan_casimir`: the Casimir recursion (DLMF 34.3.14, in
+  Clebsch–Gordan form), $`(j(j + 1) - j_1(j_1 + 1) - j_2(j_2 + 1) - 2 m_1 m_2) (m_1 m_2 | j m)` as a
+  combination of $`(m_1 + 1, m_2 - 1 | j m)` and $`(m_1 - 1, m_2 + 1 | j m)`; it is the lowering
+  recursion followed by the raising recursion, the coupled vector being an eigenvector of the
+  Casimir operator.
+* {forward}`TauCeti.SU2.sum_clebschGordan_mul_casimir`: the operator
+  $`2 J_1\cdot J_2 = J^2 - J_1^2 - J_2^2` is symmetric and acts on the coefficients of spin $`j` by
+  $`j(j + 1) - j_1(j_1 + 1) - j_2(j_2 + 1)`.
+* {forward}`TauCeti.SU2.sqrt_mul_clebschGordan_succ_succ`: the recursion in the spins (DLMF 34.3.13,
+  in Clebsch–Gordan form), relating the coefficient with spins $`j_1 + \tfrac{1}{2}`,
+  $`j_2 + \tfrac{1}{2}` to two with spins $`j_1`, $`j_2` and the same $`j m`.
+* {forward}`TauCeti.SU2.clebschGordan_raising_truncated`,
+  {forward}`TauCeti.SU2.clebschGordan_lowering_truncated`: the raising and lowering recursions for
+  all indices, with a factor $`0` in front of a coefficient whose index would be negative.
+* {forward}`TauCeti.SU2.clebschGordan_raising_top`: raising annihilates the top weight $`m = j`.
 
 ## Implementation notes
 
 Both recursions are proved by substitution in Racah's sum. Its summand is a product of six
-reciprocal factorials, and the sum is rewritten with the reciprocal factorial `1 / Γ(x + 1)`
-of a real argument (`Real.invFactorial`), which vanishes at the negative integers. Shifting
-a magnetic index by one then shifts the real parameters of the sum by one, the summands whose
-factorials would have negative arguments are `0` without case analysis, and the recursions
-become the identities `x / Γ(x + 1) = 1 / Γ(x)` for the six factors, together with one shift
-`z ↦ z + 1` of the summation index.
+reciprocal factorials, and the sum is rewritten with the reciprocal factorial $`1 / \Gamma(x + 1)`
+of a real argument ({name}`Real.invFactorial`), which vanishes at the negative integers. Shifting a
+magnetic index by one then shifts the real parameters of the sum by one, the summands whose
+factorials would have negative arguments are $`0` without case analysis, and the recursions become
+the identities $`x / \Gamma(x + 1) = 1 / \Gamma(x)` for the six factors, together with one shift
+$`z \mapsto z + 1` of the summation index.
 
 At the lowest weight of one spin a single summation index contributes to Racah's sum on both
 sides of the raising recursion, so its boundary cases are evaluated directly from that term.
 
-The recursion in the spins lowers the upper limit `L = j₁ + j₂ - j` of Racah's sum by one, and
-becomes the identity `(L + 1) S_{L+1} = S_L - S'_L` of two sums over `0 ≤ z ≤ L` with shifted
+The recursion in the spins lowers the upper limit $`L = j_1 + j_2 - j` of Racah's sum by one, and
+becomes the identity $`(L + 1) S_{L+1} = S_L - S'_L` of two sums over $`0 \le z \le L` with shifted
 parameters; at the boundary indices the sum that would belong to an out-of-range coefficient
 vanishes for the same reason as the coefficient.
 
 ## References
 
-* [Edmonds] A. R. Edmonds, *Angular Momentum in Quantum Mechanics*, Princeton University Press,
+* \[Edmonds\] A. R. Edmonds, _Angular Momentum in Quantum Mechanics_, Princeton University Press,
   1957, §§3.5–3.6. Equation numbers and pages refer to the 1957 printing.
-* N. Ja. Vilenkin, A. U. Klimyk, *Representation of Lie Groups and Special Functions*, Vol. 1,
+* N. Ja. Vilenkin, A. U. Klimyk, _Representation of Lie Groups and Special Functions_, Vol. 1,
   Kluwer, 1991, §8.2.7.
-* NIST Digital Library of Mathematical Functions, §34.3, <https://dlmf.nist.gov/34.3>.
+* NIST Digital Library of Mathematical Functions, §34.3, {url}`https://dlmf.nist.gov/34.3`.
 
-The statements of the lowering and raising recursions follow the prior formalization lean-SFVK of
-B. J. Braams (<https://github.com/bjbraams/lean-SFVK>, Apache-2.0), commit `2a512fe`, file
-`SFVK/ClebschGordan/Coefficients.lean`, where they are stated without proof. lean-DLMF of
-B. J. Braams (<https://github.com/bjbraams/lean-DLMF>, Apache-2.0), commit `b93e6e89`, file
-`DLMF/WignerSymbols/ThreeJRecursion.lean`, proves DLMF 34.3.13 and 34.3.14, the spin and Casimir
-recursions in 3-j form.
+The statements of the lowering and raising recursions follow the prior formalization lean-SFVK of B.
+J. Braams ({url}`https://github.com/bjbraams/lean-SFVK`, Apache-2.0), commit
+[2a512fe][leanSFVK-2a512fe], file [SFVK/ClebschGordan/Coefficients.lean][Coefficients], where they
+are stated without proof. lean-DLMF of B. J. Braams ({url}`https://github.com/bjbraams/lean-DLMF`,
+Apache-2.0), commit [b93e6e89][leanDLMF-b93e6e8], file
+[DLMF/WignerSymbols/ThreeJRecursion.lean][ThreeJRecursion], proves DLMF 34.3.13 and 34.3.14, the
+spin and Casimir recursions in 3-j form.
+
+[leanSFVK-2a512fe]: https://github.com/bjbraams/lean-SFVK/tree/2a512fe0a4ca428354d567c630a2df45d4d2f742
+[Coefficients]: https://github.com/bjbraams/lean-SFVK/blob/2a512fe0a4ca428354d567c630a2df45d4d2f742/SFVK/ClebschGordan/Coefficients.lean
+[leanDLMF-b93e6e8]: https://github.com/bjbraams/lean-DLMF/tree/b93e6e89b022e0558dbeb4773f3aebe7eeb32c9e
+[ThreeJRecursion]: https://github.com/bjbraams/lean-DLMF/blob/b93e6e89b022e0558dbeb4773f3aebe7eeb32c9e/DLMF/WignerSymbols/ThreeJRecursion.lean
 -/
 
 public section
@@ -96,18 +107,18 @@ open Real (invFactorial invFactorial_eq_zero_iff invFactorial_natCast
 
 /-! ### Racah's sum with real parameters -/
 
-/-- The summand of Racah's sum with real parameters `a`, `b`, `c`, `e`: at the parameters
-`a = j₁ - m₁`, `b = j₂ + m₂`, `c = j - j₂ + m₁`, `e = j - j₁ - m₂` and `L = j₁ + j₂ - j`, it is
-`(-1)^z / (z! (L - z)! (a - z)! (b - z)! (c + z)! (e + z)!)`. -/
+/-- The summand of Racah's sum with real parameters {lean}`a`, {lean}`b`, {lean}`c`, {lean}`e`: at
+the parameters $`a = j_1 - m_1`, $`b = j_2 + m_2`, $`c = j - j_2 + m_1`, $`e = j - j_1 - m_2` and
+$`L = j_1 + j_2 - j`, it is $`(-1)^z / (z! (L - z)! (a - z)! (b - z)! (c + z)! (e + z)!)`. -/
 private noncomputable def racahTerm (L : ℕ) (a b c e : ℝ) (z : ℕ) : ℝ :=
   (-1) ^ z * (invFactorial z * invFactorial ((L : ℝ) - z) * invFactorial (a - z) *
     invFactorial (b - z) * invFactorial (c + z) * invFactorial (e + z))
 
-/-- Racah's sum with real parameters, over `0 ≤ z ≤ L`. -/
+/-- Racah's sum with real parameters, over $`0 \le z \le L`. -/
 private noncomputable def racahSum (L : ℕ) (a b c e : ℝ) : ℝ :=
   ∑ z ∈ range (L + 1), racahTerm L a b c e z
 
-/-- Lowering `a` and raising `c` by one in a summand. -/
+/-- Lowering {lean}`a` and raising {lean}`c` by one in a summand. -/
 private theorem sub_mul_racahTerm (L : ℕ) (a b c e : ℝ) (z : ℕ) :
     (a - z) * racahTerm L a b c e z = (c + 1 + z) * racahTerm L (a - 1) b (c + 1) e z := by
   have h₁ : (a - z) * invFactorial (a - z) = invFactorial (a - 1 - z) := by
@@ -120,7 +131,7 @@ private theorem sub_mul_racahTerm (L : ℕ) (a b c e : ℝ) (z : ℕ) :
     ((-1) ^ z * invFactorial z * invFactorial ((L : ℝ) - z) * invFactorial (b - z) *
       invFactorial (e + z) * invFactorial (a - 1 - z)) * h₂
 
-/-- Lowering `e` and raising `b` by one in a summand. -/
+/-- Lowering {lean}`e` and raising {lean}`b` by one in a summand. -/
 private theorem add_mul_racahTerm (L : ℕ) (a b c e : ℝ) (z : ℕ) :
     (e + z) * racahTerm L a b c e z = (b + 1 - z) * racahTerm L a (b + 1) c (e - 1) z := by
   have h₁ : (e + z) * invFactorial (e + z) = invFactorial (e - 1 + z) := by
@@ -133,7 +144,7 @@ private theorem add_mul_racahTerm (L : ℕ) (a b c e : ℝ) (z : ℕ) :
     ((-1) ^ z * invFactorial z * invFactorial ((L : ℝ) - z) * invFactorial (a - z) *
       invFactorial (c + z) * invFactorial (e - 1 + z)) * h₂
 
-/-- The shift `z ↦ z + 1` of the summation index. -/
+/-- The shift $`z \mapsto z + 1` of the summation index. -/
 private theorem sub_mul_racahTerm_eq_succ (L : ℕ) (a b c e : ℝ) (z : ℕ) :
     ((z : ℝ) - L) * racahTerm L a b c e z =
       ((z + 1 : ℕ) : ℝ) * racahTerm L (a + 1) (b + 1) (c - 1) (e - 1) (z + 1) := by
@@ -151,7 +162,7 @@ private theorem sub_mul_racahTerm_eq_succ (L : ℕ) (a b c e : ℝ) (z : ℕ) :
     ((-1) ^ z * invFactorial (a - z) * invFactorial (b - z) * invFactorial (c + z) *
       invFactorial (e + z) * invFactorial ((L : ℝ) - z - 1)) * h₁
 
-/-- The shift `z ↦ z + 1` of the summation index, summed over `0 ≤ z ≤ L`. -/
+/-- The shift $`z \mapsto z + 1` of the summation index, summed over $`0 \le z \le L`. -/
 private theorem sum_sub_mul_racahTerm (L : ℕ) (a b c e : ℝ) :
     ∑ z ∈ range (L + 1), ((z : ℝ) - L) * racahTerm L a b c e z =
       ∑ z ∈ range (L + 1), (z : ℝ) * racahTerm L (a + 1) (b + 1) (c - 1) (e - 1) z := by
@@ -199,8 +210,8 @@ private theorem racahSum_raising (L : ℕ) (a b c e : ℝ) :
   rw [sum_congr rfl fun z _ ↦ key z, sum_add_distrib, sum_add_distrib, sum_sub_distrib, hshift,
     sub_self, add_zero]
 
-/-- Racah's sum vanishes when each summand has a factorial of a negative integer from `a - z` or
-from `e + z`. -/
+/-- Racah's sum vanishes when each summand has a factorial of a negative integer from $`a - z` or
+from $`e + z`. -/
 private theorem racahSum_eq_zero {L : ℕ} {a b c e : ℝ}
     (h : ∀ z ≤ L, (∃ n : ℕ, a - z = -(n + 1)) ∨ ∃ n : ℕ, e + z = -(n + 1)) :
     racahSum L a b c e = 0 :=
@@ -211,8 +222,8 @@ private theorem racahSum_eq_zero {L : ℕ} {a b c e : ℝ}
 
 /-! ### Racah's formula through the real sum -/
 
-/-- The summand of Racah's formula is the real summand at the parameters `a = d₁ - i₁`,
-`b = i₂`, `c = i₁ - L` and `e = d₂ - i₂ - L`. -/
+/-- The summand of Racah's formula is the real summand at the parameters $`a = d_1 - i_1`,
+$`b = i_2`, $`c = i_1 - L` and $`e = d_2 - i_2 - L`. -/
 private theorem clebschGordanTerm_eq_racahTerm {d₁ d₂ d i₁ i₂ z : ℕ} (h₁ : i₁ ≤ d₁)
     (h₂ : i₂ ≤ d₂) (hz : z ≤ (d₁ + d₂ - d) / 2) :
     clebschGordanTerm d₁ d₂ d i₁ i₂ z =
@@ -245,8 +256,8 @@ private theorem clebschGordanTerm_eq_racahTerm {d₁ d₂ d i₁ i₂ z : ℕ} (
       simp
 
 /-- On its support, the Clebsch–Gordan coefficient is the square root of
-`clebschGordanPrefactor` times Racah's sum at the real parameters `a = d₁ - i₁`, `b = i₂`,
-`c = i₁ - L` and `e = d₂ - i₂ - L`. -/
+{name}`clebschGordanPrefactor` times Racah's sum at the real parameters $`a = d_1 - i_1`,
+$`b = i_2`, $`c = i_1 - L` and $`e = d_2 - i_2 - L`. -/
 private theorem clebschGordan_eq_sqrt_mul_racahSum {d₁ d₂ d i₁ i₂ i : ℕ} (h : IsTriad d₁ d₂ d)
     (h₁ : i₁ ≤ d₁) (h₂ : i₂ ≤ d₂) (hi : i ≤ d) (hm : 2 * i + d₁ + d₂ = 2 * i₁ + 2 * i₂ + d)
     {a b c e : ℝ} (ha : (d₁ : ℝ) - i₁ = a) (hb : (i₂ : ℝ) = b)
@@ -300,15 +311,16 @@ private theorem clebschGordanPrefactor_succ_right_eq {d₁ d₂ d i₁ i₂ i : 
 
 /-! ### The terms of the recursions through Racah's sum -/
 
-/-- The square-root step shared by the terms of the recursions: `√x √y √P' = n √P` for natural
-numbers `x`, `y`, `n` with `x y P' = n² P`. -/
+/-- The square-root step shared by the terms of the recursions:
+$`\sqrt{x} \sqrt{y} \sqrt{P}' = n \sqrt{P}` for natural numbers {lean}`x`, {lean}`y`, {lean}`n` with
+$`x y P' = n^2 P`. -/
 private theorem sqrt_mul_sqrt_mul_sqrt_of_mul_eq {x y n : ℕ} {P P' : ℝ}
     (h : (x : ℝ) * y * P' = (n : ℝ) ^ 2 * P) :
     Real.sqrt x * Real.sqrt y * Real.sqrt P' = n * Real.sqrt P := by
   rw [← Real.sqrt_mul (Nat.cast_nonneg _), ← Real.sqrt_mul (by positivity), h,
     Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (Nat.cast_nonneg _)]
 
-/-- The first term on the right of the lowering recursion, times `√((i + 1)(d - i))`. -/
+/-- The first term on the right of the lowering recursion, times $`\sqrt{(i + 1)(d - i)}`. -/
 private theorem sqrt_mul_sqrt_mul_clebschGordan_succ_left {d₁ d₂ d i₁ i₂ i : ℕ}
     (h : IsTriad d₁ d₂ d) (h₁ : i₁ ≤ d₁) (h₂ : i₂ ≤ d₂) (hi : i < d)
     (hm : 2 * i + d₁ + d₂ = 2 * i₁ + 2 * i₂ + d) :
@@ -330,7 +342,7 @@ private theorem sqrt_mul_sqrt_mul_clebschGordan_succ_left {d₁ d₂ d i₁ i₂
   · rw [racahSum_eq_zero fun z _ ↦ Or.inl ⟨z, by ring⟩]
     simp
 
-/-- The second term on the right of the lowering recursion, times `√((i + 1)(d - i))`. -/
+/-- The second term on the right of the lowering recursion, times $`\sqrt{(i + 1)(d - i)}`. -/
 private theorem sqrt_mul_sqrt_mul_clebschGordan_succ_right {d₁ d₂ d i₁ i₂ i : ℕ}
     (h : IsTriad d₁ d₂ d) (h₁ : i₁ ≤ d₁) (h₂ : i₂ ≤ d₂) (hi : i < d)
     (hm : 2 * i + d₁ + d₂ = 2 * i₁ + 2 * i₂ + d) :
@@ -353,7 +365,7 @@ private theorem sqrt_mul_sqrt_mul_clebschGordan_succ_right {d₁ d₂ d i₁ i�
       rw [Nat.cast_sub hz]; ring⟩]
     simp
 
-/-- The left side of the raising recursion, times `√((j₂ + m₂ + 1)(j₂ - m₂))`. -/
+/-- The left side of the raising recursion, times $`\sqrt{(j_2 + m_2 + 1)(j_2 - m_2)}`. -/
 private theorem sqrt_mul_sqrt_mul_clebschGordan_succ_succ {d₁ d₂ d i₁ i₂ i : ℕ}
     (h : IsTriad d₁ d₂ d) (h₁ : i₁ < d₁) (h₂ : i₂ < d₂) (hi : i ≤ d)
     (hm : 2 * i + d₁ + d₂ = 2 * i₁ + 2 * i₂ + 2 + d) :
@@ -391,7 +403,8 @@ private theorem sqrt_mul_sqrt_mul_clebschGordan_succ_succ {d₁ d₂ d i₁ i₂
       push_cast at hn
       linarith
 
-/-- The first term on the right of the raising recursion, times `√((j₂ + m₂ + 1)(j₂ - m₂))`. -/
+/-- The first term on the right of the raising recursion, times
+$`\sqrt{(j_2 + m_2 + 1)(j_2 - m_2)}`. -/
 private theorem sqrt_mul_sqrt_mul_clebschGordan_succ_right_left {d₁ d₂ d i₁ i₂ i : ℕ}
     (h : IsTriad d₁ d₂ d) (h₁ : i₁ < d₁) (h₂ : i₂ < d₂) (hi : i ≤ d)
     (hm : 2 * i + d₁ + d₂ = 2 * i₁ + 2 * i₂ + 2 + d) :
@@ -414,9 +427,9 @@ private theorem sqrt_mul_sqrt_mul_clebschGordan_succ_right_left {d₁ d₂ d i�
 
 /-! ### The recursions -/
 
-/-- **The lowering recursion** [Edmonds, (3.5.9)], with `m` shifted by one:
-`√((j + m + 1)(j - m)) (j₁ m₁ j₂ m₂ | j m) = √((j₁ + m₁ + 1)(j₁ - m₁)) (j₁ m₁ + 1 j₂ m₂ | j m + 1)
-+ √((j₂ + m₂ + 1)(j₂ - m₂)) (j₁ m₁ j₂ m₂ + 1 | j m + 1)`, for all indices. -/
+/-- *The lowering recursion* \[Edmonds, (3.5.9)\], with $`m` shifted by one:
+$`\sqrt{(j + m + 1)(j - m)}\, (j_1 m_1 j_2 m_2 | j m) = \sqrt{(j_1 + m_1 + 1)(j_1 - m_1)}\, (j_1, m_1 + 1, j_2 m_2 | j, m + 1) + \sqrt{(j_2 + m_2 + 1)(j_2 - m_2)}\, (j_1 m_1, j_2, m_2 + 1 | j, m + 1)`,
+for all indices. -/
 theorem clebschGordan_lowering (d₁ d₂ d i₁ i₂ i : ℕ) :
     Real.sqrt (((i + 1) * (d - i) : ℕ) : ℝ) * clebschGordan d₁ d₂ d i₁ i₂ i =
       Real.sqrt (((i₁ + 1) * (d₁ - i₁) : ℕ) : ℝ) * clebschGordan d₁ d₂ d (i₁ + 1) i₂ (i + 1) +
@@ -456,9 +469,9 @@ theorem clebschGordan_lowering (d₁ d₂ d i₁ i₂ i : ℕ) :
         clebschGordan_eq_zero_of_ne (show 2 * (i + 1) + d₁ + d₂ ≠ 2 * i₁ + 2 * (i₂ + 1) + d by
           omega)]
 
-/-- **The raising recursion** [Edmonds, (3.5.10)], with `m` shifted by one:
-`√((j + m + 1)(j - m)) (j₁ m₁ + 1 j₂ m₂ + 1 | j m + 1) = √((j₁ + m₁ + 1)(j₁ - m₁))
-(j₁ m₁ j₂ m₂ + 1 | j m) + √((j₂ + m₂ + 1)(j₂ - m₂)) (j₁ m₁ + 1 j₂ m₂ | j m)`, for all indices. -/
+/-- *The raising recursion* \[Edmonds, (3.5.10)\], with $`m` shifted by one:
+$`\sqrt{(j + m + 1)(j - m)}\, (j_1, m_1 + 1, j_2, m_2 + 1 | j, m + 1) = \sqrt{(j_1 + m_1 + 1)(j_1 - m_1)}\, (j_1 m_1, j_2, m_2 + 1 | j m) + \sqrt{(j_2 + m_2 + 1)(j_2 - m_2)}\, (j_1, m_1 + 1, j_2 m_2 | j m)`,
+for all indices. -/
 theorem clebschGordan_raising (d₁ d₂ d i₁ i₂ i : ℕ) :
     Real.sqrt (((i + 1) * (d - i) : ℕ) : ℝ) * clebschGordan d₁ d₂ d (i₁ + 1) (i₂ + 1) (i + 1) =
       Real.sqrt (((i₁ + 1) * (d₁ - i₁) : ℕ) : ℝ) * clebschGordan d₁ d₂ d i₁ (i₂ + 1) i +
@@ -501,9 +514,9 @@ theorem clebschGordan_raising (d₁ d₂ d i₁ i₂ i : ℕ) :
 
 /-! ### The raising recursion at the lowest weight of one spin -/
 
-/-- `√x (√P' (s / N')) = √y (√P (s / N))` for natural numbers `x`, `y` and positive `N`, `N'`,
-where `P` and `P'` are factors under the square root in Racah's formula, with
-`x P' N² = y P N'²`. -/
+/-- $`\sqrt{x} (\sqrt{P}' (s / N')) = \sqrt{y} (\sqrt{P} (s / N))` for natural numbers {lean}`x`,
+{lean}`y` and positive {lean}`N`, {lean}`N'`, where $`P` and $`P'` are factors under the square root
+in Racah's formula, with $`x P' N^2 = y P N'^2`. -/
 private theorem sqrt_mul_sqrt_mul_div_eq {x y N N' d₁ d₂ d i₁ i₂ i i₁' i₂' i' : ℕ} {s : ℝ}
     (hN : 0 < N) (hN' : 0 < N')
     (h : (x : ℝ) * clebschGordanPrefactor d₁ d₂ d i₁' i₂' i' * (N : ℝ) ^ 2 =
@@ -521,10 +534,10 @@ private theorem sqrt_mul_sqrt_mul_div_eq {x y N N' d₁ d₂ d i₁ i₂ i i₁'
   field_simp
   linear_combination s * key
 
-/-- The case analysis shared by the raising recursions at the lowest weight of one spin: an
-identity `√((j + m + 1)(j - m)) C' = √((k + 1)(e - k)) C` between a coefficient `C'` of weight
-`m + 1` and a coefficient `C` of weight `m` holds for all indices once it holds for an admissible
-triple, equal weights and `k < e`, provided `C'` vanishes when `e ≤ k`. -/
+/-- The case analysis shared by the raising recursions at the lowest weight of one spin: an identity
+$`\sqrt{(j + m + 1)(j - m)}\, C' = \sqrt{(k + 1)(e - k)}\, C` between a coefficient $`C'` of weight
+$`m + 1` and a coefficient $`C` of weight $`m` holds for all indices once it holds for an admissible
+triple, equal weights and $`k < e`, provided $`C'` vanishes when $`e \le k`. -/
 private theorem sqrt_mul_clebschGordan_eq_of_isTriad {d₁ d₂ d i₁ i₂ i₁' i₂' i k e : ℕ}
     (hw : i₁' + i₂' = i₁ + i₂ + 1) (hout : e ≤ k → clebschGordan d₁ d₂ d i₁' i₂' (i + 1) = 0)
     (H : IsTriad d₁ d₂ d → 2 * i + d₁ + d₂ = 2 * i₁ + 2 * i₂ + d → k < e →
@@ -541,9 +554,10 @@ private theorem sqrt_mul_clebschGordan_eq_of_isTriad {d₁ d₂ d i₁ i₂ i₁
         mul_zero]
   · simp [clebschGordan_eq_zero_of_not_isTriad h]
 
-/-- **The raising recursion at `m₁ = -j₁`** [Edmonds, (3.5.10)]: at the lowest weight of the first
-spin the term with first magnetic quantum number `-j₁ - 1` is absent from the raising recursion,
-and `√((j + m + 1)(j - m)) (-j₁, m₂ + 1 | j, m + 1) = √((j₂ + m₂ + 1)(j₂ - m₂)) (-j₁, m₂ | j m)`,
+/-- *The raising recursion at $`m_1 = -j_1`* \[Edmonds, (3.5.10)\]: at the lowest weight of the
+first spin the term with first magnetic quantum number $`-j_1 - 1` is absent from the raising
+recursion, and
+$`\sqrt{(j + m + 1)(j - m)}\, (-j_1, m_2 + 1 | j, m + 1) = \sqrt{(j_2 + m_2 + 1)(j_2 - m_2)}\, (-j_1, m_2 | j m)`,
 for all indices. -/
 theorem clebschGordan_raising_zero_left (d₁ d₂ d i₂ i : ℕ) :
     Real.sqrt (((i + 1) * (d - i) : ℕ) : ℝ) * clebschGordan d₁ d₂ d 0 (i₂ + 1) (i + 1) =
@@ -570,9 +584,10 @@ theorem clebschGordan_raising_zero_left (d₁ d₂ d i₂ i : ℕ) :
   push_cast
   ring
 
-/-- **The raising recursion at `m₂ = -j₂`** [Edmonds, (3.5.10)]: at the lowest weight of the second
-spin the term with second magnetic quantum number `-j₂ - 1` is absent from the raising recursion,
-and `√((j + m + 1)(j - m)) (m₁ + 1, -j₂ | j, m + 1) = √((j₁ + m₁ + 1)(j₁ - m₁)) (m₁, -j₂ | j m)`,
+/-- *The raising recursion at $`m_2 = -j_2`* \[Edmonds, (3.5.10)\]: at the lowest weight of the
+second spin the term with second magnetic quantum number $`-j_2 - 1` is absent from the raising
+recursion, and
+$`\sqrt{(j + m + 1)(j - m)}\, (m_1 + 1, -j_2 | j, m + 1) = \sqrt{(j_1 + m_1 + 1)(j_1 - m_1)}\, (m_1, -j_2 | j m)`,
 for all indices. -/
 theorem clebschGordan_raising_zero_right (d₁ d₂ d i₁ i : ℕ) :
     Real.sqrt (((i + 1) * (d - i) : ℕ) : ℝ) * clebschGordan d₁ d₂ d (i₁ + 1) 0 (i + 1) =
@@ -601,9 +616,9 @@ theorem clebschGordan_raising_zero_right (d₁ d₂ d i₁ i : ℕ) :
   push_cast
   ring
 
-/-- The raising recursion [Edmonds, (3.5.10)] with the indices of the product basis lowered, for
-all indices: a factor `0` stands in front of a coefficient whose index `p - 1` or `q - 1` would be
-negative. -/
+/-- The raising recursion \[Edmonds, (3.5.10)\] with the indices of the product basis lowered, for
+all indices: a factor $`0` stands in front of a coefficient whose index $`p - 1` or $`q - 1` would
+be negative. -/
 theorem clebschGordan_raising_truncated (d₁ d₂ d p q i : ℕ) :
     Real.sqrt (((i + 1) * (d - i) : ℕ) : ℝ) * clebschGordan d₁ d₂ d p q (i + 1) =
       Real.sqrt ((p * (d₁ + 1 - p) : ℕ) : ℝ) * clebschGordan d₁ d₂ d (p - 1) q i +
@@ -619,9 +634,9 @@ theorem clebschGordan_raising_truncated (d₁ d₂ d p q i : ℕ) :
 
 /-! ### The Casimir recursion -/
 
-/-- The Casimir recursion with the coefficient `(j + m + 1)(j - m) - (j₁ + m₁ + 1)(j₁ - m₁)
-- (j₂ + m₂ + 1)(j₂ - m₂)` in natural-number form, for all indices: it is `J₋` followed by `J₊`
-applied to the coupled vector. -/
+/-- The Casimir recursion with the coefficient
+$`(j + m + 1)(j - m) - (j_1 + m_1 + 1)(j_1 - m_1) - (j_2 + m_2 + 1)(j_2 - m_2)` in natural-number
+form, for all indices: it is $`J_-` followed by $`J_+` applied to the coupled vector. -/
 private theorem casimir_natCoeff_mul_clebschGordan (d₁ d₂ d i₁ i₂ i : ℕ) :
     ((((i + 1) * (d - i) : ℕ) : ℝ) - (((i₁ + 1) * (d₁ - i₁) : ℕ) : ℝ) -
         (((i₂ + 1) * (d₂ - i₂) : ℕ) : ℝ)) * clebschGordan d₁ d₂ d i₁ i₂ i =
@@ -647,14 +662,13 @@ private theorem casimir_natCoeff_mul_clebschGordan (d₁ d₂ d i₁ i₂ i : �
   rw [hs₁, hs₂]
   linear_combination hL
 
-/-- **The Casimir recursion** (DLMF 34.3.14, in Clebsch–Gordan form), the coefficient form of
-`J² w_{jm} = j(j + 1) w_{jm}` for the Casimir operator
-`J² = J₁² + J₂² + 2 J₁_z J₂_z + J₁₊ J₂₋ + J₁₋ J₂₊`:
-`(j(j + 1) - j₁(j₁ + 1) - j₂(j₂ + 1) - 2 m₁ m₂) (j₁ m₁ j₂ m₂ | j m)` equals
-`√((j₁ - m₁)(j₁ + m₁ + 1)(j₂ - m₂ + 1)(j₂ + m₂)) (j₁ m₁ + 1 j₂ m₂ - 1 | j m)
-+ √((j₁ - m₁ + 1)(j₁ + m₁)(j₂ - m₂)(j₂ + m₂ + 1)) (j₁ m₁ - 1 j₂ m₂ + 1 | j m)`,
-for all indices; a coefficient with an index out of range is `0`, and so is the factor in front
-of it whenever the truncated subtraction `i₁ - 1` or `i₂ - 1` would leave the range. -/
+/-- *The Casimir recursion* (DLMF 34.3.14, in Clebsch–Gordan form), the coefficient form of
+$`J^2 w_{jm} = j(j + 1) w_{jm}` for the Casimir operator
+$`J^2 = J_1^2 + J_2^2 + 2 {J_1}_z {J_2}_z + J_{1+} J_{2-} + J_{1-} J_{2+}`:
+$`(j(j + 1) - j_1(j_1 + 1) - j_2(j_2 + 1) - 2 m_1 m_2) (j_1 m_1 j_2 m_2 | j m)` equals
+$`\sqrt{(j_1 - m_1)(j_1 + m_1 + 1)(j_2 - m_2 + 1)(j_2 + m_2)}\, (j_1, m_1 + 1, j_2, m_2 - 1 | j m) + \sqrt{(j_1 - m_1 + 1)(j_1 + m_1)(j_2 - m_2)(j_2 + m_2 + 1)}\, (j_1, m_1 - 1, j_2, m_2 + 1 | j m)`,
+for all indices; a coefficient with an index out of range is $`0`, and so is the factor in front of
+it whenever the truncated subtraction $`i_1 - 1` or $`i_2 - 1` would leave the range. -/
 theorem clebschGordan_casimir (d₁ d₂ d i₁ i₂ i : ℕ) :
     ((d : ℝ) / 2 * ((d : ℝ) / 2 + 1) - (d₁ : ℝ) / 2 * ((d₁ : ℝ) / 2 + 1) -
         (d₂ : ℝ) / 2 * ((d₂ : ℝ) / 2 + 1) - 2 * ((i₁ : ℝ) - d₁ / 2) * ((i₂ : ℝ) - d₂ / 2)) *
@@ -674,9 +688,10 @@ theorem clebschGordan_casimir (d₁ d₂ d i₁ i₂ i : ℕ) :
     linear_combination ((1 : ℝ) / 4 * (2 * i - d + 2 * i₁ - d₁ + 2 * i₂ - d₂ + 2)) * hm'
   · rw [clebschGordan_eq_zero_of_notMem_support hs, mul_zero, mul_zero]
 
-/-- The operator `2 J₁·J₂ = J² - J₁² - J₂²` on the box `[0, b] × [0, c]`, summed against the
-coefficients of spin `f / 2`, acts on any `G` as the eigenvalue
-`f/2 (f/2 + 1) - b/2 (b/2 + 1) - c/2 (c/2 + 1)`. -/
+/-- The operator $`2 J_1\cdot J_2 = J^2 - J_1^2 - J_2^2` on the box $`[0, b] \times [0, c]`, summed
+against the coefficients of spin $`f / 2`, acts on any {lean}`G` as the eigenvalue
+$`\frac{f}{2} \left(\frac{f}{2} + 1\right) - \frac{b}{2} \left(\frac{b}{2} + 1\right) - \frac{c}{2} \left(\frac{c}{2} + 1\right)`.
+-/
 theorem sum_clebschGordan_mul_casimir (b c f l : ℕ) (G : ℕ → ℕ → ℝ) :
     ∑ q ∈ range (b + 1), ∑ r ∈ range (c + 1), clebschGordan b c f q r l *
         (2 * ((q : ℝ) - b / 2) * ((r : ℝ) - c / 2) * G q r +
@@ -704,7 +719,7 @@ theorem sum_clebschGordan_mul_casimir (b c f l : ℕ) (G : ℕ → ℕ → ℝ) 
 
 /-! ### The recursion in the spins -/
 
-/-- Lowering the upper limit `L` of Racah's sum by one in a summand. -/
+/-- Lowering the upper limit {lean}`L` of Racah's sum by one in a summand. -/
 private theorem succ_sub_mul_racahTerm (L : ℕ) (a b c e : ℝ) (z : ℕ) :
     (((L + 1 : ℕ) : ℝ) - z) * racahTerm (L + 1) a b c e z = racahTerm L a b c e z := by
   have h : (((L + 1 : ℕ) : ℝ) - z) * invFactorial (((L + 1 : ℕ) : ℝ) - z) =
@@ -714,7 +729,7 @@ private theorem succ_sub_mul_racahTerm (L : ℕ) (a b c e : ℝ) (z : ℕ) :
   linear_combination ((-1) ^ z * invFactorial z * invFactorial (a - z) * invFactorial (b - z) *
       invFactorial (c + z) * invFactorial (e + z)) * h
 
-/-- The shift `z ↦ z + 1` of the summation index together with `L ↦ L + 1`. -/
+/-- The shift $`z \mapsto z + 1` of the summation index together with $`L \mapsto L + 1`. -/
 private theorem succ_mul_racahTerm_succ (L : ℕ) (a b c e : ℝ) (z : ℕ) :
     ((z + 1 : ℕ) : ℝ) * racahTerm (L + 1) a b c e (z + 1) =
       -racahTerm L (a - 1) (b - 1) (c + 1) (e + 1) z := by
@@ -730,7 +745,7 @@ private theorem succ_mul_racahTerm_succ (L : ℕ) (a b c e : ℝ) (z : ℕ) :
       invFactorial (b - 1 - z) * invFactorial (c + 1 + z) * invFactorial (e + 1 + z))) * h
 
 /-- The three-term identity of Racah's sum behind the recursion in the spins:
-`(L + 1) S_{L + 1}(a, b, c, e) = S_L(a, b, c, e) - S_L(a - 1, b - 1, c + 1, e + 1)`. -/
+$`(L + 1) S_{L + 1}(a, b, c, e) = S_L(a, b, c, e) - S_L(a - 1, b - 1, c + 1, e + 1)`. -/
 private theorem racahSum_succ (L : ℕ) (a b c e : ℝ) :
     ((L + 1 : ℕ) : ℝ) * racahSum (L + 1) a b c e =
       racahSum L a b c e - racahSum L (a - 1) (b - 1) (c + 1) (e + 1) := by
@@ -779,8 +794,9 @@ private theorem clebschGordanPrefactor_succ_succ_right {d₁ d₂ d i₁ i₂ i 
   field_simp
   ring
 
-/-- The first term on the right of the recursion in the spins, times `√(j₁ + j₂ - j + 1)`, through
-Racah's sum of the coefficient with spins `j₁ + ½` and `j₂ + ½`. -/
+/-- The first term on the right of the recursion in the spins, times $`\sqrt{j_1 + j_2 - j + 1}`,
+through Racah's sum of the coefficient with spins $`j_1 + \tfrac{1}{2}` and $`j_2 + \tfrac{1}{2}`.
+-/
 private theorem sqrt_mul_sqrt_mul_clebschGordan_pred_left {d₁ d₂ d i₁ i₂ i : ℕ}
     (h : IsTriad d₁ d₂ d) (h₁ : i₁ ≤ d₁ + 1) (h₂ : i₂ ≤ d₂ + 1) (hi : i ≤ d)
     (hm : 2 * i + d₁ + d₂ + 2 = 2 * i₁ + 2 * i₂ + d) :
@@ -817,8 +833,9 @@ private theorem sqrt_mul_sqrt_mul_clebschGordan_pred_left {d₁ d₂ d i₁ i₂
       rw [Nat.cast_sub hz]; push_cast; ring⟩]
     simp
 
-/-- The second term on the right of the recursion in the spins, times `√(j₁ + j₂ - j + 1)`,
-through Racah's sum of the coefficient with spins `j₁ + ½` and `j₂ + ½`. -/
+/-- The second term on the right of the recursion in the spins, times $`\sqrt{j_1 + j_2 - j + 1}`,
+through Racah's sum of the coefficient with spins $`j_1 + \tfrac{1}{2}` and $`j_2 + \tfrac{1}{2}`.
+-/
 private theorem sqrt_mul_sqrt_mul_clebschGordan_pred_right {d₁ d₂ d i₁ i₂ i : ℕ}
     (h : IsTriad d₁ d₂ d) (h₁ : i₁ ≤ d₁ + 1) (h₂ : i₂ ≤ d₂ + 1) (hi : i ≤ d)
     (hm : 2 * i + d₁ + d₂ + 2 = 2 * i₁ + 2 * i₂ + d) :
@@ -854,13 +871,13 @@ private theorem sqrt_mul_sqrt_mul_clebschGordan_pred_right {d₁ d₂ d i₁ i�
     rw [racahSum_eq_zero fun z _ ↦ Or.inl ⟨z, by push_cast; ring⟩]
     simp
 
-/-- **The recursion in the spins** (DLMF 34.3.13, in Clebsch–Gordan form): lowering both spins
-`j₁ + ½` and `j₂ + ½` by `½`,
-`√((j₁ + j₂ + j + 2)(j₁ + j₂ - j + 1)) (j₁ + ½, m₁; j₂ + ½, m₂ | j m)` equals
-`√((j₁ + m₁ + ½)(j₂ - m₂ + ½)) (j₁, m₁ - ½; j₂, m₂ + ½ | j m)
-- √((j₁ - m₁ + ½)(j₂ + m₂ + ½)) (j₁, m₁ + ½; j₂, m₂ - ½ | j m)`, for all indices; a coefficient
-with an index out of range is `0`, and so is the factor in front of it whenever the truncated
-subtraction `i₁ - 1` or `i₂ - 1` would leave the range. -/
+/-- *The recursion in the spins* (DLMF 34.3.13, in Clebsch–Gordan form): lowering both spins
+$`j_1 + \tfrac{1}{2}` and $`j_2 + \tfrac{1}{2}` by $`\tfrac{1}{2}`,
+$`\sqrt{(j_1 + j_2 + j + 2)(j_1 + j_2 - j + 1)}\, (j_1 + \tfrac{1}{2}, m_1; j_2 + \tfrac{1}{2}, m_2 | j m)`
+equals
+$`\sqrt{(j_1 + m_1 + \tfrac{1}{2})(j_2 - m_2 + \tfrac{1}{2})}\, (j_1, m_1 - \tfrac{1}{2}; j_2, m_2 + \tfrac{1}{2} | j m) - \sqrt{(j_1 - m_1 + \tfrac{1}{2})(j_2 + m_2 + \tfrac{1}{2})}\, (j_1, m_1 + \tfrac{1}{2}; j_2, m_2 - \tfrac{1}{2} | j m)`,
+for all indices; a coefficient with an index out of range is $`0`, and so is the factor in front of
+it whenever the truncated subtraction $`i_1 - 1` or $`i_2 - 1` would leave the range. -/
 theorem sqrt_mul_clebschGordan_succ_succ (d₁ d₂ d i₁ i₂ i : ℕ) :
     Real.sqrt ((((d₁ + d₂ + d) / 2 + 2) * ((d₁ + d₂ + 2 - d) / 2) : ℕ) : ℝ) *
         clebschGordan (d₁ + 1) (d₂ + 1) d i₁ i₂ i =
@@ -918,8 +935,8 @@ theorem sqrt_mul_clebschGordan_succ_succ (d₁ d₂ d i₁ i₂ i : ℕ) :
 
 /-! ### Raising at the top weight and lowering at the lowest weight -/
 
-/-- The top coefficients `(j₁ m₁ j₂ m₂ | j₁ j₂ j j)` satisfy the two-term relation that says that
-raising annihilates the top weight. -/
+/-- The top coefficients $`(j_1 m_1 j_2 m_2 | j_1 j_2 j j)` satisfy the two-term relation that says
+that raising annihilates the top weight. -/
 theorem clebschGordan_raising_top (d₁ d₂ d p l : ℕ) :
     Real.sqrt (((p + 1) * (d₁ - p) : ℕ) : ℝ) * clebschGordan d₁ d₂ d p (l + 1) d +
       Real.sqrt (((l + 1) * (d₂ - l) : ℕ) : ℝ) * clebschGordan d₁ d₂ d (p + 1) l d = 0 := by
@@ -953,7 +970,7 @@ private theorem sqrt_mul_clebschGordan_succ_zero_right {d₁ d₂ d p q : ℕ} (
     ring
   · simp
 
-/-- **Lowering annihilates the lowest weight**: `J₋ w_{j, -j} = 0` in coefficients. -/
+/-- *Lowering annihilates the lowest weight*: $`J_- w_{j, -j} = 0` in coefficients. -/
 private theorem clebschGordan_lowering_zero (d₁ d₂ d p q : ℕ) :
     Real.sqrt (((p + 1) * (d₁ - p) : ℕ) : ℝ) * clebschGordan d₁ d₂ d (p + 1) q 0 +
       Real.sqrt (((q + 1) * (d₂ - q) : ℕ) : ℝ) * clebschGordan d₁ d₂ d p (q + 1) 0 = 0 := by
@@ -969,8 +986,8 @@ private theorem clebschGordan_lowering_zero (d₁ d₂ d p q : ℕ) :
       (by omega)]
     simp
 
-/-- The lowering recursion [Edmonds, (3.5.9)] with the coupled index lowered, for all indices;
-at `i = 0` it says that lowering annihilates the lowest weight. -/
+/-- The lowering recursion \[Edmonds, (3.5.9)\] with the coupled index lowered, for all indices;
+at $`i = 0` it says that lowering annihilates the lowest weight. -/
 theorem clebschGordan_lowering_truncated (d₁ d₂ d p q i : ℕ) :
     Real.sqrt ((i * (d + 1 - i) : ℕ) : ℝ) * clebschGordan d₁ d₂ d p q (i - 1) =
       Real.sqrt (((p + 1) * (d₁ - p) : ℕ) : ℝ) * clebschGordan d₁ d₂ d (p + 1) q i +

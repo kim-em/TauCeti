@@ -8,27 +8,30 @@ module
 public import TauCeti.Algebra.Category.GradedModuleCat.Ideal
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.QHom
 
+set_option doc.verso true
+
 /-!
 # Zigzag vertex projectives in the graded-module category
 
-The path-length grading restricted to `Z e_i` is an internal direct sum, not just a family of
-subspaces. This makes each vertex projective an object of `TauCeti.GradedModuleCat`, and its
-ungraded projectivity implies categorical projectivity. Internal shifts use `(P{d})_p = P_{p-d}`.
+The path-length grading restricted to $`Z e_i` is an internal direct sum, not just a family of
+subspaces. This makes each vertex projective an object of {name}`TauCeti.GradedModuleCat`, and its
+ungraded projectivity implies categorical projectivity. Internal shifts use $`(P\{d\})_p = P_{p-d}`.
 
-The categorical space `Hom(P_i, P_j{d})` is linearly equivalent to the homogeneous-map submodule
-already computed for the zigzag projectives. When the graph has no isolated vertices
-(`∀ i, ∃ j, G.Adj i j`), its Laurent support is finite, and its target-shift graded dimension is
-exactly `TauCeti.zigzagProjectiveQHom`. Thus the quantum Cartan entries are
-actual graded categorical Hom dimensions, ready for projective Euler evaluation.
+The categorical space $`\operatorname{Hom}(P_i, P_j\{d\})` is linearly equivalent to the
+homogeneous-map submodule already computed for the zigzag projectives. When the graph has no
+isolated vertices ($`\forall i, \exists j, \operatorname{Adj}_G(i, j)`), its Laurent support is
+finite, and its target-shift graded dimension is exactly {name}`TauCeti.zigzagProjectiveQHom`. Thus
+the quantum Cartan entries are actual graded categorical Hom dimensions, ready for projective Euler
+evaluation.
 
 These constructions concern the relation quotient. On a component with an edge it is the ordinary
 zigzag algebra; singleton components of the public algebra instead use dual numbers.
 
 ## References
 
-* Huerfano--Khovanov, *A category for the adjoint representation*, Section 3.
-* Ehrig--Tubbenhauer, *Algebraic properties of zigzag algebras*, Section 2.
-* Năstăsescu--Van Oystaeyen, *Methods of Graded Rings*, Section 2.3, for projectivity in the
+* Huerfano--Khovanov, _A category for the adjoint representation_, Section 3.
+* Ehrig--Tubbenhauer, _Algebraic properties of zigzag algebras_, Section 2.
+* Năstăsescu--Van Oystaeyen, _Methods of Graded Rings_, Section 2.3, for projectivity in the
   graded-module category.
 -/
 
@@ -43,7 +46,7 @@ universe u w
 variable (k : Type w) [Field k] {V : Type u} (G : SimpleGraph V) [Finite V]
 
 /-- The vertex projective is a homogeneous submodule of the regular module: homogeneous
-projection preserves the fixed-point equation `x * e_i = x`. -/
+projection preserves the fixed-point equation $`x \cdot e_i = x`. -/
 theorem isHomogeneous_zigzagProjective
     [GradedAlgebra (zigzagIntegerGrade k G)] (i : V) :
     (zigzagProjective k G i).IsHomogeneous (zigzagIntegerGrade k G) := by
@@ -57,7 +60,7 @@ theorem isHomogeneous_zigzagProjective
   rw [Int.add_zero] at h
   simpa only [LinearMap.mulRight_apply, hx] using h
 
-/-- The graded left vertex projective `Z e_i`, with its induced path-length grading.
+/-- The graded left vertex projective $`Z e_i`, with its induced path-length grading.
 This is an abbreviation so its carrier and module structures remain those of the principal ideal. -/
 noncomputable abbrev zigzagGradedProjective (i : V) :
     GradedModuleCat.{max u w} (zigzagIntegerGrade k G) :=
@@ -93,8 +96,9 @@ instance projective_zigzagGradedProjective (i : V) :
     (isIdempotentElem_zigzagVertexIdempotent k G i)
     hI
 
-/-- Categorical graded maps `P_i → P_j{d}` are exactly the homogeneous maps in
-`zigzagProjectiveTargetShiftHom`. The equivalence does not change the underlying linear map. -/
+/-- Categorical graded maps $`P_i \to P_j\{d\}` are exactly the homogeneous maps in
+{name}`zigzagProjectiveTargetShiftHom`. The equivalence does not change the underlying linear map.
+-/
 noncomputable def zigzagGradedProjectiveHomEquiv (i j : V) (d : ℤ) :
     ((zigzagGradedProjective k G i) ⟶ (zigzagGradedProjective k G j).shiftObj d) ≃ₗ[k]
       zigzagProjectiveTargetShiftHom k G i j d where

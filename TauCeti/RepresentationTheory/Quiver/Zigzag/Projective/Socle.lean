@@ -9,22 +9,25 @@ public import TauCeti.RepresentationTheory.Quiver.Zigzag.Projective.CartanMap
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Projective.Loewy
 import Mathlib.CategoryTheory.Preadditive.Schur
 
+set_option doc.verso true
+
 /-!
 # The graded socle of a zigzag vertex projective
 
 For a finite simple graph without isolated vertices, the socle of the vertex projective
-`P_i = Z e_i` is its second radical power. Its grading is the restriction of the path-length
-grading of `P_i`, so the volume vector lies in degree two. Right multiplication by that vector
-induces an isomorphism `S_i{2} ≅ soc P_i`, where `S_i` is the existing graded simple head.
-This identifies the internal shift in the head–socle comparison, including in characteristic two.
+$`P_i = Z e_i` is its second radical power. Its grading is the restriction of the path-length
+grading of $`P_i`, so the volume vector lies in degree two. Right multiplication by that vector
+induces an isomorphism $`S_i\{2\} \cong \operatorname{soc} P_i`, where $`S_i` is the existing graded
+simple head. This identifies the internal shift in the head–socle comparison, including in
+characteristic two.
 
 These modules belong to the zigzag relation quotient. The assumption of no isolated vertices
 ensures that it has the ordinary zigzag convention on every component.
 
 ## References
 
-* Huerfano–Khovanov, *A category for the adjoint representation*, Section 3.
-* Ehrig–Tubbenhauer, *Algebraic properties of zigzag algebras*, equation (2-1) and
+* Huerfano–Khovanov, _A category for the adjoint representation_, Section 3.
+* Ehrig–Tubbenhauer, _Algebraic properties of zigzag algebras_, equation (2-1) and
   Proposition 2.8.
 -/
 
@@ -49,7 +52,7 @@ theorem zigzagProjectiveVolume_mem_grade_two (i : V) :
   exact zigzagVolume_mem_zigzagIntegerGrade_two k G i
 
 include hns in
-/-- The intersection `Z e_i ∩ J²` is a homogeneous left ideal. -/
+/-- The intersection $`Z e_i \cap J^2` is a homogeneous left ideal. -/
 theorem isHomogeneous_zigzagProjectiveSocleIdeal [GradedAlgebra (zigzagIntegerGrade k G)] (i : V) :
     (zigzagProjective k G i ⊓ Ring.jacobson Z ^ 2).IsHomogeneous
       (zigzagIntegerGrade k G) := by
@@ -69,7 +72,7 @@ theorem isHomogeneous_zigzagProjectiveSocleIdeal [GradedAlgebra (zigzagIntegerGr
   · rw [decompose_of_mem_ne (zigzagIntegerGrade k G) hx2 hp]
     exact Submodule.zero_mem _
 
-/-- The graded socle of `P_i`, realized inside the algebra as `Z e_i ∩ J²`, with the
+/-- The graded socle of $`P_i`, realized inside the algebra as $`Z e_i \cap J^2`, with the
 restricted path-length grading. -/
 noncomputable abbrev zigzagGradedProjectiveSocle (i : V) :
     GradedModuleCat.{max u w} (zigzagIntegerGrade k G) :=
@@ -78,7 +81,8 @@ noncomputable abbrev zigzagGradedProjectiveSocle (i : V) :
     (zigzagProjective k G i ⊓ Ring.jacobson Z ^ 2)
     (isHomogeneous_zigzagProjectiveSocleIdeal k G hns i)
 
-/-- An element of the graded socle has degree `p` exactly when its ambient algebra element does. -/
+/-- An element of the graded socle has degree {lean}`p` exactly when its ambient algebra element
+does. -/
 theorem mem_zigzagGradedProjectiveSocle_piece_iff (i : V) (p : ℤ)
     (x : zigzagGradedProjectiveSocle k G hns i) :
     x ∈ (zigzagGradedProjectiveSocle k G hns i).grading.piece p ↔
@@ -145,7 +149,7 @@ private theorem positiveIdeal_smul_socleVolume (i : V) :
     exact hm
   exact fun y hy => hle hy
 
-/-- Right multiplication by the volume descends from `P_i` to its graded head and raises
+/-- Right multiplication by the volume descends from $`P_i` to its graded head and raises
 internal degree by two. -/
 noncomputable def zigzagGradedHeadToSocle (i : V) :
     zigzagGradedSimple k G i ⟶ (zigzagGradedProjectiveSocle k G hns i).shiftObj (-2) :=

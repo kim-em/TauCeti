@@ -8,62 +8,76 @@ module
 public import TauCeti.RepresentationTheory.OfMulAction.Coset.Lift
 public import TauCeti.RepresentationTheory.Smooth.CompactSupport
 public import TauCeti.Topology.Algebra.Group.LocallyConstant.CompactSupport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The test function `a ⋆ 1_U` of an element of the group algebra
+# The test function $`a \star 1_U` of an element of the group algebra
 
-Let `G` be a topological group, `U` a compact open subgroup of `G` and `R` a semiring. An element
-`a = ∑ c_b b` of the group algebra `R[G]` gives the locally constant function with compact support
-`a ⋆ 1_U = ∑ c_b 1_{bU}` on `G` (`TauCeti.convIndicator R U hU a`): the convolution of `a`, read as
-a finite combination of point masses, with the indicator function of `U`. Its value at `x` is the
-sum of the coefficients `c_b` over the `b` in the coset `xU`.
+Let $`G` be a topological group, $`U` a compact open subgroup of $`G` and $`R` a semiring. An
+element $`a = \sum c_b b` of the group algebra $`R[G]` gives the locally constant function with
+compact support $`a \star 1_U = \sum c_b 1_{bU}` on $`G` ({forward}`TauCeti.convIndicator` applied
+to $`R`, $`U`, hU and $`a`): the convolution of $`a`, read as a finite combination of point masses,
+with the indicator function of $`U`. Its value at $`x` is the sum of the coefficients $`c_b` over
+the $`b` in the coset $`xU`.
 
-The map `a ↦ a ⋆ 1_U` is how elements of the group algebra are turned into test functions on a
-locally profinite group such as the finite adelic points of a reductive group: it is `R`-linear,
-intertwines left multiplication on `R[G]` with left translation of functions, is unchanged by right
-multiplication by elements of `U`, and its image is exactly the space of test functions invariant
-under right translation by `U`. On a weakly locally compact nonarchimedean group every test
-function is of the form `a ⋆ 1_U` for some compact open subgroup `U`.
+The map $`a \mapsto a \star 1_U` is how elements of the group algebra are turned into test functions
+on a locally profinite group such as the finite adelic points of a reductive group: it is
+$`R`-linear, intertwines left multiplication on $`R[G]` with left translation of functions, is
+unchanged by right multiplication by elements of $`U`, and its image is exactly the space of test
+functions invariant under right translation by $`U`. On a weakly locally compact nonarchimedean
+group every test function is of the form $`a \star 1_U` for some compact open subgroup $`U`.
 
 ## Main definitions
 
-* `TauCeti.convIndicator R U hU`: the `R`-linear map `R[G] → C_c^∞(G, R)`, `a ↦ a ⋆ 1_U`.
-* `TauCeti.cosetIndicator R U hU`: the map of representations `R[G ⧸ U] → C_c^∞(G, R)` sending
-  the coset `gU` to its indicator `1_{gU}`.
+* {forward}`TauCeti.convIndicator` applied to $`R`, $`U` and hU: the $`R`-linear map
+  $`R[G] \to C_c^{\infty}(G, R)`, $`a \mapsto a \star 1_U`.
+* {forward}`TauCeti.cosetIndicator` applied to $`R`, $`U` and hU: the map of representations
+  $`R[G / U] \to C_c^{\infty}(G, R)` sending the coset $`gU` to its indicator $`1_{gU}`.
 
 ## Main results
 
-* `TauCeti.coe_convIndicator`: `a ⋆ 1_U = ∑ c_b 1_{bU}`.
-* `TauCeti.convIndicator_apply`: `(a ⋆ 1_U)(x)` is the sum of the coefficients of `a` over `xU`.
-* `TauCeti.convIndicator_single`, `TauCeti.convIndicator_single_apply`: `(c b) ⋆ 1_U` is the
-  indicator `1_{bU} • c`.
-* `TauCeti.support_convIndicator_subset`: `a ⋆ 1_U` vanishes off `supp(a) U`.
-* `TauCeti.convIndicator_single_mul`, `TauCeti.convIndicator_mul`: `(b a) ⋆ 1_U` is the left
-  translate of `a ⋆ 1_U` by `b`, so `a ↦ a ⋆ 1_U` is a map of representations from `R[G]` to the
-  translation representation `TauCeti.compactlySupportedRep`.
-* `TauCeti.convIndicator_mul_single_one_of_mem`: `(a k) ⋆ 1_U = a ⋆ 1_U` for `k ∈ U`.
-* `TauCeti.le_stabilizer_convIndicator_one`: `1_U` is invariant under left translation by `U`.
-* `TauCeti.cosetIndicator_apply`, `TauCeti.cosetIndicator_injective`: the value of the image of
-  `x ∈ R[G ⧸ U]` at `y` is the coefficient of `x` at `yU`, so `R[G ⧸ U]` embeds into the test
-  functions.
-* `TauCeti.mem_range_convIndicator_iff`: the test functions of the form `a ⋆ 1_U` are those
-  invariant under right translation by `U`.
-* `TauCeti.exists_convIndicator_eq`: on a weakly locally compact nonarchimedean group, every test
-  function is `a ⋆ 1_U` for some compact open subgroup `U` and some `a ∈ R[G]`.
-* `TauCeti.convIndicator_mapDomain_eq_indicator`: if `q` sends each supported `b` into the
-  left coset `bK` and into an open subgroup `M`, then cutting `K` to `K ⊓ M` and pushing `a`
-  forward along `q` restricts `a ⋆ 1_K` to `M`.
+* {forward}`TauCeti.coe_convIndicator`: $`a \star 1_U = \sum c_b 1_{bU}`.
+* {forward}`TauCeti.convIndicator_apply`: $`(a \star 1_U)(x)` is the sum of the coefficients of $`a`
+  over $`xU`.
+* {forward}`TauCeti.convIndicator_single`, {forward}`TauCeti.convIndicator_single_apply`:
+  $`(c b) \star 1_U` is the indicator $`1_{bU} \cdot c`.
+* {forward}`TauCeti.support_convIndicator_subset`: $`a \star 1_U` vanishes off
+  $`\operatorname{supp}(a) U`.
+* {forward}`TauCeti.convIndicator_single_mul`, {forward}`TauCeti.convIndicator_mul`:
+  $`(b a) \star 1_U` is the left translate of $`a \star 1_U` by $`b`, so $`a \mapsto a \star 1_U` is
+  a map of representations from $`R[G]` to the translation representation
+  {name}`TauCeti.compactlySupportedRep`.
+* {forward}`TauCeti.convIndicator_mul_single_one_of_mem`: $`(a k) \star 1_U = a \star 1_U` for
+  $`k \in U`.
+* {forward}`TauCeti.le_stabilizer_convIndicator_one`: $`1_U` is invariant under left translation by
+  $`U`.
+* {forward}`TauCeti.cosetIndicator_apply`, {forward}`TauCeti.cosetIndicator_injective`: the value of
+  the image of $`x \in R[G / U]` at $`y` is the coefficient of $`x` at $`yU`, so $`R[G / U]` embeds
+  into the test functions.
+* {forward}`TauCeti.mem_range_convIndicator_iff`: the test functions of the form $`a \star 1_U` are
+  those invariant under right translation by $`U`.
+* {forward}`TauCeti.exists_convIndicator_eq`: on a weakly locally compact nonarchimedean group,
+  every test function is $`a \star 1_U` for some compact open subgroup $`U` and some $`a \in R[G]`.
+* {forward}`TauCeti.convIndicator_mapDomain_eq_indicator`: if $`q` sends each supported $`b` into
+  the left coset $`bK` and into an open subgroup $`M`, then cutting $`K` to $`K \sqcap M` and
+  pushing $`a` forward along $`q` restricts $`a \star 1_K` to $`M`.
 
 ## References
 
-* C. J. Bushnell, G. Henniart, *The local Langlands conjecture for GL(2)*, Grundlehren der
+* C. J. Bushnell, G. Henniart, _The local Langlands conjecture for GL(2)_, Grundlehren der
   mathematischen Wissenschaften 335, Springer, 2006, Chapter 1, §4.
-* The definition and the left translation law follow `New.convIndicator`,
-  `New.convIndicator_single` and `New.convIndicator_single_mul` of the formal shorter proof
-  [ShortProof], file `Lib/Adelic/TraceFormula/TestFunction.lean` of `lsernau/grh-lean`.
-* `TauCeti.convIndicator_mapDomain_eq_indicator` follows `New.convIndicator_mapDomain_offPlace`
-  in `grh/src/Lib/Adelic/TraceFormula/OffPlace.lean` of [ShortProof], `lsernau/grh-lean` at commit
-  `72fead102f663d5c7a407964a13dc0cf9d977207` (Apache 2.0).
+* The definition and the left translation law follow the source's definition of the test function,
+  its lemma on single elements and its left translation lemma of the formal shorter proof
+  \[ShortProof\], file Lib/Adelic/TraceFormula/TestFunction.lean of
+  [lsernau/grh-lean](https://github.com/lsernau/grh-lean).
+* {forward}`TauCeti.convIndicator_mapDomain_eq_indicator` follows the source's lemma on pushing a
+  group-algebra element off a place in
+  [grh/src/Lib/Adelic/TraceFormula/OffPlace.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/TraceFormula/OffPlace.lean)
+  of \[ShortProof\], [lsernau/grh-lean](https://github.com/lsernau/grh-lean) at
+  [commit 72fead1](https://github.com/lsernau/grh-lean/commit/72fead102f663d5c7a407964a13dc0cf9d977207)
+  (Apache 2.0).
 -/
 
 public section
@@ -82,10 +96,10 @@ section Semiring
 variable [IsTopologicalGroup G] [Semiring R]
 
 variable (R) in
-/-- **The test function `a ⋆ 1_U`** of an element `a = ∑ c_b b` of the group algebra `R[G]`, for a
-compact open subgroup `U`: the locally constant function with compact support `∑ c_b 1_{bU}`
-(`TauCeti.coe_convIndicator`), whose value at `x` is the sum of the coefficients of `a` over the
-coset `xU`. -/
+/-- *The test function $`a \star 1_U`* of an element $`a = \sum c_b b` of the group algebra $`R[G]`,
+for a compact open subgroup {lean}`U`: the locally constant function with compact support
+$`\sum c_b 1_{bU}` ({forward}`TauCeti.coe_convIndicator`), whose value at $`x` is the sum of the
+coefficients of $`a` over the coset $`xU`. -/
 def convIndicator (U : OpenSubgroup G) (hU : IsCompact (U : Set G)) :
     R[G] →ₗ[R] compactlySupported R G R :=
   Submodule.inclusion (compactlySupportedRightInvariant_le_compactlySupported _) ∘ₗ
@@ -95,21 +109,22 @@ def convIndicator (U : OpenSubgroup G) (hU : IsCompact (U : Set G)) :
 
 variable {U : OpenSubgroup G} {hU : IsCompact (U : Set G)}
 
-/-- The value of `a ⋆ 1_U` at `x` is the sum of the coefficients of `a` over the coset `xU`: the
-coefficient at `xU` of the image of `a` in the finitely supported functions on `G ⧸ U`. -/
+/-- The value of $`a \star 1_U` at {lean}`x` is the sum of the coefficients of {lean}`a` over the
+coset $`xU`: the coefficient at $`xU` of the image of {lean}`a` in the finitely supported functions
+on $`G / U`. -/
 theorem convIndicator_apply (a : R[G]) (x : G) :
     (convIndicator R U hU a : LocallyConstant G R) x =
       a.coeff.mapDomain (QuotientGroup.mk : G → G ⧸ (U : Subgroup G)) x := by
   simp [convIndicator]
 
-/-- The test function `a ⋆ 1_U` is invariant under right translation by `U`. -/
+/-- The test function $`a \star 1_U` is invariant under right translation by {lean}`U`. -/
 theorem convIndicator_apply_mul_of_mem (a : R[G]) (x : G) {u : G} (hu : u ∈ U) :
     (convIndicator R U hU a : LocallyConstant G R) (x * u) =
       (convIndicator R U hU a : LocallyConstant G R) x := by
   rw [convIndicator_apply, convIndicator_apply, QuotientGroup.mk_mul_of_mem x hu]
 
-/-- **`(c b) ⋆ 1_U = 1_{bU} • c`**: the test function of the multiple `c b` of a group element is
-`c` on the left coset `bU` and `0` elsewhere. -/
+/-- *$`(c b) \star 1_U = 1_{bU} \cdot c`*: the test function of the multiple $`c b` of a group
+element is {lean}`c` on the left coset $`bU` and $`0` elsewhere. -/
 @[simp]
 theorem coe_convIndicator_single (b : G) (c : R) :
     ⇑(convIndicator R U hU (single b c) : LocallyConstant G R) =
@@ -122,8 +137,8 @@ theorem coe_convIndicator_single (b : G) (c : R) :
   simp only [convIndicator_apply, coeff_single, Finsupp.mapDomain_single, Finsupp.single_apply,
     Set.indicator_apply, h]
 
-/-- The value of `(c b) ⋆ 1_U` at `x` is `c` if `b⁻¹ x ∈ U`, that is if `x ∈ bU`, and `0`
-otherwise. -/
+/-- The value of $`(c b) \star 1_U` at {lean}`x` is {lean}`c` if $`b^{-1} x \in U`, that is if
+$`x \in bU`, and $`0` otherwise. -/
 theorem convIndicator_single_apply (b : G) (c : R) (x : G) [Decidable (b⁻¹ * x ∈ U)] :
     (convIndicator R U hU (single b c) : LocallyConstant G R) x =
       if b⁻¹ * x ∈ U then c else 0 := by
@@ -131,8 +146,8 @@ theorem convIndicator_single_apply (b : G) (c : R) (x : G) [Decidable (b⁻¹ * 
   rw [coe_convIndicator_single, Set.indicator_apply]
   exact if_congr (by rw [Set.mem_smul_set_iff_inv_smul_mem, smul_eq_mul, SetLike.mem_coe]) rfl rfl
 
-/-- **The support of `a ⋆ 1_U`** lies in the union `supp(a) U` of the cosets `bU` of the group
-elements `b` in the support of `a`. -/
+/-- *The support of $`a \star 1_U`* lies in the union $`\operatorname{supp}(a) U` of the cosets
+$`bU` of the group elements $`b` in the support of {lean}`a`. -/
 theorem support_convIndicator_subset (a : R[G]) :
     support (convIndicator R U hU a : LocallyConstant G R) ⊆
       (a.coeff.support : Set G) * (U : Set G) := by
@@ -143,8 +158,8 @@ theorem support_convIndicator_subset (a : R[G]) :
   obtain ⟨b, hb, hbx⟩ := Finset.mem_image.1 (Finsupp.mapDomain_support hx)
   exact Set.mem_mul.2 ⟨b, hb, b⁻¹ * x, QuotientGroup.eq.1 hbx, mul_inv_cancel_left b x⟩
 
-/-- **`a ⋆ 1_U = ∑ c_b 1_{bU}`**: the test function of `a` is the combination, with the coefficients
-of `a`, of the indicator functions of the left cosets `bU`. -/
+/-- *$`a \star 1_U = \sum c_b 1_{bU}`*: the test function of {lean}`a` is the combination, with the
+coefficients of {lean}`a`, of the indicator functions of the left cosets $`bU`. -/
 theorem coe_convIndicator (a : R[G]) :
     ⇑(convIndicator R U hU a : LocallyConstant G R) =
       a.coeff.sum fun b c ↦ (b • (U : Set G)).indicator fun _ ↦ c := by
@@ -157,8 +172,8 @@ theorem coe_convIndicator (a : R[G]) :
     rw [coe_convIndicator_single, coeff_single,
       Finsupp.sum_single_index (Set.indicator_zero' _)]
 
-/-- **`(c b) ⋆ 1_U` is an indicator.** In a Hausdorff group, the test function of `c b` is the
-indicator `1_{bU} • c` of the compact open set `bU`. -/
+/-- *$`(c b) \star 1_U` is an indicator.* In a Hausdorff group, the test function of $`c b` is the
+indicator $`1_{bU} \cdot c` of the compact open set $`bU`. -/
 theorem convIndicator_single [T2Space G] (b : G) (c : R) :
     (convIndicator R U hU (single b c) : LocallyConstant G R) =
       compactOpenIndicator (b • U.toCompactOpens hU) c :=
@@ -166,15 +181,16 @@ theorem convIndicator_single [T2Space G] (b : G) (c : R) :
     rw [coe_convIndicator_single, coe_compactOpenIndicator, TopologicalSpace.CompactOpens.coe_smul,
       OpenSubgroup.coe_toCompactOpens]
 
-/-- **`1 ⋆ 1_U = 1_U`**: the test function of the unit of the group algebra is the indicator
-function of `U`. -/
+/-- *$`1 \star 1_U = 1_U`*: the test function of the unit of the group algebra is the indicator
+function of {lean}`U`. -/
 @[simp]
 theorem coe_convIndicator_one :
     ⇑(convIndicator R U hU 1 : LocallyConstant G R) = (U : Set G).indicator fun _ ↦ 1 := by
   rw [one_def, coe_convIndicator_single, one_smul]
 
-/-- **Left multiplication is left translation.** The test function of `(c g) a` is `c` times the
-left translate of `a ⋆ 1_U` by `g`, the function `x ↦ (a ⋆ 1_U)(g⁻¹ x)`. -/
+/-- *Left multiplication is left translation.* The test function of $`(c g) a` is {lean}`c` times
+the left translate of $`a \star 1_U` by {lean}`g`, the function
+$`x \mapsto (a \star 1_U)(g^{-1} x)`. -/
 theorem convIndicator_single_mul (g : G) (c : R) (a : R[G]) :
     convIndicator R U hU (single g c * a) =
       c • compactlySupportedRep R G G R g (convIndicator R U hU a) := by
@@ -189,7 +205,7 @@ theorem convIndicator_single_mul (g : G) (c : R) (a : R[G]) :
       compactlySupportedRep_apply_coe, coe_convIndicator_single, Set.indicator_apply,
       Set.mem_smul_set_iff_inv_smul_mem, smul_eq_mul, mul_inv_rev, mul_assoc, mul_ite, mul_zero]
 
-/-- The value of the test function of `(c g) a` at `x` is `c (a ⋆ 1_U)(g⁻¹ x)`. -/
+/-- The value of the test function of $`(c g) a` at {lean}`x` is $`c (a \star 1_U)(g^{-1} x)`. -/
 @[simp]
 theorem convIndicator_single_mul_apply (g : G) (c : R) (a : R[G]) (x : G) :
     (convIndicator R U hU (single g c * a) : LocallyConstant G R) x =
@@ -197,8 +213,8 @@ theorem convIndicator_single_mul_apply (g : G) (c : R) (a : R[G]) (x : G) :
   rw [convIndicator_single_mul, Submodule.coe_smul, FunLike.coe_smul, Pi.smul_apply,
     compactlySupportedRep_apply_coe, smul_eq_mul, smul_eq_mul]
 
-/-- **Right multiplication by elements of `U` does not change the test function**: for `k ∈ U`,
-`(a k) ⋆ 1_U = a ⋆ 1_U`, as `bkU = bU`. -/
+/-- *Right multiplication by elements of {lean}`U` does not change the test function*: for
+$`k \in U`, $`(a k) \star 1_U = a \star 1_U`, as $`bkU = bU`. -/
 theorem convIndicator_mul_single_one_of_mem (a : R[G]) {k : G} (hk : k ∈ U) :
     convIndicator R U hU (a * single k 1) = convIndicator R U hU a := by
   induction a using MonoidAlgebra.induction_linear with
@@ -209,8 +225,8 @@ theorem convIndicator_mul_single_one_of_mem (a : R[G]) {k : G} (hk : k ∈ U) :
     rw [single_mul_single, mul_one, coe_convIndicator_single, coe_convIndicator_single,
       ← smul_smul, smul_coe_set hk]
 
-/-- **The image of `a ↦ a ⋆ 1_U`** is the space of test functions invariant under right
-translation by `U`. -/
+/-- *The image of $`a \mapsto a \star 1_U`* is the space of test functions invariant under right
+translation by {lean}`U`. -/
 theorem mem_range_convIndicator_iff {f : compactlySupported R G R} :
     f ∈ LinearMap.range (convIndicator R U hU) ↔
       ∀ u ∈ U, ∀ x, (f : LocallyConstant G R) (x * u) = (f : LocallyConstant G R) x := by
@@ -225,8 +241,8 @@ theorem mem_range_convIndicator_iff {f : compactlySupported R G R} :
     refine ⟨ofCoeff a, compactlySupported.ext fun x ↦ ?_⟩
     rw [convIndicator_apply, ha, compactlySupportedRightInvariantEquiv_apply_mk]
 
-/-- Convolution with the indicator of `U ≤ K` vanishes outside `K` if the group-algebra
-input is supported on `K`. -/
+/-- Convolution with the indicator of $`U \le K` vanishes outside {lean}`K` if the group-algebra
+input is supported on {lean}`K`. -/
 @[simp]
 theorem convIndicator_mapDomain_subtype_apply_of_notMem {K : Subgroup G}
     (hUK : (U : Subgroup G) ≤ K) (a : R[K]) {x : G} (hx : x ∉ K) :
@@ -244,9 +260,9 @@ section CommSemiring
 
 variable [IsTopologicalGroup G] [CommSemiring R] {U : OpenSubgroup G} {hU : IsCompact (U : Set G)}
 
-/-- **`a ↦ a ⋆ 1_U` is a map of representations**: the test function of a product `b a` in the
-group algebra is the image of `a ⋆ 1_U` under `b`, acting through the translation representation
-`(g • f)(x) = f(g⁻¹ x)`. -/
+/-- *$`a \mapsto a \star 1_U` is a map of representations*: the test function of a product
+{lean}`b * a` in the group algebra is the image of $`a \star 1_U` under {lean}`b`, acting through
+the translation representation $`(g \cdot f)(x) = f(g^{-1} x)`. -/
 theorem convIndicator_mul (b a : R[G]) :
     convIndicator R U hU (b * a) =
       (compactlySupportedRep R G G R).asAlgebraHom b (convIndicator R U hU a) := by
@@ -256,8 +272,8 @@ theorem convIndicator_mul (b a : R[G]) :
   | single g c =>
     rw [convIndicator_single_mul, Representation.asAlgebraHom_single, LinearMap.smul_apply]
 
-/-- The indicator `1_U` of a compact open subgroup `U` is invariant under left translation by
-`U`. -/
+/-- The indicator $`1_U` of a compact open subgroup {lean}`U` is invariant under left translation by
+{lean}`U`. -/
 theorem le_stabilizer_convIndicator_one :
     (U : Subgroup G) ≤ (compactlySupportedRep R G G R).stabilizer (convIndicator R U hU 1) :=
   fun u hu ↦ Representation.mem_stabilizer.2 <| by
@@ -265,15 +281,16 @@ theorem le_stabilizer_convIndicator_one :
       ← one_mul (single u (1 : R)), convIndicator_mul_single_one_of_mem 1 hu]
 
 variable (R U hU) in
-/-- **The coset indicators**: the map of representations `R[G ⧸ U] → C_c^∞(G, R)` sending the
-coset `g U` to its indicator `1_{gU}`. -/
+/-- *The coset indicators*: the map of representations $`R[G / U] \to C_c^{\infty}(G, R)` sending
+the coset $`g U` to its indicator $`1_{gU}`. -/
 def cosetIndicator :
     Representation.IntertwiningMap (Representation.ofMulAction R G (G ⧸ (U : Subgroup G)))
       (compactlySupportedRep R G G R) :=
   (compactlySupportedRep R G G R).cosetLift U (convIndicator R U hU 1)
     le_stabilizer_convIndicator_one
 
-/-- The value of the image of `x ∈ R[G ⧸ U]` at `y` is the coefficient of `x` at `y U`. -/
+/-- The value of the image of $`x \in R[G / U]` at {lean}`y` is the coefficient of {lean}`x` at
+$`y U`. -/
 @[simp]
 theorem cosetIndicator_apply (x : R[G ⧸ (U : Subgroup G)]) (y : G) :
     (cosetIndicator R U hU x : LocallyConstant G R) y = x.coeff (y : G ⧸ (U : Subgroup G)) := by
@@ -286,7 +303,7 @@ theorem cosetIndicator_apply (x : R[G ⧸ (U : Subgroup G)]) (y : G) :
       convIndicator_apply]
     simp [Finsupp.mapDomain_single]
 
-/-- **`R[G ⧸ U]` embeds into the test functions**, the coset `g U` going to its indicator. -/
+/-- *$`R[G / U]` embeds into the test functions*, the coset $`g U` going to its indicator. -/
 theorem cosetIndicator_injective : Function.Injective (cosetIndicator R U hU) := by
   intro x x' h
   ext q
@@ -295,10 +312,10 @@ theorem cosetIndicator_injective : Function.Injective (cosetIndicator R U hU) :=
 
 end CommSemiring
 
-/-- **Every test function is some `a ⋆ 1_U`.** On a weakly locally compact nonarchimedean group,
+/-- *Every test function is some $`a \star 1_U`.* On a weakly locally compact nonarchimedean group,
 in particular on a locally profinite group, every locally constant function with compact support
-is the test function `a ⋆ 1_U` of an element `a` of the group algebra, for some compact open
-subgroup `U`. -/
+is the test function $`a \star 1_U` of an element $`a` of the group algebra, for some compact open
+subgroup $`U`. -/
 theorem exists_convIndicator_eq [Semiring R] [NonarchimedeanGroup G] [WeaklyLocallyCompactSpace G]
     (f : compactlySupported R G R) :
     ∃ (U : OpenSubgroup G) (hU : IsCompact (U : Set G)) (a : R[G]), convIndicator R U hU a = f := by
@@ -307,10 +324,10 @@ theorem exists_convIndicator_eq [Semiring R] [NonarchimedeanGroup G] [WeaklyLoca
   obtain ⟨a, ha⟩ := mem_range_convIndicator_iff.2 fun u hu x ↦ (hf u hu x).2
   exact ⟨U, hU, a, ha⟩
 
-/-- **Cutting a test function after removing a component.** If `q` sends each supported `b` into
-the left coset `bK` and into an open subgroup `M`, then the test function at `K ⊓ M` of the
-pushed-forward group-algebra element is the original test function restricted to `M`. No
-injectivity of `q` is required. -/
+/-- *Cutting a test function after removing a component.* If {lean}`q` sends each supported $`b`
+into the left coset $`bK` and into an open subgroup {lean}`M`, then the test function at
+$`K \sqcap M` of the pushed-forward group-algebra element is the original test function restricted
+to {lean}`M`. No injectivity of {lean}`q` is required. -/
 theorem convIndicator_mapDomain_eq_indicator [Semiring R] [IsTopologicalGroup G]
     (K M : OpenSubgroup G) (hK : IsCompact (K : Set G)) (q : G → G) (a : R[G])
     (hq : ∀ b ∈ a.coeff.support, b⁻¹ * q b ∈ K) (hMq : ∀ b ∈ a.coeff.support, q b ∈ M) :

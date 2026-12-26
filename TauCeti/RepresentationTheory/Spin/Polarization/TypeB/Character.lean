@@ -7,14 +7,17 @@ module
 
 public import TauCeti.RepresentationTheory.Spin.Polarization.TypeB.CartanWeights
 
+set_option doc.verso true
+
 /-!
 # The formal character of the type-B spinor module
 
 The exterior spinor module for a polarized odd-dimensional quadratic space has formal character
 equal to the sum of all half-integer sign-vector weights, each with multiplicity one. Here the
-weights are linear forms on the concrete diagonal Cartan, through `typeBWeightEquiv`, and the
-character is the canonical `TauCeti.formalCharacter`, defined by generalized weight-space
-dimensions. Thus this formula connects the Clifford construction to the Lie-module character API.
+weights are linear forms on the concrete diagonal Cartan, through {name}`TauCeti.typeBWeightEquiv`,
+and the character is the canonical {name}`TauCeti.formalCharacter`, defined by generalized
+weight-space dimensions. Thus this formula connects the Clifford construction to the Lie-module
+character API.
 
 The formula holds over any field in which two is invertible, including positive characteristic.
 No choice of a positive root system or highest vector is needed. It includes rank zero, when the
@@ -22,8 +25,8 @@ exterior algebra is the ground field and its only weight is zero.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course* (1991), §20.1–20.2.
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I §5.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_ (1991), §20.1–20.2.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I §5.
 -/
 
 public section
@@ -41,7 +44,7 @@ variable {K : Type u} [Field K] {V : Type v} [AddCommGroup V] [Module K V]
   {ι : Type w} [Fintype ι] [LinearOrder ι] (b : Module.Basis ι K P.W)
   (z : P.line) (hz : Q (z : V) = 1) [Invertible (2 : K)]
 
-/-- The type-`B` spinor character is the sum of all half-integer sign-vector weights, each
+/-- The type-$`B` spinor character is the sum of all half-integer sign-vector weights, each
 with multiplicity one, regarded as linear forms on the diagonal Cartan. -/
 theorem formalCharacter_typeBSpinLieRep :
     letI : LieRingModule (LieAlgebra.Orthogonal.typeB ι K) (ExteriorAlgebra K P.W) :=

@@ -9,23 +9,27 @@ public import TauCeti.RepresentationTheory.Smooth.Exponent.UOperator
 
 import TauCeti.LinearAlgebra.Eigenspace.JointEigenvector.Exists
 
-/-!
-# Joint `U`-operator eigenvectors from nonvanishing exponents
+set_option doc.verso true
 
-An exponent `ℓ : V →ₗ[K] W` for `(C, T, ξ)` acts on `V^C` as a joint `ξ`-eigenmap for the
-`U`-operators (`Representation.IsExponent.map_invariantsUOperator`). Over an arbitrary field `K`
-and target `K`-module `W`, Fitting decomposition on a minimal stable subspace extracts a nonzero
-joint `ξ`-eigenvector from any finite-dimensional `U_T`-stable subspace `S ≤ V^C` on which the
-`U_t` commute and `ℓ` does not vanish.
+/-!
+# Joint $`U`-operator eigenvectors from nonvanishing exponents
+
+An exponent $`\ell`, a $`K`-linear map from $`V` to $`W`, for $`(C, T, \xi)` acts on $`V^C` as a
+joint $`\xi`-eigenmap for the $`U`-operators
+({name}`Representation.IsExponent.map_invariantsUOperator`). Over an arbitrary field $`K` and target
+$`K`-module $`W`, Fitting decomposition on a minimal stable subspace extracts a nonzero joint
+$`\xi`-eigenvector from any finite-dimensional $`U_T`-stable subspace $`S \le V^C` on which the
+$`U_t` commute and $`\mathcal{l}` does not vanish.
 
 ## References
 
-* W. Casselman, *Introduction to the theory of admissible representations of `p`-adic reductive
+* W. Casselman, *Introduction to the theory of admissible representations of $`p`-adic reductive
   groups* (unpublished notes, 1995).
-* Adapted from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-  `cf8d57980d503952316f62ee86a46790e7d60e8c`, Apache 2.0, Copyright 2026 Anthropic, PBC),
-  `src/Lib/LocalGL/Iwahori/SortedExponents.lean`
-  (`New.exists_sorted_isIwahoriEigen_of_diagGL_smul`).
+* Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
+  [cf8d579](https://github.com/lsernau/grh-lean/commit/cf8d57980d503952316f62ee86a46790e7d60e8c),
+  Apache 2.0, Copyright 2026 Anthropic, PBC),
+  [src/Lib/LocalGL/Iwahori/SortedExponents.lean](https://github.com/lsernau/grh-lean/blob/cf8d57980d503952316f62ee86a46790e7d60e8c/src/Lib/LocalGL/Iwahori/SortedExponents.lean)
+  (the source's lemma on sorted Iwahori eigenvectors for diagonal actions).
 -/
 
 public section
@@ -39,8 +43,9 @@ variable {K G V W : Type*} [Field K] [Group G] [TopologicalSpace G]
   {C : Subgroup G} [CompactSpace C] {hC : TauCeti.HasUnitProOrder K C}
   {T : Submonoid G} {ξ : T →* K} {ℓ : V →ₗ[K] W}
 
-/-- An exponent `ℓ` for `(C, T, ξ)` nonvanishing on a finite-dimensional `U_T`-stable subspace
-`S ≤ V^C` with commuting `U`-operators yields a nonzero joint `ξ`-eigenvector in `S`. -/
+/-- An exponent {lean}`ℓ` for $`(C, T, \xi)` nonvanishing on a finite-dimensional $`U_T`-stable
+subspace $`S \le V^C` with commuting $`U`-operators yields a nonzero joint {lean}`ξ`-eigenvector in
+{lean}`S`. -/
 theorem IsExponent.exists_invariantsUOperator_eigenvector (hℓ : IsExponent ρ C hC T ξ ℓ)
     {S : Submodule K (invariants (ρ.comp C.subtype))} [Module.Finite K S]
     (hS : ∀ t : T, ∀ v ∈ S, ρ.invariantsUOperator C hC t v ∈ S)
@@ -52,8 +57,9 @@ theorem IsExponent.exists_invariantsUOperator_eigenvector (hℓ : IsExponent ρ 
     (L := ℓ.comp (invariants (ρ.comp C.subtype)).subtype) hℓ_ne
     (fun t v _ ↦ hℓ.map_invariantsUOperator t v)
 
-/-- For a subrepresentation `W₀` with finite-dimensional `C`-invariants on which the `U_t` commute,
-any `x ∈ W₀` with `ℓ x ≠ 0` yields a nonzero `y ∈ W₀ ∩ V^C` with `U_t y = ξ t • y` for all `t`. -/
+/-- For a subrepresentation {lean}`W₀` with finite-dimensional {lean}`C`-invariants on which the
+$`U_t` commute, any $`x \in W_0` with {lean}`ℓ x ≠ 0` yields a nonzero $`y \in W_0 \cap V^C` with
+$`U_t y = \xi t \cdot y` for all $`t`. -/
 theorem IsExponent.exists_uOperator_eigenvector_of_subrepresentation
     (hℓ : IsExponent ρ C hC T ξ ℓ) (W₀ : Subrepresentation ρ)
     [Module.Finite K (W₀.toSubmodule.submoduleOf (invariants (ρ.comp C.subtype)))]

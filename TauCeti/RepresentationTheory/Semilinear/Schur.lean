@@ -6,35 +6,40 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Module.Submodule.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Schur's lemma for semilinear representations
 
-Let `G` act on two modules over a ring `R`. The kernel and the image of an equivariant `R`-linear
+Let $`G` act on two modules over a ring $`R`. The kernel and the image of an equivariant $`R`-linear
 map are invariant submodules. So an equivariant linear map between two irreducible representations
-is zero or bijective.
-The action does not need to commute with the scalars of `R`. In particular the results apply when
-`G` acts on `R` too and the action on the modules is semilinear. In that case an equivariant map is
-a morphism of semilinear representations.
+is zero or bijective. The action does not need to commute with the scalars of $`R`. In particular
+the results apply when $`G` acts on $`R` too and the action on the modules is semilinear. In that
+case an equivariant map is a morphism of semilinear representations.
 
-A representation is irreducible when `⊥` and `⊤` are its only invariant submodules. The statements
-take this condition as a hypothesis.
+A representation is irreducible when $`\bot` and $`\top` are its only invariant submodules. The
+statements take this condition as a hypothesis.
 
 ## Main results
 
-* `LinearMap.smul_mem_ker_of_equivariant`, `LinearMap.smul_mem_range_of_equivariant`: the kernel
-  and the image of an equivariant map are invariant.
-* `LinearMap.injective_or_eq_zero_of_equivariant`,
-  `LinearMap.surjective_or_eq_zero_of_equivariant`: the two halves of Schur's lemma.
-* `LinearMap.bijective_or_eq_zero_of_equivariant`: **Schur's lemma**.
+* {forward}`LinearMap.smul_mem_ker_of_equivariant`,
+  {forward}`LinearMap.smul_mem_range_of_equivariant`: the kernel and the image of an equivariant map
+  are invariant.
+* {forward}`LinearMap.injective_or_eq_zero_of_equivariant`,
+  {forward}`LinearMap.surjective_or_eq_zero_of_equivariant`: the two halves of Schur's lemma.
+* {forward}`LinearMap.bijective_or_eq_zero_of_equivariant`: *Schur's lemma*.
 
-The last three results are the equivariant versions of Mathlib's `LinearMap.injective_or_eq_zero`,
-`LinearMap.surjective_or_eq_zero` and `LinearMap.bijective_or_eq_zero`, and the proofs follow the
-proofs there. Mathlib's results are for simple modules over one ring.
+The last three results are the equivariant versions of Mathlib's
+{name (scope := "Mathlib.RingTheory.SimpleModule.Basic")}`LinearMap.injective_or_eq_zero`,
+{name (scope := "Mathlib.RingTheory.SimpleModule.Basic")}`LinearMap.surjective_or_eq_zero` and
+{name (scope := "Mathlib.RingTheory.SimpleModule.Basic")}`LinearMap.bijective_or_eq_zero`, and the
+proofs follow the proofs there. Mathlib's results are for simple modules over one ring.
 
 ## References
 
-* K. S. Kedlaya, *Local monodromy of p-adic differential equations: an overview* (2005),
+* K. S. Kedlaya, _Local monodromy of p-adic differential equations: an overview_ (2005),
   Lemma 4.2.4.
 -/
 
@@ -83,7 +88,7 @@ theorem injective_or_eq_zero_of_equivariant
   rw [← ker_eq_bot, ← ker_eq_top]
   exact hM _ fun g _ ↦ smul_mem_ker_of_equivariant f hf g
 
-/-- **Schur's lemma for semilinear representations.** An equivariant linear map between two
+/-- *Schur's lemma for semilinear representations.* An equivariant linear map between two
 irreducible representations is zero or bijective. -/
 theorem bijective_or_eq_zero_of_equivariant
     (hM : ∀ W : Submodule R M, (∀ (g : G), ∀ w ∈ W, g • w ∈ W) → W = ⊥ ∨ W = ⊤)

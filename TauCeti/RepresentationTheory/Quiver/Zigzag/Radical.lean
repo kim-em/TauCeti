@@ -8,14 +8,17 @@ module
 public import TauCeti.RepresentationTheory.Quiver.SemisimpleQuotient
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Multiplication
 public import TauCeti.RingTheory.Jacobson.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The radical filtration of a zigzag algebra
 
-For a finite simple graph without isolated vertices over a field, the Jacobson radical of the
-zigzag relation quotient is its positive-length part.  This file makes that statement intrinsic:
-`TauCeti.zigzagTrivialCoeff` reads off the coefficients of the vertex idempotents, and the radical
-is its kernel.  In the vertex-arrow-volume basis this is precisely the span of the arrows and
+For a finite simple graph without isolated vertices over a field, the Jacobson radical of the zigzag
+relation quotient is its positive-length part. This file makes that statement intrinsic:
+{forward}`TauCeti.zigzagTrivialCoeff` reads off the coefficients of the vertex idempotents, and the
+radical is its kernel. In the vertex-arrow-volume basis this is precisely the span of the arrows and
 volumes.
 
 The multiplication table then gives the whole filtration.  A product of two radical elements is
@@ -25,26 +28,27 @@ second radical layer is exactly the volume span.
 
 ## Main definitions
 
-* `TauCeti.zigzagTrivialCoeff`: the algebra homomorphism from the zigzag quotient to
-  `DoubledQuiver G → k` that retains the vertex coefficients.
-* `TauCeti.zigzagPositiveSpan`: the span of the arrow and volume basis classes.
-* `TauCeti.zigzagVolumeSpan`: the span of the volume basis classes, with the description
-  `TauCeti.zigzagVolumeSpan_eq_span` and the elimination lemma `TauCeti.zigzagVolumeSpan_le`.
+* {forward}`TauCeti.zigzagTrivialCoeff`: the algebra homomorphism from the zigzag quotient to
+  {forward_lean (ns := TauCeti)}`DoubledQuiver G → k` that retains the vertex coefficients.
+* {forward}`TauCeti.zigzagPositiveSpan`: the span of the arrow and volume basis classes.
+* {forward}`TauCeti.zigzagVolumeSpan`: the span of the volume basis classes, with the description
+  {forward}`TauCeti.zigzagVolumeSpan_eq_span` and the elimination lemma
+  {forward}`TauCeti.zigzagVolumeSpan_le`.
 
 ## Main results
 
-* `TauCeti.jacobson_nonisolatedZigzagQuotient_eq_ker`: the Jacobson radical is the kernel of
-  `TauCeti.zigzagTrivialCoeff`, equivalently the positive-length span.
-* `TauCeti.restrictScalars_jacobson_sq_nonisolatedZigzagQuotient_eq_zigzagVolumeSpan`: its square
-  is the volume span.
-* `TauCeti.jacobson_pow_three_nonisolatedZigzagQuotient_eq_bot`: its third power is zero.
-* `TauCeti.mem_zigzagPositiveSpan_of_zigzagVolume_mul_eq_zero`: an element of `e_u Z` killed by
-  the volume class `x_u` lies in the positive-length span.
+* {forward}`TauCeti.jacobson_nonisolatedZigzagQuotient_eq_ker`: the Jacobson radical is the kernel
+  of {forward}`TauCeti.zigzagTrivialCoeff`, equivalently the positive-length span.
+* {forward}`TauCeti.restrictScalars_jacobson_sq_nonisolatedZigzagQuotient_eq_zigzagVolumeSpan`: its
+  square is the volume span.
+* {forward}`TauCeti.jacobson_pow_three_nonisolatedZigzagQuotient_eq_bot`: its third power is zero.
+* {forward}`TauCeti.mem_zigzagPositiveSpan_of_zigzagVolume_mul_eq_zero`: an element of $`e_u Z`
+  killed by the volume class $`x_u` lies in the positive-length span.
 
 ## References
 
-See Huerfano--Khovanov, *A category for the adjoint representation*, Section 3, and
-Ehrig--Tubbenhauer, *Algebraic properties of zigzag algebras*, Section 2.
+See Huerfano--Khovanov, _A category for the adjoint representation_, Section 3, and
+Ehrig--Tubbenhauer, _Algebraic properties of zigzag algebras_, Section 2.
 -/
 
 public section
@@ -93,7 +97,8 @@ theorem zigzagTrivialCoeff_zigzagMk (x : pathAlgebra k (DoubledQuiver G)) :
       PathAlgebra.trivialCoeff k (DoubledQuiver G) x := by
   exact zigzagLift_zigzagMk k G _ _ x
 
-/-- The vertex idempotent at `i` has coefficient one at `i` and zero at every other vertex. -/
+/-- The vertex idempotent at {lean}`i` has coefficient one at {lean}`i` and zero at every other
+vertex. -/
 @[simp]
 theorem zigzagTrivialCoeff_vertexIdempotent [DecidableEq V] (i j : V) :
     zigzagTrivialCoeff k G (zigzagMk k G (vertexIdempotent k (vertex G i))) (vertex G j) =
@@ -102,8 +107,8 @@ theorem zigzagTrivialCoeff_vertexIdempotent [DecidableEq V] (i j : V) :
   rw [zigzagTrivialCoeff_zigzagMk, PathAlgebra.trivialCoeff_vertexIdempotent, Pi.single_apply]
   simp only [(vertex_injective G).eq_iff, eq_comm]
 
-/-- Every arrow class has zero vertex coefficient. Deliberately not a `simp` lemma,
-`TauCeti.PathAlgebra.ofArrow_eq_ofPath` already rewriting its left-hand side. -/
+/-- Every arrow class has zero vertex coefficient. Deliberately not a {tactic}`simp` lemma,
+{name}`TauCeti.PathAlgebra.ofArrow_eq_ofPath` already rewriting its left-hand side. -/
 theorem zigzagTrivialCoeff_ofArrow (d : G.Dart) :
     zigzagTrivialCoeff k G (zigzagMk k G (ofArrow (arrow G d.adj))) = 0 := by
   rw [zigzagTrivialCoeff_zigzagMk, PathAlgebra.trivialCoeff_ofArrow]
@@ -213,8 +218,8 @@ theorem mem_zigzagVolumeSpan_iff (hns : ∀ i : V, ∃ j, G.Adj i j)
     · exact ha d
     · exact False.elim (hb ⟨i, rfl⟩)
 
-/-- Evaluating the vertex-coefficient homomorphism at `i` reads the `i`-th vertex coordinate in
-the vertex-arrow-volume basis. -/
+/-- Evaluating the vertex-coefficient homomorphism at {lean}`i` reads the {lean}`i`-th vertex
+coordinate in the vertex-arrow-volume basis. -/
 theorem zigzagTrivialCoeff_apply_eq_repr (hns : ∀ i : V, ∃ j, G.Adj i j)
     (x : nonisolatedZigzagQuotient k G) (i : V) :
     zigzagTrivialCoeff k G x (vertex G i) =
@@ -341,7 +346,7 @@ theorem mul_zigzagMk_ofArrow_mem_zigzagPositiveSpan (y : nonisolatedZigzagQuotie
       exact Submodule.zero_mem _
   exact h (Submodule.mem_top (x := y))
 
-/-- **An arrow class lies in the Jacobson radical**, with no hypothesis on isolated vertices: every
+/-- *An arrow class lies in the Jacobson radical*, with no hypothesis on isolated vertices: every
 left multiple of it is nilpotent, since three positive-length elements multiply to zero. -/
 theorem zigzagMk_ofArrow_mem_jacobson (d : G.Dart) :
     zigzagMk k G (ofArrow (arrow G d.adj)) ∈ Ring.jacobson (nonisolatedZigzagQuotient k G) := by
@@ -378,7 +383,7 @@ variable (k : Type w) [Field k] (G : SimpleGraph V) [Finite V]
 
 variable {k G}
 
-/-- **The Jacobson radical of a zigzag relation quotient is its positive-length part.** -/
+/-- *The Jacobson radical of a zigzag relation quotient is its positive-length part.* -/
 theorem jacobson_nonisolatedZigzagQuotient_eq_ker (hns : ∀ i : V, ∃ j, G.Adj i j) :
     Ring.jacobson (nonisolatedZigzagQuotient k G) =
       RingHom.ker (zigzagTrivialCoeff k G).toRingHom := by
@@ -401,7 +406,7 @@ theorem jacobson_nonisolatedZigzagQuotient_eq_ker (hns : ∀ i : V, ∃ j, G.Adj
     exact mul_mul_eq_zero_of_mem_zigzagPositiveSpan
       (x := y * x) (y := y * x) (z := y * x) hxy hxy hxy
 
-/-- The Jacobson radical, viewed as a `k`-submodule, is the span of the arrow and volume basis
+/-- The Jacobson radical, viewed as a {lean}`k`-submodule, is the span of the arrow and volume basis
 classes. -/
 theorem restrictScalars_jacobson_nonisolatedZigzagQuotient_eq_zigzagPositiveSpan
     (hns : ∀ i : V, ∃ j, G.Adj i j) :
@@ -410,7 +415,7 @@ theorem restrictScalars_jacobson_nonisolatedZigzagQuotient_eq_zigzagPositiveSpan
   rw [jacobson_nonisolatedZigzagQuotient_eq_ker hns,
     ker_zigzagTrivialCoeff_eq_zigzagPositiveSpan hns]
 
-/-- **The square of the Jacobson radical is the volume span.** -/
+/-- *The square of the Jacobson radical is the volume span.* -/
 theorem restrictScalars_jacobson_sq_nonisolatedZigzagQuotient_eq_zigzagVolumeSpan
     (hns : ∀ i : V, ∃ j, G.Adj i j) :
     (Ring.jacobson (nonisolatedZigzagQuotient k G) ^ 2).restrictScalars k =
@@ -435,7 +440,7 @@ theorem restrictScalars_jacobson_sq_nonisolatedZigzagQuotient_eq_zigzagVolumeSpa
   · rw [zigzagVolumeSpan, Submodule.span_le, Set.range_subset_iff]
     exact zigzagVolume_mem_jacobson_sq
 
-/-- **The third power of the Jacobson radical of a zigzag algebra vanishes.** -/
+/-- *The third power of the Jacobson radical of a zigzag algebra vanishes.* -/
 theorem jacobson_pow_three_nonisolatedZigzagQuotient_eq_bot
     (hns : ∀ i : V, ∃ j, G.Adj i j) :
     Ring.jacobson (nonisolatedZigzagQuotient k G) ^ 3 = ⊥ := by
@@ -457,9 +462,9 @@ theorem jacobson_pow_three_nonisolatedZigzagQuotient_eq_bot
     exact mul_eq_zero_of_mem_zigzagVolumeSpan_of_mem_zigzagPositiveSpan hyv hzp
   · exact Submodule.add_mem _ hx hy
 
-/-- **An element of `e_u Z` annihilated by the volume class `x_u` lies in the radical.** Its
-coefficient at `e_u` vanishes because `x_u c` is that coefficient times `x_u ≠ 0`, and its other
-vertex coefficients vanish because `c = e_u c`. -/
+/-- *An element of $`e_u Z` annihilated by the volume class $`x_u` lies in the radical.* Its
+coefficient at $`e_u` vanishes because $`x_u c` is that coefficient times $`x_u \ne 0`, and its
+other vertex coefficients vanish because $`c = e_u c`. -/
 theorem mem_zigzagPositiveSpan_of_zigzagVolume_mul_eq_zero (hns : ∀ i : V, ∃ j, G.Adj i j)
     {u : V} {c : nonisolatedZigzagQuotient k G}
     (hc : zigzagMk k G (vertexIdempotent k (vertex G u)) * c = c)

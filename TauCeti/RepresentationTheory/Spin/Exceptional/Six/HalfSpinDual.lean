@@ -13,6 +13,9 @@ import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.LowRank.Six.GeneralLinear
 import TauCeti.LinearAlgebra.Dual.End
 import TauCeti.RepresentationTheory.Intertwining
 import Mathlib.LinearAlgebra.GeneralLinearGroup.AlgEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Duality of the half-spin representations in dimension six
@@ -29,18 +32,18 @@ equivalence. Restriction to the Spin group then supplies the desired intertwiner
 
 ## Main results
 
-* `TauCeti.exists_linearEquiv_intertwines_dual_spinPlusAction_spinMinusAction_reverseEven`: for a
-  polarization whose line vanishes, a linear equivalence from the dual of the even half-spin
+* {forward}`TauCeti.exists_linearEquiv_intertwines_dual_spinPlusAction_spinMinusAction_reverseEven`:
+  for a polarization whose line vanishes, a linear equivalence from the dual of the even half-spin
   module to the odd one intertwines the transposed action of each even Clifford element with the
   action of its reversal.
-* `TauCeti.exists_spinMinusSubrep_equiv_dual_spinPlusSubrep_of_finrank_eq_six`: in dimension six,
-  a polarization line vanishes and the odd half-spin representation is equivalent to the dual of
-  the even half-spin representation.
+* {forward}`TauCeti.exists_spinMinusSubrep_equiv_dual_spinPlusSubrep_of_finrank_eq_six`: in
+  dimension six, a polarization line vanishes and the odd half-spin representation is equivalent to
+  the dual of the even half-spin representation.
 
 ## References
 
-* C. Chevalley, *The Algebraic Theory of Spinors* (1954), Chapter II.
-* W. Fulton and J. Harris, *Representation Theory: A First Course* (1991), Lecture 20.
+* C. Chevalley, _The Algebraic Theory of Spinors_ (1954), Chapter II.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_ (1991), Lecture 20.
 -/
 
 public section
@@ -244,11 +247,11 @@ private theorem exists_algEquiv_op_spinPlusAction_reverseEven [NeZero (2 : K)]
   simpa only [hep] using
     reverseEvenFirstToSecondAlgEquiv_action ep hswap (hplus.trans hminus.symm) x
 
-/-- For a six-dimensional quadratic space over a field of characteristic not two with a
-polarization whose line vanishes, there is a linear equivalence `T` from the dual of the even
-half-spin module to the odd half-spin module that intertwines the dual of the even action of each
-even Clifford element `x` with the odd action of its reversal:
-`T ((spinPlusAction x).dualMap φ) = spinMinusAction (reverseEven x) (T φ)`.
+/-- For a six-dimensional quadratic space over a field of characteristic not two with a polarization
+whose line vanishes, there is a linear equivalence $`T` from the dual of the even half-spin module
+to the odd half-spin module that intertwines the dual of the even action of each even Clifford
+element $`x` with the odd action of its reversal:
+{lean}`fun (T : Module.Dual K (spinPlus Q P) ≃ₗ[K] spinMinus Q P) (x : even Q) (φ : Module.Dual K (spinPlus Q P)) => T ((spinPlusAction Q P hline x).dualMap φ) = spinMinusAction Q P hline (reverseEven Q x) (T φ)`.
 
 It comes from scalar duality and Skolem--Noether applied to reversal. -/
 theorem exists_linearEquiv_intertwines_dual_spinPlusAction_spinMinusAction_reverseEven

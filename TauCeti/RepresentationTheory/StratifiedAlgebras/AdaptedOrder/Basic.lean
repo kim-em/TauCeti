@@ -7,6 +7,8 @@ module
 
 public import TauCeti.RepresentationTheory.StratifiedAlgebras.Standard.Kernel
 
+set_option doc.verso true
+
 /-!
 # Adapted orders and simple quotients of standard kernels
 
@@ -43,8 +45,8 @@ def IsAdapted : Prop :=
     IsEssentialEpi p → IsEssentialMono s →
       ∃ k, (∃ f : D.P k ⟶ M, f ≠ 0) ∧ (i < k ∨ j < k)
 
-/-- Each simple quotient of the kernel of the standard projection at `i` has a label
-strictly above `i`. No semisimplicity of the kernel is required. -/
+/-- Each simple quotient of the kernel of the standard projection at $`i` has a label
+strictly above $`i`. No semisimplicity of the kernel is required. -/
 def HigherKernelHeads : Prop :=
   ∀ i j, ∀ f : ModuleCat.of R (standardKernel D.P i) ⟶ D.L j, f ≠ 0 → i < j
 

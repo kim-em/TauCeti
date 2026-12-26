@@ -8,15 +8,17 @@ module
 public import TauCeti.RepresentationTheory.SU11.Euler
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 
+set_option doc.verso true
+
 /-!
 # The imaginary middle Euler angle
 
-At imaginary angle `β = it`, the matrix formula for the middle Euler factor of `SU(2)`
-gives a one-parameter subgroup of `SU(1,1)`. Its upper-right entry is `i sinh(t/2)`.
-Consequently an Euler product with this middle factor has the ordinary real boost
-coordinates `(α + π/2, t, γ - π/2)`.
+At imaginary angle $`\beta = it`, the matrix formula for the middle Euler factor of
+$`\operatorname{SU}(2)` gives a one-parameter subgroup of $`\operatorname{SU}(1,1)`. Its upper-right
+entry is $`i \sinh(t/2)`. Consequently an Euler product with this middle factor has the ordinary
+real boost coordinates $`(\alpha + \pi/2, t, \gamma - \pi/2)`.
 
-The middle factor uses Edmonds, *Angular Momentum in Quantum Mechanics*, (4.1.13).
+The middle factor uses Edmonds, _Angular Momentum in Quantum Mechanics_, (4.1.13).
 The real boost convention is that of Vilenkin and Klimyk, *Representation of Lie Groups
 and Special Functions*, vol. 1, §6.1.1.
 -/
@@ -42,7 +44,7 @@ theorem entryB_boostY (t : ℝ) : (boostY t).entryB = (sinh (t / 2) : ℂ) * Com
   rw [boostY_eq_euler, entryB_euler]
   simp [Circle.coe_exp, Complex.exp_pi_div_two_mul_I]
 
-/-- The matrix of the boost is Edmonds's middle Euler factor evaluated at `β = it`. -/
+/-- The matrix of the boost is Edmonds's middle Euler factor evaluated at $`\beta = it`. -/
 theorem coe_boostY (t : ℝ) :
     ((boostY t).val : Matrix (Fin 2) (Fin 2) ℂ) =
       !![Complex.cos ((t : ℂ) * Complex.I / 2), Complex.sin ((t : ℂ) * Complex.I / 2);

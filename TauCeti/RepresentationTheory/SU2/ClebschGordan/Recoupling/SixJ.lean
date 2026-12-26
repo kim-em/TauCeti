@@ -13,69 +13,83 @@ import TauCeti.Analysis.SpecialFunctions.Gamma.Reciprocal.Factorial
 import TauCeti.RepresentationTheory.SU2.ClebschGordan.Recursion
 import TauCeti.RepresentationTheory.SU2.ClebschGordan.SpecialValues
 
+set_option doc.verso true
+
 /-!
 # The recoupling theorem
 
-* `TauCeti.SU2.recouplingCoefficient_eq_sixJ`: **the recoupling theorem** [Edmonds, (6.1.5)],
-  `((j₁ j₂) j₁₂, j₃; J M | j₁, (j₂ j₃) j₂₃; J M) =
-  (-1)^{j₁ + j₂ + j₃ + J} √((2j₁₂ + 1)(2j₂₃ + 1)) {j₁ j₂ j₁₂; j₃ J j₂₃}` for every `M`.
-* `TauCeti.SU2.sum_sixJ_mul_sixJ`: **the orthogonality of the 6-j symbols** [Edmonds, (6.2.9)],
-  `Σ_{j₃} (2j₃ + 1)(2l₃ + 1) {j₁ j₂ j₃; l₁ l₂ l₃} {j₁ j₂ j₃; l₁ l₂ l₃'} = δ_{l₃ l₃'}` for admissible
-  `(j₁, l₂, l₃)` and `(l₁, j₂, l₃)`, the orthogonality of the recoupling matrix
-  (`TauCeti.SU2.sum_recouplingCoefficient_mul_recouplingCoefficient`) through the recoupling
-  theorem.
+* {forward}`TauCeti.SU2.recouplingCoefficient_eq_sixJ`: *the recoupling theorem*
+  \[Edmonds, (6.1.5)\],
+  $`((j_1 j_2) j_{12}, j_3; J M \mid j_1, (j_2 j_3) j_{23}; J M) = (-1)^{j_1 + j_2 + j_3 + J} \sqrt{(2j_{12} + 1)(2j_{23} + 1)} \begin{Bmatrix} j_1 & j_2 & j_{12} \\ j_3 & J & j_{23} \end{Bmatrix}`
+  for every $`M`.
+* {forward}`TauCeti.SU2.sum_sixJ_mul_sixJ`: *the orthogonality of the 6-j symbols*
+  \[Edmonds, (6.2.9)\],
+  $`\sum_{j_3} (2j_3 + 1)(2l_3 + 1) \begin{Bmatrix} j_1 & j_2 & j_3 \\ l_1 & l_2 & l_3 \end{Bmatrix} \begin{Bmatrix} j_1 & j_2 & j_3 \\ l_1 & l_2 & l_3' \end{Bmatrix} = \delta_{l_3 l_3'}`
+  for admissible $`(j_1, l_2, l_3)` and $`(l_1, j_2, l_3)`, the orthogonality of the recoupling
+  matrix
+  ({name}`TauCeti.SU2.sum_recouplingCoefficient_mul_recouplingCoefficient`)
+  through the recoupling theorem.
 
 ## Proof
 
-Both sides, divided by `√(2j₁₂ + 1) Δ(j₁ j₂ j₁₂) Δ(j₁₂ j₃ J)`, satisfy the same three-term recursion
-in `j₁₂`, whose coefficient of `j₁₂ - 1` is positive, so they agree once they agree at the top of
-the range of `j₁₂`. For the 6-j symbol the recursion is
-`TauCeti.SU2.sixJRecursion_sixJDivTriangle_eq_zero`. When `j₁ + j₂ ≤ j₃ + J` the top is the
-stretched `j₁₂ = j₁ + j₂`: there the recoupling coefficient is a quotient `C₂ C₃ / C₁` of three
-Clebsch–Gordan coefficients (`TauCeti.SU2.sum_clebschGordan_mul_coupledRightCoeff` at
-`m₁₂ = j₁₂`, `M = J`) and the 6-j symbol is a single term of Racah's sum. Otherwise the row symmetry
-`TauCeti.SU2.recouplingCoefficient_swap_rows` exchanges `(j₁, j₂)` with `(j₃, J)`.
+Both sides, divided by
+$`\sqrt{2j_{12} + 1}\, \Delta(j_1\, j_2\, j_{12})\, \Delta(j_{12}\, j_3\, J)`, satisfy the same
+three-term recursion in $`j_{12}`, whose coefficient of $`j_{12} - 1` is positive, so they agree
+once they agree at the top of the range of $`j_{12}`. For the 6-j symbol the recursion
+is {name}`TauCeti.SU2.sixJRecursion_sixJDivTriangle_eq_zero`. When $`j_1 + j_2 \le j_3 + J` the top
+is the stretched $`j_{12} = j_1 + j_2`: there the recoupling coefficient is a quotient
+$`C_2 C_3 / C_1` of three Clebsch–Gordan coefficients
+({name}`TauCeti.SU2.sum_clebschGordan_mul_coupledRightCoeff` at $`m_{12} = j_{12}`, $`M = J`) and
+the 6-j symbol is a single term of Racah's sum. Otherwise the row symmetry
+{name}`TauCeti.SU2.recouplingCoefficient_swap_rows` exchanges $`(j_1, j_2)` with $`(j_3, J)`.
 
 ## Implementation notes
 
-The recursion of the recoupling coefficient follows the operator argument of [SG, Appendix]:
-`2 J₂·J₃` is diagonal on the coefficients of spin `j₂₃` and three-term in `j₁₂` on the left coupled
-vectors, so pairing the two gives the recursion. It is proved at `M = J`; by
-`TauCeti.SU2.recouplingCoefficient_eq_of_le` the recoupling coefficient is the same at every `M`.
+The recursion of the recoupling coefficient follows the operator argument of \[SG, Appendix\]:
+$`2 J_2\cdot J_3` is diagonal on the coefficients of spin $`j_{23}` and three-term in $`j_{12}` on
+the left coupled vectors, so pairing the two gives the recursion. It is proved at $`M = J`; by
+{name}`TauCeti.SU2.recouplingCoefficient_eq_of_le` the recoupling coefficient is the same at every
+$`M`.
 
-By `TauCeti.SU2.sum_clebschGordan_mul_coupledLeftCoeff` the recoupling coefficient at `M = J`, times
-a top coefficient, is the projection of the left coupled vector at `m₁ = j₁` on the coefficients
-`(j₂ m₂ j₃ m₃ | j₂₃ m₂₃)`. At `m₁ = j₁` and `M = J` both coefficients of the left coupled vector are
-single terms of Racah's sum [Edmonds, §3.6], so the vector has a closed form (the *profile*). The
-operator `2 J₂·J₃`, whose eigenvectors are the coefficients of spin `j₂₃`
-(`TauCeti.SU2.sum_clebschGordan_mul_casimir`), carries the profile at `j₁₂` to the combination of
-the profiles at `j₁₂ ± 1` and `j₁₂` with the coefficients of the 6-j recursion; this is a polynomial
-identity once the five profiles are written as multiples of one common factor, with reciprocal
-factorials `1 / Γ(x + 1)` of real arguments (`Real.invFactorial`) absorbing the ends of the range.
+By {name}`TauCeti.SU2.sum_clebschGordan_mul_coupledLeftCoeff` the recoupling coefficient at
+$`M = J`, times a top coefficient, is the projection of the left coupled vector at $`m_1 = j_1` on
+the coefficients $`(j_2 m_2 j_3 m_3 \mid j_{23} m_{23})`. At $`m_1 = j_1` and $`M = J` both
+coefficients of the left coupled vector are single terms of Racah's sum \[Edmonds, §3.6\], so the
+vector has a closed form (the _profile_). The operator $`2 J_2\cdot J_3`, whose eigenvectors are
+the coefficients of spin $`j_{23}` ({name}`TauCeti.SU2.sum_clebschGordan_mul_casimir`), carries the
+profile at $`j_{12}` to the combination of the profiles at $`j_{12} \pm 1` and $`j_{12}` with the
+coefficients of the 6-j recursion; this is a polynomial identity once the five profiles are written
+as multiples of one common factor, with reciprocal factorials $`1 / \Gamma(x + 1)` of real arguments
+({name}`Real.invFactorial`) absorbing the ends of the range.
 Summing against the eigenvector gives the recursion.
 
 ## Prior formalizations
 
-The statement of `TauCeti.SU2.recouplingCoefficient_eq_sixJ` follows the prior formalization
-lean-SFVK of B. J. Braams (<https://github.com/bjbraams/lean-SFVK>, Apache-2.0), commit `2a512fe`,
-file `SFVK/ClebschGordan/SixJ.lean`, where it is stated, with the four admissibility hypotheses,
-without proof.
+The statement of {forward}`TauCeti.SU2.recouplingCoefficient_eq_sixJ` follows the prior
+formalization lean-SFVK of B. J. Braams ({url}`https://github.com/bjbraams/lean-SFVK`, Apache-2.0), commit
+[2a512fe](https://github.com/bjbraams/lean-SFVK/commit/2a512fe0a4ca428354d567c630a2df45d4d2f742), file
+[SFVK/ClebschGordan/SixJ.lean](https://github.com/bjbraams/lean-SFVK/blob/2a512fe0a4ca428354d567c630a2df45d4d2f742/SFVK/ClebschGordan/SixJ.lean),
+where it is stated, with the four admissibility hypotheses, without proof.
 
-lean-DLMF of B. J. Braams (<https://github.com/bjbraams/lean-DLMF>, Apache-2.0), commit `a8ab17c`,
-file `DLMF/WignerSymbols/Recoupling.lean`, proves the recoupling theorem as
-`sum_four_clebschGordan_eq_wigner6j`, for rational spins at a given total projection `M`, under the
-four admissibility hypotheses, from DLMF 34.5.23 and the symmetries and orthogonality of the 3-j
-symbols. This file follows a different route, the three-term recursion and the descent in `j₁₂`, and
-states the theorem without admissibility hypotheses.
+lean-DLMF of B. J. Braams ({url}`https://github.com/bjbraams/lean-DLMF`, Apache-2.0), commit [a8ab17c](https://github.com/bjbraams/lean-DLMF/commit/a8ab17c2c1ef38f3f3d7c3d2df1b3d1b3668d65c), file
+[DLMF/WignerSymbols/Recoupling.lean](https://github.com/bjbraams/lean-DLMF/blob/a8ab17c2c1ef38f3f3d7c3d2df1b3d1b3668d65c/DLMF/WignerSymbols/Recoupling.lean),
+proves the recoupling theorem as [sum\_four\_clebschGordan\_eq\_wigner6j][DLMF-196], for rational
+spins at a given total projection $`M`, under the four admissibility hypotheses, from DLMF 34.5.23
+and the symmetries and orthogonality of the 3-j symbols. This file follows a different route, the
+three-term recursion and the descent in $`j_{12}`, and states the theorem without admissibility
+hypotheses.
+
+[DLMF-196]: https://github.com/bjbraams/lean-DLMF/blob/a8ab17c2c1ef38f3f3d7c3d2df1b3d1b3668d65c/DLMF/WignerSymbols/Recoupling.lean#L196
 
 ## References
 
-* [Edmonds] A. R. Edmonds, *Angular Momentum in Quantum Mechanics*, Princeton University Press,
+* \[Edmonds\] A. R. Edmonds, _Angular Momentum in Quantum Mechanics_, Princeton University Press,
   1957, §3.6, §6.1, (6.1.5), p. 92, and (6.2.9), p. 96.
-* [SG] K. Schulten, R. G. Gordon, *Exact recursive evaluation of 3j- and 6j-coefficients for
+* \[SG\] K. Schulten, R. G. Gordon, *Exact recursive evaluation of 3j- and 6j-coefficients for
   quantum-mechanical coupling of angular momenta*, J. Math. Phys. 16 (1975), 1961–1970, Appendix.
 * NIST Digital Library of Mathematical Functions, §34.4 (the 6-j symbol),
-  <https://dlmf.nist.gov/34.4>, and (34.5.14) (its orthogonality), <https://dlmf.nist.gov/34.5>.
+  {url}`https://dlmf.nist.gov/34.4`, and (34.5.14) (its orthogonality),
+  {url}`https://dlmf.nist.gov/34.5`.
 -/
 
 public section
@@ -86,13 +100,14 @@ open Finset
 open Real (invFactorial invFactorial_eq_add_one_mul invFactorial_natCast
   invFactorial_natCast_sub_of_le invFactorial_natCast_sub_eq_zero_of_lt invFactorial_sub_one)
 
-/-! ### The left coupled vector at `m₁ = j₁`, `M = J` -/
+/-! # The left coupled vector at $`m_1 = j_1`, $`M = J` -/
 
-/-- The left coupled vector at `m₁ = j₁` and `M = J` in the triangle coordinates
-`x₁ = j₁ + j₂ - j₁₂`, `y₁ = j₁ - j₂ + j₁₂`, `z₁ = -j₁ + j₂ + j₁₂` of `(j₁ j₂ j₁₂)` and
-`x₂ = j₁₂ + j₃ - J`, `y₂ = j₁₂ - j₃ + J`, `z₂ = -j₁₂ + j₃ + J` of `(j₁₂ j₃ J)`, at the index `t`
-of `m₂` and with the numerator `n = y₁ + t`, up to factors that do not depend on `t`; the
-reciprocal factorials make it vanish outside the support. -/
+/-- The left coupled vector at $`m_1 = j_1` and $`M = J` in the triangle coordinates
+$`x_1 = j_1 + j_2 - j_{12}`, $`y_1 = j_1 - j_2 + j_{12}`, $`z_1 = -j_1 + j_2 + j_{12}` of
+$`(j_1 j_2 j_{12})` and $`x_2 = j_{12} + j_3 - J`, $`y_2 = j_{12} - j_3 + J`,
+$`z_2 = -j_{12} + j_3 + J` of $`(j_{12} j_3 J)`, at the index {lean}`t` of $`m_2` and with the
+numerator $`n = y_1 + t`, up to factors that do not depend on {lean}`t`; the reciprocal factorials
+make it vanish outside the support. -/
 private noncomputable def profile (x₁ y₁ z₁ x₂ y₂ z₂ t : ℝ) (n : ℕ) : ℝ :=
   (-1) ^ n * (n.factorial : ℝ) *
     (invFactorial x₁ * invFactorial y₁ * invFactorial y₂ * invFactorial z₂ * invFactorial t *
@@ -161,8 +176,8 @@ private theorem profile_down_eq (x₁ y₁ z₁ x₂ y₂ z₂ t : ℝ) (n : ℕ
     invFactorial_eq_add_one_mul (x₂ - z₁ + t)]
   ring
 
-/-- The polynomial identity behind the recursion of the profiles, with the numerator `k = y₁ + t`
-of the profile at `t` divided out. -/
+/-- The polynomial identity behind the recursion of the profiles, with the numerator $`k = y_1 + t`
+of the profile at {lean}`t` divided out. -/
 private theorem profile_poly (x₁ y₁ z₁ x₂ y₂ z₂ t : ℝ) (hy : y₂ = y₁ + z₁ - x₂) :
     ((y₁ + z₁) + 1) * (y₁ + z₁) * ((y₁ + z₁) + 2) *
         (2 * (t - (x₁ + z₁) / 2) * ((z₁ + z₂ - t) - (x₂ + z₂) / 2) * ((y₁ + t) * (z₁ - t + 1)) -
@@ -178,9 +193,9 @@ private theorem profile_poly (x₁ y₁ z₁ x₂ y₂ z₂ t : ℝ) (hy : y₂ 
   subst hy
   ring
 
-/-- **The recursion of the profiles** for a positive numerator `k + 1 = y₁ + t`: the profile at
-`j₁₂` is carried by `2 J₂·J₃` to the combination of the profiles at `j₁₂ + 1`, `j₁₂`, `j₁₂ - 1`
-with the coefficients of the recursion of the 6-j symbol. -/
+/-- *The recursion of the profiles* for a positive numerator $`k + 1 = y_1 + t`: the profile at
+$`j_{12}` is carried by $`2 J_2\cdot J_3` to the combination of the profiles at $`j_{12} + 1`,
+$`j_{12}`, $`j_{12} - 1` with the coefficients of the recursion of the 6-j symbol. -/
 private theorem profile_recursion_succ (x₁ y₁ z₁ x₂ y₂ z₂ t : ℝ) (k : ℕ)
     (hk : (k : ℝ) + 1 = y₁ + t) (hy : y₂ = y₁ + z₁ - x₂) :
     ((y₁ + z₁) + 1) * (y₁ + z₁) * ((y₁ + z₁) + 2) *
@@ -247,10 +262,11 @@ private theorem profile_recursion_succ (x₁ y₁ z₁ x₂ y₂ z₂ t : ℝ) (
   rw [e₀, e₁, e₂, e₃, e₄]
   linear_combination Ψ * hpoly
 
-/-- **The recursion of the profiles**: the profile at `j₁₂`, with numerator `k = y₁ + t`, is
-carried by `2 J₂·J₃` to the combination of the profiles at `j₁₂ + 1`, `j₁₂`, `j₁₂ - 1` with the
-coefficients of the recursion of the 6-j symbol. At `k = 0` the profiles at `t - 1` and at
-`j₁₂ - 1` vanish, and the identity needs `x₂ = z₁`, which holds on the support. -/
+/-- *The recursion of the profiles*: the profile at $`j_{12}`, with numerator $`k = y_1 + t`, is
+carried by $`2 J_2\cdot J_3` to the combination of the profiles at $`j_{12} + 1`, $`j_{12}`,
+$`j_{12} - 1` with the coefficients of the recursion of the 6-j symbol. At $`k = 0` the profiles at
+$`t - 1` and at $`j_{12} - 1` vanish, and the identity needs $`x_2 = z_1`, which holds on the
+support. -/
 private theorem profile_recursion (x₁ y₁ z₁ x₂ y₂ z₂ t : ℝ) (k : ℕ) (hy₁ : 0 ≤ y₁) (ht : 0 ≤ t)
     (hk : (k : ℝ) = y₁ + t) (hy : y₂ = y₁ + z₁ - x₂) (h₀ : k = 0 → x₂ = z₁) :
     ((y₁ + z₁) + 1) * (y₁ + z₁) * ((y₁ + z₁) + 2) *
@@ -304,8 +320,8 @@ private theorem profile_recursion (x₁ y₁ z₁ x₂ y₂ z₂ t : ℝ) (k : �
   · rw [Nat.add_sub_cancel, show k + 1 + 1 = k + 2 by ring]
     exact profile_recursion_succ x₁ y₁ z₁ x₂ y₂ z₂ t k (by push_cast at hk; exact hk) hy
 
-/-- The two square-root prefactors of `coupledLeftCoeff_top` combine to one product times
-`k! (j₁₂ - k)!`. -/
+/-- The two square-root prefactors of {forward}`TauCeti.SU2.coupledLeftCoeff_top` combine to one
+product times $`k! (j_{12} - k)!`. -/
 private theorem sqrt_prefactor_mul_sqrt_prefactor (X₁ Y₁ Z₁ X₂ Y₂ Z₂ q r : ℕ) :
     Real.sqrt ((((Y₁ + Z₁ : ℕ) : ℝ) + 1) *
         triangleCoefficient (X₁ + Y₁) (X₁ + Z₁) (Y₁ + Z₁) ^ 2 *
@@ -331,9 +347,10 @@ private theorem sqrt_prefactor_mul_sqrt_prefactor (X₁ Y₁ Z₁ X₂ Y₂ Z₂
   push_cast
   ring
 
-/-- **The left coupled vector at `m₁ = j₁`, `M = J`** in closed form, in the triangle coordinates
-`(j₁, j₂, j₁₂) = (x₁ + y₁, x₁ + z₁, y₁ + z₁)` and `(j₁₂, j₃, J) = (x₂ + y₂, x₂ + z₂, y₂ + z₂)`
-(doubled), on the line `m₁ + m₂ + m₃ = J`: both coefficients are single terms of Racah's sum. -/
+/-- *The left coupled vector at $`m_1 = j_1`, $`M = J`* in closed form, in the triangle coordinates
+$`(j_1, j_2, j_{12}) = (x_1 + y_1, x_1 + z_1, y_1 + z_1)` and
+$`(j_{12}, j_3, J) = (x_2 + y_2, x_2 + z_2, y_2 + z_2)` (doubled), on the line
+$`m_1 + m_2 + m_3 = J`: both coefficients are single terms of Racah's sum. -/
 private theorem coupledLeftCoeff_top {X₁ Y₁ Z₁ X₂ Y₂ Z₂ q r : ℕ} (hY : X₂ + Y₂ = Y₁ + Z₁)
     (hr : r ≤ X₂ + Z₂) (hw : q + r = Z₁ + Z₂) :
     coupledLeftCoeff (X₁ + Y₁) (X₁ + Z₁) (X₂ + Z₂) (Y₁ + Z₁) (Y₂ + Z₂) (Y₂ + Z₂) (X₁ + Y₁) q r =
@@ -379,7 +396,7 @@ private theorem coupledLeftCoeff_top {X₁ Y₁ Z₁ X₂ Y₂ Z₂ q r : ℕ} (
   push_cast
   ring
 
-/-- The square-root factor `√(m₂! (j₂ - m₂)! m₃! (j₃ - m₃)!)` of the product basis. -/
+/-- The square-root factor $`\sqrt{m_2! (j_2 - m_2)! m_3! (j_3 - m_3)!}` of the product basis. -/
 private noncomputable def sigmaBox (b c q r : ℕ) : ℝ :=
   Real.sqrt ((q.factorial * (b - q).factorial * r.factorial * (c - r).factorial : ℕ) : ℝ)
 
@@ -421,17 +438,18 @@ private theorem sqrt_mul_sigmaBox_pred {b c q r : ℕ} (hq : 1 ≤ q) (hqb : q �
   push_cast
   ring
 
-/-- The square-root factor `√((2J + 1) (2j₁)! (2J)!)` of the left coupled vector at the top. -/
+/-- The square-root factor $`\sqrt{(2J + 1) (2j_1)! (2J)!}` of the left coupled vector at the top.
+-/
 private noncomputable def omegaTop (a D : ℕ) : ℝ :=
   Real.sqrt ((((D + 1) * a.factorial * D.factorial : ℕ) : ℝ))
 
-/-- The left coupled vector at `m₁ = j₁`, `M = J`, with the factor `√(2j₁₂ + 1) Δ(j₁ j₂ j₁₂)
-Δ(j₁₂ j₃ J)` divided out. -/
+/-- The left coupled vector at $`m_1 = j_1`, $`M = J`, with the factor
+$`\sqrt{2j_{12} + 1}\, \Delta(j_1\, j_2\, j_{12})\, \Delta(j_{12}\, j_3\, J)` divided out. -/
 private noncomputable def leftTop (a b c e D q r : ℕ) : ℝ :=
   coupledLeftCoeff a b c e D D a q r /
     (Real.sqrt ((e : ℝ) + 1) * triangleCoefficient a b e * triangleCoefficient e c D)
 
-/-- `leftTop` on the line `m₁ + m₂ + m₃ = J` in closed form. -/
+/-- {name}`leftTop` on the line $`m_1 + m_2 + m_3 = J` in closed form. -/
 private theorem leftTop_eq {X₁ Y₁ Z₁ X₂ Y₂ Z₂ q r : ℕ} (hY : X₂ + Y₂ = Y₁ + Z₁)
     (hr : r ≤ X₂ + Z₂) (hw : q + r = Z₁ + Z₂) :
     leftTop (X₁ + Y₁) (X₁ + Z₁) (X₂ + Z₂) (Y₁ + Z₁) (Y₂ + Z₂) q r =
@@ -453,8 +471,8 @@ private theorem profile_eq_zero_of_add {x₁ y₁ z₁ x₂ y₂ z₂ t : ℝ} {
     (h : x₂ - z₁ + t = -m - 1) : profile x₁ y₁ z₁ x₂ y₂ z₂ t n = 0 := by
   simp [profile, h]
 
-/-- The term `(q, r) ↦ (q + 1, r - 1)` of the action of `2 J₂·J₃` on the left coupled vector at
-`m₁ = j₁`, `M = J`, in closed form: a multiple of the profile at `t = q + 1`. -/
+/-- The term $`(q, r) \mapsto (q + 1, r - 1)` of the action of $`2 J_2\cdot J_3` on the left coupled
+vector at $`m_1 = j_1`, $`M = J`, in closed form: a multiple of the profile at $`t = q + 1`. -/
 private theorem leftTop_shift_succ {X₁ Y₁ Z₁ X₂ Y₂ Z₂ q r : ℕ}
     (hY : X₂ + Y₂ = Y₁ + Z₁) (hq : q ≤ X₁ + Z₁) (hr : r ≤ X₂ + Z₂) (hw : q + r = Z₁ + Z₂) :
     Real.sqrt ((((X₁ + Z₁) - q) * (q + 1) * ((X₂ + Z₂) + 1 - r) * r : ℕ) : ℝ) *
@@ -561,9 +579,9 @@ private theorem leftTop_sub_two {X₁ Y₁ Z₁ X₂ Y₂ Z₂ q r : ℕ}
     rw [hp]
     ring
 
-/-- **The pointwise recursion of the left coupled vector**: `2 J₂·J₃` carries the left coupled
-vector at `j₁₂` (at `m₁ = j₁`, `M = J`) to the combination of those at `j₁₂ + 1`, `j₁₂`,
-`j₁₂ - 1` with the coefficients of the recursion of the 6-j symbol. -/
+/-- *The pointwise recursion of the left coupled vector*: $`2 J_2\cdot J_3` carries the left coupled
+vector at $`j_{12}` (at $`m_1 = j_1`, $`M = J`) to the combination of those at $`j_{12} + 1`,
+$`j_{12}`, $`j_{12} - 1` with the coefficients of the recursion of the 6-j symbol. -/
 private theorem leftTop_recursion {X₁ Y₁ Z₁ X₂ Y₂ Z₂ q r : ℕ} (hY : X₂ + Y₂ = Y₁ + Z₁)
     (he : 2 ≤ Y₁ + Z₁) (hq : q ≤ X₁ + Z₁) (hr : r ≤ X₂ + Z₂) :
     ((Y₁ + Z₁ : ℝ) + 1) * (Y₁ + Z₁) * ((Y₁ + Z₁ : ℝ) + 2) *
@@ -614,9 +632,10 @@ private theorem leftTop_recursion {X₁ Y₁ Z₁ X₂ Y₂ Z₂ q r : ℕ} (hY 
   linear_combination (-1) ^ (Y₁ + Z₁) * omegaTop (X₁ + Y₁) (Y₂ + Z₂) *
     sigmaBox (X₁ + Z₁) (X₂ + Z₂) q r * hrec
 
-/-- The recoupling coefficient at `M = J`, divided by `√(2j₁₂ + 1) Δ(j₁ j₂ j₁₂) Δ(j₁₂ j₃ J)`: the
-quantity of the recursion in `j₁₂`. By `TauCeti.SU2.recouplingCoefficient_eq_of_le` the recoupling
-coefficient does not depend on `M`. -/
+/-- The recoupling coefficient at $`M = J`, divided by
+$`\sqrt{2j_{12} + 1} \Delta(j_1 j_2 j_{12}) \Delta(j_{12} j_3 J)`: the quantity of the recursion in
+$`j_{12}`. By {name}`TauCeti.SU2.recouplingCoefficient_eq_of_le` the recoupling coefficient does not
+depend on $`M`. -/
 private noncomputable def recouplingCoefficientDivTriangle (a b c e f D : ℕ) : ℝ :=
   recouplingCoefficient a b c e f D D /
     (Real.sqrt ((e : ℝ) + 1) * triangleCoefficient a b e * triangleCoefficient e c D)
@@ -669,11 +688,12 @@ private theorem sixJRecursion_recouplingCoefficientDivTriangle_eq_zero_of_isTria
   rw [hY₂] at hrec ⊢
   linear_combination ((Y₁ + Z₁ : ℝ) + 1) * (Y₁ + Z₁) * ((Y₁ + Z₁ : ℝ) + 2) * hcas - hrec
 
-/-- **The three-term recursion of the recoupling coefficient in `j₁₂`**, at `M = J`: the recoupling
-coefficient at `M = J`, divided by `√(2j₁₂ + 1) Δ(j₁ j₂ j₁₂) Δ(j₁₂ j₃ J)`, satisfies the recursion
-of the 6-j symbol (`TauCeti.SU2.sixJRecursion_sixJDivTriangle_eq_zero`) with `l₁ = j₃`, `l₂ = J` and
-`l₃ = j₂₃`, for all spins with `j₁₂ ≥ 1`. At any other `M` the recoupling coefficient is the same
-(`TauCeti.SU2.recouplingCoefficient_eq_of_le`). -/
+/-- *The three-term recursion of the recoupling coefficient in $`j_{12}`*, at $`M = J`: the
+recoupling coefficient at $`M = J`, divided by
+$`\sqrt{2j_{12} + 1} \Delta(j_1 j_2 j_{12}) \Delta(j_{12} j_3 J)`, satisfies the recursion of the
+6-j symbol ({name}`TauCeti.SU2.sixJRecursion_sixJDivTriangle_eq_zero`) with $`l_1 = j_3`, $`l_2 = J`
+and $`l_3 = j_{23}`, for all spins with $`j_{12} \ge 1`. At any other $`M` the recoupling
+coefficient is the same ({name}`TauCeti.SU2.recouplingCoefficient_eq_of_le`). -/
 private theorem sixJRecursion_recouplingCoefficientDivTriangle_eq_zero (a b c e f D : ℕ)
     (he : 2 ≤ e) :
     sixJRecursion (fun e' ↦ recouplingCoefficientDivTriangle a b c e' f D) a b e c D f = 0 := by
@@ -688,9 +708,10 @@ private theorem sixJRecursion_recouplingCoefficientDivTriangle_eq_zero (a b c e 
       recouplingCoefficient_eq_zero_of_not_isTriad fun h ↦ hf h.2.2.2, zero_div, mul_zero,
       add_zero]
 
-/-! ### The boundary value at `j₁₂ = j₁ + j₂` -/
+/-! # The boundary value at $`j_{12} = j_1 + j_2` -/
 
-/-- The coefficient `(j₁₂ j₁₂ j₃ (J - j₁₂) | J J)` at `j₁₂ = j₁ + j₂`, a single Racah term. -/
+/-- The coefficient $`(j_{12} j_{12} j_3 (J - j_{12}) | J J)` at $`j_{12} = j_1 + j_2`, a single
+Racah term. -/
 private theorem sq_clebschGordan_stretched₁ {x y z u v w : ℕ} (hf : y + z = u + w) (hzu : u ≤ z) :
     0 < clebschGordan (u + v + (x + y)) (x + z) (v + w) (u + v + (x + y)) (z - u) (v + w) ∧
       clebschGordan (u + v + (x + y)) (x + z) (v + w) (u + v + (x + y)) (z - u) (v + w) ^ 2 =
@@ -712,7 +733,8 @@ private theorem sq_clebschGordan_stretched₁ {x y z u v w : ℕ} (hf : y + z = 
   push_cast
   ring
 
-/-- The coefficient `(j₂ j₂ j₃ m₃ | j₂₃ m₂₃)` at the top of `j₂`, a single Racah term. -/
+/-- The coefficient $`(j_2 j_2 j_3 m_3 | j_{23} m_{23})` at the top of $`j_2`, a single Racah term.
+-/
 private theorem sq_clebschGordan_stretched₂ {x y z u w : ℕ} (hf : y + z = u + w) (hzu : u ≤ z) :
     0 ≤ clebschGordan (x + y) (x + z) (y + z) (x + y) (z - u) w ∧
       clebschGordan (x + y) (x + z) (y + z) (x + y) (z - u) w ^ 2 =
@@ -731,7 +753,8 @@ private theorem sq_clebschGordan_stretched₂ {x y z u w : ℕ} (hf : y + z = u 
   push_cast
   ring
 
-/-- At `j₁₂ = j₁ + j₂` the recoupling coefficient is a single quotient of three coefficients. -/
+/-- At $`j_{12} = j_1 + j_2` the recoupling coefficient is a single quotient of three coefficients.
+-/
 private theorem recouplingCoefficient_stretched_div {x y z u v w : ℕ} (hf : y + z = u + w)
     (hzu : u ≤ z) :
     recouplingCoefficient (u + v) (x + y) (x + z) (u + v + (x + y)) (y + z) (v + w) (v + w) =
@@ -756,7 +779,7 @@ private theorem recouplingCoefficient_stretched_div {x y z u v w : ℕ} (hf : y 
         zero_mul])] at hE
   exact (eq_div_iff (sq_clebschGordan_stretched₁ (v := v) hf hzu).1.ne').2 hE
 
-/-- At `j₁₂ = j₁ + j₂` the 6-j symbol is a single term of Racah's sum. -/
+/-- At $`j_{12} = j_1 + j_2` the 6-j symbol is a single term of Racah's sum. -/
 private theorem sixJ_stretched {x y z u v w : ℕ} (hf : y + z = u + w) (hzu : u ≤ z) :
     sixJ (u + v) (x + y) (u + v + (x + y)) (x + z) (v + w) (y + z) =
       triangleCoefficient (u + v) (x + y) (u + v + (x + y)) *
@@ -785,10 +808,11 @@ private theorem sixJ_stretched {x y z u v w : ℕ} (hf : y + z = u + w) (hzu : u
     show (u + v + (x + y) + (u + v) + (y + z) + (x + z)) / 2 - (x + v + y + z) = u by omega]
   simp only [Nat.factorial_zero, mul_one]
 
-/-- **The boundary value at `j₁₂ = j₁ + j₂`**: the recoupling coefficient is a quotient of three
+/-- *The boundary value at $`j_{12} = j_1 + j_2`*: the recoupling coefficient is a quotient of three
 coefficients, and agrees with the 6-j symbol, which is a single term of Racah's sum. In triangle
-coordinates `(j₂, j₃, j₂₃) = (x + y, x + z, y + z)` and `(j₁, j₂₃, J) = (u + v, u + w, v + w)`
-(doubled), with `y + z = u + w`; `u ≤ z` says that `(j₁ + j₂, j₃, J)` is admissible. -/
+coordinates $`(j_2, j_3, j_{23}) = (x + y, x + z, y + z)` and
+$`(j_1, j_{23}, J) = (u + v, u + w, v + w)` (doubled), with $`y + z = u + w`; $`u \le z` says that
+$`(j_1 + j_2, j_3, J)` is admissible. -/
 private theorem recouplingCoefficient_stretched {x y z u v w : ℕ} (hf : y + z = u + w)
     (hzu : u ≤ z) :
     recouplingCoefficient (u + v) (x + y) (x + z) (u + v + (x + y)) (y + z) (v + w) (v + w) =
@@ -830,7 +854,7 @@ private theorem recouplingCoefficient_stretched {x y z u v w : ℕ} (hf : y + z 
   push_cast
   ring
 
-/-! ### The descent in `j₁₂` -/
+/-! # The descent in $`j_{12}` -/
 
 /-- The right side of the recoupling theorem, divided by the same factor. -/
 private noncomputable def sixJDiv (a b c f D e : ℕ) : ℝ :=
@@ -859,8 +883,8 @@ private theorem recouplingDiv_above (a b c f D : ℕ) :
     sixJ_eq_zero_of_not_isTriad (by tauto)]
   simp
 
-/-- The descent step: both sides satisfy the same recursion at `j₁₂ + 1`, whose coefficient of
-`j₁₂` is positive. -/
+/-- The descent step: both sides satisfy the same recursion at $`j_{12} + 1`, whose coefficient of
+$`j_{12}` is positive. -/
 private theorem recouplingDiv_step {a b c f D e' : ℕ} (hab : a + b ≤ c + D) (he' : e' + 2 ≤ a + b)
     (h₀ : recouplingCoefficientDivTriangle a b c (e' + 2) f D = sixJDiv a b c f D (e' + 2))
     (h₀' : recouplingCoefficientDivTriangle a b c (e' + 2 + 2) f D =
@@ -881,8 +905,8 @@ private theorem recouplingDiv_step {a b c f D e' : ℕ} (hab : a + b ≤ c + D) 
     sixJRecursionCoeffUp a b ((e' + 2 : ℕ) : ℝ) c D * h₀' -
     sixJRecursionCoeffMid a b ((e' + 2 : ℕ) : ℝ) c D f * h₀
 
-/-- The recoupling theorem when `j₁ + j₂ ≤ j₃ + J`, by descent on `j₁₂` from the stretched value
-`j₁₂ = j₁ + j₂`. -/
+/-- The recoupling theorem when $`j_1 + j_2 \le j_3 + J`, by descent on $`j_{12}` from the stretched
+value $`j_{12} = j_1 + j_2`. -/
 private theorem recouplingCoefficient_eq_sixJ_of_le {a b c e f D : ℕ} (hab : a + b ≤ c + D)
     (h₁ : IsTriad a b e) (h₃ : IsTriad b c f) (h₄ : IsTriad a f D) :
     recouplingCoefficient a b c e f D D =
@@ -913,10 +937,12 @@ private theorem recouplingCoefficient_eq_sixJ_of_le {a b c e f D : ℕ} (hab : a
   have := triangleCoefficient_pos c D e
   field_simp
 
-/-- **The recoupling theorem** [Edmonds, (6.1.5)]: the recoupling coefficient
-`((j₁ j₂) j₁₂, j₃; J M | j₁, (j₂ j₃) j₂₃; J M)` is
-`(-1)^{j₁ + j₂ + j₃ + J} √((2j₁₂ + 1)(2j₂₃ + 1)) {j₁ j₂ j₁₂; j₃ J j₂₃}` for every `M`; in
-particular it does not depend on `M`. With an inadmissible triple both sides are `0`. -/
+/-- *The recoupling theorem* \[Edmonds, (6.1.5)\]: the recoupling coefficient
+$`((j_1 j_2) j_{12}, j_3; J M \mid j_1, (j_2 j_3) j_{23}; J M)`
+is
+$`(-1)^{j_1 + j_2 + j_3 + J} \sqrt{(2j_{12} + 1)(2j_{23} + 1)} \begin{Bmatrix} j_1 & j_2 & j_{12} \\ j_3 & J & j_{23} \end{Bmatrix}`
+for every $`M`; in particular it does not depend on $`M`. With an inadmissible triple both sides
+are $`0`. -/
 theorem recouplingCoefficient_eq_sixJ (d₁ d₂ d₃ d₁₂ d₂₃ D : ℕ) {I : ℕ} (hI : I ≤ D) :
     recouplingCoefficient d₁ d₂ d₃ d₁₂ d₂₃ D I =
       (-1) ^ ((d₁ + d₂ + d₃ + D) / 2) * Real.sqrt ((d₁₂ + 1) * (d₂₃ + 1)) *
@@ -937,12 +963,12 @@ theorem recouplingCoefficient_eq_sixJ (d₁ d₂ d₃ d₁₂ d₂₃ D : ℕ) {
         ((isTriad_rotate _ _ _).1 ((isTriad_rotate _ _ _).1 h₁₂₃')) ((isTriad_rotate _ _ _).1 h₂₃),
       sixJ_swap_rows d₁ d₂ d₁₂ d₃ D d₂₃, show d₃ + D + d₁ + d₂ = d₁ + d₂ + d₃ + D by ring]
 
-/-! ### Orthogonality of the 6-j symbols -/
+/-! # Orthogonality of the 6-j symbols -/
 
-/-- **Orthogonality of the 6-j symbols** [Edmonds, (6.2.9); DLMF 34.5.14]: for doubled spins with
-`(j₁, l₂, l₃)` and `(l₁, j₂, l₃)` admissible,
-`Σ_{j₃} (2j₃ + 1)(2l₃ + 1) {j₁ j₂ j₃; l₁ l₂ l₃} {j₁ j₂ j₃; l₁ l₂ l₃'} = δ_{l₃ l₃'}`, the sum over
-all `j₃ ≤ j₁ + j₂`. -/
+/-- *Orthogonality of the 6-j symbols* \[Edmonds, (6.2.9); DLMF 34.5.14\]: for doubled spins with
+$`(j_1, l_2, l_3)` and $`(l_1, j_2, l_3)` admissible,
+$`\sum_{j_3} (2j_3 + 1)(2l_3 + 1) \begin{Bmatrix} j_1 & j_2 & j_3 \\ l_1 & l_2 & l_3 \end{Bmatrix} \begin{Bmatrix} j_1 & j_2 & j_3 \\ l_1 & l_2 & l_3' \end{Bmatrix} = \delta_{l_3 l_3'}`,
+the sum over all $`j_3 \le j_1 + j_2`. -/
 theorem sum_sixJ_mul_sixJ {a b d e f f' : ℕ} (h₁ : IsTriad a e f) (h₂ : IsTriad d b f) :
     ∑ c ∈ range (a + b + 1),
         ((c + 1) * (f + 1) : ℝ) * sixJ a b c d e f * sixJ a b c d e f' =

@@ -8,6 +8,8 @@ module
 public import TauCeti.RepresentationTheory.StratifiedAlgebras.AdaptedOrder.Comparison
 public import TauCeti.RepresentationTheory.StratifiedAlgebras.AdaptedOrder.Minimal
 
+set_option doc.verso true
+
 /-!
 # The essential order of an adapted order
 

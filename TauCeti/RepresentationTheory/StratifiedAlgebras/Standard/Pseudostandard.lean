@@ -9,6 +9,8 @@ public import TauCeti.Order.OfLT
 public import TauCeti.RepresentationTheory.StratifiedAlgebras.Standard.Basic
 import Mathlib.Algebra.Category.ModuleCat.Abelian
 
+set_option doc.verso true
+
 /-!
 # Pseudostandard quotients
 
@@ -54,7 +56,7 @@ theorem pseudostandardKernel_eq_traceFamily :
     simp only [LE.ofLT_le_iff, not_not]
   rw [h]
 
-/-- The pseudostandard quotient uses the relation `j ↦ ¬ i < j` at the label `i`. -/
+/-- The pseudostandard quotient uses the relation $`j \mapsto \neg i < j` at the label {lean}`i`. -/
 noncomputable abbrev pseudostandardQuotient : ModuleCat.{v} R :=
   @standardQuotient R _ I (LE.ofLT I) P i
 

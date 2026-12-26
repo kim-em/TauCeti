@@ -8,22 +8,25 @@ module
 public import Mathlib.LinearAlgebra.Basis.SMul
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Trace
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Skew.Multiplication
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Frobenius trace of a skew-zigzag algebra
 
 The skew-zigzag relation quotient of a finite simple graph without isolated vertices is a
-Frobenius algebra. After choosing one incident edge `t i` at every vertex, this file defines the
+Frobenius algebra. After choosing one incident edge $`t(i)` at every vertex, this file defines the
 trace to be one on the corresponding volume classes and zero on vertex idempotents and arrows.
-The pairing `(x, y) ↦ tr (x * y)` is associative and perfect.
+The pairing $`(x, y) \mapsto tr (x \cdot y)` is associative and perfect.
 
-Unlike the ordinary zigzag trace pairing, the skew pairing need not be symmetric. If `d : G.Dart`,
-then the product of the arrow of `d` with the arrow of `d.symm` is the backtrack at `d.snd` along
-`d.symm`. Relative to the chosen volume there, its trace is the unit
+Unlike the ordinary zigzag trace pairing, the skew pairing need not be symmetric. If $`d` a dart of
+$`G` ({name}`SimpleGraph.Dart`), then the product of the arrow of $`d` with the arrow of
+$`\operatorname{symm}(d)` is the backtrack at $`\operatorname{snd}(d)` along
+{name}`SimpleGraph.Dart.symm` of $`d`. Relative to the chosen volume there, its trace is the unit
+({name}`TauCeti.SkewZigzagParameter.ratio` of $`c`)
 
-```text
-c.ratio d.symm.adj (t d.snd).2.
-```
+$$`c.\operatorname{ratio}\bigl(\operatorname{adj}(\operatorname{symm}(d)),\ t(\operatorname{snd}(d)).2\bigr).`
 
 These units are the distinguished entries of the Gram matrix. Thus the same basis involution as in
 the ordinary case still locates the one unit-valued entry in every row, all other entries of that
@@ -34,22 +37,24 @@ dart and its reverse must agree.
 
 ## Main definitions
 
-* `TauCeti.skewZigzagPairingWeight`: the unit occurring in a row of the Gram matrix.
-* `TauCeti.skewZigzagTrace`: the normalized trace attached to chosen incident edges.
-* `TauCeti.skewZigzagTracePairing`: the associative pairing `(x, y) ↦ tr (x * y)`.
+* {forward}`TauCeti.skewZigzagPairingWeight`: the unit occurring in a row of the Gram matrix.
+* {forward}`TauCeti.skewZigzagTrace`: the normalized trace attached to chosen incident edges.
+* {forward}`TauCeti.skewZigzagTracePairing`: the associative pairing
+  $`(x, y) \mapsto tr (x \cdot y)`.
 
 ## Main results
 
-* `TauCeti.skewZigzagTracePairing_skewZigzagBasisFun`: the weighted permutation Gram matrix.
-* `TauCeti.skewZigzagTracePairing_isPerfPair`: the pairing is perfect.
-* `TauCeti.skewZigzagTrace_mul_comm_iff`: the trace is symmetric exactly when opposite darts have
-  equal pairing weights.
+* {forward}`TauCeti.skewZigzagTracePairing_skewZigzagBasisFun`: the weighted permutation Gram
+  matrix.
+* {forward}`TauCeti.skewZigzagTracePairing_isPerfPair`: the pairing is perfect.
+* {forward}`TauCeti.skewZigzagTrace_mul_comm_iff`: the trace is symmetric exactly when opposite
+  darts have equal pairing weights.
 
 ## References
 
-See C. Couture, *Skew-Zigzag Algebras*, Section 3,
+See C. Couture, _Skew-Zigzag Algebras_, Section 3,
 https://arxiv.org/abs/1509.08405, and S. Huerfano and M. Khovanov,
-*A category for the adjoint representation*, Section 3,
+_A category for the adjoint representation_, Section 3,
 https://arxiv.org/abs/math/0002060.
 -/
 
@@ -69,8 +74,8 @@ variable (k : Type w) [Monoid k] {V : Type u} (G : SimpleGraph V)
   (c : SkewZigzagParameter k G) (t : ∀ i : V, {j : V // G.Adj i j})
 
 /-- The unit in the Gram-matrix row indexed by a skew-zigzag basis element. Idempotent and volume
-rows have weight one. The row of a dart `d` has the ratio from the return edge `d.symm` to the
-chosen edge at its base `d.snd`. -/
+rows have weight one. The row of a dart $`d` has the ratio from the return edge
+{name}`SimpleGraph.Dart.symm` of $`d` to the chosen edge at its base $`\operatorname{snd}(d)`. -/
 def skewZigzagPairingWeight : ZigzagBasisIndex G → kˣ
   | .inl _ => 1
   | .inr (.inl d) => c.ratio d.symm.adj (t d.snd).property
@@ -96,7 +101,7 @@ end PairingWeight
 variable (k : Type w) [CommRing k] {V : Type u} (G : SimpleGraph V) [Finite V]
   (c : SkewZigzagParameter k G) (t : ∀ i : V, {j : V // G.Adj i j})
 
-/-- **The Frobenius trace of a skew-zigzag algebra**, normalized by chosen incident edges: it is
+/-- *The Frobenius trace of a skew-zigzag algebra*, normalized by chosen incident edges: it is
 one on the chosen volume class at each vertex and zero on the vertex idempotents and arrows. -/
 noncomputable def skewZigzagTrace : skewZigzagQuotient k G c →ₗ[k] k :=
   (skewZigzagBasis k G c t).constr k
@@ -142,7 +147,7 @@ theorem skewZigzagTrace_skewZigzagVolume {i : V} (e : {j : V // G.Adj i j}) :
 
 /-! ### The Frobenius pairing -/
 
-/-- **The Frobenius pairing of a skew-zigzag algebra**, `(x, y) ↦ tr (x * y)`. -/
+/-- *The Frobenius pairing of a skew-zigzag algebra*, $`(x, y) \mapsto tr (x \cdot y)`. -/
 noncomputable def skewZigzagTracePairing :
     LinearMap.BilinForm k (skewZigzagQuotient k G c) :=
   (LinearMap.mul k (skewZigzagQuotient k G c)).compr₂ (skewZigzagTrace k G c t)
@@ -151,8 +156,8 @@ noncomputable def skewZigzagTracePairing :
 theorem skewZigzagTracePairing_apply (x y : skewZigzagQuotient k G c) :
     skewZigzagTracePairing k G c t x y = skewZigzagTrace k G c t (x * y) := (rfl)
 
-/-- **The skew-zigzag trace pairing is associative**, `(x * y, z) = (x, y * z)`. Together with
-perfectness this is the Frobenius condition for the normalized skew trace. -/
+/-- *The skew-zigzag trace pairing is associative*, $`(x \cdot y, z) = (x, y \cdot z)`. Together
+with perfectness this is the Frobenius condition for the normalized skew trace. -/
 theorem skewZigzagTracePairing_mul_assoc (x y z : skewZigzagQuotient k G c) :
     skewZigzagTracePairing k G c t (x * y) z =
       skewZigzagTracePairing k G c t x (y * z) := by
@@ -161,10 +166,10 @@ theorem skewZigzagTracePairing_mul_assoc (x y z : skewZigzagQuotient k G c) :
 /-! ### The weighted permutation Gram matrix -/
 
 open scoped Classical in
-/-- **The Gram matrix of the skew-zigzag trace pairing is a weighted permutation matrix.** In the
-row indexed by `b`, the entry at `zigzagDualIndex G b` is the unit
-`skewZigzagPairingWeight k G c t b` and every other entry is zero; over a nontrivial base ring it
-is therefore the unique nonzero entry of that row. -/
+/-- *The Gram matrix of the skew-zigzag trace pairing is a weighted permutation matrix.* In the row
+indexed by {lean}`b`, the entry at {lean}`zigzagDualIndex G b` is the unit
+{lean}`skewZigzagPairingWeight k G c t b` and every other entry is zero; over a nontrivial base ring
+it is therefore the unique nonzero entry of that row. -/
 theorem skewZigzagTracePairing_skewZigzagBasisFun (b b' : ZigzagBasisIndex G) :
     skewZigzagTracePairing k G c t (skewZigzagBasisFun k G c t b)
         (skewZigzagBasisFun k G c t b') =
@@ -222,9 +227,10 @@ theorem skewZigzagTracePairing_skewZigzagBasisFun (b b' : ZigzagBasisIndex G) :
 
 /-! ### Perfectness -/
 
-/-- **The skew-zigzag trace pairing is perfect** over an arbitrary commutative base ring: it
-identifies the skew-zigzag algebra with its `k`-linear dual through `LinearMap.toPerfPair`. This is
-the Frobenius property of the trace normalized by the chosen incident edges. -/
+/-- *The skew-zigzag trace pairing is perfect* over an arbitrary commutative base ring: it
+identifies the skew-zigzag algebra with its {lean}`k`-linear dual through
+{name}`LinearMap.toPerfPair`. This is the Frobenius property of the trace normalized by the chosen
+incident edges. -/
 instance skewZigzagTracePairing_isPerfPair :
     (skewZigzagTracePairing k G c t).IsPerfPair := by
   classical
@@ -253,9 +259,9 @@ instance skewZigzagTracePairing_isPerfPair :
   rw [hleft]
   exact LinearEquiv.bijective _
 
-/-- **The skew-zigzag trace pairing is nondegenerate**: an element pairing to zero against
+/-- *The skew-zigzag trace pairing is nondegenerate*: an element pairing to zero against
 everything is zero. Over a general commutative ring this is weaker than
-`TauCeti.skewZigzagTracePairing_isPerfPair`, which is available whenever this is. -/
+{name}`TauCeti.skewZigzagTracePairing_isPerfPair`, which is available whenever this is. -/
 theorem skewZigzagTracePairing_nondegenerate :
     (skewZigzagTracePairing k G c t).Nondegenerate :=
   LinearMap.IsPerfPair.nondegenerate inferInstance

@@ -10,14 +10,16 @@ public import TauCeti.Combinatorics.SimpleGraph.Cohomology.Relabel
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Cohomology
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Skew.Isomorphism
 
+set_option doc.verso true
+
 /-!
 # Graph relabelling and skew-zigzag cohomology classes
 
 The first cohomology class classifying a skew-zigzag parameter is natural under graph
 isomorphisms and under a change of coefficient group. Thus changing vertex labels transports the
-class by the induced isomorphism of graph cohomology, and a monoid homomorphism `k → l` carries
+class by the induced isomorphism of graph cohomology, and a monoid homomorphism $`k \to l` carries
 the class of a parameter to the class of its image under the induced change of coefficients
-`H¹(G, kˣ) → H¹(G, lˣ)`.
+$`H^1(G, k^x) \to H^1(G, l^x)`.
 
 The change of coefficients on cohomology is injective as soon as the induced map on units is, so
 two parameters whose images under a monoid homomorphism have the same cohomology class were
@@ -27,10 +29,10 @@ idempotent. The map on units is the hypothesis under which this is true, and no 
 injectivity is made without it: the coefficient groups of the cohomology are the unit groups of the
 coefficient monoids.
 
-The parameter classification follows C. Couture, *Skew-Zigzag Algebras*, Section 4. The
+The parameter classification follows C. Couture, _Skew-Zigzag Algebras_, Section 4. The
 cohomology transport uses the graph cohomology construction in
-`TauCeti.Combinatorics.SimpleGraph.Cohomology.Basic`, and the change of coefficients in
-`TauCeti.Combinatorics.SimpleGraph.Cohomology.Map`.
+{module}`TauCeti.Combinatorics.SimpleGraph.Cohomology.Basic`, and the change of coefficients in
+{module}`TauCeti.Combinatorics.SimpleGraph.Cohomology.Map`.
 -/
 
 public section
@@ -74,15 +76,15 @@ theorem cohomologyClass_relabel (e : G ≃g H) (c : SkewZigzagParameter k G) :
 
 end Relabel
 
-/-! ### Scalar extension of cohomology classes -/
+/-! ## Scalar extension of cohomology classes -/
 
 section BaseChange
 
 variable {l : Type z} [CommMonoid k] [CommMonoid l]
 
-/-- **A coefficient homomorphism carries the cohomology class of a parameter to the cohomology
-class of its image**: the class of `c.map f` is the class obtained from the class of `c` by the
-change of coefficients on units `kˣ → lˣ`. -/
+/-- *A coefficient homomorphism carries the cohomology class of a parameter to the cohomology class
+of its image*: the class of {lean}`c.map f` is the class obtained from the class of {lean}`c` by the
+change of coefficients on units $`k^x \to l^x`. -/
 @[simp]
 theorem cohomologyClass_map (f : k →* l) (c : SkewZigzagParameter k G) :
     cohomologyClass l G (c.map f) =
@@ -92,10 +94,10 @@ theorem cohomologyClass_map (f : k →* l) (c : SkewZigzagParameter k G) :
   ext d
   simp [SimpleGraph.oneCochainsMap_apply, transition_map]
 
-/-- **Injectivity on units makes scalar extension preserve the classification**: the parameters
-whose images along `f` have the same cohomology class are exactly the gauge equivalent ones, the
-easy direction because gauge equivalence is preserved by `f` and the other because the induced map
-on cohomology is injective on units. -/
+/-- *Injectivity on units makes scalar extension preserve the classification*: the parameters whose
+images along {lean}`f` have the same cohomology class are exactly the gauge equivalent ones, the
+easy direction because gauge equivalence is preserved by {lean}`f` and the other because the induced
+map on cohomology is injective on units. -/
 theorem cohomologyClass_map_eq_iff (f : k →* l) (hf : Function.Injective (Units.map f))
     {c c' : SkewZigzagParameter k G} :
     cohomologyClass l G (c.map f) = cohomologyClass l G (c'.map f) ↔ c.IsGaugeEquivalent c' := by
@@ -120,10 +122,10 @@ open DoubledQuiver
 
 variable {l : Type z} [CommRing k] [CommMonoid l] [Finite V]
 
-/-- **Couture's classification is injective under a coefficient homomorphism that is injective on
-units**: two parameters on a graph with a finite vertex set whose images along `f` have the same
-cohomology class, with `f` injective on units, have already isomorphic relation quotients, by an
-algebra isomorphism fixing every vertex idempotent. -/
+/-- *Couture's classification is injective under a coefficient homomorphism that is injective on
+units*: two parameters on a graph with a finite vertex set whose images along {lean}`f` have the
+same cohomology class, with {lean}`f` injective on units, have already isomorphic relation
+quotients, by an algebra isomorphism fixing every vertex idempotent. -/
 theorem cohomologyClass_map_eq_iff_exists_vertexFixing_algEquiv (f : k →* l)
     (hf : Function.Injective (Units.map f)) {c c' : SkewZigzagParameter k G} :
     cohomologyClass l G (c.map f) = cohomologyClass l G (c'.map f) ↔

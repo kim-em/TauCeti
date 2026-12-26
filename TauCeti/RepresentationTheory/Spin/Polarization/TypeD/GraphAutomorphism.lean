@@ -9,113 +9,118 @@ public import TauCeti.Algebra.Lie.Orthogonal.TypeD.GraphAutomorphism
 public import TauCeti.RepresentationTheory.Spin.Polarization.TypeD.KostantLattice
 import TauCeti.LinearAlgebra.CliffordAlgebra.Functoriality
 import TauCeti.LinearAlgebra.QuadraticForm.OrthogonalGroup.Reflection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The graph automorphism of the type-`D` spin representation
+# The graph automorphism of the type-$`D` spin representation
 
-The Dynkin diagram `Dₙ` has the symmetry that exchanges its two fork nodes, and it is the source
-of the twisted family `²Dₙ(q)`. On the split orthogonal Lie algebra that symmetry is conjugation
-by an orthogonal transformation of determinant `-1`, and on the spinor module it is therefore
-realized by an element of the Clifford algebra rather than of its even part. This file exhibits
-that element and proves the intertwining relations it satisfies.
+The Dynkin diagram $`D_n` has the symmetry that exchanges its two fork nodes, and it is the source
+of the twisted family $`{}^2D_n(q)`. On the split orthogonal Lie algebra that symmetry is
+conjugation by an orthogonal transformation of determinant $`-1`, and on the spinor module it is
+therefore realized by an element of the Clifford algebra rather than of its even part. This file
+exhibits that element and proves the intertwining relations it satisfies.
 
-The vector is `TauCeti.SpinPolarizationData.typeDGraphVector`,
+The vector is {forward}`TauCeti.SpinPolarizationData.typeDGraphVector`,
 
-```text
+```
 v = b_{n-1} - b'_{n-1},
 ```
 
 the difference of the last basis vector of the first isotropic summand and its polar dual in the
-second. It has `Q v = -1`, so `ι v` squares to `-1` in the Clifford algebra and the reflection in
-`v` exchanges `b_{n-1}` with `b'_{n-1}` and fixes every other basis or dual basis vector. Since
-conjugation by `ι v` is that reflection up to a sign on each generator, and the type-`D` root
-representatives of `TauCeti/RepresentationTheory/Spin/Polarization/TypeD/RootBivectors.lean` are
-products of two generators, the two signs cancel on each of them and `ι v` intertwines the
-representative at a node with the representative at the node's image under
-`TauCeti.graphPermD`. That holds for the positive representatives, the negative ones, and the
-coroots alike, so the fork exchange is realized uniformly on the whole pinned Serre system rather
-than only on the raising operators.
+second. It has $`Q(v) = -1`, so $`\iota v` squares to $`-1` in the Clifford algebra and the
+reflection in $`v` exchanges $`b_{n-1}` with $`b'_{n-1}` and fixes every other basis or dual basis
+vector. Since conjugation by $`\iota v` is that reflection up to a sign on each generator, and the
+type-$`D` root representatives of
+{module}`TauCeti.RepresentationTheory.Spin.Polarization.TypeD.RootBivectors` are products of two
+generators, the two signs cancel on each of them and $`\iota v` intertwines the representative at a
+node with the representative at the node's image under {name}`TauCeti.graphPermD`. That holds for
+the positive representatives, the negative ones, and the coroots alike, so the fork exchange is
+realized uniformly on the whole pinned Serre system rather than only on the raising operators.
 
 On the spinor module the resulting operator is
-`TauCeti.SpinPolarizationData.typeDGraphOperator`: the spin action of `ι v`, that is creation at
-the last coordinate minus annihilation at it. It squares to `-1`, hence is invertible, and it
-preserves the coordinate integral lattice in both directions because creation and annihilation
-operators do.
+{forward}`TauCeti.SpinPolarizationData.typeDGraphOperator`: the spin action of $`\iota v`, that is
+creation at the last coordinate minus annihilation at it. It squares to $`-1`, hence is invertible,
+and it preserves the coordinate integral lattice in both directions because creation and
+annihilation operators do.
 
 Nothing here builds a group, a group scheme, or an automorphism of one. What the numbered-symmetry
 machinery of
-`TauCeti/Algebra/Lie/UniversalEnveloping/Kostant/RootSubgroup/Scheme/NumberedSymmetry.lean`
-consumes is a lattice-preserving linear automorphism of the representation intertwining the
-numbered generators along a permutation of their index, and the section on the rational Serre
-representation supplies exactly that datum for the type-`D` spin representation and the
-permutation `TauCeti.graphPermD`.
+{module -checked}`TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.NumberedSymmetry`
+consumes is a lattice-preserving linear automorphism of the representation intertwining the numbered
+generators along a permutation of their index, and the section on the rational Serre representation
+supplies exactly that datum for the type-$`D` spin representation and the permutation
+{name}`TauCeti.graphPermD`.
 
-Over a field in which `2` is invertible, the final section extends the intertwining from the
-numbered generators to the whole split matrix Lie algebra `LieAlgebra.Orthogonal.typeD (Fin n) K`,
-whose fork exchange is the native involution `TauCeti.typeDGraphLieEquiv` at the last hyperbolic
-pair. The reflection in `v` is the swap matrix of that pair in the hyperbolic basis, and moving
-`ι v` past a Clifford element applies the grade involution and then that reflection. Quadratic
-elements are even, so `ι v` carries the quadratic element of a matrix `A` to that of its fork
-conjugate. Since `ι v` reverses exterior parity, the graph operator carries the even half-spin
-summand `S⁺` onto the odd one `S⁻` and intertwines the half-spin action of `A` on `S⁺` with the
-action of the fork conjugate of `A` on `S⁻`. In other words `S⁻` is the twist of `S⁺` by the fork
-automorphism. Since the graph operator also sends the all-coordinate exterior vector to a multiple
-of the vector with its last coordinate erased (`typeDGraphOperator_basis_of_mem`), this is the
-exchange of the two fork highest weights.
+Over a field in which $`2` is invertible, the final section extends the intertwining from the
+numbered generators to the whole split matrix Lie algebra {name}`LieAlgebra.Orthogonal.typeD` of
+$`\operatorname{Fin}(n)` over $`K`, whose fork exchange is the native involution
+{name}`TauCeti.typeDGraphLieEquiv` at the last hyperbolic pair. The reflection in $`v` is the swap
+matrix of that pair in the hyperbolic basis, and moving $`\iota v` past a Clifford element applies
+the grade involution and then that reflection. Quadratic elements are even, so $`\iota v` carries
+the quadratic element of a matrix $`A` to that of its fork conjugate. Since $`\iota v` reverses
+exterior parity, the graph operator carries the even half-spin summand $`S^+` onto the odd one
+$`S^-` and intertwines the half-spin action of $`A` on $`S^+` with the action of the fork conjugate
+of $`A` on $`S^-`. In other words $`S^-` is the twist of $`S^+` by the fork automorphism. Since the
+graph operator also sends the all-coordinate exterior vector to a multiple of the vector with its
+last coordinate erased
+({forward (full := TauCeti.SpinPolarizationData.typeDGraphOperator_basis_of_mem)}`typeDGraphOperator_basis_of_mem`),
+this is the exchange of the two fork highest weights.
 
 ## Main definitions
 
-* `TauCeti.SpinPolarizationData.typeDGraphVector`: the anisotropic vector whose reflection
-  exchanges the two fork nodes of `Dₙ`.
-* `TauCeti.SpinPolarizationData.typeDGraphOperator`: its spin action on the spinor module, as a
-  linear equivalence.
-* `TauCeti.SpinPolarizationData.typeDGraphHalfSpinEquiv`: the graph operator restricted to a
-  linear equivalence `S⁺ ≃ S⁻` between the two half-spin summands.
-* `TauCeti.SpinPolarizationData.typeDGraphHalfSpinLieModuleEquiv`: the same map, as an
-  equivalence of Lie modules from the fork twist of `S⁺` to `S⁻`.
+* {forward}`TauCeti.SpinPolarizationData.typeDGraphVector`: the anisotropic vector whose reflection
+  exchanges the two fork nodes of $`D_n`.
+* {forward}`TauCeti.SpinPolarizationData.typeDGraphOperator`: its spin action on the spinor module,
+  as a linear equivalence.
+* {forward}`TauCeti.SpinPolarizationData.typeDGraphHalfSpinEquiv`: the graph operator restricted to
+  a linear equivalence $`S^+ \simeq S^-` between the two half-spin summands.
+* {forward}`TauCeti.SpinPolarizationData.typeDGraphHalfSpinLieModuleEquiv`: the same map, as an
+  equivalence of Lie modules from the fork twist of $`S^+` to $`S^-`.
 
 ## Main results
 
-* `TauCeti.SpinPolarizationData.quadraticForm_typeDGraphVector`: the graph vector has quadratic
-  norm `-1`, so its Clifford generator squares to `-1`.
-* `TauCeti.SpinPolarizationData.ι_typeDGraphVector_mul_typeDSimpleRootBivector`, its negative
-  counterpart, and
-  `TauCeti.SpinPolarizationData.ι_typeDGraphVector_mul_typeDSimpleCorootBivector`: the Clifford
-  generator of the graph vector intertwines the numbered type-`D` representatives along
-  `TauCeti.graphPermD`.
-* `TauCeti.SpinPolarizationData.typeDGraphOperator_eq_wedge_sub_contract`: the operator is
-  creation at the last coordinate minus annihilation at it.
-* `TauCeti.SpinPolarizationData.typeDGraphOperator_apply_apply`: it squares to `-1`.
-* `TauCeti.SpinPolarizationData.typeDGraphOperator_basis_of_notMem` and
-  `TauCeti.SpinPolarizationData.typeDGraphOperator_basis_of_mem`: it acts on an exterior basis
-  vector by inserting or erasing the final coordinate of its index set, up to a sign.
-* `TauCeti.SpinPolarizationData.typeDGraphOperator_spinAction_typeDSimpleRootBivector`, its
+* {forward}`TauCeti.SpinPolarizationData.quadraticForm_typeDGraphVector`: the graph vector has
+  quadratic norm $`-1`, so its Clifford generator squares to $`-1`.
+* {forward}`TauCeti.SpinPolarizationData.ι_typeDGraphVector_mul_typeDSimpleRootBivector`, its
   negative counterpart, and
-  `TauCeti.SpinPolarizationData.typeDGraphOperator_spinAction_typeDSimpleCorootBivector`: the same
-  renumbering, read on the spinor module.
-* `TauCeti.SpinPolarizationData.typeDGraphOperator_mem_integralLattice_iff`: it preserves the
-  coordinate integral lattice, in both directions.
-* `TauCeti.SpinPolarizationData.typeDGraphOperator_typeDSpinRep_rootGenerator`: the intertwining
-  relation for the numbered generators of the rational type-`D` Serre representation.
-* `TauCeti.SpinPolarizationData.map_typeDGraphOperator_spinPlus`: the graph operator carries `S⁺`
-  onto `S⁻`.
-* `TauCeti.SpinPolarizationData.ι_typeDGraphVector_mul_typeDQuadraticEquiv`: conjugation by the
-  graph generator is the fork involution `TauCeti.typeDGraphLieEquiv` on the quadratic elements
-  of every split type-`D` matrix.
-* `TauCeti.SpinPolarizationData.typeDGraphOperator_typeDSpinLieRep`: the graph operator
-  intertwines the spin representation of the split type-`D` Lie algebra with its fork twist.
-* `TauCeti.SpinPolarizationData.typeDGraphHalfSpinEquiv_typeDSpinPlusLieRep` and
-  `TauCeti.SpinPolarizationData.typeDGraphHalfSpinEquiv_symm_typeDSpinMinusLieRep`: the fork
-  exchange intertwines the two half-spin representations.
+  {forward}`TauCeti.SpinPolarizationData.ι_typeDGraphVector_mul_typeDSimpleCorootBivector`: the
+  Clifford generator of the graph vector intertwines the numbered type-$`D` representatives along
+  {name}`TauCeti.graphPermD`.
+* {forward}`TauCeti.SpinPolarizationData.typeDGraphOperator_eq_wedge_sub_contract`: the operator is
+  creation at the last coordinate minus annihilation at it.
+* {forward}`TauCeti.SpinPolarizationData.typeDGraphOperator_apply_apply`: it squares to $`-1`.
+* {forward}`TauCeti.SpinPolarizationData.typeDGraphOperator_basis_of_notMem` and
+  {forward}`TauCeti.SpinPolarizationData.typeDGraphOperator_basis_of_mem`: it acts on an exterior
+  basis vector by inserting or erasing the final coordinate of its index set, up to a sign.
+* {forward}`TauCeti.SpinPolarizationData.typeDGraphOperator_spinAction_typeDSimpleRootBivector`, its
+  negative counterpart, and
+  {forward}`TauCeti.SpinPolarizationData.typeDGraphOperator_spinAction_typeDSimpleCorootBivector`:
+  the same renumbering, read on the spinor module.
+* {forward}`TauCeti.SpinPolarizationData.typeDGraphOperator_mem_integralLattice_iff`: it preserves
+  the coordinate integral lattice, in both directions.
+* {forward}`TauCeti.SpinPolarizationData.typeDGraphOperator_typeDSpinRep_rootGenerator`: the
+  intertwining relation for the numbered generators of the rational type-$`D` Serre representation.
+* {forward}`TauCeti.SpinPolarizationData.map_typeDGraphOperator_spinPlus`: the graph operator
+  carries $`S^+` onto $`S^-`.
+* {forward}`TauCeti.SpinPolarizationData.ι_typeDGraphVector_mul_typeDQuadraticEquiv`: conjugation by
+  the graph generator is the fork involution {name}`TauCeti.typeDGraphLieEquiv` on the quadratic
+  elements of every split type-$`D` matrix.
+* {forward}`TauCeti.SpinPolarizationData.typeDGraphOperator_typeDSpinLieRep`: the graph operator
+  intertwines the spin representation of the split type-$`D` Lie algebra with its fork twist.
+* {forward}`TauCeti.SpinPolarizationData.typeDGraphHalfSpinEquiv_typeDSpinPlusLieRep` and
+  {forward}`TauCeti.SpinPolarizationData.typeDGraphHalfSpinEquiv_symm_typeDSpinMinusLieRep`: the
+  fork exchange intertwines the two half-spin representations.
 
 ## References
 
-* C. Chevalley, *The Algebraic Theory of Spinors*, Chapter II, for the spinor model and the
+* C. Chevalley, _The Algebraic Theory of Spinors_, Chapter II, for the spinor model and the
   action of the Clifford generators on it.
-* R. W. Carter, *Finite Groups of Lie Type: Conjugacy Classes and Complex Characters*, §1.15, for
+* R. W. Carter, _Finite Groups of Lie Type: Conjugacy Classes and Complex Characters_, §1.15, for
   the graph automorphism of a pinned group of Lie type.
-* N. Bourbaki, *Groupes et algèbres de Lie*, Chapters 4--6, Plate IV, for the numbering of the
-  `Dₙ` diagram whose last two nodes the symmetry exchanges.
+* N. Bourbaki, _Groupes et algèbres de Lie_, Chapters 4--6, Plate IV, for the numbering of the
+  $`D_n` diagram whose last two nodes the symmetry exchanges.
 -/
 
 public section
@@ -138,14 +143,14 @@ variable {n : ℕ} (b : Module.Basis (Fin n) K P.W)
 
 /-! ## The graph vector -/
 
-/-- **The vector whose reflection exchanges the two fork nodes of `Dₙ`**: the difference of the
+/-- *The vector whose reflection exchanges the two fork nodes of $`D_n`*: the difference of the
 last basis vector of the first isotropic summand and its polar dual in the second. Its quadratic
-norm is `-1`, and the reflection in it exchanges those two vectors while fixing every other basis
+norm is $`-1`, and the reflection in it exchanges those two vectors while fixing every other basis
 and dual basis vector, which is the coordinate description of the diagram symmetry. -/
 noncomputable def typeDGraphVector (hn : 2 ≤ n) : V :=
   (b ⟨n - 1, by omega⟩ : V) - (P.dualVector b ⟨n - 1, by omega⟩ : V)
 
-/-- The defining difference of the type-`D` graph vector. -/
+/-- The defining difference of the type-$`D` graph vector. -/
 theorem typeDGraphVector_def (hn : 2 ≤ n) :
     P.typeDGraphVector b hn =
       (b ⟨n - 1, by omega⟩ : V) - (P.dualVector b ⟨n - 1, by omega⟩ : V) :=
@@ -160,7 +165,7 @@ theorem isOrtho_typeDGraphVector_basis_of_ne (hn : 2 ≤ n) {j : Fin n} (hj : (j
   simp only [Fin.ext_iff, zero_sub, neg_eq_zero, ite_eq_right_iff]
   omega
 
-/-- The graph vector pairs with the last basis vector to `-1`. -/
+/-- The graph vector pairs with the last basis vector to $`-1`. -/
 theorem polar_typeDGraphVector_basis_last (hn : 2 ≤ n) :
     polar Q (P.typeDGraphVector b hn) (b ⟨n - 1, by omega⟩ : V) = -1 := by
   rw [typeDGraphVector_def, polar_comm, polar_sub_right, P.polar_W_eq_zero,
@@ -175,13 +180,13 @@ theorem isOrtho_typeDGraphVector_dualVector_of_ne (hn : 2 ≤ n) {j : Fin n}
   simp only [Fin.ext_iff, sub_zero, ite_eq_right_iff]
   omega
 
-/-- The graph vector pairs with the last dual basis vector to `1`. -/
+/-- The graph vector pairs with the last dual basis vector to $`1`. -/
 theorem polar_typeDGraphVector_dualVector_last (hn : 2 ≤ n) :
     polar Q (P.typeDGraphVector b hn) (P.dualVector b ⟨n - 1, by omega⟩ : V) = 1 := by
   rw [typeDGraphVector_def, polar_sub_left, P.polar_W'_eq_zero, P.polar_dualVector_self]
   ring
 
-/-- **The graph vector is anisotropic of norm `-1`.** Both summands are isotropic, so the norm is
+/-- *The graph vector is anisotropic of norm $`-1`.* Both summands are isotropic, so the norm is
 the negative of the pairing of a basis vector with its own polar dual. -/
 @[simp]
 theorem quadraticForm_typeDGraphVector (hn : 2 ≤ n) : Q (P.typeDGraphVector b hn) = -1 := by
@@ -194,11 +199,13 @@ theorem quadraticForm_typeDGraphVector (hn : 2 ≤ n) : Q (P.typeDGraphVector b 
 /-- Conjugating a Clifford generator by the graph generator is the reflection in the graph vector,
 up to the sign that twisted conjugation carries on a vector.
 
-The map `m ↦ m + polar Q v m • v` appearing here is `TauCeti.QuadraticMap.reflection Q v` at a
-vector of norm `-1`, which is the same map that `CliffordAlgebra.pinToOrthogonal_ι_apply` computes
-as the twisted-conjugation action of `ι v`. It is derived here from the Clifford relation instead
-of from the Pin group, because that route needs `2` invertible in the base ring while the type-`D`
-representatives below are stated over an arbitrary commutative ring. -/
+The map $`m \mapsto m + \operatorname{polar}(Q, v, m) \cdot v` appearing here is
+{name}`TauCeti.QuadraticMap.reflection` for $`Q` and $`v`
+at a vector of norm $`-1`, which is the same map that
+{name (scope := "TauCeti.LinearAlgebra.CliffordAlgebra.Pin.Action")}`CliffordAlgebra.pinToOrthogonal_ι_apply`
+computes as the twisted-conjugation action of $`\iota v`. It is derived here from the Clifford
+relation instead of from the Pin group, because that route needs $`2` invertible in the base ring
+while the type-$`D` representatives below are stated over an arbitrary commutative ring. -/
 private theorem ι_typeDGraphVector_mul_ι (hn : 2 ≤ n) (u : V) :
     ι Q (P.typeDGraphVector b hn) * ι Q u =
       -(ι Q (u + polar Q (P.typeDGraphVector b hn) u • P.typeDGraphVector b hn) *
@@ -240,10 +247,10 @@ private theorem ι_typeDGraphVector_mul_ι_mul_ι (hn : 2 ≤ n) {x y x' y' : V}
 /-! ## The fork exchange on the numbered representatives -/
 
 /-! The three intertwining proofs below split on whether a node is the last one, the penultimate
-one, or a chain node, so they meet the fork nodes as equations between the *values* `(i : ℕ)`,
-`n - 1` and `n - 2` rather than as `Fin n` indices. The index arguments of the representative
-equations are stated in that value form, and the following named facts are the recurring
-truncated-subtraction identities they need. -/
+one, or a chain node, so they meet the fork nodes as equations between the _values_
+$`(i : \mathbb{N})`, $`n - 1` and $`n - 2` rather than as {forward_lean}`Fin n` indices. The index
+arguments of the representative equations are stated in that value form, and the following named
+facts are the recurring truncated-subtraction identities they need. -/
 
 /-- The successor of the penultimate node is a node. -/
 private theorem penultimate_add_one_lt (hn : 2 ≤ n) : n - 2 + 1 < n := by omega
@@ -321,7 +328,7 @@ private theorem ι_typeDGraphVector_mul_occupation_of_ne (hn : 2 ≤ n) {j : Fin
     (ι_mul_ι_comm_of_isOrtho (P.isOrtho_typeDGraphVector_dualVector_of_ne b hn hj))
 
 /-- Conjugating the occupation product at the last node reverses it, and reversing it subtracts it
-from `1`. -/
+from $`1`. -/
 private theorem ι_typeDGraphVector_mul_occupation_last (hn : 2 ≤ n) :
     ι Q (P.typeDGraphVector b hn) *
         (ι Q (b ⟨n - 1, by omega⟩ : V) * ι Q (P.dualVector b ⟨n - 1, by omega⟩ : V)) =
@@ -349,16 +356,16 @@ private theorem forkSwap_of_val_eq_penultimate (hn : 2 ≤ n) {i : Fin n} (hi : 
   rw [hpenultimate]
   exact typeDBourbakiForkSwap_apply_left n hn
 
-/-- The basis vector at a node known only through its value `n - 2`. The fork branches of the
-proofs below meet the penultimate node as the value equation `(i : ℕ) = n - 2` rather than as an
-index, so the equation has to be transported through `b` and the inclusion of the isotropic
-summand before it can rewrite the goal. -/
+/-- The basis vector at a node known only through its value $`n - 2`. The fork branches of the
+proofs below meet the penultimate node as the value equation $`(i : \mathbb{N}) = n - 2` rather than
+as an index, so the equation has to be transported through {lean}`b` and the inclusion of the
+isotropic summand before it can rewrite the goal. -/
 private theorem basis_coe_of_val_eq_penultimate {i : Fin n} (hi : (i : ℕ) = n - 2) :
     (b i : V) = (b ⟨n - 2, by omega⟩ : V) :=
   congrArg _ (congrArg b (Fin.ext hi))
 
-/-- The dual basis vector at a node known only through its value `n - 2`, the polar-dual
-counterpart of `basis_coe_of_val_eq_penultimate`. -/
+/-- The dual basis vector at a node known only through its value $`n - 2`, the polar-dual
+counterpart of {name}`basis_coe_of_val_eq_penultimate`. -/
 private theorem dualVector_coe_of_val_eq_penultimate {i : Fin n} (hi : (i : ℕ) = n - 2) :
     (P.dualVector b i : V) = (P.dualVector b ⟨n - 2, by omega⟩ : V) :=
   congrArg _ (congrArg (P.dualVector b) (Fin.ext hi))
@@ -433,7 +440,7 @@ theorem ι_typeDGraphVector_mul_typeDBourbakiNegativeRootBivector (hn : 2 ≤ n)
 
 /-- The graph generator exchanges the two Bourbaki-numbered fork coroots and commutes with the
 others. The two fork coroots differ by the reversal of the occupation product at the last node,
-which is what turns the difference of the last two occupation products into their sum less `1`. -/
+which is what turns the difference of the last two occupation products into their sum less $`1`. -/
 theorem ι_typeDGraphVector_mul_typeDBourbakiCorootBivector (hn : 2 ≤ n) (i : Fin n) :
     ι Q (P.typeDGraphVector b hn) * P.typeDBourbakiCorootBivector b hn i =
       P.typeDBourbakiCorootBivector b hn (typeDBourbakiForkSwap n hn i) *
@@ -465,9 +472,9 @@ theorem ι_typeDGraphVector_mul_typeDBourbakiCorootBivector (hn : 2 ≤ n) (i : 
         P.ι_typeDGraphVector_mul_occupation_of_ne b hn (val_add_one_ne_last hn hpen)]
       noncomm_ring
 
-/-- **The graph generator exchanges the two fork raising operators** and commutes with the others:
-multiplying the positive type-`D` representative at a node by the Clifford generator of the graph
-vector renumbers that representative by `TauCeti.graphPermD`. -/
+/-- *The graph generator exchanges the two fork raising operators* and commutes with the others:
+multiplying the positive type-$`D` representative at a node by the Clifford generator of the graph
+vector renumbers that representative by {name}`TauCeti.graphPermD`. -/
 theorem ι_typeDGraphVector_mul_typeDSimpleRootBivector (hn : 2 ≤ n) (i : Fin n) :
     ι Q (P.typeDGraphVector b hn) * P.typeDSimpleRootBivector b hn i =
       P.typeDSimpleRootBivector b hn (graphPermD n hn i) * ι Q (P.typeDGraphVector b hn) := by
@@ -475,7 +482,7 @@ theorem ι_typeDGraphVector_mul_typeDSimpleRootBivector (hn : 2 ≤ n) (i : Fin 
     ← typeDBourbakiForkSwap_apply_rev]
   exact P.ι_typeDGraphVector_mul_typeDBourbakiRootBivector b hn i.rev
 
-/-- **The graph generator exchanges the two fork lowering operators** and commutes with the
+/-- *The graph generator exchanges the two fork lowering operators* and commutes with the
 others. -/
 theorem ι_typeDGraphVector_mul_typeDSimpleNegativeRootBivector (hn : 2 ≤ n) (i : Fin n) :
     ι Q (P.typeDGraphVector b hn) * P.typeDSimpleNegativeRootBivector b hn i =
@@ -485,7 +492,7 @@ theorem ι_typeDGraphVector_mul_typeDSimpleNegativeRootBivector (hn : 2 ≤ n) (
     ← typeDBourbakiForkSwap_apply_rev]
   exact P.ι_typeDGraphVector_mul_typeDBourbakiNegativeRootBivector b hn i.rev
 
-/-- **The graph generator exchanges the two fork coroots** and commutes with the others. -/
+/-- *The graph generator exchanges the two fork coroots* and commutes with the others. -/
 theorem ι_typeDGraphVector_mul_typeDSimpleCorootBivector (hn : 2 ≤ n) (i : Fin n) :
     ι Q (P.typeDGraphVector b hn) * P.typeDSimpleCorootBivector b hn i =
       P.typeDSimpleCorootBivector b hn (graphPermD n hn i) * ι Q (P.typeDGraphVector b hn) := by
@@ -495,9 +502,9 @@ theorem ι_typeDGraphVector_mul_typeDSimpleCorootBivector (hn : 2 ≤ n) (i : Fi
 
 /-! ## The graph operator on the spinor module -/
 
-/-- **The graph operator of the type-`D` spinor module**: the spin action of the Clifford
+/-- *The graph operator of the type-$`D` spinor module*: the spin action of the Clifford
 generator of the graph vector, that is creation at the last coordinate minus annihilation at it.
-It squares to `-1`, hence is a linear equivalence with `-` itself as inverse. -/
+It squares to $`-1`, hence is a linear equivalence with its negative itself as inverse. -/
 noncomputable def typeDGraphOperator (hn : 2 ≤ n) :
     ExteriorAlgebra K P.W ≃ₗ[K] ExteriorAlgebra K P.W :=
   LinearEquiv.ofLinearMap (spinAction Q P (ι Q (P.typeDGraphVector b hn)))
@@ -517,7 +524,7 @@ theorem typeDGraphOperator_apply (hn : 2 ≤ n) (x : ExteriorAlgebra K P.W) :
   -- `(rfl)`, not `rfl`: the body of `typeDGraphOperator` is not `@[expose]`d.
   (rfl)
 
-/-- **The graph operator is creation at the last coordinate minus annihilation at it.** This is
+/-- *The graph operator is creation at the last coordinate minus annihilation at it.* This is
 the Fock-model description of the spin action of the graph generator. -/
 -- Not `@[simp]`: unfolding the operator into the Fock model takes `typeDGraphOperator_apply_apply`
 -- and `typeDGraphOperator_symm_apply`, which are the intended normal forms, out of simp normal
@@ -530,8 +537,8 @@ theorem typeDGraphOperator_eq_wedge_sub_contract (hn : 2 ≤ n) (x : ExteriorAlg
 
 /-! ### The graph operator on the exterior basis -/
 
-/-- **The graph operator creates the final coordinate in an exterior basis vector that lacks
-it**, with the shuffle sign that moves that coordinate to the front. Only the creation half of the
+/-- *The graph operator creates the final coordinate in an exterior basis vector that lacks
+it*, with the shuffle sign that moves that coordinate to the front. Only the creation half of the
 operator contributes, the annihilation half killing a basis vector whose index set misses the
 coordinate it annihilates. -/
 theorem typeDGraphOperator_basis_of_notMem (hn : 2 ≤ n) {s : Finset (Fin n)}
@@ -545,8 +552,8 @@ theorem typeDGraphOperator_basis_of_notMem (hn : 2 ≤ n) {s : Finset (Fin n)}
     TauCeti.ExteriorAlgebra.contractLeft_coord_basis, ite_eq_right hs, ite_eq_right hs, sub_zero,
     Units.smul_def]
 
-/-- **The graph operator annihilates the final coordinate of an exterior basis vector that
-carries it**, with the shuffle sign that moves that coordinate to the front and the minus sign of
+/-- *The graph operator annihilates the final coordinate of an exterior basis vector that
+carries it*, with the shuffle sign that moves that coordinate to the front and the minus sign of
 the graph vector's second summand. Only the annihilation half of the operator contributes, a
 repeated generator squaring to zero. -/
 theorem typeDGraphOperator_basis_of_mem (hn : 2 ≤ n) {s : Finset (Fin n)}
@@ -559,7 +566,7 @@ theorem typeDGraphOperator_basis_of_mem (hn : 2 ≤ n) {s : Finset (Fin n)}
     TauCeti.ExteriorAlgebra.contractLeft_coord_basis, ite_eq_left hs, ite_eq_left hs, zero_sub,
     Units.smul_def, neg_smul]
 
-/-- The graph operator squares to `-1`. -/
+/-- The graph operator squares to $`-1`. -/
 @[simp]
 theorem typeDGraphOperator_apply_apply (hn : 2 ≤ n) (x : ExteriorAlgebra K P.W) :
     P.typeDGraphOperator b hn (P.typeDGraphOperator b hn x) = -x := by
@@ -573,7 +580,8 @@ theorem typeDGraphOperator_symm_apply (hn : 2 ≤ n) (x : ExteriorAlgebra K P.W)
   (P.typeDGraphOperator b hn).symm_apply_eq.2 (by
     rw [map_neg, typeDGraphOperator_apply_apply, neg_neg])
 
-/-- **The graph operator intertwines the numbered raising operators along `TauCeti.graphPermD`.**
+/-- *The graph operator intertwines the numbered raising operators along
+{name}`TauCeti.graphPermD`.*
 -/
 theorem typeDGraphOperator_spinAction_typeDSimpleRootBivector (hn : 2 ≤ n) (i : Fin n)
     (x : ExteriorAlgebra K P.W) :
@@ -584,7 +592,8 @@ theorem typeDGraphOperator_spinAction_typeDSimpleRootBivector (hn : 2 ≤ n) (i 
     ← mul_apply_eq_comp, ← map_mul, ← map_mul,
     P.ι_typeDGraphVector_mul_typeDSimpleRootBivector b hn i]
 
-/-- **The graph operator intertwines the numbered lowering operators along `TauCeti.graphPermD`.**
+/-- *The graph operator intertwines the numbered lowering operators along
+{name}`TauCeti.graphPermD`.*
 -/
 theorem typeDGraphOperator_spinAction_typeDSimpleNegativeRootBivector (hn : 2 ≤ n) (i : Fin n)
     (x : ExteriorAlgebra K P.W) :
@@ -595,7 +604,7 @@ theorem typeDGraphOperator_spinAction_typeDSimpleNegativeRootBivector (hn : 2 �
     ← mul_apply_eq_comp, ← map_mul, ← map_mul,
     P.ι_typeDGraphVector_mul_typeDSimpleNegativeRootBivector b hn i]
 
-/-- **The graph operator intertwines the numbered coroots along `TauCeti.graphPermD`.** -/
+/-- *The graph operator intertwines the numbered coroots along {name}`TauCeti.graphPermD`.* -/
 theorem typeDGraphOperator_spinAction_typeDSimpleCorootBivector (hn : 2 ≤ n) (i : Fin n)
     (x : ExteriorAlgebra K P.W) :
     P.typeDGraphOperator b hn (spinAction Q P (P.typeDSimpleCorootBivector b hn i) x) =
@@ -607,7 +616,7 @@ theorem typeDGraphOperator_spinAction_typeDSimpleCorootBivector (hn : 2 ≤ n) (
 
 /-! ### The graph operator exchanges the two half-spin summands -/
 
-/-- **The graph operator carries the even half-spin summand onto the odd one.** -/
+/-- *The graph operator carries the even half-spin summand onto the odd one.* -/
 theorem map_typeDGraphOperator_spinPlus (hn : 2 ≤ n) (hline : P.line = ⊥) :
     (spinPlus Q P).map (P.typeDGraphOperator b hn : ExteriorAlgebra K P.W →ₗ[K] _) =
       spinMinus Q P := by
@@ -620,10 +629,10 @@ theorem map_typeDGraphOperator_spinPlus (hn : 2 ≤ n) (hline : P.line = ⊥) :
   refine neg_mem (map_spinAction_spinMinus_le_spinPlus P hline hodd ⟨t, ht, ?_⟩)
   exact (P.typeDGraphOperator_apply b hn t).symm
 
-/-- **The fork exchange of the half-spin summands**: the graph operator, restricted to a linear
-equivalence from the even half-spin summand `S⁺` onto the odd one `S⁻`. It intertwines the
-half-spin representations along the fork exchange `typeDGraphLieEquiv` of the split type-`D`
-Lie algebra (`typeDGraphHalfSpinEquiv_typeDSpinPlusLieRep`). -/
+/-- *The fork exchange of the half-spin summands*: the graph operator, restricted to a linear
+equivalence from the even half-spin summand $`S^+` onto the odd one $`S^-`. It intertwines the
+half-spin representations along the fork exchange {name}`typeDGraphLieEquiv` of the split type-$`D`
+Lie algebra ({forward}`typeDGraphHalfSpinEquiv_typeDSpinPlusLieRep`). -/
 noncomputable def typeDGraphHalfSpinEquiv (hn : 2 ≤ n) (hline : P.line = ⊥) :
     spinPlus Q P ≃ₗ[K] spinMinus Q P :=
   (P.typeDGraphOperator b hn).ofSubmodules _ _ (P.map_typeDGraphOperator_spinPlus b hn hline)
@@ -669,8 +678,8 @@ theorem typeDGraphOperator_mem_integralLattice (hn : 2 ≤ n) {x : ExteriorAlgeb
   exact (P.mem_integralSpinActionSubring b).mp
     (P.ι_typeDGraphVector_mem_integralSpinActionSubring b hn) hx
 
-/-- **The graph operator preserves the spinor lattice in both directions**, since its square is
-`-1` and the lattice is a subgroup. This is the lattice-invariance datum that the numbered-symmetry
+/-- *The graph operator preserves the spinor lattice in both directions*, since its square is
+$`-1` and the lattice is a subgroup. This is the lattice-invariance datum that the numbered-symmetry
 construction of a Chevalley--Demazure carrier consumes. -/
 -- Not `@[simp]`: `TauCeti.ExteriorAlgebra.mem_integralLattice_iff` is, and rewrites the membership
 -- into its coordinate form, so this left-hand side is not in simp normal form.
@@ -683,7 +692,7 @@ theorem typeDGraphOperator_mem_integralLattice_iff (hn : 2 ≤ n) {x : ExteriorA
   exact neg_mem_iff.mp hsq
 
 /-- The graph operator intertwines the represented positive Serre generators along
-`TauCeti.graphPermD`. -/
+{name}`TauCeti.graphPermD`. -/
 theorem typeDGraphOperator_typeDSpinRep_serreE (hn : 4 ≤ n) (i : Fin n)
     (x : ExteriorAlgebra ℚ P.W) :
     P.typeDGraphOperator b (by omega)
@@ -697,7 +706,7 @@ theorem typeDGraphOperator_typeDSpinRep_serreE (hn : 4 ≤ n) (i : Fin n)
   exact P.typeDGraphOperator_spinAction_typeDSimpleRootBivector b (by omega) i x
 
 /-- The graph operator intertwines the represented negative Serre generators along
-`TauCeti.graphPermD`. -/
+{name}`TauCeti.graphPermD`. -/
 theorem typeDGraphOperator_typeDSpinRep_serreF (hn : 4 ≤ n) (i : Fin n)
     (x : ExteriorAlgebra ℚ P.W) :
     P.typeDGraphOperator b (by omega)
@@ -711,7 +720,7 @@ theorem typeDGraphOperator_typeDSpinRep_serreF (hn : 4 ≤ n) (i : Fin n)
   exact P.typeDGraphOperator_spinAction_typeDSimpleNegativeRootBivector b (by omega) i x
 
 /-- The graph operator intertwines the represented Cartan generators along
-`TauCeti.graphPermD`. -/
+{name}`TauCeti.graphPermD`. -/
 theorem typeDGraphOperator_typeDSpinRep_serreH (hn : 4 ≤ n) (i : Fin n)
     (x : ExteriorAlgebra ℚ P.W) :
     P.typeDGraphOperator b (by omega)
@@ -724,10 +733,10 @@ theorem typeDGraphOperator_typeDSpinRep_serreH (hn : 4 ≤ n) (i : Fin n)
     P.typeDSpinSerreRepresentation_serreH b hn, P.typeDSpinSerreRepresentation_serreH b hn]
   exact P.typeDGraphOperator_spinAction_typeDSimpleCorootBivector b (by omega) i x
 
-/-- **The intertwining datum of the type-`D` fork symmetry.** The graph operator carries the
-action of the numbered root generator at `k` to the action of the one at the image of `k` under
+/-- *The intertwining datum of the type-$`D` fork symmetry.* The graph operator carries the action
+of the numbered root generator at {lean}`k` to the action of the one at the image of {lean}`k` under
 the fork exchange, on both the raising and the lowering half of the numbering. Together with
-`TauCeti.SpinPolarizationData.typeDGraphOperator_mem_integralLattice_iff` this is exactly the
+{name}`TauCeti.SpinPolarizationData.typeDGraphOperator_mem_integralLattice_iff` this is exactly the
 symmetry datum a numbered Kostant carrier consumes. -/
 theorem typeDGraphOperator_typeDSpinRep_rootGenerator (hn : 4 ≤ n) (k : Fin n ⊕ Fin n)
     (x : ExteriorAlgebra ℚ P.W) :
@@ -759,8 +768,9 @@ variable {V : Type v} [AddCommGroup V] [Module K V]
 variable {Q : QuadraticForm K V} (P : SpinPolarizationData Q)
 variable {n : ℕ} (b : Module.Basis (Fin n) K P.W)
 
-/-- The reflection in the graph vector, as a quadratic isometry. Its norm `-1` is invertible, so
-this is `TauCeti.QuadraticMap.reflection`, which sends `x` to `x + polar Q v x • v`. -/
+/-- The reflection in the graph vector, as a quadratic isometry. Its norm $`-1` is invertible, so
+this is {name}`TauCeti.QuadraticMap.reflection`, which sends $`x` to
+$`x + \operatorname{polar}(Q, v, x) \cdot v`. -/
 private noncomputable def typeDGraphIsometry (hn : 2 ≤ n) : Q →qᵢ Q :=
   letI : Invertible (Q (P.typeDGraphVector b hn)) :=
     invertibleOfNonzero (by simp)
@@ -817,10 +827,10 @@ private theorem toLinAlgEquiv_typeDGraphMatrix (hn : 2 ≤ n) (hline : P.line = 
 
 variable [Invertible (2 : K)]
 
-/-- **Conjugation by the graph generator realizes the fork exchange on the whole split type-`D`
-Lie algebra.** Moving the Clifford generator of the graph vector past the quadratic element of a
-matrix `A` replaces it by the quadratic element of `typeDGraphLieEquiv A`, the conjugate of `A` by
-the swap of the last hyperbolic pair. -/
+/-- *Conjugation by the graph generator realizes the fork exchange on the whole split type-$`D` Lie
+algebra.* Moving the Clifford generator of the graph vector past the quadratic element of a matrix
+{lean}`A` replaces it by the quadratic element of $`\operatorname{typeDGraphLieEquiv}(A)`, the
+conjugate of {lean}`A` by the swap of the last hyperbolic pair. -/
 theorem ι_typeDGraphVector_mul_typeDQuadraticEquiv (hn : 2 ≤ n) (hline : P.line = ⊥)
     (A : LieAlgebra.Orthogonal.typeD (Fin n) K) :
     ι Q (P.typeDGraphVector b hn) * (P.typeDQuadraticEquiv b hline A : CliffordAlgebra Q) =
@@ -843,10 +853,10 @@ theorem ι_typeDGraphVector_mul_typeDQuadraticEquiv (hn : 2 ≤ n) (hline : P.li
   rw [Subtype.coe_mk, Ring.lie_def, ← map_mul, ← map_mul, ← map_sub, ← Ring.lie_def,
     P.typeDQuadraticEquiv_lie_ι b hline, map_apply_ι]
 
-/-- **The graph operator intertwines the spin representation with its fork twist.** For every
-matrix `A` of the split type-`D` Lie algebra, the graph operator carries the action of `A` to the
-action of `typeDGraphLieEquiv A`, so the spin representation twisted by the fork exchange is
-isomorphic to itself through the graph operator. -/
+/-- *The graph operator intertwines the spin representation with its fork twist.* For every matrix
+{lean}`A` of the split type-$`D` Lie algebra, the graph operator carries the action of {lean}`A` to
+the action of $`\operatorname{typeDGraphLieEquiv}(A)`, so the spin representation twisted by the
+fork exchange is isomorphic to itself through the graph operator. -/
 theorem typeDGraphOperator_typeDSpinLieRep (hn : 2 ≤ n) (hline : P.line = ⊥)
     (A : LieAlgebra.Orthogonal.typeD (Fin n) K) (s : ExteriorAlgebra K P.W) :
     P.typeDGraphOperator b hn (P.typeDSpinLieRep b hline A s) =
@@ -856,8 +866,9 @@ theorem typeDGraphOperator_typeDSpinLieRep (hn : 2 ≤ n) (hline : P.line = ⊥)
     typeDSpinLieRep_apply, ← mul_apply_eq_comp, ← mul_apply_eq_comp, ← map_mul, ← map_mul,
     P.ι_typeDGraphVector_mul_typeDQuadraticEquiv b hn hline]
 
-/-- **The fork exchange intertwines the two half-spin representations.** The graph operator
-carries the action of `A` on `S⁺` to the action of `typeDGraphLieEquiv A` on `S⁻`. -/
+/-- *The fork exchange intertwines the two half-spin representations.* The graph operator carries
+the action of {lean}`A` on $`S^+` to the action of $`\operatorname{typeDGraphLieEquiv}(A)` on
+$`S^-`. -/
 theorem typeDGraphHalfSpinEquiv_typeDSpinPlusLieRep (hn : 2 ≤ n) (hline : P.line = ⊥)
     (A : LieAlgebra.Orthogonal.typeD (Fin n) K) (s : spinPlus Q P) :
     P.typeDGraphHalfSpinEquiv b hn hline (P.typeDSpinPlusLieRep b hline A s) =
@@ -868,8 +879,8 @@ theorem typeDGraphHalfSpinEquiv_typeDSpinPlusLieRep (hn : 2 ≤ n) (hline : P.li
     coe_typeDSpinMinusLieRep_apply, coe_typeDGraphHalfSpinEquiv_apply]
   exact P.typeDGraphOperator_typeDSpinLieRep b hn hline A s
 
-/-- The inverse fork exchange carries the action of `A` on `S⁻` to the action of
-`typeDGraphLieEquiv A` on `S⁺`. -/
+/-- The inverse fork exchange carries the action of {lean}`A` on $`S^-` to the action of
+$`\operatorname{typeDGraphLieEquiv}(A)` on $`S^+`. -/
 theorem typeDGraphHalfSpinEquiv_symm_typeDSpinMinusLieRep (hn : 2 ≤ n) (hline : P.line = ⊥)
     (A : LieAlgebra.Orthogonal.typeD (Fin n) K) (t : spinMinus Q P) :
     (P.typeDGraphHalfSpinEquiv b hn hline).symm (P.typeDSpinMinusLieRep b hline A t) =
@@ -879,10 +890,10 @@ theorem typeDGraphHalfSpinEquiv_symm_typeDSpinMinusLieRep (hn : 2 ≤ n) (hline 
   rw [LinearEquiv.apply_symm_apply, typeDGraphHalfSpinEquiv_typeDSpinPlusLieRep,
     typeDGraphLieEquiv_typeDGraphLieEquiv, LinearEquiv.apply_symm_apply]
 
-/-- **The odd half-spin module is the fork twist of the even one.** Make `S⁺` a module over the
-split type-`D` Lie algebra through the half-spin action precomposed with the fork exchange
-`typeDGraphLieEquiv`, and `S⁻` through its own half-spin action. Then the graph operator is an
-equivalence of Lie modules between them. -/
+/-- *The odd half-spin module is the fork twist of the even one.* Make $`S^+` a module over the
+split type-$`D` Lie algebra through the half-spin action precomposed with the fork exchange
+{name}`typeDGraphLieEquiv`, and $`S^-` through its own half-spin action. Then the graph operator is
+an equivalence of Lie modules between them. -/
 noncomputable def typeDGraphHalfSpinLieModuleEquiv (hn : 2 ≤ n) (hline : P.line = ⊥) :
     letI : LieRingModule (LieAlgebra.Orthogonal.typeD (Fin n) K) (spinPlus Q P) :=
       LieRingModule.compLieHom _ ((P.typeDSpinPlusLieRep b hline).comp

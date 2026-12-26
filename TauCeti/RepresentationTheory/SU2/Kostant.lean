@@ -11,68 +11,79 @@ public import TauCeti.RepresentationTheory.SU2.InvariantAxis
 
 import Mathlib.Analysis.Convex.Segment
 import TauCeti.Data.Matrix.DotProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Kostant's convexity theorem for the coadjoint orbits of `SU(2)`
+# Kostant's convexity theorem for the coadjoint orbits of $`\operatorname{SU}(2)`
 
-Let `T = {diag(z, z⁻¹)}` be the maximal torus of `SU(2)` (`TauCeti.SU2.torus`), with Weyl group
-`N(T) / T` of order two. Its Lie algebra `𝔱` is the line spanned by the generator
-`H = -iσ₃/2 = suTwoEquiv e₃` (`TauCeti.coe_lieExp_smul_suTwoEquiv_single_two`), so the
-restriction of a covector `ν ∈ 𝔰𝔲(2)*` to `𝔱` is recorded by the number `ν(H)`. In the
-dot-product coordinates `ν_p(suTwoEquiv x) = p ⬝ᵥ x` of `TauCeti.suTwoDualEquiv`, this number is
-the third coordinate `p₂` of `p`, and the coadjoint orbit through `ν_m` is the sphere of radius
-`r = √(m ⬝ᵥ m)` (`TauCeti.SU2.range_coadjointRepresentation_suTwoDualEquiv`). This file computes how
-these orbits sit over `𝔱*`, the basic test case of the convexity theorems for compact Lie groups.
+Let $`T = \{\operatorname{diag}(z, z^{-1})\}` be the maximal torus of $`\operatorname{SU}(2)`
+({name}`TauCeti.SU2.torus`), with Weyl group $`N(T) / T` of order two. Its Lie algebra
+$`\mathfrak{t}` is the line spanned by the generator
+$`H = -i\sigma_3/2 = \operatorname{suTwoEquiv}(e_3)`
+({name}`TauCeti.coe_lieExp_smul_suTwoEquiv_single_two`), so the restriction of a covector
+$`\nu \in \mathfrak{su}(2)^*` to $`\mathfrak{t}` is recorded by the number $`\nu(H)`. In the
+dot-product coordinates $`\nu_p(\operatorname{suTwoEquiv}(x)) = p \cdot x` of
+{name}`TauCeti.suTwoDualEquiv`, this number is the third coordinate $`p_2` of $`p`, and the
+coadjoint orbit through $`\nu_m` is the sphere of radius $`r = \sqrt{m \cdot m}`
+({name}`TauCeti.SU2.range_coadjointRepresentation_suTwoDualEquiv`). This file computes how these
+orbits sit over $`\mathfrak{t}^*`, the basic test case of the convexity theorems for compact Lie
+groups.
 
-* **The torus projection is an interval.** The projection of the coadjoint orbit through `ν_m`
-  to `𝔱*` is the interval `[-r, r]`
-  (`TauCeti.SU2.range_coadjointRepresentation_suTwoDualEquiv_apply_suTwoEquiv_single_two`): the
-  image of a sphere under a coordinate function.
-* **`𝔱*` inside `𝔰𝔲(2)*`.** The covectors fixed by every element of `T` are exactly the `ν_(c e₃)`,
-  `c ∈ ℝ` (`TauCeti.SU2.forall_mem_torus_coadjointRepresentation_suTwoDualEquiv_eq_iff`). This is
-  the embedding of `𝔱*` into `𝔰𝔲(2)*` as the `T`-fixed covectors.
-* **Kostant's theorem.** The normalizer `N(T)` moves `ν_(c e₃)` to `ν_(± c e₃)`, so the Weyl orbit
-  of the restriction `c` is `{c, -c}`
-  (`TauCeti.SU2.image_normalizer_coadjointRepresentation_suTwoDualEquiv_smul_single_two_apply`), and
-  the projection of the coadjoint orbit through `ν_(c e₃)` is the convex hull of this Weyl orbit,
-  the segment `[-c, c]`
-  (`TauCeti.SU2.range_coadjointRepresentation_suTwoDualEquiv_smul_single_two_apply_eq_convexHull`).
-* **The orbit itself is not convex.** Every coadjoint orbit is symmetric under `ν ↦ -ν`
-  (`TauCeti.SU2.neg_mem_range_coadjointRepresentation`), so the midpoint of `ν` and `-ν`, the
-  origin, would lie on a convex orbit; but `0` lies on the orbit of `0` alone. So a nonzero
-  coadjoint orbit is not convex (`TauCeti.SU2.not_convex_range_coadjointRepresentation`): only its
-  projection to `𝔱*` is.
-* **One point in the chamber.** The closed half-line `{ν_(c e₃) | c ≥ 0}` is a closed Weyl chamber
-  of `𝔱*`, since the Weyl group acts on `𝔱*` by `-1`. Each coadjoint orbit meets it in exactly one
-  point, `ν_(r e₃)`
-  (`TauCeti.SU2.range_coadjointRepresentation_suTwoDualEquiv_inter_image_Ici`): the coadjoint
-  orbits are classified by their radius `r ≥ 0`.
+* *The torus projection is an interval.* The projection of the coadjoint orbit through $`\nu_m` to
+  $`\mathfrak{t}^*` is the interval $`[-r, r]`
+  ({forward}`TauCeti.SU2.range_coadjointRepresentation_suTwoDualEquiv_apply_suTwoEquiv_single_two`):
+  the image of a sphere under a coordinate function.
+* *$`\mathfrak{t}^*` inside $`\mathfrak{su}(2)^*`.* The covectors fixed by every element of $`T` are
+  exactly the $`\nu_{c e_3}`, $`c \in \mathbb{R}`
+  ({name}`TauCeti.SU2.forall_mem_torus_coadjointRepresentation_suTwoDualEquiv_eq_iff`). This is the
+  embedding of $`\mathfrak{t}^*` into $`\mathfrak{su}(2)^*` as the $`T`-fixed covectors.
+* *Kostant's theorem.* The normalizer $`N(T)` moves $`\nu_{c e_3}` to $`\nu_{\pm c e_3}`, so the
+  Weyl orbit of the restriction $`c` is $`\{c, -c\}`
+  ({forward}`TauCeti.SU2.image_normalizer_coadjointRepresentation_suTwoDualEquiv_smul_single_two_apply`),
+  and the projection of the coadjoint orbit through $`\nu_{c e_3}` is the convex hull of this Weyl
+  orbit, the segment $`[-c, c]`
+  ({forward}`TauCeti.SU2.range_coadjointRepresentation_suTwoDualEquiv_smul_single_two_apply_eq_convexHull`).
+* *The orbit itself is not convex.* Every coadjoint orbit is symmetric under $`\nu \mapsto -\nu`
+  ({name}`TauCeti.SU2.neg_mem_range_coadjointRepresentation`), so the midpoint of $`\nu` and
+  $`-\nu`, the origin, would lie on a convex orbit; but $`0` lies on the orbit of $`0` alone. So a
+  nonzero coadjoint orbit is not convex
+  ({forward}`TauCeti.SU2.not_convex_range_coadjointRepresentation`): only its projection to
+  $`\mathfrak{t}^*` is.
+* *One point in the chamber.* The closed half-line $`\{\nu_{c e_3} \mid c \ge 0\}` is a closed Weyl
+  chamber of $`\mathfrak{t}^*`, since the Weyl group acts on $`\mathfrak{t}^*` by $`-1`. Each
+  coadjoint orbit meets it in exactly one point, $`\nu_{r e_3}`
+  ({forward}`TauCeti.SU2.range_coadjointRepresentation_suTwoDualEquiv_inter_image_Ici`): the
+  coadjoint orbits are classified by their radius $`r \ge 0`.
 
-Kostant's theorem for an arbitrary compact connected Lie group `G`, stated for the group Lie
-algebra of `G` and its coadjoint representation, is
-`TauCeti.Lie.range_domRestrict_coadjointRepresentation_eq_convexHull`. It is not applied here
-because `SU(2)` is the special unitary matrix subgroup, whose Lie algebra is the Lie subalgebra
-`SU2.lieAlgebra` of the Lie algebra of `GL(2, ℂ)` (its matrix image is the trace-free
-skew-Hermitian matrices), with the coadjoint representation `TauCeti.SU2.coadjointRepresentation`
-of that model; the statements are computed directly in the coordinates above.
+Kostant's theorem for an arbitrary compact connected Lie group $`G`, stated for the group Lie
+algebra of $`G` and its coadjoint representation, is
+{name (scope := "TauCeti.Geometry.Symplectic.Coadjoint.Height.Kostant")}`TauCeti.Lie.range_domRestrict_coadjointRepresentation_eq_convexHull`.
+It is not applied here because $`\operatorname{SU}(2)` is the special unitary matrix subgroup, whose
+Lie algebra is the Lie subalgebra {name (full := TauCeti.SU2.lieAlgebra)}`SU2.lieAlgebra` of the Lie
+algebra of $`\operatorname{GL}(2, \mathbb{C})` (its matrix image is the trace-free skew-Hermitian
+matrices), with the coadjoint representation {name}`TauCeti.SU2.coadjointRepresentation` of that
+model; the statements are computed directly in the coordinates above.
 
 ## Main results
 
-* `TauCeti.SU2.range_coadjointRepresentation_suTwoDualEquiv_apply_suTwoEquiv_single_two`: the
-  projection of a coadjoint orbit to `𝔱*` is the interval `[-r, r]`.
-* `TauCeti.SU2.image_normalizer_coadjointRepresentation_suTwoDualEquiv_smul_single_two_apply`:
-  the Weyl orbit of `c ∈ 𝔱*` is `{c, -c}`.
-* `TauCeti.SU2.range_coadjointRepresentation_suTwoDualEquiv_smul_single_two_apply_eq_convexHull`:
-  **Kostant's convexity theorem for `SU(2)`**.
-* `TauCeti.SU2.not_convex_range_coadjointRepresentation`: a nonzero coadjoint orbit is not convex.
-* `TauCeti.SU2.range_coadjointRepresentation_suTwoDualEquiv_inter_image_Ici`: a coadjoint orbit
-  meets the closed Weyl chamber in one point.
+* {forward}`TauCeti.SU2.range_coadjointRepresentation_suTwoDualEquiv_apply_suTwoEquiv_single_two`:
+  the projection of a coadjoint orbit to $`\mathfrak{t}^*` is the interval $`[-r, r]`.
+* {forward}`TauCeti.SU2.image_normalizer_coadjointRepresentation_suTwoDualEquiv_smul_single_two_apply`:
+  the Weyl orbit of $`c \in \mathfrak{t}^*` is $`\{c, -c\}`.
+* {forward}`TauCeti.SU2.range_coadjointRepresentation_suTwoDualEquiv_smul_single_two_apply_eq_convexHull`:
+  *Kostant's convexity theorem for $`\operatorname{SU}(2)`*.
+* {forward}`TauCeti.SU2.not_convex_range_coadjointRepresentation`: a nonzero coadjoint orbit is not
+  convex.
+* {forward}`TauCeti.SU2.range_coadjointRepresentation_suTwoDualEquiv_inter_image_Ici`: a coadjoint
+  orbit meets the closed Weyl chamber in one point.
 
 ## References
 
-* B. Kostant, *On convexity, the Weyl group and the Iwasawa decomposition*, Annales scientifiques
+* B. Kostant, _On convexity, the Weyl group and the Iwasawa decomposition_, Annales scientifiques
   de l'École Normale Supérieure 6 (1973), 413–455.
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Theorem 27.1 (convexity of torus moment maps, applied to a coadjoint orbit).
 -/
 
@@ -91,10 +102,10 @@ namespace TauCeti.SU2
 
 /-! ### The projection to the torus -/
 
-/-- **The projection of a coadjoint orbit of `SU(2)` to `𝔱*` is an interval**: the values at the
-torus generator `H = -iσ₃/2` of the covectors on the coadjoint orbit through `ν_m` fill the
-interval `[-r, r]`, `r = √(m ⬝ᵥ m)`. In dot-product coordinates the orbit is the sphere of radius
-`r` and the value at `H` is the third coordinate. -/
+/-- *The projection of a coadjoint orbit of $`\operatorname{SU}(2)` to $`\mathfrak{t}^*` is an
+interval*: the values at the torus generator $`H = -i\sigma_3/2` of the covectors on the coadjoint
+orbit through $`\nu_m` fill the interval $`[-r, r]`, $`r = \sqrt{m \cdot m}`. In dot-product
+coordinates the orbit is the sphere of radius $`r` and the value at $`H` is the third coordinate. -/
 theorem range_coadjointRepresentation_suTwoDualEquiv_apply_suTwoEquiv_single_two
     (m : Fin 3 → ℝ) :
     range (fun g ↦ coadjointRepresentation g (suTwoDualEquiv m) (suTwoEquiv (Pi.single 2 1))) =
@@ -124,9 +135,9 @@ theorem range_coadjointRepresentation_suTwoDualEquiv_apply_suTwoEquiv_single_two
 
 /-! ### Kostant's theorem -/
 
-/-- **The Weyl orbit of `c ∈ 𝔱*` is `{c, -c}`**: the elements of the normalizer `N(T)` of the
-maximal torus move `ν_(c e₃)` to covectors whose value at the torus generator `H = -iσ₃/2` is `c`
-(on `T`) or `-c` (on the other coset `w T`). -/
+/-- *The Weyl orbit of $`c \in \mathfrak{t}^*` is $`\{c, -c\}`*: the elements of the normalizer
+$`N(T)` of the maximal torus move $`\nu_{c e_3}` to covectors whose value at the torus generator
+$`H = -i\sigma_3/2` is {lean}`c` (on $`T`) or $`-c` (on the other coset $`w T`). -/
 theorem image_normalizer_coadjointRepresentation_suTwoDualEquiv_smul_single_two_apply (c : ℝ) :
     (fun n ↦ coadjointRepresentation n (suTwoDualEquiv (c • Pi.single 2 1))
         (suTwoEquiv (Pi.single 2 1))) '' (Subgroup.normalizer (torus : Set SU2) : Set SU2) =
@@ -144,9 +155,10 @@ theorem image_normalizer_coadjointRepresentation_suTwoDualEquiv_smul_single_two_
         rw [toSO3_weylElement_mulVec_single_two]
         simp⟩
 
-/-- **Kostant's convexity theorem for `SU(2)`**: the projection to `𝔱*` of the coadjoint orbit
-through `ν_(c e₃) ∈ 𝔱*` is the convex hull of the Weyl orbit of `c`, the segment `[-c, c]`. Here
-covectors are projected to `𝔱*` by their value at the torus generator `H = -iσ₃/2`. -/
+/-- *Kostant's convexity theorem for $`\operatorname{SU}(2)`*: the projection to $`\mathfrak{t}^*`
+of the coadjoint orbit through $`\nu_{c e_3} \in \mathfrak{t}^*` is the convex hull of the Weyl
+orbit of {lean}`c`, the segment $`[-c, c]`. Here covectors are projected to $`\mathfrak{t}^*` by
+their value at the torus generator $`H = -i\sigma_3/2`. -/
 theorem range_coadjointRepresentation_suTwoDualEquiv_smul_single_two_apply_eq_convexHull
     (c : ℝ) :
     range (fun g ↦ coadjointRepresentation g (suTwoDualEquiv (c • Pi.single 2 1))
@@ -163,9 +175,9 @@ theorem range_coadjointRepresentation_suTwoDualEquiv_smul_single_two_apply_eq_co
 
 /-! ### The orbit and the chamber -/
 
-/-- **A nonzero coadjoint orbit of `SU(2)` is not convex**: it contains `ν` and `-ν` but not their
-midpoint `0`. By contrast its projection to `𝔱*` is convex
-(`TauCeti.SU2.range_coadjointRepresentation_suTwoDualEquiv_apply_suTwoEquiv_single_two`). -/
+/-- *A nonzero coadjoint orbit of $`\operatorname{SU}(2)` is not convex*: it contains {lean}`ν` and
+$`-\nu` but not their midpoint $`0`. By contrast its projection to $`\mathfrak{t}^*` is convex
+({name}`TauCeti.SU2.range_coadjointRepresentation_suTwoDualEquiv_apply_suTwoEquiv_single_two`). -/
 theorem not_convex_range_coadjointRepresentation {ν : Dual ℝ lieAlgebra} (hν : ν ≠ 0) :
     ¬Convex ℝ (range fun g ↦ coadjointRepresentation g ν) := by
   intro h
@@ -176,8 +188,9 @@ theorem not_convex_range_coadjointRepresentation {ν : Dual ℝ lieAlgebra} (hν
   -- The covector `Ad*_g ν` vanishes, and `Ad*_g` is invertible.
   rw [← Representation.inv_self_apply coadjointRepresentation g ν, hg, map_zero]
 
-/-- **A coadjoint orbit of `SU(2)` meets the closed Weyl chamber in one point**: the only covector
-`ν_(c e₃)` with `c ≥ 0` on the coadjoint orbit through `ν_m` is `ν_(r e₃)`, `r = √(m ⬝ᵥ m)`. -/
+/-- *A coadjoint orbit of $`\operatorname{SU}(2)` meets the closed Weyl chamber in one point*: the
+only covector $`\nu_{c e_3}` with $`c \ge 0` on the coadjoint orbit through $`\nu_m` is
+$`\nu_{r e_3}`, $`r = \sqrt{m \cdot m}`. -/
 theorem range_coadjointRepresentation_suTwoDualEquiv_inter_image_Ici (m : Fin 3 → ℝ) :
     range (fun g ↦ coadjointRepresentation g (suTwoDualEquiv m)) ∩
         (fun c : ℝ ↦ suTwoDualEquiv (c • Pi.single 2 1)) '' Ici 0 =

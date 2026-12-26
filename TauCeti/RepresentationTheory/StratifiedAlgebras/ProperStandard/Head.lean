@@ -8,13 +8,14 @@ module
 public import TauCeti.RepresentationTheory.StratifiedAlgebras.ProperStandard.Basic
 import TauCeti.CategoryTheory.Abelian.Projective.Cover
 
+set_option doc.verso true
+
 /-!
 # Simple heads of proper standards
 
-Following the construction of `standardHead`, the head of the standard descends
-to an essential epimorphism from the proper standard.
-In particular proper standards are indecomposable and distinguish the individual labels
-even within one stratum.
+Following the construction of {name}`TauCeti.StratifiedAlgebras.standardHead`, the head of the
+standard descends to an essential epimorphism from the proper standard. In particular proper
+standards are indecomposable and distinguish the individual labels even within one stratum.
 -/
 
 public section

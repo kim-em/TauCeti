@@ -7,40 +7,46 @@ module
 
 public import TauCeti.RepresentationTheory.Smooth.CompactSupport
 public import TauCeti.Topology.LocallyConstant.CompactSupport.OpenClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The equivariant open-closed exact sequence
 
-Let a group `G` act on a Hausdorff space `X` by homeomorphisms, and let `U` be a `G`-stable open
-subset, given as a `SubMulAction G X` whose carrier is open. Its complement `Z = X ∖ U` is
-`G`-stable and closed (Mathlib's `SubMulAction` complement). Then `G` acts by translation on
-`C_c^∞(U, M)`, `C_c^∞(X, M)` and `C_c^∞(Z, M)` (`TauCeti.compactlySupportedRep`), and extension by
-zero `C_c^∞(U, M) → C_c^∞(X, M)` and restriction `C_c^∞(X, M) → C_c^∞(Z, M)`
-(`LocallyConstant.compactlySupported.extendByZero`, `LocallyConstant.compactlySupported.restrict`)
-are intertwining maps. Together with the exactness of the underlying sequence, proved in
-`TauCeti.Topology.LocallyConstant.CompactSupport.OpenClosed`, this is the open-closed exact
+Let a group $`G` act on a Hausdorff space $`X` by homeomorphisms, and let $`U` be a $`G`-stable open
+subset, given as a {name}`SubMulAction` for $`G` acting on $`X` whose carrier is open. Its
+complement $`Z = X \setminus U` is $`G`-stable and closed (Mathlib's {name}`SubMulAction`
+complement). Then $`G` acts by translation on $`C_c^{\infty}(U, M)`, $`C_c^{\infty}(X, M)` and
+$`C_c^{\infty}(Z, M)` ({name}`TauCeti.compactlySupportedRep`), and extension by zero
+$`C_c^{\infty}(U, M) \to C_c^{\infty}(X, M)` and restriction
+$`C_c^{\infty}(X, M) \to C_c^{\infty}(Z, M)`
+({name}`LocallyConstant.compactlySupported.extendByZero`,
+{name}`LocallyConstant.compactlySupported.restrict`) are intertwining maps. Together with the
+exactness of the underlying sequence, proved in
+{module}`TauCeti.Topology.LocallyConstant.CompactSupport.OpenClosed`, this is the open-closed exact
 sequence as a sequence of representations, and for a jointly continuous action of a topological
-group all three representations are smooth (`TauCeti.isSmooth_compactlySupportedRep`, applied to
-the `G`-spaces `U` and `Z`).
+group all three representations are smooth ({name}`TauCeti.isSmooth_compactlySupportedRep`, applied
+to the $`G`-spaces $`U` and $`Z`).
 
 ## Main definitions
 
-* `TauCeti.compactlySupportedExtendByZero`: extension by zero from a `G`-stable open subset, as an
-  intertwining map.
-* `TauCeti.compactlySupportedRestrict`: restriction to a `G`-stable closed subset, as an
+* {forward}`TauCeti.compactlySupportedExtendByZero`: extension by zero from a $`G`-stable open
+  subset, as an intertwining map.
+* {forward}`TauCeti.compactlySupportedRestrict`: restriction to a $`G`-stable closed subset, as an
   intertwining map.
 
 ## Main results
 
-* `TauCeti.compactlySupportedExtendByZero_injective`,
-  `TauCeti.exact_compactlySupportedExtendByZero_restrict` and
-  `TauCeti.compactlySupportedRestrict_surjective`: the sequence
-  `0 → C_c^∞(U, M) → C_c^∞(X, M) → C_c^∞(Uᶜ, M) → 0` of representations is exact, the last for an
-  l-space `X`.
+* {forward}`TauCeti.compactlySupportedExtendByZero_injective`,
+  {forward}`TauCeti.exact_compactlySupportedExtendByZero_restrict` and
+  {forward}`TauCeti.compactlySupportedRestrict_surjective`: the sequence
+  $`0 \to C_c^{\infty}(U, M) \to C_c^{\infty}(X, M) \to C_c^{\infty}(U^c, M) \to 0` of
+  representations is exact, the last for an l-space $`X`.
 
 ## References
 
-* J. Bernstein, *Representations of p-adic groups*, Harvard lectures 1992, written by
+* J. Bernstein, _Representations of p-adic groups_, Harvard lectures 1992, written by
   K. Rumelhart, Chapter I, §1.2, Proposition 2, p. 8.
 -/
 
@@ -55,9 +61,9 @@ namespace TauCeti
 variable {R G X M : Type*} [Semiring R] [AddCommMonoid M] [Module R M] [Group G]
   [TopologicalSpace X] [MulAction G X] [ContinuousConstSMul G X]
 
-/-- **Extension by zero is equivariant**: for a `G`-stable open subset `U` of a Hausdorff
-`G`-space `X`, extension by zero `C_c^∞(U, M) → C_c^∞(X, M)` intertwines the translation
-representations. -/
+/-- *Extension by zero is equivariant*: for a {lean}`G`-stable open subset {lean}`U` of a Hausdorff
+{lean}`G`-space {lean}`X`, extension by zero $`C_c^{\infty}(U, M) \to C_c^{\infty}(X, M)`
+intertwines the translation representations. -/
 def compactlySupportedExtendByZero [T2Space X] (U : SubMulAction G X)
     (hU : IsOpen (U : Set X)) :
     (compactlySupportedRep R G U M).IntertwiningMap (compactlySupportedRep R G X M) where
@@ -87,8 +93,9 @@ theorem toLinearMap_compactlySupportedExtendByZero [T2Space X] (U : SubMulAction
       LocallyConstant.compactlySupported.extendByZero R M hU :=
   (rfl)
 
-/-- **Restriction is equivariant**: for a `G`-stable closed subset `Z` of a `G`-space `X`,
-restriction `C_c^∞(X, M) → C_c^∞(Z, M)` intertwines the translation representations. -/
+/-- *Restriction is equivariant*: for a {lean}`G`-stable closed subset {lean}`Z` of a
+{lean}`G`-space {lean}`X`, restriction $`C_c^{\infty}(X, M) \to C_c^{\infty}(Z, M)` intertwines the
+translation representations. -/
 def compactlySupportedRestrict (Z : SubMulAction G X) (hZ : IsClosed (Z : Set X)) :
     (compactlySupportedRep R G X M).IntertwiningMap (compactlySupportedRep R G Z M) where
   toLinearMap := LocallyConstant.compactlySupported.restrict R M hZ
@@ -108,16 +115,16 @@ theorem toLinearMap_compactlySupportedRestrict (Z : SubMulAction G X)
       LocallyConstant.compactlySupported.restrict R M hZ :=
   (rfl)
 
-/-- The equivariant open-closed sequence is exact at `C_c^∞(U, M)`. -/
+/-- The equivariant open-closed sequence is exact at $`C_c^{\infty}(U, M)`. -/
 theorem compactlySupportedExtendByZero_injective [T2Space X] (U : SubMulAction G X)
     (hU : IsOpen (U : Set X)) :
     Injective (compactlySupportedExtendByZero (R := R) (M := M) U hU) := by
   rw [coe_compactlySupportedExtendByZero]
   exact LocallyConstant.compactlySupported.extendByZero_injective hU
 
-/-- **The equivariant open-closed exact sequence**, exactness at `C_c^∞(X, M)`: for a `G`-stable
-open subset `U` of a Hausdorff `G`-space `X`, the kernel of restriction to the complement `Uᶜ` is
-the image of extension by zero. -/
+/-- *The equivariant open-closed exact sequence*, exactness at $`C_c^{\infty}(X, M)`: for a
+{lean}`G`-stable open subset {lean}`U` of a Hausdorff {lean}`G`-space {lean}`X`, the kernel of
+restriction to the complement $`U^c` is the image of extension by zero. -/
 theorem exact_compactlySupportedExtendByZero_restrict [T2Space X] (U : SubMulAction G X)
     (hU : IsOpen (U : Set X)) :
     Exact (compactlySupportedExtendByZero (R := R) (M := M) U hU)
@@ -125,7 +132,8 @@ theorem exact_compactlySupportedExtendByZero_restrict [T2Space X] (U : SubMulAct
   rw [coe_compactlySupportedExtendByZero, coe_compactlySupportedRestrict]
   exact LocallyConstant.compactlySupported.exact_extendByZero_restrict hU
 
-/-- The equivariant open-closed sequence is exact at `C_c^∞(Z, M)` when `X` is an l-space. -/
+/-- The equivariant open-closed sequence is exact at $`C_c^{\infty}(Z, M)` when {lean}`X` is an
+l-space. -/
 theorem compactlySupportedRestrict_surjective [T2Space X] [WeaklyLocallyCompactSpace X]
     [TotallyDisconnectedSpace X] (Z : SubMulAction G X) (hZ : IsClosed (Z : Set X)) :
     Surjective (compactlySupportedRestrict (R := R) (M := M) Z hZ) := by

@@ -9,44 +9,47 @@ public import TauCeti.LinearAlgebra.Graded.Shift
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Grading
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Radical
 public import TauCeti.RingTheory.Idempotents.Projective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vertex projectives of a zigzag algebra
 
 For a finite simple graph without isolated vertices, this file constructs the left projective
-module at a vertex `i` as the principal left ideal `Z e_i` in the zigzag relation quotient.  Right
-multiplication by `e_i` is a projection from the regular module onto this ideal, so the module is
+module at a vertex $`i` as the principal left ideal $`Z e_i` in the zigzag relation quotient.  Right
+multiplication by $`e_i` is a projection from the regular module onto this ideal, so the module is
 projective.  Its idempotent is primitive, so the module is also indecomposable.
 
 The principal-ideal construction, grading, and projectivity work over any commutative ring.
 Indecomposability and the basis and dimension results below use a field.
 
-The vertex projective has an explicit basis: the idempotent `e_i`, the arrows whose tail is `i`,
-and the volume class `x_i`.  Thus its dimension is `2 + deg(i)`.  The choice of arrows with tail
-`i`, rather than head `i`, is forced by Tau Ceti's later-factor-first convention: `Z e_i` consists
-of paths which begin at `i`.
+The vertex projective has an explicit basis: the idempotent $`e_i`, the arrows whose tail is $`i`,
+and the volume class $`x_i`. Thus its dimension is $`2 + \deg(i)`. The choice of arrows with tail
+$`i`, rather than head $`i`, is forced by Tau Ceti's later-factor-first convention: $`Z e_i`
+consists of paths which begin at $`i`.
 
 ## Main definitions
 
-* `TauCeti.zigzagProjective`: the left ideal `Z e_i`.
-* `TauCeti.zigzagProjectiveGrade`: the signed path-length grading restricted to `Z e_i`.
-* `TauCeti.zigzagProjectiveShiftGrade`: the grading of the shifted projective `P_i{d}`.
-* `TauCeti.ZigzagProjectiveBasisIndex`: one vertex generator, the darts leaving `i`, and one
-  volume generator.
-* `TauCeti.zigzagProjectiveBasis`: the corresponding basis of `Z e_i`.
+* {forward}`TauCeti.zigzagProjective`: the left ideal $`Z e_i`.
+* {forward}`TauCeti.zigzagProjectiveGrade`: the signed path-length grading restricted to $`Z e_i`.
+* {forward}`TauCeti.zigzagProjectiveShiftGrade`: the grading of the shifted projective $`P_i\{d\}`.
+* {forward}`TauCeti.ZigzagProjectiveBasisIndex`: one vertex generator, the darts leaving $`i`, and
+  one volume generator.
+* {forward}`TauCeti.zigzagProjectiveBasis`: the corresponding basis of $`Z e_i`.
 
 ## Main results
 
-* `TauCeti.completeOrthogonalIdempotents_zigzagVertexIdempotent`: the vertex idempotents are a
-  complete family of orthogonal idempotents.
-* `TauCeti.zigzagProjective_projective`: `Z e_i` is projective as a left `Z`-module.
-* `TauCeti.isIndecomposableModule_zigzagProjective`: `Z e_i` is indecomposable.
-* `TauCeti.finrank_zigzagProjective`: `dim_k Z e_i = 2 + deg(i)`.
+* {forward}`TauCeti.completeOrthogonalIdempotents_zigzagVertexIdempotent`: the vertex idempotents
+  are a complete family of orthogonal idempotents.
+* {forward}`TauCeti.zigzagProjective_projective`: $`Z e_i` is projective as a left $`Z`-module.
+* {forward}`TauCeti.isIndecomposableModule_zigzagProjective`: $`Z e_i` is indecomposable.
+* {forward}`TauCeti.finrank_zigzagProjective`: $`\dim_k Z e_i = 2 + \deg(i)`.
 
 ## References
 
-See Huerfano--Khovanov, *A category for the adjoint representation*, Section 3, and
-Ehrig--Tubbenhauer, *Algebraic properties of zigzag algebras*, Section 2.
+See Huerfano--Khovanov, _A category for the adjoint representation_, Section 3, and
+Ehrig--Tubbenhauer, _Algebraic properties of zigzag algebras_, Section 2.
 -/
 
 public section
@@ -125,8 +128,8 @@ theorem mul_zigzagMk_vertexIdempotent_of_mem_zigzagIntegerGrade_two
   | add x y _ _ hx hy => rw [add_mul, hx, hy, map_add, add_smul]
   | smul r x _ hx => rw [smul_mul_assoc, hx, map_smul, smul_eq_mul, mul_smul]
 
-/-- The left projective of the zigzag relation quotient at `i`, namely the principal left ideal
-`Z e_i`. -/
+/-- The left projective of the zigzag relation quotient at {lean}`i`, namely the principal left
+ideal $`Z e_i`. -/
 noncomputable def zigzagProjective (i : V) : Ideal (nonisolatedZigzagQuotient k G) :=
   Ideal.span {zigzagVertexIdempotent k G i}
 
@@ -134,14 +137,14 @@ noncomputable def zigzagProjective (i : V) : Ideal (nonisolatedZigzagQuotient k 
 theorem zigzagProjective_def (i : V) :
     zigzagProjective k G i = Ideal.span {zigzagVertexIdempotent k G i} := (rfl)
 
-/-- Membership in `Z e_i`: an element belongs to the vertex projective exactly when right
-multiplication by `e_i` fixes it. -/
+/-- Membership in $`Z e_i`: an element belongs to the vertex projective exactly when right
+multiplication by $`e_i` fixes it. -/
 @[simp]
 theorem mem_zigzagProjective_iff {i : V} {x : nonisolatedZigzagQuotient k G} :
     x ∈ zigzagProjective k G i ↔ x * zigzagVertexIdempotent k G i = x :=
   mem_span_singleton_iff_mul_eq_self (zigzagMk_vertexIdempotent_mul_self k G i)
 
-/-- The distinguished generator `e_i` of the vertex projective. -/
+/-- The distinguished generator $`e_i` of the vertex projective. -/
 noncomputable def zigzagProjectiveGenerator (i : V) : zigzagProjective k G i :=
   spanSingletonGenerator (zigzagVertexIdempotent k G i)
 
@@ -153,7 +156,7 @@ theorem coe_zigzagProjectiveGenerator (i : V) :
 
 /-! ### The vertex-projective grading -/
 
-/-- The signed degree-`d` part of the vertex projective `P_i`, obtained by restricting the
+/-- The signed degree-{lean}`d` part of the vertex projective $`P_i`, obtained by restricting the
 integer-indexed grading of the zigzag algebra. -/
 noncomputable def zigzagProjectiveGrade (i : V) (d : ℤ) :
     Submodule k (zigzagProjective k G i) :=
@@ -166,8 +169,8 @@ theorem mem_zigzagProjectiveGrade_iff {i : V} {d : ℤ} {x : zigzagProjective k 
       (x : nonisolatedZigzagQuotient k G) ∈ zigzagIntegerGrade k G d :=
   Iff.rfl
 
-/-- The grading of the internal shift `P_i{d}`, normalized by
-`(P_i{d})_p = (P_i)_{p-d}` and hence `[P_i{1}] = q[P_i]`. -/
+/-- The grading of the internal shift $`P_i\{d\}`, normalized by
+$`(P_i\{d\})_p = (P_i)_{p-d}` and hence $`[P_i\{1\}] = q[P_i]`. -/
 noncomputable def zigzagProjectiveShiftGrade (i : V) (d : ℤ) :
     ℤ → Submodule k (zigzagProjective k G i) :=
   Graded.shift (zigzagProjectiveGrade k G i) (-d)
@@ -177,7 +180,7 @@ theorem zigzagProjectiveShiftGrade_apply (i : V) (d p : ℤ) :
     zigzagProjectiveShiftGrade k G i d p = zigzagProjectiveGrade k G i (p - d) := by
   simp [zigzagProjectiveShiftGrade, sub_eq_add_neg]
 
-/-- The vertex ideal `Z e_i` is a projective left module over the zigzag relation quotient. -/
+/-- The vertex ideal $`Z e_i` is a projective left module over the zigzag relation quotient. -/
 theorem zigzagProjective_projective (i : V) :
     Module.Projective (nonisolatedZigzagQuotient k G) (zigzagProjective k G i) := by
   rw [zigzagProjective_def]
@@ -221,7 +224,7 @@ private theorem eq_zero_of_isIdempotentElem_of_add_eq_zero_of_mul_eq_zero {a b :
     _ = 0 := by rw [hmul, neg_zero]
 
 /-- The vertex idempotents of a zigzag relation quotient are primitive.  Modulo the Jacobson
-radical they are the coordinate idempotents in the product `V → k`; an idempotent summand which
+radical they are the coordinate idempotents in the product $`V \to k`; an idempotent summand which
 vanishes there lies in the nilpotent radical and is therefore zero. -/
 theorem isPrimitiveIdempotent_zigzagVertexIdempotent
     (hns : ∀ i : V, ∃ j, G.Adj i j) (i : V) :
@@ -262,7 +265,7 @@ theorem isPrimitiveIdempotent_zigzagVertexIdempotent
   · exact .inl (eq_zero_of_coeff_eq_zero he₁ he₁₂ hc h)
   · exact .inr (eq_zero_of_coeff_eq_zero he₂ he₂₁ (fun j => (add_comm _ _).trans (hc j)) h)
 
-/-- The vertex projective `Z e_i` is indecomposable as a left module over the zigzag relation
+/-- The vertex projective $`Z e_i` is indecomposable as a left module over the zigzag relation
 quotient. -/
 theorem isIndecomposableModule_zigzagProjective
     (hns : ∀ i : V, ∃ j, G.Adj i j) (i : V) :
@@ -271,12 +274,12 @@ theorem isIndecomposableModule_zigzagProjective
 
 /-! ### The vertex-projective basis -/
 
-/-- Basis indices for `Z e_i`: its vertex generator, the darts with tail `i`, and its volume
+/-- Basis indices for $`Z e_i`: its vertex generator, the darts with tail {lean}`i`, and its volume
 generator. -/
 abbrev ZigzagProjectiveBasisIndex (i : V) :=
   Unit ⊕ {d : G.Dart // d.fst = i} ⊕ Unit
 
-/-- The vertex, outgoing-arrow and volume family in `Z e_i`. -/
+/-- The vertex, outgoing-arrow and volume family in $`Z e_i`. -/
 noncomputable def zigzagProjectiveBasisFun (i : V) :
     ZigzagProjectiveBasisIndex G i → zigzagProjective k G i
   | .inl _ => zigzagProjectiveGenerator k G i
@@ -337,7 +340,7 @@ private def zigzagProjectiveBasisIndexEmbedding (i : V) :
       · cases h
       · rfl
 
-/-- The vertex, outgoing-arrow and volume family in `Z e_i` is linearly independent. -/
+/-- The vertex, outgoing-arrow and volume family in $`Z e_i` is linearly independent. -/
 theorem linearIndependent_zigzagProjectiveBasisFun (hns : ∀ i : V, ∃ j, G.Adj i j) (i : V) :
     LinearIndependent k (zigzagProjectiveBasisFun k G i) := by
   let val : zigzagProjective k G i →ₗ[k] nonisolatedZigzagQuotient k G :=
@@ -363,8 +366,8 @@ theorem linearIndependent_zigzagProjectiveBasisFun (hns : ∀ i : V, ∃ j, G.Ad
   exact hfun ▸ (linearIndependent_zigzagBasisFun k G hns).comp _
     (zigzagProjectiveBasisIndexEmbedding G i).injective
 
-/-- Multiplying any element of the zigzag quotient by the vertex idempotent `e_i` lands in the
-span of the vertex, outgoing-arrow and volume family of `Z e_i`. -/
+/-- Multiplying any element of the zigzag quotient by the vertex idempotent $`e_i` lands in the
+span of the vertex, outgoing-arrow and volume family of $`Z e_i`. -/
 private theorem mul_zigzagVertexIdempotent_mem_span_range_zigzagProjectiveBasisFun (i : V)
     (x : nonisolatedZigzagQuotient k G) :
     x * zigzagVertexIdempotent k G i ∈
@@ -409,7 +412,7 @@ private theorem mul_zigzagVertexIdempotent_mem_span_range_zigzagProjectiveBasisF
   · intro c x _ hx
     simpa only [smul_mul_assoc] using S.smul_mem c hx
 
-/-- The vertex, outgoing-arrow and volume family spans `Z e_i`. -/
+/-- The vertex, outgoing-arrow and volume family spans $`Z e_i`. -/
 theorem span_range_zigzagProjectiveBasisFun_eq_top (i : V) :
     Submodule.span k (Set.range (zigzagProjectiveBasisFun k G i)) = ⊤ := by
   let val : zigzagProjective k G i →ₗ[k] nonisolatedZigzagQuotient k G :=
@@ -432,7 +435,7 @@ theorem span_range_zigzagProjectiveBasisFun_eq_top (i : V) :
   rw [Submodule.map_top, ← hS, Submodule.map_span, ← Set.range_comp]
   rfl
 
-/-- The vertex, outgoing-arrow and volume basis of `Z e_i`. -/
+/-- The vertex, outgoing-arrow and volume basis of $`Z e_i`. -/
 noncomputable def zigzagProjectiveBasis (hns : ∀ i : V, ∃ j, G.Adj i j) (i : V) :
     Module.Basis (ZigzagProjectiveBasisIndex G i) k (zigzagProjective k G i) :=
   Module.Basis.mk (linearIndependent_zigzagProjectiveBasisFun k G hns i)
@@ -446,8 +449,8 @@ theorem zigzagProjectiveBasis_apply (hns : ∀ i : V, ∃ j, G.Adj i j) (i : V)
 
 end Finite
 
-/-- **The vertex idempotents of the zigzag relation quotient are a complete orthogonal family of
-idempotents**: they are idempotent, pairwise orthogonal, and sum to `1`. -/
+/-- *The vertex idempotents of the zigzag relation quotient are a complete orthogonal family of
+idempotents*: they are idempotent, pairwise orthogonal, and sum to $`1`. -/
 theorem completeOrthogonalIdempotents_zigzagVertexIdempotent [CommRing k] [Fintype V] :
     CompleteOrthogonalIdempotents (zigzagVertexIdempotent k G) := by
   convert (CompleteOrthogonalIdempotents.equiv (vertexEquiv G)).2

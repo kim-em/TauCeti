@@ -7,39 +7,44 @@ module
 
 public import TauCeti.Algebra.Lie.Orthogonal.TypeB.VectorWeights
 public import TauCeti.RepresentationTheory.Spin.Polarization.TypeB.CartanWeights
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The type-B spin module is not built from the standard module
 
-The weights of the type-`B` spin module are the half-integral sign vectors `½(±ε₁ ± ⋯ ± εₗ)`.
-In characteristic zero and positive rank none of them lies in the lattice of vector weights
-`TauCeti.typeBVectorWeightLattice`, the integer combinations of the `εᵢ`. A Lie module map sends
-each weight vector to a weight vector of the same weight, and the spin module has a basis of weight
-vectors, so **the spin module has no nonzero map to any module whose weights are vector weights**.
+The weights of the type-$`B` spin module are the half-integral sign vectors
+$`\tfrac{1}{2}(\pm\varepsilon_1 \pm \cdots \pm \varepsilon_l)`. In characteristic zero and positive
+rank none of them lies in the lattice of vector weights {name}`TauCeti.typeBVectorWeightLattice`,
+the integer combinations of the $`\varepsilon_i`. A Lie module map sends each weight vector to a
+weight vector of the same weight, and the spin module has a basis of weight vectors, so *the spin
+module has no nonzero map to any module whose weights are vector weights*.
 
-The modules whose weights are vector weights include the standard module and are closed under
-tensor products and under passing to Lie submodules
-(`LieModule.Weight.exists_mem_typeBVectorWeightLattice_standard`,
-`TauCeti.exists_mem_weight_tensorProduct` and `LieModuleHom.exists_mem_weight_of_injective`). So
-the spin module embeds in no tensor power of the standard module and in no module embedding in one,
-such as its exterior powers in characteristic zero. This is the classical reason the spin
+The modules whose weights are vector weights include the standard module and are closed under tensor
+products and under passing to Lie submodules
+({name}`LieModule.Weight.exists_mem_typeBVectorWeightLattice_standard`,
+{name}`TauCeti.exists_mem_weight_tensorProduct` and
+{name (scope := "TauCeti.Algebra.Lie.Weights.Basic")}`LieModuleHom.exists_mem_weight_of_injective`).
+So the spin module embeds in no tensor power of the standard module and in no module embedding in
+one, such as its exterior powers in characteristic zero. This is the classical reason the spin
 representations are not found among the tensor constructions on the vector representation of
-`so(2l + 1)`.
+$`\operatorname{so}(2l + 1)`.
 
 ## Main results
 
-* `TauCeti.typeBWeightEquiv_spinWeight_notMem_typeBVectorWeightLattice`: in characteristic zero
-  and positive rank, no spin weight is a vector weight.
-* `TauCeti.SpinPolarizationData.typeBSpinLieRep_lieModuleHom_eq_zero`: the spin module has no
-  nonzero Lie module map to a module whose weights are vector weights.
-* `TauCeti.SpinPolarizationData.isEmpty_lieModuleEquiv_typeBSpinLieRep`: in particular it is
-  equivalent to no such module.
+* {forward}`TauCeti.typeBWeightEquiv_spinWeight_notMem_typeBVectorWeightLattice`: in characteristic
+  zero and positive rank, no spin weight is a vector weight.
+* {forward}`TauCeti.SpinPolarizationData.typeBSpinLieRep_lieModuleHom_eq_zero`: the spin module has
+  no nonzero Lie module map to a module whose weights are vector weights.
+* {forward}`TauCeti.SpinPolarizationData.isEmpty_lieModuleEquiv_typeBSpinLieRep`: in particular it
+  is equivalent to no such module.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course* (1991), §20.1: the spin
+* W. Fulton and J. Harris, _Representation Theory: A First Course_ (1991), §20.1: the spin
   representations do not occur in the tensor powers of the standard representation.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate II.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate II.
 -/
 
 public section
@@ -52,8 +57,8 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 universe u v w t
 
-/-- **No spin weight is a vector weight**, in characteristic zero and positive rank: each
-coordinate `±½` of a half-integral sign vector fails to be an integer. -/
+/-- *No spin weight is a vector weight*, in characteristic zero and positive rank: each
+coordinate $`\pm\tfrac{1}{2}` of a half-integral sign vector fails to be an integer. -/
 @[simp]
 theorem typeBWeightEquiv_spinWeight_notMem_typeBVectorWeightLattice {K : Type u} [Field K]
     [CharZero K] [Invertible (2 : K)] {ι : Type v} [Fintype ι] [DecidableEq ι] [Nonempty ι]
@@ -82,7 +87,7 @@ variable {K : Type u} [Field K] [CharZero K] {V : Type v} [AddCommGroup V] [Modu
   [LieRingModule (LieAlgebra.Orthogonal.typeB ι K) M]
   [LieModule K (LieAlgebra.Orthogonal.typeB ι K) M]
 
-/-- **The type-`B` spin module has no nonzero map to a module whose weights are vector weights**,
+/-- *The type-$`B` spin module has no nonzero map to a module whose weights are vector weights*,
 in characteristic zero and positive rank. Such modules include the tensor powers of the standard
 module and the modules embedding in them. -/
 theorem typeBSpinLieRep_lieModuleHom_eq_zero
@@ -114,7 +119,7 @@ theorem typeBSpinLieRep_lieModuleHom_eq_zero
   exact LinearMap.congr_fun (b.ExteriorAlgebra.ext (f₁ := (f : ExteriorAlgebra K P.W →ₗ[K] M))
     (f₂ := 0) hbasis) x
 
-/-- **The type-`B` spin module is equivalent to no module whose weights are vector weights**, in
+/-- *The type-$`B` spin module is equivalent to no module whose weights are vector weights*, in
 characteristic zero and positive rank; in particular to no tensor power of the standard module. -/
 theorem isEmpty_lieModuleEquiv_typeBSpinLieRep
     (hM : ∀ χ : Weight K (typeBDiagonalCartan K ι) M,

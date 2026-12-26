@@ -9,6 +9,9 @@ public import TauCeti.RepresentationTheory.Quiver.Zigzag.Basic
 public import Mathlib.Combinatorics.Quiver.ConnectedComponent
 public import Mathlib.Combinatorics.Quiver.Path.Vertices
 public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connected components of doubled graph quivers
@@ -24,26 +27,30 @@ definition and decomposition of zigzag algebras.
 
 ## Main definitions
 
-* `TauCeti.DoubledQuiver.walkToPath`: turn a graph walk into a doubled-quiver path.
-* `TauCeti.DoubledQuiver.pathToWalk`: turn a doubled-quiver path into a graph walk.
-* `TauCeti.DoubledQuiver.walkEquivPath`: bundle `walkToPath` and `pathToWalk` as an equivalence.
-* `TauCeti.DoubledQuiver.connectedComponentEquiv`: identify the two component types.
+* {forward}`TauCeti.DoubledQuiver.walkToPath`: turn a graph walk into a doubled-quiver path.
+* {forward}`TauCeti.DoubledQuiver.pathToWalk`: turn a doubled-quiver path into a graph walk.
+* {forward}`TauCeti.DoubledQuiver.walkEquivPath`: bundle
+  {forward (full := TauCeti.DoubledQuiver.walkToPath)}`walkToPath` and
+  {forward (full := TauCeti.DoubledQuiver.pathToWalk)}`pathToWalk` as an equivalence.
+* {forward}`TauCeti.DoubledQuiver.connectedComponentEquiv`: identify the two component types.
 
 ## Main results
 
-* `TauCeti.DoubledQuiver.pathToWalk_walkToPath` and `TauCeti.DoubledQuiver.walkToPath_pathToWalk`:
-  the two conversions are mutually inverse.
-* `TauCeti.DoubledQuiver.vertices_walkToPath` and `TauCeti.DoubledQuiver.support_pathToWalk`:
-  the conversions map the ordered vertex lists along `vertex` and `(vertexEquiv G).symm`.
-* `TauCeti.DoubledQuiver.reachable_iff`: graph and doubled-quiver reachability agree.
-* `TauCeti.DoubledQuiver.preconnected_iff_isStronglyConnected`: graph preconnectedness is strong
-  connectivity of the doubled quiver.
-* `TauCeti.DoubledQuiver.connected_iff`: graph connectedness is nonemptiness together with strong
-  connectivity of the doubled quiver.
+* {forward}`TauCeti.DoubledQuiver.pathToWalk_walkToPath` and
+  {forward}`TauCeti.DoubledQuiver.walkToPath_pathToWalk`: the two conversions are mutually inverse.
+* {forward}`TauCeti.DoubledQuiver.vertices_walkToPath` and
+  {forward}`TauCeti.DoubledQuiver.support_pathToWalk`: the conversions map the ordered vertex lists
+  along {forward_lean (ns := TauCeti.DoubledQuiver)}`vertex` and
+  {forward_lean (ns := TauCeti.DoubledQuiver)}`(vertexEquiv G).symm`.
+* {forward}`TauCeti.DoubledQuiver.reachable_iff`: graph and doubled-quiver reachability agree.
+* {forward}`TauCeti.DoubledQuiver.preconnected_iff_isStronglyConnected`: graph preconnectedness is
+  strong connectivity of the doubled quiver.
+* {forward}`TauCeti.DoubledQuiver.connected_iff`: graph connectedness is nonemptiness together with
+  strong connectivity of the doubled quiver.
 
 ## References
 
-See Huerfano--Khovanov, *A category for the adjoint representation*, Section 3.
+See Huerfano--Khovanov, _A category for the adjoint representation_, Section 3.
 -/
 
 public section
@@ -163,9 +170,9 @@ theorem walkToPath_pathToWalk {i j : V} (p : Quiver.Path (vertex G i) (vertex G 
     unfold pathToWalk
     rw [toList_walkToPath_copy, toList_walkToPath_pathToWalkAux]
 
-/-- Undirected walks of `G` between `u` and `v` are canonically equivalent to directed paths of
-`DoubledQuiver G` from `vertex G u` to `vertex G v`, bundling `DoubledQuiver.walkToPath` and
-`DoubledQuiver.pathToWalk`. -/
+/-- Undirected walks of {lean}`G` between {lean}`u` and {lean}`v` are canonically equivalent to
+directed paths of {lean}`DoubledQuiver G` from {lean}`vertex G u` to {lean}`vertex G v`, bundling
+{name}`DoubledQuiver.walkToPath` and {name}`DoubledQuiver.pathToWalk`. -/
 def walkEquivPath (u v : V) : G.Walk u v ≃ Quiver.Path (vertex G u) (vertex G v) where
   toFun := walkToPath G
   invFun := pathToWalk G
@@ -182,8 +189,8 @@ theorem walkEquivPath_symm_apply {u v : V} (q : Quiver.Path (vertex G u) (vertex
     (walkEquivPath G u v).symm q = pathToWalk G q :=
   (rfl)
 
-/-- `DoubledQuiver.walkToPath` maps the vertex support of a simple-graph walk in order along
-`DoubledQuiver.vertex`. -/
+/-- {name}`DoubledQuiver.walkToPath` maps the vertex support of a simple-graph walk in order along
+{name}`DoubledQuiver.vertex`. -/
 @[simp]
 theorem vertices_walkToPath {u v : V} (p : G.Walk u v) :
     (walkToPath G p).vertices = p.support.map (vertex G) := by
@@ -193,8 +200,8 @@ theorem vertices_walkToPath {u v : V} (p : G.Walk u v) :
     rw [walkToPath_cons, Quiver.Path.vertices_comp, ih]
     simp [Quiver.Hom.toPath]
 
-/-- `DoubledQuiver.pathToWalk` maps the vertex sequence of a doubled-quiver path in order along
-`(vertexEquiv G).symm`. -/
+/-- {name}`DoubledQuiver.pathToWalk` maps the vertex sequence of a doubled-quiver path in order
+along {lean}`(vertexEquiv G).symm`. -/
 @[simp]
 theorem support_pathToWalk {u v : V} (q : Quiver.Path (vertex G u) (vertex G v)) :
     (pathToWalk G q).support = q.vertices.map (vertexEquiv G).symm := by

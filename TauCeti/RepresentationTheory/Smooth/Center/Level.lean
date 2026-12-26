@@ -9,66 +9,75 @@ public import TauCeti.RepresentationTheory.OfMulAction.Coset.Transfer
 public import TauCeti.RepresentationTheory.Smooth.Center.Basic
 public import TauCeti.Topology.Algebra.Group.Profinite.UnitProOrder
 import TauCeti.Topology.Algebra.Group.OpenSubgroup.FiniteIndex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The smooth centre as an inverse limit of centres of Hecke algebras
 
-Let `G` be a topological group and `A` a commutative ring. An element `z` of the smooth centre
-`Z(G, A)` (`TauCeti.SmoothCenter`) acts on the permutation representation `A[G ⧸ K]` of each open
-subgroup `K` by an intertwining map commuting with all intertwining endomorphisms, so by a central
-element of the Hecke algebra `End_G(A[G ⧸ K])`, which is `H(G, K; A)` through
-`TauCeti.PermutationHecke.toIntertwiningMapAlgEquiv`. This is the `A`-algebra homomorphism
-`TauCeti.SmoothCenter.levelCenter K`. For `K' ≤ K` its components are compatible with the
-projection `p : A[G ⧸ K'] → A[G ⧸ K]`, and when `[K : K']` is finite and invertible in `A` this
-says that the component at `K` is the transition `p ∘ (·) ∘ [K : K']⁻¹ tr` of the component at
-`K'` (`Representation.cosetCenterCompress`), where `tr` is the transfer.
+Let $`G` be a topological group and $`A` a commutative ring. An element $`z` of the smooth centre
+$`Z(G, A)` ({name}`TauCeti.SmoothCenter`) acts on the permutation representation $`A[G / K]` of each
+open subgroup $`K` by an intertwining map commuting with all intertwining endomorphisms, so by a
+central element of the Hecke algebra $`\operatorname{End}_G(A[G / K])`, which is $`H(G, K; A)`
+through
+{name (scope := "TauCeti.RepresentationTheory.OfMulAction.Hecke.Basic")}`TauCeti.PermutationHecke.toIntertwiningMapAlgEquiv`.
+This is the $`A`-algebra homomorphism {forward}`TauCeti.SmoothCenter.levelCenter` at level K. For
+$`K' \le K` its components are compatible with the projection $`p : A[G / K'] \to A[G / K]`, and
+when $`[K : K']` is finite and invertible in $`A` this says that the component at $`K` is the
+transition $`p \circ (\cdot) \circ [K : K']^{-1} tr` of the component at $`K'`
+({name}`Representation.cosetCenterCompress`), where $`\operatorname{tr}` is the transfer.
 
-Fix a family `𝒦` of compact open subgroups of invertible pro-order in `A`
-(`TauCeti.HasUnitProOrder`) such that every open subgroup contains a member of `𝒦`: for instance
-all of them when `G` has cofinal invertible pro-order (`TauCeti.HasCofinalUnitProOrder`), or the
-open pro-`p` subgroups of a locally pro-`p` group when `p` is invertible in `A`. The compatible
-families `(c_K)_{K ∈ 𝒦}` of central elements form the subalgebra
-`TauCeti.SmoothCenter.levelCenterLimit 𝒦` of the product, the inverse limit of the centres of the
-Hecke algebras along the transitions
-(`TauCeti.SmoothCenter.mem_levelCenterLimit_iff_cosetCenterCompress`). The main result is that the
-components of `z` identify the smooth centre with this limit
-(`TauCeti.SmoothCenter.levelCenterEquiv`),
+Fix a family $`\mathcal{K}` of compact open subgroups of invertible pro-order in $`A`
+({name}`TauCeti.HasUnitProOrder`) such that every open subgroup contains a member of $`\mathcal{K}`:
+for instance all of them when $`G` has cofinal invertible pro-order
+({name}`TauCeti.HasCofinalUnitProOrder`), or the open pro-$`p` subgroups of a locally pro-$`p` group
+when $`p` is invertible in $`A`. The compatible families $`(c_K)_{K \in \mathcal{K}}` of central
+elements form the subalgebra {forward}`TauCeti.SmoothCenter.levelCenterLimit` of $`\mathcal{K}`
+of the product, the inverse limit of the centres of the Hecke algebras along the transitions
+({forward}`TauCeti.SmoothCenter.mem_levelCenterLimit_iff_cosetCenterCompress`). The main result is
+that the components of $`z` identify the smooth centre with this limit
+({forward}`TauCeti.SmoothCenter.levelCenterEquiv`),
 
-`Z(G, A) ≃ lim_{K ∈ 𝒦} Z(H(G, K; A))`.
+$`Z(G, A) \simeq \lim_{K \in \mathcal{K}} Z(H(G, K; A))`.
 
-Injectivity is detection of the centre on the generators `A[G ⧸ K]`
-(`TauCeti.SmoothCenter.ext_of_ofMulAction_quotient_of_exists_le_stabilizer`). For surjectivity a
-compatible family `c` acts on a vector `v` of a smooth representation `V` fixed by `K ∈ 𝒦` through
-the intertwining map `φ_v : A[G ⧸ K] → V`, `g K ↦ g v`, as `φ_v (c_K [K])`. Since the transition
-along a retraction intertwines every map between levels and not only the projection
-(`Representation.cosetCenterCompress_comp`), the family satisfies
-`c_K ∘ χ = χ ∘ c_{K'}` for every intertwining map `χ : A[G ⧸ K'] → A[G ⧸ K]` with `K' ≤ K` in `𝒦`
-(`TauCeti.SmoothCenter.comp_eq_comp_of_mem_levelCenterLimit`), which makes this action independent
-of `K`, linear, `G`-equivariant and natural in `V`.
+Injectivity is detection of the centre on the generators $`A[G / K]`
+({name}`TauCeti.SmoothCenter.ext_of_ofMulAction_quotient_of_exists_le_stabilizer`). For surjectivity
+a compatible family $`c` acts on a vector $`v` of a smooth representation $`V` fixed by
+$`K \in \mathcal{K}` through the intertwining map $`\varphi_v : A[G / K] \to V`, $`g K \mapsto g v`,
+as $`\varphi_v (c_K [K])`. Since the transition along a retraction intertwines every map between
+levels and not only the projection ({name}`Representation.cosetCenterCompress_comp`), the family
+satisfies $`c_K \circ \chi = \chi \circ c_{K'}` for every intertwining map
+$`\chi : A[G / K'] \to A[G / K]` with $`K' \le K` in $`\mathcal{K}`
+({forward}`TauCeti.SmoothCenter.comp_eq_comp_of_mem_levelCenterLimit`), which makes this action
+independent of $`K`, linear, $`G`-equivariant and natural in $`V`.
 
 ## Main definitions
 
-* `TauCeti.SmoothCenter.levelCenter K`: the component `Z(G, A) → Z(End_G(A[G ⧸ K]))`.
-* `TauCeti.SmoothCenter.levelCenterLimit 𝒦`: the compatible families of central elements of the
-  Hecke algebras of the levels in `𝒦`.
-* `TauCeti.SmoothCenter.toLevelCenterLimit 𝒦`: the family of components of an element of `Z(G, A)`.
-* `TauCeti.SmoothCenter.levelCenterEquiv`: the isomorphism `Z(G, A) ≃ lim_{K ∈ 𝒦} Z(H(G, K; A))`.
+* {forward}`TauCeti.SmoothCenter.levelCenter` at level K: the component
+  $`Z(G, A) \to Z(\operatorname{End}_G(A[G / K]))`.
+* {forward}`TauCeti.SmoothCenter.levelCenterLimit` of $`\mathcal{K}`: the compatible families of
+  central elements of the Hecke algebras of the levels in $`\mathcal{K}`.
+* {forward}`TauCeti.SmoothCenter.toLevelCenterLimit` of $`\mathcal{K}`: the family of components of
+  an element of $`Z(G, A)`.
+* {forward}`TauCeti.SmoothCenter.levelCenterEquiv`: the isomorphism
+  $`Z(G, A) \simeq \lim_{K \in \mathcal{K}} Z(H(G, K; A))`.
 
 ## Main results
 
-* `TauCeti.SmoothCenter.cosetCenterCompress_levelCenter`: the components are compatible with the
-  transitions.
-* `TauCeti.SmoothCenter.mem_levelCenterLimit_iff_cosetCenterCompress`: the limit is taken along the
-  transitions.
-* `TauCeti.SmoothCenter.toLevelCenterLimit_injective`,
-  `TauCeti.SmoothCenter.toLevelCenterLimit_surjective`: the family of components is injective and
-  surjective onto the limit.
+* {forward}`TauCeti.SmoothCenter.cosetCenterCompress_levelCenter`: the components are compatible
+  with the transitions.
+* {forward}`TauCeti.SmoothCenter.mem_levelCenterLimit_iff_cosetCenterCompress`: the limit is taken
+  along the transitions.
+* {forward}`TauCeti.SmoothCenter.toLevelCenterLimit_injective`,
+  {forward}`TauCeti.SmoothCenter.toLevelCenterLimit_surjective`: the family of components is
+  injective and surjective onto the limit.
 
 ## References
 
-* J. Bernstein, *Representations of p-adic groups*, Harvard lectures 1992, written by
+* J. Bernstein, _Representations of p-adic groups_, Harvard lectures 1992, written by
   K. Rumelhart, Chapter I, §1.8, p. 8 and §4.2, p. 19.
-* L. Fargues and P. Scholze, *Geometrization of the local Langlands correspondence*,
+* L. Fargues and P. Scholze, _Geometrization of the local Langlands correspondence_,
   arXiv:2102.13459, Definition I.9.2(i), p. 34.
 -/
 
@@ -86,7 +95,8 @@ variable {A : Type u} [CommRing A] {G : Type v} [Group G] [TopologicalSpace G]
 
 /-! ### The component at a level -/
 
-/-- The action of `z` on `A[G ⧸ K]` is central in `End_G(A[G ⧸ K])`, by naturality of `z`. -/
+/-- The action of {lean}`z` on $`A[G / K]` is central in $`\operatorname{End}_G(A[G / K])`, by
+naturality of {lean}`z`. -/
 private theorem app_mem_center (z : SmoothCenter.{max u v} A G) (K : OpenSubgroup G) :
     (z.app (SmoothRep.of (ofMulAction A G (G ⧸ (K : Subgroup G))))).hom.hom ∈
       Subalgebra.center A (IntertwiningMap (ofMulAction A G (G ⧸ (K : Subgroup G)))
@@ -97,9 +107,9 @@ private theorem app_mem_center (z : SmoothCenter.{max u v} A G) (K : OpenSubgrou
       (ObjectProperty.homMk (Rep.ofHom b))).hom.hom x)
     simpa using this.symm
 
-/-- **The component of the smooth centre at a level.** For an open subgroup `K`, an element `z` of
-`Z(G, A)` acts on `A[G ⧸ K]` by a central element of the Hecke algebra `End_G(A[G ⧸ K])`; this is an
-`A`-algebra homomorphism. -/
+/-- *The component of the smooth centre at a level.* For an open subgroup {lean}`K`, an element $`z`
+of $`Z(G, A)` acts on $`A[G / K]` by a central element of the Hecke algebra
+$`\operatorname{End}_G(A[G / K])`; this is an {lean}`A`-algebra homomorphism. -/
 def levelCenter (K : OpenSubgroup G) :
     SmoothCenter.{max u v} A G →ₐ[A]
       Subalgebra.center A (IntertwiningMap (ofMulAction A G (G ⧸ (K : Subgroup G)))
@@ -116,15 +126,16 @@ def levelCenter (K : OpenSubgroup G) :
     simpa using algebraMap_app_hom_hom_apply a
       (SmoothRep.of (ofMulAction A G (G ⧸ (K : Subgroup G)))) x
 
-/-- The component of `z` at `K` is its action on `A[G ⧸ K]`. -/
+/-- The component of {lean}`z` at {lean}`K` is its action on $`A[G / K]`. -/
 @[simp]
 theorem coe_levelCenter (K : OpenSubgroup G) (z : SmoothCenter.{max u v} A G) :
     (levelCenter K z : IntertwiningMap _ _) =
       (z.app (SmoothRep.of (ofMulAction A G (G ⧸ (K : Subgroup G))))).hom.hom :=
   (rfl)
 
-/-- **The component at `K` determines the action on vectors fixed by `K`**: for every intertwining
-map `ψ : A[G ⧸ K] → V` into a smooth representation, `z_V ∘ ψ = ψ ∘ z_K`. -/
+/-- *The component at {lean}`K` determines the action on vectors fixed by {lean}`K`*: for every
+intertwining map $`\psi : A[G / K] \to V` into a smooth representation,
+$`z_V \circ \psi = \psi \circ z_K`. -/
 theorem comp_levelCenter (K : OpenSubgroup G) (z : SmoothCenter.{max u v} A G)
     (V : SmoothRep.{max u v} A G)
     (ψ : IntertwiningMap (ofMulAction A G (G ⧸ (K : Subgroup G))) V.obj.ρ) :
@@ -133,8 +144,9 @@ theorem comp_levelCenter (K : OpenSubgroup G) (z : SmoothCenter.{max u v} A G)
     simpa using congr($(z.naturality (X := SmoothRep.of (ofMulAction A G (G ⧸ (K : Subgroup G))))
       (Y := V) (ObjectProperty.homMk (Rep.ofHom ψ))).hom.hom x).symm
 
-/-- **The components are compatible with the transitions**: for `K' ≤ K` with `[K : K']` finite
-and invertible in `A`, the transition of the component at `K'` is the component at `K`. -/
+/-- *The components are compatible with the transitions*: for $`K' \le K` with $`[K : K']` finite
+and invertible in {lean}`A`, the transition of the component at {lean}`K'` is the component at
+{lean}`K`. -/
 @[simp]
 theorem cosetCenterCompress_levelCenter {K' K : OpenSubgroup G}
     [Finite ((K : Subgroup G) ⧸ (K' : Subgroup G).subgroupOf K)] (h : (K' : Subgroup G) ≤ K)
@@ -148,11 +160,12 @@ theorem cosetCenterCompress_levelCenter {K' K : OpenSubgroup G}
 
 omit [SeparatelyContinuousMul G] in
 variable (A) in
-/-- **The inverse limit of the centres of the Hecke algebras** of the levels in a family `𝒦` of open
-subgroups: the families `(c_K)_{K ∈ 𝒦}` of central elements of `End_G(A[G ⧸ K])` compatible with
-the projections, `c_K ∘ p = p ∘ c_{K'}` for `K' ≤ K` and `p : A[G ⧸ K'] → A[G ⧸ K]`. When `𝒦`
-consists of compact open subgroups of invertible pro-order, these are the families compatible with
-the transitions (`TauCeti.SmoothCenter.mem_levelCenterLimit_iff_cosetCenterCompress`). -/
+/-- *The inverse limit of the centres of the Hecke algebras* of the levels in a family {lean}`𝒦` of
+open subgroups: the families $`(c_K)_{K \in \mathcal{K}}` of central elements of
+$`\operatorname{End}_G(A[G / K])` compatible with the projections, $`c_K \circ p = p \circ c_{K'}`
+for $`K' \le K` and $`p : A[G / K'] \to A[G / K]`. When {lean}`𝒦` consists of compact open subgroups
+of invertible pro-order, these are the families compatible with the transitions
+({forward}`TauCeti.SmoothCenter.mem_levelCenterLimit_iff_cosetCenterCompress`). -/
 def levelCenterLimit (𝒦 : Set (OpenSubgroup G)) :
     Subalgebra A ((K : 𝒦) → Subalgebra.center A
       (IntertwiningMap (ofMulAction A G (G ⧸ ((K : OpenSubgroup G) : Subgroup G)))
@@ -170,7 +183,7 @@ def levelCenterLimit (𝒦 : Set (OpenSubgroup G)) :
   algebraMap_mem' a K K' h := IntertwiningMap.ext <| LinearMap.ext fun x ↦ by simp
 
 omit [SeparatelyContinuousMul G] in
-/-- Defining characterization of `levelCenterLimit`. -/
+/-- Defining characterization of {name}`levelCenterLimit`. -/
 theorem mem_levelCenterLimit_iff {𝒦 : Set (OpenSubgroup G)}
     {c : (K : 𝒦) → Subalgebra.center A
       (IntertwiningMap (ofMulAction A G (G ⧸ ((K : OpenSubgroup G) : Subgroup G)))
@@ -180,8 +193,8 @@ theorem mem_levelCenterLimit_iff {𝒦 : Set (OpenSubgroup G)}
         (cosetProjection A h).comp (c K' : IntertwiningMap _ _) :=
   Iff.rfl
 
-/-- For `K' ≤ K` in a family `𝒦` of compact open subgroups of invertible pro-order, `[K : K']` is
-finite and invertible in `A`. -/
+/-- For $`K' \le K` in a family {lean}`𝒦` of compact open subgroups of invertible pro-order,
+$`[K : K']` is finite and invertible in {lean}`A`. -/
 private theorem isFiniteRelIndex_and_isUnit_relIndex {𝒦 : Set (OpenSubgroup G)}
     (h𝒦 : ∀ K ∈ 𝒦, IsCompact (K : Set G) ∧ HasUnitProOrder A K) (K K' : 𝒦) :
     ((K' : OpenSubgroup G) : Subgroup G).IsFiniteRelIndex K ∧
@@ -190,9 +203,9 @@ private theorem isFiniteRelIndex_and_isUnit_relIndex {𝒦 : Set (OpenSubgroup G
     (h𝒦 K K.property).left,
     (h𝒦 K K.property).right.isUnit_relIndex_openSubgroup (h𝒦 K K.property).left K'⟩
 
-/-- **The limit is taken along the transitions**: when `𝒦` consists of compact open subgroups of
-invertible pro-order, a family lies in `levelCenterLimit A 𝒦` if and only if its component at `K`
-is the transition of its component at `K'` for all `K' ≤ K` in `𝒦`. -/
+/-- *The limit is taken along the transitions*: when {lean}`𝒦` consists of compact open subgroups of
+invertible pro-order, a family lies in {lean}`levelCenterLimit A 𝒦` if and only if its component at
+$`K` is the transition of its component at $`K'` for all $`K' \le K` in {lean}`𝒦`. -/
 theorem mem_levelCenterLimit_iff_cosetCenterCompress {𝒦 : Set (OpenSubgroup G)}
     (h𝒦 : ∀ K ∈ 𝒦, IsCompact (K : Set G) ∧ HasUnitProOrder A K)
     {c : (K : 𝒦) → Subalgebra.center A
@@ -207,9 +220,9 @@ theorem mem_levelCenterLimit_iff_cosetCenterCompress {𝒦 : Set (OpenSubgroup G
   obtain ⟨_, hu⟩ := isFiniteRelIndex_and_isUnit_relIndex h𝒦 K K'
   exact (cosetCenterCompress_eq_iff h _).1 (hc K K' h hu)
 
-/-- **A compatible family is intertwined by every map between levels**: for `K' ≤ K` in a family `𝒦`
-of compact open subgroups of invertible pro-order, `c_K ∘ χ = χ ∘ c_{K'}` for every intertwining map
-`χ : A[G ⧸ K'] → A[G ⧸ K]`, not only the projection. -/
+/-- *A compatible family is intertwined by every map between levels*: for $`K' \le K` in a family
+{lean}`𝒦` of compact open subgroups of invertible pro-order, $`c_K \circ \chi = \chi \circ c_{K'}`
+for every intertwining map $`\chi : A[G / K'] \to A[G / K]`, not only the projection. -/
 theorem comp_eq_comp_of_mem_levelCenterLimit {𝒦 : Set (OpenSubgroup G)}
     (h𝒦 : ∀ K ∈ 𝒦, IsCompact (K : Set G) ∧ HasUnitProOrder A K)
     {c : (K : 𝒦) → Subalgebra.center A
@@ -224,15 +237,16 @@ theorem comp_eq_comp_of_mem_levelCenterLimit {𝒦 : Set (OpenSubgroup G)}
   exact cosetCenterCompress_comp h hu (c K') χ
 
 variable (A) in
-/-- The family of components of an element of the smooth centre at the levels in `𝒦`, a compatible
-family. -/
+/-- The family of components of an element of the smooth centre at the levels in {lean}`𝒦`, a
+compatible family. -/
 def toLevelCenterLimit (𝒦 : Set (OpenSubgroup G)) :
     SmoothCenter.{max u v} A G →ₐ[A] levelCenterLimit A 𝒦 :=
   (AlgHom.pi fun K : 𝒦 ↦ levelCenter (K : OpenSubgroup G)).codRestrict _ fun z K _ h ↦
     (comp_levelCenter _ z (SmoothRep.of (ofMulAction A G (G ⧸ ((K : OpenSubgroup G) : Subgroup G))))
       (cosetProjection A h)).symm
 
-/-- The component at `K` of the family of components of `z` is the component of `z` at `K`. -/
+/-- The component at {lean}`K` of the family of components of {lean}`z` is the component of
+{lean}`z` at {lean}`K`. -/
 @[simp]
 theorem coe_toLevelCenterLimit_apply (𝒦 : Set (OpenSubgroup G)) (z : SmoothCenter.{max u v} A G)
     (K : 𝒦) :
@@ -242,8 +256,8 @@ theorem coe_toLevelCenterLimit_apply (𝒦 : Set (OpenSubgroup G)) (z : SmoothCe
 variable {𝒦 : Set (OpenSubgroup G)} (hcof : ∀ U : OpenSubgroup G, ∃ K ∈ 𝒦, K ≤ U)
 include hcof
 
-/-- **The components at the levels in `𝒦` determine an element of the smooth centre**, when every
-open subgroup contains a member of `𝒦`. -/
+/-- *The components at the levels in {lean}`𝒦` determine an element of the smooth centre*, when
+every open subgroup contains a member of {lean}`𝒦`. -/
 theorem toLevelCenterLimit_injective :
     Function.Injective (toLevelCenterLimit.{u, v} A 𝒦) := fun z z' hzz' ↦
   ext_of_ofMulAction_quotient_of_exists_le_stabilizer (· ∈ 𝒦)
@@ -254,13 +268,14 @@ theorem toLevelCenterLimit_injective :
 /-! ### Surjectivity: the action of a compatible family -/
 
 omit [SeparatelyContinuousMul G] in
-/-- Every vector of a smooth representation is fixed by a level in `𝒦`. -/
+/-- Every vector of a smooth representation is fixed by a level in {lean}`𝒦`. -/
 private theorem exists_mem_le_stabilizer (V : SmoothRep.{max u v} A G) (v : V.obj) :
     ∃ K ∈ 𝒦, (K : Subgroup G) ≤ V.obj.ρ.stabilizer v :=
   hcof ⟨_, IsSmooth.isOpen_stabilizer v⟩
 
-/-- The action of a compatible family `c` on a vector `v` fixed by a chosen level `K ∈ 𝒦`:
-`φ_v (c_K [K])`, for the intertwining map `φ_v : A[G ⧸ K] → V`, `g K ↦ g v`. -/
+/-- The action of a compatible family {lean}`c` on a vector {lean}`v` fixed by a chosen level
+$`K \in \mathcal{K}`: $`\varphi_v (c_K [K])`, for the intertwining map
+$`\varphi_v : A[G / K] \to V`, $`g K \mapsto g v`. -/
 private def limitFun (c : levelCenterLimit A 𝒦) (V : SmoothRep.{max u v} A G) (v : V.obj) :
     V.obj :=
   V.obj.ρ.cosetLift _ v (exists_mem_le_stabilizer hcof V v).choose_spec.right
@@ -271,9 +286,9 @@ private def limitFun (c : levelCenterLimit A 𝒦) (V : SmoothRep.{max u v} A G)
 variable (h𝒦 : ∀ K ∈ 𝒦, IsCompact (K : Set G) ∧ HasUnitProOrder A K)
 include h𝒦
 
-/-- **The action of a compatible family on a translate of a vector fixed by a level**: for
-`K ∈ 𝒦` and an intertwining map `ψ : A[G ⧸ K] → V`, the action of `c` on `ψ (g K)` is
-`ψ (c_K (g K))`. Every other property of the action follows from this. -/
+/-- *The action of a compatible family on a translate of a vector fixed by a level*: for
+$`K \in \mathcal{K}` and an intertwining map $`\psi : A[G / K] \to V`, the action of {lean}`c` on
+$`\psi(gK)` is $`\psi(c_K(gK))`. Every other property of the action follows from this. -/
 private theorem limitFun_apply (c : levelCenterLimit A 𝒦) (V : SmoothRep.{max u v} A G) {K : 𝒦}
     (ψ : IntertwiningMap (ofMulAction A G (G ⧸ ((K : OpenSubgroup G) : Subgroup G))) V.obj.ρ)
     (g : G) :
@@ -316,8 +331,8 @@ private theorem limitFun_apply (c : levelCenterLimit A 𝒦) (V : SmoothRep.{max
       rw [← hχ]
       simp [χ]
 
-/-- The action of a compatible family on a vector `v` fixed by any level `K ∈ 𝒦` is
-`φ_v (c_K [K])`. -/
+/-- The action of a compatible family on a vector {lean}`v` fixed by any level $`K \in \mathcal{K}`
+is $`\varphi_v (c_K [K])`. -/
 private theorem limitFun_eq (c : levelCenterLimit A 𝒦) (V : SmoothRep.{max u v} A G) {K : 𝒦}
     {v : V.obj} (hv : ((K : OpenSubgroup G) : Subgroup G) ≤ V.obj.ρ.stabilizer v) :
     limitFun hcof c V v = V.obj.ρ.cosetLift _ v hv ((c.val K).val
@@ -363,13 +378,13 @@ private def ofLimit (c : levelCenterLimit A 𝒦) : SmoothCenter.{max u v} A G :
           (f.hom.hom.comp (V.obj.ρ.cosetLift _ v hv)) 1
         simpa [limitHom, limitFun_eq hcof h𝒦 c V (K := ⟨K, hK⟩) hv] using this }
 
-/-- The element of the smooth centre given by `c` acts on `v` as `c` does. -/
+/-- The element of the smooth centre given by {lean}`c` acts on {lean}`v` as {lean}`c` does. -/
 private theorem ofLimit_app_hom_hom_apply (c : levelCenterLimit A 𝒦) (V : SmoothRep.{max u v} A G)
     (v : V.obj) : ((ofLimit hcof h𝒦 c).app V).hom.hom v = limitFun hcof c V v :=
   (rfl)
 
-/-- The component at `K ∈ 𝒦` of the element of the smooth centre given by a compatible family `c`
-is `c_K`. -/
+/-- The component at $`K \in \mathcal{K}` of the element of the smooth centre given by a compatible
+family {lean}`c` is $`c_K`. -/
 private theorem levelCenter_ofLimit (c : levelCenterLimit A 𝒦) (K : 𝒦) :
     levelCenter (K : OpenSubgroup G) (ofLimit hcof h𝒦 c) = c.val K :=
   Subtype.ext <| by
@@ -379,29 +394,30 @@ private theorem levelCenter_ofLimit (c : levelCenterLimit A 𝒦) (K : 𝒦) :
       (SmoothRep.of (ofMulAction A G (G ⧸ ((K : OpenSubgroup G) : Subgroup G))))
       (IntertwiningMap.id _) 1
 
-/-- **Every compatible family comes from the smooth centre**, when `𝒦` consists of compact open
-subgroups of invertible pro-order and every open subgroup contains a member of `𝒦`. -/
+/-- *Every compatible family comes from the smooth centre*, when {lean}`𝒦` consists of compact open
+subgroups of invertible pro-order and every open subgroup contains a member of {lean}`𝒦`. -/
 theorem toLevelCenterLimit_surjective :
     Function.Surjective (toLevelCenterLimit.{u, v} A 𝒦) := fun c ↦
   ⟨ofLimit hcof h𝒦 c, Subtype.ext <| funext fun K ↦ levelCenter_ofLimit hcof h𝒦 c K⟩
 
-/-- **The smooth centre is the inverse limit of the centres of the Hecke algebras.** Let `𝒦` be a
-family of compact open subgroups of invertible pro-order in `A` such that every open subgroup
-contains a member of `𝒦`. Taking components at the levels in `𝒦` identifies `Z(G, A)` with the
-compatible families of central elements of the Hecke algebras `End_G(A[G ⧸ K])`, `K ∈ 𝒦`:
-`Z(G, A) ≃ lim_{K ∈ 𝒦} Z(H(G, K; A))`. -/
+/-- *The smooth centre is the inverse limit of the centres of the Hecke algebras.* Let {lean}`𝒦` be
+a family of compact open subgroups of invertible pro-order in {lean}`A` such that every open
+subgroup contains a member of {lean}`𝒦`. Taking components at the levels in {lean}`𝒦` identifies
+$`Z(G, A)` with the compatible families of central elements of the Hecke algebras
+$`\operatorname{End}_G(A[G / K])`, $`K \in \mathcal{K}`:
+$`Z(G, A) \simeq \lim_{K \in \mathcal{K}} Z(H(G, K; A))`. -/
 def levelCenterEquiv : SmoothCenter.{max u v} A G ≃ₐ[A] levelCenterLimit A 𝒦 :=
   AlgEquiv.ofBijective (toLevelCenterLimit A 𝒦)
     ⟨toLevelCenterLimit_injective hcof, toLevelCenterLimit_surjective hcof h𝒦⟩
 
-/-- `levelCenterEquiv` sends `z` to its family of components. -/
+/-- {name}`levelCenterEquiv` sends {lean}`z` to its family of components. -/
 @[simp]
 theorem levelCenterEquiv_apply (z : SmoothCenter.{max u v} A G) :
     levelCenterEquiv hcof h𝒦 z = toLevelCenterLimit A 𝒦 z :=
   (rfl)
 
-/-- The element of the smooth centre corresponding to a compatible family `c` acts on `A[G ⧸ K]`,
-for `K ∈ 𝒦`, by `c_K`. -/
+/-- The element of the smooth centre corresponding to a compatible family {lean}`c` acts on
+$`A[G / K]`, for $`K \in \mathcal{K}`, by $`c_K`. -/
 @[simp]
 theorem levelCenter_levelCenterEquiv_symm (c : levelCenterLimit A 𝒦) (K : 𝒦) :
     levelCenter (K : OpenSubgroup G) ((levelCenterEquiv hcof h𝒦).symm c) = c.val K := by

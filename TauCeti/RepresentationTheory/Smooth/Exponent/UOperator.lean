@@ -7,52 +7,64 @@ module
 
 public import TauCeti.RepresentationTheory.Smooth.Exponent
 public import TauCeti.RepresentationTheory.Smooth.UOperator.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Interaction between exponents and `U`-operators
+# Interaction between exponents and $`U`-operators
 
-Let `ρ` be a smooth representation of a topological group `G` (with separately continuous
-multiplication) on a module `V` over a commutative ring `A`, let `C` be a compact subgroup of `G`
-whose pro-order is invertible in `A`, and let
-`e_C = Representation.smoothAverage (ρ.comp C.subtype) hC` be the averaging projector onto `V^C`.
+Let $`\rho` be a smooth representation of a topological group $`G` (with separately continuous
+multiplication) on a module $`V` over a commutative ring $`A`, let $`C` be a compact subgroup of
+$`G` whose pro-order is invertible in $`A`, and let $`e_C`, the operator
+{name}`Representation.smoothAverage` of the restriction of $`\rho` to $`C` (using the invertibility
+hypothesis $`hC`) be the averaging projector onto $`V^C`.
 
-This file records the interaction between exponents (`Representation.IsExponent`) and the
-`U`-operators (`Representation.uOperator`, `Representation.invariantsUOperator`):
+This file records the interaction between exponents ({name}`Representation.IsExponent`) and the
+$`U`-operators ({name}`Representation.uOperator`, {name}`Representation.invariantsUOperator`):
 
-* Any exponent `ℓ` for `(T, ξ)` is a `ξ`-eigenfunctional for `U_t` on `V^C` (and after `e_C` on all
-  of `V`).
-* **Kernel-shifted exponents**: if `S : V →ₗ[A] W'` satisfies the exponent identity for
-  `η : T →* A` on `ker ℓ` (which implies `S (e_C v) = S v` via
-  `Representation.IsExponent.map_smoothAverage_of_ker`), and `w ∈ T` satisfies
-  `U_w ∘ U_t = U_t ∘ U_w` on `V^C` for all `t ∈ T`, then `S ∘ (ρ w ∘ e_C - ξ w • id)` is an
-  exponent for `(T, η)`. This is the step used when exchanging adjacent roots of an exponent via
-  an intertwining operator on the kernel of `ℓ`.
+* Any exponent $`\mathcal{l}` for $`(T, \xi)` is a $`\xi`-eigenfunctional for $`U_t` on $`V^C` (and
+  after $`e_C` on all of $`V`).
+* *Kernel-shifted exponents*: if an $`A`-linear map $`S : V \to W'` satisfies the exponent identity
+  for a monoid homomorphism $`\eta : T \to A` on $`\ker \mathcal{l}` (which implies
+  $`S(e_C(v)) = S(v)` via {name}`Representation.IsExponent.map_smoothAverage_of_ker`), and
+  $`w \in T` satisfies $`U_w \circ U_t = U_t \circ U_w` on $`V^C` for all $`t \in T`, then
+  $`S \circ (\rho w \circ e_C - \xi w \cdot id)` is an exponent for $`(T, \eta)`. This is the step
+  used when exchanging adjacent roots of an exponent via an intertwining operator on the kernel of
+  $`\mathcal{l}`.
 
 ## Main results
 
-* `Representation.IsExponent.map_uOperator_smoothAverage`:
-  `ℓ (U_t (e_C v)) = ξ t • ℓ v` for all `t : T` and `v : V`.
-* `Representation.IsExponent.map_uOperator_apply`:
-  `ℓ (U_t v) = ξ t • ℓ v` for all `t : T` and `v ∈ V^C`.
-* `Representation.IsExponent.map_invariantsUOperator`:
-  `ℓ (invariantsUOperator t v) = ξ t • ℓ v` for all `t : T` and `v : V^C`.
-* `Representation.IsExponent.comp_sub_smul`:
-  `S ∘ (ρ w ∘ e_C - ξ w • id)` is an exponent for `η` whenever `S` satisfies the `η`-exponent
-  identity on `ker ℓ` and `U_w` commutes with `U_t` on `V^C` for all `t : T`.
+* {forward}`Representation.IsExponent.map_uOperator_smoothAverage`:
+  $`\mathcal{l}(U_t(e_C(v))) = \xi(t) \cdot \mathcal{l}(v)` for all $`t : T` and $`v : V`.
+* {forward}`Representation.IsExponent.map_uOperator_apply`:
+  $`\mathcal{l}(U_t(v)) = \xi(t) \cdot \mathcal{l}(v)` for all $`t : T` and $`v \in V^C`.
+* {forward}`Representation.IsExponent.map_invariantsUOperator`:
+  $`\mathcal{l}(\operatorname{invariantsUOperator}(t, v)) = \xi(t) \cdot \mathcal{l}(v)` for all
+  $`t : T` and $`v : V^C`.
+* {forward}`Representation.IsExponent.comp_sub_smul`: $`S \circ (\rho w \circ e_C - \xi w \cdot id)`
+  is an exponent for $`\eta` whenever $`S` satisfies the $`\eta`-exponent identity on
+  $`\ker \mathcal{l}` and $`U_w` commutes with $`U_t` on $`V^C` for all $`t : T`.
 
 ## References
 
-* W. Casselman, *Introduction to the theory of admissible representations of `p`-adic reductive
+* W. Casselman, *Introduction to the theory of admissible representations of $`p`-adic reductive
   groups* (unpublished notes, 1995).
 
 ## Provenance
 
-Adapted from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/LocalGL/Iwahori/SortedExponents.lean` (the kernel-shifted exponent construction in
-`New.IsExponent.exists_sorted` and the `U`-operator eigenfunctional step in
-`New.exists_sorted_isIwahoriEigen_of_diagGL_smul`), generalised from pro-`p` Iwahori exponents of
-`GL_N(F)` to an arbitrary compact subgroup `C` of invertible pro-order and submonoid `T`.
+Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), file
+[src/Lib/LocalGL/Iwahori/SortedExponents.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/src/Lib/LocalGL/Iwahori/SortedExponents.lean)
+(the kernel-shifted exponent construction in the source's lemma on sorted exponents
+(New.IsExponent.exists\_sorted) and the $`U`-operator eigenfunctional step in the source's lemma on
+sorted Iwahori eigenvectors for diagonal elements of GL
+(New.exists\_sorted\_isIwahoriEigen\_of\_diagGL\_smul)), generalised from pro-$`p` Iwahori exponents
+of $`\operatorname{GL}_N(F)` to an arbitrary compact subgroup $`C` of invertible pro-order and
+submonoid $`T`.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -66,31 +78,33 @@ variable {A G V W W' : Type*} [CommRing A] [Group G] [TopologicalSpace G]
   {C : Subgroup G} [CompactSpace C] {hC : TauCeti.HasUnitProOrder A C}
   {T : Submonoid G} {ξ η : T →* A} {ℓ : V →ₗ[A] W}
 
-/-- An exponent `ℓ` for `(T, ξ)` satisfies `ℓ (U_t (e_C v)) = ξ t • ℓ v` for every `t ∈ T` and
-`v ∈ V`. -/
+/-- An exponent {lean}`ℓ` for $`(T, \xi)` satisfies
+$`\mathcal{l}(U_t(e_C(v))) = \xi(t) \cdot \mathcal{l}(v)` for every $`t \in T` and $`v \in V`. -/
 theorem IsExponent.map_uOperator_smoothAverage (hℓ : IsExponent ρ C hC T ξ ℓ) (t : T) (v : V) :
     ℓ (ρ.uOperator C hC t (smoothAverage (ρ.comp C.subtype) hC v)) = ξ t • ℓ v := by
   rw [uOperator_apply, hℓ.map_smoothAverage, hℓ.apply]
 
-/-- On `C`-invariant vectors `v ∈ V^C`, an exponent `ℓ` for `(T, ξ)` is a `ξ`-eigenfunctional for
-the `U`-operators: `ℓ (U_t v) = ξ t • ℓ v` for every `t ∈ T`. -/
+/-- On {lean}`C`-invariant vectors $`v \in V^C`, an exponent {lean}`ℓ` for $`(T, \xi)` is a
+{lean}`ξ`-eigenfunctional for the $`U`-operators:
+$`\mathcal{l}(U_t(v)) = \xi(t) \cdot \mathcal{l}(v)` for every $`t \in T`. -/
 theorem IsExponent.map_uOperator_apply (hℓ : IsExponent ρ C hC T ξ ℓ) (t : T) {v : V}
     (hv : v ∈ invariants (ρ.comp C.subtype)) :
     ℓ (ρ.uOperator C hC t v) = ξ t • ℓ v := by
   have h := hℓ.map_uOperator_smoothAverage t v
   rwa [smoothAverage_apply_of_mem_invariants (ρ.comp C.subtype) hC hv] at h
 
-/-- On `V^C`, an exponent `ℓ` for `(T, ξ)` satisfies `ℓ (invariantsUOperator t v) = ξ t • ℓ v` for
-every `t ∈ T` and `v : V^C`. -/
+/-- On $`V^C`, an exponent {lean}`ℓ` for $`(T, \xi)` satisfies
+$`\mathcal{l}(\operatorname{invariantsUOperator}(t, v)) = \xi(t) \cdot \mathcal{l}(v)` for every
+$`t \in T` and $`v : V^C`. -/
 theorem IsExponent.map_invariantsUOperator (hℓ : IsExponent ρ C hC T ξ ℓ) (t : T)
     (v : invariants (ρ.comp C.subtype)) :
     ℓ (ρ.invariantsUOperator C hC t v) = ξ t • ℓ v := by
   rw [coe_invariantsUOperator_apply, hℓ.map_uOperator_apply t v.property]
 
-/-- **Kernel-shifted exponent.** Let `ℓ : V →ₗ[A] W` be an exponent for `(T, ξ)` and let
-`S : V →ₗ[A] W'` satisfy the exponent identity for `η : T →* A` on `ker ℓ`. If `w ∈ T` is such
-that `U_w` commutes with `U_t` on `V^C` for every `t ∈ T`, then `S ∘ (ρ w ∘ e_C - ξ w • id)` is
-an exponent for `(T, η)`. -/
+/-- *Kernel-shifted exponent.* Let {lean}`ℓ : V →ₗ[A] W` be an exponent for $`(T, \xi)` and let
+{lean}`S : V →ₗ[A] W'` satisfy the exponent identity for {lean}`η : T →* A` on $`\ker \mathcal{l}`.
+If $`w \in T` is such that $`U_w` commutes with $`U_t` on $`V^C` for every $`t \in T`, then
+$`S \circ (\rho w \circ e_C - \xi w \cdot id)` is an exponent for $`(T, \eta)`. -/
 theorem IsExponent.comp_sub_smul (hℓ : IsExponent ρ C hC T ξ ℓ) {S : V →ₗ[A] W'}
     (hS : ∀ (t : T) (z : V), ℓ z = 0 →
       S (ρ t (smoothAverage (ρ.comp C.subtype) hC z)) = η t • S z)

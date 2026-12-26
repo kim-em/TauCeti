@@ -7,6 +7,8 @@ module
 
 public import TauCeti.RepresentationTheory.StratifiedAlgebras.Standard.Head
 
+set_option doc.verso true
+
 /-!
 # Proper standard modules
 

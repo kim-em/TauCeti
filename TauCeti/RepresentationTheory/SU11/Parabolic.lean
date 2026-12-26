@@ -8,40 +8,49 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Arsinh
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 public import TauCeti.RepresentationTheory.SU11.Euler
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The parabolic subgroup of `SU(1,1)`
+# The parabolic subgroup of $`\operatorname{SU}(1,1)`
 
-The elements `SU11.parabolic s = [[1 + is/2, s/2], [s/2, 1 - is/2]]`, `s : ℝ`, form a
-one-parameter subgroup of `SU(1,1)`: the image, under the Cayley isomorphism
-`SL(2, ℝ) ≃ SU(1,1)`, of the unipotent upper triangular subgroup. Together with the rotations and
-the boosts of `TauCeti.SU11.rotation` and `TauCeti.SU11.boost` it represents the three kinds of
-one-parameter subgroups of `SU(1,1)`: elliptic, hyperbolic and parabolic.
+The elements {forward (full := TauCeti.SU11.parabolic)}`SU11.parabolic`
+$`s = \begin{pmatrix} 1 + is/2 & s/2 \\ s/2 & 1 - is/2 \end{pmatrix}`, $`s : \mathbb{R}`, form a
+one-parameter subgroup of $`\operatorname{SU}(1,1)`: the image, under the Cayley isomorphism
+$`\operatorname{SL}(2, \mathbb{R}) \simeq \operatorname{SU}(1,1)`, of the unipotent upper triangular
+subgroup. Together with the rotations and the boosts of {name}`TauCeti.SU11.rotation` and
+{name}`TauCeti.SU11.boost` it represents the three kinds of one-parameter subgroups of
+$`\operatorname{SU}(1,1)`: elliptic, hyperbolic and parabolic.
 
 ## Main definitions
 
-* `TauCeti.SU11.parabolic s`: the parabolic element with parameter `s`.
+* {forward_lean}`TauCeti.SU11.parabolic s`: the parabolic element with parameter $`s`.
 
 ## Main results
 
-* `TauCeti.SU11.entryA_parabolic`, `TauCeti.SU11.entryB_parabolic`: its entries `1 + is/2` and
-  `s/2`.
-* `TauCeti.SU11.parabolic_zero`, `TauCeti.SU11.parabolic_add`, `TauCeti.SU11.parabolic_neg`:
-  `parabolic` is a homomorphism from `ℝ`, continuous by `TauCeti.SU11.continuous_parabolic`.
-* `TauCeti.SU11.parabolic_eq_euler`: in Euler coordinates,
-  `parabolic s = g(β, 2 arsinh (s/2), β)` with `β = arctan (s/2)`.
+* {forward}`TauCeti.SU11.entryA_parabolic`, {forward}`TauCeti.SU11.entryB_parabolic`: its entries
+  $`1 + is/2` and $`s/2`.
+* {forward}`TauCeti.SU11.parabolic_zero`, {forward}`TauCeti.SU11.parabolic_add`,
+  {forward}`TauCeti.SU11.parabolic_neg`: {forward (full := TauCeti.SU11.parabolic)}`parabolic` is a
+  homomorphism from $`\mathbb{R}`, continuous by {forward}`TauCeti.SU11.continuous_parabolic`.
+* {forward}`TauCeti.SU11.parabolic_eq_euler`: in Euler coordinates,
+  $`\operatorname{parabolic}(s) = g(\beta, 2 \operatorname{arsinh}(s/2), \beta)` with
+  $`\beta = \operatorname{arctan}(s/2)`.
 
 ## References
 
-* N. Ja. Vilenkin and A. U. Klimyk, *Representation of Lie Groups and Special Functions*, Vol. 1,
+* N. Ja. Vilenkin and A. U. Klimyk, _Representation of Lie Groups and Special Functions_, Vol. 1,
   Kluwer, 1991, §7.7.1, pp. 434–435.
-* W. Miller, Jr., *Lie Theory and Special Functions*, Academic Press, 1968, (5.156)–(5.158),
+* W. Miller, Jr., _Lie Theory and Special Functions_, Academic Press, 1968, (5.156)–(5.158),
   p. 226.
 
-The definition and the proofs are adapted from B. Braams, `lean-SFVK`
-(<https://github.com/bjbraams/lean-SFVK>), files `SFVK/SU11/Basic/BoostMatrixElements.lean`
-(`parabolic`, `parabolic_zero`, `parabolic_add`) and `SFVK/SU11/MatrixElements.lean`
-(`parabolic_eq_euler`).
+The definition and the proofs are adapted from B. Braams, lean-SFVK
+({url}`https://github.com/bjbraams/lean-SFVK`), files SFVK/SU11/Basic/BoostMatrixElements.lean
+({forward (full := TauCeti.SU11.parabolic)}`parabolic`,
+{forward (full := TauCeti.SU11.parabolic_zero)}`parabolic_zero`,
+{forward (full := TauCeti.SU11.parabolic_add)}`parabolic_add`) and SFVK/SU11/MatrixElements.lean
+({forward (full := TauCeti.SU11.parabolic_eq_euler)}`parabolic_eq_euler`).
 -/
 
 public section
@@ -50,7 +59,8 @@ open Real
 
 namespace TauCeti.SU11
 
-/-- The parabolic element `[[1 + is/2, s/2], [s/2, 1 - is/2]]` of `SU(1,1)`. -/
+/-- The parabolic element $`\begin{pmatrix} 1 + is/2 & s/2 \\ s/2 & 1 - is/2 \end{pmatrix}` of
+$`\operatorname{SU}(1,1)`. -/
 noncomputable def parabolic (s : ℝ) : SU11 :=
   ofPair (1 + ((s / 2 : ℝ) : ℂ) * Complex.I) ((s / 2 : ℝ) : ℂ) (by
     rw [Complex.sq_norm, Complex.sq_norm, Complex.normSq_ofReal, Complex.normSq_apply]
@@ -59,22 +69,22 @@ noncomputable def parabolic (s : ℝ) : SU11 :=
       zero_add]
     ring)
 
-/-- The upper-left entry of the parabolic element is `1 + is/2`. -/
+/-- The upper-left entry of the parabolic element is $`1 + is/2`. -/
 @[simp]
 theorem entryA_parabolic (s : ℝ) :
     (parabolic s).entryA = 1 + ((s / 2 : ℝ) : ℂ) * Complex.I := by
   simp [parabolic]
 
-/-- The upper-right entry of the parabolic element is `s/2`. -/
+/-- The upper-right entry of the parabolic element is $`s/2`. -/
 @[simp]
 theorem entryB_parabolic (s : ℝ) : (parabolic s).entryB = ((s / 2 : ℝ) : ℂ) := by
   simp [parabolic]
 
-/-- The parabolic element with parameter `0` is the identity. -/
+/-- The parabolic element with parameter $`0` is the identity. -/
 @[simp]
 theorem parabolic_zero : parabolic 0 = 1 := by ext <;> simp
 
-/-- **The parabolic subgroup**: the parameters of the parabolic elements add under
+/-- *The parabolic subgroup*: the parameters of the parabolic elements add under
 multiplication. -/
 theorem parabolic_add (s s' : ℝ) : parabolic (s + s') = parabolic s * parabolic s' := by
   ext
@@ -97,13 +107,15 @@ theorem continuous_parabolic : Continuous parabolic := by
   · simp only [entryB_parabolic]
     fun_prop
 
-/-- The parabolic element with parameter `-s` is the inverse of the one with parameter `s`. -/
+/-- The parabolic element with parameter $`-s` is the inverse of the one with parameter {lean}`s`.
+-/
 theorem parabolic_neg (s : ℝ) : parabolic (-s) = (parabolic s)⁻¹ :=
   eq_inv_of_mul_eq_one_left (by rw [← parabolic_add, neg_add_cancel, parabolic_zero])
 
-/-- **The parabolic subgroup in Euler angles** (Vilenkin and Klimyk, §7.7.1):
-`parabolic s = g(β, 2 arsinh (s/2), β)` with `β = arctan (s/2)`; the entries are
-`1 + is/2 = cosh (t/2) e ^ (iβ)` and `s/2 = sinh (t/2)` for `t = 2 arsinh (s/2)`. -/
+/-- *The parabolic subgroup in Euler angles* (Vilenkin and Klimyk, §7.7.1):
+$`\operatorname{parabolic}(s) = g(\beta, 2 \operatorname{arsinh}(s/2), \beta)` with
+{forward_lean}`β = arctan (s/2)`; the entries are $`1 + is/2 = \cosh(t/2) e^{i\beta}` and
+{forward_lean}`s/2 = sinh (t/2)` for $`t = 2 \operatorname{arsinh}(s/2)`. -/
 theorem parabolic_eq_euler (s : ℝ) :
     parabolic s = euler (arctan (s / 2)) (2 * arsinh (s / 2)) (arctan (s / 2)) := by
   have hr : √(1 + (s / 2) ^ 2) ≠ 0 := (sqrt_pos_of_pos (by positivity)).ne'

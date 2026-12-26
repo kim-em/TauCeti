@@ -12,14 +12,18 @@ public import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Analysis.Calculus.Deriv.Star
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 import Mathlib.Tactic.FinCases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Infinitesimal generators of SU(1,1)
 
-The real boost, imaginary boost and rotation give a real basis of the traceless
-infinitesimal isometries of the form with Gram matrix `diag(1, -1)`. The sign in
-`⁅lieB₁, lieB₂⁆ = -lieB₃` distinguishes the noncompact real form from the compact one.
-The tangents fix the normalization for differentiating representations along these curves.
+The real boost, imaginary boost and rotation give a real basis of the traceless infinitesimal
+isometries of the form with Gram matrix $`\operatorname{diag}(1, -1)`. The sign in
+{forward_lean (ns := TauCeti.SU11)}`⁅lieB₁, lieB₂⁆ = -lieB₃` distinguishes the noncompact real form
+from the compact one. The tangents fix the normalization for differentiating representations along
+these curves.
 
 The conventions follow Vilenkin and Klimyk, *Representation of Lie Groups and Special
 Functions*, vol. 1, §6.1.2 (1)–(6).
@@ -81,7 +85,7 @@ theorem linearIndependent_lieB : LinearIndependent ℝ ![lieB₁, lieB₂, lieB�
   fin_cases i <;> simp_all
 
 /-- A matrix is a real linear combination of the three generators exactly when it
-satisfies the infinitesimal form and determinant constraints of `SU(1,1)`. -/
+satisfies the infinitesimal form and determinant constraints of $`\operatorname{SU}(1,1)`. -/
 theorem mem_span_lieB_iff {X : Matrix (Fin 2) (Fin 2) ℂ} :
     X ∈ Submodule.span ℝ ({lieB₁, lieB₂, lieB₃} : Set (Matrix (Fin 2) (Fin 2) ℂ)) ↔
       X ∈ unitaryLieAlgebraOf (diagonal ![1, -1]) ∧ X.trace = 0 := by

@@ -9,64 +9,75 @@ public import TauCeti.RepresentationTheory.BaseChange
 public import TauCeti.RepresentationTheory.OfMulAction.Hecke.Map
 public import TauCeti.RepresentationTheory.Smooth.Center.Level
 public import TauCeti.RepresentationTheory.Smooth.CoefficientChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Change of coefficients for the smooth centre
 
-Let `A → B` be a homomorphism of commutative rings and `G` a topological group. A smooth
-representation `W` of `G` over `B`, read over `A` (`TauCeti.SmoothRep.restrictScalars`), is a smooth
-representation over `A`, and for `b : B` multiplication by `b` is an endomorphism of it. An element
-`z` of the smooth centre `Z(G, A)` (`TauCeti.SmoothCenter`) acts on it by an endomorphism commuting
-with every endomorphism, in particular with multiplication by every `b : B`, so `z` acts on `W` by
-an intertwining map over `B`. These maps commute with all morphisms over `B`, which gives the ring
-homomorphism
+Let $`A \to B` be a homomorphism of commutative rings and $`G` a topological group. A smooth
+representation $`W` of $`G` over $`B`, read over $`A` ({name}`TauCeti.SmoothRep.restrictScalars`),
+is a smooth representation over $`A`, and for $`b : B` multiplication by $`b` is an endomorphism of
+it. An element $`z` of the smooth centre $`Z(G, A)` ({name}`TauCeti.SmoothCenter`) acts on it by an
+endomorphism commuting with every endomorphism, in particular with multiplication by every $`b : B`,
+so $`z` acts on $`W` by an intertwining map over $`B`. These maps commute with all morphisms over
+$`B`, which gives the ring homomorphism
 
-`TauCeti.SmoothCenter.extendScalars B : Z(G, A) →+* Z(G, B)`.
+{forward}`TauCeti.SmoothCenter.extendScalars` $`B`, a ring homomorphism from $`Z(G, A)` to
+$`Z(G, B)`.
 
-It sends the scalar `a` to the scalar `algebraMap A B a`
-(`TauCeti.SmoothCenter.extendScalars_algebraMap`), and on a base change `B ⊗_A V` of a smooth
-representation over `A` the image of `z` acts as `id ⊗ z`
-(`TauCeti.SmoothCenter.extendScalars_app_extendScalars_obj_tmul`). On the permutation
-representations `B[G ⧸ K]`, the image of `z` sends the coset `x` to the coefficientwise image of
-`z(x) ∈ A[G ⧸ K]` (`TauCeti.SmoothCenter.extendScalars_app_ofMulAction_single`). Through the
-identification of `End_G(A[G ⧸ K])` with the Hecke algebra `Fun_G(G ⧸ K × G ⧸ K, A)`
-(`TauCeti.PermutationHecke.toIntertwiningMapAlgEquiv`), this says that the component of
-`extendScalars B z` at the level `K` is the coefficient change
-(`TauCeti.PermutationHecke.map`) of the component of `z`
-(`TauCeti.SmoothCenter.levelCenter_extendScalars`): under the identification
-`Z(G, A) ≅ lim_K Z(H(G, K; A))` (`TauCeti.SmoothCenter.levelCenterEquiv`) the coefficient change
-of the smooth centre is the levelwise coefficient change `Z(H(G, K; A)) → Z(H(G, K; B))` of Hecke
-algebras. In particular the scalar by which the image of `z` acts on trivial representations is the
-image of that of `z` (`TauCeti.SmoothCenter.scalar_extendScalars`). The construction is functorial:
-it is the identity along `A → A` (`TauCeti.SmoothCenter.extendScalars_self_apply`) and compatible
-with composition along `A → B → C` (`TauCeti.SmoothCenter.extendScalars_extendScalars`).
+It sends the scalar $`a` to the scalar {name}`algebraMap` of $`A \to B` applied to $`a`
+({forward}`TauCeti.SmoothCenter.extendScalars_algebraMap`), and on a base change $`B \otimes_A V` of
+a smooth representation over $`A` the image of $`z` acts as $`id \otimes z`
+({forward}`TauCeti.SmoothCenter.extendScalars_app_extendScalars_obj_tmul`). On the permutation
+representations $`B[G / K]`, the image of $`z` sends the coset $`x` to the coefficientwise image of
+$`z(x) \in A[G / K]` ({forward}`TauCeti.SmoothCenter.extendScalars_app_ofMulAction_single`). Through
+the identification of $`\operatorname{End}_G(A[G / K])` with the Hecke algebra
+$`\operatorname{Fun}_G(G / K \times G / K, A)`
+({name}`TauCeti.PermutationHecke.toIntertwiningMapAlgEquiv`), this says that the component of
+{forward}`TauCeti.SmoothCenter.extendScalars` $`B` applied to $`z` at the level $`K` is the
+coefficient change ({name}`TauCeti.PermutationHecke.map`) of the component of $`z`
+({forward}`TauCeti.SmoothCenter.levelCenter_extendScalars`): under the identification
+$`Z(G, A) \cong \lim_K Z(H(G, K; A))` ({name}`TauCeti.SmoothCenter.levelCenterEquiv`) the
+coefficient change of the smooth centre is the levelwise coefficient change
+$`Z(H(G, K; A)) \to Z(H(G, K; B))` of Hecke algebras. In particular the scalar by which the image of
+$`z` acts on trivial representations is the image of that of $`z`
+({forward}`TauCeti.SmoothCenter.scalar_extendScalars`). The construction is functorial: it is the
+identity along $`A \to A` ({forward}`TauCeti.SmoothCenter.extendScalars_self_apply`) and compatible
+with composition along $`A \to B \to C`
+({forward}`TauCeti.SmoothCenter.extendScalars_extendScalars`).
 
-Along a ring isomorphism, such as a field isomorphism from an algebraic closure of `ℚ_ℓ` to `ℂ`,
-this transports the centre of the category of smooth representations over one coefficient field
-to the other; along the reductions `ℤ_ℓ → ℤ/ℓⁿ` it maps the centre with integral coefficients to
-the centres with torsion coefficients.
+Along a ring isomorphism, such as a field isomorphism from an algebraic closure of
+$`\mathbb{Q}_{\mathcal{l}}` to $`\mathbb{C}`, this transports the centre of the category of smooth
+representations over one coefficient field to the other; along the reductions
+$`\mathbb{Z}_{\mathcal{l}} \to \mathbb{Z}/\mathcal{l}^n` it maps the centre with integral
+coefficients to the centres with torsion coefficients.
 
 ## Main definitions
 
-* `TauCeti.SmoothCenter.extendScalars B`: the ring homomorphism `Z(G, A) →+* Z(G, B)`.
+* {forward}`TauCeti.SmoothCenter.extendScalars` $`B`: the ring homomorphism from $`Z(G, A)` to
+  $`Z(G, B)`.
 
 ## Main results
 
-* `TauCeti.SmoothCenter.extendScalars_algebraMap`: scalars map by `A → B`.
-* `TauCeti.SmoothCenter.extendScalars_app_extendScalars_obj_tmul`: on `B ⊗_A V` the image of `z`
-  acts as `id ⊗ z`.
-* `TauCeti.SmoothCenter.extendScalars_app_ofMulAction_single`,
-  `TauCeti.SmoothCenter.levelCenter_extendScalars`: on `B[G ⧸ K]` the image of `z` is the
-  coefficient change of the action of `z` on `A[G ⧸ K]`.
-* `TauCeti.SmoothCenter.scalar_extendScalars`: the scalar of the image is the image of the scalar.
-* `TauCeti.SmoothCenter.extendScalars_self_apply`,
-  `TauCeti.SmoothCenter.extendScalars_extendScalars`: functoriality in the coefficient ring.
+* {forward}`TauCeti.SmoothCenter.extendScalars_algebraMap`: scalars map by $`A \to B`.
+* {forward}`TauCeti.SmoothCenter.extendScalars_app_extendScalars_obj_tmul`: on $`B \otimes_A V` the
+  image of $`z` acts as $`id \otimes z`.
+* {forward}`TauCeti.SmoothCenter.extendScalars_app_ofMulAction_single`,
+  {forward}`TauCeti.SmoothCenter.levelCenter_extendScalars`: on $`B[G / K]` the image of $`z` is the
+  coefficient change of the action of $`z` on $`A[G / K]`.
+* {forward}`TauCeti.SmoothCenter.scalar_extendScalars`: the scalar of the image is the image of the
+  scalar.
+* {forward}`TauCeti.SmoothCenter.extendScalars_self_apply`,
+  {forward}`TauCeti.SmoothCenter.extendScalars_extendScalars`: functoriality in the coefficient
+  ring.
 
 ## References
 
-* L. Fargues and P. Scholze, *Geometrization of the local Langlands correspondence*,
+* L. Fargues and P. Scholze, _Geometrization of the local Langlands correspondence_,
   arXiv:2102.13459, Definition I.9.2(i), p. 34 (the centre of the category of smooth
-  representations with coefficients in a `ℤ_ℓ[√q]`-algebra `Λ`).
+  representations with coefficients in a $`\mathbb{Z}_{\mathcal{l}}[\sqrt{q}]`-algebra $`\Lambda`).
 -/
 
 public section
@@ -85,8 +96,9 @@ section ExtendScalars
 variable {A : Type u} [CommRing A] (B : Type v) [CommRing B] [Algebra A B]
   {G : Type*} [Group G] [TopologicalSpace G]
 
-/-- The action of `z ∈ Z(G, A)` on a smooth representation `W` over `B`, read over `A`, as an
-endomorphism of `W` over `B`. The underlying map of `(extendScalars B z).app W`. -/
+/-- The action of $`z \in Z(G, A)` on a smooth representation {lean}`W` over {lean}`B`, read over
+{lean}`A`, as an endomorphism of {lean}`W` over {lean}`B`. The underlying map of
+{lean}`(extendScalars B z).app W`. -/
 private def extendScalarsApp (z : SmoothCenter.{w} A G) (W : SmoothRep.{w} B G) : W ⟶ W :=
   ObjectProperty.homMk <| Rep.ofHom
     { toLinearMap :=
@@ -104,8 +116,9 @@ private def extendScalarsApp (z : SmoothCenter.{w} A G) (W : SmoothRep.{w} B G) 
               (z.app ((SmoothRep.restrictScalars A).obj W)).hom.hom g x).trans
                 (Rep.restrictScalars_obj_ρ_apply (A := A) W.obj g _) }
 
-/-- The element of `Z(G, B)` given by `z ∈ Z(G, A)`, acting on every smooth representation over
-`B` as `z` acts on it read over `A`. The underlying function of `extendScalars`. -/
+/-- The element of $`Z(G, B)` given by $`z \in Z(G, A)`, acting on every smooth representation over
+{lean}`B` as {lean}`z` acts on it read over {lean}`A`. The underlying function of
+{forward}`extendScalars`. -/
 private def extendScalarsFun (z : SmoothCenter.{w} A G) : SmoothCenter.{w} B G :=
   .of
     { app := extendScalarsApp B z
@@ -119,9 +132,10 @@ private lemma extendScalarsFun_app_hom_hom_apply (z : SmoothCenter.{w} A G)
       (z.app ((SmoothRep.restrictScalars A).obj W)).hom.hom x :=
   (rfl)
 
-/-- **Coefficient change for the smooth centre** along `A → B`: an element `z` of `Z(G, A)` acts
-on every smooth representation `W` over `B` as it acts on `W` read over `A`, which is linear over
-`B` and commutes with every morphism over `B`. This is a ring homomorphism `Z(G, A) →+* Z(G, B)`. -/
+/-- *Coefficient change for the smooth centre* along $`A \to B`: an element $`z` of $`Z(G, A)` acts
+on every smooth representation $`W` over {lean}`B` as it acts on $`W` read over {lean}`A`, which is
+linear over {lean}`B` and commutes with every morphism over {lean}`B`. This is a ring homomorphism
+from $`Z(G, A)` to $`Z(G, B)`. -/
 def extendScalars : SmoothCenter.{w} A G →+* SmoothCenter.{w} B G where
   toFun := extendScalarsFun B
   map_one' := by ext; rfl
@@ -140,8 +154,8 @@ def extendScalars : SmoothCenter.{w} A G →+* SmoothCenter.{w} B G where
 
 variable {B}
 
-/-- `extendScalars B z` acts on a smooth representation `W` over `B` as `z` acts on `W` read over
-`A`. -/
+/-- {lean}`extendScalars B z` acts on a smooth representation {lean}`W` over {lean}`B` as {lean}`z`
+acts on {lean}`W` read over {lean}`A`. -/
 @[simp]
 theorem extendScalars_app_hom_hom_apply (z : SmoothCenter.{w} A G) (W : SmoothRep.{w} B G)
     (x : W.obj) :
@@ -149,8 +163,8 @@ theorem extendScalars_app_hom_hom_apply (z : SmoothCenter.{w} A G) (W : SmoothRe
       (z.app ((SmoothRep.restrictScalars A).obj W)).hom.hom x :=
   (rfl)
 
-/-- **Scalars map by the coefficient homomorphism**: the scalar `a ∈ A` of `Z(G, A)` is sent to
-the scalar `algebraMap A B a` of `Z(G, B)`. -/
+/-- *Scalars map by the coefficient homomorphism*: the scalar $`a \in A` of $`Z(G, A)` is sent to
+the scalar {lean}`algebraMap A B a` of $`Z(G, B)`. -/
 @[simp]
 theorem extendScalars_algebraMap (a : A) :
     extendScalars B (algebraMap A (SmoothCenter.{w} A G) a) =
@@ -159,8 +173,8 @@ theorem extendScalars_algebraMap (a : A) :
   simp only [extendScalars_app_hom_hom_apply, algebraMap_app_hom_hom_apply]
   exact Rep.restrictScalars_obj_smul W.obj a x
 
-/-- **Coefficient changes compose**: changing coefficients along `A → B` and then `B → C` is
-changing them along `A → C`. -/
+/-- *Coefficient changes compose*: changing coefficients along $`A \to B` and then $`B \to C` is
+changing them along $`A \to C`. -/
 @[simp]
 theorem extendScalars_extendScalars (C : Type*) [CommRing C] [Algebra A C] [Algebra B C]
     [IsScalarTower A B C] (z : SmoothCenter.{w} A G) :
@@ -177,14 +191,14 @@ theorem extendScalars_extendScalars (C : Type*) [CommRing C] [Algebra A C] [Alge
     exact h
   exact (extendScalars_app_hom_hom_apply z ((SmoothRep.restrictScalars B).obj W) x).trans (h x)
 
-/-- `extendScalars_extendScalars` as an equality of ring homomorphisms. -/
+/-- {name}`extendScalars_extendScalars` as an equality of ring homomorphisms. -/
 theorem extendScalars_comp (C : Type*) [CommRing C] [Algebra A C] [Algebra B C]
     [IsScalarTower A B C] :
     (extendScalars C).comp (extendScalars B) =
       (extendScalars C : SmoothCenter.{w} A G →+* SmoothCenter.{w} C G) :=
   RingHom.ext (extendScalars_extendScalars C)
 
-/-- **Coefficient change along the identity is the identity.** -/
+/-- *Coefficient change along the identity is the identity.* -/
 @[simp]
 theorem extendScalars_self_apply (z : SmoothCenter.{w} A G) : extendScalars A z = z := by
   ext W x
@@ -196,14 +210,15 @@ theorem extendScalars_self_apply (z : SmoothCenter.{w} A G) : extendScalars A z 
   exact h
 
 variable (A) in
-/-- `extendScalars_self_apply` as an equality of ring homomorphisms. -/
+/-- {name}`extendScalars_self_apply` as an equality of ring homomorphisms. -/
 theorem extendScalars_self : extendScalars A = RingHom.id (SmoothCenter.{w} A G) :=
   RingHom.ext extendScalars_self_apply
 
 variable [SeparatelyContinuousMul G]
 
-/-- **The image of `z` acts on a base change as `id ⊗ z`**: on `B ⊗_A V`, for a smooth
-representation `V` over `A`, `extendScalars B z` sends `b ⊗ v` to `b ⊗ z(v)`. -/
+/-- *The image of {lean}`z` acts on a base change as $`id \otimes z`*: on $`B \otimes_A V`, for a
+smooth representation {lean}`V` over {lean}`A`, {lean}`extendScalars B z` sends $`b \otimes v` to
+$`b \otimes z(v)`. -/
 theorem extendScalars_app_extendScalars_obj_tmul (z : SmoothCenter.{max v w} A G)
     (V : SmoothRep.{max v w} A G) (b : B) (x : V.obj) :
     ((extendScalars B z).app ((SmoothRep.extendScalars B).obj V)).hom.hom (b ⊗ₜ[A] x) =
@@ -227,14 +242,15 @@ section Level
 
 /-! ### Coefficient change at a level
 
-On the permutation representation `B[G ⧸ K]`, the image of `z` is determined by the action of `z`
-on `A[G ⧸ K]`: it is the coefficient change of the corresponding element of the Hecke algebra. -/
+On the permutation representation $`B[G / K]`, the image of $`z` is determined by the action of $`z`
+on $`A[G / K]`: it is the coefficient change of the corresponding element of the Hecke algebra. -/
 
 variable {A B : Type u} [CommRing A] [CommRing B] [Algebra A B]
   {G : Type v} [Group G] [TopologicalSpace G] [SeparatelyContinuousMul G]
 
-/-- **The image of `z` on a permutation representation**: on `B[G ⧸ K]`, `extendScalars B z` sends
-`b` times the coset `x` to `b` times the coefficientwise image of `z(x) ∈ A[G ⧸ K]`. -/
+/-- *The image of {lean}`z` on a permutation representation*: on $`B[G / K]`,
+{lean}`extendScalars B z` sends {lean}`b` times the coset {lean}`x` to {lean}`b` times the
+coefficientwise image of $`z(x) \in A[G / K]`. -/
 theorem extendScalars_app_ofMulAction_single (z : SmoothCenter.{max u v} A G) (K : OpenSubgroup G)
     (x : G ⧸ (K : Subgroup G)) (b : B) :
     ((extendScalars B z).app (SmoothRep.of (ofMulAction B G (G ⧸ (K : Subgroup G))))).hom.hom
@@ -258,10 +274,11 @@ theorem extendScalars_app_ofMulAction_single (z : SmoothCenter.{max u v} A G) (K
   -- `B ⊗_A A[G ⧸ K]` as `id ⊗ z`.
   rw [hx, map_smul, naturality_apply, extendScalars_app_extendScalars_obj_tmul, hmap]
 
-/-- **Coefficient change at a level**: the component at `K` of `extendScalars B z`, as an element
-of the Hecke algebra `Fun_G(G ⧸ K × G ⧸ K, B)`, is the coefficient change
-`TauCeti.PermutationHecke.map` of the component of `z`. Through `levelCenterEquiv`, the coefficient
-change of the smooth centre is thus the levelwise coefficient change of the Hecke algebras. -/
+/-- *Coefficient change at a level*: the component at {lean}`K` of {lean}`extendScalars B z`, as an
+element of the Hecke algebra $`\operatorname{Fun}_G(G / K \times G / K, B)`, is the coefficient
+change {name}`TauCeti.PermutationHecke.map` of the component of {lean}`z`. Through
+{name}`levelCenterEquiv`, the coefficient change of the smooth centre is thus the levelwise
+coefficient change of the Hecke algebras. -/
 theorem levelCenter_extendScalars (z : SmoothCenter.{max u v} A G) (K : OpenSubgroup G)
     [FiniteStabilizerOrbits G (G ⧸ (K : Subgroup G))]
     [Finite (MulAction.orbitRel.Quotient G (G ⧸ (K : Subgroup G)))] :
@@ -276,8 +293,8 @@ theorem levelCenter_extendScalars (z : SmoothCenter.{max u v} A G) (K : OpenSubg
     coe_levelCenter, extendScalars_app_ofMulAction_single, one_smul]
   simp
 
-/-- **The scalar of the image is the image of the scalar**: `extendScalars B z` acts on every
-trivial representation over `B` by `algebraMap A B (scalar z)`. -/
+/-- *The scalar of the image is the image of the scalar*: {lean}`extendScalars B z` acts on every
+trivial representation over {lean}`B` by {lean}`algebraMap A B (scalar z)`. -/
 @[simp]
 theorem scalar_extendScalars (z : SmoothCenter.{max u v} A G) :
     scalar (extendScalars B z) = algebraMap A B (scalar z) := by

@@ -14,6 +14,9 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import TauCeti.Data.List.Modify
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dimension sequences and rank-two branch systems
@@ -23,18 +26,20 @@ integer lattice with prescribed initial and terminal pairs. Inserting a unit
 coefficient inserts the sum of two neighboring vectors. Conversely, following
 strictly increasing coordinate sums detects an interior unit that can be removed.
 
-The list `branches` records the vector at each coefficient, and `endPair` returns
-the final pair. The list `branchTail l p q` lists the vectors
-produced after `q`, including the terminal sentinel for a valid nonempty list.
+The list {forward (full := TauCeti.DimensionSequence.branches)}`branches` records the vector at each
+coefficient, and {forward (full := TauCeti.DimensionSequence.endPair)}`endPair` returns the final
+pair. The list {forward_lean (ns := TauCeti.DimensionSequence.Valid)}`branchTail l p q` lists the
+vectors produced after $`q`, including the terminal sentinel for a valid nonempty list.
 
-For dimension sequences `branches` begins with `(0, 1)` and ends with `(1, 0)`. The auxiliary
-vectors `(-1, 0)` and `(0, -1)` do not contribute to the branch system.
+For dimension sequences {forward (full := TauCeti.DimensionSequence.branches)}`branches` begins with
+$`(0, 1)` and ends with $`(1, 0)`. The auxiliary vectors $`(-1, 0)` and $`(0, -1)` do not contribute
+to the branch system.
 
 ## References
 
 * P. Dowbor, C. M. Ringel and D. Simson, *Hereditary artinian rings of finite
   representation type*, LNM 832 (1980), §2, Proposition 2 and its corollary.
-* S. Oppermann, *Auslander-Reiten Theory of Representation-Directed Artinian Rings*,
+* S. Oppermann, _Auslander-Reiten Theory of Representation-Directed Artinian Rings_,
   Lemma 6.2 (with the coordinates interchanged) and Remark 6.8 (the five-term sequence).
 * A. Schofield, *Hereditary artinian rings of finite representation type and extensions
   of simple artinian rings*, Math. Proc. Cambridge Philos. Soc. 102 (1987), 411–420.
@@ -68,8 +73,8 @@ def step (p q : ℤ × ℤ) (a : ℕ) : ℤ × ℤ :=
 @[simp] theorem step_snd (p q : ℤ × ℤ) (a : ℕ) :
     (step p q a).2 = a * q.2 - p.2 := (rfl)
 
-/-- `Valid p q l` means that every listed branch is nonnegative in the product order
-and the recurrence starting at `(p, q)` with coefficients `l` ends at `((1, 0), (0, -1))`. -/
+/-- {forward_lean}`Valid p q l` means that every listed branch is nonnegative in the product order
+and the recurrence starting at $`(p, q)` with coefficients $`l` ends at $`((1, 0), (0, -1))`. -/
 def Valid (p q : ℤ × ℤ) : List ℕ → Prop
   | [] => p = (1, 0) ∧ q = (0, -1)
   | a :: l => 0 ≤ q ∧ Valid q (step p q a) l
@@ -404,7 +409,7 @@ theorem endPair_append (p q : ℤ × ℤ) (s t : List ℕ) :
   | nil => simp
   | cons a l ih => rw [endPair_cons, ih, det_step]
 
-/-- Successive vectors produced *after* the current vector, including the last successor. -/
+/-- Successive vectors produced _after_ the current vector, including the last successor. -/
 def branchTail : List ℕ → (ℤ × ℤ) → (ℤ × ℤ) → List (ℤ × ℤ)
   | [], _, _ => []
   | a :: l, p, q => step p q a :: branchTail l q (step p q a)
@@ -467,7 +472,7 @@ theorem Valid.eq_of_prefix {p q : ℤ × ℤ} {s t : List ℕ} (hs : Valid p q s
       simp)
     simp [Prod.le_def] at hv
 
-/-- The branch at index `i` is the current vector after the first `i` coefficients. -/
+/-- The branch at index {lean}`i` is the current vector after the first {lean}`i` coefficients. -/
 theorem getElem_branches (p q : ℤ × ℤ) {l : List ℕ} {i : ℕ}
     (hi : i < (branches p q l).length) :
     (branches p q l)[i] = (endPair p q (l.take i)).2 := by
@@ -572,11 +577,11 @@ theorem typeG₂ : IsDimensionSequence [1, 3, 1, 3, 1, 3] ∧
 theorem schofield_dimensionSequence : IsDimensionSequence [1, 2, 2, 1, 3] :=
   .insert [1, 2] [] 1 2 typeB₂.1
 
-/-- Ordered branches of `[1, 2, 2, 1, 3]` from Oppermann, Remark 6.8 (Schofield, 1987). -/
+/-- Ordered branches of $`[1, 2, 2, 1, 3]` from Oppermann, Remark 6.8 (Schofield, 1987). -/
 theorem schofield_branches : branches (-1, 0) (0, 1) [1, 2, 2, 1, 3] =
     [(0, 1), (1, 1), (2, 1), (3, 1), (1, 0)] := by decide
 
-/-- Ordered branches of `[1, 3, 1, 2, 2]`, the rotation by three of the sequence in
+/-- Ordered branches of $`[1, 3, 1, 2, 2]`, the rotation by three of the sequence in
 Oppermann, Remark 6.8 (Schofield, 1987). -/
 theorem schofield_rotated : IsDimensionSequence [1, 3, 1, 2, 2] ∧
     branches (-1, 0) (0, 1) [1, 3, 1, 2, 2] =

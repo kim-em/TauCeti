@@ -9,41 +9,45 @@ public import Mathlib.RepresentationTheory.Irreducible
 public import TauCeti.RepresentationTheory.Irreducible
 public import TauCeti.RepresentationTheory.Subrepresentation.Semisimple
 import TauCeti.RepresentationTheory.LinearCharacter.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Common eigenvectors and semisimplicity
 
-A representation spanned by common eigenvectors of all the operators `ρ g` is semisimple: it is
+A representation spanned by common eigenvectors of all the operators $`\rho g` is semisimple: it is
 the sum of the lines through those eigenvectors, which are irreducible subrepresentations
-(`Representation.isSemisimpleRepresentation_of_span_eq_top`). Conversely, a finite-dimensional
-semisimple representation of a commutative monoid over an algebraically closed field has a basis
-of common eigenvectors (`Representation.exists_basis_forall_apply_eq_smul`), because its
-irreducible subrepresentations are lines
-(`Representation.IsIrreducible.finrank_eq_one_of_isMulCommutative`).
+({forward}`Representation.isSemisimpleRepresentation_of_span_eq_top`). Conversely, a
+finite-dimensional semisimple representation of a commutative monoid over an algebraically closed
+field has a basis of common eigenvectors
+({forward}`Representation.exists_basis_forall_apply_eq_smul`), because its irreducible
+subrepresentations are lines
+({name}`Representation.IsIrreducible.finrank_eq_one_of_isMulCommutative`).
 
 An irreducible representation with a nonzero common eigenvector is a line, since the line through
 it is a nonzero subrepresentation. It suffices that the vector is an eigenvector of a set of
 generators: the elements of a monoid having a given vector as an eigenvector form a submonoid, and
-in a group they form the subgroup `Representation.eigenSubgroup`.
+in a group they form the subgroup {name}`Representation.eigenSubgroup`.
 
 ## Main definitions
 
-* `Representation.lineSubrepresentation`: the line through a common eigenvector, as a
+* {forward}`Representation.lineSubrepresentation`: the line through a common eigenvector, as a
   subrepresentation.
 
 ## Main results
 
-* `Representation.IsIrreducible.finrank_eq_one_of_forall_exists_apply_eq_smul`: an irreducible
-  representation with a nonzero common eigenvector is one-dimensional.
-* `Representation.IsIrreducible.finrank_eq_one_of_mclosure_eq_top`,
-  `Representation.IsIrreducible.finrank_eq_one_of_closure_eq_top`: it suffices that the vector is
-  an eigenvector of a set of generators of the monoid, or of the group.
-* `Representation.isSemisimpleRepresentation_of_span_eq_top`: a representation spanned by common
-  eigenvectors is semisimple.
-* `Representation.span_setOf_forall_apply_eq_smul_eq_top`: a finite-dimensional semisimple
+* {forward}`Representation.IsIrreducible.finrank_eq_one_of_forall_exists_apply_eq_smul`: an
+  irreducible representation with a nonzero common eigenvector is one-dimensional.
+* {forward}`Representation.IsIrreducible.finrank_eq_one_of_mclosure_eq_top`,
+  {forward}`Representation.IsIrreducible.finrank_eq_one_of_closure_eq_top`: it suffices that the
+  vector is an eigenvector of a set of generators of the monoid, or of the group.
+* {forward}`Representation.isSemisimpleRepresentation_of_span_eq_top`: a representation spanned by
+  common eigenvectors is semisimple.
+* {forward}`Representation.span_setOf_forall_apply_eq_smul_eq_top`: a finite-dimensional semisimple
   representation of a commutative monoid over an algebraically closed field is spanned by common
   eigenvectors.
-* `Representation.exists_basis_forall_apply_eq_smul`: such a representation has a basis of
+* {forward}`Representation.exists_basis_forall_apply_eq_smul`: such a representation has a basis of
   common eigenvectors.
 -/
 
@@ -58,7 +62,8 @@ variable {k G V : Type*} [Field k] [Monoid G] [AddCommGroup V] [Module k V]
 
 /-! ### Lines through common eigenvectors -/
 
-/-- The line through a common eigenvector `v` of the operators `ρ g`, as a subrepresentation. -/
+/-- The line through a common eigenvector {lean}`v` of the operators $`\rho g`, as a
+subrepresentation. -/
 def lineSubrepresentation (v : V) (hv : ∀ g, ∃ c : k, ρ g v = c • v) : Subrepresentation ρ where
   toSubmodule := k ∙ v
   apply_mem_toSubmodule g w hw := by
@@ -67,13 +72,13 @@ def lineSubrepresentation (v : V) (hv : ∀ g, ∃ c : k, ρ g v = c • v) : Su
     rw [map_smul, hc, smul_smul]
     exact Submodule.smul_mem _ _ (Submodule.mem_span_singleton_self v)
 
-/-- The subspace carried by the line through `v` is the span of `v`. -/
+/-- The subspace carried by the line through {lean}`v` is the span of {lean}`v`. -/
 @[simp]
 theorem toSubmodule_lineSubrepresentation (v : V) (hv : ∀ g, ∃ c : k, ρ g v = c • v) :
     (lineSubrepresentation ρ v hv).toSubmodule = k ∙ v :=
   (rfl)
 
-/-- A vector lies in the line through `v` exactly when it is a multiple of `v`. -/
+/-- A vector lies in the line through {lean}`v` exactly when it is a multiple of {lean}`v`. -/
 @[simp]
 theorem mem_lineSubrepresentation {v : V} {hv : ∀ g, ∃ c : k, ρ g v = c • v} {w : V} :
     w ∈ lineSubrepresentation ρ v hv ↔ w ∈ k ∙ v := by
@@ -92,7 +97,7 @@ theorem isAtom_lineSubrepresentation {v : V} (hv : ∀ g, ∃ c : k, ρ g v = c 
     exact Subrepresentation.toSubmodule_injective (hline.2 _ hlt)
 
 omit ρ in
-/-- **An irreducible representation with a nonzero common eigenvector is a line**: the line
+/-- *An irreducible representation with a nonzero common eigenvector is a line*: the line
 through it is a nonzero subrepresentation, hence everything. -/
 theorem IsIrreducible.finrank_eq_one_of_forall_exists_apply_eq_smul {ρ : Representation k G V}
     (h : ρ.IsIrreducible) {v : V} (hv0 : v ≠ 0) (hv : ∀ g, ∃ c : k, ρ g v = c • v) :
@@ -103,10 +108,11 @@ theorem IsIrreducible.finrank_eq_one_of_forall_exists_apply_eq_smul {ρ : Repres
   rw [← toSubmodule_lineSubrepresentation ρ v hv, hline, Subrepresentation.toSubmodule_top]
 
 omit ρ in
-/-- **An irreducible representation in which the generators have a common eigenvector is a
-line.** If a nonzero vector `v` is an eigenvector of `ρ s` for every `s` in a set generating the
-monoid `G`, it is an eigenvector of every `ρ g`, since the elements having `v` as an eigenvector
-form a submonoid (`Representation.IsIrreducible.finrank_eq_one_of_forall_exists_apply_eq_smul`). -/
+/-- *An irreducible representation in which the generators have a common eigenvector is a line.* If
+a nonzero vector {lean}`v` is an eigenvector of $`\rho s` for every $`s` in a set generating the
+monoid {lean}`G`, it is an eigenvector of every $`\rho g`, since the elements having {lean}`v` as an
+eigenvector form a submonoid
+({name}`Representation.IsIrreducible.finrank_eq_one_of_forall_exists_apply_eq_smul`). -/
 theorem IsIrreducible.finrank_eq_one_of_mclosure_eq_top {ρ : Representation k G V}
     (h : ρ.IsIrreducible) {S : Set G} (hS : Submonoid.closure S = ⊤) {v : V} (hv0 : v ≠ 0)
     (hv : ∀ s ∈ S, ∃ c : k, ρ s v = c • v) : finrank k V = 1 := by
@@ -119,10 +125,11 @@ theorem IsIrreducible.finrank_eq_one_of_mclosure_eq_top {ρ : Representation k G
   exact h.finrank_eq_one_of_forall_exists_apply_eq_smul hv0 fun g ↦
     (Submonoid.closure_le (S := M)).2 hv (hS ▸ Submonoid.mem_top g)
 
-/-- **An irreducible representation in which the group generators have a common eigenvector is a
-line.** If a nonzero vector `v` is an eigenvector of `ρ s` for every `s` in a set `S` generating
-the group `H`, the subgroup `ρ.eigenSubgroup v` contains `S`, hence is everything
-(`Representation.IsIrreducible.finrank_eq_one_of_forall_exists_apply_eq_smul`). -/
+/-- *An irreducible representation in which the group generators have a common eigenvector is a
+line.* If a nonzero vector {lean}`v` is an eigenvector of $`\rho s` for every $`s` in a set
+{lean}`S` generating the group {lean}`H`, the subgroup {lean}`ρ.eigenSubgroup v` contains {lean}`S`,
+hence is everything
+({name}`Representation.IsIrreducible.finrank_eq_one_of_forall_exists_apply_eq_smul`). -/
 theorem IsIrreducible.finrank_eq_one_of_closure_eq_top {H : Type*} [Group H]
     {ρ : Representation k H V} (h : ρ.IsIrreducible) {S : Set H} (hS : Subgroup.closure S = ⊤)
     {v : V} (hv0 : v ≠ 0) (hv : ∀ s ∈ S, ∃ c : k, ρ s v = c • v) : finrank k V = 1 := by
@@ -131,7 +138,7 @@ theorem IsIrreducible.finrank_eq_one_of_closure_eq_top {H : Type*} [Group H]
   exact h.finrank_eq_one_of_forall_exists_apply_eq_smul hv0 fun g ↦
     ρ.mem_eigenSubgroup_iff_exists_smul.1 (hle (hS ▸ Subgroup.mem_top g))
 
-/-- **A representation spanned by common eigenvectors is semisimple**: it is the sum of the lines
+/-- *A representation spanned by common eigenvectors is semisimple*: it is the sum of the lines
 through them, which are irreducible subrepresentations. -/
 theorem isSemisimpleRepresentation_of_span_eq_top {S : Set V}
     (hS : ∀ v ∈ S, ∀ g, ∃ c : k, ρ g v = c • v) (hspan : Submodule.span k S = ⊤) :
@@ -150,7 +157,7 @@ theorem isSemisimpleRepresentation_of_span_eq_top {S : Set V}
 
 variable [IsMulCommutative G] [IsAlgClosed k] [FiniteDimensional k V]
 
-/-- **A semisimple representation of a commutative monoid is spanned by common eigenvectors**,
+/-- *A semisimple representation of a commutative monoid is spanned by common eigenvectors*,
 over an algebraically closed field and in finite dimension: its irreducible subrepresentations are
 lines. -/
 theorem span_setOf_forall_apply_eq_smul_eq_top [ρ.IsSemisimpleRepresentation] :
@@ -167,9 +174,9 @@ theorem span_setOf_forall_apply_eq_smul_eq_top [ρ.IsSemisimpleRepresentation] :
     Submodule.coe_smul] at h
   exact ⟨c, h⟩
 
-/-- **An eigenbasis of a semisimple representation of a commutative monoid**, over an
+/-- *An eigenbasis of a semisimple representation of a commutative monoid*, over an
 algebraically closed field and in finite dimension: a basis of common eigenvectors of the
-operators `ρ g`. -/
+operators $`\rho g`. -/
 theorem exists_basis_forall_apply_eq_smul [ρ.IsSemisimpleRepresentation] :
     ∃ (s : Set V) (b : Basis s k V), ∀ i g, ∃ c : k, ρ g (b i) = c • b i :=
   ⟨_, Basis.ofSpan (span_setOf_forall_apply_eq_smul_eq_top ρ).ge,

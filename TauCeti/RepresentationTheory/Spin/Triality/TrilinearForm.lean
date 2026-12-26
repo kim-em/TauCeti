@@ -7,13 +7,16 @@ module
 
 public import TauCeti.Algebra.Lie.D4.Tripled.TrilinearForm
 public import TauCeti.RepresentationTheory.Spin.Triality.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The trilinear form on the concrete type-D4 modules
 
 The standard split vector module and the two half-spin modules in four polarization coordinates
 carry a distinguished trilinear form. This file transports the integral coordinate form on the
-tripled type-`D₄` weight table through the concrete vector and half-spin coordinate equivalences.
+tripled type-$`D_4` weight table through the concrete vector and half-spin coordinate equivalences.
 
 The transported form is nonzero, is cyclic under the concrete triality intertwiners, and is
 invariant under the diagonal infinitesimal action of every positive, negative, and Cartan
@@ -22,20 +25,23 @@ normalization.
 
 ## Main declarations
 
-* `SpinPolarizationData.d4TrialityTrilinearForm`: the bundled trilinear form on the vector,
-  odd half-spin, and even half-spin modules.
-* `SpinPolarizationData.d4TrialityTrilinearForm_ne_zero`: the transported form is nonzero.
-* `SpinPolarizationData.d4TrialityTrilinearForm_cyclic`: the form is preserved by cyclically
-  applying the three concrete triality intertwiners.
-* The three `d4TrialityTrilinearForm_serreE_invariant`,
-  `d4TrialityTrilinearForm_serreF_invariant`, and
-  `d4TrialityTrilinearForm_serreH_invariant` theorems: infinitesimal invariance under the
-  Chevalley generators.
+* {forward (full := TauCeti.SpinPolarizationData.d4TrialityTrilinearForm)}`SpinPolarizationData.d4TrialityTrilinearForm`:
+  the bundled trilinear form on the vector, odd half-spin, and even half-spin modules.
+* {forward (full := TauCeti.SpinPolarizationData.d4TrialityTrilinearForm_ne_zero)}`SpinPolarizationData.d4TrialityTrilinearForm_ne_zero`:
+  the transported form is nonzero.
+* {forward (full := TauCeti.SpinPolarizationData.d4TrialityTrilinearForm_cyclic)}`SpinPolarizationData.d4TrialityTrilinearForm_cyclic`:
+  the form is preserved by cyclically applying the three concrete triality intertwiners.
+* The three
+  {forward (full := TauCeti.SpinPolarizationData.d4TrialityTrilinearForm_serreE_invariant)}`d4TrialityTrilinearForm_serreE_invariant`,
+  {forward (full := TauCeti.SpinPolarizationData.d4TrialityTrilinearForm_serreF_invariant)}`d4TrialityTrilinearForm_serreF_invariant`,
+  and
+  {forward (full := TauCeti.SpinPolarizationData.d4TrialityTrilinearForm_serreH_invariant)}`d4TrialityTrilinearForm_serreH_invariant`
+  theorems: infinitesimal invariance under the Chevalley generators.
 
 ## References
 
-* J. F. Adams, *Lectures on Exceptional Lie Groups*, Chapter 3.
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, Lecture 20.
+* J. F. Adams, _Lectures on Exceptional Lie Groups_, Chapter 3.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, Lecture 20.
 -/
 
 open scoped Matrix

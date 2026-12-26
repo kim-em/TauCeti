@@ -21,55 +21,72 @@ import TauCeti.RepresentationTheory.Smooth.Iwahori.QuadraticRelation
 import TauCeti.RepresentationTheory.Smooth.Iwahori.SwapAverage
 import TauCeti.RepresentationTheory.Smooth.UOperator.Iwahori
 import TauCeti.RingTheory.Valuation.ValuationSubring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Adjacent-swap exponents on the kernel of a pro-`p` Iwahori exponent
+# Adjacent-swap exponents on the kernel of a pro-$`p` Iwahori exponent
 
-Let `K` be a valued field with valuation subring `𝒪 := (Valued.v (R := K)).valuationSubring`, let
-`m` be a finite linearly ordered index type, let `I₁ ⊆ GL_m(K)` be the image of the pro-`p` Iwahori
-subgroup `TauCeti.iwahoriOne m 𝒪` (assumed compact with invertible pro-order over a commutative
-ring `R`), and let `ρ` be a smooth `R`-linear representation of `GL_m(K)` on `V`.
+Let $`K` be a valued field with valuation subring
+$`\mathcal{O} := \operatorname{valuationSubring}(v)`, let $`m` be a finite linearly ordered index
+type, let $`I_1 \subseteq \operatorname{GL}_m(K)` be the image of the pro-$`p` Iwahori subgroup
+$`\operatorname{iwahoriOne}(m, \mathcal{O})` ({name}`TauCeti.iwahoriOne`) (assumed compact with
+invertible pro-order over a commutative ring $`R`), and let $`\rho` be a smooth $`R`-linear
+representation of $`\operatorname{GL}_m(K)` on $`V`.
 
-Given adjacent indices `a ⋖ b`, the simple reflection `s = TauCeti.permutationGL (Equiv.swap a b)`,
-and an exponent `ℓ : V →ₗ[R] W` for `I₁` and the dominant diagonal submonoid `T⁺` whose character
-agrees on `T⁺` with `ξ' : (m → Kˣ) →* R`, this file establishes:
+Given adjacent indices $`a \lessdot b`, the simple reflection
+$`s = \operatorname{permutationGL}(\operatorname{swap}(a, b))` ({name}`TauCeti.permutationGL`,
+{name}`Equiv.swap`), and an exponent $`\mathcal{l}` (an $`R`-linear map from $`V` to $`W`) for
+$`I_1` and the dominant diagonal submonoid $`T^+` whose character agrees on $`T^+` with $`\xi'` (a
+monoid homomorphism from $`m \to K^\times` to $`R`), this file establishes:
 
-* `Representation.IsExponent.map_apply_permutationGL_swap_diagGL`: moving a dominant diagonal
-  matrix `GeneralLinearGroup.diagonal t` past `permutationGL (Equiv.swap a b)` pulls out
-  `ξ' (t ∘ swap a b)` on
-  `V^{I₁}` whenever any element of valuation `< 1` absorbs the valuation drop from `t b` to `t a`.
-* `Representation.IsExponent.map_apply_permutationGL_swap_uOperator_of_valuation_eq`: for any
-  value group `Γ₀`, dominant `t : m → Kˣ` with `Valued.v (t a) = Valued.v (t b)`, and `z ∈ V^{I₁}`,
-  `ℓ (ρ s (U_t z)) = ξ' (t ∘ swap a b) • ℓ (ρ s z)`.
-* `Representation.IsExponent.card_residueField_nsmul_apply_permutationGL_swap_uOperator_step`:
-  when `Γ₀ = ℤᵐ⁰` and `Valued.v (ϖ : K) = exp (-1)`, the quadratic relation at the step cocharacter
-  `TauCeti.stepTorus ϖ b`.
-* `Representation.IsExponent.map_apply_permutationGL_swap_uOperator_step_of_map_eq_zero`,
-  `Representation.IsExponent.map_apply_permutationGL_swap_uOperator_of_map_eq_zero`,
-  `Representation.IsExponent.map_apply_permutationGL_swap_smoothAverage_of_map_eq_zero`, and
-  `Representation.IsExponent.map_apply_permutationGL_swap_smoothAverage_normalizedTorusChar`:
-  on `V^{I₁} ∩ ker ℓ`, `ℓ ∘ ρ s` (and `ℓ ∘ ρ s ∘ e_{I₁}` on `ker ℓ`) is an eigenfunctional of `U_t`
-  for every dominant `t`, with swapped character `ξ_swap t = ξ' (t ∘ swap a b) * δ (t a / t b)`.
-* `Representation.IsExponent.comp_permutationGL_swap_smoothAverage_sub_smul` and
-  `Representation.IsExponent.comp_permutationGL_swap_normalizedTorusChar_sub_smul`: composing
-  `ℓ ∘ ρ s ∘ e_{I₁}` with `ρ (GeneralLinearGroup.diagonal w₀) ∘ e_{I₁} - ξ' w₀ • id` yields a
-  functional satisfying
-  `Representation.IsExponent` for `ξ_swap` (in particular for
-  `TauCeti.normalizedTorusChar δ (θ ∘ Equiv.swap a b)`).
+* {forward}`Representation.IsExponent.map_apply_permutationGL_swap_diagGL`: moving a dominant
+  diagonal matrix {name (full := Matrix.GeneralLinearGroup.diagonal)}`GeneralLinearGroup.diagonal`
+  of $`t` past {name (full := TauCeti.permutationGL)}`permutationGL` applied to {name}`Equiv.swap`
+  of $`a` and $`b` pulls out $`\xi'(t \circ \operatorname{swap}(a, b))` on $`V^{I_1}` whenever any
+  element of valuation $`< 1` absorbs the valuation drop from $`t(b)` to $`t(a)`.
+* {forward}`Representation.IsExponent.map_apply_permutationGL_swap_uOperator_of_valuation_eq`: for
+  any value group $`\Gamma_0`, dominant $`t : m \to K^x` with {name}`Valued.v` of $`t(a)` equal to
+  {name}`Valued.v` of $`t(b)` (that is, $`v(t(a)) = v(t(b))`), and $`z \in V^{I_1}`,
+  $`\mathcal{l}(\rho(s, U_t(z))) = \xi'(t \circ \operatorname{swap}(a, b)) \cdot \mathcal{l}(\rho(s, z))`.
+* {forward}`Representation.IsExponent.card_residueField_nsmul_apply_permutationGL_swap_uOperator_step`:
+  when $`\Gamma_0 = \mathbb{Z}^{m0}` and $`v(\varpi) = \exp(-1)`, the quadratic relation at the step
+  cocharacter $`\operatorname{stepTorus}(\varpi, b)` ({name}`TauCeti.stepTorus`).
+* {forward}`Representation.IsExponent.map_apply_permutationGL_swap_uOperator_step_of_map_eq_zero`,
+  {forward}`Representation.IsExponent.map_apply_permutationGL_swap_uOperator_of_map_eq_zero`,
+  {forward}`Representation.IsExponent.map_apply_permutationGL_swap_smoothAverage_of_map_eq_zero`,
+  and
+  {forward}`Representation.IsExponent.map_apply_permutationGL_swap_smoothAverage_normalizedTorusChar`:
+  on $`V^{I_1} \cap \ker \mathcal{l}`, $`\mathcal{l} \circ \rho s` (and
+  $`\mathcal{l} \circ \rho s \circ e_{I_1}` on $`\ker \mathcal{l}`) is an eigenfunctional of $`U_t`
+  for every dominant $`t`, with swapped character
+  $`\xi_{\mathrm{swap}}(t) = \xi'(t \circ \operatorname{swap}(a, b)) \cdot \delta(t(a) / t(b))`.
+* {forward}`Representation.IsExponent.comp_permutationGL_swap_smoothAverage_sub_smul` and
+  {forward}`Representation.IsExponent.comp_permutationGL_swap_normalizedTorusChar_sub_smul`:
+  composing $`\mathcal{l} \circ \rho s \circ e_{I_1}` with
+  $`\rho(\operatorname{diag}(w_0)) \circ e_{I_1} - \xi'(w_0) \cdot \operatorname{id}` yields a
+  functional satisfying {name}`Representation.IsExponent` for $`\xi_{\mathrm{swap}}` (in particular
+  for $`\operatorname{normalizedTorusChar}(\delta, \theta \circ \operatorname{swap}(a, b))`
+  ({name}`TauCeti.normalizedTorusChar`)).
 
 ## References
 
-* J. Bernstein and A. Zelevinsky, *Induced representations of reductive `p`-adic groups. I*,
-  Ann. Sci. Éc. Norm. Supér. (4) **10** (1977), 441–472.
-* W. Casselman, *Introduction to the theory of admissible representations of `p`-adic reductive
+* J. Bernstein and A. Zelevinsky, _Induced representations of reductive $`p`-adic groups. I_,
+  Ann. Sci. Éc. Norm. Supér. (4) *10* (1977), 441–472.
+* W. Casselman, *Introduction to the theory of admissible representations of $`p`-adic reductive
   groups* (unpublished notes, 1995).
-* Adapted from grh-lean
-  (https://github.com/lsernau/grh-lean at commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-  Apache 2.0, Copyright 2026 Anthropic PBC), `src/Lib/LocalGL/Iwahori/SortedExponents.lean`
-  (`New.transvectionGL_apply_diagGL_compactMean`, `New.IsExponent.quadratic_relation_stepTorus`,
-  `New.IsExponent.swap_compactMean_apply_diagGL_of_apply_eq_zero`, and the swapped-exponent
-  construction in `New.IsExponent.exists_sorted`), generalized from `GL (Fin N)` over `ℂ` to
-  any finite linearly ordered index type `m`, any commutative ring `R`, and any `R`-module `W`.
+* Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic
+  PBC),
+  [src/Lib/LocalGL/Iwahori/SortedExponents.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/src/Lib/LocalGL/Iwahori/SortedExponents.lean)
+  (the source's lemma moving a transvection past a diagonal compact mean, the source's quadratic
+  relation at the step torus, the source's vanishing lemma for the swapped compact mean, and the
+  swapped-exponent construction in the source's sorted-exponent existence theorem), generalized from
+  {forward_lean}`GL (Fin N)` over $`\mathbb{C}` to any finite linearly ordered index type $`m`, any
+  commutative ring $`R`, and any $`R`-module $`W`.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -91,10 +108,11 @@ variable {R K Γ₀ V W m : Type*} [CommRing R] [Field K] [LinearOrderedCommGrou
   {ξ : (Valued.v (R := K)).valuationSubring.valuation.dominantDiagSubmonoid m →* R}
   {ℓ : V →ₗ[R] W}
 
-/-- For adjacent indices `a ⋖ b`, a dominant `t : m → Kˣ` whose valuation drop from `t b` to `t a`
-is absorbed by any element of valuation `< 1`, and `z ∈ V^{I₁}`, moving
-`GeneralLinearGroup.diagonal t` past
-`permutationGL (Equiv.swap a b)` pulls out `ξ' (t ∘ Equiv.swap a b)`. -/
+/-- For adjacent indices {lean}`a ⋖ b`, a dominant $`t : m \to K^x` whose valuation drop from
+{lean}`t b` to {lean}`t a` is absorbed by any element of valuation $`< 1`, and $`z \in V^{I_1}`,
+moving {lean}`GeneralLinearGroup.diagonal t` past
+{name (full := TauCeti.permutationGL)}`permutationGL` applied to {name}`Equiv.swap` of $`a` and $`b`
+pulls out {lean}`ξ' (t ∘ Equiv.swap a b)`. -/
 theorem IsExponent.map_apply_permutationGL_swap_diagGL
     {ξ' : (m → Kˣ) →* R}
     (hξ : ∀ (t : m → Kˣ)
@@ -131,9 +149,12 @@ theorem IsExponent.map_apply_permutationGL_swap_diagGL
     rw [← map_mul]
     exact heq.le_iff_le.mp (by rw [map_mul]; exact hdrop x (heq.lt_one_iff_lt_one.mpr hx))
 
-/-- For adjacent indices `a ⋖ b`, a dominant `t : m → Kˣ` with `Valued.v (t a) = Valued.v (t b)`,
-and `z ∈ V^{I₁}`, the pro-`p` Iwahori average in `U_t` drops out under `ℓ ∘ ρ (swap a b)`,
-giving `ℓ (ρ s (U_t z)) = ξ' (t ∘ swap a b) • ℓ (ρ s z)`. -/
+/-- For adjacent indices {lean}`a ⋖ b`, a dominant $`t : m \to K^x` with {name}`Valued.v` of $`t(a)`
+equal to {name}`Valued.v` of $`t(b)` (that is, $`v(t(a)) = v(t(b))`), and $`z \in V^{I_1}`, the
+pro-$`p` Iwahori average in $`U_t` drops out under
+$`\mathcal{l} \circ \rho(\operatorname{swap}(a, b))`, giving
+$`\mathcal{l}(\rho(s, U_t(z))) = \xi'(t \circ \operatorname{swap}(a, b)) \cdot \mathcal{l}(\rho(s, z))`.
+-/
 theorem IsExponent.map_apply_permutationGL_swap_uOperator_of_valuation_eq
     {ξ' : (m → Kˣ) →* R}
     (hξ : ∀ (t : m → Kˣ)
@@ -184,8 +205,8 @@ variable {R K V W m : Type*} [CommRing R] [Field K]
   {ξ : (Valued.v (R := K)).valuationSubring.valuation.dominantDiagSubmonoid m →* R}
   {ℓ : V →ₗ[R] W}
 
-/-- The Iwahori–Hecke quadratic relation for an exponent `ℓ` at the step cocharacter
-`TauCeti.stepTorus ϖ b` attached to `a ⋖ b`, on `z ∈ V^{I₁}`. -/
+/-- The Iwahori–Hecke quadratic relation for an exponent {lean}`ℓ` at the step cocharacter
+{lean}`TauCeti.stepTorus ϖ b` attached to {lean}`a ⋖ b`, on $`z \in V^{I_1}`. -/
 theorem IsExponent.card_residueField_nsmul_apply_permutationGL_swap_uOperator_step
     {ξ' : (m → Kˣ) →* R}
     (hξ : ∀ (t : m → Kˣ)
@@ -234,8 +255,9 @@ theorem IsExponent.card_residueField_nsmul_apply_permutationGL_swap_uOperator_st
     exact TauCeti.lt_one_iff_le_exp_neg_one.mp hx
   rw [uOperator_apply, hquad, hmon]
 
-/-- Single step-cocharacter eigenvalue on `V^{I₁} ∩ ker ℓ`: for `w = TauCeti.stepTorus ϖ b`,
-`ℓ (ρ s (U_w z)) = ξ_swap w • ℓ (ρ s z)`. -/
+/-- Single step-cocharacter eigenvalue on $`V^{I_1} \cap \ker \mathcal{l}`: for $`w` =
+{lean}`TauCeti.stepTorus ϖ b`,
+$`\mathcal{l}(\rho(s, U_w(z))) = \xi_{\mathrm{swap}}(w) \cdot \mathcal{l}(\rho(s, z))`. -/
 theorem IsExponent.map_apply_permutationGL_swap_uOperator_step_of_map_eq_zero
     {ξ' ξ_swap : (m → Kˣ) →* R} {δ : Kˣ →* R}
     (hξ : ∀ (t : m → Kˣ)
@@ -285,8 +307,9 @@ theorem IsExponent.map_apply_permutationGL_swap_uOperator_step_of_map_eq_zero
   rw [hswap (TauCeti.stepTorus ϖ b), hdiv, mul_comm, mul_smul]
   exact hmul
 
-/-- On `V^{I₁} ∩ ker ℓ`, `ℓ ∘ ρ (permutationGL (Equiv.swap a b))` is an eigenfunctional of `U_t`
-for every dominant `t : m → Kˣ`, with eigenvalue `ξ_swap t = ξ' (t ∘ swap a b) * δ (t a / t b)`. -/
+/-- On $`V^{I_1} \cap \ker \mathcal{l}`, {lean}`ℓ ∘ ρ (TauCeti.permutationGL (Equiv.swap a b))` is
+an eigenfunctional of $`U_t` for every dominant $`t : m \to K^x`, with eigenvalue
+$`\xi_{\mathrm{swap}}(t) = \xi'(t \circ \operatorname{swap}(a, b)) \cdot \delta(t(a) / t(b))`. -/
 theorem IsExponent.map_apply_permutationGL_swap_uOperator_of_map_eq_zero
     {ξ' ξ_swap : (m → Kˣ) →* R} {δ : Kˣ →* R}
     (hξ : ∀ (t : m → Kˣ)
@@ -340,9 +363,10 @@ theorem IsExponent.map_apply_permutationGL_swap_uOperator_of_map_eq_zero
       hℓ.map_apply_permutationGL_swap_uOperator_step_of_map_eq_zero hξ hϖ hab hswap hδ_unif
         hz_inv hz, smul_smul, ← map_mul]
 
-/-- On `ker ℓ`, the smoothed swapped functional
-`S = (ℓ ∘ₗ ρ (permutationGL (Equiv.swap a b))) ∘ₗ eI` is an eigenfunctional of `d ↦ ρ d ∘ₗ eI` for
-every `d ∈ dominantDiagSubmonoid m`, with eigenvalue `ξ_swap_dom d`. -/
+/-- On $`\ker \mathcal{l}`, the smoothed swapped functional
+$`S = (\mathcal{l} \circ \rho(\operatorname{permutationGL}(\operatorname{swap}(a, b)))) \circ e_I`
+is an eigenfunctional of $`d \mapsto \rho(d) \circ e_I` for every
+$`d \in \operatorname{dominantDiagSubmonoid}(m)`, with eigenvalue {lean}`ξ_swap_dom d`. -/
 theorem IsExponent.map_apply_permutationGL_swap_smoothAverage_of_map_eq_zero
     {ξ' ξ_swap : (m → Kˣ) →* R} {δ : Kˣ →* R}
     (hξ : ∀ (t : m → Kˣ)
@@ -385,8 +409,8 @@ theorem IsExponent.map_apply_permutationGL_swap_smoothAverage_of_map_eq_zero
       (smoothAverage_apply_mem_invariants (ρ.comp I₁.subtype) hI z) hker
 
 /-- Specialization of
-`IsExponent.map_apply_permutationGL_swap_smoothAverage_of_map_eq_zero` to the
-modulus-normalized torus character `TauCeti.normalizedTorusChar δ θ`. -/
+{name}`IsExponent.map_apply_permutationGL_swap_smoothAverage_of_map_eq_zero` to the
+modulus-normalized torus character {lean}`TauCeti.normalizedTorusChar δ θ`. -/
 theorem IsExponent.map_apply_permutationGL_swap_smoothAverage_normalizedTorusChar
     (δ : Kˣ →* Rˣ) (θ : m → Kˣ →* Rˣ)
     (hξ : ∀ (t : m → Kˣ)
@@ -424,11 +448,13 @@ theorem IsExponent.map_apply_permutationGL_swap_smoothAverage_normalizedTorusCha
     (fun u hu ↦ by simp [hδ_one u hu])
     hδ_unif ξ_swap_dom hξ_swap d hz
 
-/-- Composing `ℓ ∘ ρ (permutationGL (Equiv.swap a b)) ∘ e_{I₁}` with the operator
-`ρ (GeneralLinearGroup.diagonal w₀) ∘ e_{I₁} - ξ' w₀ • id` (for any dominant `w₀ : m → Kˣ`), which
-`e_{I₁}` sends into
-`ker ℓ`, produces a functional satisfying `Representation.IsExponent` for the swapped character
-`ξ_swap` (the resulting functional may be zero; nonvanishing is proved separately). -/
+/-- Composing
+$`\mathcal{l} \circ \rho(\operatorname{permutationGL}(\operatorname{swap}(a, b))) \circ e_{I_1}`
+with the operator
+$`\rho(\operatorname{diag}(w_0)) \circ e_{I_1} - \xi'(w_0) \cdot \operatorname{id}` (for any
+dominant $`w_0 : m \to K^x`), which $`e_{I_1}` sends into $`\ker \mathcal{l}`, produces a functional
+satisfying {name}`Representation.IsExponent` for the swapped character {lean}`ξ_swap` (the resulting
+functional may be zero; nonvanishing is proved separately). -/
 theorem IsExponent.comp_permutationGL_swap_smoothAverage_sub_smul
     {ξ' ξ_swap : (m → Kˣ) →* R} {δ : Kˣ →* R}
     (hξ : ∀ (t : m → Kˣ)
@@ -470,8 +496,8 @@ theorem IsExponent.comp_permutationGL_swap_smoothAverage_sub_smul
       hξ hϖ hab hswap hδ_one hδ_unif ξ_swap_dom hξ_swap d hz)
     w₀' (fun d _ hv ↦ uOperator_comm_iwahori ρ hI w₀' d hv)
 
-/-- Specialization of `IsExponent.comp_permutationGL_swap_smoothAverage_sub_smul` to the
-modulus-normalized torus character `TauCeti.normalizedTorusChar δ θ`. -/
+/-- Specialization of {name}`IsExponent.comp_permutationGL_swap_smoothAverage_sub_smul` to the
+modulus-normalized torus character {lean}`TauCeti.normalizedTorusChar δ θ`. -/
 theorem IsExponent.comp_permutationGL_swap_normalizedTorusChar_sub_smul
     (δ : Kˣ →* Rˣ) (θ : m → Kˣ →* Rˣ)
     (hξ : ∀ (t : m → Kˣ)

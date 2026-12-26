@@ -10,15 +10,18 @@ public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import Mathlib.RingTheory.TwoSidedIdeal.Kernel
 public import Mathlib.RingTheory.TwoSidedIdeal.Operations
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.PathAlgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The zigzag relations and their quadratic presentation
 
-The zigzag algebra of a simple graph `G` is the path algebra of the doubled quiver
-`TauCeti.DoubledQuiver G` modulo the *uniform* relation family: every length-two path whose
-endpoints differ, the difference of any two length-two backtracks based at one vertex, and every
-path of length at least three. This file introduces those relators, the two-sided ideal they span,
-and the resulting quotient algebra with its universal property.
+The zigzag algebra of a simple graph $`G` is the path algebra of the doubled quiver
+{forward_lean}`TauCeti.DoubledQuiver G` modulo the _uniform_ relation family: every length-two path
+whose endpoints differ, the difference of any two length-two backtracks based at one vertex, and
+every path of length at least three. This file introduces those relators, the two-sided ideal they
+span, and the resulting quotient algebra with its universal property.
 
 The long-path generators are convenient rather than necessary: the main result below shows that
 for a connected graph with at least three vertices they are already consequences of the two
@@ -29,33 +32,33 @@ independence lets that backtrack be moved onto any incident edge, and connectedn
 three vertices produces a third vertex adjacent to one of the two vertices involved; moving the
 backtrack there exposes a length-two subpath with distinct endpoints.
 
-The one-vertex graph uses a separate dual-numbers presentation rather than a relation quotient.
-The two-vertex graph `A₂` uses the uniform quotient, which over a field is radical-cube-zero rather
+The one-vertex graph uses a separate dual-numbers presentation rather than a relation quotient. The
+two-vertex graph $`A_2` uses the uniform quotient, which over a field is radical-cube-zero rather
 than quadratic. The relators and their ideals are defined over any ring, including for infinite
 graphs. The quotient algebra and its universal property use a commutative coefficient ring and
 finitely many vertices.
 
 ## Main definitions
 
-* `TauCeti.IsQuadraticZigzagRelator`: the two quadratic relation families.
-* `TauCeti.IsZigzagRelator`: the uniform relation family, adding the long paths.
-* `TauCeti.zigzagIdeal` and `TauCeti.quadraticZigzagIdeal`: the two-sided ideals they span, with
-  named unfolding lemmas for callers that reason about the spans.
-* `TauCeti.nonisolatedZigzagQuotient`: the relation quotient, with quotient map
-  `TauCeti.zigzagMk` and universal property `TauCeti.zigzagLift`.
+* {forward}`TauCeti.IsQuadraticZigzagRelator`: the two quadratic relation families.
+* {forward}`TauCeti.IsZigzagRelator`: the uniform relation family, adding the long paths.
+* {forward}`TauCeti.zigzagIdeal` and {forward}`TauCeti.quadraticZigzagIdeal`: the two-sided ideals
+  they span, with named unfolding lemmas for callers that reason about the spans.
+* {forward}`TauCeti.nonisolatedZigzagQuotient`: the relation quotient, with quotient map
+  {forward}`TauCeti.zigzagMk` and universal property {forward}`TauCeti.zigzagLift`.
 
 ## Main results
 
-* `TauCeti.zigzagIdeal_eq_quadraticZigzagIdeal`: for a connected graph with at least three
+* {forward}`TauCeti.zigzagIdeal_eq_quadraticZigzagIdeal`: for a connected graph with at least three
   vertices the long-path generators are redundant.
-* `TauCeti.zigzagLiftOfQuadratic`: consequently an algebra map killing the quadratic relators
-  factors through the zigzag quotient.
-* `TauCeti.zigzagMk_ofPath_eq_zero_of_ne`, `TauCeti.zigzagMk_backtrackElem_eq` and
-  `TauCeti.zigzagMk_ofPath_eq_zero_of_three_le`: the defining relations in the quotient.
+* {forward}`TauCeti.zigzagLiftOfQuadratic`: consequently an algebra map killing the quadratic
+  relators factors through the zigzag quotient.
+* {forward}`TauCeti.zigzagMk_ofPath_eq_zero_of_ne`, {forward}`TauCeti.zigzagMk_backtrackElem_eq` and
+  {forward}`TauCeti.zigzagMk_ofPath_eq_zero_of_three_le`: the defining relations in the quotient.
 
 ## References
 
-See Huerfano--Khovanov, *A category for the adjoint representation*, Section 3.
+See Huerfano--Khovanov, _A category for the adjoint representation_, Section 3.
 -/
 
 public section
@@ -72,7 +75,7 @@ section Relations
 
 /-- The quadratic zigzag relators of a simple graph: the length-two paths whose endpoints differ,
 and the differences of two length-two paths returning to a common source. By
-`TauCeti.DoubledQuiver.exists_eq_backtrackPath` the latter are exactly the differences of two
+{name}`TauCeti.DoubledQuiver.exists_eq_backtrackPath` the latter are exactly the differences of two
 backtracks based at one vertex. -/
 inductive IsQuadraticZigzagRelator (k : Type w) [Ring k] {V : Type u} (G : SimpleGraph V) :
     pathAlgebra k (DoubledQuiver G) → Prop
@@ -84,7 +87,7 @@ inductive IsQuadraticZigzagRelator (k : Type w) [Ring k] {V : Type u} (G : Simpl
 
 /-- The uniform zigzag relators of a simple graph: the quadratic relators together with every path
 of length at least three. The long generators impose the same path-length cutoff for every graph,
-including the two-vertex graph `A₂` where they are not consequences of the quadratic relators. -/
+including the two-vertex graph $`A_2` where they are not consequences of the quadratic relators. -/
 inductive IsZigzagRelator (k : Type w) [Ring k] {V : Type u} (G : SimpleGraph V) :
     pathAlgebra k (DoubledQuiver G) → Prop
   | quadratic {x : pathAlgebra k (DoubledQuiver G)} (h : IsQuadraticZigzagRelator k G x) :
@@ -173,8 +176,8 @@ private theorem backtrackElem_mul_mem_of_mem {a : pathAlgebra k (DoubledQuiver G
 
 /-! ### The redundancy of the long relators -/
 
-/-- The heart of the redundancy theorem: an oriented edge out of `i` followed by a backtrack at `i`
-lies in the quadratic ideal. -/
+/-- The heart of the redundancy theorem: an oriented edge out of {lean}`i` followed by a backtrack
+at {lean}`i` lies in the quadratic ideal. -/
 private theorem ofArrow_mul_backtrackElem_mem (hconn : G.Connected)
     (hcard : (3 : Cardinal) ≤ Cardinal.mk V) {i j m : V} (hj : G.Adj i j) (hm : G.Adj i m) :
     (ofArrow (arrow G hm) * backtrackElem G k hj : pathAlgebra k (DoubledQuiver G))
@@ -246,13 +249,13 @@ private theorem ofPath_mem_quadraticZigzagIdeal (hconn : G.Connected)
     · exact ofArrow_mul_ofPath_mem k G hconn hcard q (by omega) e
     · exact (quadraticZigzagIdeal k G).mul_mem_left _ _ (ih hge)
 
-/-- **The zigzag relations are quadratic.** For a connected graph with at least three vertices,
+/-- *The zigzag relations are quadratic.* For a connected graph with at least three vertices,
 finite or infinite, the long-path generators are consequences of the two quadratic families, so the
 uniform and the purely quadratic relation ideals agree.
 
-On the one-edge graph `A₂` the doubled quiver has no length-two path with distinct endpoints and
+On the one-edge graph $`A_2` the doubled quiver has no length-two path with distinct endpoints and
 only one backtrack at each vertex, so every quadratic relator is already zero and the quadratic
-ideal is `⊥`, while the uniform ideal kills the length-three paths. -/
+ideal is $`\bot`, while the uniform ideal kills the length-three paths. -/
 theorem zigzagIdeal_eq_quadraticZigzagIdeal (hconn : G.Connected)
     (hcard : (3 : Cardinal) ≤ Cardinal.mk V) : zigzagIdeal k G = quadraticZigzagIdeal k G := by
   refine le_antisymm ?_ (quadraticZigzagIdeal_le_zigzagIdeal k G)
@@ -274,7 +277,7 @@ variable (k : Type w) [CommRing k] {V : Type u} (G : SimpleGraph V) [Finite V]
 /-- The zigzag relation quotient of a simple graph: the path algebra of the doubled quiver modulo
 the uniform relation ideal.
 
-This is the algebra of a *connected graph with an edge*: on a graph with an isolated vertex it is
+This is the algebra of a _connected graph with an edge_: on a graph with an isolated vertex it is
 not the intended zigzag algebra, whose singleton components carry the dual numbers instead. The
 componentwise public definition is built from this quotient elsewhere. -/
 noncomputable abbrev nonisolatedZigzagQuotient : Type _ :=
@@ -346,7 +349,7 @@ theorem zigzagLift_zigzagMk (f : pathAlgebra k (DoubledQuiver G) →ₐ[k] B)
   rw [zigzagMk_apply, zigzagLift, Ideal.Quotient.liftₐ_apply]
   exact Ideal.Quotient.lift_mk _ _ _
 
-/-- The lift is the unique algebra map whose composite with the quotient map is `f`. -/
+/-- The lift is the unique algebra map whose composite with the quotient map is {lean}`f`. -/
 theorem zigzagLift_unique (f : pathAlgebra k (DoubledQuiver G) →ₐ[k] B)
     (hf : ∀ x, IsZigzagRelator k G x → f x = 0)
     (g : nonisolatedZigzagQuotient k G →ₐ[k] B)
@@ -384,7 +387,8 @@ theorem zigzagLiftOfQuadratic_zigzagMk (hconn : G.Connected)
     zigzagLiftOfQuadratic k G hconn hcard f hf (zigzagMk k G x) = f x := by
   rw [zigzagLiftOfQuadratic, zigzagLift_zigzagMk]
 
-/-- The quadratic lift is the unique algebra map whose composite with the quotient map is `f`. -/
+/-- The quadratic lift is the unique algebra map whose composite with the quotient map is {lean}`f`.
+-/
 theorem zigzagLiftOfQuadratic_unique (hconn : G.Connected)
     (hcard : (3 : Cardinal) ≤ Cardinal.mk V) (f : pathAlgebra k (DoubledQuiver G) →ₐ[k] B)
     (hf : ∀ x, IsQuadraticZigzagRelator k G x → f x = 0)

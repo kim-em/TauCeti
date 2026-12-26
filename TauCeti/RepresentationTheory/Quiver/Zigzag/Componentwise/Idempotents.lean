@@ -9,6 +9,8 @@ public import TauCeti.RepresentationTheory.Quiver.Zigzag.Componentwise.Corner.Ba
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Componentwise.Grading
 public import Mathlib.RingTheory.Idempotents
 
+set_option doc.verso true
+
 /-!
 # Homogeneous vertex idempotents of the componentwise zigzag algebra
 

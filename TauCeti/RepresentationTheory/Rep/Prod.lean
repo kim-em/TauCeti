@@ -7,10 +7,12 @@ module
 
 public import Mathlib.RepresentationTheory.Rep.Basic
 
-/-!
-# Projections of the concrete product comparison in `Rep`
+set_option doc.verso true
 
-The comparison `Rep.prodIsoProduct` identifies the componentwise product action with the
+/-!
+# Projections of the concrete product comparison in {name}`Rep`
+
+The comparison {name}`Rep.prodIsoProduct` identifies the componentwise product action with the
 categorical product. These projection formulas characterize both directions without unfolding
 the chosen categorical limit, and support product comparisons in finite representation categories.
 -/

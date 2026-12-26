@@ -9,22 +9,25 @@ public import TauCeti.RepresentationTheory.Spin.Polarization.TypeD.KostantLattic
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.D.SpinWeight
 import TauCeti.LinearAlgebra.ExteriorAlgebra.Contraction
 
+set_option doc.verso true
+
 /-!
 # Simple root operators on the type-D spin basis
 
-A positive simple root operator sends a spin basis vector of simple-coroot weight `-1` to
+A positive simple root operator sends a spin basis vector of simple-coroot weight $`-1` to
 its reflected basis vector, with coefficient exactly one. A negative operator does the same at
-weight `1`; both operators vanish on the other weight lines. At a chain node this exchanges an
+weight $`1`; both operators vanish on the other weight lines. At a chain node this exchanges an
 occupied and an unoccupied coordinate, while at the fork node it creates or contracts the last
 two coordinates. The two exterior shuffle signs coincide, so their product is one.
 
 ## References
 
-* C. Chevalley, *The Algebraic Theory of Spinors*, Chapter II.
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, §20.2.
+* C. Chevalley, _The Algebraic Theory of Spinors_, Chapter II.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, §20.2.
 * The proof follows the creation and contraction calculations in
-  `TauCeti.TypeBSpinCarrier.exists_rep_rootGenerator_inl_exteriorBasis` and
-  `TauCeti.TypeBSpinCarrier.exists_rep_rootGenerator_inr_exteriorBasis`.
+  {name (scope := "TauCeti.Algebra.Lie.Orthogonal.TypeB.SpinCarrier.Basic")}`TauCeti.TypeBSpinCarrier.exists_rep_rootGenerator_inl_exteriorBasis`
+  and
+  {name (scope := "TauCeti.Algebra.Lie.Orthogonal.TypeB.SpinCarrier.Basic")}`TauCeti.TypeBSpinCarrier.exists_rep_rootGenerator_inr_exteriorBasis`.
 -/
 
 public section
@@ -161,8 +164,8 @@ private theorem forkLoweringShuffleSign (s : Finset (Fin n)) :
   rw [hfilter]
   exact Int.units_mul_self _
 
-/-- A positive simple-root operator carries a spin basis vector of simple-coroot weight `-1`
-to its simple reflection with coefficient exactly `1`. -/
+/-- A positive simple-root operator carries a spin basis vector of simple-coroot weight $`-1`
+to its simple reflection with coefficient exactly $`1`. -/
 theorem typeDSpinRep_serreE_exteriorBasis (i : Fin n) (s : Finset (Fin n))
     (hs : typeDSpinWeight s i = -1) :
     P.typeDSpinRep b hn
@@ -218,8 +221,8 @@ theorem typeDSpinRep_serreE_exteriorBasis (i : Fin n) (s : Finset (Fin n))
       simpa [p, q] using forkRaisingShuffleSign (hn := hn) s hmem.1
     rw [hsign, one_smul]
 
-/-- A negative simple-root operator carries a spin basis vector of simple-coroot weight `1`
-to its simple reflection with coefficient exactly `1`. -/
+/-- A negative simple-root operator carries a spin basis vector of simple-coroot weight $`1`
+to its simple reflection with coefficient exactly $`1`. -/
 theorem typeDSpinRep_serreF_exteriorBasis (i : Fin n) (s : Finset (Fin n))
     (hs : typeDSpinWeight s i = 1) :
     P.typeDSpinRep b hn
@@ -282,7 +285,7 @@ theorem typeDSpinRep_serreF_exteriorBasis (i : Fin n) (s : Finset (Fin n))
     all_goals norm_num
 
 /-- A positive simple-root operator kills a spin basis vector unless its simple-coroot weight
-is `-1`. -/
+is $`-1`. -/
 theorem typeDSpinRep_serreE_exteriorBasis_eq_zero (i : Fin n) (s : Finset (Fin n))
     (hs : typeDSpinWeight s i ≠ -1) :
     P.typeDSpinRep b hn
@@ -337,7 +340,7 @@ theorem typeDSpinRep_serreE_exteriorBasis_eq_zero (i : Fin n) (s : Finset (Fin n
     · simp [TauCeti.ExteriorAlgebra.ι_mul_basis, hq]
 
 /-- A negative simple-root operator kills a spin basis vector unless its simple-coroot weight
-is `1`. -/
+is $`1`. -/
 theorem typeDSpinRep_serreF_exteriorBasis_eq_zero (i : Fin n) (s : Finset (Fin n))
     (hs : typeDSpinWeight s i ≠ 1) :
     P.typeDSpinRep b hn

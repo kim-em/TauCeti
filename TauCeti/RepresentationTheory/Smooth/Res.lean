@@ -8,40 +8,47 @@ module
 public import Mathlib.RepresentationTheory.Rep.Res
 public import Mathlib.Topology.Algebra.ContinuousMonoidHom
 public import TauCeti.RepresentationTheory.Smooth.Category
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction of smooth representations
 
-Let `φ : H →ₜ* G` be a continuous homomorphism of topological groups. Restricting a
-representation of `G` along `φ` keeps its module and lets `h : H` act by `φ h`. The stabilizer of
-a vector for the restricted action is the preimage under `φ` of its stabilizer for `G`, so it is
-open when `G` acts smoothly (`Representation.IsSmooth.comp`). Hence Mathlib's restriction functor
-`Rep.resFunctor φ` restricts to a functor
-`SmoothRep.resFunctor A φ : SmoothRep A G ⥤ SmoothRep A H`, which leaves underlying modules and
-linear maps unchanged.
+Let $`\varphi` from $`H` to $`G` be a continuous homomorphism of topological groups. Restricting a
+representation of $`G` along $`\varphi` keeps its module and lets $`h : H` act by $`\varphi h`. The
+stabilizer of a vector for the restricted action is the preimage under $`\varphi` of its stabilizer
+for $`G`, so it is open when $`G` acts smoothly ({name}`Representation.IsSmooth.comp`). Hence
+Mathlib's restriction functor {name}`Rep.resFunctor` along $`\varphi` restricts to a functor
+{forward}`TauCeti.SmoothRep.resFunctor` from {name}`TauCeti.SmoothRep` over $`A` of $`G` to that of
+$`H`, which leaves underlying modules and linear maps unchanged.
 
-Along an isomorphism of topological groups `φ : H ≃ₜ* G`, restriction along `φ` and along
-`φ.symm` are mutually inverse, so `SmoothRep A G` and `SmoothRep A H` are equivalent
-(`SmoothRep.resEquiv A φ`). For `H = Gᵐᵒᵖ` a smooth representation of `H` is a smooth right
-representation of `G`, so an anti-automorphism of `G`, such as matrix transpose on a general
-linear group, converts smooth left representations into smooth right ones.
+Along an isomorphism of topological groups $`\varphi` from $`H` to $`G`, restriction along
+$`\varphi` and along $`\varphi^{-1}` are mutually inverse, so the categories
+{name}`TauCeti.SmoothRep` over $`A` of $`G` and of $`H` are equivalent
+({forward}`TauCeti.SmoothRep.resEquiv`). For $`H = G^{mop}` a smooth representation of $`H` is a
+smooth right representation of $`G`, so an anti-automorphism of $`G`, such as matrix transpose on a
+general linear group, converts smooth left representations into smooth right ones.
 
 ## Main definitions
 
-* `TauCeti.SmoothRep.resFunctor A φ`: restriction `SmoothRep A G ⥤ SmoothRep A H` along a
-  continuous homomorphism `φ : H →ₜ* G`.
-* `TauCeti.SmoothRep.resEquiv A φ`: the equivalence `SmoothRep A G ≌ SmoothRep A H` given by
-  restriction along an isomorphism of topological groups `φ : H ≃ₜ* G`; its inverse is
-  restriction along `φ.symm`.
-* `TauCeti.SmoothRep.resFunctorCompIso A φ ψ`: restriction in two steps is restriction along the
+* {forward}`TauCeti.SmoothRep.resFunctor`: restriction a functor from smooth representations of
+  $`G` to smooth representations of $`H` along a continuous homomorphism $`\varphi` from $`H` to
+  $`G`.
+* {forward}`TauCeti.SmoothRep.resEquiv`: the equivalence between {name}`TauCeti.SmoothRep` over
+  $`A` of $`G` and of $`H` given by restriction along an isomorphism of topological groups
+  $`\varphi` from $`H` to $`G`; its inverse is restriction along $`\varphi^{-1}`.
+* {forward}`TauCeti.SmoothRep.resFunctorCompIso`: restriction in two steps is restriction along the
   composite homomorphism.
 
 ## Main results
 
-* `TauCeti.SmoothRep.resFunctor_comp_ι`: restriction commutes with the inclusion into `Rep`.
-* `TauCeti.SmoothRep.resFunctor_obj_obj`, `TauCeti.SmoothRep.resFunctor_map_hom`: on objects and
-  morphisms, restriction is Mathlib's `Rep.res` and `Rep.resMap`.
-* `TauCeti.SmoothRep.resFunctor_obj_obj_ρ_apply`: in the restriction, `h` acts by `φ h`.
+* {forward}`TauCeti.SmoothRep.resFunctor_comp_ι`: restriction commutes with the inclusion into
+  {name}`Rep`.
+* {forward}`TauCeti.SmoothRep.resFunctor_obj_obj`, {forward}`TauCeti.SmoothRep.resFunctor_map_hom`:
+  on objects and morphisms, restriction is Mathlib's {name}`Rep.res` and {name}`Rep.resMap`.
+* {forward}`TauCeti.SmoothRep.resFunctor_obj_obj_ρ_apply`: in the restriction, $`h` acts by
+  $`\varphi h`.
 -/
 
 @[expose] public section
@@ -57,30 +64,30 @@ namespace SmoothRep
 variable (A : Type u) [Semiring A] {G : Type v₁} {H : Type v₂} [Group G] [TopologicalSpace G]
   [Group H] [TopologicalSpace H]
 
-/-- **Restriction of smooth representations** along a continuous homomorphism `φ : H →ₜ* G`: the
-representation of `G` on `V` becomes the representation `h ↦ ρ (φ h)` of `H` on the same module,
-and an intertwining map is kept as it is. The result is smooth because stabilizers pull back to
-open subgroups along the continuous `φ`. -/
+/-- *Restriction of smooth representations* along a continuous homomorphism {lean}`φ : H →ₜ* G`: the
+representation of {lean}`G` on $`V` becomes the representation $`h \mapsto \rho(\varphi(h))` of
+{lean}`H` on the same module, and an intertwining map is kept as it is. The result is smooth because
+stabilizers pull back to open subgroups along the continuous {lean}`φ`. -/
 def resFunctor (φ : H →ₜ* G) : SmoothRep.{w} A G ⥤ SmoothRep.{w} A H :=
   ObjectProperty.lift _ (ι A G ⋙ Rep.resFunctor (φ : H →* G))
     fun V ↦ IsSmooth.comp (ρ := V.obj.ρ) φ.continuous
 
 variable {A}
 
-/-- The representation underlying a restriction is Mathlib's `Rep.res`. -/
+/-- The representation underlying a restriction is Mathlib's {name}`Rep.res`. -/
 @[simp]
 theorem resFunctor_obj_obj (φ : H →ₜ* G) (V : SmoothRep.{w} A G) :
     ((resFunctor A φ).obj V).obj = Rep.res (φ : H →* G) V.obj :=
   rfl
 
-/-- In the restriction along `φ`, the element `h` acts by `φ h`. Not a simp lemma, since
-`resFunctor_obj_obj` and `Rep.res_obj_ρ` already simplify the left side; it is the rewrite to use
-for the action of a restriction. -/
+/-- In the restriction along {lean}`φ`, the element {lean}`h` acts by {lean}`φ h`. Not a simp lemma,
+since {name}`resFunctor_obj_obj` and {name}`Rep.res_obj_ρ` already simplify the left side; it is the
+rewrite to use for the action of a restriction. -/
 theorem resFunctor_obj_obj_ρ_apply (φ : H →ₜ* G) (V : SmoothRep.{w} A G) (h : H) :
     ((resFunctor A φ).obj V).obj.ρ h = V.obj.ρ (φ h) :=
   Rep.coe_res_obj_ρ' (φ : H →* G) V.obj h
 
-/-- The intertwining map underlying a restricted morphism is Mathlib's `Rep.resMap`: the same
+/-- The intertwining map underlying a restricted morphism is Mathlib's {name}`Rep.resMap`: the same
 linear map. -/
 @[simp]
 theorem resFunctor_map_hom (φ : H →ₜ* G) {V W : SmoothRep.{w} A G} (f : V ⟶ W) :
@@ -88,16 +95,17 @@ theorem resFunctor_map_hom (φ : H →ₜ* G) {V W : SmoothRep.{w} A G} (f : V �
   rfl
 
 variable (A) in
-/-- Restricting smooth representations and then forgetting smoothness is restriction in `Rep`. -/
+/-- Restricting smooth representations and then forgetting smoothness is restriction in {name}`Rep`.
+-/
 theorem resFunctor_comp_ι (φ : H →ₜ* G) :
     resFunctor.{w} A φ ⋙ ι A H = ι A G ⋙ Rep.resFunctor (φ : H →* G) :=
   rfl
 
 variable (A) in
-/-- **Restriction along an isomorphism of topological groups is an equivalence.** For
-`φ : H ≃ₜ* G`, restriction along `φ` is an equivalence `SmoothRep A G ≌ SmoothRep A H` whose
-inverse is restriction along `φ.symm`. The unit and counit are identities on the underlying
-modules. -/
+/-- *Restriction along an isomorphism of topological groups is an equivalence.* For
+{lean}`φ : H ≃ₜ* G`, restriction along {lean}`φ` is an equivalence
+{lean}`SmoothRep A G ≌ SmoothRep A H` whose inverse is restriction along {lean}`φ.symm`. The unit
+and counit are identities on the underlying modules. -/
 @[simps! functor inverse]
 def resEquiv (φ : H ≃ₜ* G) : SmoothRep.{w} A G ≌ SmoothRep.{w} A H where
   functor := resFunctor A φ.toContinuousMonoidHom
@@ -118,26 +126,26 @@ def resEquiv (φ : H ≃ₜ* G) : SmoothRep.{w} A G ≌ SmoothRep.{w} A H where
     fun _ ↦ rfl
   functor_unitIso_comp _ := rfl
 
-/-- The unit of `resEquiv` is the identity on the underlying module. -/
+/-- The unit of {name}`resEquiv` is the identity on the underlying module. -/
 theorem resEquiv_unitIso_hom_app_hom_hom_apply (φ : H ≃ₜ* G) (V : SmoothRep.{w} A G)
     (v : V.obj.V) : ((resEquiv A φ).unitIso.hom.app V).hom.hom v = v :=
   rfl
 
-/-- The inverse of the unit of `resEquiv` is the identity on the underlying module. -/
+/-- The inverse of the unit of {name}`resEquiv` is the identity on the underlying module. -/
 theorem resEquiv_unitIso_inv_app_hom_hom_apply (φ : H ≃ₜ* G) (V : SmoothRep.{w} A G)
     (v : V.obj.V) : ((resEquiv A φ).unitIso.inv.app V).hom.hom v = v :=
   rfl
 
-/-- The counit of `resEquiv` is the identity on the underlying module. -/
+/-- The counit of {name}`resEquiv` is the identity on the underlying module. -/
 theorem resEquiv_counitIso_hom_app_hom_hom_apply (φ : H ≃ₜ* G) (V : SmoothRep.{w} A H)
     (v : V.obj.V) : ((resEquiv A φ).counitIso.hom.app V).hom.hom v = v :=
   rfl
 
 variable (A) {K : Type*} [Group K] [TopologicalSpace K]
 
-/-- **Restriction in two steps.** Restriction along `φ : H →ₜ* G` followed by restriction along
-`ψ : K →ₜ* H` is restriction along `φ.comp ψ`. The components are identities of the underlying
-modules. -/
+/-- *Restriction in two steps.* Restriction along {lean}`φ : H →ₜ* G` followed by restriction along
+{lean}`ψ : K →ₜ* H` is restriction along {lean}`φ.comp ψ`. The components are identities of the
+underlying modules. -/
 def resFunctorCompIso (φ : H →ₜ* G) (ψ : K →ₜ* H) :
     resFunctor.{w} A φ ⋙ resFunctor.{w} A ψ ≅ resFunctor.{w} A (φ.comp ψ) :=
   NatIso.ofComponents
@@ -147,13 +155,13 @@ def resFunctorCompIso (φ : H →ₜ* G) (ψ : K →ₜ* H) :
       rfl)
     fun _ ↦ rfl
 
-/-- The isomorphism `resFunctorCompIso` is the identity on the underlying module. -/
+/-- The isomorphism {name}`resFunctorCompIso` is the identity on the underlying module. -/
 theorem resFunctorCompIso_hom_app_hom_hom_apply (φ : H →ₜ* G) (ψ : K →ₜ* H)
     (V : SmoothRep.{w} A G) (v : V.obj.V) :
     ((resFunctorCompIso A φ ψ).hom.app V).hom.hom v = v :=
   rfl
 
-/-- The inverse of `resFunctorCompIso` is the identity on the underlying module. -/
+/-- The inverse of {name}`resFunctorCompIso` is the identity on the underlying module. -/
 theorem resFunctorCompIso_inv_app_hom_hom_apply (φ : H →ₜ* G) (ψ : K →ₜ* H)
     (V : SmoothRep.{w} A G) (v : V.obj.V) :
     ((resFunctorCompIso A φ ψ).inv.app V).hom.hom v = v :=

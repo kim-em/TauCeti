@@ -12,42 +12,49 @@ public import TauCeti.RepresentationTheory.RepresentationRing.Continuous.Externa
 public import TauCeti.RepresentationTheory.RepresentationRing.LinearCharacter
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import TauCeti.Algebra.AlgebraicGroup.RootsOfUnity.AdjoinRoot
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The representation ring of the cyclic group of order two
 
-Let `C₂ = Multiplicative (ZMod 2)`, a finite discrete group, and let `σ` be the class in its
-representation ring `R(C₂) = TauCeti.contRepRing ℂ C₂` of the sign line, on which the generator
-acts by `-1` (`TauCeti.cyclicTwoSign`). This file computes
-`R(C₂) ≃+* ℤ[X] ⧸ (X ^ 2 - 1)`, with `σ` corresponding to the root `X`
-(`TauCeti.contRepRingCyclicTwoEquiv`). The representation ring is the integral group ring of the
-character group of `C₂` (`TauCeti.repRingLinearCharacterEquiv`), the character group is
-isomorphic to `C₂` itself with the sign character as generator
-(`TauCeti.cyclicTwoSignPowEquiv`), and `ℤ[C₂] ≅ ℤ[X] ⧸ (X ^ 2 - 1)`
-(`TauCeti.RootsOfUnityGroup.adjoinRootEquiv`). In particular `R(C₂)` has rank `2`
-(`TauCeti.finrank_contRepRing_cyclicTwo`).
+Let {forward_lean}`C₂ = Multiplicative (ZMod 2)`, a finite discrete group, and let $`\sigma` be the
+class in its representation ring $`R(C_2) = `
+{lean}`TauCeti.contRepRing ℂ (Multiplicative (ZMod 2))` of the sign line, on which the generator
+acts by $`-1` ({name}`TauCeti.cyclicTwoSign`). This file computes
+$`R(C_2) \simeq_{+*} \mathbb{Z}[X] / (X^2 - 1)`, with $`\sigma` corresponding to the root $`X`
+({forward}`TauCeti.contRepRingCyclicTwoEquiv`). The representation ring is the integral group ring
+of the character group of $`C_2` ({name}`TauCeti.repRingLinearCharacterEquiv`), the character group
+is isomorphic to $`C_2` itself with the sign character as generator
+({name}`TauCeti.cyclicTwoSignPowEquiv`), and $`\mathbb{Z}[C_2] \cong \mathbb{Z}[X] / (X^2 - 1)`
+({name}`TauCeti.RootsOfUnityGroup.adjoinRootEquiv`). In particular $`R(C_2)` has rank $`2`
+({forward}`TauCeti.finrank_contRepRing_cyclicTwo`).
 
-Its external product with itself lands in `R(C₂ × C₂)`, of rank `4`
-(`TauCeti.finrank_contRepRing_cyclicTwo_prod`), and the four external products
-`σ ^ i ⊠ σ ^ j`, `i j < 2`, form a `ℤ`-basis of it (`TauCeti.contRepRingCyclicTwoProdBasis`).
+Its external product with itself lands in $`R(C_2 \times C_2)`, of rank $`4`
+({forward}`TauCeti.finrank_contRepRing_cyclicTwo_prod`), and the four external products
+$`\sigma^i \boxtimes \sigma^j`, $`i, j < 2`, form a $`\mathbb{Z}`-basis of it
+({forward}`TauCeti.contRepRingCyclicTwoProdBasis`).
 
 ## Main definitions
 
-* `TauCeti.contRepRingCyclicTwoEquiv`: the ring isomorphism `R(C₂) ≃+* ℤ[X] ⧸ (X ^ 2 - 1)`.
-* `TauCeti.contRepRingCyclicTwoProdBasis`: the basis `σ ^ i ⊠ σ ^ j` of `R(C₂ × C₂)`.
+* {forward}`TauCeti.contRepRingCyclicTwoEquiv`: the ring isomorphism
+  $`R(C_2) \simeq_{+*} \mathbb{Z}[X] / (X^2 - 1)`.
+* {forward}`TauCeti.contRepRingCyclicTwoProdBasis`: the basis $`\sigma^i \boxtimes \sigma^j` of
+  $`R(C_2 \times C_2)`.
 
 ## Main statements
 
-* `TauCeti.contRepRingCyclicTwoEquiv_of_ofLinearCharacter_cyclicTwoSign` and
-  `TauCeti.contRepRingCyclicTwoEquiv_symm_root`: the class of the sign line corresponds to the
-  root `X`.
-* `TauCeti.finrank_contRepRing_cyclicTwo` and `TauCeti.finrank_contRepRing_cyclicTwo_prod`: the
-  ranks `2` and `4`.
+* {forward}`TauCeti.contRepRingCyclicTwoEquiv_of_ofLinearCharacter_cyclicTwoSign` and
+  {forward}`TauCeti.contRepRingCyclicTwoEquiv_symm_root`: the class of the sign line corresponds to
+  the root $`X`.
+* {forward}`TauCeti.finrank_contRepRing_cyclicTwo` and
+  {forward}`TauCeti.finrank_contRepRing_cyclicTwo_prod`: the ranks $`2` and $`4`.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, Springer GTM 42 (1977), §3.1 and §9.1.
-* G. Segal, *Equivariant K-theory*, Publ. Math. IHÉS 34 (1968), §2, for the representation ring as
+* J.-P. Serre, _Linear Representations of Finite Groups_, Springer GTM 42 (1977), §3.1 and §9.1.
+* G. Segal, _Equivariant K-theory_, Publ. Math. IHÉS 34 (1968), §2, for the representation ring as
   the coefficient ring of equivariant K-theory.
 -/
 
@@ -57,7 +64,8 @@ open Polynomial
 
 namespace TauCeti
 
-/-- The two linear characters of `C₂` are `sign ^ 0 = 1` and `sign ^ 1 = sign`. -/
+/-- The two linear characters of $`C_2` are $`\operatorname{sign}^0 = 1` and
+$`\operatorname{sign}^1 = \operatorname{sign}`. -/
 private noncomputable def finTwoEquiv : Fin 2 ≃ (Multiplicative (ZMod 2) →* ℂˣ) :=
   (ZMod.finEquiv 2).toEquiv.trans
     (Multiplicative.ofAdd.trans (cyclicTwoSignPowEquiv ℂ).toEquiv)
@@ -65,11 +73,11 @@ private noncomputable def finTwoEquiv : Fin 2 ≃ (Multiplicative (ZMod 2) →* 
 private theorem finTwoEquiv_apply (i : Fin 2) : finTwoEquiv i = cyclicTwoSign ℂˣ ^ (i : ℕ) := by
   fin_cases i <;> ext <;> simp [finTwoEquiv]
 
-/-- **The representation ring of the cyclic group of order two is `ℤ[σ] ⧸ (σ ^ 2 - 1)`.** The
-representation ring `R(C₂)` of continuous finite-dimensional complex representations of the
-discrete group `Multiplicative (ZMod 2)` is isomorphic to `ℤ[X] ⧸ (X ^ 2 - 1)`, the class of the
-sign line corresponding to the root `X`
-(`TauCeti.contRepRingCyclicTwoEquiv_of_ofLinearCharacter_cyclicTwoSign`). -/
+/-- *The representation ring of the cyclic group of order two is
+$`\mathbb{Z}[\sigma] / (\sigma^2 - 1)`.* The representation ring $`R(C_2)` of continuous
+finite-dimensional complex representations of the discrete group {lean}`Multiplicative (ZMod 2)` is
+isomorphic to $`\mathbb{Z}[X] / (X^2 - 1)`, the class of the sign line corresponding to the root
+{name}`X` ({forward}`TauCeti.contRepRingCyclicTwoEquiv_of_ofLinearCharacter_cyclicTwoSign`). -/
 noncomputable def contRepRingCyclicTwoEquiv :
     contRepRing ℂ (Multiplicative (ZMod 2)) ≃+* AdjoinRoot (X ^ 2 - 1 : ℤ[X]) :=
   ((contRepRingEquivRepRing ℂ _).trans (repRingLinearCharacterEquiv ℂ _).symm).trans
@@ -77,8 +85,8 @@ noncomputable def contRepRingCyclicTwoEquiv :
         (cyclicTwoSignPowEquiv ℂ).symm).trans
       (RootsOfUnityGroup.adjoinRootEquiv 2).symm.toRingEquiv)
 
-/-- `TauCeti.contRepRingCyclicTwoEquiv` sends the class of the sign line
-`FDRep.ofLinearCharacter (cyclicTwoSign ℂˣ)` to the root `X`. -/
+/-- {name}`TauCeti.contRepRingCyclicTwoEquiv` sends the class of the sign line
+{lean}`FDRep.ofLinearCharacter (cyclicTwoSign ℂˣ)` to the root {name}`X`. -/
 @[simp]
 theorem contRepRingCyclicTwoEquiv_of_ofLinearCharacter_cyclicTwoSign :
     contRepRingCyclicTwoEquiv (SplitK0.of (⟨FDRep.ofLinearCharacter (cyclicTwoSign ℂˣ),
@@ -86,8 +94,8 @@ theorem contRepRingCyclicTwoEquiv_of_ofLinearCharacter_cyclicTwoSign :
       AdjoinRoot.root _ := by
   simp [contRepRingCyclicTwoEquiv]
 
-/-- The inverse of `TauCeti.contRepRingCyclicTwoEquiv` sends the root `X` to the class of the sign
-line `FDRep.ofLinearCharacter (cyclicTwoSign ℂˣ)`. -/
+/-- The inverse of {name}`TauCeti.contRepRingCyclicTwoEquiv` sends the root {name}`X` to the class
+of the sign line {lean}`FDRep.ofLinearCharacter (cyclicTwoSign ℂˣ)`. -/
 @[simp]
 theorem contRepRingCyclicTwoEquiv_symm_root :
     contRepRingCyclicTwoEquiv.symm (AdjoinRoot.root _) =
@@ -95,19 +103,20 @@ theorem contRepRingCyclicTwoEquiv_symm_root :
         FDRep.isContinuous_of_discreteTopology _⟩ : ContFDRep ℂ (Multiplicative (ZMod 2))) := by
   rw [RingEquiv.symm_apply_eq, contRepRingCyclicTwoEquiv_of_ofLinearCharacter_cyclicTwoSign]
 
-/-- **`R(C₂)` has rank `2`.** -/
+/-- *$`R(C_2)` has rank $`2`.* -/
 theorem finrank_contRepRing_cyclicTwo :
     Module.finrank ℤ (contRepRing ℂ (Multiplicative (ZMod 2))) = 2 := by
   simp [finrank_contRepRing_eq_natCard]
 
-/-- **`R(C₂ × C₂)` has rank `4`.** -/
+/-- *$`R(C_2 \times C_2)` has rank $`4`.* -/
 theorem finrank_contRepRing_cyclicTwo_prod :
     Module.finrank ℤ
       (contRepRing ℂ (Multiplicative (ZMod 2) × Multiplicative (ZMod 2))) = 4 := by
   simp [finrank_contRepRing_eq_natCard]
 
-/-- **The external products `σ ^ i ⊠ σ ^ j` form a `ℤ`-basis of `R(C₂ × C₂)`**, where `σ` is the
-class of the sign line and `i j < 2` (`TauCeti.contRepRingCyclicTwoProdBasis_apply`). -/
+/-- *The external products $`\sigma^i \boxtimes \sigma^j` form a $`\mathbb{Z}`-basis of
+$`R(C_2 \times C_2)`*, where $`\sigma` is the class of the sign line and $`i, j < 2`
+({forward}`TauCeti.contRepRingCyclicTwoProdBasis_apply`). -/
 noncomputable def contRepRingCyclicTwoProdBasis :
     Module.Basis (Fin 2 × Fin 2) ℤ
       (contRepRing ℂ (Multiplicative (ZMod 2) × Multiplicative (ZMod 2))) :=

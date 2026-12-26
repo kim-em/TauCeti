@@ -9,23 +9,26 @@ public import TauCeti.RepresentationTheory.Species.ArrowOpposite
 public import TauCeti.RepresentationTheory.Species.BranchReflection
 import Mathlib.Data.Fin.Tuple.Take
 import TauCeti.LinearAlgebra.Basis.Semilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rank-two dimension sequences of bimodules
 
 In the right-module convention of Dowbor, Ringel and Simson, the coefficients
-are the right dimensions of consecutive *left* duals, starting with the arrow
+are the right dimensions of consecutive _left_ duals, starting with the arrow
 itself. A certificate records these dimensions over a full semilinear period.
 Its length is the first step at which the branch recurrence reaches the terminal
-pair `((1, 0), (0, -1))`, even when the arrow has a shorter semilinear period.
+pair $`((1, 0), (0, -1))`, even when the arrow has a shorter semilinear period.
 The left dual moves the first coefficient to the end, so the sink reflections
 use the successive coefficients in order.
 
 For left modules one applies the certificate to the opposite arrow.
-`isRankTwoCertificate_op_iff` tests it directly on the original arrow using
-left dimensions of *right* duals. These are statements about bimodules and
-dimension vectors. Identifying branches with indecomposable representations
-also requires the reflection functors.
+{forward (full := TauCeti.Species.Arrow.isRankTwoCertificate_op_iff)}`isRankTwoCertificate_op_iff`
+tests it directly on the original arrow using left dimensions of _right_ duals. These are statements
+about bimodules and dimension vectors. Identifying branches with indecomposable representations also
+requires the reflection functors.
 
 ## Reference
 
@@ -40,7 +43,7 @@ open TauCeti.DimensionSequence
 namespace TauCeti.Species.Arrow
 
 /-- A finite dualization orbit with a semilinear return at the length of the
-specified dimension sequence. The two endpoint isomorphisms in `Iso` account
+specified dimension sequence. The two endpoint isomorphisms in {name}`Iso` account
 for the exchange of division rings in odd length. -/
 structure IsRankTwoCertificate (X : Arrow) (l : List ℕ) : Prop where
   /-- The coefficients satisfy the branch recurrence with both prescribed endpoints. -/
@@ -49,7 +52,7 @@ structure IsRankTwoCertificate (X : Arrow) (l : List ℕ) : Prop where
   hasFiniteDualization : X.HasFiniteDualization
   /-- After the indicated number of left duals the original bimodule is recovered. -/
   period : Nonempty ((leftDual^[l.length] X).Iso X)
-  /-- Entry `i`, indexed from zero, is the right dimension after `i` left duals. -/
+  /-- Entry {lean}`i`, indexed from zero, is the right dimension after {lean}`i` left duals. -/
   getElem_eq (i : ℕ) (hi : i < l.length) :
     l[i] = Module.finrank (leftDual^[i] X).rightᵐᵒᵖ (leftDual^[i] X).carrier
 
@@ -59,7 +62,7 @@ attribute [local instance] RingHomInvPair.of_ringEquiv RingHomInvPair.of_ringEqu
 
 /-- With the return isomorphism in hand, only finitely many right dimensions
 need checking. Explicit finiteness keeps an infinite-dimensional space from
-being counted as a zero entry by `Module.finrank`. -/
+being counted as a zero entry by {name}`Module.finrank`. -/
 theorem isRankTwoCertificate_iff (X : Arrow) (l : List ℕ) :
     X.IsRankTwoCertificate l ↔ IsDimensionSequence l ∧
       Nonempty ((leftDual^[l.length] X).Iso X) ∧
@@ -113,7 +116,7 @@ theorem unique (hl : X.IsRankTwoCertificate l) (hs : X.IsRankTwoCertificate s) :
   exact List.prefix_iff_getElem.mpr ⟨h, fun i hi ↦
     (hl.getElem_eq i hi).trans (hs.getElem_eq i (hi.trans_le h)).symm⟩
 
-/-- Starting at the `k`th left dual rotates the coefficient list by `k`
+/-- Starting at the {lean}`k`th left dual rotates the coefficient list by {lean}`k`
 positions to the left. -/
 theorem leftDualIterate (h : X.IsRankTwoCertificate l) (k : ℕ) :
     (leftDual^[k] X).IsRankTwoCertificate (l.rotate k) := by
@@ -166,15 +169,15 @@ theorem isRankTwoCertificate_rightDual_iff (X : Arrow) (l : List ℕ) :
   · intro h
     exact h.of_iso (X.rightLeftIso h.hasFiniteDualization.finiteRight)
 
-/-- Numerical sink reflections in source–sink order, with the arrow updated at
-each step. The coefficient is the right `finrank` of the current arrow, so the
+/-- Numerical sink reflections in source–sink order, with the arrow updated at each step. The
+coefficient is the right {name (full := Module.finrank)}`finrank` of the current arrow, so the
 dimension interpretation requires right finiteness along the run. -/
 noncomputable def sinkOrbit (X : Arrow) (k : ℕ) (v : ℤ × ℤ) : ℤ × ℤ :=
   sinkReflections (List.ofFn fun i : Fin k ↦
     Module.finrank (leftDual^[i.val] X).rightᵐᵒᵖ (leftDual^[i.val] X).carrier) v
 
-/-- The orbit uses the right `finrank` values of the successive left duals,
-even before a dimension sequence or a return isomorphism is known. -/
+/-- The orbit uses the right {name (full := Module.finrank)}`finrank` values of the successive left
+duals, even before a dimension sequence or a return isomorphism is known. -/
 theorem sinkOrbit_def (X : Arrow) (k : ℕ) (v : ℤ × ℤ) :
     X.sinkOrbit k v = sinkReflections (List.ofFn fun i : Fin k ↦
       Module.finrank (leftDual^[i.val] X).rightᵐᵒᵖ (leftDual^[i.val] X).carrier) v := (rfl)
@@ -266,7 +269,7 @@ theorem mem_branchSystem_iff_existsUnique (h : X.IsRankTwoCertificate l) (v : �
   exact (Equiv.refl ℕ).existsUnique_congr fun i ↦
     and_congr_right fun hi ↦ by rw [Equiv.refl_apply, h.sinkOrbit_eq hi.le]
 
-/-- If a proper prefix of the certificate list takes `v` to the sink simple, then
+/-- If a proper prefix of the certificate list takes {lean}`v` to the sink simple, then
 at each step up to and including that hit the vector is a branch for the rotated
 certificate of the corresponding left dual. -/
 theorem sinkOrbit_mem_branchSystem_rotate (h : X.IsRankTwoCertificate l) {i j : ℕ}
@@ -278,7 +281,7 @@ theorem sinkOrbit_mem_branchSystem_rotate (h : X.IsRankTwoCertificate l) {i j : 
 
 end IsRankTwoCertificate
 
-/-- The empty edge, with dimension sequence `[0, 0]`, occurs exactly for
+/-- The empty edge, with dimension sequence $`[0, 0]`, occurs exactly for
 the zero bimodule. The two division rings may be unrelated. -/
 @[simp]
 theorem isRankTwoCertificate_zero_iff (X : Arrow) :

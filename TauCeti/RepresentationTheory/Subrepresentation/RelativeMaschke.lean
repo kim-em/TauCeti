@@ -9,33 +9,37 @@ public import Mathlib.RepresentationTheory.Semisimple
 public import TauCeti.RepresentationTheory.RelativeNorm
 public import TauCeti.RepresentationTheory.Subrepresentation
 import TauCeti.RepresentationTheory.Subrepresentation.Semisimple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative Maschke theorem
 
-Let `H` be a subgroup of finite index in a group `G`, and suppose the index `[G : H]` is invertible
-in the field `k`. A representation `ρ` of `G` over `k` is semisimple as soon as its restriction to
-`H` is (`Representation.isSemisimpleRepresentation_of_comp_subtype`). No finiteness of `G`, of `H`
-or of the dimension is needed. For `H = ⊥` and `G` finite this is Maschke's theorem.
+Let $`H` be a subgroup of finite index in a group $`G`, and suppose the index $`[G : H]` is
+invertible in the field $`k`. A representation $`\rho` of $`G` over $`k` is semisimple as soon as
+its restriction to $`H` is ({forward}`Representation.isSemisimpleRepresentation_of_comp_subtype`).
+No finiteness of $`G`, of $`H` or of the dimension is needed. For $`H = \bot` and $`G` finite this
+is Maschke's theorem.
 
-The proof averages a projection. Given a subrepresentation `W` of `ρ`, semisimplicity of the
-restriction gives an `H`-equivariant linear projection `π` of `V` onto `W`
-(`Subrepresentation.exists_equivariant_projection`). Its relative norm
-`∑_{q ∈ G ⧸ H} ρ(q) π ρ(q)⁻¹` over coset representatives (`Representation.relNorm` of the
-conjugation action) is `G`-equivariant, maps into `W`, and is
-`[G : H]` on `W`; dividing by the index gives a `G`-equivariant projection onto `W`, whose kernel is
-a `G`-stable complement of `W`.
+The proof averages a projection. Given a subrepresentation $`W` of $`\rho`, semisimplicity of the
+restriction gives an $`H`-equivariant linear projection $`\pi` of $`V` onto $`W`
+({name}`Subrepresentation.exists_equivariant_projection`). Its relative norm
+$`\sum_{q \in G / H} \rho(q) \pi \rho(q)^{-1}` over coset representatives
+({name}`Representation.relNorm` of the conjugation action) is $`G`-equivariant, maps into $`W`, and
+is $`[G : H]` on $`W`; dividing by the index gives a $`G`-equivariant projection onto $`W`, whose
+kernel is a $`G`-stable complement of $`W`.
 
 ## Main results
 
-* `Representation.isSemisimpleRepresentation_of_comp_subtype`: a representation whose restriction
-  to a subgroup of finite index invertible in `k` is semisimple is itself semisimple.
+* {forward}`Representation.isSemisimpleRepresentation_of_comp_subtype`: a representation whose
+  restriction to a subgroup of finite index invertible in $`k` is semisimple is itself semisimple.
 
 ## References
 
 * W. Gaschütz, *Über den Fundamentalsatz von Maschke zur Darstellungstheorie der endlichen
-  Gruppen*, Math. Z. **56** (1952), 376–387.
-* D. G. Higman, *Modules with a group of operators*, Duke Math. J. **21** (1954), 369–376, for
+  Gruppen*, Math. Z. *56* (1952), 376–387.
+* D. G. Higman, _Modules with a group of operators_, Duke Math. J. *21* (1954), 369–376, for
   the averaging of a projection over a transversal of a subgroup.
 -/
 
@@ -45,8 +49,9 @@ namespace Representation
 
 variable {k G V : Type*} [Field k] [Group G] [AddCommGroup V] [Module k V]
 
-/-- **The relative Maschke theorem.** If `H` has finite index in `G` that is invertible in `k`, and
-the restriction of `ρ` to `H` is semisimple, then `ρ` is semisimple. -/
+/-- *The relative Maschke theorem.* If {lean}`H` has finite index in {lean}`G` that is invertible in
+{lean}`k`, and the restriction of {lean}`ρ` to {lean}`H` is semisimple, then {lean}`ρ` is
+semisimple. -/
 theorem isSemisimpleRepresentation_of_comp_subtype (ρ : Representation k G V) (H : Subgroup G)
     [NeZero (H.index : k)] [IsSemisimpleRepresentation (ρ.comp H.subtype)] :
     IsSemisimpleRepresentation ρ := by

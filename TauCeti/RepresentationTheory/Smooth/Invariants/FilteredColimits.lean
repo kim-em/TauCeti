@@ -11,34 +11,37 @@ public import TauCeti.RepresentationTheory.Smooth.Invariants
 import Mathlib.Algebra.Category.ModuleCat.FilteredColimits
 import Mathlib.CategoryTheory.Limits.Types.Filtered
 import TauCeti.RepresentationTheory.Invariants
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariants of smooth representations commute with filtered colimits
 
-Let `G` be a topological group, `A` a commutative ring and `U` a compact subgroup of `G` (in
+Let $`G` be a topological group, $`A` a commutative ring and $`U` a compact subgroup of $`G` (in
 practice a compact open subgroup of a locally profinite group). The functor
-`TauCeti.SmoothRep.invariantsFunctor A U` of `U`-invariants on smooth representations preserves
-filtered colimits. No hypothesis on the pro-order of `U` is needed. The representations and the
-index categories are taken in the universe of `A`, where Mathlib's forgetful functor on modules
-preserves filtered colimits.
+{name}`TauCeti.SmoothRep.invariantsFunctor` applied to $`A` and $`U` of $`U`-invariants on smooth
+representations preserves filtered colimits. No hypothesis on the pro-order of $`U` is needed. The
+representations and the index categories are taken in the universe of $`A`, where Mathlib's
+forgetful functor on modules preserves filtered colimits.
 
-Filtered colimits of smooth representations are computed on the underlying modules, so the
-point is surjectivity: a `U`-invariant vector `x` of the colimit comes from a vector `y` at some
-stage `j`. The stabilizer of `y` in `U` is open, hence of finite index since `U` is compact. For
-each of the finitely many coset representatives `u`, the vectors `u y` and `y` have the same image
-`x` in the colimit, so they agree at some later stage; one stage `k` serves all of them, and there
-the image of `y` is fixed by the representatives and by the stabilizer, hence by `U`.
+Filtered colimits of smooth representations are computed on the underlying modules, so the point is
+surjectivity: a $`U`-invariant vector $`x` of the colimit comes from a vector $`y` at some stage
+$`j`. The stabilizer of $`y` in $`U` is open, hence of finite index since $`U` is compact. For each
+of the finitely many coset representatives $`u`, the vectors $`u y` and $`y` have the same image
+$`x` in the colimit, so they agree at some later stage; one stage $`k` serves all of them, and there
+the image of $`y` is fixed by the representatives and by the stabilizer, hence by $`U`.
 
 ## Main results
 
-* `TauCeti.SmoothRep.exists_mem_invariants_of_isColimit`: a `U`-invariant vector of a filtered
-  colimit is the image of a `U`-invariant vector at some stage.
-* `TauCeti.SmoothRep.preservesFilteredColimits_invariantsFunctor`: `invariantsFunctor A U`
-  preserves filtered colimits.
+* {forward}`TauCeti.SmoothRep.exists_mem_invariants_of_isColimit`: a $`U`-invariant vector of a
+  filtered colimit is the image of a $`U`-invariant vector at some stage.
+* {forward}`TauCeti.SmoothRep.preservesFilteredColimits_invariantsFunctor`:
+  $`\operatorname{invariantsFunctor}(A, U)` preserves filtered colimits.
 
 ## References
 
-* J. Bernstein, *Representations of p-adic groups*, Harvard lectures 1992, written by
+* J. Bernstein, _Representations of p-adic groups_, Harvard lectures 1992, written by
   K. Rumelhart, Chapter I, §3.3, Proposition 10(2) and its proof, p. 17.
 -/
 
@@ -62,8 +65,8 @@ variable {J : Type u} [SmallCategory J] [IsFiltered J] {F : J ⥤ SmoothRep.{u} 
 
 include hc
 
-/-- **A `U`-invariant vector of a filtered colimit comes from a `U`-invariant vector** at some
-stage, for `U` compact. -/
+/-- *A {lean}`U`-invariant vector of a filtered colimit comes from a {lean}`U`-invariant vector* at
+some stage, for {lean}`U` compact. -/
 theorem exists_mem_invariants_of_isColimit {x : c.pt.obj.V}
     (hx : x ∈ Representation.invariants (c.pt.obj.ρ.comp U.subtype)) :
     ∃ (k : J) (y : (F.obj k).obj.V),
@@ -110,8 +113,8 @@ theorem exists_mem_invariants_of_isColimit {x : c.pt.obj.V}
     simp only [ObjectProperty.FullSubcategory.comp_hom, Rep.hom_comp,
       Representation.IntertwiningMap.comp_apply]
 
-/-- **Invariants commute with filtered colimits**: for `U` compact, the functor of `U`-invariants
-on smooth representations preserves filtered colimits. -/
+/-- *Invariants commute with filtered colimits*: for {lean}`U` compact, the functor of
+{lean}`U`-invariants on smooth representations preserves filtered colimits. -/
 theorem isColimit_mapCocone_invariantsFunctor :
     Nonempty (IsColimit ((invariantsFunctor.{u} A U).mapCocone c)) := by
   have := reflectsColimit_of_reflectsIsomorphisms (F ⋙ invariantsFunctor.{u} A U)
@@ -127,7 +130,7 @@ theorem isColimit_mapCocone_invariantsFunctor :
 
 end Elements
 
-/-- **Invariants preserve filtered colimits** of smooth representations, for `U` compact. -/
+/-- *Invariants preserve filtered colimits* of smooth representations, for {lean}`U` compact. -/
 instance preservesFilteredColimits_invariantsFunctor (U : Subgroup G) [CompactSpace U] :
     PreservesFilteredColimits (invariantsFunctor.{u} A U) where
   preserves_filtered_colimits _ _ _ :=

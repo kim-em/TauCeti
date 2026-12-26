@@ -8,6 +8,8 @@ module
 public import TauCeti.RepresentationTheory.StratifiedAlgebras.AdaptedOrder.Costandard
 import TauCeti.CategoryTheory.Abelian.SimpleDetection
 
+set_option doc.verso true
+
 /-!
 # Comparing standard and costandard supports
 

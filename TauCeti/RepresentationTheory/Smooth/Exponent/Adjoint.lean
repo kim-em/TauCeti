@@ -10,39 +10,48 @@ public import TauCeti.RepresentationTheory.Smooth.UOperator.Adjoint
 
 import TauCeti.LinearAlgebra.Eigenspace.JointEigenvector.Exists
 import TauCeti.RepresentationTheory.Smooth.Exponent.UOperator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Exponents from invariant sesquilinear forms and `U`-operator eigenvectors
+# Exponents from invariant sesquilinear forms and $`U`-operator eigenvectors
 
-Let `ρ` be a smooth representation of a topological group `G` on a module `V` over a commutative
-`⋆`-ring `A`, `C ≤ G` a compact subgroup of invertible pro-order, and `B : V →ₗ⋆[A] V →ₗ[A] A` a
-`C`-invariant sesquilinear form. For `w ∈ V^C`, `B w` is an exponent for `(C, T, ξ)` if and only if
-its restriction `B w |_{V^C}` lies in the joint `ξ`-eigenspace of `(U_t)^*` for `t ∈ T`
-(`Representation.isExponent_sesquilinear_iff`).
+Let $`\rho` be a smooth representation of a topological group $`G` on a module $`V` over a
+commutative $`\star`-ring $`A`, $`C \le G` a compact subgroup of invertible pro-order, and $`B`, a
+$`\star`-semilinear map from $`V` to the $`A`-linear maps from $`V` to $`A`, a $`C`-invariant
+sesquilinear form. For $`w \in V^C`, $`B(w)` is an exponent for $`(C, T, \xi)` if and only if its
+restriction $`B w |_{V^C}` lies in the joint $`\xi`-eigenspace of $`(U_t)^*` for $`t \in T`
+({forward}`Representation.isExponent_sesquilinear_iff`).
 
-Over a field `K`, for a submonoid `T ≤ G`, any finite-dimensional `(U_t)^*`-stable subspace
-`S ≤ Dual K V^C` on which the operators `(U_t)^*` (`t ∈ T`) commute pairwise and which does not
-annihilate a joint `U_T`-eigenvector `y ∈ V^C` contains a nonzero joint `ξ`-eigenvector of
-`(U_t)^*` (`Representation.exists_mem_dualMap_invariantsUOperator_eq_smul`). Over a `⋆`-field
-when the operators `U_t` (`t ∈ T`) commute pairwise on `V^C` and `B` is a `ρ`-invariant
-sesquilinear form anisotropic on `W ∩ V^C`, this turns a nonzero joint `U_T`-eigenvector in a
-subrepresentation `W` with finite-dimensional `C`-invariants into an exponent `B w`
-(`w ∈ W ∩ V^C`, `B w w ≠ 0`).
+Over a field $`K`, for a submonoid $`T \le G`, any finite-dimensional $`(U_t)^*`-stable subspace
+$`S \le \operatorname{Dual}(K, V^C)` on which the operators $`(U_t)^*` ($`t \in T`) commute pairwise
+and which does not annihilate a joint $`U_T`-eigenvector $`y \in V^C` contains a nonzero joint
+$`\xi`-eigenvector of $`(U_t)^*`
+({forward}`Representation.exists_mem_dualMap_invariantsUOperator_eq_smul`). Over a $`\star`-field
+when the operators $`U_t` ($`t \in T`) commute pairwise on $`V^C` and $`B` is a $`\rho`-invariant
+sesquilinear form anisotropic on $`W \cap V^C`, this turns a nonzero joint $`U_T`-eigenvector in a
+subrepresentation $`W` with finite-dimensional $`C`-invariants into an exponent $`B(w)`
+($`w \in W \cap V^C`, $`B w w \ne 0`).
 
 ## Main results
 
-* `Representation.isExponent_sesquilinear_iff`
-* `Representation.exists_mem_dualMap_invariantsUOperator_eq_smul`
-* `Representation.exists_isExponent_sesquilinear_of_uOperator_eigenvector`
+* {forward}`Representation.isExponent_sesquilinear_iff`
+* {forward}`Representation.exists_mem_dualMap_invariantsUOperator_eq_smul`
+* {forward}`Representation.exists_isExponent_sesquilinear_of_uOperator_eigenvector`
 
 ## References
 
-* W. Casselman, *The unramified principal series of `p`-adic groups. I. The spherical function*,
-  Compositio Math. **40** (1980), 387–406.
-* Adapted from `src/Lib/LocalGL/Iwahori/SortedExponents.lean`
-  (`New.IsIwahoriEigen.exists_isExponent`) in grh-lean
-  (https://github.com/lsernau/grh-lean at commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-  Apache 2.0, Copyright 2026 Anthropic, PBC).
+* W. Casselman, _The unramified principal series of $`p`-adic groups. I. The spherical function_,
+  Compositio Math. *40* (1980), 387–406.
+* Adapted from
+  [src/Lib/LocalGL/Iwahori/SortedExponents.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/src/Lib/LocalGL/Iwahori/SortedExponents.lean)
+  (the source's existence lemma for exponents of Iwahori eigenvectors) in grh-lean
+  (https://github.com/lsernau/grh-lean at commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+  PBC).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -56,9 +65,9 @@ variable {A G V : Type*} [CommRing A] [StarRing A] [Group G] [TopologicalSpace G
   (ρ : Representation A G V) [IsSmooth ρ]
   (C : Subgroup G) [CompactSpace C] (hC : TauCeti.HasUnitProOrder A C)
 
-/-- For a `C`-invariant sesquilinear form `B` and `w ∈ V^C`, `B w : V →ₗ[A] A` is an exponent for
-`(C, T, ξ)` iff its restriction to `V^C` lies in the joint `ξ`-eigenspace of `(U_t)^*` for
-`t ∈ T`. -/
+/-- For a {lean}`C`-invariant sesquilinear form {lean}`B` and $`w \in V^C`, {lean}`B w : V →ₗ[A] A`
+is an exponent for $`(C, T, \xi)` iff its restriction to $`V^C` lies in the joint
+{lean}`ξ`-eigenspace of $`(U_t)^*` for $`t \in T`. -/
 theorem isExponent_sesquilinear_iff (B : V →ₗ⋆[A] V →ₗ[A] A)
     (hB : ∀ (c : C) x y, B (ρ c x) (ρ c y) = B x y) (T : Submonoid G) (ξ : T →* A)
     (w : invariants (ρ.comp C.subtype)) :
@@ -89,9 +98,9 @@ variable {K G V : Type*} [Field K] [Group G] [TopologicalSpace G]
   (ρ : Representation K G V) [IsSmooth ρ]
   (C : Subgroup G) [CompactSpace C] (hC : TauCeti.HasUnitProOrder K C)
 
-/-- A finite-dimensional `(U_t)^*`-stable subspace `S` of `Dual K V^C` on which the operators
-`(U_t)^*` (`t ∈ T`) commute pairwise and which does not annihilate a joint `U_T`-eigenvector
-`y ∈ V^C` contains a nonzero joint `ξ`-eigenvector of `(U_t)^*`. -/
+/-- A finite-dimensional $`(U_t)^*`-stable subspace {lean}`S` of $`\operatorname{Dual}(K, V^C)` on
+which the operators $`(U_t)^*` ($`t \in T`) commute pairwise and which does not annihilate a joint
+$`U_T`-eigenvector $`y \in V^C` contains a nonzero joint {lean}`ξ`-eigenvector of $`(U_t)^*`. -/
 theorem exists_mem_dualMap_invariantsUOperator_eq_smul
     (T : Submonoid G)
     (S : Submodule K (Module.Dual K (invariants (ρ.comp C.subtype)))) [Module.Finite K S]
@@ -108,10 +117,11 @@ theorem exists_mem_dualMap_invariantsUOperator_eq_smul
     (L := Module.Dual.eval K _ y) hSy fun t φ _ ↦ by
       simp [Module.Dual.eval_apply, LinearMap.dualMap_apply, hy_eig t]
 
-/-- When the `U`-operators for `T` commute pairwise on `V^C`, a `ρ`-invariant sesquilinear form `B`
-anisotropic on `W ∩ V^C` turns a nonzero joint `U_T`-eigenvector `y ∈ W` in a subrepresentation
-`W` with finite-dimensional `C`-invariants into a vector `w ∈ W ∩ V^C` with `B w w ≠ 0` such that
-`B w` is an exponent for `(C, T, ξ)`. -/
+/-- When the $`U`-operators for {lean}`T` commute pairwise on $`V^C`, a {lean}`ρ`-invariant
+sesquilinear form {lean}`B` anisotropic on $`W \cap V^C` turns a nonzero joint $`U_T`-eigenvector
+$`y \in W` in a subrepresentation {lean}`W` with finite-dimensional {lean}`C`-invariants into a
+vector $`w \in W \cap V^C` with $`B w w \ne 0` such that $`B(w)` is an exponent for $`(C, T, \xi)`.
+-/
 theorem exists_isExponent_sesquilinear_of_uOperator_eigenvector [StarRing K]
     (B : V →ₗ⋆[K] V →ₗ[K] K) (hB : ∀ g x y, B (ρ g x) (ρ g y) = B x y)
     (W : Subrepresentation ρ)

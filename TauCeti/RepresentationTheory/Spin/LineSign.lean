@@ -9,65 +9,73 @@ public import TauCeti.RepresentationTheory.Spin.OddStructure
 import TauCeti.LinearAlgebra.CliffordAlgebra.Contraction
 import TauCeti.LinearAlgebra.CliffordAlgebra.VolumeElement.Basic
 import TauCeti.LinearAlgebra.QuadraticForm.OrthogonalBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The two signs of the line coordinate
 
-A polarization `P` of a quadratic space `V = W ⊕ W' ⊕ L` carries a coordinate on its orthogonal
-remainder `L` whose square is `Q`. Negating this coordinate preserves its square and gives a
-polarization `P⁻ = P.negLineCoordinate` with the same isotropic summands, the same
-decomposition and the same pairing. Both make the exterior algebra `S = ⋀·W` into a module over
-the Clifford algebra, and this file compares the two Fock actions `c_P` and `c_{P⁻}`.
+A polarization $`P` of a quadratic space $`V = W \oplus W' \oplus L` carries a coordinate on its
+orthogonal remainder $`L` whose square is $`Q`. Negating this coordinate preserves its square and
+gives a polarization $`P^-`, which is {forward}`TauCeti.SpinPolarizationData.negLineCoordinate`
+applied to $`P` with the same isotropic summands, the same decomposition and the same pairing. Both
+make the exterior algebra $`S = \bigwedge^\bullet W` into a module over the Clifford algebra, and
+this file compares the two Fock actions $`c_P` and $`c_{P^-}`.
 
-The comparison is through the parity operator `J = CliffordAlgebra.involute` of `S`:
+The comparison is through the parity operator $`J` = {name}`CliffordAlgebra.involute` of $`S`:
 
-`c_{P⁻}(x) = J ∘ c_P(involute x) ∘ J` for every Clifford element `x`.
+$`c_{P^-}(x) = J \circ c_P(\operatorname{involute}(x)) \circ J` for every Clifford element $`x`.
 
-On an even element the grade involution does nothing, so `J` intertwines the two Fock actions of
+On an even element the grade involution does nothing, so $`J` intertwines the two Fock actions of
 the even Clifford subalgebra, and in particular the two Spin representations: the choice of sign is
-invisible to `Spin(V)`.
+invisible to $`\operatorname{Spin}(V)`.
 
-On the whole Clifford algebra it is visible in odd dimension. There the volume element `ω` of a
-spanning orthogonal list is central, odd, and squares to a scalar `c`, so whenever `W` is
-free it acts on `S` by a scalar `λ` with `λ² = c` under `c_P`, and by `-λ` under `c_{P⁻}`.
+On the whole Clifford algebra it is visible in odd dimension. There the volume element $`\omega` of
+a spanning orthogonal list is central, odd, and squares to a scalar $`c`, so whenever $`W` is free
+it acts on $`S` by a scalar $`\lambda` with $`\lambda^2 = c` under $`c_P`, and by $`-\lambda` under
+$`c_{P^-}`.
 
-The scalar `c` vanishes for some spanning orthogonal lists, such as those containing zero vectors.
-For finite-dimensional `V` over a field of characteristic not two, take instead an orthogonal basis
-of the nondegenerate form `Q`, so that every `Q vᵢ` is nonzero. Then `c` is nonzero, so `λ ≠ -λ`
-and the two Fock actions are the two distinct characters of the centre `F ⊕ F ω`. Each of them alone
-kills one of the two central idempotents `(1 ± λ⁻¹ ω) / 2`, so neither is faithful, but together
-they are: the combined action `x ↦ (c_P(x), c_{P⁻}(x))` is an algebra isomorphism from the
-Clifford algebra onto `End S × End S`. This is the operator form of the odd structure theorem
-`CliffordAlgebra.nonempty_algEquiv_matrix_prod_of_finrank_eq_two_mul_add_one`, with the two blocks
-labelled by the two signs of the line coordinate.
+The scalar $`c` vanishes for some spanning orthogonal lists, such as those containing zero vectors.
+For finite-dimensional $`V` over a field of characteristic not two, take instead an orthogonal basis
+of the nondegenerate form $`Q`, so that every $`Q v_i` is nonzero. Then $`c` is nonzero, so
+$`\lambda \ne -\lambda` and the two Fock actions are the two distinct characters of the centre
+$`F \oplus F \omega`. Each of them alone kills one of the two central idempotents
+$`(1 \pm \lambda^{-1} \omega) / 2`, so neither is faithful, but together they are: the combined
+action $`x \mapsto (c_P(x), c_{P^-}(x))` is an algebra isomorphism from the Clifford algebra onto
+$`\operatorname{End} S \times \operatorname{End} S`. This is the operator form of the odd structure
+theorem {name}`CliffordAlgebra.nonempty_algEquiv_matrix_prod_of_finrank_eq_two_mul_add_one`, with
+the two blocks labelled by the two signs of the line coordinate.
 
 ## Main definitions
 
-* `TauCeti.SpinPolarizationData.negLineCoordinate`: the polarization `P⁻` with the line coordinate
-  negated.
-* `TauCeti.SpinPolarizationData.spinRepEquivNegLineCoordinate`: the parity operator, as an
-  equivalence between the Spin representations of `P` and `P⁻`.
-* `TauCeti.SpinPolarizationData.cliffordEquivEndProd`: in odd dimension, for finite-dimensional `V`
-  over a field of characteristic not two, the combined Fock action of `P` and `P⁻`, as an algebra
-  isomorphism `CliffordAlgebra Q ≃ₐ[F] End S × End S`.
+* {forward}`TauCeti.SpinPolarizationData.negLineCoordinate`: the polarization $`P^-` with the line
+  coordinate negated.
+* {forward}`TauCeti.SpinPolarizationData.spinRepEquivNegLineCoordinate`: the parity operator, as an
+  equivalence between the Spin representations of $`P` and $`P^-`.
+* {forward}`TauCeti.SpinPolarizationData.cliffordEquivEndProd`: in odd dimension, for
+  finite-dimensional $`V` over a field of characteristic not two, the combined Fock action of $`P`
+  and $`P^-`, as an algebra isomorphism
+  $`\operatorname{CliffordAlgebra}(Q) \simeq_{F\text{-alg}} \operatorname{End} S \times \operatorname{End} S`.
 
 ## Main results
 
-* `TauCeti.SpinPolarizationData.spinAction_negLineCoordinate_apply`:
-  `c_{P⁻}(x) = J c_P(involute x) J`.
-* `TauCeti.SpinPolarizationData.spinAction_negLineCoordinate_apply_of_mem_even`: on even elements,
-  `c_{P⁻}(x) = J c_P(x) J`.
-* `TauCeti.SpinPolarizationData.exists_spinAction_volume_eq_algebraMap`: the volume element acts
-  by opposite scalars `λ` and `-λ` under the two Fock actions, with `λ² = c`, when `W` is free.
-* `TauCeti.SpinPolarizationData.spinAction_prod_bijective`: in odd dimension, for finite-dimensional
-  `V` over a field of characteristic not two, the combined Fock action is bijective, so the
-  direct sum of the two spinor modules is faithful.
+* {forward}`TauCeti.SpinPolarizationData.spinAction_negLineCoordinate_apply`:
+  $`c_{P^-}(x) = J \, c_P(\operatorname{involute}(x)) \, J`.
+* {forward}`TauCeti.SpinPolarizationData.spinAction_negLineCoordinate_apply_of_mem_even`: on even
+  elements, $`c_{P^-}(x) = J c_P(x) J`.
+* {forward}`TauCeti.SpinPolarizationData.exists_spinAction_volume_eq_algebraMap`: the volume element
+  acts by opposite scalars $`\lambda` and $`-\lambda` under the two Fock actions, with
+  $`\lambda^2 = c`, when $`W` is free.
+* {forward}`TauCeti.SpinPolarizationData.spinAction_prod_bijective`: in odd dimension, for
+  finite-dimensional $`V` over a field of characteristic not two, the combined Fock action is
+  bijective, so the direct sum of the two spinor modules is faithful.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I §5: the two inequivalent
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I §5: the two inequivalent
   irreducible Clifford modules in odd dimension, distinguished by the action of the volume element.
-* W. Fulton and J. Harris, *Representation Theory: A First Course* (1991), §20.1.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_ (1991), §20.1.
 -/
 
 public section
@@ -83,12 +91,12 @@ section CommRing
 variable {K : Type u} [CommRing K] {V : Type v} [AddCommGroup V] [Module K V]
   {Q : QuadraticForm K V} (P : SpinPolarizationData Q)
 
-/-- The polarization `P⁻` with the same isotropic summands, decomposition and pairing as `P`, and
-the opposite line coordinate. Negating the coordinate preserves its square `Q`.
+/-- The polarization $`P^-` with the same isotropic summands, decomposition and pairing as
+{lean}`P`, and the opposite line coordinate. Negating the coordinate preserves its square {lean}`Q`.
 
-This is an `abbrev` so that the isotropic summand of `P⁻` is reducibly that of `P`: the two Fock
-actions are then actions on one and the same spinor module `⋀·W`, with its instances, and can be
-compared there. -/
+This is an {name (full := Lean.Parser.Command.abbrev)}`abbrev` so that the isotropic summand of
+$`P^-` is reducibly that of {lean}`P`: the two Fock actions are then actions on one and the same
+spinor module $`\bigwedge^\bullet W`, with its instances, and can be compared there. -/
 abbrev negLineCoordinate : SpinPolarizationData Q where
   __ := P
   lineCoordinate := -P.lineCoordinate
@@ -96,7 +104,7 @@ abbrev negLineCoordinate : SpinPolarizationData Q where
   lineCoordinate_sq z := by
     rw [LinearMap.neg_apply, neg_mul_neg, P.lineCoordinate_sq]
 
-/-- The line coordinate of `P⁻` is the negative of that of `P`. -/
+/-- The line coordinate of $`P^-` is the negative of that of {lean}`P`. -/
 theorem lineCoordinate_negLineCoordinate (z : P.line) :
     P.negLineCoordinate.lineCoordinate z = -P.lineCoordinate z :=
   rfl
@@ -106,8 +114,9 @@ theorem lineCoordinate_negLineCoordinate (z : P.line) :
 theorem negLineCoordinate_negLineCoordinate : P.negLineCoordinate.negLineCoordinate = P := by
   simp only [negLineCoordinate, neg_neg]
 
-/-- **The generators under the opposite line coordinate.** A vector acts through `P⁻` by minus the
-conjugate of its action through `P` by the parity operator `J = involute` of `⋀·W`. -/
+/-- *The generators under the opposite line coordinate.* A vector acts through $`P^-` by minus the
+conjugate of its action through {lean}`P` by the parity operator $`J` = {name}`involute` of
+$`\bigwedge^\bullet W`. -/
 theorem spinAction_negLineCoordinate_ι_apply (v : V) (s : ExteriorAlgebra K P.W) :
     spinAction Q P.negLineCoordinate (ι Q v) s =
       -involute (spinAction Q P (ι Q v) (involute s)) := by
@@ -116,8 +125,9 @@ theorem spinAction_negLineCoordinate_ι_apply (v : V) (s : ExteriorAlgebra K P.W
     spinAction_ι_contract, spinAction_ι_lineOperator, LinearMap.neg_apply, neg_smul, map_mul,
     map_smul, involute_ι, involute_involute, involute_contractLeft, neg_mul, neg_add, neg_neg]
 
-/-- **The two Fock actions differ by the parity operator.** For every Clifford element `x`,
-`c_{P⁻}(x) = J ∘ c_P(involute x) ∘ J`, where `J = involute` is the grade involution of `⋀·W`. -/
+/-- *The two Fock actions differ by the parity operator.* For every Clifford element {lean}`x`,
+$`c_{P^-}(x) = J \circ c_P(\operatorname{involute}(x)) \circ J`, where $`J` = {name}`involute` is
+the grade involution of $`\bigwedge^\bullet W`. -/
 theorem spinAction_negLineCoordinate_apply (x : CliffordAlgebra Q) (s : ExteriorAlgebra K P.W) :
     spinAction Q P.negLineCoordinate x s =
       involute (spinAction Q P (involute x) (involute s)) := by
@@ -132,16 +142,17 @@ theorem spinAction_negLineCoordinate_apply (x : CliffordAlgebra Q) (s : Exterior
   | add a b ha hb =>
     simp only [map_add, LinearMap.add_apply, ha, hb]
 
-/-- **On the even Clifford subalgebra the parity operator intertwines the two Fock actions**:
-`c_{P⁻}(x) = J ∘ c_P(x) ∘ J` for `x` even. -/
+/-- *On the even Clifford subalgebra the parity operator intertwines the two Fock actions*:
+$`c_{P^-}(x) = J \circ c_P(x) \circ J` for {lean}`x` even. -/
 theorem spinAction_negLineCoordinate_apply_of_mem_even {x : CliffordAlgebra Q} (hx : x ∈ even Q)
     (s : ExteriorAlgebra K P.W) :
     spinAction Q P.negLineCoordinate x s = involute (spinAction Q P x (involute s)) := by
   have hx' : x ∈ evenOdd Q 0 := by rwa [← even_toSubmodule, Subalgebra.mem_toSubmodule]
   rw [spinAction_negLineCoordinate_apply, involute_eq_of_mem_even hx']
 
-/-- **The sign of the line coordinate is invisible to the Spin group.** The parity operator
-`J = involute` of `⋀·W` is an equivalence between the Spin representations of `P` and of `P⁻`. -/
+/-- *The sign of the line coordinate is invisible to the Spin group.* The parity operator $`J` =
+{name}`involute` of $`\bigwedge^\bullet W` is an equivalence between the Spin representations of
+{lean}`P` and of $`P^-`. -/
 noncomputable def spinRepEquivNegLineCoordinate :
     (spinRep Q P).Equiv (spinRep Q P.negLineCoordinate) :=
   .mk (involuteEquiv (Q := (0 : QuadraticForm K P.W))).toLinearEquiv fun g ↦
@@ -154,16 +165,17 @@ theorem spinRepEquivNegLineCoordinate_apply (s : ExteriorAlgebra K P.W) :
   -- `(rfl)`, not `rfl`: the body of `spinRepEquivNegLineCoordinate` is not `@[expose]`d.
   (rfl)
 
-/-- The inverse of the parity operator is again the grade involution of `⋀·W`. -/
+/-- The inverse of the parity operator is again the grade involution of $`\bigwedge^\bullet W`. -/
 @[simp]
 theorem spinRepEquivNegLineCoordinate_symm_apply (s : ExteriorAlgebra K P.W) :
     P.spinRepEquivNegLineCoordinate.symm s = involute s :=
   (rfl)
 
-/-- **The volume element acts by opposite scalars under the two signs.** For a spanning list of
-pairwise orthogonal vectors of odd length, the volume element `ω` is central with
-`ω² = c = (-1) ^ (n choose 2) ∏ Q vᵢ`. When `W` is free, the Fock action of `P` sends `ω`
-to a scalar `λ` with `λ² = c`, and since `ω` is odd the Fock action of `P⁻` sends it to `-λ`. -/
+/-- *The volume element acts by opposite scalars under the two signs.* For a spanning list of
+pairwise orthogonal vectors of odd length, the volume element $`\omega` is central with
+$`\omega^2 = c = (-1)^{\binom{n}{2}} \prod_i Q(v_i)`. When {name}`W` is free, the Fock action of
+{lean}`P` sends $`\omega` to a scalar $`\lambda` with $`\lambda^2 = c`, and since $`\omega` is odd
+the Fock action of $`P^-` sends it to $`-\lambda`. -/
 theorem exists_spinAction_volume_eq_algebraMap [Module.Free K P.W]
     {l : List V} (hl : l.Pairwise Q.IsOrtho) (hlen : Odd l.length)
     (hspan : Submodule.span K {x : V | x ∈ l} = ⊤) :
@@ -199,9 +211,9 @@ section Field
 variable {F : Type u} [Field F] {V : Type v} [AddCommGroup V] [Module F V] [FiniteDimensional F V]
   {Q : QuadraticForm F V} (P : SpinPolarizationData Q) [NeZero (2 : F)]
 
-/-- In odd dimension there is a Clifford element acting by `1` through `P` and by `0` through
-`P⁻`: the central idempotent `(1 + λ⁻¹ ω) / 2` attached to the volume element `ω`, which acts
-by `λ` and `-λ` respectively. -/
+/-- In odd dimension there is a Clifford element acting by $`1` through {lean}`P` and by $`0`
+through $`P^-`: the central idempotent $`(1 + \lambda^{-1} \omega) / 2` attached to the volume
+element $`\omega`, which acts by $`\lambda` and $`-\lambda` respectively. -/
 private theorem exists_spinAction_eq_one_and_spinAction_negLineCoordinate_eq_zero
     (hodd : Odd (finrank F V)) :
     ∃ e : CliffordAlgebra Q, spinAction Q P e = 1 ∧ spinAction Q P.negLineCoordinate e = 0 := by
@@ -220,8 +232,10 @@ private theorem exists_spinAction_eq_one_and_spinAction_negLineCoordinate_eq_zer
     match_scalars
     simp [ha]
 
-/-- **The combined Fock action of the two signs is onto** in odd dimension: given endomorphisms
-`f` and `g` of `⋀·W`, some Clifford element acts by `f` through `P` and by `g` through `P⁻`. -/
+/-- *The combined Fock action of the two signs is onto* in odd dimension: given endomorphisms $`f`
+and $`g` of $`\bigwedge^\bullet W`, some Clifford element acts by $`f` through {lean}`P` and by $`g`
+through $`P^-`.
+-/
 theorem spinAction_prod_surjective (hodd : Odd (finrank F V)) :
     Function.Surjective ((spinAction Q P).prod (spinAction Q P.negLineCoordinate)) := by
   obtain ⟨e, he₁, he₀⟩ := exists_spinAction_eq_one_and_spinAction_negLineCoordinate_eq_zero P hodd
@@ -231,8 +245,9 @@ theorem spinAction_prod_surjective (hodd : Odd (finrank F V)) :
   refine ⟨e * x + (1 - e) * y, Prod.ext ?_ ?_⟩ <;>
     simp [he₁, he₀]
 
-/-- **The direct sum of the two spinor modules is faithful** in odd dimension: the combined Fock
-action of `P` and `P⁻` is a bijection from the Clifford algebra onto `End S × End S`. -/
+/-- *The direct sum of the two spinor modules is faithful* in odd dimension: the combined Fock
+action of {lean}`P` and $`P^-` is a bijection from the Clifford algebra onto
+$`\operatorname{End} S \times \operatorname{End} S`. -/
 theorem spinAction_prod_bijective (hodd : Odd (finrank F V)) :
     Function.Bijective ((spinAction Q P).prod (spinAction Q P.negLineCoordinate)) := by
   -- The combined action is onto, and in dimension `2l + 1` both sides have dimension
@@ -252,9 +267,9 @@ theorem spinAction_prod_bijective (hodd : Odd (finrank F V)) :
     (f := ((spinAction Q P).prod (spinAction Q P.negLineCoordinate)).toLinearMap) hdim).2
     (spinAction_prod_surjective P ⟨l, hV⟩)
 
-/-- **The odd structure theorem, labelled by the two signs of the line coordinate**: in odd
-dimension the combined Fock action of `P` and `P⁻` is an algebra isomorphism from the Clifford
-algebra onto `End S × End S`, for `S = ⋀·W`. -/
+/-- *The odd structure theorem, labelled by the two signs of the line coordinate*: in odd dimension
+the combined Fock action of {lean}`P` and $`P^-` is an algebra isomorphism from the Clifford algebra
+onto $`\operatorname{End} S \times \operatorname{End} S`, for $`S = \bigwedge^\bullet W`. -/
 noncomputable def cliffordEquivEndProd (hodd : Odd (finrank F V)) :
     CliffordAlgebra Q ≃ₐ[F]
       Module.End F (ExteriorAlgebra F P.W) × Module.End F (ExteriorAlgebra F P.W) :=

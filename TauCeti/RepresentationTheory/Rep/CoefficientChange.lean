@@ -9,41 +9,57 @@ public import Mathlib.CategoryTheory.Adjunction.Basic
 public import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
 public import TauCeti.RepresentationTheory.BaseChange
 public import TauCeti.RepresentationTheory.RestrictScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Change of coefficients as functors on representations
 
-Let `A → B` be a homomorphism of commutative rings and `G` a monoid. Base change `V ↦ B ⊗_A V`
-(Tau Ceti's `Representation.baseChange`, acting on intertwining maps by
-`Representation.IntertwiningMap.baseChange`) is a functor `Rep.extendScalars B : Rep A G ⥤ Rep B G`.
-It is additive, naturally isomorphic to the identity along `A → A` (`Rep.extendScalarsId`), and
-compatible with composition along `A → B → C` (`Rep.extendScalarsComp`, from Mathlib's
-`TensorProduct.AlgebraTensorModule.cancelBaseChange`).
+Let $`A \to B` be a homomorphism of commutative rings and $`G` a monoid. Base change
+$`V \mapsto B \otimes_A V` (Tau Ceti's {name}`Representation.baseChange`, acting on intertwining
+maps by {name}`Representation.IntertwiningMap.baseChange`) is a functor
+{forward}`Rep.extendScalars` $`B` from $`\operatorname{Rep}(A, G)` to
+$`\operatorname{Rep}(B, G)`. It is additive, naturally isomorphic to the identity
+along $`A \to A` ({forward}`Rep.extendScalarsId`), and compatible with composition along
+$`A \to B \to C` ({forward}`Rep.extendScalarsComp`, from Mathlib's
+{name}`TensorProduct.AlgebraTensorModule.cancelBaseChange`).
 
-Restriction of scalars `Rep.restrictScalars A : Rep B G ⥤ Rep A G` reads a `B`-module as an
-`A`-module through `A → B`, with the same operators (`Representation.restrictScalars`); it is also
-additive, it is the identity along `A → A` (`Rep.restrictScalarsId`), and along `A → B → C` it is
-restriction along `A → C` (`Rep.restrictScalarsComp`), both by identity maps. Base change is left
-adjoint to it (`Rep.extendRestrictScalarsAdj`): an intertwining map `B ⊗_A V → W` corresponds to
-the `A`-linear intertwining map `v ↦ f (1 ⊗ v)`.
+Restriction of scalars {forward}`Rep.restrictScalars` $`A`, a functor
+$`\operatorname{Rep}(B, G) \to \operatorname{Rep}(A, G)` reads a $`B`-module as an $`A`-module
+through $`A \to B`, with the same operators ({name}`Representation.restrictScalars`); it is also
+additive, it is the identity along $`A \to A` ({forward}`Rep.restrictScalarsId`), and along
+$`A \to B \to C` it is restriction along $`A \to C` ({forward}`Rep.restrictScalarsComp`), both by
+identity maps. Base change is left adjoint to it ({forward}`Rep.extendRestrictScalarsAdj`): an
+intertwining map $`B \otimes_A V \to W` corresponds to the $`A`-linear intertwining map
+$`v \mapsto f (1 \otimes v)`.
 
 The declarations follow Mathlib's change-of-rings API for modules,
-`ModuleCat.extendScalars`, `ModuleCat.restrictScalars`, `ModuleCat.extendRestrictScalarsAdj`,
-`ModuleCat.extendScalarsId` and `ModuleCat.extendScalarsComp` in
-`Mathlib/Algebra/Category/ModuleCat/ChangeOfRings.lean`, whose names, unit `v ↦ 1 ⊗ v` and counit
-`b ⊗ w ↦ b • w` they reuse. As there, the carriers of `B ⊗_A V` live in `Type (max v w)` for
-`B : Type v` and `V : Type w`, so base change acts on `Rep.{max v w}`.
+{name (scope := "Mathlib.Algebra.Category.ModuleCat.ChangeOfRings")}`ModuleCat.extendScalars`,
+{name (scope := "Mathlib.Algebra.Category.ModuleCat.ChangeOfRings")}`ModuleCat.restrictScalars`,
+{name (scope := "Mathlib.Algebra.Category.ModuleCat.ChangeOfRings")}`ModuleCat.extendRestrictScalarsAdj`,
+{name (scope := "Mathlib.Algebra.Category.ModuleCat.ChangeOfRings")}`ModuleCat.extendScalarsId` and
+{name (scope := "Mathlib.Algebra.Category.ModuleCat.ChangeOfRings")}`ModuleCat.extendScalarsComp` in
+{module -checked}`Mathlib.Algebra.Category.ModuleCat.ChangeOfRings`, whose names, unit
+$`v \mapsto 1 \otimes v` and counit $`b \otimes w \mapsto b \cdot w` they reuse. As there, the
+carriers of $`B \otimes_A V` live in {forward_lean}`Type (max v w)` for $`B` in universe $`v` and
+$`V` in universe $`w`, so base change acts on {forward_lean}`Rep.{max v w}`.
 
 ## Main definitions
 
-* `Rep.extendScalars B`: base change `Rep A G ⥤ Rep B G`.
-* `Rep.restrictScalars A`: restriction of scalars `Rep B G ⥤ Rep A G`.
-* `Rep.extendRestrictScalarsAdj`: the adjunction `extendScalars B ⊣ restrictScalars A`.
-* `Rep.extendScalarsId`: base change along the identity is the identity functor.
-* `Rep.extendScalarsComp`: base change along `A → B → C` is base change along `A → C`.
-* `Rep.restrictScalarsId`: restriction of scalars along the identity is the identity functor.
-* `Rep.restrictScalarsComp`: restriction of scalars along `A → B → C` is restriction along
-  `A → C`.
+* {forward}`Rep.extendScalars` $`B`: base change
+  $`\operatorname{Rep}(A, G) \to \operatorname{Rep}(B, G)`.
+* {forward}`Rep.restrictScalars` $`A`: restriction of scalars
+  $`\operatorname{Rep}(B, G) \to \operatorname{Rep}(A, G)`.
+* {forward}`Rep.extendRestrictScalarsAdj`: the adjunction
+  $`\operatorname{extendScalars}(B) \dashv \operatorname{restrictScalars}(A)`.
+* {forward}`Rep.extendScalarsId`: base change along the identity is the identity functor.
+* {forward}`Rep.extendScalarsComp`: base change along $`A \to B \to C` is base change along
+  $`A \to C`.
+* {forward}`Rep.restrictScalarsId`: restriction of scalars along the identity is the identity
+  functor.
+* {forward}`Rep.restrictScalarsComp`: restriction of scalars along $`A \to B \to C` is restriction
+  along $`A \to C`.
 -/
 
 @[expose] public section
@@ -62,8 +78,9 @@ section ExtendScalars
 
 variable {A : Type u} [CommRing A] (B : Type v) [CommRing B] [Algebra A B]
 
-/-- **Base change of representations**: the functor `V ↦ B ⊗_A V` from representations over `A`
-to representations over `B`, acting on intertwining maps by `f ↦ B ⊗ f`. -/
+/-- *Base change of representations*: the functor $`V \mapsto B \otimes_A V` from representations
+over {lean}`A` to representations over {lean}`B`, acting on intertwining maps by
+$`f \mapsto B \otimes f`. -/
 -- An abbreviation, so that instance search and `simp` see the carrier `B ⊗[A] V` of the objects.
 noncomputable abbrev extendScalars : Rep.{max v w} A G ⥤ Rep.{max v w} B G where
   obj V := of (V.ρ.baseChange B)
@@ -76,13 +93,14 @@ variable {B}
 
 -- Not `@[simp]`: `simp` proves it by unfolding the abbreviation `extendScalars` and
 -- `Representation.IntertwiningMap.baseChange_tmul`.
-/-- `extendScalars B` sends `f` to `B ⊗ f`, which acts on pure tensors by `b ⊗ v ↦ b ⊗ f v`. -/
+/-- {name}`Rep.extendScalars` $`B` sends {lean}`f` to $`B \otimes f`, which acts on pure tensors by
+$`b \otimes v \mapsto b \otimes f v`. -/
 lemma extendScalars_map_hom_tmul {V W : Rep.{max v w} A G} (f : V ⟶ W) (b : B) (v : V) :
     ((extendScalars B).map f).hom (b ⊗ₜ[A] v) = b ⊗ₜ[A] f.hom v :=
   IntertwiningMap.baseChange_tmul f.hom B b v
 
 variable (B) in
-/-- Two morphisms out of `B ⊗_A V` that agree on pure tensors are equal. -/
+/-- Two morphisms out of $`B \otimes_A V` that agree on pure tensors are equal. -/
 lemma extendScalars_hom_ext {V : Rep.{max v w} A G} {W : Rep.{max v w} B G}
     {f g : (extendScalars B).obj V ⟶ W}
     (h : ∀ (b : B) (v : V), f.hom (b ⊗ₜ[A] v) = g.hom (b ⊗ₜ[A] v)) : f = g :=
@@ -105,9 +123,10 @@ section RestrictScalars
 
 variable (A : Type u) [CommRing A] {B : Type v} [CommRing B] [Algebra A B]
 
-/-- **Restriction of scalars** along `A → B`: a representation over `B` read over `A` through
-`a • v = algebraMap A B a • v` (Mathlib's `Module.restrictScalars`), with the same operators
-(`Representation.restrictScalars`) and the same intertwining maps. -/
+/-- *Restriction of scalars* along $`A \to B`: a representation over {lean}`B` read over {lean}`A`
+through $`a \cdot v = \operatorname{algebraMap}(A, B)(a) \cdot v` (Mathlib's
+{name}`Module.restrictScalars`), with the same operators ({name}`Representation.restrictScalars`)
+and the same intertwining maps. -/
 def restrictScalars : Rep.{w} B G ⥤ Rep.{w} A G where
   obj V :=
     letI := Module.restrictScalars A B V
@@ -125,27 +144,29 @@ def restrictScalars : Rep.{w} B G ⥤ Rep.{w} A G where
 
 variable {A}
 
-/-- The `B`-module structure on the carrier of `(restrictScalars A).obj V`, that of `V`. -/
+/-- The {lean}`B`-module structure on the carrier of {lean}`(restrictScalars A).obj V`, that of
+{name}`V`. -/
 instance instModuleRestrictScalarsObj (V : Rep.{w} B G) : Module B ((restrictScalars A).obj V) :=
   (inferInstance : Module B V)
 
-/-- On `(restrictScalars A).obj V` the `A`- and `B`-actions form a scalar tower. -/
+/-- On {lean}`(restrictScalars A).obj V` the {lean}`A`- and {lean}`B`-actions form a scalar tower.
+-/
 instance isScalarTower_restrictScalars_obj (V : Rep.{w} B G) :
     IsScalarTower A B ((restrictScalars A).obj V) :=
   IsScalarTower.restrictScalars A B V
 
-/-- In `(restrictScalars A).obj V`, `a : A` acts as `algebraMap A B a`. -/
+/-- In {lean}`(restrictScalars A).obj V`, $`a : A` acts as {lean}`algebraMap A B a`. -/
 lemma restrictScalars_obj_smul (V : Rep.{w} B G) (a : A) (v : (restrictScalars A).obj V) :
     a • v = algebraMap A B a • v :=
   (rfl)
 
-/-- `restrictScalars A` does not change the underlying map of a morphism. -/
+/-- {name}`Rep.restrictScalars` $`A` does not change the underlying map of a morphism. -/
 @[simp] lemma restrictScalars_map_hom_apply {V W : Rep.{w} B G} (f : V ⟶ W)
     (v : (restrictScalars A).obj V) :
     ((restrictScalars A).map f).hom v = f.hom (v : V) :=
   (rfl)
 
-/-- `restrictScalars A` keeps the operators. -/
+/-- {name}`Rep.restrictScalars` $`A` keeps the operators. -/
 @[simp] lemma restrictScalars_obj_ρ_apply (V : Rep.{w} B G) (g : G)
     (v : (restrictScalars A).obj V) :
     ((restrictScalars A).obj V).ρ g v = V.ρ g (v : V) :=
@@ -166,9 +187,9 @@ section Adjunction
 
 variable (A : Type u) [CommRing A] (B : Type v) [CommRing B] [Algebra A B]
 
-/-- **Base change is left adjoint to restriction of scalars.** The unit is `v ↦ 1 ⊗ v`
-(`Rep.extendRestrictScalarsAdj_unit_app_hom_apply`) and the counit is `b ⊗ w ↦ b • w`
-(`Rep.extendRestrictScalarsAdj_counit_app_hom_tmul`). -/
+/-- *Base change is left adjoint to restriction of scalars.* The unit is $`v \mapsto 1 \otimes v`
+({forward}`Rep.extendRestrictScalarsAdj_unit_app_hom_apply`) and the counit is
+$`b \otimes w \mapsto b \cdot w` ({forward}`Rep.extendRestrictScalarsAdj_counit_app_hom_tmul`). -/
 noncomputable def extendRestrictScalarsAdj :
     (extendScalars B : Rep.{max v w} A G ⥤ Rep.{max v w} B G) ⊣ restrictScalars A where
   unit :=
@@ -217,24 +238,27 @@ variable {A B}
 -- Not `@[simp]`, like `extendRestrictScalarsAdj_counit_app_hom_tmul`: `simp` rewrites the objects
 -- `(𝟭 _).obj V` and `(extendScalars B ⋙ restrictScalars A).obj V` in the implicit arguments of its
 -- left-hand side, so that it would never apply. Rewrite with it instead.
-/-- The unit of `extendScalars B ⊣ restrictScalars A` sends `v` to `1 ⊗ v`. -/
+/-- The unit of $`\operatorname{extendScalars}(B) \dashv \operatorname{restrictScalars}(A)` sends
+{lean}`v` to $`1 \otimes v`. -/
 lemma extendRestrictScalarsAdj_unit_app_hom_apply (V : Rep.{max v w} A G) (v : V) :
     ((extendRestrictScalarsAdj A B).unit.app V).hom v = (1 : B) ⊗ₜ[A] v :=
   (rfl)
 
-/-- The counit of `extendScalars B ⊣ restrictScalars A` sends `b ⊗ w` to `b • w`. -/
+/-- The counit of $`\operatorname{extendScalars}(B) \dashv \operatorname{restrictScalars}(A)` sends
+$`b \otimes w` to $`b \cdot w`. -/
 lemma extendRestrictScalarsAdj_counit_app_hom_tmul (W : Rep.{max v w} B G) (b : B)
     (w : (restrictScalars A).obj W) :
     ((extendRestrictScalarsAdj A B).counit.app W).hom (b ⊗ₜ[A] w) = b • w :=
   (rfl)
 
-/-- The adjunction sends `f : B ⊗_A V ⟶ W` to `v ↦ f (1 ⊗ v)`. -/
+/-- The adjunction sends $`f : B \otimes_A V \to W` to $`v \mapsto f (1 \otimes v)`. -/
 @[simp] lemma extendRestrictScalarsAdj_homEquiv_apply_hom_apply {V : Rep.{max v w} A G}
     {W : Rep.{max v w} B G} (f : (extendScalars B).obj V ⟶ W) (v : V) :
     ((extendRestrictScalarsAdj A B).homEquiv V W f).hom v = f.hom ((1 : B) ⊗ₜ[A] v) :=
   (rfl)
 
-/-- The adjunction sends `g : V ⟶ W` over `A` to `b ⊗ v ↦ b • g v`. -/
+/-- The adjunction sends $`g : V \longrightarrow W` over {lean}`A` to
+$`b \otimes v \mapsto b \cdot g v`. -/
 @[simp] lemma extendRestrictScalarsAdj_homEquiv_symm_apply_hom_tmul {V : Rep.{max v w} A G}
     {W : Rep.{max v w} B G} (g : V ⟶ (restrictScalars A).obj W) (b : B) (v : V) :
     (((extendRestrictScalarsAdj A B).homEquiv V W).symm g).hom (b ⊗ₜ[A] v) =
@@ -250,7 +274,8 @@ section IdComp
 
 variable (A : Type u) [CommRing A]
 
-/-- **Base change along the identity is the identity**: `A ⊗_A V ≅ V`, `a ⊗ v ↦ a • v`. -/
+/-- *Base change along the identity is the identity*: $`A \otimes_A V \cong V`,
+$`a \otimes v \mapsto a \cdot v`. -/
 noncomputable def extendScalarsId :
     (extendScalars A : Rep.{max u w} A G ⥤ Rep.{max u w} A G) ≅ 𝟭 _ :=
   NatIso.ofComponents
@@ -260,12 +285,12 @@ noncomputable def extendScalarsId :
 -- Not `@[simp]`, like the other component lemmas of `extendScalarsId` and `extendScalarsComp`:
 -- `simp` rewrites the objects `(𝟭 _).obj V` and `(extendScalars B ⋙ extendScalars C).obj V` in the
 -- implicit arguments of their left-hand sides, so that they would never apply. Rewrite with them.
-/-- `extendScalarsId` sends `a ⊗ v` to `a • v`. -/
+/-- {name}`extendScalarsId` sends $`a \otimes v` to $`a \cdot v`. -/
 lemma extendScalarsId_hom_app_hom_tmul (V : Rep.{max u w} A G) (a : A) (v : V) :
     ((extendScalarsId A).hom.app V).hom (a ⊗ₜ[A] v) = a • v :=
   V.ρ.baseChangeSelfEquiv_tmul a v
 
-/-- The inverse of `extendScalarsId` sends `v` to `1 ⊗ v`. -/
+/-- The inverse of {name}`extendScalarsId` sends {lean}`v` to $`1 \otimes v`. -/
 lemma extendScalarsId_inv_app_hom_apply (V : Rep.{max u w} A G) (v : V) :
     ((extendScalarsId A).inv.app V).hom v = (1 : A) ⊗ₜ[A] v :=
   V.ρ.baseChangeSelfEquiv_symm_apply v
@@ -273,10 +298,12 @@ lemma extendScalarsId_inv_app_hom_apply (V : Rep.{max u w} A G) (v : V) :
 variable {A} (B : Type v) [CommRing B] [Algebra A B] (C : Type v) [CommRing C] [Algebra A C]
   [Algebra B C] [IsScalarTower A B C]
 
-/-- **Base change is compatible with composition**: for `A → B → C`, base change to `B` and then
-to `C` is base change to `C`, through `C ⊗_B (B ⊗_A V) ≅ C ⊗_A V`, `c ⊗ (b ⊗ v) ↦ (b • c) ⊗ v`
-(Mathlib's `TensorProduct.AlgebraTensorModule.cancelBaseChange`). The rings `B` and `C` are taken
-in one universe, so that both functors act on `Rep.{max v w}`. -/
+/-- *Base change is compatible with composition*: for $`A \to B \to C`, base change to {lean}`B` and
+then to {lean}`C` is base change to {lean}`C`, through
+$`C \otimes_B (B \otimes_A V) \cong C \otimes_A V`,
+$`c \otimes (b \otimes v) \mapsto (b \cdot c) \otimes v` (Mathlib's
+{name}`TensorProduct.AlgebraTensorModule.cancelBaseChange`). The rings {lean}`B` and {lean}`C` are
+taken in one universe, so that both functors act on {lean}`Rep.{max v w}`. -/
 noncomputable def extendScalarsComp :
     (extendScalars B ⋙ extendScalars C : Rep.{max v w} A G ⥤ Rep.{max v w} C G) ≅
       extendScalars C :=
@@ -290,13 +317,13 @@ noncomputable def extendScalarsComp :
       ext v
       simp
 
-/-- `extendScalarsComp` sends `c ⊗ (b ⊗ v)` to `(b • c) ⊗ v`. -/
+/-- {name}`extendScalarsComp` sends $`c \otimes (b \otimes v)` to $`(b \cdot c) \otimes v`. -/
 lemma extendScalarsComp_hom_app_hom_tmul_tmul (V : Rep.{max v w} A G) (c : C) (b : B)
     (v : V) :
     ((extendScalarsComp B C).hom.app V).hom (c ⊗ₜ[B] (b ⊗ₜ[A] v)) = (b • c) ⊗ₜ[A] v :=
   (rfl)
 
-/-- The inverse of `extendScalarsComp` sends `c ⊗ v` to `c ⊗ (1 ⊗ v)`. -/
+/-- The inverse of {name}`extendScalarsComp` sends $`c \otimes v` to $`c \otimes (1 \otimes v)`. -/
 lemma extendScalarsComp_inv_app_hom_tmul (V : Rep.{max v w} A G) (c : C) (v : V) :
     ((extendScalarsComp B C).inv.app V).hom (c ⊗ₜ[A] v) = c ⊗ₜ[B] ((1 : B) ⊗ₜ[A] v) :=
   (rfl)
@@ -309,8 +336,8 @@ section RestrictScalarsIdComp
 
 variable (A : Type u) [CommRing A]
 
-/-- **Restriction of scalars along the identity is the identity**: a representation over `A`, read
-over `A` through `A → A`, is itself, by the identity map. -/
+/-- *Restriction of scalars along the identity is the identity*: a representation over {lean}`A`,
+read over {lean}`A` through $`A \to A`, is itself, by the identity map. -/
 def restrictScalarsId : (restrictScalars A : Rep.{w} A G ⥤ Rep.{w} A G) ≅ 𝟭 _ :=
   NatIso.ofComponents
     (fun V ↦ mkIso <| .mk
@@ -329,12 +356,12 @@ variable {A}
 -- Not `@[simp]`, like the component lemmas of `extendScalarsId`: `simp` rewrites the objects
 -- `(restrictScalars A).obj V` and `(𝟭 _).obj V` in the implicit arguments of their left-hand
 -- sides, so that they would never apply. Rewrite with them instead.
-/-- The components of `restrictScalarsId` are the identity maps. -/
+/-- The components of {name}`restrictScalarsId` are the identity maps. -/
 lemma restrictScalarsId_hom_app_hom_apply (V : Rep.{w} A G) (x : (restrictScalars A).obj V) :
     ((restrictScalarsId A).hom.app V).hom x = (x : V) :=
   (rfl)
 
-/-- The inverse components of `restrictScalarsId` are the identity maps. -/
+/-- The inverse components of {name}`restrictScalarsId` are the identity maps. -/
 lemma restrictScalarsId_inv_app_hom_apply (V : Rep.{w} A G) (x : V) :
     ((restrictScalarsId A).inv.app V).hom x = (x : (restrictScalars A).obj V) :=
   (rfl)
@@ -342,9 +369,9 @@ lemma restrictScalarsId_inv_app_hom_apply (V : Rep.{w} A G) (x : V) :
 variable (A) (B : Type v) [CommRing B] [Algebra A B] (C : Type*) [CommRing C] [Algebra A C]
   [Algebra B C] [IsScalarTower A B C]
 
-/-- **Restriction of scalars is compatible with composition**: a representation over `C`, read
-over `B` and then over `A`, is the representation read over `A` through `A → C`, by the identity
-map. -/
+/-- *Restriction of scalars is compatible with composition*: a representation over {lean}`C`, read
+over {lean}`B` and then over {lean}`A`, is the representation read over {lean}`A` through
+$`A \to C`, by the identity map. -/
 def restrictScalarsComp :
     (restrictScalars B ⋙ restrictScalars A : Rep.{w} C G ⥤ Rep.{w} A G) ≅ restrictScalars A :=
   NatIso.ofComponents
@@ -371,13 +398,13 @@ def restrictScalarsComp :
 variable {A B C}
 
 -- Not `@[simp]`, for the same reason as `restrictScalarsId_hom_app_hom_apply`.
-/-- The components of `restrictScalarsComp` are the identity maps. -/
+/-- The components of {name}`restrictScalarsComp` are the identity maps. -/
 lemma restrictScalarsComp_hom_app_hom_apply (V : Rep.{w} C G)
     (x : (restrictScalars A).obj ((restrictScalars B).obj V)) :
     ((restrictScalarsComp A B C).hom.app V).hom x = (x : V) :=
   (rfl)
 
-/-- The inverse components of `restrictScalarsComp` are the identity maps. -/
+/-- The inverse components of {name}`restrictScalarsComp` are the identity maps. -/
 lemma restrictScalarsComp_inv_app_hom_apply (V : Rep.{w} C G) (x : (restrictScalars A).obj V) :
     ((restrictScalarsComp A B C).inv.app V).hom x = (x : V) :=
   (rfl)

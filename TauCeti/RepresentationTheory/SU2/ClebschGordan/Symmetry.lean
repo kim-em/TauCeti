@@ -8,31 +8,36 @@ module
 public import TauCeti.RepresentationTheory.SU2.ClebschGordan.Basic
 import Mathlib.Algebra.BigOperators.Intervals
 
+set_option doc.verso true
+
 /-!
 # Symmetries of the Clebsch–Gordan coefficients
 
-The Clebsch–Gordan coefficients `(j₁ m₁ j₂ m₂ | j₁ j₂ j m)` (`TauCeti.SU2.clebschGordan`) have
-the symmetries of Edmonds [Edmonds, (3.5.14)–(3.5.17)]:
+The Clebsch–Gordan coefficients $`(j_1 m_1 j_2 m_2 | j_1 j_2 j m)`
+({forward}`TauCeti.SU2.clebschGordan`) have the symmetries of Edmonds
+\[Edmonds, (3.5.14)–(3.5.17)\]:
 
-* `TauCeti.SU2.clebschGordan_swap`: exchanging the two spins,
-  `(j₁ m₁ j₂ m₂ | j m) = (-1)^{j₁ + j₂ - j} (j₂ m₂ j₁ m₁ | j m)` [Edmonds, (3.5.14)];
-* `TauCeti.SU2.clebschGordan_reflect`: reversing the magnetic quantum numbers,
-  `(j₁ m₁ j₂ m₂ | j m) = (-1)^{j₁ + j₂ - j} (j₁ -m₁ j₂ -m₂ | j -m)` [Edmonds, (3.5.17)];
-* `TauCeti.SU2.clebschGordan_rotate`: exchanging the second and the coupled spin,
-  `(j₁ m₁ j₂ m₂ | j m) = (-1)^{j₁ - m₁} √((2j + 1)/(2j₂ + 1)) (j₁ m₁ j -m | j₂ -m₂)`
-  [Edmonds, (3.5.15)].
+* {forward}`TauCeti.SU2.clebschGordan_swap`: exchanging the two spins,
+  $`(j_1 m_1 j_2 m_2 | j m) = (-1)^{j_1 + j_2 - j} (j_2 m_2 j_1 m_1 | j m)` \[Edmonds, (3.5.14)\];
+* {forward}`TauCeti.SU2.clebschGordan_reflect`: reversing the magnetic quantum numbers,
+  $`(j_1 m_1 j_2 m_2 | j m) = (-1)^{j_1 + j_2 - j} (j_1, -m_1, j_2, -m_2 | j, -m)`
+  \[Edmonds, (3.5.17)\];
+* {forward}`TauCeti.SU2.clebschGordan_rotate`: exchanging the second and the coupled spin,
+  $`(j_1 m_1 j_2 m_2 | j m) = (-1)^{j_1 - m_1} \sqrt{(2j + 1)/(2j_2 + 1)} (j_1, m_1, j, -m | j_2, -m_2)`
+  \[Edmonds, (3.5.15)\].
 
-Each is a substitution in Racah's sum: `z ↦ L - z` with `L = j₁ + j₂ - j` for the first two, and
-`z ↦ j₁ - m₁ - z` for the third. In the encoding by doubled spins `d = 2j` and indices
-`i = m + j`, the reversal `m ↦ -m` is `i ↦ d - i`.
+Each is a substitution in Racah's sum: $`z \mapsto L - z` with $`L = j_1 + j_2 - j` for the first
+two, and $`z \mapsto j_1 - m_1 - z` for the third. In the encoding by doubled spins $`d = 2j` and
+indices $`i = m + j`, the reversal $`m \mapsto -m` is $`i \mapsto d - i`.
 
 ## References
 
-* [Edmonds] A. R. Edmonds, *Angular Momentum in Quantum Mechanics*, Princeton University Press,
+* \[Edmonds\] A. R. Edmonds, _Angular Momentum in Quantum Mechanics_, Princeton University Press,
   1957, §3.5. Equation numbers and pages refer to the 1957 printing.
 
 The statements follow the prior formalization lean-SFVK of B. J. Braams
-(<https://github.com/bjbraams/lean-SFVK>, Apache-2.0), file `SFVK/ClebschGordan/Coefficients.lean`;
+({url}`https://github.com/bjbraams/lean-SFVK`, Apache-2.0), file
+[SFVK/ClebschGordan/Coefficients.lean](https://github.com/bjbraams/lean-SFVK/blob/0358f705f78736169bb63c9bc78c7e6ec5c72faf/SFVK/ClebschGordan/Coefficients.lean);
 the proofs go directly through Racah's sum.
 -/
 
@@ -42,8 +47,8 @@ namespace TauCeti.SU2
 
 open Finset
 
-/-- The summand of Racah's sum at the reversed index `L - z`, `L = j₁ + j₂ - j`, is `(-1)^L` times
-the summand with the two spins exchanged at `z`. -/
+/-- The summand of Racah's sum at the reversed index $`L - z`, $`L = j_1 + j_2 - j`, is $`(-1)^L`
+times the summand with the two spins exchanged at {lean}`z`. -/
 private theorem clebschGordanTerm_sub {d₁ d₂ d i₁ i₂ z : ℕ} (h₁ : i₁ ≤ d₁) (h₂ : i₂ ≤ d₂)
     (hz : z ≤ (d₁ + d₂ - d) / 2) :
     clebschGordanTerm d₁ d₂ d i₁ i₂ ((d₁ + d₂ - d) / 2 - z) =
@@ -60,7 +65,7 @@ private theorem clebschGordanTerm_sub {d₁ d₂ d i₁ i₂ z : ℕ} (h₁ : i�
     ring
   · rw [clebschGordanTerm_eq_zero hc, clebschGordanTerm_eq_zero (by omega), mul_zero]
 
-/-- Racah's sum with the two spins exchanged, by the substitution `z ↦ L - z`. -/
+/-- Racah's sum with the two spins exchanged, by the substitution $`z \mapsto L - z`. -/
 private theorem sum_clebschGordanTerm_swap {d₁ d₂ d i₁ i₂ : ℕ} (h₁ : i₁ ≤ d₁) (h₂ : i₂ ≤ d₂) :
     ∑ z ∈ range ((d₁ + d₂ - d) / 2 + 1), clebschGordanTerm d₁ d₂ d i₁ i₂ z =
       (-1) ^ ((d₁ + d₂ - d) / 2) *
@@ -70,8 +75,8 @@ private theorem sum_clebschGordanTerm_swap {d₁ d₂ d i₁ i₂ : ℕ} (h₁ :
   rw [Nat.add_sub_cancel]
   exact clebschGordanTerm_sub h₁ h₂ (Nat.lt_succ_iff.1 (mem_range.1 hz))
 
-/-- **Exchange of the two spins** (Edmonds (3.5.14)):
-`(j₁ m₁ j₂ m₂ | j m) = (-1)^{j₁ + j₂ - j} (j₂ m₂ j₁ m₁ | j m)`. -/
+/-- *Exchange of the two spins* (Edmonds (3.5.14)):
+$`(j_1 m_1 j_2 m_2 | j m) = (-1)^{j_1 + j_2 - j} (j_2 m_2 j_1 m_1 | j m)`. -/
 theorem clebschGordan_swap (d₁ d₂ d i₁ i₂ i : ℕ) :
     clebschGordan d₁ d₂ d i₁ i₂ i =
       (-1) ^ ((d₁ + d₂ - d) / 2) * clebschGordan d₂ d₁ d i₂ i₁ i := by
@@ -106,8 +111,8 @@ private theorem clebschGordanTerm_swap_eq_reflect {d₁ d₂ d i₁ i₂ z : ℕ
     ring
   · rw [clebschGordanTerm_eq_zero hc, clebschGordanTerm_eq_zero (by omega)]
 
-/-- **Reversal of the magnetic quantum numbers** (Edmonds (3.5.17)):
-`(j₁ m₁ j₂ m₂ | j m) = (-1)^{j₁ + j₂ - j} (j₁ -m₁ j₂ -m₂ | j -m)`. -/
+/-- *Reversal of the magnetic quantum numbers* (Edmonds (3.5.17)):
+$`(j_1 m_1 j_2 m_2 | j m) = (-1)^{j_1 + j_2 - j} (j_1 -m_1 j_2 -m_2 | j -m)`. -/
 theorem clebschGordan_reflect {d₁ d₂ d i₁ i₂ i : ℕ} (h₁ : i₁ ≤ d₁) (h₂ : i₂ ≤ d₂) (h : i ≤ d) :
     clebschGordan d₁ d₂ d i₁ i₂ i =
       (-1) ^ ((d₁ + d₂ - d) / 2) * clebschGordan d₁ d₂ d (d₁ - i₁) (d₂ - i₂) (d - i) := by
@@ -130,8 +135,8 @@ theorem clebschGordan_reflect {d₁ d₂ d i₁ i₂ i : ℕ} (h₁ : i₁ ≤ d
       clebschGordan_eq_zero_of_notMem_support, mul_zero]
     exact fun h' ↦ hs ⟨h'.1, by have := h'.2.2.2.2; omega⟩
 
-/-- The summand of Racah's sum at `z` is `(-1)^{j₁ - m₁}` times the summand for the exchanged
-second and coupled spins at `j₁ - m₁ - z`. -/
+/-- The summand of Racah's sum at {lean}`z` is $`(-1)^{j_1 - m_1}` times the summand for the
+exchanged second and coupled spins at $`j_1 - m_1 - z`. -/
 private theorem clebschGordanTerm_rotate {d₁ d₂ d i₁ i₂ i z : ℕ} (ht : IsTriad d₁ d₂ d)
     (h₁ : i₁ ≤ d₁) (h₂ : i₂ ≤ d₂) (h : i ≤ d) (hm : 2 * i + d₁ + d₂ = 2 * i₁ + 2 * i₂ + d)
     (hz : z ≤ (d₁ + d₂ - d) / 2)
@@ -159,7 +164,7 @@ private theorem clebschGordanTerm_rotate {d₁ d₂ d i₁ i₂ i z : ℕ} (ht :
   ring
 
 /-- Racah's sum with the second and the coupled spin exchanged, by the substitution
-`z ↦ j₁ - m₁ - z`. -/
+$`z \mapsto j_1 - m_1 - z`. -/
 private theorem sum_clebschGordanTerm_rotate {d₁ d₂ d i₁ i₂ i : ℕ} (ht : IsTriad d₁ d₂ d)
     (h₁ : i₁ ≤ d₁) (h₂ : i₂ ≤ d₂) (h : i ≤ d) (hm : 2 * i + d₁ + d₂ = 2 * i₁ + 2 * i₂ + d) :
     ∑ z ∈ range ((d₁ + d₂ - d) / 2 + 1), clebschGordanTerm d₁ d₂ d i₁ i₂ z =
@@ -186,8 +191,9 @@ private theorem sum_clebschGordanTerm_rotate {d₁ d₂ d i₁ i₂ i : ℕ} (ht
     rw [clebschGordanTerm_rotate ht h₁ h₂ h hm (by omega) hc', hz]
     exact hw
 
-/-- **Exchange of the second and the coupled spin** (Edmonds (3.5.15)):
-`(j₁ m₁ j₂ m₂ | j₃ m₃) = (-1)^{j₁ - m₁} √((2j₃ + 1)/(2j₂ + 1)) (j₁ m₁ j₃ -m₃ | j₂ -m₂)`. -/
+/-- *Exchange of the second and the coupled spin* (Edmonds (3.5.15)):
+$`(j_1\, m_1\, j_2\, m_2 \mid j_3\, m_3) = (-1)^{j_1 - m_1} \sqrt{\frac{2j_3 + 1}{2j_2 + 1}}\, (j_1\, m_1\, j_3\, {-m_3} \mid j_2\, {-m_2})`.
+-/
 theorem clebschGordan_rotate {d₁ d₂ d i₁ i₂ i : ℕ} (h₂ : i₂ ≤ d₂) (h : i ≤ d) :
     clebschGordan d₁ d₂ d i₁ i₂ i =
       (-1) ^ (d₁ - i₁) * Real.sqrt ((d + 1) / (d₂ + 1)) *

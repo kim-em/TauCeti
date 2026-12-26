@@ -16,50 +16,58 @@ import TauCeti.Geometry.Symplectic.Complex.QuadraticForm
 import TauCeti.LinearAlgebra.CliffordAlgebra.Bivector.Contraction
 import TauCeti.LinearAlgebra.CliffordAlgebra.OrthonormalBasis
 import TauCeti.LinearAlgebra.Eigenspace.Separation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Kähler form on the Fock spinors of a complex structure
 
-Let `V` be a real inner product space of dimension `n = 2ℓ`, `Q v = -‖v‖²`, and `J` an orthogonal
-complex structure on `V`. The normalized Fock action
-`c(v) = √2 (ε(v^(1,0)) - ι(v^(0,1)))` makes the exterior algebra `⋀ W` of the `i`-eigenspace `W`
-of the complexified `J` a Clifford module (`TauCeti.AlmostComplexStructure.realFockAction`). This
-is the pointwise model of the spinors of the canonical `Spinᶜ` structure of an almost Hermitian
-manifold: `⋀ᵖ W` is the fibre of `Λ^(0,p)`, and for `n = 4` the positive half-spinors
-`⋀⁰ W ⊕ ⋀² W` are the fibre of `1 ⊕ K⁻¹`, where `K` is the canonical line.
+Let $`V` be a real inner product space of dimension $`n = 2\mathcal{l}`, $`Q(v) = -\|v\|^2`, and
+$`J` an orthogonal complex structure on $`V`. The normalized Fock action
+$`c(v) = \sqrt{2} (\varepsilon(v^{1,0}) - \iota(v^{0,1}))` makes the exterior algebra $`\bigwedge W`
+of the $`i`-eigenspace $`W` of the complexified $`J` a Clifford module
+({name}`TauCeti.AlmostComplexStructure.realFockAction`). This is the pointwise model of the spinors
+of the canonical $`\operatorname{Spin}^c` structure of an almost Hermitian manifold:
+$`\bigwedge^p W` is the fibre of $`\Lambda^{0,p}`, and for $`n = 4` the positive half-spinors
+$`\bigwedge^0 W \oplus \bigwedge^2 W` are the fibre of $`1 \oplus K^{-1}`, where $`K` is the
+canonical line.
 
-The Kähler form `ω` of `J` acts on this module diagonally in the exterior degree. For an
-orthonormal basis `(e_k)` of `V`, the Clifford element `∑ₖ c(e_k) c(J e_k)` is twice the image
-`c₂(ω)` of `ω` under Clifford multiplication by two-forms. It acts on a vector `v` by
-`⁅∑ₖ c(e_k) c(J e_k), c(v)⁆ = 4 c(J v)`, and on the vacuum `1` by `-n i`, since
-`c(u) c(J u) 1 = i Q(u)`. As `J` acts on `W` by `i`, the element `∑ₖ c(e_k) c(J e_k)` acts on
-`⋀ᵖ W` by the scalar `i (4p - n)`, and `⋀ᵖ W` is exactly the eigenspace of this scalar.
+The Kähler form $`\omega` of $`J` acts on this module diagonally in the exterior degree. For an
+orthonormal basis $`(e_k)` of $`V`, the Clifford element $`\sum_k c(e_k) c(J e_k)` is twice the
+image $`c_2(\omega)` of $`\omega` under Clifford multiplication by two-forms. It acts on a vector
+$`v` by $`[\sum_k c(e_k) c(J e_k), c(v)] = 4 c(J v)`, and on the vacuum $`1` by $`-n i`, since
+$`c(u) c(J u) 1 = i Q(u)`. As $`J` acts on $`W` by $`i`, the element $`\sum_k c(e_k) c(J e_k)` acts
+on $`\bigwedge^p W` by the scalar $`i(4p - n)`, and $`\bigwedge^p W` is exactly the eigenspace of
+this scalar.
 
-In dimension four, for an orthonormal frame `(e₀, J e₀, e₂, J e₂)`, the Kähler form is
-`ω = e₀ ∧ e₁ + e₂ ∧ e₃`, and `c₂(ω) = c(e₀) c(e₁) + c(e₂) c(e₃)` acts on `⋀ᵖ W` by
-`i (2p - 2)`: by `-2i` on the vacuum line `⋀⁰ W`, by `0` on the negative half-spinors `⋀¹ W` and
-by `2i` on the anticanonical line `⋀² W`. These are the eigenlines of `c₂(ω)` on the positive
-half-spinors that enter Taubes's decomposition `ψ = α u₀ + β` of a positive spinor on a
-symplectic four-manifold, with `u₀` the vacuum and `β` a section of `K⁻¹`.
+In dimension four, for an orthonormal frame $`(e_0, J e_0, e_2, J e_2)`, the Kähler form is
+$`\omega = e_0 \land e_1 + e_2 \land e_3`, and $`c_2(\omega) = c(e_0) c(e_1) + c(e_2) c(e_3)` acts
+on $`\bigwedge^p W` by $`i(2p - 2)`: by $`-2i` on the vacuum line $`\bigwedge^0 W`, by $`0` on the
+negative half-spinors $`\bigwedge^1 W` and by $`2i` on the anticanonical line $`\bigwedge^2 W`.
+These are the eigenlines of $`c_2(\omega)` on the positive half-spinors that enter Taubes's
+decomposition $`\psi = \alpha u_0 + \beta` of a positive spinor on a symplectic four-manifold, with
+$`u_0` the vacuum and $`\beta` a section of $`K^{-1}`.
 
 ## Main results
 
-* `TauCeti.AlmostComplexStructure.sum_ι_mul_ι_lie_ι`: `⁅∑ₖ c(e_k) c(J e_k), c(v)⁆ = 4 c(J v)` in
-  the Clifford algebra.
-* `TauCeti.AlmostComplexStructure.realFockAction_sum_ι_mul_ι_of_mem_exteriorPower`:
-  `∑ₖ c(e_k) c(J e_k)` acts on `⋀ᵖ W` by `i (4p - n)`.
-* `TauCeti.AlmostComplexStructure.eigenspace_realFockAction_sum_ι_mul_ι`: its `i (4p - n)`
-  eigenspace is `⋀ᵖ W`.
-* `TauCeti.AlmostComplexStructure.realFockAction_bivectorExterior_of_mem_exteriorPower`: in
-  dimension four, `c₂(ω)` acts on `⋀ᵖ W` by `i (2p - 2)`, and
-  `TauCeti.AlmostComplexStructure.eigenspace_realFockAction_bivectorExterior`: its `i (2p - 2)`
-  eigenspace is `⋀ᵖ W`.
-* `TauCeti.AlmostComplexStructure.realFockAction_bivectorExterior_apply_one`: `c₂(ω) 1 = -2i`.
+* {forward}`TauCeti.AlmostComplexStructure.sum_ι_mul_ι_lie_ι`:
+  $`[\sum_k c(e_k) c(J e_k), c(v)] = 4 c(J v)` in the Clifford algebra.
+* {forward}`TauCeti.AlmostComplexStructure.realFockAction_sum_ι_mul_ι_of_mem_exteriorPower`:
+  $`\sum_k c(e_k) c(J e_k)` acts on $`\bigwedge^p W` by $`i(4p - n)`.
+* {forward}`TauCeti.AlmostComplexStructure.eigenspace_realFockAction_sum_ι_mul_ι`: its $`i(4p - n)`
+  eigenspace is $`\bigwedge^p W`.
+* {forward}`TauCeti.AlmostComplexStructure.realFockAction_bivectorExterior_of_mem_exteriorPower`: in
+  dimension four, $`c_2(\omega)` acts on $`\bigwedge^p W` by $`i(2p - 2)`, and
+  {forward}`TauCeti.AlmostComplexStructure.eigenspace_realFockAction_bivectorExterior`: its
+  $`i(2p - 2)` eigenspace is $`\bigwedge^p W`.
+* {forward}`TauCeti.AlmostComplexStructure.realFockAction_bivectorExterior_apply_one`:
+  $`c_2(\omega) 1 = -2i`.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Appendix D.
-* C. H. Taubes, *The Seiberg–Witten invariants and symplectic forms*, Math. Res. Lett. 1 (1994),
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Appendix D.
+* C. H. Taubes, _The Seiberg–Witten invariants and symplectic forms_, Math. Res. Lett. 1 (1994),
   809–822.
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
   four-manifolds*, Mathematical Notes 44, Princeton University Press, 1996, §3.4.
@@ -80,10 +88,11 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] {Q : Quadr
   {κ : Type*} [Fintype κ] (b : OrthonormalBasis κ ℝ V) (e : OrthonormalBasis (Fin 4) ℝ V)
 
 include hQJ hQ in
-/-- **The Kähler element generates `J`**: for an orthonormal basis `(e_k)` of `V` and
-`Q v = -‖v‖²`, the Clifford element `∑ₖ c(e_k) c(J e_k)`, which is twice the Clifford image of the
-Kähler form of `J`, acts on generators by `⁅∑ₖ c(e_k) c(J e_k), c(v)⁆ = 4 c(J v)`. This is the case
-of `TauCeti.sum_ι_mul_ι_lie_ι` for the skew endomorphism `J`. -/
+/-- *The Kähler element generates {lean}`J`*: for an orthonormal basis $`(e_k)` of {lean}`V` and
+$`Q(v) = -\|v\|^2`, the Clifford element $`\sum_k c(e_k) c(J e_k)`, which is twice the Clifford
+image of the Kähler form of {lean}`J`, acts on generators by
+$`[\sum_k c(e_k) c(J e_k), c(v)] = 4 c(J v)`. This is the case of {name}`TauCeti.sum_ι_mul_ι_lie_ι`
+for the skew endomorphism {lean}`J`. -/
 theorem sum_ι_mul_ι_lie_ι (v : V) :
     ⁅∑ k, ι Q (b k) * ι Q (J (b k)), ι Q v⁆ = ι Q ((4 : ℝ) • J v) := by
   have hpolar := QuadraticMap.polar_eq_neg_two_inner hQ
@@ -94,7 +103,7 @@ theorem sum_ι_mul_ι_lie_ι (v : V) :
 
 include hQJ hQ in
 /-- The commutator of the complexified Kähler element with a complex generator:
-`⁅∑ₖ c(e_k) c(J e_k), c(y)⁆ = 4 c(J y)` for every `y` in `ℂ ⊗ V`. -/
+$`[\sum_k c(e_k) c(J e_k), c(y)] = 4 c(J y)` for every {lean}`y` in $`\mathbb{C} \otimes V`. -/
 private theorem ofBaseChangeAux_sum_ι_mul_ι_mul_ι_sub (y : ℂ ⊗[ℝ] V) :
     ofBaseChangeAux ℂ Q (∑ k, ι Q (b k) * ι Q (J (b k))) * ι (Q.baseChange ℂ) y -
         ι (Q.baseChange ℂ) y * ofBaseChangeAux ℂ Q (∑ k, ι Q (b k) * ι Q (J (b k))) =
@@ -112,8 +121,8 @@ private theorem ofBaseChangeAux_sum_ι_mul_ι_mul_ι_sub (y : ℂ ⊗[ℝ] V) :
   | add y z hy hz => simp only [map_add, mul_add, add_mul, smul_add, ← hy, ← hz]; abel
 
 include hQ in
-/-- In an orthonormal frame `(e₀, J e₀, e₂, J e₂)`, the Clifford image of the Kähler form
-`e₀ ∧ e₁ + e₂ ∧ e₃` is half of `∑ₖ c(e_k) c(J e_k)`. -/
+/-- In an orthonormal frame $`(e_0, J e_0, e_2, J e_2)`, the Clifford image of the Kähler form
+$`e_0 \land e_1 + e_2 \land e_3` is half of $`\sum_k c(e_k) c(J e_k)`. -/
 private theorem bivectorExterior_kahler (he₁ : e 1 = J (e 0)) (he₃ : e 3 = J (e 2)) :
     bivectorExterior Q (exteriorPower.ιMulti ℝ 2 ![e 0, e 1] +
         exteriorPower.ιMulti ℝ 2 ![e 2, e 3]) =
@@ -139,8 +148,9 @@ section Fock
 variable [FiniteDimensional ℝ V] (hQnd : Q.Nondegenerate)
 
 include hQJ hQ in
-/-- The Kähler element shifts the exterior degree of the Fock action by the scalar `4 i`:
-`∑ₖ c(e_k) c(J e_k) (x ∧ s) = x ∧ (∑ₖ c(e_k) c(J e_k) s) + 4 i x ∧ s` for `x ∈ W`. -/
+/-- The Kähler element shifts the exterior degree of the Fock action by the scalar $`4 i`:
+$`\sum_k c(e_k) c(J e_k) (x \land s) = x \land (\sum_k c(e_k) c(J e_k) s) + 4 i x \land s` for
+$`x \in W`. -/
 private theorem realFockAction_sum_ι_mul_ι_ι_mul (x : (J.spinPolarizationData hQJ hQnd).W)
     (s : ExteriorAlgebra ℂ (J.spinPolarizationData hQJ hQnd).W) :
     J.realFockAction hQJ hQnd (∑ k, ι Q (b k) * ι Q (J (b k))) (ExteriorAlgebra.ι ℂ x * s) =
@@ -161,7 +171,7 @@ private theorem realFockAction_sum_ι_mul_ι_ι_mul (x : (J.spinPolarizationData
   linear_combination (norm := module) h
 
 include hQ in
-/-- The Kähler element acts on the vacuum `1` of the Fock module by `-n i`. -/
+/-- The Kähler element acts on the vacuum $`1` of the Fock module by $`-n i`. -/
 private theorem realFockAction_sum_ι_mul_ι_apply_one :
     J.realFockAction hQJ hQnd (∑ k, ι Q (b k) * ι Q (J (b k))) 1 =
       (-(Complex.I * finrank ℝ V)) • 1 := by
@@ -173,10 +183,10 @@ private theorem realFockAction_sum_ι_mul_ι_apply_one :
   ring
 
 include hQ in
-/-- **The Kähler form acts on the Fock module by the exterior degree.** For an orthonormal basis
-`(e_k)` of `V` and `Q v = -‖v‖²`, the Clifford element `∑ₖ c(e_k) c(J e_k)`, twice the Clifford
-image of the Kähler form of `J`, acts on `⋀ᵖ W` by the scalar `i (4p - n)`, where `n` is the
-dimension of `V`. -/
+/-- *The Kähler form acts on the Fock module by the exterior degree.* For an orthonormal basis
+$`(e_k)` of {lean}`V` and $`Q(v) = -\|v\|^2`, the Clifford element $`\sum_k c(e_k) c(J e_k)`, twice
+the Clifford image of the Kähler form of {lean}`J`, acts on $`\bigwedge^p W` by the scalar
+$`i(4p - n)`, where $`n` is the dimension of {lean}`V`. -/
 theorem realFockAction_sum_ι_mul_ι_of_mem_exteriorPower {p : ℕ}
     {s : ExteriorAlgebra ℂ (J.spinPolarizationData hQJ hQnd).W}
     (hs : s ∈ ⋀[ℂ]^p (J.spinPolarizationData hQJ hQnd).W) :
@@ -196,8 +206,9 @@ theorem realFockAction_sum_ι_mul_ι_of_mem_exteriorPower {p : ℕ}
     ring
 
 include hQ in
-/-- **The eigenspaces of the Kähler form on the Fock module are the exterior powers.** The
-`i (4p - n)`-eigenspace of `∑ₖ c(e_k) c(J e_k)` on `⋀ W` is exactly `⋀ᵖ W`. -/
+/-- *The eigenspaces of the Kähler form on the Fock module are the exterior powers.* The
+$`i(4p - n)`-eigenspace of $`\sum_k c(e_k) c(J e_k)` on $`\bigwedge W` is exactly $`\bigwedge^p W`.
+-/
 theorem eigenspace_realFockAction_sum_ι_mul_ι (p : ℕ) :
     Module.End.eigenspace (J.realFockAction hQJ hQnd (∑ k, ι Q (b k) * ι Q (J (b k))))
         (Complex.I * (4 * p - finrank ℝ V)) =
@@ -212,10 +223,11 @@ theorem eigenspace_realFockAction_sum_ι_mul_ι (p : ℕ) :
 /-! ### Dimension four -/
 
 include hQ in
-/-- **The Kähler form of a four-space acts on the Fock module by `i (2p - 2)` in degree `p`.** For
-an orthonormal frame `(e₀, J e₀, e₂, J e₂)` and `Q v = -‖v‖²`, the Clifford image
-`c₂(ω) = c(e₀) c(e₁) + c(e₂) c(e₃)` of the Kähler form `ω = e₀ ∧ e₁ + e₂ ∧ e₃` acts on `⋀ᵖ W` by
-`i (2p - 2)`: by `-2i` on `⋀⁰ W`, by `0` on `⋀¹ W` and by `2i` on `⋀² W`. -/
+/-- *The Kähler form of a four-space acts on the Fock module by $`i(2p - 2)` in degree {lean}`p`.*
+For an orthonormal frame $`(e_0, J e_0, e_2, J e_2)` and $`Q(v) = -\|v\|^2`, the Clifford image
+$`c_2(\omega) = c(e_0) c(e_1) + c(e_2) c(e_3)` of the Kähler form
+$`\omega = e_0 \land e_1 + e_2 \land e_3` acts on $`\bigwedge^p W` by $`i(2p - 2)`: by $`-2i` on
+$`\bigwedge^0 W`, by $`0` on $`\bigwedge^1 W` and by $`2i` on $`\bigwedge^2 W`. -/
 theorem realFockAction_bivectorExterior_of_mem_exteriorPower (he₁ : e 1 = J (e 0))
     (he₃ : e 3 = J (e 2)) {p : ℕ} {s : ExteriorAlgebra ℂ (J.spinPolarizationData hQJ hQnd).W}
     (hs : s ∈ ⋀[ℂ]^p (J.spinPolarizationData hQJ hQnd).W) :
@@ -230,8 +242,8 @@ theorem realFockAction_bivectorExterior_of_mem_exteriorPower (he₁ : e 1 = J (e
   ring
 
 include hQ in
-/-- **The vacuum is a `-2i`-eigenvector of the Kähler form**: in an orthonormal frame
-`(e₀, J e₀, e₂, J e₂)`, `c₂(e₀ ∧ e₁ + e₂ ∧ e₃) 1 = -2i`. -/
+/-- *The vacuum is a $`-2i`-eigenvector of the Kähler form*: in an orthonormal frame
+$`(e_0, J e_0, e_2, J e_2)`, $`c_2(e_0 \land e_1 + e_2 \land e_3) 1 = -2i`. -/
 theorem realFockAction_bivectorExterior_apply_one (he₁ : e 1 = J (e 0)) (he₃ : e 3 = J (e 2)) :
     J.realFockAction hQJ hQnd (bivectorExterior Q (exteriorPower.ιMulti ℝ 2 ![e 0, e 1] +
         exteriorPower.ιMulti ℝ 2 ![e 2, e 3])) 1 =
@@ -243,10 +255,11 @@ theorem realFockAction_bivectorExterior_apply_one (he₁ : e 1 = J (e 0)) (he₃
   ring
 
 include hQ in
-/-- **The eigenspaces of the Kähler form of a four-space on the Fock module.** In an orthonormal
-frame `(e₀, J e₀, e₂, J e₂)`, the `i (2p - 2)`-eigenspace of `c₂(e₀ ∧ e₁ + e₂ ∧ e₃)` on `⋀ W` is
-`⋀ᵖ W`. Thus the `-2i`-, `0`- and `2i`-eigenspaces are the vacuum line `⋀⁰ W`, the negative
-half-spinors `⋀¹ W` and the anticanonical line `⋀² W`. -/
+/-- *The eigenspaces of the Kähler form of a four-space on the Fock module.* In an orthonormal frame
+$`(e_0, J e_0, e_2, J e_2)`, the $`i(2p - 2)`-eigenspace of $`c_2(e_0 \land e_1 + e_2 \land e_3)` on
+$`\bigwedge W` is $`\bigwedge^p W`. Thus the $`-2i`-, $`0`- and $`2i`-eigenspaces are the vacuum
+line $`\bigwedge^0 W`, the negative half-spinors $`\bigwedge^1 W` and the anticanonical line
+$`\bigwedge^2 W`. -/
 theorem eigenspace_realFockAction_bivectorExterior (he₁ : e 1 = J (e 0)) (he₃ : e 3 = J (e 2))
     (p : ℕ) :
     Module.End.eigenspace (J.realFockAction hQJ hQnd (bivectorExterior Q

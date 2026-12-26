@@ -8,6 +8,8 @@ module
 public import Mathlib.RepresentationTheory.Rep.Basic
 public import TauCeti.RepresentationTheory.Intertwining
 
+set_option doc.verso true
+
 /-!
 # Contragredient duality for representations
 

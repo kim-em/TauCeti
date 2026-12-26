@@ -12,6 +12,8 @@ import TauCeti.RepresentationTheory.AsModule
 import TauCeti.RepresentationTheory.Irreducible
 import TauCeti.RepresentationTheory.Subrepresentation.Semisimple
 
+set_option doc.verso true
+
 /-!
 # Commutants of multiplicity-free representations
 
@@ -23,10 +25,10 @@ applies to the permutation representation on cosets in a finite Gelfand pair.
 
 The implication from the dimension bound to commutativity works over any field.
 In the other direction, Mathlib's Schur lemma
-`Representation.IsIrreducible.algebraMap_intertwiningMap_bijective_of_isAlgClosed`
+{name}`Representation.IsIrreducible.algebraMap_intertwiningMap_bijective_of_isAlgClosed`
 identifies the endomorphisms of a simple summand with the scalars.
 
-See I. G. Macdonald, *Symmetric Functions and Hall Polynomials*, 2nd ed., VII.1.
+See I. G. Macdonald, _Symmetric Functions and Hall Polynomials_, 2nd ed., VII.1.
 -/
 
 public section
@@ -98,7 +100,7 @@ theorem isMulCommutative_intertwiningMap_of_rank_le_one
 
 variable [FiniteDimensional k V]
 
-/-- **Multiplicity-free criterion.** Over an algebraically closed field, a
+/-- *Multiplicity-free criterion.* Over an algebraically closed field, a
 finite-dimensional semisimple representation has commutative commutant precisely
 when every irreducible occurs at most once. It suffices to test representations
 in the universe of the field. -/

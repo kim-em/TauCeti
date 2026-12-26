@@ -9,75 +9,85 @@ public import Mathlib.RingTheory.Polynomial.Chebyshev
 public import Mathlib.Topology.ContinuousMap.Weierstrass
 public import TauCeti.RepresentationTheory.SU2.ConjugacyClasses
 public import TauCeti.RepresentationTheory.SU2.SymmetricPower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The characters of the symmetric powers span the class functions of `SU(2)`
+# The characters of the symmetric powers span the class functions of $`\operatorname{SU}(2)`
 
-`TauCeti/RepresentationTheory/SU2/Weyl/Orthogonality.lean` proves that the characters `χ_d` of the
-symmetric powers `Symᵈ(ℂ²)` are *orthonormal* against the Weyl density. This file proves the
-complementary statement, that nothing else is needed: the `ℂ`-linear span of the `χ_d` is
-**uniformly dense in the continuous class functions of `SU(2)`**, and its closure is exactly the
-space of continuous class functions.
+{module -checked}`TauCeti.RepresentationTheory.SU2.Weyl.Orthogonality` proves that the characters
+$`\chi_d` of the symmetric powers $`\operatorname{Sym}^d(\mathbb{C}^2)` are _orthonormal_ against
+the Weyl density. This file proves the complementary statement, that nothing else is needed: the
+$`\mathbb{C}`-linear span of the $`\chi_d` is *uniformly dense in the continuous class functions of
+$`\operatorname{SU}(2)`*, and its closure is exactly the space of continuous class functions.
 
 ## The route
 
-The engine is a closed form for the character. `TauCeti.SU2.character_symPower_torusHom_zpow`
-computes `χ_d` on the maximal torus as the weight string `∑_{i ≤ d} z^{2i-d}`, and multiplying that
-string by `z + z⁻¹ = tr (diag (z, z⁻¹))` telescopes to `χ_{d+1} + χ_{d-1}`. Since both sides are
-class functions and every element of `SU(2)` is conjugate into the torus, this recursion holds on
-all of `SU(2)` (`TauCeti.SU2.trace_mul_character_symPower`). It is the Chebyshev recursion, so with
-the two base cases `χ_0 = 1` and `χ_1 = tr` it gives
+The engine is a closed form for the character. {name}`TauCeti.SU2.character_symPower_torusHom_zpow`
+computes $`\chi_d` on the maximal torus as the weight string $`\sum_{i \le d} z^{2i-d}`, and
+multiplying that string by $`z + z^{-1} = tr(\operatorname{diag}(z, z^{-1}))` telescopes to
+$`\chi_{d+1} + \chi_{d-1}`. Since both sides are class functions and every element of
+$`\operatorname{SU}(2)` is conjugate into the torus, this recursion holds on all of
+$`\operatorname{SU}(2)` ({forward}`TauCeti.SU2.trace_mul_character_symPower`). It is the Chebyshev
+recursion, so with the two base cases $`\chi_0 = 1` and $`\chi_1 = tr` it gives
 
-`χ_d = U_d (tr / 2)`  (`TauCeti.SU2.character_symPower_eq_chebyshevU_eval`)
+$`\chi_d = U_d (tr / 2)`  ({forward}`TauCeti.SU2.character_symPower_eq_chebyshevU_eval`)
 
-for the Chebyshev polynomial `Polynomial.Chebyshev.U` of the second kind. Two things follow at
-once: each `χ_d` is *continuous*, being a polynomial in the trace; and, running the recursion the
-other way, every *power* of the trace lies in the span of the `χ_d`
-(`TauCeti.SU2.pow_symPowerCharacter_one_mem_characterSpan`), so by linearity that span is exactly
-the polynomial functions of the trace.
+for the Chebyshev polynomial {name}`Polynomial.Chebyshev.U` of the second kind. Two things follow at
+once: each $`\chi_d` is _continuous_, being a polynomial in the trace; and, running the recursion
+the other way, every _power_ of the trace lies in the span of the $`\chi_d`
+({forward}`TauCeti.SU2.pow_symPowerCharacter_one_mem_characterSpan`), so by linearity that span is
+exactly the polynomial functions of the trace.
 
-Density is then Weierstrass approximation on the interval `[-2, 2]` of traces. Every element of
-`SU(2)` is conjugate to `diag (e^{iθ}, e^{-iθ})` for an angle `θ` of the Weyl chamber `[0, π]`
-(`TauCeti.SU2.exists_isConj_torusExp_mem_Icc`), where the trace is `2 cos θ`; since `arccos`
-inverts `cos` on that chamber, the continuous function `t ↦ f (diag (e^{i arccos (t/2)}, …))` on
-`[-2, 2]` takes at the trace of `g` the value `f g`. Approximating its real and imaginary parts by
-real polynomials and substituting the trace therefore approximates `f` uniformly by elements of
-the span.
+Density is then Weierstrass approximation on the interval $`[-2, 2]` of traces. Every element of
+$`\operatorname{SU}(2)` is conjugate to $`\operatorname{diag}(e^{i\theta}, e^{-i\theta})` for an
+angle $`\theta` of the Weyl chamber $`[0, \pi]`
+({name}`TauCeti.SU2.exists_isConj_torusExp_mem_Icc`), where the trace is $`2 \cos \theta`; since
+{name}`Real.arccos` inverts $`\cos` on that chamber, the continuous function
+$`t \mapsto f(\operatorname{diag}(e^{i \arccos(t/2)}, \ldots))` on $`[-2, 2]` takes at the trace of
+$`g` the value $`f(g)`. Approximating its real and imaginary parts by real polynomials and
+substituting the trace therefore approximates $`f` uniformly by elements of the span.
 
 ## Main definitions
 
-* `TauCeti.SU2.symPowerCharacter`: the character of `Symᵈ(ℂ²)` bundled as a continuous function.
-* `TauCeti.SU2.characterSpan`: the `ℂ`-linear span of those characters inside `C(SU(2), ℂ)`.
+* {forward}`TauCeti.SU2.symPowerCharacter`: the character of $`\operatorname{Sym}^d(\mathbb{C}^2)`
+  bundled as a continuous function.
+* {forward}`TauCeti.SU2.characterSpan`: the $`\mathbb{C}`-linear span of those characters inside
+  $`C(\operatorname{SU}(2), \mathbb{C})`.
 
 ## Main results
 
-* `TauCeti.SU2.trace_mul_character_symPower`: the Chebyshev recursion
-  `tr · χ_{d+1} = χ_{d+2} + χ_d`, the character shadow of the Clebsch-Gordan decomposition of
-  `Sym¹ ⊗ Sym^{d+1}`.
-* `TauCeti.SU2.character_symPower_eq_chebyshevU_eval`: `χ_d = U_d (tr / 2)`.
-* `TauCeti.SU2.character_symPower_eq_chebyshevU_eval_cos_conjugacyAngle`: `χ_d = U_d (cos θ)`
-  in the conjugacy angle `θ`.
-* `TauCeti.SU2.sum_exp_mul_exp_neg_eq_chebyshevU_eval_cos`: the weight string
-  `∑ⱼ e^{ijθ} e^{-i(d-j)θ}` is `U_d (cos θ)` for every angle `θ`.
-* `TauCeti.SU2.continuous_character_symPower`: the characters are continuous.
-* `TauCeti.SU2.pow_symPowerCharacter_one_mem_characterSpan`: every power of the trace lies in the
-  span of the characters.
-* `TauCeti.SU2.exists_mem_characterSpan_norm_sub_lt`: **uniform density.** Every continuous class
-  function on `SU(2)` is within any `ε > 0` of an element of the span.
-* `TauCeti.SU2.mem_topologicalClosure_characterSpan_iff`: the closure of the span is **exactly**
-  the continuous class functions.
+* {forward}`TauCeti.SU2.trace_mul_character_symPower`: the Chebyshev recursion
+  $`tr \cdot \chi_{d+1} = \chi_{d+2} + \chi_d`, the character shadow of the Clebsch-Gordan
+  decomposition of $`\operatorname{Sym}^1 \otimes \operatorname{Sym}^{d+1}`.
+* {forward}`TauCeti.SU2.character_symPower_eq_chebyshevU_eval`: $`\chi_d = U_d (tr / 2)`.
+* {forward}`TauCeti.SU2.character_symPower_eq_chebyshevU_eval_cos_conjugacyAngle`:
+  $`\chi_d = U_d(\cos \theta)` in the conjugacy angle $`\theta`.
+* {forward}`TauCeti.SU2.sum_exp_mul_exp_neg_eq_chebyshevU_eval_cos`: the weight string
+  $`\sum_j e^{ij\theta} e^{-i(d-j)\theta}` is $`U_d(\cos \theta)` for every angle $`\theta`.
+* {forward}`TauCeti.SU2.continuous_character_symPower`: the characters are continuous.
+* {forward}`TauCeti.SU2.pow_symPowerCharacter_one_mem_characterSpan`: every power of the trace lies
+  in the span of the characters.
+* {forward}`TauCeti.SU2.exists_mem_characterSpan_norm_sub_lt`: *uniform density.* Every continuous
+  class function on $`\operatorname{SU}(2)` is within any $`\varepsilon > 0` of an element of the
+  span.
+* {forward}`TauCeti.SU2.mem_topologicalClosure_characterSpan_iff`: the closure of the span is
+  *exactly* the continuous class functions.
 
 ## References
 
-Orthonormality of the characters is `TauCeti.SU2.character_symPower_orthonormal_torusExp`. The
-density proved here is the analytic input to the exhaustion theorem, that the `Symᵈ(ℂ²)` exhaust the
-finite-dimensional irreducibles, which is *not* proved here but in
-`TauCeti/RepresentationTheory/SU2/Exhaustion.lean`: that deduction additionally needs the symmetric
-powers as continuous representations, so that the character orthogonality of
-`TauCeti/RepresentationTheory/Compact/Character/Basic.lean` applies to them.
+Orthonormality of the characters is
+{name (scope := "TauCeti.RepresentationTheory.SU2.Weyl.Orthogonality")}`TauCeti.SU2.character_symPower_orthonormal_torusExp`.
+The density proved here is the analytic input to the exhaustion theorem, that the
+$`\operatorname{Sym}^d(\mathbb{C}^2)` exhaust the finite-dimensional irreducibles, which is _not_
+proved here but in {module -checked}`TauCeti.RepresentationTheory.SU2.Exhaustion`: that deduction
+additionally needs the symmetric powers as continuous representations, so that the character
+orthogonality of {module -checked}`TauCeti.RepresentationTheory.Compact.Character.Basic` applies to
+them.
 
-* D. Bump, *Lie Groups*, 2nd ed., Springer GTM 225 (2013), Chapter 3.
-* T. Bröcker, T. tom Dieck, *Representations of Compact Lie Groups*, Springer GTM 98 (1985),
+* D. Bump, _Lie Groups_, 2nd ed., Springer GTM 225 (2013), Chapter 3.
+* T. Bröcker, T. tom Dieck, _Representations of Compact Lie Groups_, Springer GTM 98 (1985),
   Chapter II, §5.
 -/
 
@@ -91,9 +101,10 @@ namespace SU2
 
 /-! ### The Chebyshev recursion for the characters -/
 
-/-- Multiplying the weight string of `Symᵈ⁺¹(ℂ²)` by `z + z⁻¹` telescopes: the two shifted copies
-of the string `∑_{i ≤ d+1} z^{2i-d-1}` overlap in all but one term each, and the leftover terms are
-exactly the ends of the strings of `Symᵈ⁺²(ℂ²)` and `Symᵈ(ℂ²)`. -/
+/-- Multiplying the weight string of $`\operatorname{Sym}^{d+1}(\mathbb{C}^2)` by $`z + z^{-1}`
+telescopes: the two shifted copies of the string $`\sum_{i \le d+1} z^{2i-d-1}` overlap in all but
+one term each, and the leftover terms are exactly the ends of the strings of
+$`\operatorname{Sym}^{d+2}(\mathbb{C}^2)` and $`\operatorname{Sym}^d(\mathbb{C}^2)`. -/
 private theorem trace_mul_character_symPower_torusHom (d : ℕ) (z : Circle) :
     Matrix.trace ((torusHom z : SU2) : Matrix (Fin 2) (Fin 2) ℂ)
         * (symPower (d + 1)).character (torusHom z)
@@ -119,13 +130,13 @@ private theorem trace_mul_character_symPower_torusHom (d : ℕ) (z : Circle) :
   rw [hlast, hlast']
   ring
 
-/-- **The Chebyshev recursion for the characters of `SU(2)`:**
-`tr · χ_{d+1} = χ_{d+2} + χ_d`.
+/-- *The Chebyshev recursion for the characters of $`\operatorname{SU}(2)`:*
+$`tr \cdot \chi_{d+1} = \chi_{d+2} + \chi_d`.
 
 On the level of representations this is the Clebsch-Gordan decomposition
-`Sym¹(ℂ²) ⊗ Sym^{d+1}(ℂ²) ≅ Sym^{d+2}(ℂ²) ⊕ Symᵈ(ℂ²)`, read on characters; only the character
-identity is proved here, by telescoping the weight strings on the maximal torus and extending to
-`SU(2)` by conjugation invariance. -/
+$`\operatorname{Sym}^1(\mathbb{C}^2) \otimes \operatorname{Sym}^{d+1}(\mathbb{C}^2) \cong \operatorname{Sym}^{d+2}(\mathbb{C}^2) \oplus \operatorname{Sym}^d(\mathbb{C}^2)`,
+read on characters; only the character identity is proved here, by telescoping the weight strings on
+the maximal torus and extending to $`\operatorname{SU}(2)` by conjugation invariance. -/
 theorem trace_mul_character_symPower (d : ℕ) (g : SU2) :
     Matrix.trace (g : Matrix (Fin 2) (Fin 2) ℂ) * (symPower (d + 1)).character g
       = (symPower (d + 2)).character g + (symPower d).character g := by
@@ -139,7 +150,8 @@ theorem trace_mul_character_symPower (d : ℕ) (g : SU2) :
       exact trace_mul_character_symPower_torusHom d z
   exact congrFun h g
 
-/-- **`Sym⁰(ℂ²)` is the trivial representation:** its character is constantly `1`. -/
+/-- *$`\operatorname{Sym}^0(\mathbb{C}^2)` is the trivial representation:* its character is
+constantly $`1`. -/
 @[simp]
 theorem character_symPower_zero (g : SU2) : (symPower 0).character g = 1 := by
   have h : (fun g : SU2 => (symPower 0).character g) = fun _ : SU2 => (1 : ℂ) := by
@@ -149,7 +161,8 @@ theorem character_symPower_zero (g : SU2) : (symPower 0).character g = 1 := by
     simp [character_symPower_torusHom]
   exact congrFun h g
 
-/-- **`Sym¹(ℂ²)` is the standard representation:** its character is the trace. -/
+/-- *$`\operatorname{Sym}^1(\mathbb{C}^2)` is the standard representation:* its character is the
+trace. -/
 @[simp]
 theorem character_symPower_one_eq_trace (g : SU2) :
     (symPower 1).character g = Matrix.trace (g : Matrix (Fin 2) (Fin 2) ℂ) := by
@@ -165,10 +178,11 @@ theorem character_symPower_one_eq_trace (g : SU2) :
     ring
   exact congrFun h g
 
-/-- **The character of `Symᵈ(ℂ²)` is the Chebyshev polynomial of half the trace:**
-`χ_d (g) = U_d (tr g / 2)`, for `Polynomial.Chebyshev.U` the Chebyshev polynomial of the second
-kind. On the maximal torus this is the classical `U_d (cos θ) = sin ((d+1) θ) / sin θ`, and off it
-the statement is meaningful because the trace is a complete conjugacy invariant of `SU(2)`. -/
+/-- *The character of $`\operatorname{Sym}^d(\mathbb{C}^2)` is the Chebyshev polynomial of half the
+trace:* $`\chi_d(g) = U_d(tr g / 2)`, for {name}`Polynomial.Chebyshev.U` the Chebyshev polynomial of
+the second kind. On the maximal torus this is the classical
+$`U_d(\cos \theta) = \sin((d+1)(\theta)) / \sin \theta`, and off it the statement is meaningful
+because the trace is a complete conjugacy invariant of $`\operatorname{SU}(2)`. -/
 theorem character_symPower_eq_chebyshevU_eval (d : ℕ) (g : SU2) :
     (symPower d).character g
       = (Chebyshev.U ℂ d).eval (Matrix.trace (g : Matrix (Fin 2) (Fin 2) ℂ) / 2) := by
@@ -187,8 +201,8 @@ theorem character_symPower_eq_chebyshevU_eval (d : ℕ) (g : SU2) :
     rw [← ihn, ← ihn1]
     linear_combination -hrec
 
-/-- The symmetric-power character of an element with conjugacy angle `θ` is the real
-Chebyshev value `U_d(cos θ)`. -/
+/-- The symmetric-power character of an element with conjugacy angle $`\theta` is the real
+Chebyshev value $`U_d(\cos \theta)`. -/
 theorem character_symPower_eq_chebyshevU_eval_cos_conjugacyAngle (d : ℕ) (g : SU2) :
     (symPower d).character g =
       ((Polynomial.Chebyshev.U ℝ d).eval (Real.cos (conjugacyAngle g)) : ℝ) := by
@@ -197,9 +211,10 @@ theorem character_symPower_eq_chebyshevU_eval_cos_conjugacyAngle (d : ℕ) (g : 
   rw [← Polynomial.Chebyshev.map_U Complex.ofRealHom]
   exact Polynomial.eval_map_apply Complex.ofRealHom _
 
-/-- **The weight string as a Chebyshev value.** For every angle `θ`, the character of `Symᵈ(ℂ²)`
-at `diag (e^{iθ}, e^{-iθ})`, the sum of the `d + 1` products `e^{ijθ} e^{-i(d-j)θ}`, is the real
-Chebyshev value `U_d(cos θ)`. -/
+/-- *The weight string as a Chebyshev value.* For every angle {lean}`θ`, the character of
+$`\operatorname{Sym}^d(\mathbb{C}^2)` at $`\operatorname{diag}(e^{i\theta}, e^{-i\theta})`, the sum
+of the $`d + 1` products $`e^{ij\theta} e^{-i(d-j)\theta}`, is the real Chebyshev value
+$`U_d(\cos \theta)`. -/
 theorem sum_exp_mul_exp_neg_eq_chebyshevU_eval_cos (d : ℕ) (θ : ℝ) :
     ∑ j : Fin (d + 1), Complex.exp (θ * Complex.I) ^ (j : ℕ) *
         Complex.exp (-(θ * Complex.I)) ^ (d - j) =
@@ -217,12 +232,14 @@ theorem sum_exp_mul_exp_neg_eq_chebyshevU_eval_cos (d : ℕ) (θ : ℝ) :
 
 /-! ### The characters as continuous functions -/
 
-/-- The trace is continuous on `SU(2)`, the topology being induced from the matrices. -/
+/-- The trace is continuous on $`\operatorname{SU}(2)`, the topology being induced from the
+matrices. -/
 private theorem continuous_trace :
     Continuous fun g : SU2 => Matrix.trace (g : Matrix (Fin 2) (Fin 2) ℂ) :=
   Continuous.matrix_trace continuous_subtypeVal
 
-/-- **The character of `Symᵈ(ℂ²)` is continuous**, being a polynomial in the trace. -/
+/-- *The character of $`\operatorname{Sym}^d(\mathbb{C}^2)` is continuous*, being a polynomial in
+the trace. -/
 theorem continuous_character_symPower (d : ℕ) :
     Continuous fun g : SU2 => (symPower d).character g := by
   have h : (fun g : SU2 => (symPower d).character g)
@@ -231,9 +248,10 @@ theorem continuous_character_symPower (d : ℕ) :
   rw [h]
   exact (Chebyshev.U ℂ d).continuous.comp (continuous_trace.div_const 2)
 
-/-- The character of `Symᵈ(ℂ²)`, bundled as a continuous function on `SU(2)`. This is the form in
-which the characters generate a subspace of `C(SU(2), ℂ)`; the unbundled statements are about
-`(TauCeti.SU2.symPower d).character`. -/
+/-- The character of $`\operatorname{Sym}^d(\mathbb{C}^2)`, bundled as a continuous function on
+$`\operatorname{SU}(2)`. This is the form in which the characters generate a subspace of
+$`C(\operatorname{SU}(2), \mathbb{C})`; the unbundled statements are about
+{lean}`(TauCeti.SU2.symPower d).character`. -/
 noncomputable def symPowerCharacter (d : ℕ) : C(SU2, ℂ) :=
   ⟨fun g => (symPower d).character g, continuous_character_symPower d⟩
 
@@ -247,8 +265,9 @@ theorem symPowerCharacter_zero : symPowerCharacter 0 = 1 :=
 
 /-! ### The span of the characters -/
 
-/-- The `ℂ`-linear span of the characters of the symmetric powers `Symᵈ(ℂ²)` inside the continuous
-complex-valued functions on `SU(2)`. -/
+/-- The $`\mathbb{C}`-linear span of the characters of the symmetric powers
+$`\operatorname{Sym}^d(\mathbb{C}^2)` inside the continuous complex-valued functions on
+$`\operatorname{SU}(2)`. -/
 noncomputable def characterSpan : Submodule ℂ C(SU2, ℂ) :=
   Submodule.span ℂ (Set.range symPowerCharacter)
 
@@ -257,14 +276,14 @@ theorem symPowerCharacter_mem_characterSpan (d : ℕ) :
   Submodule.subset_span ⟨d, rfl⟩
 
 /-- The span of the characters is contained in a subspace exactly when every character is: the
-characteristic property of `TauCeti.SU2.characterSpan` as a span. -/
+characteristic property of {name}`TauCeti.SU2.characterSpan` as a span. -/
 theorem characterSpan_le_iff {p : Submodule ℂ C(SU2, ℂ)} :
     characterSpan ≤ p ↔ ∀ d : ℕ, symPowerCharacter d ∈ p := by
   rw [characterSpan, Submodule.span_le, Set.range_subset_iff]
   rfl
 
 /-- Multiplying a character by the trace stays in the span of the characters: the Chebyshev
-recursion `TauCeti.SU2.trace_mul_character_symPower` expresses the product as a sum of two
+recursion {name}`TauCeti.SU2.trace_mul_character_symPower` expresses the product as a sum of two
 characters. -/
 private theorem symPowerCharacter_one_mul_symPowerCharacter_mem (d : ℕ) :
     symPowerCharacter 1 * symPowerCharacter d ∈ characterSpan := by
@@ -291,10 +310,10 @@ private theorem symPowerCharacter_one_mul_mem {f : C(SU2, ℂ)} (hf : f ∈ char
   | add x y _ _ hx hy => simpa [mul_add] using Submodule.add_mem _ hx hy
   | smul a x _ hx => simpa [mul_smul_comm] using Submodule.smul_mem _ a hx
 
-/-- **Every power of the trace lies in the span of the characters.** The first character is the
-trace (`TauCeti.SU2.character_symPower_one_eq_trace`), so with linearity this says that every
+/-- *Every power of the trace lies in the span of the characters.* The first character is the
+trace ({name}`TauCeti.SU2.character_symPower_one_eq_trace`), so with linearity this says that every
 polynomial function of the trace is a linear combination of the characters; the reverse inclusion
-is `TauCeti.SU2.character_symPower_eq_chebyshevU_eval`, which writes each character as a
+is {name}`TauCeti.SU2.character_symPower_eq_chebyshevU_eval`, which writes each character as a
 polynomial in the trace. -/
 theorem pow_symPowerCharacter_one_mem_characterSpan (n : ℕ) :
     symPowerCharacter 1 ^ n ∈ characterSpan := by
@@ -303,7 +322,8 @@ theorem pow_symPowerCharacter_one_mem_characterSpan (n : ℕ) :
   | succ n ih => rw [pow_succ']; exact symPowerCharacter_one_mul_mem ih
 
 /-- A real polynomial in the trace, as an element of the span of the characters: the polynomial
-evaluated at the first character `χ_1 = tr` in the `ℝ`-algebra `C(SU(2), ℂ)`. -/
+evaluated at the first character $`\chi_1 = tr` in the $`\mathbb{R}`-algebra
+$`C(\operatorname{SU}(2), \mathbb{C})`. -/
 private noncomputable def polyTrace (p : Polynomial ℝ) : C(SU2, ℂ) :=
   aeval (symPowerCharacter 1) p
 
@@ -322,14 +342,14 @@ private theorem polyTrace_apply (p : Polynomial ℝ) {g : SU2} {t : ℝ}
 
 /-! ### Uniform density in the class functions -/
 
-/-- **The characters of the symmetric powers span a uniformly dense subspace of the continuous
-class functions of `SU(2)`:** a continuous conjugation-invariant function is within any `ε > 0`,
-in the supremum norm, of a linear combination of the `χ_d`.
+/-- *The characters of the symmetric powers span a uniformly dense subspace of the continuous class
+functions of $`\operatorname{SU}(2)`:* a continuous conjugation-invariant function is within any
+$`\varepsilon > 0`, in the supremum norm, of a linear combination of the $`\chi_d`.
 
-The class function is read on the Weyl chamber `[0, π]`, where `θ ↦ 2 cos θ` parametrises the
-traces `[-2, 2]`; Weierstrass approximation on that interval, applied to the real and imaginary
-parts, produces the linear combination through
-`TauCeti.SU2.pow_symPowerCharacter_one_mem_characterSpan`. -/
+The class function is read on the Weyl chamber $`[0, \pi]`, where $`\theta \mapsto 2 \cos \theta`
+parametrises the traces $`[-2, 2]`; Weierstrass approximation on that interval, applied to the real
+and imaginary parts, produces the linear combination through
+{name}`TauCeti.SU2.pow_symPowerCharacter_one_mem_characterSpan`. -/
 theorem exists_mem_characterSpan_norm_sub_lt {f : C(SU2, ℂ)}
     (hf : ∀ u g : SU2, f (u * g * u⁻¹) = f g) {ε : ℝ} (hε : 0 < ε) :
     ∃ h ∈ characterSpan, ‖f - h‖ < ε := by
@@ -380,11 +400,12 @@ theorem exists_mem_characterSpan_norm_sub_lt {f : C(SU2, ℂ)}
     one_mul, mul_zero, sub_zero, zero_add, add_zero]
   linarith [h₁', h₂']
 
-/-- **The closure of the span of the characters is exactly the continuous class functions of
-`SU(2)`.** Membership of the closure is uniform approximability by linear combinations of the
-`χ_d`, so this says that the characters of the symmetric powers are a *complete* orthonormal system
-for the class functions, the companion of the orthonormality
-`TauCeti.SU2.character_symPower_orthonormal_torusExp`. -/
+/-- *The closure of the span of the characters is exactly the continuous class functions of
+$`\operatorname{SU}(2)`.* Membership of the closure is uniform approximability by linear
+combinations of the $`\chi_d`, so this says that the characters of the symmetric powers are a
+_complete_ orthonormal system for the class functions, the companion of the orthonormality
+{name (scope := "TauCeti.RepresentationTheory.SU2.Weyl.Orthogonality")}`TauCeti.SU2.character_symPower_orthonormal_torusExp`.
+-/
 theorem mem_topologicalClosure_characterSpan_iff {f : C(SU2, ℂ)} :
     f ∈ characterSpan.topologicalClosure ↔ ∀ u g : SU2, f (u * g * u⁻¹) = f g := by
   constructor

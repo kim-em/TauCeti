@@ -10,52 +10,60 @@ public import TauCeti.RepresentationTheory.Smooth.CompactSupport
 import TauCeti.MeasureTheory.Group.OpenSubgroup
 import TauCeti.Topology.Algebra.Group.LocallyConstant.CompactSupport
 import TauCeti.Topology.Algebra.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Descent of invariant distributions to a slice
 
-Let a topological group `Γ` act on a topological group `G` by conjugation through a continuous
-homomorphism `j : Γ →* G`, and let `X ⊆ C` be a slice for this action with closed stabiliser
-`H ⊆ Γ` (`TauCeti.IsSlice j H X C`, in `TauCeti.Topology.Algebra.Group.Slice`). For a test function
-`Ψ` on `Γ × G` (a locally constant function with compact support,
-`LocallyConstant.compactlySupported`, with values in a real normed space `E`) and a left invariant
-measure `μ` on `H`, the fibre integral `TauCeti.fiberIntegral j μ Ψ` over the `H`-orbits descends to
-a test function on `C`, which is the restriction of a test function on `G`
-(`TauCeti.IsSlice.exists_eq_fiberIntegral`, in `TauCeti.MeasureTheory.Group.SliceIntegral`).
+Let a topological group $`\Gamma` act on a topological group $`G` by conjugation through a
+continuous group homomorphism $`j \colon \Gamma \to G`, and let $`X \subseteq C` be a slice for
+this action with closed stabiliser $`H \subseteq \Gamma` ({name}`TauCeti.IsSlice` applied to
+$`j`, $`H`, $`X`, $`C`, in {module}`TauCeti.Topology.Algebra.Group.Slice`). For a test
+function $`\Psi` on $`\Gamma \times G` (a locally constant function with compact support,
+{name}`LocallyConstant.compactlySupported`, with values in a real normed space $`E`) and a left
+invariant measure $`\mu` on $`H`, the fibre integral $`\operatorname{fiberIntegral}(j, \mu, \Psi)`
+over the $`H`-orbits descends to a test function on $`C`, which is the restriction of a test
+function on $`G` ({name}`TauCeti.IsSlice.exists_eq_fiberIntegral`, in
+{module}`TauCeti.MeasureTheory.Group.SliceIntegral`).
 
 The main theorem is the descent of invariant distributions
-(`TauCeti.IsSlice.map_eq_zero_of_integral_eq_zero_of_eq_fiberIntegral`): let `μ` be left invariant
-and finite on compact sets, and let `I` be a linear map on the test functions on `G` that is
-invariant under conjugation by `j Γ` and only depends on the restriction of a test function to
-`C`. If `Ψ` integrates to zero along `Γ` at every point of `X`, that is `∫ γ, Ψ (γ, y) = 0` for a
-Haar measure on `Γ` and every `y ∈ X`, then `I` vanishes on every test function whose restriction
-to `C` is the fibre integral of `Ψ`.
+({forward}`TauCeti.IsSlice.map_eq_zero_of_integral_eq_zero_of_eq_fiberIntegral`): let $`\mu` be left
+invariant and finite on compact sets, and let $`I` be a linear map on the test functions on $`G`
+that is invariant under conjugation by $`j \Gamma` and only depends on the restriction of a test
+function to $`C`. If $`\Psi` integrates to zero along $`\Gamma` at every point of $`X`, that is
+$`\int \Psi(\gamma, y)\, d\gamma = 0` for a Haar measure on $`\Gamma` and every $`y \in X`, then
+$`I` vanishes on every test function whose restriction to $`C` is the fibre integral of $`\Psi`.
 
-The proof follows Harish-Chandra's descent along a slice. Choose an open subgroup `U ⊆ Γ` under
-which `Ψ` is invariant on the right in the first variable; finitely many cosets `r U` cover the
-`Γ`-support of `Ψ`, and `Ψ (γ, y) = ∑_r 1_{r U} (γ) Ψ (r, y)`. The fibre integral of the piece
-supported on `r U` is the translate, under conjugation by `j r`, of the fibre integral of the
-piece `1_U (γ) Ψ (r, y)`, so invariance of `I` replaces every piece by one supported on `U`. The sum
-of those pieces is `1_U (γ) ∑_r Ψ (r, y)`, so its fibre integral vanishes on `C` once
-`∑_r Ψ (r, y) = 0` for `y ∈ X`. This holds because `∫ γ, Ψ (γ, y)` is the measure of `U` times
-`∑_r Ψ (r, y)`: a nonzero sum would force a nonzero piece, whose support `r U` lies in the compact
-support of `Ψ`, so `U` would have finite positive measure and the integral could not vanish
-(`OpenSubgroup.sum_eq_zero_of_integral_eq_zero`).
+The proof follows Harish-Chandra's descent along a slice. Choose an open subgroup
+$`U \subseteq \Gamma` under which $`\Psi` is invariant on the right in the first variable; finitely
+many cosets $`r U` cover the $`\Gamma`-support of $`\Psi`, and
+$`\Psi (\gamma, y) = \sum_r 1_{r U} (\gamma) \Psi (r, y)`. The fibre integral of the piece supported
+on $`r U` is the translate, under conjugation by $`j(r)`, of the fibre integral of the piece
+$`1_U (\gamma) \Psi (r, y)`, so invariance of $`I` replaces every piece by one supported on $`U`.
+The sum of those pieces is $`1_U (\gamma) \sum_r \Psi (r, y)`, so its fibre integral vanishes on
+$`C` once $`\sum_r \Psi (r, y) = 0` for $`y \in X`. This holds because
+$`\int \Psi(\gamma, y)\, d\gamma` is the measure of $`U` times $`\sum_r \Psi (r, y)`: a nonzero sum
+would force a nonzero piece, whose support $`r U` lies in the compact support of $`\Psi`, so $`U`
+would have finite positive measure and the integral could not vanish
+({name}`OpenSubgroup.sum_eq_zero_of_integral_eq_zero`).
 
 ## Main results
 
-* `TauCeti.IsSlice.map_eq_zero_of_integral_eq_zero_of_eq_fiberIntegral`: the descent of invariant
-  distributions.
+* {forward}`TauCeti.IsSlice.map_eq_zero_of_integral_eq_zero_of_eq_fiberIntegral`: the descent of
+  invariant distributions.
 
 ## References
 
-* Harish-Chandra, *Harmonic analysis on reductive p-adic groups*, notes by G. van Dijk, Lecture
+* Harish-Chandra, _Harmonic analysis on reductive p-adic groups_, notes by G. van Dijk, Lecture
   Notes in Mathematics 162, Springer, 1970 (descent of invariant distributions to a slice).
-* The statement adapts the declaration `New.IsInvariantDistribution.eq_zero_of_isImage` of the
-  formal proof `[ShortProof]`, grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright
-  2026 Anthropic PBC), file `src/Lib/Adelic/TraceFormula/FibreIntegral.lean`. Here the test
-  functions are those of `LocallyConstant.compactlySupported`, the invariance of the linear map is
-  stated through `TauCeti.compactlySupportedRep`, and the proof is written independently.
+* The statement adapts the source's lemma that an invariant distribution vanishes on images, in
+  the formal proof ShortProof, grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright
+  2026 Anthropic PBC), file src/Lib/Adelic/TraceFormula/FibreIntegral.lean. Here the test
+  functions are those of {name}`LocallyConstant.compactlySupported`, the invariance of the linear
+  map is stated through {name}`TauCeti.compactlySupportedRep`, and the proof is written
+  independently.
 -/
 
 public section
@@ -77,10 +85,12 @@ variable [TopologicalSpace Γ] [TopologicalSpace G] [IsTopologicalGroup Γ] [IsT
 variable {U : OpenSubgroup Γ} {T : Finset (Γ ⧸ U.toSubgroup)}
 
 open scoped Classical in
-/-- The pieces `Φ q : (γ, y) ↦ 1_U (γ) Ψ (q.out * γ, y)` of a test function `Ψ` on `Γ × G`, for the
-cosets `q` of an open subgroup `U`, are test functions. If `T` contains every coset meeting the
-projection to `Γ` of the support of `Ψ`, the fibre integral of `Ψ` is the sum of the fibre integrals
-of the pieces at `(q.out⁻¹ * γ, y)` over the cosets `q` in `T`. -/
+/-- The pieces
+$`\Phi(q) : (\gamma, y) \mapsto 1_U(\gamma)\, \Psi(\operatorname{out}(q)\, \gamma, y)` of a test
+function {lean}`Ψ` on $`\Gamma \times G`, for the cosets $`q` of an open subgroup {lean}`U`, are
+test functions. If {lean}`T` contains every coset meeting the projection to {lean}`Γ` of the support
+of {lean}`Ψ`, the fibre integral of {lean}`Ψ` is the sum of the fibre integrals of the pieces at
+$`(\operatorname{out}(q)^{-1} \gamma, y)` over the cosets $`q` in {lean}`T`. -/
 private theorem exists_fiberIntegral_eq_sum [MeasurableSpace H] [OpensMeasurableSpace H]
     (hj : Continuous j) (hH : IsClosed (H : Set Γ)) (μ : Measure H) [IsFiniteMeasureOnCompacts μ]
     (Ψ : compactlySupported R (Γ × G) E)
@@ -110,8 +120,8 @@ private theorem exists_fiberIntegral_eq_sum [MeasurableSpace H] [OpensMeasurable
   rw [hΦ]
   simp only [OpenSubgroup.mem_toSubgroup, mul_assoc, mul_inv_cancel_left]
 
-/-- The descent of invariant distributions, for complete `E`
-(`TauCeti.IsSlice.map_eq_zero_of_integral_eq_zero_of_eq_fiberIntegral`). -/
+/-- The descent of invariant distributions, for complete {lean}`E`
+({forward}`TauCeti.IsSlice.map_eq_zero_of_integral_eq_zero_of_eq_fiberIntegral`). -/
 private theorem IsSlice.map_eq_zero_of_completeSpace [CompleteSpace E] [T2Space G]
     [WeaklyLocallyCompactSpace G] [TotallyDisconnectedSpace G] [MeasurableSpace Γ]
     [OpensMeasurableSpace Γ] [MeasurableMul Γ] [MeasurableSpace H] [OpensMeasurableSpace H]
@@ -172,16 +182,18 @@ private theorem IsSlice.map_eq_zero_of_completeSpace [CompleteSpace E] [T2Space 
   rw [h₁]
   simpa [Rq, hI, ← map_sum] using h₂
 
-/-- **Descent of invariant distributions to a slice.** Let `X ⊆ C` be a slice for the conjugation
-action of `Γ` on a Hausdorff, locally compact, totally disconnected group `G` through a continuous
-`j`, with closed stabiliser `H` carrying a left invariant measure `μ` finite on compact sets, and
-let `ν` be a Haar measure on `Γ`. Test functions take values in a real normed space `E` that is a
-module over a ring `R`. Let `I` be an `R`-linear map from the test functions on `G` to an `R`-module
-`F` that is invariant under conjugation by `j Γ` and vanishes on the test functions vanishing on
-`C`. If a test function `Ψ` on `Γ × G`
-satisfies `∫ γ, Ψ (γ, y) ∂ν = 0` for every `y ∈ X`, then `I f = 0` for every test function `f`
-whose value at `j γ * y * (j γ)⁻¹` is the fibre integral of `Ψ` at `(γ, y)` for all `γ` and
-`y ∈ X`. Such an `f` exists by `TauCeti.IsSlice.exists_eq_fiberIntegral`. -/
+/-- *Descent of invariant distributions to a slice.* Let $`X \subseteq C` be a slice for the
+conjugation action of {lean}`Γ` on a Hausdorff, locally compact, totally disconnected group
+{lean}`G` through a continuous {lean}`j`, with closed stabiliser {lean}`H` carrying a left invariant
+measure {lean}`μ` finite on compact sets, and let {lean}`ν` be a Haar measure on {lean}`Γ`. Test
+functions take values in a real normed space {lean}`E` that is a module over a ring {lean}`R`. Let
+{lean}`I` be an {lean}`R`-linear map from the test functions on {lean}`G` to an {lean}`R`-module
+{lean}`F` that is invariant under conjugation by $`j \Gamma` and vanishes on the test functions
+vanishing on {lean}`C`. If a test function {lean}`Ψ` on $`\Gamma \times G` satisfies
+$`\int \Psi(\gamma, y)\, d\nu(\gamma) = 0` for every $`y \in X`, then {lean}`I f = 0` for every test
+function {lean}`f` whose value at $`j(\gamma)\, y\, j(\gamma)^{-1}` is the fibre integral of
+{lean}`Ψ` at $`(\gamma, y)` for all $`\gamma` and $`y \in X`. Such an {lean}`f` exists by
+{name}`TauCeti.IsSlice.exists_eq_fiberIntegral`. -/
 theorem IsSlice.map_eq_zero_of_integral_eq_zero_of_eq_fiberIntegral [T2Space G]
     [WeaklyLocallyCompactSpace G] [TotallyDisconnectedSpace G] [MeasurableSpace Γ]
     [OpensMeasurableSpace Γ] [MeasurableMul Γ] [MeasurableSpace H] [OpensMeasurableSpace H]

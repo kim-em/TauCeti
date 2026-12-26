@@ -8,13 +8,15 @@ module
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Componentwise.DG.Projective
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Componentwise.Corner.WeightedTrace
 
+set_option doc.verso true
+
 /-!
 # Unit-weighted pairings between zero-DG vertex projectives
 
-Homogeneous DG morphisms of degrees `d` and `2 - d` between the actual zero-DG vertex
+Homogeneous DG morphisms of degrees $`d` and $`2 - d` between the actual zero-DG vertex
 projectives have a perfect pairing induced by the unit-weighted graded corner trace.
 Its value is the source weight times the trace of their actual enriched composition.
-Opposite weights at adjacent selected endpoints give the sign `(-1) ^ (d * (2 - d))`
+Opposite weights at adjacent selected endpoints give the sign $`(-1)^{d \cdot (2 - d)}`
 under reversal.
 
 These are generator pairings in the chosen zero-DG model, whose DG degree is path degree.
@@ -24,7 +26,7 @@ DG-right-module category.
 
 ## References
 
-* B. Keller, *Calabi-Yau triangulated categories*, Proposition 2.2(b), for the graded trace sign.
+* B. Keller, _Calabi-Yau triangulated categories_, Proposition 2.2(b), for the graded trace sign.
 * The existing zero-DG projective corner dictionary and unit-weighted graded corner pairings.
 -/
 

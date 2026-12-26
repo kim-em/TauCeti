@@ -8,28 +8,33 @@ module
 public import TauCeti.LinearAlgebra.CliffordAlgebra.Spin.LowRank.Six.SpecialLinear
 public import TauCeti.RepresentationTheory.Spin.HalfSpin.Standard
 import TauCeti.RepresentationTheory.Spin.Exceptional.Six.HalfSpinDual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The standard half-spin modules in dimension six
 
 The matrix-product model of the even Clifford algebra of three hyperbolic planes reads its first
-factor on the even half-spin module. Under the resulting equivalence `Spin₆ ≃ SL₄`, this
-realizes the even half-spin representation as the standard four-dimensional representation. The
-odd half-spin representation is its dual by reversal.
+factor on the even half-spin module. Under the resulting equivalence
+$`\operatorname{Spin}_6 \simeq \operatorname{SL}_4`, this realizes the even half-spin representation
+as the standard four-dimensional representation. The odd half-spin representation is its dual by
+reversal.
 
-The comparison is stated over any field of characteristic different from two. It uses the
-canonical split polarization of `splitEvenForm K 3`, so the chosen coordinates agree with the
-existing matrix-product model.
+The comparison is stated over any field of characteristic different from two. It uses the canonical
+split polarization of $`\operatorname{splitEvenForm}(K, 3)`, so the chosen coordinates agree with
+the existing matrix-product model.
 
 ## Main results
 
-* `TauCeti.nonempty_hyperbolicSix_halfSpin_equiv_stdSLRep_and_dual`: the even half-spin module is
-  the pulled-back standard `SL₄` module, and the odd half-spin module is its dual.
+* {forward}`TauCeti.nonempty_hyperbolicSix_halfSpin_equiv_stdSLRep_and_dual`: the even half-spin
+  module is the pulled-back standard $`\operatorname{SL}_4` module, and the odd half-spin module is
+  its dual.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course* (1991), Lecture 20.
-* C. Chevalley, *The Algebraic Theory of Spinors* (1954), Chapter II.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_ (1991), Lecture 20.
+* C. Chevalley, _The Algebraic Theory of Spinors_ (1954), Chapter II.
 -/
 
 public section
@@ -50,9 +55,9 @@ variable [NeZero (2 : K)]
 local instance hyperbolicSixStandardInvertibleTwo : Invertible (2 : K) :=
   invertibleOfNonzero (NeZero.ne (2 : K))
 
-/-- For three hyperbolic planes, the even half-spin representation is the standard
-four-dimensional representation pulled back along `hyperbolicSixSpinEquivSpecialLinear`, and the
-odd half-spin representation is its dual. -/
+/-- For three hyperbolic planes, the even half-spin representation is the standard four-dimensional
+representation pulled back along {name}`hyperbolicSixSpinEquivSpecialLinear`, and the odd half-spin
+representation is its dual. -/
 theorem nonempty_hyperbolicSix_halfSpin_equiv_stdSLRep_and_dual :
     Nonempty
         ((spinPlusSubrep (splitEvenPolarization K 3)

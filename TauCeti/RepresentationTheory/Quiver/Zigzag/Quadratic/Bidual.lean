@@ -8,13 +8,15 @@ module
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.Quadratic.Orthogonal
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Quadratic.Dual
 
+set_option doc.verso true
+
 /-!
 # The reverse quadratic relation calculation
 
 For a finite simple graph, the quadratic orthogonal of the signless preprojective relators is
 exactly the quadratic zigzag relation space. Consequently the quadratic dual of the signless
 presentation has, on the opposite path algebra, precisely the zigzag relators. Together with
-`TauCeti.quadraticOrthogonal_quadraticZigzagRelations` this records both directions of the
+{name}`TauCeti.quadraticOrthogonal_quadraticZigzagRelations` this records both directions of the
 quadratic relation calculation without identifying the opposite algebra prematurely.
 
 For a connected graph with at least three vertices, the quadratic zigzag relation ideal presents
@@ -36,8 +38,8 @@ universe u w
 variable (k : Type w) [Field k] {V : Type u} (G : SimpleGraph V) [Finite V]
   [∀ v : V, Fintype (G.neighborSet v)]
 
-/-- **The quadratic orthogonal of the signless preprojective relations is the quadratic zigzag
-relation space.** This is the reverse of `quadraticOrthogonal_quadraticZigzagRelations`. -/
+/-- *The quadratic orthogonal of the signless preprojective relations is the quadratic zigzag
+relation space.* This is the reverse of {name}`quadraticOrthogonal_quadraticZigzagRelations`. -/
 theorem quadraticOrthogonal_signlessPreprojectiveRelators :
     quadraticOrthogonal k (DoubledQuiver G)
         (Submodule.span k

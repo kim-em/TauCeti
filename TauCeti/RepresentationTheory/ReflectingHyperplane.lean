@@ -8,6 +8,8 @@ module
 public import TauCeti.RepresentationTheory.Pseudoreflection
 public import TauCeti.LinearAlgebra.Dual.Lemmas
 
+set_option doc.verso true
+
 /-!
 # The reflecting hyperplanes of a finite linear group
 
@@ -21,7 +23,7 @@ pseudoreflections with that fixed space.
 
 ## References
 
-* R. Kane, *Reflection Groups and Invariant Theory*, Springer (2001), §18.
+* R. Kane, _Reflection Groups and Invariant Theory_, Springer (2001), §18.
 -/
 
 public section
@@ -31,7 +33,7 @@ namespace Representation
 variable {K G V : Type*} [Field K] [Group G] [Finite G] [AddCommGroup V] [Module K V]
   (ρ : Representation K G V)
 
-/-- The finite set of distinct fixed hyperplanes of the pseudoreflections of `ρ`. -/
+/-- The finite set of distinct fixed hyperplanes of the pseudoreflections of {lean}`ρ`. -/
 noncomputable def reflectingHyperplanes : Finset (Submodule K V) := by
   classical
   exact (Set.toFinite {g : G | Module.finrank K (V ⧸ (ρ g).fixedSubmodule) = 1}).toFinset.image
@@ -52,8 +54,8 @@ theorem fixedSubmodule_mem_reflectingHyperplanes {g : G}
     (ρ g).fixedSubmodule ∈ ρ.reflectingHyperplanes :=
   ρ.mem_reflectingHyperplanes.2 ⟨g, hg, rfl⟩
 
-/-- The group permutes its reflecting hyperplanes: `ρ g` carries the fixed hyperplane of a
-pseudoreflection `k` onto that of `g * k * g⁻¹`. -/
+/-- The group permutes its reflecting hyperplanes: {lean}`ρ g` carries the fixed hyperplane of a
+pseudoreflection $`k` onto that of $`g \cdot k \cdot g^{-1}`. -/
 theorem map_mem_reflectingHyperplanes {H : Submodule K V} (hH : H ∈ ρ.reflectingHyperplanes)
     (g : G) : H.map (ρ g) ∈ ρ.reflectingHyperplanes := by
   obtain ⟨k, hk, rfl⟩ := ρ.mem_reflectingHyperplanes.1 hH

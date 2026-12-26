@@ -6,36 +6,41 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.RepresentationTheory.Rep.Res
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms between representations of multiplicative actions
 
-Mathlib's `Rep.ofMulDistribMulAction G M` is the `ℤ`-linear representation of `G` on `Additive M`
-for a commutative group `M` on which `G` acts by automorphisms. This file provides morphisms
-between such representations.
+Mathlib's {name}`Rep.ofMulDistribMulAction` of $`G` and $`M` is the $`\mathbb{Z}`-linear
+representation of $`G` on {forward_lean}`Additive M` for a commutative group $`M` on which $`G` acts
+by automorphisms. This file provides morphisms between such representations.
 
-Let `f : G' →* G` be a homomorphism of monoids and let `M` be a commutative group carrying
-multiplicative distributive actions of `G` and `G'` with `g' • m = f g' • m`. Then the restriction
-along `f` of the `G`-representation `Rep.ofMulDistribMulAction G M` and the
-`G'`-representation `Rep.ofMulDistribMulAction G' M` have the same underlying module and action,
-and the identity of `M` is a morphism between them.
+Let $`f \colon G' \to G` be a homomorphism of monoids and let $`M` be a commutative group carrying
+multiplicative distributive actions of $`G` and $`G'` with $`g' \cdot m = f g' \cdot m`. Then the
+restriction along $`f` of the $`G`-representation {name}`Rep.ofMulDistribMulAction` of $`G` and
+$`M` and the $`G'`-representation {name}`Rep.ofMulDistribMulAction` of $`G'` and $`M` have the
+same underlying module and action, and the identity of $`M` is a morphism between them.
 
-The construction is also functorial in `M`: an equivariant homomorphism `f : M →*[G] N` is a
-morphism `Rep.ofMulDistribMulAction G M ⟶ Rep.ofMulDistribMulAction G N`, acting by `f` on the
-elements of `M` read additively.
+The construction is also functorial in $`M`: an equivariant homomorphism $`f \colon M \to N` (a
+{name}`MulDistribMulActionHom` over $`G`) is a morphism from {name}`Rep.ofMulDistribMulAction` of
+$`G` and $`M` to {name}`Rep.ofMulDistribMulAction` of $`G` and $`N`, acting by $`f` on the elements
+of $`M` read additively.
 
 ## Main definitions
 
-* `TauCeti.Rep.resOfMulDistribMulActionHom f hf`: the identity of `M` as a morphism
-  `Rep.res f (Rep.ofMulDistribMulAction G M) ⟶ Rep.ofMulDistribMulAction G' M` of
-  `G'`-representations.
-* `MulDistribMulActionHom.toRepHom f`: the morphism of representations given by an equivariant
-  homomorphism `f : M →*[G] N`.
+* {forward}`TauCeti.Rep.resOfMulDistribMulActionHom` applied to $`f` and $`hf`: the identity of $`M`
+  as a morphism of $`G'`-representations from {name}`Rep.res` along $`f` of
+  {name}`Rep.ofMulDistribMulAction` of $`G` and $`M` to {name}`Rep.ofMulDistribMulAction` of $`G'`
+  and $`M`.
+* {forward}`MulDistribMulActionHom.toRepHom` applied to $`f`: the morphism of representations given
+  by an equivariant homomorphism $`f \colon M \to N` (a {name}`MulDistribMulActionHom` over $`G`).
 
 ## Main results
 
-* `MulDistribMulActionHom.toRepHom_id`, `MulDistribMulActionHom.toRepHom_comp`: the construction
-  preserves identities and composition.
+* {forward}`MulDistribMulActionHom.toRepHom_id`, {forward}`MulDistribMulActionHom.toRepHom_comp`:
+  the construction preserves identities and composition.
 -/
 
 public section
@@ -47,8 +52,8 @@ namespace TauCeti.Rep
 variable {G G' M : Type*} [Monoid G] [Monoid G'] [CommGroup M] [MulDistribMulAction G M]
   [MulDistribMulAction G' M] (f : G' →* G) (hf : ∀ (g : G') (m : M), g • m = f g • m)
 
-/-- The identity of `M`, as a morphism from the restriction along `f` of the `G`-module `M` to the
-`G'`-module `M`. -/
+/-- The identity of {lean}`M`, as a morphism from the restriction along {lean}`f` of the
+{lean}`G`-module {lean}`M` to the {lean}`G'`-module {lean}`M`. -/
 noncomputable def resOfMulDistribMulActionHom :
     Rep.res f (Rep.ofMulDistribMulAction G M) ⟶ Rep.ofMulDistribMulAction G' M :=
   Rep.ofHom (σ := (Rep.ofMulDistribMulAction G' M).ρ)
@@ -66,8 +71,8 @@ namespace MulDistribMulActionHom
 variable {G M N : Type} [Group G] [CommGroup M] [CommGroup N] [MulDistribMulAction G M]
   [MulDistribMulAction G N] (f : M →*[G] N)
 
-/-- An equivariant homomorphism `M →*[G] N` of `G`-modules, as a morphism of the representations
-`Rep.ofMulDistribMulAction G M ⟶ Rep.ofMulDistribMulAction G N`. -/
+/-- An equivariant homomorphism {lean}`M →*[G] N` of {lean}`G`-modules, as a morphism of the
+representations {lean}`Rep.ofMulDistribMulAction G M ⟶ Rep.ofMulDistribMulAction G N`. -/
 noncomputable def toRepHom : Rep.ofMulDistribMulAction G M ⟶ Rep.ofMulDistribMulAction G N :=
   Rep.ofHom (σ := (Rep.ofMulDistribMulAction G N).ρ)
     ⟨(f : M →* N).toAdditive.toIntLinearMap,

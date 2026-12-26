@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Algebra.Algebra.Frobenius.Basic
 public import TauCeti.RepresentationTheory.Quiver.Zigzag.Skew.Trace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Skew-zigzag algebras are self-injective
@@ -17,27 +20,27 @@ parameters need not be gauge-equivalent to the ordinary parameter, and no symmet
 the functional is needed. In particular these results apply to the exterior-skew parameter on an
 odd cycle, even when the characteristic is not two.
 
-The functional is packaged using `LinearMap.IsFrobeniusFunctional`. Over a field, its dual-module
-identification and Nakayama automorphism are available through the general Frobenius API after
-installing `TauCeti.moduleFinite_skewZigzagQuotient` as a local instance.
-The functional depends on the incident edges used to normalize its volume classes, whereas
-self-injectivity does not; the self-injectivity statements therefore require only the existence
-of an incident edge at every vertex. These are statements about the relation quotient, not a
-componentwise algebra with dual-number factors at isolated vertices.
+The functional is packaged using {name}`LinearMap.IsFrobeniusFunctional`. Over a field, its
+dual-module identification and Nakayama automorphism are available through the general Frobenius API
+after installing {name}`TauCeti.moduleFinite_skewZigzagQuotient` as a local instance. The functional
+depends on the incident edges used to normalize its volume classes, whereas self-injectivity does
+not; the self-injectivity statements therefore require only the existence of an incident edge at
+every vertex. These are statements about the relation quotient, not a componentwise algebra with
+dual-number factors at isolated vertices.
 
 ## Main results
 
-* `TauCeti.isFrobeniusFunctional_skewZigzagTrace`: the normalized functional is Frobenius over
-  every commutative ring.
-* `TauCeti.moduleInjective_skewZigzagQuotient` and
-  `TauCeti.moduleInjective_op_skewZigzagQuotient`: the regular left and right modules are injective
-  over every field, including characteristic two.
+* {forward}`TauCeti.isFrobeniusFunctional_skewZigzagTrace`: the normalized functional is Frobenius
+  over every commutative ring.
+* {forward}`TauCeti.moduleInjective_skewZigzagQuotient` and
+  {forward}`TauCeti.moduleInjective_op_skewZigzagQuotient`: the regular left and right modules are
+  injective over every field, including characteristic two.
 
 ## References
 
-* C. Couture, *Skew-Zigzag Algebras*, Section 3, https://arxiv.org/abs/1509.08405, for the
+* C. Couture, _Skew-Zigzag Algebras_, Section 3, https://arxiv.org/abs/1509.08405, for the
   parameterized relation quotient.
-* T. Y. Lam, *Lectures on modules and rings*, Section 16, for self-injectivity of Frobenius
+* T. Y. Lam, _Lectures on modules and rings_, Section 16, for self-injectivity of Frobenius
   algebras. We use the general Frobenius-functional criterion, rather than transporting the
   ordinary zigzag result along an algebra isomorphism, which need not exist.
 -/

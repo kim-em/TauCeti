@@ -9,45 +9,53 @@ public import TauCeti.Geometry.Symplectic.Complex.QuadraticForm
 public import TauCeti.RepresentationTheory.Spin.Polarization.Complement
 -- Private: the parity of the real dimension is used only inside proofs.
 import TauCeti.Geometry.Symplectic.Finrank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The polarization of a complexified quadratic space by a complex structure
 
-Let `Q` be a quadratic form on a real vector space `V` and `J` an almost complex structure on `V`
-preserving `Q`. The complex-linear extension of `J` to `ℂ ⊗[ℝ] V` has the two eigenspaces
-`W = ker (J - i)` and `W' = ker (J + i)`, which are complementary
-(`TauCeti.AlmostComplexStructure.isCompl_eigenspace_baseChange_I_neg_I`) and totally isotropic for
-the base-changed form (`TauCeti.AlmostComplexStructure.isTotallyIsotropic_eigenspace_baseChange_I`
-and `TauCeti.AlmostComplexStructure.isTotallyIsotropic_eigenspace_baseChange_neg_I`). When `Q` is
-nondegenerate and `V` is finite-dimensional, `W` and `W'` therefore polarize `Q.baseChange ℂ`, and
-the polar form pairs them perfectly. This is the polarization from which the exterior model `⋀ W`
-of the spinor module of an even-dimensional Euclidean space with an orthogonal complex structure is
-built; the geometric convention takes `Q (v) = -g (v, v)` for the metric `g`.
+Let $`Q` be a quadratic form on a real vector space $`V` and $`J` an almost complex structure on
+$`V` preserving $`Q`. The complex-linear extension of $`J` to $`\mathbb{C} \otimes_{\mathbb{R}} V`
+has the two eigenspaces $`W = \ker (J - i)` and $`W' = \ker (J + i)`, which are complementary
+({name}`TauCeti.AlmostComplexStructure.isCompl_eigenspace_baseChange_I_neg_I`) and totally isotropic
+for the base-changed form
+({name}`TauCeti.AlmostComplexStructure.isTotallyIsotropic_eigenspace_baseChange_I` and
+{name}`TauCeti.AlmostComplexStructure.isTotallyIsotropic_eigenspace_baseChange_neg_I`). When $`Q` is
+nondegenerate and $`V` is finite-dimensional, $`W` and $`W'` therefore polarize the base change of
+$`Q` to $`\mathbb{C}`, and the polar form pairs them perfectly. This is the polarization from which
+the exterior model $`\bigwedge W` of the spinor module of an even-dimensional Euclidean space with
+an orthogonal complex structure is built; the geometric convention takes $`Q(v) = -g(v, v)` for the
+metric $`g`.
 
-A real vector `v` decomposes as `1 ⊗ v = v^(1,0) + v^(0,1)`, with
-`v^(1,0) = (v - i J v) / 2 ∈ W` and `v^(0,1) = (v + i J v) / 2 ∈ W'`
-(`TauCeti.AlmostComplexStructure.holomorphicPart` and
-`TauCeti.AlmostComplexStructure.antiholomorphicPart`); this is the decomposition the polarization
-uses. Their pairing is `TauCeti.AlmostComplexStructure.polar_holomorphicPart_antiholomorphicPart`.
+A real vector $`v` decomposes as $`1 \otimes v = v^{1,0} + v^{0,1}`, with
+$`v^{1,0} = (v - i J v) / 2 \in W` and $`v^{0,1} = (v + i J v) / 2 \in W'`
+({name}`TauCeti.AlmostComplexStructure.holomorphicPart` and
+{name}`TauCeti.AlmostComplexStructure.antiholomorphicPart`); this is the decomposition the
+polarization uses. Their pairing is
+{name}`TauCeti.AlmostComplexStructure.polar_holomorphicPart_antiholomorphicPart`.
 
 ## Main definitions
 
-* `TauCeti.AlmostComplexStructure.spinPolarizationData`: the polarization of `Q.baseChange ℂ` by
-  the `i`- and `-i`-eigenspaces of the complexified complex structure.
+* {forward}`TauCeti.AlmostComplexStructure.spinPolarizationData`: the polarization of
+  the base change {name}`QuadraticForm.baseChange` of $`Q` to $`\mathbb{C}` by the $`i`- and
+  $`-i`-eigenspaces of the complexified complex structure.
 
 ## Main results
 
-* `TauCeti.AlmostComplexStructure.spinPolarizationData_decompositionEquiv_symm_tmul`: the
-  polarization decomposes `1 ⊗ v` as `(v^(1,0), v^(0,1))`.
-* `TauCeti.AlmostComplexStructure.finrank_spinPolarizationData_W`: the isotropic summand `W` has
-  complex dimension half the real dimension of `V`, and
-  `TauCeti.AlmostComplexStructure.spinPolarizationData_W_ne_bot`: it is nonzero when `V` is.
+* {forward}`TauCeti.AlmostComplexStructure.spinPolarizationData_decompositionEquiv_symm_tmul`: the
+  polarization decomposes $`1 \otimes v` as $`(v^{1,0}, v^{0,1})`.
+* {forward}`TauCeti.AlmostComplexStructure.finrank_spinPolarizationData_W`: the isotropic summand
+  $`W` has complex dimension half the real dimension of $`V`, and
+  {forward}`TauCeti.AlmostComplexStructure.spinPolarizationData_W_ne_bot`: it is nonzero when $`V`
+  is.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry*, Chapter I, for spinor modules of
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_, Chapter I, for spinor modules of
   even-dimensional Euclidean spaces.
-* C. Chevalley, *The Algebraic Theory of Spinors*, Chapter II, for spinor modules attached to a
+* C. Chevalley, _The Algebraic Theory of Spinors_, Chapter II, for spinor modules attached to a
   decomposition into complementary totally isotropic subspaces.
 -/
 
@@ -65,12 +73,12 @@ variable {V : Type u} [AddCommGroup V] [Module ℝ V] (J : AlmostComplexStructur
 
 /-! ## The polarization -/
 
-/-- **The polarization of a complexified quadratic space by a complex structure.** For a
-nondegenerate quadratic form `Q` on a finite-dimensional real vector space and an almost complex
-structure `J` preserving `Q`, the `i`- and `-i`-eigenspaces of the complexification of `J` are the
-two isotropic summands of a polarization of `Q.baseChange ℂ`, with no orthogonal remainder. Its
-pairing field identifies the `-i`-eigenspace with the dual of the `i`-eigenspace through the
-polar form. -/
+/-- *The polarization of a complexified quadratic space by a complex structure.* For a nondegenerate
+quadratic form {lean}`Q` on a finite-dimensional real vector space and an almost complex structure
+{lean}`J` preserving {lean}`Q`, the $`i`- and $`-i`-eigenspaces of the complexification of {lean}`J`
+are the two isotropic summands of a polarization of {lean}`Q.baseChange ℂ`, with no orthogonal
+remainder. Its pairing field identifies the $`-i`-eigenspace with the dual of the $`i`-eigenspace
+through the polar form. -/
 noncomputable def spinPolarizationData [FiniteDimensional ℝ V] (hQJ : ∀ v, Q (J v) = Q v)
     (hQ : Q.Nondegenerate) : SpinPolarizationData (Q.baseChange ℂ) :=
   SpinPolarizationData.ofIsCompl (QuadraticForm.Nondegenerate.baseChange hQ).radical_eq_bot
@@ -97,13 +105,13 @@ theorem spinPolarizationData_W' :
 theorem spinPolarizationData_line : (J.spinPolarizationData hQJ hQ).line = ⊥ :=
   SpinPolarizationData.ofIsCompl_line ..
 
-/-- The `(1,0)`-part of a real vector lies in the first isotropic summand of the polarization. -/
+/-- The $`(1,0)`-part of a real vector lies in the first isotropic summand of the polarization. -/
 theorem holomorphicPart_mem_spinPolarizationData_W (v : V) :
     J.holomorphicPart v ∈ (J.spinPolarizationData hQJ hQ).W := by
   rw [spinPolarizationData_W]
   exact J.holomorphicPart_mem_eigenspace_baseChange_I v
 
-/-- The `(0,1)`-part of a real vector lies in the second isotropic summand of the
+/-- The $`(0,1)`-part of a real vector lies in the second isotropic summand of the
 polarization. -/
 theorem antiholomorphicPart_mem_spinPolarizationData_W' (v : V) :
     J.antiholomorphicPart v ∈ (J.spinPolarizationData hQJ hQ).W' := by
@@ -128,8 +136,8 @@ theorem tmulConj_mem_spinPolarizationData_W {y : ℂ ⊗[ℝ] V}
   rw [spinPolarizationData_W, mem_eigenspace_iff, ← tmulConj_baseChange, hy, map_smulₛₗ,
     map_neg, Complex.conj_I, neg_neg]
 
-/-- The decomposition of a real vector `1 ⊗ v` along the polarization is
-`(v^(1,0), v^(0,1))`, with no component in the orthogonal remainder. -/
+/-- The decomposition of a real vector $`1 \otimes v` along the polarization is
+$`(v^{1,0}, v^{0,1})`, with no component in the orthogonal remainder. -/
 @[simp]
 theorem spinPolarizationData_decompositionEquiv_symm_tmul (v : V) :
     (J.spinPolarizationData hQJ hQ).decompositionEquiv.symm ((1 : ℂ) ⊗ₜ v) =
@@ -140,8 +148,8 @@ theorem spinPolarizationData_decompositionEquiv_symm_tmul (v : V) :
   simpa using (J.spinPolarizationData hQJ hQ).decompositionEquiv_symm_apply
     ⟨J.holomorphicPart v, _⟩ ⟨J.antiholomorphicPart v, _⟩ 0
 
-/-- The isotropic summand `W` of the polarization has complex dimension half the real dimension
-of `V`. -/
+/-- The isotropic summand $`W` of the polarization has complex dimension half the real dimension
+of {lean}`V`. -/
 theorem finrank_spinPolarizationData_W :
     Module.finrank ℂ (J.spinPolarizationData hQJ hQ).W = Module.finrank ℝ V / 2 := by
   obtain ⟨l, hl⟩ := J.even_finrank_real
@@ -149,7 +157,7 @@ theorem finrank_spinPolarizationData_W :
     (by rw [Module.finrank_baseChange]; omega)]
   omega
 
-/-- The isotropic summand `W` of the polarization of a nonzero space is nonzero. -/
+/-- The isotropic summand $`W` of the polarization of a nonzero space is nonzero. -/
 theorem spinPolarizationData_W_ne_bot [Nontrivial V] : (J.spinPolarizationData hQJ hQ).W ≠ ⊥ := by
   intro h
   have h₁ := J.finrank_spinPolarizationData_W hQJ hQ
