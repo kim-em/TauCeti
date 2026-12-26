@@ -10,58 +10,69 @@ public import Mathlib.CategoryTheory.Localization.Monoidal.Braided
 public import Mathlib.CategoryTheory.Monoidal.Linear
 public import TauCeti.CategoryTheory.Monoidal.Braided.Adjunction
 public import TauCeti.RingTheory.Almost.Elements
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The symmetric monoidal structure on almost modules
 
-For a basic setup `S = (V, m)`, almost isomorphisms of `V`-modules are stable under tensor
-products: if `f` is an almost isomorphism, so are `X ⊗ f` and `f ⊗ X` for every `V`-module `X`
-(Gabber–Ramero (2.2.5)). In the language of Mathlib, the morphism property
-`S.almostZero.isoModSerre` of `ModuleCat V` is monoidal, so the category `Almost.Module S` of almost
-`V`-modules inherits from `ModuleCat V` the localized symmetric monoidal structure, for which the
-almostification functor `M ↦ M^a` is symmetric monoidal: `M^a ⊗ N^a ≅ (M ⊗[V] N)^a`, and the
-tensor unit is `V^a`, which is isomorphic to `m^a` (Gabber–Ramero §2.2; Scholze, *Perfectoid
-spaces*, §4). The tensor product of almost modules is additive, `V`-linear and right exact in each
-variable.
+For a basic setup $`S = (V, m)`, almost isomorphisms of $`V`-modules are stable under tensor
+products: if $`f` is an almost isomorphism, so are $`X \otimes f` and $`f \otimes X` for every
+$`V`-module $`X` (Gabber–Ramero (2.2.5)). In the language of Mathlib, the morphism property
+{name}`CategoryTheory.ObjectProperty.isoModSerre` of {name}`TauCeti.Almost.BasicSetup.almostZero`
+$`S` on {name}`ModuleCat` $`V` is monoidal, so the category
+{name}`TauCeti.Almost.Module` $`S` of almost $`V`-modules inherits from {name}`ModuleCat` $`V` the
+localized symmetric monoidal structure, for which the almostification functor $`M \mapsto M^a` is
+symmetric monoidal: $`M^a \otimes N^a \cong (M \otimes_{V} N)^a`, and the tensor unit is $`V^a`,
+which is isomorphic to $`m^a` (Gabber–Ramero §2.2; Scholze, *Perfectoid spaces*, §4). The tensor
+product of almost modules is additive, $`V`-linear and right exact in each variable.
 
 The two adjoints of almostification interact with the tensor product as follows. The functor of
-almost elements `M ↦ M_*`, right adjoint to the monoidal functor `M ↦ M^a`, is lax monoidal, with
-comparison maps that are almost isomorphisms, and `M ⊗ N ≅ (M_* ⊗[V] N_*)^a`. The functor
-`M ↦ M_!`, left adjoint to `M ↦ M^a`, is oplax monoidal, and its tensor comparison
-`(M ⊗ N)_! → M_! ⊗[V] N_!` is an isomorphism, because `M_! ⊗[V] N_!` is firm. Its unit comparison
-is `(V^a)_! ≅ m~ → V`, the multiplication map, which is an isomorphism only when `m = V`, so this
-oplax monoidal structure is not strong unless the setup is classical.
+almost elements $`M \mapsto M_*`, right adjoint to the monoidal functor $`M \mapsto M^a`, is lax
+monoidal, with comparison maps that are almost isomorphisms, and
+$`M \otimes N \cong (M_* \otimes_{V} N_*)^a`. The functor $`M \mapsto M_!`, left adjoint to
+$`M \mapsto M^a`, is oplax monoidal, and its tensor comparison
+$`(M \otimes N)_! \to M_! \otimes_{V} N_!` is an isomorphism, because $`M_! \otimes_{V} N_!` is
+firm. Its unit comparison is $`(V^a)_! \cong \tilde{m} \to V`, the multiplication map, which is an
+isomorphism only when $`m = V`, so this oplax monoidal structure is not strong unless the setup is
+classical.
 
 ## Main results
 
-* `TauCeti.Almost.BasicSetup.isoModSerre_isMonoidal`: almost isomorphisms form a monoidal class of
-  morphisms of `ModuleCat V`.
-* `TauCeti.Almost.Module.instMonoidalCategory` and `TauCeti.Almost.Module.instSymmetricCategory`:
-  the localized symmetric monoidal structure on `Almost.Module S`.
-* `TauCeti.Almost.Module.toAlmostMonoidal` and `TauCeti.Almost.Module.toAlmostBraided`: the
-  almostification functor is braided monoidal.
-* `TauCeti.Almost.Module.instMonoidalPreadditive` and `TauCeti.Almost.Module.instMonoidalLinear`:
-  the tensor product of almost modules is additive and `V`-linear in each variable.
-* `TauCeti.Almost.Module.preservesFiniteColimits_tensorLeft` and
-  `TauCeti.Almost.Module.preservesFiniteColimits_tensorRight`: the tensor product of almost modules
-  is right exact in each variable.
-* `TauCeti.Almost.Module.elementsLaxMonoidal`: almost elements form a lax monoidal functor, with
-  comparison maps described by `TauCeti.Almost.Module.elements_ε_hom_apply_one` and
-  `TauCeti.Almost.Module.elements_μ_hom_tmul`; they are almost isomorphisms
-  (`TauCeti.Almost.Module.isAlmostIso_elements_ε`, `TauCeti.Almost.Module.isAlmostIso_elements_μ`).
-* `TauCeti.Almost.Module.elementsLaxBraided`: almost elements form a lax braided functor.
-* `TauCeti.Almost.Module.tensorIsoElements`: `M ⊗ N ≅ (M_* ⊗[V] N_*)^a`.
-* `TauCeti.Almost.Module.shriekOplaxMonoidal` and `TauCeti.Almost.Module.shriekTensorIso`: the
-  functor `M ↦ M_!` is oplax monoidal, and `(M ⊗ N)_! ≅ M_! ⊗[V] N_!`.
-* `TauCeti.Almost.Module.shriek_η` and `TauCeti.Almost.Module.isIso_shriek_η_iff`: the unit
-  comparison `(V^a)_! → V` is the multiplication `m~ → V`, an isomorphism exactly when `m = V`.
+* {forward}`TauCeti.Almost.BasicSetup.isoModSerre_isMonoidal`: almost isomorphisms form a monoidal
+  class of morphisms of {name}`ModuleCat` $`V`.
+* {forward}`TauCeti.Almost.Module.instMonoidalCategory` and
+  {forward}`TauCeti.Almost.Module.instSymmetricCategory`: the localized symmetric monoidal structure
+  on {name}`TauCeti.Almost.Module` $`S`.
+* {forward}`TauCeti.Almost.Module.toAlmostMonoidal` and
+  {forward}`TauCeti.Almost.Module.toAlmostBraided`: the almostification functor is braided monoidal.
+* {forward}`TauCeti.Almost.Module.instMonoidalPreadditive` and
+  {forward}`TauCeti.Almost.Module.instMonoidalLinear`: the tensor product of almost modules is
+  additive and $`V`-linear in each variable.
+* {forward}`TauCeti.Almost.Module.preservesFiniteColimits_tensorLeft` and
+  {forward}`TauCeti.Almost.Module.preservesFiniteColimits_tensorRight`: the tensor product of almost
+  modules is right exact in each variable.
+* {forward}`TauCeti.Almost.Module.elementsLaxMonoidal`: almost elements form a lax monoidal functor,
+  with comparison maps described by {forward}`TauCeti.Almost.Module.elements_ε_hom_apply_one` and
+  {forward}`TauCeti.Almost.Module.elements_μ_hom_tmul`; they are almost isomorphisms
+  ({forward}`TauCeti.Almost.Module.isAlmostIso_elements_ε`,
+  {forward}`TauCeti.Almost.Module.isAlmostIso_elements_μ`).
+* {forward}`TauCeti.Almost.Module.elementsLaxBraided`: almost elements form a lax braided functor.
+* {forward}`TauCeti.Almost.Module.tensorIsoElements`: $`M \otimes N \cong (M_* \otimes_{V} N_*)^a`.
+* {forward}`TauCeti.Almost.Module.shriekOplaxMonoidal` and
+  {forward}`TauCeti.Almost.Module.shriekTensorIso`: the functor $`M \mapsto M_!` is oplax monoidal,
+  and $`(M \otimes N)_! \cong M_! \otimes_{V} N_!`.
+* {forward}`TauCeti.Almost.Module.shriek_η` and {forward}`TauCeti.Almost.Module.isIso_shriek_η_iff`:
+  the unit comparison $`(V^a)_! \to V` is the multiplication $`\tilde{m} \to V`, an isomorphism
+  exactly when $`m = V`.
 
 ## References
 
-* O. Gabber, L. Ramero, *Almost ring theory*, Lecture Notes in Mathematics 1800, §2.2, (2.2.5)
+* O. Gabber, L. Ramero, _Almost ring theory_, Lecture Notes in Mathematics 1800, §2.2, (2.2.5)
   and (2.2.11).
-* P. Scholze, *Perfectoid spaces*, Publ. Math. IHÉS 116 (2012), §4, Proposition 4.5.
-* B. Bhatt, *Lecture notes for a class on perfectoid spaces*, §4.1, Proposition 4.1.7.
+* P. Scholze, _Perfectoid spaces_, Publ. Math. IHÉS 116 (2012), §4, Proposition 4.5.
+* B. Bhatt, _Lecture notes for a class on perfectoid spaces_, §4.1, Proposition 4.1.7.
 -/
 
 public section
@@ -76,8 +87,8 @@ variable {V : Type u} [CommRing V] (S : BasicSetup V)
 
 namespace BasicSetup
 
-/-- **Almost isomorphisms are monoidal** (Gabber–Ramero (2.2.5)): they are stable under
-composition and under tensoring with any `V`-module on either side. This is what equips the
+/-- *Almost isomorphisms are monoidal* (Gabber–Ramero (2.2.5)): they are stable under
+composition and under tensoring with any {lean}`V`-module on either side. This is what equips the
 category of almost modules with the localized monoidal structure. -/
 instance isoModSerre_isMonoidal :
     (S.almostZero : ObjectProperty (ModuleCat.{u} V)).isoModSerre.IsMonoidal where
@@ -92,19 +103,20 @@ end BasicSetup
 
 namespace Module
 
-/-- The **monoidal structure on almost modules**, localized from the tensor product of
-`V`-modules: `M^a ⊗ N^a ≅ (M ⊗[V] N)^a`, with unit `V^a`. -/
+/-- The *monoidal structure on almost modules*, localized from the tensor product of
+{lean}`V`-modules: $`M^a \otimes N^a \cong (M \otimes_{V} N)^a`, with unit $`V^a`. -/
 noncomputable instance instMonoidalCategory : MonoidalCategory (Module S) :=
   inferInstanceAs (MonoidalCategory
     (LocalizedMonoidal (L := toAlmost S) (W := S.almostZero.isoModSerre) (Iso.refl _)))
 
 /-- The tensor product of almost modules is symmetric, with braiding localized from that of
-`V`-modules. -/
+{lean}`V`-modules. -/
 noncomputable instance instSymmetricCategory : SymmetricCategory (Module S) :=
   inferInstanceAs (SymmetricCategory
     (LocalizedMonoidal (L := toAlmost S) (W := S.almostZero.isoModSerre) (Iso.refl _)))
 
-/-- **Almostification is a monoidal functor**: `M^a ⊗ N^a ≅ (M ⊗[V] N)^a` and `𝟙_ ≅ V^a`. -/
+/-- *Almostification is a monoidal functor*: $`M^a \otimes N^a \cong (M \otimes_{V} N)^a` and
+$`\mathbb{1} \cong V^a`. -/
 noncomputable instance toAlmostMonoidal : (toAlmost S).Monoidal :=
   inferInstanceAs (Localization.Monoidal.toMonoidalCategory
     (L := toAlmost S) (W := S.almostZero.isoModSerre) (Iso.refl _)).Monoidal
@@ -115,8 +127,8 @@ noncomputable instance toAlmostBraided : (toAlmost S).Braided :=
     (L := toAlmost S) (W := S.almostZero.isoModSerre) (Iso.refl _)).Braided
 
 variable {S} in
-/-- Every almost module `X` is some `M^a`, and almostification intertwines tensoring on the left
-with `M^a` and tensoring on the left with `M`. -/
+/-- Every almost module {lean}`X` is some $`M^a`, and almostification intertwines tensoring on the
+left with $`M^a` and tensoring on the left with $`M`. -/
 private noncomputable def tensorLeftIso (X : Module S) :
     toAlmost S ⋙ tensorLeft X ≅ tensorLeft ((toAlmost S).objPreimage X) ⋙ toAlmost S :=
   Functor.isoWhiskerLeft _ ((tensoringLeft _).mapIso ((toAlmost S).objObjPreimageIso X)).symm ≪≫
@@ -127,7 +139,7 @@ instance tensorLeft_additive (X : Module S) : (tensorLeft X).Additive :=
   (Localization.functor_additive_iff (toAlmost S) S.almostZero.isoModSerre _).mpr
     (Functor.additive_of_iso (tensorLeftIso X).symm)
 
-/-- Tensoring on the left with an almost module is `V`-linear. -/
+/-- Tensoring on the left with an almost module is {lean}`V`-linear. -/
 instance tensorLeft_linear (X : Module S) : (tensorLeft X).Linear V :=
   letI : Localization.Lifting (toAlmost S) S.almostZero.isoModSerre
       (tensorLeft ((toAlmost S).objPreimage X) ⋙ toAlmost S) (tensorLeft X) :=
@@ -135,7 +147,7 @@ instance tensorLeft_linear (X : Module S) : (tensorLeft X).Linear V :=
   (Localization.functor_linear_iff (toAlmost S) S.almostZero.isoModSerre V
     (tensorLeft ((toAlmost S).objPreimage X) ⋙ toAlmost S) _).mp inferInstance
 
-/-- **Tensoring on the left with an almost module is right exact.** -/
+/-- *Tensoring on the left with an almost module is right exact.* -/
 instance preservesFiniteColimits_tensorLeft (X : Module S) :
     PreservesFiniteColimits (tensorLeft X) :=
   (ObjectProperty.SerreClassLocalization.preservesFiniteColimits_comp_iff (toAlmost S)
@@ -145,11 +157,11 @@ instance preservesFiniteColimits_tensorLeft (X : Module S) :
 instance tensorRight_additive (X : Module S) : (tensorRight X).Additive :=
   Functor.additive_of_iso (BraidedCategory.tensorLeftIsoTensorRight X)
 
-/-- Tensoring on the right with an almost module is `V`-linear. -/
+/-- Tensoring on the right with an almost module is {lean}`V`-linear. -/
 instance tensorRight_linear (X : Module S) : (tensorRight X).Linear V :=
   Functor.linear_of_iso _ (BraidedCategory.tensorLeftIsoTensorRight X)
 
-/-- **Tensoring on the right with an almost module is right exact.** -/
+/-- *Tensoring on the right with an almost module is right exact.* -/
 instance preservesFiniteColimits_tensorRight (X : Module S) :
     PreservesFiniteColimits (tensorRight X) :=
   preservesFiniteColimits_of_natIso (BraidedCategory.tensorLeftIsoTensorRight X)
@@ -161,31 +173,32 @@ instance instMonoidalPreadditive : MonoidalPreadditive (Module S) where
   whiskerLeft_add {X _ _} f g := (tensorLeft X).map_add (f := f) (g := g)
   add_whiskerRight {X _ _} f g := (tensorRight X).map_add (f := f) (g := g)
 
-/-- The tensor product of almost modules is `V`-linear in each variable. -/
+/-- The tensor product of almost modules is {lean}`V`-linear in each variable. -/
 instance instMonoidalLinear : MonoidalLinear V (Module S) where
   whiskerLeft_smul X _ _ r f := (tensorLeft X).map_smul r f
   smul_whiskerRight r _ _ f X := (tensorRight X).map_smul r f
 
-/-! ### Almost elements and the left adjoint `M ↦ M_!` -/
+/-! ### Almost elements and the left adjoint $`M \mapsto M_!` -/
 
 open Functor.LaxMonoidal Functor.OplaxMonoidal
 
-/-- **Almost elements form a lax monoidal functor**: as the right adjoint of the monoidal functor
-`M ↦ M^a`, the functor `M ↦ M_*` carries comparison maps `V → (𝟙_)_*` and
-`M_* ⊗[V] N_* → (M ⊗ N)_*` (`elements_ε_hom_apply_one`, `elements_μ_hom_tmul`), which are almost
-isomorphisms (`isAlmostIso_elements_ε`, `isAlmostIso_elements_μ`). -/
+/-- *Almost elements form a lax monoidal functor*: as the right adjoint of the monoidal functor
+$`M \mapsto M^a`, the functor $`M \mapsto M_*` carries comparison maps $`V \to (\mathbb{1})_*` and
+$`M_* \otimes_{V} N_* \to (M \otimes N)_*` ({forward}`elements_ε_hom_apply_one`,
+{forward}`elements_μ_hom_tmul`), which are almost isomorphisms ({forward}`isAlmostIso_elements_ε`,
+{forward}`isAlmostIso_elements_μ`). -/
 noncomputable instance elementsLaxMonoidal : (elements S).LaxMonoidal :=
   (adjElements S).rightAdjointLaxMonoidal
 
-/-- **Almost elements form a lax braided functor**: as the right adjoint of the braided functor
-`M ↦ M^a`, the comparison `M_* ⊗[V] N_* → (M ⊗ N)_*` is compatible with the symmetries. Hence
-almost elements send commutative monoid objects to commutative monoid objects, that is, almost
-algebras to commutative `V`-algebras. -/
+/-- *Almost elements form a lax braided functor*: as the right adjoint of the braided functor
+$`M \mapsto M^a`, the comparison $`M_* \otimes_{V} N_* \to (M \otimes N)_*` is compatible with the
+symmetries. Hence almost elements send commutative monoid objects to commutative monoid objects,
+that is, almost algebras to commutative {lean}`V`-algebras. -/
 noncomputable instance elementsLaxBraided : (elements S).LaxBraided :=
   (adjElements S).rightAdjointLaxBraided
 
-/-- The unit comparison `V → (𝟙_)_*` of almost elements sends `1` to the almost element
-`V^a → 𝟙_` given by the monoidal structure of `M ↦ M^a`. -/
+/-- The unit comparison $`V \to (\mathbb{1})_*` of almost elements sends $`1` to the almost element
+$`V^a \to \mathbb{1}` given by the monoidal structure of $`M \mapsto M^a`. -/
 @[simp]
 theorem elements_ε_hom_apply_one : (ε (elements S)).hom (1 : V) = η (toAlmost S) := by
   rw [elementsLaxMonoidal, Adjunction.rightAdjointLaxMonoidal_ε,
@@ -197,8 +210,9 @@ theorem elements_ε_hom_apply_one : (ε (elements S)).hom (1 : V) = η (toAlmost
     rw [(toAlmost S).map_id, Category.id_comp]
   exact (congrArg (fun f ↦ (toAlmost S).map f ≫ η (toAlmost S)) h).trans h'
 
-/-- The tensor comparison `M_* ⊗[V] N_* → (M ⊗ N)_*` of almost elements sends `x ⊗ y` to the
-almost element `V^a ≅ V^a ⊗ V^a → M ⊗ N` given by `x ⊗ y`. -/
+/-- The tensor comparison $`M_* \otimes_{V} N_* \to (M \otimes N)_*` of almost elements sends
+$`x \otimes y` to the almost element $`V^a \cong V^a \otimes V^a \to M \otimes N` given by
+$`x \otimes y`. -/
 @[simp]
 theorem elements_μ_hom_tmul (M N : Module S) (x : (toAlmost S).obj (ModuleCat.of V V) ⟶ M)
     (y : (toAlmost S).obj (ModuleCat.of V V) ⟶ N) :
@@ -226,31 +240,31 @@ theorem elements_μ_hom_tmul (M N : Module S) (x : (toAlmost S).obj (ModuleCat.o
     simp
   exact key
 
-/-- **The tensor product through almost elements**: `M ⊗ N ≅ (M_* ⊗[V] N_*)^a` (Scholze,
-*Perfectoid spaces*, Proposition 4.5). Its inverse is the almostification of the tensor comparison
-`M_* ⊗[V] N_* → (M ⊗ N)_*` followed by the counit `((M ⊗ N)_*)^a ≅ M ⊗ N`
-(`tensorIsoElements_inv`). -/
+/-- *The tensor product through almost elements*: $`M \otimes N \cong (M_* \otimes_{V} N_*)^a`
+(Scholze, _Perfectoid spaces_, Proposition 4.5). Its inverse is the almostification of the tensor
+comparison $`M_* \otimes_{V} N_* \to (M \otimes N)_*` followed by the counit
+$`((M \otimes N)_*)^a \cong M \otimes N` ({forward}`tensorIsoElements_inv`). -/
 noncomputable def tensorIsoElements (M N : Module S) :
     M ⊗ N ≅ (toAlmost S).obj ((elements S).obj M ⊗ (elements S).obj N) :=
   (asIso ((adjElements S).counit.app M) ⊗ᵢ asIso ((adjElements S).counit.app N)).symm ≪≫
     Functor.Monoidal.μIso (toAlmost S) _ _
 
-/-- The inverse of `M ⊗ N ≅ (M_* ⊗[V] N_*)^a` is the almostification of the tensor comparison of
-almost elements followed by the counit. -/
+/-- The inverse of $`M \otimes N \cong (M_* \otimes_{V} N_*)^a` is the almostification of the tensor
+comparison of almost elements followed by the counit. -/
 theorem tensorIsoElements_inv (M N : Module S) :
     (tensorIsoElements S M N).inv =
       (toAlmost S).map (μ (elements S) M N) ≫ (adjElements S).counit.app (M ⊗ N) := by
   rw [Adjunction.map_μ_comp_counit_app_tensor]
   simp [tensorIsoElements]
 
-/-- The unit comparison `V → (𝟙_)_*` of almost elements is an almost isomorphism. -/
+/-- The unit comparison $`V \to (\mathbb{1})_*` of almost elements is an almost isomorphism. -/
 theorem isAlmostIso_elements_ε : S.IsAlmostIso (ε (elements S)).hom := by
   have := (isIso_toAlmost_map_iff S _).mpr (isAlmostIso_adjElements_unit_app S (𝟙_ _))
   rw [← isIso_toAlmost_map_iff, ← Adjunction.unit_app_unit_comp_map_η (adjElements S),
     Functor.map_comp]
   infer_instance
 
-/-- The tensor comparison `M_* ⊗[V] N_* → (M ⊗ N)_*` of almost elements is an almost
+/-- The tensor comparison $`M_* \otimes_{V} N_* \to (M \otimes N)_*` of almost elements is an almost
 isomorphism. -/
 theorem isAlmostIso_elements_μ (M N : Module S) : S.IsAlmostIso (μ (elements S) M N).hom := by
   rw [← isIso_toAlmost_map_iff]
@@ -259,15 +273,18 @@ theorem isAlmostIso_elements_μ (M N : Module S) : S.IsAlmostIso (μ (elements S
     infer_instance
   exact IsIso.of_isIso_comp_right _ ((adjElements S).counit.app (M ⊗ N))
 
-/-- **`M ↦ M_!` is oplax monoidal**, as the left adjoint of the monoidal functor `M ↦ M^a`
-(Gabber–Ramero, (2.2.20)–(2.2.24)). Its tensor comparison `(M ⊗ N)_! → M_! ⊗[V] N_!` is an
-isomorphism (`shriekTensorIso`), but its unit comparison `(𝟙_)_! → V` is the multiplication map
-`m~ → V` (`shriek_η`), an isomorphism only for the classical setup (`isIso_shriek_η_iff`). -/
+/-- *$`M \mapsto M_!` is oplax monoidal*, as the left adjoint of the monoidal functor
+$`M \mapsto M^a` (Gabber–Ramero, (2.2.20)–(2.2.24)). Its tensor comparison
+$`(M \otimes N)_! \to M_! \otimes_{V} N_!` is an isomorphism ({forward}`shriekTensorIso`), but its
+unit comparison $`(\mathbb{1})_! \to V` is the multiplication map $`\tilde{m} \to V`
+({forward}`shriek_η`), an isomorphism only for the classical setup ({forward}`isIso_shriek_η_iff`).
+-/
 noncomputable instance shriekOplaxMonoidal : (shriek S).OplaxMonoidal :=
   (adjShriek S).leftAdjointOplaxMonoidal
 
-/-- The tensor comparison `(M ⊗ N)_! → M_! ⊗[V] N_!` is an isomorphism: it is the counit
-`((M_! ⊗[V] N_!)^a)_! → M_! ⊗[V] N_!` up to isomorphism, and `M_! ⊗[V] N_!` is firm. -/
+/-- The tensor comparison $`(M \otimes N)_! \to M_! \otimes_{V} N_!` is an isomorphism: it is the
+counit $`((M_! \otimes_{V} N_!)^a)_! \to M_! \otimes_{V} N_!` up to isomorphism, and
+$`M_! \otimes_{V} N_!` is firm. -/
 instance isIso_shriek_δ (M N : Module S) : IsIso (δ (shriek S) M N) := by
   have : IsIso ((adjShriek S).counit.app ((shriek S).obj M ⊗ (shriek S).obj N)) :=
     (isIso_adjShriek_counit_app_iff S _).mpr
@@ -275,8 +292,9 @@ instance isIso_shriek_δ (M N : Module S) : IsIso (δ (shriek S) M N) := by
   rw [shriekOplaxMonoidal, Adjunction.leftAdjointOplaxMonoidal_δ, Adjunction.homEquiv_counit]
   infer_instance
 
-/-- **`M ↦ M_!` preserves tensor products**: `(M ⊗ N)_! ≅ M_! ⊗[V] N_!`, through the tensor
-comparison of its oplax monoidal structure (Gabber–Ramero, §2.2; Bhatt, Proposition 4.1.7). -/
+/-- *$`M \mapsto M_!` preserves tensor products*: $`(M \otimes N)_! \cong M_! \otimes_{V} N_!`,
+through the tensor comparison of its oplax monoidal structure (Gabber–Ramero, §2.2; Bhatt,
+Proposition 4.1.7). -/
 noncomputable def shriekTensorIso (M N : Module S) :
     (shriek S).obj (M ⊗ N) ≅ (shriek S).obj M ⊗ (shriek S).obj N :=
   asIso (δ (shriek S) M N)
@@ -285,17 +303,18 @@ noncomputable def shriekTensorIso (M N : Module S) :
 theorem shriekTensorIso_hom (M N : Module S) : (shriekTensorIso S M N).hom = δ (shriek S) M N :=
   (rfl)
 
-/-- The unit comparison `(𝟙_)_! → V` of `M ↦ M_!` is, under the isomorphism
-`(𝟙_)_! ≅ (V^a)_! ≅ m~ ⊗[V] V`, the action map `m~ ⊗[V] V → V`, `t ⊗ r ↦ tildeMul t * r`, that
-is, the multiplication map `m~ → V` after `m~ ⊗[V] V ≅ m~`. -/
+/-- The unit comparison $`(\mathbb{1})_! \to V` of $`M \mapsto M_!` is, under the isomorphism
+$`(\mathbb{1})_! \cong (V^a)_! \cong \tilde{m} \otimes_{V} V`, the action map
+$`\tilde{m} \otimes_{V} V \to V`, $`t \otimes r \mapsto \operatorname{tildeMul}(t) \cdot r`, that
+is, the multiplication map $`\tilde{m} \to V` after $`\tilde{m} \otimes_{V} V \cong \tilde{m}`. -/
 theorem shriek_η : η (shriek S) = (shriek S).map (ε (toAlmost S)) ≫
     (toAlmostCompShriekIso S).hom.app (𝟙_ _) ≫
       ModuleCat.ofHom (S.tildeAct (𝟙_ (ModuleCat.{u} V))) := by
   rw [shriekOplaxMonoidal, Adjunction.leftAdjointOplaxMonoidal_η, Adjunction.homEquiv_counit,
     adjShriek_counit_app]
 
-/-- The unit comparison `(𝟙_)_! → V` of `M ↦ M_!` is an isomorphism exactly for the classical
-setup `m = V`. -/
+/-- The unit comparison $`(\mathbb{1})_! \to V` of $`M \mapsto M_!` is an isomorphism exactly for
+the classical setup $`m = V`. -/
 theorem isIso_shriek_η_iff : IsIso (η (shriek S)) ↔ S.ideal = ⊤ := by
   rw [shriekOplaxMonoidal, Adjunction.leftAdjointOplaxMonoidal_η, Adjunction.homEquiv_counit,
     isIso_comp_left_iff, isIso_adjShriek_counit_app_iff]

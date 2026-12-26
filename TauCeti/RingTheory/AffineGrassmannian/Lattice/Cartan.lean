@@ -12,51 +12,60 @@ import TauCeti.Algebra.Algebra.IsUnit
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Map
 import Mathlib.GroupTheory.GroupAction.SubMulAction
 import Mathlib.Algebra.Group.Action.End
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The orbits of `GLₙ` of the integers on lattices
+# The orbits of $`\operatorname{GL}_n` of the integers on lattices
 
-Let `B` be a commutative ring, `K` a `B`-algebra with `B → K` injective, and `ξ ∈ B` an element
-that becomes a unit in `K`. For an exponent vector `k : n → ℤ`, the lattice
-`TauCeti.diagonalLattice k hξ = ⊕ ξ^{k_i} B` of the cocharacter `μ = (k_i)` of the diagonal torus
-is the image `diag(ξ^k) Bⁿ` of the standard lattice, so it is a finite projective lattice
-(`TauCeti.ProjectiveLattice.diagonal`). When `ξ` is not a unit of `B`, these lattices are ordered
-by the reverse of the pointwise order of the exponents.
+Let $`B` be a commutative ring, $`K` a $`B`-algebra with $`B \to K` injective, and $`\xi \in B` an
+element that becomes a unit in $`K`. For an exponent vector $`k : n \to \mathbb{Z}`, the lattice
+$`\operatorname{diagonalLattice}(k, h_\xi) = \bigoplus_i \xi^{k_i} B` of the cocharacter
+$`\mu = (k_i)` of the diagonal torus is the image $`\operatorname{diag}(\xi^k) B^n` of the standard
+lattice, so it is a finite projective lattice ({forward}`TauCeti.ProjectiveLattice.diagonal`). When
+$`\xi` is not a unit of $`B`, these lattices are ordered by the reverse of the pointwise order of
+the exponents.
 
-For a discrete valuation ring `R` with fraction field `K` and uniformizer `ϖ`, the Cartan
-decomposition of `GLₙ(K)` (`TauCeti.existsUnique_monotone_mem_doubleCoset_diagGL_zpow`) becomes
-the classification of the lattices in `Kⁿ` up to `GLₙ(R)`: since `GLₙ(K)` acts transitively on
-lattices with stabilizer `GLₙ(R)` at the standard lattice
-(`TauCeti.ProjectiveLattice.exists_GL_smul_standard_eq`,
-`TauCeti.ProjectiveLattice.stabilizer_standard`), every lattice lies in the `GLₙ(R)`-orbit of
-exactly one lattice `diag(ϖ^a) Rⁿ` with `a₀ ≤ ⋯ ≤ aₙ₋₁`. For a field `F`, `R = F⟦X⟧` and
-`K = F⸨X⸩` with the algebra structure of Mathlib, for which `K` is the fraction field of `R`, and
-`ϖ = X`, these are the rational points of the loop Grassmannian of `GLₙ` and the indexing of the
+For a discrete valuation ring $`R` with fraction field $`K` and uniformizer $`\varpi`, the Cartan
+decomposition of $`\operatorname{GL}_n(K)`
+({name}`TauCeti.existsUnique_monotone_mem_doubleCoset_diagGL_zpow`) becomes the classification of
+the lattices in $`K^n` up to $`\operatorname{GL}_n(R)`: since $`\operatorname{GL}_n(K)` acts
+transitively on lattices with stabilizer $`\operatorname{GL}_n(R)` at the standard lattice
+({name}`TauCeti.ProjectiveLattice.exists_GL_smul_standard_eq`,
+{name}`TauCeti.ProjectiveLattice.stabilizer_standard`), every lattice lies in the
+$`\operatorname{GL}_n(R)`-orbit of exactly one lattice $`\operatorname{diag}(\varpi^a) R^n` with
+$`a_0 \le \cdots \le a_{n-1}`. For a field $`F`, $`R = F[[X]]` and $`K = F(\!(X)\!)` with the
+algebra structure of Mathlib, for which $`K` is the fraction field of $`R`, and $`\varpi = X`, these
+are the rational points of the loop Grassmannian of $`\operatorname{GL}_n` and the indexing of the
 orbits of the positive loop group by the dominant coweights. Moreover, the lattice of the orbit of
-`a` lies between `ϖ^N Rⁿ` and `ϖ^{-N} Rⁿ` exactly when every `|a_i| ≤ N`.
+$`a` lies between $`\varpi^N R^n` and $`\varpi^{-N} R^n` exactly when every $`|a_i| \le N`.
 
 ## Main definitions
 
-* `TauCeti.ProjectiveLattice.diagonal k hξ`: the lattice `diag(ξ^k) Bⁿ`, whose underlying
-  submodule is `TauCeti.diagonalLattice k hξ`.
+* {forward}`TauCeti.ProjectiveLattice.diagonal` applied to $`k` and hξ: the lattice
+  $`\operatorname{diag}(\xi^k) B^n`, whose underlying submodule is {name}`TauCeti.diagonalLattice`
+  applied to $`k` and hξ.
 
 ## Main results
 
-* `TauCeti.ProjectiveLattice.diagonal_le_diagonal_iff`: if `ξ` is not a unit of `B`, then
-  `diag(ξ^a) Bⁿ ⊆ diag(ξ^b) Bⁿ` exactly when `b ≤ a`; in particular `diag(ξ^a) Bⁿ` determines
-  `a` (`TauCeti.ProjectiveLattice.diagonal_inj`).
-* `TauCeti.ProjectiveLattice.map_smul_diagonal_mem_Icc_iff`: `g diag(ξ^a) Bⁿ` for `g ∈ GLₙ(B)`
-  lies between `ξ^N Bⁿ` and `ξ^{-N} Bⁿ` exactly when every `|a_i| ≤ N`.
-* `TauCeti.ProjectiveLattice.existsUnique_monotone_map_smul_diagonal_eq`: over a discrete
-  valuation ring, every lattice is `g diag(ϖ^a) Rⁿ` for some `g ∈ GLₙ(R)` and exactly one
-  monotone `a`.
+* {forward}`TauCeti.ProjectiveLattice.diagonal_le_diagonal_iff`: if $`\xi` is not a unit of $`B`,
+  then $`\operatorname{diag}(\xi^a) B^n \subseteq \operatorname{diag}(\xi^b) B^n` exactly when
+  $`b \le a`; in particular $`\operatorname{diag}(\xi^a) B^n` determines $`a`
+  ({forward}`TauCeti.ProjectiveLattice.diagonal_inj`).
+* {forward}`TauCeti.ProjectiveLattice.map_smul_diagonal_mem_Icc_iff`:
+  $`g \operatorname{diag}(\xi^a) B^n` for $`g \in \operatorname{GL}_n(B)` lies between $`\xi^N B^n`
+  and $`\xi^{-N} B^n` exactly when every $`|a_i| \le N`.
+* {forward}`TauCeti.ProjectiveLattice.existsUnique_monotone_map_smul_diagonal_eq`: over a discrete
+  valuation ring, every lattice is $`g \operatorname{diag}(\varpi^a) R^n` for some
+  $`g \in \operatorname{GL}_n(R)` and exactly one monotone $`a`.
 
 ## References
 
-* X. Zhu, *An introduction to affine Grassmannians and the geometric Satake equivalence*, in
-  *Geometry of Moduli Spaces and Representation Theory*, IAS/Park City Math. Ser. 24 (2017),
+* X. Zhu, _An introduction to affine Grassmannians and the geometric Satake equivalence_, in
+  _Geometry of Moduli Spaces and Representation Theory_, IAS/Park City Math. Ser. 24 (2017),
   §1.1 and §2.1.
-* I. G. Macdonald, *Spherical Functions on a Group of p-adic Type*, Ramanujan Institute (1971),
+* I. G. Macdonald, _Spherical Functions on a Group of p-adic Type_, Ramanujan Institute (1971),
   Chapter II, §2.6.
 -/
 
@@ -71,9 +80,10 @@ section Diagonal
 variable {B K : Type*} [CommRing B] [CommRing K] [Algebra B K] [FaithfulSMul B K]
   {n : Type*} [Fintype n] [DecidableEq n] {ξ : B}
 
-/-- **The lattice of a diagonal cocharacter** as a finite projective lattice: for `k : n → ℤ` and
-`ξ ∈ B` invertible in `K`, the image `diag(ξ^k) Bⁿ` of the standard lattice. Its underlying
-submodule is `TauCeti.diagonalLattice k hξ` (`TauCeti.ProjectiveLattice.toSubmodule_diagonal`). -/
+/-- *The lattice of a diagonal cocharacter* as a finite projective lattice: for
+$`k : n \to \mathbb{Z}` and $`\xi \in B` invertible in {lean}`K`, the image
+$`\operatorname{diag}(\xi^k) B^n` of the standard lattice. Its underlying submodule is
+{lean}`TauCeti.diagonalLattice k hξ` ({forward}`TauCeti.ProjectiveLattice.toSubmodule_diagonal`). -/
 noncomputable def diagonal (k : n → ℤ) (hξ : IsUnit (algebraMap B K ξ)) :
     ProjectiveLattice B K (n → K) :=
   GeneralLinearGroup.diagonal (fun i ↦ hξ.unit ^ k i) • standard B K n
@@ -104,12 +114,12 @@ theorem diagonal_zero (hξ : IsUnit (algebraMap B K ξ)) :
   rw [← diagGL_smul_standard]
   simp
 
-/-- The lattice of a constant cocharacter `m` is `ξ^m` times the standard lattice. -/
+/-- The lattice of a constant cocharacter {lean}`m` is $`\xi^m` times the standard lattice. -/
 theorem diagonal_const (m : ℤ) (hξ : IsUnit (algebraMap B K ξ)) :
     diagonal (fun _ : n ↦ m) hξ = GeneralLinearGroup.scalar n (hξ.unit ^ m) • standard B K n := by
   rw [← diagGL_smul_standard, diagGL_const]
 
-/-- `diag(ξ^a)` sends the lattice of `b` to the lattice of `a + b`. -/
+/-- $`\operatorname{diag}(\xi^a)` sends the lattice of {lean}`b` to the lattice of $`a + b`. -/
 theorem diagGL_smul_diagonal (a b : n → ℤ) (hξ : IsUnit (algebraMap B K ξ)) :
     GeneralLinearGroup.diagonal (fun i ↦ hξ.unit ^ a i) • diagonal b hξ = diagonal (a + b) hξ := by
   rw [← diagGL_smul_standard, ← diagGL_smul_standard, smul_smul, ← map_mul]
@@ -117,7 +127,8 @@ theorem diagGL_smul_diagonal (a b : n → ℤ) (hξ : IsUnit (algebraMap B K ξ)
   funext i
   simp [_root_.zpow_add]
 
-/-- The image of `GLₙ(B)` fixes the lattice `ξ^m Bⁿ` of a constant cocharacter. -/
+/-- The image of $`\operatorname{GL}_n(B)` fixes the lattice $`\xi^m B^n` of a constant cocharacter.
+-/
 @[simp]
 theorem map_smul_diagonal_const (A : GL n B) (m : ℤ) (hξ : IsUnit (algebraMap B K ξ)) :
     GeneralLinearGroup.map (algebraMap B K) A • diagonal (fun _ : n ↦ m) hξ =
@@ -125,7 +136,7 @@ theorem map_smul_diagonal_const (A : GL n B) (m : ℤ) (hξ : IsUnit (algebraMap
   rw [diagonal_const, smul_smul, ← GeneralLinearGroup.scalar_commute, mul_smul,
     map_smul_standard]
 
-/-- Increasing the exponents decreases the diagonal lattice, even when `ξ` is a unit. -/
+/-- Increasing the exponents decreases the diagonal lattice, even when {lean}`ξ` is a unit. -/
 theorem diagonal_antitone (hξ : IsUnit (algebraMap B K ξ)) :
     Antitone (fun k : n → ℤ ↦ diagonal k hξ) := by
   intro a b hab v hv
@@ -134,7 +145,8 @@ theorem diagonal_antitone (hξ : IsUnit (algebraMap B K ξ)) :
   exact ⟨ξ ^ (b i - a i).toNat * c, by
     rw [hc, IsUnit.val_unit_zpow_eq_mul_algebraMap_pow_of_le hξ (hab i), mul_assoc, map_mul]⟩
 
-/-- If `ξ` is not a unit of `B`, then `diag(ξ^a) Bⁿ ⊆ diag(ξ^b) Bⁿ` exactly when `b ≤ a`
+/-- If {lean}`ξ` is not a unit of {lean}`B`, then
+$`\operatorname{diag}(\xi^a) B^n \subseteq \operatorname{diag}(\xi^b) B^n` exactly when $`b \le a`
 pointwise. -/
 @[simp]
 theorem diagonal_le_diagonal_iff (hξ' : ¬IsUnit ξ) {a b : n → ℤ}
@@ -157,14 +169,15 @@ theorem diagonal_le_diagonal_iff (hξ' : ¬IsUnit ξ) {a b : n → ℤ}
     have hm : (b i - a i).toNat ≠ 0 := by omega
     exact hξ' ((isUnit_pow_iff hm).mp (.of_mul_eq_one _ h1))
 
-/-- If `ξ` is not a unit of `B`, a diagonal lattice determines its exponent vector. -/
+/-- If {lean}`ξ` is not a unit of {lean}`B`, a diagonal lattice determines its exponent vector. -/
 @[simp]
 theorem diagonal_inj (hξ' : ¬IsUnit ξ) {a b : n → ℤ} (hξ : IsUnit (algebraMap B K ξ)) :
     diagonal a hξ = diagonal b hξ ↔ a = b := by
   rw [le_antisymm_iff, diagonal_le_diagonal_iff hξ', diagonal_le_diagonal_iff hξ', and_comm,
     ← le_antisymm_iff]
 
-/-- A lattice translated by `GLₙ(B)` contains `ξ^m Bⁿ` exactly when the lattice does. -/
+/-- A lattice translated by $`\operatorname{GL}_n(B)` contains $`\xi^m B^n` exactly when the lattice
+does. -/
 @[simp]
 theorem diagonal_const_le_map_smul_iff (A : GL n B) (m : ℤ) (hξ : IsUnit (algebraMap B K ξ))
     (Λ : ProjectiveLattice B K (n → K)) :
@@ -173,7 +186,8 @@ theorem diagonal_const_le_map_smul_iff (A : GL n B) (m : ℤ) (hξ : IsUnit (alg
   rw [← map_smul_diagonal_const A m hξ, ProjectiveLattice.smul_le_smul_iff,
     map_smul_diagonal_const]
 
-/-- A lattice translated by `GLₙ(B)` lies in `ξ^m Bⁿ` exactly when the lattice does. -/
+/-- A lattice translated by $`\operatorname{GL}_n(B)` lies in $`\xi^m B^n` exactly when the lattice
+does. -/
 @[simp]
 theorem map_smul_le_diagonal_const_iff (A : GL n B) (m : ℤ) (hξ : IsUnit (algebraMap B K ξ))
     (Λ : ProjectiveLattice B K (n → K)) :
@@ -236,8 +250,9 @@ theorem map_smul_eq_of_congruent (hξ : IsUnit (algebraMap B K ξ)) {a b : ℤ} 
     rw [mem_GL_smul, ← map_inv, GeneralLinearGroup.val_map_apply]
     exact preserves g⁻¹ hgi hv
 
-/-- **Bounded lattices.** If `ξ` is not a unit of `B` and `g ∈ GLₙ(B)`, the lattice
-`g diag(ξ^a) Bⁿ` lies between `ξ^N Bⁿ` and `ξ^{-N} Bⁿ` exactly when every `|a_i| ≤ N`. -/
+/-- *Bounded lattices.* If {lean}`ξ` is not a unit of {lean}`B` and $`g \in \operatorname{GL}_n(B)`,
+the lattice $`g \operatorname{diag}(\xi^a) B^n` lies between $`\xi^N B^n` and $`\xi^{-N} B^n`
+exactly when every $`|a_i| \le N`. -/
 theorem map_smul_diagonal_mem_Icc_iff (hξ' : ¬IsUnit ξ) (hξ : IsUnit (algebraMap B K ξ))
     (A : GL n B) (a : n → ℤ) (N : ℤ) :
     GeneralLinearGroup.map (algebraMap B K) A • diagonal a hξ ∈
@@ -250,7 +265,7 @@ theorem map_smul_diagonal_mem_Icc_iff (hξ' : ¬IsUnit ξ) (hξ : IsUnit (algebr
 end Diagonal
 
 /-- The lattice of a cocharacter is projective, as the underlying submodule of the finite
-projective lattice `TauCeti.ProjectiveLattice.diagonal`. -/
+projective lattice {name}`TauCeti.ProjectiveLattice.diagonal`. -/
 instance _root_.TauCeti.instProjectiveDiagonalLattice {B K : Type*} [CommRing B] [CommRing K]
     [Algebra B K] [FaithfulSMul B K] {n : Type*} [Finite n] {ξ : B} (k : n → ℤ)
     (hξ : IsUnit (algebraMap B K ξ)) : Module.Projective B (diagonalLattice k hξ) := by
@@ -264,9 +279,10 @@ section DiscreteValuationRing
 variable {R K : Type*} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] [Field K]
   [Algebra R K] [IsFractionRing R K] {ϖ : R} {n : ℕ}
 
-/-- **Existence of the Cartan invariant of a lattice.** Over a discrete valuation ring `R` with
-fraction field `K` and uniformizer `ϖ`, every lattice in `Kⁿ` is `g diag(ϖ^a) Rⁿ` for some
-`g ∈ GLₙ(R)` and some monotone `a`. -/
+/-- *Existence of the Cartan invariant of a lattice.* Over a discrete valuation ring {lean}`R` with
+fraction field {lean}`K` and uniformizer {lean}`ϖ`, every lattice in $`K^n` is
+$`g \operatorname{diag}(\varpi^a) R^n` for some $`g \in \operatorname{GL}_n(R)` and some monotone
+$`a`. -/
 theorem exists_monotone_map_smul_diagonal_eq (hϖ : Irreducible ϖ)
     (hξ : IsUnit (algebraMap R K ϖ)) (Λ : ProjectiveLattice R K (Fin n → K)) :
     ∃ a : Fin n → ℤ, Monotone a ∧
@@ -276,9 +292,10 @@ theorem exists_monotone_map_smul_diagonal_eq (hϖ : Irreducible ϖ)
   obtain ⟨_, ⟨x, rfl⟩, _, ⟨y, rfl⟩, rfl⟩ := mem_doubleCoset.mp hh
   exact ⟨a, ha, x, by rw [mul_smul, mul_smul, map_smul_standard, diagGL_smul_standard]⟩
 
-/-- **Uniqueness of the Cartan invariant of a lattice.** Over a discrete valuation ring with
-uniformizer `ϖ`, if `g diag(ϖ^a) Rⁿ = g' diag(ϖ^b) Rⁿ` for `g, g' ∈ GLₙ(R)` and monotone `a`, `b`,
-then `a = b`. -/
+/-- *Uniqueness of the Cartan invariant of a lattice.* Over a discrete valuation ring with
+uniformizer {lean}`ϖ`, if
+$`g \operatorname{diag}(\varpi^a) R^n = g' \operatorname{diag}(\varpi^b) R^n` for
+$`g, g' \in \operatorname{GL}_n(R)` and monotone {lean}`a`, {lean}`b`, then $`a = b`. -/
 theorem eq_of_monotone_of_map_smul_diagonal_eq (hϖ : Irreducible ϖ)
     (hξ : IsUnit (algebraMap R K ϖ)) {a b : Fin n → ℤ} (ha : Monotone a) (hb : Monotone b)
     {g g' : GL (Fin n) R}
@@ -298,9 +315,10 @@ theorem eq_of_monotone_of_map_smul_diagonal_eq (hϖ : Irreducible ϖ)
   rw [hs, map_mul, map_inv]
   group
 
-/-- **The Cartan decomposition for lattices.** Over a discrete valuation ring `R` with fraction
-field `K` and uniformizer `ϖ`, every lattice in `Kⁿ` lies in the `GLₙ(R)`-orbit of
-`diag(ϖ^a) Rⁿ` for exactly one monotone exponent vector `a`. -/
+/-- *The Cartan decomposition for lattices.* Over a discrete valuation ring {lean}`R` with fraction
+field {lean}`K` and uniformizer {lean}`ϖ`, every lattice in $`K^n` lies in the
+$`\operatorname{GL}_n(R)`-orbit of $`\operatorname{diag}(\varpi^a) R^n` for exactly one monotone
+exponent vector $`a`. -/
 theorem existsUnique_monotone_map_smul_diagonal_eq (hϖ : Irreducible ϖ)
     (hξ : IsUnit (algebraMap R K ϖ)) (Λ : ProjectiveLattice R K (Fin n → K)) :
     ∃! a : Fin n → ℤ, Monotone a ∧

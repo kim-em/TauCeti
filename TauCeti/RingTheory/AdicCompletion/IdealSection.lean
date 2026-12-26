@@ -8,29 +8,39 @@ module
 public import TauCeti.LinearAlgebra.TensorProduct.IdealSection
 public import TauCeti.RingTheory.AdicCompletion.Map
 
+set_option doc.verso true
+
 /-!
 # Completed ideal-multiplication maps after base change
 
-Let `R` be a commutative semiring, `I` an ideal of `R`, `t ∈ I`, `S` a commutative ring with an
-`R`-algebra structure, `J` an ideal of `S` and `M` an `S`-module that is an additive group. The maps
-`idealMul R S M I : M ⊗[R] I →ₗ[S] M` and `idealSection R S M ht` compose to `algebraMap R S t • id`
-in both orders, and `J`-adic completion keeps these identities
-(`AdicCompletion.map_comp_map_eq_smul_id`). So if `t` becomes a unit in an
-`S`-algebra `K`, then for any `K`-module `N` over `S` the completed `idealMul` becomes a
-`K`-linear equivalence
-`N ⊗[S] AdicCompletion J (M ⊗[R] I) ≃ₗ[K] N ⊗[S] AdicCompletion J M`
-(`AdicCompletion.lTensorMapIdealMulEquivOfIsUnit`), natural in `M`
-(`AdicCompletion.lTensorMapIdealMulEquivOfIsUnit_naturality`). It is the case of
-`TensorProduct.AlgebraTensorModule.lTensorEquivOfCompEqSmul` for the completed maps.
+Let $`R` be a commutative semiring, $`I` an ideal of $`R`, $`t \in I`, $`S` a commutative ring
+with an $`R`-algebra structure, $`J` an ideal of $`S` and $`M` an $`S`-module that is an additive
+group. The maps
+{name (full := TensorProduct.AlgebraTensorModule.idealMul)}`idealMul`, an $`S`-linear map
+$`M \otimes_{R} I \to M`, and
+{name (full := TensorProduct.AlgebraTensorModule.idealSection)}`idealSection` (for
+$`t \in I`) compose to $`\operatorname{algebraMap}_{R,S}(t) \cdot \mathrm{id}` in both orders,
+and $`J`-adic completion keeps these identities ({name}`AdicCompletion.map_comp_map_eq_smul_id`).
+So if $`t` becomes a unit in an $`S`-algebra $`K`, then for any $`K`-module $`N` over $`S` the
+completed {name (full := TensorProduct.AlgebraTensorModule.idealMul)}`idealMul` becomes a
+$`K`-linear equivalence
+$`N \otimes_{S} \operatorname{AdicCompletion}_J(M \otimes_{R} I) \simeq_{K} N \otimes_{S} \operatorname{AdicCompletion}_J(M)`
+({forward}`AdicCompletion.lTensorMapIdealMulEquivOfIsUnit`), natural in $`M`
+({forward}`AdicCompletion.lTensorMapIdealMulEquivOfIsUnit_naturality`). It is the case of
+{name}`TensorProduct.AlgebraTensorModule.lTensorEquivOfCompEqSmul` for the completed maps.
 
 ## References
 
-* [ShortProof]: `grh-lean`,
-  <https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207>, file
-  `grh/src/Lib/PadicComparison/Primitive/PeriodCoefficients.lean` (declaration
-  `New.Variety.nonempty_completion_wittOfMaxIdeal_iso`); Apache 2.0, Copyright 2026 Anthropic, PBC.
+* ShortProof: grh-lean,
+  {url}`https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207`, file
+  [grh/src/Lib/PadicComparison/Primitive/PeriodCoefficients.lean][PeriodCoefficients] (declaration
+  [New.Variety.nonempty\_completion\_wittOfMaxIdeal\_iso][PeriodCoefficients-351]); Apache 2.0,
+  Copyright 2026 Anthropic, PBC.
 * https://github.com/TauCetiProject/TauCeti/pull/53252 (weiwensangsang): the statements here are
   adapted from it.
+
+[PeriodCoefficients]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/Primitive/PeriodCoefficients.lean
+[PeriodCoefficients-351]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/Primitive/PeriodCoefficients.lean#L351
 -/
 
 public section
@@ -46,8 +56,9 @@ variable (R S K : Type*) [CommSemiring R] [CommRing S] [CommSemiring K]
   (N : Type*) [AddCommMonoid N] [Module S N] [Module K N] [IsScalarTower S K N]
   {I : Ideal R} {t : R}
 
-/-- If `t ∈ I` maps to a unit in `K`, then `J`-adic completion followed by `N ⊗[S] -` turns
-`idealMul R S M I : M ⊗[R] I →ₗ[S] M` into a `K`-linear equivalence. -/
+/-- If $`t \in I` maps to a unit in {lean}`K`, then {lean}`J`-adic completion followed by
+$`N \otimes_{S} -` turns {lean}`idealMul R S M I : M ⊗[R] I →ₗ[S] M` into a {lean}`K`-linear
+equivalence. -/
 noncomputable def lTensorMapIdealMulEquivOfIsUnit (ht : t ∈ I) (hu : IsUnit (algebraMap R K t)) :
     N ⊗[S] AdicCompletion J (M ⊗[R] I) ≃ₗ[K] N ⊗[S] AdicCompletion J M :=
   lTensorEquivOfCompEqSmul K N ((map J (idealMul R S M I)).restrictScalars S)
@@ -78,8 +89,8 @@ theorem lTensorMapIdealMulEquivOfIsUnit_symm_apply (ht : t ∈ I)
   lTensorEquivOfCompEqSmul_symm_apply_of_val_eq K N _ _ _ _ _ hu.unit
     (by rw [IsUnit.unit_spec, IsScalarTower.algebraMap_apply R S K t]) x
 
-/-- `lTensorMapIdealMulEquivOfIsUnit` is natural in `M`: it commutes with the maps induced by an
-`S`-linear map `φ : M₁ →ₗ[S] M₂`. -/
+/-- {name}`lTensorMapIdealMulEquivOfIsUnit` is natural in $`M`: it commutes with the maps induced by
+an {lean}`S`-linear map {lean}`φ : M₁ →ₗ[S] M₂`. -/
 theorem lTensorMapIdealMulEquivOfIsUnit_naturality {M₁ M₂ : Type*}
     [AddCommGroup M₁] [Module R M₁] [Module S M₁] [IsScalarTower R S M₁]
     [AddCommGroup M₂] [Module R M₂] [Module S M₂] [IsScalarTower R S M₂]

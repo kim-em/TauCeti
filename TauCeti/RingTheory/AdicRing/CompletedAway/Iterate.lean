@@ -6,38 +6,42 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.AdicRing.CompletedAway
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completed localisations of completed localisations
 
-Let `A` be an adic ring of finite ideal type and `f, g ∈ A`. The completed localisation `A_{f}` is
-again an adic ring of finite ideal type, so it has its own completed localisation `(A_{f})_{g}`
-away from the image of `g`. This file identifies it with the completed localisation `A_{f g}`: both
-are complete, receive a continuous map from `A` inverting `f` and `g`, and are universal with this
-property. On formal spectra this says that the basic open set `D(g)` of `Spf A_{f}` is the basic
-open set `D(f g)` of `Spf A`, which is how the restriction of `Spf A` to `D(f)` is compared with
-`Spf A_{f}`.
+Let $`A` be an adic ring of finite ideal type and $`f, g \in A`. The completed localisation $`A_f`
+is again an adic ring of finite ideal type, so it has its own completed localisation $`(A_f)_g` away
+from the image of $`g`. This file identifies it with the completed localisation $`A_{f g}`: both are
+complete, receive a continuous map from $`A` inverting $`f` and $`g`, and are universal with this
+property. On formal spectra this says that the basic open set $`D(g)` of $`\operatorname{Spf} A_f`
+is the basic open set $`D(f g)` of $`\operatorname{Spf} A`, which is how the restriction of
+$`\operatorname{Spf} A` to $`D(f)` is compared with $`\operatorname{Spf} A_f`.
 
-The isomorphism is continuous in both directions, fixes the image of `A`, and is compatible with
+The isomorphism is continuous in both directions, fixes the image of $`A`, and is compatible with
 the restriction maps of completed localisations.
 
 ## Main definitions
 
-* `TauCeti.AdicRing.CompletedAway.iterateEquiv`: the isomorphism `(A_{f})_{g} ≃ A_{f g}`.
+* {forward}`TauCeti.AdicRing.CompletedAway.iterateEquiv`: the isomorphism $`(A_f)_g \simeq A_{f g}`.
 
 ## Main results
 
-* `TauCeti.AdicRing.CompletedAway.iterateEquiv_algebraMap`: on `A_{f}` it is the restriction map
-  `A_{f} → A_{f g}`.
-* `TauCeti.AdicRing.CompletedAway.iterateEquiv_symm_algebraMap`: its inverse fixes the image of `A`.
-* `TauCeti.AdicRing.CompletedAway.continuous_iterateEquiv`,
-  `TauCeti.AdicRing.CompletedAway.continuous_iterateEquiv_symm`: it is a homeomorphism.
-* `TauCeti.AdicRing.CompletedAway.iterateEquiv_symm_restrict`: it is compatible with the
+* {forward}`TauCeti.AdicRing.CompletedAway.iterateEquiv_algebraMap`: on $`A_f` it is the restriction
+  map $`A_f \to A_{f g}`.
+* {forward}`TauCeti.AdicRing.CompletedAway.iterateEquiv_symm_algebraMap`: its inverse fixes the
+  image of $`A`.
+* {forward}`TauCeti.AdicRing.CompletedAway.continuous_iterateEquiv`,
+  {forward}`TauCeti.AdicRing.CompletedAway.continuous_iterateEquiv_symm`: it is a homeomorphism.
+* {forward}`TauCeti.AdicRing.CompletedAway.iterateEquiv_symm_restrict`: it is compatible with the
   restriction maps.
 
 ## References
 
-* A. Grothendieck and J. Dieudonné, *Éléments de géométrie algébrique I*, Ch. 0, §7.6, and
+* A. Grothendieck and J. Dieudonné, _Éléments de géométrie algébrique I_, Ch. 0, §7.6, and
   Ch. I, 10.1.4.
 -/
 
@@ -62,7 +66,7 @@ private theorem isUnit_restrict_algebraMap :
   rw [← map_mul]
   exact isUnit_algebraMap_self A _
 
-/-- The map `A_{f g} → (A_{f})_{g}` induced by the canonical map `A → A_{f} → (A_{f})_{g}`. -/
+/-- The map $`A_{f g} \to (A_f)_g` induced by the canonical map $`A \to A_f \to (A_f)_g`. -/
 private noncomputable def toCompletedAway :
     CompletedAway A (f * g) →+*
       CompletedAway (CompletedAway A f) (algebraMap A (CompletedAway A f) g) :=
@@ -70,7 +74,7 @@ private noncomputable def toCompletedAway :
     ((continuous_algebraMap _ _).comp (continuous_algebraMap A f))
     (isUnit_algebraMap_comp_algebraMap f g)
 
-/-- The map `(A_{f})_{g} → A_{f g}` induced by the restriction map `A_{f} → A_{f g}`. -/
+/-- The map $`(A_f)_g \to A_{f g}` induced by the restriction map $`A_f \to A_{f g}`. -/
 private noncomputable def ofCompletedAway :
     CompletedAway (CompletedAway A f) (algebraMap A (CompletedAway A f) g) →+*
       CompletedAway A (f * g) :=
@@ -87,9 +91,9 @@ private theorem ofCompletedAway_algebraMap (x : CompletedAway A f) :
       restrict (mul_mem_radical f g) x := by
   simp [ofCompletedAway]
 
-/-- The **completed localisation of a completed localisation**: completing the localisation of
-`A_{f}` away from the image of `g` gives the completed localisation `A_{f g}`. The isomorphism is
-continuous in both directions and fixes the image of `A`. -/
+/-- The *completed localisation of a completed localisation*: completing the localisation of $`A_f`
+away from the image of {lean}`g` gives the completed localisation $`A_{f g}`. The isomorphism is
+continuous in both directions and fixes the image of {lean}`A`. -/
 noncomputable def iterateEquiv :
     CompletedAway (CompletedAway A f) (algebraMap A (CompletedAway A f) g) ≃+*
       CompletedAway A (f * g) :=
@@ -102,32 +106,32 @@ noncomputable def iterateEquiv :
         ((continuous_lift _ _ _).comp (continuous_algebraMap _ _))) (continuous_algebraMap _ _) <|
         RingHom.ext fun a ↦ by simp [toCompletedAway_algebraMap, ofCompletedAway_algebraMap])
 
-/-- On `A_{f}`, the isomorphism `(A_{f})_{g} ≃ A_{f g}` is the restriction map
-`A_{f} → A_{f g}`. -/
+/-- On $`A_f`, the isomorphism $`(A_f)_g \simeq A_{f g}` is the restriction map
+$`A_f \to A_{f g}`. -/
 theorem iterateEquiv_algebraMap
     (h : f * g ∈ (Ideal.span {f} ⊔ IsAdicRing.ideal A).radical) (x : CompletedAway A f) :
     iterateEquiv f g (algebraMap (CompletedAway A f) _ x) = restrict h x :=
   ofCompletedAway_algebraMap f g x
 
-/-- The inverse of the isomorphism `(A_{f})_{g} ≃ A_{f g}` fixes the image of `A`. -/
+/-- The inverse of the isomorphism $`(A_f)_g \simeq A_{f g}` fixes the image of {lean}`A`. -/
 @[simp]
 theorem iterateEquiv_symm_algebraMap (a : A) :
     (iterateEquiv f g).symm (algebraMap A (CompletedAway A (f * g)) a) =
       algebraMap (CompletedAway A f) _ (algebraMap A (CompletedAway A f) a) :=
   toCompletedAway_algebraMap f g a
 
-/-- The isomorphism `(A_{f})_{g} ≃ A_{f g}` is continuous. -/
+/-- The isomorphism $`(A_f)_g \simeq A_{f g}` is continuous. -/
 theorem continuous_iterateEquiv : Continuous (iterateEquiv f g) :=
   continuous_lift _ _ _
 
-/-- The inverse of the isomorphism `(A_{f})_{g} ≃ A_{f g}` is continuous. -/
+/-- The inverse of the isomorphism $`(A_f)_g \simeq A_{f g}` is continuous. -/
 theorem continuous_iterateEquiv_symm :
     Continuous (iterateEquiv f g).symm :=
   continuous_lift _ _ _
 
-/-- The isomorphisms `(A_{f})_{g} ≃ A_{f g}` are compatible with the restriction maps: for
-`D(f g') ⊆ D(f g)`, restricting from `A_{f g}` to `A_{f g'}` corresponds to restricting from
-`(A_{f})_{g}` to `(A_{f})_{g'}`. -/
+/-- The isomorphisms $`(A_f)_g \simeq A_{f g}` are compatible with the restriction maps: for
+$`D(f g') \subseteq D(f g)`, restricting from $`A_{f g}` to $`A_{f g'}` corresponds to restricting
+from $`(A_f)_g` to $`(A_f)_{g'}`. -/
 theorem iterateEquiv_symm_restrict {g' : A}
     (h : f * g' ∈ (Ideal.span {f * g} ⊔ IsAdicRing.ideal A).radical)
     (h' : algebraMap A (CompletedAway A f) g' ∈

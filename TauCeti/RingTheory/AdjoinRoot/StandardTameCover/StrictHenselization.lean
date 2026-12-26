@@ -9,32 +9,35 @@ public import TauCeti.RingTheory.AdjoinRoot.StandardTameCover.Basic
 public import TauCeti.RingTheory.StrictHenselization.FinitePresentation
 
 import Mathlib.RingTheory.Finiteness.FinitePresentationLocal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of standard tame covers over a strict henselization
 
-Let `R → Ω` be a ring map and `algebra R Ω` the colimit of the pointed étale neighbourhoods of
-`R → Ω`; for a local ring `R` and a separable closure `Ω` of its residue field, this is the strict
-henselization `R^{sh}`. Let `S` be a finitely presented `R`-algebra and `a ∈ R`. If the base
-change of `S` to `algebra R Ω` is a finite product of standard tamely ramified covers
-`algebra R Ω [x]/(x^e − a)` with exponents invertible in `algebra R Ω`, then the same holds over
-some pointed étale neighbourhood `B` of `R → Ω`, that is, an étale `R`-algebra `B` with a point
-`B → Ω`.
+Let $`R \to \Omega` be a ring map and $`\operatorname{algebra}(R, \Omega)` the colimit of the
+pointed étale neighbourhoods of $`R \to \Omega`; for a local ring $`R` and a separable closure
+$`\Omega` of its residue field, this is the strict henselization $`R^{sh}`. Let $`S` be a finitely
+presented $`R`-algebra and $`a \in R`. If the base change of $`S` to
+$`\operatorname{algebra}(R, \Omega)` is a finite product of standard tamely ramified covers
+$`\operatorname{algebra}(R, \Omega)[x]/(x^e - a)` with exponents invertible in
+$`\operatorname{algebra}(R, \Omega)`, then the same holds over some pointed étale neighbourhood $`B`
+of $`R \to \Omega`, that is, an étale $`R`-algebra $`B` with a point $`B \to \Omega`.
 
 In the proof of Abhyankar's lemma for a regular divisor (Stacks, Lemma 58.31.5 (0EYG)), the
-structure of a tamely ramified cover is first determined over the strict henselization of the
-local ring at a point of the divisor; this result spreads the conclusion to an étale
-neighbourhood of that point. The decomposition over `algebra R Ω` is an isomorphism with the base
-change of the finitely presented `R`-algebra `∏ R[x]/(x^(e i) − a)`, which descends to a pointed
-étale neighbourhood (`AlgEquiv.exists_neighbourhood_tensorProduct`).
-Each exponent is a unit at the point, so it becomes a unit after inverting it in a further
-neighbourhood.
+structure of a tamely ramified cover is first determined over the strict henselization of the local
+ring at a point of the divisor; this result spreads the conclusion to an étale neighbourhood of that
+point. The decomposition over $`\operatorname{algebra}(R, \Omega)` is an isomorphism with the base
+change of the finitely presented $`R`-algebra $`\prod_i R[x]/(x^{e(i)} - a)`, which descends to a
+pointed étale neighbourhood ({name}`AlgEquiv.exists_neighbourhood_tensorProduct`). Each exponent is
+a unit at the point, so it becomes a unit after inverting it in a further neighbourhood.
 
 ## Main results
 
-* `TauCeti.StrictHenselization.exists_neighbourhood_isFiniteProductOfStandardTameCovers`: a
-  decomposition into standard tame covers over `algebra R Ω` comes from one over a pointed étale
-  neighbourhood.
+* {forward}`TauCeti.StrictHenselization.exists_neighbourhood_isFiniteProductOfStandardTameCovers`: a
+  decomposition into standard tame covers over $`\operatorname{algebra}(R, \Omega)` comes from one
+  over a pointed étale neighbourhood.
 
 ## References
 
@@ -52,9 +55,10 @@ namespace TauCeti.StrictHenselization
 
 variable {R Ω : Type u} [CommRing R] [CommRing Ω] [Algebra R Ω]
 
-/-- If the base change of a finitely presented `R`-algebra `S` to the colimit `algebra R Ω` of
-the pointed étale neighbourhoods of `R → Ω` is a finite product of standard tamely ramified covers
-along `a`, then so is its base change to some pointed étale neighbourhood `B`. -/
+/-- If the base change of a finitely presented {lean}`R`-algebra {lean}`S` to the colimit
+{lean}`algebra R Ω` of the pointed étale neighbourhoods of $`R \to \Omega` is a finite product of
+standard tamely ramified covers along {lean}`a`, then so is its base change to some pointed étale
+neighbourhood $`B`. -/
 theorem exists_neighbourhood_isFiniteProductOfStandardTameCovers {S : Type u} [CommRing S]
     [Algebra R S] [Algebra.FinitePresentation R S] {a : R}
     (h : IsFiniteProductOfStandardTameCovers (algebra R Ω) (algebra R Ω ⊗[R] S)

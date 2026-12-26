@@ -7,54 +7,59 @@ module
 
 public import TauCeti.RepresentationTheory.Tensor.Induction.Diagonal
 public import TauCeti.RepresentationTheory.Tensor.Induction.Ring.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Untwisting, naturality, and evaluations of the tensor-induced algebra multiplication
 
-`TauCeti.RepresentationTheory.Tensor.Induction.Ring.Basic` equips the tensor-induced module
-`⨂[R] _ : G ⧸ U, A` of a `U`-algebra `A` with its `G`-action by `R`-algebra automorphisms
-(`Subgroup.tensorInducedAlgAut`), the change-of-transversal algebra isomorphism
-(`Subgroup.tensorInducedChangeTransversalAlgEquiv`), and Evens' transversal multiplication
-(`Subgroup.tensorInducedMulAlgHom`),
+{module}`TauCeti.RepresentationTheory.Tensor.Induction.Ring.Basic` equips the tensor-induced module
+$`\bigotimes_{R,\, G / U} A` of a $`U`-algebra $`A` with its $`G`-action by $`R`-algebra
+automorphisms ({name}`Subgroup.tensorInducedAlgAut`), the change-of-transversal algebra isomorphism
+({name}`Subgroup.tensorInducedChangeTransversalAlgEquiv`), and Evens' transversal multiplication
+({name}`Subgroup.tensorInducedMulAlgHom`),
 
-```text
+```
 ⨂ₜ x, a x ↦ ∏ x : G ⧸ U, r_s(x) • a x.
 ```
 
-This file develops that multiplication further. When `A` carries an action of the ambient group
-`G` by `R`-algebra automorphisms, applying the chosen coset representatives slotwise gives an
-untwisting `R`-algebra equivalence `Subgroup.tensorInducedUntwistAlgEquiv` on
-`⨂[R] _ : G ⧸ U, A`. It conjugates the monomial `G`-action into the transversal-free action that
-permutes coset slots and applies `g` in every factor, and it factors transversal multiplication
-through ordinary factor multiplication `PiTensorProduct.mulAlgHom`. Transversal multiplication is
-also natural under group homomorphisms that induce bijections of coset spaces, and it is evaluated
-on diagonal invariant tensors, over a single coset, and at index two. Specializing `R = ℤ` yields
-the tensor-induced ring and `G`-ring multiplication of a commutative `G`-ring.
+This file develops that multiplication further. When $`A` carries an action of the ambient group
+$`G` by $`R`-algebra automorphisms, applying the chosen coset representatives slotwise gives an
+untwisting $`R`-algebra equivalence {forward}`Subgroup.tensorInducedUntwistAlgEquiv` on
+$`\bigotimes_{R,\, G / U} A`. It conjugates the monomial $`G`-action into the transversal-free
+action that permutes coset slots and applies $`g` in every factor, and it factors transversal
+multiplication through ordinary factor multiplication {name}`PiTensorProduct.mulAlgHom`. Transversal
+multiplication is also natural under group homomorphisms that induce bijections of coset spaces, and
+it is evaluated on diagonal invariant tensors, over a single coset, and at index two. Specializing
+$`R = \mathbb{Z}` yields the tensor-induced ring and $`G`-ring multiplication of a commutative
+$`G`-ring.
 
 ## Main definitions
 
-* `Subgroup.tensorInducedUntwistAlgEquiv`: the slotwise untwisting `R`-algebra equivalence
-  `⨂ₜ x, a x ↦ ⨂ₜ x, r_s(x) • a x` for an ambient `G`-algebra `A`.
-* `Subgroup.tensorInducedMulSubsingletonAlgEquiv`: the `R`-algebra equivalence
-  `(⨂[R] _ : G ⧸ U, A) ≃ₐ[R] A` obtained when `G ⧸ U` is a subsingleton (for instance `U = ⊤`).
+* {forward}`Subgroup.tensorInducedUntwistAlgEquiv`: the slotwise untwisting $`R`-algebra equivalence
+  $`\bigotimes_x a(x) \mapsto \bigotimes_x r_s(x) \cdot a(x)` for an ambient $`G`-algebra $`A`.
+* {forward}`Subgroup.tensorInducedMulSubsingletonAlgEquiv`: the $`R`-algebra equivalence
+  $`\left(\bigotimes_{R,\, G / U} A\right) \simeq_{R\text{-alg}} A` obtained when $`G / U` is a
+  subsingleton (for instance $`U = \top`).
 
 ## Main results
 
-* `Subgroup.tensorInducedUntwistAlgEquiv_tensorInducedAlgAut`: untwisting identifies the monomial
-  `G`-action with coset permutation followed by the diagonal `G`-action.
-* `Subgroup.mulAlgHom_tensorInducedUntwistAlgEquiv`: transversal multiplication is untwisting
-  followed by `PiTensorProduct.mulAlgHom`.
-* `Subgroup.tensorInducedMulAlgHom_reindexAlgEquiv`,
-  `Subgroup.tensorInducedMulAlgHom_tensorInducedMapEquiv`: transversal multiplication commutes with
-  reindexing and `Subgroup.tensorInducedMapEquiv` along a group homomorphism inducing a bijection of
-  coset spaces.
-* `Subgroup.tensorInducedMulAlgHom_tensorInducedDiagonal`,
-  `Subgroup.tensorInducedMulAlgHom_tprod_of_index_two`: evaluation on diagonal `U`-invariant tensors
-  and at index two.
+* {forward}`Subgroup.tensorInducedUntwistAlgEquiv_tensorInducedAlgAut`: untwisting identifies the
+  monomial $`G`-action with coset permutation followed by the diagonal $`G`-action.
+* {forward}`Subgroup.mulAlgHom_tensorInducedUntwistAlgEquiv`: transversal multiplication is
+  untwisting followed by {name}`PiTensorProduct.mulAlgHom`.
+* {forward}`Subgroup.tensorInducedMulAlgHom_reindexAlgEquiv`,
+  {forward}`Subgroup.tensorInducedMulAlgHom_tensorInducedMapEquiv`: transversal multiplication
+  commutes with reindexing and {name}`Subgroup.tensorInducedMapEquiv` along a group homomorphism
+  inducing a bijection of coset spaces.
+* {forward}`Subgroup.tensorInducedMulAlgHom_tensorInducedDiagonal`,
+  {forward}`Subgroup.tensorInducedMulAlgHom_tprod_of_index_two`: evaluation on diagonal
+  $`U`-invariant tensors and at index two.
 
 ## References
 
-* L. Evens, *A generalization of the transfer map in the cohomology of groups*,
+* L. Evens, _A generalization of the transfer map in the cohomology of groups_,
   Transactions of the American Mathematical Society 108 (1963), Sections 2--5, p. 60.
 -/
 
@@ -76,15 +81,15 @@ variable {G : Type v} [Group G] (U : Subgroup G)
 variable (R : Type u) (A : Type w) [CommSemiring R] [Semiring A] [Algebra R A]
   [MulSemiringAction U A] [SMulCommClass U R A] (s t : U.LeftTransversal)
 
-/-- The tensor-induced representation of a `U`-algebra fixes the multiplicative unit
-`1 = ⨂ₜ _, 1`. -/
+/-- The tensor-induced representation of a {lean}`U`-algebra fixes the multiplicative unit
+{lean}`(1 : ⨂[R] _ : G ⧸ U, A) = ⨂ₜ[R] _, 1`. -/
 @[simp]
 theorem tensorInducedRepresentation_ofDistribMulAction_one (g : G) :
     U.tensorInducedRepresentation s (Representation.ofDistribMulAction R U A) g 1 = 1 := by
   rw [← U.tensorInducedAlgAut_toLinearMap R A s g, AlgEquiv.toLinearMap_apply, map_one]
 
-/-- The tensor-induced representation of a `U`-algebra distributes over multiplication in
-`⨂[R] _ : G ⧸ U, A`. -/
+/-- The tensor-induced representation of a {lean}`U`-algebra distributes over multiplication in
+{lean}`⨂[R] _ : G ⧸ U, A`. -/
 theorem tensorInducedRepresentation_ofDistribMulAction_mul (g : G) (y z : ⨂[R] _ : G ⧸ U, A) :
     U.tensorInducedRepresentation s (Representation.ofDistribMulAction R U A) g (y * z) =
       U.tensorInducedRepresentation s (Representation.ofDistribMulAction R U A) g y *
@@ -92,8 +97,8 @@ theorem tensorInducedRepresentation_ofDistribMulAction_mul (g : G) (y z : ⨂[R]
   rw [← U.tensorInducedAlgAut_toLinearMap R A s g, AlgEquiv.toLinearMap_apply,
     AlgEquiv.toLinearMap_apply, AlgEquiv.toLinearMap_apply, map_mul]
 
-/-- Pointwise agreement of `Subgroup.tensorInducedChangeTransversalAlgEquiv` with
-`Subgroup.tensorInducedChangeTransversal`. -/
+/-- Pointwise agreement of {name}`Subgroup.tensorInducedChangeTransversalAlgEquiv` with
+{name}`Subgroup.tensorInducedChangeTransversal`. -/
 theorem tensorInducedChangeTransversalAlgEquiv_apply (z : ⨂[R] _ : G ⧸ U, A) :
     U.tensorInducedChangeTransversalAlgEquiv R A s t z =
       U.tensorInducedChangeTransversal s t (Representation.ofDistribMulAction R U A) z := by
@@ -103,7 +108,7 @@ theorem tensorInducedChangeTransversalAlgEquiv_apply (z : ⨂[R] _ : G ⧸ U, A)
 end TensorInducedAlgebra
 
 
-/-! ### Untwisting when `A` is an ambient `G`-algebra -/
+/-! ### Untwisting when $`A` is an ambient $`G`-algebra -/
 
 section Untwist
 
@@ -111,24 +116,26 @@ variable {G : Type v} [Group G] (U : Subgroup G)
 variable (R : Type u) (A : Type w) [CommSemiring R] [Semiring A] [Algebra R A]
   [MulSemiringAction G A] [SMulCommClass G R A] (s t : U.LeftTransversal)
 
-/-- **Slotwise untwisting of a tensor-induced `G`-algebra**: when `A` is already a `G`-algebra,
-acting in coset slot `x` by the chosen representative `U.leftTransversalRep s x` defines an
-`R`-algebra automorphism of `⨂[R] _ : G ⧸ U, A` that removes the transversal dependence from the
-`G`-action (`Subgroup.tensorInducedUntwistAlgEquiv_tensorInducedAlgAut`). -/
+/-- *Slotwise untwisting of a tensor-induced {lean}`G`-algebra*: when {lean}`A` is already a
+{lean}`G`-algebra, acting in coset slot $`x` by the chosen representative
+$`\operatorname{leftTransversalRep}_U(s, x)` defines an {lean}`R`-algebra automorphism of
+{lean}`⨂[R] _ : G ⧸ U, A` that removes the transversal dependence from the {lean}`G`-action
+({forward}`Subgroup.tensorInducedUntwistAlgEquiv_tensorInducedAlgAut`). -/
 noncomputable def tensorInducedUntwistAlgEquiv :
     (⨂[R] _ : G ⧸ U, A) ≃ₐ[R] ⨂[R] _ : G ⧸ U, A :=
   PiTensorProduct.congrAlgEquiv fun x ↦
     MulSemiringAction.toAlgEquiv R A (U.leftTransversalRep s x)
 
-/-- Untwisting acts in coset slot `x` of a pure tensor by `U.leftTransversalRep s x`. -/
+/-- Untwisting acts in coset slot $`x` of a pure tensor by
+$`\operatorname{leftTransversalRep}_U(s, x)`. -/
 @[simp]
 theorem tensorInducedUntwistAlgEquiv_tprod (m : G ⧸ U → A) :
     U.tensorInducedUntwistAlgEquiv R A s (PiTensorProduct.tprod R m) =
       PiTensorProduct.tprod R fun x ↦ U.leftTransversalRep s x • m x :=
   PiTensorProduct.congrAlgEquiv_tprod _ m
 
-/-- The inverse untwisting acts in coset slot `x` of a pure tensor by
-`(U.leftTransversalRep s x)⁻¹`. -/
+/-- The inverse untwisting acts in coset slot $`x` of a pure tensor by
+$`\operatorname{leftTransversalRep}_U(s, x)^{-1}`. -/
 @[simp]
 theorem tensorInducedUntwistAlgEquiv_symm_tprod (m : G ⧸ U → A) :
     (U.tensorInducedUntwistAlgEquiv R A s).symm (PiTensorProduct.tprod R m) =
@@ -136,7 +143,8 @@ theorem tensorInducedUntwistAlgEquiv_symm_tprod (m : G ⧸ U → A) :
   apply (U.tensorInducedUntwistAlgEquiv R A s).injective
   simp [smul_inv_smul]
 
-/-- Untwisting sends `a` in coset slot `x` to `U.leftTransversalRep s x • a` in slot `x`. -/
+/-- Untwisting sends {lean}`a` in coset slot {lean}`x` to {lean}`U.leftTransversalRep s x • a` in
+slot {lean}`x`. -/
 @[simp↓]
 theorem tensorInducedUntwistAlgEquiv_singleAlgHom [DecidableEq (G ⧸ U)] (x : G ⧸ U) (a : A) :
     U.tensorInducedUntwistAlgEquiv R A s (PiTensorProduct.singleAlgHom x a) =
@@ -145,7 +153,7 @@ theorem tensorInducedUntwistAlgEquiv_singleAlgHom [DecidableEq (G ⧸ U)] (x : G
     MulSemiringAction.toAlgEquiv_apply]
 
 /-- Untwisting absorbs the change-of-transversal algebra equivalence: applying the comparison from
-`t` to `s` and then untwisting by `s` is untwisting by `t`. -/
+{lean}`t` to {lean}`s` and then untwisting by {lean}`s` is untwisting by {lean}`t`. -/
 @[simp]
 theorem tensorInducedUntwistAlgEquiv_changeTransversalAlgEquiv (z : ⨂[R] _ : G ⧸ U, A) :
     U.tensorInducedUntwistAlgEquiv R A s
@@ -169,10 +177,10 @@ theorem tensorInducedChangeTransversalAlgEquiv_trans_untwist :
       U.tensorInducedUntwistAlgEquiv R A t :=
   AlgEquiv.ext (U.tensorInducedUntwistAlgEquiv_changeTransversalAlgEquiv R A s t)
 
-/-- **Untwisting removes the transversal from the `G`-algebra action**:
-`tensorInducedUntwistAlgEquiv` intertwines `Subgroup.tensorInducedAlgAut` with the canonical
-transversal-free action on `⨂[R] _ : G ⧸ U, A` that permutes coset factors by `g` and acts by `g`
-in every factor. -/
+/-- *Untwisting removes the transversal from the {lean}`G`-algebra action*:
+{name}`tensorInducedUntwistAlgEquiv` intertwines {name}`Subgroup.tensorInducedAlgAut` with the
+canonical transversal-free action on {lean}`⨂[R] _ : G ⧸ U, A` that permutes coset factors by
+{lean}`g` and acts by {lean}`g` in every factor. -/
 theorem tensorInducedUntwistAlgEquiv_tensorInducedAlgAut (g : G) (z : ⨂[R] _ : G ⧸ U, A) :
     U.tensorInducedUntwistAlgEquiv R A s (U.tensorInducedAlgAut R A s g z) =
       PiTensorProduct.congrAlgEquiv (fun _ : G ⧸ U ↦ MulSemiringAction.toAlgEquiv R A g)
@@ -200,7 +208,7 @@ variable (R : Type u) (A : Type w) [CommSemiring R] [CommSemiring A] [Algebra R 
   [MulSemiringAction G A] [SMulCommClass G R A] (s t : U.LeftTransversal) [Fintype (G ⧸ U)]
 
 /-- Transversal multiplication factors as slotwise untwisting followed by ordinary factor
-multiplication `PiTensorProduct.mulAlgHom`. -/
+multiplication {name}`PiTensorProduct.mulAlgHom`. -/
 theorem mulAlgHom_tensorInducedUntwistAlgEquiv (z : ⨂[R] _ : G ⧸ U, A) :
     PiTensorProduct.mulAlgHom (U.tensorInducedUntwistAlgEquiv R A s z) =
       U.tensorInducedMulAlgHom R A s z := by
@@ -208,16 +216,16 @@ theorem mulAlgHom_tensorInducedUntwistAlgEquiv (z : ⨂[R] _ : G ⧸ U, A) :
   | smul_tprod r m => simp
   | add y z hy hz => simp only [map_add, hy, hz]
 
-/-- As `R`-algebra homomorphisms, `PiTensorProduct.mulAlgHom` composed with
-`Subgroup.tensorInducedUntwistAlgEquiv` is `Subgroup.tensorInducedMulAlgHom`. -/
+/-- As {lean}`R`-algebra homomorphisms, {name}`PiTensorProduct.mulAlgHom` composed with
+{name}`Subgroup.tensorInducedUntwistAlgEquiv` is {name}`Subgroup.tensorInducedMulAlgHom`. -/
 theorem mulAlgHom_comp_tensorInducedUntwistAlgEquiv :
     (PiTensorProduct.mulAlgHom (R := R) (σ := G ⧸ U) (B := A)).comp
         (U.tensorInducedUntwistAlgEquiv R A s).toAlgHom =
       U.tensorInducedMulAlgHom R A s :=
   AlgHom.ext (U.mulAlgHom_tensorInducedUntwistAlgEquiv R A s)
 
-/-- Equivariance of `Subgroup.tensorInducedMulAlgHom`, phrased directly in terms of
-`Subgroup.tensorInducedRepresentation`. -/
+/-- Equivariance of {name}`Subgroup.tensorInducedMulAlgHom`, phrased directly in terms of
+{name}`Subgroup.tensorInducedRepresentation`. -/
 @[simp]
 theorem tensorInducedMulAlgHom_tensorInducedRepresentation (g : G) (z : ⨂[R] _ : G ⧸ U, A) :
     U.tensorInducedMulAlgHom R A s
@@ -226,8 +234,8 @@ theorem tensorInducedMulAlgHom_tensorInducedRepresentation (g : G) (z : ⨂[R] _
   rw [← U.tensorInducedAlgAut_toLinearMap R A s g, AlgEquiv.toLinearMap_apply,
     tensorInducedMulAlgHom_tensorInducedAlgAut]
 
-/-- Independence of transversal for `Subgroup.tensorInducedMulAlgHom`, phrased with the
-representation equivalence `Subgroup.tensorInducedChangeTransversal`. -/
+/-- Independence of transversal for {name}`Subgroup.tensorInducedMulAlgHom`, phrased with the
+representation equivalence {name}`Subgroup.tensorInducedChangeTransversal`. -/
 @[simp]
 theorem tensorInducedMulAlgHom_changeTransversal (z : ⨂[R] _ : G ⧸ U, A) :
     U.tensorInducedMulAlgHom R A s
@@ -236,8 +244,8 @@ theorem tensorInducedMulAlgHom_changeTransversal (z : ⨂[R] _ : G ⧸ U, A) :
   rw [← tensorInducedChangeTransversalAlgEquiv_apply,
     tensorInducedMulAlgHom_changeTransversalAlgEquiv]
 
-/-- On a `G`-invariant element `a`, transversal multiplication sends the constant pure tensor
-`⨂ₜ _, a` to `a ^ |G ⧸ U|`. -/
+/-- On a {lean}`G`-invariant element {lean}`a`, transversal multiplication sends the constant pure
+tensor {lean}`⨂ₜ[R] _ : G ⧸ U, a` to $`a^{|G / U|}`. -/
 theorem tensorInducedMulAlgHom_tprod_const_of_smul_eq_self
     (a : A) (ha : ∀ g : G, g • a = a) :
     U.tensorInducedMulAlgHom R A s (PiTensorProduct.tprod R fun _ : G ⧸ U ↦ a) =
@@ -257,10 +265,11 @@ variable {R : Type u} [CommSemiring R]
   {A : Type w} [CommSemiring A] [Algebra R A] [MulSemiringAction G A] [SMulCommClass G R A]
   {A' : Type w'} [CommSemiring A'] [Algebra R A'] [MulSemiringAction G' A'] [SMulCommClass G' R A']
 
-/-- **Naturality of transversal multiplication under group homomorphisms**: if `φ : G →* G'`
-induces a bijection `e : G ⧸ U ≃ G' ⧸ U'` of coset spaces and `f : A →ₐ[R] A'` intertwines
-the actions along `φ`, then reindexing the tensor factors along `e` and applying `f` slotwise
-carries transversal multiplication along `s` to transversal multiplication along `s.map φ e he`. -/
+/-- *Naturality of transversal multiplication under group homomorphisms*: if {lean}`φ : G →* G'`
+induces a bijection $`e : G / U \simeq G' / U'` of coset spaces and {lean}`f : A →ₐ[R] A'`
+intertwines the actions along {lean}`φ`, then reindexing the tensor factors along {lean}`e` and
+applying {lean}`f` slotwise carries transversal multiplication along {lean}`s` to transversal
+multiplication along {lean}`s.map φ e he`. -/
 theorem tensorInducedMulAlgHom_map_reindexAlgEquiv
     (s : U.LeftTransversal) (φ : G →* G') (e : G ⧸ U ≃ G' ⧸ U')
     (he : ∀ g : G, e g = (φ g : G' ⧸ U')) (f : A →ₐ[R] A')
@@ -281,7 +290,7 @@ theorem tensorInducedMulAlgHom_map_reindexAlgEquiv
   | add y z hy hz => simp only [map_add, hy, hz]
 
 /-- Reindexing tensor factors along an induced bijection of coset spaces preserves transversal
-multiplication whenever the `G`-action on `A'` agrees with pullback along `φ`. -/
+multiplication whenever the {lean}`G`-action on {lean}`A'` agrees with pullback along {lean}`φ`. -/
 theorem tensorInducedMulAlgHom_reindexAlgEquiv [MulSemiringAction G A'] [SMulCommClass G R A']
     (s : U.LeftTransversal) (φ : G →* G') (e : G ⧸ U ≃ G' ⧸ U')
     (he : ∀ g : G, e g = (φ g : G' ⧸ U'))
@@ -293,8 +302,9 @@ theorem tensorInducedMulAlgHom_reindexAlgEquiv [MulSemiringAction G A'] [SMulCom
     using tensorInducedMulAlgHom_map_reindexAlgEquiv (R := R) (U := U) (U' := U') (A := A')
       (A' := A') s φ e he (AlgHom.id R A') hφ z
 
-/-- `Subgroup.tensorInducedMapEquiv` intertwines transversal multiplication along `s` and
-`s.map φ e he` whenever the `G`-action on `A'` agrees with pullback along `φ`. -/
+/-- {name}`Subgroup.tensorInducedMapEquiv` intertwines transversal multiplication along {lean}`s`
+and {lean}`s.map φ e he` whenever the {lean}`G`-action on {lean}`A'` agrees with pullback along
+{lean}`φ`. -/
 theorem tensorInducedMulAlgHom_tensorInducedMapEquiv
     [MulSemiringAction G A'] [SMulCommClass G R A']
     (s : U.LeftTransversal) (φ : G →* G') (ψ : U →* U') (hψ : ∀ u, (ψ u : G') = φ u)
@@ -310,8 +320,9 @@ theorem tensorInducedMulAlgHom_tensorInducedMapEquiv
   | smul_tprod r m => simp
   | add y z hy hz => simp only [map_add, hy, hz]
 
-/-- `Subgroup.tensorInducedMapEquiv.symm` intertwines transversal multiplication along
-`s.map φ e he` and `s` whenever the `G`-action on `A'` agrees with pullback along `φ`. -/
+/-- The inverse of {name}`Subgroup.tensorInducedMapEquiv` intertwines transversal multiplication
+along {lean}`s.map φ e he` and {lean}`s` whenever the {lean}`G`-action on {lean}`A'` agrees with
+pullback along {lean}`φ`. -/
 theorem tensorInducedMulAlgHom_tensorInducedMapEquiv_symm
     [MulSemiringAction G A'] [SMulCommClass G R A']
     (s : U.LeftTransversal) (φ : G →* G') (ψ : U →* U') (hψ : ∀ u, (ψ u : G') = φ u)
@@ -335,9 +346,9 @@ variable {R : Type u} [CommRing R] {G : Type v} [Group G] (U : Subgroup G)
 variable (A : Type w) [CommRing A] [Algebra R A] [MulSemiringAction G A] [SMulCommClass G R A]
   (s : U.LeftTransversal) [Fintype (G ⧸ U)]
 
-/-- On the diagonal invariant tensor `Representation.tensorInducedDiagonal` of a `U`-invariant
-element `a ∈ A`, transversal multiplication evaluates to the multiplicative norm
-`∏ x : G ⧸ U, r_s(x) • a`. -/
+/-- On the diagonal invariant tensor {name}`Representation.tensorInducedDiagonal` of a
+{lean}`U`-invariant element $`a \in A`, transversal multiplication evaluates to the multiplicative
+norm $`\prod_{x \in G / U} r_s(x) \cdot a`. -/
 theorem tensorInducedMulAlgHom_tensorInducedDiagonal
     (a : (Representation.ofDistribMulAction R U A).invariants) :
     U.tensorInducedMulAlgHom R A s
@@ -354,8 +365,9 @@ variable (R : Type u) (A : Type w) [CommSemiring R] [CommSemiring A] [Algebra R 
   [MulSemiringAction G A] [SMulCommClass G R A] (s : U.LeftTransversal) [Fintype (G ⧸ U)]
   [Subsingleton (G ⧸ U)]
 
-/-- **One-coset algebra isomorphism**: when `G ⧸ U` is a subsingleton (for instance `U = ⊤`),
-transversal multiplication is an `R`-algebra equivalence `(⨂[R] _ : G ⧸ U, A) ≃ₐ[R] A`. -/
+/-- *One-coset algebra isomorphism*: when $`G / U` is a subsingleton (for instance $`U = \top`),
+transversal multiplication is an {lean}`R`-algebra equivalence {lean}`(⨂[R] _ : G ⧸ U, A) ≃ₐ[R] A`.
+-/
 noncomputable def tensorInducedMulSubsingletonAlgEquiv :
     (⨂[R] _ : G ⧸ U, A) ≃ₐ[R] A :=
   AlgEquiv.ofAlgHom (U.tensorInducedMulAlgHom R A s)
@@ -370,24 +382,24 @@ noncomputable def tensorInducedMulSubsingletonAlgEquiv :
       simp only [AlgHom.comp_apply, AlgHom.id_apply, tensorInducedMulAlgHom_singleAlgHom,
         MulSemiringAction.toAlgHom_apply, inv_smul_smul])
 
-/-- The forward algebra map of `Subgroup.tensorInducedMulSubsingletonAlgEquiv` is
-`Subgroup.tensorInducedMulAlgHom`. -/
+/-- The forward algebra map of {name}`Subgroup.tensorInducedMulSubsingletonAlgEquiv` is
+{name}`Subgroup.tensorInducedMulAlgHom`. -/
 @[simp]
 theorem tensorInducedMulSubsingletonAlgEquiv_toAlgHom :
     (U.tensorInducedMulSubsingletonAlgEquiv R A s).toAlgHom =
       U.tensorInducedMulAlgHom R A s :=
   (rfl)
 
-/-- Applying `Subgroup.tensorInducedMulSubsingletonAlgEquiv` evaluates
-`Subgroup.tensorInducedMulAlgHom`. -/
+/-- Applying {name}`Subgroup.tensorInducedMulSubsingletonAlgEquiv` evaluates
+{name}`Subgroup.tensorInducedMulAlgHom`. -/
 @[simp]
 theorem tensorInducedMulSubsingletonAlgEquiv_apply (z : ⨂[R] _ : G ⧸ U, A) :
     U.tensorInducedMulSubsingletonAlgEquiv R A s z =
       U.tensorInducedMulAlgHom R A s z :=
   (rfl)
 
-/-- When `G ⧸ U` has one coset, transversal multiplication on a pure tensor acts on the entry at
-`⟦1⟧` by its chosen transversal representative. -/
+/-- When $`G / U` has one coset, transversal multiplication on a pure tensor acts on the entry at
+{lean}`⟦1⟧` by its chosen transversal representative. -/
 theorem tensorInducedMulAlgHom_tprod_of_subsingleton (m : G ⧸ U → A) :
     U.tensorInducedMulAlgHom R A s (PiTensorProduct.tprod R m) =
       U.leftTransversalRep s (QuotientGroup.mk 1) • m (QuotientGroup.mk 1) := by
@@ -395,8 +407,8 @@ theorem tensorInducedMulAlgHom_tprod_of_subsingleton (m : G ⧸ U → A) :
   exact Finset.prod_eq_single (QuotientGroup.mk 1)
     (fun x _ hx ↦ absurd (Subsingleton.elim x _) hx) (by simp)
 
-/-- The inverse of `Subgroup.tensorInducedMulSubsingletonAlgEquiv` sends `a` to the pure tensor
-whose coordinate at `x` is `(r_s x)⁻¹ • a`. -/
+/-- The inverse of {name}`Subgroup.tensorInducedMulSubsingletonAlgEquiv` sends {lean}`a` to the pure
+tensor whose coordinate at $`x` is $`(r_s x)^{-1} \cdot a`. -/
 @[simp]
 theorem tensorInducedMulSubsingletonAlgEquiv_symm_apply (a : A) :
     (U.tensorInducedMulSubsingletonAlgEquiv R A s).symm a =
@@ -412,8 +424,8 @@ variable {G : Type v} [Group G] (U : Subgroup G)
 variable (R : Type u) (A : Type w) [CommSemiring R] [CommSemiring A] [Algebra R A]
   [MulSemiringAction G A] [SMulCommClass G R A] [Fintype (G ⧸ U)]
 
-/-- For a subgroup `U` of index two and `g ∉ U`, transversal multiplication on a pure tensor is
-the product of the two coset terms at `⟦1⟧` and `⟦g⟧`. -/
+/-- For a subgroup {lean}`U` of index two and $`g \notin U`, transversal multiplication on a pure
+tensor is the product of the two coset terms at {lean}`⟦1⟧` and {lean}`⟦g⟧`. -/
 theorem tensorInducedMulAlgHom_tprod_of_index_two (s : U.LeftTransversal)
     (hU : U.index = 2) {g : G} (hg : g ∉ U) (m : G ⧸ U → A) :
     U.tensorInducedMulAlgHom R A s (PiTensorProduct.tprod R m) =
@@ -424,8 +436,9 @@ theorem tensorInducedMulAlgHom_tprod_of_index_two (s : U.LeftTransversal)
     (mk_ne_mk_one_of_notMem hg).symm fun u hu ↦
       ((eq_mk_one_or_eq_mk_of_index_two hU hg u).elim hu.1 hu.2).elim
 
-/-- For a left transversal of an index-two subgroup `U` whose representatives at `⟦1⟧` and `⟦g⟧`
-are `1` and `g`, transversal multiplication sends `⨂ₜ m` to `m ⟦1⟧ * g • m ⟦g⟧`. -/
+/-- For a left transversal of an index-two subgroup {lean}`U` whose representatives at {lean}`⟦1⟧`
+and {lean}`⟦g⟧` are $`1` and {lean}`g`, transversal multiplication sends $`\bigotimes m` to
+{lean}`m ⟦1⟧ * g • m ⟦g⟧`. -/
 theorem tensorInducedMulAlgHom_tprod_of_index_two_of_eq (s : U.LeftTransversal)
     (hU : U.index = 2) {g : G} (hg : g ∉ U)
     (h1 : U.leftTransversalRep s (QuotientGroup.mk 1) = 1)

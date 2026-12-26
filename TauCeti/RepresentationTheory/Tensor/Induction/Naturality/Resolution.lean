@@ -7,30 +7,33 @@ module
 
 public import TauCeti.RepresentationTheory.Tensor.Induction.Resolution
 import TauCeti.RepresentationTheory.Homological.ContCohomology.Resolution.ChangeOfGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coefficient naturality of the tensor norm of a cocycle
 
-A morphism `f : A ⟶ B` of smooth discrete representations of a compact open subgroup `U`
-induces a map on their tensor-induced total resolutions. This map preserves total degree,
+A morphism $`f : A \longrightarrow B` of smooth discrete representations of a compact open subgroup
+$`U` induces a map on their tensor-induced total resolutions. This map preserves total degree,
 commutes with the slot-sum differentials, and carries diagonal tensors to diagonal tensors.
-Consequently the norm of a cocycle commutes with coefficient maps, with tensor induction
-applied to the coefficient map on the ambient group.
+Consequently the norm of a cocycle commutes with coefficient maps, with tensor induction applied to
+the coefficient map on the ambient group.
 
 This allows a norm with tensor-induced coefficients to be normalized before taking a second
 norm, as required when comparing direct tensor induction with tensor induction in stages.
-No additivity of the norm is asserted. The coefficients need only satisfy `a + a = 0`;
-the ring itself need not have characteristic two (in particular it can be `ℤ`).
+No additivity of the norm is asserted. The coefficients need only satisfy $`a + a = 0`;
+the ring itself need not have characteristic two (in particular it can be $`\mathbb{Z}`).
 
 ## Main results
 
-* `Subgroup.coeffMap_smoothTensorInducedDiagonalClass`: coefficient naturality of the norm of
-  an invariant homogeneous cocycle, in every degree and for any transversal.
+* {forward}`Subgroup.coeffMap_smoothTensorInducedDiagonalClass`: coefficient naturality of the norm
+  of an invariant homogeneous cocycle, in every degree and for any transversal.
 
 ## References
 
-* L. Evens, *A generalization of the transfer map in the cohomology of groups*,
-  Trans. Amer. Math. Soc. **108** (1963), Sections 2–5 and §6, Proposition 1.
+* L. Evens, _A generalization of the transfer map in the cohomology of groups_,
+  Trans. Amer. Math. Soc. *108* (1963), Sections 2–5 and §6, Proposition 1.
 -/
 
 public section
@@ -127,8 +130,8 @@ private theorem resolutionMap_augmentation [LinearOrder (G ⧸ U)]
     ((smoothTensorInducedGradedResolutionAugmentationApp_hom_apply U hU s B _).trans
       (smoothTensorInducedGradedResolutionContraction_ι_apply U hU s B hB _).symm)
 
-/-- **Coefficient naturality of the norm of a cocycle.** Mapping the norm along the tensor
-induction of `f` gives the norm of the image under `f` on the total resolution. This holds in
+/-- *Coefficient naturality of the norm of a cocycle.* Mapping the norm along the tensor induction
+of {lean}`f` gives the norm of the image under {lean}`f` on the total resolution. This holds in
 every degree, including zero, without imposing characteristic two on the scalar ring. -/
 theorem coeffMap_smoothTensorInducedDiagonalClass
     (hA : ∀ a : A.obj.V, a + a = 0) (hB : ∀ b : B.obj.V, b + b = 0) {n : ℕ}

@@ -9,6 +9,8 @@ public import TauCeti.RepresentationTheory.Invariants
 import Mathlib.RingTheory.Flat.Basic
 import TauCeti.LinearAlgebra.TensorProduct.Basis
 
+set_option doc.verso true
+
 /-!
 # Invariant tensors with a trivial factor
 
@@ -29,8 +31,8 @@ namespace Representation
 variable {k G V W : Type*} [CommRing k] [Group G]
   [AddCommGroup V] [AddCommGroup W] [Module k V] [Module k W]
 
-/-- With a trivial action on the projective factor `V`, the invariant tensors are the image
-of `V ⊗ Wᴳ` under tensoring the inclusion `Wᴳ → W`. -/
+/-- With a trivial action on the projective factor {lean}`V`, the invariant tensors are the image
+of $`V \otimes W^G` under tensoring the inclusion $`W^G \to W`. -/
 theorem invariants_trivial_tprod_eq_range (ρ : Representation k G W) [Module.Projective k V] :
     ((trivial k G V).tprod ρ).invariants = LinearMap.range (ρ.invariants.subtype.lTensor V) := by
   have hact (g : G) : ((trivial k G V).tprod ρ) g = (ρ g).lTensor V := by

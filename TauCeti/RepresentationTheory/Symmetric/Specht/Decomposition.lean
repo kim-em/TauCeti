@@ -16,95 +16,108 @@ public import TauCeti.RepresentationTheory.Symmetric.Specht.Orthogonality
 -- Non-public: `TauCeti.tmul_ne_zero` is used only inside the proof of injectivity below.
 import TauCeti.LinearAlgebra.TensorProduct.Separation
 import Mathlib.LinearAlgebra.DirectSum.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Young-symmetrizer decomposition of a representation of the symmetric group
 
-Let `k` be a field of characteristic zero and `M` a finite-dimensional representation of the
-symmetric group `S_d` over `k`. For each partition `μ` of `d`, let `c_μ ∈ k[S_d]` be the Young
-symmetrizer of the row-superstandard tableau of `μ` (`Nat.Partition.youngSymmetrizer`). This file
-proves that `M` decomposes along these elements as
+Let $`k` be a field of characteristic zero and $`M` a finite-dimensional representation of the
+symmetric group $`S_d` over $`k`. For each partition $`\mu` of $`d`, let $`c_{\mu} \in k[S_d]` be
+the Young symmetrizer of the row-superstandard tableau of $`\mu`
+({name}`Nat.Partition.youngSymmetrizer`). This file proves that $`M` decomposes along these elements
+as
 
-`⨁_μ k[S_d] c_μ ⊗ c_μ M ≅ M`,   `a ⊗ w ↦ a · w`,
+$`\bigoplus_{\mu} k[S_d] c_{\mu} \otimes c_{\mu} M \cong M`,   $`a \otimes w \mapsto a \cdot w`,
 
-an isomorphism of representations of `S_d` acting on the left factors
-(`Representation.youngSymmetrizerEquiv`). The left factor `k[S_d] c_μ` is the Specht module of `μ`
-in its ideal presentation, of dimension `f^μ = dim S^μ`
-(`Nat.Partition.finrank_span_youngSymmetrizer`), and the right factor `c_μ M` is its multiplicity
-space: the intertwining maps `k[S_d] c_μ → M` are identified with `c_μ M` by evaluation at `c_μ`
-(`Representation.spanSingletonHomEquivRange`). Applied to the tensor power `(kⁿ)^{⊗d}`, where
-`c_μ (kⁿ)^{⊗d}` is the Weyl module of `μ`, this is the Schur-Weyl decomposition of
-`TauCeti/RepresentationTheory/ClassicalGroups/WeylModule/Decomposition.lean`.
+an isomorphism of representations of $`S_d` acting on the left factors
+({forward}`Representation.youngSymmetrizerEquiv`). The left factor $`k[S_d] c_{\mu}` is the Specht
+module of $`\mu` in its ideal presentation, of dimension $`f^{\mu} = \dim S^{\mu}`
+({name}`Nat.Partition.finrank_span_youngSymmetrizer`), and the right factor $`c_{\mu} M` is its
+multiplicity space: the intertwining maps $`k[S_d] c_{\mu} \to M` are identified with $`c_{\mu} M`
+by evaluation at $`c_{\mu}` ({name}`Representation.spanSingletonHomEquivRange`). Applied to the
+tensor power $`(k^n)^{\otimes d}`, where $`c_{\mu} (k^n)^{\otimes d}` is the Weyl module of $`\mu`,
+this is the Schur-Weyl decomposition of
+{module -checked}`TauCeti.RepresentationTheory.ClassicalGroups.WeylModule.Decomposition`.
 
 ## The argument
 
-Nothing beyond the existing character theory of `S_d` is used; in particular the decomposition
-does not go through a classification of the simple `k[S_d]`-modules, and `k` need not be a
+Nothing beyond the existing character theory of $`S_d` is used; in particular the decomposition
+does not go through a classification of the simple $`k[S_d]`-modules, and $`k` need not be a
 splitting field.
 
-* **The dimension count.** The Young symmetrizer satisfies `c_μ² = (d! / f^μ) c_μ`, so its action
-  on `M` is a scaled projection onto `c_μ M` and `(d! / f^μ) dim (c_μ M) = tr (c_μ | M)`. Pairing
-  `c_μ` with the class function `χ_M` is pairing the Specht character `χ^μ` with it, up to the
-  factor `f^μ`, so `d! dim (c_μ M) = ∑_σ χ^μ(σ) χ_M(σ)`
-  (`Representation.factorial_mul_finrank_range_asAlgebraHom_youngSymmetrizer`). Summing against
-  the degrees and using column orthogonality `∑_μ f^μ χ^μ(σ) = d! [σ = 1]` gives
-  `dim M = ∑_μ f^μ dim (c_μ M)`
-  (`Representation.finrank_eq_sum_finrank_spechtModule_mul_finrank_range`).
-* **Generation.** The image `N` of the evaluation map contains every `c_μ M`, because
-  `c_μ m = c_μ · ((f^μ / d!) c_μ m)`, and it is `S_d`-stable. Every Young symmetrizer therefore
-  acts as zero on `M / N`, and the dimension count applied to `M / N` gives `M / N = 0`.
-* **Injectivity.** The source has dimension `∑_μ f^μ dim (c_μ M) = dim M`, so the surjective
-  evaluation map is bijective.
+* *The dimension count.* The Young symmetrizer satisfies $`c_{\mu}^2 = (d! / f^{\mu}) c_{\mu}`, so
+  its action on $`M` is a scaled projection onto $`c_{\mu} M` and
+  $`(d! / f^{\mu}) \dim (c_{\mu} M) = tr (c_{\mu} | M)`. Pairing $`c_{\mu}` with the class function
+  $`\chi_M` is pairing the Specht character $`\chi^{\mu}` with it, up to the factor $`f^{\mu}`, so
+  $`d! \dim(c_{\mu} M) = \sum_{\sigma} \chi^{\mu}(\sigma) \chi_M(\sigma)`
+  ({forward}`Representation.factorial_mul_finrank_range_asAlgebraHom_youngSymmetrizer`). Summing
+  against the degrees and using column orthogonality
+  $`\sum_{\mu} f^{\mu} \chi^{\mu}(\sigma) = d! [\sigma = 1]` gives
+  $`\dim M = \sum_{\mu} f^{\mu} \dim(c_{\mu} M)`
+  ({forward}`Representation.finrank_eq_sum_finrank_spechtModule_mul_finrank_range`).
+* *Generation.* The image $`N` of the evaluation map contains every $`c_{\mu} M`, because
+  $`c_{\mu} m = c_{\mu} \cdot ((f^{\mu} / d!) c_{\mu} m)`, and it is $`S_d`-stable. Every Young
+  symmetrizer therefore acts as zero on $`M / N`, and the dimension count applied to $`M / N` gives
+  $`M / N = 0`.
+* *Injectivity.* The source has dimension $`\sum_{\mu} f^{\mu} \dim(c_{\mu} M) = \dim M`, so the
+  surjective evaluation map is bijective.
 
 ## Representations with a Specht character
 
-When the character of `M` is a single Specht character `χ^μ`, row orthogonality
-(`TauCeti.sum_perm_spechtChar_mul_spechtChar`) makes `c_μ M` a line and kills `c_ν M` for every
-other partition `ν`. For any nonzero `w ∈ c_μ M`, the intertwining map `k[S_d] c_μ → M`,
-`r c_μ ↦ r w`, is injective: `c_μ` acts on `w` as the unit `d! / f^μ`, so `r w` is a unit
-multiple of `(r c_μ) · w`, the image of the summand `r c_μ ⊗ w` under the injective evaluation
-map of the finite-dimensional image of `k[S_d] c_μ`, so `M` itself need not be finite-dimensional.
-It is bijective as soon as `M` has dimension `f^μ`, as it does when its character is `χ^μ`.
-Over `ℂ` this identifies the ideal
-`ℂ[S_d] c_μ` with the complex Specht module `TauCeti.spechtModuleℂ μ`, the form in which the
-Schur-Weyl decomposition is stated in
-`TauCeti/RepresentationTheory/ClassicalGroups/WeylModule/Decomposition.lean`.
+When the character of $`M` is a single Specht character $`\chi^{\mu}`, row orthogonality
+({name}`TauCeti.sum_perm_spechtChar_mul_spechtChar`) makes $`c_{\mu} M` a line and kills
+$`c_{\nu} M` for every other partition $`\nu`. For any nonzero $`w \in c_{\mu} M`, the intertwining
+map $`k[S_d] c_{\mu} \to M`, $`r c_{\mu} \mapsto r w`, is injective: $`c_{\mu}` acts on $`w` as the
+unit $`d! / f^{\mu}`, so $`r w` is a unit multiple of $`(r c_{\mu}) \cdot w`, the image of the
+summand $`r c_{\mu} \otimes w` under the injective evaluation map of the finite-dimensional image of
+$`k[S_d] c_{\mu}`, so $`M` itself need not be finite-dimensional. It is bijective as soon as $`M`
+has dimension $`f^{\mu}`, as it does when its character is $`\chi^{\mu}`. Over $`\mathbb{C}` this
+identifies the ideal $`\mathbb{C}[S_d] c_{\mu}` with the complex Specht module
+{forward_lean}`TauCeti.spechtModuleℂ μ`, the form in which the Schur-Weyl decomposition is stated in
+{module -checked}`TauCeti.RepresentationTheory.ClassicalGroups.WeylModule.Decomposition`.
 
 ## Main definitions
 
-* `Representation.youngSymmetrizerEval`: the evaluation map `⨁_μ k[S_d] c_μ ⊗ c_μ M → M`.
-* `Representation.youngSymmetrizerEquiv`: the evaluation map as an equivalence of representations
-  of `S_d`.
-* `Representation.spanYoungSymmetrizerEquivOfFinrankEq`: a representation `M` of dimension `f^μ`
-  on which `c_μ` is nonzero is `k[S_d] c_μ`, via a given nonzero vector of `c_μ M`.
-* `Nat.Partition.spechtModuleℂYoungSymmetrizerVector`: a chosen nonzero vector of `c_μ S^μ_ℂ`.
-* `Nat.Partition.spanYoungSymmetrizerEquivSpechtModuleℂ`: the complex Specht module is
-  `ℂ[S_d] c_μ`, via that vector.
+* {forward}`Representation.youngSymmetrizerEval`: the evaluation map
+  $`\bigoplus_{\mu} k[S_d] c_{\mu} \otimes c_{\mu} M \to M`.
+* {forward}`Representation.youngSymmetrizerEquiv`: the evaluation map as an equivalence of
+  representations of $`S_d`.
+* {forward}`Representation.spanYoungSymmetrizerEquivOfFinrankEq`: a representation $`M` of dimension
+  $`f^{\mu}` on which $`c_{\mu}` is nonzero is $`k[S_d] c_{\mu}`, via a given nonzero vector of
+  $`c_{\mu} M`.
+* {forward}`Nat.Partition.spechtModuleℂYoungSymmetrizerVector`: a chosen nonzero vector of
+  $`c_{\mu} S^{\mu}_{\mathbb{C}}`.
+* {forward}`Nat.Partition.spanYoungSymmetrizerEquivSpechtModuleℂ`: the complex Specht module is
+  $`\mathbb{C}[S_d] c_{\mu}`, via that vector.
 
 ## Main results
 
-* `Representation.factorial_mul_finrank_range_asAlgebraHom_youngSymmetrizer`:
-  `d! dim (c_μ M) = ∑_σ χ^μ(σ) χ_M(σ)`, so `dim (c_μ M)` is the multiplicity of `χ^μ` in `χ_M`.
-* `Representation.finrank_eq_sum_finrank_spechtModule_mul_finrank_range`:
-  `dim M = ∑_μ f^μ dim (c_μ M)`.
-* `Representation.youngSymmetrizerEval_surjective` and
-  `Representation.youngSymmetrizerEval_bijective`: the Young-symmetrizer images generate `M`, and
-  the evaluation map is an isomorphism.
-* `Representation.finrank_range_asAlgebraHom_youngSymmetrizer_of_character_eq`: if `M` has the
-  character `χ^μ`, then `dim (c_ν M)` is `1` for `ν = μ` and `0` otherwise.
-* `Representation.exists_ne_zero_range_asAlgebraHom_youngSymmetrizer_of_character_eq` and
-  `Representation.finrank_eq_finrank_spechtModule_of_character_eq`: such an `M` has a nonzero vector
-  in `c_μ M` and dimension `f^μ`.
-* `Representation.spanSingletonHomEquivRange_youngSymmetrizer_symm_apply_injective` and
-  `Representation.spanSingletonHomEquivRange_youngSymmetrizer_symm_apply_bijective_of_finrank_eq`:
-  the intertwining map `k[S_d] c_μ → M` attached to a nonzero vector of `c_μ M` is injective, and
-  bijective when `M` has dimension `f^μ`.
+* {forward}`Representation.factorial_mul_finrank_range_asAlgebraHom_youngSymmetrizer`:
+  $`d! \dim(c_{\mu} M) = \sum_{\sigma} \chi^{\mu}(\sigma) \chi_M(\sigma)`, so $`\dim(c_{\mu}(M))` is
+  the multiplicity of $`\chi^{\mu}` in $`\chi_M`.
+* {forward}`Representation.finrank_eq_sum_finrank_spechtModule_mul_finrank_range`:
+  $`\dim M = \sum_{\mu} f^{\mu} \dim(c_{\mu} M)`.
+* {forward}`Representation.youngSymmetrizerEval_surjective` and
+  {forward}`Representation.youngSymmetrizerEval_bijective`: the Young-symmetrizer images generate
+  $`M`, and the evaluation map is an isomorphism.
+* {forward}`Representation.finrank_range_asAlgebraHom_youngSymmetrizer_of_character_eq`: if $`M` has
+  the character $`\chi^{\mu}`, then $`\dim(c_{\nu}(M))` is $`1` for $`\nu = \mu` and $`0` otherwise.
+* {forward}`Representation.exists_ne_zero_range_asAlgebraHom_youngSymmetrizer_of_character_eq` and
+  {forward}`Representation.finrank_eq_finrank_spechtModule_of_character_eq`: such an $`M` has a
+  nonzero vector in $`c_{\mu} M` and dimension $`f^{\mu}`.
+* {forward}`Representation.spanSingletonHomEquivRange_youngSymmetrizer_symm_apply_injective` and
+  {forward}`Representation.spanSingletonHomEquivRange_youngSymmetrizer_symm_apply_bijective_of_finrank_eq`:
+  the intertwining map $`k[S_d] c_{\mu} \to M` attached to a nonzero vector of $`c_{\mu} M` is
+  injective, and bijective when $`M` has dimension $`f^{\mu}`.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course* (1991), Lecture 4 (Young
-  symmetrizers) and Lecture 6, §6.1 (the decomposition of a tensor power under `S_d × GL(V)`).
-* I. G. Macdonald, *Symmetric Functions and Hall Polynomials*, 2nd ed., Chapter I, Section 7.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_ (1991), Lecture 4 (Young
+  symmetrizers) and Lecture 6, §6.1 (the decomposition of a tensor power under
+  $`S_d \times \operatorname{GL}(V)`).
+* I. G. Macdonald, _Symmetric Functions and Hall Polynomials_, 2nd ed., Chapter I, Section 7.
 -/
 
 public section
@@ -119,9 +132,11 @@ open TauCeti
 variable {k : Type*} [Field k] [CharZero k] {d : ℕ} {M : Type*} [AddCommGroup M] [Module k M]
   (ρ : Representation k (Equiv.Perm (Fin d)) M)
 
-/-- **The dimension of the image of a Young symmetrizer.** For a partition `μ` of `d` and a
-finite-dimensional representation `M` of `S_d`, `d! · dim (c_μ M) = ∑_σ χ^μ(σ) χ_M(σ)`: the
-dimension of `c_μ M` is the multiplicity of the Specht character `χ^μ` in the character of `M`. -/
+/-- *The dimension of the image of a Young symmetrizer.* For a partition {lean}`μ` of {lean}`d` and
+a finite-dimensional representation {lean}`M` of $`S_d`,
+$`d! \cdot \dim(c_{\mu} M) = \sum_{\sigma} \chi^{\mu}(\sigma) \chi_M(\sigma)`: the dimension of
+$`c_{\mu} M` is the multiplicity of the Specht character $`\chi^{\mu}` in the character of
+{lean}`M`. -/
 theorem factorial_mul_finrank_range_asAlgebraHom_youngSymmetrizer [FiniteDimensional k M]
     (μ : d.Partition) :
     (d.factorial : k) * finrank k (LinearMap.range (ρ.asAlgebraHom (μ.youngSymmetrizer k))) =
@@ -141,9 +156,10 @@ theorem factorial_mul_finrank_range_asAlgebraHom_youngSymmetrizer [FiniteDimensi
     ← Algebra.smul_def]
   simp [character, hτ]
 
-/-- **The dimension count.** A finite-dimensional representation `M` of `S_d` has dimension
-`∑_μ f^μ dim (c_μ M)`, the sum over the partitions `μ` of `d` of the dimension of the Specht module
-`S^μ` times the dimension of the image of its Young symmetrizer. -/
+/-- *The dimension count.* A finite-dimensional representation {lean}`M` of $`S_d` has dimension
+$`\sum_{\mu} f^{\mu} \dim(c_{\mu} M)`, the sum over the partitions $`\mu` of {lean}`d` of the
+dimension of the Specht module $`S^{\mu}` times the dimension of the image of its Young symmetrizer.
+-/
 theorem finrank_eq_sum_finrank_spechtModule_mul_finrank_range [FiniteDimensional k M] :
     finrank k M = ∑ μ : d.Partition, finrank ℚ (spechtModule (R := ℚ) μ) *
       finrank k (LinearMap.range (ρ.asAlgebraHom (μ.youngSymmetrizer k))) := by
@@ -161,9 +177,10 @@ theorem finrank_eq_sum_finrank_spechtModule_mul_finrank_range [FiniteDimensional
   push_cast at h
   simp_rw [h, ite_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, ite_true, char_one]
 
-/-- **The Young-symmetrizer evaluation map** `⨁_μ k[S_d] c_μ ⊗ c_μ M → M`, sending `a ⊗ w` in the
-summand of `μ` to `a · w`. It is an isomorphism
-(`Representation.youngSymmetrizerEval_bijective`). -/
+/-- *The Young-symmetrizer evaluation map*
+$`\bigoplus_{\mu} k[S_d] c_{\mu} \otimes c_{\mu} M \to M`, sending $`a \otimes w` in the summand of
+$`\mu` to $`a \cdot w`. It is an isomorphism
+({forward}`Representation.youngSymmetrizerEval_bijective`). -/
 noncomputable def youngSymmetrizerEval :
     (⨁ μ : d.Partition,
       (Ideal.span {μ.youngSymmetrizer k} : Ideal (MonoidAlgebra k (Equiv.Perm (Fin d)))) ⊗[k]
@@ -173,7 +190,7 @@ noncomputable def youngSymmetrizerEval :
       ((Ideal.span {μ.youngSymmetrizer k}).subtype.restrictScalars k)
       (LinearMap.range (ρ.asAlgebraHom (μ.youngSymmetrizer k))).subtype)
 
-/-- The evaluation map sends `a ⊗ w` in the summand of `μ` to `a · w`. -/
+/-- The evaluation map sends $`a \otimes w` in the summand of {lean}`μ` to $`a \cdot w`. -/
 @[simp]
 theorem youngSymmetrizerEval_lof_tmul (μ : d.Partition)
     (a : (Ideal.span {μ.youngSymmetrizer k} : Ideal (MonoidAlgebra k (Equiv.Perm (Fin d)))))
@@ -182,7 +199,7 @@ theorem youngSymmetrizerEval_lof_tmul (μ : d.Partition)
       ρ.asAlgebraHom (a : MonoidAlgebra k (Equiv.Perm (Fin d))) w := by
   simp [youngSymmetrizerEval]
 
-/-- The image of the Young symmetrizer `c_μ` lies in the image of the evaluation map. -/
+/-- The image of the Young symmetrizer $`c_{\mu}` lies in the image of the evaluation map. -/
 private theorem asAlgebraHom_youngSymmetrizer_mem_range_youngSymmetrizerEval (μ : d.Partition)
     (m : M) :
     ρ.asAlgebraHom (μ.youngSymmetrizer k) m ∈ LinearMap.range ρ.youngSymmetrizerEval := by
@@ -195,8 +212,8 @@ private theorem asAlgebraHom_youngSymmetrizer_mem_range_youngSymmetrizerEval (μ
     ← map_mul, μ.youngSymmetrizer_mul_self k, map_smul, LinearMap.smul_apply, smul_smul,
     inv_mul_cancel₀ hκ, one_smul]
 
-/-- **The evaluation map is `S_d`-equivariant**, for the action of `S_d` on the left factors
-`k[S_d] c_μ` by left multiplication. -/
+/-- *The evaluation map is $`S_d`-equivariant*, for the action of $`S_d` on the left factors
+$`k[S_d] c_{\mu}` by left multiplication. -/
 theorem youngSymmetrizerEval_comp (σ : Equiv.Perm (Fin d)) :
     ρ.youngSymmetrizerEval ∘ₗ (Representation.directSum fun μ : d.Partition =>
       (ofModule' (k := k) (G := Equiv.Perm (Fin d))
@@ -206,8 +223,9 @@ theorem youngSymmetrizerEval_comp (σ : Equiv.Perm (Fin d)) :
   refine DirectSum.linearMap_ext k fun μ => TensorProduct.ext' fun a w => ?_
   simp [TauCeti.Representation.ofModule'_apply, smul_eq_mul, map_mul]
 
-/-- **The images of the Young symmetrizers generate.** Every vector of a finite-dimensional
-representation of `S_d` is a sum of vectors `a · w` with `a ∈ k[S_d] c_μ` and `w ∈ c_μ M`. -/
+/-- *The images of the Young symmetrizers generate.* Every vector of a finite-dimensional
+representation of $`S_d` is a sum of vectors $`a \cdot w` with $`a \in k[S_d] c_{\mu}` and
+$`w \in c_{\mu} M`. -/
 theorem youngSymmetrizerEval_surjective [FiniteDimensional k M] :
     Function.Surjective ρ.youngSymmetrizerEval := by
   set N := LinearMap.range ρ.youngSymmetrizerEval
@@ -229,7 +247,7 @@ theorem youngSymmetrizerEval_surjective [FiniteDimensional k M] :
   rw [hzero, zero_add] at hfin
   exact LinearMap.range_eq_top.mp (Submodule.eq_top_of_finrank_eq hfin)
 
-/-- The source of the evaluation map has the dimension of `M`, by the dimension count. -/
+/-- The source of the evaluation map has the dimension of {lean}`M`, by the dimension count. -/
 private theorem finrank_directSum_span_youngSymmetrizer_tensorProduct_range
     [FiniteDimensional k M] :
     finrank k (⨁ μ : d.Partition,
@@ -239,8 +257,8 @@ private theorem finrank_directSum_span_youngSymmetrizer_tensorProduct_range
   refine Finset.sum_congr rfl fun μ _ => ?_
   rw [Module.finrank_tensorProduct, Nat.Partition.finrank_span_youngSymmetrizer]
 
-/-- **The Young-symmetrizer evaluation map is bijective**: every finite-dimensional
-representation `M` of `S_d` is `⨁_μ k[S_d] c_μ ⊗ c_μ M`. -/
+/-- *The Young-symmetrizer evaluation map is bijective*: every finite-dimensional
+representation {lean}`M` of $`S_d` is $`\bigoplus_{\mu} k[S_d] c_{\mu} \otimes c_{\mu} M`. -/
 theorem youngSymmetrizerEval_bijective [FiniteDimensional k M] :
     Function.Bijective ρ.youngSymmetrizerEval := by
   refine ⟨?_, ρ.youngSymmetrizerEval_surjective⟩
@@ -254,10 +272,10 @@ theorem youngSymmetrizerEval_bijective [FiniteDimensional k M] :
     ρ.finrank_directSum_span_youngSymmetrizer_tensorProduct_range).mpr
     ρ.youngSymmetrizerEval_surjective
 
-/-- **The Young-symmetrizer decomposition of a representation of `S_d`**: the evaluation map as an
-equivalence `⨁_μ k[S_d] c_μ ⊗ c_μ M ≅ M` of representations of `S_d`, which acts on the source by
-left multiplication on the factors `k[S_d] c_μ` and trivially on the multiplicity spaces
-`c_μ M`. -/
+/-- *The Young-symmetrizer decomposition of a representation of $`S_d`*: the evaluation map as an
+equivalence $`\bigoplus_{\mu} k[S_d] c_{\mu} \otimes c_{\mu} M \cong M` of representations of
+$`S_d`, which acts on the source by left multiplication on the factors $`k[S_d] c_{\mu}` and
+trivially on the multiplicity spaces $`c_{\mu} M`. -/
 noncomputable def youngSymmetrizerEquiv [FiniteDimensional k M] :
     (Representation.directSum fun μ : d.Partition =>
       (ofModule' (k := k) (G := Equiv.Perm (Fin d))
@@ -278,9 +296,9 @@ theorem youngSymmetrizerEquiv_apply [FiniteDimensional k M]
 
 /-! ### Representations with the character of a Specht module -/
 
-/-- **The images of the Young symmetrizers on a representation with a Specht character.** If `M`
-has the character `χ^μ` of the Specht module `S^μ`, then `c_ν M` is a line for `ν = μ` and is zero
-for every other partition `ν`. -/
+/-- *The images of the Young symmetrizers on a representation with a Specht character.* If {lean}`M`
+has the character $`\chi^{\mu}` of the Specht module $`S^{\mu}`, then $`c_{\nu} M` is a line for
+$`\nu = \mu` and is zero for every other partition {lean}`ν`. -/
 theorem finrank_range_asAlgebraHom_youngSymmetrizer_of_character_eq [FiniteDimensional k M]
     {μ : d.Partition} (h : ∀ σ, ρ.character σ = spechtChar μ σ) (ν : d.Partition) :
     finrank k (LinearMap.range (ρ.asAlgebraHom (ν.youngSymmetrizer k))) =
@@ -292,8 +310,8 @@ theorem finrank_range_asAlgebraHom_youngSymmetrizer_of_character_eq [FiniteDimen
   simp_rw [ρ.factorial_mul_finrank_range_asAlgebraHom_youngSymmetrizer ν, h, horth]
   split_ifs <;> simp
 
-/-- **A representation with a Specht character has a nonzero Young-symmetrizer vector.** If `M` has
-the character `χ^μ`, then the line `c_μ M` has a nonzero vector. -/
+/-- *A representation with a Specht character has a nonzero Young-symmetrizer vector.* If {lean}`M`
+has the character $`\chi^{\mu}`, then the line $`c_{\mu} M` has a nonzero vector. -/
 theorem exists_ne_zero_range_asAlgebraHom_youngSymmetrizer_of_character_eq [FiniteDimensional k M]
     {μ : d.Partition} (h : ∀ σ, ρ.character σ = spechtChar μ σ) :
     ∃ w : LinearMap.range (ρ.asAlgebraHom (μ.youngSymmetrizer k)), w ≠ 0 := by
@@ -301,7 +319,8 @@ theorem exists_ne_zero_range_asAlgebraHom_youngSymmetrizer_of_character_eq [Fini
   simp only [ite_true] at hμ
   exact Module.finrank_pos_iff_exists_ne_zero.mp (by rw [hμ]; exact Nat.one_pos)
 
-/-- A representation with the character `χ^μ` has the dimension `f^μ` of the Specht module. -/
+/-- A representation with the character $`\chi^{\mu}` has the dimension $`f^{\mu}` of the Specht
+module. -/
 theorem finrank_eq_finrank_spechtModule_of_character_eq [FiniteDimensional k M] {μ : d.Partition}
     (h : ∀ σ, ρ.character σ = spechtChar μ σ) :
     finrank k M = finrank ℚ (spechtModule (R := ℚ) μ) := by
@@ -310,10 +329,10 @@ theorem finrank_eq_finrank_spechtModule_of_character_eq [FiniteDimensional k M] 
   exact_mod_cast h1
 
 /-- The finite-dimensional case of
-`Representation.spanSingletonHomEquivRange_youngSymmetrizer_symm_apply_injective`. Since `c_μ`
-acts on `w` as the unit `κ`, the image `r w` of `r c_μ` is a unit multiple of `(r c_μ) · w`, the
-image of the summand `r c_μ ⊗ w` under the injective evaluation map
-`Representation.youngSymmetrizerEval`. -/
+{forward}`Representation.spanSingletonHomEquivRange_youngSymmetrizer_symm_apply_injective`. Since
+$`c_{\mu}` acts on {lean}`w` as the unit {lean}`κ`, the image $`r w` of $`r c_{\mu}` is a unit
+multiple of $`(r c_{\mu}) \cdot w`, the image of the summand $`r c_{\mu} \otimes w` under the
+injective evaluation map {name}`Representation.youngSymmetrizerEval`. -/
 private theorem
     spanSingletonHomEquivRange_youngSymmetrizer_symm_apply_injective_of_finiteDimensional
     [FiniteDimensional k M] {μ : d.Partition} {κ : k} (hκ : IsUnit κ)
@@ -339,10 +358,11 @@ private theorem
   by_contra hr
   exact tmul_ne_zero hr hw (DirectSum.of_injective μ (ρ.youngSymmetrizerEval_bijective.1 heval))
 
-/-- **The intertwining map `k[S_d] c_μ → M` attached to a nonzero vector of `c_μ M` is
-injective.** It sends `r c_μ` to `r w` (`Representation.spanSingletonHomEquivRange`). Its image is
-finite-dimensional, being the image of `k[S_d] c_μ`, and contains `w`; on that image the injectivity
-of the Young-symmetrizer evaluation map `Representation.youngSymmetrizerEval` applies. -/
+/-- *The intertwining map $`k[S_d] c_{\mu} \to M` attached to a nonzero vector of $`c_{\mu} M` is
+injective.* It sends $`r c_{\mu}` to $`r w` ({name}`Representation.spanSingletonHomEquivRange`). Its
+image is finite-dimensional, being the image of $`k[S_d] c_{\mu}`, and contains {lean}`w`; on that
+image the injectivity of the Young-symmetrizer evaluation map
+{name}`Representation.youngSymmetrizerEval` applies. -/
 theorem spanSingletonHomEquivRange_youngSymmetrizer_symm_apply_injective {μ : d.Partition} {κ : k}
     (hκ : IsUnit κ) (ha : μ.youngSymmetrizer k * μ.youngSymmetrizer k = κ • μ.youngSymmetrizer k)
     {w : LinearMap.range (ρ.asAlgebraHom (μ.youngSymmetrizer k))} (hw : w ≠ 0) :
@@ -364,11 +384,12 @@ theorem spanSingletonHomEquivRange_youngSymmetrizer_symm_apply_injective {μ : d
   refine fun x y hxy => hinj (Subtype.ext ?_)
   rwa [IntertwiningMap.codRestrict_apply_coe, IntertwiningMap.codRestrict_apply_coe]
 
-/-- **The intertwining map `k[S_d] c_μ → M` attached to a nonzero vector of `c_μ M` is bijective
-when `M` has dimension `f^μ`.** If `M` has the dimension `f^μ` of the Specht module, then for
-every nonzero vector `w` of `c_μ M` the injective intertwining map `k[S_d] c_μ → M` attached to
-`w` (`Representation.spanSingletonHomEquivRange_youngSymmetrizer_symm_apply_injective`) is
-bijective, both sides having dimension `f^μ`. -/
+/-- *The intertwining map $`k[S_d] c_{\mu} \to M` attached to a nonzero vector of $`c_{\mu} M` is
+bijective when {lean}`M` has dimension $`f^{\mu}`.* If {lean}`M` has the dimension $`f^{\mu}` of the
+Specht module, then for every nonzero vector {lean}`w` of $`c_{\mu} M` the injective intertwining
+map $`k[S_d] c_{\mu} \to M` attached to {lean}`w`
+({name}`Representation.spanSingletonHomEquivRange_youngSymmetrizer_symm_apply_injective`) is
+bijective, both sides having dimension $`f^{\mu}`. -/
 theorem spanSingletonHomEquivRange_youngSymmetrizer_symm_apply_bijective_of_finrank_eq
     {μ : d.Partition}
     (hM : finrank k M = finrank ℚ (spechtModule (R := ℚ) μ)) {κ : k} (hκ : IsUnit κ)
@@ -382,13 +403,14 @@ theorem spanSingletonHomEquivRange_youngSymmetrizer_symm_apply_bijective_of_finr
     rw [Nat.Partition.finrank_span_youngSymmetrizer, hM]
   exact ⟨hinj, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hdim).mp hinj⟩
 
-/-- **A representation of dimension `f^μ` on which `c_μ` is nonzero is the left ideal
-`k[S_d] c_μ`**, as an equivalence of representations of `S_d`, attached to a nonzero vector `w` of
-`c_μ M`. It sends `r c_μ` to `r w`
-(`Representation.spanYoungSymmetrizerEquivOfFinrankEq_apply_smul_generator`). A representation with
-the character `χ^μ` has the dimension `f^μ`
-(`Representation.finrank_eq_finrank_spechtModule_of_character_eq`) and a nonzero vector in `c_μ M`
-(`Representation.exists_ne_zero_range_asAlgebraHom_youngSymmetrizer_of_character_eq`). -/
+/-- *A representation of dimension $`f^{\mu}` on which $`c_{\mu}` is nonzero is the left ideal
+$`k[S_d] c_{\mu}`*, as an equivalence of representations of $`S_d`, attached to a nonzero vector
+{lean}`w` of $`c_{\mu} M`. It sends $`r c_{\mu}` to $`r w`
+({forward}`Representation.spanYoungSymmetrizerEquivOfFinrankEq_apply_smul_generator`). A
+representation with the character $`\chi^{\mu}` has the dimension $`f^{\mu}`
+({name}`Representation.finrank_eq_finrank_spechtModule_of_character_eq`) and a nonzero vector in
+$`c_{\mu} M`
+({name}`Representation.exists_ne_zero_range_asAlgebraHom_youngSymmetrizer_of_character_eq`). -/
 noncomputable def spanYoungSymmetrizerEquivOfFinrankEq
     {μ : d.Partition} (hM : finrank k M = finrank ℚ (spechtModule (R := ℚ) μ))
     (w : LinearMap.range (ρ.asAlgebraHom (μ.youngSymmetrizer k))) (hw : w ≠ 0) :
@@ -398,8 +420,8 @@ noncomputable def spanYoungSymmetrizerEquivOfFinrankEq
     (μ.youngSymmetrizer_mul_self k)).symm w).ofBijective
     (ρ.spanSingletonHomEquivRange_youngSymmetrizer_symm_apply_bijective_of_finrank_eq hM _ _ hw)
 
-/-- The equivalence `Representation.spanYoungSymmetrizerEquivOfFinrankEq` sends `r c_μ` to
-`r w`. -/
+/-- The equivalence {name}`Representation.spanYoungSymmetrizerEquivOfFinrankEq` sends $`r c_{\mu}`
+to $`r w`. -/
 @[simp]
 theorem spanYoungSymmetrizerEquivOfFinrankEq_apply_smul_generator
     {μ : d.Partition} (hM : finrank k M = finrank ℚ (spechtModule (R := ℚ) μ))
@@ -409,7 +431,8 @@ theorem spanYoungSymmetrizerEquivOfFinrankEq_apply_smul_generator
         (r • spanSingletonGenerator (μ.youngSymmetrizer k)) = ρ.asAlgebraHom r w :=
   spanSingletonHomEquivRange_symm_apply_smul_generator ρ _ _ w r
 
-/-- The equivalence `Representation.spanYoungSymmetrizerEquivOfFinrankEq` sends `c_μ` to `w`. -/
+/-- The equivalence {name}`Representation.spanYoungSymmetrizerEquivOfFinrankEq` sends $`c_{\mu}` to
+{lean}`w`. -/
 @[simp]
 theorem spanYoungSymmetrizerEquivOfFinrankEq_apply_generator
     {μ : d.Partition} (hM : finrank k M = finrank ℚ (spechtModule (R := ℚ) μ))
@@ -418,7 +441,8 @@ theorem spanYoungSymmetrizerEquivOfFinrankEq_apply_generator
       w :=
   spanSingletonHomEquivRange_symm_apply_generator ρ _ _ w
 
-/-- The inverse of `Representation.spanYoungSymmetrizerEquivOfFinrankEq` sends `r w` to `r c_μ`. -/
+/-- The inverse of {name}`Representation.spanYoungSymmetrizerEquivOfFinrankEq` sends $`r w` to
+$`r c_{\mu}`. -/
 theorem spanYoungSymmetrizerEquivOfFinrankEq_symm_apply_asAlgebraHom
     {μ : d.Partition} (hM : finrank k M = finrank ℚ (spechtModule (R := ℚ) μ))
     (w : LinearMap.range (ρ.asAlgebraHom (μ.youngSymmetrizer k))) (hw : w ≠ 0)
@@ -428,7 +452,8 @@ theorem spanYoungSymmetrizerEquivOfFinrankEq_symm_apply_asAlgebraHom
   rw [← spanYoungSymmetrizerEquivOfFinrankEq_apply_smul_generator ρ hM w hw r,
     Equiv.symm_apply_apply]
 
-/-- The inverse of `Representation.spanYoungSymmetrizerEquivOfFinrankEq` sends `w` to `c_μ`. -/
+/-- The inverse of {name}`Representation.spanYoungSymmetrizerEquivOfFinrankEq` sends {lean}`w` to
+$`c_{\mu}`. -/
 @[simp]
 theorem spanYoungSymmetrizerEquivOfFinrankEq_symm_apply_self
     {μ : d.Partition} (hM : finrank k M = finrank ℚ (spechtModule (R := ℚ) μ))
@@ -445,27 +470,28 @@ open TauCeti
 
 variable {d : ℕ}
 
-/-- A nonzero vector of the line `c_μ S^μ_ℂ`, chosen once and for all. It is the image of `c_μ`
-under `Nat.Partition.spanYoungSymmetrizerEquivSpechtModuleℂ`; any two choices differ by a nonzero
-scalar. -/
+/-- A nonzero vector of the line $`c_{\mu} S^{\mu}_{\mathbb{C}}`, chosen once and for all. It is the
+image of $`c_{\mu}` under {forward}`Nat.Partition.spanYoungSymmetrizerEquivSpechtModuleℂ`; any two
+choices differ by a nonzero scalar. -/
 noncomputable def spechtModuleℂYoungSymmetrizerVector (μ : d.Partition) :
     LinearMap.range (Representation.asAlgebraHom (spechtModuleℂ μ).ρ (μ.youngSymmetrizer ℂ)) :=
   (Representation.exists_ne_zero_range_asAlgebraHom_youngSymmetrizer_of_character_eq
     (spechtModuleℂ μ).ρ (character_spechtModuleℂ_intCast μ)).choose
 
-/-- The chosen vector `Nat.Partition.spechtModuleℂYoungSymmetrizerVector` of `c_μ S^μ_ℂ` is
-nonzero. -/
+/-- The chosen vector {name}`Nat.Partition.spechtModuleℂYoungSymmetrizerVector` of
+$`c_{\mu} S^{\mu}_{\mathbb{C}}` is nonzero. -/
 @[simp]
 theorem spechtModuleℂYoungSymmetrizerVector_ne_zero (μ : d.Partition) :
     μ.spechtModuleℂYoungSymmetrizerVector ≠ 0 :=
   (Representation.exists_ne_zero_range_asAlgebraHom_youngSymmetrizer_of_character_eq
     (spechtModuleℂ μ).ρ (character_spechtModuleℂ_intCast μ)).choose_spec
 
-/-- **The complex Specht module is the left ideal `ℂ[S_d] c_μ`**, as an equivalence of
-representations of `S_d`. It sends `r c_μ` to `r w`, for the chosen nonzero vector
-`w = Nat.Partition.spechtModuleℂYoungSymmetrizerVector μ` of the line `c_μ S^μ_ℂ`
-(`Nat.Partition.spanYoungSymmetrizerEquivSpechtModuleℂ_apply_smul_generator`); any other choice
-rescales the equivalence. -/
+/-- *The complex Specht module is the left ideal $`\mathbb{C}[S_d] c_{\mu}`*, as an equivalence of
+representations of $`S_d`. It sends $`r c_{\mu}` to $`r w`, for the chosen nonzero vector
+$`w` = {lean}`Nat.Partition.spechtModuleℂYoungSymmetrizerVector μ` of the line
+$`c_{\mu} S^{\mu}_{\mathbb{C}}`
+({forward}`Nat.Partition.spanYoungSymmetrizerEquivSpechtModuleℂ_apply_smul_generator`); any other
+choice rescales the equivalence. -/
 noncomputable def spanYoungSymmetrizerEquivSpechtModuleℂ (μ : d.Partition) :
     (Representation.ofModule' (k := ℂ) (G := Equiv.Perm (Fin d))
       (Ideal.span {μ.youngSymmetrizer ℂ} : Ideal (MonoidAlgebra ℂ (Equiv.Perm (Fin d))))).Equiv
@@ -473,8 +499,8 @@ noncomputable def spanYoungSymmetrizerEquivSpechtModuleℂ (μ : d.Partition) :
   Representation.spanYoungSymmetrizerEquivOfFinrankEq (spechtModuleℂ μ).ρ
     (finrank_spechtModuleℂ μ) _ μ.spechtModuleℂYoungSymmetrizerVector_ne_zero
 
-/-- The equivalence `Nat.Partition.spanYoungSymmetrizerEquivSpechtModuleℂ` sends `r c_μ` to `r w`,
-for the chosen vector `w` of `c_μ S^μ_ℂ`. -/
+/-- The equivalence {name}`Nat.Partition.spanYoungSymmetrizerEquivSpechtModuleℂ` sends $`r c_{\mu}`
+to $`r w`, for the chosen vector $`w` of $`c_{\mu} S^{\mu}_{\mathbb{C}}`. -/
 @[simp]
 theorem spanYoungSymmetrizerEquivSpechtModuleℂ_apply_smul_generator (μ : d.Partition)
     (r : MonoidAlgebra ℂ (Equiv.Perm (Fin d))) :
@@ -482,16 +508,17 @@ theorem spanYoungSymmetrizerEquivSpechtModuleℂ_apply_smul_generator (μ : d.Pa
       Representation.asAlgebraHom (spechtModuleℂ μ).ρ r μ.spechtModuleℂYoungSymmetrizerVector :=
   Representation.spanYoungSymmetrizerEquivOfFinrankEq_apply_smul_generator _ _ _ _ r
 
-/-- The equivalence `Nat.Partition.spanYoungSymmetrizerEquivSpechtModuleℂ` sends `c_μ` to the
-chosen vector `Nat.Partition.spechtModuleℂYoungSymmetrizerVector μ` of `c_μ S^μ_ℂ`. -/
+/-- The equivalence {name}`Nat.Partition.spanYoungSymmetrizerEquivSpechtModuleℂ` sends $`c_{\mu}` to
+the chosen vector {lean}`Nat.Partition.spechtModuleℂYoungSymmetrizerVector μ` of
+$`c_{\mu} S^{\mu}_{\mathbb{C}}`. -/
 @[simp]
 theorem spanYoungSymmetrizerEquivSpechtModuleℂ_apply_generator (μ : d.Partition) :
     μ.spanYoungSymmetrizerEquivSpechtModuleℂ (spanSingletonGenerator (μ.youngSymmetrizer ℂ)) =
       μ.spechtModuleℂYoungSymmetrizerVector :=
   Representation.spanYoungSymmetrizerEquivOfFinrankEq_apply_generator _ _ _ _
 
-/-- The inverse of `Nat.Partition.spanYoungSymmetrizerEquivSpechtModuleℂ` sends `r w` to `r c_μ`,
-for the chosen vector `w` of `c_μ S^μ_ℂ`. -/
+/-- The inverse of {name}`Nat.Partition.spanYoungSymmetrizerEquivSpechtModuleℂ` sends $`r w` to
+$`r c_{\mu}`, for the chosen vector $`w` of $`c_{\mu} S^{\mu}_{\mathbb{C}}`. -/
 theorem spanYoungSymmetrizerEquivSpechtModuleℂ_symm_apply_asAlgebraHom (μ : d.Partition)
     (r : MonoidAlgebra ℂ (Equiv.Perm (Fin d))) :
     μ.spanYoungSymmetrizerEquivSpechtModuleℂ.symm
@@ -499,8 +526,9 @@ theorem spanYoungSymmetrizerEquivSpechtModuleℂ_symm_apply_asAlgebraHom (μ : d
       r • spanSingletonGenerator (μ.youngSymmetrizer ℂ) :=
   Representation.spanYoungSymmetrizerEquivOfFinrankEq_symm_apply_asAlgebraHom _ _ _ _ r
 
-/-- The inverse of `Nat.Partition.spanYoungSymmetrizerEquivSpechtModuleℂ` sends the chosen vector
-`Nat.Partition.spechtModuleℂYoungSymmetrizerVector μ` of `c_μ S^μ_ℂ` to `c_μ`. -/
+/-- The inverse of {name}`Nat.Partition.spanYoungSymmetrizerEquivSpechtModuleℂ` sends the chosen
+vector {lean}`Nat.Partition.spechtModuleℂYoungSymmetrizerVector μ` of
+$`c_{\mu} S^{\mu}_{\mathbb{C}}` to $`c_{\mu}`. -/
 @[simp]
 theorem spanYoungSymmetrizerEquivSpechtModuleℂ_symm_apply_spechtModuleℂYoungSymmetrizerVector
     (μ : d.Partition) :

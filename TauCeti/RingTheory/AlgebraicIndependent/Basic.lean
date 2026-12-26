@@ -8,26 +8,32 @@ module
 public import Mathlib.Data.Matrix.Basic
 public import Mathlib.RingTheory.AlgebraicIndependent.Basic
 import TauCeti.LinearAlgebra.LinearIndependent.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear combinations of algebraically independent families
 
-If the linear combinations `i ↦ ∑ j, C i j • x j` formed from a matrix `C : Matrix ι κ R` in an
-`R`-algebra `A` are algebraically independent over `R`, then the rows of `C` are `R`-linearly
-independent (`AlgebraicIndependent.linearIndependent_row`).
+If the linear combinations $`i \mapsto \sum_j C_{ij} \cdot x_j` formed from a matrix
+$`C : \operatorname{Matrix}(\iota, \kappa, R)` in an $`R`-algebra $`A` are algebraically independent
+over $`R`, then the rows of $`C` are $`R`-linearly independent
+({forward}`AlgebraicIndependent.linearIndependent_row`).
 
 ## Main results
 
-* `AlgebraicIndependent.linearIndependent_row`: algebraic independence of `i ↦ ∑ j, C i j • x j`
-  implies `LinearIndependent R C.row`.
+* {forward}`AlgebraicIndependent.linearIndependent_row`: algebraic independence of
+  $`i \mapsto \sum_j C_{ij} \cdot x_j` implies
+  $`\operatorname{LinearIndependent}(R, \operatorname{row}(C))`.
 -/
 
 public section
 
 namespace AlgebraicIndependent
 
-/-- If the linear combinations `i ↦ ∑ j, C i j • x j` in an `R`-algebra `A` are algebraically
-independent over `R`, then the rows of `C` are `R`-linearly independent. -/
+/-- If the linear combinations $`i \mapsto \sum_j C_{ij} \cdot x_j` in an {lean}`R`-algebra
+{lean}`A` are algebraically independent over {lean}`R`, then the rows of {lean}`C` are
+{lean}`R`-linearly independent. -/
 theorem linearIndependent_row {ι κ R A : Type*} [Fintype κ] [CommRing R] [CommRing A]
     [Algebra R A] {C : Matrix ι κ R} {x : κ → A}
     (hy : AlgebraicIndependent R fun i ↦ ∑ j, C i j • x j) :

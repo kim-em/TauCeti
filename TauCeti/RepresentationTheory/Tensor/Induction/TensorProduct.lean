@@ -8,45 +8,49 @@ module
 public import TauCeti.LinearAlgebra.PiTensorProduct.TensorProduct
 public import TauCeti.RepresentationTheory.Invariants
 public import TauCeti.RepresentationTheory.Tensor.Induction.Diagonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor induction of tensor products
 
-Tensor induction takes tensor products to tensor products. For representations `ρ` and `τ` of a
-subgroup `U ≤ G` of finite index and a transversal `s`,
+Tensor induction takes tensor products to tensor products. For representations $`\rho` and $`\tau`
+of a subgroup $`U \le G` of finite index and a transversal $`s`,
 
-```text
+```
 Ind⊗_U^G (ρ ⊗ τ) ≃ Ind⊗_U^G ρ ⊗ Ind⊗_U^G τ,     ⨂ₜ (mₓ ⊗ₜ nₓ) ↦ (⨂ₜ mₓ) ⊗ₜ (⨂ₜ nₓ),
 ```
 
-as representations of `G`. The underlying linear equivalence is
-`PiTensorProduct.tensorDistribEquiv`. It is equivariant already for the wreath product
-`(ι → D) ⋊ Perm ι` acting on tensor powers, since that action applies a linear map in every
-factor and then permutes the factors; tensor induction is its restriction along the monomial
-homomorphism.
+as representations of $`G`. The underlying linear equivalence is
+{name}`PiTensorProduct.tensorDistribEquiv`. It is equivariant already for the wreath product
+$`(\iota \to D) \rtimes \operatorname{Perm}(\iota)` acting on tensor powers, since that action
+applies a linear map in every factor and then permutes the factors; tensor induction is its
+restriction along the monomial homomorphism.
 
 The equivalence is natural in both representations, so that tensor induction of a pairing
-`ρ ⊗ τ → υ` gives a pairing `Ind⊗ ρ ⊗ Ind⊗ τ → Ind⊗ υ`. It carries the diagonal tensor of
-`x ⊗ₜ y` to the tensor product of the diagonal tensors of `x` and `y`. These are the
-representative-level inputs for the multiplicativity of Evens' norm map
-`N(x ⌣ y) = N(x) ⌣ N(y)`, where the cup product is induced by such a pairing.
+$`\rho \otimes \tau \to \upsilon` gives a pairing
+$`\operatorname{Ind}\otimes \rho \otimes \operatorname{Ind}\otimes \tau \to \operatorname{Ind}\otimes \upsilon`.
+It carries the diagonal tensor of $`x \otimes y` to the tensor product of the diagonal tensors of
+$`x` and $`y`. These are the representative-level inputs for the multiplicativity of Evens' norm map
+$`N(x \smile y) = N(x) \smile N(y)`, where the cup product is induced by such a pairing.
 
 ## Main definitions
 
-* `Representation.wreathTensorTprodEquiv`: the wreath tensor power of `ρ ⊗ τ` is the tensor
-  product of the wreath tensor powers.
-* `Subgroup.tensorInducedTprodEquiv`: tensor induction of `ρ ⊗ τ` is the tensor product of the
-  tensor inductions.
+* {forward}`Representation.wreathTensorTprodEquiv`: the wreath tensor power of $`\rho \otimes \tau`
+  is the tensor product of the wreath tensor powers.
+* {forward}`Subgroup.tensorInducedTprodEquiv`: tensor induction of $`\rho \otimes \tau` is the
+  tensor product of the tensor inductions.
 
 ## Main results
 
-* `Subgroup.tensorInducedTprodEquiv_naturality`: naturality in both representations.
-* `Representation.tensorInducedTprodEquiv_tensorInducedDiagonal`: the diagonal of `x ⊗ₜ y` is
-  sent to the tensor product of the diagonals.
+* {forward}`Subgroup.tensorInducedTprodEquiv_naturality`: naturality in both representations.
+* {forward}`Representation.tensorInducedTprodEquiv_tensorInducedDiagonal`: the diagonal of
+  $`x \otimes y` is sent to the tensor product of the diagonals.
 
 ## References
 
-* L. Evens, *A generalization of the transfer map in the cohomology of groups*,
+* L. Evens, _A generalization of the transfer map in the cohomology of groups_,
   Transactions of the American Mathematical Society 108 (1963), §§2–6.
 -/
 
@@ -87,9 +91,9 @@ namespace Subgroup
 variable {R : Type u} [CommSemiring R] {G : Type v} [Group G] {U : Subgroup G}
   {M : Type w} [AddCommMonoid M] [Module R M] {N : Type y} [AddCommMonoid N] [Module R N]
 
-/-- **Tensor induction takes tensor products to tensor products.** For a subgroup of finite
-index, tensor induction of `ρ ⊗ τ` along a transversal is the tensor product of the tensor
-inductions of `ρ` and `τ` along the same transversal. -/
+/-- *Tensor induction takes tensor products to tensor products.* For a subgroup of finite index,
+tensor induction of $`\rho \otimes \tau` along a transversal is the tensor product of the tensor
+inductions of {lean}`ρ` and {lean}`τ` along the same transversal. -/
 noncomputable def tensorInducedTprodEquiv (s : U.LeftTransversal) [Finite (G ⧸ U)]
     (ρ : Representation R U M) (τ : Representation R U N) :
     (U.tensorInducedRepresentation s (ρ.tprod τ)).Equiv
@@ -143,9 +147,9 @@ namespace Representation
 variable {R : Type u} [CommRing R] {G : Type v} [Group G] {U : Subgroup G}
   {M : Type w} [AddCommGroup M] [Module R M] {N : Type y} [AddCommGroup N] [Module R N]
 
-/-- The comparison for tensor products sends the diagonal tensor of `x ⊗ₜ y` to the tensor
-product of the diagonal tensors of `x` and `y`. On representatives, this is the multiplicativity
-of the diagonal construction underlying Evens' norm map. -/
+/-- The comparison for tensor products sends the diagonal tensor of $`x \otimes y` to the tensor
+product of the diagonal tensors of {lean}`x` and {lean}`y`. On representatives, this is the
+multiplicativity of the diagonal construction underlying Evens' norm map. -/
 theorem tensorInducedTprodEquiv_tensorInducedDiagonal (s : U.LeftTransversal)
     [Finite (G ⧸ U)] (ρ : Representation R U M) (τ : Representation R U N)
     (x : ρ.invariants) (y : τ.invariants) :

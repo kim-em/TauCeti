@@ -11,21 +11,26 @@ public import TauCeti.Algebra.Module.Torsion.PrimaryComponent
 import TauCeti.Algebra.Module.Torsion.ArtinRees
 import TauCeti.RingTheory.AdicCompletion.Algebra
 import TauCeti.RingTheory.AdicCompletion.Torsion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Injective ideal-power-torsion modules over the completion
 
-Let `I` be a finitely generated ideal of a commutative ring `R` whose `I`-adic completion
-`R̂ = AdicCompletion I R` is Noetherian. If `E : Type v` is an injective `R`-module in which every
-element is killed by a power of `I`, equipped with a compatible `R̂`-action (such as
-`TauCeti.AdicCompletion.torsionModule`), and `[Small.{v} R]` holds, then `E` remains an injective
-`R̂`-module (`TauCeti.AdicCompletion.moduleInjective_of_primaryComponent`).
+Let $`I` be a finitely generated ideal of a commutative ring $`R` whose $`I`-adic completion
+$`\hat{R} = \operatorname{AdicCompletion}(I, R)` is Noetherian. If {forward_lean}`(E : Type v)` is
+an injective $`R`-module in which every element is killed by a power of $`I`, equipped with a
+compatible $`\hat{R}`-action (such as {name}`TauCeti.AdicCompletion.torsionModule`), and
+{forward_lean}`[Small.{v} R]` holds, then $`E` remains an injective $`\hat{R}`-module
+({forward}`TauCeti.AdicCompletion.moduleInjective_of_primaryComponent`).
 
 ## Main results
 
-* `TauCeti.AdicCompletion.moduleInjective_of_primaryComponent`: injectivity transfers from `R` to
-  `AdicCompletion I R` for `I`-power-torsion modules when `I` is finitely generated,
-  `AdicCompletion I R` is Noetherian, and `[Small.{v} R]` holds (`E : Type v`).
+* {forward}`TauCeti.AdicCompletion.moduleInjective_of_primaryComponent`: injectivity transfers from
+  $`R` to {name}`AdicCompletion` of $`I` and $`R` for $`I`-power-torsion modules when $`I` is
+  finitely generated, {name}`AdicCompletion` of $`I` and $`R` is Noetherian, and
+  {forward_lean}`[Small.{v} R]` holds ({forward_lean}`(E : Type v)`).
 
 ## References
 
@@ -42,11 +47,12 @@ open _root_.AdicCompletion
 
 universe u v
 
-/-- **An `I`-power-torsion injective module remains injective over the `I`-adic completion.**
-Let `I` be a finitely generated ideal whose completion `R̂ = AdicCompletion I R` is Noetherian.
-If `E : Type v` is an injective `R`-module in which every element is killed by a power of `I`,
-equipped with a compatible `R̂`-action (such as `torsionModule`), and `[Small.{v} R]` holds, then
-`E` is an injective `R̂`-module. -/
+/-- *An {lean}`I`-power-torsion injective module remains injective over the {lean}`I`-adic
+completion.* Let {lean}`I` be a finitely generated ideal whose completion
+$`\hat{R} = \operatorname{AdicCompletion}(I, R)` is Noetherian. If {lean}`E : Type v` is an
+injective {lean}`R`-module in which every element is killed by a power of {lean}`I`, equipped with a
+compatible $`\hat{R}`-action (such as {name}`torsionModule`), and {lean}`[Small.{v} R]` holds, then
+{lean}`E` is an injective $`\hat{R}`-module. -/
 theorem moduleInjective_of_primaryComponent {R : Type u} [CommRing R] {I : Ideal R}
     {E : Type v} [AddCommGroup E] [Module R E] [Small.{v} R] [Module.Injective R E]
     [Module (_root_.AdicCompletion I R) E] [IsScalarTower R (_root_.AdicCompletion I R) E]

@@ -10,12 +10,14 @@ import Mathlib.Algebra.Polynomial.Reverse
 import Mathlib.RingTheory.Fintype
 import TauCeti.RingTheory.AdjoinRoot.Basic
 
+set_option doc.verso true
+
 /-!
 # Counting classes modulo a polynomial
 
-The quotient by a monic polynomial of degree `m` has cardinality `q ^ m` over a ring
-of cardinality `q`. Over a finite commutative ring of size `q`, a polynomial of degree `m`
-with unit constant coefficient gives a quotient with at most `q ^ m` elements. The
+The quotient by a monic polynomial of degree $`m` has cardinality $`q^m` over a ring
+of cardinality $`q`. Over a finite commutative ring of size $`q`, a polynomial of degree $`m`
+with unit constant coefficient gives a quotient with at most $`q^m` elements. The
 leading coefficient need not be a unit. The inverse root satisfies a monic relation, and its powers
 include the root itself.
 -/

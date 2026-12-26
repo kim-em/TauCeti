@@ -10,62 +10,72 @@ public import TauCeti.RepresentationTheory.Symmetric.PermutationModule.Basic
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.PowerSum.Basic
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.PowerSum.Monomial
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The power sums and the permutation characters of `Sₙ`
+# The power sums and the permutation characters of $`S_n`
 
-Let `ψ^ν` be the character of the Young permutation module `M^ν`, the permutation representation
-of `Sₙ` on the `ν`-tabloids.  These characters are the coefficients of the power-sum product
-`p_ρ` of a partition `ρ` of `n` in the monomial symmetric polynomials `m_ν`,
+Let $`\psi^{\nu}` be the character of the Young permutation module $`M^{\nu}`, the permutation
+representation of $`S_n` on the $`\nu`-tabloids. These characters are the coefficients of the
+power-sum product $`p_{\rho}` of a partition $`\rho` of $`n` in the monomial symmetric polynomials
+$`m_{\nu}`,
 
-`p_ρ = ∑_{ν ⊢ n} ψ^ν(ρ) m_ν`,
+$`p_{\rho} = \sum_{\nu \vdash n} \psi^{\nu}(\rho) m_{\nu}`,
 
-where `ψ^ν(ρ)` is the value of `ψ^ν` at any permutation of cycle type `ρ`.  Equivalently, the
-coefficient of `x^d` in `p_ρ`, when `d.degree = n`, is the number of tabloids fixed by such a
-permutation, for the shape obtained by sorting the exponents of `x^d`.
+where $`\psi^{\nu}(\rho)` is the value of $`\psi^{\nu}` at any permutation of cycle type $`\rho`.
+Equivalently, the coefficient of $`x^d` in $`p_{\rho}`, when $`\operatorname{degree}(d) = n`, is the
+number of tabloids fixed by such a permutation, for the shape obtained by sorting the exponents of
+$`x^d`.
 
-The proof reads both sides as counts of invariant colourings.  A `ν`-tabloid is a colouring of
-`Fin n` by the rows of `ν` (`TauCeti.quotientFiberSubgroupEquiv`, applied to the row map
-`TauCeti.youngBlock ν`), and it is fixed by `π` exactly when the colouring is constant on the cycles
-of `π`; on the other side, the coefficient of `x^d` in `p_ρ` counts the colourings constant on the
-cycles of `π` with `d i` points of colour `i` (`TauCeti.coeff_psumPart_partition`).  Writing the
-rows of `ν` as letters of the alphabet puts the two counts side by side at the sorted monomial of
-`ν`, and the symmetry of `p_ρ` moves any other monomial of degree `n` there
-(`TauCeti.coeff_eq_coeff_partWeight`).
+The proof reads both sides as counts of invariant colourings. A $`\nu`-tabloid is a colouring of
+{forward_lean}`Fin n` by the rows of $`\nu` ({name}`TauCeti.quotientFiberSubgroupEquiv`, applied to
+the row map {forward_lean}`TauCeti.youngBlock ν`), and it is fixed by $`\pi` exactly when the
+colouring is constant on the cycles of $`\pi`; on the other side, the coefficient of $`x^d` in
+$`p_{\rho}` counts the colourings constant on the cycles of $`\pi` with $`d(i)` points of colour
+$`i` ({name}`TauCeti.coeff_psumPart_partition`). Writing the rows of $`\nu` as letters of the
+alphabet puts the two counts side by side at the sorted monomial of $`\nu`, and the symmetry of
+$`p_{\rho}` moves any other monomial of degree $`n` there
+({name}`TauCeti.coeff_eq_coeff_partWeight`).
 
-Combined with Young's rule, `ψ^ν = ∑_λ K_{λν} χ^λ`
-(`TauCeti.char_permutationModule_eq_sum_kostkaNumber_mul_spechtChar`), and the monomial
-expansion of the Schur polynomials `s_λ = ∑_ν K_{λν} m_ν`
-(`TauCeti.schurPoly_eq_sum_kostkaNumber_smul_msymm`), this expansion is Frobenius's formula
-`p_ρ = ∑_λ χ^λ(ρ) s_λ` for the irreducible characters.
+Combined with Young's rule, $`\psi^{\nu} = \sum_{\lambda} K_{\lambda\nu} \chi^{\lambda}`
+({name (scope := "TauCeti.RepresentationTheory.Symmetric.PermutationModule.YoungRule")}`TauCeti.char_permutationModule_eq_sum_kostkaNumber_mul_spechtChar`),
+and the monomial expansion of the Schur polynomials
+$`s_{\lambda} = \sum_{\nu} K_{\lambda\nu} m_{\nu}`
+({name}`TauCeti.schurPoly_eq_sum_kostkaNumber_smul_msymm`), this expansion is Frobenius's formula
+$`p_{\rho} = \sum_{\lambda} \chi^{\lambda}(\rho) s_{\lambda}` for the irreducible characters.
 
-Summing the power sums against a permutation character instead gives `n!` times a product of
-complete homogeneous symmetric polynomials: `∑_π ψ^ν(π) p_{ρ(π)} = n! h_ν`.  Read at the sorted
-monomial of a second partition `ξ`, this computes `∑_π ψ^ν(π) ψ^ξ(π)` through the coefficients of
-`h_ν`, which is how Young's rule is proved.
+Summing the power sums against a permutation character instead gives $`n!` times a product of
+complete homogeneous symmetric polynomials:
+$`\sum_{\pi} \psi^{\nu}(\pi) p_{\rho(\pi)} = n! h_{\nu}`. Read at the sorted monomial of a second
+partition $`\xi`, this computes $`\sum_{\pi} \psi^{\nu}(\pi) \psi^{\xi}(\pi)` through the
+coefficients of $`h_{\nu}`, which is how Young's rule is proved.
 
 ## Main results
 
-* `TauCeti.coeff_partWeight_psumPart_partition`: the coefficient of the power-sum product over the
-  cycle type of `π` at the sorted monomial of `ν` counts the `ν`-tabloids fixed by `π`.
-* `TauCeti.coeff_psumPart_eq_card_fixedPoints`: **the coefficient of `p_ρ` at any monomial of
-  degree `n`** counts the tabloids fixed by a permutation of cycle type `ρ`, for the shape of the
-  monomial.
-* `TauCeti.psumPart_eq_sum_card_fixedPoints_smul_msymm`: **the monomial expansion of `p_ρ`**, with
-  the fixed-tabloid counts as coefficients.
-* `TauCeti.psumPart_eq_sum_character_smul_msymm`: the same expansion over any commutative ring,
-  with the characters of the Young permutation modules as coefficients.
-* `TauCeti.mergeCount_eq_card_fixedPoints`: the fixed-tabloid counts are the merge counts
-  `Nat.Partition.mergeCount ρ ν`, the coefficients of the expansion
-  `TauCeti.psumPart_eq_sum_mergeCount_smul_msymm` of `p_ρ` in the `m_ν`.
-* `TauCeti.sum_card_fixedPoints_smul_psumPart_partition`: **`∑_π ψ^ν(π) • p_{ρ(π)} = n! • h_ν`**,
-  the power-sum form of the statement that the Frobenius characteristic of `ψ^ν` is `h_ν`.
+* {forward}`TauCeti.coeff_partWeight_psumPart_partition`: the coefficient of the power-sum product
+  over the cycle type of $`\pi` at the sorted monomial of $`\nu` counts the $`\nu`-tabloids fixed by
+  $`\pi`.
+* {forward}`TauCeti.coeff_psumPart_eq_card_fixedPoints`: *the coefficient of $`p_{\rho}` at any
+  monomial of degree $`n`* counts the tabloids fixed by a permutation of cycle type $`\rho`, for the
+  shape of the monomial.
+* {forward}`TauCeti.psumPart_eq_sum_card_fixedPoints_smul_msymm`: *the monomial expansion of
+  $`p_{\rho}`*, with the fixed-tabloid counts as coefficients.
+* {forward}`TauCeti.psumPart_eq_sum_character_smul_msymm`: the same expansion over any commutative
+  ring, with the characters of the Young permutation modules as coefficients.
+* {forward}`TauCeti.mergeCount_eq_card_fixedPoints`: the fixed-tabloid counts are the merge counts
+  {forward_lean}`Nat.Partition.mergeCount ρ ν`, the coefficients of the expansion
+  {name}`TauCeti.psumPart_eq_sum_mergeCount_smul_msymm` of $`p_{\rho}` in the $`m_{\nu}`.
+* {forward}`TauCeti.sum_card_fixedPoints_smul_psumPart_partition`:
+  *$`\sum_{\pi} \psi^{\nu}(\pi) \cdot p_{\rho(\pi)} = n! \cdot h_{\nu}`*, the power-sum form of the
+  statement that the Frobenius characteristic of $`\psi^{\nu}` is $`h_{\nu}`.
 
 ## References
 
-* [I. G. Macdonald, *Symmetric Functions and Hall Polynomials*][macdonald1995], Chapter I,
+* {cite "macdonald1995"}[I. G. Macdonald, _Symmetric Functions and Hall Polynomials_], Chapter I,
   Section 7.
-* R. P. Stanley, *Enumerative Combinatorics, Vol. 2*, Proposition 7.7.1.
+* R. P. Stanley, _Enumerative Combinatorics, Vol. 2_, Proposition 7.7.1.
 -/
 
 public section
@@ -78,21 +88,22 @@ variable {σ : Type*} [Fintype σ] (R : Type*) [CommSemiring R] {n : ℕ}
 
 /-! ### The rows of a partition as letters -/
 
-/-- The rows of `ν` fit in an alphabet with at least as many letters as `ν` has parts. -/
+/-- The rows of {lean}`ν` fit in an alphabet with at least as many letters as {lean}`ν` has parts.
+-/
 private theorem length_sort_parts_le (ν : n.Partition) (hν : ν.parts.card ≤ Fintype.card σ) :
     (ν.parts.sort (· ≥ ·)).length ≤ Fintype.card σ :=
   (Multiset.length_sort _).trans_le hν
 
-/-- The power-sum product of the partition indexing the class of `π` is the power-sum product over
-the cycle type of `π`: both take one power sum per cycle. -/
+/-- The power-sum product of the partition indexing the class of {lean}`π` is the power-sum product
+over the cycle type of {lean}`π`: both take one power sum per cycle. -/
 theorem psumPart_eq_psumPart_partition {ρ : n.Partition} {π : Perm (Fin n)}
     (hπ : ConjClasses.mk π = partitionEquivConjClasses n ρ) :
     psumPart σ R ρ = psumPart σ R π.partition := by
   rw [psumPart, psumPart, ← (partitionEquivConjClasses n).symm_apply_apply ρ, ← hπ,
     parts_partitionEquivConjClasses_symm_mk]
 
-/-- The colouring of `Fin n` by the rows of `ν`, the `i`-th row being written as the `i`-th letter
-of the alphabet `σ`. -/
+/-- The colouring of {lean}`Fin n` by the rows of {lean}`ν`, the $`i`-th row being written as the
+$`i`-th letter of the alphabet {lean}`σ`. -/
 private noncomputable def youngColouring (ν : n.Partition) (hν : ν.parts.card ≤ Fintype.card σ) :
     Fin n → σ :=
   (Fintype.equivFin σ).symm ∘ Fin.castLE (length_sort_parts_le ν hν) ∘ youngBlock ν
@@ -105,9 +116,9 @@ private theorem fiberSubgroup_youngColouring (ν : n.Partition)
   exact fiberSubgroup_comp_of_injective
     ((Fintype.equivFin σ).symm.injective.comp (Fin.castLE_injective _)) _
 
-/-- In the colouring by rows, each letter of `σ` is used as often as the sorted monomial of `ν`
-prescribes: the `i`-th letter as often as the `i`-th part, and the letters beyond the last part
-not at all. -/
+/-- In the colouring by rows, each letter of {lean}`σ` is used as often as the sorted monomial of
+{lean}`ν` prescribes: the $`i`-th letter as often as the $`i`-th part, and the letters beyond the
+last part not at all. -/
 private theorem card_filter_youngColouring [DecidableEq σ] (ν : n.Partition)
     (hν : ν.parts.card ≤ Fintype.card σ) (x : σ) :
     #{j | youngColouring ν hν j = x} = partWeight σ ν x := by
@@ -131,9 +142,10 @@ private theorem card_filter_youngColouring [DecidableEq σ] (ν : n.Partition)
 
 /-! ### The coefficients of a power-sum product -/
 
-/-- **The coefficient of `p_ρ` at the sorted monomial of `ν` counts the `ν`-tabloids fixed by a
-permutation `π` of cycle type `ρ`.**  Here `ρ` is the cycle type of `π`, fixed points included,
-and the alphabet has at least as many letters as `ν` has parts. -/
+/-- *The coefficient of $`p_{\rho}` at the sorted monomial of {lean}`ν` counts the
+{lean}`ν`-tabloids fixed by a permutation {lean}`π` of cycle type $`\rho`.* Here $`\rho` is the
+cycle type of {lean}`π`, fixed points included, and the alphabet has at least as many letters as
+{lean}`ν` has parts. -/
 theorem coeff_partWeight_psumPart_partition (π : Perm (Fin n)) (ν : n.Partition)
     (hν : ν.parts.card ≤ Fintype.card σ) :
     (psumPart σ R π.partition).coeff (partWeight σ ν) =
@@ -146,11 +158,12 @@ theorem coeff_partWeight_psumPart_partition (π : Perm (Fin n)) (ν : n.Partitio
   ext f
   exact and_congr_right' (forall_congr' fun i => by rw [card_filter_youngColouring ν hν i])
 
-/-- **The permutation character of `M^ν` against the power sums is `n! • h_ν`**:
-`∑_π ψ^ν(π) • p_{ρ(π)} = n! • h_ν`, where `ψ^ν(π)` is the number of `ν`-tabloids fixed by `π` and
-`h_ν = h_{ν₁} ⋯ h_{ν_k}`.  Dividing by `n!`, this says that the Frobenius characteristic of the
-permutation character `ψ^ν` is `h_ν`.  It is `TauCeti.sum_card_smul_psumPart_partition` for the
-colouring of `Fin n` by the rows of `ν`. -/
+/-- *The permutation character of $`M^{\nu}` against the power sums is $`n! \cdot h_{\nu}`*:
+$`\sum_{\pi} \psi^{\nu}(\pi) \cdot p_{\rho(\pi)} = n! \cdot h_{\nu}`, where $`\psi^{\nu}(\pi)` is
+the number of {lean}`ν`-tabloids fixed by $`\pi` and $`h_{\nu} = h_{\nu_1} \cdots h_{\nu_k}`.
+Dividing by $`n!`, this says that the Frobenius characteristic of the permutation character
+$`\psi^{\nu}` is $`h_{\nu}`. It is {name}`TauCeti.sum_card_smul_psumPart_partition` for the
+colouring of {lean}`Fin n` by the rows of {lean}`ν`. -/
 theorem sum_card_fixedPoints_smul_psumPart_partition [DecidableEq σ] (ν : n.Partition) :
     ∑ π : Perm (Fin n), Nat.card {q : Perm (Fin n) ⧸ youngSubgroup ν // π • q = q} •
         psumPart σ R π.partition = n.factorial • hsymmPart σ R ν := by
@@ -173,10 +186,11 @@ theorem sum_card_fixedPoints_smul_psumPart_partition [DecidableEq σ] (ν : n.Pa
 noncomputable local instance instDecidableEqPermutationModuleColour : DecidableEq σ :=
   Classical.decEq σ
 
-/-- **The coefficient of `p_ρ` at a monomial of degree `n` counts fixed tabloids**: at `x^d` it is
-the number of tabloids fixed by a permutation `π` of cycle type `ρ`, for the shape obtained by
-sorting the exponents of `x^d`.  That count is the value at `π` of the permutation character of the
-corresponding Young permutation module (`TauCeti.char_permutationModule`). -/
+/-- *The coefficient of $`p_{\rho}` at a monomial of degree {lean}`n` counts fixed tabloids*: at
+$`x^d` it is the number of tabloids fixed by a permutation {lean}`π` of cycle type {lean}`ρ`, for
+the shape obtained by sorting the exponents of $`x^d`. That count is the value at {lean}`π` of the
+permutation character of the corresponding Young permutation module
+({name}`TauCeti.char_permutationModule`). -/
 theorem coeff_psumPart_eq_card_fixedPoints {ρ : n.Partition} {π : Perm (Fin n)}
     (hπ : ConjClasses.mk π = partitionEquivConjClasses n ρ) {d : σ →₀ ℕ}
     (h : d.degree = n) :
@@ -187,9 +201,10 @@ theorem coeff_psumPart_eq_card_fixedPoints {ρ : n.Partition} {π : Perm (Fin n)
 
 /-! ### The monomial expansion -/
 
-/-- **The monomial expansion of a power-sum product**: `p_ρ = ∑_{ν ⊢ n} ψ^ν(π) m_ν` for any
-permutation `π` of cycle type `ρ`, where `ψ^ν(π)` is the number of `ν`-tabloids fixed by `π`.
-The sum runs over every partition of `n`: those with more parts than the alphabet has letters
+/-- *The monomial expansion of a power-sum product*:
+$`p_{\rho} = \sum_{\nu \vdash n} \psi^{\nu}(\pi) m_{\nu}` for any permutation {lean}`π` of cycle
+type {lean}`ρ`, where $`\psi^{\nu}(\pi)` is the number of $`\nu`-tabloids fixed by {lean}`π`. The
+sum runs over every partition of {lean}`n`: those with more parts than the alphabet has letters
 contribute nothing, their monomial symmetric polynomial vanishing there. -/
 theorem psumPart_eq_sum_card_fixedPoints_smul_msymm {ρ : n.Partition} {π : Perm (Fin n)}
     (hπ : ConjClasses.mk π = partitionEquivConjClasses n ρ) :
@@ -198,9 +213,10 @@ theorem psumPart_eq_sum_card_fixedPoints_smul_msymm {ρ : n.Partition} {π : Per
   eq_sum_smul_msymm_of_coeff (isHomogeneous_psumPart R ρ) _ fun _ hd =>
     coeff_psumPart_eq_card_fixedPoints R hπ hd
 
-/-- **The monomial expansion of a power-sum product in terms of permutation characters**:
-`p_ρ = ∑_{ν ⊢ n} ψ^ν(π) m_ν` over any commutative ring, where `ψ^ν` is the character of the
-Young permutation module `M^ν` and `π` is any permutation of cycle type `ρ`. -/
+/-- *The monomial expansion of a power-sum product in terms of permutation characters*:
+$`p_{\rho} = \sum_{\nu \vdash n} \psi^{\nu}(\pi) m_{\nu}` over any commutative ring, where
+$`\psi^{\nu}` is the character of the Young permutation module $`M^{\nu}` and {lean}`π` is any
+permutation of cycle type {lean}`ρ`. -/
 theorem psumPart_eq_sum_character_smul_msymm (R : Type*) [CommRing R]
     {ρ : n.Partition} {π : Perm (Fin n)}
     (hπ : ConjClasses.mk π = partitionEquivConjClasses n ρ) :
@@ -210,10 +226,11 @@ theorem psumPart_eq_sum_character_smul_msymm (R : Type*) [CommRing R]
     (Finset.sum_congr rfl fun ν _ => ?_)
   rw [char_permutationModule]
 
-/-- **The fixed-tabloid counts are merge counts**: the number of `ν`-tabloids fixed by a
-permutation `π` of cycle type `ρ` is the number of ways of merging the parts of `ρ` into those of
-`ν`. Both count the monomial coordinate of `p_ρ` at `m_ν`: a fixed tabloid is a colouring of
-`Fin n` constant on the cycles of `π`, that is, a choice of a row of `ν` for each cycle. -/
+/-- *The fixed-tabloid counts are merge counts*: the number of {lean}`ν`-tabloids fixed by a
+permutation {lean}`π` of cycle type {lean}`ρ` is the number of ways of merging the parts of
+{lean}`ρ` into those of {lean}`ν`. Both count the monomial coordinate of $`p_{\rho}` at $`m_{\nu}`:
+a fixed tabloid is a colouring of {lean}`Fin n` constant on the cycles of {lean}`π`, that is, a
+choice of a row of {lean}`ν` for each cycle. -/
 theorem mergeCount_eq_card_fixedPoints {ρ : n.Partition} {π : Perm (Fin n)}
     (hπ : ConjClasses.mk π = partitionEquivConjClasses n ρ) (ν : n.Partition) :
     Nat.Partition.mergeCount ρ ν =

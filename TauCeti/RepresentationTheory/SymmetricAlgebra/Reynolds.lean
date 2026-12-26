@@ -8,50 +8,56 @@ module
 public import TauCeti.RepresentationTheory.Invariants
 public import TauCeti.RepresentationTheory.SymmetricAlgebra.Basic
 import TauCeti.RingTheory.Invariant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Reynolds operator on a symmetric algebra
 
-Let a finite group `G` act linearly on a module `M` over a commutative ring `R` in which `#G` is
-invertible. Averaging the induced action on the symmetric algebra,
-`p ↦ #G⁻¹ • ∑ g, g • p`, is the *Reynolds operator* `Sym M → Sym(M)^G`. It is a retraction of
-the inclusion of the invariant subalgebra, it preserves homogeneous degrees, and it is linear
-over the invariant subalgebra: it sends `a * p` to `a` times the image of `p` for every
-invariant `a`. It is generally not
-multiplicative; the inclusion of the invariants, not the Reynolds operator, is the algebra map.
+Let a finite group $`G` act linearly on a module $`M` over a commutative ring $`R` in which $`\#G`
+is invertible. Averaging the induced action on the symmetric algebra,
+$`p \mapsto \#G^{-1} \cdot \sum_{g} g \cdot p`, is the _Reynolds operator_
+$`\operatorname{Sym} M \to \operatorname{Sym}(M)^G`. It is a retraction of the inclusion of the
+invariant subalgebra, it preserves homogeneous degrees, and it is linear over the invariant
+subalgebra: it sends $`a \cdot p` to $`a` times the image of $`p` for every invariant $`a`. It is
+generally not multiplicative; the inclusion of the invariants, not the Reynolds operator, is the
+algebra map.
 
-The Reynolds operator is the averaging projection `Representation.averageMap` of the induced
-representation `Representation.symmetricAlgebra`; this file records the additional structure that
-the multiplication and the grading of `Sym M` give it. It is the basic tool of the nonmodular
-invariant theory of finite groups (Hilbert's finite generation argument, Molien's formula); its
-definition requires `#G` to be invertible in `R`.
+The Reynolds operator is the averaging projection {name}`Representation.averageMap` of the induced
+representation {name}`Representation.symmetricAlgebra`; this file records the additional structure
+that the multiplication and the grading of $`\operatorname{Sym} M` give it. It is the basic tool of
+the nonmodular invariant theory of finite groups (Hilbert's finite generation argument, Molien's
+formula); its definition requires $`\#G` to be invertible in $`R`.
 
 ## Main definitions
 
-* `Representation.symmetricAlgebraReynolds`: the Reynolds operator, as a linear map over the
-  invariant subalgebra from `Sym M` onto the invariant subalgebra.
+* {forward}`Representation.symmetricAlgebraReynolds`: the Reynolds operator, as a linear map over
+  the invariant subalgebra from $`\operatorname{Sym} M` onto the invariant subalgebra.
 
 ## Main results
 
-* `Representation.coe_symmetricAlgebraReynolds_eq_sum`: it is the normalized group sum.
-* `Representation.natCast_card_mul_coe_symmetricAlgebraReynolds`: `#G` times it is the trace.
-* `Representation.symmetricAlgebraReynolds_coe`: it restricts to the identity on invariants.
-* `Representation.prod_eq_sum_symmetricAlgebraReynolds_mul`: Fogarty's decomposition of a product
-  of `#G` elements as a combination of Reynolds images with lower-degree coefficients.
-* `Representation.symmetricAlgebraReynolds_coe_mul`: it is linear over the invariants.
-* `Representation.coe_symmetricAlgebraReynolds_mem_homogeneousSubmodule`: it preserves
+* {forward}`Representation.coe_symmetricAlgebraReynolds_eq_sum`: it is the normalized group sum.
+* {forward}`Representation.natCast_card_mul_coe_symmetricAlgebraReynolds`: $`\#G` times it is the
+  trace.
+* {forward}`Representation.symmetricAlgebraReynolds_coe`: it restricts to the identity on
+  invariants.
+* {forward}`Representation.prod_eq_sum_symmetricAlgebraReynolds_mul`: Fogarty's decomposition of a
+  product of $`\#G` elements as a combination of Reynolds images with lower-degree coefficients.
+* {forward}`Representation.symmetricAlgebraReynolds_coe_mul`: it is linear over the invariants.
+* {forward}`Representation.coe_symmetricAlgebraReynolds_mem_homogeneousSubmodule`: it preserves
   homogeneous degrees.
-* `Representation.symmetricAlgebraReynolds_map`: it is constant on orbits.
-* `Representation.coe_averageMap_symmetricAlgebraHomogeneous`: on each homogeneous component it is
-  the averaging projection of the representation on that component.
+* {forward}`Representation.symmetricAlgebraReynolds_map`: it is constant on orbits.
+* {forward}`Representation.coe_averageMap_symmetricAlgebraHomogeneous`: on each homogeneous
+  component it is the averaging projection of the representation on that component.
 
 ## References
 
-* L. Smith, *Polynomial Invariants of Finite Groups*, A K Peters (1995), Chapter 2.
-* J. Fogarty, *On Noether's bound for polynomial invariants of a finite group*, Electron. Res.
-  Announc. Amer. Math. Soc. **7** (2001), 5–7.
-* R. P. Stanley, *Invariants of finite groups and their applications to combinatorics*,
-  Bull. Amer. Math. Soc. (N.S.) **1** (1979), 475–511.
+* L. Smith, _Polynomial Invariants of Finite Groups_, A K Peters (1995), Chapter 2.
+* J. Fogarty, _On Noether's bound for polynomial invariants of a finite group_, Electron. Res.
+  Announc. Amer. Math. Soc. *7* (2001), 5–7.
+* R. P. Stanley, _Invariants of finite groups and their applications to combinatorics_,
+  Bull. Amer. Math. Soc. (N.S.) *1* (1979), 475–511.
 -/
 
 public section
@@ -63,9 +69,9 @@ namespace Representation
 variable {R G M : Type*} [CommRing R] [Group G] [AddCommMonoid M] [Module R M]
 variable (ρ : Representation R G M) [Fintype G] [Invertible (Fintype.card G : R)]
 
-/-- The **Reynolds operator** `p ↦ #G⁻¹ • ∑ g, g • p`, from `Sym M` onto the invariant subalgebra.
-It is linear over the invariant subalgebra and restricts to the identity on it, but it is
-generally not multiplicative. -/
+/-- The *Reynolds operator* $`p \mapsto \#G^{-1} \cdot \sum_{g} g \cdot p`, from {lean}`Sym M` onto
+the invariant subalgebra. It is linear over the invariant subalgebra and restricts to the identity
+on it, but it is generally not multiplicative. -/
 noncomputable def symmetricAlgebraReynolds :
     SymmetricAlgebra R M →ₗ[ρ.symmetricAlgebraInvariants] ρ.symmetricAlgebraInvariants where
   toFun p := ⟨ρ.symmetricAlgebra.averageMap p,
@@ -84,7 +90,8 @@ theorem coe_symmetricAlgebraReynolds (p : SymmetricAlgebra R M) :
     (ρ.symmetricAlgebraReynolds p : SymmetricAlgebra R M) = ρ.symmetricAlgebra.averageMap p :=
   (rfl)
 
-/-- The Reynolds operator is the normalized sum `#G⁻¹ • ∑ g, g • p` over the group. -/
+/-- The Reynolds operator is the normalized sum $`\#G^{-1} \cdot \sum_{g} g \cdot p` over the group.
+-/
 theorem coe_symmetricAlgebraReynolds_eq_sum (p : SymmetricAlgebra R M) :
     (ρ.symmetricAlgebraReynolds p : SymmetricAlgebra R M) =
       ⅟(Fintype.card G : R) • ∑ g : G, ρ.symmetricAlgebra g p :=
@@ -96,7 +103,7 @@ theorem coe_symmetricAlgebraReynolds_smul (r : R) (p : SymmetricAlgebra R M) :
       r • (ρ.symmetricAlgebraReynolds p : SymmetricAlgebra R M) :=
   map_smul ρ.symmetricAlgebra.averageMap r p
 
-/-- The trace `∑ g, g • p` is `#G` times the Reynolds image of `p`. -/
+/-- The trace $`\sum_{g} g \cdot p` is $`\#G` times the Reynolds image of {lean}`p`. -/
 theorem natCast_card_mul_coe_symmetricAlgebraReynolds (p : SymmetricAlgebra R M) :
     (Fintype.card G : SymmetricAlgebra R M) * ρ.symmetricAlgebraReynolds p =
       ∑ g : G, ρ.symmetricAlgebra g p := by
@@ -110,7 +117,7 @@ theorem symmetricAlgebraReynolds_coe (a : ρ.symmetricAlgebraInvariants) :
   Subtype.ext (ρ.symmetricAlgebra.averageMap_id a ((ρ.mem_symmetricAlgebraInvariants _).1
       a.property))
 
-/-- The Reynolds operator fixes every invariant element of `Sym M`. -/
+/-- The Reynolds operator fixes every invariant element of {lean}`Sym M`. -/
 theorem coe_symmetricAlgebraReynolds_of_mem {p : SymmetricAlgebra R M}
     (hp : p ∈ ρ.symmetricAlgebraInvariants) :
     (ρ.symmetricAlgebraReynolds p : SymmetricAlgebra R M) = p :=
@@ -137,10 +144,12 @@ theorem coe_symmetricAlgebraReynolds_mem_homogeneousSubmodule {n : ℕ}
     ρ.symmetricAlgebra_mem_homogeneousSubmodule g hp
 
 open Finset in
-/-- **Fogarty's decomposition.** A product of elements `b τ` of `Sym M` indexed by the group is
-the combination `∑ t ≠ ∅, -(-1) ^ #t * R(∏ τ ∈ t, τ⁻¹ • b τ) * ∏ τ ∉ t, b τ`, with `R` the Reynolds
-operator. This is Fogarty's identity `TauCeti.sum_powerset_mul_sum_smul_prod_eq_zero` divided by
-the invertible group order, its term `t = ∅` solved for. -/
+/-- *Fogarty's decomposition.* A product of elements $`b \tau` of {lean}`Sym M` indexed by the group
+is the combination
+$`\sum_{t \ne \emptyset} -(-1)^{\#t} \cdot R\left(\prod_{\tau \in t} \tau^{-1} \cdot b(\tau)\right) \cdot \prod_{\tau \notin t} b(\tau)`,
+with {lean}`R` the Reynolds operator. This is Fogarty's identity
+{name}`TauCeti.sum_powerset_mul_sum_smul_prod_eq_zero` divided by the invertible group order, its
+term $`t = \emptyset` solved for. -/
 theorem prod_eq_sum_symmetricAlgebraReynolds_mul [DecidableEq G]
     (b : G → SymmetricAlgebra R M) :
     ∏ τ, b τ = ∑ t ∈ (univ : Finset G).powerset.erase ∅,
@@ -176,8 +185,8 @@ theorem symmetricAlgebraReynolds_map (g : G) (p : SymmetricAlgebra R M) :
   rw [coe_symmetricAlgebraReynolds, coe_symmetricAlgebraReynolds, ← symmetricAlgebra_apply,
     ← LinearMap.comp_apply, averageMap_comp_ρ]
 
-/-- On the degree-`n` component, the Reynolds operator is the averaging projection of the
-degree-`n` representation `Representation.symmetricAlgebraHomogeneous`. -/
+/-- On the degree-{lean}`n` component, the Reynolds operator is the averaging projection of the
+degree-{lean}`n` representation {name}`Representation.symmetricAlgebraHomogeneous`. -/
 theorem coe_averageMap_symmetricAlgebraHomogeneous (n : ℕ) (p : homogeneousSubmodule R M n) :
     ((ρ.symmetricAlgebraHomogeneous n).averageMap p : SymmetricAlgebra R M) =
       ρ.symmetricAlgebraReynolds p := by

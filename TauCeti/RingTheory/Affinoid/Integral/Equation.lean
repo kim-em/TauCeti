@@ -14,45 +14,51 @@ import TauCeti.RingTheory.Affinoid.MaximumModulus
 import TauCeti.RingTheory.Affinoid.MinimalPolynomial
 import TauCeti.RingTheory.Affinoid.NoetherNormalization
 import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.UniqueFactorization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral equations attaining the spectral value
 
-Let `B` be an affinoid algebra which is integral over an affinoid algebra `A`, over a complete
-nonarchimedean field `K`. Every `f : B` satisfies a monic equation
-`f ^ d + ∑_{i < d} aᵢ f ^ i = 0` with `aᵢ ∈ A` whose coefficients are bounded by the supremum
-seminorm of `f`:
+Let $`B` be an affinoid algebra which is integral over an affinoid algebra $`A`, over a complete
+nonarchimedean field $`K`. Every $`f : B` satisfies a monic equation
+$`f^d + \sum_{i < d} a_i f^i = 0` with $`a_i \in A` whose coefficients are bounded by the supremum
+seminorm of $`f`:
 
-`|aᵢ|sup ≤ |f|sup ^ (d - i)` for every `i`.
+$`|a_i|\sup \le |f|\sup^{d - i}` for every $`i`.
 
 Combined with the reverse inequality valid for every monic equation,
-`TauCeti.IsAffinoidAlgebra.supSeminorm_le_iSup_coeff_rpow_of_eval_eq_zero`, such an equation
-attains the spectral value: `|f|sup = max_{i < d} |aᵢ|sup ^ (1 / (d - i))`. No injectivity,
-torsion-freeness or reducedness is assumed, and `A` need not be integrally closed, so the minimal
+{name}`TauCeti.IsAffinoidAlgebra.supSeminorm_le_iSup_coeff_rpow_of_eval_eq_zero`, such an equation
+attains the spectral value: $`|f|\sup = \max_{i < d} |a_i|\sup^{1 / (d - i)}`. No injectivity,
+torsion-freeness or reducedness is assumed, and $`A` need not be integrally closed, so the minimal
 polynomial is in general not such an equation.
 
-The equation is assembled from the minimal primes `𝔮` of `B`. Choose a Tate presentation
-`π : K⟨X₁, …, Xₙ⟩ → A`. The image of `K⟨X₁, …, Xₙ⟩` in the affinoid domain `B ⧸ 𝔮` admits a
-Noether normalisation `K⟨Y₁, …, Y_d⟩ → B ⧸ 𝔮` through a Gauss-norm-preserving map
-`ι : K⟨Y₁, …, Y_d⟩ → K⟨X₁, …, Xₙ⟩` (`AlgHom.exists_norm_eq_finite_injective_comp`). The minimal
-polynomial of the residue of `f` over this integrally closed Tate algebra has coefficients bounded
-by `|f|sup` (`TauCeti.IsAffinoidAlgebra.supSeminorm_eq_iSup_minpoly_coeff_rpow`), and `π ∘ ι`
-carries it to a monic polynomial over `A` with the same bounds, vanishing at `f` modulo `𝔮`.
-The product over all minimal primes vanishes at `f` modulo the nilradical, so a power of it
-vanishes at `f`, and the bounds pass to products and powers
-(`Polynomial.apply_coeff_prod_le_pow`, `Polynomial.apply_coeff_pow_le_pow`).
+The equation is assembled from the minimal primes $`\mathfrak{q}` of $`B`. Choose a Tate
+presentation $`\pi : K\langle X_1, \ldots, X_n\rangle \to A`. The image of
+$`K\langle X_1, \ldots, X_n\rangle` in the affinoid domain $`B / \mathfrak{q}` admits a Noether
+normalisation $`K\langle Y_1, \ldots, Y_d\rangle \to B / \mathfrak{q}` through a
+Gauss-norm-preserving map
+$`\iota : K\langle Y_1, \ldots, Y_d\rangle \to K\langle X_1, \ldots, X_n\rangle`
+({name}`AlgHom.exists_norm_eq_finite_injective_comp`). The minimal polynomial of the residue of $`f`
+over this integrally closed Tate algebra has coefficients bounded by $`|f|\sup`
+({name}`TauCeti.IsAffinoidAlgebra.supSeminorm_eq_iSup_minpoly_coeff_rpow`), and $`\pi \circ \iota`
+carries it to a monic polynomial over $`A` with the same bounds, vanishing at $`f` modulo
+$`\mathfrak{q}`. The product over all minimal primes vanishes at $`f` modulo the nilradical, so a
+power of it vanishes at $`f`, and the bounds pass to products and powers
+({name}`Polynomial.apply_coeff_prod_le_pow`, {name}`Polynomial.apply_coeff_pow_le_pow`).
 
 ## Main results
 
-* `TauCeti.IsAffinoidAlgebra.exists_monic_aeval_eq_zero_supSeminorm_coeff_le`: for `B` integral
-  over `A`, every `f : B` is a root of a monic polynomial over `A` with
-  `|aᵢ|sup ≤ |f|sup ^ (d - i)`.
-* `TauCeti.IsAffinoidAlgebra.exists_monic_aeval_eq_zero_supSeminorm_eq_iSup_coeff_rpow`: such an
-  equation attains the spectral value, `|f|sup = max_{i < d} |aᵢ|sup ^ (1 / (d - i))`.
+* {forward}`TauCeti.IsAffinoidAlgebra.exists_monic_aeval_eq_zero_supSeminorm_coeff_le`: for $`B`
+  integral over $`A`, every $`f : B` is a root of a monic polynomial over $`A` with
+  $`|a_i|\sup \le |f|\sup^{d - i}`.
+* {forward}`TauCeti.IsAffinoidAlgebra.exists_monic_aeval_eq_zero_supSeminorm_eq_iSup_coeff_rpow`:
+  such an equation attains the spectral value, $`|f|\sup = \max_{i < d} |a_i|\sup^{1 / (d - i)}`.
 
 ## References
 
-* [Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*][bosch-guntzer-remmert], §6.2.2,
+* {cite "bosch-guntzer-remmert"}[Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_], §6.2.2,
   Proposition 4.
 -/
 
@@ -68,8 +74,8 @@ variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [Complete
 
 local notation "Tate " σ:max => MvPowerSeries.IsRestricted.subring (R := K) (fun _ : σ ↦ 1)
 
-/-- Modulo a prime `𝔮` of `B`, an element `f` is a root of a monic polynomial over `A` whose
-coefficients satisfy `|aᵢ|sup ≤ |f|sup ^ (d - i)`. -/
+/-- Modulo a prime {lean}`𝔮` of {lean}`B`, an element {lean}`f` is a root of a monic polynomial over
+{lean}`A` whose coefficients satisfy $`|a_i|\sup \le |f|\sup^{d - i}`. -/
 private theorem exists_monic_aeval_mem_supSeminorm_coeff_le (hA : IsAffinoidAlgebra K A)
     (hB : IsAffinoidAlgebra K B) [Algebra.IsIntegral A B] (𝔮 : Ideal B) [𝔮.IsPrime] (f : B) :
     ∃ p : A[X], p.Monic ∧ aeval f p ∈ 𝔮 ∧
@@ -136,9 +142,10 @@ private theorem exists_monic_aeval_mem_supSeminorm_coeff_le (hA : IsAffinoidAlge
       _ = ‖p.coeff i‖ := by rw [MvPowerSeries.supSeminorm_eq_norm, hι]
       _ ≤ supSeminorm K f ^ (p.natDegree - i) := hcoeff i
 
-/-- **Integral equations bounded by the supremum seminorm.** Let `B` be an affinoid algebra
-integral over an affinoid algebra `A`. Every `f : B` is a root of a monic polynomial
-`p = X ^ d + ∑_{i < d} aᵢ X ^ i` over `A` with `|aᵢ|sup ≤ |f|sup ^ (d - i)` for every `i`. -/
+/-- *Integral equations bounded by the supremum seminorm.* Let {lean}`B` be an affinoid algebra
+integral over an affinoid algebra {lean}`A`. Every $`f : B` is a root of a monic polynomial
+$`p = X^d + \sum_{i < d} a_i X^i` over {lean}`A` with $`|a_i|\sup \le |f|\sup^{d - i}` for every
+$`i`. -/
 theorem exists_monic_aeval_eq_zero_supSeminorm_coeff_le (hA : IsAffinoidAlgebra K A)
     (hB : IsAffinoidAlgebra K B) [Algebra.IsIntegral A B] (f : B) :
     ∃ p : A[X], p.Monic ∧ aeval f p = 0 ∧
@@ -178,9 +185,10 @@ theorem exists_monic_aeval_eq_zero_supSeminorm_coeff_le (hA : IsAffinoidAlgebra 
   simpa only [coe_supRingSeminorm] using
     apply_coeff_pow_le_pow (apply_nonneg _) (map_mul_le_mul _) hf1 hna le_rfl hQc N i
 
-/-- **An integral equation attaining the spectral value.** Let `B` be an affinoid algebra
-integral over an affinoid algebra `A`. Every `f : B` is a root of a monic polynomial
-`p = X ^ d + ∑_{i < d} aᵢ X ^ i` over `A` with `|f|sup = max_{i < d} |aᵢ|sup ^ (1 / (d - i))`.
+/-- *An integral equation attaining the spectral value.* Let {lean}`B` be an affinoid algebra
+integral over an affinoid algebra {lean}`A`. Every $`f : B` is a root of a monic polynomial
+$`p = X^d + \sum_{i < d} a_i X^i` over {lean}`A` with
+$`|f|\sup = \max_{i < d} |a_i|\sup^{1 / (d - i)}`.
 -/
 theorem exists_monic_aeval_eq_zero_supSeminorm_eq_iSup_coeff_rpow (hA : IsAffinoidAlgebra K A)
     (hB : IsAffinoidAlgebra K B) [Algebra.IsIntegral A B] (f : B) :

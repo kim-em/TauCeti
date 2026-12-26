@@ -10,28 +10,32 @@ public import Mathlib.RingTheory.Flat.Basic
 public import Mathlib.RingTheory.TensorProduct.MvPolynomial
 import TauCeti.RingTheory.TensorProduct.Maps
 import TauCeti.RingTheory.TensorProduct.MvPolynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flat scalar extension of algebraically independent families
 
-When `S` is a flat `R`-algebra, algebraic independence of a family `y : ι → A` over `R` implies
-algebraic independence of `i ↦ (1 : S) ⊗ₜ[R] y i` in `S ⊗[R] A` over `S`
-(`AlgebraicIndependent.one_tmul`).
+When $`S` is a flat $`R`-algebra, algebraic independence of a family $`y : \iota \to A` over $`R`
+implies algebraic independence of $`i \mapsto 1 \otimes y(i)` in $`S \otimes_{R} A` over $`S`
+({forward}`AlgebraicIndependent.one_tmul`).
 
-If a set `s ⊆ A` is algebraically independent over `R`, then the subalgebra `Algebra.adjoin R s`
-is the polynomial ring over `R` in the variables `s`, so extending its scalars to an `R`-algebra `B`
-gives the polynomial ring over `B` in the same variables
-(`AlgebraicIndependent.adjoinTensorAlgEquiv`).
+If a set $`s \subseteq A` is algebraically independent over $`R`, then the subalgebra
+{name}`Algebra.adjoin` applied to $`R` and $`s` is the polynomial ring over $`R` in the variables
+$`s`, so extending its scalars to an $`R`-algebra $`B` gives the polynomial ring over $`B` in the
+same variables ({forward}`AlgebraicIndependent.adjoinTensorAlgEquiv`).
 
 ## Main results
 
-* `AlgebraicIndependent.one_tmul`: flat scalar extension preserves algebraic independence.
-* `AlgebraicIndependent.adjoinTensorAlgEquiv`: for an algebraically independent set `s`,
-  `Algebra.adjoin R s ⊗[R] B ≃ₐ[R] MvPolynomial s B`.
-* `AlgebraicIndependent.adjoinTensorAlgEquiv_tmul`,
-  `AlgebraicIndependent.adjoinTensorAlgEquiv_symm_X`,
-  `AlgebraicIndependent.adjoinTensorAlgEquiv_symm_C`: its values on pure tensors and the values of
-  its inverse on variables and constants.
+* {forward}`AlgebraicIndependent.one_tmul`: flat scalar extension preserves algebraic independence.
+* {forward}`AlgebraicIndependent.adjoinTensorAlgEquiv`: for an algebraically independent set $`s`,
+  an $`R`-algebra isomorphism
+  $`\operatorname{Algebra.adjoin}(R, s) \otimes_{R} B \simeq \operatorname{MvPolynomial}(s, B)`.
+* {forward}`AlgebraicIndependent.adjoinTensorAlgEquiv_tmul`,
+  {forward}`AlgebraicIndependent.adjoinTensorAlgEquiv_symm_X`,
+  {forward}`AlgebraicIndependent.adjoinTensorAlgEquiv_symm_C`: its values on pure tensors and the
+  values of its inverse on variables and constants.
 -/
 
 public section
@@ -40,8 +44,8 @@ open scoped TensorProduct
 
 namespace AlgebraicIndependent
 
-/-- Algebraic independence of `y : ι → A` over `R` is preserved upon extending scalars to any flat
-`R`-algebra `S`. -/
+/-- Algebraic independence of $`y : \iota \to A` over {lean}`R` is preserved upon extending scalars
+to any flat {lean}`R`-algebra {lean}`S`. -/
 theorem one_tmul {ι R A : Type*} (S : Type*) [CommRing R] [CommRing S] [Algebra R S]
     [Module.Flat R S] [CommRing A] [Algebra R A] {y : ι → A} (hy : AlgebraicIndependent R y) :
     AlgebraicIndependent S fun i ↦ (1 : S) ⊗ₜ[R] y i := by
@@ -57,8 +61,9 @@ theorem one_tmul {ι R A : Type*} (S : Type*) [CommRing R] [CommRing S] [Algebra
     MvPolynomial.aeval_one_tmul_eq_map_algebraTensorAlgEquiv_symm] at hpq
   exact (MvPolynomial.algebraTensorAlgEquiv R S).symm.injective (hinj hpq)
 
-/-- If the set `s` is algebraically independent over `R`, then tensoring the subalgebra
-`Algebra.adjoin R s` with an `R`-algebra `B` gives the polynomial ring `MvPolynomial s B`. -/
+/-- If the set {lean}`s` is algebraically independent over {lean}`R`, then tensoring the subalgebra
+{lean}`Algebra.adjoin R s` with an {lean}`R`-algebra {lean}`B` gives the polynomial ring
+{lean}`MvPolynomial s B`. -/
 noncomputable def adjoinTensorAlgEquiv {R A : Type*} [CommRing R] [CommRing A] [Algebra R A]
     {s : Set A} (hs : AlgebraicIndependent R ((↑) : s → A)) (B : Type*) [CommRing B]
     [Algebra R B] : Algebra.adjoin R s ⊗[R] B ≃ₐ[R] MvPolynomial s B :=
@@ -73,15 +78,15 @@ section adjoinTensorAlgEquiv
 variable {R A : Type*} [CommRing R] [CommRing A] [Algebra R A] {s : Set A}
   (hs : AlgebraicIndependent R ((↑) : s → A)) {B : Type*} [CommRing B] [Algebra R B]
 
-/-- `adjoinTensorAlgEquiv` sends `x ⊗ₜ b` to `b` times the polynomial over `R` representing `x`,
-with coefficients mapped into `B`. -/
+/-- {name}`adjoinTensorAlgEquiv` sends $`x \otimes b` to {lean}`b` times the polynomial over
+{lean}`R` representing {lean}`x`, with coefficients mapped into {lean}`B`. -/
 theorem adjoinTensorAlgEquiv_tmul (x : Algebra.adjoin R s) (b : B) :
     hs.adjoinTensorAlgEquiv B (x ⊗ₜ b) =
       b • MvPolynomial.map (algebraMap R B)
         (hs.repr (Subalgebra.equivOfEq _ _ (by rw [Subtype.range_coe]) x)) := by
   simp [adjoinTensorAlgEquiv, repr]
 
-/-- The inverse of `adjoinTensorAlgEquiv` sends the variable `X i` to `i ⊗ₜ 1`. -/
+/-- The inverse of {name}`adjoinTensorAlgEquiv` sends the variable $`X(i)` to $`i \otimes 1`. -/
 @[simp]
 theorem adjoinTensorAlgEquiv_symm_X (i : s) :
     (hs.adjoinTensorAlgEquiv B).symm (MvPolynomial.X i) =
@@ -92,7 +97,8 @@ theorem adjoinTensorAlgEquiv_symm_X (i : s) :
   rw [(AlgEquiv.symm_apply_eq (y := MvPolynomial.X i) _).2 (Subtype.ext (by simp)),
     MvPolynomial.map_X]
 
-/-- The inverse of `adjoinTensorAlgEquiv` sends the constant `C b` to `1 ⊗ₜ b`. -/
+/-- The inverse of {name}`adjoinTensorAlgEquiv` sends the constant {lean}`MvPolynomial.C b` to
+$`1 \otimes b`. -/
 @[simp]
 theorem adjoinTensorAlgEquiv_symm_C (b : B) :
     (hs.adjoinTensorAlgEquiv B).symm (MvPolynomial.C b) = 1 ⊗ₜ b := by

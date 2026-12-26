@@ -7,12 +7,14 @@ module
 
 public import TauCeti.RingTheory.Affinoid.Subdomain.Rational.Basic
 
+set_option doc.verso true
+
 /-!
 # Standard rational covers of classical affinoid spectra
 
-For a finite tuple `g`, the standard rational domains `R(g/gᵢ)` cover precisely the points
-where at least one `gᵢ` is nonzero. Consequently they cover an affinoid spectrum if and only
-if the entries of `g` generate the unit ideal. This gives finite covers by the rational
+For a finite tuple $`g`, the standard rational domains $`R(g/g_i)` cover precisely the points
+where at least one $`g_i` is nonzero. Consequently they cover an affinoid spectrum if and only
+if the entries of $`g` generate the unit ideal. This gives finite covers by the rational
 fraction algebras, not merely inequalities between point norms.
 
 The empty tuple is allowed: its domains cover exactly when the algebra is the zero ring.
@@ -22,7 +24,7 @@ denominator one, even over the coefficient field.
 
 ## References
 
-* Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*, §§7.2.3 and 8.2.
+* Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_, §§7.2.3 and 8.2.
 -/
 
 public section
@@ -32,7 +34,7 @@ namespace TauCeti
 variable {K : Type*} [NontriviallyNormedField K]
     {A : Type*} [CommRing A] [Algebra K A] {n : ℕ}
 
-/-- A point belongs to a standard rational domain for `g` exactly when some entry of `g`
+/-- A point belongs to a standard rational domain for {lean}`g` exactly when some entry of {lean}`g`
 has nonzero value there. This includes the empty tuple. -/
 @[simp↓]
 theorem mem_iUnion_rationalDomain_self (g : Fin n → A) (x : MaximalSpectrum A) :
@@ -53,8 +55,8 @@ namespace IsAffinoidAlgebra
 
 variable [IsUltrametricDist K] [CompleteSpace K]
 
-/-- **Standard rational-cover criterion.** The domains `R(g/gᵢ)` cover the classical spectrum
-of an affinoid algebra exactly when the entries of `g` generate the unit ideal. No
+/-- *Standard rational-cover criterion.* The domains $`R(g/g_i)` cover the classical spectrum
+of an affinoid algebra exactly when the entries of {lean}`g` generate the unit ideal. No
 nontriviality assumption on the algebra or nonemptiness assumption on the tuple is needed. -/
 theorem iUnion_rationalDomain_self_eq_univ_iff (hA : IsAffinoidAlgebra K A) (g : Fin n → A) :
     (⋃ i, rationalDomain K (g i) g) = Set.univ ↔ Ideal.span (Set.range g) = ⊤ := by

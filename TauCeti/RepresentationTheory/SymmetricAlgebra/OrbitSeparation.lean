@@ -8,43 +8,49 @@ module
 public import TauCeti.RepresentationTheory.SymmetricAlgebra.Basic
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import TauCeti.RingTheory.Invariant.OrbitSeparation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant polynomials of a finite linear group separate orbits
 
-Let a finite group `G` act linearly on a vector space `V` over a field `K` through a
-representation `ρ`, and so on the polynomial functions `Sym(V*)` through the contragredient
-representation `ρ.dual`. A vector `v : V` defines the evaluation
-`SymmetricAlgebra.lift (Module.Dual.eval K V v) : Sym(V*) →ₐ[K] K`, which sends a linear form `φ`
-to `φ v`. Translating a polynomial by `g` corresponds to evaluating at `ρ g⁻¹ v`.
+Let a finite group $`G` act linearly on a vector space $`V` over a field $`K` through a
+representation $`\rho`, and so on the polynomial functions $`\operatorname{Sym}(V^*)` through the
+contragredient representation $`\rho^*`. A vector $`v : V` defines the evaluation, the
+$`K`-algebra homomorphism $`\operatorname{Sym}(V^*) \to_{K} K` obtained by applying
+{name}`SymmetricAlgebra.lift` to {name}`Module.Dual.eval` at $`v`, which sends a linear form
+$`\varphi` to $`\varphi v`. Translating a polynomial by $`g` corresponds to evaluating at
+$`\rho g^{-1} v`.
 
-The invariant polynomials `Sym(V*)^G` separate the orbits of `G` on `V`: two vectors have the same
-value on every invariant exactly when they lie in the same orbit, and vectors in distinct orbits
-are separated by an invariant with values `0` and `1`. This is the specialization of
-`FixedPoints.forall_mem_subalgebra_eq_iff` to evaluations at vectors; it needs neither
-finite-dimensionality nor any hypothesis on the characteristic of `K`.
+The invariant polynomials $`\operatorname{Sym}(V^*)^G` separate the orbits of $`G` on $`V`: two
+vectors have the same value on every invariant exactly when they lie in the same orbit, and vectors
+in distinct orbits are separated by an invariant with values $`0` and $`1`. This is the
+specialization of {name}`FixedPoints.forall_mem_subalgebra_eq_iff` to evaluations at vectors; it
+needs neither finite-dimensionality nor any hypothesis on the characteristic of $`K`.
 
-Since the orbit of `0` is `{0}`, the only vector at which every homogeneous invariant of positive
-degree vanishes is `0`. Geometrically, the fibre of the quotient map `V → V/G` over the vertex,
-the point cut out by the invariants of positive degree, consists of the origin alone. Over an
-algebraically closed field the Nullstellensatz turns this into the equality of the radical of the
-Hilbert ideal `Sym(V*)^G₊ · Sym(V*)` with the ideal of positive-degree elements, which is how the
-dimension of the invariant ring at its vertex is compared with that of `Sym(V*)`.
+Since the orbit of $`0` is $`\{0\}`, the only vector at which every homogeneous invariant of
+positive degree vanishes is $`0`. Geometrically, the fibre of the quotient map $`V \to V/G` over the
+vertex, the point cut out by the invariants of positive degree, consists of the origin alone. Over
+an algebraically closed field the Nullstellensatz turns this into the equality of the radical of the
+Hilbert ideal $`\operatorname{Sym}(V^*)^G_+ \cdot \operatorname{Sym}(V^*)` with the ideal of
+positive-degree elements, which is how the dimension of the invariant ring at its vertex is compared
+with that of $`\operatorname{Sym}(V^*)`.
 
 ## Main results
 
-* `Representation.lift_eval_symmetricAlgebra_dual`: evaluating a translate at `v` is evaluating at
-  `ρ g⁻¹ v`.
-* `Representation.exists_mem_symmetricAlgebraInvariants_lift_eval_eq_zero_and_eq_one`: vectors
-  in distinct orbits are separated by an invariant with values `0` and `1`.
-* `Representation.forall_mem_symmetricAlgebraInvariants_lift_eval_eq_iff`: two vectors agree on
-  every invariant exactly when they lie in the same orbit.
-* `Representation.forall_homogeneous_mem_symmetricAlgebraInvariants_lift_eval_eq_zero_iff`: every
-  homogeneous invariant of positive degree vanishes at `v` exactly when `v = 0`.
+* {forward}`Representation.lift_eval_symmetricAlgebra_dual`: evaluating a translate at $`v` is
+  evaluating at $`\rho g^{-1} v`.
+* {forward}`Representation.exists_mem_symmetricAlgebraInvariants_lift_eval_eq_zero_and_eq_one`:
+  vectors in distinct orbits are separated by an invariant with values $`0` and $`1`.
+* {forward}`Representation.forall_mem_symmetricAlgebraInvariants_lift_eval_eq_iff`: two vectors
+  agree on every invariant exactly when they lie in the same orbit.
+* {forward}`Representation.forall_homogeneous_mem_symmetricAlgebraInvariants_lift_eval_eq_zero_iff`:
+  every homogeneous invariant of positive degree vanishes at $`v` exactly when $`v = 0`.
 
 ## References
 
-* H. Derksen, G. Kemper, *Computational Invariant Theory*, Springer (2002), Chapter 2.
+* H. Derksen, G. Kemper, _Computational Invariant Theory_, Springer (2002), Chapter 2.
 -/
 
 public section
@@ -58,8 +64,8 @@ section CommSemiring
 variable {K G V : Type*} [CommSemiring K] [Group G] [AddCommMonoid V] [Module K V]
 variable (ρ : Representation K G V)
 
-/-- Evaluating the translate by `g` of a polynomial function at `v` is evaluating the polynomial
-function at `ρ g⁻¹ v`. -/
+/-- Evaluating the translate by {lean}`g` of a polynomial function at {lean}`v` is evaluating the
+polynomial function at {lean}`ρ g⁻¹ v`. -/
 theorem lift_eval_symmetricAlgebra_dual (g : G) (v : V)
     (p : SymmetricAlgebra K (Module.Dual K V)) :
     SymmetricAlgebra.lift (Module.Dual.eval K V v) (ρ.dual.symmetricAlgebra g p) =
@@ -74,8 +80,8 @@ section Field
 variable {K G V : Type*} [Field K] [Group G] [Finite G] [AddCommGroup V] [Module K V]
 variable (ρ : Representation K G V)
 
-/-- **Invariant polynomials separate orbits.** If `w` is not in the orbit of `v`, then some
-invariant polynomial function takes the value `0` at `v` and `1` at `w`. -/
+/-- *Invariant polynomials separate orbits.* If {lean}`w` is not in the orbit of {lean}`v`, then
+some invariant polynomial function takes the value $`0` at {lean}`v` and $`1` at {lean}`w`. -/
 theorem exists_mem_symmetricAlgebraInvariants_lift_eval_eq_zero_and_eq_one {v w : V}
     (h : ∀ g : G, ρ g v ≠ w) :
     ∃ p ∈ ρ.dual.symmetricAlgebraInvariants,
@@ -92,7 +98,7 @@ theorem exists_mem_symmetricAlgebraInvariants_lift_eval_eq_zero_and_eq_one {v w 
     lift_eval_symmetricAlgebra_dual] at this
   simpa using this
 
-/-- **Invariant polynomials detect orbits.** Two vectors have the same value on every invariant
+/-- *Invariant polynomials detect orbits.* Two vectors have the same value on every invariant
 polynomial function exactly when they lie in the same orbit. -/
 theorem forall_mem_symmetricAlgebraInvariants_lift_eval_eq_iff {v w : V} :
     (∀ p ∈ ρ.dual.symmetricAlgebraInvariants,
@@ -109,8 +115,8 @@ theorem forall_mem_symmetricAlgebraInvariants_lift_eval_eq_iff {v w : V} :
     have := ρ.lift_eval_symmetricAlgebra_dual g (ρ g v) p
     rwa [inv_self_apply, (ρ.dual.mem_symmetricAlgebraInvariants p).1 hp g, eq_comm] at this
 
-/-- **The fibre over the vertex is the origin.** Every homogeneous invariant polynomial function
-of positive degree vanishes at `v` exactly when `v = 0`. -/
+/-- *The fibre over the vertex is the origin.* Every homogeneous invariant polynomial function
+of positive degree vanishes at {lean}`v` exactly when $`v = 0`. -/
 theorem forall_homogeneous_mem_symmetricAlgebraInvariants_lift_eval_eq_zero_iff {v : V} :
     (∀ n, 0 < n → ∀ p ∈ ρ.dual.symmetricAlgebraInvariants,
         p ∈ homogeneousSubmodule K (Module.Dual K V) n →

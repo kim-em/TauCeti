@@ -9,41 +9,51 @@ public import TauCeti.RepresentationTheory.WeilDeligne.Special
 public import TauCeti.LinearAlgebra.Determinant.TensorProduct
 public import TauCeti.RepresentationTheory.Charpoly
 import TauCeti.LinearAlgebra.Determinant.Lmul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Determinants of raw Weil–Deligne parameters
 
-For a raw Weil–Deligne parameter `(V, r, N)` (`TauCeti.WeilDeligneParameter`) this file constructs
+For a raw Weil–Deligne parameter $`(V, r, N)` ({name}`TauCeti.WeilDeligneParameter`) this file
+constructs
 
-* the **rank-one parameter** `(E, χ, 0)` of a character `χ : W →* Eˣ` with open kernel
-  (`TauCeti.WeilDeligneParameter.ofCharacter`);
-* the **determinant character** `w ↦ det r(w)` (`TauCeti.WeilDeligneParameter.detChar`) and the
-  **determinant** `det D = (E, det r, 0)` (`TauCeti.WeilDeligneParameter.det`).
+* the *rank-one parameter* $`(E, \chi, 0)` of a character $`\chi` (a monoid homomorphism from $`W`
+  to $`E^\times`) with open kernel ({forward}`TauCeti.WeilDeligneParameter.ofCharacter`);
+* the *determinant character* $`w \mapsto \det r(w)`
+  ({forward}`TauCeti.WeilDeligneParameter.detChar`) and the *determinant* $`\det D = (E, \det r, 0)`
+  ({forward}`TauCeti.WeilDeligneParameter.det`).
 
 The determinant has zero monodromy, since a nilpotent endomorphism of a line is zero. For
 finite-dimensional spaces it is an isomorphism invariant, multiplicative on direct sums, sends a
-twist by `χ` to `χ ^ dim V · det`, a dual to the inverse character and a tensor product to
-`det r ^ dim V' · det r' ^ dim V`. The determinant of `Sp(n)` is `ω ^ (n (n - 1) / 2)`; in
-particular `det Sp(2) = ω`.
+twist by $`\chi` to $`\chi^{\dim V} \cdot \det`, a dual to the inverse character and a tensor
+product to $`\det r^{\dim V'} \cdot \det r'^{\dim V}`. The determinant of $`\operatorname{Sp}(n)` is
+$`\omega^{n (n - 1) / 2}`; in particular $`\det \operatorname{Sp}(2) = \omega`.
 
 ## Main definitions
 
-* `TauCeti.WeilDeligneParameter.ofCharacter`: the rank-one parameter of a character.
-* `TauCeti.WeilDeligneParameter.detChar`, `TauCeti.WeilDeligneParameter.det`: the determinant.
+* {forward}`TauCeti.WeilDeligneParameter.ofCharacter`: the rank-one parameter of a character.
+* {forward}`TauCeti.WeilDeligneParameter.detChar`, {forward}`TauCeti.WeilDeligneParameter.det`: the
+  determinant.
 
 ## Main results
 
-* `TauCeti.WeilDeligneParameter.Iso.det_eq`: isomorphic parameters have equal determinants.
-* `TauCeti.WeilDeligneParameter.detChar_ofCharacter`: a rank-one parameter is its own
+* {forward}`TauCeti.WeilDeligneParameter.Iso.det_eq`: isomorphic parameters have equal determinants.
+* {forward}`TauCeti.WeilDeligneParameter.detChar_ofCharacter`: a rank-one parameter is its own
   determinant.
-* `TauCeti.WeilDeligneParameter.detChar_prod`, `detChar_twist`, `detChar_dual`, `detChar_tensor`:
-  determinants of the operations.
-* `TauCeti.WeilDeligneParameter.detChar_special`, `TauCeti.WeilDeligneParameter.det_special_two`:
-  `det Sp(n) = ω ^ (n (n - 1) / 2)` and `det Sp(2) = ω`.
+* {forward}`TauCeti.WeilDeligneParameter.detChar_prod`,
+  {forward (full := TauCeti.WeilDeligneParameter.detChar_twist)}`detChar_twist`,
+  {forward (full := TauCeti.WeilDeligneParameter.detChar_dual)}`detChar_dual`,
+  {forward (full := TauCeti.WeilDeligneParameter.detChar_tensor)}`detChar_tensor`: determinants of
+  the operations.
+* {forward}`TauCeti.WeilDeligneParameter.detChar_special`,
+  {forward}`TauCeti.WeilDeligneParameter.det_special_two`:
+  $`\det \operatorname{Sp}(n) = \omega^{n (n - 1) / 2}` and $`\det \operatorname{Sp}(2) = \omega`.
 
 ## References
 
-* P. Deligne, *Les constantes des équations fonctionnelles des fonctions L*, in *Modular functions
+* P. Deligne, _Les constantes des équations fonctionnelles des fonctions L_, in *Modular functions
   of one variable II*, Lecture Notes in Math. 349 (1973), §8.4.1, p. 568, and the proof of §8.4.3,
   p. 569.
 -/
@@ -64,8 +74,8 @@ variable {E W V V' : Type*} [Field E] [Group W] [TopologicalSpace W] [AddCommGro
 /-! ### Rank-one parameters -/
 
 variable (deg q) in
-/-- The **rank-one parameter** `(E, χ, 0)` of a character `χ : W →* Eˣ` with open kernel:
-`w` acts on the line `E` by multiplication by `χ(w)`, and the monodromy is zero. -/
+/-- The *rank-one parameter* $`(E, \chi, 0)` of a character {lean}`χ : W →* Eˣ` with open kernel:
+$`w` acts on the line {lean}`E` by multiplication by $`\chi(w)`, and the monodromy is zero. -/
 def ofCharacter (χ : W →* Eˣ) (hχ : IsOpen (χ.ker : Set W)) :
     WeilDeligneParameter E W E deg q where
   r := (Algebra.lmul E E).toMonoidHom.comp ((Units.coeHom E).comp χ)
@@ -89,7 +99,7 @@ theorem ofCharacter_N : (ofCharacter deg q χ hχ).N = 0 :=
 
 /-! ### Determinant characters -/
 
-/-- The **determinant character** `w ↦ det r(w)` of a raw Weil–Deligne parameter. -/
+/-- The *determinant character* $`w \mapsto \det r(w)` of a raw Weil–Deligne parameter. -/
 def detChar (D : WeilDeligneParameter E W V deg q) : W →* Eˣ :=
   D.r.detChar
 
@@ -111,7 +121,7 @@ theorem ker_le_ker_detChar (D : WeilDeligneParameter E W V deg q) : D.r.ker ≤ 
     ext
     simp [hw]
 
-/-- The determinant character of the rank-one parameter of `χ` is `χ`. -/
+/-- The determinant character of the rank-one parameter of {lean}`χ` is {lean}`χ`. -/
 @[simp]
 theorem detChar_ofCharacter : (ofCharacter deg q χ hχ).detChar = χ := by
   ext w
@@ -145,7 +155,7 @@ theorem detChar_dual [FiniteDimensional E V] (D : WeilDeligneParameter E W V deg
   rw [MonoidHom.inv_apply, ← map_inv]
   simp [Representation.dual_apply, ← LinearMap.dualMap_def, LinearMap.det_dualMap, -map_inv]
 
-/-- The determinant of `Sp(n)` is `ω ^ (n (n - 1) / 2)`. -/
+/-- The determinant of $`\operatorname{Sp}(n)` is $`\omega^{n (n - 1) / 2}`. -/
 @[simp]
 theorem detChar_special (hdeg : Continuous deg) (hq : (q : E) ≠ 0) (n : ℕ) :
     (special q n hdeg hq).detChar = omega deg hq ^ (n * (n - 1) / 2) := by
@@ -160,7 +170,7 @@ section Determinant
 
 variable [SeparatelyContinuousMul W]
 
-/-- The **determinant** `(E, det r, 0)` of a raw Weil–Deligne parameter. -/
+/-- The *determinant* $`(E, \det r, 0)` of a raw Weil–Deligne parameter. -/
 def det (D : WeilDeligneParameter E W V deg q) : WeilDeligneParameter E W E deg q :=
   ofCharacter deg q D.detChar (Subgroup.isOpen_mono D.ker_le_ker_detChar D.isOpen_ker)
 
@@ -185,7 +195,8 @@ theorem det_eq_det_of_detChar_eq {D : WeilDeligneParameter E W V deg q}
   unfold det
   congr 1
 
-/-- The determinant of a parameter with character `χ` is the rank-one parameter of `χ`. -/
+/-- The determinant of a parameter with character {lean}`χ` is the rank-one parameter of {lean}`χ`.
+-/
 theorem det_eq_ofCharacter {D : WeilDeligneParameter E W V deg q} (h : D.detChar = χ) :
     D.det = ofCharacter deg q χ hχ := by
   subst h
@@ -196,14 +207,14 @@ theorem Iso.det_eq {D : WeilDeligneParameter E W V deg q}
     {D' : WeilDeligneParameter E W V' deg q} (f : Iso D D') : D.det = D'.det :=
   det_eq_det_of_detChar_eq f.detChar_eq
 
-/-- The determinant of a twist by `χ` is `χ ^ dim V · det`. -/
+/-- The determinant of a twist by {lean}`χ` is $`\chi^{\dim V} \cdot \det`. -/
 @[simp]
 theorem detChar_twist (D : WeilDeligneParameter E W V deg q) :
     (D.twist χ hχ).detChar = χ ^ finrank E V * D.detChar := by
   ext w
   simp [twist_r, Representation.charTwist_apply, LinearMap.det_smul]
 
-/-- The determinant of a tensor product is `det r ^ dim V' · det r' ^ dim V`. -/
+/-- The determinant of a tensor product is $`\det r^{\dim V'} \cdot \det r'^{\dim V}`. -/
 @[simp]
 theorem detChar_tensor [FiniteDimensional E V] [FiniteDimensional E V']
     (D : WeilDeligneParameter E W V deg q) (D' : WeilDeligneParameter E W V' deg q) :
@@ -211,7 +222,7 @@ theorem detChar_tensor [FiniteDimensional E V] [FiniteDimensional E V']
   ext w
   simp [tensor_r, Representation.tprod_apply, LinearMap.det_tensorProductMap]
 
-/-- **`det Sp(2) = ω`** (Deligne 1973, proof of §8.4.3, p. 569). -/
+/-- *$`\det \operatorname{Sp}(2) = \omega`* (Deligne 1973, proof of §8.4.3, p. 569). -/
 theorem det_special_two (hdeg : Continuous deg) (hq : (q : E) ≠ 0) :
     (special q 2 hdeg hq).det = ofCharacter deg q (omega deg hq) (isOpen_ker_omega hdeg hq) :=
   det_eq_ofCharacter (by rw [detChar_special]; exact pow_one (omega deg hq))

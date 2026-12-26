@@ -14,28 +14,35 @@ set_option doc.verso true
 /-!
 # Spreading of projected translates from a second moment
 
-Let a finite group act unitarily on `T` (a monoid suffices for the comparison lemma), let `p` be an
-intertwining symmetric projection of `T`, and let `P : V → T` be linear. The second-moment bound
-`isSpread_of_sum_sq_frobenius_le` is stated for a map `Q : S → T` on an inner product space `S` and
-for the orthogonal projection onto a subspace commuting with the action. Here it is transported to
-the normalized projected translates `p.normalizedProjectedTranslate P c` of the original source `V`,
-at any nonzero scale `c`: the estimates are made for `Q = a • P ∘ e⁻¹`, with `e : V ≃ S` a choice of
-coordinates and `a` a normalization; changes of source coordinates and nonzero rescalings preserve
-the preimage dimensions.
+Let a finite group act unitarily on $`T` (a monoid suffices for the comparison lemma), let $`p` be
+an intertwining symmetric projection of $`T`, and let $`P : V \to T` be linear. The second-moment
+bound {name}`TauCeti.isSpread_of_sum_sq_frobenius_le` is stated for a map $`Q : S \to T` on an
+inner product space $`S` and for the orthogonal projection onto a subspace commuting with the
+action. Here it is transported to the normalized projected translates
+{name}`Representation.IntertwiningMap.normalizedProjectedTranslate` of $`p`, $`P` and $`c` on the
+original source $`V`, at any nonzero scale $`c`: the estimates are made for
+$`Q = a \cdot P \circ e^{-1}`, with $`e : V \simeq S` a choice of coordinates and $`a` a
+normalization; changes of source coordinates and nonzero rescalings preserve the preimage
+dimensions.
 
 ## Main results
 
-* `Representation.IntertwiningMap.normalizedProjectedTranslate_eq_orthogonalProjectionOnto_comp`:
+* {forward}`Representation.IntertwiningMap.normalizedProjectedTranslate_eq_orthogonalProjectionOnto_comp`:
   the normalized projected translates as orthogonal projections of translates.
-* `Representation.IntertwiningMap.isSpread_normalizedProjectedTranslate_of_isNearIsometry`: a
-  near isometry with error `ε` and moment excess `ε` give spreading with error `3ε/2`.
+* {forward}`Representation.IntertwiningMap.isSpread_normalizedProjectedTranslate_of_isNearIsometry`:
+  a near isometry with error $`\varepsilon` and moment excess $`\varepsilon` give spreading with
+  error $`3\varepsilon/2`.
 
 ## Provenance
 
-The estimates are those of `New.Data.isSpread_goodPoincare` in
-`New/Spanning/SecondMoment/SpanningTheorem.lean` of
-\[grh-lean at `72fead1`](https://github.com/lsernau/grh-lean) (Apache 2.0, Copyright 2026
-Anthropic, PBC). This file ports TauCetiProject/TauCeti#50604 by sqrt-of-2.
+The estimates are those of [`New.Data.isSpread_goodPoincare`][SpanningTheorem-339] in
+[New/Spanning/SecondMoment/SpanningTheorem.lean][SpanningTheorem] of
+[grh-lean](https://github.com/lsernau/grh-lean) at commit [72fead1][grh-lean-72fead1] (Apache 2.0,
+Copyright 2026 Anthropic, PBC). This file ports TauCetiProject/TauCeti#50604 by sqrt-of-2.
+
+[SpanningTheorem-339]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/SecondMoment/SpanningTheorem.lean#L339
+[grh-lean-72fead1]: https://github.com/lsernau/grh-lean/commit/72fead102f663d5c7a407964a13dc0cf9d977207
+[SpanningTheorem]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/SecondMoment/SpanningTheorem.lean
 -/
 
 public section

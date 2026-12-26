@@ -7,13 +7,16 @@ module
 
 public import TauCeti.RingTheory.Affinoid.Pushout.Basic
 
+set_option doc.verso true
+
 /-!
 # Quotients of affinoid pushouts
 
-Let `B = A⟨X⟩ / I`, `C = A⟨Y⟩ / J`, and `P = A⟨X,Y⟩ / (I,J)`.
-For ideals `L ⊆ B` and `M ⊆ C`, the pushout of the quotient factors is
+Let $`B = A\langle X\rangle / I`, $`C = A\langle Y\rangle / J`, and
+$`P = A\langle X,Y\rangle / (I,J)`. For ideals $`L \subseteq B` and $`M \subseteq C`, the pushout of
+the quotient factors is
 
-`P / (L P + M P) ≃ A⟨X,Y⟩ / (preimage L, preimage M)`.
+$`P / (L(P) + M(P)) \simeq A\langle X, Y\rangle / (\operatorname{preimage}(L), \operatorname{preimage}(M))`.
 
 The comparison preserves both structure maps and is a homeomorphism for the quotient
 topologies. In particular, taking quotients of the factors induces a surjection of affinoid
@@ -25,7 +28,7 @@ We use Mathlib's third isomorphism theorem rather than constructing new quotient
 
 ## References
 
-* [Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*][bosch-guntzer-remmert], §6.1.1.
+* {cite "bosch-guntzer-remmert"}[Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_], §6.1.1.
 -/
 
 public section
@@ -62,7 +65,7 @@ theorem map_pushoutIdeal_comap_quotient :
 
 /-- Quotienting the factors of an affinoid pushout is the same as quotienting the pushout
 by the sum of the extended ideals. The target is the restricted-series presentation of the
-pushout of `B / L` and `C / M`. -/
+pushout of $`B / L` and $`C / M`. -/
 noncomputable def quotientEquiv :
     (AffinoidPushout I J ⧸
         (L.map (RingHomClass.toRingHom (inl I J)) ⊔ M.map (RingHomClass.toRingHom (inr I J)))) ≃ₐ[A]

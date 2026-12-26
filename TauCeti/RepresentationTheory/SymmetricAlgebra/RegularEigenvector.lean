@@ -9,26 +9,28 @@ public import TauCeti.LinearAlgebra.Charpoly.Dual
 public import TauCeti.LinearAlgebra.SymmetricAlgebra.Derivation.RegularEigenvector
 public import TauCeti.RepresentationTheory.SymmetricAlgebra.Basic
 
+set_option doc.verso true
+
 /-!
 # Invariant degrees and regular eigenvectors
 
-Let `g` act on `V` with eigenvector `v` and unit eigenvalue `c`. If homogeneous invariant
-polynomial functions `f i` have nonzero Jacobian at `v`, then the characteristic polynomial
-of `g` is `∏ᵢ (X - c⁻¹ ^ (d i - 1))`, where `d i` are their degrees. Thus the degree list
+Let $`g` act on $`V` with eigenvector $`v` and unit eigenvalue $`c`. If homogeneous invariant
+polynomial functions $`f_i` have nonzero Jacobian at $`v`, then the characteristic polynomial
+of $`g` is $`\prod_i (X - c^{-1})^{d(i) - 1}`, where $`d(i)` are their degrees. Thus the degree list
 computes all eigenvalues, with multiplicity, not merely a set of possible eigenvalues.
 
-The polynomial functions are `Sym(V*)` with the contragredient action. The inverse in the
-formula is essential: choosing a regular eigenvector of eigenvalue `ζ⁻¹` gives the familiar
-eigenvalues `ζ ^ (d i - 1)`. No finite-group, reflection-generation, or characteristic-zero
-hypothesis is needed for this differential calculation, which works over any domain on a
-finite free module. Existence of the eigenvector and nonvanishing of the Jacobian at it are
-separate geometric questions.
+The polynomial functions are $`\operatorname{Sym}(V^*)` with the contragredient action. The inverse
+in the formula is essential: choosing a regular eigenvector of eigenvalue $`\zeta^{-1}` gives the
+familiar eigenvalues $`\zeta^{d i - 1}`. No finite-group, reflection-generation, or
+characteristic-zero hypothesis is needed for this differential calculation, which works over any
+domain on a finite free module. Existence of the eigenvector and nonvanishing of the Jacobian at it
+are separate geometric questions.
 
 ## References
 
-* T. A. Springer, *Regular elements of finite reflection groups*, Invent. Math. 25 (1974),
+* T. A. Springer, _Regular elements of finite reflection groups_, Invent. Math. 25 (1974),
   159–198, §4.
-* J. E. Humphreys, *Reflection Groups and Coxeter Groups*, Cambridge (1990), §3.17.
+* J. E. Humphreys, _Reflection Groups and Coxeter Groups_, Cambridge (1990), §3.17.
 -/
 
 public section

@@ -11,42 +11,48 @@ public import TauCeti.RingTheory.AdicCompletion.DerivedComplete.Module
 import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 import Mathlib.LinearAlgebra.TensorProduct.Pi
 import TauCeti.RingTheory.AdicCompletion.DerivedComplete.Torsion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of derived complete modules of finite rank over a discrete valuation ring
 
-Let `W` be a discrete valuation ring which is derived `π`-complete for an element `π`, and `X` a
-derived `π`-complete `W`-module of finite rank. Then for every `W`-algebra `S` which is derived
-complete for the image of `π`, the base change `S ⊗[W] X` is derived complete
-(`TauCeti.IsDerivedComplete.baseChange`). Derived completeness is not preserved by tensor products
-in general; here the rank hypothesis makes `X` a free module of finite rank up to a power of `π`
-(`TauCeti.IsDerivedComplete.exists_comp_eq_pow_smul_of_rank_lt_aleph0`): there are maps
-`τ : Wˢ → X` and `σ : X → Wˢ` with `τ ∘ σ = πᵏ` and `σ ∘ τ = πᵏ`. Their base changes are again
-inverse to each other up to `πᵏ`, and derived completeness passes along such maps
-(`TauCeti.IsDerivedComplete.of_comp_eq_smul`) from `Sˢ` to `S ⊗[W] X`.
+Let $`W` be a discrete valuation ring which is derived $`\pi`-complete for an element $`\pi`, and
+$`X` a derived $`\pi`-complete $`W`-module of finite rank. Then for every $`W`-algebra $`S` which is
+derived complete for the image of $`\pi`, the base change $`S \otimes_{W} X` is derived complete
+({forward}`TauCeti.IsDerivedComplete.baseChange`). Derived completeness is not preserved by tensor
+products in general; here the rank hypothesis makes $`X` a free module of finite rank up to a power
+of $`\pi` ({forward}`TauCeti.IsDerivedComplete.exists_comp_eq_pow_smul_of_rank_lt_aleph0`): there
+are maps $`\tau : W^s \to X` and $`\sigma : X \to W^s` with $`\tau \circ \sigma = \pi^k` and
+$`\sigma \circ \tau = \pi^k`. Their base changes are again inverse to each other up to $`\pi^k`, and
+derived completeness passes along such maps ({name}`TauCeti.IsDerivedComplete.of_comp_eq_smul`) from
+$`S^s` to $`S \otimes_{W} X`.
 
-The map `τ` is given by a maximal linearly independent family, which is finite, of size `s`, by
-the rank hypothesis. Every element of `X` then has a nonzero multiple in the image of `τ`, so the
-quotient `X ⧸ τ(Wˢ)` is `π`-power torsion. It is derived complete, as the cokernel of a map of
-derived complete modules, so it is killed by a single power `πᵏ`
-(`TauCeti.IsDerivedComplete.exists_isTorsionBy_pow`), and `σ` is `πᵏ` followed by the inverse of
-`τ` on its image.
+The map $`\tau` is given by a maximal linearly independent family, which is finite, of size $`s`, by
+the rank hypothesis. Every element of $`X` then has a nonzero multiple in the image of $`\tau`, so
+the quotient $`X / \tau(W^s)` is $`\pi`-power torsion. It is derived complete, as the cokernel of a
+map of derived complete modules, so it is killed by a single power $`\pi^k`
+({name}`TauCeti.IsDerivedComplete.exists_isTorsionBy_pow`), and $`\sigma` is $`\pi^k` followed by
+the inverse of $`\tau` on its image.
 
 ## Main results
 
-* `TauCeti.IsDerivedComplete.exists_comp_eq_pow_smul_of_rank_lt_aleph0`: a derived complete
+* {forward}`TauCeti.IsDerivedComplete.exists_comp_eq_pow_smul_of_rank_lt_aleph0`: a derived complete
   module of finite rank over a derived complete discrete valuation ring is free of finite rank up
-  to a power of `π`.
-* `TauCeti.IsDerivedComplete.baseChange`: base change of such a module along an algebra which is
-  derived complete for `π` is derived complete.
+  to a power of $`\pi`.
+* {forward}`TauCeti.IsDerivedComplete.baseChange`: base change of such a module along an algebra
+  which is derived complete for $`\pi` is derived complete.
 
 ## References
 
-* ShortProof, `grh/src/Lib/PadicComparison/Completion.lean` in
-  <https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207>,
+* ShortProof, [grh/src/Lib/PadicComparison/Completion.lean][Completion] in
+  {url}`https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207`,
   Apache 2.0, Copyright 2026 Anthropic, PBC. The finite-rank construction and base-change
-  argument follow `New.Variety.IsDerivedComplete.baseChange`.
+  argument follow {forward}`New.Variety.IsDerivedComplete.baseChange`.
 * [Stacks Project, Section 15.93, Tag 091N](https://stacks.math.columbia.edu/tag/091N).
+
+[Completion]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/Completion.lean
 -/
 
 public section
@@ -60,9 +66,10 @@ variable {W : Type*} [CommRing W] [IsDomain W] [IsDiscreteValuationRing W] {π :
 
 namespace IsDerivedComplete
 
-/-- **Derived complete modules of finite rank are free up to a power of `π`.** Let `W` be a
-discrete valuation ring and `X` a `W`-module of finite rank, both derived `π`-complete. Then there
-are `s`, `k` and linear maps `τ : Wˢ → X` and `σ : X → Wˢ` with `τ ∘ σ = πᵏ` and `σ ∘ τ = πᵏ`. -/
+/-- *Derived complete modules of finite rank are free up to a power of {lean}`π`.* Let {lean}`W` be
+a discrete valuation ring and {lean}`X` a {lean}`W`-module of finite rank, both derived
+{lean}`π`-complete. Then there are $`s`, $`k` and linear maps $`\tau : W^s \to X` and
+$`\sigma : X \to W^s` with $`\tau \circ \sigma = \pi^k` and $`\sigma \circ \tau = \pi^k`. -/
 theorem exists_comp_eq_pow_smul_of_rank_lt_aleph0 (hW : IsDerivedComplete (Ideal.span {π}) W)
     (hX : IsDerivedComplete (Ideal.span {π}) X) (hrank : Module.rank W X < Cardinal.aleph0) :
     ∃ (s k : ℕ) (τ : (Fin s → W) →ₗ[W] X) (σ : X →ₗ[W] (Fin s → W)),
@@ -108,10 +115,10 @@ theorem exists_comp_eq_pow_smul_of_rank_lt_aleph0 (hW : IsDerivedComplete (Ideal
     simp [σ]
   exact ⟨n, k, τ, σ, hτσ, fun w ↦ hτ (by rw [hτσ, map_smul])⟩
 
-/-- **Base change of derived complete modules of finite rank.** Let `W` be a discrete valuation
-ring and `X` a `W`-module of finite rank, both derived `π`-complete, and `S` a `W`-algebra which
-is derived complete for the image of `π`. Then `S ⊗[W] X` is derived complete for the image
-of `π`. -/
+/-- *Base change of derived complete modules of finite rank.* Let {lean}`W` be a discrete valuation
+ring and {lean}`X` a {lean}`W`-module of finite rank, both derived {lean}`π`-complete, and {lean}`S`
+a {lean}`W`-algebra which is derived complete for the image of {lean}`π`. Then $`S \otimes_{W} X` is
+derived complete for the image of {lean}`π`. -/
 theorem baseChange (hW : IsDerivedComplete (Ideal.span {π}) W)
     (hX : IsDerivedComplete (Ideal.span {π}) X) (hrank : Module.rank W X < Cardinal.aleph0)
     (S : Type*) [CommRing S] [Algebra W S]

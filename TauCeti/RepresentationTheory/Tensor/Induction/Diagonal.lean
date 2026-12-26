@@ -10,6 +10,8 @@ public import TauCeti.RepresentationTheory.Tensor.Induction.ChangeTransversal.Ba
 public import TauCeti.RepresentationTheory.Tensor.Induction.Naturality.Basic
 import Mathlib.Data.ZMod.Basic
 
+set_option doc.verso true
+
 /-!
 # Diagonal invariant tensors in tensor induction
 
@@ -26,7 +28,7 @@ preservation of differentials and descent to cohomology are separate assertions.
 
 ## References
 
-* L. Evens, *A generalization of the transfer map in the cohomology of groups*,
+* L. Evens, _A generalization of the transfer map in the cohomology of groups_,
   Transactions of the American Mathematical Society 108 (1963), §§2–5.
 -/
 
@@ -120,7 +122,7 @@ theorem tensorInducedMapEquiv_symm_tensorInducedDiagonal (ρ : Representation R 
         ⨂[R] _ : G ⧸ U, M) := by
   simp only [coe_tensorInducedDiagonal, Subgroup.tensorInducedMapEquiv_symm_apply_tprod]
 
-/-- For a quotient by a normal subgroup contained in `U`, the tensor-induction comparison
+/-- For a quotient by a normal subgroup contained in {lean}`U`, the tensor-induction comparison
 carries the diagonal of an inflated invariant vector to the diagonal in the quotient. -/
 theorem tensorInducedQuotientEquiv_tensorInducedDiagonal
     {N : Subgroup G} [N.Normal] (ρ : Representation R (U.map (QuotientGroup.mk' N)) M)
@@ -174,10 +176,10 @@ end IntertwiningMap
 
 end Representation
 
-/-! For the trivial subgroup of `C₂`, the diagonal has two tensor factors. On the trivial
-module `𝔽₂²`, the vectors `(1, 0)` and `(0, 1)` witness its failure of additivity. The tensor
-functional multiplying the first coordinate of one factor by the second of the other reads
-their separate diagonals as zero and the diagonal of their sum as one. -/
+/-! For the trivial subgroup of $`C_2`, the diagonal has two tensor factors. On the trivial module
+$`\mathbb{F}_2^2`, the vectors $`(1, 0)` and $`(0, 1)` witness its failure of additivity. The tensor
+functional multiplying the first coordinate of one factor by the second of the other reads their
+separate diagonals as zero and the diagonal of their sum as one. -/
 example (s : (⊥ : Subgroup (Multiplicative (ZMod 2))).LeftTransversal) :
     let ρ := Representation.trivial (ZMod 2) (⊥ : Subgroup (Multiplicative (ZMod 2)))
       (ZMod 2 × ZMod 2)

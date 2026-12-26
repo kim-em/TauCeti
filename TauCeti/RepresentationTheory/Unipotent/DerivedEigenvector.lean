@@ -8,28 +8,31 @@ module
 public import TauCeti.LinearAlgebra.Eigenspace.JointEigenvector.Exists
 public import TauCeti.LinearAlgebra.Eigenspace.JointEigenvector.Kolchin
 import Mathlib.RepresentationTheory.Invariants
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Eigenvectors modulo a unipotent normal subgroup
 
-Let `N` be a normal subgroup containing the commutator subgroup of `G`, and let `G` act on a
+Let $`N` be a normal subgroup containing the commutator subgroup of $`G`, and let $`G` act on a
 nonzero finite-dimensional vector space over an algebraically closed field. If every element of
-`N` acts unipotently, then the representation has a common eigenvector.
+$`N` acts unipotently, then the representation has a common eigenvector.
 
-Kolchin first supplies a nonzero `N`-fixed vector. The whole group preserves the space of
-`N`-fixed vectors, and its action there factors through the commutative quotient `G/N`.
+Kolchin first supplies a nonzero $`N`-fixed vector. The whole group preserves the space of
+$`N`-fixed vectors, and its action there factors through the commutative quotient $`G/N`.
 Commuting operators over an algebraically closed field have a common eigenvector, whose
-eigenvalues assemble into a unit-valued character of `G`.
+eigenvalues assemble into a unit-valued character of $`G`.
 
 ## Main declaration
 
-* `Representation.exists_unitHom_jointEigenvector_of_commutator_le_of_isUnipotent`: a unipotent
-  subgroup containing every commutator forces a common eigenvector.
+* {forward}`Representation.exists_unitHom_jointEigenvector_of_commutator_le_of_isUnipotent`: a
+  unipotent subgroup containing every commutator forces a common eigenvector.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.
-* T. A. Springer, *Linear Algebraic Groups*, Theorem 6.3.1.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.
+* T. A. Springer, _Linear Algebraic Groups_, Theorem 6.3.1.
 
 This supplies the abstract reduction used in Lie--Kolchin arguments.
 -/

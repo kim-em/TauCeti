@@ -7,6 +7,8 @@ module
 
 public import TauCeti.RingTheory.Binomial
 
+set_option doc.verso true
+
 /-!
 # Signed and subset-weighted binomial convolutions
 

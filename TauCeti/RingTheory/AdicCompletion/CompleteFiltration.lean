@@ -7,29 +7,32 @@ module
 
 public import Mathlib.RingTheory.AdicCompletion.Basic
 public import TauCeti.LinearAlgebra.Submodule.CompleteFiltration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The adic filtration of an adically complete module
 
-Let `I` be an ideal of a commutative ring `R`. If `M` is `I`-adically complete (Mathlib's
-`IsAdicComplete`), the `I`-adic filtration `n ↦ I ^ n • M` is a complete separated filtration in
-the sense of `TauCeti.IsCompleteFiltration`. So the results on complete filtrations, such as the
-invertibility of `1 + T` for `T` raising the filtration
-(`TauCeti.IsCompleteFiltration.isUnit_one_add`), apply to `I`-adically complete modules.
+Let $`I` be an ideal of a commutative ring $`R`. If $`M` is $`I`-adically complete (Mathlib's
+{name}`IsAdicComplete`), the $`I`-adic filtration $`n \mapsto I^n \cdot M` is a complete separated
+filtration in the sense of {name}`TauCeti.IsCompleteFiltration`. So the results on complete
+filtrations, such as the invertibility of $`1 + T` for $`T` raising the filtration
+({name}`TauCeti.IsCompleteFiltration.isUnit_one_add`), apply to $`I`-adically complete modules.
 
 ## Main results
 
-* `TauCeti.isCompleteFiltration_pow_smul_top`: the `I`-adic filtration `I ^ n • ⊤` of an
-  `I`-adically complete module is complete and separated.
+* {forward}`TauCeti.isCompleteFiltration_pow_smul_top`: the $`I`-adic filtration $`I^n \cdot \top`
+  of an $`I`-adically complete module is complete and separated.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- **Adic filtrations of adically complete modules are complete.** If `M` is `I`-adically
-complete (Mathlib's `IsAdicComplete`), the `I`-adic filtration `n ↦ I ^ n • ⊤` is complete and
-separated. -/
+/-- *Adic filtrations of adically complete modules are complete.* If {lean}`M` is {lean}`I`-adically
+complete (Mathlib's {name}`IsAdicComplete`), the {lean}`I`-adic filtration
+$`n \mapsto I^n \cdot \top` is complete and separated. -/
 theorem isCompleteFiltration_pow_smul_top {R M : Type*} [CommRing R] [AddCommGroup M]
     [Module R M] (I : Ideal R) [IsAdicComplete I M] :
     IsCompleteFiltration fun n ↦ I ^ n • (⊤ : Submodule R M) where

@@ -24,57 +24,62 @@ import TauCeti.RingTheory.RegularLocalRing.OfQuotient
 import TauCeti.RingTheory.RegularLocalRing.ProjectiveDimension
 import TauCeti.RingTheory.Smooth.IntegralClosure
 import TauCeti.RingTheory.TotallySplit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Abhyankar's lemma over a strictly henselian base
 
-Let `A` be a strictly henselian Noetherian local ring and `f ∈ 𝔪_A` a nonzerodivisor with
-`A ⧸ (f)` regular. Then `A` is a regular local domain, `(f)` is prime, and the local ring `A_(f)`
-is a discrete valuation ring with uniformizer `f`. Let `A_f` be a localization of `A` away from `f`,
-`S_f` a finite étale `A_f`-algebra, and `C` the integral closure of `A` in `S_f`. This file proves
-the local case of Abhyankar's lemma for a regular divisor (Stacks, Lemma 58.31.5 (0EYG)): if `C` is
-tamely ramified along `f` (`TauCeti.Algebra.IsTamelyRamifiedAlong`), then `C` is `A`-isomorphic to
-a finite product of standard tamely ramified covers `A[x]/(x^{eᵢ} − f)` with `eᵢ ≥ 1` invertible
-in `A` (`TauCeti.IsFiniteProductOfStandardTameCovers A C f`).
+Let $`A` be a strictly henselian Noetherian local ring and $`f \in \mathfrak{m}_A` a nonzerodivisor
+with $`A / (f)` regular. Then $`A` is a regular local domain, $`(f)` is prime, and the local ring
+$`A_f` is a discrete valuation ring with uniformizer $`f`. Let $`A_f` be a localization of $`A` away
+from $`f`, $`S_f` a finite étale $`A_f`-algebra, and $`C` the integral closure of $`A` in $`S_f`.
+This file proves the local case of Abhyankar's lemma for a regular divisor (Stacks, Lemma 58.31.5
+(0EYG)): if $`C` is tamely ramified along $`f` ({name}`TauCeti.Algebra.IsTamelyRamifiedAlong`), then
+$`C` is $`A`-isomorphic to a finite product of standard tamely ramified covers $`A[x]/(x^{e_i} - f)`
+with $`e_i \ge 1` invertible in $`A` ({name}`TauCeti.IsFiniteProductOfStandardTameCovers` applied to
+$`A`, $`C` and $`f`).
 
 ## Mathematical overview
 
-Write `K` for the fraction field of `A`, `L` for a field factor of the generic fibre
-`K ⊗[A_f] S_f`, `A' = A[x]/(x^e − f)` for a root cover and `K'` for its fraction field.
+Write $`K` for the fraction field of $`A`, $`L` for a field factor of the generic fibre
+$`K \otimes_{A_f} S_f`, $`A' = A[x]/(x^e - f)` for a root cover and $`K'` for its fraction field.
 
-1. **Tameness on the generic fibre.** The ring `C` is integrally closed in the reduced Artinian ring
-   `K ⊗[A_f] S_f`, hence normal, so tameness of `C` along `f` says that each `L` is tamely ramified
-   with respect to `A_(f)` (`TauCeti.Algebra.isTamelyRamifiedWRT_of_isTamelyRamifiedAlong`). Let
-   `e` be the product of the common tame exponents of the factors `L`
-   (`TauCeti.Algebra.IsTamelyRamifiedWRT.exists_isUnit_forall_ramificationIdx_dvd`); it is
-   invertible in the residue field of `A_(f)`, that is, `¬ f ∣ e`.
-2. **The Kummer base.** The root cover `A'` is a regular local ring with `A' ⧸ (x) ≃ A ⧸ (f)`, and
-   the integral closure `A₁` of `A_(f)` in `K'` is its local ring at the prime `(x)`.
-3. **Abhyankar's lemma for discrete valuation rings.** Every field factor `E` of `K' ⊗[K] L` is
-   unramified with respect to `A₁` (Stacks 0BRM,
-   `TauCeti.Algebra.IsTamelyRamifiedWRT.isUnramifiedWRT_of_surjective_of_pow_eq_of_irreducible`).
-4. **Purity.** So the integral closure `B` of `A'` in `E` is unramified along `x`. It is étale over
-   `A'` away from `x`, being a direct factor of the integral closure of `A'_x` in the generic fibre
-   of the finite étale `A'_x`-algebra `A'_x ⊗[A_f] S_f`. Extension of finite étale covers across the
-   regular divisor `x` (Stacks 0EYE, `TauCeti.Algebra.etale_of_isUnramifiedAlong`) makes `B` étale
-   over `A'`.
-5. **Splitting.** The root cover `A'` is again strictly henselian, so the finite étale domain `B`
-   is `A'` itself and `E = K'`. Hence every `L` embeds into `K'` over `K`, and
-   `TauCeti.isFiniteProductOfStandardTameCovers_of_forall_algHom` identifies `C`.
+1. *Tameness on the generic fibre.* The ring $`C` is integrally closed in the reduced Artinian ring
+   $`K \otimes_{A_f} S_f`, hence normal, so tameness of $`C` along $`f` says that each $`L` is
+   tamely ramified with respect to $`A_f`
+   ({name}`TauCeti.Algebra.isTamelyRamifiedWRT_of_isTamelyRamifiedAlong`). Let $`e` be the product
+   of the common tame exponents of the factors $`L`
+   ({name}`TauCeti.Algebra.IsTamelyRamifiedWRT.exists_isUnit_forall_ramificationIdx_dvd`); it is
+   invertible in the residue field of $`A_f`, that is, $`\neg f \mid e`.
+2. *The Kummer base.* The root cover $`A'` is a regular local ring with $`A' / (x) \simeq A / (f)`,
+   and the integral closure $`A_1` of $`A_f` in $`K'` is its local ring at the prime $`(x)`.
+3. *Abhyankar's lemma for discrete valuation rings.* Every field factor $`E` of $`K' \otimes_{K} L`
+   is unramified with respect to $`A_1` (Stacks 0BRM,
+   {name}`TauCeti.Algebra.IsTamelyRamifiedWRT.isUnramifiedWRT_of_surjective_of_pow_eq_of_irreducible`).
+4. *Purity.* So the integral closure $`B` of $`A'` in $`E` is unramified along $`x`. It is étale
+   over $`A'` away from $`x`, being a direct factor of the integral closure of $`A'_x` in the
+   generic fibre of the finite étale $`A'_x`-algebra $`A'_x \otimes_{A_f} S_f`. Extension of finite
+   étale covers across the regular divisor $`x` (Stacks 0EYE,
+   {name}`TauCeti.Algebra.etale_of_isUnramifiedAlong`) makes $`B` étale over $`A'`.
+5. *Splitting.* The root cover $`A'` is again strictly henselian, so the finite étale domain $`B`
+   is $`A'` itself and $`E = K'`. Hence every $`L` embeds into $`K'` over $`K`, and
+   {name}`TauCeti.isFiniteProductOfStandardTameCovers_of_forall_algHom` identifies $`C`.
 
 ## Main results
 
-* `TauCeti.isFiniteProductOfStandardTameCovers_of_isTamelyRamifiedAlong`: over a strictly henselian
-  Noetherian local ring with a regular divisor `f`, the normalization of a finite étale cover of the
-  complement of `V(f)` that is tamely ramified along `f` is a finite product of standard tamely
-  ramified covers.
+* {forward}`TauCeti.isFiniteProductOfStandardTameCovers_of_isTamelyRamifiedAlong`: over a strictly
+  henselian Noetherian local ring with a regular divisor $`f`, the normalization of a finite étale
+  cover of the complement of $`V(f)` that is tamely ramified along $`f` is a finite product of
+  standard tamely ramified covers.
 
 ## References
 
 * [Stacks Project, Lemma 58.31.5](https://stacks.math.columbia.edu/tag/0EYG).
 * [Stacks Project, Lemma 58.31.3](https://stacks.math.columbia.edu/tag/0EYE).
 * [Stacks Project, Lemma 15.116.4](https://stacks.math.columbia.edu/tag/0BRM).
-* A. Grothendieck, *Revêtements étales et groupe fondamental* (SGA 1), Exposé XIII, §5.
+* A. Grothendieck, _Revêtements étales et groupe fondamental_ (SGA 1), Exposé XIII, §5.
 -/
 
 public section
@@ -97,10 +102,10 @@ variable {A : Type*} [CommRing A] {f : A} {e : ℕ} [(Ideal.span {f}).IsPrime]
   [IsScalarTower (standardTameCover A f e) A₁ K']
 
 include Aₚ K' in
-/-- **The Kummer base as a local ring of the root cover.** Let `A_(f)` be the localization of `A`
-at the prime `(f)`, and let `A₁` be the integral closure of `A_(f)` in a fraction field `K'` of an
-integrally closed root cover `A' = A[x]/(x^e − f)`. If `A₁` is local, it is the localization of `A'`
-at the prime `(x)`. -/
+/-- *The Kummer base as a local ring of the root cover.* Let $`A_f` be the localization of {lean}`A`
+at the prime $`(f)`, and let {lean}`A₁` be the integral closure of $`A_f` in a fraction field
+{lean}`K'` of an integrally closed root cover $`A' = A[x]/(x^e - f)`. If {lean}`A₁` is local, it is
+the localization of $`A'` at the prime $`(x)`. -/
 private theorem isLocalization_atPrime_span_root (he : e ≠ 0)
     [(Ideal.span {AdjoinRoot.root (X ^ e - C f)}).IsPrime] :
     IsLocalization.AtPrime A₁ (Ideal.span {AdjoinRoot.root (X ^ e - C f)}) := by
@@ -165,10 +170,10 @@ variable {A : Type u} [CommRing A] [IsNoetherianRing A] {f : A}
   {E : Type u} [Field E] [Algebra K' E] [FiniteDimensional K' E]
   [Algebra (standardTameCover A f e) E] [IsScalarTower (standardTameCover A f e) K' E]
 
-/-- Over the regular local root cover `A' = A[x]/(x^e − f)`, the integral closure of `A'` in a
-finite extension `E` of its fraction field `K'` is unramified along `x` as soon as `E` is
-unramified with respect to the Kummer discrete valuation ring `A₁`, the integral closure of
-`A_(f)` in `K'`. -/
+/-- Over the regular local root cover $`A' = A[x]/(x^e - f)`, the integral closure of $`A'` in a
+finite extension {lean}`E` of its fraction field {lean}`K'` is unramified along $`x` as soon as
+{lean}`E` is unramified with respect to the Kummer discrete valuation ring $`A_1`, the integral
+closure of $`A_f` in {lean}`K'`. -/
 private theorem isUnramifiedAlong_integralClosure [IsLocalRing A] (hf : f ∈ maximalIdeal A)
     (hf₀ : f ∈ nonZeroDivisors A) (he : e ≠ 0)
     [IsDiscreteValuationRing (integralClosure (Localization.AtPrime (Ideal.span {f})) K')]
@@ -213,9 +218,9 @@ private theorem isUnramifiedAlong_integralClosure [IsLocalRing A] (hf : f ∈ ma
 
 variable [Algebra.IsSeparable K' E]
 
-/-- **Purity over the root cover.** In the situation of `isUnramifiedAlong_integralClosure`, if
-moreover `E` is separable over `K'` and the integral closure of `A'` in `E` is formally étale over
-`A'` away from `x`, then it is étale over `A'` (Stacks 0EYE). -/
+/-- *Purity over the root cover.* In the situation of {name}`isUnramifiedAlong_integralClosure`, if
+moreover {lean}`E` is separable over {lean}`K'` and the integral closure of $`A'` in {lean}`E` is
+formally étale over $`A'` away from $`x`, then it is étale over $`A'` (Stacks 0EYE). -/
 private theorem etale_integralClosure [IsLocalRing A] (hf : f ∈ maximalIdeal A)
     (hf₀ : f ∈ nonZeroDivisors A)
     (he : e ≠ 0)
@@ -246,9 +251,9 @@ private theorem etale_integralClosure [IsLocalRing A] (hf : f ∈ maximalIdeal A
 omit [(Ideal.span {f}).IsPrime] [Algebra A K'] [Algebra (Localization.AtPrime (Ideal.span {f})) K']
   [IsScalarTower A (Localization.AtPrime (Ideal.span {f})) K']
   [IsScalarTower A (standardTameCover A f e) K'] in
-/-- **Splitting over the strictly henselian root cover.** If `A` is strictly henselian and the
-integral closure of `A' = A[x]/(x^e − f)` in a finite separable extension `E` of `K'` is étale
-over `A'`, then `E = K'`. -/
+/-- *Splitting over the strictly henselian root cover.* If {lean}`A` is strictly henselian and the
+integral closure of $`A' = A[x]/(x^e - f)` in a finite separable extension {lean}`E` of {lean}`K'`
+is étale over $`A'`, then $`E = K'`. -/
 private theorem surjective_algebraMap_of_etale_integralClosure [HenselianLocalRing A]
     [IsSepClosed (ResidueField A)] (hf : f ∈ maximalIdeal A) (hf₀ : f ∈ nonZeroDivisors A)
     (he : e ≠ 0)
@@ -287,9 +292,9 @@ variable {A : Type u} [CommRing A] [IsNoetherianRing A] {f : A}
   {L : Type u} [Field L] [Algebra K L]
 
 omit [IsFractionRing A K] in
-/-- Let `L` be a field factor of the generic fibre `K ⊗[A_f] S_f`, and `E` a field factor of
-`K' ⊗[K] L`. Then the integral closure of `A' = A[x]/(x^e − f)` in `E` is formally étale over `A'`
-away from `x`. -/
+/-- Let {lean}`L` be a field factor of the generic fibre $`K \otimes_{A_f} S_f`, and {lean}`E` a
+field factor of $`K' \otimes_{K} L`. Then the integral closure of $`A' = A[x]/(x^e - f)` in
+{lean}`E` is formally étale over $`A'` away from $`x`. -/
 private theorem formallyEtale_away_of_surjective [IsLocalRing A] (hf : f ∈ maximalIdeal A)
     (hf₀ : f ∈ nonZeroDivisors A) (he : e ≠ 0) (χ : K ⊗[Af] Sf →ₐ[K] L)
     (hχ : Function.Surjective χ) {E : Type u} [Field E] [Algebra K' E]
@@ -337,11 +342,12 @@ private theorem formallyEtale_away_of_surjective [IsLocalRing A] (hf : f ∈ max
   exact χ'.formallyEtale_localizationAway_integralClosure_of_surjective hχ'
     (nonZeroDivisors.ne_zero hx)
 
-/-- **A tamely ramified field factor embeds into the root cover (Stacks 0EYG).** Let `A` be a
-strictly henselian Noetherian local ring, `f ∈ 𝔪_A` a nonzerodivisor with `A ⧸ (f)` regular, and
-`L` a field factor of the generic fibre of a finite étale `A_f`-algebra `S_f`. If `L` is tamely
-ramified with respect to the discrete valuation ring `A_(f)`, with every ramification index
-dividing `e`, then `L` embeds over `K` into the fraction field `K'` of `A' = A[x]/(x^e − f)`. -/
+/-- *A tamely ramified field factor embeds into the root cover (Stacks 0EYG).* Let {lean}`A` be a
+strictly henselian Noetherian local ring, $`f \in \mathfrak{m}_A` a nonzerodivisor with $`A / (f)`
+regular, and {lean}`L` a field factor of the generic fibre of a finite étale $`A_f`-algebra $`S_f`.
+If {lean}`L` is tamely ramified with respect to the discrete valuation ring $`A_f`, with every
+ramification index dividing {lean}`e`, then {lean}`L` embeds over {lean}`K` into the fraction field
+{lean}`K'` of $`A' = A[x]/(x^e - f)`. -/
 private theorem nonempty_algHom_of_isTamelyRamifiedWRT [HenselianLocalRing A]
     [IsSepClosed (ResidueField A)] [IsDomain A] (hf : f ∈ maximalIdeal A)
     (hf₀ : f ∈ nonZeroDivisors A)
@@ -392,11 +398,12 @@ end FieldFactor
 
 section StrictlyHenselian
 
-/-- **Abhyankar's lemma over a strictly henselian base (Stacks 0EYG).** Let `A` be a strictly
-henselian Noetherian local ring, `f ∈ 𝔪_A` a nonzerodivisor with `A ⧸ (f)` regular, `A_f` a
-localization of `A` away from `f`, `S_f` a finite étale `A_f`-algebra, and `C` the integral closure
-of `A` in `S_f`. If `C` is tamely ramified along `f`, then `C` is a finite product of standard
-tamely ramified covers `A[x]/(x^{eᵢ} − f)` with `eᵢ ≥ 1` invertible in `A`. -/
+/-- *Abhyankar's lemma over a strictly henselian base (Stacks 0EYG).* Let {lean}`A` be a strictly
+henselian Noetherian local ring, $`f \in \mathfrak{m}_A` a nonzerodivisor with $`A / (f)` regular,
+$`A_f` a localization of {lean}`A` away from {lean}`f`, $`S_f` a finite étale $`A_f`-algebra, and
+{name}`C` the integral closure of {lean}`A` in $`S_f`. If {name}`C` is tamely ramified along
+{lean}`f`, then {name}`C` is a finite product of standard tamely ramified covers
+$`A[x]/(x^{e_i} - f)` with $`e_i \ge 1` invertible in {lean}`A`. -/
 @[stacks 0EYG "strictly henselian case"]
 theorem isFiniteProductOfStandardTameCovers_of_isTamelyRamifiedAlong {A : Type u} [CommRing A]
     [IsNoetherianRing A] [HenselianLocalRing A] [IsSepClosed (ResidueField A)] {f : A}

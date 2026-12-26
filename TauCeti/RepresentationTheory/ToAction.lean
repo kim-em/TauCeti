@@ -8,15 +8,18 @@ module
 public import Mathlib.CategoryTheory.Action.Concrete
 public import Mathlib.RepresentationTheory.Basic
 
-/-!
-# The `G`-set underlying a representation
+set_option doc.verso true
 
-A representation `ρ` of a monoid `G` on a `Λ`-module `M` makes `M` a `G`-set, with `g` acting by
-`ρ g`. This is `Representation.toAction ρ : Action (Type u) G`.
+/-!
+# The $`G`-set underlying a representation
+
+A representation $`\rho` of a monoid $`G` on a $`\Lambda`-module $`M` makes $`M` a $`G`-set, with
+$`g` acting by $`\rho g`. This is {forward}`Representation.toAction` of $`\rho`, an object of
+{name}`Action` over $`\mathrm{Type}\ u` and $`G`.
 
 ## Main definitions
 
-* `Representation.toAction ρ`: the `G`-set underlying a representation.
+* {forward}`Representation.toAction` of $`\rho`: the $`G`-set underlying a representation.
 -/
 
 public section
@@ -30,17 +33,18 @@ namespace Representation
 variable {G : Type u} [Monoid G] {Λ : Type*} [CommSemiring Λ] {M : Type u} [AddCommMonoid M]
   [Module Λ M] (ρ : Representation Λ G M)
 
-/-- The `G`-set underlying a representation `ρ` of `G`: `g` acts on `M` by `ρ g`. -/
+/-- The {lean}`G`-set underlying a representation {lean}`ρ` of {lean}`G`: $`g` acts on {lean}`M` by
+$`\rho g`. -/
 @[expose]
 def toAction : Action (Type u) G :=
   letI := MulAction.compHom M ρ
   Action.ofMulAction G M
 
-/-- The underlying type of `ρ.toAction` is the module of `ρ`. -/
+/-- The underlying type of {lean}`ρ.toAction` is the module of {lean}`ρ`. -/
 theorem toAction_V : ρ.toAction.V = M :=
   (rfl)
 
-/-- In `ρ.toAction`, `g` acts by `ρ g`. -/
+/-- In {lean}`ρ.toAction`, {lean}`g` acts by {lean}`ρ g`. -/
 @[simp]
 theorem toAction_ρ_apply (g : G) (m : ρ.toAction.V) : ρ.toAction.ρ g m = ρ g m :=
   (rfl)

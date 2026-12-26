@@ -12,21 +12,23 @@ import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Map
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Lift
 import Mathlib.Algebra.Group.Action.End
 
+set_option doc.verso true
+
 /-!
 # Finite-jet actions on bounded lattices
 
-The integral general linear group preserves every interval between two constant diagonal
-lattices. A matrix congruent to the identity modulo `ξ ^ m` acts trivially on the interval
-`ξ ^ b Bⁿ ⊆ L ⊆ ξ ^ a Bⁿ` when `b ≤ a + m`. Indeed its displacement sends `L` into
-`ξ ^ (a + m) Bⁿ`, and the same applies to its inverse.
+The integral general linear group preserves every interval between two constant diagonal lattices. A
+matrix congruent to the identity modulo $`\xi^m` acts trivially on the interval
+$`\xi^b B^n \subseteq L \subseteq \xi^a B^n` when $`b \le a + m`. Indeed its displacement sends $`L`
+into $`\xi^{a + m} B^n`, and the same applies to its inverse.
 
-For power series this gives an action of `GLₙ(R[X]/(X ^ m))` on the interval, compatible with
-the arc-group action, for every commutative ring `R` and positive `m ≥ b - a`.
+For power series this gives an action of $`\operatorname{GL}_n(R[X]/(X^m))` on the interval,
+compatible with the arc-group action, for every commutative ring $`R` and positive $`m \ge b - a`.
 Laurent series use Mathlib's localization algebra structure over power series.
 
 ## References
 
-* X. Zhu, *An introduction to affine Grassmannians and the geometric Satake equivalence*,
+* X. Zhu, _An introduction to affine Grassmannians and the geometric Satake equivalence_,
   §1.1 and §2.1.
 -/
 
@@ -46,7 +48,7 @@ local instance : FaithfulSMul R⟦X⟧ R⸨X⸩ :=
     rw [LaurentSeries.coe_algebraMap]
     exact HahnSeries.ofPowerSeries_injective)
 
-/-- The lattices between `X ^ b R⟦X⟧ⁿ` and `X ^ a R⟦X⟧ⁿ`, with the localization algebra
+/-- The lattices between $`X^b R[[X]]^n` and $`X^a R[[X]]^n`, with the localization algebra
 structure on Laurent series. The bounds may coincide, and the coefficient ring may be nonreduced. -/
 noncomputable abbrev powerSeriesInterval (a b : ℤ) :=
   Set.Icc (diagonal (fun _ : n ↦ b)
@@ -56,8 +58,8 @@ noncomputable abbrev powerSeriesInterval (a b : ℤ) :=
 
 variable {R n}
 
-/-- The reduction kernel at level `m` fixes every lattice in an interval of width at most `m`.
-No positivity hypothesis is needed for this kernel assertion. -/
+/-- The reduction kernel at level {lean}`m` fixes every lattice in an interval of width at most
+{lean}`m`. No positivity hypothesis is needed for this kernel assertion. -/
 theorem map_smul_eq_of_jet_eq_one {a b : ℤ} {m : ℕ} (hm : b ≤ a + m)
     {g : GL n R⟦X⟧} (hg : GeneralLinearGroup.map
       (↑(PowerSeries.jet R m) : R⟦X⟧ →+* AdjoinRoot (Polynomial.X ^ m : R[X])) g = 1)
@@ -71,7 +73,7 @@ theorem map_smul_eq_of_jet_eq_one {a b : ℤ} {m : ℕ} (hm : b ≤ a + m)
 
 variable (R n)
 
-/-- The action of the finite jet group on an interval of lattices whose width is at most `m`.
+/-- The action of the finite jet group on an interval of lattices whose width is at most {lean}`m`.
 It is uniquely determined by compatibility with the arc-group action. -/
 noncomputable def jetAction (a b : ℤ) (m : ℕ) [NeZero m] (hm : b ≤ a + m) :
     GL n (AdjoinRoot (Polynomial.X ^ m : R[X])) →*
@@ -85,7 +87,7 @@ noncomputable def jetAction (a b : ℤ) (m : ℕ) [NeZero m] (hm : b ≤ a + m) 
       simpa only [val_diagonalIntervalAction_apply, Equiv.Perm.one_apply] using
         map_smul_eq_of_jet_eq_one hm hg L⟩
 
-/-- The finite-jet action as a `MulAction`, for use as a local instance after choosing the
+/-- The finite-jet action as a {name}`MulAction`, for use as a local instance after choosing the
 jet level and its width bound. -/
 noncomputable abbrev jetMulAction (a b : ℤ) (m : ℕ) [NeZero m] (hm : b ≤ a + m) :
     MulAction (GL n (AdjoinRoot (Polynomial.X ^ m : R[X]))) (powerSeriesInterval R n a b) :=
@@ -136,7 +138,7 @@ theorem jetAction_comp_algHomOfDvd {a b : ℤ} {m M : ℕ} [NeZero m] [NeZero M]
     exact PowerSeries.algHomOfDvd_jet h _
   simpa only [MonoidHom.comp_apply, hmap] using val_jetAction_map hm g L
 
-/-- Every jet fixes every lattice in the interval with equal exponent bounds `a, a`. -/
+/-- Every jet fixes every lattice in the interval with equal exponent bounds $`a, a`. -/
 @[simp]
 theorem jetAction_self (a : ℤ) (m : ℕ) [NeZero m]
     (q : GL n (AdjoinRoot (Polynomial.X ^ m : R[X])))
@@ -147,7 +149,7 @@ theorem jetAction_self (a : ℤ) (m : ℕ) [NeZero m]
     (jetAction R n a a m (by omega) q L).property L.property
 
 /-- On any lattice interval of width at most one, an arc acts in the same way as its constant
-matrix. In particular this identifies the first-jet action on `XL₀ ⊆ L ⊆ L₀`. -/
+matrix. In particular this identifies the first-jet action on $`X L_0 \subseteq L \subseteq L_0`. -/
 theorem map_smul_eq_constantCoeff_smul {a b : ℤ} (hab : b ≤ a + 1)
     (L : powerSeriesInterval R n a b) (g : GL n R⟦X⟧) :
     GeneralLinearGroup.map (algebraMap R⟦X⟧ R⸨X⸩) g • L.val =

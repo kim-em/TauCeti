@@ -10,21 +10,23 @@ public import TauCeti.RepresentationTheory.Tensor.Induction.Diagonal
 public import TauCeti.LinearAlgebra.PiTensorProduct.Assoc
 import TauCeti.GroupTheory.Perm.WreathProduct.Transitivity
 
+set_option doc.verso true
+
 /-!
 # Transitivity of tensor induction
 
-For a subgroup tower `V ≤ U ≤ G`, tensor induction from `V` to `U` followed by tensor induction
-from `U` to `G` is equivalent to tensor induction from `V` to `G` for the composite transversal.
-The equivalence flattens the two tensor indices and relabels them by the tower's coset
-coordinates. It is natural in the representation of `V`.
+For a subgroup tower $`V \le U \le G`, tensor induction from $`V` to $`U` followed by tensor
+induction from $`U` to $`G` is equivalent to tensor induction from $`V` to $`G` for the composite
+transversal. The equivalence flattens the two tensor indices and relabels them by the tower's coset
+coordinates. It is natural in the representation of $`V`.
 
-Only `G ⧸ U` must be finite: its finiteness permits expansion of tensors of sums in the inner
-tensor powers. No finiteness of `U ⧸ V`, topology, or characteristic assumption is needed.
+Only $`G / U` must be finite: its finiteness permits expansion of tensors of sums in the inner
+tensor powers. No finiteness of $`U / V`, topology, or characteristic assumption is needed.
 This is the coefficient-level regrouping used in transitivity of the multiplicative transfer.
 
 ## References
 
-* L. Evens, *A generalization of the transfer map in the cohomology of groups*,
+* L. Evens, _A generalization of the transfer map in the cohomology of groups_,
   Transactions of the American Mathematical Society 108 (1963), §§2–3 and §6.1, pp. 60–61
   (the module identification preceding Proposition 1).
 -/
@@ -84,9 +86,9 @@ theorem tensorInducedTransitivityLinearEquiv_def :
   simp only [LinearEquiv.apply_symm_apply, tensorInducedTransitivityLinearEquiv_tprod,
     Equiv.symm_apply_apply, Prod.mk.eta]
 
-/-- Tensor induction is transitive along a subgroup tower, with the composite transversal on
-the direct induction. The representation of `V` is restricted to `V.subgroupOf U` through its
-canonical equivalence with `V`. -/
+/-- Tensor induction is transitive along a subgroup tower, with the composite transversal on the
+direct induction. The representation of {lean}`V` is restricted to {lean}`V.subgroupOf U` through
+its canonical equivalence with {lean}`V`. -/
 noncomputable def tensorInducedTransitivity (t : (V.subgroupOf U).LeftTransversal)
     (ρ : Representation R V M) :
     (U.tensorInducedRepresentation s ((V.subgroupOf U).tensorInducedRepresentation t

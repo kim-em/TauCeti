@@ -8,66 +8,74 @@ module
 public import TauCeti.Algebra.Category.ModuleCat.Tower.Basic
 public import TauCeti.CategoryTheory.Functor.ProZero
 public import TauCeti.RingTheory.Almost.RootSetup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Almost-pro-zero diagrams and almost-pro-isomorphisms
 
-Let `S = (V, m)` be a basic setup and `C` a `V`-linear category, for instance `ModuleCat V`. A
-diagram `F : J ⥤ C` is *almost-pro-zero* if every `ε ∈ m` kills, for every `j`, some map
-`F.map f : F i ⟶ F j` of the diagram, that is, `F` is pro-`ε`-torsion
-(`CategoryTheory.Functor.IsProTorsionBy`). For a tower `M₀ ← M₁ ← ⋯` of modules and the root
-setup of a compatible system of `p`-power roots `t^{1/p^k}` of an element `t`, this says that for
-every `k` and every `n` there is `n' ≥ n` such that `t^{1/p^k}` kills the image of the transition
-`M_{n'} → M_n` (Bhatt, Definition 3.2). The index `n'` may depend on `k`: an almost-pro-zero tower
-need not be the zero pro-object of almost modules, which would ask one `n'` to serve every `k`.
+Let $`S = (V, m)` be a basic setup and $`C` a $`V`-linear category, for instance {name}`ModuleCat`
+$`V`. A diagram a functor $`F` from $`J` to $`C` is _almost-pro-zero_ if every $`\varepsilon \in m`
+kills, for every $`j`, some map $`F(f) \colon F(i) \to F(j)` of the diagram, that is, $`F` is
+pro-$`\varepsilon`-torsion ({name}`CategoryTheory.Functor.IsProTorsionBy`). For a tower
+$`M_0 \leftarrow M_1 \leftarrow \cdots` of modules and the root setup of a compatible system of
+$`p`-power roots $`t^{1/p^k}` of an element $`t`, this says that for every $`k` and every $`n` there
+is $`n' \ge n` such that $`t^{1/p^k}` kills the image of the transition $`M_{n'} \to M_n` (Bhatt,
+Definition 3.2). The index $`n'` may depend on $`k`: an almost-pro-zero tower need not be the zero
+pro-object of almost modules, which would ask one $`n'` to serve every $`k`.
 
-Being almost-pro-zero is weaker than being pro-zero (`CategoryTheory.Functor.IsProZero`), with
-which it agrees when `m = V`, for instance for the classical setup or when `t` is a unit. Over a
-cofiltered index category, idempotence of `m` makes almost-pro-zero diagrams a Serre class of the
-functor category, so the *almost-pro-isomorphisms*, the morphisms of diagrams with almost-pro-zero
+Being almost-pro-zero is weaker than being pro-zero ({name}`CategoryTheory.Functor.IsProZero`), with
+which it agrees when $`m = V`, for instance for the classical setup or when $`t` is a unit. Over a
+cofiltered index category, idempotence of $`m` makes almost-pro-zero diagrams a Serre class of the
+functor category, so the _almost-pro-isomorphisms_, the morphisms of diagrams with almost-pro-zero
 kernel and cokernel, are stable under composition and satisfy two-out-of-three. These are the error
 terms of Bhatt's quantitative Riemann extension theorem, which compares a perfectoid ring modulo
-`tᵐ` with the tower of its bounded functions on the rational annuli `{|tⁿ| ≤ |g|}`.
+$`t^m` with the tower of its bounded functions on the rational annuli $`\{|t^n| \le |g|\}`.
 
 ## Main declarations
 
-* `TauCeti.Almost.BasicSetup.IsAlmostProZero`: almost-pro-zero diagrams, that is, pro-`ε`-torsion
-  ones for every `ε ∈ m` (`TauCeti.Almost.BasicSetup.isAlmostProZero_iff_forall_isProTorsionBy`).
-* `TauCeti.Almost.BasicSetup.isAlmostProZero_iff_forall_proIsomorphisms_kernel_ι`: a diagram is
-  almost-pro-zero iff, for every `ε ∈ m`, the inclusion of the kernel of `ε • 𝟙 F` (the subtower
-  of `ε`-torsion) is a pro-isomorphism.
-* `TauCeti.Almost.BasicSetup.ofCompatibleRoots_isAlmostProZero_iff` and
-  `TauCeti.Almost.BasicSetup.ofCompatibleRoots_isAlmostProZero_iff_transitionOfLE`: for the root
-  setup it suffices to test the roots, elementwise on the transitions of a tower.
-* `TauCeti.Almost.BasicSetup.isAlmostProZero_of_isProZero` and
-  `TauCeti.Almost.BasicSetup.isAlmostProZero_iff_isProZero_of_ideal_eq_top`: pro-zero diagrams are
-  almost-pro-zero, and conversely when `m = V`, for instance for the classical setup
-  (`TauCeti.Almost.BasicSetup.isAlmostProZero_classical_iff`) or for the root setup of a unit
-  (`TauCeti.Almost.BasicSetup.ofCompatibleRoots_isAlmostProZero_iff_isProZero`); for the zero setup
-  every diagram is almost-pro-zero (`TauCeti.Almost.BasicSetup.isAlmostProZero_zero`).
-* `TauCeti.Almost.BasicSetup.isAlmostProZero_of_forall_isAlmostZero` and
-  `TauCeti.Almost.BasicSetup.isAlmostProZero_const_iff`: diagrams of almost zero modules are
-  almost-pro-zero, and a constant diagram is almost-pro-zero iff its value is almost zero.
-* `TauCeti.Almost.BasicSetup.isAlmostProZero_comp_iff` and
-  `TauCeti.Almost.BasicSetup.isAlmostProZero_monotone_comp_iff`: invariance under cofinal
+* {forward}`TauCeti.Almost.BasicSetup.IsAlmostProZero`: almost-pro-zero diagrams, that is,
+  pro-$`\varepsilon`-torsion ones for every $`\varepsilon \in m`
+  ({forward}`TauCeti.Almost.BasicSetup.isAlmostProZero_iff_forall_isProTorsionBy`).
+* {forward}`TauCeti.Almost.BasicSetup.isAlmostProZero_iff_forall_proIsomorphisms_kernel_ι`: a
+  diagram is almost-pro-zero iff, for every $`\varepsilon \in m`, the inclusion of the kernel of
+  $`\varepsilon \cdot 𝟙 F` (the subtower of $`\varepsilon`-torsion) is a pro-isomorphism.
+* {forward}`TauCeti.Almost.BasicSetup.ofCompatibleRoots_isAlmostProZero_iff` and
+  {forward}`TauCeti.Almost.BasicSetup.ofCompatibleRoots_isAlmostProZero_iff_transitionOfLE`: for the
+  root setup it suffices to test the roots, elementwise on the transitions of a tower.
+* {forward}`TauCeti.Almost.BasicSetup.isAlmostProZero_of_isProZero` and
+  {forward}`TauCeti.Almost.BasicSetup.isAlmostProZero_iff_isProZero_of_ideal_eq_top`: pro-zero
+  diagrams are almost-pro-zero, and conversely when $`m = V`, for instance for the classical setup
+  ({forward}`TauCeti.Almost.BasicSetup.isAlmostProZero_classical_iff`) or for the root setup of a
+  unit ({forward}`TauCeti.Almost.BasicSetup.ofCompatibleRoots_isAlmostProZero_iff_isProZero`); for
+  the zero setup every diagram is almost-pro-zero
+  ({forward}`TauCeti.Almost.BasicSetup.isAlmostProZero_zero`).
+* {forward}`TauCeti.Almost.BasicSetup.isAlmostProZero_of_forall_isAlmostZero` and
+  {forward}`TauCeti.Almost.BasicSetup.isAlmostProZero_const_iff`: diagrams of almost zero modules
+  are almost-pro-zero, and a constant diagram is almost-pro-zero iff its value is almost zero.
+* {forward}`TauCeti.Almost.BasicSetup.isAlmostProZero_comp_iff` and
+  {forward}`TauCeti.Almost.BasicSetup.isAlmostProZero_monotone_comp_iff`: invariance under cofinal
   reindexing.
-* `TauCeti.Almost.BasicSetup.IsAlmostProZero.comp`: applying a `V`-linear functor termwise, such as
-  `Hom_V(N, -)`, `N ⊗_V -`, `Ext^i_V(N, -)` or `Tor_i^V(N, -)`, preserves almost-pro-zero diagrams
-  (Bhatt, Lemma 3.6).
-* `TauCeti.Almost.BasicSetup.isSerreClass_isAlmostProZero`: almost-pro-zero diagrams over a
+* {forward}`TauCeti.Almost.BasicSetup.IsAlmostProZero.comp`: applying a $`V`-linear functor
+  termwise, such as $`\operatorname{Hom}_V(N, -)`, $`N \otimes_V -`, $`\operatorname{Ext}^i_V(N, -)`
+  or $`\operatorname{Tor}_i^V(N, -)`, preserves almost-pro-zero diagrams (Bhatt, Lemma 3.6).
+* {forward}`TauCeti.Almost.BasicSetup.isSerreClass_isAlmostProZero`: almost-pro-zero diagrams over a
   cofiltered index category form a Serre class.
-* `TauCeti.Almost.BasicSetup.almostProIsomorphisms`: the almost-pro-isomorphisms, which contain the
-  pro-isomorphisms (`TauCeti.Almost.BasicSetup.proIsomorphisms_le_almostProIsomorphisms`).
-* `TauCeti.Almost.BasicSetup.almostProIsomorphisms_whiskerRight`: applying a `V`-linear functor
-  termwise, exact or not, preserves almost-pro-isomorphisms: for `a, b ∈ m` an
-  almost-pro-isomorphism has an `(a * b)`-scaled pro-inverse
-  (`CategoryTheory.Functor.hasScaledProInverse_of_isProTorsionBy`), which the functor preserves.
+* {forward}`TauCeti.Almost.BasicSetup.almostProIsomorphisms`: the almost-pro-isomorphisms, which
+  contain the pro-isomorphisms
+  ({forward}`TauCeti.Almost.BasicSetup.proIsomorphisms_le_almostProIsomorphisms`).
+* {forward}`TauCeti.Almost.BasicSetup.almostProIsomorphisms_whiskerRight`: applying a $`V`-linear
+  functor termwise, exact or not, preserves almost-pro-isomorphisms: for $`a, b \in m` an
+  almost-pro-isomorphism has an $`(a \cdot b)`-scaled pro-inverse
+  ({name}`CategoryTheory.Functor.hasScaledProInverse_of_isProTorsionBy`), which the functor
+  preserves.
 
 ## References
 
-* B. Bhatt, *On the direct summand conjecture and its derived variant*, Invent. Math. 212 (2018),
+* B. Bhatt, _On the direct summand conjecture and its derived variant_, Invent. Math. 212 (2018),
   §3, Definition 3.2, Example 3.3 and Lemma 3.6.
-* O. Gabber, L. Ramero, *Almost ring theory*, Lecture Notes in Mathematics 1800, §2.1.
+* O. Gabber, L. Ramero, _Almost ring theory_, Lecture Notes in Mathematics 1800, §2.1.
 -/
 
 public section
@@ -84,17 +92,19 @@ section Preadditive
 
 variable {C : Type u₂} [Category.{v₂} C] [Preadditive C] [Linear V C]
 
-/-- A diagram `F : J ⥤ C` in a `V`-linear category is *almost-pro-zero* for the basic setup `S` if
-every `ε` in the ideal `m` kills, for every `j`, some map `F.map f : F i ⟶ F j` of the diagram. For
-a tower of modules and the root setup of `t^{1/p^∞}`, this is Bhatt's condition that for all `k`
-and `n` some transition `M_{n'} → M_n` has image killed by `t^{1/p^k}`
-(`ofCompatibleRoots_isAlmostProZero_iff_transitionOfLE`). -/
+/-- A diagram {lean}`F : J ⥤ C` in a {lean}`V`-linear category is _almost-pro-zero_ for the basic
+setup {lean}`S` if every $`\varepsilon` in the ideal $`m` kills, for every $`j`, some map
+$`F(f) \colon F(i) \to F(j)` of the diagram. For a tower of modules and the root setup of
+$`t^{1/p^{\infty}}`, this is Bhatt's condition that for all $`k` and $`n` some transition
+$`M_{n'} \to M_n` has image killed by $`t^{1/p^k}`
+({forward}`ofCompatibleRoots_isAlmostProZero_iff_transitionOfLE`). -/
 def IsAlmostProZero (F : J ⥤ C) : Prop :=
   ∀ ε ∈ S.ideal, F.IsProTorsionBy ε
 
 variable {S}
 
-/-- A diagram is almost-pro-zero exactly when it is pro-`ε`-torsion for every `ε ∈ m`. -/
+/-- A diagram is almost-pro-zero exactly when it is pro-$`\varepsilon`-torsion for every
+$`\varepsilon \in m`. -/
 theorem isAlmostProZero_iff_forall_isProTorsionBy (F : J ⥤ C) :
     S.IsAlmostProZero F ↔ ∀ ε ∈ S.ideal, F.IsProTorsionBy ε :=
   Iff.rfl
@@ -104,7 +114,7 @@ theorem isAlmostProZero_iff (F : J ⥤ C) :
   forall₂_congr fun ε _ ↦ F.isProTorsionBy_iff ε
 
 /-- A diagram indexed by the opposite of a preorder is almost-pro-zero exactly when every
-`ε ∈ m` kills, for every `i`, the transition into `F i` from some later term. -/
+$`\varepsilon \in m` kills, for every $`i`, the transition into $`F(i)` from some later term. -/
 theorem isAlmostProZero_iff_forall_exists_le {ι : Type u₃} [Preorder ι] (F : ιᵒᵖ ⥤ C) :
     S.IsAlmostProZero F ↔
       ∀ ε ∈ S.ideal, ∀ i, ∃ (j : ι) (h : i ≤ j), ε • F.map (homOfLE h).op = 0 :=
@@ -119,30 +129,31 @@ theorem IsAlmostProZero.mono {T : BasicSetup V} {F : J ⥤ C} (hF : T.IsAlmostPr
 theorem isAlmostProZero_of_isProZero {F : J ⥤ C} (hF : F.IsProZero) : S.IsAlmostProZero F :=
   fun ε _ ↦ hF.isProTorsionBy ε
 
-/-- If `m = V`, almost-pro-zero means pro-zero. -/
+/-- If $`m = V`, almost-pro-zero means pro-zero. -/
 theorem isAlmostProZero_iff_isProZero_of_ideal_eq_top (h : S.ideal = ⊤) {F : J ⥤ C} :
     S.IsAlmostProZero F ↔ F.IsProZero :=
   ⟨fun hF ↦ Functor.isProTorsionBy_one_iff.mp
     ((isAlmostProZero_iff_forall_isProTorsionBy F).mp hF 1 (h ▸ Submodule.mem_top)),
     isAlmostProZero_of_isProZero⟩
 
-/-- For the classical setup `m = V`, almost-pro-zero means pro-zero. -/
+/-- For the classical setup $`m = V`, almost-pro-zero means pro-zero. -/
 @[simp]
 theorem isAlmostProZero_classical_iff {F : J ⥤ C} :
     (classical V).IsAlmostProZero F ↔ F.IsProZero :=
   isAlmostProZero_iff_isProZero_of_ideal_eq_top classical_ideal
 
-/-- For the zero setup `m = 0`, every diagram is almost-pro-zero. -/
+/-- For the zero setup $`m = 0`, every diagram is almost-pro-zero. -/
 @[simp]
 theorem isAlmostProZero_zero (F : J ⥤ C) : (zero V).IsAlmostProZero F :=
   (isAlmostProZero_iff_forall_isProTorsionBy F).mpr fun ε hε ↦ by
     rw [zero_ideal, Ideal.mem_bot] at hε
     exact hε ▸ F.isProTorsionBy_zero
 
-/-- **Linear functors preserve almost-pro-zero diagrams** (Bhatt, Lemma 3.6). Applying a `V`-linear
-functor `G` termwise to an almost-pro-zero diagram gives an almost-pro-zero diagram. `G` need not be
-exact: for a diagram of `V`-modules it may be `Hom_V(N, -)`, `N ⊗_V -`, `Ext^i_V(N, -)` or
-`Tor_i^V(N, -)`. -/
+/-- *Linear functors preserve almost-pro-zero diagrams* (Bhatt, Lemma 3.6). Applying a
+{lean}`V`-linear functor {lean}`G` termwise to an almost-pro-zero diagram gives an almost-pro-zero
+diagram. {lean}`G` need not be exact: for a diagram of {lean}`V`-modules it may be
+$`\operatorname{Hom}_V(N, -)`, $`N \otimes_V -`, $`\operatorname{Ext}^i_V(N, -)` or
+$`\operatorname{Tor}_i^V(N, -)`. -/
 theorem IsAlmostProZero.comp {D : Type u₃} [Category.{v₃} D] [Preadditive D] [Linear V D]
     {F : J ⥤ C} (hF : S.IsAlmostProZero F) (G : C ⥤ D) [G.Linear V] :
     S.IsAlmostProZero (F ⋙ G) :=
@@ -152,8 +163,9 @@ section RootSetup
 
 variable {p : ℕ} (hp : 2 ≤ p) {ϖ : ℕ → V} (hϖ : ∀ n, ϖ (n + 1) ^ p = ϖ n)
 
-/-- For the root setup of a compatible system of `p`-power roots `ϖ`, a diagram is almost-pro-zero
-iff every root `ϖ k` kills, for every `j`, some map of the diagram into `F j`. -/
+/-- For the root setup of a compatible system of {lean}`p`-power roots {lean}`ϖ`, a diagram is
+almost-pro-zero iff every root $`\varpi k` kills, for every $`j`, some map of the diagram into
+$`F(j)`. -/
 theorem ofCompatibleRoots_isAlmostProZero_iff (F : J ⥤ C) :
     (ofCompatibleRoots hp hϖ).IsAlmostProZero F ↔
       ∀ k j, ∃ (i : J) (f : i ⟶ j), ϖ k • F.map f = 0 := by
@@ -162,9 +174,9 @@ theorem ofCompatibleRoots_isAlmostProZero_iff (F : J ⥤ C) :
   obtain ⟨k, c, rfl⟩ := (mem_ofCompatibleRoots_ideal hp hϖ).mp hε
   exact ((F.isProTorsionBy_iff _).mpr (hF k)).mul_right c
 
-/-- **Bhatt's condition.** A tower of modules is almost-pro-zero for the root setup of `ϖ` iff
-for all `k` and `n` there is `n' ≥ n` such that `ϖ k` kills the image of the transition
-`M_{n'} → M_n`. -/
+/-- *Bhatt's condition.* A tower of modules is almost-pro-zero for the root setup of {lean}`ϖ` iff
+for all $`k` and $`n` there is $`n' \ge n` such that $`\varpi k` kills the image of the transition
+$`M_{n'} \to M_n`. -/
 theorem ofCompatibleRoots_isAlmostProZero_iff_transitionOfLE (F : ModuleTower.{v} V) :
     (ofCompatibleRoots hp hϖ).IsAlmostProZero F ↔
       ∀ k n, ∃ (n' : ℕ) (h : n ≤ n'), ∀ x, ϖ k • F.transitionOfLE h x = 0 := by
@@ -174,7 +186,8 @@ theorem ofCompatibleRoots_isAlmostProZero_iff_transitionOfLE (F : ModuleTower.{v
   simp only [ModuleCat.hom_ext_iff, ModuleCat.hom_smul, ModuleCat.hom_zero, LinearMap.ext_iff,
     LinearMap.smul_apply, LinearMap.zero_apply, ModuleTower.transitionOfLE_def]
 
-/-- For the root setup of `ϖ`, if `ϖ 0` is a unit then almost-pro-zero means pro-zero. -/
+/-- For the root setup of {lean}`ϖ`, if {lean}`ϖ 0` is a unit then almost-pro-zero means pro-zero.
+-/
 theorem ofCompatibleRoots_isAlmostProZero_iff_isProZero (ht : IsUnit (ϖ 0)) (F : J ⥤ C) :
     (ofCompatibleRoots hp hϖ).IsAlmostProZero F ↔ F.IsProZero :=
   isAlmostProZero_iff_isProZero_of_ideal_eq_top
@@ -197,16 +210,16 @@ theorem isAlmostProZero_const_iff [Nonempty J] {M : ModuleCat.{v} V} :
   obtain ⟨i, f, hf⟩ := (isAlmostProZero_iff _).mp hF ε hε (Classical.arbitrary J)
   simpa using congr(ModuleCat.Hom.hom $hf x)
 
-/-- **Cofinal reindexing.** For an initial functor `G : I ⥤ J` out of a cofiltered category, a
-diagram `F : J ⥤ C` is almost-pro-zero exactly when `G ⋙ F` is. -/
+/-- *Cofinal reindexing.* For an initial functor {lean}`G : I ⥤ J` out of a cofiltered category, a
+diagram {lean}`F : J ⥤ C` is almost-pro-zero exactly when {lean}`G ⋙ F` is. -/
 theorem isAlmostProZero_comp_iff {I : Type u₃} [Category.{v₃} I] [IsCofilteredOrEmpty I]
     (G : I ⥤ J) [G.Initial] (F : J ⥤ C) :
     S.IsAlmostProZero (G ⋙ F) ↔ S.IsAlmostProZero F :=
   forall₂_congr fun ε _ ↦ Functor.isProTorsionBy_comp_iff G F ε
 
-/-- **Cofinal monotone reindexing of inverse systems.** If `φ : ι → κ` is monotone and cofinal and
-`ι` is directed, then an inverse system `F` indexed by `κ` is almost-pro-zero exactly when its
-reindexing along `φ` is. -/
+/-- *Cofinal monotone reindexing of inverse systems.* If $`\varphi : \iota \to \kappa` is monotone
+and cofinal and {lean}`ι` is directed, then an inverse system {lean}`F` indexed by {lean}`κ` is
+almost-pro-zero exactly when its reindexing along {lean}`φ` is. -/
 theorem isAlmostProZero_monotone_comp_iff {ι : Type u₃} {κ : Type u₄} [Preorder ι]
     [IsDirectedOrder ι] [Preorder κ] {φ : ι → κ} (hφ : Monotone φ) (hcof : ∀ k, ∃ i, k ≤ φ i)
     (F : κᵒᵖ ⥤ C) : S.IsAlmostProZero (hφ.functor.op ⋙ F) ↔ S.IsAlmostProZero F :=
@@ -219,9 +232,10 @@ section Abelian
 variable (C : Type u₂) [Category.{v₂} C] [Abelian C] [Linear V C]
 
 variable {S C} in
-/-- **Torsion subdiagrams.** A diagram `F` in a `V`-linear abelian category is almost-pro-zero iff
-for every `ε ∈ m` the inclusion of the kernel of `ε • 𝟙 F`, the subdiagram of `ε`-torsion, is a
-pro-isomorphism (Bhatt, Definition 3.2). -/
+/-- *Torsion subdiagrams.* A diagram {lean}`F` in a {lean}`V`-linear abelian category is
+almost-pro-zero iff for every $`\varepsilon \in m` the inclusion of the kernel of
+$`\varepsilon \cdot 𝟙 F`, the subdiagram of $`\varepsilon`-torsion, is a pro-isomorphism (Bhatt,
+Definition 3.2). -/
 theorem isAlmostProZero_iff_forall_proIsomorphisms_kernel_ι (F : J ⥤ C) :
     S.IsAlmostProZero F ↔
       ∀ ε ∈ S.ideal, Functor.proIsomorphisms J C (kernel.ι (ε • 𝟙 F)) :=
@@ -245,9 +259,9 @@ instance isSerreClass_isAlmostProZero :
     exact fun ε hε ↦ S.mul_induction_on (p := T.X₂.IsProTorsionBy) hε
       (fun a ha b hb ↦ (h₁ b hb).of_shortExact hT (h₃ a ha)) fun _ _ hx hy ↦ hx.add hy
 
-/-- The *almost-pro-isomorphisms* of diagrams `J ⥤ C` over a cofiltered index category: the
-morphisms whose kernel and cokernel are almost-pro-zero (`almostProIsomorphisms_iff`). This is
-Mathlib's class `ObjectProperty.isoModSerre` of isomorphisms modulo the Serre class of
+/-- The _almost-pro-isomorphisms_ of diagrams {lean}`J ⥤ C` over a cofiltered index category: the
+morphisms whose kernel and cokernel are almost-pro-zero ({forward}`almostProIsomorphisms_iff`). This
+is Mathlib's class {name}`ObjectProperty.isoModSerre` of isomorphisms modulo the Serre class of
 almost-pro-zero diagrams, so almost-pro-isomorphisms are stable under composition and retracts and
 satisfy two-out-of-three. -/
 abbrev almostProIsomorphisms : MorphismProperty (J ⥤ C) :=
@@ -264,11 +278,12 @@ example : (S.almostProIsomorphisms J C).IsMultiplicative := inferInstance
 
 example : (S.almostProIsomorphisms J C).HasTwoOutOfThreeProperty := inferInstance
 
-/-- **Linear functors preserve almost-pro-isomorphisms.** If `f` is an almost-pro-isomorphism of
-diagrams in a `V`-linear abelian category over a cofiltered index category, then so is the
-morphism obtained by applying a `V`-linear functor `G` termwise, whether or not `G` is exact. For
-instance, a tower almost-pro-isomorphic to a constant tower stays so after applying
-`Hom_V(N, -)`, `N ⊗_V -`, `Ext^i_V(N, -)` or `Tor_i^V(N, -)` termwise. -/
+/-- *Linear functors preserve almost-pro-isomorphisms.* If {lean}`f` is an almost-pro-isomorphism of
+diagrams in a {lean}`V`-linear abelian category over a cofiltered index category, then so is the
+morphism obtained by applying a {lean}`V`-linear functor {lean}`G` termwise, whether or not
+{lean}`G` is exact. For instance, a tower almost-pro-isomorphic to a constant tower stays so after
+applying $`\operatorname{Hom}_V(N, -)`, $`N \otimes_V -`, $`\operatorname{Ext}^i_V(N, -)` or
+$`\operatorname{Tor}_i^V(N, -)` termwise. -/
 theorem almostProIsomorphisms_whiskerRight {D : Type u₃} [Category.{v₃} D] [Abelian D]
     [Linear V D] {F G : J ⥤ C} {f : F ⟶ G} (hf : S.almostProIsomorphisms J C f) (H : C ⥤ D)
     [H.Linear V] : S.almostProIsomorphisms J D (Functor.whiskerRight f H) := by

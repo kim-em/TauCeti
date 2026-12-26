@@ -9,38 +9,43 @@ public import Mathlib.Algebra.Category.ModuleCat.Abelian
 public import Mathlib.CategoryTheory.Abelian.SerreClass.MorphismProperty
 public import TauCeti.Algebra.Category.ModuleCat.Annihilated
 public import TauCeti.RingTheory.Almost.BasicSetup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Serre class of almost zero modules
 
-For a basic setup `(V, m)`, the almost zero `V`-modules, those killed by the idempotent ideal `m`,
-form a Serre class of the abelian category `ModuleCat V`: they contain `0` and are closed under
-submodules, quotients and extensions. Closure under extensions is where `m * m = m` enters; the
-flatness of `m ⊗[V] m` is not used. The category of almost `V`-modules is the Serre quotient of
-`ModuleCat V` by this class, that is, its localization at the morphism property
-`S.almostZero.isoModSerre` of morphisms whose categorical kernel and cokernel are almost zero.
+For a basic setup $`(V, m)`, the almost zero $`V`-modules, those killed by the idempotent ideal
+$`m`, form a Serre class of the abelian category {name}`ModuleCat` over $`V`: they contain $`0` and
+are closed under submodules, quotients and extensions. Closure under extensions is where
+$`m \cdot m = m` enters; the flatness of $`m \otimes_{V} m` is not used. The category of almost
+$`V`-modules is the Serre quotient of {name}`ModuleCat` over $`V` by this class, that is, its
+localization at the morphism property {name}`CategoryTheory.ObjectProperty.isoModSerre` of this
+class, the morphisms whose categorical kernel and cokernel are almost zero.
 
-This file registers the Serre class and identifies `S.almostZero.isoModSerre` with the almost
-isomorphisms of `TauCeti.Almost.BasicSetup.IsAlmostIso`, which are defined through the
-module-theoretic kernel and cokernel. For the classical setup `(V, V)` these morphisms are exactly
-the isomorphisms, so the Serre quotient changes nothing, and for the zero setup `(V, 0)` every
-morphism is one.
+This file registers the Serre class and identifies {name}`CategoryTheory.ObjectProperty.isoModSerre`
+of {name}`TauCeti.Almost.BasicSetup.almostZero` of $`S` with the almost isomorphisms of
+{name}`TauCeti.Almost.BasicSetup.IsAlmostIso`, which are defined through the module-theoretic kernel
+and cokernel. For the classical setup $`(V, V)` these morphisms are exactly the isomorphisms, so the
+Serre quotient changes nothing, and for the zero setup $`(V, 0)` every morphism is one.
 
 ## Main results
 
-* `TauCeti.Almost.BasicSetup.almostZero_isSerreClass`: almost zero modules form a Serre class.
-* `TauCeti.Almost.BasicSetup.isAlmostIso_iff_isoModSerre`: a morphism of `V`-modules is an almost
-  isomorphism iff it is an isomorphism modulo almost zero modules.
-* `TauCeti.Almost.BasicSetup.isoModSerre_isInvertedBy_iff`: an exact functor out of `ModuleCat V`
-  inverts the almost isomorphisms iff it kills the almost zero modules.
-* `TauCeti.Almost.BasicSetup.isoModSerre_classical` and
-  `TauCeti.Almost.BasicSetup.isoModSerre_zero`: the isomorphisms modulo almost zero modules for
-  the classical and the zero setups.
+* {forward}`TauCeti.Almost.BasicSetup.almostZero_isSerreClass`: almost zero modules form a Serre
+  class.
+* {forward}`TauCeti.Almost.BasicSetup.isAlmostIso_iff_isoModSerre`: a morphism of $`V`-modules is an
+  almost isomorphism iff it is an isomorphism modulo almost zero modules.
+* {forward}`TauCeti.Almost.BasicSetup.isoModSerre_isInvertedBy_iff`: an exact functor out of
+  {name}`ModuleCat` over $`V` inverts the almost isomorphisms iff it kills the almost zero modules.
+* {forward}`TauCeti.Almost.BasicSetup.isoModSerre_classical` and
+  {forward}`TauCeti.Almost.BasicSetup.isoModSerre_zero`: the isomorphisms modulo almost zero modules
+  for the classical and the zero setups.
 
 ## References
 
-* O. Gabber, L. Ramero, *Almost ring theory*, Lecture Notes in Mathematics 1800, §2.2, (2.2.2).
-* P. Scholze, *Perfectoid spaces*, Publ. Math. IHÉS 116 (2012), §4, Lemma 4.2.
+* O. Gabber, L. Ramero, _Almost ring theory_, Lecture Notes in Mathematics 1800, §2.2, (2.2.2).
+* P. Scholze, _Perfectoid spaces_, Publ. Math. IHÉS 116 (2012), §4, Lemma 4.2.
 -/
 
 public section
@@ -53,9 +58,9 @@ namespace TauCeti.Almost.BasicSetup
 
 variable {V : Type u} [CommRing V] (S : BasicSetup V)
 
-/-- **Almost zero modules form a Serre class** of `ModuleCat V` (Gabber–Ramero (2.2.2), Scholze,
-*Perfectoid spaces*, Lemma 4.2). The category of almost `V`-modules is the Serre quotient of
-`ModuleCat V` by this class. -/
+/-- *Almost zero modules form a Serre class* of {lean}`ModuleCat V` (Gabber–Ramero (2.2.2), Scholze,
+_Perfectoid spaces_, Lemma 4.2). The category of almost {lean}`V`-modules is the Serre quotient of
+{lean}`ModuleCat V` by this class. -/
 instance almostZero_isSerreClass :
     (S.almostZero : ObjectProperty (ModuleCat.{v} V)).IsSerreClass := by
   have : (S.almostZero : ObjectProperty (ModuleCat.{v} V)) =
@@ -64,8 +69,8 @@ instance almostZero_isSerreClass :
   rw [this]
   exact S.ideal.isSerreClass_isTorsionBySet S.isIdempotentElem
 
-/-- **A morphism of `V`-modules is an almost isomorphism iff it is an isomorphism modulo almost
-zero modules**, that is, iff it is inverted by the Serre quotient by almost zero modules. -/
+/-- *A morphism of {lean}`V`-modules is an almost isomorphism iff it is an isomorphism modulo almost
+zero modules*, that is, iff it is inverted by the Serre quotient by almost zero modules. -/
 theorem isAlmostIso_iff_isoModSerre {M N : ModuleCat.{v} V} (f : M ⟶ N) :
     S.IsAlmostIso f.hom ↔ S.almostZero.isoModSerre f := by
   rw [ObjectProperty.isoModSerre_iff, ObjectProperty.monoModSerre_iff,
@@ -75,7 +80,7 @@ theorem isAlmostIso_iff_isoModSerre {M N : ModuleCat.{v} V} (f : M ⟶ N) :
   exact isAlmostIso_iff
 
 /-- For the classical setup, the isomorphisms modulo almost zero modules are exactly the
-isomorphisms of `V`-modules. -/
+isomorphisms of {lean}`V`-modules. -/
 @[simp]
 theorem isoModSerre_classical :
     (classical V).almostZero.isoModSerre = MorphismProperty.isomorphisms (ModuleCat.{v} V) := by
@@ -83,7 +88,7 @@ theorem isoModSerre_classical :
   rw [← isAlmostIso_iff_isoModSerre, isAlmostIso_classical_iff,
     MorphismProperty.isomorphisms.iff, ConcreteCategory.isIso_iff_bijective]
 
-/-- For the zero setup, every morphism of `V`-modules is an isomorphism modulo almost zero
+/-- For the zero setup, every morphism of {lean}`V`-modules is an isomorphism modulo almost zero
 modules. -/
 @[simp]
 theorem isoModSerre_zero :
@@ -92,8 +97,8 @@ theorem isoModSerre_zero :
   simpa only [MorphismProperty.top_apply, iff_true] using
     (isAlmostIso_iff_isoModSerre _ f).mp (isAlmostIso_zero f.hom)
 
-/-- An exact functor from `V`-modules to an abelian category inverts the almost isomorphisms iff
-it kills the almost zero modules. -/
+/-- An exact functor from {lean}`V`-modules to an abelian category inverts the almost isomorphisms
+iff it kills the almost zero modules. -/
 theorem isoModSerre_isInvertedBy_iff {D : Type*} [Category* D] [Abelian D]
     (F : ModuleCat.{v} V ⥤ D) [Limits.PreservesFiniteLimits F] [Limits.PreservesFiniteColimits F] :
     S.almostZero.isoModSerre.IsInvertedBy F ↔

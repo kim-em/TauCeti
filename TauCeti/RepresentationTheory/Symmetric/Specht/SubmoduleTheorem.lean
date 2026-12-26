@@ -10,64 +10,72 @@ public import TauCeti.RepresentationTheory.Irreducible
 public import TauCeti.RepresentationTheory.Symmetric.Dominance
 public import TauCeti.RepresentationTheory.Symmetric.Factorization
 public import TauCeti.RepresentationTheory.Symmetric.Specht.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # James's submodule theorem, and the irreducibility of the Specht module
 
-Every subrepresentation `U` of the Young permutation module `M^μ` is comparable with the Specht
-module `S^μ` in a very strong sense: either `S^μ ≤ U`, or `U` is orthogonal to `S^μ` for the
-tabloid form.  This dichotomy is **James's submodule theorem**, and it is proved here
-(`TauCeti.spechtSubrepresentation_le_or_le_orthogonal`).  Since the tabloid form is positive
-definite, the two alternatives overlap only on the zero subrepresentation, so the theorem
-immediately makes `S^μ` an atom of the lattice of subrepresentations of `M^μ`, hence irreducible.
+Every subrepresentation $`U` of the Young permutation module $`M^{\mu}` is comparable with the
+Specht module $`S^{\mu}` in a very strong sense: either $`S^{\mu} \le U`, or $`U` is orthogonal to
+$`S^{\mu}` for the tabloid form. This dichotomy is *James's submodule theorem*, and it is proved
+here ({forward}`TauCeti.spechtSubrepresentation_le_or_le_orthogonal`). Since the tabloid form is
+positive definite, the two alternatives overlap only on the zero subrepresentation, so the theorem
+immediately makes $`S^{\mu}` an atom of the lattice of subrepresentations of $`M^{\mu}`, hence
+irreducible.
 
-The engine is the behaviour of the column antisymmetrizer `b_t` on a single tabloid, which is
-James's Lemma 4.6: `b_t · {s}` is either `0` or `± e_t`
-(`TauCeti.YoungTableau.exists_eq_smul_polytabloid_single`).  Writing `{s} = σ · {t}`, the two cases
-are exactly the two cases of the row/column criterion of
-`TauCeti.RepresentationTheory.Symmetric.Vanishing`, read with the roles of the two tableaux
-exchanged.
+The engine is the behaviour of the column antisymmetrizer $`b_t` on a single tabloid, which is
+James's Lemma 4.6: $`b_t \cdot \{s\}` is either $`0` or $`\pm e_t`
+({forward}`TauCeti.YoungTableau.exists_eq_smul_polytabloid_single`). Writing
+$`\{s\} = \sigma \cdot \{t\}`, the two cases are exactly the two cases of the row/column criterion
+of {module}`TauCeti.RepresentationTheory.Symmetric.Vanishing`, read with the roles of the two
+tableaux exchanged.
 
-* If a row of `relabel σ t` meets a column of `t` in two distinct labels `x ≠ y`, then the
-  transposition of `x` and `y` lies in the column group of `t` while fixing the tabloid `{s}`, so
-  pushing it across turns `b_t · {s}` into its own negative and kills it.
+* If a row of {forward_lean (ns := TauCeti.YoungTableau)}`relabel σ t` meets a column of $`t` in two
+  distinct labels $`x \ne y`, then the transposition of $`x` and $`y` lies in the column group of
+  $`t` while fixing the tabloid $`\{s\}`, so pushing it across turns $`b_t \cdot \{s\}` into its own
+  negative and kills it.
 * Otherwise the row-column factorization of
-  `TauCeti.RepresentationTheory.Symmetric.Factorization` writes `σ⁻¹ = p q` with `p` in the row
-  group and `q` in the column group of `t`.  The row group is the stabilizer of `{t}`, so
-  `{s} = q⁻¹ · {t}`, and `b_t` absorbs `q⁻¹` through its sign: `b_t · {s} = sign q • e_t`.
+  {module}`TauCeti.RepresentationTheory.Symmetric.Factorization` writes $`\sigma^{-1} = p q` with
+  $`p` in the row group and $`q` in the column group of $`t`. The row group is the stabilizer of
+  $`\{t\}`, so $`\{s\} = q^{-1} \cdot \{t\}`, and $`b_t` absorbs $`q^{-1}` through its sign:
+  $`b_t \cdot \{s\} = \operatorname{sign}(q) \bullet e_t`.
 
-By linearity the same holds for an arbitrary vector of `M^μ`
-(`TauCeti.YoungTableau.exists_eq_smul_polytabloid`), and that is the dichotomy.  Given a
-subrepresentation `U`, either some `b_t` fails to annihilate some vector of `U` -- and then `e_t`
-itself lies in `U`, and with it the span of its orbit, which is all of `S^μ` -- or every `b_t`
-annihilates every vector of `U`, and then `U` is orthogonal to every polytabloid, because `b_t` is
-self-adjoint for the tabloid form
-(`TauCeti.YoungTableau.tabloidForm_asAlgebraHom_columnAntisymmetrizer`) and `e_t = b_t · {t}`.
+By linearity the same holds for an arbitrary vector of $`M^{\mu}`
+({forward}`TauCeti.YoungTableau.exists_eq_smul_polytabloid`), and that is the dichotomy. Given a
+subrepresentation $`U`, either some $`b_t` fails to annihilate some vector of $`U` -- and then
+$`e_t` itself lies in $`U`, and with it the span of its orbit, which is all of $`S^{\mu}` -- or
+every $`b_t` annihilates every vector of $`U`, and then $`U` is orthogonal to every polytabloid,
+because $`b_t` is self-adjoint for the tabloid form
+({forward}`TauCeti.YoungTableau.tabloidForm_asAlgebraHom_columnAntisymmetrizer`) and
+$`e_t = b_t \cdot \{t\}`.
 
-The dimension of `S^μ`, the standard basis of polytabloids indexing it, and the statement that
-the `S^μ` exhaust the irreducibles of `Sₙ` and are pairwise non-isomorphic are not proved here.
-Neither is the comparison of `S^μ` with the left ideal `ℚ[Sₙ] c_t`, which is
+The dimension of $`S^{\mu}`, the standard basis of polytabloids indexing it, and the statement that
+the $`S^{\mu}` exhaust the irreducibles of $`S_n` and are pairwise non-isomorphic are not proved
+here. Neither is the comparison of $`S^{\mu}` with the left ideal $`\mathbb{Q}[S_n] c_t`, which is
 irreducible by
-`TauCeti.YoungTableau.isIrreducible_spechtIdealRep` through an argument that shares the row-column
-factorization but not the tabloid form.
+{name (scope := "TauCeti.RepresentationTheory.Symmetric.Specht.Ideal.Irreducible")}`TauCeti.YoungTableau.isIrreducible_spechtIdealRep`
+through an argument that shares the row-column factorization but not the tabloid form.
 
 ## Main results
 
-* `TauCeti.YoungTableau.exists_eq_smul_polytabloid_single`: the column antisymmetrizer sends a
-  tabloid to a multiple of the polytabloid (James's Lemma 4.6), and
-  `TauCeti.YoungTableau.exists_eq_smul_polytabloid` extends this to all of `M^μ`.
-* `TauCeti.YoungTableau.tabloidForm_asAlgebraHom_columnAntisymmetrizer`: the column
+* {forward}`TauCeti.YoungTableau.exists_eq_smul_polytabloid_single`: the column antisymmetrizer
+  sends a tabloid to a multiple of the polytabloid (James's Lemma 4.6), and
+  {forward}`TauCeti.YoungTableau.exists_eq_smul_polytabloid` extends this to all of $`M^{\mu}`.
+* {forward}`TauCeti.YoungTableau.tabloidForm_asAlgebraHom_columnAntisymmetrizer`: the column
   antisymmetrizer is self-adjoint for the tabloid form.
-* `TauCeti.spechtSubrepresentation_le_or_le_orthogonal`: **James's submodule theorem**.
-* `TauCeti.isAtom_spechtSubrepresentation` and `TauCeti.isIrreducible_spechtSubrepresentation`:
-  the Specht module is a minimal subrepresentation of `M^μ`, hence irreducible, with
-  `TauCeti.isIrreducible_spechtModule` the partition-indexed form.
+* {forward}`TauCeti.spechtSubrepresentation_le_or_le_orthogonal`: *James's submodule theorem*.
+* {forward}`TauCeti.isAtom_spechtSubrepresentation` and
+  {forward}`TauCeti.isIrreducible_spechtSubrepresentation`: the Specht module is a minimal
+  subrepresentation of $`M^{\mu}`, hence irreducible, with
+  {forward}`TauCeti.isIrreducible_spechtModule` the partition-indexed form.
 
 ## References
 
-* [G. D. James, *The Representation Theory of the Symmetric Groups*][james1978], Chapter 4:
+* {cite "james1978"}[G. D. James, _The Representation Theory of the Symmetric Groups_], Chapter 4:
   Lemma 4.6, the submodule theorem 4.8, and Corollary 4.9.
-* B. E. Sagan, *The Symmetric Group*, 2nd ed. (2001), Section 2.4.
+* B. E. Sagan, _The Symmetric Group_, 2nd ed. (2001), Section 2.4.
 -/
 
 public section
@@ -85,9 +93,9 @@ attribute [local instance] YoungTableau.decidablePredMemColSubgroup
 
 /-! ### James's lemma: the column antisymmetrizer of a tabloid -/
 
-/-- When no row of `s` meets a column of `t` twice, the column antisymmetrizer of `t` sends the
-tabloid of `s` to a signed multiple of the polytabloid `e_t`, the sign being that of some
-permutation. -/
+/-- When no row of {lean}`s` meets a column of {lean}`t` twice, the column antisymmetrizer of
+{lean}`t` sends the tabloid of {lean}`s` to a signed multiple of the polytabloid $`e_t`, the sign
+being that of some permutation. -/
 private theorem exists_asAlgebraHom_columnAntisymmetrizer_single_eq_sign_smul
     (s t : YoungTableau μ) (h : ¬ RowMeetsColumnTwice s t) :
     ∃ q : Equiv.Perm (Fin μ.card),
@@ -114,13 +122,14 @@ private theorem exists_asAlgebraHom_columnAntisymmetrizer_single_eq_sign_smul
     mul_columnAntisymmetrizer_right t ⟨q⁻¹, inv_mem (SetLike.mem_coe.mp hq)⟩,
     Equiv.Perm.sign_inv, map_smul, LinearMap.smul_apply, ← polytabloid_def]
 
-/-- **James's Lemma 4.6.**  The column antisymmetrizer of `t` sends a `μ`-tabloid to a rational
-multiple of the polytabloid `e_t`; the multiple is `0` or a sign.
+/-- *James's Lemma 4.6.* The column antisymmetrizer of {lean}`t` sends a {lean}`μ`-tabloid to a
+rational multiple of the polytabloid $`e_t`; the multiple is $`0` or a sign.
 
-The tabloid is `σ · {t}` for some `σ`, and the two cases are the two cases of the row/column
-criterion: if a row of `relabel σ t` meets a column of `t` twice the transposition of the two
-shared labels fixes the tabloid while `b_t` sees its sign, and otherwise `σ⁻¹` factors through the
-row and column groups of `t`, of which the row part fixes `{t}`. -/
+The tabloid is $`\sigma \cdot \{t\}` for some $`\sigma`, and the two cases are the two cases of the
+row/column criterion: if a row of {forward_lean}`relabel σ t` meets a column of {lean}`t` twice the
+transposition of the two shared labels fixes the tabloid while $`b_t` sees its sign, and otherwise
+$`\sigma^{-1}` factors through the row and column groups of {lean}`t`, of which the row part fixes
+$`\{t\}`. -/
 theorem exists_eq_smul_polytabloid_single (t : YoungTableau μ)
     (T : Equiv.Perm (Fin μ.card) ⧸ youngSubgroup (shapePartition μ)) :
     ∃ κ : ℚ, (κ = 0 ∨ κ = 1 ∨ κ = -1) ∧
@@ -141,8 +150,8 @@ theorem exists_eq_smul_polytabloid_single (t : YoungTableau μ)
     exact ⟨_, Or.inr (by rcases Int.units_eq_one_or (Equiv.Perm.sign q) with h | h <;> simp [h]),
       hq⟩
 
-/-- **The column antisymmetrizer collapses `M^μ` onto the line spanned by the polytabloid.**  This
-is the linear extension of `TauCeti.YoungTableau.exists_eq_smul_polytabloid_single` from the
+/-- *The column antisymmetrizer collapses $`M^{\mu}` onto the line spanned by the polytabloid.* This
+is the linear extension of {name}`TauCeti.YoungTableau.exists_eq_smul_polytabloid_single` from the
 tabloid basis to the whole Young permutation module. -/
 theorem exists_eq_smul_polytabloid (t : YoungTableau μ)
     (v : (permutationModule (R := ℚ) (shapePartition μ)).V) :
@@ -171,8 +180,8 @@ theorem exists_eq_smul_polytabloid (t : YoungTableau μ)
 
 /-! ### Self-adjointness of the column antisymmetrizer -/
 
-/-- **The column antisymmetrizer is self-adjoint for the tabloid form.**  The symmetric group acts
-on `M^μ` by isometries, so moving a permutation across the form inverts it, and inversion is a
+/-- *The column antisymmetrizer is self-adjoint for the tabloid form.*  The symmetric group acts
+on $`M^{\mu}` by isometries, so moving a permutation across the form inverts it, and inversion is a
 sign-preserving involution of the column group. -/
 theorem tabloidForm_asAlgebraHom_columnAntisymmetrizer (t : YoungTableau μ)
     (v w : (permutationModule (R := ℚ) (shapePartition μ)).V) :
@@ -197,14 +206,14 @@ end YoungTableau
 
 open YoungTableau
 
-/-- **James's submodule theorem.**  A subrepresentation `U` of the Young permutation module `M^μ`
-either contains the Specht module `S^μ` or is orthogonal to it for the tabloid form.
+/-- *James's submodule theorem.* A subrepresentation {lean}`U` of the Young permutation module
+$`M^{\mu}` either contains the Specht module $`S^{\mu}` or is orthogonal to it for the tabloid form.
 
-The dichotomy is whether some column antisymmetrizer `b_t` fails to annihilate some vector of `U`.
-If it does fail, the value is a nonzero multiple of the polytabloid `e_t` and lies in `U`, so `U`
-contains the orbit of `e_t`, which spans `S^μ`.  If every `b_t` annihilates every vector of `U`,
-then self-adjointness of `b_t` moves it off each polytabloid `e_t = b_t · {t}` and onto the vector
-of `U`, where it vanishes. -/
+The dichotomy is whether some column antisymmetrizer $`b_t` fails to annihilate some vector of
+{lean}`U`. If it does fail, the value is a nonzero multiple of the polytabloid $`e_t` and lies in
+{lean}`U`, so {lean}`U` contains the orbit of $`e_t`, which spans $`S^{\mu}`. If every $`b_t`
+annihilates every vector of {lean}`U`, then self-adjointness of $`b_t` moves it off each polytabloid
+$`e_t = b_t \cdot \{t\}` and onto the vector of {lean}`U`, where it vanishes. -/
 theorem spechtSubrepresentation_le_or_le_orthogonal (μ : YoungDiagram)
     (U : Subrepresentation (permutationModule (R := ℚ) (shapePartition μ)).ρ) :
     spechtSubrepresentation (R := ℚ) μ ≤ U ∨
@@ -250,9 +259,9 @@ theorem spechtSubrepresentation_le_or_le_orthogonal (μ : YoungDiagram)
 
 /-! ### Irreducibility -/
 
-/-- **The Specht module is a minimal subrepresentation of `M^μ`.**  A nonzero subrepresentation
-strictly inside `S^μ` would, by the submodule theorem, be orthogonal to `S^μ` while lying in it,
-and the tabloid form is positive definite. -/
+/-- *The Specht module is a minimal subrepresentation of $`M^{\mu}`.* A nonzero subrepresentation
+strictly inside $`S^{\mu}` would, by the submodule theorem, be orthogonal to $`S^{\mu}` while lying
+in it, and the tabloid form is positive definite. -/
 theorem isAtom_spechtSubrepresentation (μ : YoungDiagram) :
     IsAtom (spechtSubrepresentation (R := ℚ) μ) := by
   refine ⟨spechtSubrepresentation_ne_bot μ, fun U hU => ?_⟩
@@ -262,17 +271,17 @@ theorem isAtom_spechtSubrepresentation (μ : YoungDiagram) :
       ((isCompl_orthogonalSubrepresentation
         (spechtSubrepresentation (R := ℚ) μ)).disjoint hU.le hle)
 
-/-- **The Specht module is irreducible.**  This is James's Corollary 4.9 over a field of
-characteristic zero, in the concrete presentation of `S^μ` as the span of the polytabloids inside
-the Young permutation module. -/
+/-- *The Specht module is irreducible.* This is James's Corollary 4.9 over a field of characteristic
+zero, in the concrete presentation of $`S^{\mu}` as the span of the polytabloids inside the Young
+permutation module. -/
 theorem isIrreducible_spechtSubrepresentation (μ : YoungDiagram) :
     (spechtSubrepresentation (R := ℚ) μ).toRepresentation.IsIrreducible :=
   Representation.isIrreducible_toRepresentation_of_isAtom (isAtom_spechtSubrepresentation μ)
 
-/-- **The Specht module of a partition is irreducible**, in the partition-indexed packaging
-`TauCeti.spechtModule`.  Transporting along the relabelling
-`Fin n ≃ Fin (YoungDiagram.ofPartition μ).card` is an isomorphism of groups, and restriction along
-an isomorphism preserves irreducibility. -/
+/-- *The Specht module of a partition is irreducible*, in the partition-indexed packaging
+{name}`TauCeti.spechtModule`. Transporting along the relabelling
+{lean}`Fin n ≃ Fin (YoungDiagram.ofPartition μ).card` is an isomorphism of groups, and restriction
+along an isomorphism preserves irreducibility. -/
 instance isIrreducible_spechtModule {n : ℕ} (μ : n.Partition) :
     _root_.Representation.IsIrreducible (spechtModule (R := ℚ) μ).ρ :=
   (MulEquiv.isIrreducible_comp_equiv_iff (finCongr (card_ofPartition μ).symm).permCongrHom

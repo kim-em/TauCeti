@@ -13,28 +13,34 @@ import TauCeti.RepresentationTheory.BaseChange
 import TauCeti.RepresentationTheory.OfMulAction
 import TauCeti.RepresentationTheory.Symmetric.Specht.Comparison
 import TauCeti.RepresentationTheory.Symmetric.Specht.Ideal.Idempotent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The complex Specht module as a retract of the regular representation
 
-The complex Specht module `S^μ` of a partition `μ` of `n` is a direct summand of the regular
-representation `ℂ[Sₙ]`: there are intertwining maps `i : S^μ → ℂ[Sₙ]` and `p : ℂ[Sₙ] → S^μ` with
-`p ∘ i = id`. They can be chosen so that the antipode `σ ↦ σ⁻¹` of the idempotent `i (p 1)` of
-`ℂ[Sₙ]` is a nonzero multiple of the Young symmetrizer `c_μ` itself
-(`TauCeti.exists_retract_spechtModuleℂ`).
+The complex Specht module $`S^{\mu}` of a partition $`\mu` of $`n` is a direct summand of the
+regular representation $`\mathbb{C}[S_n]`: there are intertwining maps
+$`i : S^{\mu} \to \mathbb{C}[S_n]` and $`p : \mathbb{C}[S_n] \to S^{\mu}` with $`p \circ i = id`.
+They can be chosen so that the antipode $`\sigma \mapsto \sigma^{-1}` of the idempotent $`i(p(1))`
+of $`\mathbb{C}[S_n]` is a nonzero multiple of the Young symmetrizer $`c_{\mu}` itself
+({forward}`TauCeti.exists_retract_spechtModuleℂ`).
 
-The retract is first built over `ℚ` for a tableau `t`, from the ideal presentation
-`φ : ℚ[Sₙ] c_t ≅ S^μ` (`TauCeti.YoungTableau.spechtIdealEquivSpechtSubrepresentation`). The
-embedding is `w ↦ φ⁻¹(w) a_t` and the projection is `x ↦ φ(κ⁻² x b_t c_t)`, where `c_t² = κ c_t`
-(`TauCeti.YoungTableau.youngSymmetrizer_sq`). The idempotent is `κ⁻² b_t c_t a_t`, and since the
-antipode fixes `a_t` and `b_t` and reverses products, its antipode is `κ⁻² (a_t b_t)² = κ⁻¹ c_t`.
-The embedding is twisted by `a_t` so as to produce `c_t`, not the reversed symmetrizer `b_t a_t`.
-The labels are then identified with `Fin n` and the coefficients extended from `ℚ` to `ℂ`.
+The retract is first built over $`\mathbb{Q}` for a tableau $`t`, from the ideal presentation
+$`\varphi : \mathbb{Q}[S_n] c_t \cong S^{\mu}`
+({name}`TauCeti.YoungTableau.spechtIdealEquivSpechtSubrepresentation`). The embedding is
+$`w \mapsto \varphi^{-1}(w) a_t` and the projection is $`x \mapsto \varphi(\kappa^{-2} x b_t c_t)`,
+where $`c_t^2 = \kappa c_t` ({name}`TauCeti.YoungTableau.youngSymmetrizer_sq`). The idempotent is
+$`\kappa^{-2} b_t c_t a_t`, and since the antipode fixes $`a_t` and $`b_t` and reverses products,
+its antipode is $`\kappa^{-2} (a_t b_t)^2 = \kappa^{-1} c_t`. The embedding is twisted by $`a_t` so
+as to produce $`c_t`, not the reversed symmetrizer $`b_t a_t`. The labels are then identified with
+{forward_lean}`Fin n` and the coefficients extended from $`\mathbb{Q}` to $`\mathbb{C}`.
 
 ## Main results
 
-* `TauCeti.exists_retract_spechtModuleℂ`: the complex Specht module is a retract of the regular
-  representation, with an idempotent whose antipode is a nonzero multiple of `c_μ`.
+* {forward}`TauCeti.exists_retract_spechtModuleℂ`: the complex Specht module is a retract of the
+  regular representation, with an idempotent whose antipode is a nonzero multiple of $`c_{\mu}`.
 -/
 
 public section
@@ -48,7 +54,8 @@ namespace YoungTableau
 
 variable {μ : YoungDiagram} (t : YoungTableau μ)
 
-/-- The scalar `κ = n! / dim ℚ[Sₙ] c_t` of essential idempotence, `c_t * c_t = κ • c_t`. -/
+/-- The scalar $`\kappa = n! / \dim \mathbb{Q}[S_n] c_t` of essential idempotence,
+$`c_t \cdot c_t = \kappa \cdot c_t`. -/
 private noncomputable def κ : ℚ :=
   (μ.card.factorial : ℚ) / (Module.finrank ℚ (spechtIdeal t) : ℚ)
 
@@ -57,8 +64,9 @@ private theorem κ_ne_zero : κ t ≠ 0 := by
   have : (0 : ℚ) < Module.finrank ℚ (spechtIdeal t) := by exact_mod_cast this
   exact div_ne_zero (by exact_mod_cast μ.card.factorial_ne_zero) this.ne'
 
-/-- The embedding `S^μ → ℚ[Sₙ]`, `w ↦ φ⁻¹(w) a_t`, of the Specht module into the regular
-representation, through its ideal presentation `φ : ℚ[Sₙ] c_t ≅ S^μ`. -/
+/-- The embedding $`S^{\mu} \to \mathbb{Q}[S_n]`, $`w \mapsto \varphi^{-1}(w) a_t`, of the Specht
+module into the regular representation, through its ideal presentation
+$`\varphi : \mathbb{Q}[S_n] c_t \cong S^{\mu}`. -/
 private noncomputable def spechtToRegular :
     (spechtSubrepresentation (R := ℚ) μ).toRepresentation.IntertwiningMap
       (leftRegular ℚ (Equiv.Perm (Fin μ.card))) where
@@ -79,8 +87,8 @@ private theorem mul_mem_spechtIdeal (x : MonoidAlgebra ℚ (Equiv.Perm (Fin μ.c
   (mem_spechtIdeal_iff t _).mpr
     ⟨(κ t)⁻¹ ^ 2 • (x * columnAntisymmetrizer t), by rw [smul_mul_assoc, mul_assoc]⟩
 
-/-- The projection `ℚ[Sₙ] → S^μ`, `x ↦ φ(κ⁻² x b_t c_t)`, a left inverse of
-`spechtToRegular`. -/
+/-- The projection $`\mathbb{Q}[S_n] \to S^{\mu}`, $`x \mapsto \varphi(\kappa^{-2} x b_t c_t)`, a
+left inverse of {name}`spechtToRegular`. -/
 private noncomputable def regularToSpecht :
     (leftRegular ℚ (Equiv.Perm (Fin μ.card))).IntertwiningMap
       (spechtSubrepresentation (R := ℚ) μ).toRepresentation where
@@ -120,8 +128,8 @@ private theorem regularToSpecht_comp_spechtToRegular :
     (Subtype.ext key : _ = y)).trans
       ((spechtIdealEquivSpechtSubrepresentation t).apply_symm_apply w)
 
-/-- The idempotent `e = i (p 1)` of the retract is `κ⁻² b_t c_t a_t`, whose antipode is
-`κ⁻² a_t b_t a_t b_t = κ⁻¹ c_t`. -/
+/-- The idempotent $`e = i(p(1))` of the retract is $`\kappa^{-2} b_t c_t a_t`, whose antipode is
+$`\kappa^{-2} a_t b_t a_t b_t = \kappa^{-1} c_t`. -/
 private theorem antipode_spechtToRegular_regularToSpecht :
     HopfAlgebra.antipode ℚ (spechtToRegular t (regularToSpecht t (MonoidAlgebra.single 1 1))) =
       (κ t)⁻¹ • youngSymmetrizer t := by
@@ -147,17 +155,19 @@ open YoungTableau
 
 variable {n : ℕ} (μ : n.Partition)
 
-/-- The row-superstandard tableau of the diagram of `μ`, from which the Young symmetrizer
-`μ.youngSymmetrizer` is defined. -/
+/-- The row-superstandard tableau of the diagram of {lean}`μ`, from which the Young symmetrizer
+{lean}`μ.youngSymmetrizer` is defined. -/
 private noncomputable abbrev tab : YoungTableau (YoungDiagram.ofPartition μ) :=
   (StandardYoungTableau.rowSuperstandard (YoungDiagram.ofPartition μ)).toTableau
 
-/-- The identification of `Sₙ` with the symmetric group on the labels of the diagram of `μ`. -/
+/-- The identification of $`S_n` with the symmetric group on the labels of the diagram of {lean}`μ`.
+-/
 private noncomputable abbrev relabel :
     Equiv.Perm (Fin n) ≃* Equiv.Perm (Fin (YoungDiagram.ofPartition μ).card) :=
   (finCongr (YoungDiagram.card_ofPartition μ).symm).permCongrHom
 
-/-- The embedding of `S^μ` into `ℚ[Sₙ]`, with the labels identified with `Fin n`. -/
+/-- The embedding of $`S^{\mu}` into $`\mathbb{Q}[S_n]`, with the labels identified with
+{lean}`Fin n`. -/
 private noncomputable def iQ : Representation.IntertwiningMap (spechtModule (R := ℚ) μ).ρ
     (leftRegular ℚ (Equiv.Perm (Fin n))) where
   toLinearMap := (MonoidAlgebra.domCongr ℚ ℚ (relabel μ).symm).toLinearMap ∘ₗ
@@ -171,7 +181,8 @@ private noncomputable def iQ : Representation.IntertwiningMap (spechtModule (R :
     simp only [AlgEquiv.toLinearMap_apply, map_mul, MonoidAlgebra.domCongr_single,
       MulEquiv.symm_apply_apply]
 
-/-- The projection of `ℚ[Sₙ]` onto `S^μ`, with the labels identified with `Fin n`. -/
+/-- The projection of $`\mathbb{Q}[S_n]` onto $`S^{\mu}`, with the labels identified with
+{lean}`Fin n`. -/
 private noncomputable def pQ : Representation.IntertwiningMap
     (leftRegular ℚ (Equiv.Perm (Fin n))) (spechtModule (R := ℚ) μ).ρ where
   toLinearMap := (regularToSpecht (tab μ)).toLinearMap ∘ₗ
@@ -195,14 +206,15 @@ private theorem pQ_comp_iQ : (pQ μ).comp (iQ μ) = .id _ := by
   rw [← MonoidAlgebra.domCongr_symm, AlgEquiv.apply_symm_apply]
   exact DFunLike.congr_fun (regularToSpecht_comp_spechtToRegular (tab μ)) w
 
-/-- The embedding of `ℂ ⊗_ℚ S^μ` into `ℂ[Sₙ]`. -/
+/-- The embedding of $`\mathbb{C} \otimes_{\mathbb{Q}} S^{\mu}` into $`\mathbb{C}[S_n]`. -/
 private noncomputable def iC : Representation.IntertwiningMap
     (Representation.baseChange ℂ (spechtModule (R := ℚ) μ).ρ)
     (leftRegular ℂ (Equiv.Perm (Fin n))) :=
   (baseChangeOfMulActionEquiv ℚ ℂ (Equiv.Perm (Fin n))
     (Equiv.Perm (Fin n))).toIntertwiningMap.comp ((iQ μ).baseChange ℂ)
 
-/-- The projection of `ℂ[Sₙ]` onto `ℂ ⊗_ℚ S^μ`, a left inverse of `iC`. -/
+/-- The projection of $`\mathbb{C}[S_n]` onto $`\mathbb{C} \otimes_{\mathbb{Q}} S^{\mu}`, a left
+inverse of {name}`iC`. -/
 private noncomputable def pC : Representation.IntertwiningMap
     (leftRegular ℂ (Equiv.Perm (Fin n)))
     (Representation.baseChange ℂ (spechtModule (R := ℚ) μ).ρ) :=
@@ -220,7 +232,7 @@ private theorem pC_comp_iC : (pC μ).comp (iC μ) = .id _ := by
       Representation.Equiv.symm_apply_apply, IntertwiningMap.baseChange_tmul, hpi]
   | add x y hx hy => rw [map_add, map_add, hx, hy]
 
-/-- The antipode of the idempotent `iC (pC 1)` is `κ⁻¹ c_μ`. -/
+/-- The antipode of the idempotent {lean}`iC μ (pC μ 1)` is $`\kappa^{-1} c_{\mu}`. -/
 private theorem antipode_iC_pC :
     HopfAlgebra.antipode ℂ (iC μ (pC μ (MonoidAlgebra.single 1 1))) =
       algebraMap ℚ ℂ (κ (tab μ))⁻¹ • μ.youngSymmetrizer ℂ := by
@@ -241,9 +253,9 @@ private theorem antipode_iC_pC :
   ext g
   simp [Rat.smul_def]
 
-/-- **The complex Specht module is a retract of the regular representation**, through
-intertwining maps `i` and `p` with `p ∘ i = id` whose idempotent `i (p 1)` has antipode a
-nonzero multiple of the Young symmetrizer `c_μ`. -/
+/-- *The complex Specht module is a retract of the regular representation*, through
+intertwining maps $`i` and $`p` with $`p \circ i = id` whose idempotent $`i(p(1))` has antipode a
+nonzero multiple of the Young symmetrizer $`c_{\mu}`. -/
 theorem exists_retract_spechtModuleℂ :
     ∃ (i : Representation.IntertwiningMap (spechtModuleℂ μ).ρ
         (leftRegular ℂ (Equiv.Perm (Fin n))))

@@ -10,81 +10,99 @@ public import TauCeti.RepresentationTheory.SurfaceGroup.SpecialUnitary
 import TauCeti.GroupTheory.GroupExtension.Commutator
 import TauCeti.LinearAlgebra.Matrix.SpecialUnitaryGroup.Center
 import TauCeti.RepresentationTheory.SurfaceGroup.SpecialUnitary.GenusOne
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Surface relations in `SO(3)` and their second Stiefel–Whitney class
+# Surface relations in $`\operatorname{SO}(3)` and their second Stiefel–Whitney class
 
-A tuple `(a₁, b₁, …, a_g, b_g)` in `SO(3)` with `⁅a₁, b₁⁆ ⋯ ⁅a_g, b_g⁆ = 1` is the holonomy of a
-flat `SO(3)`-connection on a closed oriented surface of genus `g`. Lifting the entries along the
-double cover `SU(2) → SO(3)` (`TauCeti.SU2.toSO3`), whose kernel `{1, -1}` is central, the ordered
-commutator product of the lifts is `1` or `-1`, independently of the chosen lifts. It is `1`
-exactly when the holonomy lifts to `SU(2)`, that is, when the flat `SO(3)`-bundle has
-`w₂ = 0`; it is `-1` for the bundle with `w₂ ≠ 0`. This file records the two classes as the images
-`TauCeti.relationSetSO3 1 g` and `TauCeti.relationSetSO3 (-1) g` of the twisted `SU(2)` relation
-sets `TauCeti.relationSet 2 1 g` and `TauCeti.relationSet 2 (-1) g`:
+A tuple $`(a_1, b_1, \ldots, a_g, b_g)` in $`\operatorname{SO}(3)` with
+$`[a_1, b_1] \cdots [a_g, b_g] = 1` is the holonomy of a flat $`\operatorname{SO}(3)`-connection on
+a closed oriented surface of genus $`g`. Lifting the entries along the double cover
+$`\operatorname{SU}(2) \to \operatorname{SO}(3)` ({name}`TauCeti.SU2.toSO3`), whose kernel
+$`\{1, -1\}` is central, the ordered commutator product of the lifts is $`1` or $`-1`, independently
+of the chosen lifts. It is $`1` exactly when the holonomy lifts to $`\operatorname{SU}(2)`, that is,
+when the flat $`\operatorname{SO}(3)`-bundle has $`w_2 = 0`; it is $`-1` for the bundle with
+$`w_2 \ne 0`. This file records the two classes as the images
+{forward_lean}`TauCeti.relationSetSO3 1 g` and {forward_lean}`TauCeti.relationSetSO3 (-1) g` of the
+twisted $`\operatorname{SU}(2)` relation sets {forward_lean}`TauCeti.relationSet 2 1 g` and
+{forward_lean}`TauCeti.relationSet 2 (-1) g`:
 
-* a tuple of `SO(3)` satisfies the surface relation exactly when it lies in one of the two classes
-  (`TauCeti.commutatorProduct_eq_one_iff_mem_relationSetSO3`), and the classes are disjoint
-  (`TauCeti.disjoint_relationSetSO3_one_neg_one`, an instance of `TauCeti.disjoint_relationSetSO3`
-  for any two distinct classes);
-* membership can be tested on any lift (`TauCeti.toSO3Tuple_mem_relationSetSO3_iff`), two lifts
-  of the same tuple differing by a central twist (`TauCeti.toSO3Tuple_eq_toSO3Tuple_iff`);
+* a tuple of $`\operatorname{SO}(3)` satisfies the surface relation exactly when it lies in one of
+  the two classes ({forward}`TauCeti.commutatorProduct_eq_one_iff_mem_relationSetSO3`), and the
+  classes are disjoint ({forward}`TauCeti.disjoint_relationSetSO3_one_neg_one`, an instance of
+  {forward}`TauCeti.disjoint_relationSetSO3` for any two distinct classes);
+* membership can be tested on any lift ({forward}`TauCeti.toSO3Tuple_mem_relationSetSO3_iff`), two
+  lifts of the same tuple differing by a central twist
+  ({forward}`TauCeti.toSO3Tuple_eq_toSO3Tuple_iff`);
 * both classes are invariant under simultaneous conjugation
-  (`TauCeti.conjAct_smul_mem_relationSetSO3`), which therefore acts on them
-  (`TauCeti.instMulActionConjActRelationSetSO3`); their quotients are studied in
-  `TauCeti.Geometry.Symplectic.GaugeModuli.RelationModel.SO3`.
+  ({forward}`TauCeti.conjAct_smul_mem_relationSetSO3`), which therefore acts on them
+  ({forward}`TauCeti.instMulActionConjActRelationSetSO3`); their quotients are studied in
+  {module -checked}`TauCeti.Geometry.Symplectic.GaugeModuli.RelationModel.SO3`.
 
-**Stabilizers in the class `w₂ ≠ 0`.** Let `x ∈ relationSet 2 (-1) g` and let `R ∈ SO(3)` fix the
-image of `x` under simultaneous conjugation. A lift `u ∈ SU(2)` of `R` conjugates each entry `A`
-of `x` to `±A`, so the commutators `⁅u, A⁆` are central; they do not depend on the lift, and
-`R ↦ (⁅u, A_j⁆, ⁅u, B_j⁆)_j` is a group homomorphism from the stabilizer to the central-twist
-group `(Z(SU(2)) × Z(SU(2)))^g` (`TauCeti.stabilizerCenterTwist`); conversely a rotation fixes the
-image of `x` as soon as a lift of it has central commutators with all entries
-(`TauCeti.toConjAct_toSO3_mem_stabilizer_toSO3Tuple_iff`). The homomorphism is injective
-(`TauCeti.stabilizerCenterTwist_injective`): an element in its kernel lifts to an element of
-`SU(2)` commuting with every entry of `x`, which is central because `-1` is a primitive square root
-of unity (`TauCeti.relationSet_stabilizer_central`). Hence every stabilizer in the class
-`w₂ ≠ 0` is a finite group (`TauCeti.finite_stabilizer_toSO3Tuple`) in which every element squares
-to `1` (`TauCeti.sq_eq_one_of_mem_stabilizer_toSO3Tuple`), so it is commutative
-(`TauCeti.commute_of_mem_stabilizer_toSO3Tuple`).
+*Stabilizers in the class $`w_2 \ne 0`.* Let
+{forward_lean (ns := TauCeti)}`x ∈ relationSet 2 (-1) g` and let $`R \in \operatorname{SO}(3)` fix
+the image of $`x` under simultaneous conjugation. A lift $`u \in \operatorname{SU}(2)` of $`R`
+conjugates each entry $`A` of $`x` to $`\pm A`, so the commutators $`[u, A]` are central; they do
+not depend on the lift, and $`R \mapsto ([u, A_j], [u, B_j])_j` is a group homomorphism from the
+stabilizer to the central-twist group $`(Z(\operatorname{SU}(2)) \times Z(\operatorname{SU}(2)))^g`
+({forward}`TauCeti.stabilizerCenterTwist`); conversely a rotation fixes the image of $`x` as soon as
+a lift of it has central commutators with all entries
+({forward}`TauCeti.toConjAct_toSO3_mem_stabilizer_toSO3Tuple_iff`). The homomorphism is injective
+({forward}`TauCeti.stabilizerCenterTwist_injective`): an element in its kernel lifts to an element
+of $`\operatorname{SU}(2)` commuting with every entry of $`x`, which is central because $`-1` is a
+primitive square root of unity ({name}`TauCeti.relationSet_stabilizer_central`). Hence every
+stabilizer in the class $`w_2 \ne 0` is a finite group
+({forward}`TauCeti.finite_stabilizer_toSO3Tuple`) in which every element squares to $`1`
+({forward}`TauCeti.sq_eq_one_of_mem_stabilizer_toSO3Tuple`), so it is commutative
+({forward}`TauCeti.commute_of_mem_stabilizer_toSO3Tuple`).
 
-**Deformations.** This file defines no deformation complex for tuples of `SO(3)`. As motivation:
-the double cover is the adjoint action of `SU(2)` on its Lie algebra, read through the Pauli map
-(`TauCeti.pauli_pauliRotation_mulVec`), so one expects the deformations of a tuple of `SO(3)` to
-be those of a lift, with coefficients in `𝔰𝔲(2)`. What is proved is the statement about lifts:
-central twists change neither the coboundary `δ` nor the linearized relation `L` of the
-deformation complex of a tuple of `SU(2)` (`TauCeti.commutatorProductCoboundary_center_mul`,
-`TauCeti.commutatorProductLinearizationSpecialUnitary_center_mul`), so all lifts of a tuple of
-`SO(3)` have the same `δ` and `L`. For a lift in `relationSet 2 (-1) g` this complex has zero
-infinitesimal stabilizer (`TauCeti.ker_commutatorProductCoboundary_eq_bot` with
-`TauCeti.eq_zero_of_commute_relationSet_of_trace_eq_zero`), and its first cohomology has
-dimension `6g - 6`
-(`TauCeti.finrank_ker_quotient_range_commutatorProductCoboundary_of_isPrimitiveRoot`). The group
-cohomology of the surface group with coefficients in the adjoint representation `so(3)_(Ad ρ)` of
-the tuple of `SO(3)` itself, with the same dimension `6g - 6` in the class `w₂ ≠ 0`, is in
-`TauCeti.RepresentationTheory.SurfaceGroup.SO3.GroupCohomology`.
+*Deformations.* This file defines no deformation complex for tuples of $`\operatorname{SO}(3)`. As
+motivation: the double cover is the adjoint action of $`\operatorname{SU}(2)` on its Lie algebra,
+read through the Pauli map ({name}`TauCeti.pauli_pauliRotation_mulVec`), so one expects the
+deformations of a tuple of $`\operatorname{SO}(3)` to be those of a lift, with coefficients in
+$`\mathfrak{su}(2)`. What is proved is the statement about lifts: central twists change neither the
+coboundary $`\delta` nor the linearized relation $`L` of the deformation complex of a tuple of
+$`\operatorname{SU}(2)`
+({name (scope := "TauCeti.RepresentationTheory.SurfaceGroup.SpecialUnitary.Deformation")}`TauCeti.commutatorProductCoboundary_center_mul`,
+{name (scope := "TauCeti.RepresentationTheory.SurfaceGroup.SpecialUnitary.Linearization")}`TauCeti.commutatorProductLinearizationSpecialUnitary_center_mul`),
+so all lifts of a tuple of $`\operatorname{SO}(3)` have the same $`\delta` and $`L`. For a lift in
+{forward_lean (ns := TauCeti)}`relationSet 2 (-1) g` this complex has zero infinitesimal stabilizer
+({name (scope := "TauCeti.RepresentationTheory.SurfaceGroup.SpecialUnitary.Deformation")}`TauCeti.ker_commutatorProductCoboundary_eq_bot`
+with {name}`TauCeti.eq_zero_of_commute_relationSet_of_trace_eq_zero`), and its first cohomology has
+dimension $`6g - 6`
+({name (scope := "TauCeti.RepresentationTheory.SurfaceGroup.SpecialUnitary.Deformation")}`TauCeti.finrank_ker_quotient_range_commutatorProductCoboundary_of_isPrimitiveRoot`).
+The group cohomology of the surface group with coefficients in the adjoint representation
+$`\operatorname{so}(3)_{\operatorname{Ad} \rho}` of the tuple of $`\operatorname{SO}(3)` itself,
+with the same dimension $`6g - 6` in the class $`w_2 \ne 0`, is in
+{module -checked}`TauCeti.RepresentationTheory.SurfaceGroup.SO3.GroupCohomology`.
 
-The stabilizer need not be trivial. For the quaternion pair `A = diag(i, -i)`,
-`B = !![0, 1; -1, 0]` (`TauCeti.SU2.binaryDihedralRotation 2` and `TauCeti.SU2.weylElement⁻¹`),
-with `⁅A, B⁆ = -1`, followed by `g` pairs `(1, 1)`, the twist homomorphism is onto the twists
-supported on the first pair, and the stabilizer of the image in `SO(3)` is isomorphic to
-`Z(SU(2)) × Z(SU(2))`, a Klein four-group
-(`TauCeti.exists_mem_relationSetSO3_neg_one_nonempty_stabilizer_mulEquiv`). So in every genus
-`g + 1 ≥ 1` the class `w₂ ≠ 0` contains points with nontrivial finite stabilizer.
+The stabilizer need not be trivial. For the quaternion pair $`A = \operatorname{diag}(i, -i)`,
+{forward_lean}`B = !![0, 1; -1, 0]` ({lean}`TauCeti.SU2.binaryDihedralRotation 2` and
+{lean}`TauCeti.SU2.weylElement⁻¹`), with $`[A, B] = -1`, followed by $`g` pairs $`(1, 1)`, the twist
+homomorphism is onto the twists supported on the first pair, and the stabilizer of the image in
+$`\operatorname{SO}(3)` is isomorphic to $`Z(\operatorname{SU}(2)) \times Z(\operatorname{SU}(2))`,
+a Klein four-group
+({forward}`TauCeti.exists_mem_relationSetSO3_neg_one_nonempty_stabilizer_mulEquiv`). So in every
+genus $`g + 1 \ge 1` the class $`w_2 \ne 0` contains points with nontrivial finite stabilizer.
 
 ## Main definitions
 
-* `TauCeti.toSO3Tuple`: the entrywise double cover `(SU(2) × SU(2))^g →* (SO(3) × SO(3))^g`.
-* `TauCeti.relationSetSO3`: the image of `relationSet 2 ζ g` in `(SO(3) × SO(3))^g`.
-* `TauCeti.stabilizerCenterTwist`: the central twist by which lifts of stabilizer elements
-  conjugate a tuple of `SU(2)`.
+* {forward}`TauCeti.toSO3Tuple`: the entrywise double cover a monoid homomorphism from
+  $`(\operatorname{SU}(2) \times \operatorname{SU}(2))^g` to
+  $`(\operatorname{SO}(3) \times \operatorname{SO}(3))^g`.
+* {forward}`TauCeti.relationSetSO3`: the image of {forward_lean (ns := TauCeti)}`relationSet 2 ζ g`
+  in $`(\operatorname{SO}(3) \times \operatorname{SO}(3))^g`.
+* {forward}`TauCeti.stabilizerCenterTwist`: the central twist by which lifts of stabilizer elements
+  conjugate a tuple of $`\operatorname{SU}(2)`.
 
 ## References
 
-* J. Huebschmann, *Symplectic and Poisson structures of certain moduli spaces*, Duke
+* J. Huebschmann, _Symplectic and Poisson structures of certain moduli spaces_, Duke
   Mathematical Journal 80 (1995), 737–756, §§1–2.
-* W. M. Goldman, *Topological components of spaces of representations*, Inventiones
-  Mathematicae 93 (1988), 557–607, §§2–3 (the obstruction class `w₂` of an `SO(3)`
+* W. M. Goldman, _Topological components of spaces of representations_, Inventiones
+  Mathematicae 93 (1988), 557–607, §§2–3 (the obstruction class $`w_2` of an $`\operatorname{SO}(3)`
   representation).
 -/
 
@@ -101,8 +119,10 @@ variable {g : ℕ}
 
 /-! ### Lifting tuples along the double cover -/
 
-/-- The entrywise double cover `(SU(2) × SU(2))^g →* (SO(3) × SO(3))^g`, applying
-`TauCeti.SU2.toSO3` to every entry of a tuple `(A₁, B₁, …, A_g, B_g)`. -/
+/-- The entrywise double cover a monoid homomorphism from
+$`(\operatorname{SU}(2) \times \operatorname{SU}(2))^g` to
+$`(\operatorname{SO}(3) \times \operatorname{SO}(3))^g`, applying {name}`TauCeti.SU2.toSO3` to every
+entry of a tuple $`(A_1, B_1, \ldots, A_g, B_g)`. -/
 noncomputable def toSO3Tuple (g : ℕ) : (Fin g → SU2 × SU2) →* (Fin g → SO3 × SO3) :=
   (SU2.toSO3.prodMap SU2.toSO3).compLeft (Fin g)
 
@@ -111,19 +131,23 @@ theorem toSO3Tuple_apply (x : Fin g → SU2 × SU2) (j : Fin g) :
     toSO3Tuple g x j = (SU2.toSO3 (x j).1, SU2.toSO3 (x j).2) :=
   (rfl)
 
-/-- The entrywise double cover `(SU(2) × SU(2))^g → (SO(3) × SO(3))^g` is continuous. -/
+/-- The entrywise double cover
+$`(\operatorname{SU}(2) \times \operatorname{SU}(2))^g \to (\operatorname{SO}(3) \times \operatorname{SO}(3))^g`
+is continuous. -/
 theorem continuous_toSO3Tuple (g : ℕ) : Continuous (toSO3Tuple g) :=
   (continuous_pi fun j ↦
     (SU2.continuous_toSO3.comp (continuous_fst.comp (continuous_apply j))).prodMk
       (SU2.continuous_toSO3.comp (continuous_snd.comp (continuous_apply j)))).congr
     fun x ↦ funext fun j ↦ (toSO3Tuple_apply x j).symm
 
-/-- Every tuple of `SO(3)` lifts to a tuple of `SU(2)`. -/
+/-- Every tuple of $`\operatorname{SO}(3)` lifts to a tuple of $`\operatorname{SU}(2)`. -/
 theorem toSO3Tuple_surjective (g : ℕ) : Function.Surjective (toSO3Tuple g) :=
   (Prod.map_surjective.mpr ⟨SU2.toSO3_surjective, SU2.toSO3_surjective⟩).comp_left
 
-/-- Two tuples of `SU(2)` have the same image in `SO(3)` exactly when they differ by a central
-twist, entrywise multiplication by elements of `Z(SU(2)) = {1, -1}`. -/
+/-- Two tuples of $`\operatorname{SU}(2)` have the same image in $`\operatorname{SO}(3)` exactly
+when they differ by a central twist, entrywise multiplication by elements of
+$`Z(\operatorname{SU}(2)) = \{1, -1\}`.
+-/
 theorem toSO3Tuple_eq_toSO3Tuple_iff {x x' : Fin g → SU2 × SU2} :
     toSO3Tuple g x = toSO3Tuple g x' ↔
       ∃ ε : Fin g → Subgroup.center SU2 × Subgroup.center SU2,
@@ -147,30 +171,31 @@ theorem toSO3Tuple_conjAct_smul (u : SU2) (x : Fin g → SU2 × SU2) :
   funext j
   simp [ConjAct.smul_def]
 
-/-! ### The commutator product in `SO(3)` and the two classes -/
+/-! ### The commutator product in $`\operatorname{SO}(3)` and the two classes -/
 
-/-- The double cover carries the commutator product of a tuple of `SU(2)` to the commutator
-product of its image. -/
+/-- The double cover carries the commutator product of a tuple of $`\operatorname{SU}(2)` to the
+commutator product of its image. -/
 @[simp]
 theorem commutatorProduct_toSO3Tuple (x : Fin g → SU2 × SU2) :
     commutatorProduct g (toSO3Tuple g x) = SU2.toSO3 (commutatorProduct g x) := by
   rw [map_commutatorProduct, ← funext (toSO3Tuple_apply x)]
 
-/-- **The `SO(3)` relation set of class `ζ`.** The images under the double cover of the tuples of
-the twisted relation set `relationSet 2 ζ g`. For `ζ = 1` these are the holonomies of the flat
-`SO(3)`-connections whose bundle has `w₂ = 0`, those that lift to `SU(2)`; for `ζ = -1` they are
-the holonomies of the flat connections on the bundle with `w₂ ≠ 0`. -/
+/-- *The $`\operatorname{SO}(3)` relation set of class {lean}`ζ`.* The images under the double cover
+of the tuples of the twisted relation set {lean}`relationSet 2 ζ g`. For $`\zeta = 1` these are the
+holonomies of the flat $`\operatorname{SO}(3)`-connections whose bundle has $`w_2 = 0`, those that
+lift to $`\operatorname{SU}(2)`; for $`\zeta = -1` they are the holonomies of the flat connections
+on the bundle with $`w_2 \ne 0`. -/
 noncomputable def relationSetSO3 (ζ : ℂ) (g : ℕ) : Set (Fin g → SO3 × SO3) :=
   toSO3Tuple g '' relationSet 2 ζ g
 
-/-- A tuple of `SO(3)` lies in the relation set of class `ζ` exactly when it has a lift in
-`relationSet 2 ζ g`. -/
+/-- A tuple of $`\operatorname{SO}(3)` lies in the relation set of class {lean}`ζ` exactly when it
+has a lift in {lean}`relationSet 2 ζ g`. -/
 theorem mem_relationSetSO3 {ζ : ℂ} {y : Fin g → SO3 × SO3} :
     y ∈ relationSetSO3 ζ g ↔ ∃ x ∈ relationSet 2 ζ g, toSO3Tuple g x = y :=
   Iff.rfl
 
-/-- Membership of a tuple of `SO(3)` in the relation set of class `ζ` can be tested on any of its
-lifts to `SU(2)`. -/
+/-- Membership of a tuple of $`\operatorname{SO}(3)` in the relation set of class {lean}`ζ` can be
+tested on any of its lifts to $`\operatorname{SU}(2)`. -/
 @[simp]
 theorem toSO3Tuple_mem_relationSetSO3_iff {ζ : ℂ} {x : Fin g → SU2 × SU2} :
     toSO3Tuple g x ∈ relationSetSO3 ζ g ↔ x ∈ relationSet 2 ζ g := by
@@ -179,25 +204,25 @@ theorem toSO3Tuple_mem_relationSetSO3_iff {ζ : ℂ} {x : Fin g → SU2 × SU2} 
   obtain ⟨ε, rfl⟩ := toSO3Tuple_eq_toSO3Tuple_iff.mp h
   exact center_mul_mem_relationSet ε hx'
 
-/-- A tuple of `SO(3)` lies in the relation set of class `ζ` exactly when every lift of it lies
-in `relationSet 2 ζ g`. -/
+/-- A tuple of $`\operatorname{SO}(3)` lies in the relation set of class {lean}`ζ` exactly when
+every lift of it lies in {lean}`relationSet 2 ζ g`. -/
 theorem mem_relationSetSO3_iff_forall {ζ : ℂ} {y : Fin g → SO3 × SO3} :
     y ∈ relationSetSO3 ζ g ↔ ∀ x, toSO3Tuple g x = y → x ∈ relationSet 2 ζ g := by
   refine ⟨fun hy x hx ↦ toSO3Tuple_mem_relationSetSO3_iff.mp (hx ▸ hy), fun h ↦ ?_⟩
   obtain ⟨x, rfl⟩ := toSO3Tuple_surjective g y
   exact ⟨x, h x rfl, rfl⟩
 
-/-- **The two classes of flat `SO(3)`-connections.** A tuple of `SO(3)` satisfies the surface
-relation `⁅a₁, b₁⁆ ⋯ ⁅a_g, b_g⁆ = 1` exactly when it lies in the class `w₂ = 0` or in the class
-`w₂ ≠ 0`: the commutator product of any lift to `SU(2)` lies in the kernel `{1, -1}` of the double
-cover. -/
+/-- *The two classes of flat $`\operatorname{SO}(3)`-connections.* A tuple of
+$`\operatorname{SO}(3)` satisfies the surface relation $`[a_1, b_1] \cdots [a_g, b_g] = 1` exactly
+when it lies in the class $`w_2 = 0` or in the class $`w_2 \ne 0`: the commutator product of any
+lift to $`\operatorname{SU}(2)` lies in the kernel $`\{1, -1\}` of the double cover. -/
 theorem commutatorProduct_eq_one_iff_mem_relationSetSO3 {y : Fin g → SO3 × SO3} :
     commutatorProduct g y = 1 ↔ y ∈ relationSetSO3 1 g ∨ y ∈ relationSetSO3 (-1) g := by
   obtain ⟨x, rfl⟩ := toSO3Tuple_surjective g y
   simp [SU2.toSO3_eq_one_iff]
 
-/-- The `SO(3)` relation sets of distinct classes `ζ ≠ ζ'` are disjoint: the commutator product
-of a lift does not depend on the lift. -/
+/-- The $`\operatorname{SO}(3)` relation sets of distinct classes $`\zeta \ne \zeta'` are disjoint:
+the commutator product of a lift does not depend on the lift. -/
 theorem disjoint_relationSetSO3 {ζ ζ' : ℂ} (h : ζ ≠ ζ') (g : ℕ) :
     Disjoint (relationSetSO3 ζ g) (relationSetSO3 ζ' g) := by
   rw [Set.disjoint_left]
@@ -206,12 +231,14 @@ theorem disjoint_relationSetSO3 {ζ ζ' : ℂ} (h : ζ ≠ ζ') (g : ℕ) :
   rw [mem_relationSet] at hx
   exact h (by simpa using congrFun (congrFun (hx.symm.trans hx') 0) 0)
 
-/-- The classes `w₂ = 0` and `w₂ ≠ 0` of flat `SO(3)`-connections are disjoint. -/
+/-- The classes $`w_2 = 0` and $`w_2 \ne 0` of flat $`\operatorname{SO}(3)`-connections are
+disjoint. -/
 theorem disjoint_relationSetSO3_one_neg_one (g : ℕ) :
     Disjoint (relationSetSO3 1 g) (relationSetSO3 (-1) g) :=
   disjoint_relationSetSO3 (by norm_num) g
 
-/-- Simultaneous conjugation in `SO(3)` preserves the relation set of class `ζ`. -/
+/-- Simultaneous conjugation in $`\operatorname{SO}(3)` preserves the relation set of class
+{lean}`ζ`. -/
 theorem conjAct_smul_mem_relationSetSO3 {ζ : ℂ} (R : ConjAct SO3) {y : Fin g → SO3 × SO3}
     (hy : y ∈ relationSetSO3 ζ g) : R • y ∈ relationSetSO3 ζ g := by
   obtain ⟨x, hx, rfl⟩ := hy
@@ -219,7 +246,8 @@ theorem conjAct_smul_mem_relationSetSO3 {ζ : ℂ} (R : ConjAct SO3) {y : Fin g 
   refine ⟨ConjAct.toConjAct u • x, conjAct_smul_mem_relationSet _ hx, ?_⟩
   rw [toSO3Tuple_conjAct_smul, hu, ConjAct.toConjAct_ofConjAct]
 
-/-- Simultaneous conjugation of `SO(3)` restricts to the relation set of class `ζ`. -/
+/-- Simultaneous conjugation of $`\operatorname{SO}(3)` restricts to the relation set of class
+{lean}`ζ`. -/
 instance instMulActionConjActRelationSetSO3 (ζ : ℂ) (g : ℕ) :
     MulAction (ConjAct SO3) (relationSetSO3 ζ g) where
   smul R y := ⟨R • y.val, conjAct_smul_mem_relationSetSO3 R y.property⟩
@@ -237,8 +265,8 @@ section Stabilizer
 
 variable (x : Fin g → SU2 × SU2)
 
-/-- An element of the stabilizer of `toSO3Tuple g x` commutes with the images of all entries of
-`x`. -/
+/-- An element of the stabilizer of {lean}`toSO3Tuple g x` commutes with the images of all entries
+of {lean}`x`. -/
 private theorem commute_of_mem_stabilizer {R : ConjAct SO3}
     (hR : R ∈ MulAction.stabilizer (ConjAct SO3) (toSO3Tuple g x)) (j : Fin g) :
     Commute (ConjAct.ofConjAct R) (SU2.toSO3 (x j).1) ∧
@@ -248,15 +276,16 @@ private theorem commute_of_mem_stabilizer {R : ConjAct SO3}
     ConjAct.smul_def] at h
   exact ⟨mul_inv_eq_iff_eq_mul.mp h.1, mul_inv_eq_iff_eq_mul.mp h.2⟩
 
-/-- **The central twist of a stabilizer element.** Let `R ∈ SO(3)` fix the image of a tuple
-`x = (A₁, B₁, …, A_g, B_g)` of `SU(2)` under simultaneous conjugation, and let `u ∈ SU(2)` lift
-`R`. Then `u` conjugates every entry `A` of `x` to `⁅u, A⁆ A`, and the commutators `⁅u, A⁆` are
-central and independent of the lift
-(`TauCeti.coe_fst_stabilizerCenterTwist_apply`, `TauCeti.coe_snd_stabilizerCenterTwist_apply`):
-they are the lift commutators (`GroupExtension.liftCommutator`) of the central extension
-`SU(2) → SO(3)` (`TauCeti.SU2.toSO3Extension`). This is the homomorphism
-`R ↦ (⁅u, A_j⁆, ⁅u, B_j⁆)_j` to the central-twist group, by which a lift of `R` acts on `x`
-(`TauCeti.conjAct_smul_eq_stabilizerCenterTwist`). -/
+/-- *The central twist of a stabilizer element.* Let $`R \in \operatorname{SO}(3)` fix the image of
+a tuple $`x = (A_1, B_1, \ldots, A_g, B_g)` of $`\operatorname{SU}(2)` under simultaneous
+conjugation, and let $`u \in \operatorname{SU}(2)` lift $`R`. Then $`u` conjugates every entry $`A`
+of {lean}`x` to $`[u, A] A`, and the commutators $`[u, A]` are central and independent of the lift
+({forward}`TauCeti.coe_fst_stabilizerCenterTwist_apply`,
+{forward}`TauCeti.coe_snd_stabilizerCenterTwist_apply`): they are the lift commutators
+({name}`GroupExtension.liftCommutator`) of the central extension
+$`\operatorname{SU}(2) \to \operatorname{SO}(3)` ({name}`TauCeti.SU2.toSO3Extension`). This is the
+homomorphism $`R \mapsto ([u, A_j], [u, B_j])_j` to the central-twist group, by which a lift of $`R`
+acts on {lean}`x` ({forward}`TauCeti.conjAct_smul_eq_stabilizerCenterTwist`). -/
 noncomputable def stabilizerCenterTwist :
     MulAction.stabilizer (ConjAct SO3) (toSO3Tuple g x) →*
       (Fin g → Subgroup.center SU2 × Subgroup.center SU2) where
@@ -272,9 +301,10 @@ noncomputable def stabilizerCenterTwist :
 
 variable {x}
 
-/-- **The stabilizer of the image of a tuple.** A rotation lifting to `u ∈ SU(2)` fixes the image
-in `SO(3)` of a tuple `x` of `SU(2)` under simultaneous conjugation exactly when the commutators of
-`u` with all entries of `x` are central, that is, when `u` conjugates every entry to `±` itself. -/
+/-- *The stabilizer of the image of a tuple.* A rotation lifting to $`u \in \operatorname{SU}(2)`
+fixes the image in $`\operatorname{SO}(3)` of a tuple {lean}`x` of $`\operatorname{SU}(2)` under
+simultaneous conjugation exactly when the commutators of {lean}`u` with all entries of {lean}`x` are
+central, that is, when {lean}`u` conjugates every entry to $`\pm` itself. -/
 theorem toConjAct_toSO3_mem_stabilizer_toSO3Tuple_iff {u : SU2} :
     ConjAct.toConjAct (SU2.toSO3 u) ∈ MulAction.stabilizer (ConjAct SO3) (toSO3Tuple g x) ↔
       ∀ j, ⁅u, (x j).1⁆ ∈ Subgroup.center SU2 ∧ ⁅u, (x j).2⁆ ∈ Subgroup.center SU2 := by
@@ -291,8 +321,8 @@ theorem toConjAct_toSO3_mem_stabilizer_toSO3Tuple_iff {u : SU2} :
   funext j
   simp [ConjAct.smul_def, hfix (h j).1, hfix (h j).2]
 
-/-- The first coordinates of the central twist of `R` are the commutators of any lift of `R`
-with the entries `A_j`. -/
+/-- The first coordinates of the central twist of {lean}`R` are the commutators of any lift of
+{lean}`R` with the entries $`A_j`. -/
 theorem coe_fst_stabilizerCenterTwist_apply
     (R : MulAction.stabilizer (ConjAct SO3) (toSO3Tuple g x)) {u : SU2}
     (hu : SU2.toSO3 u = ConjAct.ofConjAct (R : ConjAct SO3)) (j : Fin g) :
@@ -302,8 +332,8 @@ theorem coe_fst_stabilizerCenterTwist_apply
     ((DFunLike.congr_fun SU2.toSO3Extension_rightHom u).trans hu)
     (DFunLike.congr_fun SU2.toSO3Extension_rightHom _)
 
-/-- The second coordinates of the central twist of `R` are the commutators of any lift of `R`
-with the entries `B_j`. -/
+/-- The second coordinates of the central twist of {lean}`R` are the commutators of any lift of
+{lean}`R` with the entries $`B_j`. -/
 theorem coe_snd_stabilizerCenterTwist_apply
     (R : MulAction.stabilizer (ConjAct SO3) (toSO3Tuple g x)) {u : SU2}
     (hu : SU2.toSO3 u = ConjAct.ofConjAct (R : ConjAct SO3)) (j : Fin g) :
@@ -313,8 +343,8 @@ theorem coe_snd_stabilizerCenterTwist_apply
     ((DFunLike.congr_fun SU2.toSO3Extension_rightHom u).trans hu)
     (DFunLike.congr_fun SU2.toSO3Extension_rightHom _)
 
-/-- A lift `u` of an element `R` of the stabilizer of `toSO3Tuple g x` conjugates `x` to its
-central twist by `stabilizerCenterTwist x R`. -/
+/-- A lift {lean}`u` of an element {lean}`R` of the stabilizer of {lean}`toSO3Tuple g x` conjugates
+{lean}`x` to its central twist by {lean}`stabilizerCenterTwist x R`. -/
 theorem conjAct_smul_eq_stabilizerCenterTwist
     (R : MulAction.stabilizer (ConjAct SO3) (toSO3Tuple g x)) {u : SU2}
     (hu : SU2.toSO3 u = ConjAct.ofConjAct (R : ConjAct SO3)) :
@@ -327,9 +357,10 @@ theorem conjAct_smul_eq_stabilizerCenterTwist
       ConjAct.ofConjAct_toConjAct, coe_fst_stabilizerCenterTwist_apply R hu,
       coe_snd_stabilizerCenterTwist_apply R hu, commutatorElement_def, inv_mul_cancel_right]
 
-/-- **Stabilizers in the class `w₂ ≠ 0` embed in the central-twist group.** For
-`x ∈ relationSet 2 (-1) g`, the central twist is an injective homomorphism from the
-`SO(3)`-stabilizer of the image of `x` to `(Z(SU(2)) × Z(SU(2)))^g`. -/
+/-- *Stabilizers in the class $`w_2 \ne 0` embed in the central-twist group.* For
+{lean}`x ∈ relationSet 2 (-1) g`, the central twist is an injective homomorphism from the
+$`\operatorname{SO}(3)`-stabilizer of the image of {lean}`x` to
+$`(Z(\operatorname{SU}(2)) \times Z(\operatorname{SU}(2)))^g`. -/
 theorem stabilizerCenterTwist_injective (hx : x ∈ relationSet 2 (-1) g) :
     Function.Injective (stabilizerCenterTwist x) := by
   rw [injective_iff_map_eq_one]
@@ -345,13 +376,14 @@ theorem stabilizerCenterTwist_injective (hx : x ∈ relationSet 2 (-1) g) :
   rw [← SU2.ker_toSO3, MonoidHom.mem_ker, hu] at hu'
   exact Subtype.ext (by simpa using congrArg ConjAct.toConjAct hu')
 
-/-- **Stabilizers in the class `w₂ ≠ 0` are finite.** -/
+/-- *Stabilizers in the class $`w_2 \ne 0` are finite.* -/
 theorem finite_stabilizer_toSO3Tuple (hx : x ∈ relationSet 2 (-1) g) :
     Finite (MulAction.stabilizer (ConjAct SO3) (toSO3Tuple g x)) :=
   Finite.of_injective _ (stabilizerCenterTwist_injective hx)
 
-/-- **Stabilizers in the class `w₂ ≠ 0` have exponent two.** Every element of the
-`SO(3)`-stabilizer of the image of `x ∈ relationSet 2 (-1) g` squares to `1`. -/
+/-- *Stabilizers in the class $`w_2 \ne 0` have exponent two.* Every element of the
+$`\operatorname{SO}(3)`-stabilizer of the image of {lean}`x ∈ relationSet 2 (-1) g` squares to $`1`.
+-/
 theorem sq_eq_one_of_mem_stabilizer_toSO3Tuple (hx : x ∈ relationSet 2 (-1) g)
     (R : MulAction.stabilizer (ConjAct SO3) (toSO3Tuple g x)) : R ^ 2 = 1 := by
   refine stabilizerCenterTwist_injective hx ?_
@@ -361,7 +393,7 @@ theorem sq_eq_one_of_mem_stabilizer_toSO3Tuple (hx : x ∈ relationSet 2 (-1) g)
   · simpa using SU2.sq_eq_one_iff_mem_center.mpr (stabilizerCenterTwist x R j).1.property
   · simpa using SU2.sq_eq_one_iff_mem_center.mpr (stabilizerCenterTwist x R j).2.property
 
-/-- **Stabilizers in the class `w₂ ≠ 0` are commutative.** -/
+/-- *Stabilizers in the class $`w_2 \ne 0` are commutative.* -/
 theorem commute_of_mem_stabilizer_toSO3Tuple (hx : x ∈ relationSet 2 (-1) g)
     (R S : MulAction.stabilizer (ConjAct SO3) (toSO3Tuple g x)) : Commute R S :=
   stabilizerCenterTwist_injective hx <| by
@@ -373,15 +405,17 @@ theorem commute_of_mem_stabilizer_toSO3Tuple (hx : x ∈ relationSet 2 (-1) g)
 
 end Stabilizer
 
-/-! ### A point of the class `w₂ ≠ 0` with stabilizer the Klein four-group -/
+/-! ### A point of the class $`w_2 \ne 0` with stabilizer the Klein four-group -/
 
 section KleinFour
 
-/-- The quaternion pair `(diag(i, -i), !![0, 1; -1, 0])` followed by `g` pairs `(1, 1)`. -/
+/-- The quaternion pair
+$`\left(\operatorname{diag}(i, -i), \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}\right)` followed
+by {lean}`g` pairs $`(1, 1)`. -/
 private noncomputable def quaternionTuple (g : ℕ) : Fin (g + 1) → SU2 × SU2 :=
   Fin.cons (SU2.binaryDihedralRotation 2, SU2.weylElement⁻¹) fun _ ↦ (1, 1)
 
-/-- The commutator of the quaternion pair is `-1`. -/
+/-- The commutator of the quaternion pair is $`-1`. -/
 private theorem coe_commutatorElement_quaternion :
     ((⁅SU2.binaryDihedralRotation 2, SU2.weylElement⁻¹⁆ : SU2) : Matrix (Fin 2) (Fin 2) ℂ) =
       -1 := by
@@ -395,12 +429,15 @@ private theorem quaternionTuple_mem_relationSet (g : ℕ) :
     quaternionTuple g ∈ relationSet 2 (-1) (g + 1) := by
   simp [quaternionTuple, Prod.mk_one_one, ← Pi.one_def, coe_commutatorElement_quaternion]
 
-/-- **A point of the class `w₂ ≠ 0` with stabilizer the Klein four-group.** In every genus
-`g + 1`, the image in `SO(3)` of the quaternion pair `(A, B) = (diag(i, -i), !![0, 1; -1, 0])`,
-with `⁅A, B⁆ = -1`, followed by `g` pairs `(1, 1)` lies in the class `w₂ ≠ 0`, and its
-`SO(3)`-stabilizer is isomorphic to `Z(SU(2)) × Z(SU(2))`: the first-pair component of the central
-twist is an isomorphism, the images of `A` and `B` being sent to `(1, -1)` and `(-1, 1)`. So the
-flat `SO(3)`-connections of class `w₂ ≠ 0` do not all have trivial stabilizer. -/
+/-- *A point of the class $`w_2 \ne 0` with stabilizer the Klein four-group.* In every genus
+$`g + 1`, the image in $`\operatorname{SO}(3)` of the quaternion pair
+$`(A, B) = \left(\operatorname{diag}(i, -i), \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}\right)`,
+with $`[A, B] = -1`, followed by {lean}`g` pairs $`(1, 1)` lies in the class $`w_2 \ne 0`, and its
+$`\operatorname{SO}(3)`-stabilizer is isomorphic to
+$`Z(\operatorname{SU}(2)) \times Z(\operatorname{SU}(2))`: the first-pair component of the central
+twist is an isomorphism, the images of $`A` and $`B` being sent to $`(1, -1)` and $`(-1, 1)`. So the
+flat $`\operatorname{SO}(3)`-connections of class $`w_2 \ne 0` do not all have trivial stabilizer.
+-/
 theorem exists_mem_relationSetSO3_neg_one_nonempty_stabilizer_mulEquiv (g : ℕ) :
     ∃ y ∈ relationSetSO3 (-1) (g + 1), Nonempty (MulAction.stabilizer (ConjAct SO3) y ≃*
       Subgroup.center SU2 × Subgroup.center SU2) := by

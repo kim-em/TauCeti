@@ -7,36 +7,41 @@ module
 
 public import TauCeti.RingTheory.AdicCompletion.Exactness
 public import TauCeti.RingTheory.IntegralClosure.IntegrallyClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adic completion of the units of an integrally closed subring
 
-Let `R` be integrally closed in a commutative ring `A`, for instance the ring of integers `𝓞 F`
-of a number field `F` inside `F`. Regard the unit groups as abelian groups, `Additive Rˣ` and
-`Additive Aˣ`, and complete them at an ideal `I` of `ℤ`; for `I = (p)` this is the `p`-adic
-completion `lim Aˣ / (Aˣ)^(p^m)` of the multiplicative group. The completion of `Rˣ` injects
-into that of `Aˣ` (`IsIntegrallyClosedIn.adicCompletion_map_units_injective`).
+Let $`R` be integrally closed in a commutative ring $`A`, for instance the ring of integers
+$`\mathcal{O} F` of a number field $`F` inside $`F`. Regard the unit groups as abelian groups,
+$`\operatorname{Additive}(R^x)` and $`\operatorname{Additive}(A^x)`, and complete them at an ideal
+$`I` of $`\mathbb{Z}`; for $`I = (p)` this is the $`p`-adic completion $`\lim A^x / (A^x)^{p^m}` of
+the multiplicative group. The completion of $`R^x` injects into that of $`A^x`
+({forward}`IsIntegrallyClosedIn.adicCompletion_map_units_injective`).
 
-The reason is that `Rˣ` is saturated in `Aˣ`: an element of `Aˣ` with a nonzero power in `Rˣ` is
-integral over `R`, so it lies in `R`, and it is a unit of `R` because a power of it is
-(`IsIntegrallyClosedIn.exists_units_map_eq_of_zpow_eq`). Integral closedness is needed:
-`ℤˣ = {±1}` has `2`-adic completion `ℤ/2`, while `-1` is a `2^m`-th power in `ℂˣ` for every `m`,
-so the map from the completion of `ℤˣ` to that of `ℂˣ` is zero. Hence
-`Rˣ ∩ (Aˣ)^(p^m) = (Rˣ)^(p^m)` for every `m`, and
-`AdicCompletion.map_injective_of_smul_mem_range` applies. No finite generation is needed;
-`Fˣ` is not finitely generated, so Mathlib's `AdicCompletion.map_injective` for finite modules
-over a Noetherian ring does not apply. When `Rˣ` is finitely generated, as for `𝓞 F` by
-Dirichlet's unit theorem, its `p`-adic completion is `ℤ_[p] ⊗ Rˣ`
-(`PadicInt.tensorAdicCompletionEquiv`).
+The reason is that $`R^x` is saturated in $`A^x`: an element of $`A^x` with a nonzero power in
+$`R^x` is integral over $`R`, so it lies in $`R`, and it is a unit of $`R` because a power of it is
+({name}`IsIntegrallyClosedIn.exists_units_map_eq_of_zpow_eq`). Integral closedness is needed:
+$`\mathbb{Z}^x = \{\pm 1\}` has $`2`-adic completion $`\mathbb{Z}/2`, while $`-1` is a $`2^m`-th
+power in $`\mathbb{C}^x` for every $`m`, so the map from the completion of $`\mathbb{Z}^x` to that
+of $`\mathbb{C}^x` is zero. Hence $`R^x \cap (A^x)^{p^m} = (R^x)^{p^m}` for every $`m`, and
+{name}`AdicCompletion.map_injective_of_smul_mem_range` applies. No finite generation is needed;
+$`F^x` is not finitely generated, so Mathlib's {name}`AdicCompletion.map_injective` for finite
+modules over a Noetherian ring does not apply. When $`R^x` is finitely generated, as for
+$`\mathcal{O} F` by Dirichlet's unit theorem, its $`p`-adic completion is
+$`\mathbb{Z}_p \otimes R^x`
+({name (scope := "TauCeti.NumberTheory.Padics.PadicInt.AdicCompletion")}`PadicInt.tensorAdicCompletionEquiv`).
 
 ## Main results
 
-* `IsIntegrallyClosedIn.adicCompletion_map_units_injective`: completion at any ideal of `ℤ`
-  carries the inclusion `Rˣ → Aˣ` to an injective map.
+* {forward}`IsIntegrallyClosedIn.adicCompletion_map_units_injective`: completion at any ideal of
+  $`\mathbb{Z}` carries the inclusion $`R^x \to A^x` to an injective map.
 
 ## References
 
-* K. Rubin, *Euler Systems* (1999 draft), Chapter I, §6.2, Definition 6.2 (the completion of
+* K. Rubin, _Euler Systems_ (1999 draft), Chapter I, §6.2, Definition 6.2 (the completion of
   the global units).
 -/
 
@@ -46,11 +51,11 @@ namespace IsIntegrallyClosedIn
 
 variable {R A : Type*} [CommRing R] [CommRing A] [Algebra R A] [IsIntegrallyClosedIn R A]
 
-/-- **The completion of the units of an integrally closed subring injects.** If `R` is integrally
-closed in `A`, then for every ideal `I` of `ℤ` the inclusion `Rˣ → Aˣ`, regarded as a map of
-abelian groups, stays injective after `I`-adic completion. For the ring of integers of a number
-field `F` and `I = (p)`, this embeds the `p`-adic completion of the global units in that of
-`Fˣ`. -/
+/-- *The completion of the units of an integrally closed subring injects.* If {lean}`R` is
+integrally closed in {lean}`A`, then for every ideal {lean}`I` of $`\mathbb{Z}` the inclusion
+$`R^x \to A^x`, regarded as a map of abelian groups, stays injective after {lean}`I`-adic
+completion. For the ring of integers of a number field $`F` and $`I = (p)`, this embeds the
+$`p`-adic completion of the global units in that of $`F^x`. -/
 theorem adicCompletion_map_units_injective (I : Ideal ℤ) :
     Function.Injective (AdicCompletion.map I
       (MonoidHom.toAdditive (Units.map (algebraMap R A : R →* A))).toIntLinearMap) := by

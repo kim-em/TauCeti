@@ -15,89 +15,101 @@ public import Mathlib.RingTheory.Localization.Away.Basic
 public import TauCeti.LinearAlgebra.Isomorphisms
 public import TauCeti.RingTheory.Ideal.TensorProduct
 import TauCeti.LinearAlgebra.TensorProduct.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic setups for almost mathematics
 
-Almost mathematics in the sense of Gabber–Ramero is developed relative to a *basic setup*
-`(V, m)`: a commutative ring `V` with an ideal `m` such that `m * m = m` and such that
-`m~ := m ⊗[V] m` is a flat `V`-module. A `V`-module is *almost zero* if it is killed by `m`, and a
-linear map is an *almost isomorphism* if its kernel and cokernel are almost zero. Idempotence of
-`m` is what makes almost zero modules stable under extensions, and flatness of `m~` is what makes
-the left adjoint `M ↦ M_! = m~ ⊗[V] M` of the functor of almost elements exact. A basic setup is
-data rather than a type class, because one ring carries several setups: for a perfectoid Tate
-ring `R` one uses both `(R°, R°°)` and the ideal of compatible `p`-power roots of a
-pseudouniformiser.
+Almost mathematics in the sense of Gabber–Ramero is developed relative to a _basic setup_ $`(V, m)`:
+a commutative ring $`V` with an ideal $`m` such that $`m \cdot m = m` and such that
+$`\tilde{m} := m \otimes_{V} m` is a flat $`V`-module. A $`V`-module is _almost zero_ if it is
+killed by $`m`, and a linear map is an _almost isomorphism_ if its kernel and cokernel are almost
+zero. Idempotence of $`m` is what makes almost zero modules stable under extensions, and flatness of
+$`\tilde{m}` is what makes the left adjoint $`M \mapsto M_! = \tilde{m} \otimes_{V} M` of the
+functor of almost elements exact. A basic setup is data rather than a type class, because one ring
+carries several setups: for a perfectoid Tate ring $`R` one uses both $`(R^{\circ}, R^{\circ\circ})`
+and the ideal of compatible $`p`-power roots of a pseudouniformiser.
 
 ## Main definitions
 
-* `TauCeti.Almost.BasicSetup`: a basic setup `(V, m)`.
-* `TauCeti.Almost.BasicSetup.tilde`: the flat `V`-module `m~ = m ⊗[V] m`, with the multiplication
-  maps `tildeMul : m~ → V` and `tildeToIdeal : m~ → m`.
-* `TauCeti.Almost.BasicSetup.tildeTensorIdealEquiv`: the linear equivalence `m~ ⊗[V] m ≃ m~`,
-  `t ⊗ z ↦ z • t`, which makes `m~` an idempotent module.
-* `TauCeti.Almost.BasicSetup.IsAlmostZero`: a module killed by `m`, and the corresponding object
-  property `TauCeti.Almost.BasicSetup.almostZero` of `ModuleCat V`.
-* `TauCeti.Almost.BasicSetup.IsAlmostIso`: a linear map with almost zero kernel and cokernel.
-* `TauCeti.Almost.BasicSetup.classical`, `TauCeti.Almost.BasicSetup.zero`: the setups `(V, V)`,
-  which recovers ordinary commutative algebra, and `(V, 0)`, for which every module is almost
-  zero.
-* `TauCeti.Almost.BasicSetup.baseChange`: the setup `(W, mW)` for a `V`-algebra `W`.
-* `TauCeti.Almost.BasicSetup.IsFilteredPrincipal`, `TauCeti.Almost.BasicSetup.PowersGenerate`:
-  Gabber–Ramero's conditions (A) (`m` is a directed union of principal ideals) and (B) (for every
-  `k ≥ 1` the `k`-th powers of elements of `m` generate `m`).
+* {forward}`TauCeti.Almost.BasicSetup`: a basic setup $`(V, m)`.
+* {forward}`TauCeti.Almost.BasicSetup.tilde`: the flat $`V`-module $`\tilde{m} = m \otimes_{V} m`,
+  with the multiplication maps {forward}`TauCeti.Almost.BasicSetup.tildeMul` $`: \tilde{m} \to V`
+  and {forward}`TauCeti.Almost.BasicSetup.tildeToIdeal` $`: \tilde{m} \to m`.
+* {forward}`TauCeti.Almost.BasicSetup.tildeTensorIdealEquiv`: the linear equivalence
+  $`\tilde{m} \otimes_{V} m \simeq \tilde{m}`, $`t \otimes z \mapsto z \cdot t`, which makes
+  $`\tilde{m}` an idempotent module.
+* {forward}`TauCeti.Almost.BasicSetup.IsAlmostZero`: a module killed by $`m`, and the corresponding
+  object property {forward}`TauCeti.Almost.BasicSetup.almostZero` of {name}`ModuleCat` $`V`.
+* {forward}`TauCeti.Almost.BasicSetup.IsAlmostIso`: a linear map with almost zero kernel and
+  cokernel.
+* {forward}`TauCeti.Almost.BasicSetup.classical`, {forward}`TauCeti.Almost.BasicSetup.zero`: the
+  setups $`(V, V)`, which recovers ordinary commutative algebra, and $`(V, 0)`, for which every
+  module is almost zero.
+* {forward}`TauCeti.Almost.BasicSetup.baseChange`: the setup $`(W, mW)` for a $`V`-algebra $`W`.
+* {forward}`TauCeti.Almost.BasicSetup.IsFilteredPrincipal`,
+  {forward}`TauCeti.Almost.BasicSetup.PowersGenerate`: Gabber–Ramero's conditions (A) ($`m` is a
+  directed union of principal ideals) and (B) (for every $`k \ge 1` the $`k`-th powers of elements
+  of $`m` generate $`m`).
 
 ## Main results
 
-* `TauCeti.Almost.BasicSetup.tmul_comm`: `x ⊗ y = y ⊗ x` in `m~` (Gabber–Ramero, Claim 2.1.10).
-* `TauCeti.Almost.BasicSetup.isAlmostZero_iff_subsingleton_ideal_tensor` and
-  `TauCeti.Almost.BasicSetup.isAlmostZero_iff_subsingleton_tilde_tensor`: `M` is almost zero iff
-  `m ⊗[V] M = 0` iff `m~ ⊗[V] M = 0`.
-* `TauCeti.Almost.BasicSetup.IsAlmostZero.of_injective`,
-  `TauCeti.Almost.BasicSetup.IsAlmostZero.of_surjective` and `LinearEquiv.isAlmostZero_iff`:
-  submodules, quotients and isomorphic copies of almost zero modules are almost zero.
-* `TauCeti.Almost.BasicSetup.IsAlmostZero.tensorProduct`,
-  `TauCeti.Almost.BasicSetup.IsAlmostZero.linearMap_of_domain` and
-  `TauCeti.Almost.BasicSetup.IsAlmostZero.linearMap_of_codomain`: almost zero modules form a
-  tensor ideal, stable under `P ⊗[V] -` and under `Hom` into and out of any module.
-* `TauCeti.Almost.BasicSetup.isAlmostZero_classical_iff` and
-  `TauCeti.Almost.BasicSetup.isAlmostIso_classical_iff`: in the classical setup, almost zero means
-  zero and an almost isomorphism is a bijective linear map.
-* `TauCeti.Almost.BasicSetup.tildeToIdeal_bijective_of_flat`: if `m` is flat, the multiplication
-  map `m~ → m` is bijective.
-* `TauCeti.Almost.BasicSetup.isAlmostIso_subtype`: the inclusion `m → V` is an almost
+* {forward}`TauCeti.Almost.BasicSetup.tmul_comm`: $`x \otimes y = y \otimes x` in $`\tilde{m}`
+  (Gabber–Ramero, Claim 2.1.10).
+* {forward}`TauCeti.Almost.BasicSetup.isAlmostZero_iff_subsingleton_ideal_tensor` and
+  {forward}`TauCeti.Almost.BasicSetup.isAlmostZero_iff_subsingleton_tilde_tensor`: $`M` is almost
+  zero iff $`m \otimes_{V} M = 0` iff $`\tilde{m} \otimes_{V} M = 0`.
+* {forward}`TauCeti.Almost.BasicSetup.IsAlmostZero.of_injective`,
+  {forward}`TauCeti.Almost.BasicSetup.IsAlmostZero.of_surjective` and
+  {forward}`LinearEquiv.isAlmostZero_iff`: submodules, quotients and isomorphic copies of almost
+  zero modules are almost zero.
+* {forward}`TauCeti.Almost.BasicSetup.IsAlmostZero.tensorProduct`,
+  {forward}`TauCeti.Almost.BasicSetup.IsAlmostZero.linearMap_of_domain` and
+  {forward}`TauCeti.Almost.BasicSetup.IsAlmostZero.linearMap_of_codomain`: almost zero modules form
+  a tensor ideal, stable under $`P \otimes_{V} -` and under $`\operatorname{Hom}` into and out of
+  any module.
+* {forward}`TauCeti.Almost.BasicSetup.isAlmostZero_classical_iff` and
+  {forward}`TauCeti.Almost.BasicSetup.isAlmostIso_classical_iff`: in the classical setup, almost
+  zero means zero and an almost isomorphism is a bijective linear map.
+* {forward}`TauCeti.Almost.BasicSetup.tildeToIdeal_bijective_of_flat`: if $`m` is flat, the
+  multiplication map $`\tilde{m} \to m` is bijective.
+* {forward}`TauCeti.Almost.BasicSetup.isAlmostIso_subtype`: the inclusion $`m \to V` is an almost
   isomorphism.
-* `TauCeti.Almost.BasicSetup.isAlmostIso_iff_lTensor_bijective`: almost isomorphisms are exactly
-  the maps that become bijective after tensoring with `m~`.
-* `TauCeti.Almost.BasicSetup.IsAlmostIso.lTensor` and
-  `TauCeti.Almost.BasicSetup.IsAlmostIso.rTensor`: almost isomorphisms are stable under tensoring
-  with any module.
-* `TauCeti.Almost.BasicSetup.IsAlmostIso.exists_comp_eq_smul_id`: an almost isomorphism `f` has,
-  for every `δ ∈ m`, a linear map `g` back with `f ∘ g = δ • id` and `g ∘ f = δ • id`.
-* `TauCeti.Almost.BasicSetup.flat_tilde_map`: `mW ⊗[W] mW ≅ W ⊗[V] m~` is flat, so basic setups
-  base change (the isomorphism is `Ideal.baseChangeTensorSelfEquiv`, valid for every idempotent
-  ideal); `TauCeti.Almost.BasicSetup.eq_classical_of_isUnit_mem` and
-  `TauCeti.Almost.BasicSetup.baseChange_away_eq_classical`: a setup whose ideal contains a unit, in
-  particular after inverting an element of `m`, is the classical setup.
-* `TauCeti.Almost.BasicSetup.IsAlmostZero.subsingleton_tensorProduct` and
-  `TauCeti.Almost.BasicSetup.IsAlmostIso.bijective_lTensor`: base-changing along an algebra `W`
-  with `mW = W` kills almost zero modules and turns almost isomorphisms into bijections.
-* `TauCeti.Almost.BasicSetup.IsFilteredPrincipal.powersGenerate`: condition (A) implies
-  condition (B); `TauCeti.Almost.BasicSetup.IsFilteredPrincipal.exists_le_span_singleton`: under
-  condition (A), every finitely generated ideal inside `m` lies in a principal ideal `(z)` with
-  `z ∈ m`.
-* `TauCeti.Almost.BasicSetup.IsFilteredPrincipal.forall_fg_iff_forall_span_singleton`: under
-  condition (A), antitone properties of finitely generated subideals can be tested on principal
-  ideals generated by elements of `m`.
-* `Submodule.mulMap_top_top_bijective`: the multiplication map `R ⊗[R] R → R` is bijective; it
-  makes `(V, V)` a basic setup.
+* {forward}`TauCeti.Almost.BasicSetup.isAlmostIso_iff_lTensor_bijective`: almost isomorphisms are
+  exactly the maps that become bijective after tensoring with $`\tilde{m}`.
+* {forward}`TauCeti.Almost.BasicSetup.IsAlmostIso.lTensor` and
+  {forward}`TauCeti.Almost.BasicSetup.IsAlmostIso.rTensor`: almost isomorphisms are stable under
+  tensoring with any module.
+* {forward}`TauCeti.Almost.BasicSetup.IsAlmostIso.exists_comp_eq_smul_id`: an almost isomorphism
+  $`f` has, for every $`\delta \in m`, a linear map $`g` back with $`f \circ g = \delta \cdot id`
+  and $`g \circ f = \delta \cdot id`.
+* {forward}`TauCeti.Almost.BasicSetup.flat_tilde_map`:
+  $`mW \otimes_{W} mW \cong W \otimes_{V} \tilde{m}` is flat, so basic setups base change (the
+  isomorphism is {name}`Ideal.baseChangeTensorSelfEquiv`, valid for every idempotent ideal);
+  {forward}`TauCeti.Almost.BasicSetup.eq_classical_of_isUnit_mem` and
+  {forward}`TauCeti.Almost.BasicSetup.baseChange_away_eq_classical`: a setup whose ideal contains a
+  unit, in particular after inverting an element of $`m`, is the classical setup.
+* {forward}`TauCeti.Almost.BasicSetup.IsAlmostZero.subsingleton_tensorProduct` and
+  {forward}`TauCeti.Almost.BasicSetup.IsAlmostIso.bijective_lTensor`: base-changing along an algebra
+  $`W` with $`mW = W` kills almost zero modules and turns almost isomorphisms into bijections.
+* {forward}`TauCeti.Almost.BasicSetup.IsFilteredPrincipal.powersGenerate`: condition (A) implies
+  condition (B); {forward}`TauCeti.Almost.BasicSetup.IsFilteredPrincipal.exists_le_span_singleton`:
+  under condition (A), every finitely generated ideal inside $`m` lies in a principal ideal $`(z)`
+  with $`z \in m`.
+* {forward}`TauCeti.Almost.BasicSetup.IsFilteredPrincipal.forall_fg_iff_forall_span_singleton`:
+  under condition (A), antitone properties of finitely generated subideals can be tested on
+  principal ideals generated by elements of $`m`.
+* {forward}`Submodule.mulMap_top_top_bijective`: the multiplication map $`R \otimes_{R} R \to R` is
+  bijective; it makes $`(V, V)` a basic setup.
 
 ## References
 
-* O. Gabber, L. Ramero, *Almost ring theory*, Lecture Notes in Mathematics 1800, §2.1:
+* O. Gabber, L. Ramero, _Almost ring theory_, Lecture Notes in Mathematics 1800, §2.1:
   (2.1.1), Example 2.1.2, (2.1.3), Remark 2.1.4(i), (ii), (2.1.6) and Claim 2.1.10; §2.2, (2.2.5).
-* P. Scholze, *Perfectoid spaces*, Publ. Math. IHÉS 116 (2012), §4.
-* B. Bhatt, *Lecture notes for a class on perfectoid spaces*, §4.1.
+* P. Scholze, _Perfectoid spaces_, Publ. Math. IHÉS 116 (2012), §4.
+* B. Bhatt, _Lecture notes for a class on perfectoid spaces_, §4.1.
 -/
 
 public section
@@ -105,8 +117,8 @@ public section
 open TensorProduct
 open scoped Pointwise
 
-/-- The multiplication map `R ⊗[R] R → R` of the top submodule of `R` is the identification
-`R ⊗[R] R ≃ R`, hence bijective. -/
+/-- The multiplication map $`R \otimes_{R} R \to R` of the top submodule of {lean}`R` is the
+identification $`R \otimes_{R} R \simeq R`, hence bijective. -/
 theorem Submodule.mulMap_top_top_bijective {R : Type*} [CommSemiring R] :
     Function.Bijective (Submodule.mulMap (⊤ : Submodule R R) (⊤ : Submodule R R)) := by
   have : Submodule.mulMap (⊤ : Submodule R R) (⊤ : Submodule R R) =
@@ -120,54 +132,57 @@ namespace TauCeti.Almost
 
 universe u v
 
-/-- A *basic setup* `(V, m)` for almost mathematics: an ideal `m` of the commutative ring `V`
-with `m * m = m` such that `m~ = m ⊗[V] m` is a flat `V`-module (Gabber–Ramero (2.1.1) and the
-standing assumption of (2.5.14)). It is data, not a class: one ring carries several setups. -/
+/-- A _basic setup_ $`(V, m)` for almost mathematics: an ideal $`m` of the commutative ring
+{lean}`V` with $`m \cdot m = m` such that $`\tilde{m} = m \otimes_{V} m` is a flat {lean}`V`-module
+(Gabber–Ramero (2.1.1) and the standing assumption of (2.5.14)). It is data, not a class: one ring
+carries several setups. -/
 @[ext]
 structure BasicSetup (V : Type u) [CommRing V] where
-  /-- The ideal `m` of the basic setup. -/
+  /-- The ideal $`m` of the basic setup. -/
   ideal : Ideal V
-  /-- The ideal is idempotent: `m * m = m` in the semiring `Ideal V`. -/
+  /-- The ideal is idempotent: $`m \cdot m = m` in the semiring {lean}`Ideal V`. -/
   isIdempotentElem : IsIdempotentElem ideal
-  /-- The `V`-module `m~ = m ⊗[V] m` is flat. -/
+  /-- The {lean}`V`-module $`\tilde{m} = m \otimes_{V} m` is flat. -/
   flat_tilde : Module.Flat V (ideal ⊗[V] ideal)
 
 namespace BasicSetup
 
 variable {V : Type u} [CommRing V] (S : BasicSetup V)
 
-/-! ### The module `m~` -/
+/-! ### The module $`\tilde{m}` -/
 
-/-- The `V`-module `m~ = m ⊗[V] m` of a basic setup (Gabber–Ramero (2.1.1)). -/
+/-- The {lean}`V`-module $`\tilde{m} = m \otimes_{V} m` of a basic setup (Gabber–Ramero (2.1.1)). -/
 abbrev tilde : Type u := S.ideal ⊗[V] S.ideal
 
 instance : Module.Flat V S.tilde := S.flat_tilde
 
-/-- The multiplication map `m~ → V`, `x ⊗ y ↦ x * y`. -/
+/-- The multiplication map $`\tilde{m} \to V`, $`x \otimes y \mapsto x \cdot y`. -/
 noncomputable def tildeMul : S.tilde →ₗ[V] V := Submodule.mulMap S.ideal S.ideal
 
 @[simp]
 theorem tildeMul_tmul (x y : S.ideal) : S.tildeMul (x ⊗ₜ y) = x * y :=
   Submodule.mulMap_tmul _ _ x y
 
-/-- The image of the multiplication map `m~ → V` is `m`, because `m * m = m`. -/
+/-- The image of the multiplication map $`\tilde{m} \to V` is $`m`, because $`m \cdot m = m`. -/
 @[simp]
 theorem range_tildeMul : LinearMap.range S.tildeMul = S.ideal :=
   (Submodule.mulMap_range S.ideal S.ideal).trans S.isIdempotentElem.eq
 
-/-- Every element of `m` is the image of an element of `m~` under the multiplication map. -/
+/-- Every element of $`m` is the image of an element of $`\tilde{m}` under the multiplication map.
+-/
 theorem exists_tildeMul_eq {ε : V} (hε : ε ∈ S.ideal) : ∃ t, S.tildeMul t = ε :=
   LinearMap.mem_range.mp (S.range_tildeMul.ge hε)
 
-/-- Induction principle for elements of `m`, using `m = m * m`: a property that holds for all
-products `a * b` with `a, b ∈ m` and is closed under addition holds on `m`. -/
+/-- Induction principle for elements of $`m`, using $`m = m \cdot m`: a property that holds for all
+products $`a \cdot b` with $`a, b \in m` and is closed under addition holds on $`m`. -/
 @[elab_as_elim]
 theorem mul_induction_on {p : V → Prop} {ε : V} (hε : ε ∈ S.ideal)
     (mul : ∀ a ∈ S.ideal, ∀ b ∈ S.ideal, p (a * b)) (add : ∀ x y, p x → p y → p (x + y)) :
     p ε :=
   Submodule.mul_induction_on (C := p) (by rwa [S.isIdempotentElem.eq]) mul add
 
-/-- The multiplication map `m~ → m`, `x ⊗ y ↦ x * y`, which is surjective because `m * m = m`. -/
+/-- The multiplication map $`\tilde{m} \to m`, $`x \otimes y \mapsto x \cdot y`, which is surjective
+because $`m \cdot m = m`. -/
 noncomputable def tildeToIdeal : S.tilde →ₗ[V] S.ideal :=
   (LinearEquiv.ofEq _ _ S.isIdempotentElem.eq).toLinearMap ∘ₗ Submodule.mulMap' S.ideal S.ideal
 
@@ -185,8 +200,9 @@ theorem tildeToIdeal_surjective : Function.Surjective S.tildeToIdeal := by
   rw [tildeToIdeal, LinearMap.coe_comp]
   exact (LinearEquiv.surjective _).comp (Submodule.mulMap'_surjective S.ideal S.ideal)
 
-/-- If `m` is a flat `V`-module, the multiplication map `m~ → m` is bijective (Gabber–Ramero
-(2.1.3)): an ideal contained in `V = 1` is linearly disjoint from every flat submodule. -/
+/-- If $`m` is a flat {lean}`V`-module, the multiplication map $`\tilde{m} \to m` is bijective
+(Gabber–Ramero (2.1.3)): an ideal contained in $`V = 1` is linearly disjoint from every flat
+submodule. -/
 theorem tildeToIdeal_bijective_of_flat [Module.Flat V S.ideal] :
     Function.Bijective S.tildeToIdeal := by
   have H : S.ideal.LinearDisjoint S.ideal :=
@@ -194,8 +210,9 @@ theorem tildeToIdeal_bijective_of_flat [Module.Flat V S.ideal] :
   refine ⟨fun s t hst ↦ H.injective ?_, S.tildeToIdeal_surjective⟩
   simpa only [coe_tildeToIdeal, tildeMul] using congrArg Subtype.val hst
 
-/-- The two ways of letting `m~` act on itself agree: `(s₁ * s₂) • t = (t₁ * t₂) • s` for
-`s = s₁ ⊗ s₂` and `t = t₁ ⊗ t₂` in `m~`. -/
+/-- The two ways of letting $`\tilde{m}` act on itself agree:
+$`(s_1 \cdot s_2) \cdot t = (t_1 \cdot t_2) \cdot s` for $`s = s_1 \otimes s_2` and
+$`t = t_1 \otimes t_2` in $`\tilde{m}`. -/
 theorem tildeMul_smul_comm (s t : S.tilde) : S.tildeMul s • t = S.tildeMul t • s := by
   induction s using TensorProduct.inductionOn with
   | add s s' hs hs' => rw [map_add, add_smul, hs, hs', smul_add]
@@ -210,10 +227,10 @@ theorem tildeMul_smul_comm (s t : S.tilde) : S.tildeMul s • t = S.tildeMul t �
         Subtype.ext <| by simp only [Submodule.coe_smul, smul_eq_mul]; ring
       rw [tildeMul_tmul, tildeMul_tmul, smul_tmul', h₁, smul_tmul, h₂, tmul_smul]
 
-/-! ### `m~` is an idempotent module -/
+/-! ### $`\tilde{m}` is an idempotent module -/
 
-/-- The map `m~ ⊗[V] m → m~`, `t ⊗ z ↦ z • t`, is injective because `m~` is flat and surjective
-because `m * m = m`. -/
+/-- The map $`\tilde{m} \otimes_{V} m \to \tilde{m}`, $`t \otimes z \mapsto z \cdot t`, is injective
+because $`\tilde{m}` is flat and surjective because $`m \cdot m = m`. -/
 private theorem bijective_rid_comp_lTensor_subtype :
     Function.Bijective
       ((TensorProduct.rid V S.tilde).toLinearMap ∘ₗ S.ideal.subtype.lTensor S.tilde) := by
@@ -230,7 +247,8 @@ private theorem bijective_rid_comp_lTensor_subtype :
       Subtype.ext (by simp [mul_comm])
     simp [smul_tmul', hxy]
 
-/-- The linear equivalence `m~ ⊗[V] m ≃ m~`, `t ⊗ z ↦ z • t`: `m~` is an idempotent module. -/
+/-- The linear equivalence $`\tilde{m} \otimes_{V} m \simeq \tilde{m}`,
+$`t \otimes z \mapsto z \cdot t`: $`\tilde{m}` is an idempotent module. -/
 noncomputable def tildeTensorIdealEquiv : S.tilde ⊗[V] S.ideal ≃ₗ[V] S.tilde :=
   LinearEquiv.ofBijective _ S.bijective_rid_comp_lTensor_subtype
 
@@ -240,14 +258,17 @@ theorem tildeTensorIdealEquiv_tmul (t : S.tilde) (z : S.ideal) :
   rw [tildeTensorIdealEquiv, LinearEquiv.ofBijective_apply]
   simp
 
-/-- The map `m ⊗[V] m~ → m~`, `z ⊗ t ↦ z • t`, is injective because `m~` is flat. -/
+/-- The map $`m \otimes_{V} \tilde{m} \to \tilde{m}`, $`z \otimes t \mapsto z \cdot t`, is injective
+because $`\tilde{m}` is flat.
+-/
 private theorem injective_lid_comp_rTensor_subtype :
     Function.Injective
       ((TensorProduct.lid V S.tilde).toLinearMap ∘ₗ S.ideal.subtype.rTensor S.tilde) :=
   (TensorProduct.lid V S.tilde).injective.comp
     (Module.Flat.rTensor_preserves_injective_linearMap _ S.ideal.injective_subtype)
 
-/-- The tensor factors of `m~ = m ⊗[V] m` commute: `x ⊗ y = y ⊗ x` (Gabber–Ramero, Claim 2.1.10).
+/-- The tensor factors of $`\tilde{m} = m \otimes_{V} m` commute: $`x \otimes y = y \otimes x`
+(Gabber–Ramero, Claim 2.1.10).
 -/
 theorem tmul_comm (x y : S.ideal) : (x ⊗ₜ[V] y : S.tilde) = y ⊗ₜ x := by
   -- First, `x ⊗ (y ⊗ z) = y ⊗ (x ⊗ z)` in `m ⊗[V] m~`, as both have image `(x * y) ⊗ z` in `m~`.
@@ -274,9 +295,9 @@ theorem tmul_comm (x y : S.ideal) : (x ⊗ₜ[V] y : S.tilde) = y ⊗ₜ x := by
 
 /-! ### Almost zero modules -/
 
-/-- A `V`-module `M` is *almost zero* for the basic setup `S` if it is killed by the ideal `m`
-(Gabber–Ramero (2.1.3)), that is, if it is `m`-torsion in the sense of
-`Module.IsTorsionBySet`. -/
+/-- A {lean}`V`-module {lean}`M` is _almost zero_ for the basic setup {lean}`S` if it is killed by
+the ideal $`m` (Gabber–Ramero (2.1.3)), that is, if it is $`m`-torsion in the sense of
+{name}`Module.IsTorsionBySet`. -/
 def IsAlmostZero (M : Type*) [AddCommGroup M] [Module V M] : Prop :=
   Module.IsTorsionBySet V M S.ideal
 
@@ -305,18 +326,18 @@ theorem isAlmostZero_of_subsingleton {M : Type*} [AddCommGroup M] [Module V M]
     [Subsingleton M] : S.IsAlmostZero M :=
   isAlmostZero_iff.mpr fun _ _ _ ↦ Subsingleton.elim _ _
 
-/-- The quotient `M ⧸ m • M` is almost zero. -/
+/-- The quotient $`M / m \cdot M` is almost zero. -/
 theorem isAlmostZero_quotient_smul_top (M : Type*) [AddCommGroup M] [Module V M] :
     S.IsAlmostZero (M ⧸ S.ideal • (⊤ : Submodule V M)) :=
   Module.isTorsionBySet_quotient_ideal_smul M S.ideal
 
-/-- The quotient `V ⧸ m` is almost zero. -/
+/-- The quotient $`V / m` is almost zero. -/
 @[simp]
 theorem isAlmostZero_quotient : S.IsAlmostZero (V ⧸ S.ideal) :=
   (Module.isTorsionBySet_quotient_iff _ _).mpr fun _ _ hε ↦ S.ideal.mul_mem_right _ hε
 
 variable {S} in
-/-- An almost zero module is killed by every ideal contained in `m`. -/
+/-- An almost zero module is killed by every ideal contained in $`m`. -/
 theorem IsAlmostZero.smul_top_eq_bot {M : Type*} [AddCommGroup M] [Module V M]
     (h : S.IsAlmostZero M) {I : Ideal V} (hI : I ≤ S.ideal) : I • (⊤ : Submodule V M) = ⊥ :=
   Submodule.le_annihilator_iff.mp <| by
@@ -324,13 +345,14 @@ theorem IsAlmostZero.smul_top_eq_bot {M : Type*} [AddCommGroup M] [Module V M]
     exact hI.trans (isAlmostZero_iff_le_annihilator.mp h)
 
 variable {S} in
-/-- An almost zero submodule is killed by every ideal contained in `m`. -/
+/-- An almost zero submodule is killed by every ideal contained in $`m`. -/
 theorem IsAlmostZero.smul_eq_bot {M : Type*} [AddCommGroup M] [Module V M] {p : Submodule V M}
     (h : S.IsAlmostZero p) {I : Ideal V} (hI : I ≤ S.ideal) : I • p = ⊥ :=
   Submodule.le_annihilator_iff.mp (hI.trans (isAlmostZero_iff_le_annihilator.mp h))
 
 variable {S} in
-/-- If `M ⧸ p` is almost zero, then every ideal contained in `m` multiplies `M` into `p`. -/
+/-- If $`M / p` is almost zero, then every ideal contained in $`m` multiplies {lean}`M` into
+{lean}`p`. -/
 theorem IsAlmostZero.smul_top_le {M : Type*} [AddCommGroup M] [Module V M] {p : Submodule V M}
     (h : S.IsAlmostZero (M ⧸ p)) {I : Ideal V} (hI : I ≤ S.ideal) :
     I • (⊤ : Submodule V M) ≤ p :=
@@ -384,8 +406,8 @@ theorem IsAlmostZero.linearMap_of_codomain (M : Type*) [AddCommGroup M] [Module 
   isAlmostZero_iff.mpr fun ε hε f ↦ LinearMap.ext fun x ↦ by
     rw [LinearMap.smul_apply, h.smul_eq_zero hε, LinearMap.zero_apply]
 
-/-- If `m ⊗[V] N` is killed by `m` then it vanishes: every element of `m` is a sum of products
-of two elements of `m`. -/
+/-- If $`m \otimes_{V} N` is killed by $`m` then it vanishes: every element of $`m` is a sum of
+products of two elements of $`m`. -/
 private theorem subsingleton_ideal_tensor_of_isAlmostZero (N : Type*) [AddCommGroup N]
     [Module V N] (h : S.IsAlmostZero (S.ideal ⊗[V] N)) : Subsingleton (S.ideal ⊗[V] N) := by
   have hzero : S.tildeToIdeal.rTensor N = 0 := by
@@ -401,7 +423,7 @@ private theorem subsingleton_ideal_tensor_of_isAlmostZero (N : Type*) [AddCommGr
   obtain ⟨y', rfl⟩ := LinearMap.rTensor_surjective N S.tildeToIdeal_surjective y'
   rw [hzero, LinearMap.zero_apply, LinearMap.zero_apply]
 
-/-- A module `M` is almost zero iff `m ⊗[V] M = 0` (Gabber–Ramero Remark 2.1.4(i)). -/
+/-- A module {lean}`M` is almost zero iff $`m \otimes_{V} M = 0` (Gabber–Ramero Remark 2.1.4(i)). -/
 theorem isAlmostZero_iff_subsingleton_ideal_tensor (M : Type*) [AddCommGroup M] [Module V M] :
     S.IsAlmostZero M ↔ Subsingleton (S.ideal ⊗[V] M) := by
   refine ⟨fun h ↦ S.subsingleton_ideal_tensor_of_isAlmostZero M (h.tensorProduct _),
@@ -410,7 +432,8 @@ theorem isAlmostZero_iff_subsingleton_ideal_tensor (M : Type*) [AddCommGroup M] 
     (Subsingleton.elim ((⟨ε, hε⟩ : S.ideal) ⊗ₜ[V] x) 0)
   simpa using this
 
-/-- A module `M` is almost zero iff `m~ ⊗[V] M = 0` (Gabber–Ramero Remark 2.1.4(i)). -/
+/-- A module {lean}`M` is almost zero iff $`\tilde{m} \otimes_{V} M = 0` (Gabber–Ramero Remark
+2.1.4(i)). -/
 theorem isAlmostZero_iff_subsingleton_tilde_tensor (M : Type*) [AddCommGroup M] [Module V M] :
     S.IsAlmostZero M ↔ Subsingleton (S.tilde ⊗[V] M) := by
   rw [(TensorProduct.assoc V S.ideal S.ideal M).toEquiv.subsingleton_congr,
@@ -419,7 +442,7 @@ theorem isAlmostZero_iff_subsingleton_tilde_tensor (M : Type*) [AddCommGroup M] 
   have := S.subsingleton_ideal_tensor_of_isAlmostZero M h
   exact (S.isAlmostZero_iff_subsingleton_ideal_tensor M).mpr this
 
-/-- The almost zero `V`-modules, as an object property of `ModuleCat V`. -/
+/-- The almost zero {lean}`V`-modules, as an object property of {lean}`ModuleCat V`. -/
 def almostZero : CategoryTheory.ObjectProperty (ModuleCat.{v} V) := fun M ↦ S.IsAlmostZero M
 
 @[simp]
@@ -431,7 +454,7 @@ instance : S.almostZero.IsClosedUnderIsomorphisms :=
 
 /-! ### Almost isomorphisms -/
 
-/-- A linear map is an *almost isomorphism* if its kernel and its cokernel are almost zero
+/-- A linear map is an _almost isomorphism_ if its kernel and its cokernel are almost zero
 (Gabber–Ramero (2.1.3)). -/
 def IsAlmostIso {M N : Type*} [AddCommGroup M] [Module V M] [AddCommGroup N] [Module V N]
     (f : M →ₗ[V] N) : Prop :=
@@ -454,8 +477,8 @@ theorem isAlmostIso_of_bijective {f : M →ₗ[V] N} (hf : Function.Bijective f)
     rw [Submodule.Quotient.subsingleton_iff]; exact LinearMap.range_eq_top.mpr hf.2
   exact ⟨S.isAlmostZero_of_subsingleton, S.isAlmostZero_of_subsingleton⟩
 
-/-- The inclusion `m → V` is an almost isomorphism, although it is not surjective unless
-`m = V`. -/
+/-- The inclusion $`m \to V` is an almost isomorphism, although it is not surjective unless
+$`m = V`. -/
 @[simp]
 theorem isAlmostIso_subtype : S.IsAlmostIso S.ideal.subtype := by
   have : Subsingleton (LinearMap.ker S.ideal.subtype) := by
@@ -464,8 +487,8 @@ theorem isAlmostIso_subtype : S.IsAlmostIso S.ideal.subtype := by
   exact ⟨S.isAlmostZero_of_subsingleton, S.isAlmostZero_quotient⟩
 
 variable {S} in
-/-- Tensoring with `m~` turns an almost isomorphism into a bijection: `m~` is flat and
-`m~ ⊗[V] −` kills almost zero modules. -/
+/-- Tensoring with $`\tilde{m}` turns an almost isomorphism into a bijection: $`\tilde{m}` is flat
+and $`\tilde{m} \otimes_{V} -` kills almost zero modules. -/
 theorem IsAlmostIso.lTensor_bijective {f : M →ₗ[V] N} (hf : S.IsAlmostIso f) :
     Function.Bijective (f.lTensor S.tilde) := by
   have h₁ := (S.isAlmostZero_iff_subsingleton_tilde_tensor _).mp (isAlmostIso_iff.mp hf).1
@@ -477,7 +500,8 @@ theorem IsAlmostIso.lTensor_bijective {f : M →ₗ[V] N} (hf : S.IsAlmostIso f)
   · exact (lTensor_exact S.tilde f.exact_map_mkQ_range (Submodule.mkQ_surjective _) y).mp
       (Subsingleton.elim _ _)
 
-/-- **A linear map is an almost isomorphism iff it becomes bijective after tensoring with `m~`.** -/
+/-- *A linear map is an almost isomorphism iff it becomes bijective after tensoring with
+$`\tilde{m}`.* -/
 theorem isAlmostIso_iff_lTensor_bijective {f : M →ₗ[V] N} :
     S.IsAlmostIso f ↔ Function.Bijective (f.lTensor S.tilde) := by
   refine ⟨IsAlmostIso.lTensor_bijective, fun hf ↦ ?_⟩
@@ -500,7 +524,7 @@ theorem isAlmostIso_iff_lTensor_bijective {f : M →ₗ[V] N} :
     rfl
 
 variable {S} in
-/-- **Almost isomorphisms are stable under `P ⊗[V] −`** (Gabber–Ramero (2.2.5)). -/
+/-- *Almost isomorphisms are stable under $`P \otimes_{V} -`* (Gabber–Ramero (2.2.5)). -/
 theorem IsAlmostIso.lTensor {f : M →ₗ[V] N} (hf : S.IsAlmostIso f) (P : Type*) [AddCommGroup P]
     [Module V P] : S.IsAlmostIso (f.lTensor P) := by
   have : (f.lTensor P).lTensor S.tilde = (TensorProduct.leftComm V P S.tilde N).toLinearMap ∘ₗ
@@ -511,7 +535,7 @@ theorem IsAlmostIso.lTensor {f : M →ₗ[V] N} (hf : S.IsAlmostIso f) (P : Type
   exact ((LinearEquiv.ofBijective _ hf.lTensor_bijective).lTensor P).bijective
 
 variable {S} in
-/-- **Almost isomorphisms are stable under `− ⊗[V] P`** (Gabber–Ramero (2.2.5)). -/
+/-- *Almost isomorphisms are stable under $`- \otimes_{V} P`* (Gabber–Ramero (2.2.5)). -/
 theorem IsAlmostIso.rTensor {f : M →ₗ[V] N} (hf : S.IsAlmostIso f) (P : Type*) [AddCommGroup P]
     [Module V P] : S.IsAlmostIso (f.rTensor P) := by
   have : (f.rTensor P).lTensor S.tilde = (TensorProduct.assoc V S.tilde N P).toLinearMap ∘ₗ
@@ -522,8 +546,9 @@ theorem IsAlmostIso.rTensor {f : M →ₗ[V] N} (hf : S.IsAlmostIso f) (P : Type
   exact ((LinearEquiv.ofBijective _ hf.lTensor_bijective).rTensor P).bijective
 
 variable {S} in
-/-- An almost isomorphism is invertible up to every element of `m`: for `δ ∈ m` there is a
-linear map `g` in the opposite direction with `f ∘ g = δ • id` and `g ∘ f = δ • id`. -/
+/-- An almost isomorphism is invertible up to every element of $`m`: for $`\delta \in m` there is a
+linear map $`g` in the opposite direction with $`f \circ g = \delta \cdot id` and
+$`g \circ f = \delta \cdot id`. -/
 theorem IsAlmostIso.exists_comp_eq_smul_id {f : M →ₗ[V] N} (hf : S.IsAlmostIso f) {δ : V}
     (hδ : δ ∈ S.ideal) :
     ∃ g : N →ₗ[V] M, f ∘ₗ g = δ • LinearMap.id ∧ g ∘ₗ f = δ • LinearMap.id := by
@@ -541,12 +566,12 @@ end IsAlmostIso
 
 /-! ### The classical and the zero setups -/
 
-/-- For `m = V`, the module `m~ = V ⊗[V] V` is flat. -/
+/-- For $`m = V`, the module $`\tilde{m} = V \otimes_{V} V` is flat. -/
 theorem flat_tilde_top : Module.Flat V ((⊤ : Ideal V) ⊗[V] (⊤ : Ideal V)) :=
   .of_linearEquiv (LinearEquiv.ofBijective _ Submodule.mulMap_top_top_bijective)
 
 variable (V) in
-/-- The classical setup `(V, V)`, for which almost mathematics is ordinary commutative algebra
+/-- The classical setup $`(V, V)`, for which almost mathematics is ordinary commutative algebra
 (Gabber–Ramero Example 2.1.2(ii)). -/
 def classical : BasicSetup V where
   ideal := ⊤
@@ -565,8 +590,8 @@ theorem eq_classical_of_isUnit_mem {ε : V} (hε : ε ∈ S.ideal)
   exact Ideal.eq_top_of_isUnit_mem S.ideal hε hu
 
 variable (V) in
-/-- The zero setup `(V, 0)`: the zero ideal is idempotent and `m~ = 0` is flat. Every module is
-almost zero for it. -/
+/-- The zero setup $`(V, 0)`: the zero ideal is idempotent and $`\tilde{m} = 0` is flat. Every
+module is almost zero for it. -/
 def zero : BasicSetup V where
   ideal := ⊥
   isIdempotentElem := Ideal.bot_mul ⊥
@@ -576,27 +601,28 @@ def zero : BasicSetup V where
 theorem zero_ideal : (zero V).ideal = ⊥ :=
   (rfl)
 
-/-- For the classical setup, the multiplication map `m~ → m` is bijective. -/
+/-- For the classical setup, the multiplication map $`\tilde{m} \to m` is bijective. -/
 theorem classical_tildeToIdeal_bijective : Function.Bijective (classical V).tildeToIdeal :=
   -- `(classical V).tildeMul` is `Submodule.mulMap ⊤ ⊤`, and `coe_tildeToIdeal` holds by `rfl`.
   ⟨fun _ _ hst ↦ Submodule.mulMap_top_top_bijective.1 (congrArg Subtype.val hst),
     (classical V).tildeToIdeal_surjective⟩
 
-/-- For the classical setup, the multiplication map `m~ → V` is bijective. -/
+/-- For the classical setup, the multiplication map $`\tilde{m} \to V` is bijective. -/
 theorem classical_tildeMul_bijective : Function.Bijective (classical V).tildeMul :=
   -- `(classical V).tildeMul` is `Submodule.mulMap ⊤ ⊤`.
   Submodule.mulMap_top_top_bijective
 
-/-- The ideal of the zero setup is zero; hence `(zero V).tilde` is zero as well. -/
+/-- The ideal of the zero setup is zero; hence {lean}`(zero V).tilde` is zero as well. -/
 instance : Subsingleton (zero V).ideal :=
   Submodule.subsingleton_iff_eq_bot.mpr zero_ideal
 
-/-- For the zero setup, `m~ = 0`, so the multiplication map `m~ → V` is zero. -/
+/-- For the zero setup, $`\tilde{m} = 0`, so the multiplication map $`\tilde{m} \to V` is zero. -/
 @[simp]
 theorem zero_tildeMul : (zero V).tildeMul = 0 :=
   Subsingleton.elim _ _
 
-/-- For the zero setup, the multiplication map `m~ → m` is bijective, both sides being zero. -/
+/-- For the zero setup, the multiplication map $`\tilde{m} \to m` is bijective, both sides being
+zero. -/
 theorem zero_tildeToIdeal_bijective : Function.Bijective (zero V).tildeToIdeal :=
   ⟨Function.injective_of_subsingleton _, fun _ ↦ ⟨0, Subsingleton.elim _ _⟩⟩
 
@@ -638,12 +664,13 @@ section BaseChange
 
 variable (W : Type*) [CommRing W] [Algebra V W]
 
-/-- `mW ⊗[W] mW ≅ W ⊗[V] m~` is flat (Gabber–Ramero Remark 2.1.4(ii)). -/
+/-- $`mW \otimes_{W} mW \cong W \otimes_{V} \tilde{m}` is flat (Gabber–Ramero Remark 2.1.4(ii)). -/
 theorem flat_tilde_map :
     Module.Flat W (S.ideal.map (algebraMap V W) ⊗[W] S.ideal.map (algebraMap V W)) :=
   .of_linearEquiv (Ideal.baseChangeTensorSelfEquiv W S.isIdempotentElem).symm
 
-/-- The base change `(W, mW)` of a basic setup along `V → W` (Gabber–Ramero Remark 2.1.4(ii)). -/
+/-- The base change $`(W, mW)` of a basic setup along $`V \to W` (Gabber–Ramero Remark 2.1.4(ii)).
+-/
 def baseChange : BasicSetup W where
   ideal := S.ideal.map (algebraMap V W)
   isIdempotentElem := S.isIdempotentElem.map (Ideal.mapHom (algebraMap V W))
@@ -658,29 +685,30 @@ theorem baseChange_ideal : (S.baseChange W).ideal = S.ideal.map (algebraMap V W)
 theorem baseChange_classical : (classical V).baseChange W = classical W := by
   ext1; exact Ideal.map_top _
 
-/-- Base change to `V ⧸ m` gives the zero setup. -/
+/-- Base change to $`V / m` gives the zero setup. -/
 theorem baseChange_quotient_eq_zero : S.baseChange (V ⧸ S.ideal) = zero (V ⧸ S.ideal) := by
   ext1; exact Ideal.map_quotient_self S.ideal
 
-/-- Base change makes a basic setup classical iff its ideal generates the unit ideal in `W`. -/
+/-- Base change makes a basic setup classical iff its ideal generates the unit ideal in {lean}`W`.
+-/
 @[simp]
 theorem baseChange_eq_classical_iff :
     S.baseChange W = classical W ↔ S.ideal.map (algebraMap V W) = ⊤ := by
   simp [BasicSetup.ext_iff]
 
-/-- Base change along `V → W` makes a basic setup classical whenever `mW = ⊤`. -/
+/-- Base change along $`V \to W` makes a basic setup classical whenever $`mW = \top`. -/
 theorem baseChange_eq_classical_of_map_eq_top (hW : S.ideal.map (algebraMap V W) = ⊤) :
     S.baseChange W = classical W :=
   (S.baseChange_eq_classical_iff W).mpr hW
 
-/-- When an element of `m` is inverted in `W`, the extended ideal `mW` is the unit ideal. -/
+/-- When an element of $`m` is inverted in {lean}`W`, the extended ideal $`mW` is the unit ideal. -/
 theorem ideal_map_eq_top_of_isLocalization_away {ε : V} (hε : ε ∈ S.ideal)
     [IsLocalization.Away ε W] : S.ideal.map (algebraMap V W) = ⊤ :=
   Ideal.eq_top_of_isUnit_mem _ (Ideal.mem_map_of_mem _ hε)
     (IsLocalization.Away.algebraMap_isUnit ε)
 
-/-- Inverting an element of `m` makes the setup classical (Gabber–Ramero Remark 2.1.4(ii)); this
-includes `ε = 0`, where `V[1/ε] = 0`. -/
+/-- Inverting an element of $`m` makes the setup classical (Gabber–Ramero Remark 2.1.4(ii)); this
+includes $`\varepsilon = 0`, where $`V[1/\varepsilon] = 0`. -/
 theorem baseChange_away_eq_classical {ε : V} (hε : ε ∈ S.ideal) [IsLocalization.Away ε W] :
     S.baseChange W = classical W :=
   S.baseChange_eq_classical_of_map_eq_top W (S.ideal_map_eq_top_of_isLocalization_away W hε)
@@ -688,8 +716,8 @@ theorem baseChange_away_eq_classical {ε : V} (hε : ε ∈ S.ideal) [IsLocaliza
 end BaseChange
 
 variable {S} in
-/-- Base-changing an almost zero `V`-module to a `V`-algebra `W` in which `m` generates the unit
-ideal gives a zero module. -/
+/-- Base-changing an almost zero {lean}`V`-module to a {lean}`V`-algebra {lean}`W` in which $`m`
+generates the unit ideal gives a zero module. -/
 theorem IsAlmostZero.subsingleton_tensorProduct {M : Type*} [AddCommGroup M] [Module V M]
     (hM : S.IsAlmostZero M) (W : Type*) [CommRing W] [Algebra V W]
     (hW : S.ideal.map (algebraMap V W) = ⊤) : Subsingleton (W ⊗[V] M) := by
@@ -699,8 +727,8 @@ theorem IsAlmostZero.subsingleton_tensorProduct {M : Type*} [AddCommGroup M] [Mo
   rfl
 
 variable {S} in
-/-- Base-changing along a `V`-algebra `W` in which `m` generates the unit ideal turns an almost
-isomorphism into a bijection. -/
+/-- Base-changing along a {lean}`V`-algebra {lean}`W` in which $`m` generates the unit ideal turns
+an almost isomorphism into a bijection. -/
 theorem IsAlmostIso.bijective_lTensor {M N : Type*} [AddCommGroup M] [Module V M]
     [AddCommGroup N] [Module V N] {f : M →ₗ[V] N} (hf : S.IsAlmostIso f)
     (W : Type*) [CommRing W] [Algebra V W] (hW : S.ideal.map (algebraMap V W) = ⊤) :
@@ -724,13 +752,13 @@ theorem IsAlmostIso.bijective_lTensor {M N : Type*} [AddCommGroup M] [Module V M
 
 /-! ### Conditions (A) and (B) -/
 
-/-- Condition (A) of Gabber–Ramero (2.1.6): any two elements of `m` have a common divisor in `m`,
-so that `m` is the directed union of the principal ideals generated by its elements. -/
+/-- Condition (A) of Gabber–Ramero (2.1.6): any two elements of $`m` have a common divisor in $`m`,
+so that $`m` is the directed union of the principal ideals generated by its elements. -/
 def IsFilteredPrincipal : Prop :=
   ∀ x ∈ S.ideal, ∀ y ∈ S.ideal, ∃ z ∈ S.ideal, z ∣ x ∧ z ∣ y
 
-/-- Condition (B) of Gabber–Ramero (2.1.6): for every `k ≥ 1`, the `k`-th powers of elements of
-`m` generate `m`. -/
+/-- Condition (B) of Gabber–Ramero (2.1.6): for every $`k \ge 1`, the $`k`-th powers of elements of
+$`m` generate $`m`. -/
 def PowersGenerate : Prop :=
   ∀ k : ℕ, 0 < k → Ideal.span ((fun x : V ↦ x ^ k) '' (S.ideal : Set V)) = S.ideal
 
@@ -745,8 +773,8 @@ theorem powersGenerate_iff :
       ∀ k : ℕ, 0 < k → Ideal.span ((fun x : V ↦ x ^ k) '' (S.ideal : Set V)) = S.ideal :=
   Iff.rfl
 
-/-- Under condition (A), every element of `m ^ k` is divisible by the `k`-th power of a single
-element of `m`. -/
+/-- Under condition (A), every element of $`m^k` is divisible by the {lean}`k`-th power of a single
+element of $`m`. -/
 theorem IsFilteredPrincipal.exists_pow_dvd (h : S.IsFilteredPrincipal) :
     ∀ k : ℕ, ∀ x ∈ S.ideal ^ k, ∃ z ∈ S.ideal, z ^ k ∣ x
   | 0, x, _ => ⟨0, S.ideal.zero_mem, by simp⟩
@@ -762,8 +790,8 @@ theorem IsFilteredPrincipal.exists_pow_dvd (h : S.IsFilteredPrincipal) :
       exact ⟨z, hz, dvd_add ((pow_dvd_pow_of_dvd hzz₁ _).trans hz₁x)
         ((pow_dvd_pow_of_dvd hzz₂ _).trans hz₂y)⟩
 
-/-- Under condition (A), a finitely generated ideal contained in `m` lies in the principal ideal
-of a single element of `m`. -/
+/-- Under condition (A), a finitely generated ideal contained in $`m` lies in the principal ideal
+of a single element of $`m`. -/
 theorem IsFilteredPrincipal.exists_le_span_singleton (h : S.IsFilteredPrincipal) {K : Ideal V}
     (hK : K.FG) (hKm : K ≤ S.ideal) : ∃ z ∈ S.ideal, K ≤ Ideal.span {z} := by
   classical
@@ -792,7 +820,7 @@ theorem IsFilteredPrincipal.forall_fg_iff_forall_span_singleton (h : S.IsFiltere
     exact hP hKε (htest ε hε)
 
 /-- Condition (A) implies condition (B) for the idempotent ideal of a basic setup
-(Gabber–Ramero (2.1.6)): an element of `m = m ^ k` is divisible by `z ^ k` for some `z ∈ m`. -/
+(Gabber–Ramero (2.1.6)): an element of $`m = m^k` is divisible by $`z^k` for some $`z \in m`. -/
 theorem IsFilteredPrincipal.powersGenerate (h : S.IsFilteredPrincipal) : S.PowersGenerate := by
   intro k hk
   refine le_antisymm (Ideal.span_le.mpr ?_) fun x hx ↦ ?_

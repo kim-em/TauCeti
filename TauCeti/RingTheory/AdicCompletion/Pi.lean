@@ -10,60 +10,68 @@ public import Mathlib.RingTheory.AdicCompletion.Functoriality
 public import TauCeti.LinearAlgebra.Pi.Blocks
 import TauCeti.LinearAlgebra.SModEq.Basic
 import TauCeti.RingTheory.AdicCompletion.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adic completeness of products
 
-For an ideal `I` of a commutative ring `R` and a family of `R`-modules `M i`, the product `∀ i, M i`
-is `I`-adically Hausdorff as soon as every factor is. If the family is finite, the analogous result
-holds for adic precompleteness and completeness. In particular a finite free module `Fin n → R`
-over an `I`-adically complete ring is `I`-adically complete, which is what the complete Nakayama
-lemma (`surjective_of_mkQ_comp_surjective`) requires of the source of a map out of a finite free
-module. For a principal ideal `(π)`, the `(π)`-adic filtration of a product `ι → R` is read off
-coordinatewise: `x ∈ (π)^n • ⊤` exactly when `π ^ n` divides every coordinate of `x`. Hence
-`π`-adic limits and separation of coordinate families can be stated with divisibility alone.
+For an ideal $`I` of a commutative ring $`R` and a family of $`R`-modules $`M(i)`, the product
+$`\prod_i M(i)` is $`I`-adically Hausdorff as soon as every factor is. If the family is finite, the
+analogous result holds for adic precompleteness and completeness. In particular a finite free module
+{forward_lean}`Fin n → R` over an $`I`-adically complete ring is $`I`-adically complete, which is
+what the complete Nakayama lemma ({name}`surjective_of_mkQ_comp_surjective`) requires of the source
+of a map out of a finite free module. For a principal ideal $`(\pi)`, the $`(\pi)`-adic filtration
+of a product $`\iota \to R` is read off coordinatewise: $`x \in (\pi)^n \cdot \top` exactly when
+$`\pi^n` divides every coordinate of $`x`. Hence $`\pi`-adic limits and separation of coordinate
+families can be stated with divisibility alone.
 
-For a product `∀ i, A i` of different rings and a principal ideal `(π)`, with `π = (π i)`,
-congruence modulo `(π) ^ n` is again coordinatewise, so the product is `π`-adically Hausdorff,
-precomplete or complete as soon as every factor `A i` is so for `(π i)`, with no finiteness
-assumption on the index type. In particular a product of `p`-adically complete rings is
-`p`-adically complete. Conversely, each factor of such a product inherits these properties, as an
-element or a Cauchy sequence of `A j` may be placed in the `j`-th coordinate.
+For a product $`\prod_i A(i)` of different rings and a principal ideal $`(\pi)`, with
+$`\pi = (\pi i)`, congruence modulo $`(\pi)^n` is again coordinatewise, so the product is
+$`\pi`-adically Hausdorff, precomplete or complete as soon as every factor $`A(i)` is so for
+$`(\pi i)`, with no finiteness assumption on the index type. In particular a product of
+$`p`-adically complete rings is $`p`-adically complete. Conversely, each factor of such a product
+inherits these properties, as an element or a Cauchy sequence of $`A(j)` may be placed in the
+$`j`-th coordinate.
 
 ## Main results
 
-* `TauCeti.mem_span_singleton_pow_smul_top_iff`: membership in `(π)^n • ⊤` on a product module is
-  coordinatewise divisibility by `π ^ n`.
-* `AdicCompletion.pi_of`: the product of the completions of the factors receives the canonical
-  map from the product as the product of the canonical maps.
-* `IsHausdorff.pi`: adic Hausdorffness passes to products.
-* `IsPrecomplete.pi`, `IsAdicComplete.pi`: adic precompleteness and completeness pass to finite
-  products.
-* `AdicCompletion.map_inl_map_fst_add_map_inr_map_snd`: an element of the completion of a binary
-  product `M × N` is the sum of the images of its completed components.
-* `AdicCompletion.pi_comp_map_ofBlocks`: under `AdicCompletion.pi`, the completion of a map between
-  finite products assembled from blocks (`LinearMap.ofBlocks`) is assembled from the completed
-  blocks.
-* `TauCeti.exists_forall_sub_mem_pow`: an `I`-adically Cauchy sequence of coordinate families over
-  a precomplete ring, with consecutive terms congruent modulo `I ^ m`, has a limit. Its proof reads
-  `I`-adic congruence in the ring as membership of the difference with
-  `SModEq.ideal_smul_top_iff_sub_mem` from `TauCeti.LinearAlgebra.SModEq.Basic`.
-* `TauCeti.exists_forall_pow_dvd_sub`: the special case of a principal ideal `(π)`, stated with
-  divisibility by `π ^ m`.
-* `TauCeti.eq_zero_of_forall_pow_dvd`: over a Hausdorff ring, a coordinate family divisible by every
-  power of `π` vanishes; `IsHausdorff.eq_zero_of_forall_pow_dvd` is the case of a single element.
-* `TauCeti.sModEq_span_singleton_pow_iff`: congruence modulo `(π) ^ n` is divisibility by `π ^ n`.
-* `TauCeti.sModEq_span_singleton_pow_pi_iff`: in a product of rings, congruence modulo `(π) ^ n`
-  is coordinatewise congruence modulo `(π i) ^ n`.
-* `IsHausdorff.pi_span_singleton`, `IsPrecomplete.pi_span_singleton`,
-  `IsAdicComplete.pi_span_singleton`: `π`-adic Hausdorffness, precompleteness and completeness
-  pass to arbitrary products of rings.
-* `IsHausdorff.of_pi_span_singleton`, `IsPrecomplete.of_pi_span_singleton`,
-  `IsAdicComplete.of_pi_span_singleton`: conversely, each factor `A j` of such a product is
-  `π j`-adically Hausdorff, precomplete or complete.
-* `TauCeti.isAdicComplete_pi_span_singleton_iff`: a product of rings is `π`-adically complete if
-  and only if every factor `A i` is `π i`-adically complete.
-* `IsAdicComplete.pi_span_natCast`: the instance for the ideal generated by a natural number.
+* {forward}`TauCeti.mem_span_singleton_pow_smul_top_iff`: membership in $`(\pi)^n \cdot \top` on a
+  product module is coordinatewise divisibility by $`\pi^n`.
+* {forward}`AdicCompletion.pi_of`: the product of the completions of the factors receives the
+  canonical map from the product as the product of the canonical maps.
+* {forward}`IsHausdorff.pi`: adic Hausdorffness passes to products.
+* {forward}`IsPrecomplete.pi`, {forward}`IsAdicComplete.pi`: adic precompleteness and completeness
+  pass to finite products.
+* {forward}`AdicCompletion.map_inl_map_fst_add_map_inr_map_snd`: an element of the completion of a
+  binary product $`M \times N` is the sum of the images of its completed components.
+* {forward}`AdicCompletion.pi_comp_map_ofBlocks`: under {name}`AdicCompletion.pi`, the completion of
+  a map between finite products assembled from blocks ({name}`LinearMap.ofBlocks`) is assembled from
+  the completed blocks.
+* {forward}`TauCeti.exists_forall_sub_mem_pow`: an $`I`-adically Cauchy sequence of coordinate
+  families over a precomplete ring, with consecutive terms congruent modulo $`I^m`, has a limit. Its
+  proof reads $`I`-adic congruence in the ring as membership of the difference with
+  {name}`SModEq.ideal_smul_top_iff_sub_mem` from {module}`TauCeti.LinearAlgebra.SModEq.Basic`.
+* {forward}`TauCeti.exists_forall_pow_dvd_sub`: the special case of a principal ideal $`(\pi)`,
+  stated with divisibility by $`\pi^m`.
+* {forward}`TauCeti.eq_zero_of_forall_pow_dvd`: over a Hausdorff ring, a coordinate family divisible
+  by every power of $`\pi` vanishes; {forward}`IsHausdorff.eq_zero_of_forall_pow_dvd` is the case of
+  a single element.
+* {forward}`TauCeti.sModEq_span_singleton_pow_iff`: congruence modulo $`(\pi)^n` is divisibility by
+  $`\pi^n`.
+* {forward}`TauCeti.sModEq_span_singleton_pow_pi_iff`: in a product of rings, congruence modulo
+  $`(\pi)^n` is coordinatewise congruence modulo $`(\pi i)^n`.
+* {forward}`IsHausdorff.pi_span_singleton`, {forward}`IsPrecomplete.pi_span_singleton`,
+  {forward}`IsAdicComplete.pi_span_singleton`: $`\pi`-adic Hausdorffness, precompleteness and
+  completeness pass to arbitrary products of rings.
+* {forward}`IsHausdorff.of_pi_span_singleton`, {forward}`IsPrecomplete.of_pi_span_singleton`,
+  {forward}`IsAdicComplete.of_pi_span_singleton`: conversely, each factor $`A(j)` of such a product
+  is $`\pi j`-adically Hausdorff, precomplete or complete.
+* {forward}`TauCeti.isAdicComplete_pi_span_singleton_iff`: a product of rings is $`\pi`-adically
+  complete if and only if every factor $`A(i)` is $`\pi i`-adically complete.
+* {forward}`IsAdicComplete.pi_span_natCast`: the instance for the ideal generated by a natural
+  number.
 -/
 
 public section
@@ -72,7 +80,8 @@ open AdicCompletion
 
 namespace TauCeti
 
-/-- On a product module, membership in `(π)^n • ⊤` is coordinatewise divisibility by `π ^ n`. -/
+/-- On a product module, membership in $`(\pi)^n \cdot \top` is coordinatewise divisibility by
+$`\pi^n`. -/
 theorem mem_span_singleton_pow_smul_top_iff {R : Type*} [CommSemiring R] {ι : Type*} (π : R)
     (x : ι → R) (n : ℕ) :
     x ∈ ((Ideal.span {π}) ^ n • ⊤ : Submodule R (ι → R)) ↔ ∀ i, π ^ n ∣ x i := by
@@ -91,8 +100,8 @@ variable {R : Type*} [CommRing R] (I : Ideal R) {ι : Type*} (M : ι → Type*)
   [∀ i, AddCommGroup (M i)] [∀ i, Module R (M i)]
 
 /-- The canonical map from a product to its adic completion, followed by the comparison map
-`AdicCompletion.pi` to the product of the completions, is the product of the canonical maps of the
-factors. -/
+{name}`AdicCompletion.pi` to the product of the completions, is the product of the canonical maps of
+the factors. -/
 @[simp]
 theorem AdicCompletion.pi_of (x : ∀ i, M i) (j : ι) :
     AdicCompletion.pi I M (of I (∀ i, M i) x) j = of I (M j) (x j) := by
@@ -108,12 +117,12 @@ theorem AdicCompletion.piEquivOfFintype_symm_single [DecidableEq ι] [Fintype ι
   funext j
   by_cases hij : j = i <;> simp [hij]
 
-/-- A product of `I`-adically Hausdorff modules is `I`-adically Hausdorff. -/
+/-- A product of {lean}`I`-adically Hausdorff modules is {lean}`I`-adically Hausdorff. -/
 instance IsHausdorff.pi [∀ i, IsHausdorff I (M i)] : IsHausdorff I (∀ i, M i) := by
   refine of_injective_iff.mp fun x y hxy ↦ _root_.funext fun j ↦ (of_injective I (M j)) ?_
   rw [← pi_of, ← pi_of, hxy]
 
-/-- A finite product of `I`-adically precomplete modules is `I`-adically precomplete. -/
+/-- A finite product of {lean}`I`-adically precomplete modules is {lean}`I`-adically precomplete. -/
 instance IsPrecomplete.pi [Finite ι] [∀ i, IsPrecomplete I (M i)] : IsPrecomplete I (∀ i, M i) := by
   classical
   have := Fintype.ofFinite ι
@@ -122,12 +131,12 @@ instance IsPrecomplete.pi [Finite ι] [∀ i, IsPrecomplete I (M i)] : IsPrecomp
   refine ⟨x, (piEquivOfFintype I M).injective (_root_.funext fun j ↦ ?_)⟩
   rw [piEquivOfFintype_apply, piEquivOfFintype_apply, pi_of, hx]
 
-/-- A finite product of `I`-adically complete modules is `I`-adically complete. -/
+/-- A finite product of {lean}`I`-adically complete modules is {lean}`I`-adically complete. -/
 instance IsAdicComplete.pi [Finite ι] [∀ i, IsAdicComplete I (M i)] :
     IsAdicComplete I (∀ i, M i) where
 
-/-- An element of the adic completion of a binary product `M × N` is the sum of the images of its
-two completed components, under the completed inclusions. -/
+/-- An element of the adic completion of a binary product $`M \times N` is the sum of the images of
+its two completed components, under the completed inclusions. -/
 theorem AdicCompletion.map_inl_map_fst_add_map_inr_map_snd {M N : Type*} [AddCommGroup M]
     [Module R M] [AddCommGroup N] [Module R N] (z : AdicCompletion I (M × N)) :
     map I (LinearMap.inl R M N) (map I (LinearMap.fst R M N) z) +
@@ -138,10 +147,11 @@ theorem AdicCompletion.map_inl_map_fst_add_map_inr_map_snd {M N : Type*} [AddCom
   rw [map_comp_apply, map_comp_apply, ← LinearMap.add_apply, ← map_add, h, map_id,
     LinearMap.id_apply]
 
-/-- **Completion of a map assembled from blocks.** For a map `LinearMap.ofBlocks f` between finite
-products assembled from blocks `f i j : φ i → ψ j`, the comparison `AdicCompletion.pi` of the
-completion of a product with the product of the completions carries the completion of the map to
-the map assembled from the completed blocks `AdicCompletion.map I (f i j)`. -/
+/-- *Completion of a map assembled from blocks.* For a map {lean}`LinearMap.ofBlocks f` between
+finite products assembled from blocks $`f i j : \varphi i \to \psi j`, the comparison
+{name}`AdicCompletion.pi` of the completion of a product with the product of the completions carries
+the completion of the map to the map assembled from the completed blocks
+{name}`AdicCompletion.map` applied to $`I` and $`f(i, j)`. -/
 theorem AdicCompletion.pi_comp_map_ofBlocks {ι κ : Type*} [Fintype ι] {φ : ι → Type*}
     {ψ : κ → Type*} [∀ i, AddCommGroup (φ i)] [∀ i, Module R (φ i)] [∀ j, AddCommGroup (ψ j)]
     [∀ j, Module R (ψ j)] (f : ∀ i j, φ i →ₗ[R] ψ j) :
@@ -155,9 +165,9 @@ theorem AdicCompletion.pi_comp_map_ofBlocks {ι κ : Type*} [Fintype ι] {φ : �
 
 namespace TauCeti
 
-/-- **Limits of coordinate families modulo powers of an ideal.** Over an `I`-adically precomplete
-ring, a sequence of coordinate families whose consecutive terms are congruent modulo `I ^ m` has a
-limit, congruent to the `m`-th term modulo `I ^ m`. -/
+/-- *Limits of coordinate families modulo powers of an ideal.* Over an {lean}`I`-adically
+precomplete ring, a sequence of coordinate families whose consecutive terms are congruent modulo
+$`I^m` has a limit, congruent to the $`m`-th term modulo $`I^m`. -/
 theorem exists_forall_sub_mem_pow [IsPrecomplete I R] (x : ℕ → ι → R)
     (hx : ∀ m i, x (m + 1) i - x m i ∈ I ^ m) : ∃ L : ι → R, ∀ m i, L i - x m i ∈ I ^ m := by
   choose L hL using fun i ↦ IsPrecomplete.prec (I := I) inferInstance
@@ -168,9 +178,9 @@ theorem exists_forall_sub_mem_pow [IsPrecomplete I R] (x : ℕ → ι → R)
   rw [← neg_sub, neg_mem_iff, ← SModEq.ideal_smul_top_iff_sub_mem]
   exact hL i m
 
-/-- **Limits of coordinate families.** Over a `π`-adically precomplete ring, a sequence of
-coordinate families whose consecutive terms are congruent modulo `π ^ m` has a limit, congruent to
-the `m`-th term modulo `π ^ m`. -/
+/-- *Limits of coordinate families.* Over a {lean}`π`-adically precomplete ring, a sequence of
+coordinate families whose consecutive terms are congruent modulo $`\pi^m` has a limit, congruent to
+the $`m`-th term modulo $`\pi^m`. -/
 theorem exists_forall_pow_dvd_sub (π : R) [IsPrecomplete (Ideal.span {π}) R]
     (x : ℕ → ι → R) (hx : ∀ m i, π ^ m ∣ x (m + 1) i - x m i) :
     ∃ L : ι → R, ∀ m i, π ^ m ∣ L i - x m i := by
@@ -179,15 +189,16 @@ theorem exists_forall_pow_dvd_sub (π : R) [IsPrecomplete (Ideal.span {π}) R]
     exact hx m i
   exact ⟨L, fun m i ↦ by simpa [Ideal.span_singleton_pow, Ideal.mem_span_singleton] using hL m i⟩
 
-/-- Over a `π`-adically Hausdorff ring, a coordinate family whose coordinates are divisible by
-every power of `π` vanishes. -/
+/-- Over a {lean}`π`-adically Hausdorff ring, a coordinate family whose coordinates are divisible by
+every power of {lean}`π` vanishes. -/
 theorem eq_zero_of_forall_pow_dvd (π : R) [IsHausdorff (Ideal.span {π}) R] {x : ι → R}
     (hx : ∀ m i, π ^ m ∣ x i) : x = 0 :=
   IsHausdorff.haus (I := Ideal.span {π}) inferInstance x fun m ↦ by
     rw [SModEq.zero, mem_span_singleton_pow_smul_top_iff]
     exact hx m
 
-/-- Over a `π`-adically Hausdorff ring, an element divisible by every power of `π` vanishes. -/
+/-- Over a {lean}`π`-adically Hausdorff ring, an element divisible by every power of {lean}`π`
+vanishes. -/
 theorem _root_.IsHausdorff.eq_zero_of_forall_pow_dvd (π : R) [IsHausdorff (Ideal.span {π}) R]
     {x : R} (hx : ∀ m, π ^ m ∣ x) : x = 0 :=
   congrFun (TauCeti.eq_zero_of_forall_pow_dvd (ι := Unit) π (x := fun _ ↦ x) fun m _ ↦ hx m) ()
@@ -198,15 +209,15 @@ section PrincipalPi
 
 namespace TauCeti
 
-/-- Congruence modulo `(π) ^ n` is divisibility of the difference by `π ^ n`. -/
+/-- Congruence modulo $`(\pi)^n` is divisibility of the difference by $`\pi^n`. -/
 theorem sModEq_span_singleton_pow_iff {R : Type*} [CommRing R] (π a b : R) (n : ℕ) :
     a ≡ b [SMOD (Ideal.span {π} ^ n • ⊤ : Ideal R)] ↔ π ^ n ∣ a - b := by
   rw [SModEq.ideal_smul_top_iff_sub_mem, Ideal.span_singleton_pow, Ideal.mem_span_singleton]
 
 variable {ι : Type*} {A : ι → Type*} [∀ i, CommRing (A i)]
 
-/-- In a product of rings, congruence modulo `(π) ^ n` is coordinatewise congruence modulo
-`(π i) ^ n`. -/
+/-- In a product of rings, congruence modulo $`(\pi)^n` is coordinatewise congruence modulo
+$`(\pi i)^n`. -/
 theorem sModEq_span_singleton_pow_pi_iff (π a b : ∀ i, A i) (n : ℕ) :
     a ≡ b [SMOD (Ideal.span {π} ^ n • ⊤ : Ideal (∀ i, A i))] ↔
       ∀ i, a i ≡ b i [SMOD (Ideal.span {π i} ^ n • ⊤ : Ideal (A i))] := by
@@ -216,15 +227,16 @@ end TauCeti
 
 variable {ι : Type*} {A : ι → Type*} [∀ i, CommRing (A i)]
 
-/-- A product of rings `A i`, each `π i`-adically Hausdorff, is `π`-adically Hausdorff. Unlike
-`IsHausdorff.pi`, the factors are different rings, each with its own principal ideal. -/
+/-- A product of rings $`A(i)`, each $`\pi i`-adically Hausdorff, is {lean}`π`-adically Hausdorff.
+Unlike {name}`IsHausdorff.pi`, the factors are different rings, each with its own principal ideal.
+-/
 theorem IsHausdorff.pi_span_singleton (π : ∀ i, A i)
     [∀ i, IsHausdorff (Ideal.span {π i}) (A i)] : IsHausdorff (Ideal.span {π}) (∀ i, A i) :=
   ⟨fun x hx ↦ _root_.funext fun i ↦ IsHausdorff.haus (I := Ideal.span {π i}) inferInstance (x i)
     fun n ↦ (TauCeti.sModEq_span_singleton_pow_pi_iff π x 0 n).mp (hx n) i⟩
 
-/-- A product of rings `A i`, each `π i`-adically precomplete, is `π`-adically precomplete. The
-ideal must be principal, but the index type is arbitrary. -/
+/-- A product of rings $`A(i)`, each $`\pi i`-adically precomplete, is {lean}`π`-adically
+precomplete. The ideal must be principal, but the index type is arbitrary. -/
 theorem IsPrecomplete.pi_span_singleton (π : ∀ i, A i)
     [∀ i, IsPrecomplete (Ideal.span {π i}) (A i)] :
     IsPrecomplete (Ideal.span {π}) (∀ i, A i) := by
@@ -235,17 +247,17 @@ theorem IsPrecomplete.pi_span_singleton (π : ∀ i, A i)
     (f := (f · i)) fun hmn ↦ (TauCeti.sModEq_span_singleton_pow_pi_iff π _ _ _).mp (hf hmn) i
   exact ⟨L, fun n ↦ (TauCeti.sModEq_span_singleton_pow_pi_iff π _ _ n).mpr fun i ↦ hL i n⟩
 
-/-- A product of rings `A i`, each `π i`-adically complete, is `π`-adically complete, for an
-arbitrary index type. -/
+/-- A product of rings $`A(i)`, each $`\pi i`-adically complete, is {lean}`π`-adically complete, for
+an arbitrary index type. -/
 theorem IsAdicComplete.pi_span_singleton (π : ∀ i, A i)
     [∀ i, IsAdicComplete (Ideal.span {π i}) (A i)] :
     IsAdicComplete (Ideal.span {π}) (∀ i, A i) where
   toIsHausdorff := .pi_span_singleton π
   toIsPrecomplete := .pi_span_singleton π
 
-/-- A factor `A j` of a `π`-adically Hausdorff product of rings is `π j`-adically Hausdorff: an
-element of `A j` divisible by every power of `π j` gives, placed in the `j`-th coordinate, an
-element of the product divisible by every power of `π`. -/
+/-- A factor {lean}`A j` of a {lean}`π`-adically Hausdorff product of rings is {lean}`π j`-adically
+Hausdorff: an element of {lean}`A j` divisible by every power of {lean}`π j` gives, placed in the
+{lean}`j`-th coordinate, an element of the product divisible by every power of {lean}`π`. -/
 theorem IsHausdorff.of_pi_span_singleton (π : ∀ i, A i)
     [IsHausdorff (Ideal.span {π}) (∀ i, A i)] (j : ι) :
     IsHausdorff (Ideal.span {π j}) (A j) := by
@@ -259,9 +271,10 @@ theorem IsHausdorff.of_pi_span_singleton (π : ∀ i, A i)
       · rw [Pi.single_eq_of_ne hij, Pi.zero_apply]
   simpa using congr_fun h j
 
-/-- A factor `A j` of a `π`-adically precomplete product of rings is `π j`-adically precomplete: a
-Cauchy sequence of `A j`, placed in the `j`-th coordinate, is a Cauchy sequence of the product, and
-the `j`-th coordinate of its limit is a limit. -/
+/-- A factor {lean}`A j` of a {lean}`π`-adically precomplete product of rings is
+{lean}`π j`-adically precomplete: a Cauchy sequence of {lean}`A j`, placed in the {lean}`j`-th
+coordinate, is a Cauchy sequence of the product, and the {lean}`j`-th coordinate of its limit is a
+limit. -/
 theorem IsPrecomplete.of_pi_span_singleton (π : ∀ i, A i)
     [IsPrecomplete (Ideal.span {π}) (∀ i, A i)] (j : ι) :
     IsPrecomplete (Ideal.span {π j}) (A j) := by
@@ -278,7 +291,8 @@ theorem IsPrecomplete.of_pi_span_singleton (π : ∀ i, A i)
     simpa only [Pi.single_eq_same] using
       (TauCeti.sModEq_span_singleton_pow_pi_iff π _ _ n).mp (hL n) j⟩
 
-/-- A factor `A j` of a `π`-adically complete product of rings is `π j`-adically complete. -/
+/-- A factor {lean}`A j` of a {lean}`π`-adically complete product of rings is {lean}`π j`-adically
+complete. -/
 theorem IsAdicComplete.of_pi_span_singleton (π : ∀ i, A i)
     [IsAdicComplete (Ideal.span {π}) (∀ i, A i)] (j : ι) :
     IsAdicComplete (Ideal.span {π j}) (A j) where
@@ -287,16 +301,16 @@ theorem IsAdicComplete.of_pi_span_singleton (π : ∀ i, A i)
 
 namespace TauCeti
 
-/-- A product of rings is `π`-adically complete exactly when every factor `A i` is
-`π i`-adically complete. -/
+/-- A product of rings is {lean}`π`-adically complete exactly when every factor $`A(i)` is
+$`\pi i`-adically complete. -/
 theorem isAdicComplete_pi_span_singleton_iff (π : ∀ i, A i) :
     IsAdicComplete (Ideal.span {π}) (∀ i, A i) ↔ ∀ i, IsAdicComplete (Ideal.span {π i}) (A i) :=
   ⟨fun _ i ↦ .of_pi_span_singleton π i, fun _ ↦ .pi_span_singleton π⟩
 
 end TauCeti
 
-/-- A product of rings, each complete for the ideal generated by the natural number `n`, is
-complete for the ideal generated by `n`. -/
+/-- A product of rings, each complete for the ideal generated by the natural number {lean}`n`, is
+complete for the ideal generated by {lean}`n`. -/
 instance IsAdicComplete.pi_span_natCast (n : ℕ)
     [∀ i, IsAdicComplete (Ideal.span {(n : A i)}) (A i)] :
     IsAdicComplete (Ideal.span {(n : ∀ i, A i)}) (∀ i, A i) :=

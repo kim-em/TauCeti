@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RingTheory.AdicCompletion.Basic
 
+set_option doc.verso true
+
 /-!
 # Completeness for a terminating adic filtration
 
@@ -22,7 +24,7 @@ namespace TauCeti
 variable {R : Type*} [CommRing R] {I : Ideal R}
   {M : Type*} [AddCommGroup M] [Module R M]
 
-/-- A module annihilated by a power of `I` is `I`-adically complete. -/
+/-- A module annihilated by a power of {lean}`I` is {lean}`I`-adically complete. -/
 theorem isAdicComplete_of_pow_smul_eq_bot {k : ℕ}
     (hk : I ^ k • (⊤ : Submodule R M) = ⊥) : IsAdicComplete I M where
   haus' x hx := by simpa [hk] using hx k

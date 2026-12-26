@@ -8,26 +8,31 @@ module
 public import TauCeti.LinearAlgebra.PiTensorProduct.SumSplit
 public import TauCeti.RepresentationTheory.Tensor.Pi.Resolution
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Contraction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cup products of classes on tensor products of contracted resolutions
 
-Let `M i` be finitely many contracted graded smooth discrete representations of a locally compact
-group `G` in characteristic two, indexed by a disjoint union `I₁ ⊕ I₂`, with coefficients `X i`.
-Their tensor product is contracted onto `⨂ i, X i` (`TauCeti.smoothPiTensorProductContraction`),
-and so is the tensor product over each block. Tensoring a cocycle `x` over `I₁` with a cocycle `y`
-over `I₂` (`TauCeti.PiTensorProduct.tmulLex`) gives a cocycle over the whole family, and this file
-proves that its class is the cup product of the classes of `x` and `y`
-(`TauCeti.gradedCohomologyClass_smoothPiTensorProductLexPairing`), for the coefficient pairing
-`(⨂ i, X (inl i)) × (⨂ j, X (inr j)) → ⨂ k, X k` that tensors the two blocks
-(`TauCeti.smoothPiTensorProductLexPairing`).
+Let $`M_i` be finitely many contracted graded smooth discrete representations of a locally compact
+group $`G` in characteristic two, indexed by a disjoint union $`I_1 \oplus I_2`, with coefficients
+$`X_i`. Their tensor product is contracted onto $`\bigotimes i, X i`
+({name}`TauCeti.smoothPiTensorProductContraction`), and so is the tensor product over each block.
+Tensoring a cocycle $`x` over $`I_1` with a cocycle $`y` over $`I_2`
+({name}`TauCeti.PiTensorProduct.tmulLex`) gives a cocycle over the whole family, and this file
+proves that its class is the cup product of the classes of $`x` and $`y`
+({forward}`TauCeti.gradedCohomologyClass_smoothPiTensorProductLexPairing`), for the coefficient
+pairing
+$`\left(\bigotimes_i X(\operatorname{inl}(i))\right) \times \left(\bigotimes_j X(\operatorname{inr}(j))\right) \to \bigotimes_k X(k)`
+that tensors the two blocks ({forward}`TauCeti.smoothPiTensorProductLexPairing`).
 
-The whole family is indexed by the lexicographic sum `I₁ ⊕ₗ I₂`, in which every index of `I₁`
-precedes every index of `I₂`; this order fixes the slot homotopy of the contraction. For it,
-multiplying on the left by an augmented tensor over `I₁` commutes with the contraction, since
+The whole family is indexed by the lexicographic sum {forward_lean}`I₁ ⊕ₗ I₂`, in which every index
+of $`I_1` precedes every index of $`I_2`; this order fixes the slot homotopy of the contraction. For
+it, multiplying on the left by an augmented tensor over $`I_1` commutes with the contraction, since
 the factor homotopies kill and the factor projectors fix augmented vectors
-(`TauCeti.PiTensorProduct.slotHomotopy_tmulLex`). That is what
-`TopRep.ResolutionContraction.gradedCohomologyClass_pairing` needs to identify the class of a
+({name}`TauCeti.PiTensorProduct.slotHomotopy_tmulLex`). That is what
+{name}`TopRep.ResolutionContraction.gradedCohomologyClass_pairing` needs to identify the class of a
 product with the cup product of the classes.
 
 Splitting off blocks repeatedly expresses the class of a tensor of cocycles over a finite family as
@@ -37,22 +42,22 @@ orbitwise diagonal tensors are norms from the stabilizers.
 
 ## Main definitions
 
-* `TauCeti.smoothPiTensorProductLexPairing`: the pairing tensoring the tensor products over the two
-  blocks of a family of discrete representations into the tensor product over the lexicographic
-  sum.
+* {forward}`TauCeti.smoothPiTensorProductLexPairing`: the pairing tensoring the tensor products over
+  the two blocks of a family of discrete representations into the tensor product over the
+  lexicographic sum.
 
 ## Main results
 
-* `TauCeti.smoothPiTensorProductDifferential_lexPairing`: the slot differential satisfies the
-  unsigned Leibniz rule for the block pairing.
-* `TauCeti.gradedCohomologyClass_smoothPiTensorProductLexPairing`: the class of the block tensor of
-  two homogeneous invariant cocycles is the cup product of their classes.
+* {forward}`TauCeti.smoothPiTensorProductDifferential_lexPairing`: the slot differential satisfies
+  the unsigned Leibniz rule for the block pairing.
+* {forward}`TauCeti.gradedCohomologyClass_smoothPiTensorProductLexPairing`: the class of the block
+  tensor of two homogeneous invariant cocycles is the cup product of their classes.
 
 ## References
 
-* L. Evens, *A generalization of the transfer map in the cohomology of groups*, Trans. Amer. Math.
-  Soc. **108** (1963), §6, Proposition 2, for products of orbitwise classes.
-* K. S. Brown, *Cohomology of Groups*, GTM 87, Springer (1982), Chapter V, §3, for the cup
+* L. Evens, _A generalization of the transfer map in the cohomology of groups_, Trans. Amer. Math.
+  Soc. *108* (1963), §6, Proposition 2, for products of orbitwise classes.
+* K. S. Brown, _Cohomology of Groups_, GTM 87, Springer (1982), Chapter V, §3, for the cup
   product and its independence of the resolution.
 -/
 
@@ -73,10 +78,10 @@ section Pairing
 
 variable (X : I₁ ⊕ I₂ → DiscreteRep.{u, v, max v w} R G)
 
-/-- **The block pairing of a family indexed by a sum.** A tensor over the block `I₁` and a tensor
-over the block `I₂` of a family of discrete representations give a tensor over the whole family,
-indexed by the lexicographic sum `I₁ ⊕ₗ I₂` (`PiTensorProduct.tmulLex`). This is an equivariant
-coefficient pairing. -/
+/-- *The block pairing of a family indexed by a sum.* A tensor over the block {lean}`I₁` and a
+tensor over the block {lean}`I₂` of a family of discrete representations give a tensor over the
+whole family, indexed by the lexicographic sum {lean}`I₁ ⊕ₗ I₂` ({name}`PiTensorProduct.tmulLex`).
+This is an equivariant coefficient pairing. -/
 noncomputable def smoothPiTensorProductLexPairing :
     TopPairing ((toSmoothDiscrete R G).obj (DiscreteRep.piTensorProduct fun i ↦ X (.inl i))).obj
       ((toSmoothDiscrete R G).obj (DiscreteRep.piTensorProduct fun j ↦ X (.inr j))).obj
@@ -110,9 +115,9 @@ section Differential
 variable (M : I₁ ⊕ I₂ → DiscreteRep.{u, v, max v w} R G) (d : ∀ i, M i ⟶ M i)
 
 omit [IsTopologicalGroup G] in
-/-- **The Leibniz rule for the block pairing.** The slot differential of the block pairing of `a`
-and `b` is the pairing of the differential of `a` with `b`, plus the pairing of `a` with the
-differential of `b`. In characteristic two no signs appear. -/
+/-- *The Leibniz rule for the block pairing.* The slot differential of the block pairing of
+{lean}`a` and {lean}`b` is the pairing of the differential of {lean}`a` with {lean}`b`, plus the
+pairing of {lean}`a` with the differential of {lean}`b`. In characteristic two no signs appear. -/
 theorem smoothPiTensorProductDifferential_lexPairing
     (a : ((toSmoothDiscrete R G).obj (DiscreteRep.piTensorProduct fun i ↦ M (.inl i))).obj.V)
     (b : ((toSmoothDiscrete R G).obj (DiscreteRep.piTensorProduct fun j ↦ M (.inr j))).obj.V) :
@@ -180,8 +185,9 @@ local notation "c₃" => smoothPiTensorProductContraction (fun k : I₁ ⊕ₗ I
   (fun k ↦ hπa (ofLex k)) (fun k ↦ hπ (ofLex k)) (fun k ↦ hneg (ofLex k))
   (fun k ↦ hdh (ofLex k))
 
-/-- The retraction of the tensor contraction over `I₁ ⊕ₗ I₂` carries the block pairing of an
-augmented tensor `x` with `w` to the block pairing of `x` with the retraction of `w`. -/
+/-- The retraction of the tensor contraction over {lean}`I₁ ⊕ₗ I₂` carries the block pairing of an
+augmented tensor {lean}`x` with {lean}`w` to the block pairing of {lean}`x` with the retraction of
+{lean}`w`. -/
 private theorem smoothPiTensorProductContraction_proj_lexPairing (x)
     (w : ((toSmoothDiscrete R G).obj (DiscreteRep.piTensorProduct fun j ↦ M (.inr j))).obj.V)
     (hw : w ∈ PiTensorProduct.totalDegreePiece I₂ (fun j ↦ ℳ (.inr j)) (0 : ℕ))
@@ -201,8 +207,8 @@ private theorem smoothPiTensorProductContraction_proj_lexPairing (x)
   exact congrArg (fun z ↦ PiTensorProduct.tmulLex R (fun i ↦ (X i).V) z _)
     (PiTensorProduct.map_map_of_leftInverse (fun i ↦ hπa (.inl i)) x)
 
-/-- The homotopy of the tensor contraction over `I₁ ⊕ₗ I₂` commutes with the block pairing with an
-augmented tensor on the left. -/
+/-- The homotopy of the tensor contraction over {lean}`I₁ ⊕ₗ I₂` commutes with the block pairing
+with an augmented tensor on the left. -/
 private theorem smoothPiTensorProductContraction_hom_lexPairing (n : ℕ) (x)
     (w : ((toSmoothDiscrete R G).obj (DiscreteRep.piTensorProduct fun j ↦ M (.inr j))).obj.V)
     (hw : w ∈ PiTensorProduct.totalDegreePiece I₂ (fun j ↦ ℳ (.inr j)) (n + 1 : ℕ))
@@ -239,11 +245,11 @@ private theorem smoothPiTensorProductContraction_hom_lexPairing (n : ℕ) (x)
   exact (congrArg (· + _) (LinearMap.map_zero₂ (PiTensorProduct.tmulLex R fun i ↦ (M i).V) w)).trans
     (zero_add _)
 
-/-- **The class of a block tensor is the cup product of the classes.** Let `x` and `y` be
-homogeneous cocycles of degrees `p` and `q`, fixed by `G`, of the tensor products of the contracted
-resolutions over the blocks `I₁` and `I₂`. Then the class of their block tensor, computed through
-the tensor contraction over the lexicographic sum `I₁ ⊕ₗ I₂`, is the cup product of their classes
-for the block pairing of the coefficients. -/
+/-- *The class of a block tensor is the cup product of the classes.* Let {lean}`x` and {lean}`y` be
+homogeneous cocycles of degrees {lean}`p` and {lean}`q`, fixed by {lean}`G`, of the tensor products
+of the contracted resolutions over the blocks {lean}`I₁` and {lean}`I₂`. Then the class of their
+block tensor, computed through the tensor contraction over the lexicographic sum {lean}`I₁ ⊕ₗ I₂`,
+is the cup product of their classes for the block pairing of the coefficients. -/
 theorem gradedCohomologyClass_smoothPiTensorProductLexPairing [LocallyCompactSpace G] {p q : ℕ}
     {x : ((toSmoothDiscrete R G).obj (DiscreteRep.piTensorProduct fun i ↦ M (.inl i))).obj.V}
     (hx : x ∈ PiTensorProduct.totalDegreePiece I₁ (fun i ↦ ℳ (.inl i)) p)

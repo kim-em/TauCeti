@@ -8,10 +8,12 @@ module
 public import TauCeti.RepresentationTheory.CharacterTable.Completeness
 public import TauCeti.RepresentationTheory.Symmetric.Specht.Complex
 
+set_option doc.verso true
+
 /-!
 # The Specht character basis
 
-The characters of the complex Specht modules form a basis of the class functions of `Sₙ`.
+The characters of the complex Specht modules form a basis of the class functions of $`S_n`.
 This uses their irreducibility and pairwise distinctness, together with the correspondence
 between partitions and conjugacy classes.
 -/
@@ -36,7 +38,7 @@ private theorem spechtRepresentation_pairwise :
   intro h
   exact hne ((spechtModuleℂ_iso_iff μ ν).mp (nonempty_fdRepIso_iff.mpr h))
 
-/-- The complex Specht characters give every class function on `Sₙ` a unique expansion. -/
+/-- The complex Specht characters give every class function on $`S_n` a unique expansion. -/
 noncomputable def spechtCharacterBasis (n : ℕ) :
     Module.Basis (n.Partition) ℂ (ClassFunction ℂ (Equiv.Perm (Fin n))) := by
   have hcard : Nat.card (n.Partition) = Nat.card (ConjClasses (Equiv.Perm (Fin n))) :=
@@ -44,8 +46,8 @@ noncomputable def spechtCharacterBasis (n : ℕ) :
   exact ClassFunction.basisOfIrreducibleCharacters
     (fun μ => (spechtModuleℂ μ).ρ) spechtRepresentation_pairwise hcard
 
-/-- The `μ`-th vector in the class-function basis is the character of the complex Specht
-module `S^μ`. -/
+/-- The {lean}`μ`-th vector in the class-function basis is the character of the complex Specht
+module $`S^{\mu}`. -/
 @[simp]
 theorem spechtCharacterBasis_apply (μ : n.Partition) :
     spechtCharacterBasis n μ = ClassFunction.ofCharacter (spechtModuleℂ μ).ρ := by

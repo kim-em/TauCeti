@@ -7,58 +7,64 @@ module
 
 public import TauCeti.RepresentationTheory.Tensor.Induction.DoubleCoset.Contraction
 public import TauCeti.RepresentationTheory.Tensor.Induction.PiResolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The restricted norm through the resolutions of the Mackey subgroups
 
-Let `U` be a compact open subgroup of finite index in `G`, let `V ≤ G` be a subgroup and let
-`A` be a smooth discrete `U`-representation killed by `2`. Restricted to `V`, the tensor-induced
-resolution of `A` is the Mackey-decomposed complex: a tensor product over the double cosets
-`D = V (r D) U` of the tensor inductions from the Mackey subgroups `W_D = V ⊓ (r D) U (r D)⁻¹`
-to `V` of the restrictions of the resolution of `A` along `ψ_D : y ↦ (r D)⁻¹ y (r D)`. Pulling
-cochains back along `ψ_D` in every slot (`TauCeti.smoothGradedResolutionResMap`) maps it to the
-tensor product over the double cosets of the tensor-induced resolutions `Ind⊗_{W_D}^V P(ψ_D^* A)`
-of the restricted coefficients (`TauCeti.smoothTensorInducedMackeyResolutionResMap`). This map
-has degree zero, commutes with the differentials, lies over the Mackey comparison of the
-coefficients, and carries the tensor of the orbitwise diagonals of a cocycle `z` to the tensor of
-the diagonals of the pullbacks `ψ_D^* z`.
+Let $`U` be a compact open subgroup of finite index in $`G`, let $`V \le G` be a subgroup and let
+$`A` be a smooth discrete $`U`-representation killed by $`2`. Restricted to $`V`, the tensor-induced
+resolution of $`A` is the Mackey-decomposed complex: a tensor product over the double cosets
+$`D = V (r D) U` of the tensor inductions from the Mackey subgroups
+$`W_D = V \sqcap (r D) U (r D)^{-1}` to $`V` of the restrictions of the resolution of $`A` along
+$`\psi_D : y \mapsto (r D)^{-1} y (r D)`. Pulling cochains back along $`\psi_D` in every slot
+({name}`TauCeti.smoothGradedResolutionResMap`) maps it to the tensor product over the double cosets
+of the tensor-induced resolutions $`\operatorname{Ind}^{\otimes}{}_{W_D}^V P(\psi_D^* A)` of the
+restricted coefficients ({forward}`TauCeti.smoothTensorInducedMackeyResolutionResMap`). This map has
+degree zero, commutes with the differentials, lies over the Mackey comparison of the coefficients,
+and carries the tensor of the orbitwise diagonals of a cocycle $`z` to the tensor of the diagonals
+of the pullbacks $`\psi_D^* z`.
 
-The double cosets form a type in the universe of `G`, while the classes of a tensor product of
-contracted resolutions live in continuous cohomology formed at a universe parameter that records
-the universe of the index type. So the double cosets are enumerated by a type `I : Type`, and the
-tensor factors are reindexed along the enumeration
-(`TauCeti.smoothTensorInducedMackeyResolutionResMapReindex`); the classes of the reindexed tensor
-product then live in the same cohomology objects as the norm classes of their factors.
+The double cosets form a type in the universe of $`G`, while the classes of a tensor product of
+contracted resolutions live in continuous cohomology formed at a universe parameter that records the
+universe of the index type. So the double cosets are enumerated by a type $`I` in {lean}`Type`,
+and the tensor factors are reindexed along the enumeration
+({forward}`TauCeti.smoothTensorInducedMackeyResolutionResMapReindex`); the classes of the reindexed
+tensor product then live in the same cohomology objects as the norm classes of their factors.
 
-Consequently (`TauCeti.coeffMap_res_smoothTensorInducedDiagonalClass`), the restriction to `V`
-of the norm class of `z`, read through the Mackey comparison of the coefficients, is the class of
-`⨂_i (ψ_i^* z ⊗ ⋯ ⊗ ψ_i^* z)` in the contraction
-`TauCeti.smoothTensorInducedPiResolutionContraction` of the tensor product of the Mackey
-subgroups' tensor-induced resolutions. The cocycle `ψ_i^* z ⊗ ⋯ ⊗ ψ_i^* z` of the factor `i`
-represents the norm from the Mackey subgroup to `V` of the pullback of `z`, so this is the form of
-the double-coset formula for Evens' norm before the tensor product is split into a cup product.
+Consequently ({forward}`TauCeti.coeffMap_res_smoothTensorInducedDiagonalClass`), the restriction to
+$`V` of the norm class of $`z`, read through the Mackey comparison of the coefficients, is the class
+of $`\bigotimes_i (\psi_i^* z \otimes \cdots \otimes \psi_i^* z)` in the contraction
+{name}`TauCeti.smoothTensorInducedPiResolutionContraction` of the tensor product of the Mackey
+subgroups' tensor-induced resolutions. The cocycle $`\psi_i^* z \otimes \cdots \otimes \psi_i^* z`
+of the factor $`i` represents the norm from the Mackey subgroup to $`V` of the pullback of $`z`, so
+this is the form of the double-coset formula for Evens' norm before the tensor product is split into
+a cup product.
 
 ## Main definitions
 
-* `TauCeti.smoothTensorInducedMackeyResolutionResMap`: the comparison of the orbitwise complex
-  with the tensor product of the Mackey subgroups' tensor-induced resolutions.
-* `TauCeti.smoothTensorInducedMackeyResolutionResMapReindex`: the same comparison, with the double
-  cosets enumerated by a type in the lowest universe.
+* {forward}`TauCeti.smoothTensorInducedMackeyResolutionResMap`: the comparison of the orbitwise
+  complex with the tensor product of the Mackey subgroups' tensor-induced resolutions.
+* {forward}`TauCeti.smoothTensorInducedMackeyResolutionResMapReindex`: the same comparison, with the
+  double cosets enumerated by a type in the lowest universe.
 
 ## Main results
 
-* `TauCeti.smoothTensorInducedMackeyResolutionResMap_hom_apply`: the comparison pulls back
+* {forward}`TauCeti.smoothTensorInducedMackeyResolutionResMap_hom_apply`: the comparison pulls back
   cochains in every slot of every orbit.
-* `TauCeti.smoothTensorInducedMackeyResolutionDifferential_comp_resMap` and
-  `TauCeti.smoothTensorInducedMackeyResolutionResMap_hom_augmentation`: it commutes with the
-  differentials and with the augmentations.
-* `TauCeti.coeffMap_res_smoothTensorInducedDiagonalClass`: the restriction of the norm class of a
-  cocycle is the class of the tensor of the diagonals of its pullbacks to the Mackey subgroups.
+* {forward}`TauCeti.smoothTensorInducedMackeyResolutionDifferential_comp_resMap` and
+  {forward}`TauCeti.smoothTensorInducedMackeyResolutionResMap_hom_augmentation`: it commutes with
+  the differentials and with the augmentations.
+* {forward}`TauCeti.coeffMap_res_smoothTensorInducedDiagonalClass`: the restriction of the norm
+  class of a cocycle is the class of the tensor of the diagonals of its pullbacks to the Mackey
+  subgroups.
 
 ## References
 
-* L. Evens, *A generalization of the transfer map in the cohomology of groups*, Trans. Amer.
-  Math. Soc. **108** (1963), §6, Proposition 2.
+* L. Evens, _A generalization of the transfer map in the cohomology of groups_, Trans. Amer.
+  Math. Soc. *108* (1963), §6, Proposition 2.
 -/
 public section
 
@@ -78,11 +84,11 @@ variable {R : Type u} [CommRing R] [TopologicalSpace R] [DiscreteTopology R]
   (s : U.LeftTransversal) (A : SmoothDiscreteTopRep.{u, v, max v w} R U)
   [∀ D, CompactSpace ((mackeySubgroup (r D) U V).subgroupOf V)]
 
-/-- **The comparison with the resolutions of the Mackey subgroups.** From the orbitwise tensor
-product of the restricted total resolution of `A` to the tensor product, over the double cosets
-`D`, of the tensor inductions from the Mackey subgroups of the total resolutions of the
-restrictions `ψ_D^* A` of `A` along `ψ_D : y ↦ (r D)⁻¹ y (r D)`: in every slot of every orbit it
-pulls cochains back along `ψ_D` (`TauCeti.smoothGradedResolutionResMap`). -/
+/-- *The comparison with the resolutions of the Mackey subgroups.* From the orbitwise tensor product
+of the restricted total resolution of {lean}`A` to the tensor product, over the double cosets $`D`,
+of the tensor inductions from the Mackey subgroups of the total resolutions of the restrictions
+$`\psi_D^* A` of {lean}`A` along $`\psi_D : y \mapsto (r D)^{-1} y (r D)`: in every slot of every
+orbit it pulls cochains back along $`\psi_D` ({name}`TauCeti.smoothGradedResolutionResMap`). -/
 noncomputable def smoothTensorInducedMackeyResolutionResMap :
     smoothTensorInducedMackeyResolutionModule U V hU r t A ⟶
       (toSmoothDiscrete R V).obj (DiscreteRep.piTensorProduct fun D ↦ (ofSmoothDiscrete R V).obj
@@ -95,7 +101,7 @@ noncomputable def smoothTensorInducedMackeyResolutionResMap :
         (mackeyToH (r D) U V) (U.continuous_mackeyToH V (r D)) A)))
 
 /-- The comparison with the resolutions of the Mackey subgroups pulls cochains back along
-`ψ_D : y ↦ (r D)⁻¹ y (r D)` in every slot of every orbit. -/
+$`\psi_D : y \mapsto (r D)^{-1} y (r D)` in every slot of every orbit. -/
 theorem smoothTensorInducedMackeyResolutionResMap_hom_apply
     (z : (smoothTensorInducedMackeyResolutionModule U V hU r t A).obj.V) :
     (smoothTensorInducedMackeyResolutionResMap U V hU r t A).hom.hom z =
@@ -109,7 +115,7 @@ theorem smoothTensorInducedMackeyResolutionResMap_hom_apply
     (congrArg (fun f ↦ PiTensorProduct.map fun _ ↦ f) (ofSmoothDiscrete_map_toLinearMap R _ _))
 
 /-- The comparison with the resolutions of the Mackey subgroups carries the tensor of the
-orbitwise diagonals of `z` to the tensor of the diagonals of its pullbacks to the Mackey
+orbitwise diagonals of {lean}`z` to the tensor of the diagonals of its pullbacks to the Mackey
 subgroups. -/
 theorem smoothTensorInducedMackeyResolutionResMap_hom_tprod_diagonal
     (z : A.obj.gradedResolutionModule) :
@@ -129,9 +135,9 @@ theorem smoothTensorInducedMackeyResolutionResMap_hom_tprod_diagonal
     (PiTensorProduct.map_tprod _ _).trans <|
       congrArg (PiTensorProduct.tprod R) (funext fun _ ↦ PiTensorProduct.map_tprod _ _)
 
-/-- The comparison with the resolutions of the Mackey subgroups carries the orbitwise
-augmentation of `A` to the augmentations of the tensor-induced resolutions of its restrictions to
-the Mackey subgroups. -/
+/-- The comparison with the resolutions of the Mackey subgroups carries the orbitwise augmentation
+of {lean}`A` to the augmentations of the tensor-induced resolutions of its restrictions to the
+Mackey subgroups. -/
 theorem smoothTensorInducedMackeyResolutionResMap_hom_augmentation
     (y : ⨂[R] D : DoubleCoset.Quotient (V : Set G) (U : Set G),
       ⨂[R] _ : V ⧸ (mackeySubgroup (r D) U V).subgroupOf V, A.obj.V) :
@@ -230,11 +236,11 @@ section Enumeration
 
 variable {I : Type} (e : DoubleCoset.Quotient (V : Set G) (U : Set G) ≃ I)
 
-/-- **The comparison with the resolutions of the Mackey subgroups, enumerated.** The comparison
-`TauCeti.smoothTensorInducedMackeyResolutionResMap` followed by reindexing the tensor factors along
-an enumeration `e` of the double cosets by a type `I : Type`. Indexing by a type of the lowest
-universe keeps the classes of the tensor product in the continuous cohomology objects in which
-the norm classes of its factors live. -/
+/-- *The comparison with the resolutions of the Mackey subgroups, enumerated.* The comparison
+{name}`TauCeti.smoothTensorInducedMackeyResolutionResMap` followed by reindexing the tensor factors
+along an enumeration {lean}`e` of the double cosets by a type {lean}`I : Type`. Indexing by a type
+of the lowest universe keeps the classes of the tensor product in the continuous cohomology objects
+in which the norm classes of its factors live. -/
 noncomputable def smoothTensorInducedMackeyResolutionResMapReindex [Finite I] :
     smoothTensorInducedMackeyResolutionModule U V hU r t A ⟶
       (toSmoothDiscrete R V).obj (DiscreteRep.piTensorProduct (fun i ↦ (ofSmoothDiscrete R V).obj
@@ -258,7 +264,7 @@ noncomputable def smoothTensorInducedMackeyResolutionResMapReindex [Finite I] :
             (U.continuous_mackeyToH V (r (e.symm i)))).obj A))))
 
 /-- The enumerated comparison pulls cochains back to the Mackey subgroups in every slot and then
-reindexes the double-coset factors along `e`. -/
+reindexes the double-coset factors along {lean}`e`. -/
 theorem smoothTensorInducedMackeyResolutionResMapReindex_hom_apply [Finite I]
     (y : (smoothTensorInducedMackeyResolutionModule U V hU r t A).obj.V) :
     (smoothTensorInducedMackeyResolutionResMapReindex U V hU r t A e).hom.hom y =
@@ -267,8 +273,8 @@ theorem smoothTensorInducedMackeyResolutionResMapReindex_hom_apply [Finite I]
   (toSmoothDiscrete_map_hom_hom_apply R V _ _).trans
     (LinearMap.congr_fun (DiscreteRep.piTensorProductReindex_toLinearMap _ e) _)
 
-/-- The enumerated comparison carries the tensor of the orbitwise diagonals of `z` to the tensor,
-over the enumeration, of the diagonals of its pullbacks to the Mackey subgroups. -/
+/-- The enumerated comparison carries the tensor of the orbitwise diagonals of {lean}`z` to the
+tensor, over the enumeration, of the diagonals of its pullbacks to the Mackey subgroups. -/
 theorem smoothTensorInducedMackeyResolutionResMapReindex_hom_tprod_diagonal [Finite I]
     (z : A.obj.gradedResolutionModule) :
     (smoothTensorInducedMackeyResolutionResMapReindex U V hU r t A e).hom.hom
@@ -292,7 +298,7 @@ variable {n : ℕ} {z : A.obj.gradedResolutionModule}
 
 include hr in
 /-- The tensor, over the enumeration of the double cosets, of the diagonals of the pullbacks of a
-cocycle of degree `n` has total degree `[G : U] * n`. -/
+cocycle of degree {lean}`n` has total degree $`[G : U] \cdot n`. -/
 theorem tprod_smoothGradedResolutionResMap_mem_totalDegreePiece [Fintype I]
     [∀ D, Fintype (V ⧸ (mackeySubgroup (r D) U V).subgroupOf V)] [Fintype (G ⧸ U)]
     (hz : z ∈ A.obj.gradedResolutionPiece n) :
@@ -322,7 +328,7 @@ theorem tprod_smoothGradedResolutionResMap_mem_totalDegreePiece [Fintype I]
     (smoothTensorInducedMackeyResolutionResMapReindex_hom_apply U V hU r t A e _)).mpr h'
 
 /-- The tensor, over the enumeration of the double cosets, of the diagonals of the pullbacks of a
-`U`-invariant vector is `V`-invariant. -/
+{lean}`U`-invariant vector is {lean}`V`-invariant. -/
 theorem piTensorProduct_ρ_tprod_smoothGradedResolutionResMap [Finite I]
     (hinv : ∀ u, A.obj.gradedResolutionTopRep.ρ u z = z) (g : V) :
     ((toSmoothDiscrete R V).obj (DiscreteRep.piTensorProduct (fun i ↦ (ofSmoothDiscrete R V).obj
@@ -437,9 +443,9 @@ theorem smoothTensorInducedMackeyResolutionDifferential_comp_resMapReindex [Fint
   refine Eq.trans ?_ (smoothPiTensorProductDifferential_apply _ _ _).symm
   exact (LinearMap.congr_fun (PiTensorProduct.slotSum_comp_reindex _ e) _).symm
 
-/-- The enumerated comparison with the resolutions of the Mackey subgroups lies over the
-coefficient map that inverts the Mackey comparison `TauCeti.smoothTensorInducedMackeyIso` and then
-reindexes the double-coset factors along `e`: it carries the augmentation of the orbitwise
+/-- The enumerated comparison with the resolutions of the Mackey subgroups lies over the coefficient
+map that inverts the Mackey comparison {name}`TauCeti.smoothTensorInducedMackeyIso` and then
+reindexes the double-coset factors along {lean}`e`: it carries the augmentation of the orbitwise
 contraction to that of the contraction of the Mackey subgroups' resolutions. -/
 theorem smoothTensorInducedMackeyResolutionResMapReindex_hom_ι [Fintype I] [LinearOrder I]
     [Fintype (DoubleCoset.Quotient (V : Set G) (U : Set G))]
@@ -476,14 +482,17 @@ theorem smoothTensorInducedMackeyResolutionResMapReindex_hom_ι [Fintype I] [Lin
       (LinearMap.congr_fun (DiscreteRep.piTensorProductReindex_toLinearMap _ e) _))).symm
   exact (PiTensorProduct.map_reindex _ e _).symm
 
-/-- **The restriction of the norm through the Mackey subgroups.** Let `z` be a `U`-invariant
-cocycle of degree `n` of the total resolution of coefficients `A` killed by `2`, and enumerate the
-double cosets `V \ G / U` by `e`. The restriction to `V` of the norm class of `z`, read through the
-Mackey comparison of the coefficients, is the class of `⨂_i (ψ_i^* z ⊗ ⋯ ⊗ ψ_i^* z)` in the
-tensor product of the tensor-induced resolutions of the Mackey subgroups
-`V ⊓ (r D) U (r D)⁻¹`, `D = e.symm i`, where `ψ_i^* z` is the pullback of `z` along
-`y ↦ (r D)⁻¹ y (r D)`. Each factor `ψ_i^* z ⊗ ⋯ ⊗ ψ_i^* z` is the cocycle whose class is the norm
-from the Mackey subgroup to `V` of the pullback of `z`. -/
+/-- *The restriction of the norm through the Mackey subgroups.* Let {lean}`z` be a
+{lean}`U`-invariant cocycle of degree {lean}`n` of the total resolution of coefficients {lean}`A`
+killed by $`2`, and enumerate the double cosets $`V \backslash G / U` by {lean}`e`. The restriction
+to {lean}`V` of the norm class of {lean}`z`, read through the Mackey comparison of the coefficients,
+is the class of $`\bigotimes_i (\psi_i^* z \otimes \cdots \otimes \psi_i^* z)` in the tensor product
+of the tensor-induced resolutions of the Mackey subgroups $`V \sqcap (r D) U (r D)^{-1}`,
+$`D = e^{-1}(i)`, that is {lean}`e.symm`, applied to $`i`, where $`\psi_i^* z` is the pullback of
+{lean}`z` along $`y \mapsto (r D)^{-1} y (r D)`. Each factor
+$`\psi_i^* z \otimes \cdots \otimes \psi_i^* z` is the cocycle whose class is the norm from the
+Mackey subgroup to {lean}`V` of the pullback of {lean}`z`.
+-/
 theorem coeffMap_res_smoothTensorInducedDiagonalClass [Fintype I] [LinearOrder I]
     [∀ D, Fintype (V ⧸ (mackeySubgroup (r D) U V).subgroupOf V)] [Fintype (G ⧸ U)]
     [∀ D, LinearOrder (V ⧸ (mackeySubgroup (r D) U V).subgroupOf V)]

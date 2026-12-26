@@ -7,18 +7,23 @@ module
 
 public import Mathlib.RingTheory.Binomial
 import TauCeti.Algebra.BigOperators.Finprod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pascal sums for generalized binomial coefficients
 
-Weight a sequence `u : ℕ → M` by `Ring.choose m i`. Increasing `m` by one adds the weighted
-sum of the shift `i ↦ u (i + 1)`. With alternating weights `(-1 : R) ^ i * Ring.choose m i`,
-the shifted sum instead appears on the other side of the identity.
+Weight a sequence $`u : \mathbb{N} \to M` by `Ring.choose m i`. Increasing $`m` by one adds the
+weighted sum of the shift $`i \mapsto u (i + 1)`. With alternating weights
+`(-1 : R) ^ i * Ring.choose m i`, the shifted sum instead appears on the other side of the identity.
 
-* `Nat.sum_range_ringChoose_add_one_smul` and `Nat.sum_range_neg_one_pow_mul_ringChoose_smul`
-  sum through index `N`, so the shifted sum has only `N` terms.
-* `Function.HasFiniteSupport.finsum_ringChoose_add_one_smul` and
-  `Function.HasFiniteSupport.finsum_neg_one_pow_mul_ringChoose_smul` sum over all of `ℕ`.
+* {forward}`Nat.sum_range_ringChoose_add_one_smul` and
+  {forward}`Nat.sum_range_neg_one_pow_mul_ringChoose_smul` sum through index $`N`, so the shifted
+  sum has only $`N` terms.
+* {forward}`Function.HasFiniteSupport.finsum_ringChoose_add_one_smul` and
+  {forward}`Function.HasFiniteSupport.finsum_neg_one_pow_mul_ringChoose_smul` sum over all of
+  $`\mathbb{N}`.
 -/
 
 public section
@@ -31,7 +36,7 @@ namespace Nat
 
 variable [Ring R] [BinomialRing R] [Module R M]
 
-/-- Pascal's identity for a weighted sum through index `N`. -/
+/-- Pascal's identity for a weighted sum through index {lean}`N`. -/
 theorem sum_range_ringChoose_add_one_smul (N : ℕ) (m : R) (u : ℕ → M) :
     (∑ i ∈ range (N + 1), Ring.choose (m + 1) i • u i) =
       (∑ i ∈ range (N + 1), Ring.choose m i • u i) +
@@ -40,7 +45,7 @@ theorem sum_range_ringChoose_add_one_smul (N : ℕ) (m : R) (u : ℕ → M) :
   simp only [Ring.choose_zero_right, Ring.choose_succ_succ, add_smul, sum_add_distrib]
   ac_rfl
 
-/-- The alternating Pascal identity for a weighted sum through index `N`. -/
+/-- The alternating Pascal identity for a weighted sum through index {lean}`N`. -/
 theorem sum_range_neg_one_pow_mul_ringChoose_smul (N : ℕ) (m : R) (u : ℕ → M) :
     (∑ i ∈ range (N + 1), ((-1 : R) ^ i * Ring.choose m i) • u i) =
       (∑ i ∈ range N, ((-1 : R) ^ i * Ring.choose m i) • u (i + 1)) +

@@ -8,31 +8,35 @@ module
 public import Mathlib.Topology.Constructions
 public import TauCeti.LinearAlgebra.JordanChevalley.Multiplicative
 public import TauCeti.RepresentationTheory.WeilDeligne.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unramified Weil–Deligne parameters
 
-For a continuous degree map `deg : W →* Multiplicative ℤ` and a linear automorphism `A` of `V`,
-the **unramified parameter** of `A` is the raw Weil–Deligne parameter with `r(w) = A ^ deg w` and
-monodromy `N = 0`. Its Frobenius semisimplicity is governed by the semisimplicity of `A`.
+For a continuous degree map $`\deg`, a monoid homomorphism from $`W` to {name}`Multiplicative`
+$`\mathbb{Z}` and a linear automorphism $`A` of $`V`, the *unramified parameter* of $`A` is the raw
+Weil–Deligne parameter with $`r(w) = A^{\deg(w)}` and monodromy $`N = 0`. Its Frobenius
+semisimplicity is governed by the semisimplicity of $`A`.
 
 ## Main definitions
 
-* `TauCeti.WeilDeligneParameter.unramified`: the parameter with `r(w) = A ^ deg w` and `N = 0`.
+* {forward}`TauCeti.WeilDeligneParameter.unramified`: the parameter with $`r(w) = A^{\deg(w)}` and
+  $`N = 0`.
 
 ## Main results
 
-* `TauCeti.WeilDeligneParameter.isFrobeniusSemisimple_unramified_iff`: when some degree is nonzero
-  in `E` (or the degree is trivial), the unramified parameter of `A` is Frobenius semisimple
-  exactly when the degree is trivial or `A` is semisimple.
-* `TauCeti.WeilDeligneParameter.not_isFrobeniusSemisimple_unramified_of_isUnipotent_of_ne_one`:
-  if some degree is nonzero in `E`, an unramified parameter whose Frobenius acts by a nontrivial
-  unipotent automorphism, such as the Jordan block `[[1, 1], [0, 1]]`, is not Frobenius
-  semisimple.
+* {forward}`TauCeti.WeilDeligneParameter.isFrobeniusSemisimple_unramified_iff`: when some degree is
+  nonzero in $`E` (or the degree is trivial), the unramified parameter of $`A` is Frobenius
+  semisimple exactly when the degree is trivial or $`A` is semisimple.
+* {forward}`TauCeti.WeilDeligneParameter.not_isFrobeniusSemisimple_unramified_of_isUnipotent_of_ne_one`:
+  if some degree is nonzero in $`E`, an unramified parameter whose Frobenius acts by a nontrivial
+  unipotent automorphism, such as the Jordan block $`[[1, 1], [0, 1]]`, is not Frobenius semisimple.
 
 ## References
 
-* P. Deligne, *Les constantes des équations fonctionnelles des fonctions L*, in *Modular functions
+* P. Deligne, _Les constantes des équations fonctionnelles des fonctions L_, in *Modular functions
   of one variable II*, Lecture Notes in Math. 349 (1973), §§8.5–8.6, p. 570.
 -/
 
@@ -50,8 +54,8 @@ variable {E W V : Type*} [Field E] [Group W] [TopologicalSpace W] [AddCommGroup 
   {deg : W →* Multiplicative ℤ}
 
 variable (q : ℕ) in
-/-- **The unramified parameter** of a linear automorphism `A` of `V`, for a continuous degree map:
-`r(w) = A ^ deg w` and `N = 0`. Elements of degree `0` act trivially. -/
+/-- *The unramified parameter* of a linear automorphism {lean}`A` of {lean}`V`, for a continuous
+degree map: $`r(w) = A^{\deg(w)}` and $`N = 0`. Elements of degree $`0` act trivially. -/
 def unramified (hdeg : Continuous deg) (A : GeneralLinearGroup E V) :
     WeilDeligneParameter E W V deg q where
   r := (Units.coeHom _).comp ((zpowersHom _ A).comp deg)
@@ -75,9 +79,9 @@ theorem unramified_N (hdeg : Continuous deg) (A : GeneralLinearGroup E V) :
     (unramified q hdeg A).N = 0 :=
   (rfl)
 
-/-- **Frobenius semisimplicity of an unramified parameter**: if the degree is trivial or some
-element has degree nonzero in `E`, the unramified parameter of `A` is Frobenius semisimple exactly
-when the degree is trivial or `A` is semisimple. -/
+/-- *Frobenius semisimplicity of an unramified parameter*: if the degree is trivial or some element
+has degree nonzero in {lean}`E`, the unramified parameter of {lean}`A` is Frobenius semisimple
+exactly when the degree is trivial or {lean}`A` is semisimple. -/
 theorem isFrobeniusSemisimple_unramified_iff [FiniteDimensional E V] (hdeg : Continuous deg)
     (A : GeneralLinearGroup E V) (hE : deg ≠ 1 → ∃ w, ((deg w).toAdd : E) ≠ 0) :
     (unramified q hdeg A).IsFrobeniusSemisimple ↔
@@ -92,9 +96,9 @@ theorem isFrobeniusSemisimple_unramified_iff [FiniteDimensional E V] (hdeg : Con
     · simp [hd] at hw
     · exact hA.zpow _
 
-/-- **A nontrivial unipotent Frobenius is not semisimple**: if `A ≠ 1` is unipotent, as for the
-Jordan block `[[1, 1], [0, 1]]`, and some `w` has degree nonzero in `E`, then the unramified
-parameter of `A` is not Frobenius semisimple. -/
+/-- *A nontrivial unipotent Frobenius is not semisimple*: if $`A \ne 1` is unipotent, as for the
+Jordan block $`[[1, 1], [0, 1]]`, and some {lean}`w` has degree nonzero in {lean}`E`, then the
+unramified parameter of {lean}`A` is not Frobenius semisimple. -/
 theorem not_isFrobeniusSemisimple_unramified_of_isUnipotent_of_ne_one [FiniteDimensional E V]
     (hdeg : Continuous deg) {A : GeneralLinearGroup E V}
     (hA : LinearMap.GeneralLinearGroup.IsUnipotent A) (hA₁ : A ≠ 1) {w : W}

@@ -7,30 +7,34 @@ module
 
 public import TauCeti.GroupTheory.Perm.WreathProduct.Naturality
 public import TauCeti.RepresentationTheory.Tensor.Induction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of tensor induction in the group
 
-Tensor induction commutes with a homomorphism that identifies the relevant coset spaces.  If
-`φ : G →* G'` carries `U ≤ G` to `U' ≤ G'`, restricts to `ψ : U →* U'`, and induces an
-equivalence `G ⧸ U ≃ G' ⧸ U'`, then reindexing the tensor factors along that equivalence
-identifies tensor induction of a pulled-back representation with the pullback of tensor
-induction.
+Tensor induction commutes with a homomorphism that identifies the relevant coset spaces. If a monoid
+homomorphism $`\varphi` from $`G` to $`G'` carries $`U \le G` to $`U' \le G'`, restricts to
+$`\psi \colon U \to U'`, and induces an equivalence $`G / U \simeq G' / U'`, then reindexing the
+tensor factors along that equivalence identifies tensor induction of a pulled-back representation
+with the pullback of tensor induction.
 
-The main specialization is inflation.  For a normal subgroup `N ≤ U`, tensor induction from
-`U` to `G` after pulling coefficients back from the image of `U` in `G ⧸ N` agrees with tensor
-induction in the quotient, pulled back to `G`.  This is the representation-level comparison
+The main specialization is inflation.  For a normal subgroup $`N \le U`, tensor induction from
+$`U` to $`G` after pulling coefficients back from the image of $`U` in $`G / N` agrees with tensor
+induction in the quotient, pulled back to $`G`.  This is the representation-level comparison
 needed to prove that the Evens norm commutes with inflation.
 
 ## Main definitions
 
-* `Subgroup.tensorInducedMapEquiv`: naturality under a homomorphism inducing an equivalence of
-  coset spaces.
-* `Subgroup.tensorInducedQuotientEquiv`: the specialization to a quotient by a normal subgroup.
+* {forward}`Subgroup.tensorInducedMapEquiv`: naturality under a homomorphism inducing an equivalence
+  of coset spaces.
+* {forward}`Subgroup.tensorInducedQuotientEquiv`: the specialization to a quotient by a normal
+  subgroup.
 
 ## References
 
-* L. Evens, *A generalization of the transfer map in the cohomology of groups*,
+* L. Evens, _A generalization of the transfer map in the cohomology of groups_,
   Transactions of the American Mathematical Society 108 (1963), Sections 2--3 and 6.
 -/
 
@@ -131,7 +135,7 @@ noncomputable def tensorInducedQuotientEquiv (N : Subgroup G) [N.Normal] (hNU : 
     (MonoidHom.subgroupMap_apply_coe _ U) (QuotientGroup.quotientEquivQuotientMapOfLE hNU)
     (QuotientGroup.quotientEquivQuotientMapOfLE_mk hNU) s ρ
 
-/-- On pure tensors, the quotient comparison relabels a coset of `U` by its image in the
+/-- On pure tensors, the quotient comparison relabels a coset of {lean}`U` by its image in the
 quotient. -/
 @[simp]
 theorem tensorInducedQuotientEquiv_apply_tprod (N : Subgroup G) [N.Normal] (hNU : N ≤ U)
@@ -142,7 +146,7 @@ theorem tensorInducedQuotientEquiv_apply_tprod (N : Subgroup G) [N.Normal] (hNU 
         m ((QuotientGroup.quotientEquivQuotientMapOfLE hNU).symm y) :=
   tensorInducedMapEquiv_apply_tprod _ _ _ _ _ _ _ _
 
-/-- The inverse quotient comparison replaces a quotient coset by its preimage coset in `G`. -/
+/-- The inverse quotient comparison replaces a quotient coset by its preimage coset in {lean}`G`. -/
 @[simp]
 theorem tensorInducedQuotientEquiv_symm_apply_tprod (N : Subgroup G) [N.Normal]
     (hNU : N ≤ U) (s : U.LeftTransversal)

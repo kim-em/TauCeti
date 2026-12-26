@@ -8,6 +8,8 @@ module
 public import TauCeti.RepresentationTheory.Symmetric.YoungSubgroup.Garnir.Basic
 public import TauCeti.GroupTheory.Perm.WeakOrder
 
+set_option doc.verso true
+
 /-!
 # Length cancellation along Garnir shuffles
 
@@ -19,7 +21,7 @@ tableau conjugator, which gives an integral PBW factorization in the Hecke algeb
 
 ## References
 
-* A. Mathas, *Iwahori–Hecke algebras and Schur algebras of the symmetric group*,
+* A. Mathas, _Iwahori–Hecke algebras and Schur algebras of the symmetric group_,
   University Lecture Series 15, AMS (1999), proof of Lemma 3.12.
 -/
 

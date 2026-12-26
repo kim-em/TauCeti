@@ -10,19 +10,22 @@ public import Mathlib.RingTheory.Valuation.ValuationRing
 public import Mathlib.Algebra.Module.Torsion.Free
 import Mathlib.RingTheory.MvPolynomial.Tower
 import TauCeti.RingTheory.Valuation.FinsetDvd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Algebraic independence over a valuation ring through a residue field
 
-Let `R` be a valuation ring and `A` a torsion-free `R`-algebra. If the image of a family `x` of
-elements of `A` in some algebra over a residue field `κ` of `R` is algebraically independent over
-`κ`, then `x` is algebraically independent over `R`
-(`AlgebraicIndependent.of_comp_of_valuationRing`).
+Let $`R` be a valuation ring and $`A` a torsion-free $`R`-algebra. If the image of a family $`x` of
+elements of $`A` in some algebra over a residue field $`\kappa` of $`R` is algebraically independent
+over $`\kappa`, then $`x` is algebraically independent over $`R`
+({forward}`AlgebraicIndependent.of_comp_of_valuationRing`).
 
-The proof divides a polynomial relation `G` among the `x i` by a coefficient `c` of `G` dividing
-all the others, which exists because divisibility is total in a valuation ring. The quotient `H`
-is again a relation, since `A` is torsion-free, and has a coefficient equal to `1`, so its image
-over `κ` is a nonzero relation among the images of the `x i`.
+The proof divides a polynomial relation $`G` among the $`x_i` by a coefficient $`c` of $`G` dividing
+all the others, which exists because divisibility is total in a valuation ring. The quotient $`H`
+is again a relation, since $`A` is torsion-free, and has a coefficient equal to $`1`, so its image
+over $`\kappa` is a nonzero relation among the images of the $`x_i`.
 
 This is what bounds the dimension of every fibre of a flat finitely generated algebra over a
 valuation ring by the dimension of its generic fibre: elements algebraically independent in a
@@ -33,9 +36,10 @@ public section
 
 namespace AlgebraicIndependent
 
-/-- Let `R` be a valuation ring and `A` a torsion-free `R`-algebra. A family `x` in `A` whose image
-under an `R`-algebra map `f : A → B` is algebraically independent over some nontrivial `R`-algebra
-`S`, for instance a residue field of `R`, is algebraically independent over `R`. -/
+/-- Let {lean}`R` be a valuation ring and {lean}`A` a torsion-free {lean}`R`-algebra. A family
+{lean}`x` in {lean}`A` whose image under an {lean}`R`-algebra map $`f : A \to B` is algebraically
+independent over some nontrivial {lean}`R`-algebra {lean}`S`, for instance a residue field of
+{lean}`R`, is algebraically independent over {lean}`R`. -/
 theorem of_comp_of_valuationRing {ι R S A B : Type*} [CommRing R] [IsDomain R] [ValuationRing R]
     [CommRing S] [Nontrivial S] [Algebra R S] [CommRing A] [Algebra R A]
     [Module.IsTorsionFree R A] [CommRing B] [Algebra R B] [Algebra S B] [IsScalarTower R S B]

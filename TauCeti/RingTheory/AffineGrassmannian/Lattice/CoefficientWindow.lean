@@ -6,16 +6,20 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.LaurentSeries.Module.CoefficientWindow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transition maps between symmetric Laurent windows
 
-For the free coefficient module `Fin n → R`, the intermediate window `[-N,N+1)` projects
-onto `[-N,N)` and includes into `[-N-1,N+1)`. This file names that projection, its
-coefficient-linear section, and that inclusion, which connect the bounded-lattice charts of
-the loop Grassmannian. The kernel of the projection and the cokernel of the inclusion are
-each identified with `Fin n → R` by the general one-degree comparisons
-`latticeQuotientProjectionKerSingleEquiv` and `latticeQuotientInclusionCokerSingleEquiv`.
+For the free coefficient module {forward_lean}`Fin n → R`, the intermediate window $`[-N,N+1)`
+projects onto $`[-N,N)` and includes into $`[-N-1,N+1)`. This file names that projection, its
+coefficient-linear section, and that inclusion, which connect the bounded-lattice charts of the loop
+Grassmannian. The kernel of the projection and the cokernel of the inclusion are each identified
+with {forward_lean}`Fin n → R` by the general one-degree comparisons
+{name}`TauCeti.HahnModule.latticeQuotientProjectionKerSingleEquiv` and
+{name}`TauCeti.HahnModule.latticeQuotientInclusionCokerSingleEquiv`.
 -/
 
 public section

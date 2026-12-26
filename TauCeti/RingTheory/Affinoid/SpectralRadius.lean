@@ -10,42 +10,48 @@ public import TauCeti.RingTheory.Affinoid.ValueGroup
 public import Mathlib.Analysis.Normed.Unbundled.SmoothingSeminorm
 
 import TauCeti.RingTheory.Huber.Normed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The supremum seminorm as a spectral radius
 
-Let `A` be an affinoid algebra over a complete nonarchimedean field `K`, equipped with a complete
-ultrametric algebra norm `‖·‖`. This file proves the spectral-radius formula
+Let $`A` be an affinoid algebra over a complete nonarchimedean field $`K`, equipped with a complete
+ultrametric algebra norm $`\|\cdot\|`. This file proves the spectral-radius formula
 
-`|f|sup = lim_{n → ∞} ‖f ^ n‖ ^ (1 / n) = inf_{n ≥ 1} ‖f ^ n‖ ^ (1 / n)`.
+$`|f|\sup = \lim_{n \to \infty} \|f^n\|^{1 / n} = \inf_{n \ge 1} \|f^n\|^{1 / n}`.
 
-The infimum is Mathlib's `smoothingFun` of the norm, so the supremum seminorm is the smoothing of
-every complete ultrametric algebra norm on `A`; when `‖1‖ ≤ 1` the bundled seminorms
-`TauCeti.IsAffinoidAlgebra.supRingSeminorm` and `smoothingSeminorm` coincide. In particular the
-limit does not depend on the chosen norm, and no reducedness of `A` is assumed.
+The infimum is Mathlib's {name}`smoothingFun` of the norm, so the supremum seminorm is the smoothing
+of every complete ultrametric algebra norm on $`A`; when $`\|1\| \le 1` the bundled seminorms
+{name}`TauCeti.IsAffinoidAlgebra.supRingSeminorm` and {name}`smoothingSeminorm` coincide. In
+particular the limit does not depend on the chosen norm, and no reducedness of $`A` is assumed.
 
-The lower bound `|f|sup ≤ ‖f ^ n‖ ^ (1 / n)` combines power-multiplicativity of `|·|sup` with
-`|·|sup ≤ ‖·‖`. For the upper bound, a single exponent `m ≥ 1` and a scalar `c` give
-`|c f ^ m|sup = 1` (`TauCeti.IsAffinoidAlgebra.exists_supSeminorm_smul_pow_eq_one`). Then
-`c f ^ m` is power-bounded (`TauCeti.IsAffinoidAlgebra.isPowerBounded_iff_supSeminorm_le_one`), so
-`‖f ^ n‖ ≤ C |f|sup ^ n` for a constant `C`, and `C ^ (1 / n) → 1`. A nilpotent `f` has
-`|f|sup = 0` and `f ^ n = 0` for large `n`.
+The lower bound $`|f|\sup \le \|f^n\|^{1 / n}` combines power-multiplicativity of $`|\cdot|\sup`
+with $`|\cdot|\sup \le \|\cdot\|`. For the upper bound, a single exponent $`m \ge 1` and a scalar
+$`c` give $`|c f^m|\sup = 1` ({name}`TauCeti.IsAffinoidAlgebra.exists_supSeminorm_smul_pow_eq_one`).
+Then $`c f^m` is power-bounded
+({name}`TauCeti.IsAffinoidAlgebra.isPowerBounded_iff_supSeminorm_le_one`), so
+$`\|f^n\| \le C |f|\sup^n` for a constant $`C`, and $`C^{1 / n} \to 1`. A nilpotent $`f` has
+$`|f|\sup = 0` and $`f^n = 0` for large $`n`.
 
 ## Main results
 
-* `TauCeti.IsAffinoidAlgebra.supSeminorm_le_norm_pow_rpow`: `|f|sup ≤ ‖f ^ n‖ ^ (1 / n)` for
-  `n ≠ 0`.
-* `TauCeti.IsAffinoidAlgebra.exists_norm_pow_le_mul_supSeminorm_pow`: if `|f|sup > 0`, then
-  `‖f ^ n‖ ≤ C |f|sup ^ n` for some constant `C` and every `n`.
-* `TauCeti.IsAffinoidAlgebra.pow_norm_pow_one_div_tendsto_nhds_supSeminorm`: the sequence
-  `‖f ^ n‖ ^ (1 / n)` tends to `|f|sup`.
-* `TauCeti.IsAffinoidAlgebra.supSeminorm_eq_smoothingFun`: `|f|sup = inf_{n ≥ 1} ‖f ^ n‖ ^ (1 / n)`.
-* `TauCeti.IsAffinoidAlgebra.supRingSeminorm_eq_smoothingSeminorm`: the same identity for the
-  bundled ring seminorms.
+* {forward}`TauCeti.IsAffinoidAlgebra.supSeminorm_le_norm_pow_rpow`: $`|f|\sup \le \|f^n\|^{1 / n}`
+  for $`n \ne 0`.
+* {forward}`TauCeti.IsAffinoidAlgebra.exists_norm_pow_le_mul_supSeminorm_pow`: if $`|f|\sup > 0`,
+  then $`\|f^n\| \le C |f|\sup^n` for some constant $`C` and every $`n`.
+* {forward}`TauCeti.IsAffinoidAlgebra.pow_norm_pow_one_div_tendsto_nhds_supSeminorm`: the sequence
+  $`\|f^n\|^{1 / n}` tends to $`|f|\sup`.
+* {forward}`TauCeti.IsAffinoidAlgebra.supSeminorm_eq_smoothingFun`:
+  $`|f|\sup = \inf_{n \ge 1} \|f^n\|^{1 / n}`.
+* {forward}`TauCeti.IsAffinoidAlgebra.supRingSeminorm_eq_smoothingSeminorm`: the same identity for
+  the bundled ring seminorms.
 
 ## References
 
-* [Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*][bosch-guntzer-remmert], §§1.3.2 and 6.2.
+* {cite "bosch-guntzer-remmert"}[Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_], §§1.3.2 and
+  6.2.
 -/
 
 public section
@@ -57,16 +63,16 @@ open Filter Topology
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
   {A : Type*} [NormedCommRing A] [NormedAlgebra K A] [IsUltrametricDist A] [CompleteSpace A]
 
-/-- **The supremum seminorm is bounded by the normalised norms of powers.** For every complete
-ultrametric algebra norm on an affinoid algebra, `|f|sup ≤ ‖f ^ n‖ ^ (1 / n)` for `n ≠ 0`. -/
+/-- *The supremum seminorm is bounded by the normalised norms of powers.* For every complete
+ultrametric algebra norm on an affinoid algebra, $`|f|\sup \le \|f^n\|^{1 / n}` for $`n \ne 0`. -/
 theorem supSeminorm_le_norm_pow_rpow (hA : IsAffinoidAlgebra K A) (f : A) {n : ℕ} (hn : n ≠ 0) :
     supSeminorm K f ≤ ‖f ^ n‖ ^ (1 / n : ℝ) := by
   rw [← Real.pow_rpow_inv_natCast (supSeminorm_nonneg f) hn, ← supSeminorm_pow f hn, one_div]
   exact Real.rpow_le_rpow (supSeminorm_nonneg _) (hA.supSeminorm_le_norm _) (by positivity)
 
-/-- **Norms of powers grow at most like the supremum seminorm.** For every complete ultrametric
-algebra norm on an affinoid algebra and every `f` with `|f|sup > 0`, there is a constant `C` with
-`‖f ^ n‖ ≤ C |f|sup ^ n` for all `n`. -/
+/-- *Norms of powers grow at most like the supremum seminorm.* For every complete ultrametric
+algebra norm on an affinoid algebra and every {lean}`f` with $`|f|\sup > 0`, there is a constant
+$`C` with $`\|f^n\| \le C |f|\sup^n` for all $`n`. -/
 theorem exists_norm_pow_le_mul_supSeminorm_pow (hA : IsAffinoidAlgebra K A) {f : A}
     (hf : 0 < supSeminorm K f) : ∃ C, ∀ n : ℕ, ‖f ^ n‖ ≤ C * supSeminorm K f ^ n := by
   obtain ⟨m, hm, h⟩ := hA.exists_supSeminorm_smul_pow_eq_one
@@ -102,8 +108,8 @@ theorem exists_norm_pow_le_mul_supSeminorm_pow (hA : IsAffinoidAlgebra K A) {f :
       exact Finset.single_le_sum (f := fun j ↦ ‖f ^ j‖ * r⁻¹ ^ j)
         (fun j _ ↦ by positivity) hj
 
-/-- **The spectral-radius formula.** For every complete ultrametric algebra norm on an affinoid
-algebra, `‖f ^ n‖ ^ (1 / n)` tends to the supremum seminorm `|f|sup`. -/
+/-- *The spectral-radius formula.* For every complete ultrametric algebra norm on an affinoid
+algebra, $`\|f^n\|^{1 / n}` tends to the supremum seminorm $`|f|\sup`. -/
 theorem pow_norm_pow_one_div_tendsto_nhds_supSeminorm (hA : IsAffinoidAlgebra K A) (f : A) :
     Tendsto (fun n : ℕ ↦ ‖f ^ n‖ ^ (1 / n : ℝ)) atTop (𝓝 (supSeminorm K f)) := by
   rcases (supSeminorm_nonneg (K := K) f).eq_or_lt with h | h
@@ -134,9 +140,9 @@ theorem pow_norm_pow_one_div_tendsto_nhds_supSeminorm (hA : IsAffinoidAlgebra K 
           rw [Real.mul_rpow hC0.le (by positivity), one_div,
             Real.pow_rpow_inv_natCast h.le hn]
 
-/-- **The supremum seminorm is the smoothing of the norm.** For every complete ultrametric algebra
-norm on an affinoid algebra, `|f|sup = inf_{n ≥ 1} ‖f ^ n‖ ^ (1 / n)`, which is Mathlib's
-`smoothingFun` of the norm. -/
+/-- *The supremum seminorm is the smoothing of the norm.* For every complete ultrametric algebra
+norm on an affinoid algebra, $`|f|\sup = \inf_{n \ge 1} \|f^n\|^{1 / n}`, which is Mathlib's
+{name}`smoothingFun` of the norm. -/
 theorem supSeminorm_eq_smoothingFun (hA : IsAffinoidAlgebra K A) (f : A) :
     supSeminorm K f = smoothingFun (normRingSeminorm A) f := by
   -- `normRingSeminorm A` is the norm itself, so the terms of the infimum are `‖f ^ n‖ ^ (1 / n)`.
@@ -145,9 +151,9 @@ theorem supSeminorm_eq_smoothingFun (hA : IsAffinoidAlgebra K A) (f : A) :
   filter_upwards [eventually_ne_atTop 0] with n hn
   exact smoothingFun_le (normRingSeminorm A) f ⟨n, Nat.pos_of_ne_zero hn⟩
 
-/-- **The supremum seminorm is the smoothing seminorm of the norm.** For every complete ultrametric
-algebra norm on an affinoid algebra with `‖1‖ ≤ 1`, the bundled supremum seminorm is Mathlib's
-`smoothingSeminorm` of the norm. -/
+/-- *The supremum seminorm is the smoothing seminorm of the norm.* For every complete ultrametric
+algebra norm on an affinoid algebra with $`\|1\| \le 1`, the bundled supremum seminorm is Mathlib's
+{name}`smoothingSeminorm` of the norm. -/
 theorem supRingSeminorm_eq_smoothingSeminorm (hA : IsAffinoidAlgebra K A)
     (h1 : ‖(1 : A)‖ ≤ 1) :
     hA.supRingSeminorm =

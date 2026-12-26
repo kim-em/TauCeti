@@ -9,15 +9,17 @@ public import TauCeti.RepresentationTheory.SymmetricAlgebra.RegularEigenvector
 public import TauCeti.RingTheory.Polynomial.Cyclotomic.Exponents
 import Mathlib.LinearAlgebra.Eigenspace.Charpoly
 
+set_option doc.verso true
+
 /-!
 # Coprime invariant exponents from a rational characteristic polynomial
 
-Let `g` in a linear representation have a nonzero eigenvector `v` with primitive `h`-th
-root eigenvalue `c`. Suppose homogeneous invariant polynomial functions `f i` have nonzero
-Jacobian at `v`. Their degrees determine the characteristic polynomial through the
-regular-eigenvector calculation. If that characteristic polynomial is defined over `ℚ`,
-cyclotomic conjugacy forces every residue coprime to `h` to occur among the invariant
-exponents `d i - 1`, provided these exponents lie in `[0, h)`.
+Let $`g` in a linear representation have a nonzero eigenvector $`v` with primitive $`h`-th
+root eigenvalue $`c`. Suppose homogeneous invariant polynomial functions $`f_i` have nonzero
+Jacobian at $`v`. Their degrees determine the characteristic polynomial through the
+regular-eigenvector calculation. If that characteristic polynomial is defined over $`\mathbb{Q}`,
+cyclotomic conjugacy forces every residue coprime to $`h` to occur among the invariant
+exponents $`d_i - 1`, provided these exponents lie in $`[0, h)`.
 
 This isolates the arithmetic implication needed for crystallographic reflection
 representations. Rationality can be supplied by an integral matrix for the same operator.
@@ -31,8 +33,8 @@ of its Jacobian is the hypothesis used by the differential calculation.
 
 ## References
 
-* J. E. Humphreys, *Reflection Groups and Coxeter Groups*, Cambridge (1990), §3.17.
-* T. A. Springer, *Regular elements of finite reflection groups*, Invent. Math. 25 (1974),
+* J. E. Humphreys, _Reflection Groups and Coxeter Groups_, Cambridge (1990), §3.17.
+* T. A. Springer, _Regular elements of finite reflection groups_, Invent. Math. 25 (1974),
   159–198, §4.
 -/
 

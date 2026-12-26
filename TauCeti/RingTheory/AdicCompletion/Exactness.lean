@@ -9,6 +9,9 @@ public import Mathlib.RingTheory.AdicCompletion.Exactness
 public import TauCeti.RingTheory.QuotSMulTop
 import TauCeti.LinearAlgebra.Exact
 import TauCeti.LinearAlgebra.Quotient.BoundedTorsion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exactness and kernel comparison for adic completion
@@ -17,50 +20,50 @@ Completion preserves injectivity and right exactness when a uniform shift bounds
 filtration on the first module by its adic filtration. In particular, this applies when the
 first map is injective modulo every power of the defining ideal.
 
-For a principal ideal `(r)`, bounded `r`-power torsion in the last term of a short exact
+For a principal ideal $`(r)`, bounded $`r`-power torsion in the last term of a short exact
 sequence supplies this shift. The modules need not be finite and the ring need not be
 Noetherian. The torsion-free last-term criteria are the special case of shift zero.
-Surjectivity on the right is already supplied by `AdicCompletion.map_surjective`.
+Surjectivity on the right is already supplied by {name}`AdicCompletion.map_surjective`.
 In particular, completion commutes with kernels of maps whose target and cokernel
-have bounded `r`-power torsion.
+have bounded $`r`-power torsion.
 
-Over a principal ideal ring, an injective map whose range is saturated (`a • y` lies in the range
-only if `y` does, for `a ≠ 0`) stays injective after completion at every ideal
-(`AdicCompletion.map_injective_of_smul_mem_range`). For abelian groups this is the injectivity of
-the completion of a subgroup with torsion-free quotient, such as the units of an integrally closed
-domain inside the units of its fraction field.
+Over a principal ideal ring, an injective map whose range is saturated ($`a \cdot y` lies in the
+range only if $`y` does, for $`a \ne 0`) stays injective after completion at every ideal
+({forward}`AdicCompletion.map_injective_of_smul_mem_range`). For abelian groups this is the
+injectivity of the completion of a subgroup with torsion-free quotient, such as the units of an
+integrally closed domain inside the units of its fraction field.
 
 These comparisons are used when completing complexes of sections: bounded torsion in the
 next cohomology group controls the discrepancy between reduction of a kernel and the kernel
 of reduction. This is the algebraic filtration step in the formal-section comparisons of
 Stacks, Lemmas 52.3.2 (0BLD) and 52.12.7 (0EII); no sheaf-cohomology comparison is asserted here.
 
-For an exact pair `(f, g)` extending to a complex `(g, h)`, bounds on `r`-power torsion in
-`range g`, `range h`, and `ker h / range g` preserve middle exactness under `(r)`-adic
-completion; an annihilating power for homology is a special case. This does not assert a
-sheaf comparison or completeness of the section module.
+For an exact pair $`(f, g)` extending to a complex $`(g, h)`, bounds on $`r`-power torsion in
+$`\operatorname{range} g`, $`\operatorname{range} h`, and $`\ker h / \operatorname{range} g`
+preserve middle exactness under $`(r)`-adic completion; an annihilating power for homology is a
+special case. This does not assert a sheaf comparison or completeness of the section module.
 
 Over a Noetherian ring, the Artin–Rees lemma supplies the uniform shift for every injective map into
-a finite module (`AdicCompletion.exists_comap_pow_add_smul_top_le`), so the shift criteria recover
-exactness of completion on finite modules without Mathlib's constraint that the modules lie in the
-universe of the ring (`AdicCompletion.map_injective_of_injective`). In particular the completion of
-the kernel of a map between finite modules is the kernel of the completed map
-(`AdicCompletion.range_map_ker_subtype`, bundled as `AdicCompletion.kerEquiv`). With no
-hypotheses, the completion of a map has the same image as the completion of the inclusion of its
-image (`AdicCompletion.range_map_eq_range_map_subtype`).
+a finite module ({forward}`AdicCompletion.exists_comap_pow_add_smul_top_le`), so the shift criteria
+recover exactness of completion on finite modules without Mathlib's constraint that the modules lie
+in the universe of the ring ({forward}`AdicCompletion.map_injective_of_injective`). In particular
+the completion of the kernel of a map between finite modules is the kernel of the completed map
+({forward}`AdicCompletion.range_map_ker_subtype`, bundled as {forward}`AdicCompletion.kerEquiv`).
+With no hypotheses, the completion of a map has the same image as the completion of the inclusion of
+its image ({forward}`AdicCompletion.range_map_eq_range_map_subtype`).
 
-`Function.Exact.linearEquivOfInjective` (import `TauCeti.LinearAlgebra.Exact` directly)
-packages injectivity of the completed kernel inclusion
-and middle exactness as the canonical kernel comparison over the completed ring: apply it to
-the exact pair of completed maps and the injectivity of the completed inclusion.
+{name}`Function.Exact.linearEquivOfInjective` (import {module}`TauCeti.LinearAlgebra.Exact`
+directly) packages injectivity of the completed kernel inclusion and middle exactness as the
+canonical kernel comparison over the completed ring: apply it to the exact pair of completed maps
+and the injectivity of the completed inclusion.
 
-The compatible-residue model of `AdicCompletion` and its residue evaluations are due to
-Kenny Lau. Judith Ludwig and Christian Merten refactored the construction and supplied its
-completed-ring module structure and functorial maps. The filtration-shift proofs adapt their
-`AdicCompletion.map_injective` and `AdicCompletion.map_exact` in
-`Mathlib.RingTheory.AdicCompletion.Exactness`, isolating the uniform shift from the Noetherian
-Artin–Rees input. The finite-level exactness results are those of
-`TauCeti.RingTheory.QuotSMulTop`; no new completion carrier is introduced.
+The compatible-residue model of {name}`AdicCompletion` and its residue evaluations are due to Kenny
+Lau. Judith Ludwig and Christian Merten refactored the construction and supplied its completed-ring
+module structure and functorial maps. The filtration-shift proofs adapt their
+{name}`AdicCompletion.map_injective` and {name}`AdicCompletion.map_exact` in
+{module}`Mathlib.RingTheory.AdicCompletion.Exactness`, isolating the uniform shift from the
+Noetherian Artin–Rees input. The finite-level exactness results are those of
+{module}`TauCeti.RingTheory.QuotSMulTop`; no new completion carrier is introduced.
 
 ## References
 
@@ -72,7 +75,8 @@ public section
 
 namespace Ideal
 
-/-- Ideal-linear reduction is Mathlib's `reduceModIdeal`. -/
+/-- Ideal-linear reduction is Mathlib's {name (full := LinearMap.reduceModIdeal)}`reduceModIdeal`.
+-/
 theorem mapQSMulTop_eq_reduceModIdeal {R : Type*} [CommRing R]
     {M N : Type*} [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
     (I : Ideal R) (f : M →ₗ[R] N) : I.mapQSMulTop f = f.reduceModIdeal I := by
@@ -105,8 +109,8 @@ variable {M N P : Type*} [AddCommGroup M] [Module R M]
 variable {f : M →ₗ[R] N} {g : N →ₗ[R] P}
 
 /-- Completion preserves injectivity whenever the induced filtration is bounded above by a
-fixed shift of the adic filtration. The comparison itself also allows a noninjective `f`
-whose kernel lies in every power of `I`. -/
+fixed shift of the adic filtration. The comparison itself also allows a noninjective {lean}`f`
+whose kernel lies in every power of {lean}`I`. -/
 theorem map_injective_of_comap_pow_smul_top_le {k : ℕ}
     (hbound : ∀ n, (I ^ (n + k) • (⊤ : Submodule R N)).comap f ≤ I ^ n • ⊤) :
     Function.Injective (map I f) := by
@@ -193,7 +197,7 @@ variable {M N P : Type*} [AddCommGroup M] [Module R M]
 variable {f : M →ₗ[R] N} {g : N →ₗ[R] P} {r : R} {k : ℕ}
 
 /-- Principal-adic completion preserves injectivity on the left of an exact sequence when the
-last term has bounded `r`-power torsion. Surjectivity of the second map is not required. -/
+last term has bounded {lean}`r`-power torsion. Surjectivity of the second map is not required. -/
 theorem map_span_singleton_injective_of_bounded_torsion
     {P : Type*} [AddCommMonoid P] [Module R P] {g : N →ₗ[R] P}
     (hf : Function.Injective f) (hfg : Function.Exact f g)
@@ -203,9 +207,9 @@ theorem map_span_singleton_injective_of_bounded_torsion
     (LinearMap.comap_pow_smul_top_le_of_bounded_torsion hf hfg htors)
 
 /-- Principal-adic completion preserves a right exact sequence whose last term has bounded
-`r`-power torsion. Injectivity of the first map is not required. For a short exact sequence,
-use `map_span_singleton_injective_of_bounded_torsion` for injectivity on the left and
-`map_surjective` for surjectivity on the right. -/
+{lean}`r`-power torsion. Injectivity of the first map is not required. For a short exact sequence,
+use {name}`map_span_singleton_injective_of_bounded_torsion` for injectivity on the left and
+{name}`map_surjective` for surjectivity on the right. -/
 theorem map_span_singleton_exact_of_bounded_torsion
     (hfg : Function.Exact f g) (hg : Function.Surjective g)
     (htors : ∀ (n : ℕ) (x : P), r ^ n • x = 0 → r ^ k • x = 0) :
@@ -218,8 +222,8 @@ theorem map_span_singleton_exact_of_bounded_torsion
   rw [← f.subtype_comp_rangeRestrict, ← map_comp]
   exact (map_surjective _ f.surjective_rangeRestrict).comp_exact_iff_exact.mpr he
 
-/-- A short exact sequence whose last term is `r`-torsion-free remains injective on the left
-after `(r)`-adic completion. The modules need not be finite. -/
+/-- A short exact sequence whose last term is {lean}`r`-torsion-free remains injective on the left
+after $`(r)`-adic completion. The modules need not be finite. -/
 theorem map_span_singleton_injective_of_isSMulRegular
     {P : Type*} [AddCommMonoid P] [Module R P] {g : N →ₗ[R] P}
     (hf : Function.Injective f) (hfg : Function.Exact f g) (hr : IsSMulRegular P r) :
@@ -227,10 +231,10 @@ theorem map_span_singleton_injective_of_isSMulRegular
   map_span_singleton_injective_of_bounded_torsion (k := 0) hf hfg
     fun n x h ↦ by simpa using (hr.pow n).right_eq_zero_of_smul h
 
-/-- Principal-adic completion preserves a right exact sequence when the parameter acts
-injectively on the last term, without any Noetherian or finite-generation assumption. Together
-with `map_span_singleton_injective_of_isSMulRegular` and `map_surjective`, this also gives all
-three parts of short exactness when the first map is injective. -/
+/-- Principal-adic completion preserves a right exact sequence when the parameter acts injectively
+on the last term, without any Noetherian or finite-generation assumption. Together with
+{name}`map_span_singleton_injective_of_isSMulRegular` and {name}`map_surjective`, this also gives
+all three parts of short exactness when the first map is injective. -/
 theorem map_span_singleton_exact_of_isSMulRegular
     (hfg : Function.Exact f g) (hg : Function.Surjective g) (hr : IsSMulRegular P r) :
     Function.Exact (map (Ideal.span {r}) f) (map (Ideal.span {r}) g) :=
@@ -248,7 +252,7 @@ theorem map_span_singleton_injective_of_bounded_torsion_range
 
 /-- Completion preserves middle exactness when parameter-power torsion is bounded in both
 the last map's range and its cokernel. The last map need not be surjective. For the kernel
-sequence, apply this to `g.exact_subtype_ker_map`. -/
+sequence, apply this to {lean}`g.exact_subtype_ker_map`. -/
 theorem map_span_singleton_exact_of_bounded_torsion_range_of_bounded_torsion_coker {l : ℕ}
     (hfg : Function.Exact f g)
     (hrange : ∀ (n : ℕ) (y : g.range), r ^ n • y = 0 → r ^ l • y = 0)
@@ -263,9 +267,9 @@ theorem map_span_singleton_exact_of_bounded_torsion_range_of_bounded_torsion_cok
 
 variable {Q : Type*} [AddCommMonoid Q] [Module R Q] {h : P →ₗ[R] Q} {l m : ℕ}
 
-/-- For an exact pair `(f, g)` extending to a complex `(g, h)`, bounds on `r`-power torsion
-in `range g`, `range h`, and `ker h / range g` preserve middle exactness under `(r)`-adic
-completion. -/
+/-- For an exact pair $`(f, g)` extending to a complex $`(g, h)`, bounds on {lean}`r`-power torsion
+in $`\operatorname{range} g`, $`\operatorname{range} h`, and $`\ker h / \operatorname{range} g`
+preserve middle exactness under $`(r)`-adic completion. -/
 theorem map_span_singleton_exact_of_bounded_torsion_range_of_bounded_torsion_homology
     (hfg : Function.Exact f g) (hgh : h ∘ₗ g = 0)
     (hrange : ∀ (n : ℕ) (y : g.range), r ^ n • y = 0 → r ^ l • y = 0)
@@ -275,10 +279,10 @@ theorem map_span_singleton_exact_of_bounded_torsion_range_of_bounded_torsion_hom
   map_span_singleton_exact_of_bounded_torsion_range_of_bounded_torsion_coker hfg hrange
     (g.pow_smul_coker_eq_zero_of_bounded_torsion_of_pow_smul_eq_zero hgh hrangeP hH)
 
-/-- For an exact pair `(f, g)` extending to a complex `(g, h)`, `(r)`-adic completion preserves
-middle exactness if `r`-power torsion is bounded in `range g` and `range h` and a fixed power
-of `r` kills `ker h / range g`. In a Čech complex the latter is the first-cohomology
-obstruction. -/
+/-- For an exact pair $`(f, g)` extending to a complex $`(g, h)`, $`(r)`-adic completion preserves
+middle exactness if {lean}`r`-power torsion is bounded in $`\operatorname{range} g` and
+$`\operatorname{range} h` and a fixed power of {lean}`r` kills $`\ker h / \operatorname{range} g`.
+In a Čech complex the latter is the first-cohomology obstruction. -/
 theorem map_span_singleton_exact_of_bounded_torsion_range_of_pow_smul_mem_range
     (hfg : Function.Exact f g) (hgh : h ∘ₗ g = 0)
     (hrange : ∀ (n : ℕ) (y : g.range), r ^ n • y = 0 → r ^ l • y = 0)
@@ -297,11 +301,11 @@ variable {R : Type*} [CommRing R] [IsPrincipalIdealRing R]
 variable {M N : Type*} [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
 
 /-- Over a principal ideal ring, completion at every ideal preserves injectivity of a map with
-saturated range: one such that `a • y` lies in the range only if `y` does, for every `a ≠ 0`.
-For abelian groups this applies to a subgroup `H ≤ G` with torsion-free quotient `G ⧸ H`,
-completed at any ideal of `ℤ`. Neither module need be finitely generated. For a single principal
-ideal `(r)` with `r ≠ 0`, only saturation under `r` is needed; that is the cokernel form
-`map_span_singleton_injective_of_isSMulRegular`. -/
+saturated range: one such that $`a \cdot y` lies in the range only if $`y` does, for every
+$`a \ne 0`. For abelian groups this applies to a subgroup $`H \le G` with torsion-free quotient
+$`G / H`, completed at any ideal of $`\mathbb{Z}`. Neither module need be finitely generated. For a
+single principal ideal $`(r)` with $`r \ne 0`, only saturation under $`r` is needed; that is the
+cokernel form {name}`map_span_singleton_injective_of_isSMulRegular`. -/
 theorem map_injective_of_smul_mem_range (I : Ideal R) {f : M →ₗ[R] N}
     (hf : Function.Injective f)
     (hsat : ∀ a : R, a ≠ 0 → ∀ y : N, a • y ∈ LinearMap.range f → y ∈ LinearMap.range f) :
@@ -326,10 +330,11 @@ namespace AdicCompletion
 variable {R : Type*} [CommRing R] (I : Ideal R)
 variable {M N : Type*} [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
 
-/-- **The Artin–Rees bound for an injective map.** Over a Noetherian ring, an injective linear map
-`f` into a finite module bounds the filtration induced on its source by a fixed shift of the adic
-filtration, which is the hypothesis of `AdicCompletion.map_injective_of_comap_pow_smul_top_le` and
-`AdicCompletion.map_exact_of_comap_pow_smul_top_le`. -/
+/-- *The Artin–Rees bound for an injective map.* Over a Noetherian ring, an injective linear map
+{lean}`f` into a finite module bounds the filtration induced on its source by a fixed shift of the
+adic filtration, which is the hypothesis of
+{name}`AdicCompletion.map_injective_of_comap_pow_smul_top_le` and
+{name}`AdicCompletion.map_exact_of_comap_pow_smul_top_le`. -/
 theorem exists_comap_pow_add_smul_top_le [IsNoetherianRing R] [Module.Finite R N]
     {f : M →ₗ[R] N} (hf : Function.Injective f) :
     ∃ k, ∀ n, (I ^ (n + k) • (⊤ : Submodule R N)).comap f ≤ I ^ n • ⊤ := by
@@ -342,26 +347,26 @@ theorem exists_comap_pow_add_smul_top_le [IsNoetherianRing R] [Module.Finite R N
     exact (smul_mono_right _ inf_le_right : I ^ n • (I ^ k • ⊤ ⊓ LinearMap.range f) ≤ _) hmem
   exact hf hxy ▸ hy
 
-/-- **Completion preserves injective maps into finite modules.** Over a Noetherian ring, the
+/-- *Completion preserves injective maps into finite modules.* Over a Noetherian ring, the
 completion of an injective linear map into a finite module is injective. Unlike Mathlib's
-`AdicCompletion.map_injective`, the modules need not lie in the universe of the ring. -/
+{name}`AdicCompletion.map_injective`, the modules need not lie in the universe of the ring. -/
 theorem map_injective_of_injective [IsNoetherianRing R] [Module.Finite R N] {f : M →ₗ[R] N}
     (hf : Function.Injective f) : Function.Injective (map I f) :=
   have ⟨_, hk⟩ := exists_comap_pow_add_smul_top_le I hf
   map_injective_of_comap_pow_smul_top_le hk
 
-/-- **The image of a completed map.** The completion of `f` has the same image as the completion of
-the inclusion of the image of `f`, because the completion of the corestriction of `f` to its image
-is surjective. No finiteness assumption is needed. -/
+/-- *The image of a completed map.* The completion of {lean}`f` has the same image as the completion
+of the inclusion of the image of {lean}`f`, because the completion of the corestriction of {lean}`f`
+to its image is surjective. No finiteness assumption is needed. -/
 theorem range_map_eq_range_map_subtype (f : M →ₗ[R] N) :
     LinearMap.range (map I f) = LinearMap.range (map I (LinearMap.range f).subtype) := by
   conv_lhs => rw [← f.subtype_comp_rangeRestrict]
   rw [← map_comp, LinearMap.range_comp_of_range_eq_top _
     (LinearMap.range_eq_top.2 (map_surjective I f.surjective_rangeRestrict))]
 
-/-- **The kernel of a completed map.** Over a Noetherian ring, for a linear map `f` between finite
-modules, the completion of the inclusion of the kernel of `f` has image the kernel of the
-completion of `f`. -/
+/-- *The kernel of a completed map.* Over a Noetherian ring, for a linear map {lean}`f` between
+finite modules, the completion of the inclusion of the kernel of {lean}`f` has image the kernel of
+the completion of {lean}`f`. -/
 theorem range_map_ker_subtype [IsNoetherianRing R] [Module.Finite R M] [Module.Finite R N]
     (f : M →ₗ[R] N) :
     LinearMap.range (map I (LinearMap.ker f).subtype) = LinearMap.ker (map I f) := by
@@ -375,9 +380,9 @@ theorem range_map_ker_subtype [IsNoetherianRing R] [Module.Finite R M] [Module.F
     x).symm.trans ⟨fun h ↦ by rw [h, _root_.map_zero], fun h ↦ hinj ?_⟩
   rw [h, _root_.map_zero]
 
-/-- **The completed kernel.** Over a Noetherian ring, for a linear map `f` between finite modules,
-the completion of the kernel of `f` is the kernel of the completion of `f`, through the completion
-of the inclusion of the kernel. -/
+/-- *The completed kernel.* Over a Noetherian ring, for a linear map {lean}`f` between finite
+modules, the completion of the kernel of {lean}`f` is the kernel of the completion of {lean}`f`,
+through the completion of the inclusion of the kernel. -/
 noncomputable def kerEquiv [IsNoetherianRing R] [Module.Finite R M] [Module.Finite R N]
     (f : M →ₗ[R] N) :
     AdicCompletion I (LinearMap.ker f) ≃ₗ[AdicCompletion I R] LinearMap.ker (map I f) :=
@@ -385,7 +390,7 @@ noncomputable def kerEquiv [IsNoetherianRing R] [Module.Finite R M] [Module.Fini
     (map_injective_of_injective I (LinearMap.ker f).injective_subtype)).trans
     (LinearEquiv.ofEq _ _ (range_map_ker_subtype I f))
 
-/-- `AdicCompletion.kerEquiv` sends a completed element of the kernel to its image under the
+/-- {name}`AdicCompletion.kerEquiv` sends a completed element of the kernel to its image under the
 completion of the inclusion of the kernel. -/
 @[simp]
 theorem coe_kerEquiv_apply [IsNoetherianRing R] [Module.Finite R M] [Module.Finite R N]

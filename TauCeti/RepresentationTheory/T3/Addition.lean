@@ -6,47 +6,54 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.T3.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The addition formula for `₀F₁` from Miller's group `T₃`
+# The addition formula for $`{}_0F_1` from Miller's group $`T_3`
 
-The matrix elements of the multiplier representation of Miller's complex group `T₃` are, up to
-powers of the group coordinates, functions `₀F₁` at positive integral parameter (Miller (3.12)).
-So their addition theorem `A_{lk}(g h) = ∑_j A_{lj}(g) A_{jk}(h)`, taken at `τ = 0`, is an addition
-formula for `₀F₁` (Miller (3.16)): for complex `b₁`, `b₂`, `c₁`, `c₂` and a natural number `n`,
+The matrix elements of the multiplier representation of Miller's complex group $`T_3` are, up to
+powers of the group coordinates, functions $`{}_0F_1` at positive integral parameter (Miller
+(3.12)). So their addition theorem $`A_{lk}(g h) = \sum_j A_{lj}(g) A_{jk}(h)`, taken at
+$`\tau = 0`, is an addition formula for $`{}_0F_1` (Miller (3.16)): for complex $`b_1`, $`b_2`,
+$`c_1`, $`c_2` and a natural number $`n`,
 
-`(b₁ + b₂)ⁿ / n! ₀F₁(; n + 1; (b₁ + b₂) (c₁ + c₂)) = ∑_{j ∈ ℤ} b₁^{j⁺} c₁^{j⁻} b₂^{(n - j)⁺}
-  c₂^{(n - j)⁻} / (|j|! |n - j|!) ₀F₁(; |j| + 1; b₁ c₁) ₀F₁(; |n - j| + 1; b₂ c₂)`,
+$`\frac{(b_1 + b_2)^n}{n!} {}_0F_1(; n + 1; (b_1 + b_2)(c_1 + c_2)) = \sum_{j \in \mathbb{Z}} \frac{b_1^{j^+} c_1^{j^-} b_2^{(n - j)^+} c_2^{(n - j)^-}}{|j|!\,|n - j|!} {}_0F_1(; |j| + 1; b_1 c_1)\, {}_0F_1(; |n - j| + 1; b_2 c_2)`,
 
-where `m⁺ = max m 0` and `m⁻ = max (-m) 0`. It is stated here for every integer `n`, the left side
-then being `(b₁ + b₂)^{n⁺} (c₁ + c₂)^{n⁻} / |n|! ₀F₁(; |n| + 1; (b₁ + b₂) (c₁ + c₂))`, and it is
-written with Mathlib's regularized `₀F₁(; c; w) / Γ(c) = Complex.regularizedHGFun 0 {c} w`, which
-absorbs the factorials.
+where $`m^+ = \max m 0` and $`m^- = \max (-m) 0`. It is stated here for every integer $`n`, the left
+side then being
+$`\frac{(b_1 + b_2)^{n^+} (c_1 + c_2)^{n^-}}{|n|!} {}_0F_1(; |n| + 1; (b_1 + b_2)(c_1 + c_2))`, and
+it is written with Mathlib's regularized $`{}_0F_1(; c; w) / \Gamma(c) =`
+{forward_lean}`Complex.regularizedHGFun 0 {c} w`, which absorbs the factorials.
 
-The proof uses the `₀F₁` form `TauCeti.T3.millerMatrix_eq_mul_regularizedHGFun` of the matrix
-elements (Miller (3.12)′).
+The proof uses the $`{}_0F_1` form {name}`TauCeti.T3.millerMatrix_eq_mul_regularizedHGFun` of the
+matrix elements (Miller (3.12)′).
 
 Miller lists four special cases (p. 57).
-* At `(b₁, c₁, b₂, c₂) = (1, 0, 0, x)` the formula is the power series of `₀F₁`, which is Mathlib's
-  definition.
-* At `(1, x, 0, y)` only the terms `j ≥ n` survive, and the formula is the Taylor expansion
-  `₀F₁(; b; x + y) / Γ(b) = ∑_j yʲ / j! ₀F₁(; b + j; x) / Γ(b + j)` at `b = n + 1`. For every
-  complex `b` it is `Complex.hasSum_regularizedHGFun_zero_singleton_add`, in
-  `TauCeti/Analysis/SpecialFunctions/RegularizedHypergeometric/Derivative.lean`.
-* At `(x, 1, 0, -1)` it is `1 / Γ(b) = ∑_j (-x)ʲ / j! ₀F₁(; b + j; x) / Γ(b + j)`, again at
-  `b = n + 1`; for every complex `b` it is
-  `Complex.hasSum_neg_pow_mul_regularizedHGFun_zero_singleton`, in the same file.
-* At `(x, x, y, y)` it is an expansion of `₀F₁` at `(x + y)²` in products of functions `₀F₁` at `x²`
-  and `y²`.
+* At $`(b_1, c_1, b_2, c_2) = (1, 0, 0, x)` the formula is the power series of $`{}_0F_1`, which is
+  Mathlib's definition.
+* At $`(1, x, 0, y)` only the terms $`j \ge n` survive, and the formula is the Taylor expansion
+  $`{}_0F_1(; b; x + y) / \Gamma(b) = \sum_j \frac{y^j}{j!} {}_0F_1(; b + j; x) / \Gamma(b + j)` at
+  $`b = n + 1`. For every complex $`b` it is
+  {name (scope := "TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.Derivative")}`Complex.hasSum_regularizedHGFun_zero_singleton_add`,
+  in {module -checked}`TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.Derivative`.
+* At $`(x, 1, 0, -1)` it is
+  $`1 / \Gamma(b) = \sum_j \frac{(-x)^j}{j!} {}_0F_1(; b + j; x) / \Gamma(b + j)`, again at
+  $`b = n + 1`; for every complex $`b` it is
+  {name (scope := "TauCeti.Analysis.SpecialFunctions.RegularizedHypergeometric.Derivative")}`Complex.hasSum_neg_pow_mul_regularizedHGFun_zero_singleton`,
+  in the same file.
+* At $`(x, x, y, y)` it is an expansion of $`{}_0F_1` at $`(x + y)^2` in products of functions
+  $`{}_0F_1` at $`x^2` and $`y^2`.
 
 ## Main statements
 
-* `Complex.hasSum_regularizedHGFun_zero_addition`: the addition formula (3.16).
-* `Complex.hasSum_regularizedHGFun_zero_addition_sq`: the special case at `(x, x, y, y)`.
+* {forward}`Complex.hasSum_regularizedHGFun_zero_addition`: the addition formula (3.16).
+* {forward}`Complex.hasSum_regularizedHGFun_zero_addition_sq`: the special case at $`(x, x, y, y)`.
 
 ## References
 
-* W. Miller, Jr., *Lie Theory and Special Functions*, Mathematics in Science and Engineering 43,
+* W. Miller, Jr., _Lie Theory and Special Functions_, Mathematics in Science and Engineering 43,
   Academic Press, 1968, §3-1, (3.10), (3.12)′ and (3.16), pp. 55–57.
 -/
 
@@ -58,11 +65,13 @@ namespace Complex
 
 open TauCeti
 
-/-- **The addition formula for `₀F₁`** (Miller (3.16)): for complex `b₁`, `c₁`, `b₂`, `c₂` and every
-integer `n`, with `m⁺ = max m 0` and `𝐅(c; w) = ₀F₁(; c; w) / Γ(c)`,
-`(b₁ + b₂)^{n⁺} (c₁ + c₂)^{(-n)⁺} 𝐅(|n| + 1; (b₁ + b₂) (c₁ + c₂))` is the sum over `j ∈ ℤ` of
-`b₁^{j⁺} c₁^{(-j)⁺} 𝐅(|j| + 1; b₁ c₁) b₂^{(n - j)⁺} c₂^{(j - n)⁺} 𝐅(|n - j| + 1; b₂ c₂)`.
-For `n ≥ 0` the factor `(c₁ + c₂)^{(-n)⁺}` is `1`. -/
+/-- *The addition formula for $`{}_0F_1`* (Miller (3.16)): for complex {lean}`b₁`, {lean}`c₁`,
+{lean}`b₂`, {lean}`c₂` and every integer {lean}`n`, with $`m^+ = \max m 0` and
+$`\mathbf{F}(c; w) = {}_0F_1(; c; w) / \Gamma(c)`,
+$`(b_1 + b_2)^{n^+} (c_1 + c_2)^{(-n)^+} \mathbf{F}(|n| + 1; (b_1 + b_2)(c_1 + c_2))` is the sum
+over $`j \in \mathbb{Z}` of
+$`b_1^{j^+} c_1^{(-j)^+} \mathbf{F}(|j| + 1; b_1 c_1)\, b_2^{(n - j)^+} c_2^{(j - n)^+} \mathbf{F}(|n - j| + 1; b_2 c_2)`.
+For $`n \ge 0` the factor $`(c_1 + c_2)^{(-n)^+}` is $`1`. -/
 theorem hasSum_regularizedHGFun_zero_addition (b₁ c₁ b₂ c₂ : ℂ) (n : ℤ) :
     HasSum (fun j : ℤ =>
         (b₁ ^ j.toNat * c₁ ^ (-j).toNat * regularizedHGFun 0 {(j.natAbs : ℂ) + 1} (b₁ * c₁)) *
@@ -77,10 +86,10 @@ theorem hasSum_regularizedHGFun_zero_addition (b₁ c₁ b₂ c₂ : ℂ) (n : �
     add_comm c₂] at h
   exact h.congr_fun fun j => mul_comm _ _
 
-/-- The addition formula for `₀F₁` at squares (Miller, p. 57): for complex `x`, `y` and every
-integer `n`, with `𝐅(c; w) = ₀F₁(; c; w) / Γ(c)`,
-`(x + y)^{|n|} 𝐅(|n| + 1; (x + y)²) = ∑_{j ∈ ℤ} x^{|j|} y^{|n - j|} 𝐅(|j| + 1; x²)
-𝐅(|n - j| + 1; y²)`. -/
+/-- The addition formula for $`{}_0F_1` at squares (Miller, p. 57): for complex {lean}`x`, {lean}`y`
+and every integer {lean}`n`, with $`\mathbf{F}(c; w) = {}_0F_1(; c; w) / \Gamma(c)`,
+$`(x + y)^{|n|} \mathbf{F}(|n| + 1; (x + y)^2) = \sum_{j \in \mathbb{Z}} x^{|j|} y^{|n - j|} \mathbf{F}(|j| + 1; x^2)\, \mathbf{F}(|n - j| + 1; y^2)`.
+-/
 theorem hasSum_regularizedHGFun_zero_addition_sq (x y : ℂ) (n : ℤ) :
     HasSum (fun j : ℤ => (x ^ j.natAbs * regularizedHGFun 0 {(j.natAbs : ℂ) + 1} (x ^ 2)) *
         (y ^ (n - j).natAbs * regularizedHGFun 0 {((n - j).natAbs : ℂ) + 1} (y ^ 2)))

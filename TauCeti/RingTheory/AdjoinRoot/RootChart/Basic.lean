@@ -10,73 +10,81 @@ public import TauCeti.RingTheory.AdjoinRoot.Basic
 import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
 import Mathlib.LinearAlgebra.TensorProduct.Basis
 import TauCeti.LinearAlgebra.Basis.Diagonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `μ_n`-coaction on the affine root chart and the action comparison
+# The $`\mu_n`-coaction on the affine root chart and the action comparison
 
-For a commutative ring `A`, an element `f ∈ A` and `n ∈ ℕ`, write `B = A[t]/(tⁿ - f)` for the
-affine root chart and `H = A[h]/(hⁿ - 1)` for the coordinate ring of the group scheme `μ_n` of
-`n`th roots of unity (`H` is `B` at `f = 1`). The group scheme `μ_n` acts on `Spec B` by scaling
-the root, `ζ • t = ζ t`. In coordinates this action is the `A`-algebra map
-`δ : B → H ⊗[A] B` with `δ(t) = h ⊗ t` (`TauCeti.rootChartCoaction`), and the action comparison
-`μ_n ×_A Spec B → Spec B ×_A Spec B`, `(ζ, x) ↦ (ζ x, x)`, has coordinate ring map
-`Θ : B ⊗[A] B → H ⊗[A] B`, `b ⊗ c ↦ δ(b) (1 ⊗ c)` (`TauCeti.rootChartComparison`).
+For a commutative ring $`A`, an element $`f \in A` and $`n \in \mathbb{N}`, write
+$`B = A[t]/(t^n - f)` for the affine root chart and $`H = A[h]/(h^n - 1)` for the coordinate ring of
+the group scheme $`\mu_n` of $`n`th roots of unity ($`H` is $`B` at $`f = 1`). The group scheme
+$`\mu_n` acts on $`\operatorname{Spec} B` by scaling the root, $`\zeta \cdot t = \zeta t`. In
+coordinates this action is the $`A`-algebra map $`\delta : B \to H \otimes_{A} B` with
+$`\delta(t) = h \otimes t` ({forward}`TauCeti.rootChartCoaction`), and the action comparison
+$`\mu_n \times_A \operatorname{Spec} B \to \operatorname{Spec} B \times_A \operatorname{Spec} B`,
+$`(\zeta, x) \mapsto (\zeta x, x)`, has coordinate ring map
+$`\Theta : B \otimes_{A} B \to H \otimes_{A} B`, $`b \otimes c \mapsto \delta(b) (1 \otimes c)`
+({forward}`TauCeti.rootChartComparison`).
 
-The main results are the sharp criteria for `Θ` to be injective, surjective or bijective, over an
-arbitrary commutative ring `A`, for arbitrary `f` and positive `n`; no reducedness of `A` and no
-invertibility of `n` in `A` is assumed. In the monomial bases, `Θ(tⁱ ⊗ tʲ)` is
-`f ^ ((i + j) / n) • (hⁱ ⊗ t^((i + j) % n))`, so `Θ` permutes the basis up to the weights `1`
-(when `i + j < n`) and `f` (when `n ≤ i + j`). The weight `f` occurs exactly when `n ≥ 2`, so
-`Θ` is injective if and only if `n = 1` or multiplication by `f` on `A` is injective, and
-surjective if and only if `n = 1` or `f` is a unit. For instance over `A = ℤ` with `n = 2` and
-`f = 2`, the comparison is injective but not surjective.
+The main results are the sharp criteria for $`\Theta` to be injective, surjective or bijective, over
+an arbitrary commutative ring $`A`, for arbitrary $`f` and positive $`n`; no reducedness of $`A` and
+no invertibility of $`n` in $`A` is assumed. In the monomial bases, $`\Theta(t^i \otimes t^j)` is
+$`f^{\lfloor (i + j) / n \rfloor} \cdot (h^i \otimes t^{(i + j) \bmod n})`, so $`\Theta` permutes
+the basis up to the weights $`1` (when $`i + j < n`) and $`f` (when $`n \le i + j`). The weight $`f`
+occurs exactly when $`n \ge 2`, so $`\Theta` is injective if and only if $`n = 1` or multiplication
+by $`f` on $`A` is injective, and surjective if and only if $`n = 1` or $`f` is a unit. For instance
+over $`A = \mathbb{Z}` with $`n = 2` and $`f = 2`, the comparison is injective but not surjective.
 
-The second group of results computes the invariants of the coaction: for `n ≠ 0` an element `b`
-of `B` satisfies `δ(b) = 1 ⊗ b` exactly when it is a constant from `A`, again over an arbitrary
-commutative ring `A`, for arbitrary `f`, and with `n` possibly divisible by a residue
-characteristic. In the monomial bases `δ(tⁱ) = hⁱ ⊗ tⁱ`, so the coefficient of `tⁱ` in `b` is read
-off at the coordinate `(i, i)` of `δ(b)` and at `(0, i)` of `1 ⊗ b`.
+The second group of results computes the invariants of the coaction: for $`n \ne 0` an element $`b`
+of $`B` satisfies $`\delta(b) = 1 \otimes b` exactly when it is a constant from $`A`, again over an
+arbitrary commutative ring $`A`, for arbitrary $`f`, and with $`n` possibly divisible by a residue
+characteristic. In the monomial bases $`\delta(t^i) = h^i \otimes t^i`, so the coefficient of $`t^i`
+in $`b` is read off at the coordinate $`(i, i)` of $`\delta(b)` and at $`(0, i)` of $`1 \otimes b`.
 
-Finally, for `n ∣ N` there is a divisibility transition `A[t]/(tⁿ - f) → A[t]/(t^N - f)`,
-`tₙ ↦ t_N ^ (N / n)` (`TauCeti.rootChartTransition`), the chart map of the transition from `N`th
-roots of `f` to `n`th roots, which raises a root to its `(N / n)`th power. These transitions
-compose, are the identity for `n = N ≠ 0`, and are injective for `N ≠ 0`: in the monomial bases
-they send `tⁱ` to the basis vector `t_N ^ (i (N / n))`.
+Finally, for $`n \mid N` there is a divisibility transition $`A[t]/(t^n - f) \to A[t]/(t^N - f)`,
+$`t_n \mapsto t_N^{N / n}` ({forward}`TauCeti.rootChartTransition`), the chart map of the transition
+from $`N`th roots of $`f` to $`n`th roots, which raises a root to its $`(N / n)`th power. These
+transitions compose, are the identity for $`n = N \ne 0`, and are injective for $`N \ne 0`: in the
+monomial bases they send $`t^i` to the basis vector $`t_N^{i (N / n)}`.
 
 ## Main definitions
 
-* `TauCeti.rootChart`: the affine root chart `A[t]/(tⁿ - f)`.
-* `TauCeti.rootChartCoaction`: the coaction `δ : B → H ⊗[A] B`, `t ↦ h ⊗ t`.
-* `TauCeti.rootChartComparison`: the action comparison `Θ : B ⊗[A] B → H ⊗[A] B`.
-* `TauCeti.rootChartInvariantEquiv`: for `n ≠ 0`, the isomorphism of `A` with the invariant
-  subalgebra, the equalizer of `δ` and `b ↦ 1 ⊗ b`.
-* `TauCeti.rootChartTransition`: for `n ∣ N`, the transition `A[t]/(tⁿ - f) → A[t]/(t^N - f)`,
-  `tₙ ↦ t_N ^ (N / n)`.
+* {forward}`TauCeti.rootChart`: the affine root chart $`A[t]/(t^n - f)`.
+* {forward}`TauCeti.rootChartCoaction`: the coaction $`\delta : B \to H \otimes_{A} B`,
+  $`t \mapsto h \otimes t`.
+* {forward}`TauCeti.rootChartComparison`: the action comparison
+  $`\Theta : B \otimes_{A} B \to H \otimes_{A} B`.
+* {forward}`TauCeti.rootChartInvariantEquiv`: for $`n \ne 0`, the isomorphism of $`A` with the
+  invariant subalgebra, the equalizer of $`\delta` and $`b \mapsto 1 \otimes b`.
+* {forward}`TauCeti.rootChartTransition`: for $`n \mid N`, the transition
+  $`A[t]/(t^n - f) \to A[t]/(t^N - f)`, $`t_n \mapsto t_N^{N / n}`.
 
 ## Main results
 
-* `TauCeti.rootChartComparison_root_pow_tmul_root_pow`: the weighted permutation formula
-  `Θ(tⁱ ⊗ tʲ) = f ^ ((i + j) / n) • (hⁱ ⊗ t^((i + j) % n))`.
-* `TauCeti.rootChartComparison_basis_tensorProduct`: the same formula in the monomial bases,
-  exhibiting `Θ` as diagonal against a cyclically reindexed target basis.
-* `TauCeti.rootChartComparison_injective_iff`: for `n ≠ 0`, `Θ` is injective if and only if
-  `n = 1` or `f` is left regular.
-* `TauCeti.rootChartComparison_surjective_iff`: for `n ≠ 0`, `Θ` is surjective if and only if
-  `n = 1` or `f` is a unit.
-* `TauCeti.rootChartComparison_bijective_iff`: for `n ≠ 0`, `Θ` is bijective if and only if
-  `n = 1` or `f` is a unit.
-* `TauCeti.rootChartCoaction_repr`: the coordinate of `δ(b)` at `(r, s)` is the coefficient of
-  `tˢ` in `b` when `r = s`, and `0` otherwise.
-* `TauCeti.rootChartCoaction_eq_includeRight_iff_repr`: `δ(b) = 1 ⊗ b` if and only if every
-  coefficient of `b` at a positive power of `t` vanishes.
-* `TauCeti.rootChartCoaction_eq_includeRight_iff`: for `n ≠ 0`, `δ(b) = 1 ⊗ b` if and only if `b`
-  is a constant from `A`.
-* `TauCeti.equalizer_rootChartCoaction_includeRight`: for `n ≠ 0`, the invariant subalgebra is
-  `⊥`.
-* `TauCeti.rootChartTransition_comp_rootChartTransition`, `TauCeti.rootChartTransition_self`:
-  the transitions form a directed system.
-* `TauCeti.rootChartTransition_injective`: for `N ≠ 0`, the transition `A[t]/(tⁿ - f) →
-  A[t]/(t^N - f)` is injective.
+* {forward}`TauCeti.rootChartComparison_root_pow_tmul_root_pow`: the weighted permutation formula
+  $`\Theta(t^i \otimes t^j) = f^{\lfloor (i + j) / n \rfloor} \cdot (h^i \otimes t^{(i + j) \bmod n})`.
+* {forward}`TauCeti.rootChartComparison_basis_tensorProduct`: the same formula in the monomial
+  bases, exhibiting $`\Theta` as diagonal against a cyclically reindexed target basis.
+* {forward}`TauCeti.rootChartComparison_injective_iff`: for $`n \ne 0`, $`\Theta` is injective if
+  and only if $`n = 1` or $`f` is left regular.
+* {forward}`TauCeti.rootChartComparison_surjective_iff`: for $`n \ne 0`, $`\Theta` is surjective if
+  and only if $`n = 1` or $`f` is a unit.
+* {forward}`TauCeti.rootChartComparison_bijective_iff`: for $`n \ne 0`, $`\Theta` is bijective if
+  and only if $`n = 1` or $`f` is a unit.
+* {forward}`TauCeti.rootChartCoaction_repr`: the coordinate of $`\delta(b)` at $`(r, s)` is the
+  coefficient of $`t^s` in $`b` when $`r = s`, and $`0` otherwise.
+* {forward}`TauCeti.rootChartCoaction_eq_includeRight_iff_repr`: $`\delta(b) = 1 \otimes b` if and
+  only if every coefficient of $`b` at a positive power of $`t` vanishes.
+* {forward}`TauCeti.rootChartCoaction_eq_includeRight_iff`: for $`n \ne 0`,
+  $`\delta(b) = 1 \otimes b` if and only if $`b` is a constant from $`A`.
+* {forward}`TauCeti.equalizer_rootChartCoaction_includeRight`: for $`n \ne 0`, the invariant
+  subalgebra is $`\bot`.
+* {forward}`TauCeti.rootChartTransition_comp_rootChartTransition`,
+  {forward}`TauCeti.rootChartTransition_self`: the transitions form a directed system.
+* {forward}`TauCeti.rootChartTransition_injective`: for $`N \ne 0`, the transition
+  $`A[t]/(t^n - f) \to A[t]/(t^N - f)` is injective.
 
 ## References
 
@@ -84,8 +92,8 @@ they send `tⁱ` to the basis vector `t_N ^ (i (N / n))`.
   schemes*, Proc. Lond. Math. Soc. (3) 116 (2018), arXiv:1410.1164, §3.1: the character grading
   of the root chart, whose degree-zero part is the coefficient ring, and the divisibility
   transitions of the root charts.
-* The Stacks Project, Lemma 59.28.3 (Tag 040N): the finite free cover `A[t]/(tⁿ - f)` of
-  `Spec A` for a unit `f` and its `μ_n`-action.
+* The Stacks Project, Lemma 59.28.3 (Tag 040N): the finite free cover $`A[t]/(t^n - f)` of
+  $`\operatorname{Spec} A` for a unit $`f` and its $`\mu_n`-action.
 -/
 
 public section
@@ -94,16 +102,18 @@ open Polynomial TensorProduct
 
 namespace TauCeti
 
-/-- The affine root chart `A[t]/(tⁿ - f)`, for a commutative ring `A`, an arbitrary `f ∈ A` and
-`n ∈ ℕ`. At `f = 1` it is `A[h]/(hⁿ - 1)`, the coordinate ring of `μ_n`. -/
+/-- The affine root chart $`A[t]/(t^n - f)`, for a commutative ring {lean}`A`, an arbitrary
+$`f \in A` and $`n \in \mathbb{N}`. At $`f = 1` it is $`A[h]/(h^n - 1)`, the coordinate ring of
+$`\mu_n`. -/
 abbrev rootChart (A : Type*) [CommRing A] (f : A) (n : ℕ) :=
   AdjoinRoot (X ^ n - C f : A[X])
 
 variable (A : Type*) [CommRing A] (f : A) (n : ℕ)
 
-/-- The coaction `δ : A[t]/(tⁿ - f) → A[h]/(hⁿ - 1) ⊗[A] A[t]/(tⁿ - f)` of the coordinate ring
-of `μ_n` on the affine root chart: the `A`-algebra map with `δ(t) = h ⊗ t`. It is the coordinate
-ring map of the action of `μ_n` on `Spec A[t]/(tⁿ - f)` scaling the root. -/
+/-- The coaction $`\delta : A[t]/(t^n - f) \to A[h]/(h^n - 1) \otimes_{A} A[t]/(t^n - f)` of the
+coordinate ring of $`\mu_n` on the affine root chart: the {lean}`A`-algebra map with
+$`\delta(t) = h \otimes t`. It is the coordinate ring map of the action of $`\mu_n` on
+$`\operatorname{Spec} A[t]/(t^n - f)` scaling the root. -/
 noncomputable def rootChartCoaction : rootChart A f n →ₐ[A] rootChart A 1 n ⊗[A] rootChart A f n :=
   AdjoinRoot.liftAlgHom _ (Algebra.ofId A _) (AdjoinRoot.root _ ⊗ₜ AdjoinRoot.root _) (by
     simp only [eval₂_sub, eval₂_X_pow, eval₂_C, Algebra.TensorProduct.tmul_pow,
@@ -111,47 +121,49 @@ noncomputable def rootChartCoaction : rootChart A f n →ₐ[A] rootChart A 1 n 
     -- `AdjoinRoot.of` is `algebraMap` by definition (`AdjoinRoot.algebraMap_eq`).
     exact (Algebra.TensorProduct.algebraMap_apply' f).symm)
 
-/-- The coaction sends the root `t` to `h ⊗ t`. -/
+/-- The coaction sends the root $`t` to $`h \otimes t`. -/
 @[simp]
 theorem rootChartCoaction_root :
     rootChartCoaction A f n (AdjoinRoot.root _) = AdjoinRoot.root _ ⊗ₜ AdjoinRoot.root _ :=
   AdjoinRoot.liftAlgHom_root _ _ _ _
 
-/-- The coaction fixes constants: `δ(a) = 1 ⊗ a`. -/
+/-- The coaction fixes constants: $`\delta(a) = 1 \otimes a`. -/
 theorem rootChartCoaction_algebraMap (a : A) :
     rootChartCoaction A f n (algebraMap A _ a) = 1 ⊗ₜ algebraMap A _ a := by
   rw [AlgHom.commutes, Algebra.TensorProduct.algebraMap_apply']
 
-/-- The coaction fixes constants, stated with `AdjoinRoot.of`, the simp normal form of
-`algebraMap` (`AdjoinRoot.algebraMap_eq`): `δ(a) = 1 ⊗ a`. -/
+/-- The coaction fixes constants, stated with {name}`AdjoinRoot.of`, the simp normal form of
+{name}`algebraMap` ({name}`AdjoinRoot.algebraMap_eq`): $`\delta(a) = 1 \otimes a`. -/
 @[simp]
 theorem rootChartCoaction_of (a : A) :
     rootChartCoaction A f n (AdjoinRoot.of _ a) = 1 ⊗ₜ AdjoinRoot.of _ a := by
   simpa using rootChartCoaction_algebraMap A f n a
 
-/-- The character weight of a root power: the coaction sends `tⁱ` to `hⁱ ⊗ tⁱ`. -/
+/-- The character weight of a root power: the coaction sends $`t^i` to $`h^i \otimes t^i`. -/
 theorem rootChartCoaction_root_pow (i : ℕ) :
     rootChartCoaction A f n (AdjoinRoot.root _ ^ i) =
       (AdjoinRoot.root _ ^ i) ⊗ₜ (AdjoinRoot.root _ ^ i) := by
   rw [map_pow, rootChartCoaction_root, Algebra.TensorProduct.tmul_pow]
 
-/-- An `A`-algebra map `A[t]/(tⁿ - f) → A[h]/(hⁿ - 1) ⊗[A] A[t]/(tⁿ - f)` sending `t` to `h ⊗ t` is
-the coaction. -/
+/-- An {lean}`A`-algebra map $`A[t]/(t^n - f) \to A[h]/(h^n - 1) \otimes_{A} A[t]/(t^n - f)` sending
+$`t` to $`h \otimes t` is the coaction. -/
 theorem eq_rootChartCoaction_of_root
     {ψ : rootChart A f n →ₐ[A] rootChart A 1 n ⊗[A] rootChart A f n}
     (hψ : ψ (AdjoinRoot.root _) = AdjoinRoot.root _ ⊗ₜ AdjoinRoot.root _) :
     ψ = rootChartCoaction A f n :=
   AdjoinRoot.algHom_ext (by rw [hψ, rootChartCoaction_root])
 
-/-- The action comparison `Θ : B ⊗[A] B → H ⊗[A] B`, `b ⊗ c ↦ δ(b) (1 ⊗ c)`, for the affine root
-chart `B = A[t]/(tⁿ - f)` and `H = A[h]/(hⁿ - 1)`. It is the coordinate ring map of the action
-comparison `μ_n ×_A Spec B → Spec B ×_A Spec B`, `(ζ, x) ↦ (ζ x, x)`. -/
+/-- The action comparison $`\Theta : B \otimes_{A} B \to H \otimes_{A} B`,
+$`b \otimes c \mapsto \delta(b) (1 \otimes c)`, for the affine root chart $`B = A[t]/(t^n - f)` and
+$`H = A[h]/(h^n - 1)`. It is the coordinate ring map of the action comparison
+$`\mu_n \times_A \operatorname{Spec} B \to \operatorname{Spec} B \times_A \operatorname{Spec} B`,
+$`(\zeta, x) \mapsto (\zeta x, x)`. -/
 noncomputable def rootChartComparison :
     rootChart A f n ⊗[A] rootChart A f n →ₐ[A] rootChart A 1 n ⊗[A] rootChart A f n :=
   Algebra.TensorProduct.lift (rootChartCoaction A f n) Algebra.TensorProduct.includeRight
     fun _ _ => Commute.all _ _
 
-/-- The action comparison on a pure tensor: `Θ(b ⊗ c) = δ(b) (1 ⊗ c)`. -/
+/-- The action comparison on a pure tensor: $`\Theta(b \otimes c) = \delta(b) (1 \otimes c)`. -/
 @[simp]
 theorem rootChartComparison_tmul (b c : rootChart A f n) :
     rootChartComparison A f n (b ⊗ₜ c) = rootChartCoaction A f n b * (1 ⊗ₜ c) := by
@@ -159,8 +171,8 @@ theorem rootChartComparison_tmul (b c : rootChart A f n) :
     Algebra.TensorProduct.includeRight_apply]
 
 /-- The weighted permutation formula for the action comparison on monomials:
-`Θ(tⁱ ⊗ tʲ) = f ^ ((i + j) / n) • (hⁱ ⊗ t^((i + j) % n))`. For `i, j < n` the weight is `f` when
-`n ≤ i + j` and `1` otherwise. -/
+$`\Theta(t^i \otimes t^j) = f^{\lfloor (i + j) / n \rfloor} \cdot (h^i \otimes t^{(i + j) \bmod n})`.
+For $`i, j < n` the weight is {lean}`f` when $`n \le i + j` and $`1` otherwise. -/
 theorem rootChartComparison_root_pow_tmul_root_pow (i j : ℕ) :
     rootChartComparison A f n ((AdjoinRoot.root _ ^ i) ⊗ₜ (AdjoinRoot.root _ ^ j)) =
       f ^ ((i + j) / n) •
@@ -174,9 +186,10 @@ section Criteria
 
 variable [NeZero n]
 
-/-- For `p : Fin n × Fin n`, the weight `f ^ ((p.1 + p.2) / n)` lies in a class of elements
-closed under powers of `f` and containing `1` for every `p` exactly when `n = 1` or `f` lies in
-the class: the weight is `f` at `p = (1, n - 1)` once `n ≥ 2`, and `1` throughout when `n = 1`. -/
+/-- For $`p` in {lean}`Fin n × Fin n`, the weight $`f^{\lfloor (p_1 + p_2) / n \rfloor}` lies in a
+class of elements closed under powers of {lean}`f` and containing $`1` for every $`p` exactly when
+$`n = 1` or {lean}`f` lies in the class: the weight is {lean}`f` at $`p = (1, n - 1)` once
+$`n \ge 2`, and $`1` throughout when $`n = 1`. -/
 private theorem forall_pow_div_iff {P : A → Prop} (hpow : ∀ k, P f → P (f ^ k)) (hone : P 1) :
     (∀ p : Fin n × Fin n, P (f ^ (((p.1 : ℕ) + p.2) / n))) ↔ n = 1 ∨ P f := by
   have hn := NeZero.ne n
@@ -190,9 +203,9 @@ private theorem forall_pow_div_iff {P : A → Prop} (hpow : ∀ k, P f → P (f 
       rwa [show ((p.1 : ℕ) + p.2) / 1 = 0 by omega, pow_zero]
     · exact hpow _ hf
 
-/-- The action comparison sends each monomial `tⁱ ⊗ tʲ` of the source basis to
-`f ^ ((i + j) / n)` times the monomial `hⁱ ⊗ t^(i + j)` of the target basis, the exponent of `t`
-read modulo `n`. -/
+/-- The action comparison sends each monomial $`t^i \otimes t^j` of the source basis to
+$`f^{(i + j) / n}` times the monomial $`h^i \otimes t^{i + j}` of the target basis, the exponent of
+$`t` read modulo {lean}`n`. -/
 theorem rootChartComparison_basis_tensorProduct [Nontrivial A] (p : Fin n × Fin n) :
     rootChartComparison A f n ((AdjoinRoot.basisXPowSubC n f).tensorProduct
         (AdjoinRoot.basisXPowSubC n f) p) =
@@ -205,9 +218,9 @@ theorem rootChartComparison_basis_tensorProduct [Nontrivial A] (p : Fin n × Fin
     Equiv.coe_addLeft, Fin.val_add]
   exact rootChartComparison_root_pow_tmul_root_pow A f n _ _
 
-/-- **Sharp injectivity criterion.** For `n ≠ 0`, the action comparison
-`A[t]/(tⁿ - f) ⊗[A] A[t]/(tⁿ - f) → A[h]/(hⁿ - 1) ⊗[A] A[t]/(tⁿ - f)` is injective if and only if
-`n = 1` or multiplication by `f` on `A` is injective. -/
+/-- *Sharp injectivity criterion.* For $`n \ne 0`, the action comparison
+$`A[t]/(t^n - f) \otimes_{A} A[t]/(t^n - f) \to A[h]/(h^n - 1) \otimes_{A} A[t]/(t^n - f)` is
+injective if and only if $`n = 1` or multiplication by {lean}`f` on {lean}`A` is injective. -/
 theorem rootChartComparison_injective_iff :
     Function.Injective (rootChartComparison A f n) ↔ n = 1 ∨ IsLeftRegular f := by
   cases subsingleton_or_nontrivial A with
@@ -221,9 +234,9 @@ theorem rootChartComparison_injective_iff :
       (g := (rootChartComparison A f n).toLinearMap)
       (rootChartComparison_basis_tensorProduct A f n)
 
-/-- **Sharp surjectivity criterion.** For `n ≠ 0`, the action comparison
-`A[t]/(tⁿ - f) ⊗[A] A[t]/(tⁿ - f) → A[h]/(hⁿ - 1) ⊗[A] A[t]/(tⁿ - f)` is surjective if and only if
-`n = 1` or `f` is a unit. -/
+/-- *Sharp surjectivity criterion.* For $`n \ne 0`, the action comparison
+$`A[t]/(t^n - f) \otimes_{A} A[t]/(t^n - f) \to A[h]/(h^n - 1) \otimes_{A} A[t]/(t^n - f)` is
+surjective if and only if $`n = 1` or {lean}`f` is a unit. -/
 theorem rootChartComparison_surjective_iff :
     Function.Surjective (rootChartComparison A f n) ↔ n = 1 ∨ IsUnit f := by
   cases subsingleton_or_nontrivial A with
@@ -236,9 +249,10 @@ theorem rootChartComparison_surjective_iff :
       (g := (rootChartComparison A f n).toLinearMap)
       (rootChartComparison_basis_tensorProduct A f n)
 
-/-- **Sharp bijectivity criterion.** For `n ≠ 0`, the action comparison
-`A[t]/(tⁿ - f) ⊗[A] A[t]/(tⁿ - f) → A[h]/(hⁿ - 1) ⊗[A] A[t]/(tⁿ - f)` is bijective if and only if
-`n = 1` or `f` is a unit; invertibility of `n` in `A` is not needed. -/
+/-- *Sharp bijectivity criterion.* For $`n \ne 0`, the action comparison
+$`A[t]/(t^n - f) \otimes_{A} A[t]/(t^n - f) \to A[h]/(h^n - 1) \otimes_{A} A[t]/(t^n - f)` is
+bijective if and only if $`n = 1` or {lean}`f` is a unit; invertibility of {lean}`n` in {lean}`A` is
+not needed. -/
 theorem rootChartComparison_bijective_iff :
     Function.Bijective (rootChartComparison A f n) ↔ n = 1 ∨ IsUnit f := by
   rw [Function.Bijective, rootChartComparison_injective_iff, rootChartComparison_surjective_iff]
@@ -250,18 +264,19 @@ section Invariants
 
 /-! ### The invariants of the coaction
 
-An element `b` of the root chart is invariant under `μ_n` when `δ(b) = 1 ⊗ b`. Writing
-`b = ∑ cᵢ tⁱ` in the monomial basis, the coefficient `cᵢ` sits at the coordinate `(i, i)` of
-`δ(b)` (the character `hⁱ` is attached to `tⁱ`) and at `(0, i)` of `1 ⊗ b`. Comparing the
-diagonal coordinates shows that the invariant elements are exactly the constants. The argument
-reads off character coordinates over `A` itself; it neither divides by `n` nor evaluates at
-field-valued points of `μ_n`, so it holds over the zero ring, with nilpotent `f`, and when `n` is
-divisible by a residue characteristic. -/
+An element $`b` of the root chart is invariant under $`\mu_n` when $`\delta(b) = 1 \otimes b`.
+Writing $`b = \sum_i c_i t^i` in the monomial basis, the coefficient $`c_i` sits at the coordinate
+$`(i, i)` of $`\delta(b)` (the character $`h^i` is attached to $`t^i`) and at $`(0, i)` of
+$`1 \otimes b`. Comparing the diagonal coordinates shows that the invariant elements are exactly the
+constants. The argument reads off character coordinates over $`A` itself; it neither divides by $`n`
+nor evaluates at field-valued points of $`\mu_n`, so it holds over the zero ring, with nilpotent
+$`f`, and when $`n` is divisible by a residue characteristic. -/
 
 variable [NeZero n]
 
 /-- The diagonal character coordinates of the coaction: in the monomial bases, the coordinate of
-`δ(b)` at `(r, s)` is the coefficient of `tˢ` in `b` when `r = s`, and `0` otherwise. -/
+$`\delta(b)` at $`(r, s)` is the coefficient of $`t^s` in {lean}`b` when $`r = s`, and $`0`
+otherwise. -/
 theorem rootChartCoaction_repr [Nontrivial A] (b : rootChart A f n) (r s : Fin n) :
     ((AdjoinRoot.basisXPowSubC n (1 : A)).tensorProduct (AdjoinRoot.basisXPowSubC n f)).repr
         (rootChartCoaction A f n b) (r, s) =
@@ -270,9 +285,9 @@ theorem rootChartCoaction_repr [Nontrivial A] (b : rootChart A f n) (r s : Fin n
   simp only [map_sum, map_smul, AdjoinRoot.basisXPowSubC_apply, rootChartCoaction_root_pow]
   by_cases h : r = s <;> simp [h, Finsupp.single_apply, eq_comm]
 
-/-- **Invariant coefficients.** In the monomial basis `1, t, …, tⁿ⁻¹`, an element `b` of the
-affine root chart satisfies `δ(b) = 1 ⊗ b` if and only if its coefficient of `tⁱ` vanishes for
-every `i ≠ 0`. -/
+/-- *Invariant coefficients.* In the monomial basis $`1, t, \ldots, t^{n-1}`, an element {lean}`b`
+of the affine root chart satisfies $`\delta(b) = 1 \otimes b` if and only if its coefficient of
+$`t^i` vanishes for every $`i \ne 0`. -/
 theorem rootChartCoaction_eq_includeRight_iff_repr [Nontrivial A] (b : rootChart A f n) :
     rootChartCoaction A f n b = Algebra.TensorProduct.includeRight b ↔
       ∀ i : Fin n, i ≠ 0 → (AdjoinRoot.basisXPowSubC n f).repr b i = 0 := by
@@ -296,10 +311,10 @@ theorem rootChartCoaction_eq_includeRight_iff_repr [Nontrivial A] (b : rootChart
     · exact (h s fun hs => hrs (hr.trans hs.symm)).symm
     · rfl
 
-/-- **Invariants of the affine root chart.** For `n ≠ 0`, an element `b` of `A[t]/(tⁿ - f)` is
-fixed by the `μ_n`-coaction, `δ(b) = 1 ⊗ b`, if and only if it is a constant from `A`. This holds
-for every commutative ring `A` and every `f ∈ A`, with no reducedness of `A` and no
-invertibility of `n`. -/
+/-- *Invariants of the affine root chart.* For $`n \ne 0`, an element {lean}`b` of $`A[t]/(t^n - f)`
+is fixed by the $`\mu_n`-coaction, $`\delta(b) = 1 \otimes b`, if and only if it is a constant from
+{lean}`A`. This holds for every commutative ring {lean}`A` and every $`f \in A`, with no reducedness
+of {lean}`A` and no invertibility of {lean}`n`. -/
 theorem rootChartCoaction_eq_includeRight_iff (b : rootChart A f n) :
     rootChartCoaction A f n b = Algebra.TensorProduct.includeRight b ↔
       b ∈ (algebraMap A (rootChart A f n)).range := by
@@ -319,22 +334,24 @@ theorem rootChartCoaction_eq_includeRight_iff (b : rootChart A f n) :
     · rintro ⟨a, rfl⟩
       exact rootChartCoaction_algebraMap A f n a
 
-/-- For `n ≠ 0`, the invariant subalgebra of the affine root chart, the equalizer of the coaction
-`δ` and `b ↦ 1 ⊗ b`, is the subalgebra `⊥` of constants. -/
+/-- For $`n \ne 0`, the invariant subalgebra of the affine root chart, the equalizer of the coaction
+$`\delta` and $`b \mapsto 1 \otimes b`, is the subalgebra $`\bot` of constants. -/
 theorem equalizer_rootChartCoaction_includeRight :
     AlgHom.equalizer (rootChartCoaction A f n) Algebra.TensorProduct.includeRight = ⊥ := by
   ext b
   rw [AlgHom.mem_equalizer, rootChartCoaction_eq_includeRight_iff, Algebra.mem_bot,
     RingHom.mem_range, Set.mem_range]
 
-/-- For `n ≠ 0`, the coefficient ring `A` is isomorphic, by the structure map, to the invariant
-subalgebra of the affine root chart, the equalizer of the coaction `δ` and `b ↦ 1 ⊗ b`. -/
+/-- For $`n \ne 0`, the coefficient ring {lean}`A` is isomorphic, by the structure map, to the
+invariant subalgebra of the affine root chart, the equalizer of the coaction $`\delta` and
+$`b \mapsto 1 \otimes b`. -/
 noncomputable def rootChartInvariantEquiv :
     A ≃ₐ[A] AlgHom.equalizer (rootChartCoaction A f n) Algebra.TensorProduct.includeRight :=
   ((Subalgebra.equivOfEq _ _ (equalizer_rootChartCoaction_includeRight A f n)).trans
     (Algebra.botEquivOfInjective (FaithfulSMul.algebraMap_injective A (rootChart A f n)))).symm
 
-/-- The invariant attached to `a ∈ A` by `TauCeti.rootChartInvariantEquiv` is the constant `a`. -/
+/-- The invariant attached to $`a \in A` by {name}`TauCeti.rootChartInvariantEquiv` is the constant
+{lean}`a`. -/
 @[simp]
 theorem coe_rootChartInvariantEquiv_apply (a : A) :
     (rootChartInvariantEquiv A f n a : rootChart A f n) = algebraMap A _ a :=
@@ -342,15 +359,15 @@ theorem coe_rootChartInvariantEquiv_apply (a : A) :
   congrArg Subtype.val ((rootChartInvariantEquiv A f n).commutes a)
 
 /-- An invariant element of the affine root chart is the constant given by its coefficient under
-`TauCeti.rootChartInvariantEquiv`. Not `@[simp]`: `algebraMap` is not in simp normal form here
-(`AdjoinRoot.algebraMap_eq`). -/
+{name}`TauCeti.rootChartInvariantEquiv`. Not {attr}`@[simp]`: {name}`algebraMap` is not in simp
+normal form here ({name}`AdjoinRoot.algebraMap_eq`). -/
 theorem algebraMap_rootChartInvariantEquiv_symm
     (x : AlgHom.equalizer (rootChartCoaction A f n) Algebra.TensorProduct.includeRight) :
     algebraMap A (rootChart A f n) ((rootChartInvariantEquiv A f n).symm x) = x := by
   rw [← coe_rootChartInvariantEquiv_apply, AlgEquiv.apply_symm_apply]
 
-/-- The coefficient of an invariant element `x` under `TauCeti.rootChartInvariantEquiv` is `a`
-exactly when `x` is the constant `a`. -/
+/-- The coefficient of an invariant element {lean}`x` under {name}`TauCeti.rootChartInvariantEquiv`
+is {lean}`a` exactly when {lean}`x` is the constant {lean}`a`. -/
 theorem rootChartInvariantEquiv_symm_eq_iff
     (x : AlgHom.equalizer (rootChartCoaction A f n) Algebra.TensorProduct.includeRight) (a : A) :
     (rootChartInvariantEquiv A f n).symm x = a ↔ (x : rootChart A f n) = algebraMap A _ a := by
@@ -362,9 +379,10 @@ section Transition
 
 /-! ### Divisibility transitions -/
 
-/-- For `n ∣ N`, the divisibility transition `A[t]/(tⁿ - f) → A[t]/(t^N - f)` is the `A`-algebra
-map sending the root `tₙ` to `t_N ^ (N / n)`. It is the chart map of the transition from `N`th
-roots of `f` to `n`th roots, taking a root to its `(N / n)`th power. -/
+/-- For $`n \mid N`, the divisibility transition $`A[t]/(t^n - f) \to A[t]/(t^N - f)` is the
+{lean}`A`-algebra map sending the root $`t_n` to $`t_N^{N / n}`. It is the chart map of the
+transition from {lean}`N`th roots of {lean}`f` to {lean}`n`th roots, taking a root to its
+$`(N / n)`th power. -/
 noncomputable def rootChartTransition {n N : ℕ} (h : n ∣ N) :
     rootChart A f n →ₐ[A] rootChart A f N :=
   (AdjoinRoot.algHomEquiv _ _).symm ⟨AdjoinRoot.root _ ^ (N / n), by
@@ -372,7 +390,7 @@ noncomputable def rootChartTransition {n N : ℕ} (h : n ∣ N) :
 
 variable {A f}
 
-/-- The divisibility transition sends the root `tₙ` to `t_N ^ (N / n)`. -/
+/-- The divisibility transition sends the root $`t_n` to $`t_N^{N / n}`. -/
 @[simp]
 theorem rootChartTransition_root {n N : ℕ} (h : n ∣ N) :
     rootChartTransition A f h (AdjoinRoot.root _) = AdjoinRoot.root _ ^ (N / n) :=
@@ -385,24 +403,24 @@ theorem rootChartTransition_of {n N : ℕ} (h : n ∣ N) (a : A) :
   -- `AdjoinRoot.of` is `algebraMap` by definition (`AdjoinRoot.algebraMap_eq`).
   (rootChartTransition A f h).commutes a
 
-/-- An `A`-algebra map `A[t]/(tⁿ - f) → A[t]/(t^N - f)` sending `tₙ` to `t_N ^ (N / n)` is the
-divisibility transition. -/
+/-- An {lean}`A`-algebra map $`A[t]/(t^n - f) \to A[t]/(t^N - f)` sending $`t_n` to $`t_N^{N / n}`
+is the divisibility transition. -/
 theorem eq_rootChartTransition_of_root {n N : ℕ} (h : n ∣ N)
     {ψ : rootChart A f n →ₐ[A] rootChart A f N}
     (hψ : ψ (AdjoinRoot.root _) = AdjoinRoot.root _ ^ (N / n)) :
     ψ = rootChartTransition A f h :=
   AdjoinRoot.algHom_ext (by rw [hψ, rootChartTransition_root])
 
-/-- For `n ≠ 0`, the transition from `A[t]/(tⁿ - f)` to itself is the identity. (For `n = 0` it
-sends the root to `1`.) -/
+/-- For $`n \ne 0`, the transition from $`A[t]/(t^n - f)` to itself is the identity. (For $`n = 0`
+it sends the root to $`1`.) -/
 @[simp]
 theorem rootChartTransition_self {n : ℕ} [NeZero n] (h : n ∣ n) :
     rootChartTransition A f h = AlgHom.id A _ :=
   (eq_rootChartTransition_of_root h (by
     rw [AlgHom.id_apply, Nat.div_self (NeZero.pos n), pow_one])).symm
 
-/-- The divisibility transitions compose: for `n ∣ N ∣ K`, the composite
-`A[t]/(tⁿ - f) → A[t]/(t^N - f) → A[t]/(t^K - f)` is the transition for `n ∣ K`. -/
+/-- The divisibility transitions compose: for $`n \mid N \mid K`, the composite
+$`A[t]/(t^n - f) \to A[t]/(t^N - f) \to A[t]/(t^K - f)` is the transition for $`n \mid K`. -/
 theorem rootChartTransition_comp_rootChartTransition {n N K : ℕ} (hnN : n ∣ N) (hNK : N ∣ K) :
     (rootChartTransition A f hNK).comp (rootChartTransition A f hnN) =
       rootChartTransition A f (hnN.trans hNK) :=
@@ -418,10 +436,10 @@ theorem rootChartTransition_rootChartTransition {n N K : ℕ} (hnN : n ∣ N) (h
       rootChartTransition A f (hnN.trans hNK) x := by
   rw [← rootChartTransition_comp_rootChartTransition hnN hNK, AlgHom.comp_apply]
 
-/-- For `N ≠ 0` and `n ∣ N`, the divisibility transition `A[t]/(tⁿ - f) → A[t]/(t^N - f)` is
-injective, over every commutative ring `A` and for every `f`: it sends the monomial basis vector
-`tⁱ` (`i < n`) to the monomial basis vector `t_N ^ (i (N / n))`, and these are distinct. (For
-`N = 0` the target is `A[t]/(1 - f)`, which is zero when `f = 0`.) -/
+/-- For $`N \ne 0` and $`n \mid N`, the divisibility transition $`A[t]/(t^n - f) \to A[t]/(t^N - f)`
+is injective, over every commutative ring {lean}`A` and for every {lean}`f`: it sends the monomial
+basis vector $`t^i` ($`i < n`) to the monomial basis vector $`t_N^{i (N / n)}`, and these are
+distinct. (For $`N = 0` the target is $`A[t]/(1 - f)`, which is zero when $`f = 0`.) -/
 theorem rootChartTransition_injective {n N : ℕ} [NeZero N] (h : n ∣ N) :
     Function.Injective (rootChartTransition A f h) := by
   cases subsingleton_or_nontrivial A with

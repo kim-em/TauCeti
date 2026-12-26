@@ -16,51 +16,56 @@ import Mathlib.Algebra.Module.LocalizedModule.IsLocalization
 import TauCeti.Algebra.Module.LocalizedModule.Regular
 import TauCeti.RingTheory.AdicCompletion.Exactness
 import TauCeti.RingTheory.AdicCompletion.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The principal localization–completion square
 
-For a regular element `r` of a commutative ring `R`, the square with corners
-`R`, `R[1/r]`, the `(r)`-adic completion `R̂` of `R`, and `R̂[1/r]` is a pullback.
-The difference map `R[1/r] × R̂ → R̂[1/r]` is also surjective. Thus it gives the short exact
-sequence used before further completion in a second parameter.
+For a regular element $`r` of a commutative ring $`R`, the square with corners $`R`, $`R[1/r]`, the
+$`(r)`-adic completion $`\hat{R}` of $`R`, and $`\hat{R}[1/r]` is a pullback. The difference map
+$`R[1/r] \times \hat{R} \to \hat{R}[1/r]` is also surjective. Thus it gives the short exact sequence
+used before further completion in a second parameter.
 
-Now let `(p, v)` be a weakly regular pair on `R`, with `v` regular. Then `p` is regular on
-`R ⧸ vⁿ R` for every `n`, hence on `R̂` and on `R̂[1/v]`. So the cokernel of the short exact
-sequence `0 → R → R[1/v] × R̂ → R̂[1/v] → 0` has no `p`-torsion, and the sequence stays short exact
-after `p`-adic completion. In other words, the `p`-adic completion of the square is again a
-pullback. Its supersingular corner `(R̂_v)^_p` is the `(p, v)`-adic completion of `R`
-(`AdicCompletion.iteratedEquivSup`), so the square may be stated with that corner instead. For
-`v = v₁` on a chart of the moduli of elliptic curves, its corners are the ordinary coefficients
-`(R[1/v₁])^_p`, the supersingular coefficients `R̂_{(p, v₁)}` and their overlap
-`(R̂_{v₁}[1/v₁])^_p`.
+Now let $`(p, v)` be a weakly regular pair on $`R`, with $`v` regular. Then $`p` is regular on
+$`R / v^n R` for every $`n`, hence on $`\hat{R}` and on $`\hat{R}[1/v]`. So the cokernel of the
+short exact sequence $`0 \to R \to R[1/v] \times \hat{R} \to \hat{R}[1/v] \to 0` has no
+$`p`-torsion, and the sequence stays short exact after $`p`-adic completion. In other words, the
+$`p`-adic completion of the square is again a pullback. Its supersingular corner
+$`(\hat{R}_v)^\wedge_p` is the $`(p, v)`-adic completion of $`R`
+({name}`AdicCompletion.iteratedEquivSup`), so the square may be stated with that corner instead. For
+$`v = v_1` on a chart of the moduli of elliptic curves, its corners are the ordinary coefficients
+$`(R[1/v_1])^\wedge_p`, the supersingular coefficients $`\hat{R}_{(p, v_1)}` and their overlap
+$`(\hat{R}_{v_1}[1/v_1])^\wedge_p`.
 
-For a regular element `r`, the pair `(R → R̂, r)` is a glueing pair (Stacks, Remark 15.92.7), so
-the square is the exact square `TauCeti.GlueingPair.exactSquare` of that pair, and the results on
-the native carriers below are derived from it.
+For a regular element $`r`, the pair $`(R \to \hat{R}, r)` is a glueing pair (Stacks, Remark
+15.92.7), so the square is the exact square {name}`TauCeti.GlueingPair.exactSquare` of that pair,
+and the results on the native carriers below are derived from it.
 
-The results use the native `AdicCompletion` and `Localization.Away` carriers. No Noetherian,
-separatedness or completeness hypothesis is imposed on `R`. In particular completion need not
-be faithfully flat: localization retains the part invisible to completion.
+The results use the native {name}`AdicCompletion` and {name}`Localization.Away` carriers. No
+Noetherian, separatedness or completeness hypothesis is imposed on $`R`. In particular completion
+need not be faithfully flat: localization retains the part invisible to completion.
 
 ## Main results
 
-* `IsRegular.glueingPair_adicCompletion`: if `f` is a nonzerodivisor, then `R` and its
-  `(f)`-adic completion form a glueing pair.
-* `AdicCompletion.existsUnique_localization_lift`: the localization–completion square of a
+* {forward}`IsRegular.glueingPair_adicCompletion`: if $`f` is a nonzerodivisor, then $`R` and its
+  $`(f)`-adic completion form a glueing pair.
+* {forward}`AdicCompletion.existsUnique_localization_lift`: the localization–completion square of a
   regular element is cartesian.
-* `AdicCompletion.exists_localization_sub_completion`: the difference map onto `R̂[1/r]` is
-  surjective.
-* `AdicCompletion.isSMulRegular_localization_away`: for a weakly regular pair `(p, v)`, the
-  overlap `R̂[1/v]` has no `p`-torsion.
-* `AdicCompletion.existsUnique_map_localization_lift`: for a weakly regular pair `(p, v)` with
-  `v` regular, the `p`-adic completion of the localization–completion square for `v` is cartesian.
-* `AdicCompletion.existsUnique_map_localization_lift_sup`: the same square with the `(p, v)`-adic
-  completion of `R` as its supersingular corner.
+* {forward}`AdicCompletion.exists_localization_sub_completion`: the difference map onto
+  $`\hat{R}[1/r]` is surjective.
+* {forward}`AdicCompletion.isSMulRegular_localization_away`: for a weakly regular pair $`(p, v)`,
+  the overlap $`\hat{R}[1/v]` has no $`p`-torsion.
+* {forward}`AdicCompletion.existsUnique_map_localization_lift`: for a weakly regular pair $`(p, v)`
+  with $`v` regular, the $`p`-adic completion of the localization–completion square for $`v` is
+  cartesian.
+* {forward}`AdicCompletion.existsUnique_map_localization_lift_sup`: the same square with the
+  $`(p, v)`-adic completion of $`R` as its supersingular corner.
 
 ## References
 
-* Douglas–Francis–Henriques–Hill, *Topological Modular Forms*, Chapter 12, §8, for the
+* Douglas–Francis–Henriques–Hill, _Topological Modular Forms_, Chapter 12, §8, for the
   localization/completion square in the comparison of ordinary and supersingular coefficients.
 * The Stacks Project, Section 15.91, formal glueing.
 * [The Stacks Project, Remark 15.92.7](https://stacks.math.columbia.edu/tag/0BNS), the completion
@@ -73,10 +78,10 @@ namespace AdicCompletion
 
 variable {R : Type*} [CommRing R] {r : R}
 
-/-- If `f` is a nonzerodivisor of `R`, then `R` and its `(f)`-adic completion form a glueing pair
-(Stacks, Remark 15.92.7). No noetherian hypothesis is needed: the completion has the same
-quotients by the powers of `f`, and `f` stays a nonzerodivisor in it, so neither ring has
-`f`-power torsion. -/
+/-- If {lean}`f` is a nonzerodivisor of {lean}`R`, then {lean}`R` and its $`(f)`-adic completion
+form a glueing pair (Stacks, Remark 15.92.7). No noetherian hypothesis is needed: the completion has
+the same quotients by the powers of {lean}`f`, and {lean}`f` stays a nonzerodivisor in it, so
+neither ring has {lean}`f`-power torsion. -/
 theorem _root_.IsRegular.glueingPair_adicCompletion {f : R} (hf : IsRegular f) :
     TauCeti.GlueingPair (AdicCompletion (Ideal.span {f}) R) f := by
   refine TauCeti.glueingPair_iff.mpr ⟨fun n ↦ ?_, ?_⟩
@@ -87,7 +92,7 @@ theorem _root_.IsRegular.glueingPair_adicCompletion {f : R} (hf : IsRegular f) :
     exact Set.bijOn_singleton.mpr (_root_.map_zero _)
 
 /-- The localization–completion square of a regular element is cartesian: compatible elements
-of `R[1/r]` and the `(r)`-adic completion come from a unique element of `R`. -/
+of $`R[1/r]` and the $`(r)`-adic completion come from a unique element of {lean}`R`. -/
 theorem existsUnique_localization_lift (hr : IsRegular r)
     (a : Localization.Away r) (b : AdicCompletion (Ideal.span {r}) R)
     (hab : Localization.awayMap (algebraMap R (AdicCompletion (Ideal.span {r}) R)) r a =
@@ -125,9 +130,10 @@ open RingTheory.Sequence
 
 variable {p v : R}
 
-/-- For a weakly regular pair `(p, v)`, the localized `(v)`-adic completion `R̂[1/v]` has no
-`p`-torsion. Since `R̂[1/v]` is the cokernel of the localization–completion sequence for `v`, this
-is the hypothesis under which that sequence stays exact after `p`-adic completion. -/
+/-- For a weakly regular pair $`(p, v)`, the localized $`(v)`-adic completion $`\hat{R}[1/v]` has no
+{lean}`p`-torsion. Since $`\hat{R}[1/v]` is the cokernel of the localization–completion sequence for
+{lean}`v`, this is the hypothesis under which that sequence stays exact after {lean}`p`-adic
+completion. -/
 theorem isSMulRegular_localization_away (h : IsWeaklyRegular R [p, v]) :
     IsSMulRegular (Localization.Away (algebraMap R (AdicCompletion (Ideal.span {v}) R) v)) p := by
   let C := AdicCompletion (Ideal.span {v}) R
@@ -137,10 +143,10 @@ theorem isSMulRegular_localization_away (h : IsWeaklyRegular R [p, v]) :
     IsLocalizedModule.isSMulRegular (Submonoid.powers (algebraMap R C v))
       (Algebra.linearMap C (Localization.Away (algebraMap R C v))) hC
 
-/-- **The `p`-adically completed localization–completion square is cartesian.** Let `(p, v)` be a
-weakly regular pair on `R` with `v` regular. Compatible elements of the `p`-adic completions of
-`R[1/v]` and of the `(v)`-adic completion `R̂` come from a unique element of the `p`-adic completion
-of `R`. -/
+/-- *The {lean}`p`-adically completed localization–completion square is cartesian.* Let $`(p, v)` be
+a weakly regular pair on {lean}`R` with {lean}`v` regular. Compatible elements of the {lean}`p`-adic
+completions of $`R[1/v]` and of the $`(v)`-adic completion $`\hat{R}` come from a unique element of
+the {lean}`p`-adic completion of {lean}`R`. -/
 theorem existsUnique_map_localization_lift (h : IsWeaklyRegular R [p, v]) (hv : IsRegular v)
     (a : AdicCompletion (Ideal.span {p}) (Localization.Away v))
     (b : AdicCompletion (Ideal.span {p}) (AdicCompletion (Ideal.span {v}) R))
@@ -199,11 +205,12 @@ theorem existsUnique_map_localization_lift (h : IsWeaklyRegular R [p, v]) (hv : 
     rw [hx, ← map_inl_map_fst_add_map_inr_map_snd I (map I f x'), map_comp_apply (f := f),
       map_comp_apply (f := f), LinearMap.fst_comp_prod, LinearMap.snd_comp_prod, hx'.1, hx'.2]
 
-/-- **The coefficient pullback square with the `(p, v)`-adic completion.** Let `(p, v)` be a
-weakly regular pair on `R` with `v` regular. Compatible elements of the `p`-adic completion of
-`R[1/v]` and of the `((p) ⊔ (v))`-adic completion of `R` come from a unique element of the
-`p`-adic completion of `R`. The `((p) ⊔ (v))`-adic completion is identified with the `p`-adic
-completion of the `(v)`-adic completion by `AdicCompletion.iteratedEquivSup`. -/
+/-- *The coefficient pullback square with the $`(p, v)`-adic completion.* Let $`(p, v)` be a weakly
+regular pair on {lean}`R` with {lean}`v` regular. Compatible elements of the {lean}`p`-adic
+completion of $`R[1/v]` and of the $`((p) \sqcup (v))`-adic completion of {lean}`R` come from a
+unique element of the {lean}`p`-adic completion of {lean}`R`. The $`((p) \sqcup (v))`-adic
+completion is identified with the {lean}`p`-adic completion of the $`(v)`-adic completion by
+{name}`AdicCompletion.iteratedEquivSup`. -/
 theorem existsUnique_map_localization_lift_sup (h : IsWeaklyRegular R [p, v]) (hv : IsRegular v)
     (a : AdicCompletion (Ideal.span {p}) (Localization.Away v))
     (b : AdicCompletion (Ideal.span {p} ⊔ Ideal.span {v}) R)

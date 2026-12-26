@@ -10,37 +10,44 @@ public import TauCeti.RingTheory.AdicCompletion.AlgHom
 public import TauCeti.RingTheory.AdicCompletion.Finite
 import TauCeti.LinearAlgebra.LinearMap.RestrictScalars
 import TauCeti.RingTheory.AdicCompletion.Algebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The completion action on ideal-power-torsion modules
 
-An `R`-module in which every element is killed by a power of `I` has a canonical action of
-`AdicCompletion I R`. On an element killed by `I ^ n`, a completed scalar acts through its
-residue modulo `I ^ n`. The hypothesis is membership of every element in
-`Ideal.primaryComponent M I`. No finite generation or Noetherian hypothesis is needed.
+An $`R`-module in which every element is killed by a power of $`I` has a canonical action of
+$`\operatorname{AdicCompletion}(I, R)`. On an element killed by $`I^n`, a completed scalar acts
+through its residue modulo $`I^n`. The hypothesis is membership of every element in
+{name}`Ideal.primaryComponent` of $`M` with respect to $`I`. No finite generation or Noetherian
+hypothesis is needed.
 
-`TauCeti.AdicCompletion.torsionModule` constructs this module structure. The residue formula
-`AdicCompletion.torsion_smul_eq` characterizes its action. Every `R`-linear map
-between such modules is linear for these completion actions, and restriction of scalars recovers
-the original action of `R`.
+{forward}`TauCeti.AdicCompletion.torsionModule` constructs this module structure. The residue
+formula {forward}`AdicCompletion.torsion_smul_eq` characterizes its action. Every $`R`-linear map
+between such modules is linear for these completion actions, and restriction of scalars recovers the
+original action of $`R`.
 
-When `I` is finitely generated, the same residue formula
-(`AdicCompletion.smul_eq_of_mem_torsionBySet`) holds for any `AdicCompletion I R`-module structure
-extending the `R`-action on an `I`-power-torsion module. Consequently, the `R`-submodules and
-`AdicCompletion I R`-submodules coincide
-(`TauCeti.AdicCompletion.submoduleOrderIsoOfPrimaryComponent`), preserving Artinianness and
-Noetherianness, and every `R`-linear map out of such a module is automatically completion-linear
-(`TauCeti.AdicCompletion.restrictScalarsEquivOfPrimaryComponent`).
+When $`I` is finitely generated, the same residue formula
+({forward}`AdicCompletion.smul_eq_of_mem_torsionBySet`) holds for any
+$`\operatorname{AdicCompletion}(I, R)`-module structure extending the $`R`-action on an
+$`I`-power-torsion module. Consequently, the $`R`-submodules and
+$`\operatorname{AdicCompletion}(I, R)`-submodules coincide
+({forward}`TauCeti.AdicCompletion.submoduleOrderIsoOfPrimaryComponent`), preserving Artinianness and
+Noetherianness, and every $`R`-linear map out of such a module is automatically completion-linear
+({forward}`TauCeti.AdicCompletion.restrictScalarsEquivOfPrimaryComponent`).
 
-For a finite `R`-module `N`, `TauCeti.AdicCompletion.torsionLiftEquiv` identifies `R`-linear maps
-`N → M` with completion-linear maps `AdicCompletion I N → M`; its inverse is restriction along
-`AdicCompletion.of`. This is the completion adjunction `Hom_{R̂}(N̂, E) ≃ Hom_R(N, E)` used in
-Matlis duality, for `E` an injective hull of the residue field of a Noetherian local ring. No
-Noetherian hypothesis is needed: the extension of a linear map evaluates a completed element
-through its residue modulo a power of `I` that kills the values of the map.
+For a finite $`R`-module $`N`, {forward}`TauCeti.AdicCompletion.torsionLiftEquiv` identifies
+$`R`-linear maps $`N \to M` with completion-linear maps
+$`\operatorname{AdicCompletion}(I, N) \to M`; its inverse is restriction along
+{name}`AdicCompletion.of`. This is the completion adjunction
+$`\operatorname{Hom}_{\hat{R}}(\hat{N}, E) \simeq \operatorname{Hom}_R(N, E)` used in Matlis
+duality, for $`E` an injective hull of the residue field of a Noetherian local ring. No Noetherian
+hypothesis is needed: the extension of a linear map evaluates a completed element through its
+residue modulo a power of $`I` that kills the values of the map.
 
-The construction uses the compatible residues of Mathlib's `AdicCompletion`, formalized by
-Judith Ludwig and Christian Merten, and the quotient actions on `Submodule.torsionBySet`.
+The construction uses the compatible residues of Mathlib's {name}`AdicCompletion`, formalized by
+Judith Ludwig and Christian Merten, and the quotient actions on {name}`Submodule.torsionBySet`.
 For its role in Matlis duality, see the Stacks Project,
 Section 47.7, Tag 08Z1, and Remark 47.7.9.
 -/
@@ -100,7 +107,8 @@ variable {M : Type*} [AddCommGroup M] [Module R M]
 variable (hM : ∀ x : M, x ∈ Ideal.primaryComponent M I)
 
 /-- The canonical module structure over the completion on a module whose elements are each
-annihilated by a power of `I`. Use it with `letI := TauCeti.AdicCompletion.torsionModule hM`. -/
+annihilated by a power of {lean}`I`. Use it with
+{tactic}`letI := TauCeti.AdicCompletion.torsionModule hM`. -/
 @[instance_reducible]
 def torsionModule : Module (AdicCompletion I R) M where
   smul := torsionAction hM
@@ -163,8 +171,8 @@ namespace AdicCompletion
 variable {R : Type*} [CommRing R] {I : Ideal R}
 variable {M : Type*} [AddCommGroup M] [Module R M]
 
-/-- A completed scalar acts on an element killed by `I ^ n` through its residue modulo
-`I ^ n`. This formula permits any representative of the residue. -/
+/-- A completed scalar acts on an element killed by $`I^n` through its residue modulo
+$`I^n`. This formula permits any representative of the residue. -/
 theorem torsion_smul_eq (a : AdicCompletion I R)
     (hM : ∀ x : M, x ∈ Ideal.primaryComponent M I) (x : M) {n : ℕ} (r : R)
     (hx : x ∈ Submodule.torsionBySet R M ↑(I ^ n))
@@ -181,7 +189,7 @@ variable {R : Type*} [CommRing R] {I : Ideal R}
 variable {M : Type*} [AddCommGroup M] [Module R M]
 variable (hM : ∀ x : M, x ∈ Ideal.primaryComponent M I)
 
-/-- The canonical completion action extends the scalar tower from `R`. -/
+/-- The canonical completion action extends the scalar tower from {lean}`R`. -/
 instance torsionModule_isScalarTower :
     letI := torsionModule hM
     IsScalarTower R (AdicCompletion I R) M := by
@@ -220,7 +228,7 @@ private theorem map_adicCompletion_smul_of_eq [Module (AdicCompletion I R) M]
 variable (hM : ∀ x : M, x ∈ Ideal.primaryComponent M I)
 variable (hN : ∀ y : N, y ∈ Ideal.primaryComponent N I)
 
-/-- An `R`-linear map between ideal-power-torsion modules commutes with the canonical
+/-- An {lean}`R`-linear map between ideal-power-torsion modules commutes with the canonical
 completion actions. -/
 @[simp]
 theorem map_adicCompletion_smul (f : M →ₗ[R] N) (a : AdicCompletion I R) (x : M) :
@@ -245,7 +253,7 @@ variable (hM : ∀ x : M, x ∈ Ideal.primaryComponent M I)
 variable (hN : ∀ y : N, y ∈ Ideal.primaryComponent N I)
 
 /-- Restriction of scalars identifies linear maps for the canonical completion actions with
-`R`-linear maps between ideal-power-torsion modules. -/
+{lean}`R`-linear maps between ideal-power-torsion modules. -/
 def torsionRestrictScalarsEquiv :
     letI := TauCeti.AdicCompletion.torsionModule hM
     letI := TauCeti.AdicCompletion.torsionModule hN
@@ -278,8 +286,8 @@ theorem torsionRestrictScalarsEquiv_symm_apply (f : M →ₗ[R] N) (x : M) :
 
 open _root_.AdicCompletion
 
-/-- The extension of `f` through the residues modulo `I ^ n`, for `f` with values killed by
-`I ^ n`. -/
+/-- The extension of {lean}`f` through the residues modulo $`I^n`, for {lean}`f` with values killed
+by $`I^n`. -/
 private def _root_.AdicCompletion.liftAt (f : N →ₗ[R] M) (n : ℕ)
     (hf : ∀ y, f y ∈ Submodule.torsionBySet R M ↑(I ^ n)) : AdicCompletion I N →ₗ[R] M :=
   (I ^ n • ⊤ : Submodule R N).liftQ f
@@ -306,7 +314,7 @@ private theorem _root_.AdicCompletion.liftAt_smul {f : N →ₗ[R] M} {n : ℕ}
   rw [liftAt_apply hf hax, liftAt_apply hf hy.symm, map_smul,
     a.torsion_smul_eq hM (f y) r (hf y) hr.symm]
 
-/-- `liftAt` as a linear map over the completion. -/
+/-- {name}`liftAt` as a linear map over the completion. -/
 private def liftAtLinear {f : N →ₗ[R] M} {n : ℕ}
     (hf : ∀ y, f y ∈ Submodule.torsionBySet R M ↑(I ^ n)) :
     letI := torsionModule hM
@@ -323,7 +331,7 @@ private theorem liftAtLinear_apply {f : N →ₗ[R] M} {n : ℕ}
 
 variable [Module.Finite R N]
 
-/-- Two extensions through residues modulo different powers of `I` agree. -/
+/-- Two extensions through residues modulo different powers of {lean}`I` agree. -/
 private theorem liftAtLinear_eq {f : N →ₗ[R] M} {m n : ℕ}
     (hm : ∀ y, f y ∈ Submodule.torsionBySet R M ↑(I ^ m))
     (hn : ∀ y, f y ∈ Submodule.torsionBySet R M ↑(I ^ n)) :
@@ -333,12 +341,12 @@ private theorem liftAtLinear_eq {f : N →ₗ[R] M} {m n : ℕ}
   refine linearMap_ext_of_finite I fun x ↦ ?_
   rw [liftAtLinear_apply hM hm (eval_of I N m x), liftAtLinear_apply hM hn (eval_of I N n x)]
 
-/-- For a finite module `N` and a module `M` whose elements are each killed by a power of `I`,
-every `R`-linear map `N → M` extends uniquely to a linear map `AdicCompletion I N → M` over the
-completion, for the canonical completion action on `M`. The extension of `f` evaluates a
-completed element through its residue modulo `I ^ n`, for any `n` such that `I ^ n` kills the
-values of `f` (`torsionLiftEquiv_apply`). Neither a Noetherian hypothesis nor completeness of `R`
-is needed. -/
+/-- For a finite module {lean}`N` and a module {lean}`M` whose elements are each killed by a power
+of {lean}`I`, every {lean}`R`-linear map $`N \to M` extends uniquely to a linear map
+{lean}`AdicCompletion I N → M` over the completion, for the canonical completion action on
+{lean}`M`. The extension of $`f` evaluates a completed element through its residue modulo $`I^n`,
+for any $`n` such that $`I^n` kills the values of $`f` ({forward}`torsionLiftEquiv_apply`). Neither
+a Noetherian hypothesis nor completeness of {lean}`R` is needed. -/
 def torsionLiftEquiv :
     letI := torsionModule hM
     (N →ₗ[R] M) ≃ₗ[AdicCompletion I R] (AdicCompletion I N →ₗ[AdicCompletion I R] M) := by
@@ -359,8 +367,8 @@ def torsionLiftEquiv :
       (I.exists_forall_mem_torsionBySet_pow_of_mem_primaryComponent f fun _ ↦ hM _).choose_spec
       (eval_of I N _ x)
 
-/-- The extension of `f` evaluates a completed element through any of its residues modulo a power
-`I ^ n` killing the values of `f`. -/
+/-- The extension of {lean}`f` evaluates a completed element through any of its residues modulo a
+power $`I^n` killing the values of {lean}`f`. -/
 theorem torsionLiftEquiv_apply {f : N →ₗ[R] M} {n : ℕ}
     (hf : ∀ y, f y ∈ Submodule.torsionBySet R M ↑(I ^ n)) {x : AdicCompletion I N} {y : N}
     (hx : eval I N n x = Submodule.Quotient.mk y) : torsionLiftEquiv hM f x = f y := by
@@ -371,7 +379,7 @@ theorem torsionLiftEquiv_apply {f : N →ₗ[R] M} {n : ℕ}
       (rfl)
   rw [h, liftAtLinear_eq hM _ hf, liftAtLinear_apply hM hf hx]
 
-/-- The extension of `f` agrees with `f` on the image of `N`. -/
+/-- The extension of {lean}`f` agrees with {lean}`f` on the image of {lean}`N`. -/
 @[simp]
 theorem torsionLiftEquiv_apply_of (f : N →ₗ[R] M) (x : N) :
     torsionLiftEquiv hM f (of I N x) = f x :=
@@ -379,7 +387,8 @@ theorem torsionLiftEquiv_apply_of (f : N →ₗ[R] M) (x : N) :
     (I.exists_forall_mem_torsionBySet_pow_of_mem_primaryComponent f fun _ ↦ hM _).choose_spec
     (eval_of I N _ x)
 
-/-- The inverse of `torsionLiftEquiv` restricts a linear map along `AdicCompletion.of`. -/
+/-- The inverse of {name}`torsionLiftEquiv` restricts a linear map along {name}`AdicCompletion.of`.
+-/
 @[simp]
 theorem torsionLiftEquiv_symm_apply
     (g : letI := torsionModule hM
@@ -394,8 +403,9 @@ variable {R : Type*} [CommRing R] {I : Ideal R}
 variable {M : Type*} [AddCommGroup M] [Module R M]
 variable [Module (AdicCompletion I R) M] [IsScalarTower R (AdicCompletion I R) M]
 
-/-- Any `AdicCompletion I R`-module structure extending the `R`-action acts on an element killed
-by `I ^ n` via `r` whenever `a - algebraMap R (AdicCompletion I R) r` lies in `(I ^ n).map _`. -/
+/-- Any {lean}`AdicCompletion I R`-module structure extending the {lean}`R`-action acts on an
+element killed by $`I^n` via {lean}`r` whenever {lean}`a - algebraMap R (AdicCompletion I R) r` lies
+in the image of $`I^n` under {name}`Ideal.map`. -/
 theorem smul_eq_of_sub_mem_map_pow (a : AdicCompletion I R) {x : M} {n : ℕ} (r : R)
     (hx : x ∈ Submodule.torsionBySet R M ↑(I ^ n))
     (ha : a - algebraMap R (AdicCompletion I R) r ∈
@@ -407,8 +417,9 @@ theorem smul_eq_of_sub_mem_map_pow (a : AdicCompletion I R) {x : M} {n : ℕ} (r
   rw [sub_smul, algebraMap_smul, sub_eq_zero] at hzero
   exact hzero
 
-/-- For a finitely generated ideal `I`, any `AdicCompletion I R`-module structure extending the
-`R`-action acts on an element killed by `I ^ n` through its residue modulo `I ^ n`. -/
+/-- For a finitely generated ideal {lean}`I`, any {lean}`AdicCompletion I R`-module structure
+extending the {lean}`R`-action acts on an element killed by $`I^n` through its residue modulo
+$`I^n`. -/
 theorem smul_eq_of_mem_torsionBySet (a : AdicCompletion I R) (hI : I.FG) {x : M} {n : ℕ} (r : R)
     (hx : x ∈ Submodule.torsionBySet R M ↑(I ^ n))
     (ha : evalₐ I n a = Ideal.Quotient.mk (I ^ n) r) :
@@ -426,8 +437,9 @@ variable {M N : Type*} [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R 
 variable [Module (AdicCompletion I R) M] [IsScalarTower R (AdicCompletion I R) M]
 variable [Module (AdicCompletion I R) N] [IsScalarTower R (AdicCompletion I R) N]
 
-/-- For a finitely generated ideal `I`, every `R`-linear map out of an `I`-power-torsion module
-automatically commutes with any compatible `AdicCompletion I R`-actions on domain and codomain. -/
+/-- For a finitely generated ideal {lean}`I`, every {lean}`R`-linear map out of an
+{lean}`I`-power-torsion module automatically commutes with any compatible
+{lean}`AdicCompletion I R`-actions on domain and codomain. -/
 theorem map_adicCompletion_smul_of_fg (f : M →ₗ[R] N) (hI : I.FG)
     (hM : ∀ x : M, x ∈ Ideal.primaryComponent M I) (a : AdicCompletion I R) (x : M) :
     f (a • x) = a • f x :=
@@ -446,9 +458,10 @@ variable {R : Type*} [CommRing R] {I : Ideal R}
 variable {M N : Type*} [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
 variable [Module (_root_.AdicCompletion I R) M] [IsScalarTower R (_root_.AdicCompletion I R) M]
 
-/-- For a finitely generated ideal `I` and an `I`-power-torsion module `M` equipped with a
-compatible `AdicCompletion I R`-action, restriction of scalars identifies completion-linear maps
-out of `M` with `R`-linear maps, as an `AdicCompletion I R`-linear equivalence. -/
+/-- For a finitely generated ideal {lean}`I` and an {lean}`I`-power-torsion module {lean}`M`
+equipped with a compatible {lean}`AdicCompletion I R`-action, restriction of scalars identifies
+completion-linear maps out of {lean}`M` with {lean}`R`-linear maps, as an
+{lean}`AdicCompletion I R`-linear equivalence. -/
 def restrictScalarsEquivOfPrimaryComponent (hI : I.FG)
     [Module (_root_.AdicCompletion I R) N] [IsScalarTower R (_root_.AdicCompletion I R) N]
     (hM : ∀ x : M, x ∈ Ideal.primaryComponent M I) :
@@ -456,7 +469,7 @@ def restrictScalarsEquivOfPrimaryComponent (hI : I.FG)
   LinearMap.restrictScalarsEquivOfMapSmul (_root_.AdicCompletion I R)
     fun f ↦ f.map_adicCompletion_smul_of_fg hI hM
 
-/-- `restrictScalarsEquivOfPrimaryComponent` is restriction of scalars. -/
+/-- {name}`restrictScalarsEquivOfPrimaryComponent` is restriction of scalars. -/
 @[simp]
 theorem restrictScalarsEquivOfPrimaryComponent_apply (hI : I.FG)
     [Module (_root_.AdicCompletion I R) N] [IsScalarTower R (_root_.AdicCompletion I R) N]
@@ -466,7 +479,7 @@ theorem restrictScalarsEquivOfPrimaryComponent_apply (hI : I.FG)
   LinearMap.restrictScalarsEquivOfMapSmul_apply (_root_.AdicCompletion I R)
     (fun f ↦ f.map_adicCompletion_smul_of_fg hI hM) f
 
-/-- The inverse of `restrictScalarsEquivOfPrimaryComponent` preserves values. -/
+/-- The inverse of {name}`restrictScalarsEquivOfPrimaryComponent` preserves values. -/
 @[simp]
 theorem restrictScalarsEquivOfPrimaryComponent_symm_apply_apply (hI : I.FG)
     [Module (_root_.AdicCompletion I R) N] [IsScalarTower R (_root_.AdicCompletion I R) N]
@@ -476,9 +489,9 @@ theorem restrictScalarsEquivOfPrimaryComponent_symm_apply_apply (hI : I.FG)
   LinearMap.restrictScalarsEquivOfMapSmul_symm_apply (_root_.AdicCompletion I R)
     (fun f ↦ f.map_adicCompletion_smul_of_fg hI hM) f x
 
-/-- For a finitely generated ideal `I` and an `I`-power-torsion module `M` equipped with a
-compatible `AdicCompletion I R`-action, the `AdicCompletion I R`-submodules and `R`-submodules
-of `M` coincide. -/
+/-- For a finitely generated ideal {lean}`I` and an {lean}`I`-power-torsion module {lean}`M`
+equipped with a compatible {lean}`AdicCompletion I R`-action, the
+{lean}`AdicCompletion I R`-submodules and {lean}`R`-submodules of {lean}`M` coincide. -/
 def submoduleOrderIsoOfPrimaryComponent (hI : I.FG)
     (hM : ∀ x : M, x ∈ Ideal.primaryComponent M I) :
     Submodule (_root_.AdicCompletion I R) M ≃o Submodule R M where
@@ -494,29 +507,32 @@ def submoduleOrderIsoOfPrimaryComponent (hI : I.FG)
   right_inv _ := Submodule.ext fun _ ↦ Iff.rfl
   map_rel_iff' := Iff.rfl
 
-/-- `submoduleOrderIsoOfPrimaryComponent` restricts scalars to `R`. -/
+/-- {name}`submoduleOrderIsoOfPrimaryComponent` restricts scalars to {lean}`R`. -/
 @[simp]
 theorem submoduleOrderIsoOfPrimaryComponent_apply (hI : I.FG)
     (hM : ∀ x : M, x ∈ Ideal.primaryComponent M I)
     (P : Submodule (_root_.AdicCompletion I R) M) :
     submoduleOrderIsoOfPrimaryComponent hI hM P = P.restrictScalars R := (rfl)
 
-/-- An element belongs to the completion-submodule corresponding to `P` iff it belongs to `P`. -/
+/-- An element belongs to the completion-submodule corresponding to {lean}`P` iff it belongs to
+{lean}`P`. -/
 @[simp]
 theorem mem_submoduleOrderIsoOfPrimaryComponent_symm (hI : I.FG)
     (hM : ∀ x : M, x ∈ Ideal.primaryComponent M I) (P : Submodule R M) (x : M) :
     x ∈ (submoduleOrderIsoOfPrimaryComponent hI hM).symm P ↔ x ∈ P := Iff.rfl
 
-/-- For a finitely generated ideal `I` and an `I`-power-torsion module `M` with a compatible
-completion action, `M` is Artinian over `AdicCompletion I R` iff it is Artinian over `R`. -/
+/-- For a finitely generated ideal {lean}`I` and an {lean}`I`-power-torsion module {lean}`M` with a
+compatible completion action, {lean}`M` is Artinian over {lean}`AdicCompletion I R` iff it is
+Artinian over {lean}`R`. -/
 theorem isArtinian_iff_of_primaryComponent (hI : I.FG)
     (hM : ∀ x : M, x ∈ Ideal.primaryComponent M I) :
     IsArtinian (_root_.AdicCompletion I R) M ↔ IsArtinian R M :=
   let e := submoduleOrderIsoOfPrimaryComponent hI hM
   ⟨fun _ ↦ e.symm.strictMono.wellFoundedLT, fun _ ↦ e.strictMono.wellFoundedLT⟩
 
-/-- For a finitely generated ideal `I` and an `I`-power-torsion module `M` with a compatible
-completion action, `M` is Noetherian over `AdicCompletion I R` iff it is Noetherian over `R`. -/
+/-- For a finitely generated ideal {lean}`I` and an {lean}`I`-power-torsion module {lean}`M` with a
+compatible completion action, {lean}`M` is Noetherian over {lean}`AdicCompletion I R` iff it is
+Noetherian over {lean}`R`. -/
 theorem isNoetherian_iff_of_primaryComponent (hI : I.FG)
     (hM : ∀ x : M, x ∈ Ideal.primaryComponent M I) :
     IsNoetherian (_root_.AdicCompletion I R) M ↔ IsNoetherian R M := by

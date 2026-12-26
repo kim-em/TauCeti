@@ -10,40 +10,44 @@ public import TauCeti.RepresentationTheory.WeilDeligne.Rescale
 
 import TauCeti.GroupTheory.SpecificGroups.Cyclic.Range
 import TauCeti.LinearAlgebra.Eigenspace.ScaledConjugation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rescaling the monodromy of a parameter with finite inertia image
 
-Let `(V, r, N)` be a raw Weil–Deligne parameter over a field `E`, with `V` finite-dimensional,
-`q` of infinite multiplicative order in `E` (for instance `q ≥ 2` in characteristic zero), a
-degree map that is not trivial, and finite inertia image: the image under `r` of the kernel of the
-degree is finite. Then `(r, N) ≅ (r, a N)` for every `a ≠ 0`
-(`TauCeti.WeilDeligneParameter.nonempty_iso_rescale`, and
-`TauCeti.WeilDeligneParameter.nonempty_iso_rescale_of_ne_one` in characteristic zero; Deligne
-1973, proof of §8.4.3). No Frobenius-semisimplicity hypothesis is needed.
+Let $`(V, r, N)` be a raw Weil–Deligne parameter over a field $`E`, with $`V` finite-dimensional,
+$`q` of infinite multiplicative order in $`E` (for instance $`q \ge 2` in characteristic zero), a
+degree map that is not trivial, and finite inertia image: the image under $`r` of the kernel of the
+degree is finite. Then $`(r, N) \cong (r, a N)` for every $`a \ne 0`
+({forward}`TauCeti.WeilDeligneParameter.nonempty_iso_rescale`, and
+{forward}`TauCeti.WeilDeligneParameter.nonempty_iso_rescale_of_ne_one` in characteristic zero;
+Deligne 1973, proof of §8.4.3). No Frobenius-semisimplicity hypothesis is needed.
 
 The proof has two steps.
 
-* **A central Frobenius power.** Choose `Φ` whose degree generates the image of the degree map,
-  so that every element of `W` is a power of `Φ` times an element of the inertia `ker deg`.
-  Conjugation by the powers of `r(Φ)` permutes the finite inertia image, so two different powers
-  induce the same permutation and some `F = r(Φ ^ d)`, `d ≠ 0`, commutes with the inertia image,
-  hence with every `r(w)`. The conjugation relation gives `F * N = c • (N * F)` with
-  `c = q ^ (d deg Φ)`, of infinite multiplicative order since `q` is.
-* **Linear algebra.** `Module.End.exists_mul_eq_smul_mul_of_mul_eq_smul_mul` provides an
-  automorphism commuting with everything that commutes with `F`, in particular with the Weil
-  action, and conjugating `N` to `a N`: over an algebraic closure it acts on the generalized
-  eigenspaces of `F` by suitable powers of `a`, and it descends to `E`.
+* *A central Frobenius power.* Choose $`\Phi` whose degree generates the image of the degree map, so
+  that every element of $`W` is a power of $`\Phi` times an element of the inertia $`\ker \deg`.
+  Conjugation by the powers of $`r(\Phi)` permutes the finite inertia image, so two different powers
+  induce the same permutation and some $`F = r(\Phi^d)`, $`d \ne 0`, commutes with the inertia
+  image, hence with every $`r(w)`. The conjugation relation gives $`F \cdot N = c \cdot (N \cdot F)`
+  with $`c = q^{d \deg \Phi}`, of infinite multiplicative order since $`q` is.
+* *Linear algebra.* {name}`Module.End.exists_mul_eq_smul_mul_of_mul_eq_smul_mul` provides an
+  automorphism commuting with everything that commutes with $`F`, in particular with the Weil
+  action, and conjugating $`N` to $`a \cdot N`: over an algebraic closure it acts on the generalized
+  eigenspaces of $`F` by suitable powers of $`a`, and it descends to $`E`.
 
 ## Main results
 
-* `TauCeti.WeilDeligneParameter.nonempty_iso_rescale`: `(r, N) ≅ (r, a N)` for `a ≠ 0`.
-* `TauCeti.WeilDeligneParameter.nonempty_iso_rescale_of_ne_one`: the same in characteristic zero
-  for `q ≠ 1`, in particular for `q ≥ 2`.
+* {forward}`TauCeti.WeilDeligneParameter.nonempty_iso_rescale`: $`(r, N) \cong (r, a N)` for
+  $`a \ne 0`.
+* {forward}`TauCeti.WeilDeligneParameter.nonempty_iso_rescale_of_ne_one`: the same in characteristic
+  zero for $`q \ne 1`, in particular for $`q \ge 2`.
 
 ## References
 
-* P. Deligne, *Les constantes des équations fonctionnelles des fonctions L*, in *Modular functions
+* P. Deligne, _Les constantes des équations fonctionnelles des fonctions L_, in *Modular functions
   of one variable II*, Lecture Notes in Math. 349 (1973), §8.4.1, p. 568, and the proof of §8.4.3,
   p. 569.
 -/
@@ -57,12 +61,12 @@ namespace WeilDeligneParameter
 variable {E W V : Type*} [Field E] [Group W] [TopologicalSpace W]
   [AddCommGroup V] [Module E V] {deg : W →* Multiplicative ℤ} {q : ℕ}
 
-/-- **`(r, N) ≅ (r, a N)` for finite inertia image.** A raw Weil–Deligne parameter on a
-finite-dimensional space with a nontrivial degree map and finite inertia image, and with `q` of
-infinite multiplicative order in `E`, is isomorphic to its rescaling by every `a ≠ 0`. No
-Frobenius-semisimplicity hypothesis is needed (Deligne 1973, proof of §8.4.3, p. 569). The
-hypothesis on `q` cannot be dropped: see `TauCeti.WeilDeligneParameter.eq_one_of_iso_rescale`
-for `q = 1`. -/
+/-- *$`(r, N) \cong (r, a N)` for finite inertia image.* A raw Weil–Deligne parameter on a
+finite-dimensional space with a nontrivial degree map and finite inertia image, and with {lean}`q`
+of infinite multiplicative order in {lean}`E`, is isomorphic to its rescaling by every $`a \ne 0`.
+No Frobenius-semisimplicity hypothesis is needed (Deligne 1973, proof of §8.4.3, p. 569). The
+hypothesis on {lean}`q` cannot be dropped: see
+{name}`TauCeti.WeilDeligneParameter.eq_one_of_iso_rescale` for $`q = 1`. -/
 theorem nonempty_iso_rescale [FiniteDimensional E V] (D : WeilDeligneParameter E W V deg q)
     (hq : ¬IsOfFinOrder (q : E)) (hdeg : ∃ w, deg w ≠ 1)
     (hI : (D.r '' (deg.ker : Set W)).Finite) {a : E} (ha : a ≠ 0) :
@@ -98,9 +102,9 @@ theorem nonempty_iso_rescale [FiniteDimensional E V] (D : WeilDeligneParameter E
     ext v
     simpa using LinearMap.congr_fun hgN v
 
-/-- **`(r, N) ≅ (r, a N)` in characteristic zero.** Over a field of characteristic zero, a raw
-Weil–Deligne parameter on a finite-dimensional space with `q ≠ 1`, a nontrivial degree map and
-finite inertia image is isomorphic to its rescaling by every `a ≠ 0` (Deligne 1973, proof of
+/-- *$`(r, N) \cong (r, a N)` in characteristic zero.* Over a field of characteristic zero, a raw
+Weil–Deligne parameter on a finite-dimensional space with $`q \ne 1`, a nontrivial degree map and
+finite inertia image is isomorphic to its rescaling by every $`a \ne 0` (Deligne 1973, proof of
 §8.4.3, p. 569). -/
 theorem nonempty_iso_rescale_of_ne_one [CharZero E] [FiniteDimensional E V]
     (D : WeilDeligneParameter E W V deg q) (hq : q ≠ 1) (hdeg : ∃ w, deg w ≠ 1)

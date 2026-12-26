@@ -8,32 +8,35 @@ module
 public import TauCeti.GroupTheory.QuotientGroup.Basic
 public import TauCeti.RepresentationTheory.Induction.Permutation
 public import TauCeti.RepresentationTheory.Symmetric.YoungSubgroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Young permutation modules
 
-For a partition `μ` of `n`, the Young permutation module `M^μ` over a commutative ring `R` is
-  the permutation
-representation of `Equiv.Perm (Fin n)` on the left cosets of the Young subgroup associated to
-`μ`. These cosets are the `μ`-tabloids.
+For a partition $`\mu` of $`n`, the Young permutation module $`M^{\mu}` over a commutative ring $`R`
+is the permutation representation of {forward_lean}`Equiv.Perm (Fin n)` on the left cosets of the
+Young subgroup associated to $`\mu`. These cosets are the $`\mu`-tabloids.
 
 This file records the tabloid basis and its action, computes the stabilizer of a tabloid as the
-group preserving its rows (`TauCeti.stabilizer_quotientGroup_mk_youngSubgroup`), identifies `M^μ`
-with the representation induced from the trivial representation of the Young subgroup, and
-computes its dimension and character. In particular, the dimension is the multinomial coefficient
-`n! / ∏ i, μᵢ!`, while the character at a permutation is the number of fixed tabloids.
+group preserving its rows ({forward}`TauCeti.stabilizer_quotientGroup_mk_youngSubgroup`), identifies
+$`M^{\mu}` with the representation induced from the trivial representation of the Young subgroup,
+and computes its dimension and character. In particular, the dimension is the multinomial
+coefficient $`n! / \prod_i \mu_i!`, while the character at a permutation is the number of fixed
+tabloids.
 
 ## Main definitions
 
-* `TauCeti.permutationModule` is the Young permutation module `M^μ`.
-* `TauCeti.permutationModuleBasis` is its basis indexed by `μ`-tabloids.
-* `TauCeti.permutationModuleIsoIndTrivial` identifies `M^μ` with an induced trivial
+* {forward}`TauCeti.permutationModule` is the Young permutation module $`M^{\mu}`.
+* {forward}`TauCeti.permutationModuleBasis` is its basis indexed by $`\mu`-tabloids.
+* {forward}`TauCeti.permutationModuleIsoIndTrivial` identifies $`M^{\mu}` with an induced trivial
   representation.
-* `TauCeti.permutationModuleFDRep` is the finitely generated bundled form of `M^μ`.
+* {forward}`TauCeti.permutationModuleFDRep` is the finitely generated bundled form of $`M^{\mu}`.
 
 ## References
 
-* G. D. James, *The Representation Theory of the Symmetric Groups*, for Young permutation
+* G. D. James, _The Representation Theory of the Symmetric Groups_, for Young permutation
   modules and tabloids.
 -/
 
@@ -49,24 +52,24 @@ variable {R : Type*} [CommRing R]
 
 /-! ## The tabloid model -/
 
-/-- The Young permutation module `M^μ` over `R`.
+/-- The Young permutation module $`M^{\mu}` over {lean}`R`.
 
-Its standard basis is indexed by the left cosets of `youngSubgroup μ`; these cosets are the
-`μ`-tabloids, and the symmetric group acts on them by left multiplication. -/
+Its standard basis is indexed by the left cosets of {lean}`youngSubgroup μ`; these cosets are the
+{lean}`μ`-tabloids, and the symmetric group acts on them by left multiplication. -/
 noncomputable abbrev permutationModule {n : ℕ} (μ : n.Partition) :
     Rep R (Equiv.Perm (Fin n)) :=
   Rep.ofMulAction R (Equiv.Perm (Fin n))
     (Equiv.Perm (Fin n) ⧸ youngSubgroup μ)
 
-/-- The standard basis of `M^μ`, indexed by the `μ`-tabloids. -/
+/-- The standard basis of $`M^{\mu}`, indexed by the {lean}`μ`-tabloids. -/
 noncomputable abbrev permutationModuleBasis {n : ℕ} (μ : n.Partition) :
     Module.Basis (Equiv.Perm (Fin n) ⧸ youngSubgroup μ) R
       (permutationModule (R := R) μ).V :=
   MonoidAlgebra.basis (Equiv.Perm (Fin n) ⧸ youngSubgroup μ) R
 
-/-- **The stabilizer of a tabloid.** A permutation fixes the coset `gH` of the Young subgroup of
-`μ` exactly when it preserves every fiber of the block map transported by `g`, that is, when it
-permutes the labels within the rows of the tabloid. -/
+/-- *The stabilizer of a tabloid.* A permutation fixes the coset $`gH` of the Young subgroup of
+{lean}`μ` exactly when it preserves every fiber of the block map transported by {lean}`g`, that is,
+when it permutes the labels within the rows of the tabloid. -/
 theorem stabilizer_quotientGroup_mk_youngSubgroup {n : ℕ} (μ : n.Partition)
     (g : Equiv.Perm (Fin n)) :
     MulAction.stabilizer (Equiv.Perm (Fin n)) ((g : Equiv.Perm (Fin n) ⧸ youngSubgroup μ)) =
@@ -84,15 +87,15 @@ noncomputable def permutationModuleIsoIndTrivial {n : ℕ} (μ : n.Partition) :
         (Rep.trivial R (youngSubgroup μ) R) :=
   (indTrivialIso R (youngSubgroup μ)).symm
 
-/-- The dimension of `M^μ` is the index of its Young subgroup. -/
+/-- The dimension of $`M^{\mu}` is the index of its Young subgroup. -/
 theorem finrank_permutationModule_eq_index [Nontrivial R] {n : ℕ} (μ : n.Partition) :
     Module.finrank R (permutationModule (R := R) μ).V = (youngSubgroup μ).index := by
   let : Fintype (Equiv.Perm (Fin n) ⧸ youngSubgroup μ) := Fintype.ofFinite _
   rw [Module.finrank_eq_card_basis (permutationModuleBasis (R := R) μ)]
   rw [← Nat.card_eq_fintype_card, Subgroup.index_eq_card]
 
-/-- The dimension of `M^μ` is the multinomial coefficient
-`n! / ∏ i, μᵢ!`. -/
+/-- The dimension of $`M^{\mu}` is the multinomial coefficient
+$`n! / \prod_i \mu_i!`. -/
 @[simp]
 theorem finrank_permutationModule [Nontrivial R] {n : ℕ} (μ : n.Partition) :
     Module.finrank R (permutationModule (R := R) μ).V =
@@ -111,7 +114,8 @@ theorem finrank_permutationModuleFDRep [Nontrivial R] {n : ℕ} (μ : n.Partitio
       n.factorial / (μ.parts.map Nat.factorial).prod :=
   finrank_permutationModule μ
 
-/-- The character of `M^μ` at `σ` is the number of `μ`-tabloids fixed by `σ`, cast into `R`. -/
+/-- The character of $`M^{\mu}` at {lean}`σ` is the number of {lean}`μ`-tabloids fixed by {lean}`σ`,
+cast into {lean}`R`. -/
 theorem char_permutationModule {n : ℕ} (μ : n.Partition)
     (σ : Equiv.Perm (Fin n)) :
     (permutationModule (R := R) μ).ρ.character σ =

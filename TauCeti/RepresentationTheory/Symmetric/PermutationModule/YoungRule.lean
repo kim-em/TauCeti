@@ -11,58 +11,69 @@ public import TauCeti.RepresentationTheory.Symmetric.Specht.Orthogonality
 import TauCeti.LinearAlgebra.Matrix.Cholesky.Unitriangular
 import TauCeti.RepresentationTheory.Symmetric.PermutationModule.PowerSum
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.HsymmPart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Young's rule
 
-Over `ℚ`, the Young permutation module `M^ν` of a partition `ν` of `n`, the permutation
-representation of `Sₙ` on the `ν`-tabloids, decomposes into Specht modules according to the
-Kostka numbers: the multiplicity of `S^λ` in `M^ν` is the number `K_{λν}` of semistandard
-tableaux of shape `λ` and content `ν`. This is **Young's rule**
-(`TauCeti.spechtMultiplicity_eq_kostkaNumber`).
+Over $`\mathbb{Q}`, the Young permutation module $`M^{\nu}` of a partition $`\nu` of $`n`, the
+permutation representation of $`S_n` on the $`\nu`-tabloids, decomposes into Specht modules
+according to the Kostka numbers: the multiplicity of $`S^{\lambda}` in $`M^{\nu}` is the number
+$`K_{\lambda\nu}` of semistandard tableaux of shape $`\lambda` and content $`\nu`. This is *Young's
+rule* ({forward}`TauCeti.spechtMultiplicity_eq_kostkaNumber`).
 
-The character identities hold over every commutative ring, with `ψ^ν` the character of `M^ν`
-over that ring and `χ^λ` the ordinary integer Specht character cast into it:
+The character identities hold over every commutative ring, with $`\psi^{\nu}` the character of
+$`M^{\nu}` over that ring and $`\chi^{\lambda}` the ordinary integer Specht character cast into it:
 
-* `TauCeti.sum_spechtChar_mul_char_permutationModule`: `∑_π χ^λ(π) ψ^ν(π) = n! K_{λν}`;
-* `TauCeti.char_permutationModule_eq_sum_kostkaNumber_mul_spechtChar`: `ψ^ν = ∑_λ K_{λν} χ^λ`.
+* {forward}`TauCeti.sum_spechtChar_mul_char_permutationModule`:
+  $`\sum_{\pi} \chi^{\lambda}(\pi) \psi^{\nu}(\pi) = n! K_{\lambda\nu}`;
+* {forward}`TauCeti.char_permutationModule_eq_sum_kostkaNumber_mul_spechtChar`:
+  $`\psi^{\nu} = \sum_{\lambda} K_{\lambda\nu} \chi^{\lambda}`.
 
 ## The argument
 
-Over `ℚ`, write `m_{λν} = ⟨χ^λ, ψ^ν⟩` for the multiplicities. Both `m` and `K` are unitriangular
-for the dominance order: `K_{λν}` vanishes unless `λ` dominates `ν` and `K_{νν} = 1`
-(`TauCeti.kostkaNumber_eq_zero_of_not_dominates`, `TauCeti.kostkaNumber_self`), and the same holds
-for `m` (`TauCeti.spechtMultiplicity_eq_zero_of_not_dominates`, `TauCeti.spechtMultiplicity_self`).
-They also have the same Gram matrix. Expanding `ψ^ν` and `ψ^ξ` in the Specht characters
-(`TauCeti.eq_sum_spechtChar`) gives `∑_λ m_{λν} m_{λξ} = ⟨ψ^ν, ψ^ξ⟩`. On the other side,
-`∑_π ψ^ν(π) p_{ρ(π)} = n! h_ν` (`TauCeti.sum_card_fixedPoints_smul_psumPart_partition`), whose
-coefficient at the monomial of `ξ` is `n! ⟨ψ^ν, ψ^ξ⟩` on the left and, by
-`h_ν = ∑_μ K_{μν} s_μ`, `n! ∑_μ K_{μν} K_{μξ}` on the right
-(`TauCeti.sum_char_permutationModule_mul_char_permutationModule`). A unitriangular matrix is
-determined by its Gram matrix (`Matrix.transpose_mul_self_inj`), so `m = K`.
+Over $`\mathbb{Q}`, write $`m_{\lambda\nu} = \langle\chi^{\lambda}, \psi^{\nu}\rangle` for the
+multiplicities. Both $`m` and $`K` are unitriangular for the dominance order: $`K_{\lambda\nu}`
+vanishes unless $`\lambda` dominates $`\nu` and $`K_{\nu\nu} = 1`
+({name}`TauCeti.kostkaNumber_eq_zero_of_not_dominates`, {name}`TauCeti.kostkaNumber_self`), and the
+same holds for $`m` ({name}`TauCeti.spechtMultiplicity_eq_zero_of_not_dominates`,
+{name}`TauCeti.spechtMultiplicity_self`). They also have the same Gram matrix. Expanding
+$`\psi^{\nu}` and $`\psi^{\xi}` in the Specht characters ({name}`TauCeti.eq_sum_spechtChar`) gives
+$`\sum_{\lambda} m_{\lambda\nu} m_{\lambda\xi} = \langle\psi^{\nu}, \psi^{\xi}\rangle`. On the other
+side, $`\sum_{\pi} \psi^{\nu}(\pi) p_{\rho(\pi)} = n! h_{\nu}`
+({name}`TauCeti.sum_card_fixedPoints_smul_psumPart_partition`), whose coefficient at the monomial of
+$`\xi` is $`n! \langle\psi^{\nu}, \psi^{\xi}\rangle` on the left and, by
+$`h_{\nu} = \sum_{\mu} K_{\mu\nu} s_{\mu}`, $`n! \sum_{\mu} K_{\mu\nu} K_{\mu\xi}` on the right
+({forward}`TauCeti.sum_char_permutationModule_mul_char_permutationModule`). A unitriangular matrix
+is determined by its Gram matrix ({name}`Matrix.transpose_mul_self_inj`), so $`m = K`.
 
-The permutation character counts fixed tabloids (`TauCeti.char_permutationModule`), so the
-expansion of `ψ^ν` descends to `ℤ` and hence holds over any commutative ring. Integral row
-orthogonality (`TauCeti.sum_perm_spechtChar_mul_spechtChar`) then gives the unnormalized pairing
-without dividing by `n!`.
+The permutation character counts fixed tabloids ({name}`TauCeti.char_permutationModule`), so the
+expansion of $`\psi^{\nu}` descends to $`\mathbb{Z}` and hence holds over any commutative ring.
+Integral row orthogonality ({name}`TauCeti.sum_perm_spechtChar_mul_spechtChar`) then gives the
+unnormalized pairing without dividing by $`n!`.
 
 ## Main results
 
-* `TauCeti.sum_char_permutationModule_mul_char_permutationModule`: **`∑_π ψ^ν(π) ψ^ξ(π)` is
-  `n! ∑_μ K_{μν} K_{μξ}`**.
-* `TauCeti.sum_spechtChar_shapePartition_mul_char_permutationModule`: the unnormalized pairing of
-  a diagram's Specht character with a permutation character is `n!` times the Specht multiplicity.
-* `TauCeti.sum_spechtChar_mul_char_permutationModule`: **`∑_π χ^λ(π) ψ^ν(π) = n! K_{λν}`**.
-* `TauCeti.spechtMultiplicity_eq_kostkaNumber`: **Young's rule**, the Specht multiplicity in a
-  Young permutation module is a Kostka number.
-* `TauCeti.char_permutationModule_eq_sum_kostkaNumber_mul_spechtChar`: **`ψ^ν = ∑_λ K_{λν} χ^λ`**.
+* {forward}`TauCeti.sum_char_permutationModule_mul_char_permutationModule`:
+  *$`\sum_{\pi} \psi^{\nu}(\pi) \psi^{\xi}(\pi)` is $`n! \sum_{\mu} K_{\mu\nu} K_{\mu\xi}`*.
+* {forward}`TauCeti.sum_spechtChar_shapePartition_mul_char_permutationModule`: the unnormalized
+  pairing of a diagram's Specht character with a permutation character is $`n!` times the Specht
+  multiplicity.
+* {forward}`TauCeti.sum_spechtChar_mul_char_permutationModule`:
+  *$`\sum_{\pi} \chi^{\lambda}(\pi) \psi^{\nu}(\pi) = n! K_{\lambda\nu}`*.
+* {forward}`TauCeti.spechtMultiplicity_eq_kostkaNumber`: *Young's rule*, the Specht multiplicity in
+  a Young permutation module is a Kostka number.
+* {forward}`TauCeti.char_permutationModule_eq_sum_kostkaNumber_mul_spechtChar`:
+  *$`\psi^{\nu} = \sum_{\lambda} K_{\lambda\nu} \chi^{\lambda}`*.
 
 ## References
 
-* [G. D. James, *The Representation Theory of the Symmetric Groups*][james1978], Chapter 14.
-* [I. G. Macdonald, *Symmetric Functions and Hall Polynomials*][macdonald1995], Chapter I,
+* {cite "james1978"}[G. D. James, _The Representation Theory of the Symmetric Groups_], Chapter 14.
+* {cite "macdonald1995"}[I. G. Macdonald, _Symmetric Functions and Hall Polynomials_], Chapter I,
   Sections 6 and 7.
-* B. E. Sagan, *The Symmetric Group*, 2nd ed. (2001), Section 2.11.
+* B. E. Sagan, _The Symmetric Group_, 2nd ed. (2001), Section 2.11.
 -/
 
 public section
@@ -73,10 +84,12 @@ open Equiv MvPolynomial
 
 variable {n : ℕ}
 
-/-- **The inner product of two permutation characters**: `∑_π ψ^ν(π) ψ^ξ(π) = n! ∑_μ K_{μν} K_{μξ}`.
-Both sides are the coefficient of the monomial of `ξ` in `∑_π ψ^ν(π) p_{ρ(π)} = n! h_ν`,
-read on the left through the monomial expansion of the power sums and on the right through the
-Schur expansion `h_ν = ∑_μ K_{μν} s_μ`. -/
+/-- *The inner product of two permutation characters*:
+$`\sum_{\pi} \psi^{\nu}(\pi) \psi^{\xi}(\pi) = n! \sum_{\mu} K_{\mu\nu} K_{\mu\xi}`. Both sides are
+the coefficient of the monomial of {lean}`ξ` in
+$`\sum_{\pi} \psi^{\nu}(\pi) p_{\rho(\pi)} = n! h_{\nu}`, read on the left through the monomial
+expansion of the power sums and on the right through the Schur expansion
+$`h_{\nu} = \sum_{\mu} K_{\mu\nu} s_{\mu}`. -/
 theorem sum_char_permutationModule_mul_char_permutationModule (ν ξ : n.Partition) :
     ∑ π : Perm (Fin n),
         (permutationModule (R := ℚ) ν).ρ.character π * (permutationModule (R := ℚ)
@@ -94,10 +107,11 @@ theorem sum_char_permutationModule_mul_char_permutationModule (ν ξ : n.Partiti
   rw [← key]
   exact Finset.sum_congr rfl fun π _ => by rw [char_permutationModule, char_permutationModule]
 
-/-- **The pairing of a Specht character with a permutation character is the Specht
-multiplicity**: for a Young diagram `D` and a partition `μ` of its size,
-`∑_π χ^{D}(π) ψ^μ(π) = |D|! · m`, where `m = TauCeti.spechtMultiplicity D μ` is the dimension of
-the space of intertwiners from the Specht module of `D` to `M^μ`. -/
+/-- *The pairing of a Specht character with a permutation character is the Specht multiplicity*: for
+a Young diagram {lean}`D` and a partition {lean}`μ` of its size,
+$`\sum_{\pi} \chi^{D}(\pi) \psi^{\mu}(\pi) = |D|! \cdot m`, where
+{forward_lean}`m = TauCeti.spechtMultiplicity D μ` is the dimension of the space of intertwiners
+from the Specht module of {lean}`D` to $`M^{\mu}`. -/
 theorem sum_spechtChar_shapePartition_mul_char_permutationModule (D : YoungDiagram)
     (μ : D.card.Partition) :
     ∑ π, (spechtChar (shapePartition D) π : ℚ) * (permutationModule (R := ℚ) μ).ρ.character π =
@@ -112,8 +126,8 @@ theorem sum_spechtChar_shapePartition_mul_char_permutationModule (D : YoungDiagr
   rw [mul_comm, ← spechtChar_shapePartition, spechtChar_eq_of_isConj _
     (Equiv.Perm.isConj_iff_cycleType_eq.mpr (Equiv.Perm.cycleType_inv π).symm)]
 
-/-- The pairing of `χ^λ` with `ψ^ν` vanishes unless `λ` dominates `ν`: this is the vanishing of the
-Specht multiplicity outside the dominance cone. -/
+/-- The pairing of $`\chi^{\lambda}` with $`\psi^{\nu}` vanishes unless $`\lambda` dominates
+{lean}`ν`: this is the vanishing of the Specht multiplicity outside the dominance cone. -/
 private theorem sum_spechtChar_mul_char_permutationModule_eq_zero {l ν : n.Partition}
     (h : ¬l.Dominates ν) :
     ∑ π, (spechtChar l π : ℚ) * (permutationModule (R := ℚ) ν).ρ.character π = 0 := by
@@ -124,8 +138,8 @@ private theorem sum_spechtChar_mul_char_permutationModule_eq_zero {l ν : n.Part
   rw [sum_spechtChar_shapePartition_mul_char_permutationModule,
     spechtMultiplicity_eq_zero_of_not_dominates ν h, Nat.cast_zero, mul_zero]
 
-/-- The pairing of `χ^λ` with `ψ^λ` is `1`, up to the factor `n!`: this is the diagonal Specht
-multiplicity. -/
+/-- The pairing of $`\chi^{\lambda}` with $`\psi^{\lambda}` is $`1`, up to the factor $`n!`: this is
+the diagonal Specht multiplicity. -/
 private theorem sum_spechtChar_mul_char_permutationModule_self (l : n.Partition) :
     ∑ π, (spechtChar l π : ℚ) * (permutationModule (R := ℚ) l).ρ.character π = n.factorial := by
   obtain ⟨D, hc, rfl⟩ : ∃ (D : YoungDiagram) (hc : D.card = n), D.toPartition hc = l :=
@@ -135,7 +149,8 @@ private theorem sum_spechtChar_mul_char_permutationModule_self (l : n.Partition)
     spechtMultiplicity_self, Nat.cast_one, mul_one]
 
 open scoped DominanceOrder in
-/-- The coefficient of `χ^λ` in the rational character expansion of `ψ^ν` is `K_{λν}`. -/
+/-- The coefficient of $`\chi^{\lambda}` in the rational character expansion of $`\psi^{\nu}` is
+$`K_{\lambda\nu}`. -/
 private theorem inv_factorial_mul_sum_char_permutationModule_mul_spechtChar (l ν : n.Partition) :
     (n.factorial : ℚ)⁻¹ * ∑ π, (permutationModule (R := ℚ) ν).ρ.character π * spechtChar l π =
       kostkaNumber l ν := by
@@ -182,9 +197,10 @@ private theorem inv_factorial_mul_sum_char_permutationModule_mul_spechtChar (l �
       rfl
   exact congr($hUV l ν)
 
-/-- **Young's rule**: the multiplicity of the Specht module `S^λ` in the Young permutation module
-`M^μ` over `ℚ`, the dimension of the space of intertwiners `TauCeti.spechtMultiplicity λ μ`, is
-the Kostka number `K_{λμ}`, the number of semistandard tableaux of shape `λ` and content `μ`. -/
+/-- *Young's rule*: the multiplicity of the Specht module $`S^{\lambda}` in the Young permutation
+module $`M^{\mu}` over $`\mathbb{Q}`, the dimension of the space of intertwiners
+{name}`TauCeti.spechtMultiplicity` λ μ, is the Kostka number $`K_{\lambda\mu}`, the number of
+semistandard tableaux of shape $`\lambda` and content {lean}`μ`. -/
 theorem spechtMultiplicity_eq_kostkaNumber (lam : YoungDiagram) (μ : lam.card.Partition) :
     spechtMultiplicity lam μ = kostkaNumber (shapePartition lam) μ := by
   have h := inv_factorial_mul_sum_char_permutationModule_mul_spechtChar (shapePartition lam) μ
@@ -195,8 +211,9 @@ theorem spechtMultiplicity_eq_kostkaNumber (lam : YoungDiagram) (μ : lam.card.P
 
 variable {R : Type*} [CommRing R]
 
-/-- **Young's rule, on characters**: over any commutative ring the permutation character of
-`M^ν` is `ψ^ν = ∑_λ K_{λν} χ^λ`, with the ordinary integer characters `χ^λ` cast into `R`. -/
+/-- *Young's rule, on characters*: over any commutative ring the permutation character of $`M^{\nu}`
+is $`\psi^{\nu} = \sum_{\lambda} K_{\lambda\nu} \chi^{\lambda}`, with the ordinary integer
+characters $`\chi^{\lambda}` cast into {lean}`R`. -/
 theorem char_permutationModule_eq_sum_kostkaNumber_mul_spechtChar (ν : n.Partition)
     (σ : Perm (Fin n)) :
     (permutationModule (R := R) ν).ρ.character σ =
@@ -212,8 +229,9 @@ theorem char_permutationModule_eq_sum_kostkaNumber_mul_spechtChar (ν : n.Partit
   norm_cast at h
   simpa only [Int.cast_natCast, Int.cast_sum, Int.cast_mul] using congrArg (Int.cast : ℤ → R) h
 
-/-- **Young's rule, as an unnormalized character pairing**: `∑_π χ^λ(π) ψ^ν(π) = n! K_{λν}`.
-This identity holds even when `n!` vanishes in `R`. -/
+/-- *Young's rule, as an unnormalized character pairing*:
+$`\sum_{\pi} \chi^{\lambda}(\pi) \psi^{\nu}(\pi) = n! K_{\lambda\nu}`. This identity holds even when
+$`n!` vanishes in {lean}`R`. -/
 theorem sum_spechtChar_mul_char_permutationModule (l ν : n.Partition) :
     ∑ π, (spechtChar l π : R) * (permutationModule (R := R) ν).ρ.character π =
       (n.factorial : R) * kostkaNumber l ν := by

@@ -8,40 +8,48 @@ module
 public import TauCeti.RingTheory.Affinoid.PowerBounded
 
 import TauCeti.RingTheory.Affinoid.ValueGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # When the supremum seminorm is a multiplicative norm
 
-Let `A` be a nonzero affinoid algebra over a complete nonarchimedean field `K`, with a complete
-ultrametric algebra norm, and let `A° ⊇ A°°` be its power-bounded subring and its ideal of
-topologically nilpotent elements. This file shows that the supremum seminorm `|·|sup` is
-multiplicative exactly when the canonical reduction `Ã = A° ⧸ A°°` is an integral domain, that is,
-when `A°°` is a prime ideal of `A°` (`Ideal.Quotient.isDomain_iff_prime`). Since the kernel of
-`|·|sup` is the nilradical, `|·|sup` is a multiplicative norm, an `AbsoluteValue A ℝ`, exactly when
-moreover `A` is reduced.
+Let $`A` be a nonzero affinoid algebra over a complete nonarchimedean field $`K`, with a complete
+ultrametric algebra norm, and let $`A^\circ \supseteq A^{\circ\circ}` be its power-bounded subring
+and its ideal of topologically nilpotent elements. This file shows that the supremum seminorm
+$`|\cdot|\sup` is multiplicative exactly when the canonical reduction
+$`\tilde{A} = A^\circ / A^{\circ\circ}` is an integral domain, that is, when $`A^{\circ\circ}` is a
+prime ideal of $`A^\circ` ({name}`Ideal.Quotient.isDomain_iff_prime`). Since the kernel of
+$`|\cdot|\sup` is the nilradical, $`|\cdot|\sup` is a multiplicative norm, an {name}`AbsoluteValue`
+on $`A` with values in ℝ, exactly when moreover $`A` is reduced.
 
-Both conditions are needed. In `K⟨T⟩ ⧸ (T²)` the nonzero nilpotent `T` has supremum seminorm
-zero, while `|a + bT|sup = |a|` shows that `Ã` is the residue field of `K`. Conversely, for
-`0 < |c| < 1` the annulus algebra `K⟨X, Y⟩ ⧸ (XY - c)` is a domain with `|X|sup = |Y|sup = 1` but
-`|XY|sup = |c|`, so a reduced domain need not have a multiplicative supremum seminorm.
+Both conditions are needed. In $`K\langle T\rangle / (T^2)` the nonzero nilpotent $`T` has supremum
+seminorm zero, while $`|a + bT|\sup = |a|` shows that {forward_lean}`Ã` is the residue field of
+$`K`. Conversely, for $`0 < |c| < 1` the annulus algebra $`K\langle X, Y\rangle / (XY - c)` is a
+domain with $`|X|\sup = |Y|\sup = 1` but $`|XY|\sup = |c|`, so a reduced domain need not have a
+multiplicative supremum seminorm.
 
-The criterion only uses `A° = {f | |f|sup ≤ 1}`, `A°° = {f | |f|sup < 1}` and the value-group
-normalisation: a single exponent `m ≥ 1` and scalars `c, d` give `|c f ^ m|sup = |d g ^ m|sup = 1`
-whenever `|f|sup` and `|g|sup` are positive, so primality of `A°°` forces `|c d (f g) ^ m|sup = 1`.
+The criterion only uses $`A^\circ = \{f \mid |f|\sup \le 1\}`,
+$`A^{\circ\circ} = \{f \mid |f|\sup < 1\}` and the value-group normalisation: a single exponent
+$`m \ge 1` and scalars $`c, d` give $`|c f^m|\sup = |d g^m|\sup = 1` whenever $`|f|\sup` and
+$`|g|\sup` are positive, so primality of $`A^{\circ\circ}` forces $`|c d (f g)^m|\sup = 1`.
 
 ## Main results
 
-* `TauCeti.IsAffinoidAlgebra.supSeminorm_mul`: if `A°°` is prime, then `|f g|sup = |f|sup |g|sup`.
-* `TauCeti.IsAffinoidAlgebra.supSeminorm_mul_iff_isPrime`: for nonzero `A`, `|·|sup` is
-  multiplicative if and only if `A°°` is a prime ideal of `A°`.
-* `TauCeti.IsAffinoidAlgebra.supAbsoluteValue`: `|·|sup` as an absolute value on a reduced `A`
-  with prime `A°°`.
-* `TauCeti.IsAffinoidAlgebra.exists_absoluteValue_coe_eq_supSeminorm_iff`: for nonzero `A`,
-  `|·|sup` is an absolute value if and only if `A` is reduced and `A°°` is prime.
+* {forward}`TauCeti.IsAffinoidAlgebra.supSeminorm_mul`: if $`A^{\circ\circ}` is prime, then
+  $`|f g|\sup = |f|\sup |g|\sup`.
+* {forward}`TauCeti.IsAffinoidAlgebra.supSeminorm_mul_iff_isPrime`: for nonzero $`A`, $`|\cdot|\sup`
+  is multiplicative if and only if $`A^{\circ\circ}` is a prime ideal of $`A^\circ`.
+* {forward}`TauCeti.IsAffinoidAlgebra.supAbsoluteValue`: $`|\cdot|\sup` as an absolute value on a
+  reduced $`A` with prime $`A^{\circ\circ}`.
+* {forward}`TauCeti.IsAffinoidAlgebra.exists_absoluteValue_coe_eq_supSeminorm_iff`: for nonzero
+  $`A`, $`|\cdot|\sup` is an absolute value if and only if $`A` is reduced and $`A^{\circ\circ}` is
+  prime.
 
 ## References
 
-* [Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*][bosch-guntzer-remmert], §§6.2.1
+* {cite "bosch-guntzer-remmert"}[Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_], §§6.2.1
   and 6.2.3.
 -/
 
@@ -53,8 +61,9 @@ variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [Complete
 
 variable {A : Type*} [NormedCommRing A] [NormedAlgebra K A] [IsUltrametricDist A] [CompleteSpace A]
 
-/-- If the ideal `A°°` of topologically nilpotent elements is prime in `A°`, that is, if the
-canonical reduction `A° ⧸ A°°` is a domain, then the supremum seminorm is multiplicative. -/
+/-- If the ideal $`A^{\circ\circ}` of topologically nilpotent elements is prime in $`A^\circ`, that
+is, if the canonical reduction $`A^\circ / A^{\circ\circ}` is a domain, then the supremum seminorm
+is multiplicative. -/
 theorem supSeminorm_mul (hA : IsAffinoidAlgebra K A)
     (hP : (Huber.topologicallyNilpotentIdeal A).IsPrime) (f g : A) :
     supSeminorm K (f * g) = supSeminorm K f * supSeminorm K g := by
@@ -95,8 +104,8 @@ theorem supSeminorm_mul (hA : IsAffinoidAlgebra K A)
     _ = 1 := by rw [hc, hd, one_mul]
     _ ≤ ‖(c : K) * d‖ * supSeminorm K (f * g) ^ m := hprod
 
-/-- On a nonzero affinoid algebra, a multiplicative supremum seminorm makes the ideal `A°°` of
-topologically nilpotent elements prime in `A°`. -/
+/-- On a nonzero affinoid algebra, a multiplicative supremum seminorm makes the ideal
+$`A^{\circ\circ}` of topologically nilpotent elements prime in $`A^\circ`. -/
 theorem isPrime_topologicallyNilpotentIdeal_of_supSeminorm_mul [Nontrivial A]
     (hA : IsAffinoidAlgebra K A)
     (h : ∀ f g : A, supSeminorm K (f * g) = supSeminorm K f * supSeminorm K g) :
@@ -114,17 +123,17 @@ theorem isPrime_topologicallyNilpotentIdeal_of_supSeminorm_mul [Nontrivial A]
       simpa using mul_le_mul huv'.1 huv'.2 zero_le_one (supSeminorm_nonneg _)
     exact huv.not_ge h1
 
-/-- **Multiplicativity of the supremum seminorm.** On a nonzero affinoid algebra,
-`|f g|sup = |f|sup |g|sup` for all `f, g` if and only if the ideal `A°°` of topologically nilpotent
-elements is prime in the power-bounded subring `A°`, that is, if and only if the canonical reduction
-`A° ⧸ A°°` is an integral domain. -/
+/-- *Multiplicativity of the supremum seminorm.* On a nonzero affinoid algebra,
+$`|f g|\sup = |f|\sup |g|\sup` for all $`f, g` if and only if the ideal $`A^{\circ\circ}` of
+topologically nilpotent elements is prime in the power-bounded subring $`A^\circ`, that is, if and
+only if the canonical reduction $`A^\circ / A^{\circ\circ}` is an integral domain. -/
 theorem supSeminorm_mul_iff_isPrime [Nontrivial A] (hA : IsAffinoidAlgebra K A) :
     (∀ f g : A, supSeminorm K (f * g) = supSeminorm K f * supSeminorm K g) ↔
       (Huber.topologicallyNilpotentIdeal A).IsPrime :=
   ⟨hA.isPrime_topologicallyNilpotentIdeal_of_supSeminorm_mul, hA.supSeminorm_mul⟩
 
-/-- The supremum seminorm of a reduced affinoid algebra whose ideal `A°°` of topologically
-nilpotent elements is prime in `A°`, as an absolute value. -/
+/-- The supremum seminorm of a reduced affinoid algebra whose ideal $`A^{\circ\circ}` of
+topologically nilpotent elements is prime in $`A^\circ`, as an absolute value. -/
 noncomputable def supAbsoluteValue (hA : IsAffinoidAlgebra K A) [IsReduced A]
     (hP : (Huber.topologicallyNilpotentIdeal A).IsPrime) : AbsoluteValue A ℝ where
   toFun := supSeminorm K
@@ -140,10 +149,10 @@ theorem coe_supAbsoluteValue (hA : IsAffinoidAlgebra K A) [IsReduced A]
     ⇑(hA.supAbsoluteValue hP) = supSeminorm K :=
   (rfl)
 
-/-- **The supremum seminorm is a multiplicative norm exactly when `A` is reduced and its
-canonical reduction is a domain.** On a nonzero affinoid algebra, `|·|sup` is an absolute value if
-and only if `A` is reduced and the ideal `A°°` of topologically nilpotent elements is prime in the
-power-bounded subring `A°`. -/
+/-- *The supremum seminorm is a multiplicative norm exactly when {lean}`A` is reduced and its
+canonical reduction is a domain.* On a nonzero affinoid algebra, $`|\cdot|\sup` is an absolute value
+if and only if {lean}`A` is reduced and the ideal $`A^{\circ\circ}` of topologically nilpotent
+elements is prime in the power-bounded subring $`A^\circ`. -/
 theorem exists_absoluteValue_coe_eq_supSeminorm_iff [Nontrivial A] (hA : IsAffinoidAlgebra K A) :
     (∃ v : AbsoluteValue A ℝ, ⇑v = supSeminorm K) ↔
       IsReduced A ∧ (Huber.topologicallyNilpotentIdeal A).IsPrime := by

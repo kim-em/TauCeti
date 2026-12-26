@@ -14,60 +14,72 @@ public import TauCeti.RepresentationTheory.SymmetricPower
 public import TauCeti.RepresentationTheory.Symmetric.Three.Eigenvector
 import TauCeti.GroupTheory.Perm.Fin
 import TauCeti.RepresentationTheory.Intertwining
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Symmetric powers of the standard representation of `S₃`
+# Symmetric powers of the standard representation of $`S_3`
 
-The symmetric group `S₃` acts on `V₃ = {(z₀, z₁, z₂) : z₀ + z₁ + z₂ = 0}` by
-`(g · z)ᵢ = z_{g⁻¹(i)}`; this is `TauCeti.standardRepresentation k (Fin 3)`. Let `ω` be a primitive
-cube root of unity in the field `k`, for instance `ω = exp(2πi/3)` in `ℂ`
-(`Complex.isPrimitiveRoot_exp`), and let `σ = (0 1)` and `τ = (0 1 2) = finRotate 3`. The vectors
+The symmetric group $`S_3` acts on $`V_3 = \{(z_0, z_1, z_2) : z_0 + z_1 + z_2 = 0\}` by
+$`(g \cdot z)_i = z_{g^{-1}(i)}`; this is {name}`TauCeti.standardRepresentation` applied to $`k` and
+{lean}`Fin 3`. Let $`\omega` be a primitive cube root of unity in the field $`k`, for instance
+$`\omega = \exp(2\pi i/3)` in $`\mathbb{C}`
+({name (scope := "Mathlib.RingTheory.RootsOfUnity.Complex")}`Complex.isPrimitiveRoot_exp`), and let
+$`\sigma = (0 1)` and $`\tau = (0 1 2) = \operatorname{finRotate}(3)`. The vectors
 
-`α = (1, ω, ω²)` and `β = (ω, 1, ω²)`
+$`\alpha = (1, \omega, \omega^2)` and $`\beta = (\omega, 1, \omega^2)`
 
-form a basis of `V₃` in which `τ` is diagonal and `σ` is a permutation:
+form a basis of $`V_3` in which $`\tau` is diagonal and $`\sigma` is a permutation:
 
-`τ α = ω² α`, `τ β = ω β`, `σ α = β`, `σ β = α`.
+$`\tau \alpha = \omega^2 \alpha`, $`\tau \beta = \omega \beta`, $`\sigma \alpha = \beta`,
+$`\sigma \beta = \alpha`.
 
-In terms of the eigenvectors `v_ζ = δ₀ + ζ² δ₁ + ζ δ₂` of `τ`
-(`TauCeti.symmetricGroupThreeEigenvector`, with `τ v_ζ = ζ v_ζ`), these are `α = v_{ω²}` and
-`β = ω v_ω`.
+In terms of the eigenvectors $`v_{\zeta} = \delta_0 + \zeta^2 \delta_1 + \zeta \delta_2` of $`\tau`
+({name}`TauCeti.symmetricGroupThreeEigenvector`, with $`\tau v_{\zeta} = \zeta v_{\zeta}`), these
+are $`\alpha = v_{\omega^2}` and $`\beta = \omega v_{\omega}`.
 
-On the symmetric powers this gives the monomial bases `α², αβ, β²` of `Sym² V₃` and
-`α³, α²β, αβ², β³` of `Sym³ V₃`, and the explicit equivariant isomorphisms
+On the symmetric powers this gives the monomial bases $`\alpha^2, \alpha\beta, \beta^2` of
+$`\operatorname{Sym}^2 V_3` and $`\alpha^3, \alpha^2\beta, \alpha\beta^2, \beta^3` of
+$`\operatorname{Sym}^3 V_3`, and the explicit equivariant isomorphisms
 
-`1 ⊕ V₃ ≃ Sym² V₃`, `(1, α, β) ↦ (αβ, β², α²)`,
+$`1 \oplus V_3 \simeq \operatorname{Sym}^2 V_3`,
+$`(1, \alpha, \beta) \mapsto (\alpha\beta, \beta^2, \alpha^2)`,
 
-`1 ⊕ sgn ⊕ V₃ ≃ Sym³ V₃`, `(1, 1, α, β) ↦ (α³ + β³, α³ - β³, α²β, αβ²)`.
+$`1 \oplus \operatorname{sgn} \oplus V_3 \simeq \operatorname{Sym}^3 V_3`,
+$`(1, 1, \alpha, \beta) \mapsto (\alpha^3 + \beta^3, \alpha^3 - \beta^3, \alpha^2\beta, \alpha\beta^2)`.
 
-The second needs `2 ≠ 0` in `k`, to recover `α³` and `β³` from `α³ ± β³`. Both maps are
-checked to commute with `σ` and `τ`, which generate `S₃`. In the class order identity,
-transposition, `3`-cycle, the characters are computed in
-`TauCeti/RepresentationTheory/Symmetric/Three/Character.lean` over every commutative ring, without
-a cube root of unity. Over the same rings, the trivial, sign and standard characters give the rows
-of the dihedral table in the class order identity, `3`-cycle, transposition.
+The second needs $`2 \ne 0` in $`k`, to recover $`\alpha^3` and $`\beta^3` from
+$`\alpha^3 \pm \beta^3`. Both maps are checked to commute with $`\sigma` and $`\tau`, which generate
+$`S_3`. In the class order identity, transposition, $`3`-cycle, the characters are computed in
+{module -checked}`TauCeti.RepresentationTheory.Symmetric.Three.Character` over every commutative
+ring, without a cube root of unity. Over the same rings, the trivial, sign and standard characters
+give the rows of the dihedral table in the class order identity, $`3`-cycle, transposition.
 
 ## Main definitions
 
-* `TauCeti.symmetricGroupThreeAlpha`, `TauCeti.symmetricGroupThreeBeta`: the vectors `α` and `β`.
-* `TauCeti.symmetricGroupThreeBasis`: the basis `α, β` of the standard module.
-* `TauCeti.symmetricGroupThreeSymSqEquiv`: the equivariant isomorphism `1 ⊕ V₃ ≃ Sym² V₃`.
-* `TauCeti.symmetricGroupThreeSymCubeEquiv`: the equivariant isomorphism
-  `1 ⊕ sgn ⊕ V₃ ≃ Sym³ V₃`.
+* {forward}`TauCeti.symmetricGroupThreeAlpha`, {forward}`TauCeti.symmetricGroupThreeBeta`: the
+  vectors $`\alpha` and $`\beta`.
+* {forward}`TauCeti.symmetricGroupThreeBasis`: the basis $`\alpha, \beta` of the standard module.
+* {forward}`TauCeti.symmetricGroupThreeSymSqEquiv`: the equivariant isomorphism
+  $`1 \oplus V_3 \simeq \operatorname{Sym}^2 V_3`.
+* {forward}`TauCeti.symmetricGroupThreeSymCubeEquiv`: the equivariant isomorphism
+  $`1 \oplus \operatorname{sgn} \oplus V_3 \simeq \operatorname{Sym}^3 V_3`.
 
 ## Main results
 
-* `TauCeti.standardRepresentation_finRotate_symmetricGroupThreeAlpha` and its three companions:
-  the action of `τ` and `σ` on `α` and `β`.
-* `TauCeti.symmetricPower_two_finRotate_tprod_symmetricGroupThreeAlpha` and its two companions:
-  on the monomial basis `α², β², αβ` of `Sym² V₃` the eigenvalues of `τ` are `ω, ω², 1`.
-* `TauCeti.symmetricGroupThreeSymSqEquiv_apply_one_zero`,
-  `TauCeti.symmetricGroupThreeSymCubeEquiv_symm_tprod_alpha` and their companions: the two
+* {forward}`TauCeti.standardRepresentation_finRotate_symmetricGroupThreeAlpha` and its three
+  companions: the action of $`\tau` and $`\sigma` on $`\alpha` and $`\beta`.
+* {forward}`TauCeti.symmetricPower_two_finRotate_tprod_symmetricGroupThreeAlpha` and its two
+  companions: on the monomial basis $`\alpha^2, \beta^2, \alpha\beta` of $`\operatorname{Sym}^2 V_3`
+  the eigenvalues of $`\tau` are $`\omega, \omega^2, 1`.
+* {forward}`TauCeti.symmetricGroupThreeSymSqEquiv_apply_one_zero`,
+  {forward}`TauCeti.symmetricGroupThreeSymCubeEquiv_symm_tprod_alpha` and their companions: the two
   isomorphisms and their inverses on the generators and on the monomials.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, Springer GTM 129 (1991),
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, Springer GTM 129 (1991),
   §1.3 and §2.1.
 -/
 
@@ -84,22 +96,24 @@ variable {k : Type*} [Field k] {ω : k}
 
 /-! ### The eigenbasis of the standard module -/
 
-/-- **The vector `α = (1, ω, ω²)` of the standard module of `S₃`**: the eigenvector
-`v_{ω²} = δ₀ + ω⁴ δ₁ + ω² δ₂` of `τ = (0 1 2)` for the eigenvalue `ω²`. -/
+/-- *The vector $`\alpha = (1, \omega, \omega^2)` of the standard module of $`S_3`*: the eigenvector
+$`v_{\omega^2} = \delta_0 + \omega^4 \delta_1 + \omega^2 \delta_2` of $`\tau = (0 1 2)` for the
+eigenvalue $`\omega^2`. -/
 noncomputable def symmetricGroupThreeAlpha (hω : IsPrimitiveRoot ω 3) :
     (augmentationSubrepresentation k (Equiv.Perm (Fin 3)) (Fin 3)).toSubmodule :=
   symmetricGroupThreeEigenvector (hω.pow_of_coprime 2 (by norm_num))
 
-/-- **The vector `β = (ω, 1, ω²)` of the standard module of `S₃`**: the multiple `ω v_ω` of the
-eigenvector `v_ω = δ₀ + ω² δ₁ + ω δ₂` of `τ = (0 1 2)`, which is the image of `α` under the
-transposition `(0 1)`. -/
+/-- *The vector $`\beta = (\omega, 1, \omega^2)` of the standard module of $`S_3`*: the multiple
+$`\omega v_{\omega}` of the eigenvector
+$`v_{\omega} = \delta_0 + \omega^2 \delta_1 + \omega \delta_2` of $`\tau = (0 1 2)`, which is the
+image of $`\alpha` under the transposition $`(0 1)`. -/
 noncomputable def symmetricGroupThreeBeta (hω : IsPrimitiveRoot ω 3) :
     (augmentationSubrepresentation k (Equiv.Perm (Fin 3)) (Fin 3)).toSubmodule :=
   ω • symmetricGroupThreeEigenvector hω
 
 variable (hω : IsPrimitiveRoot ω 3)
 
-/-- The coordinates of `α`. -/
+/-- The coordinates of $`\alpha`. -/
 @[simp]
 theorem coe_symmetricGroupThreeAlpha :
     (symmetricGroupThreeAlpha hω : MonoidAlgebra k (Fin 3)) =
@@ -107,7 +121,7 @@ theorem coe_symmetricGroupThreeAlpha :
   rw [symmetricGroupThreeAlpha, coe_symmetricGroupThreeEigenvector, ← pow_mul,
     show ω ^ (2 * 2) = ω by rw [show 2 * 2 = 3 + 1 by rfl, pow_succ, hω.pow_eq_one, one_mul]]
 
-/-- The coordinates of `β`. -/
+/-- The coordinates of $`\beta`. -/
 @[simp]
 theorem coe_symmetricGroupThreeBeta :
     (symmetricGroupThreeBeta hω : MonoidAlgebra k (Fin 3)) =
@@ -115,14 +129,14 @@ theorem coe_symmetricGroupThreeBeta :
   rw [symmetricGroupThreeBeta, Submodule.coe_smul, coe_symmetricGroupThreeEigenvector]
   linear_combination (norm := module) hω.pow_eq_one • (single 1 1 : MonoidAlgebra k (Fin 3))
 
-/-- **`τ α = ω² α`.** -/
+/-- *$`\tau \alpha = \omega^2 \alpha`.* -/
 @[simp]
 theorem standardRepresentation_finRotate_symmetricGroupThreeAlpha :
     standardRepresentation k (Fin 3) (finRotate 3) (symmetricGroupThreeAlpha hω) =
       ω ^ 2 • symmetricGroupThreeAlpha hω :=
   standardRepresentation_finRotate_symmetricGroupThreeEigenvector _
 
-/-- **`τ β = ω β`.** -/
+/-- *$`\tau \beta = \omega \beta`.* -/
 @[simp]
 theorem standardRepresentation_finRotate_symmetricGroupThreeBeta :
     standardRepresentation k (Fin 3) (finRotate 3) (symmetricGroupThreeBeta hω) =
@@ -130,7 +144,7 @@ theorem standardRepresentation_finRotate_symmetricGroupThreeBeta :
   rw [symmetricGroupThreeBeta, map_smul,
     standardRepresentation_finRotate_symmetricGroupThreeEigenvector]
 
-/-- **`σ α = β`.** -/
+/-- *$`\sigma \alpha = \beta`.* -/
 @[simp]
 theorem standardRepresentation_swap_symmetricGroupThreeAlpha :
     standardRepresentation k (Fin 3) (Equiv.swap 0 1) (symmetricGroupThreeAlpha hω) =
@@ -142,7 +156,7 @@ theorem standardRepresentation_swap_symmetricGroupThreeAlpha :
     Equiv.swap_apply_right, Equiv.swap_apply_of_ne_of_ne, ne_eq, Fin.reduceEq, not_false_eq_true]
   abel
 
-/-- **`σ β = α`.** -/
+/-- *$`\sigma \beta = \alpha`.* -/
 @[simp]
 theorem standardRepresentation_swap_symmetricGroupThreeBeta :
     standardRepresentation k (Fin 3) (Equiv.swap 0 1) (symmetricGroupThreeBeta hω) =
@@ -150,8 +164,9 @@ theorem standardRepresentation_swap_symmetricGroupThreeBeta :
   simpa using (standardRepresentation k (Fin 3)).inv_self_apply (Equiv.swap 0 1)
     (symmetricGroupThreeAlpha hω)
 
-/-- The vectors `α` and `β` are linearly independent: they are multiples of the eigenvectors
-`v_{ω²}` and `v_ω` of `τ` for the distinct eigenvalues `ω²` and `ω`. -/
+/-- The vectors $`\alpha` and $`\beta` are linearly independent: they are multiples of the
+eigenvectors $`v_{\omega^2}` and $`v_{\omega}` of $`\tau` for the distinct eigenvalues $`\omega^2`
+and {lean}`ω`. -/
 private theorem linearIndependent_symmetricGroupThreeAlpha_beta :
     LinearIndependent k ![symmetricGroupThreeAlpha hω, symmetricGroupThreeBeta hω] := by
   have hne : ω ^ 2 ≠ ω := fun h => hω.ne_one (by norm_num) <|
@@ -162,38 +177,38 @@ private theorem linearIndependent_symmetricGroupThreeAlpha_beta :
   ext i : 1
   fin_cases i <;> simp [symmetricGroupThreeAlpha, symmetricGroupThreeBeta, Units.smul_def]
 
-/-- **The basis `α, β` of the standard module of `S₃`**, in which `τ = (0 1 2)` is diagonal with
-eigenvalues `ω², ω` and `σ = (0 1)` exchanges the two vectors. -/
+/-- *The basis $`\alpha, \beta` of the standard module of $`S_3`*, in which $`\tau = (0 1 2)` is
+diagonal with eigenvalues $`\omega^2, \omega` and $`\sigma = (0 1)` exchanges the two vectors. -/
 noncomputable def symmetricGroupThreeBasis :
     Basis (Fin 2) k (augmentationSubrepresentation k (Equiv.Perm (Fin 3)) (Fin 3)).toSubmodule :=
   basisOfLinearIndependentOfCardEqFinrank (linearIndependent_symmetricGroupThreeAlpha_beta hω)
     (by rw [finrank_augmentationSubrepresentation]; simp)
 
-/-- The first basis vector is `α`. -/
+/-- The first basis vector is $`\alpha`. -/
 @[simp]
 theorem symmetricGroupThreeBasis_zero :
     symmetricGroupThreeBasis hω 0 = symmetricGroupThreeAlpha hω := by
   simp [symmetricGroupThreeBasis]
 
-/-- The second basis vector is `β`. -/
+/-- The second basis vector is $`\beta`. -/
 @[simp]
 theorem symmetricGroupThreeBasis_one :
     symmetricGroupThreeBasis hω 1 = symmetricGroupThreeBeta hω := by
   simp [symmetricGroupThreeBasis]
 
-/-- `τ` is diagonal in the basis `α, β`, with eigenvalues `ω², ω`. -/
+/-- $`\tau` is diagonal in the basis $`\alpha, \beta`, with eigenvalues $`\omega^2, \omega`. -/
 private theorem standardRepresentation_finRotate_symmetricGroupThreeBasis (i : Fin 2) :
     standardRepresentation k (Fin 3) (finRotate 3) (symmetricGroupThreeBasis hω i) =
       ![ω ^ 2, ω] i • symmetricGroupThreeBasis hω i := by
   fin_cases i <;> simp
 
-/-- `σ` exchanges the two vectors of the basis `α, β`. -/
+/-- $`\sigma` exchanges the two vectors of the basis $`\alpha, \beta`. -/
 private theorem standardRepresentation_swap_symmetricGroupThreeBasis (i : Fin 2) :
     standardRepresentation k (Fin 3) (Equiv.swap 0 1) (symmetricGroupThreeBasis hω i) =
       symmetricGroupThreeBasis hω (Equiv.swap 0 1 i) := by
   fin_cases i <;> simp
 
-/-- The basis `α, β` lists `α` and then `β`. -/
+/-- The basis $`\alpha, \beta` lists $`\alpha` and then $`\beta`. -/
 theorem coe_symmetricGroupThreeBasis :
     ⇑(symmetricGroupThreeBasis hω) =
       ![symmetricGroupThreeAlpha hω, symmetricGroupThreeBeta hω] := by
@@ -207,8 +222,8 @@ end Eigenbasis
 -- The symmetric power API asks for the scalars in `Type`.
 variable {k : Type} [Field k] {ω : k} (hω : IsPrimitiveRoot ω 3)
 
-/-- The monomial basis vector of `Symⁿ V₃` indexed by the unordered tuple `Sym.ofFn p` is the
-pure symmetric tensor of the basis vectors listed by `p`. -/
+/-- The monomial basis vector of $`\operatorname{Sym}^n V_3` indexed by the unordered tuple
+{lean}`Sym.ofFn p` is the pure symmetric tensor of the basis vectors listed by {lean}`p`. -/
 private theorem symmetricPower_symmetricGroupThreeBasis_ofFn {n : ℕ} {p : Fin n → Fin 2}
     {m : Fin n → (augmentationSubrepresentation k (Equiv.Perm (Fin 3)) (Fin 3)).toSubmodule}
     (hm : ∀ i, ![symmetricGroupThreeAlpha hω, symmetricGroupThreeBeta hω] (p i) = m i) :
@@ -217,8 +232,8 @@ private theorem symmetricPower_symmetricGroupThreeBasis_ofFn {n : ℕ} {p : Fin 
     coe_symmetricGroupThreeBasis]
   exact congrArg _ (funext hm)
 
-/-- `τ` acts on the monomial basis vector of `Symⁿ V₃` indexed by `Sym.ofFn p` by the product of
-the eigenvalues `ω², ω` listed by `p`. -/
+/-- $`\tau` acts on the monomial basis vector of $`\operatorname{Sym}^n V_3` indexed by
+{lean}`Sym.ofFn p` by the product of the eigenvalues $`\omega^2, \omega` listed by {lean}`p`. -/
 private theorem symmetricPower_finRotate_symmetricGroupThreeBasis_ofFn {n : ℕ}
     (p : Fin n → Fin 2) {c : k} (hc : ∏ i, ![ω ^ 2, ω] (p i) = c) :
     (standardRepresentation k (Fin 3)).symmetricPower n (finRotate 3)
@@ -228,8 +243,9 @@ private theorem symmetricPower_finRotate_symmetricGroupThreeBasis_ofFn {n : ℕ}
     Representation.symmetricPower_apply_tprod_of_apply_eq_smul _
       fun i => standardRepresentation_finRotate_symmetricGroupThreeBasis hω (p i), hc]
 
-/-- `σ` sends the monomial basis vector of `Symⁿ V₃` indexed by `Sym.ofFn p` to the one indexed
-by `Sym.ofFn q`, for any `q` listing the indices of `p` with `α` and `β` exchanged. -/
+/-- $`\sigma` sends the monomial basis vector of $`\operatorname{Sym}^n V_3` indexed by
+{lean}`Sym.ofFn p` to the one indexed by {lean}`Sym.ofFn q`, for any {lean}`q` listing the indices
+of {lean}`p` with $`\alpha` and $`\beta` exchanged. -/
 private theorem symmetricPower_swap_symmetricGroupThreeBasis_ofFn {n : ℕ}
     (p q : Fin n → Fin 2)
     (hq : (↑(List.ofFn (Equiv.swap 0 1 ∘ p)) : Multiset (Fin 2)) = ↑(List.ofFn q)) :
@@ -242,8 +258,8 @@ private theorem symmetricPower_swap_symmetricGroupThreeBasis_ofFn {n : ℕ}
   congr 1
   rwa [← Sym.coe_inj, Sym.coe_ofFn, Sym.coe_ofFn]
 
-/-- **`τ α² = ω α²`**: the first eigenvalue of `τ` on the monomial basis `α², β², αβ` of
-`Sym² V₃`. -/
+/-- *$`\tau \alpha^2 = \omega \alpha^2`*: the first eigenvalue of $`\tau` on the monomial basis
+$`\alpha^2, \beta^2, \alpha\beta` of $`\operatorname{Sym}^2 V_3`. -/
 theorem symmetricPower_two_finRotate_tprod_symmetricGroupThreeAlpha :
     (standardRepresentation k (Fin 3)).symmetricPower 2 (finRotate 3)
         (⨂ₛ[k] _ : Fin 2, symmetricGroupThreeAlpha hω) =
@@ -254,8 +270,8 @@ theorem symmetricPower_two_finRotate_tprod_symmetricGroupThreeAlpha :
   simp only [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
   linear_combination ω * hω.pow_eq_one
 
-/-- **`τ β² = ω² β²`**: the second eigenvalue of `τ` on the monomial basis `α², β², αβ` of
-`Sym² V₃`. -/
+/-- *$`\tau \beta^2 = \omega^2 \beta^2`*: the second eigenvalue of $`\tau` on the monomial basis
+$`\alpha^2, \beta^2, \alpha\beta` of $`\operatorname{Sym}^2 V_3`. -/
 theorem symmetricPower_two_finRotate_tprod_symmetricGroupThreeBeta :
     (standardRepresentation k (Fin 3)).symmetricPower 2 (finRotate 3)
         (⨂ₛ[k] _ : Fin 2, symmetricGroupThreeBeta hω) =
@@ -264,8 +280,8 @@ theorem symmetricPower_two_finRotate_tprod_symmetricGroupThreeBeta :
     fun _ => by simp]
   simp
 
-/-- **`τ (αβ) = αβ`**: the third eigenvalue of `τ` on the monomial basis `α², β², αβ` of
-`Sym² V₃` is `1`. -/
+/-- *$`\tau (\alpha\beta) = \alpha\beta`*: the third eigenvalue of $`\tau` on the monomial basis
+$`\alpha^2, \beta^2, \alpha\beta` of $`\operatorname{Sym}^2 V_3` is $`1`. -/
 theorem symmetricPower_two_finRotate_tprod_symmetricGroupThreeAlpha_beta :
     (standardRepresentation k (Fin 3)).symmetricPower 2 (finRotate 3)
         (⨂ₛ[k] i, ![symmetricGroupThreeAlpha hω, symmetricGroupThreeBeta hω] i) =
@@ -275,10 +291,10 @@ theorem symmetricPower_two_finRotate_tprod_symmetricGroupThreeAlpha_beta :
   simp only [Fin.prod_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one]
   rw [← pow_succ, hω.pow_eq_one, one_smul]
 
-/-! ### The symmetric square: `1 ⊕ V₃ ≃ Sym² V₃` -/
+/-! ### The symmetric square: $`1 \oplus V_3 \simeq \operatorname{Sym}^2 V_3` -/
 
-/-- The linear map `1 ⊕ V₃ → Sym² V₃` sending the generator of the trivial line to `αβ`, and `α`
-and `β` to `β²` and `α²`. -/
+/-- The linear map $`1 \oplus V_3 \to \operatorname{Sym}^2 V_3` sending the generator of the trivial
+line to $`\alpha\beta`, and $`\alpha` and $`\beta` to $`\beta^2` and $`\alpha^2`. -/
 private noncomputable def symSqMap :
     k × (augmentationSubrepresentation k (Equiv.Perm (Fin 3)) (Fin 3)).toSubmodule →ₗ[k]
       Sym[k]^2 (augmentationSubrepresentation k (Equiv.Perm (Fin 3)) (Fin 3)).toSubmodule :=
@@ -325,7 +341,7 @@ private theorem symSqMap_bijective : Function.Bijective (symSqMap hω) := by
   rw [Module.finrank_prod, SymmetricPower.finrank_eq, finrank_augmentationSubrepresentation]
   simp [Nat.multichoose_eq]
 
-/-- `symSqMap` commutes with `τ` and with `σ`. -/
+/-- {name}`symSqMap` commutes with $`\tau` and with $`\sigma`. -/
 private theorem symSqMap_comp {g : Equiv.Perm (Fin 3)}
     (hg : g = finRotate 3 ∨ g = Equiv.swap 0 1) :
     symSqMap hω ∘ₗ ((Representation.trivial k (Equiv.Perm (Fin 3)) k).prod
@@ -355,11 +371,12 @@ private theorem symSqMap_comp {g : Equiv.Perm (Fin 3)}
         standardRepresentation_swap_symmetricGroupThreeBeta, symSqMap_zero_smul,
         symSqMap_alpha, symSqMap_beta, τ11, τ00, σ11, σ00]
 
-/-- **`1 ⊕ V₃ ≃ Sym² V₃`.** The equivariant isomorphism from the sum of the trivial and the
-standard representation of `S₃` to the symmetric square of the standard representation, sending
-the generator `1` of the trivial line to `αβ`, and `α` and `β` to `β²` and `α²`. So the symmetric
-square is the sum of the trivial line spanned by `αβ` and a copy of the standard representation
-spanned by `α²` and `β²`. -/
+/-- *$`1 \oplus V_3 \simeq \operatorname{Sym}^2 V_3`.* The equivariant isomorphism from the sum of
+the trivial and the standard representation of $`S_3` to the symmetric square of the standard
+representation, sending the generator $`1` of the trivial line to $`\alpha\beta`, and $`\alpha` and
+$`\beta` to $`\beta^2` and $`\alpha^2`. So the symmetric square is the sum of the trivial line
+spanned by $`\alpha\beta` and a copy of the standard representation spanned by $`\alpha^2` and
+$`\beta^2`. -/
 noncomputable def symmetricGroupThreeSymSqEquiv :
     ((Representation.trivial k (Equiv.Perm (Fin 3)) k).prod
       (standardRepresentation k (Fin 3))).Equiv
@@ -376,7 +393,7 @@ private theorem symmetricGroupThreeSymSqEquiv_apply
     symmetricGroupThreeSymSqEquiv hω v = symSqMap hω v :=
   Representation.Equiv.ofClosureEqTop_apply _ _ _ _
 
-/-- **`1 ↦ αβ`.** -/
+/-- *$`1 \mapsto \alpha\beta`.* -/
 @[simp]
 theorem symmetricGroupThreeSymSqEquiv_apply_one_zero :
     symmetricGroupThreeSymSqEquiv hω (1, 0) =
@@ -384,7 +401,7 @@ theorem symmetricGroupThreeSymSqEquiv_apply_one_zero :
   rw [symmetricGroupThreeSymSqEquiv_apply, symSqMap_inl, one_smul]
   exact symmetricPower_symmetricGroupThreeBasis_ofFn hω fun i => by fin_cases i <;> rfl
 
-/-- **`α ↦ β²`.** -/
+/-- *$`\alpha \mapsto \beta^2`.* -/
 @[simp]
 theorem symmetricGroupThreeSymSqEquiv_apply_zero_alpha :
     symmetricGroupThreeSymSqEquiv hω (0, symmetricGroupThreeAlpha hω) =
@@ -392,7 +409,7 @@ theorem symmetricGroupThreeSymSqEquiv_apply_zero_alpha :
   rw [symmetricGroupThreeSymSqEquiv_apply, symSqMap_alpha]
   exact symmetricPower_symmetricGroupThreeBasis_ofFn hω fun i => by fin_cases i <;> rfl
 
-/-- **`β ↦ α²`.** -/
+/-- *$`\beta \mapsto \alpha^2`.* -/
 @[simp]
 theorem symmetricGroupThreeSymSqEquiv_apply_zero_beta :
     symmetricGroupThreeSymSqEquiv hω (0, symmetricGroupThreeBeta hω) =
@@ -400,31 +417,34 @@ theorem symmetricGroupThreeSymSqEquiv_apply_zero_beta :
   rw [symmetricGroupThreeSymSqEquiv_apply, symSqMap_beta]
   exact symmetricPower_symmetricGroupThreeBasis_ofFn hω fun i => by fin_cases i <;> rfl
 
-/-- The inverse of `1 ⊕ V₃ ≃ Sym² V₃` sends `αβ` to the generator `1` of the trivial line. -/
+/-- The inverse of $`1 \oplus V_3 \simeq \operatorname{Sym}^2 V_3` sends $`\alpha\beta` to the
+generator $`1` of the trivial line. -/
 @[simp]
 theorem symmetricGroupThreeSymSqEquiv_symm_tprod_alpha_beta :
     (symmetricGroupThreeSymSqEquiv hω).symm
         (⨂ₛ[k] i, ![symmetricGroupThreeAlpha hω, symmetricGroupThreeBeta hω] i) = (1, 0) := by
   rw [← symmetricGroupThreeSymSqEquiv_apply_one_zero, Representation.Equiv.symm_apply_apply]
 
-/-- The inverse of `1 ⊕ V₃ ≃ Sym² V₃` sends `α²` to `β`. -/
+/-- The inverse of $`1 \oplus V_3 \simeq \operatorname{Sym}^2 V_3` sends $`\alpha^2` to $`\beta`. -/
 @[simp]
 theorem symmetricGroupThreeSymSqEquiv_symm_tprod_alpha :
     (symmetricGroupThreeSymSqEquiv hω).symm (⨂ₛ[k] _ : Fin 2, symmetricGroupThreeAlpha hω) =
       (0, symmetricGroupThreeBeta hω) := by
   rw [← symmetricGroupThreeSymSqEquiv_apply_zero_beta, Representation.Equiv.symm_apply_apply]
 
-/-- The inverse of `1 ⊕ V₃ ≃ Sym² V₃` sends `β²` to `α`. -/
+/-- The inverse of $`1 \oplus V_3 \simeq \operatorname{Sym}^2 V_3` sends $`\beta^2` to $`\alpha`. -/
 @[simp]
 theorem symmetricGroupThreeSymSqEquiv_symm_tprod_beta :
     (symmetricGroupThreeSymSqEquiv hω).symm (⨂ₛ[k] _ : Fin 2, symmetricGroupThreeBeta hω) =
       (0, symmetricGroupThreeAlpha hω) := by
   rw [← symmetricGroupThreeSymSqEquiv_apply_zero_alpha, Representation.Equiv.symm_apply_apply]
 
-/-! ### The symmetric cube: `1 ⊕ sgn ⊕ V₃ ≃ Sym³ V₃` -/
+/-! ### The symmetric cube:
+$`1 \oplus \operatorname{sgn} \oplus V_3 \simeq \operatorname{Sym}^3 V_3` -/
 
-/-- The linear map `1 ⊕ sgn ⊕ V₃ → Sym³ V₃` sending the generators of the trivial and sign lines to
-`α³ + β³` and `α³ - β³`, and `α` and `β` to `α²β` and `αβ²`. -/
+/-- The linear map $`1 \oplus \operatorname{sgn} \oplus V_3 \to \operatorname{Sym}^3 V_3` sending
+the generators of the trivial and sign lines to $`\alpha^3 + \beta^3` and $`\alpha^3 - \beta^3`, and
+$`\alpha` and $`\beta` to $`\alpha^2\beta` and $`\alpha\beta^2`. -/
 private noncomputable def symCubeMap :
     k × k × (augmentationSubrepresentation k (Equiv.Perm (Fin 3)) (Fin 3)).toSubmodule →ₗ[k]
       Sym[k]^3 (augmentationSubrepresentation k (Equiv.Perm (Fin 3)) (Fin 3)).toSubmodule :=
@@ -465,8 +485,8 @@ private theorem symCubeMap_beta :
       (symmetricGroupThreeBasis hω).symmetricPower 3 (Sym.ofFn ![0, 1, 1]) := by
   simp [symCubeMap, ← symmetricGroupThreeBasis_one hω, -symmetricGroupThreeBasis_one]
 
-/-- `α³` and `β³` are the images of `(1/2, 1/2, 0)` and `(1/2, -1/2, 0)`: half the sum and half
-the difference of `α³ + β³` and `α³ - β³`. -/
+/-- $`\alpha^3` and $`\beta^3` are the images of $`(1/2, 1/2, 0)` and $`(1/2, -1/2, 0)`: half the
+sum and half the difference of $`\alpha^3 + \beta^3` and $`\alpha^3 - \beta^3`. -/
 private theorem symCubeMap_inv_two (h2 : (2 : k) ≠ 0) :
     symCubeMap hω (2⁻¹, 2⁻¹, 0) =
         (symmetricGroupThreeBasis hω).symmetricPower 3 (Sym.ofFn ![0, 0, 0]) ∧
@@ -514,18 +534,18 @@ private theorem symCubeMap_bijective (h2 : (2 : k) ≠ 0) : Function.Bijective (
     finrank_augmentationSubrepresentation]
   simp [Nat.multichoose_eq]
 
-/-- The sign of `τ = (0 1 2)` is `1`. -/
+/-- The sign of $`\tau = (0 1 2)` is $`1`. -/
 private theorem coe_signLinearCharacter_finRotate :
     ((signLinearCharacter k (Fin 3) (finRotate 3) : kˣ) : k) = 1 := by
   rw [coe_signLinearCharacter_apply, sign_finRotate]
   norm_num
 
-/-- The sign of `σ = (0 1)` is `-1`. -/
+/-- The sign of $`\sigma = (0 1)` is $`-1`. -/
 private theorem coe_signLinearCharacter_swap :
     ((signLinearCharacter k (Fin 3) (Equiv.swap 0 1) : kˣ) : k) = -1 := by
   rw [signLinearCharacter_swap (by decide), Units.val_neg, Units.val_one]
 
-/-- `symCubeMap` commutes with `τ` and with `σ`. -/
+/-- {name}`symCubeMap` commutes with $`\tau` and with $`\sigma`. -/
 private theorem symCubeMap_comp {g : Equiv.Perm (Fin 3)}
     (hg : g = finRotate 3 ∨ g = Equiv.swap 0 1) :
     symCubeMap hω ∘ₗ ((Representation.trivial k (Equiv.Perm (Fin 3)) k).prod
@@ -572,10 +592,11 @@ private theorem symCubeMap_comp {g : Equiv.Perm (Fin 3)}
         standardRepresentation_swap_symmetricGroupThreeBeta, symCubeMap_zero_smul,
         symCubeMap_alpha, symCubeMap_beta, τ001, τ011, σ001, σ011]
 
-/-- **`1 ⊕ sgn ⊕ V₃ ≃ Sym³ V₃`.** When `2 ≠ 0` in `k`, the equivariant isomorphism from the sum of
-the trivial, the sign and the standard representation of `S₃` to the symmetric cube of the
-standard representation, sending the generators of the trivial and sign lines to `α³ + β³` and
-`α³ - β³`, and `α` and `β` to `α²β` and `αβ²`. -/
+/-- *$`1 \oplus \operatorname{sgn} \oplus V_3 \simeq \operatorname{Sym}^3 V_3`.* When $`2 \ne 0` in
+{lean}`k`, the equivariant isomorphism from the sum of the trivial, the sign and the standard
+representation of $`S_3` to the symmetric cube of the standard representation, sending the
+generators of the trivial and sign lines to $`\alpha^3 + \beta^3` and $`\alpha^3 - \beta^3`, and
+$`\alpha` and $`\beta` to $`\alpha^2\beta` and $`\alpha\beta^2`. -/
 noncomputable def symmetricGroupThreeSymCubeEquiv (h2 : (2 : k) ≠ 0) :
     ((Representation.trivial k (Equiv.Perm (Fin 3)) k).prod
       ((Representation.ofLinearCharacter (signLinearCharacter k (Fin 3))).prod
@@ -593,19 +614,21 @@ private theorem symmetricGroupThreeSymCubeEquiv_apply (h2 : (2 : k) ≠ 0)
     symmetricGroupThreeSymCubeEquiv hω h2 v = symCubeMap hω v :=
   Representation.Equiv.ofClosureEqTop_apply _ _ _ _
 
-/-- The basis vector `α³` of the monomial basis of `Sym³ V₃`, as a pure tensor. -/
+/-- The basis vector $`\alpha^3` of the monomial basis of $`\operatorname{Sym}^3 V_3`, as a pure
+tensor. -/
 private theorem symmetricPower_symmetricGroupThreeBasis_three_alpha :
     (symmetricGroupThreeBasis hω).symmetricPower 3 (Sym.ofFn ![0, 0, 0]) =
       ⨂ₛ[k] _ : Fin 3, symmetricGroupThreeAlpha hω :=
   symmetricPower_symmetricGroupThreeBasis_ofFn hω fun i => by fin_cases i <;> rfl
 
-/-- The basis vector `β³` of the monomial basis of `Sym³ V₃`, as a pure tensor. -/
+/-- The basis vector $`\beta^3` of the monomial basis of $`\operatorname{Sym}^3 V_3`, as a pure
+tensor. -/
 private theorem symmetricPower_symmetricGroupThreeBasis_three_beta :
     (symmetricGroupThreeBasis hω).symmetricPower 3 (Sym.ofFn ![1, 1, 1]) =
       ⨂ₛ[k] _ : Fin 3, symmetricGroupThreeBeta hω :=
   symmetricPower_symmetricGroupThreeBasis_ofFn hω fun i => by fin_cases i <;> rfl
 
-/-- **`1 ↦ α³ + β³`.** -/
+/-- *$`1 \mapsto \alpha^3 + \beta^3`.* -/
 @[simp]
 theorem symmetricGroupThreeSymCubeEquiv_apply_one_zero (h2 : (2 : k) ≠ 0) :
     symmetricGroupThreeSymCubeEquiv hω h2 (1, 0) =
@@ -615,7 +638,8 @@ theorem symmetricGroupThreeSymCubeEquiv_apply_one_zero (h2 : (2 : k) ≠ 0) :
     symmetricPower_symmetricGroupThreeBasis_three_alpha,
     symmetricPower_symmetricGroupThreeBasis_three_beta]
 
-/-- **`sgn ↦ α³ - β³`**: the generator of the sign line goes to `α³ - β³`. -/
+/-- *$`\operatorname{sgn} \mapsto \alpha^3 - \beta^3`*: the generator of the sign line goes to
+$`\alpha^3 - \beta^3`. -/
 @[simp]
 theorem symmetricGroupThreeSymCubeEquiv_apply_zero_one_zero (h2 : (2 : k) ≠ 0) :
     symmetricGroupThreeSymCubeEquiv hω h2 (0, 1, 0) =
@@ -625,7 +649,7 @@ theorem symmetricGroupThreeSymCubeEquiv_apply_zero_one_zero (h2 : (2 : k) ≠ 0)
     symmetricPower_symmetricGroupThreeBasis_three_alpha,
     symmetricPower_symmetricGroupThreeBasis_three_beta]
 
-/-- **`α ↦ α²β`.** -/
+/-- *$`\alpha \mapsto \alpha^2\beta`.* -/
 @[simp]
 theorem symmetricGroupThreeSymCubeEquiv_apply_zero_zero_alpha (h2 : (2 : k) ≠ 0) :
     symmetricGroupThreeSymCubeEquiv hω h2 (0, 0, symmetricGroupThreeAlpha hω) =
@@ -634,7 +658,7 @@ theorem symmetricGroupThreeSymCubeEquiv_apply_zero_zero_alpha (h2 : (2 : k) ≠ 
   rw [symmetricGroupThreeSymCubeEquiv_apply, symCubeMap_alpha]
   exact symmetricPower_symmetricGroupThreeBasis_ofFn hω fun i => by fin_cases i <;> rfl
 
-/-- **`β ↦ αβ²`.** -/
+/-- *$`\beta \mapsto \alpha\beta^2`.* -/
 @[simp]
 theorem symmetricGroupThreeSymCubeEquiv_apply_zero_zero_beta (h2 : (2 : k) ≠ 0) :
     symmetricGroupThreeSymCubeEquiv hω h2 (0, 0, symmetricGroupThreeBeta hω) =
@@ -643,7 +667,8 @@ theorem symmetricGroupThreeSymCubeEquiv_apply_zero_zero_beta (h2 : (2 : k) ≠ 0
   rw [symmetricGroupThreeSymCubeEquiv_apply, symCubeMap_beta]
   exact symmetricPower_symmetricGroupThreeBasis_ofFn hω fun i => by fin_cases i <;> rfl
 
-/-- The inverse of `1 ⊕ sgn ⊕ V₃ ≃ Sym³ V₃` sends `α³` to `(1/2, 1/2, 0)`. -/
+/-- The inverse of $`1 \oplus \operatorname{sgn} \oplus V_3 \simeq \operatorname{Sym}^3 V_3` sends
+$`\alpha^3` to $`(1/2, 1/2, 0)`. -/
 @[simp]
 theorem symmetricGroupThreeSymCubeEquiv_symm_tprod_alpha (h2 : (2 : k) ≠ 0) :
     (symmetricGroupThreeSymCubeEquiv hω h2).symm
@@ -651,7 +676,8 @@ theorem symmetricGroupThreeSymCubeEquiv_symm_tprod_alpha (h2 : (2 : k) ≠ 0) :
   rw [← symmetricPower_symmetricGroupThreeBasis_three_alpha, ← (symCubeMap_inv_two hω h2).1,
     ← symmetricGroupThreeSymCubeEquiv_apply hω h2, Representation.Equiv.symm_apply_apply]
 
-/-- The inverse of `1 ⊕ sgn ⊕ V₃ ≃ Sym³ V₃` sends `β³` to `(1/2, -1/2, 0)`. -/
+/-- The inverse of $`1 \oplus \operatorname{sgn} \oplus V_3 \simeq \operatorname{Sym}^3 V_3` sends
+$`\beta^3` to $`(1/2, -1/2, 0)`. -/
 @[simp]
 theorem symmetricGroupThreeSymCubeEquiv_symm_tprod_beta (h2 : (2 : k) ≠ 0) :
     (symmetricGroupThreeSymCubeEquiv hω h2).symm
@@ -659,7 +685,8 @@ theorem symmetricGroupThreeSymCubeEquiv_symm_tprod_beta (h2 : (2 : k) ≠ 0) :
   rw [← symmetricPower_symmetricGroupThreeBasis_three_beta, ← (symCubeMap_inv_two hω h2).2,
     ← symmetricGroupThreeSymCubeEquiv_apply hω h2, Representation.Equiv.symm_apply_apply]
 
-/-- The inverse of `1 ⊕ sgn ⊕ V₃ ≃ Sym³ V₃` sends `α²β` to `α`. -/
+/-- The inverse of $`1 \oplus \operatorname{sgn} \oplus V_3 \simeq \operatorname{Sym}^3 V_3` sends
+$`\alpha^2\beta` to $`\alpha`. -/
 @[simp]
 theorem symmetricGroupThreeSymCubeEquiv_symm_tprod_alpha_alpha_beta (h2 : (2 : k) ≠ 0) :
     (symmetricGroupThreeSymCubeEquiv hω h2).symm
@@ -668,7 +695,8 @@ theorem symmetricGroupThreeSymCubeEquiv_symm_tprod_alpha_alpha_beta (h2 : (2 : k
   rw [← symmetricGroupThreeSymCubeEquiv_apply_zero_zero_alpha hω h2,
     Representation.Equiv.symm_apply_apply]
 
-/-- The inverse of `1 ⊕ sgn ⊕ V₃ ≃ Sym³ V₃` sends `αβ²` to `β`. -/
+/-- The inverse of $`1 \oplus \operatorname{sgn} \oplus V_3 \simeq \operatorname{Sym}^3 V_3` sends
+$`\alpha\beta^2` to $`\beta`. -/
 @[simp]
 theorem symmetricGroupThreeSymCubeEquiv_symm_tprod_alpha_beta_beta (h2 : (2 : k) ≠ 0) :
     (symmetricGroupThreeSymCubeEquiv hω h2).symm

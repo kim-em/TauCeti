@@ -7,19 +7,22 @@ module
 
 public import Mathlib.RingTheory.Adjoin.Basic
 import TauCeti.Data.ZMod.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Powers of an element of finite order generating the same algebra
 
-Let `x` be an element of an `R`-algebra with `x ^ n = 1` for some `n ≠ 0`, and suppose that
-`x ^ ℓ` comes from `R`. Then for every `b` prime to `ℓ` the power `x ^ b` generates the same
-`R`-subalgebra as `x`: replacing `ℓ` by `gcd ℓ n`, if `b * u ≡ 1` modulo `ℓ`, then `(x ^ b) ^ u`
-is `x` times a power of `x ^ ℓ`, and the finite order of `x` makes this exact without inverting
-anything.
+Let $`x` be an element of an $`R`-algebra with $`x^n = 1` for some $`n \ne 0`, and suppose that
+$`x^{\mathcal{l}}` comes from $`R`. Then for every $`b` prime to $`\mathcal{l}` the power $`x^b`
+generates the same $`R`-subalgebra as $`x`: replacing $`\mathcal{l}` by $`\gcd \mathcal{l} n`, if
+$`b \cdot u \equiv 1` modulo $`\mathcal{l}`, then $`(x^b)^u` is $`x` times a power of
+$`x^{\mathcal{l}}`, and the finite order of $`x` makes this exact without inverting anything.
 
-For a primitive `mℓ`-th root of unity `ζ` over `K = F(μ_m)` with `ℓ ∣ m`, this says that each power
-`ζ ^ b` with `b` prime to `ℓ` generates `F(μ_{mℓ})` over `K`, which computes its minimal polynomial
-and its norm.
+For a primitive $`m\ell`-th root of unity $`\zeta` over $`K = F(\mu_m)` with $`\mathcal{l} \mid m`,
+this says that each power $`\zeta^b` with $`b` prime to $`\mathcal{l}` generates $`F(\mu_{m\ell})`
+over $`K`, which computes its minimal polynomial and its norm.
 -/
 
 public section
@@ -28,7 +31,7 @@ namespace Algebra
 
 variable {R A : Type*} [CommSemiring R] [Semiring A] [Algebra R A]
 
-/-- The case `ℓ ∣ n` of `Algebra.adjoin_singleton_pow_eq_of_coprime`. -/
+/-- The case $`\mathcal{l} \mid n` of {forward}`Algebra.adjoin_singleton_pow_eq_of_coprime`. -/
 private theorem adjoin_singleton_pow_eq_of_coprime_of_dvd {x : A} {n ℓ b : ℕ} (hn : n ≠ 0)
     (hx : x ^ n = 1) (hℓ : ℓ ∣ n) (hxℓ : x ^ ℓ ∈ Set.range (algebraMap R A)) (hb : b.Coprime ℓ) :
     adjoin R {x ^ b} = adjoin R {x} := by
@@ -56,9 +59,10 @@ private theorem adjoin_singleton_pow_eq_of_coprime_of_dvd {x : A} {n ℓ b : ℕ
     (algebraMap_mem (adjoin R {x ^ b}) (c ^ t))
   rwa [← hxe] at hmem
 
-/-- If `x ^ n = 1` with `n ≠ 0` and `x ^ ℓ` lies in the image of `R`, then every power `x ^ b` with
-`b` prime to `ℓ` generates the same `R`-subalgebra as `x`. The hypothesis `n ≠ 0` is needed: over
-`ℤ`, `x = √2` has `x ^ 2 ∈ ℤ`, but `ℤ[2√2] = ℤ[x ^ 3]` is smaller than `ℤ[√2]`. -/
+/-- If $`x^n = 1` with $`n \ne 0` and $`x^{\mathcal{l}}` lies in the image of {lean}`R`, then every
+power $`x^b` with {lean}`b` prime to {lean}`ℓ` generates the same {lean}`R`-subalgebra as {lean}`x`.
+The hypothesis $`n \ne 0` is needed: over $`\mathbb{Z}`, $`x = \sqrt{2}` has $`x^2 \in \mathbb{Z}`,
+but $`\mathbb{Z}[2\sqrt{2}] = \mathbb{Z}[x^3]` is smaller than $`\mathbb{Z}[\sqrt{2}]`. -/
 theorem adjoin_singleton_pow_eq_of_coprime {x : A} {n ℓ b : ℕ} (hn : n ≠ 0) (hx : x ^ n = 1)
     (hxℓ : x ^ ℓ ∈ Set.range (algebraMap R A)) (hb : b.Coprime ℓ) :
     adjoin R {x ^ b} = adjoin R {x} := by

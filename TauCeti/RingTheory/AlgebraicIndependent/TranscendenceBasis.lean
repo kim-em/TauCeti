@@ -14,44 +14,47 @@ import Mathlib.RingTheory.AlgebraicIndependent.RankAndCardinality
 import TauCeti.Algebra.Field.Subfield.Basic
 import TauCeti.Algebra.MvPolynomial.Eval
 import TauCeti.RingTheory.Localization.FractionRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transcendence bases and transcendence degree in towers
 
-This file records consequences of algebraic independence and Mathlib's transcendence-degree
-tower inequality `lift_trdeg_add_le` for towers of commutative rings, and compares transcendence
-bases of two domains with comparable transcendence degrees. Over a countable commutative ring
-acting faithfully, the transcendence degree of an uncountable domain equals its cardinality. A
-transcendence degree of at least `n` provides `n` algebraically independent elements.
+This file records consequences of algebraic independence and Mathlib's transcendence-degree tower
+inequality {name}`lift_trdeg_add_le` for towers of commutative rings, and compares transcendence
+bases of two domains with comparable transcendence degrees. Over a countable commutative ring acting
+faithfully, the transcendence degree of an uncountable domain equals its cardinality. A
+transcendence degree of at least $`n` provides $`n` algebraically independent elements.
 
 ## Main results
 
-* `RingHom.lift_trdeg_bot_le` and `RingHom.trdeg_bot_le`: a field homomorphism cannot decrease
-  transcendence degree over the prime subfields.
-* `TauCeti.trdeg_eq_of_isAlgebraic_base`: an injective algebraic extension of the base ring
+* {forward}`RingHom.lift_trdeg_bot_le` and {forward}`RingHom.trdeg_bot_le`: a field homomorphism
+  cannot decrease transcendence degree over the prime subfields.
+* {forward}`TauCeti.trdeg_eq_of_isAlgebraic_base`: an injective algebraic extension of the base ring
   preserves transcendence degree in any commutative algebra over the larger base.
-* `TauCeti.lift_trdeg_int_eq_lift_trdeg_rat`: a domain of characteristic zero has the same
-  transcendence degree over `ℤ` as its fraction field over `ℚ`.
-* `TauCeti.isAlgebraic_of_trdeg_le`: if the top ring has finite transcendence degree over the
-  middle ring, at least its transcendence degree over the bottom ring, then the middle ring is
-  algebraic over the bottom ring; `TauCeti.isAlgebraic_of_trdeg_eq_one` is the case of
+* {forward}`TauCeti.lift_trdeg_int_eq_lift_trdeg_rat`: a domain of characteristic zero has the same
+  transcendence degree over $`\mathbb{Z}` as its fraction field over $`\mathbb{Q}`.
+* {forward}`TauCeti.isAlgebraic_of_trdeg_le`: if the top ring has finite transcendence degree over
+  the middle ring, at least its transcendence degree over the bottom ring, then the middle ring is
+  algebraic over the bottom ring; {forward}`TauCeti.isAlgebraic_of_trdeg_eq_one` is the case of
   transcendence degree one.
-* `AlgebraicIndependent.isTranscendenceBasis_of_closure_eq_top`: an algebraically independent
-  family that generates a field together with the image of the coefficients is a transcendence
-  basis.
-* `Transcendental.exists_isTranscendenceBasis_mem`: a transcendental element lies in a
+* {forward}`AlgebraicIndependent.isTranscendenceBasis_of_closure_eq_top`: an algebraically
+  independent family that generates a field together with the image of the coefficients is a
   transcendence basis.
-* `IsTranscendenceBasis.nonempty_embedding_of_lift_trdeg_le`,
-  `IsTranscendenceBasis.nonempty_equiv_of_lift_trdeg_eq`: comparing transcendence degrees of two
-  domains compares the index types of their transcendence bases.
-* `IsTranscendenceBasis.lift_cardinalMk_eq_of_aleph0_lt`: a transcendence basis of an uncountable
-  integral domain over a countable commutative ring has the domain's cardinality.
-* `TauCeti.trdeg_le_cardinalMk`: the transcendence degree of a commutative algebra is at most its
-  cardinality.
-* `TauCeti.trdeg_eq_cardinalMk`: the transcendence degree of an uncountable integral domain over a
-  countable commutative ring acting faithfully is its cardinality.
-* `TauCeti.exists_algebraicIndependent_fin`: an algebra of transcendence degree at least `n`
-  contains an algebraically independent family indexed by `Fin n`.
+* {forward}`Transcendental.exists_isTranscendenceBasis_mem`: a transcendental element lies in a
+  transcendence basis.
+* {forward}`IsTranscendenceBasis.nonempty_embedding_of_lift_trdeg_le`,
+  {forward}`IsTranscendenceBasis.nonempty_equiv_of_lift_trdeg_eq`: comparing transcendence degrees
+  of two domains compares the index types of their transcendence bases.
+* {forward}`IsTranscendenceBasis.lift_cardinalMk_eq_of_aleph0_lt`: a transcendence basis of an
+  uncountable integral domain over a countable commutative ring has the domain's cardinality.
+* {forward}`TauCeti.trdeg_le_cardinalMk`: the transcendence degree of a commutative algebra is at
+  most its cardinality.
+* {forward}`TauCeti.trdeg_eq_cardinalMk`: the transcendence degree of an uncountable integral domain
+  over a countable commutative ring acting faithfully is its cardinality.
+* {forward}`TauCeti.exists_algebraicIndependent_fin`: an algebra of transcendence degree at least
+  $`n` contains an algebraically independent family indexed by {forward_lean}`Fin n`.
 -/
 
 public section
@@ -97,9 +100,10 @@ theorem trdeg_eq_of_isAlgebraic_base
 
 variable [Nontrivial R] [FaithfulSMul R S] [FaithfulSMul S A]
 
-/-- In an injective tower `R → S → A`, if `A` has finite transcendence degree over `S` that is
-at least its transcendence degree over `R`, then `S` is algebraic over `R`. Finiteness allows
-cancellation in the transcendence-degree tower inequality `lift_trdeg_add_le`. -/
+/-- In an injective tower $`R \to S \to A`, if {lean}`A` has finite transcendence degree over
+{lean}`S` that is at least its transcendence degree over {lean}`R`, then {lean}`S` is algebraic over
+{lean}`R`. Finiteness allows cancellation in the transcendence-degree tower inequality
+{name}`lift_trdeg_add_le`. -/
 theorem isAlgebraic_of_trdeg_le (h : Algebra.trdeg R A ≤ Algebra.trdeg S A)
     (hfin : Algebra.trdeg S A < Cardinal.aleph0) : Algebra.IsAlgebraic R S := by
   rw [← trdeg_eq_zero_iff, ← Cardinal.lift_eq_zero.{w}, ← nonpos_iff_eq_zero,
@@ -107,9 +111,9 @@ theorem isAlgebraic_of_trdeg_le (h : Algebra.trdeg R A ≤ Algebra.trdeg S A)
   exact lift_trdeg_add_le.trans (Cardinal.lift_le.mpr h)
 
 omit [FaithfulSMul R S] [FaithfulSMul S A] in
-/-- In a tower `R → S → A`, if `A` has transcendence degree one over both `R` and `S`, then `S` is
-algebraic over `R`. The structure maps are injective because the transcendence degrees are
-nonzero. -/
+/-- In a tower $`R \to S \to A`, if {lean}`A` has transcendence degree one over both {lean}`R` and
+{lean}`S`, then {lean}`S` is algebraic over {lean}`R`. The structure maps are injective because the
+transcendence degrees are nonzero. -/
 theorem isAlgebraic_of_trdeg_eq_one (h : Algebra.trdeg R A = 1) (h' : Algebra.trdeg S A = 1) :
     Algebra.IsAlgebraic R S := by
   have hSA : Function.Injective (algebraMap S A) := by
@@ -125,8 +129,9 @@ theorem isAlgebraic_of_trdeg_eq_one (h : Algebra.trdeg R A = 1) (h' : Algebra.tr
 
 end TauCeti
 
-/-- A domain `A` of characteristic zero has the same transcendence degree over `ℤ` as its fraction
-field `K` over `ℚ`, since `K` is algebraic over `A` and `ℚ` is algebraic over `ℤ`. -/
+/-- A domain {lean}`A` of characteristic zero has the same transcendence degree over $`\mathbb{Z}`
+as its fraction field {lean}`K` over $`\mathbb{Q}`, since {lean}`K` is algebraic over {lean}`A` and
+$`\mathbb{Q}` is algebraic over $`\mathbb{Z}`. -/
 theorem TauCeti.lift_trdeg_int_eq_lift_trdeg_rat (A : Type u) (K : Type v) [CommRing A] [Field K]
     [Algebra A K] [CharZero K] [IsFractionRing A K] :
     Cardinal.lift.{v} (Algebra.trdeg ℤ A) = Cardinal.lift.{u} (Algebra.trdeg ℚ K) := by
@@ -139,13 +144,14 @@ theorem TauCeti.lift_trdeg_int_eq_lift_trdeg_rat (A : Type u) (K : Type v) [Comm
   simpa [trdeg_eq_zero, ← trdeg_eq_of_isAlgebraic_base (R := ℤ) (S := ℚ) (A := K)] using
     lift_trdeg_add_eq ℤ A K
 
-/-- A commutative ring over which some element of `A` is transcendental acts faithfully on `A`. -/
+/-- A commutative ring over which some element of {lean}`A` is transcendental acts faithfully on
+{lean}`A`. -/
 theorem Transcendental.faithfulSMul {R A : Type*} [CommRing R] [Ring A] [Algebra R A] {x : A}
     (hx : Transcendental R x) : FaithfulSMul R A :=
   have : Algebra.Transcendental R A := ⟨⟨x, hx⟩⟩
   (faithfulSMul_iff_algebraMap_injective R A).2 Algebra.injective_of_transcendental
 
-/-- An element transcendental over `R` lies in some transcendence basis over `R`. -/
+/-- An element transcendental over {lean}`R` lies in some transcendence basis over {lean}`R`. -/
 theorem Transcendental.exists_isTranscendenceBasis_mem {R A : Type*} [CommRing R] [CommRing A]
     [Algebra R A] {x : A} (hx : Transcendental R x) :
     ∃ s : Set A, x ∈ s ∧ IsTranscendenceBasis R ((↑) : s → A) := by
@@ -187,8 +193,9 @@ variable {R : Type*} {A : Type u₁} {B : Type u₂} [CommRing R] [Nontrivial R]
   [NoZeroDivisors A] [CommRing B] [NoZeroDivisors B] [Algebra R A] [Algebra R B]
   {ι : Type u₃} {κ : Type u₄} {v : ι → A} {w : κ → B}
 
-/-- If the domain `A` has transcendence degree over `R` at most that of the domain `B`, then the
-index type of a transcendence basis of `A` embeds into that of a transcendence basis of `B`. -/
+/-- If the domain {lean}`A` has transcendence degree over {lean}`R` at most that of the domain
+{lean}`B`, then the index type of a transcendence basis of {lean}`A` embeds into that of a
+transcendence basis of {lean}`B`. -/
 theorem nonempty_embedding_of_lift_trdeg_le (hv : IsTranscendenceBasis R v)
     (hw : IsTranscendenceBasis R w)
     (h : lift.{u₂} (Algebra.trdeg R A) ≤ lift.{u₁} (Algebra.trdeg R B)) : Nonempty (ι ↪ κ) := by
@@ -201,8 +208,8 @@ theorem nonempty_embedding_of_lift_trdeg_le (hv : IsTranscendenceBasis R v)
   rw [lift_lift, lift_lift]
   exact h1.trans_le (h3.trans_eq h2.symm)
 
-/-- If the domains `A` and `B` have the same transcendence degree over `R`, then the index types
-of transcendence bases of `A` and of `B` are in bijection. -/
+/-- If the domains {lean}`A` and {lean}`B` have the same transcendence degree over {lean}`R`, then
+the index types of transcendence bases of {lean}`A` and of {lean}`B` are in bijection. -/
 theorem nonempty_equiv_of_lift_trdeg_eq (hv : IsTranscendenceBasis R v)
     (hw : IsTranscendenceBasis R w)
     (h : lift.{u₂} (Algebra.trdeg R A) = lift.{u₁} (Algebra.trdeg R B)) : Nonempty (ι ≃ κ) := by
@@ -215,10 +222,10 @@ theorem nonempty_equiv_of_lift_trdeg_eq (hv : IsTranscendenceBasis R v)
   rw [lift_lift, lift_lift]
   exact h1.trans (h3.trans h2.symm)
 
-/-- A transcendence basis of an uncountable integral domain `E` over a countable commutative ring
-`R` has the same cardinality as `E`. This generalizes Mathlib's
-`IsAlgClosed.cardinal_eq_cardinal_transcendence_basis_of_aleph0_lt` from algebraically closed
-fields to arbitrary integral domains. -/
+/-- A transcendence basis of an uncountable integral domain {lean}`E` over a countable commutative
+ring {lean}`R` has the same cardinality as {lean}`E`. This generalizes Mathlib's
+{name (scope := "Mathlib.FieldTheory.IsAlgClosed.Classification")}`IsAlgClosed.cardinal_eq_cardinal_transcendence_basis_of_aleph0_lt`
+from algebraically closed fields to arbitrary integral domains. -/
 theorem lift_cardinalMk_eq_of_aleph0_lt {R : Type u} {E : Type v} {ι : Type w} [CommRing R]
     [Countable R] [CommRing E] [IsDomain E] [Algebra R E] {x : ι → E}
     (hx : IsTranscendenceBasis R x) (hE : ℵ₀ < #E) :
@@ -247,16 +254,16 @@ theorem lift_cardinalMk_eq_of_aleph0_lt {R : Type u} {E : Type v} {ι : Type w} 
 
 end IsTranscendenceBasis
 
-/-- The transcendence degree of a commutative `R`-algebra `A` is at most the cardinality of `A`.
-No domain or faithfulness assumption is needed. -/
+/-- The transcendence degree of a commutative {lean}`R`-algebra {lean}`A` is at most the cardinality
+of {lean}`A`. No domain or faithfulness assumption is needed. -/
 theorem TauCeti.trdeg_le_cardinalMk (R A : Type*) [CommRing R] [CommRing A] [Algebra R A] :
     Algebra.trdeg R A ≤ Cardinal.mk A := by
   -- `Algebra.trdeg` is the supremum of the cardinalities of algebraically independent subsets.
   rw [Algebra.trdeg]
   exact ciSup_le' fun s ↦ Cardinal.mk_set_le s.val
 
-/-- The transcendence degree of an uncountable integral domain `E` over a countable commutative
-ring `k` acting faithfully on `E` is the cardinality of `E`. -/
+/-- The transcendence degree of an uncountable integral domain {lean}`E` over a countable
+commutative ring {lean}`k` acting faithfully on {lean}`E` is the cardinality of {lean}`E`. -/
 theorem TauCeti.trdeg_eq_cardinalMk {k : Type*} {E : Type u} [CommRing k] [Countable k]
     [CommRing E] [IsDomain E] [Algebra k E] [FaithfulSMul k E]
     (hE : Cardinal.aleph0 < Cardinal.mk E) :
@@ -267,8 +274,8 @@ theorem TauCeti.trdeg_eq_cardinalMk {k : Type*} {E : Type u} [CommRing k] [Count
   exact Cardinal.lift_inj.1 (ht.lift_cardinalMk_eq_of_aleph0_lt hE)
 
 open Cardinal in
-/-- An algebra whose transcendence degree over `R` is at least `n` contains an algebraically
-independent family over `R` indexed by `Fin n`. -/
+/-- An algebra whose transcendence degree over {lean}`R` is at least {lean}`n` contains an
+algebraically independent family over {lean}`R` indexed by {lean}`Fin n`. -/
 theorem TauCeti.exists_algebraicIndependent_fin {R A : Type*} [CommRing R] [CommRing A]
     [Algebra R A] [FaithfulSMul R A] {n : ℕ} (hn : (n : Cardinal) ≤ Algebra.trdeg R A) :
     ∃ x : Fin n → A, AlgebraicIndependent R x := by

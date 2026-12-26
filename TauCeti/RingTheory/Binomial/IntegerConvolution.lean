@@ -7,6 +7,8 @@ module
 
 public import TauCeti.RingTheory.Binomial.Convolution
 
+set_option doc.verso true
+
 /-!
 # Integer-weighted convolution in additive groups
 

@@ -8,31 +8,37 @@ module
 public import Mathlib.Algebra.Group.Subgroup.Map
 public import TauCeti.Combinatorics.Young.Tableau
 public import TauCeti.GroupTheory.Perm.FiberSubgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The row and column groups of a Young tableau
 
-A `μ`-tableau `t` is the datum a Young symmetrizer is built from: the row symmetrizer sums over
-the permutations of the labels that stay inside their row of `t`, and the column antisymmetrizer
+A $`\mu`-tableau $`t` is the datum a Young symmetrizer is built from: the row symmetrizer sums over
+the permutations of the labels that stay inside their row of $`t`, and the column antisymmetrizer
 sums with signs over those that stay inside their column.
 
-This file defines the two subgroups `YoungTableau.rowSubgroup t` and `YoungTableau.colSubgroup t`
-of `Equiv.Perm (Fin μ.card)` cut out by those conditions, and proves the two facts the symmetrizer
-theory rests on: the row and column groups meet trivially, because a cell is determined by its row
-together with its column; and each of them is the product of the symmetric groups of the rows,
-respectively columns, of `μ`.  It also records the transpositions that the two groups contain:
-swapping two labels of a common row lies in the row group, and swapping two labels of a common
-column lies in the column group, and how relabelling conjugates the row group: after relabelling
-`s` and `t` to a common tableau, `σ` lands in its row group exactly when `σ` carries each row of
-`t` onto the same row of `s`.  Finally it recognises the two extreme shapes: the row group is
-everything exactly when the diagram has at most one row, the column group is everything exactly
-when it has at most one column, and either of those forces the other group to be trivial.  Last,
-transposing a tableau exchanges the two groups, the labels of `tᵗ` being identified with those of
-`t` by `Equiv.permCongrHom` along `finCongr (YoungDiagram.card_transpose μ)`.
+This file defines the two subgroups
+{forward_lean (ns := TauCeti.YoungTableau)}`YoungTableau.rowSubgroup t` and
+{forward_lean (ns := TauCeti.YoungTableau)}`YoungTableau.colSubgroup t` of the permutation group
+{name}`Equiv.Perm` of the $`|\mu|` labels, cut out by those conditions, and proves the two facts the
+symmetrizer theory rests on: the row and column groups meet trivially, because a cell is determined
+by its row together with its column; and each of them is the product of the symmetric groups of the
+rows, respectively columns, of $`\mu`. It also records the transpositions that the two groups
+contain: swapping two labels of a common row lies in the row group, and swapping two labels of a
+common column lies in the column group, and how relabelling conjugates the row group: after
+relabelling $`s` and $`t` to a common tableau, $`\sigma` lands in its row group exactly when
+$`\sigma` carries each row of $`t` onto the same row of $`s`. Finally it recognises the two extreme
+shapes: the row group is everything exactly when the diagram has at most one row, the column group
+is everything exactly when it has at most one column, and either of those forces the other group to
+be trivial. Last, transposing a tableau exchanges the two groups, the labels of $`t^t` being
+identified with those of $`t` by {name}`Equiv.permCongrHom` along
+{forward_lean}`finCongr (YoungDiagram.card_transpose μ)`.
 
 ## References
 
-* [W. Fulton, *Young Tableaux*][fulton1997], Section 7.1.
+* {cite "fulton1997"}[W. Fulton, _Young Tableaux_], Section 7.1.
 -/
 
 public section
@@ -43,13 +49,13 @@ namespace YoungTableau
 
 variable {μ : YoungDiagram}
 
-/-- The **row group** of a `μ`-tableau: the permutations of the labels that keep every label in
-its own row of `t`. -/
+/-- The *row group* of a {lean}`μ`-tableau: the permutations of the labels that keep every label in
+its own row of {lean}`t`. -/
 def rowSubgroup (t : YoungTableau μ) : Subgroup (Equiv.Perm (Fin μ.card)) :=
   fiberSubgroup (rowIndex t)
 
-/-- The **column group** of a `μ`-tableau: the permutations of the labels that keep every label in
-its own column of `t`. -/
+/-- The *column group* of a {lean}`μ`-tableau: the permutations of the labels that keep every label
+in its own column of {lean}`t`. -/
 def colSubgroup (t : YoungTableau μ) : Subgroup (Equiv.Perm (Fin μ.card)) :=
   fiberSubgroup (colIndex t)
 
@@ -63,34 +69,36 @@ theorem mem_colSubgroup {t : YoungTableau μ} {σ : Equiv.Perm (Fin μ.card)} :
     σ ∈ colSubgroup t ↔ ∀ k, colIndex t (σ k) = colIndex t k :=
   mem_fiberSubgroup
 
-/-- The row group of `t` is the group of permutations preserving the fibers of `rowIndex t`. -/
+/-- The row group of {lean}`t` is the group of permutations preserving the fibers of
+{lean}`rowIndex t`. -/
 theorem rowSubgroup_def (t : YoungTableau μ) :
     rowSubgroup t = fiberSubgroup (rowIndex t) := by
   ext σ
   rw [mem_rowSubgroup, mem_fiberSubgroup]
 
-/-- The column group of `t` is the group of permutations preserving the fibers of `colIndex t`. -/
+/-- The column group of {lean}`t` is the group of permutations preserving the fibers of
+{lean}`colIndex t`. -/
 theorem colSubgroup_def (t : YoungTableau μ) :
     colSubgroup t = fiberSubgroup (colIndex t) := by
   ext σ
   rw [mem_colSubgroup, mem_fiberSubgroup]
 
-/-- The transposition of two labels lying in a common row of `t` belongs to the row group. -/
+/-- The transposition of two labels lying in a common row of {lean}`t` belongs to the row group. -/
 theorem swap_mem_rowSubgroup {t : YoungTableau μ} {x y : Fin μ.card}
     (h : rowIndex t x = rowIndex t y) : Equiv.swap x y ∈ rowSubgroup t := by
   rw [rowSubgroup_def]
   exact swap_mem_fiberSubgroup h
 
-/-- The transposition of two labels lying in a common column of `t` belongs to the column
+/-- The transposition of two labels lying in a common column of {lean}`t` belongs to the column
 group. -/
 theorem swap_mem_colSubgroup {t : YoungTableau μ} {x y : Fin μ.card}
     (h : colIndex t x = colIndex t y) : Equiv.swap x y ∈ colSubgroup t := by
   rw [colSubgroup_def]
   exact swap_mem_fiberSubgroup h
 
-/-- **Conjugating the row group by relabellings.** After relabelling `s` and `t` to a common
-tableau `u`, a permutation `σ` of the labels becomes a member of the row group of `u` exactly when
-`σ` carries each row of `t` onto the same row of `s`. -/
+/-- *Conjugating the row group by relabellings.* After relabelling {lean}`s` and {lean}`t` to a
+common tableau {lean}`u`, a permutation {lean}`σ` of the labels becomes a member of the row group of
+{lean}`u` exactly when {lean}`σ` carries each row of {lean}`t` onto the same row of {lean}`s`. -/
 theorem relabelPerm_mul_mul_inv_relabelPerm_mem_rowSubgroup_iff (s t u : YoungTableau μ)
     (σ : Equiv.Perm (Fin μ.card)) :
     relabelPerm s u * σ * (relabelPerm t u)⁻¹ ∈ rowSubgroup u ↔
@@ -102,37 +110,38 @@ theorem relabelPerm_mul_mul_inv_relabelPerm_mem_rowSubgroup_iff (s t u : YoungTa
   · rw [Equiv.Perm.mul_apply, Equiv.Perm.mul_apply, rowIndex_relabelPerm, h, relabelPerm_inv,
       rowIndex_relabelPerm]
 
-/-- The row and column groups of a `μ`-tableau meet only in the identity: a permutation of the
+/-- The row and column groups of a {lean}`μ`-tableau meet only in the identity: a permutation of the
 labels that stays inside the rows and inside the columns fixes every cell. -/
 theorem rowSubgroup_inf_colSubgroup_eq_bot (t : YoungTableau μ) :
     rowSubgroup t ⊓ colSubgroup t = ⊥ := by
   rw [rowSubgroup_def, colSubgroup_def, fiberSubgroup_inf]
   exact fiberSubgroup_eq_bot_of_injective (rowIndex_colIndex_injective t)
 
-/-- The row and column groups of a `μ`-tableau are disjoint subgroups of the symmetric group on
-the labels. -/
+/-- The row and column groups of a {lean}`μ`-tableau are disjoint subgroups of the symmetric group
+on the labels. -/
 theorem disjoint_rowSubgroup_colSubgroup (t : YoungTableau μ) :
     Disjoint (rowSubgroup t) (colSubgroup t) :=
   disjoint_iff.mpr (rowSubgroup_inf_colSubgroup_eq_bot t)
 
-/-- The row group of a `μ`-tableau is the product, over the rows of `μ`, of the symmetric groups
-of the rows.  Rows beyond the last one of `μ` are empty and contribute trivial factors. -/
+/-- The row group of a {lean}`μ`-tableau is the product, over the rows of {lean}`μ`, of the
+symmetric groups of the rows. Rows beyond the last one of {lean}`μ` are empty and contribute trivial
+factors. -/
 def rowSubgroupMulEquiv (t : YoungTableau μ) :
     rowSubgroup t ≃* ∀ i, Equiv.Perm ↥(μ.row i) :=
   (MulEquiv.subgroupCongr (rowSubgroup_def t)).trans <|
     (fiberSubgroupMulEquivPiPerm (rowIndex t)).trans
       (MulEquiv.piCongrRight fun i => (rowFiberEquiv t i).permCongrHom)
 
-/-- The column group of a `μ`-tableau is the product, over the columns of `μ`, of the symmetric
-groups of the columns. -/
+/-- The column group of a {lean}`μ`-tableau is the product, over the columns of {lean}`μ`, of the
+symmetric groups of the columns. -/
 def colSubgroupMulEquiv (t : YoungTableau μ) :
     colSubgroup t ≃* ∀ j, Equiv.Perm ↥(μ.col j) :=
   (MulEquiv.subgroupCongr (colSubgroup_def t)).trans <|
     (fiberSubgroupMulEquivPiPerm (colIndex t)).trans
       (MulEquiv.piCongrRight fun j => (colFiberEquiv t j).permCongrHom)
 
-/-- The `i`-th component of `rowSubgroupMulEquiv t σ` moves the cell carrying the label `k` to the
-cell carrying the label `σ k`. -/
+/-- The {lean}`i`-th component of {lean}`rowSubgroupMulEquiv t σ` moves the cell carrying the label
+{lean}`k` to the cell carrying the label $`\sigma k`. -/
 @[simp]
 theorem rowSubgroupMulEquiv_apply_coe (t : YoungTableau μ) (σ : rowSubgroup t) (i : ℕ)
     (k : {k : Fin μ.card // rowIndex t k = i}) :
@@ -142,8 +151,8 @@ theorem rowSubgroupMulEquiv_apply_coe (t : YoungTableau μ) (σ : rowSubgroup t)
     fiberSubgroupMulEquivPiPerm_trans_piCongrRight_apply, rowFiberEquiv_apply_coe]
   simp only [MulEquiv.subgroupCongr_apply]
 
-/-- The `j`-th component of `colSubgroupMulEquiv t σ` moves the cell carrying the label `k` to the
-cell carrying the label `σ k`. -/
+/-- The {lean}`j`-th component of {lean}`colSubgroupMulEquiv t σ` moves the cell carrying the label
+{lean}`k` to the cell carrying the label $`\sigma k`. -/
 @[simp]
 theorem colSubgroupMulEquiv_apply_coe (t : YoungTableau μ) (σ : colSubgroup t) (j : ℕ)
     (k : {k : Fin μ.card // colIndex t k = j}) :
@@ -153,8 +162,8 @@ theorem colSubgroupMulEquiv_apply_coe (t : YoungTableau μ) (σ : colSubgroup t)
     fiberSubgroupMulEquivPiPerm_trans_piCongrRight_apply, colFiberEquiv_apply_coe]
   simp only [MulEquiv.subgroupCongr_apply]
 
-/-- The permutation of the labels assembled from a family of permutations of the rows of `μ` moves
-each label by the permutation of its own row. -/
+/-- The permutation of the labels assembled from a family of permutations of the rows of {lean}`μ`
+moves each label by the permutation of its own row. -/
 @[simp]
 theorem rowSubgroupMulEquiv_symm_apply (t : YoungTableau μ) (σ : ∀ i, Equiv.Perm ↥(μ.row i))
     (k : Fin μ.card) :
@@ -164,8 +173,8 @@ theorem rowSubgroupMulEquiv_symm_apply (t : YoungTableau μ) (σ : ∀ i, Equiv.
   rw [rowSubgroupMulEquiv, MulEquiv.symm_trans_apply, MulEquiv.subgroupCongr_symm_apply,
     fiberSubgroupMulEquivPiPerm_trans_piCongrRight_symm_apply]
 
-/-- The permutation of the labels assembled from a family of permutations of the columns of `μ`
-moves each label by the permutation of its own column. -/
+/-- The permutation of the labels assembled from a family of permutations of the columns of
+{lean}`μ` moves each label by the permutation of its own column. -/
 @[simp]
 theorem colSubgroupMulEquiv_symm_apply (t : YoungTableau μ) (σ : ∀ j, Equiv.Perm ↥(μ.col j))
     (k : Fin μ.card) :
@@ -178,7 +187,7 @@ theorem colSubgroupMulEquiv_symm_apply (t : YoungTableau μ) (σ : ∀ j, Equiv.
 /-! ### The extreme shapes -/
 
 /-- A diagram whose zeroth column has at most one cell has only one row, so every label of a
-tableau on it lies in row `0`. -/
+tableau on it lies in row $`0`. -/
 theorem rowIndex_eq_zero_of_colLen_le_one (t : YoungTableau μ) (h : μ.colLen 0 ≤ 1)
     (k : Fin μ.card) : rowIndex t k = 0 := by
   have hmem : (t.symm k : ℕ × ℕ) ∈ μ := (YoungDiagram.mem_cells _).mp (t.symm k).property
@@ -189,7 +198,7 @@ theorem rowIndex_eq_zero_of_colLen_le_one (t : YoungTableau μ) (h : μ.colLen 0
   omega
 
 /-- A diagram whose zeroth row has at most one cell has only one column, so every label of a
-tableau on it lies in column `0`. -/
+tableau on it lies in column $`0`. -/
 theorem colIndex_eq_zero_of_rowLen_le_one (t : YoungTableau μ) (h : μ.rowLen 0 ≤ 1)
     (k : Fin μ.card) : colIndex t k = 0 := by
   have hmem : (t.symm k : ℕ × ℕ) ∈ μ := (YoungDiagram.mem_cells _).mp (t.symm k).property
@@ -249,11 +258,11 @@ theorem rowSubgroup_eq_bot_of_colSubgroup_eq_top (t : YoungTableau μ) (h : colS
 
 /-! ## The row and column groups of the transposed tableau -/
 
-/-- A permutation of the labels of `tᵗ` preserves its rows exactly when, read on the labels of
-`t`, it preserves the columns of `t`.
+/-- A permutation of the labels of $`t^t` preserves its rows exactly when, read on the labels of
+{lean}`t`, it preserves the columns of {lean}`t`.
 
-Not a `simp` lemma: `mem_rowSubgroup` and `rowIndex_transpose` already simplify the left-hand side
-to the pointwise condition on the columns of `t`. -/
+Not a {tactic}`simp` lemma: {name}`mem_rowSubgroup` and {name}`rowIndex_transpose` already simplify
+the left-hand side to the pointwise condition on the columns of {lean}`t`. -/
 theorem mem_rowSubgroup_transpose {t : YoungTableau μ} {σ : Equiv.Perm (Fin μ.transpose.card)} :
     σ ∈ rowSubgroup (transpose t) ↔
       (finCongr (YoungDiagram.card_transpose μ)).permCongr σ ∈ colSubgroup t := by
@@ -262,9 +271,9 @@ theorem mem_rowSubgroup_transpose {t : YoungTableau μ} {σ : Equiv.Perm (Fin μ
   exact ⟨fun h k ↦ by simpa using h (Fin.cast (YoungDiagram.card_transpose μ).symm k),
     fun h k ↦ by simpa using h (Fin.cast (YoungDiagram.card_transpose μ) k)⟩
 
-/-- A permutation of the labels of `tᵗ` preserves its columns exactly when, read on the labels of
-`t`, it preserves the rows of `t`. As for `mem_rowSubgroup_transpose`, this is not a `simp`
-lemma. -/
+/-- A permutation of the labels of $`t^t` preserves its columns exactly when, read on the labels of
+{lean}`t`, it preserves the rows of {lean}`t`. As for {name}`mem_rowSubgroup_transpose`, this is not
+a {tactic}`simp` lemma. -/
 theorem mem_colSubgroup_transpose {t : YoungTableau μ} {σ : Equiv.Perm (Fin μ.transpose.card)} :
     σ ∈ colSubgroup (transpose t) ↔
       (finCongr (YoungDiagram.card_transpose μ)).permCongr σ ∈ rowSubgroup t := by
@@ -273,7 +282,7 @@ theorem mem_colSubgroup_transpose {t : YoungTableau μ} {σ : Equiv.Perm (Fin μ
   exact ⟨fun h k ↦ by simpa using h (Fin.cast (YoungDiagram.card_transpose μ).symm k),
     fun h k ↦ by simpa using h (Fin.cast (YoungDiagram.card_transpose μ) k)⟩
 
-/-- **Transposition turns the column group into the row group.** -/
+/-- *Transposition turns the column group into the row group.* -/
 theorem rowSubgroup_transpose (t : YoungTableau μ) :
     rowSubgroup (transpose t) = (colSubgroup t).map
       (finCongr (YoungDiagram.card_transpose μ)).symm.permCongrHom.toMonoidHom := by
@@ -281,7 +290,7 @@ theorem rowSubgroup_transpose (t : YoungTableau μ) :
   rw [mem_rowSubgroup_transpose, Subgroup.mem_map_equiv, Equiv.permCongrHom_symm,
     Equiv.symm_symm, Equiv.permCongrHom_coe]
 
-/-- **Transposition turns the row group into the column group.** -/
+/-- *Transposition turns the row group into the column group.* -/
 theorem colSubgroup_transpose (t : YoungTableau μ) :
     colSubgroup (transpose t) = (rowSubgroup t).map
       (finCongr (YoungDiagram.card_transpose μ)).symm.permCongrHom.toMonoidHom := by

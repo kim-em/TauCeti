@@ -10,41 +10,47 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.SmoothDisc
 public import TauCeti.RepresentationTheory.Tensor.Induction.Naturality.Basic
 public import TauCeti.RepresentationTheory.Tensor.Induction.Smooth
 public import TauCeti.Topology.Algebra.Group.Subgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of discrete tensor induction in the group
 
-Let `φ : G →* G'` be a continuous homomorphism carrying an open finite-index subgroup `U ≤ G`
-into an open finite-index subgroup `U' ≤ G'`, with restriction `ψ : U →* U'`, and inducing an
-equivalence `e : G ⧸ U ≃ G' ⧸ U'`. This file lifts the algebraic comparison
-`Subgroup.tensorInducedMapEquiv` to discrete continuous representations and to smooth discrete
-representations: for a discrete `U'`-module `A`,
+Let $`\varphi`, a monoid homomorphism from $`G` to $`G'`, be a continuous homomorphism carrying an
+open finite-index subgroup $`U \le G` into an open finite-index subgroup $`U' \le G'`, with
+restriction $`\psi`, a monoid homomorphism from $`U` to $`U'`, and inducing an equivalence
+$`e : G / U \simeq G' / U'`. This file lifts the algebraic comparison
+{name}`Subgroup.tensorInducedMapEquiv` to discrete continuous representations and to smooth discrete
+representations: for a discrete $`U'`-module $`A`,
 
-```text
+```
 Ind⊗_U^G (Res_ψ A) ≅ Res_φ (Ind⊗_{U'}^{G'} A),
 ```
 
-where the right-hand side induces along the image transversal `s.map φ e he`. On pure tensors
-the comparison relabels the factors along `e`, and it is natural in `A`.
+where the right-hand side induces along the image transversal
+{name}`Subgroup.LeftTransversal.map` of a transversal $`s` along $`\varphi` and $`e`. On pure
+tensors the comparison relabels the factors along $`e`, and it is natural in $`A`.
 
-The main specialization is inflation. For a normal subgroup `N ≤ U`, tensor induction from
-`U` to `G` of coefficients inflated from the image of `U` in `G ⧸ N` agrees with the inflation of
-tensor induction in the quotient (`TauCeti.DiscreteRep.tensorInducedQuotientIso`,
-`TauCeti.smoothTensorInducedQuotientIso`). This is the coefficient-level input for the
+The main specialization is inflation. For a normal subgroup $`N \le U`, tensor induction from $`U`
+to $`G` of coefficients inflated from the image of $`U` in $`G / N` agrees with the inflation of
+tensor induction in the quotient ({forward}`TauCeti.DiscreteRep.tensorInducedQuotientIso`,
+{forward}`TauCeti.smoothTensorInducedQuotientIso`). This is the coefficient-level input for the
 compatibility of Evens' norm with inflation.
 
 ## Main definitions
 
-* `TauCeti.DiscreteRep.tensorInducedMapIso`: the comparison for discrete continuous
+* {forward}`TauCeti.DiscreteRep.tensorInducedMapIso`: the comparison for discrete continuous
   representations.
-* `TauCeti.DiscreteRep.tensorInducedQuotientIso`: its specialization to a quotient map.
-* `TauCeti.smoothTensorInducedMapIso` and `TauCeti.smoothTensorInducedQuotientIso`: the same
-  comparisons for smooth discrete representations.
+* {forward}`TauCeti.DiscreteRep.tensorInducedQuotientIso`: its specialization to a quotient map.
+* {forward}`TauCeti.smoothTensorInducedMapIso` and
+  {forward}`TauCeti.smoothTensorInducedQuotientIso`: the same comparisons for smooth discrete
+  representations.
 
 ## References
 
-* L. Evens, *A generalization of the transfer map in the cohomology of groups*,
-  *Transactions of the American Mathematical Society* 108 (1963), §§2–3 and §6.
+* L. Evens, _A generalization of the transfer map in the cohomology of groups_,
+  _Transactions of the American Mathematical Society_ 108 (1963), §§2–3 and §6.
 -/
 
 public section
@@ -69,8 +75,8 @@ variable {R : Type u} [CommRing R] [TopologicalSpace R] [DiscreteTopology R]
   {φ : G →* G'} (hφ : Continuous φ) {ψ : U →* U'} (hψ : ∀ u, (ψ u : G') = φ u)
   {e : G ⧸ U ≃ G' ⧸ U'} (he : ∀ g : G, e g = (φ g : G' ⧸ U')) (s : U.LeftTransversal)
 
-/-- Tensor induction of a discrete continuous representation restricted along `ψ` is the
-restriction along `φ` of tensor induction along the image transversal. -/
+/-- Tensor induction of a discrete continuous representation restricted along {lean}`ψ` is the
+restriction along {lean}`φ` of tensor induction along the image transversal. -/
 noncomputable def tensorInducedMapIso (A : DiscreteRep.{u, v, w} R U') :
     tensorInduced U hU s (res ψ (hφ.subgroupHom hψ) A) ≅
       res φ hφ (tensorInduced U' hU' (s.map φ e he) A) where
@@ -93,14 +99,14 @@ theorem tensorInducedMapIso_inv_toLinearMap (A : DiscreteRep.{u, v, w} R U') :
       (Subgroup.tensorInducedMapEquiv φ ψ hψ e he s A.ρ).symm.toLinearEquiv.toLinearMap :=
   (rfl)
 
-/-- On pure tensors, the discrete comparison relabels the factors along `e`. -/
+/-- On pure tensors, the discrete comparison relabels the factors along {lean}`e`. -/
 @[simp] theorem tensorInducedMapIso_hom_apply_tprod (A : DiscreteRep.{u, v, w} R U')
     (m : G ⧸ U → A.V) :
     (tensorInducedMapIso hU hU' hφ hψ he s A).hom.toLinearMap (PiTensorProduct.tprod R m) =
       PiTensorProduct.tprod R fun y ↦ m (e.symm y) :=
   Subgroup.tensorInducedMapEquiv_apply_tprod φ ψ hψ e he s A.ρ m
 
-/-- On pure tensors, the inverse discrete comparison relabels the factors along `e⁻¹`. -/
+/-- On pure tensors, the inverse discrete comparison relabels the factors along $`e^{-1}`. -/
 @[simp] theorem tensorInducedMapIso_inv_apply_tprod (A : DiscreteRep.{u, v, w} R U')
     (m : G' ⧸ U' → A.V) :
     (tensorInducedMapIso hU hU' hφ hψ he s A).inv.toLinearMap (PiTensorProduct.tprod R m) =
@@ -141,9 +147,9 @@ variable {R : Type u} [CommRing R] [TopologicalSpace R] [DiscreteTopology R]
   {U : Subgroup G} (hU : IsOpen (U : Set G)) [U.FiniteIndex]
   {N : Subgroup G} [N.Normal] (hNU : N ≤ U) (s : U.LeftTransversal)
 
-/-- **Discrete tensor induction commutes with inflation.** For a normal subgroup `N ≤ U`,
-tensor induction from `U` to `G` of coefficients inflated from the image of `U` in `G ⧸ N` is
-the inflation of tensor induction from that image to `G ⧸ N`. -/
+/-- *Discrete tensor induction commutes with inflation.* For a normal subgroup $`N \le U`, tensor
+induction from {lean}`U` to {lean}`G` of coefficients inflated from the image of {lean}`U` in
+$`G / N` is the inflation of tensor induction from that image to $`G / N`. -/
 noncomputable def tensorInducedQuotientIso
     (A : DiscreteRep.{u, v, w} R (U.map (QuotientGroup.mk' N))) :
     tensorInduced U hU s
@@ -156,7 +162,7 @@ noncomputable def tensorInducedQuotientIso
   tensorInducedMapIso hU (QuotientGroup.isOpenMap_coe (N := N) U hU) QuotientGroup.continuous_mk
     (MonoidHom.subgroupMap_apply_coe _ U) (QuotientGroup.quotientEquivQuotientMapOfLE_mk hNU) s A
 
-/-- On pure tensors, the discrete inflation comparison relabels a coset of `U` by its image in
+/-- On pure tensors, the discrete inflation comparison relabels a coset of {lean}`U` by its image in
 the quotient. -/
 @[simp] theorem tensorInducedQuotientIso_hom_apply_tprod
     (A : DiscreteRep.{u, v, w} R (U.map (QuotientGroup.mk' N))) (m : G ⧸ U → A.V) :
@@ -168,7 +174,7 @@ the quotient. -/
     (QuotientGroup.quotientEquivQuotientMapOfLE_mk hNU) s A m
 
 /-- On pure tensors, the inverse discrete inflation comparison replaces a quotient coset by its
-preimage coset in `G`. -/
+preimage coset in {lean}`G`. -/
 @[simp] theorem tensorInducedQuotientIso_inv_apply_tprod
     (A : DiscreteRep.{u, v, w} R (U.map (QuotientGroup.mk' N)))
     (m : (G ⧸ N) ⧸ U.map (QuotientGroup.mk' N) → A.V) :
@@ -211,11 +217,11 @@ variable {R : Type u} [CommRing R] [TopologicalSpace R] [DiscreteTopology R]
   {φ : G →* G'} (hφ : Continuous φ) {ψ : U →* U'} (hψ : ∀ u, (ψ u : G') = φ u)
   {e : G ⧸ U ≃ G' ⧸ U'} (he : ∀ g : G, e g = (φ g : G' ⧸ U')) (s : U.LeftTransversal)
 
-/-- Smooth tensor induction of a representation restricted along `ψ` is the restriction along
-`φ` of smooth tensor induction along the image transversal.
+/-- Smooth tensor induction of a representation restricted along {lean}`ψ` is the restriction along
+{lean}`φ` of smooth tensor induction along the image transversal.
 
-The objects are written in the simp-normal form produced by `smoothTensorInductionFunctor_obj`
-and `smoothResFunctor_obj`, so that the pure-tensor computation rules below can be simp
+The objects are written in the simp-normal form produced by {name}`smoothTensorInductionFunctor_obj`
+and {name}`smoothResFunctor_obj`, so that the pure-tensor computation rules below can be simp
 lemmas. -/
 noncomputable def smoothTensorInducedMapIso (A : SmoothDiscreteTopRep.{u, v, w} R U') :
     (toSmoothDiscrete R G).obj
@@ -232,7 +238,7 @@ noncomputable def smoothTensorInducedMapIso (A : SmoothDiscreteTopRep.{u, v, w} 
   (toSmoothDiscrete R G).mapIso
     (DiscreteRep.tensorInducedMapIso hU hU' hφ hψ he s ((ofSmoothDiscrete R U').obj A))
 
-/-- On pure tensors, the smooth comparison relabels the factors along `e`. -/
+/-- On pure tensors, the smooth comparison relabels the factors along {lean}`e`. -/
 @[simp] theorem smoothTensorInducedMapIso_hom_apply_tprod
     (A : SmoothDiscreteTopRep.{u, v, w} R U') (m : G ⧸ U → A.obj.V) :
     (smoothTensorInducedMapIso hU hU' hφ hψ he s A).hom.hom.hom (PiTensorProduct.tprod R m) =
@@ -242,7 +248,7 @@ noncomputable def smoothTensorInducedMapIso (A : SmoothDiscreteTopRep.{u, v, w} 
   DiscreteRep.tensorInducedMapIso_hom_apply_tprod hU hU' hφ hψ he s
     ((ofSmoothDiscrete R U').obj A) m
 
-/-- On pure tensors, the inverse smooth comparison relabels the factors along `e⁻¹`. -/
+/-- On pure tensors, the inverse smooth comparison relabels the factors along $`e^{-1}`. -/
 @[simp] theorem smoothTensorInducedMapIso_inv_apply_tprod
     (A : SmoothDiscreteTopRep.{u, v, w} R U') (m : G' ⧸ U' → A.obj.V) :
     (smoothTensorInducedMapIso hU hU' hφ hψ he s A).inv.hom.hom (PiTensorProduct.tprod R m) =
@@ -280,12 +286,12 @@ variable {R : Type u} [CommRing R] [TopologicalSpace R] [DiscreteTopology R]
   {U : Subgroup G} (hU : IsOpen (U : Set G)) [U.FiniteIndex]
   {N : Subgroup G} [N.Normal] (hNU : N ≤ U) (s : U.LeftTransversal)
 
-/-- **Smooth tensor induction commutes with inflation.** For a normal subgroup `N ≤ U`, smooth
-tensor induction from `U` to `G` of coefficients inflated from the image of `U` in `G ⧸ N` is
-the inflation of smooth tensor induction from that image to `G ⧸ N`.
+/-- *Smooth tensor induction commutes with inflation.* For a normal subgroup $`N \le U`, smooth
+tensor induction from {lean}`U` to {lean}`G` of coefficients inflated from the image of {lean}`U` in
+$`G / N` is the inflation of smooth tensor induction from that image to $`G / N`.
 
-The objects are written in the simp-normal form produced by `smoothTensorInductionFunctor_obj`
-and `smoothResFunctor_obj`. -/
+The objects are written in the simp-normal form produced by {name}`smoothTensorInductionFunctor_obj`
+and {name}`smoothResFunctor_obj`. -/
 noncomputable def smoothTensorInducedQuotientIso
     (A : SmoothDiscreteTopRep.{u, v, w} R (U.map (QuotientGroup.mk' N))) :
     (toSmoothDiscrete R G).obj
@@ -308,8 +314,8 @@ noncomputable def smoothTensorInducedQuotientIso
     (DiscreteRep.tensorInducedQuotientIso hU hNU s
       ((ofSmoothDiscrete R (U.map (QuotientGroup.mk' N))).obj A))
 
-/-- On pure tensors, the smooth inflation comparison relabels a coset of `U` by its image in the
-quotient. -/
+/-- On pure tensors, the smooth inflation comparison relabels a coset of {lean}`U` by its image in
+the quotient. -/
 @[simp] theorem smoothTensorInducedQuotientIso_hom_apply_tprod
     (A : SmoothDiscreteTopRep.{u, v, w} R (U.map (QuotientGroup.mk' N)))
     (m : G ⧸ U → A.obj.V) :
@@ -321,7 +327,7 @@ quotient. -/
     ((ofSmoothDiscrete R (U.map (QuotientGroup.mk' N))).obj A) m
 
 /-- On pure tensors, the inverse smooth inflation comparison replaces a quotient coset by its
-preimage coset in `G`. -/
+preimage coset in {lean}`G`. -/
 @[simp] theorem smoothTensorInducedQuotientIso_inv_apply_tprod
     (A : SmoothDiscreteTopRep.{u, v, w} R (U.map (QuotientGroup.mk' N)))
     (m : (G ⧸ N) ⧸ U.map (QuotientGroup.mk' N) → A.obj.V) :

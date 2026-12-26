@@ -19,12 +19,14 @@ set_option doc.verso true
 # Nonzero-trace hypotheses around a vector on subrepresentations
 
 For a representation $`\rho` of a monoid $`G` on an $`R`-module $`V`, we define
-`Representation.HasNonzeroTraceAround ρ T Y f` requiring $`T` to have nonzero trace on $`Y \sqcap W`
-for every subrepresentation $`W \ni f` with $`Y \sqcap W` finitely generated and $`T`-invariant.
-Assuming `HasNonzeroTraceAround ρ T Y f`, a subrepresentation $`V_0 \ni f` with $`Y \sqcap V_0`
-Noetherian, and $`T`-invariance of the resulting intersection, we deduce that $`T` has nonzero trace
-on `Y ⊓ V₀ ⊓ ⨅ i, (S i).genEigenspace (ev i) (k i)` for any family $`S` of $`\rho`-commuting
-operators with `f ∈ (S i).genEigenspace (ev i) (k i)`.
+{forward}`Representation.HasNonzeroTraceAround` of $`\rho`, $`T`, $`Y`, $`f`, requiring $`T` to
+have nonzero trace on $`Y \sqcap W` for every subrepresentation $`W \ni f` with $`Y \sqcap W`
+finitely generated and $`T`-invariant. Assuming {forward}`Representation.HasNonzeroTraceAround`
+of $`\rho`, $`T`, $`Y`, $`f`, a subrepresentation $`V_0 \ni f` with $`Y \sqcap V_0` Noetherian,
+and $`T`-invariance of the resulting intersection, we deduce that $`T` has nonzero trace on
+$`Y \sqcap V_0 \sqcap \bigcap_i \operatorname{genEigenspace}(S(i), \operatorname{ev}(i), k(i))`
+for any family $`S` of $`\rho`-commuting operators with
+$`f \in \operatorname{genEigenspace}(S(i), \operatorname{ev}(i), k(i))`.
 
 ## Main definitions & results
 
@@ -33,17 +35,19 @@ operators with `f ∈ (S i).genEigenspace (ev i) (k i)`.
   {forward}`Representation.HasNonzeroTraceAround.trace_restrict_ne_zero`: nonzero-trace hypothesis
   around $`f` on $`Y` and its characterizing lemmas.
 * {forward}`Representation.HasNonzeroTraceAround.trace_restrict_inf_iInf_genEigenspace_ne_zero`:
-  assuming `HasNonzeroTraceAround ρ T Y f`, a subrepresentation $`V_0 \ni f` with $`Y \sqcap V_0`
-  Noetherian, and $`T`-invariance of `Y ⊓ V₀ ⊓ ⨅ i, (S i).genEigenspace (ev i) (k i)`, deduces
-  nonzero trace of $`T` on that intersection.
+  assuming {forward}`Representation.HasNonzeroTraceAround` of $`\rho`, $`T`, $`Y`, $`f`, a
+  subrepresentation $`V_0 \ni f` with $`Y \sqcap V_0` Noetherian, and $`T`-invariance of
+  $`Y \sqcap V_0 \sqcap \bigcap_i \operatorname{genEigenspace}(S(i), \operatorname{ev}(i), k(i))`,
+  deduces nonzero trace of $`T` on that intersection.
 
 ## Provenance
 
-Adapted and generalized from `New.HasNonzeroTraceAround` and
-`New.trace_restrict_heckeFamily_ne_zero_of_hasNonzeroTraceAround` in
-`src/Lib/GaloisRep/BaseChange/PrimeDegreeTransfer.lean` of `grh-lean`
-(https://github.com/lsernau/grh-lean at commit `647eeedb4f0aad9f7b0068b7d46818b5e505f4fe`,
-Apache 2.0, Copyright 2026 Anthropic, PBC).
+Adapted and generalized from the source's nonzero-trace-around definition and the source's lemma on
+the nonzero trace of the restricted Hecke family in
+[src/Lib/GaloisRep/BaseChange/PrimeDegreeTransfer.lean](https://github.com/lsernau/grh-lean/blob/647eeedb4f0aad9f7b0068b7d46818b5e505f4fe/src/Lib/GaloisRep/BaseChange/PrimeDegreeTransfer.lean)
+of [grh-lean](https://github.com/lsernau/grh-lean) at commit
+[647eeedb4f0aad9f7b0068b7d46818b5e505f4fe](https://github.com/lsernau/grh-lean/commit/647eeedb4f0aad9f7b0068b7d46818b5e505f4fe)
+(Apache 2.0, Copyright 2026 Anthropic, PBC).
 -/
 
 public section
@@ -83,8 +87,9 @@ theorem HasNonzeroTraceAround.trace_restrict_ne_zero {ρ : Representation R G V}
 
 /-- If {lean}`T` has nonzero trace around {lean}`f` on {lean}`Y`, $`V_0 \ni f` is a
 subrepresentation with $`Y \sqcap V_0` Noetherian, and {lean}`S` is a family of {lean}`ρ`-commuting
-endomorphisms with `f ∈ (S i).genEigenspace (ev i) (k i)`, then {lean}`T` has nonzero trace on
-`Y ⊓ V₀ ⊓ ⨅ i, (S i).genEigenspace (ev i) (k i)` whenever this submodule is {lean}`T`-invariant. -/
+endomorphisms with {lean}`∀ i, f ∈ (S i).genEigenspace (ev i) (k i)`, then {lean}`T` has nonzero
+trace on {lean}`Y ⊓ V₀.toSubmodule ⊓ ⨅ i, (S i).genEigenspace (ev i) (k i)` whenever this submodule
+is {lean}`T`-invariant. -/
 theorem HasNonzeroTraceAround.trace_restrict_inf_iInf_genEigenspace_ne_zero
     {ρ : Representation R G V} {T : Module.End R V} {Y : Submodule R V} {f : V}
     (h_trace : ρ.HasNonzeroTraceAround T Y f) {V₀ : Subrepresentation ρ} (hf₀ : f ∈ V₀)

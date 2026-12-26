@@ -10,17 +10,19 @@ public import TauCeti.RingTheory.AdicCompletion.Exactness
 public import TauCeti.RingTheory.AdicCompletion.Nilpotent
 public import TauCeti.RingTheory.AdicCompletion.Regular.Basic
 
+set_option doc.verso true
+
 /-!
 # Parameter-power torsion and principal-adic completion
 
-Let `T` be the submodule of elements killed by a power of `r` in an `R`-module `M`.
-If `T` is complete for `(r)`, the canonical map to the completion identifies `T` with the
-parameter-power torsion of the completion of `M`. In particular this holds when a single
-power of `r` kills `T`, and hence when `M` is Noetherian. Neither completeness of `R` nor
-separatedness of `M` is required.
+Let $`T` be the submodule of elements killed by a power of $`r` in an $`R`-module $`M`.
+If $`T` is complete for $`(r)`, the canonical map to the completion identifies $`T` with the
+parameter-power torsion of the completion of $`M`. In particular this holds when a single
+power of $`r` kills $`T`, and hence when $`M` is Noetherian. Neither completeness of $`R` nor
+separatedness of $`M` is required.
 
-The quotient `M / T` is `r`-torsion-free, so its completion is also `r`-torsion-free.
-Exactness of completion of `0 → T → M → M / T → 0` then identifies all the torsion in the
+The quotient $`M / T` is $`r`-torsion-free, so its completion is also $`r`-torsion-free.
+Exactness of completion of $`0 \to T \to M \to M / T \to 0` then identifies all the torsion in the
 completed module. This permits removing bounded parameter-power torsion in comparisons of
 ordinary completions with formal sections.
 
@@ -28,7 +30,7 @@ ordinary completions with formal sections.
 
 * The Stacks Project, Lemma 52.3.2 (0BLD), cohomology and completion with stabilized
   parameter-power torsion, and Lemma 52.12.7 (0EII), formal sections.
-* The completion construction used here is Mathlib's `AdicCompletion`, by Kenny Lau,
+* The completion construction used here is Mathlib's {name}`AdicCompletion`, by Kenny Lau,
   Judith Ludwig, Christian Merten, and Jiedong Jiang.
 -/
 
@@ -63,7 +65,7 @@ namespace AdicCompletion
 
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] (r : R)
 
-/-- If the parameter-power torsion of `M` is already complete, completion induces a
+/-- If the parameter-power torsion of {lean}`M` is already complete, completion induces a
 bijection on parameter-power torsion. The map is the restriction of the canonical completion
 map, not an unspecified identification. -/
 theorem primaryComponent_map_of_bijective_of_isAdicComplete
@@ -110,7 +112,7 @@ theorem primaryComponent_map_of_bijective_of_pow_smul_eq_bot {k : ℕ}
 
 /-- If the parameter-power torsion is complete, principal-adic completion identifies it with
 the torsion of the completion. In particular this applies when the torsion submodule is finite.
-The underlying map is induced by `AdicCompletion.of`. -/
+The underlying map is induced by {name}`AdicCompletion.of`. -/
 noncomputable def primaryComponentEquiv
     [IsAdicComplete (Ideal.span {r}) ((Ideal.span {r}).primaryComponent M)] :
     (Ideal.span {r}).primaryComponent M ≃ₗ[R]

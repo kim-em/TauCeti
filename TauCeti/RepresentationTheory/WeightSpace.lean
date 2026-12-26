@@ -19,91 +19,108 @@ import TauCeti.LinearAlgebra.Trace.Exact
 import TauCeti.RepresentationTheory.Coset
 import TauCeti.RepresentationTheory.Intertwining.Transport
 import TauCeti.RepresentationTheory.Subrepresentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The subspace on which a representation acts through a character
 
-For a representation `ρ` of a monoid `G` on `V` and a character `c : G →* k`, the vectors `v` with
-`ρ g v = c g • v` for every `g` form a `G`-stable submodule `ρ.weightSpace c`; over a ring it is
-the intersection of the eigenspaces of the `ρ g` for the eigenvalues `c g`. For a group `G` and
-`c = 1` it is the subspace of invariants. Restricting `ρ` to a subgroup `K` gives the level spaces
-`Representation.weightSpace (ρ.comp K.subtype) χ` of the theory of Hecke operators.
-The name follows Mathlib's `LieModule.weightSpace`, the same intersection of eigenspaces for a Lie
-module. `TauCeti.weightSpace` is the analogous space for the diagonal torus of a representation of
-`GL n k`, indexed by integer weights.
+For a representation $`\rho` of a monoid $`G` on $`V` and a character $`c \colon G \to k` (a
+{name}`MonoidHom`), the vectors $`v` with $`\rho g v = c g \cdot v` for every $`g` form a
+$`G`-stable submodule, the weight space {name}`Representation.weightSpace` of $`\rho` at $`c`;
+over a ring it is the intersection of the eigenspaces of the $`\rho g` for the eigenvalues $`c(g)`.
+For a group $`G` and $`c = 1` it is the subspace of invariants. Restricting $`\rho` to a subgroup
+$`K` gives the level spaces, the weight spaces of $`\rho` restricted to $`K` at a character
+$`\chi`, of the theory of Hecke operators. The name follows Mathlib's
+{name (scope := "Mathlib.Algebra.Lie.Weights.Basic")}`LieModule.weightSpace`, the same intersection
+of eigenspaces for a Lie module.
+{name (scope := "TauCeti.RepresentationTheory.ClassicalGroups.Weight.Basic")}`TauCeti.weightSpace`
+is the analogous space for the diagonal torus of a representation of $`\operatorname{GL}(n, k)`,
+indexed by integer weights.
 
-Over a field, with `V` finite-dimensional, the trace of `ρ g` splits along this subspace as
-`dim (ρ.weightSpace c) * c g` plus the trace of the induced action on the quotient.
+Over a field, with $`V` finite-dimensional, the trace of $`\rho g` splits along this subspace as the
+dimension of the weight space of $`\rho` at $`c` (see {forward}`Representation.weightSpace`) times
+$`c(g)` plus the trace of the induced action on the quotient.
 
-Let `red : G →* Q` be a reduction homomorphism, `H ≤ Q` a subgroup, and `χ` a scalar
-character of `H`. The weight space for the restriction to `red⁻¹(H)` and the pullback of `χ`
-consists of the vectors on which each element above `H` acts by the character of its reduction.
+Let $`\operatorname{red}`, a monoid homomorphism from $`G` to $`Q`, be a reduction homomorphism,
+$`H \le Q` a subgroup, and $`\chi` a scalar character of $`H`. The weight space for the restriction
+to $`\operatorname{red}^{-1}(H)` and the pullback of $`\chi` consists of the vectors on which each
+element above $`H` acts by the character of its reduction.
 
-If inverse conjugation by an element of `Q` preserves `H` and `χ`, every lift induces the same
+If inverse conjugation by an element of $`Q` preserves $`H` and $`\chi`, every lift induces the same
 endomorphism of this weight space. A monoid mapping into these elements acts on the weight space
-provided each element of its image lifts through `red`. The resulting representation is
-`Representation.weightSpaceLift`.
+provided each element of its image lifts through $`\operatorname{red}`. The resulting representation
+is {forward}`Representation.weightSpaceLift`.
 
 ## Main definitions
 
-* `Representation.weightSpace ρ c`: the vectors on which `G` acts through `c`.
-* `Representation.weightSpaceLift`: the action by lifts on the pulled-back weight space.
-* `Representation.quotientToKerInvariants`: the quotient representation on kernel invariants induced
-  by a surjective homomorphism from a subgroup.
+* {name}`Representation.weightSpace` of $`\rho` at $`c`: the vectors on which $`G` acts through
+  $`c`.
+* {forward}`Representation.weightSpaceLift`: the action by lifts on the pulled-back weight space.
+* {forward}`Representation.quotientToKerInvariants`: the quotient representation on kernel
+  invariants induced by a surjective homomorphism from a subgroup.
 
 ## Main results
 
-* `Representation.mem_weightSpace`: membership is the equation `ρ g v = c g • v` for every `g`.
-* `Representation.weightSpace_eq_iInf_eigenspace`: over a ring, `ρ.weightSpace c` is the
-  intersection of the eigenspaces of the `ρ g` for the eigenvalues `c g`.
-* `Representation.weightSpace_one`: for a group `G`, the trivial character cuts out the invariants.
-* `Representation.weightSpace_le_comap`: `ρ.weightSpace c` is `G`-stable.
-* `Representation.weightSpace_prod`, `Representation.mem_weightSpace_directSum`: the weight space
-  of a product or a direct sum is computed componentwise.
-* `Representation.Equiv.apply_mem_weightSpace_iff`: an equivalence of representations preserves
-  and reflects weight vectors.
-* `Representation.map_mem_weightSpace_of_commute`: a linear map commuting with every `ρ g`
-  preserves `ρ.weightSpace c`.
-* `Representation.weightSpace_comp_map_subtype`: the weight space of `ρ` restricted to `K.map f`
-  equals the weight space of `ρ.comp f` restricted to `K`.
-* `Representation.mem_weightSpace_comp_subtype_one_iff`: a vector is fixed by a submonoid `K`
-  if and only if every element of `K` fixes it.
-* `Representation.weightSpace_le_weightSpace_comp_of_le_comap`: if `L₀ ≤ L.comap a`, then the
-  weight space of `ρ` on `L` for `χ` embeds into that of `ρ.comp a` on `L₀` for the pullback of
-  `χ`.
-* `Subrepresentation.mem_weightSpace_toRepresentation_iff`: a vector of a subrepresentation lies
-  in a restricted weight space if and only if its ambient coercion does.
-* `Subrepresentation.weightSpaceInclusion`, `Subrepresentation.coe_weightSpaceInclusion`,
-  `Subrepresentation.weightSpaceInclusion_injective`: the canonical injective linear inclusion
-  from a subrepresentation's restricted weight space into the ambient restricted weight space.
-* `Subrepresentation.isNoetherian_weightSpace_toRepresentation`,
-  `Subrepresentation.isNoetherian_invariants_toRepresentation`: restricted weight spaces and
-  invariants of a subrepresentation are noetherian whenever the ambient ones are.
-* `Representation.weightSpace_comp_toSubmonoid_subtype`: restricting to `K.toSubmonoid` gives
-  the same weight space as restricting to `K`.
-* `Representation.mem_weightSpace_comp_subgroup_subtype_one_iff`: a vector is fixed by a subgroup
-  `K` if and only if every element of `K` fixes it.
-* `Representation.weightSpace_eq_inf_of_retraction`: for a retraction `r ∘ a = id` with
-  `L₀ ≤ L.comap a` and `L ≤ L₀.comap r`, `V^L = V^{L₀} ⊓ V^{r.ker ⊓ L}`.
-* `Representation.trace_eq_finrank_weightSpace_mul_add`: the splitting of the trace.
-* `Representation.mem_weightSpace_comp_subgroupComap_iff`: membership in the
+* {forward}`Representation.mem_weightSpace`: membership is the equation $`\rho g v = c g \cdot v`
+  for every $`g`.
+* {forward}`Representation.weightSpace_eq_iInf_eigenspace`: over a ring, the weight space of
+  $`\rho` at $`c` is the intersection of the eigenspaces of the $`\rho g` for the eigenvalues
+  $`c(g)`.
+* {forward}`Representation.weightSpace_one`: for a group $`G`, the trivial character cuts out the
+  invariants.
+* {forward}`Representation.weightSpace_le_comap`: the weight space of $`\rho` at $`c` is
+  $`G`-stable.
+* {forward}`Representation.weightSpace_prod`, {forward}`Representation.mem_weightSpace_directSum`:
+  the weight space of a product or a direct sum is computed componentwise.
+* {forward}`Representation.Equiv.apply_mem_weightSpace_iff`: an equivalence of representations
+  preserves and reflects weight vectors.
+* {forward}`Representation.map_mem_weightSpace_of_commute`: a linear map commuting with every
+  $`\rho g` preserves the weight space of $`\rho` at $`c`.
+* {forward}`Representation.weightSpace_comp_map_subtype`: the weight space of $`\rho` restricted to
+  the image of $`K` under $`f` ({name}`Submonoid.map`) equals the weight space of $`\rho \circ f`
+  restricted to $`K`.
+* {forward}`Representation.mem_weightSpace_comp_subtype_one_iff`: a vector is fixed by a submonoid
+  $`K` if and only if every element of $`K` fixes it.
+* {forward}`Representation.weightSpace_le_weightSpace_comp_of_le_comap`: if
+  $`L_0 \le \operatorname{comap}(a, L)`, then the weight space of $`\rho` on $`L` for $`\chi` embeds
+  into that of $`\rho \circ a` on $`L_0` for the pullback of $`\chi`.
+* {forward}`Subrepresentation.mem_weightSpace_toRepresentation_iff`: a vector of a subrepresentation
+  lies in a restricted weight space if and only if its ambient coercion does.
+* {forward}`Subrepresentation.weightSpaceInclusion`,
+  {forward}`Subrepresentation.coe_weightSpaceInclusion`,
+  {forward}`Subrepresentation.weightSpaceInclusion_injective`: the canonical injective linear
+  inclusion from a subrepresentation's restricted weight space into the ambient restricted weight
+  space.
+* {forward}`Subrepresentation.isNoetherian_weightSpace_toRepresentation`,
+  {forward}`Subrepresentation.isNoetherian_invariants_toRepresentation`: restricted weight spaces
+  and invariants of a subrepresentation are noetherian whenever the ambient ones are.
+* {forward}`Representation.weightSpace_comp_toSubmonoid_subtype`: restricting to
+  {name}`Subgroup.toSubmonoid` of $`K` gives the same weight space as restricting to $`K`.
+* {forward}`Representation.mem_weightSpace_comp_subgroup_subtype_one_iff`: a vector is fixed by a
+  subgroup $`K` if and only if every element of $`K` fixes it.
+* {forward}`Representation.weightSpace_eq_inf_of_retraction`: for a retraction $`r \circ a = id`
+  with $`L_0 \le \operatorname{comap}(a, L)` and $`L \le \operatorname{comap}(r, L_0)`,
+  $`V^L = V^{L_0} \sqcap V^{\ker(r) \sqcap L}`.
+* {forward}`Representation.trace_eq_finrank_weightSpace_mul_add`: the splitting of the trace.
+* {forward}`Representation.mem_weightSpace_comp_subgroupComap_iff`: membership in the
   pulled-back weight space in terms of arbitrary lifts.
 
 ## References
 
-The lift action and its two supporting lemmas generalize `New.levelRep`,
-`New.apply_liftResidue_eq`, and `New.map_liftResidue_mem_levelSpace` in the `rh-new`
-development (`src/Lib/Adelic/Unitary/CongruenceLevels.lean`).
-`Representation.weightSpace_eq_inf_of_retraction` is adapted and generalized from the retraction
-splitting in `New.isCommutingHeckeFamily_of_isLocalRetraction` in
-`src/Lib/GaloisRep/BaseChange/CommutingHeckeFamilies.lean` of `grh-lean`
-(https://github.com/lsernau/grh-lean at commit `647eeedb4f0aad9f7b0068b7d46818b5e505f4fe`,
-Apache 2.0, Copyright 2026 Anthropic, PBC).
-`Representation.quotientToKerInvariants` and its supporting lemmas adapt the quotient representation
-in `New.exists_representation_heckeFun_inflateConj`
-(`src/Lib/GaloisRep/BaseChange/ShintaniLift.lean` of `grh-lean`,
-https://github.com/lsernau/grh-lean, commit `647eeedb4f0aad9f7b0068b7d46818b5e505f4fe`,
-Apache 2.0, Copyright 2026 Anthropic, PBC).
+The lift action and its two supporting lemmas generalize the source's level representation, the
+source's lemma on applying lifts of residues, and the source's lemma that lifts of residues preserve
+level spaces in the rh-new development (src/Lib/Adelic/Unitary/CongruenceLevels.lean).
+{forward}`Representation.weightSpace_eq_inf_of_retraction` is adapted and generalized from the
+retraction splitting in the source's commuting Hecke family lemma for local retractions in
+src/Lib/GaloisRep/BaseChange/CommutingHeckeFamilies.lean of grh-lean
+(https://github.com/lsernau/grh-lean at commit 647eeedb4f0aad9f7b0068b7d46818b5e505f4fe, Apache 2.0,
+Copyright 2026 Anthropic, PBC). {forward}`Representation.quotientToKerInvariants` and its supporting
+lemmas adapt the quotient representation in the source's existence lemma for the inflated conjugate
+representation (src/Lib/GaloisRep/BaseChange/ShintaniLift.lean of grh-lean,
+https://github.com/lsernau/grh-lean, commit 647eeedb4f0aad9f7b0068b7d46818b5e505f4fe, Apache 2.0,
+Copyright 2026 Anthropic, PBC).
 -/
 
 public section
@@ -116,7 +133,7 @@ section Basic
 
 variable {k G V : Type*} [CommSemiring k] [Monoid G] [AddCommMonoid V] [Module k V]
 
-/-- The vectors on which the representation `ρ` acts through the character `c`. -/
+/-- The vectors on which the representation {lean}`ρ` acts through the character {lean}`c`. -/
 def weightSpace (ρ : Representation k G V) (c : G →* k) : Submodule k V :=
   ⨅ g, (ρ g).eqLocus (c g • LinearMap.id)
 
@@ -126,16 +143,16 @@ theorem mem_weightSpace {ρ : Representation k G V} {c : G →* k} {v : V} :
     v ∈ ρ.weightSpace c ↔ ∀ g, ρ g v = c g • v := by
   simp [weightSpace]
 
-/-- Over a ring, `ρ.weightSpace c` is the intersection of the eigenspaces of the `ρ g` for the
-eigenvalues `c g`. -/
+/-- Over a ring, {lean}`ρ.weightSpace c` is the intersection of the eigenspaces of the $`\rho g` for
+the eigenvalues $`c(g)`. -/
 theorem weightSpace_eq_iInf_eigenspace {k V : Type*} [CommRing k] [AddCommGroup V] [Module k V]
     (ρ : Representation k G V) (c : G →* k) :
     ρ.weightSpace c = ⨅ g, Module.End.eigenspace (ρ g) (c g) := by
   ext
   simp
 
-/-- For a group, the subspace on which `ρ` acts through the trivial character is the subspace of
-invariants. -/
+/-- For a group, the subspace on which {lean}`ρ` acts through the trivial character is the subspace
+of invariants. -/
 @[simp]
 theorem weightSpace_one {k G V : Type*} [CommRing k] [Group G] [AddCommGroup V] [Module k V]
     (ρ : Representation k G V) :
@@ -143,7 +160,7 @@ theorem weightSpace_one {k G V : Type*} [CommRing k] [Group G] [AddCommGroup V] 
   ext
   simp
 
-/-- The subspace on which `ρ` acts through a character is `G`-stable. -/
+/-- The subspace on which {lean}`ρ` acts through a character is {lean}`G`-stable. -/
 theorem weightSpace_le_comap (ρ : Representation k G V) (c : G →* k) (h : G) :
     ρ.weightSpace c ≤ (ρ.weightSpace c).comap (ρ h) := by
   intro v hv
@@ -152,7 +169,8 @@ theorem weightSpace_le_comap (ρ : Representation k G V) (c : G →* k) (h : G) 
   intro g
   rw [← mul_apply_eq_comp, ← map_mul, hv, hv, map_mul, mul_smul]
 
-/-- The vectors of a product on which `G` acts through `c` are the pairs of such vectors. -/
+/-- The vectors of a product on which {lean}`G` acts through {lean}`c` are the pairs of such
+vectors. -/
 @[simp]
 theorem weightSpace_prod {W : Type*} [AddCommMonoid W] [Module k W] (ρ : Representation k G V)
     (σ : Representation k G W) (c : G →* k) :
@@ -160,8 +178,8 @@ theorem weightSpace_prod {W : Type*} [AddCommMonoid W] [Module k W] (ρ : Repres
   ext ⟨v, w⟩
   simp [Prod.ext_iff, forall_and]
 
-/-- A vector of a direct sum lies in the subspace on which `G` acts through `c` exactly when each
-of its components does. -/
+/-- A vector of a direct sum lies in the subspace on which {lean}`G` acts through {lean}`c` exactly
+when each of its components does. -/
 theorem mem_weightSpace_directSum {ι : Type*} {W : ι → Type*} [∀ i, AddCommMonoid (W i)]
     [∀ i, Module k (W i)] (ρ : ∀ i, Representation k G (W i)) {c : G →* k}
     {x : DirectSum ι W} :
@@ -170,8 +188,8 @@ theorem mem_weightSpace_directSum {ι : Type*} {W : ι → Type*} [∀ i, AddCom
     DirectSum.smul_apply]
   exact forall_comm
 
-/-- An equivalence of representations carries a vector on which `G` acts through `c` to a vector
-on which `G` acts through `c`, and only such vectors. -/
+/-- An equivalence of representations carries a vector on which {lean}`G` acts through {lean}`c` to
+a vector on which {lean}`G` acts through {lean}`c`, and only such vectors. -/
 theorem Equiv.apply_mem_weightSpace_iff {W : Type*} [AddCommMonoid W] [Module k W]
     {ρ : Representation k G V} {σ : Representation k G W} (e : ρ.Equiv σ) {c : G →* k} {v : V} :
     e v ∈ σ.weightSpace c ↔ v ∈ ρ.weightSpace c := by
@@ -181,13 +199,14 @@ theorem Equiv.apply_mem_weightSpace_iff {W : Type*} [AddCommMonoid W] [Module k 
     (IntertwiningMap.isIntertwining ρ σ e.toIntertwiningMap g v).symm
   rw [h, ← map_smul, (EquivLike.injective e).eq_iff]
 
-/-- A linear map commuting with every `ρ g` preserves the subspace on which `ρ` acts through `c`. -/
+/-- A linear map commuting with every $`\rho g` preserves the subspace on which {lean}`ρ` acts
+through {lean}`c`. -/
 theorem map_mem_weightSpace_of_commute {ρ : Representation k G V} {c : G →* k} {v : V}
     {a : Module.End k V} (hv : v ∈ ρ.weightSpace c) (h_comm : ∀ g, Commute (ρ g) a) :
     a v ∈ ρ.weightSpace c := mem_weightSpace.mpr fun g ↦ by
   rw [(h_comm g).apply_apply, mem_weightSpace.mp hv g, map_smul]
 
-/-- The trace of `ρ g` splits along the vectors on which `G` acts through `c`. -/
+/-- The trace of {lean}`ρ g` splits along the vectors on which {lean}`G` acts through {lean}`c`. -/
 theorem trace_eq_finrank_weightSpace_mul_add {F V : Type*} [Field F] [AddCommGroup V]
     [Module F V]
     [FiniteDimensional F V] (ρ : Representation F G V) (c : G →* F) (g : G) :
@@ -202,8 +221,9 @@ theorem trace_eq_finrank_weightSpace_mul_add {F V : Type*} [Field F] [AddCommGro
     (fQ := ρ.quotient _ (weightSpace_le_comap ρ c) g) (by ext; simp) (by ext; simp), hres,
     map_smul, LinearMap.trace_id, smul_eq_mul, mul_comm]
 
-/-- For a monoid homomorphism `f : H →* G` and a submonoid `K` of `H`, the weight space of `ρ`
-restricted to `K.map f` equals the weight space of `ρ.comp f` restricted to `K`. -/
+/-- For a monoid homomorphism {lean}`f : H →* G` and a submonoid {lean}`K` of {lean}`H`, the weight
+space of {lean}`ρ` restricted to {lean}`K.map f` equals the weight space of {lean}`ρ.comp f`
+restricted to {lean}`K`. -/
 theorem weightSpace_comp_map_subtype {H : Type*} [Monoid H] (ρ : Representation k G V)
     (c : G →* k) (f : H →* G) (K : Submonoid H) :
     weightSpace (ρ.comp (K.map f).subtype) (c.comp (K.map f).subtype) =
@@ -213,23 +233,25 @@ theorem weightSpace_comp_map_subtype {H : Type*} [Monoid H] (ρ : Representation
     Submonoid.mem_map]
   exact ⟨fun h x hx ↦ h (f x) ⟨x, hx, rfl⟩, fun h _ ⟨x, hx, hfx⟩ ↦ hfx ▸ h x hx⟩
 
-/-- For a monoid homomorphism `f : H →* G` and a submonoid `K` of `H`, the `K.map f`-fixed vectors
-of `ρ` coincide with the `K`-fixed vectors of `ρ.comp f`. -/
+/-- For a monoid homomorphism {lean}`f : H →* G` and a submonoid {lean}`K` of {lean}`H`, the
+{lean}`K.map f`-fixed vectors of {lean}`ρ` coincide with the {lean}`K`-fixed vectors of
+{lean}`ρ.comp f`. -/
 @[simp]
 theorem weightSpace_comp_map_subtype_one {H : Type*} [Monoid H] (ρ : Representation k G V)
     (f : H →* G) (K : Submonoid H) :
     weightSpace (ρ.comp (K.map f).subtype) 1 = weightSpace ((ρ.comp f).comp K.subtype) 1 := by
   simpa only [MonoidHom.one_comp] using weightSpace_comp_map_subtype ρ 1 f K
 
-/-- A vector is fixed by a submonoid `K` if and only if every element of `K` fixes it. -/
+/-- A vector is fixed by a submonoid {lean}`K` if and only if every element of {lean}`K` fixes it.
+-/
 theorem mem_weightSpace_comp_subtype_one_iff {ρ : Representation k G V} {K : Submonoid G}
     {v : V} :
     v ∈ weightSpace (ρ.comp K.subtype) 1 ↔ ∀ g ∈ K, ρ g v = v := by
   simp [mem_weightSpace]
 
-/-- A vector of a subrepresentation `S` lies in the weight space of the restricted representation
-`S.toRepresentation.comp f` for a character `c` if and only if its coercion to the ambient
-module lies in the weight space of `ρ.comp f` for `c`. -/
+/-- A vector of a subrepresentation {lean}`S` lies in the weight space of the restricted
+representation {lean}`S.toRepresentation.comp f` for a character {lean}`c` if and only if its
+coercion to the ambient module lies in the weight space of {lean}`ρ.comp f` for {lean}`c`. -/
 theorem _root_.Subrepresentation.mem_weightSpace_toRepresentation_iff {H : Type*} [Monoid H]
     {ρ : Representation k G V} {S : Subrepresentation ρ} {f : H →* G} {c : H →* k}
     {x : S.toSubmodule} :
@@ -245,7 +267,8 @@ def _root_.Subrepresentation.weightSpaceInclusion {H : Type*} [Monoid H]
   LinearMap.restrict S.toSubmodule.subtype fun _ hx ↦
     Subrepresentation.mem_weightSpace_toRepresentation_iff.mp hx
 
-/-- Applying `Subrepresentation.weightSpaceInclusion` forgets the subrepresentation membership. -/
+/-- Applying {name}`Subrepresentation.weightSpaceInclusion` forgets the subrepresentation
+membership. -/
 @[simp]
 theorem _root_.Subrepresentation.coe_weightSpaceInclusion {H : Type*} [Monoid H]
     {ρ : Representation k G V} (S : Subrepresentation ρ) (f : H →* G) (c : H →* k)
@@ -280,8 +303,9 @@ instance _root_.Subrepresentation.isNoetherian_invariants_toRepresentation {k G 
   rw [← weightSpace_one] at *
   infer_instance
 
-/-- If `L₀ ≤ L.comap a`, then every vector on which `L` acts through `χ` is acted on by `L₀`
-(via `ρ.comp a`) through the pullback character `χ` restricted along `a`. -/
+/-- If {lean}`L₀ ≤ L.comap a`, then every vector on which {lean}`L` acts through {lean}`χ` is acted
+on by {lean}`L₀` (via {lean}`ρ.comp a`) through the pullback character {lean}`χ` restricted along
+{lean}`a`. -/
 theorem weightSpace_le_weightSpace_comp_of_le_comap {H : Type*} [Monoid H]
     (ρ : Representation k G V) {a : H →* G} {L : Submonoid G} {L₀ : Submonoid H}
     (hL₀ : L₀ ≤ L.comap a) (χ : L →* k) :
@@ -298,8 +322,8 @@ section Subgroup
 
 variable {k G V : Type*} [CommSemiring k] [Group G] [AddCommMonoid V] [Module k V]
 
-/-- For a subgroup `K`, restricting a representation and a character to `K.toSubmonoid` gives
-the same weight space as restricting them to `K`. -/
+/-- For a subgroup {lean}`K`, restricting a representation and a character to {lean}`K.toSubmonoid`
+gives the same weight space as restricting them to {lean}`K`. -/
 theorem weightSpace_comp_toSubmonoid_subtype (ρ : Representation k G V) (c : G →* k)
     (K : Subgroup G) :
     weightSpace (ρ.comp K.toSubmonoid.subtype) (c.comp K.toSubmonoid.subtype) =
@@ -308,22 +332,23 @@ theorem weightSpace_comp_toSubmonoid_subtype (ρ : Representation k G V) (c : G 
   simp only [mem_weightSpace, MonoidHom.comp_apply, Submonoid.coe_subtype, Subgroup.coe_subtype,
     Subtype.forall, Subgroup.mem_toSubmonoid]
 
-/-- For a subgroup `K`, the `K.toSubmonoid`-fixed vectors coincide with the `K`-fixed vectors. -/
+/-- For a subgroup {lean}`K`, the {lean}`K.toSubmonoid`-fixed vectors coincide with the
+{lean}`K`-fixed vectors. -/
 @[simp]
 theorem weightSpace_comp_toSubmonoid_subtype_one (ρ : Representation k G V) (K : Subgroup G) :
     weightSpace (ρ.comp K.toSubmonoid.subtype) 1 = weightSpace (ρ.comp K.subtype) 1 := by
   simpa only [MonoidHom.one_comp] using weightSpace_comp_toSubmonoid_subtype ρ 1 K
 
-/-- A vector is fixed by a subgroup `K` if and only if every element of `K` fixes it. -/
+/-- A vector is fixed by a subgroup {lean}`K` if and only if every element of {lean}`K` fixes it. -/
 theorem mem_weightSpace_comp_subgroup_subtype_one_iff {ρ : Representation k G V}
     {K : Subgroup G} {v : V} :
     v ∈ weightSpace (ρ.comp K.subtype) 1 ↔ ∀ g ∈ K, ρ g v = v := by
   rw [← weightSpace_comp_toSubmonoid_subtype_one, mem_weightSpace_comp_subtype_one_iff]
   simp only [Subgroup.mem_toSubmonoid]
 
-/-- For a group retraction `r ∘ a = id` and subgroups `L₀ ≤ L.comap a` and `L ≤ L₀.comap r`, the
-`L`-fixed vectors split as the intersection of the `L₀`-fixed vectors (via `a`) and the
-`(r.ker ⊓ L)`-fixed vectors. -/
+/-- For a group retraction $`r \circ a = id` and subgroups {lean}`L₀ ≤ L.comap a` and
+{lean}`L ≤ L₀.comap r`, the {lean}`L`-fixed vectors split as the intersection of the
+{lean}`L₀`-fixed vectors (via {lean}`a`) and the {lean}`(r.ker ⊓ L)`-fixed vectors. -/
 theorem weightSpace_eq_inf_of_retraction {H : Type*} [Group H] (ρ : Representation k G V)
     {a : H →* G} {r : G →* H} (hr : ∀ h, r (a h) = h) {L : Subgroup G} {L₀ : Subgroup H}
     (hL₀ : L₀ ≤ L.comap a) (hL : L ≤ L₀.comap r) :
@@ -442,7 +467,7 @@ noncomputable def weightSpaceLift :
     rw [← mul_apply_eq_comp, ← map_mul]
     exact ρ.apply_eq_apply_of_mem_weightSpace_of_map_eq red χ v.property (by simp)
 
-/-- Evaluate `weightSpaceLift` using any lift of the given element. -/
+/-- Evaluate {name}`weightSpaceLift` using any lift of the given element. -/
 theorem weightSpaceLift_apply (s : S)
     (v : weightSpace (ρ.comp (H.comap red).subtype) (χ.comp (red.subgroupComap H))) {g : G}
     (hg : red g = φ s) : (ρ.weightSpaceLift red χ φ hlift hχ s v : V) = ρ g v :=
@@ -455,8 +480,9 @@ section Quotient
 
 variable {k G Q V : Type*} [CommSemiring k] [Group G] [Group Q] [AddCommMonoid V] [Module k V]
 
-/-- The invariants of `red.ker.map H.subtype` under `ρ` coincide with the pulled-back weight space
-of `ρ.comp H.subtype` along `red` for the trivial subgroup and trivial character. -/
+/-- The invariants of {lean}`red.ker.map H.subtype` under {lean}`ρ` coincide with the pulled-back
+weight space of {lean}`ρ.comp H.subtype` along {lean}`red` for the trivial subgroup and trivial
+character. -/
 theorem weightSpace_comp_ker_map_subtype_one (ρ : Representation k G V) {H : Subgroup G}
     (red : H →* Q) :
     weightSpace (ρ.comp (red.ker.map H.subtype).subtype) 1 =
@@ -472,7 +498,7 @@ private theorem conj_mem_bot_one {k Q : Type*} [CommSemiring k] [Group Q]
       (1 : (⊥ : Subgroup Q) →* k) x' = (1 : (⊥ : Subgroup Q) →* k) x :=
   ⟨1, by simp [Subgroup.mem_bot.mp x.property], rfl⟩
 
-/-- Elements of `H` preserve the invariants of `red.ker.map H.subtype`. -/
+/-- Elements of {lean}`H` preserve the invariants of {lean}`red.ker.map H.subtype`. -/
 theorem apply_mem_weightSpace_comp_ker_map_subtype_one (ρ : Representation k G V) {H : Subgroup G}
     (red : H →* Q) (h : H) {v : V}
     (hv : v ∈ weightSpace (ρ.comp (red.ker.map H.subtype).subtype) 1) :
@@ -481,8 +507,8 @@ theorem apply_mem_weightSpace_comp_ker_map_subtype_one (ρ : Representation k G 
   exact apply_mem_weightSpace_comp_subgroupComap (ρ.comp H.subtype) red (1 : (⊥ : Subgroup Q) →* k)
     (g := h) (conj_mem_bot_one (red h)) hv
 
-/-- The quotient representation of `Q` on the invariants of `red.ker.map H.subtype`, induced by a
-surjective homomorphism `red : H →* Q` from a subgroup `H ≤ G`. -/
+/-- The quotient representation of {lean}`Q` on the invariants of {lean}`red.ker.map H.subtype`,
+induced by a surjective homomorphism {lean}`red : H →* Q` from a subgroup $`H \le G`. -/
 noncomputable def quotientToKerInvariants (ρ : Representation k G V) {H : Subgroup G}
     (red : H →* Q) (hred : Function.Surjective red) :
     Representation k Q (weightSpace (ρ.comp (red.ker.map H.subtype).subtype) 1) :=
@@ -495,8 +521,8 @@ noncomputable def quotientToKerInvariants (ρ : Representation k G V) {H : Subgr
     (MonoidHom.id Q) hred conj_mem_bot_one
   ρ'.transport e
 
-/-- Evaluating `ρ.quotientToKerInvariants red hred` at `q : Q` agrees with applying `ρ` to any lift
-`h : H` of `q`. -/
+/-- Evaluating {lean}`ρ.quotientToKerInvariants red hred` at $`q : Q` agrees with applying {lean}`ρ`
+to any lift $`h : H` of {lean}`q`. -/
 theorem quotientToKerInvariants_apply (ρ : Representation k G V) {H : Subgroup G}
     (red : H →* Q) (hred : Function.Surjective red) (q : Q)
     (v : weightSpace (ρ.comp (red.ker.map H.subtype).subtype) 1) {h : H} (hh : red h = q) :
@@ -507,7 +533,8 @@ theorem quotientToKerInvariants_apply (ρ : Representation k G V) {H : Subgroup 
   simp only [MonoidHom.comp_apply, Subgroup.coe_subtype, LinearEquiv.ofEq_symm,
     LinearEquiv.coe_ofEq_apply]
 
-/-- Evaluating `ρ.quotientToKerInvariants red hred` at `red h` agrees with `ρ h`. -/
+/-- Evaluating {lean}`ρ.quotientToKerInvariants red hred` at {lean}`red h` agrees with {lean}`ρ h`.
+-/
 @[simp]
 theorem quotientToKerInvariants_apply_red (ρ : Representation k G V) {H : Subgroup G}
     (red : H →* Q) (hred : Function.Surjective red) (h : H)

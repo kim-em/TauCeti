@@ -9,55 +9,60 @@ public import TauCeti.LinearAlgebra.PiTensorProduct.Sigma
 public import TauCeti.RepresentationTheory.Induction.Mackey.Basic
 public import TauCeti.RepresentationTheory.Tensor.Induction.Diagonal
 public import TauCeti.RepresentationTheory.Tensor.Pi.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Double-coset regrouping for tensor induction
 
-Let `U` and `V` be subgroups of `G`.  The `U`-cosets indexing tensor induction split into
-`V`-orbits indexed by `V \ G / U`.  For a representative `s`, its orbit is
-`V ⧸ (V ⊓ sUs⁻¹)`.  Regrouping the tensor factors along these orbits gives
+Let $`U` and $`V` be subgroups of $`G`.  The $`U`-cosets indexing tensor induction split into
+$`V`-orbits indexed by $`V \backslash G / U`.  For a representative $`s`, its orbit is
+$`V / (V \sqcap s U s^{-1})`.  Regrouping the tensor factors along these orbits gives
 
-```text
+```
 ⨂[R] (G/U), M  ≃  ⨂[R] (VsU ∈ V\G/U), (⨂[R] V/(V ∩ sUs⁻¹), M).
 ```
 
-The equivalence here is oriented from the iterated tensor product to the original tensor power,
-in parallel with `Subgroup.tensorInducedTransitivityLinearEquiv`.  Its inverse is the actual
-double-coset decomposition.  The regrouping depends on the chosen double-coset representatives
-`r`, which index the orbit factors, but needs no further coset transversal and no representation.
+The equivalence here is oriented from the iterated tensor product to the original tensor power, in
+parallel with
+{name (scope := "TauCeti.RepresentationTheory.Tensor.Induction.Transitivity.Basic")}`Subgroup.tensorInducedTransitivityLinearEquiv`.
+Its inverse is the actual double-coset decomposition. The regrouping depends on the chosen
+double-coset representatives $`r`, which index the orbit factors, but needs no further coset
+transversal and no representation.
 
-With a representation `ρ` of `U`, the regrouping becomes the **Mackey formula for tensor
-induction**: as representations of `V`,
+With a representation $`\rho` of $`U`, the regrouping becomes the *Mackey formula for tensor
+induction*: as representations of $`V`,
 
-```text
+```
 Res_V (⨂Ind_U^G ρ)  ≅  ⨂_{VsU ∈ V\G/U} ⨂Ind_{V ∩ sUs⁻¹}^V (y ↦ ρ (s⁻¹ y s)).
 ```
 
-Each orbit factor is tensor induced along a chosen left transversal `t D` of its Mackey subgroup
-in `V`.  For the transversal of `U` whose representatives are `t_D(u) * r D`
-(`Subgroup.mackeyLeftTransversal`) the regrouping is itself equivariant; for any other left
-transversal of `U`, the comparison is followed by the change of transversal.  The comparison
+Each orbit factor is tensor induced along a chosen left transversal $`t(D)` of its Mackey subgroup
+in $`V`.  For the transversal of $`U` whose representatives are $`t_D(u) \cdot r(D)`
+({name}`Subgroup.mackeyLeftTransversal`) the regrouping is itself equivariant; for any other left
+transversal of $`U`, the comparison is followed by the change of transversal.  The comparison
 carries the tensor product of the orbitwise invariant diagonals to the invariant diagonal, which
 is the form in which the double-coset formula for the multiplicative transfer consumes it.
 
 ## Main definitions
 
-* `Subgroup.tensorInducedDoubleCosetLinearEquiv`: flatten and relabel the orbitwise tensor
+* {forward}`Subgroup.tensorInducedDoubleCosetLinearEquiv`: flatten and relabel the orbitwise tensor
   products by the Mackey decomposition of the coset space.
-* `Subgroup.tensorInducedMackey`: the Mackey formula, as an equivalence of representations of
-  `V`.
+* {forward}`Subgroup.tensorInducedMackey`: the Mackey formula, as an equivalence of representations
+  of $`V`.
 
 ## Main statements
 
-* `Subgroup.tensorInducedMackey_tprod`, `Subgroup.tensorInducedMackey_symm_tprod`: the Mackey
-  comparison and its inverse on pure tensors.
-* `Subgroup.tensorInducedMackey_naturality`: naturality in the coefficient representation.
-* `Subgroup.tensorInducedMackey_tensorInducedDiagonal`: the Mackey comparison of invariant
+* {forward}`Subgroup.tensorInducedMackey_tprod`, {forward}`Subgroup.tensorInducedMackey_symm_tprod`:
+  the Mackey comparison and its inverse on pure tensors.
+* {forward}`Subgroup.tensorInducedMackey_naturality`: naturality in the coefficient representation.
+* {forward}`Subgroup.tensorInducedMackey_tensorInducedDiagonal`: the Mackey comparison of invariant
   diagonals.
 
 ## References
 
-* L. Evens, *A generalization of the transfer map in the cohomology of groups*,
+* L. Evens, _A generalization of the transfer map in the cohomology of groups_,
   Transactions of the American Mathematical Society 108 (1963), §6.2.
 -/
 
@@ -78,8 +83,8 @@ variable {R : Type u} [CommSemiring R] {G : Type v} [Group G]
   [Finite (DoubleCoset.Quotient (V : Set G) (U : Set G))]
   {M : Type w} [AddCommMonoid M] [Module R M]
 
-/-- Regroup the tensor factors over `G ⧸ U` by their `V`-orbits.  The orbit attached to a double
-coset representative `s` is indexed by `V ⧸ (V ⊓ sUs⁻¹)`. -/
+/-- Regroup the tensor factors over $`G / U` by their {lean}`V`-orbits. The orbit attached to a
+double coset representative $`s` is indexed by $`V / (V \sqcap s U s^{-1})`. -/
 noncomputable def tensorInducedDoubleCosetLinearEquiv :
     (⨂[R] D : DoubleCoset.Quotient (V : Set G) (U : Set G),
       ⨂[R] _ : V ⧸ (TauCeti.mackeySubgroup (r D) U V).subgroupOf V, M) ≃ₗ[R]
@@ -95,7 +100,7 @@ theorem tensorInducedDoubleCosetLinearEquiv_def :
         (PiTensorProduct.reindex R (fun _ ↦ M) (TauCeti.mackeyQuotientEquiv U V r hr)) := (rfl)
 
 /-- On orbitwise pure tensors, double-coset regrouping simply reads the Mackey coordinates of
-each `U`-coset. -/
+each {lean}`U`-coset. -/
 @[simp]
 theorem tensorInducedDoubleCosetLinearEquiv_tprod
     (m : ∀ D : DoubleCoset.Quotient (V : Set G) (U : Set G),
@@ -142,9 +147,10 @@ section Mackey
 variable (t : ∀ D, ((TauCeti.mackeySubgroup (r D) U V).subgroupOf V).LeftTransversal)
   (ρ : Representation R U M)
 
-/-- Along the Mackey-adapted transversal, double-coset regrouping intertwines the action of `V`
-on the tensor product of the orbitwise tensor inductions with the restriction of tensor induction
-from `U` to `G`: both act on the factor at `u (r D) U` by `(r D)⁻¹ t_D(u)⁻¹ v t_D(v⁻¹ u) (r D)`. -/
+/-- Along the Mackey-adapted transversal, double-coset regrouping intertwines the action of
+{lean}`V` on the tensor product of the orbitwise tensor inductions with the restriction of tensor
+induction from {lean}`U` to {lean}`G`: both act on the factor at $`u (r D) U` by
+$`(r D)^{-1} t_D(u)^{-1} v t_D(v^{-1} u) (r D)`. -/
 private theorem tensorInducedDoubleCosetLinearEquiv_comp_piTensorProduct (v : V) :
     (tensorInducedDoubleCosetLinearEquiv U V r hr).toLinearMap ∘ₗ
         Representation.piTensorProduct (fun D ↦
@@ -177,15 +183,16 @@ private theorem tensorInducedDoubleCosetLinearEquiv_comp_piTensorProduct (v : V)
   simp only [Subgroup.coe_mul, Subgroup.coe_inv]
   group
 
-/-- **The Mackey formula for tensor induction.**  Restricted to `V`, tensor induction from `U` to
-`G` along a left transversal `s` is the tensor product, over the double cosets `V \ G / U`, of the
-tensor inductions from the Mackey subgroups `V ⊓ (r D) U (r D)⁻¹` to `V` of the conjugated
-representations `y ↦ ρ ((r D)⁻¹ y (r D))`.
+/-- *The Mackey formula for tensor induction.* Restricted to {lean}`V`, tensor induction from
+{lean}`U` to {lean}`G` along a left transversal {lean}`s` is the tensor product, over the double
+cosets $`V \backslash G / U`, of the tensor inductions from the Mackey subgroups
+$`V \sqcap (r D) U (r D)^{-1}` to {lean}`V` of the conjugated representations
+$`y \mapsto \rho((r D)^{-1} y (r D))`.
 
 The comparison regroups the tensor factors by double cosets
-(`Subgroup.tensorInducedDoubleCosetLinearEquiv`), which is already equivariant for the
-Mackey-adapted transversal `Subgroup.mackeyLeftTransversal`, and then changes that transversal
-to `s` (`Subgroup.tensorInducedChangeTransversal`). -/
+({name}`Subgroup.tensorInducedDoubleCosetLinearEquiv`), which is already equivariant for the
+Mackey-adapted transversal {name}`Subgroup.mackeyLeftTransversal`, and then changes that transversal
+to {lean}`s` ({name}`Subgroup.tensorInducedChangeTransversal`). -/
 noncomputable def tensorInducedMackey (s : U.LeftTransversal) :
     (Representation.piTensorProduct fun D ↦
       ((TauCeti.mackeySubgroup (r D) U V).subgroupOf V).tensorInducedRepresentation (t D)
@@ -225,7 +232,7 @@ theorem tensorInducedMackey_mackeyLeftTransversal_apply
     LinearEquiv.refl_apply]
 
 /-- On orbitwise pure tensors, the Mackey comparison reads the Mackey coordinates of each coset
-and corrects the factor by the difference between `s` and the Mackey-adapted transversal. -/
+and corrects the factor by the difference between {lean}`s` and the Mackey-adapted transversal. -/
 @[simp]
 theorem tensorInducedMackey_tprod (s : U.LeftTransversal)
     (m : ∀ D : DoubleCoset.Quotient (V : Set G) (U : Set G),
@@ -254,7 +261,7 @@ theorem tensorInducedMackey_symm_tprod (s : U.LeftTransversal) (m : G ⧸ U → 
     Sigma.eta, Equiv.apply_symm_apply, Representation.self_inv_apply]
 
 
-/-- The Mackey comparison is natural in an intertwining map of representations of `U`, applied
+/-- The Mackey comparison is natural in an intertwining map of representations of {lean}`U`, applied
 in every inner tensor factor on the source and in every factor of tensor induction on the
 target. -/
 theorem tensorInducedMackey_naturality {N : Type*} [AddCommMonoid N] [Module R N]
@@ -289,7 +296,7 @@ variable {R : Type u} [CommRing R] {G : Type v} [Group G]
   {M : Type w} [AddCommGroup M] [Module R M]
 
 /-- The Mackey comparison carries the tensor product of the orbitwise invariant diagonals of an
-invariant vector to its invariant diagonal in tensor induction from `U` to `G`. -/
+invariant vector to its invariant diagonal in tensor induction from {lean}`U` to {lean}`G`. -/
 theorem tensorInducedMackey_tensorInducedDiagonal (ρ : Representation R U M)
     (s : U.LeftTransversal) (x : ρ.invariants) :
     tensorInducedMackey U V r hr t ρ s (PiTensorProduct.tprod R fun D ↦

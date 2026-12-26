@@ -10,36 +10,40 @@ public import Mathlib.RingTheory.AlgebraicIndependent.Defs
 
 import TauCeti.Algebra.Algebra.Hom
 import TauCeti.Algebra.MvPolynomial.Eval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fraction fields from algebraically independent families
 
-An algebraically independent family `x : ι → F` in a field `F` over a commutative ring `R` that
-generates `F` together with the image of `R` identifies `FractionRing (MvPolynomial ι R)` with `F`.
+An algebraically independent family $`x : \iota \to F` in a field $`F` over a commutative ring $`R`
+that generates $`F` together with the image of $`R` identifies
+$`\operatorname{FractionRing}(\operatorname{MvPolynomial}(\iota, R))` with $`F`.
 
 ## Main definitions
 
-* `AlgebraicIndependent.fractionRingAlgEquivOfClosureEqTop`: the canonical `R`-algebra
-  equivalence `FractionRing (MvPolynomial ι R) ≃ₐ[R] F` induced by an algebraically independent
-  generating family `x : ι → F`.
+* {forward}`AlgebraicIndependent.fractionRingAlgEquivOfClosureEqTop`: the canonical $`R`-algebra
+  equivalence from {name}`FractionRing` of {name}`MvPolynomial` $`\iota` $`R` to $`F` induced by an
+  algebraically independent generating family $`x : \iota \to F`.
 
 ## Main results
 
-* `TauCeti.isFractionRing_mvPolynomial_aeval_iff`: equipping `F` with polynomial evaluation at `x`
-  makes `F` a fraction field of `MvPolynomial ι R` iff `x` is algebraically independent and
-  generates `F` together with the image of `R`.
-* `AlgebraicIndependent.fractionRingAlgEquivOfClosureEqTop_algebraMap` and
-  `AlgebraicIndependent.fractionRingAlgEquivOfClosureEqTop_unique`: evaluation on polynomials and
-  uniqueness of the fraction-field equivalence.
+* {forward}`TauCeti.isFractionRing_mvPolynomial_aeval_iff`: equipping $`F` with polynomial
+  evaluation at $`x` makes $`F` a fraction field of $`\operatorname{MvPolynomial}(\iota, R)` iff
+  $`x` is algebraically independent and generates $`F` together with the image of $`R`.
+* {forward}`AlgebraicIndependent.fractionRingAlgEquivOfClosureEqTop_algebraMap` and
+  {forward}`AlgebraicIndependent.fractionRingAlgEquivOfClosureEqTop_unique`: evaluation on
+  polynomials and uniqueness of the fraction-field equivalence.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- Equipping a field `F` with polynomial evaluation at `x : ι → F` makes `F` the fraction
-field of `MvPolynomial ι R` exactly when `x` is algebraically independent over `R` and
-generates `F` together with the image of `R`. -/
+/-- Equipping a field {lean}`F` with polynomial evaluation at $`x : \iota \to F` makes {lean}`F` the
+fraction field of {lean}`MvPolynomial ι R` exactly when {lean}`x` is algebraically independent over
+{lean}`R` and generates {lean}`F` together with the image of {lean}`R`. -/
 theorem isFractionRing_mvPolynomial_aeval_iff {R F ι : Type*} [CommRing R] [Field F]
     [Algebra R F] (x : ι → F) :
     letI := (MvPolynomial.aeval (R := R) x).toRingHom.toAlgebra
@@ -82,7 +86,7 @@ noncomputable def fractionRingAlgEquivOfClosureEqTop {R F ι : Type*} [CommRing 
     FractionRing (MvPolynomial ι R) ≃ₐ[R] F :=
   (fractionRingAlgEquivWithEvaluation hx hgen).val
 
-/-- The fraction-field comparison evaluates polynomials at the family `x`. -/
+/-- The fraction-field comparison evaluates polynomials at the family {lean}`x`. -/
 @[simp]
 theorem fractionRingAlgEquivOfClosureEqTop_algebraMap {R F ι : Type*} [CommRing R]
     [Field F] [Algebra R F] {x : ι → F} (hx : AlgebraicIndependent R x)
@@ -92,8 +96,8 @@ theorem fractionRingAlgEquivOfClosureEqTop_algebraMap {R F ι : Type*} [CommRing
       MvPolynomial.aeval x p :=
   (fractionRingAlgEquivWithEvaluation hx hgen).property p
 
-/-- The fraction-field comparison is the unique `R`-algebra equivalence that evaluates
-polynomials at `x`. -/
+/-- The fraction-field comparison is the unique {lean}`R`-algebra equivalence that evaluates
+polynomials at {lean}`x`. -/
 theorem fractionRingAlgEquivOfClosureEqTop_unique {R F ι : Type*} [CommRing R] [Field F]
     [Algebra R F] {x : ι → F} (hx : AlgebraicIndependent R x)
     (hgen : Subfield.closure (Set.range (algebraMap R F) ∪ Set.range x) = ⊤)

@@ -7,6 +7,9 @@ module
 
 public import TauCeti.RepresentationTheory.Tensor.Induction.Discrete
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Graded.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor induction of smooth discrete representations
@@ -17,21 +20,21 @@ power has the discrete topology and continuity of the induced action is availabl
 
 ## Main definitions
 
-* `TauCeti.smoothTensorInductionFunctor`: tensor induction on smooth discrete coefficients.
-* `TauCeti.TopPairing.smoothTensorInduced`: the tensor induction of a coefficient pairing, which
-  applies it in every coset factor.
+* {forward}`TauCeti.smoothTensorInductionFunctor`: tensor induction on smooth discrete coefficients.
+* {forward}`TauCeti.TopPairing.smoothTensorInduced`: the tensor induction of a coefficient pairing,
+  which applies it in every coset factor.
 
 ## Main results
 
-* `TauCeti.smoothTensorInductionFunctor_map_hom_hom_apply`: smooth tensor induction of a morphism
-  acts factorwise.
-* `TauCeti.TopPairing.smoothTensorInduced_flip`: tensor induction of a coefficient pairing commutes
-  with `TopPairing.flip`.
+* {forward}`TauCeti.smoothTensorInductionFunctor_map_hom_hom_apply`: smooth tensor induction of a
+  morphism acts factorwise.
+* {forward}`TauCeti.TopPairing.smoothTensorInduced_flip`: tensor induction of a coefficient pairing
+  commutes with {name (full := TauCeti.TopPairing.flip)}`TopPairing.flip`.
 
 ## References
 
 * L. Evens, "A generalization of the transfer map in the cohomology of groups",
-  *Transactions of the American Mathematical Society* 108 (1963), §§2–5.
+  _Transactions of the American Mathematical Society_ 108 (1963), §§2–5.
 -/
 
 public section
@@ -49,9 +52,9 @@ variable (R : Type u) [CommRing R] [TopologicalSpace R] [DiscreteTopology R]
 
 /-- Tensor induction on smooth discrete representations along an open finite-index subgroup.
 
-The functor passes through the equivalent category of discrete continuous representations, where
-the tensor power has the discrete topology and continuity of the induced action is available.
-The body is exposed so that the morphism formula `smoothTensorInductionFunctor_map` can be stated
+The functor passes through the equivalent category of discrete continuous representations, where the
+tensor power has the discrete topology and continuity of the induced action is available. The body
+is exposed so that the morphism formula {forward}`smoothTensorInductionFunctor_map` can be stated
 without transports between the functor's objects and the named tensor-induced objects. -/
 @[expose] noncomputable def smoothTensorInductionFunctor :
     SmoothDiscreteTopRep.{u, v, w} R U ⥤
@@ -82,7 +85,7 @@ theorem smoothTensorInductionFunctor_map {A B : SmoothDiscreteTopRep.{u, v, w} R
 /-- Smooth tensor induction of a morphism applies its underlying linear map in every coset
 factor.
 
-This is not a simp lemma: `smoothTensorInductionFunctor_map` rewrites its left-hand side. -/
+This is not a simp lemma: {name}`smoothTensorInductionFunctor_map` rewrites its left-hand side. -/
 theorem smoothTensorInductionFunctor_map_hom_hom_apply {A B : SmoothDiscreteTopRep.{u, v, w} R U}
     (f : A ⟶ B) (x : ⨂[R] _ : G ⧸ U, A.obj.V) :
     ((smoothTensorInductionFunctor R G U hU s).map f).hom.hom x =
@@ -96,9 +99,9 @@ section Pairing
 variable {R G} {A B C : SmoothDiscreteTopRep.{u, v, max v w} R U}
   (P : TopPairing A.obj B.obj C.obj)
 
-/-- **The tensor induction of a coefficient pairing**: applying a pairing of smooth discrete
-`U`-representations in every coset factor gives a coefficient pairing of their tensor inductions
-to `G`. -/
+/-- *The tensor induction of a coefficient pairing*: applying a pairing of smooth discrete
+{lean}`U`-representations in every coset factor gives a coefficient pairing of their tensor
+inductions to {lean}`G`. -/
 noncomputable def TopPairing.smoothTensorInduced :
     TopPairing
       ((toSmoothDiscrete R G).obj
@@ -125,7 +128,7 @@ theorem TopPairing.smoothTensorInduced_bil :
     (P.smoothTensorInduced U hU s).bil = PiTensorProduct.map₂ fun _ ↦ P.bil :=
   (rfl)
 
-/-- Tensor induction of a coefficient pairing commutes with `TopPairing.flip`. -/
+/-- Tensor induction of a coefficient pairing commutes with {name}`TopPairing.flip`. -/
 @[simp]
 theorem TopPairing.smoothTensorInduced_flip :
     (P.smoothTensorInduced U hU s).flip = P.flip.smoothTensorInduced U hU s := by

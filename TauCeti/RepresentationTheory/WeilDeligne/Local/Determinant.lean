@@ -7,22 +7,26 @@ module
 
 public import TauCeti.RepresentationTheory.WeilDeligne.Induction.Determinant
 public import TauCeti.RepresentationTheory.WeilDeligne.Local.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The determinant of an induced local Weil–Deligne parameter
 
-Let `L/K` be a finite extension of nonarchimedean local fields, embedded in a separable closure of
-`K` by `ι`. The Weil transfer `W_L →* W_K` is injective with image of index `[L : K]`, so the
-determinant of the induction `TauCeti.LocalWeilDeligneParameter.ind ι` of a parameter `D'` of `L`
-is
+Let $`L/K` be a finite extension of nonarchimedean local fields, embedded in a separable closure of
+$`K` by $`\iota`. The Weil transfer (a monoid homomorphism $`W_L \to W_K`) is injective with image
+of index $`[L : K]`, so the determinant of the induction
+{name}`TauCeti.LocalWeilDeligneParameter.ind` ι of a parameter $`D'` of $`L` is
 
-`det (Ind_{W_L}^{W_K} D')(w) = sgn_{W_K/W_L}(w) ^ dim V' · det D' (Ver w)`,
+$`\det(\operatorname{Ind}_{W_L}^{W_K} D')(w) = \operatorname{sgn}_{W_K/W_L}(w)^{\dim V'} \cdot \det D'(\operatorname{Ver}(w))`,
 
-with `Ver` the transfer `W_K → W_L` (`TauCeti.LocalWeilDeligneParameter.detChar_ind`).
+with $`\operatorname{Ver}` the transfer $`W_K \to W_L`
+({forward}`TauCeti.LocalWeilDeligneParameter.detChar_ind`).
 
 ## References
 
-* P. Deligne, *Les constantes des équations fonctionnelles des fonctions L*, in *Modular functions
+* P. Deligne, _Les constantes des équations fonctionnelles des fonctions L_, in *Modular functions
   of one variable II*, Lecture Notes in Math. 349 (1973), §1, Prop. 1.2, p. 508, and §8.4.1,
   p. 568.
 -/
@@ -44,10 +48,10 @@ variable {K L : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField L] [Algebra K L] [ValuativeExtension K L]
   (ι : L →ₐ[K] SeparableClosure K) {E V' : Type*} [Field E] [AddCommGroup V'] [Module E V']
 
-/-- **The determinant of an induced local parameter.** For a finite extension `L/K` embedded by
-`ι` and a finite-dimensional parameter `D'` of `L`,
-`det (Ind D')(w) = sgn_{W_K/W_L}(w) ^ dim V' · det D' (Ver w)`, where `Ver` is the transfer
-`W_K → W_L` along the Weil transfer. -/
+/-- *The determinant of an induced local parameter.* For a finite extension $`L/K` embedded by
+{lean}`ι` and a finite-dimensional parameter {lean}`D'` of {lean}`L`,
+$`\det(\operatorname{Ind} D')(w) = \operatorname{sgn}_{W_K/W_L}(w)^{\dim V'} \cdot \det D'(\operatorname{Ver}(w))`,
+where $`\operatorname{Ver}` is the transfer $`W_K \to W_L` along the Weil transfer. -/
 theorem detChar_ind (hq : (Nat.card 𝓀[K] : E) ≠ 0) [FiniteDimensional E V']
     (D' : LocalWeilDeligneParameter L E V') :
     (ind ι hq D').detChar =

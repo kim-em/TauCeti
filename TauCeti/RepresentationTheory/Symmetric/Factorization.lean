@@ -6,42 +6,49 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.Symmetric.Vanishing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The row-column factorization of a permutation
 
-For a `μ`-tableau `t` with row group `Row(t)` and column group `Col(t)`, the key vanishing lemma
-of `TauCeti.RepresentationTheory.Symmetric.Vanishing` kills the sandwich `a_t σ b_t` whenever a
-row of `t` meets a column of `relabel σ t` twice, and the converse direction there shows that the
-criterion never fires on a permutation of the form `p q` with `p ∈ Row(t)` and `q ∈ Col(t)`.  What
-was missing is that these two cases are exhaustive: this file proves the **row-column
-factorization**, that a permutation on which the criterion does *not* fire already factors as
-`p q` (`TauCeti.YoungTableau.mem_mul_of_not_rowMeetsColumnTwice`).
+For a $`\mu`-tableau $`t` with row group $`\operatorname{Row}(t)` and column group
+$`\operatorname{Col}(t)`, the key vanishing lemma of
+{module}`TauCeti.RepresentationTheory.Symmetric.Vanishing` kills the sandwich $`a_t \sigma b_t`
+whenever a row of $`t` meets a column of {forward_lean (ns := TauCeti.YoungTableau)}`relabel σ t`
+twice, and the converse direction there shows that the criterion never fires on a permutation of the
+form $`p q` with $`p \in \operatorname{Row}(t)` and $`q \in \operatorname{Col}(t)`. What was missing
+is that these two cases are exhaustive: this file proves the *row-column factorization*, that a
+permutation on which the criterion does _not_ fire already factors as $`p q`
+({forward}`TauCeti.YoungTableau.mem_mul_of_not_rowMeetsColumnTwice`).
 
 The combinatorial content is the counting lemma
-`TauCeti.YoungTableau.colIndex_lt_rowLen_of_injective` of
-`TauCeti.Combinatorics.Young.Tableau`.  Write `r` for `rowIndex t` and `c` for `colIndex t`: the
-failure of the criterion says exactly that `x ↦ (r x, c (u x))` is injective, for `u = σ⁻¹`, and
-the counting lemma then puts `(r x, c (u x))` back inside `μ`.  Sending `x` to the label of that
-cell is an injective, hence bijective, self-map of the labels which preserves rows, and it splits
-`u` into a column permutation times a row permutation.
+{name}`TauCeti.YoungTableau.colIndex_lt_rowLen_of_injective` of
+{module}`TauCeti.Combinatorics.Young.Tableau`. Write $`r` for
+{forward_lean (ns := TauCeti.YoungTableau)}`rowIndex t` and $`c` for
+{forward_lean (ns := TauCeti.YoungTableau)}`colIndex t`: the failure of the criterion says exactly
+that $`x \mapsto (r(x), c(u(x)))` is injective, for $`u = \sigma^{-1}`, and the counting lemma then
+puts $`(r(x), c(u(x)))` back inside $`\mu`. Sending $`x` to the label of that cell is an injective,
+hence bijective, self-map of the labels which preserves rows, and it splits $`u` into a column
+permutation times a row permutation.
 
-The factorization completes the sandwich calculation.  Every sandwich `a_t x b_t` is a scalar
-multiple of the Young symmetrizer `c_t = a_t b_t`
-(`TauCeti.YoungTableau.exists_eq_smul_youngSymmetrizer`): on a permutation the two cases above give
-`0` or `sign q • c_t`, and the general case follows by linearity.  Consequently `c_t` is
-**essentially idempotent**, `c_t x c_t ∈ ℚ ∙ c_t` for every `x`
-(`TauCeti.YoungTableau.exists_eq_smul_youngSymmetrizer_mul_mul`), and in particular
-`c_t ^ 2 = n_t • c_t` (`TauCeti.YoungTableau.exists_eq_smul_youngSymmetrizer_sq`).  The same holds
-for the symmetrizer transported to any `ℚ`-algebra `k`, with `x` now ranging over `k[Sₙ]`
-(`TauCeti.YoungTableau.exists_eq_smul_youngSymmetrizerOver_mul_mul`).  Identifying the
-scalar `n_t` as `μ.card ! / f^μ`, and with it the idempotent generating the Specht ideal, needs the
-dimension count of the Specht module and is not done here.
+The factorization completes the sandwich calculation. Every sandwich $`a_t x b_t` is a scalar
+multiple of the Young symmetrizer $`c_t = a_t b_t`
+({forward}`TauCeti.YoungTableau.exists_eq_smul_youngSymmetrizer`): on a permutation the two cases
+above give $`0` or $`\operatorname{sign}(q) \cdot c_t`, and the general case follows by linearity.
+Consequently $`c_t` is *essentially idempotent*, $`c_t x c_t \in \mathbb{Q} \cdot c_t` for every
+$`x` ({forward}`TauCeti.YoungTableau.exists_eq_smul_youngSymmetrizer_mul_mul`), and in particular
+$`c_t^2 = n_t \cdot c_t` ({forward}`TauCeti.YoungTableau.exists_eq_smul_youngSymmetrizer_sq`). The
+same holds for the symmetrizer transported to any $`\mathbb{Q}`-algebra $`k`, with $`x` now ranging
+over $`k[S_n]` ({forward}`TauCeti.YoungTableau.exists_eq_smul_youngSymmetrizerOver_mul_mul`).
+Identifying the scalar $`n_t` as $`\operatorname{card}(\mu)! / f^{\mu}`, and with it the idempotent
+generating the Specht ideal, needs the dimension count of the Specht module and is not done here.
 
 ## References
 
-* [W. Fulton, *Young Tableaux*][fulton1997], Section 7.2, Lemma 3.
-* W. Fulton and J. Harris, *Representation Theory: A First Course* (1991), Lemma 4.24 and
+* {cite "fulton1997"}[W. Fulton, _Young Tableaux_], Section 7.2, Lemma 3.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_ (1991), Lemma 4.24 and
   Lemma 4.26.
 -/
 
@@ -57,12 +64,13 @@ variable {μ : YoungDiagram}
 
 /-! ### The factorization -/
 
-/-- **The row-column factorization.**  A permutation on which the row/column criterion does not
-fire lies in the product set `Row(t) · Col(t)`.
+/-- *The row-column factorization.*  A permutation on which the row/column criterion does not
+fire lies in the product set $`\operatorname{Row}(t) \cdot \operatorname{Col}(t)`.
 
-Together with `TauCeti.YoungTableau.notMem_mul_of_rowMeetsColumnTwice` this makes the criterion an
-exact description of the complement of `Row(t) · Col(t)`, so the two cases of the sandwich
-calculation are exhaustive. -/
+Together with {name}`TauCeti.YoungTableau.notMem_mul_of_rowMeetsColumnTwice` this makes the
+criterion an exact description of the complement of
+$`\operatorname{Row}(t) \cdot \operatorname{Col}(t)`, so the two cases of the sandwich calculation
+are exhaustive. -/
 theorem mem_mul_of_not_rowMeetsColumnTwice {t : YoungTableau μ} {σ : Equiv.Perm (Fin μ.card)}
     (h : ¬RowMeetsColumnTwice t (relabel σ t)) :
     σ ∈ (rowSubgroup t : Set (Equiv.Perm (Fin μ.card))) *
@@ -103,7 +111,8 @@ theorem mem_mul_of_not_rowMeetsColumnTwice {t : YoungTableau μ} {σ : Equiv.Per
   refine Set.mem_mul.mpr ⟨p⁻¹, inv_mem hprow, (σ⁻¹ * p⁻¹)⁻¹, inv_mem hqcol, ?_⟩
   rw [← mul_inv_rev, ← hfac, inv_inv]
 
-/-- The row/column criterion fires on exactly the permutations outside `Row(t) · Col(t)`. -/
+/-- The row/column criterion fires on exactly the permutations outside
+$`\operatorname{Row}(t) \cdot \operatorname{Col}(t)`. -/
 theorem rowMeetsColumnTwice_relabel_iff_notMem_mul (t : YoungTableau μ)
     (σ : Equiv.Perm (Fin μ.card)) :
     RowMeetsColumnTwice t (relabel σ t) ↔
@@ -116,8 +125,9 @@ theorem rowMeetsColumnTwice_relabel_iff_notMem_mul (t : YoungTableau μ)
 /-! ### The symmetrizer sandwich -/
 
 /-- The sandwich of a permutation between the row symmetrizer and the column antisymmetrizer is a
-multiple of the Young symmetrizer: it vanishes off `Row(t) · Col(t)` by the key vanishing lemma,
-and on `p q` it is `sign q • c_t`. -/
+multiple of the Young symmetrizer: it vanishes off
+$`\operatorname{Row}(t) \cdot \operatorname{Col}(t)` by the key vanishing lemma, and on $`p q` it is
+$`\operatorname{sign}(q) \cdot c_t`. -/
 theorem exists_eq_smul_youngSymmetrizer_single (t : YoungTableau μ)
     (σ : Equiv.Perm (Fin μ.card)) :
     ∃ κ : ℚ, rowSymmetrizer (R := ℚ) t * MonoidAlgebra.single σ 1 * columnAntisymmetrizer (R :=
@@ -131,9 +141,9 @@ theorem exists_eq_smul_youngSymmetrizer_single (t : YoungTableau μ)
       rowSymmetrizer_mul_single_mul_columnAntisymmetrizer_eq_sign_smul_youngSymmetrizer t
         (SetLike.mem_coe.mp hp) (SetLike.mem_coe.mp hq)⟩
 
-/-- **Every symmetrizer sandwich is a multiple of the Young symmetrizer**: for every element `x`
-of the group algebra, `a_t x b_t ∈ ℚ ∙ c_t`.  This is the linear extension of
-`TauCeti.YoungTableau.exists_eq_smul_youngSymmetrizer_single`. -/
+/-- *Every symmetrizer sandwich is a multiple of the Young symmetrizer*: for every element {lean}`x`
+of the group algebra, $`a_t x b_t \in \mathbb{Q} \cdot c_t`.  This is the linear extension of
+{name}`TauCeti.YoungTableau.exists_eq_smul_youngSymmetrizer_single`. -/
 theorem exists_eq_smul_youngSymmetrizer (t : YoungTableau μ)
     (x : MonoidAlgebra ℚ (Equiv.Perm (Fin μ.card))) :
     ∃ κ : ℚ, rowSymmetrizer (R := ℚ) t * x * columnAntisymmetrizer (R := ℚ) t = κ •
@@ -154,9 +164,9 @@ theorem exists_eq_smul_youngSymmetrizer (t : YoungTableau μ)
   obtain ⟨κ, hκ⟩ := Submodule.mem_span_singleton.mp hspan
   exact ⟨κ, hκ.symm⟩
 
-/-- **The Young symmetrizer is essentially idempotent**: `c_t x c_t` is a multiple of `c_t` for
-every element `x` of the group algebra.  Writing `c_t = a_t b_t` turns the sandwich `c_t x c_t`
-into the sandwich `a_t (b_t x a_t) b_t`. -/
+/-- *The Young symmetrizer is essentially idempotent*: $`c_t x c_t` is a multiple of $`c_t` for
+every element {lean}`x` of the group algebra. Writing $`c_t = a_t b_t` turns the sandwich
+$`c_t x c_t` into the sandwich $`a_t (b_t x a_t) b_t`. -/
 theorem exists_eq_smul_youngSymmetrizer_mul_mul (t : YoungTableau μ)
     (x : MonoidAlgebra ℚ (Equiv.Perm (Fin μ.card))) :
     ∃ κ : ℚ, youngSymmetrizer (R := ℚ) t * x * youngSymmetrizer (R := ℚ) t = κ •
@@ -168,20 +178,25 @@ theorem exists_eq_smul_youngSymmetrizer_mul_mul (t : YoungTableau μ)
   rw [← hκ]
   simp only [youngSymmetrizer_def, mul_assoc]
 
-/-- The square of a Young symmetrizer is a multiple of it.  Identifying the scalar needs the
-dimension of the left ideal `ℚ[Sₙ] c_t`, so it is done downstream, in
-`TauCeti.YoungTableau.youngSymmetrizer_sq`, which proves the scalar is
-`μ.card ! / finrank ℚ (ℚ[Sₙ] c_t)`.  In terms of the number `f^μ` of standard tableaux of shape
-`μ` the scalar is `μ.card ! / f^μ`, by the standard basis theorem `dim S^μ = f^μ`; that form is
-`TauCeti.YoungTableau.youngSymmetrizer_sq_eq_factorial_div_standardCount`. -/
+/-- The square of a Young symmetrizer is a multiple of it. Identifying the scalar needs the
+dimension of the left ideal $`\mathbb{Q}[S_n] c_t`, so it is done downstream, in
+{name (scope := "TauCeti.RepresentationTheory.Symmetric.Specht.Ideal.Idempotent")}`TauCeti.YoungTableau.youngSymmetrizer_sq`,
+which proves the scalar is
+$`\operatorname{card}(\mu)! / \operatorname{finrank}_{\mathbb{Q}}(\mathbb{Q}[S_n] c_t)`. In terms of
+the number $`f^{\mu}` of standard tableaux of shape {lean}`μ` the scalar is
+$`\operatorname{card}(\mu)! / f^{\mu}`, by the standard basis theorem $`\dim S^{\mu} = f^{\mu}`;
+that form is
+{name (scope := "TauCeti.RepresentationTheory.Symmetric.Specht.Ideal.Dimension")}`TauCeti.YoungTableau.youngSymmetrizer_sq_eq_factorial_div_standardCount`.
+-/
 theorem exists_eq_smul_youngSymmetrizer_sq (t : YoungTableau μ) :
     ∃ κ : ℚ, youngSymmetrizer (R := ℚ) t * youngSymmetrizer (R := ℚ) t = κ • youngSymmetrizer (R
       := ℚ) t := by
   obtain ⟨κ, hκ⟩ := exists_eq_smul_youngSymmetrizer_mul_mul t 1
   exact ⟨κ, by rwa [mul_one] at hκ⟩
 
-/-- **The transported Young symmetrizer is essentially idempotent**: over a `ℚ`-algebra `k`,
-`c_t x c_t` is a `k`-multiple of `c_t` for every element `x` of `k[Sₙ]`. -/
+/-- *The transported Young symmetrizer is essentially idempotent*: over a $`\mathbb{Q}`-algebra
+{lean}`k`, $`c_t x c_t` is a {lean}`k`-multiple of $`c_t` for every element {lean}`x` of $`k[S_n]`.
+-/
 theorem exists_eq_smul_youngSymmetrizerOver_mul_mul (k : Type*) [CommSemiring k] [Algebra ℚ k]
     (t : YoungTableau μ) (x : MonoidAlgebra k (Equiv.Perm (Fin μ.card))) :
     ∃ κ : k, youngSymmetrizerOver k t * x * youngSymmetrizerOver k t =

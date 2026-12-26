@@ -10,82 +10,93 @@ public import TauCeti.RepresentationTheory.Tensor.Induction.Diagonal
 public import TauCeti.RepresentationTheory.Tensor.Induction.Smooth
 public import TauCeti.LinearAlgebra.PiTensorProduct.Decomposition
 import TauCeti.RepresentationTheory.Homological.ContCohomology.Resolution.CoboundaryShift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor induction of the total coinduced resolution
 
-Let `U` be a compact open finite-index subgroup of a topological group `G`, and let `A` be a
-smooth discrete `U`-representation.  The shifted coinduced resolution of `A` has a smooth
-discrete total object, so it can itself be tensor-induced from `U` to `G`.  This file names that
-object and its augmentation from the tensor induction of `A`.
+Let $`U` be a compact open finite-index subgroup of a topological group $`G`, and let $`A` be a
+smooth discrete $`U`-representation.  The shifted coinduced resolution of $`A` has a smooth
+discrete total object, so it can itself be tensor-induced from $`U` to $`G`.  This file names that
+object and its augmentation from the tensor induction of $`A`.
 
-On a pure tensor, the augmentation applies the ordinary coinduced-resolution augmentation in
-every coset coordinate, and the construction is natural in `A`.  Compatibility with changing the
-transversal is the naturality of `TauCeti.smoothTensorInducedChangeTransversalIso`, applied to
-the components of the augmentation.
+On a pure tensor, the augmentation applies the ordinary coinduced-resolution augmentation in every
+coset coordinate, and the construction is natural in $`A`. Compatibility with changing the
+transversal is the naturality of
+{name (scope := "TauCeti.RepresentationTheory.Tensor.Induction.ChangeTransversal.Discrete")}`TauCeti.smoothTensorInducedChangeTransversalIso`,
+applied to the components of the augmentation.
 
-When every element of `A` is its own additive inverse, the tensor-induced total resolution is a
-contracted complex, on which Evens' multiplicative transfer is computed.  It is graded by total
+When every element of $`A` is its own additive inverse, the tensor-induced total resolution is a
+contracted complex, on which Evens' multiplicative transfer is computed. It is graded by total
 degree, and its differential is the slot sum of the total differential, which applies it in one
-coset factor at a time; it commutes with the action of `G` because the slot sum needs no signs
-and so commutes with permuting the factors.  The tensor power of the contraction of the total
-resolution by evaluation at `1`, with the slot homotopy for an order on the cosets, contracts it
-onto the tensor induction of `A` (`TauCeti.smoothTensorInducedGradedResolutionContraction`).
+coset factor at a time; it commutes with the action of $`G` because the slot sum needs no signs and
+so commutes with permuting the factors. The tensor power of the contraction of the total resolution
+by evaluation at $`1`, with the slot homotopy for an order on the cosets, contracts it onto the
+tensor induction of $`A` ({forward}`TauCeti.smoothTensorInducedGradedResolutionContraction`).
 
-For a `U`-invariant cocycle `z` of degree `n` of the total resolution of `A`, the diagonal tensor
-`z ⊗ ⋯ ⊗ z`, with one factor for each of the `l` cosets, is a `G`-invariant cocycle of degree
-`l * n`. Its class `TauCeti.smoothTensorInducedDiagonalClass` in `H^{l n}(G, Ind⊗ A)` is the norm
-of `z` in the sense of Evens; it does not depend on the order on the cosets used to contract the
-resolution.  It is invariant under chain endomorphisms of the total resolution over the identity
-of `A`, since their tensor inductions are chain maps over the identity of `Ind⊗ A`. The norm is not
-additive, but over a coefficient ring in which `2` generates a maximal ideal, such as `ℤ` for
-trivial `𝔽₂` coefficients, such an endomorphism moves a nonzero cocycle `z` to `z + d w` for any
-invariant `w`, so cohomologous cocycles have the same norm.
+For a $`U`-invariant cocycle $`z` of degree $`n` of the total resolution of $`A`, the diagonal
+tensor $`z \otimes \cdots \otimes z`, with one factor for each of the $`l` cosets, is a
+$`G`-invariant cocycle of degree $`l \cdot n`. Its class
+{forward}`TauCeti.smoothTensorInducedDiagonalClass` in $`H^{l n}(G, \operatorname{Ind}\otimes A)` is
+the norm of $`z` in the sense of Evens; it does not depend on the order on the cosets used to
+contract the resolution. It is invariant under chain endomorphisms of the total resolution over the
+identity of $`A`, since their tensor inductions are chain maps over the identity of
+$`\operatorname{Ind}\otimes A`. The norm is not additive, but over a coefficient ring in which $`2`
+generates a maximal ideal, such as $`\mathbb{Z}` for trivial $`\mathbb{F}_2` coefficients, such an
+endomorphism moves a nonzero cocycle $`z` to $`z + d w` for any invariant $`w`, so cohomologous
+cocycles have the same norm.
 
-The tensor-induced resolution and the total resolution of `Ind⊗ A` are both contracted onto
-`Ind⊗ A`, so the comparison theorem gives a morphism of degree zero between them over the identity
-(`TauCeti.smoothTensorInducedGradedResolutionComparison`). It carries the diagonal tensor of `z` to
-a cocycle of the total resolution whose class is the norm of `z`, which is the form in which a norm
-is the input of a further norm.
+The tensor-induced resolution and the total resolution of $`\operatorname{Ind}\otimes A` are both
+contracted onto $`\operatorname{Ind}\otimes A`, so the comparison theorem gives a morphism of degree
+zero between them over the identity
+({forward}`TauCeti.smoothTensorInducedGradedResolutionComparison`). It carries the diagonal tensor
+of $`z` to a cocycle of the total resolution whose class is the norm of $`z`, which is the form in
+which a norm is the input of a further norm.
 
 ## Main definitions
 
-* `TauCeti.smoothTensorInducedGradedResolutionFunctor`: tensor induction of the total shifted
-  coinduced resolution, functorially in the coefficients.
-* `TauCeti.smoothTensorInducedGradedResolutionAugmentationApp`: the tensor-induced augmentation
-  of a single coefficient object.
-* `TauCeti.smoothTensorInducedGradedResolutionAugmentation`: the natural tensor-induced
+* {forward}`TauCeti.smoothTensorInducedGradedResolutionFunctor`: tensor induction of the total
+  shifted coinduced resolution, functorially in the coefficients.
+* {forward}`TauCeti.smoothTensorInducedGradedResolutionAugmentationApp`: the tensor-induced
+  augmentation of a single coefficient object.
+* {forward}`TauCeti.smoothTensorInducedGradedResolutionAugmentation`: the natural tensor-induced
   augmentation.
-* `TauCeti.smoothTensorInducedGradedResolutionPiece` and
-  `TauCeti.smoothTensorInducedGradedResolutionDifferential`: the total-degree grading and the
-  slot-sum differential of the tensor-induced total resolution.
-* `TauCeti.smoothTensorInducedGradedResolutionContraction`: its contraction onto the tensor
+* {forward}`TauCeti.smoothTensorInducedGradedResolutionPiece` and
+  {forward}`TauCeti.smoothTensorInducedGradedResolutionDifferential`: the total-degree grading and
+  the slot-sum differential of the tensor-induced total resolution.
+* {forward}`TauCeti.smoothTensorInducedGradedResolutionContraction`: its contraction onto the tensor
   induction of the coefficients, in characteristic two.
-* `TauCeti.smoothTensorInducedDiagonalClass`: the class in `H^{l n}(G, Ind⊗ A)` of the diagonal
-  tensor of a `U`-invariant cocycle of degree `n`.
-* `TauCeti.smoothTensorInducedGradedResolutionComparison`: the comparison of the tensor-induced
-  resolution with the total resolution of the tensor-induced coefficients.
+* {forward}`TauCeti.smoothTensorInducedDiagonalClass`: the class in
+  $`H^{l n}(G, \operatorname{Ind}\otimes A)` of the diagonal tensor of a $`U`-invariant cocycle of
+  degree $`n`.
+* {forward}`TauCeti.smoothTensorInducedGradedResolutionComparison`: the comparison of the
+  tensor-induced resolution with the total resolution of the tensor-induced coefficients.
 
 ## Main results
 
-* `TauCeti.smoothTensorInducedGradedResolutionDifferential_sq`: in characteristic two the
+* {forward}`TauCeti.smoothTensorInducedGradedResolutionDifferential_sq`: in characteristic two the
   differential squares to zero.
-* `TauCeti.slotSum_smoothTensorInducedGradedResolutionHomotopy_add`: the contraction identity.
-* `TauCeti.smoothTensorInducedDiagonalClass_eq`: the class of the diagonal tensor does not depend
-  on the order on the cosets: it equals the class computed through the contraction for any order.
-* `TauCeti.gradedCohomologyClass_smoothTensorInducedGradedResolutionComparison`: the comparison
-  carries the diagonal tensor of a cocycle to a cocycle of the total resolution representing its
-  norm.
-* `TauCeti.smoothTensorInducedDiagonalClass_eq_of_hom_apply_eq`: the norm is invariant under
-  chain endomorphisms of the total resolution over the identity of the coefficients.
-* `TauCeti.smoothTensorInducedDiagonalClass_eq_of_sub_eq_d`: cohomologous cocycles have the same
-  norm, when `2` generates a maximal ideal of the coefficient ring.
-* `Subgroup.smoothTensorInducedDiagonalClass_eq_degreeZeroClass`: in degree zero the norm of a
-  cocycle with value `a` is the degree-zero class of the invariant tensor `a ⊗ ⋯ ⊗ a`.
+* {forward}`TauCeti.slotSum_smoothTensorInducedGradedResolutionHomotopy_add`: the contraction
+  identity.
+* {forward}`TauCeti.smoothTensorInducedDiagonalClass_eq`: the class of the diagonal tensor does not
+  depend on the order on the cosets: it equals the class computed through the contraction for any
+  order.
+* {forward}`TauCeti.gradedCohomologyClass_smoothTensorInducedGradedResolutionComparison`: the
+  comparison carries the diagonal tensor of a cocycle to a cocycle of the total resolution
+  representing its norm.
+* {forward}`TauCeti.smoothTensorInducedDiagonalClass_eq_of_hom_apply_eq`: the norm is invariant
+  under chain endomorphisms of the total resolution over the identity of the coefficients.
+* {forward}`TauCeti.smoothTensorInducedDiagonalClass_eq_of_sub_eq_d`: cohomologous cocycles have the
+  same norm, when $`2` generates a maximal ideal of the coefficient ring.
+* {forward}`Subgroup.smoothTensorInducedDiagonalClass_eq_degreeZeroClass`: in degree zero the norm
+  of a cocycle with value $`a` is the degree-zero class of the invariant tensor
+  $`a \otimes \cdots \otimes a`.
 
 ## References
 
-* L. Evens, *A generalization of the transfer map in the cohomology of groups*,
+* L. Evens, _A generalization of the transfer map in the cohomology of groups_,
   Transactions of the American Mathematical Society 108 (1963), Sections 2--5.
 -/
 
@@ -105,8 +116,8 @@ variable {R : Type u} [CommRing R] [TopologicalSpace R] [DiscreteTopology R]
 
 namespace TauCeti
 
-/-- Tensor induction from `U` to `G` of the total shifted coinduced resolution, functorially in
-the smooth discrete coefficient object. -/
+/-- Tensor induction from {lean}`U` to {lean}`G` of the total shifted coinduced resolution,
+functorially in the smooth discrete coefficient object. -/
 @[expose] noncomputable def smoothTensorInducedGradedResolutionFunctor :
     SmoothDiscreteTopRep.{u, v, max v w} R U ⥤
       SmoothDiscreteTopRep.{u, v, max u v w} R G :=
@@ -116,7 +127,8 @@ the smooth discrete coefficient object. -/
 the coefficient object.
 
 This is not a simp lemma: rewriting the objects would take the pure-tensor evaluation lemma
-`smoothTensorInducedGradedResolutionAugmentationApp_apply_tprod` out of simp-normal form. -/
+{forward}`smoothTensorInducedGradedResolutionAugmentationApp_apply_tprod` out of simp-normal form.
+-/
 theorem smoothTensorInducedGradedResolutionFunctor_obj
     (A : SmoothDiscreteTopRep.{u, v, max v w} R U) :
     (smoothTensorInducedGradedResolutionFunctor U hU s).obj A =
@@ -181,8 +193,8 @@ variable {R : Type u} [CommRing R] [TopologicalSpace R] [DiscreteTopology R]
   (U : Subgroup G) (hU : IsOpen (U : Set G)) (s : U.LeftTransversal) [U.FiniteIndex]
   [CompactSpace U]
 
-/-- The action of `G` on the tensor-induced total resolution is tensor induction of the action of
-`U` on the total resolution. -/
+/-- The action of {lean}`G` on the tensor-induced total resolution is tensor induction of the action
+of {lean}`U` on the total resolution. -/
 theorem smoothTensorInducedGradedResolutionFunctor_obj_ρ_apply
     (A : SmoothDiscreteTopRep.{u, v, max v w} R U) (g : G)
     (x : ((smoothTensorInducedGradedResolutionFunctor U hU s).obj A).obj.V) :
@@ -192,9 +204,9 @@ theorem smoothTensorInducedGradedResolutionFunctor_obj_ρ_apply
   -- `toSmoothDiscrete` keeps the action of the discrete tensor induction.
   DiscreteRep.tensorInduced_ρ_apply U hU s _ g x
 
-/-- The action of `G` on the tensor-induced total resolution is tensor induction of the action
-`TopRep.gradedResolutionRepresentation` of `U` on the total resolution, with no passage through the
-smooth-discrete dictionary. -/
+/-- The action of {lean}`G` on the tensor-induced total resolution is tensor induction of the action
+{name}`TopRep.gradedResolutionRepresentation` of {lean}`U` on the total resolution, with no passage
+through the smooth-discrete dictionary. -/
 theorem smoothTensorInducedGradedResolutionFunctor_obj_ρ_apply'
     (A : SmoothDiscreteTopRep.{u, v, max v w} R U) (g : G)
     (x : ((smoothTensorInducedGradedResolutionFunctor U hU s).obj A).obj.V) :
@@ -212,8 +224,8 @@ theorem smoothTensorInducedGradedResolutionFunctor_obj_ρ_apply'
 /-- Tensor induction of the coefficient augmentation into the total shifted coinduced
 resolution.
 
-The source is written in the simp-normal form produced by `smoothTensorInductionFunctor_obj`, so
-that the pure-tensor computation rule below can be a simp lemma. -/
+The source is written in the simp-normal form produced by {name}`smoothTensorInductionFunctor_obj`,
+so that the pure-tensor computation rule below can be a simp lemma. -/
 noncomputable def smoothTensorInducedGradedResolutionAugmentationApp
     (A : SmoothDiscreteTopRep.{u, v, max v w} R U) :
     (toSmoothDiscrete R G).obj
@@ -238,8 +250,8 @@ theorem smoothTensorInducedGradedResolutionAugmentationApp_apply_tprod
         smoothGradedResolutionAugmentationApp_hom_apply A (x i)
 
 /-- The tensor-induced coefficient augmentations, as a natural transformation into the
-tensor-induced total resolution: the right whiskering of `smoothGradedResolutionAugmentation` by
-smooth tensor induction. -/
+tensor-induced total resolution: the right whiskering of {name}`smoothGradedResolutionAugmentation`
+by smooth tensor induction. -/
 noncomputable def smoothTensorInducedGradedResolutionAugmentation :
     smoothTensorInductionFunctor R G U hU s ⟶
       smoothTensorInducedGradedResolutionFunctor U hU s :=
@@ -258,8 +270,9 @@ theorem smoothTensorInducedGradedResolutionAugmentation_app
 /-- The tensor-induced augmentation applies the coinduced-resolution augmentation in every coset
 factor.
 
-This is not a simp lemma, so that `smoothTensorInducedGradedResolutionAugmentationApp_apply_tprod`
-still evaluates the augmentation on pure tensors. -/
+This is not a simp lemma, so that
+{name}`smoothTensorInducedGradedResolutionAugmentationApp_apply_tprod` still evaluates the
+augmentation on pure tensors. -/
 theorem smoothTensorInducedGradedResolutionAugmentationApp_hom_apply
     (A : SmoothDiscreteTopRep.{u, v, max v w} R U) (x : ⨂[R] _ : G ⧸ U, A.obj.V) :
     (smoothTensorInducedGradedResolutionAugmentationApp U hU s A).hom.hom x =
@@ -287,7 +300,7 @@ variable {R : Type u} [CommRing R] [TopologicalSpace R] [DiscreteTopology R]
   (U : Subgroup G) (hU : IsOpen (U : Set G)) (s : U.LeftTransversal) [U.FiniteIndex]
   [CompactSpace U] (A : SmoothDiscreteTopRep.{u, v, max v w} R U) [Fintype (G ⧸ U)]
 
-/-- The **total-degree grading** of the tensor-induced total resolution: a pure tensor of
+/-- The *total-degree grading* of the tensor-induced total resolution: a pure tensor of
 homogeneous factors has the sum of their degrees. -/
 noncomputable abbrev smoothTensorInducedGradedResolutionPiece :
     ℤ → Submodule R ((smoothTensorInducedGradedResolutionFunctor U hU s).obj A).obj.V :=
@@ -300,7 +313,7 @@ noncomputable instance smoothTensorInducedGradedResolutionPieceDecomposition :
   exact PiTensorProduct.totalDegreePieceDecomposition _
     (hℳ := fun _ ↦ A.obj.isInternal_gradedResolutionPiece.chooseDecomposition)
 
-/-- The action of `G` on the tensor-induced total resolution preserves the total degree. -/
+/-- The action of {lean}`G` on the tensor-induced total resolution preserves the total degree. -/
 theorem smoothTensorInducedGradedResolutionPiece_ρ_mem (n : ℤ) (g : G)
     (x : ((smoothTensorInducedGradedResolutionFunctor U hU s).obj A).obj.V)
     (hx : x ∈ smoothTensorInducedGradedResolutionPiece U hU s A n) :
@@ -321,9 +334,9 @@ theorem smoothTensorInducedGradedResolutionPiece_ρ_mem (n : ℤ) (g : G)
   exact (congrArg (· ∈ smoothTensorInducedGradedResolutionPiece U hU s A n)
     (Subgroup.tensorInducedRepresentation_apply U s B.ρ g x)).mpr h
 
-/-- The **differential of the tensor-induced total resolution**: the slot sum of the total
+/-- The *differential of the tensor-induced total resolution*: the slot sum of the total
 differential, which applies it in one coset factor at a time. It is a complex in characteristic
-two (`TauCeti.smoothTensorInducedGradedResolutionDifferential_sq`). -/
+two ({forward}`TauCeti.smoothTensorInducedGradedResolutionDifferential_sq`). -/
 noncomputable def smoothTensorInducedGradedResolutionDifferential :
     (smoothTensorInducedGradedResolutionFunctor U hU s).obj A ⟶
       (smoothTensorInducedGradedResolutionFunctor U hU s).obj A :=
@@ -371,7 +384,7 @@ theorem isHomogeneous_smoothTensorInducedGradedResolutionDifferential :
     (congrArg (· ∈ smoothTensorInducedGradedResolutionPiece U hU s A (n + 1))
       (smoothTensorInducedGradedResolutionDifferential_apply U hU s A x)).mpr (h.map_mem hx)
 
-/-- **The tensor-induced total resolution is a complex in characteristic two**: if every
+/-- *The tensor-induced total resolution is a complex in characteristic two*: if every
 coefficient is its own additive inverse, its differential squares to zero. Applying the total
 differential in two distinct coset factors gives the same term in either order, and these terms
 cancel in pairs. -/
@@ -389,8 +402,8 @@ theorem smoothTensorInducedGradedResolutionDifferential_sq (hA : ∀ a : A.obj.V
       (smoothTensorInducedGradedResolutionDifferential_apply U hU s A z)).trans h
 
 omit [Fintype (G ⧸ U)] in
-/-- Every element of the tensor-induced total resolution of coefficients killed by `2` is its
-own additive inverse: `2` already annihilates each tensor factor. -/
+/-- Every element of the tensor-induced total resolution of coefficients killed by $`2` is its
+own additive inverse: $`2` already annihilates each tensor factor. -/
 theorem smoothTensorInducedGradedResolution_add_self_eq_zero (hA : ∀ a : A.obj.V, a + a = 0)
     (z : ((smoothTensorInducedGradedResolutionFunctor U hU s).obj A).obj.V) : z + z = 0 := by
   rw [← two_smul R z]
@@ -413,7 +426,7 @@ variable {R : Type u} [CommRing R] [TopologicalSpace R] [DiscreteTopology R]
   {H : Type v} [Group H] [TopologicalSpace H] [IsTopologicalGroup H] [CompactSpace H]
   (φ : H →* G) (hφ : Continuous φ) (ι : Type*) (A : SmoothDiscreteTopRep.{u, v, max v w} R G)
 
-/-- Pulling cochains back along `φ` in every slot of a tensor power of the total resolution
+/-- Pulling cochains back along {lean}`φ` in every slot of a tensor power of the total resolution
 preserves the total degree. -/
 theorem isHomogeneous_piTensorProductMap_smoothGradedResolutionResMap [Fintype ι] :
     LinearMap.IsHomogeneous
@@ -425,7 +438,7 @@ theorem isHomogeneous_piTensorProductMap_smoothGradedResolutionResMap [Fintype �
     isHomogeneous_smoothGradedResolutionResMap φ hφ A
   rwa [Finset.sum_const_zero] at h
 
-/-- Pulling cochains back along `φ` in every slot of a tensor power of the total resolution
+/-- Pulling cochains back along {lean}`φ` in every slot of a tensor power of the total resolution
 commutes with the slot sums of the total differentials. -/
 theorem slotSum_comp_piTensorProductMap_smoothGradedResolutionResMap [Fintype ι]
     [DecidableEq ι] :
@@ -437,8 +450,8 @@ theorem slotSum_comp_piTensorProductMap_smoothGradedResolutionResMap [Fintype ι
   PiTensorProduct.slotSum_comp_map _ fun _ ↦ LinearMap.ext fun x ↦
     (smoothGradedResolutionResMap_differential φ hφ A x).symm
 
-/-- Pulling cochains back along `φ` in every slot of a tensor power of the total resolution
-carries the slotwise augmentation of `A` to the slotwise augmentation of its restriction. -/
+/-- Pulling cochains back along {lean}`φ` in every slot of a tensor power of the total resolution
+carries the slotwise augmentation of {lean}`A` to the slotwise augmentation of its restriction. -/
 theorem piTensorProductMap_smoothGradedResolutionResMap_comp_augmentation :
     PiTensorProduct.map (fun _ : ι ↦ (smoothGradedResolutionResMap φ hφ A).hom.hom.toLinearMap) ∘ₗ
         PiTensorProduct.map (fun _ ↦ A.obj.gradedResolutionAugmentation) =
@@ -456,7 +469,7 @@ variable {R : Type u} [CommRing R] [TopologicalSpace R]
   (U : Subgroup G) (A : SmoothDiscreteTopRep.{u, v, max v w} R U)
 
 /-- The projection of the tensor-induced total resolution onto the tensor induction of the
-coefficients: the projection of the total resolution, evaluation at `1` in degree zero, in every
+coefficients: the projection of the total resolution, evaluation at $`1` in degree zero, in every
 coset factor. It is not equivariant. -/
 noncomputable def smoothTensorInducedGradedResolutionProjection :
     (⨂[R] _ : G ⧸ U, A.obj.gradedResolutionModule) →ₗ[R] ⨂[R] _ : G ⧸ U, A.obj.V :=
@@ -573,9 +586,9 @@ theorem isHomogeneous_smoothTensorInducedGradedResolutionHomotopy :
   · rw [LinearMap.comp_apply, A.obj.gradedResolutionProjection_eq_zero_of_mem hp hv, map_zero]
     exact zero_mem _
 
-/-- **The contraction identity** of the tensor-induced total resolution in characteristic two:
-`d ∘ h + h ∘ d = 1 - ι ∘ π` for the slot sum `d` of the total differential, the contracting
-homotopy `h`, the tensor-induced augmentation `ι` and the projection `π`. -/
+/-- *The contraction identity* of the tensor-induced total resolution in characteristic two:
+$`d \circ h + h \circ d = 1 - \iota \circ \pi` for the slot sum $`d` of the total differential, the
+contracting homotopy $`h`, the tensor-induced augmentation $`\iota` and the projection $`\pi`. -/
 theorem slotSum_smoothTensorInducedGradedResolutionHomotopy_add (hA : ∀ a : A.obj.V, a + a = 0)
     (v : ⨂[R] _ : G ⧸ U, A.obj.gradedResolutionModule) :
     PiTensorProduct.slotSum (G ⧸ U) (fun _ ↦ A.obj.gradedResolutionDifferential)
@@ -605,10 +618,10 @@ variable {R : Type u} [CommRing R] [TopologicalSpace R] [DiscreteTopology R]
   [CompactSpace U] (A : SmoothDiscreteTopRep.{u, v, max v w} R U)
   [Fintype (G ⧸ U)] [LinearOrder (G ⧸ U)]
 
-/-- **The contraction of the tensor-induced total resolution** onto the tensor induction of the
+/-- *The contraction of the tensor-induced total resolution* onto the tensor induction of the
 coefficients, in characteristic two and for an order on the cosets: the tensor-induced
-augmentation, the projection `smoothTensorInducedGradedResolutionProjection` and the slot
-homotopy `smoothTensorInducedGradedResolutionHomotopy`. Through it an invariant cocycle of the
+augmentation, the projection {name}`smoothTensorInducedGradedResolutionProjection` and the slot
+homotopy {name}`smoothTensorInducedGradedResolutionHomotopy`. Through it an invariant cocycle of the
 tensor-induced resolution has a class in the continuous cohomology of the tensor induction. -/
 noncomputable def smoothTensorInducedGradedResolutionContraction
     (hA : ∀ a : A.obj.V, a + a = 0) :
@@ -673,7 +686,7 @@ theorem smoothTensorInducedGradedResolutionContraction_ι_apply (hA : ∀ a : A.
     (smoothTensorInducedGradedResolutionAugmentationApp_hom_apply U hU s A x)
 
 /-- The retraction of the contraction of the tensor-induced total resolution is
-`TauCeti.smoothTensorInducedGradedResolutionProjection`. -/
+{name}`TauCeti.smoothTensorInducedGradedResolutionProjection`. -/
 @[simp]
 theorem smoothTensorInducedGradedResolutionContraction_proj_apply
     (hA : ∀ a : A.obj.V, a + a = 0)
@@ -688,7 +701,7 @@ theorem smoothTensorInducedGradedResolutionContraction_proj_apply
   TopRep.ResolutionContraction.ofGraded_proj_apply ..
 
 /-- The contracting homotopy of the contraction of the tensor-induced total resolution is
-`TauCeti.smoothTensorInducedGradedResolutionHomotopy`. -/
+{name}`TauCeti.smoothTensorInducedGradedResolutionHomotopy`. -/
 @[simp]
 theorem smoothTensorInducedGradedResolutionContraction_hom_apply
     (hA : ∀ a : A.obj.V, a + a = 0) (n : ℕ)
@@ -712,8 +725,8 @@ variable {R : Type u} [CommRing R] [TopologicalSpace R] [DiscreteTopology R]
   [CompactSpace U] (A : SmoothDiscreteTopRep.{u, v, max v w} R U)
 
 variable [Fintype (G ⧸ U)] in
-/-- The diagonal tensor `z ⊗ ⋯ ⊗ z` of a homogeneous element of degree `n` has total degree
-`l * n`, for `l` the number of cosets. -/
+/-- The diagonal tensor $`z \otimes \cdots \otimes z` of a homogeneous element of degree {lean}`n`
+has total degree $`l \cdot n`, for $`l` the number of cosets. -/
 theorem tprod_const_mem_smoothTensorInducedGradedResolutionPiece {n : ℕ}
     {z : A.obj.gradedResolutionModule} (hz : z ∈ A.obj.gradedResolutionPiece n) :
     PiTensorProduct.tprod R (fun _ : G ⧸ U ↦ z) ∈
@@ -723,8 +736,8 @@ theorem tprod_const_mem_smoothTensorInducedGradedResolutionPiece {n : ℕ}
   rw [nsmul_eq_mul] at h
   exact_mod_cast h
 
-/-- The diagonal tensor `z ⊗ ⋯ ⊗ z` of a `U`-invariant element of the total resolution is
-`G`-invariant. -/
+/-- The diagonal tensor $`z \otimes \cdots \otimes z` of a {lean}`U`-invariant element of the total
+resolution is {lean}`G`-invariant. -/
 theorem smoothTensorInducedGradedResolutionFunctor_obj_ρ_tprod_const
     {z : A.obj.gradedResolutionModule} (hinv : ∀ u, A.obj.gradedResolutionTopRep.ρ u z = z)
     (g : G) :
@@ -743,8 +756,8 @@ section DiagonalClass
 
 variable [Fintype (G ⧸ U)]
 
-/-- The diagonal tensor `z ⊗ ⋯ ⊗ z` of a cocycle is a cocycle: each term of the slot sum
-applies the differential to a factor. -/
+/-- The diagonal tensor $`z \otimes \cdots \otimes z` of a cocycle is a cocycle: each term of the
+slot sum applies the differential to a factor. -/
 theorem smoothTensorInducedGradedResolutionDifferential_tprod_const_eq_zero
     {z : A.obj.gradedResolutionModule} (hdz : A.obj.gradedResolutionDifferential z = 0) :
     (smoothTensorInducedGradedResolutionDifferential U hU s A).hom.hom
@@ -753,12 +766,13 @@ theorem smoothTensorInducedGradedResolutionDifferential_tprod_const_eq_zero
   exact (smoothTensorInducedGradedResolutionDifferential_apply U hU s A _).trans
     (PiTensorProduct.slotSum_tprod_eq_zero _ _ (fun _ ↦ hdz))
 
-/-- **The Evens norm of a cocycle**: for a homogeneous cocycle `z` of degree `n` of the total
-coinduced resolution of `A`, fixed by `U`, the class in `H^{l n}(G, Ind⊗ A)` of its diagonal
-tensor `z ⊗ ⋯ ⊗ z`, one factor for each of the `l` cosets of `U`. Here `A` has characteristic two,
-so that the tensor-induced resolution is a complex, and the class is computed through
-`TauCeti.smoothTensorInducedGradedResolutionContraction` for some order on the cosets; by
-`TauCeti.smoothTensorInducedDiagonalClass_eq` it does not depend on that order. -/
+/-- *The Evens norm of a cocycle*: for a homogeneous cocycle {lean}`z` of degree {lean}`n` of the
+total coinduced resolution of {lean}`A`, fixed by {lean}`U`, the class in
+$`H^{l n}(G, \operatorname{Ind}\otimes A)` of its diagonal tensor $`z \otimes \cdots \otimes z`, one
+factor for each of the $`l` cosets of {lean}`U`. Here {lean}`A` has characteristic two, so that the
+tensor-induced resolution is a complex, and the class is computed through
+{name}`TauCeti.smoothTensorInducedGradedResolutionContraction` for some order on the cosets; by
+{forward}`TauCeti.smoothTensorInducedDiagonalClass_eq` it does not depend on that order. -/
 noncomputable def smoothTensorInducedDiagonalClass (hA : ∀ a : A.obj.V, a + a = 0) {n : ℕ}
     (z : A.obj.gradedResolutionModule) (hz : z ∈ A.obj.gradedResolutionPiece n)
     (hinv : ∀ u, A.obj.gradedResolutionTopRep.ρ u z = z)
@@ -773,7 +787,7 @@ noncomputable def smoothTensorInducedDiagonalClass (hA : ∀ a : A.obj.V, a + a 
     (smoothTensorInducedGradedResolutionFunctor_obj_ρ_tprod_const U hU s A hinv)
     (smoothTensorInducedGradedResolutionDifferential_tprod_const_eq_zero U hU s A hdz)
 
-/-- **The norm of a cocycle does not depend on the order on the cosets**: it is the class of the
+/-- *The norm of a cocycle does not depend on the order on the cosets*: it is the class of the
 diagonal tensor through the contraction of the tensor-induced resolution for any order. -/
 theorem smoothTensorInducedDiagonalClass_eq [LinearOrder (G ⧸ U)]
     (hA : ∀ a : A.obj.V, a + a = 0) {n : ℕ} (z : A.obj.gradedResolutionModule)
@@ -793,8 +807,8 @@ theorem smoothTensorInducedDiagonalClass_eq [LinearOrder (G ⧸ U)]
   rw [smoothTensorInducedGradedResolutionContraction_ι,
     smoothTensorInducedGradedResolutionContraction_ι]
 
-/-- The retraction of the diagonal tensor `z ⊗ ⋯ ⊗ z` of a `U`-invariant cocycle is the diagonal
-tensor of the values `z(1)`. -/
+/-- The retraction of the diagonal tensor $`z \otimes \cdots \otimes z` of a {lean}`U`-invariant
+cocycle is the diagonal tensor of the values $`z(1)`. -/
 private theorem smoothTensorInducedGradedResolutionContraction_proj_tprod_const
     [LinearOrder (G ⧸ U)] (hA : ∀ a : A.obj.V, a + a = 0) {z : A.obj.gradedResolutionModule}
     (hz : z ∈ A.obj.gradedResolutionPiece (0 : ℕ))
@@ -817,8 +831,9 @@ private theorem smoothTensorInducedGradedResolutionContraction_proj_tprod_const
 
 end DiagonalClass
 
-/-- The diagonal tensor `a ⊗ ⋯ ⊗ a` of the value `a = z(1)` of a `U`-invariant cocycle `z` of the
-total resolution is `G`-invariant. Only the degree-zero component of `z` enters. -/
+/-- The diagonal tensor $`a \otimes \cdots \otimes a` of the value $`a = z(1)` of a
+{lean}`U`-invariant cocycle {lean}`z` of the total resolution is {lean}`G`-invariant. Only the
+degree-zero component of {lean}`z` enters. -/
 theorem _root_.Subgroup.smoothTensorInduced_ρ_tprod_gradedResolutionProjection
     {z : A.obj.gradedResolutionModule}
     (hinv : ∀ u, A.obj.gradedResolutionTopRep.ρ u z = z)
@@ -871,9 +886,10 @@ theorem _root_.Subgroup.smoothTensorInduced_ρ_tprod_gradedResolutionProjection
   exact (DiscreteRep.tensorInduced_ρ_apply U hU s _ g _).trans h
 
 variable [Fintype (G ⧸ U)] in
-/-- **The norm of a degree-zero cocycle**: in degree zero the class of the diagonal tensor of a
-cocycle `z` is the degree-zero class of the diagonal tensor `a ⊗ ⋯ ⊗ a` of its value
-`a = z(1) ∈ A`, read through `H⁰(G, Ind⊗ A) = (Ind⊗ A)^G`. -/
+/-- *The norm of a degree-zero cocycle*: in degree zero the class of the diagonal tensor of a
+cocycle {lean}`z` is the degree-zero class of the diagonal tensor $`a \otimes \cdots \otimes a` of
+its value $`a = z(1) \in A`, read through
+$`H^0(G, \operatorname{Ind}\otimes A) = (\operatorname{Ind}\otimes A)^G`. -/
 theorem _root_.Subgroup.smoothTensorInducedDiagonalClass_eq_degreeZeroClass
     (hA : ∀ a : A.obj.V, a + a = 0) (z : A.obj.gradedResolutionModule)
     (hz : z ∈ A.obj.gradedResolutionPiece (0 : ℕ))
@@ -894,7 +910,7 @@ section Endomorphism
 
 variable (Φ : A.obj.gradedResolutionTopRep ⟶ A.obj.gradedResolutionTopRep)
 
-/-- The tensor induction of an endomorphism of the total resolution of `A`. -/
+/-- The tensor induction of an endomorphism of the total resolution of {lean}`A`. -/
 private noncomputable def tensorInducedEndo :
     ((smoothTensorInducedGradedResolutionFunctor U hU s).obj A).obj ⟶
       ((smoothTensorInducedGradedResolutionFunctor U hU s).obj A).obj :=
@@ -987,11 +1003,12 @@ end Endomorphism
 
 variable [Fintype (G ⧸ U)]
 
-/-- **The norm of a cocycle is invariant under chain endomorphisms over the identity.** Let `Φ` be
-an endomorphism of the total resolution of `A` of degree zero, commuting with the differential and
-fixing the augmentation. Then a `U`-invariant cocycle `z` and its image `Φ z` have the same norm:
-the tensor induction of `Φ` carries the diagonal tensor of `z` to that of `Φ z` and is a chain map
-over the identity of the tensor-induced coefficients. -/
+/-- *The norm of a cocycle is invariant under chain endomorphisms over the identity.* Let {lean}`Φ`
+be an endomorphism of the total resolution of {lean}`A` of degree zero, commuting with the
+differential and fixing the augmentation. Then a {lean}`U`-invariant cocycle {lean}`z` and its image
+{lean}`Φ z` have the same norm: the tensor induction of {lean}`Φ` carries the diagonal tensor of
+{lean}`z` to that of {lean}`Φ z` and is a chain map over the identity of the tensor-induced
+coefficients. -/
 theorem smoothTensorInducedDiagonalClass_eq_of_hom_apply_eq (hA : ∀ a : A.obj.V, a + a = 0)
     {n : ℕ} {z z' : A.obj.gradedResolutionModule} (hz : z ∈ A.obj.gradedResolutionPiece n)
     (hz' : z' ∈ A.obj.gradedResolutionPiece n) (hinv : ∀ u, A.obj.gradedResolutionTopRep.ρ u z = z)
@@ -1026,17 +1043,18 @@ theorem smoothTensorInducedDiagonalClass_eq_of_hom_apply_eq (hA : ∀ a : A.obj.
   exact ((PiTensorProduct.map_tprod _ _).trans
     (congrArg (PiTensorProduct.tprod R) (funext fun _ ↦ hΦz))).symm
 
-/-- **Cohomologous cocycles have the same norm.** Let `R` be a commutative ring in which `2`
-generates a maximal ideal, such as `ℤ`, so that `A`, whose elements are their own additive
-inverses, is a vector space over the field `R ⧸ (2)`. If two `U`-invariant cocycles `z` and `z'` of
-the total resolution of `A` differ by the differential of a `U`-invariant element, their diagonal
-tensors have the same class in `H^{l (n + 1)}(G, Ind⊗ A)`. So the norm of a cocycle depends only
-on its class.
+/-- *Cohomologous cocycles have the same norm.* Let {lean}`R` be a commutative ring in which $`2`
+generates a maximal ideal, such as $`\mathbb{Z}`, so that {lean}`A`, whose elements are their own
+additive inverses, is a vector space over the field $`R / (2)`. If two {lean}`U`-invariant cocycles
+{lean}`z` and {lean}`z'` of the total resolution of {lean}`A` differ by the differential of a
+{lean}`U`-invariant element, their diagonal tensors have the same class in
+$`H^{l (n + 1)}(G, \operatorname{Ind}\otimes A)`. So the norm of a cocycle depends only on its
+class.
 
 Although the norm is not additive, the coboundary can be moved by a chain endomorphism of the total
-resolution over the identity of `A`
-(`TopRep.exists_gradedResolutionTopRep_hom_apply_eq_add_of_add_self_eq_zero`), under which the norm
-is invariant (`TauCeti.smoothTensorInducedDiagonalClass_eq_of_hom_apply_eq`). -/
+resolution over the identity of {lean}`A`
+({name}`TopRep.exists_gradedResolutionTopRep_hom_apply_eq_add_of_add_self_eq_zero`), under which the
+norm is invariant ({name}`TauCeti.smoothTensorInducedDiagonalClass_eq_of_hom_apply_eq`). -/
 theorem smoothTensorInducedDiagonalClass_eq_of_sub_eq_d [(Ideal.span {(2 : R)}).IsMaximal]
     (hA : ∀ a : A.obj.V, a + a = 0) {n : ℕ} {z z' : A.obj.gradedResolutionModule}
     (hz : z ∈ A.obj.gradedResolutionPiece (n + 1 : ℕ))
@@ -1083,11 +1101,11 @@ variable {G : Type v} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [CompactSpace G] [Fintype (G ⧸ U)] [LinearOrder (G ⧸ U)]
   (A : SmoothDiscreteTopRep.{0, v, max v w} R U) (hA : ∀ a : A.obj.V, a + a = 0)
 
-/-- **The comparison of the tensor-induced resolution with the total resolution** of the
-tensor-induced coefficients: both are contracted onto `Ind⊗_U^G A`, and this is the morphism of
-degree zero over the identity of `Ind⊗_U^G A` given by the comparison theorem
-(`TopRep.ResolutionContraction.gradedComparison`), for the contraction of the tensor-induced
-resolution through the order on `G ⧸ U`. -/
+/-- *The comparison of the tensor-induced resolution with the total resolution* of the
+tensor-induced coefficients: both are contracted onto $`\operatorname{Ind}\otimes_U^G A`, and this
+is the morphism of degree zero over the identity of $`\operatorname{Ind}\otimes_U^G A` given by the
+comparison theorem ({name}`TopRep.ResolutionContraction.gradedComparison`), for the contraction of
+the tensor-induced resolution through the order on $`G / U`. -/
 noncomputable def smoothTensorInducedGradedResolutionComparison :
     (smoothTensorInducedGradedResolutionFunctor U hU s).obj A ⟶
       smoothGradedResolutionFunctor.obj
@@ -1113,7 +1131,7 @@ theorem isHomogeneous_smoothTensorInducedGradedResolutionComparison :
   TopRep.ResolutionContraction.isHomogeneous_gradedComparison _
 
 /-- The comparison commutes with the differentials: it carries the slot sum of the total
-differential of `A` to the total differential of the tensor-induced coefficients. -/
+differential of {lean}`A` to the total differential of the tensor-induced coefficients. -/
 theorem smoothTensorInducedGradedResolutionComparison_slotSum
     (y : ⨂[R] _ : G ⧸ U, A.obj.gradedResolutionModule) :
     (smoothTensorInducedGradedResolutionComparison U hU s A hA).hom.hom
@@ -1150,8 +1168,9 @@ theorem smoothTensorInducedGradedResolutionComparison_augmentation
   (congrArg _ (smoothTensorInducedGradedResolutionContraction_ι_apply U hU s A hA x).symm).trans
     (TopRep.ResolutionContraction.gradedComparison_ι_apply _ x)
 
-/-- The comparison carries the diagonal tensor `z ⊗ ⋯ ⊗ z` of a homogeneous element of degree `n`
-into degree `l * n` of the total resolution, for `l` the number of cosets. -/
+/-- The comparison carries the diagonal tensor $`z \otimes \cdots \otimes z` of a homogeneous
+element of degree {lean}`n` into degree $`l \cdot n` of the total resolution, for $`l` the number of
+cosets. -/
 theorem smoothTensorInducedGradedResolutionComparison_tprod_const_mem_gradedResolutionPiece
     {n : ℕ} {z : A.obj.gradedResolutionModule} (hz : z ∈ A.obj.gradedResolutionPiece n) :
     (smoothTensorInducedGradedResolutionComparison U hU s A hA).hom.hom
@@ -1161,8 +1180,8 @@ theorem smoothTensorInducedGradedResolutionComparison_tprod_const_mem_gradedReso
   TopRep.ResolutionContraction.gradedComparison_mem_gradedResolutionPiece _
     (tprod_const_mem_smoothTensorInducedGradedResolutionPiece U hU s A hz)
 
-/-- The comparison carries the diagonal tensor `z ⊗ ⋯ ⊗ z` of a `U`-invariant element to a
-`G`-invariant element of the total resolution. -/
+/-- The comparison carries the diagonal tensor $`z \otimes \cdots \otimes z` of a
+{lean}`U`-invariant element to a {lean}`G`-invariant element of the total resolution. -/
 theorem gradedResolutionTopRep_ρ_smoothTensorInducedGradedResolutionComparison_tprod_const
     {z : A.obj.gradedResolutionModule} (hinv : ∀ u, A.obj.gradedResolutionTopRep.ρ u z = z)
     (g : G) :
@@ -1175,8 +1194,8 @@ theorem gradedResolutionTopRep_ρ_smoothTensorInducedGradedResolutionComparison_
   TopRep.ResolutionContraction.gradedResolutionTopRep_ρ_gradedComparison _
     (smoothTensorInducedGradedResolutionFunctor_obj_ρ_tprod_const U hU s A hinv) g
 
-/-- The comparison carries the diagonal tensor `z ⊗ ⋯ ⊗ z` of a cocycle to a cocycle of the total
-resolution. -/
+/-- The comparison carries the diagonal tensor $`z \otimes \cdots \otimes z` of a cocycle to a
+cocycle of the total resolution. -/
 theorem gradedResolutionTopRepDifferential_smoothTensorInducedGradedResolutionComparison_eq_zero
     {z : A.obj.gradedResolutionModule} (hdz : A.obj.gradedResolutionDifferential z = 0) :
     ((toSmoothDiscrete R G).obj (DiscreteRep.tensorInduced U hU s
@@ -1187,13 +1206,16 @@ theorem gradedResolutionTopRepDifferential_smoothTensorInducedGradedResolutionCo
     (smoothTensorInducedGradedResolutionComparison_slotSum U hU s A hA _).symm.trans <|
       (congrArg _ (PiTensorProduct.slotSum_tprod_eq_zero _ _ fun _ ↦ hdz)).trans (map_zero _)
 
-/-- **The norm of a cocycle on the total resolution.** Let `z` be a `U`-invariant cocycle of degree
-`n` of the total resolution of `A`, and `y` the image under the comparison of its diagonal tensor
-`z ⊗ ⋯ ⊗ z`. Then `y` is a cocycle of degree `l * n` of the total resolution of `Ind⊗_U^G A`,
-fixed by `G` (`smoothTensorInducedGradedResolutionComparison_tprod_const_mem_gradedResolutionPiece`,
-`gradedResolutionTopRep_ρ_smoothTensorInducedGradedResolutionComparison_tprod_const`,
-`gradedResolutionTopRepDifferential_smoothTensorInducedGradedResolutionComparison_eq_zero`), and
-its class, for any such proofs `hy`, `hyinv` and `hdy`, is the norm of `z`. -/
+/-- *The norm of a cocycle on the total resolution.* Let {lean}`z` be a {lean}`U`-invariant cocycle
+of degree {lean}`n` of the total resolution of {lean}`A`, and {lean}`y` the image under the
+comparison of its diagonal tensor $`z \otimes \cdots \otimes z`. Then {lean}`y` is a cocycle of
+degree $`l \cdot n` of the total resolution of $`\operatorname{Ind}\otimes_U^G A`, fixed by
+{lean}`G`
+({name}`smoothTensorInducedGradedResolutionComparison_tprod_const_mem_gradedResolutionPiece`,
+{name}`gradedResolutionTopRep_ρ_smoothTensorInducedGradedResolutionComparison_tprod_const`,
+{name}`gradedResolutionTopRepDifferential_smoothTensorInducedGradedResolutionComparison_eq_zero`),
+and its class, for any such proofs {lean}`hy`, {lean}`hyinv` and {lean}`hdy`, is the norm of
+{lean}`z`. -/
 theorem gradedCohomologyClass_smoothTensorInducedGradedResolutionComparison {n : ℕ}
     {z : A.obj.gradedResolutionModule} (hz : z ∈ A.obj.gradedResolutionPiece n)
     (hinv : ∀ u, A.obj.gradedResolutionTopRep.ρ u z = z)

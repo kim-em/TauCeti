@@ -10,6 +10,8 @@ public import TauCeti.RingTheory.Uniserial.Basic
 import Mathlib.RingTheory.Finiteness.Small
 import TauCeti.RingTheory.Jacobson.Module
 
+set_option doc.verso true
+
 /-!
 # Biserial radicals and biserial rings
 
@@ -24,7 +26,7 @@ holds for the radical, so a lattice isomorphism preserves the whole condition.
 
 ## References
 
-* R. Vila-Freyer and W. Crawley-Boevey, *The structure of biserial algebras*, J. London
+* R. Vila-Freyer and W. Crawley-Boevey, _The structure of biserial algebras_, J. London
   Math. Soc. (2) 57 (1998), 41–54, introduction.
 -/
 
@@ -107,7 +109,7 @@ variable {R S M N : Type*} [Ring R] [Ring S] [AddCommGroup M] [Module R M]
 def HasBiserialRadical (R M : Type*) [Ring R] [AddCommGroup M] [Module R M] : Prop :=
   (Module.jacobson R M).IsBiserial
 
-/-- Read the radical condition as a decomposition of a submodule of `M`. -/
+/-- Read the radical condition as a decomposition of a submodule of {lean}`M`. -/
 theorem hasBiserialRadical_def :
     HasBiserialRadical R M ↔ (Module.jacobson R M).IsBiserial :=
   Iff.rfl

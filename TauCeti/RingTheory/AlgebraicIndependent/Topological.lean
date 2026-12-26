@@ -14,71 +14,78 @@ public import TauCeti.FieldTheory.IntermediateField.Adjoin.AlgebraicIndependent
 import Mathlib.FieldTheory.AlgebraicClosure
 import Mathlib.RingTheory.AlgebraicIndependent.AlgebraicClosure
 import TauCeti.FieldTheory.IsAlgClosed.Factor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Topological transcendence degree and topological algebraic independence
 
-For a field extension `L / K` where `L` carries a topology, the *topological transcendence
-degree* `TauCeti.topologicalTrdeg K L : ℕ∞` is the smallest transcendence degree over `K` of an
-intermediate field `K ⊆ A ⊆ L` that is dense in `L`; it is `⊤` when no dense intermediate field
-has finite transcendence degree. Equivalently, it is the infimum of the natural numbers `n` for
-which some dense intermediate field has `Algebra.trdeg K A ≤ n`.
+For a field extension $`L / K` where $`L` carries a topology, the *topological transcendence degree*
+{forward}`TauCeti.topologicalTrdeg` $`K` $`L`, an element of {lean}`ℕ∞` is the smallest
+transcendence degree over $`K` of an intermediate field $`K \subseteq A \subseteq L` that is dense
+in $`L`; it is {lean}`(⊤ : ℕ∞)` when no dense intermediate field has finite transcendence degree.
+Equivalently, it is the infimum of the natural numbers $`n` for which some dense intermediate field
+has {name}`Algebra.trdeg` $`K` $`A` at most $`n`.
 
 For extensions of complete algebraically closed nonarchimedean fields this is the invariant of
-Scholze, *Étale cohomology of diamonds*, Definition 21.2, used there to bound the
-cohomological dimension of points of diamonds. Unlike `Algebra.trdeg K L`, it sees the
-topology: the algebraic closure of `ℚ_p` is dense in `ℂ_p`, so the topological transcendence
-degree of `ℂ_p` over `ℚ_p` is zero, although `ℂ_p` has infinite transcendence degree over `ℚ_p`.
+Scholze, _Étale cohomology of diamonds_, Definition 21.2, used there to bound the cohomological
+dimension of points of diamonds. Unlike {name}`Algebra.trdeg` $`K` $`L`, it sees the topology: the
+algebraic closure of $`\mathbb{Q}_p` is dense in $`\mathbb{C}_p`, so the topological transcendence
+degree of $`\mathbb{C}_p` over $`\mathbb{Q}_p` is zero, although $`\mathbb{C}_p` has infinite
+transcendence degree over $`\mathbb{Q}_p`.
 
-Temkin's dual notion measures independence instead of generation. A set `s ⊆ L` is
-*topologically algebraically independent* over `K` (`TauCeti.IsTopAlgIndependent`) if no
-`x ∈ s` lies in the closure of the elements of `L` algebraic over `K(s \ {x})`, and the
-*topological independence degree* `TauCeti.topologicalIndependenceDegree K L : ℕ∞` is the
-supremum of the sizes of finite such sets. For extensions of complete algebraically closed
-nonarchimedean fields of finite topological transcendence degree, Temkin shows that the two
-degrees agree; for an arbitrary topology both vanish under the same condition, density of the
-algebraic elements.
+Temkin's dual notion measures independence instead of generation. A set $`s \subseteq L` is
+_topologically algebraically independent_ over $`K` ({forward}`TauCeti.IsTopAlgIndependent`) if no
+$`x \in s` lies in the closure of the elements of $`L` algebraic over $`K(s \setminus \{x\})`, and
+the _topological independence degree_ {forward}`TauCeti.topologicalIndependenceDegree` $`K` $`L`, an
+element of {lean}`ℕ∞` is the supremum of the sizes of finite such sets. For extensions of complete
+algebraically closed nonarchimedean fields of finite topological transcendence degree, Temkin shows
+that the two degrees agree; for an arbitrary topology both vanish under the same condition, density
+of the algebraic elements.
 
 ## Main declarations
 
-* `TauCeti.topologicalTrdeg K L`: the topological transcendence degree.
-* `TauCeti.exists_dense_toENat_trdeg_eq_topologicalTrdeg`: the infimum is attained by a dense
-  intermediate field.
-* `TauCeti.topologicalTrdeg_le_natCast_iff`: `topologicalTrdeg K L ≤ n` if and only if some dense
-  intermediate field has transcendence degree at most `n`.
-* `TauCeti.topologicalTrdeg_eq_top_iff`: the value is `⊤` if and only if every dense intermediate
-  field has infinite transcendence degree.
-* `TauCeti.topologicalTrdeg_eq_zero_iff`: the value is zero if and only if some dense
-  intermediate field is algebraic over `K`.
-* `TauCeti.topologicalTrdeg_le_iff_exists_encard_le`: `topologicalTrdeg K L ≤ m` if and only if
-  some set `s` of at most `m` elements has the elements algebraic over `K(s)` dense in `L`.
-* `AlgHom.fieldRange_le_of_dense_setOf_isAlgebraic_adjoin`: if the elements algebraic over
-  `K(s)` are dense in `L`, a continuous `K`-algebra map `f : L →ₐ[K] M` lands in every closed
-  algebraically closed intermediate field of `M` containing `f '' s`.
-* `TauCeti.topologicalTrdeg_le_of_continuous_of_denseRange`: a continuous `K`-algebra map with
-  dense range does not increase the invariant; in particular it is invariant under continuous
-  `K`-algebra isomorphisms (`ContinuousAlgEquiv.topologicalTrdeg_eq`).
-* `TauCeti.topologicalTrdeg_of_discreteTopology`: for the discrete topology the invariant is the
-  transcendence degree.
-* `TauCeti.topologicalTrdeg_eq_zero_iff_surjective`: over an algebraically closed field whose
-  image is closed, the invariant vanishes exactly for the trivial extension.
-* `TauCeti.IsTopAlgIndependent`: topological algebraic independence, with
-  `TauCeti.IsTopAlgIndependent.mono` and `TauCeti.IsTopAlgIndependent.algebraicIndependent`; it is
-  algebraic independence for the discrete topology
-  (`TauCeti.isTopAlgIndependent_iff_algebraicIndependent`).
-* `TauCeti.topologicalIndependenceDegree K L`: the topological independence degree, with the
-  bounds `TauCeti.topologicalIndependenceDegree_le_iff` and
-  `TauCeti.natCast_le_topologicalIndependenceDegree_iff`.
-* `TauCeti.topologicalIndependenceDegree_eq_zero_iff`: the degree vanishes if and only if the
-  elements algebraic over `K` are dense, that is, if and only if the topological transcendence
-  degree vanishes (`TauCeti.topologicalIndependenceDegree_eq_zero_iff_topologicalTrdeg_eq_zero`).
-* `TauCeti.topologicalIndependenceDegree_of_discreteTopology`: for the discrete topology the
-  degree is the transcendence degree.
+* {forward}`TauCeti.topologicalTrdeg` $`K` $`L`: the topological transcendence degree.
+* {forward}`TauCeti.exists_dense_toENat_trdeg_eq_topologicalTrdeg`: the infimum is attained by a
+  dense intermediate field.
+* {forward}`TauCeti.topologicalTrdeg_le_natCast_iff`: $`\operatorname{topologicalTrdeg}(K, L) \le n`
+  if and only if some dense intermediate field has transcendence degree at most $`n`.
+* {forward}`TauCeti.topologicalTrdeg_eq_top_iff`: the value is {lean}`(⊤ : ℕ∞)` if and only if every
+  dense intermediate field has infinite transcendence degree.
+* {forward}`TauCeti.topologicalTrdeg_eq_zero_iff`: the value is zero if and only if some dense
+  intermediate field is algebraic over $`K`.
+* {forward}`TauCeti.topologicalTrdeg_le_iff_exists_encard_le`:
+  $`\operatorname{topologicalTrdeg}(K, L) \le m` if and only if some set $`s` of at most $`m`
+  elements has the elements algebraic over $`K(s)` dense in $`L`.
+* {forward}`AlgHom.fieldRange_le_of_dense_setOf_isAlgebraic_adjoin`: if the elements algebraic over
+  $`K(s)` are dense in $`L`, a continuous $`K`-algebra map $`f` from $`L` to $`M` lands in every
+  closed algebraically closed intermediate field of $`M` containing $`f '' s`.
+* {forward}`TauCeti.topologicalTrdeg_le_of_continuous_of_denseRange`: a continuous $`K`-algebra map
+  with dense range does not increase the invariant; in particular it is invariant under continuous
+  $`K`-algebra isomorphisms ({forward}`ContinuousAlgEquiv.topologicalTrdeg_eq`).
+* {forward}`TauCeti.topologicalTrdeg_of_discreteTopology`: for the discrete topology the invariant
+  is the transcendence degree.
+* {forward}`TauCeti.topologicalTrdeg_eq_zero_iff_surjective`: over an algebraically closed field
+  whose image is closed, the invariant vanishes exactly for the trivial extension.
+* {forward}`TauCeti.IsTopAlgIndependent`: topological algebraic independence, with
+  {forward}`TauCeti.IsTopAlgIndependent.mono` and
+  {forward}`TauCeti.IsTopAlgIndependent.algebraicIndependent`; it is algebraic independence for the
+  discrete topology ({forward}`TauCeti.isTopAlgIndependent_iff_algebraicIndependent`).
+* {forward}`TauCeti.topologicalIndependenceDegree` $`K` $`L`: the topological independence degree,
+  with the bounds {forward}`TauCeti.topologicalIndependenceDegree_le_iff` and
+  {forward}`TauCeti.natCast_le_topologicalIndependenceDegree_iff`.
+* {forward}`TauCeti.topologicalIndependenceDegree_eq_zero_iff`: the degree vanishes if and only if
+  the elements algebraic over $`K` are dense, that is, if and only if the topological transcendence
+  degree vanishes
+  ({forward}`TauCeti.topologicalIndependenceDegree_eq_zero_iff_topologicalTrdeg_eq_zero`).
+* {forward}`TauCeti.topologicalIndependenceDegree_of_discreteTopology`: for the discrete topology
+  the degree is the transcendence degree.
 
 ## References
 
-* P. Scholze, *Étale cohomology of diamonds*, Definition 21.2.
-* M. Temkin, *Topological transcendence degree*, J. Algebra 568 (2021), §2.1.
+* P. Scholze, _Étale cohomology of diamonds_, Definition 21.2.
+* M. Temkin, _Topological transcendence degree_, J. Algebra 568 (2021), §2.1.
 -/
 
 public section
@@ -93,12 +100,12 @@ section Definition
 
 variable (K : Type u) (L : Type v) [Field K] [Field L] [Algebra K L] [TopologicalSpace L]
 
-/-- The topological transcendence degree of `L` over `K`: the least transcendence degree over `K`
-of an intermediate field that is dense in `L`, as an element of `ℕ∞` (so it is `⊤` when every
-dense intermediate field has infinite transcendence degree).
+/-- The topological transcendence degree of {lean}`L` over {lean}`K`: the least transcendence degree
+over {lean}`K` of an intermediate field that is dense in {lean}`L`, as an element of {lean}`ℕ∞` (so
+it is {lean}`(⊤ : ℕ∞)` when every dense intermediate field has infinite transcendence degree).
 
 For extensions of complete algebraically closed nonarchimedean fields this is Scholze's
-`tr.deg` of *Étale cohomology of diamonds*, Definition 21.2. -/
+“tr.deg” of _Étale cohomology of diamonds_, Definition 21.2. -/
 noncomputable def topologicalTrdeg : ℕ∞ :=
   ⨅ (A : IntermediateField K L) (_ : Dense (A : Set L)), toENat (Algebra.trdeg K A)
 
@@ -112,8 +119,8 @@ theorem topologicalTrdeg_le_of_dense (A : IntermediateField K L) (hA : Dense (A 
     topologicalTrdeg K L ≤ toENat (Algebra.trdeg K A) :=
   iInf₂_le A hA
 
-/-- The topological transcendence degree is at least `m` if every dense intermediate field has
-transcendence degree at least `m`. -/
+/-- The topological transcendence degree is at least {lean}`m` if every dense intermediate field has
+transcendence degree at least {lean}`m`. -/
 theorem le_topologicalTrdeg {m : ℕ∞}
     (h : ∀ A : IntermediateField K L, Dense (A : Set L) → m ≤ toENat (Algebra.trdeg K A)) :
     m ≤ topologicalTrdeg K L :=
@@ -131,8 +138,8 @@ theorem exists_dense_toENat_trdeg_eq_topologicalTrdeg :
       toENat (Algebra.trdeg K A.val)
   exact ⟨A, hA, by rw [topologicalTrdeg, iInf_subtype']; exact h⟩
 
-/-- The topological transcendence degree is at most `m` if and only if some dense intermediate
-field has transcendence degree at most `m`. -/
+/-- The topological transcendence degree is at most {lean}`m` if and only if some dense intermediate
+field has transcendence degree at most {lean}`m`. -/
 theorem topologicalTrdeg_le_iff {m : ℕ∞} :
     topologicalTrdeg K L ≤ m ↔
       ∃ A : IntermediateField K L, Dense (A : Set L) ∧ toENat (Algebra.trdeg K A) ≤ m := by
@@ -140,8 +147,8 @@ theorem topologicalTrdeg_le_iff {m : ℕ∞} :
   obtain ⟨A, hA, hAeq⟩ := exists_dense_toENat_trdeg_eq_topologicalTrdeg (K := K) (L := L)
   exact ⟨A, hA, hAeq ▸ h⟩
 
-/-- For a natural number `n`, the topological transcendence degree is at most `n` if and only if
-some dense intermediate field has transcendence degree at most `n`. -/
+/-- For a natural number {lean}`n`, the topological transcendence degree is at most {lean}`n` if and
+only if some dense intermediate field has transcendence degree at most {lean}`n`. -/
 theorem topologicalTrdeg_le_natCast_iff {n : ℕ} :
     topologicalTrdeg K L ≤ n ↔
       ∃ A : IntermediateField K L, Dense (A : Set L) ∧ Algebra.trdeg K A ≤ n := by
@@ -162,16 +169,16 @@ theorem topologicalTrdeg_lt_top_iff :
   simp [lt_top_iff_ne_top, topologicalTrdeg_eq_top_iff]
 
 /-- The topological transcendence degree vanishes if and only if some dense intermediate field is
-algebraic over `K`. -/
+algebraic over {lean}`K`. -/
 theorem topologicalTrdeg_eq_zero_iff :
     topologicalTrdeg K L = 0 ↔
       ∃ A : IntermediateField K L, Dense (A : Set L) ∧ Algebra.IsAlgebraic K A := by
   rw [← nonpos_iff_eq_zero, ← Nat.cast_zero, topologicalTrdeg_le_natCast_iff]
   simp [trdeg_eq_zero_iff]
 
-/-- A `K`-algebra map with dense range from a field `E` bounds the topological transcendence degree
-of `L` by the transcendence degree of `E`: its image is a dense intermediate field isomorphic
-to `E`. -/
+/-- A {lean}`K`-algebra map with dense range from a field {lean}`E` bounds the topological
+transcendence degree of {lean}`L` by the transcendence degree of {lean}`E`: its image is a dense
+intermediate field isomorphic to {lean}`E`. -/
 theorem topologicalTrdeg_le_of_denseRange {E : Type w} [Field E] [Algebra K E] (f : E →ₐ[K] L)
     (hf : DenseRange f) : topologicalTrdeg K L ≤ toENat (Algebra.trdeg K E) := by
   refine (topologicalTrdeg_le_of_dense f.fieldRange (by rwa [AlgHom.coe_fieldRange])).trans_eq ?_
@@ -182,8 +189,8 @@ theorem topologicalTrdeg_le_toENat_trdeg :
     topologicalTrdeg K L ≤ toENat (Algebra.trdeg K L) :=
   topologicalTrdeg_le_of_denseRange (AlgHom.id K L) denseRange_id
 
-/-- A `K`-algebra map with dense range from a field `E` algebraic over `K` forces the topological
-transcendence degree to vanish. -/
+/-- A {lean}`K`-algebra map with dense range from a field {lean}`E` algebraic over {lean}`K` forces
+the topological transcendence degree to vanish. -/
 theorem topologicalTrdeg_eq_zero_of_denseRange {E : Type w} [Field E] [Algebra K E]
     [Algebra.IsAlgebraic K E] (f : E →ₐ[K] L) (hf : DenseRange f) : topologicalTrdeg K L = 0 :=
   nonpos_iff_eq_zero.mp <| (topologicalTrdeg_le_of_denseRange f hf).trans_eq <| by
@@ -200,7 +207,7 @@ theorem topologicalTrdeg_self (K : Type u) [Field K] [TopologicalSpace K] :
     topologicalTrdeg K K = 0 :=
   topologicalTrdeg_eq_zero_of_isAlgebraic
 
-/-- A continuous `K`-algebra map with dense range does not increase the topological
+/-- A continuous {lean}`K`-algebra map with dense range does not increase the topological
 transcendence degree: it carries dense intermediate fields to dense intermediate fields of the
 same transcendence degree. -/
 theorem topologicalTrdeg_le_of_continuous_of_denseRange {L' : Type w} [Field L'] [Algebra K L']
@@ -210,8 +217,8 @@ theorem topologicalTrdeg_le_of_continuous_of_denseRange {L' : Type w} [Field L']
   exact hAeq ▸
     topologicalTrdeg_le_of_denseRange (f.comp A.val) (hd.comp hA.denseRange_subtypeVal hc)
 
-/-- The topological transcendence degree is invariant under continuous `K`-algebra isomorphisms
-with continuous inverse. -/
+/-- The topological transcendence degree is invariant under continuous {lean}`K`-algebra
+isomorphisms with continuous inverse. -/
 theorem _root_.ContinuousAlgEquiv.topologicalTrdeg_eq {L' : Type w} [Field L'] [Algebra K L']
     [TopologicalSpace L'] (e : L ≃A[K] L') : topologicalTrdeg K L = topologicalTrdeg K L' :=
   le_antisymm
@@ -220,7 +227,7 @@ theorem _root_.ContinuousAlgEquiv.topologicalTrdeg_eq {L' : Type w} [Field L'] [
     (topologicalTrdeg_le_of_continuous_of_denseRange (e : L ≃ₐ[K] L').toAlgHom
       e.continuous e.surjective.denseRange)
 
-/-- For the discrete topology, the only dense intermediate field is `L` itself, so the
+/-- For the discrete topology, the only dense intermediate field is {lean}`L` itself, so the
 topological transcendence degree is the transcendence degree. -/
 @[simp]
 theorem topologicalTrdeg_of_discreteTopology [DiscreteTopology L] :
@@ -229,8 +236,9 @@ theorem topologicalTrdeg_of_discreteTopology [DiscreteTopology L] :
   obtain rfl : A = ⊤ := SetLike.coe_injective (by simpa using hA)
   rw [IntermediateField.topEquiv.trdeg_eq]
 
-/-- Over an algebraically closed field `K`, the topological transcendence degree vanishes if and
-only if the image of `K` is dense: a dense intermediate field algebraic over `K` is `K` itself. -/
+/-- Over an algebraically closed field {lean}`K`, the topological transcendence degree vanishes if
+and only if the image of {lean}`K` is dense: a dense intermediate field algebraic over {lean}`K` is
+{lean}`K` itself. -/
 theorem topologicalTrdeg_eq_zero_iff_denseRange [IsAlgClosed K] :
     topologicalTrdeg K L = 0 ↔ DenseRange (algebraMap K L) := by
   refine ⟨fun h ↦ ?_, topologicalTrdeg_eq_zero_of_denseRange (Algebra.ofId K L)⟩
@@ -238,19 +246,19 @@ theorem topologicalTrdeg_eq_zero_iff_denseRange [IsAlgClosed K] :
   rwa [IntermediateField.eq_bot_of_isAlgClosed_of_isAlgebraic A, IntermediateField.coe_bot]
     at hA
 
-/-- Over an algebraically closed field `K` whose image is closed (for instance, a complete field
-embedded isometrically), the topological transcendence degree vanishes if and only if the
+/-- Over an algebraically closed field {lean}`K` whose image is closed (for instance, a complete
+field embedded isometrically), the topological transcendence degree vanishes if and only if the
 extension is trivial. -/
 theorem topologicalTrdeg_eq_zero_iff_surjective [IsAlgClosed K]
     (h : IsClosed (Set.range (algebraMap K L))) :
     topologicalTrdeg K L = 0 ↔ Function.Surjective (algebraMap K L) := by
   rw [topologicalTrdeg_eq_zero_iff_denseRange, DenseRange, h.dense_iff, Set.range_eq_univ]
 
-/-- The topological transcendence degree is at most `m` if and only if some set `s` of at most `m`
-elements of `L` topologically generates `L` up to algebraic elements: the elements of `L`
-algebraic over the field `K(s)` are dense. A transcendence basis of a dense intermediate field is
-such a set; conversely the elements algebraic over `K(s)` form a dense intermediate field of
-transcendence degree at most `#s`. -/
+/-- The topological transcendence degree is at most {lean}`m` if and only if some set $`s` of at
+most {lean}`m` elements of {lean}`L` topologically generates {lean}`L` up to algebraic elements: the
+elements of {lean}`L` algebraic over the field $`K(s)` are dense. A transcendence basis of a dense
+intermediate field is such a set; conversely the elements algebraic over $`K(s)` form a dense
+intermediate field of transcendence degree at most {forward_lean}`#s`. -/
 theorem topologicalTrdeg_le_iff_exists_encard_le {m : ℕ∞} :
     topologicalTrdeg K L ≤ m ↔
       ∃ s : Set L, s.encard ≤ m ∧ Dense {y : L | IsAlgebraic (IntermediateField.adjoin K s) y} := by
@@ -279,10 +287,11 @@ theorem topologicalTrdeg_le_iff_exists_encard_le {m : ℕ∞} :
     rw [← trdeg_add_eq K B, trdeg_eq_zero (R := B), add_zero]
     exact (toENat.monotone' (trdeg_adjoin_le s)).trans hs
 
-/-- Let the elements of `L` algebraic over `K(s)` be dense in `L`, and let `f : L →ₐ[K] M` be
-continuous. Then every closed algebraically closed intermediate field `F` of `M` containing
-`f '' s` contains the image of `f`. Indeed `f` maps each element algebraic over `K(s)` to an
-element algebraic over `F`, hence into `F`, and continuity carries the closure along. -/
+/-- Let the elements of {lean}`L` algebraic over $`K(s)` be dense in {lean}`L`, and let
+{lean}`f : L →ₐ[K] M` be continuous. Then every closed algebraically closed intermediate field
+{lean}`F` of {lean}`M` containing $`f '' s` contains the image of {lean}`f`. Indeed {lean}`f` maps
+each element algebraic over $`K(s)` to an element algebraic over {lean}`F`, hence into {lean}`F`,
+and continuity carries the closure along. -/
 theorem _root_.AlgHom.fieldRange_le_of_dense_setOf_isAlgebraic_adjoin {M : Type w} [Field M]
     [Algebra K M] [TopologicalSpace M] (f : L →ₐ[K] M) (hf : Continuous f) {s : Set L}
     (hs : Dense {y : L | IsAlgebraic (IntermediateField.adjoin K s) y})
@@ -306,18 +315,18 @@ theorem _root_.AlgHom.fieldRange_le_of_dense_setOf_isAlgebraic_adjoin {M : Type 
 section Independence
 
 variable (K) in
-/-- A set `s ⊆ L` is *topologically algebraically independent* over `K` if no `x ∈ s` lies in the
-closure in `L` of the set of elements algebraic over the field `K(s \ {x})` generated over `K` by
-the other elements of `s`. This is Temkin's *topgebraic independence*. Such a set is
-algebraically independent over `K` (`TauCeti.IsTopAlgIndependent.algebraicIndependent`), and for
-the discrete topology the two notions agree
-(`TauCeti.isTopAlgIndependent_iff_algebraicIndependent`). -/
+/-- A set $`s \subseteq L` is _topologically algebraically independent_ over {lean}`K` if no
+$`x \in s` lies in the closure in {lean}`L` of the set of elements algebraic over the field
+$`K(s \setminus \{x\})` generated over {lean}`K` by the other elements of {lean}`s`. This is
+Temkin's _topgebraic independence_. Such a set is algebraically independent over {lean}`K`
+({forward}`TauCeti.IsTopAlgIndependent.algebraicIndependent`), and for the discrete topology the two
+notions agree ({forward}`TauCeti.isTopAlgIndependent_iff_algebraicIndependent`). -/
 def IsTopAlgIndependent (s : Set L) : Prop :=
   ∀ x ∈ s, x ∉ closure {y : L | IsAlgebraic (IntermediateField.adjoin K (s \ {x})) y}
 
 variable {s t : Set L}
 
-/-- Unfolding lemma for `TauCeti.IsTopAlgIndependent`. -/
+/-- Unfolding lemma for {name}`TauCeti.IsTopAlgIndependent`. -/
 theorem isTopAlgIndependent_iff :
     IsTopAlgIndependent K s ↔
       ∀ x ∈ s, x ∉ closure {y : L | IsAlgebraic (IntermediateField.adjoin K (s \ {x})) y} :=
@@ -336,8 +345,9 @@ theorem IsTopAlgIndependent.mono (ht : IsTopAlgIndependent K t) (hst : s ⊆ t) 
     (IntermediateField.toSubalgebra_le_toSubalgebra.mpr <|
       IntermediateField.adjoin.mono K _ _ (Set.sdiff_subset_sdiff_left hst)) hy) hcl
 
-/-- A singleton `{x}` is topologically algebraically independent over `K` if and only if `x` is not
-in the closure of the elements of `L` algebraic over `K`. -/
+/-- A singleton {lean}`({x} : Set L)` is topologically algebraically independent over {lean}`K` if
+and only if {lean}`x` is not in the closure of the elements of {lean}`L` algebraic over {lean}`K`.
+-/
 @[simp]
 theorem isTopAlgIndependent_singleton_iff {x : L} :
     IsTopAlgIndependent K {x} ↔ x ∉ closure {y : L | IsAlgebraic K y} := by
@@ -347,13 +357,13 @@ theorem isTopAlgIndependent_singleton_iff {x : L} :
   rw [Set.sdiff_self, IntermediateField.adjoin_empty, this]
 
 /-- An element of a topologically algebraically independent set is not in the closure of the
-elements of `L` algebraic over `K`. -/
+elements of {lean}`L` algebraic over {lean}`K`. -/
 theorem IsTopAlgIndependent.notMem_closure_isAlgebraic (hs : IsTopAlgIndependent K s) {x : L}
     (hx : x ∈ s) : x ∉ closure {y : L | IsAlgebraic K y} :=
   isTopAlgIndependent_singleton_iff.mp (hs.mono (Set.singleton_subset_iff.mpr hx))
 
 /-- A topologically algebraically independent set is algebraically independent. For the discrete
-topology the converse holds, see `isTopAlgIndependent_iff_algebraicIndependent`. -/
+topology the converse holds, see {forward}`isTopAlgIndependent_iff_algebraicIndependent`. -/
 theorem IsTopAlgIndependent.algebraicIndependent (hs : IsTopAlgIndependent K s) :
     AlgebraicIndependent K ((↑) : s → L) :=
   algebraicIndependent_iff_forall_transcendental_adjoin.mpr fun x hx halg ↦
@@ -365,11 +375,12 @@ theorem isTopAlgIndependent_iff_algebraicIndependent [DiscreteTopology L] :
   simp [isTopAlgIndependent_iff, algebraicIndependent_iff_forall_transcendental_adjoin]
 
 variable (K L) in
-/-- Temkin's topological independence degree of `L` over `K`: the supremum in `ℕ∞` of the
-cardinalities of finite topologically algebraically independent subsets of `L`.
+/-- Temkin's topological independence degree of {lean}`L` over {lean}`K`: the supremum in {lean}`ℕ∞`
+of the cardinalities of finite topologically algebraically independent subsets of {lean}`L`.
 
 For complete algebraically closed nonarchimedean fields with finite topological transcendence
-degree, it is Temkin's `top.tr.deg`, which is compared there with `TauCeti.topologicalTrdeg`. -/
+degree, it is Temkin's “top.tr.deg”, which is compared there with {name}`TauCeti.topologicalTrdeg`.
+-/
 noncomputable def topologicalIndependenceDegree : ℕ∞ :=
   ⨆ (s : Finset L) (_ : IsTopAlgIndependent K (s : Set L)), (s.card : ℕ∞)
 
@@ -384,23 +395,23 @@ theorem IsTopAlgIndependent.encard_le_topologicalIndependenceDegree
   exact le_iSup₂_of_le (f := fun (s : Finset L) (_ : IsTopAlgIndependent K (s : Set L)) ↦
     (s.card : ℕ∞)) t (hs.mono hts) le_rfl
 
-/-- The topological independence degree is at most `m` if and only if every topologically
-algebraically independent set has cardinality at most `m`. -/
+/-- The topological independence degree is at most {lean}`m` if and only if every topologically
+algebraically independent set has cardinality at most {lean}`m`. -/
 theorem topologicalIndependenceDegree_le_iff {m : ℕ∞} :
     topologicalIndependenceDegree K L ≤ m ↔
       ∀ s : Set L, IsTopAlgIndependent K s → s.encard ≤ m :=
   ⟨fun h _ hs ↦ hs.encard_le_topologicalIndependenceDegree.trans h,
     fun h ↦ iSup₂_le fun s hs ↦ by simpa using h s hs⟩
 
-/-- For a natural number `n`, the topological independence degree is at most `n` if and only if
-every finite topologically algebraically independent set has at most `n` elements. -/
+/-- For a natural number {lean}`n`, the topological independence degree is at most {lean}`n` if and
+only if every finite topologically algebraically independent set has at most {lean}`n` elements. -/
 theorem topologicalIndependenceDegree_le_natCast_iff {n : ℕ} :
     topologicalIndependenceDegree K L ≤ n ↔
       ∀ s : Finset L, IsTopAlgIndependent K (s : Set L) → s.card ≤ n := by
   simp [topologicalIndependenceDegree]
 
-/-- For a natural number `n`, the topological independence degree is at least `n` if and only if
-some topologically algebraically independent set has exactly `n` elements. -/
+/-- For a natural number {lean}`n`, the topological independence degree is at least {lean}`n` if and
+only if some topologically algebraically independent set has exactly {lean}`n` elements. -/
 theorem natCast_le_topologicalIndependenceDegree_iff {n : ℕ} :
     (n : ℕ∞) ≤ topologicalIndependenceDegree K L ↔
       ∃ s : Finset L, IsTopAlgIndependent K (s : Set L) ∧ s.card = n := by
@@ -424,8 +435,8 @@ theorem topologicalIndependenceDegree_le_toENat_trdeg :
     rw [← Set.toENat_cardinalMk]
     exact toENat.monotone' hs.algebraicIndependent.cardinalMk_le_trdeg
 
-/-- The topological independence degree vanishes if and only if the elements of `L` algebraic over
-`K` are dense in `L`. -/
+/-- The topological independence degree vanishes if and only if the elements of {lean}`L` algebraic
+over {lean}`K` are dense in {lean}`L`. -/
 theorem topologicalIndependenceDegree_eq_zero_iff :
     topologicalIndependenceDegree K L = 0 ↔ Dense {y : L | IsAlgebraic K y} := by
   rw [← Order.lt_one_iff, ← not_le, ← Nat.cast_one,
@@ -433,7 +444,7 @@ theorem topologicalIndependenceDegree_eq_zero_iff :
   simp [Finset.card_eq_one, isTopAlgIndependent_singleton_iff]
 
 /-- The topological independence degree vanishes exactly when the topological transcendence degree
-does: both say that the elements algebraic over `K` are dense. -/
+does: both say that the elements algebraic over {lean}`K` are dense. -/
 theorem topologicalIndependenceDegree_eq_zero_iff_topologicalTrdeg_eq_zero :
     topologicalIndependenceDegree K L = 0 ↔ topologicalTrdeg K L = 0 := by
   have hcl : ((algebraicClosure K L : IntermediateField K L) : Set L) =

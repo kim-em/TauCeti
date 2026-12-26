@@ -13,58 +13,69 @@ import TauCeti.Algebra.Algebra.IsUnit
 import TauCeti.LinearAlgebra.Matrix.Charpoly.Inverse
 import TauCeti.LinearAlgebra.Matrix.Determinant.Basic
 import TauCeti.LinearAlgebra.Matrix.IdealEntries
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The stabilizer of the lattice of a diagonal cocharacter
 
-Let `B` be a commutative ring and `ξ ∈ B`; the motivating case is `B = B⁺_dR` with `ξ` a
-generator of the kernel of `θ`. For a cocharacter `μ = (k_i)` of the diagonal torus of `GLₙ`,
-the positive loop group `GLₙ(B)` meets its conjugate `μ(ξ) GLₙ(B) μ(ξ)⁻¹` in the stabilizer of the
-lattice `μ(ξ) Bⁿ`. This file computes that stabilizer: a matrix over `B` preserves `μ(ξ) Bⁿ`
-exactly when its `(i, j)` entry is divisible by `ξ ^ (k i - k j)` whenever `k j < k i`.
+Let $`B` be a commutative ring and $`\xi \in B`; the motivating case is $`B = B^+_{\mathrm{dR}}`
+with $`\xi` a generator of the kernel of $`\theta`. For a cocharacter $`\mu = (k_i)` of the diagonal
+torus of $`\operatorname{GL}_n`, the positive loop group $`\operatorname{GL}_n(B)` meets its
+conjugate $`\mu(\xi) \operatorname{GL}_n(B) \mu(\xi)^{-1}` in the stabilizer of the lattice
+$`\mu(\xi) B^n`. This file computes that stabilizer: a matrix over $`B` preserves $`\mu(\xi) B^n`
+exactly when its $`(i, j)` entry is divisible by $`\xi^{k i - k j}` whenever $`k(j) < k(i)`.
 
-The matrices with this divisibility form a subalgebra `TauCeti.diagonalLatticeSubalgebra k ξ` of
-`Matrix n n B`, defined for every `ξ`, and its invertible elements form the subgroup
-`TauCeti.diagonalLatticeStabilizer k ξ` of `GL n B`. When `B → K` is injective and `ξ` becomes a
-unit in `K`, these are the matrices `A` with `μ(ξ)⁻¹ A μ(ξ)` integral, equivalently those with
-`A μ(ξ) Bⁿ ⊆ μ(ξ) Bⁿ`; for `g ∈ GLₙ(B)` the inclusion `g μ(ξ) Bⁿ ⊆ μ(ξ) Bⁿ` is then an equality.
+The matrices with this divisibility form a subalgebra of
+{forward_lean}`Matrix n n B`, {forward}`TauCeti.diagonalLatticeSubalgebra` applied to $`k` and
+$`\xi`, defined for every $`\xi`, and its invertible elements form the subgroup
+{forward}`TauCeti.diagonalLatticeStabilizer` applied to $`k` and $`\xi` of
+$`\operatorname{GL}(n, B)`. When $`B \to K` is
+injective and $`\xi` becomes a unit in $`K`, these are the matrices $`A` with
+$`\mu(\xi)^{-1} A \mu(\xi)` integral, equivalently those with
+$`A \mu(\xi) B^n \subseteq \mu(\xi) B^n`; for $`g \in \operatorname{GL}_n(B)` the inclusion
+$`g \mu(\xi) B^n \subseteq \mu(\xi) B^n` is then an equality.
 
-At `ξ = 0` the divisibility says that the entries with `k j < k i` vanish, i.e. that the matrix
-is block triangular for `k` (`Matrix.BlockTriangular`); in `GLₙ` this is the parabolic `P⁻_μ`
-of the nonpositive weights of `μ`. Reducing modulo `ξ` maps the stabilizer into `P⁻_μ(B ⧸ ξ)`,
-and onto it when `ξ` lies in the Jacobson radical. More generally, for `ξ` regular, on the
-congruence subgroup of level `m`, whose elements are `1 + ξ ^ m X`, the stabilizer is cut out by
-`ξ ^ (k i - k j - m) ∣ X i j`; so, when moreover `ξ` lies in the Jacobson radical and `m ≥ 1`,
-its image in the graded piece `X mod ξ` consists of the matrices supported on the weights
-`k i - k j ≤ m` of `μ`.
+At $`\xi = 0` the divisibility says that the entries with $`k(j) < k(i)` vanish, i.e. that the
+matrix is block triangular for $`k` ({name}`Matrix.BlockTriangular`); in $`\operatorname{GL}_n` this
+is the parabolic $`P^-_{\mu}` of the nonpositive weights of $`\mu`. Reducing modulo $`\xi` maps the
+stabilizer into $`P^-_{\mu}(B / \xi)`, and onto it when $`\xi` lies in the Jacobson radical. More
+generally, for $`\xi` regular, on the congruence subgroup of level $`m`, whose elements are
+$`1 + \xi^m X`, the stabilizer is cut out by $`\xi^{k i - k j - m} \mid X i j`; so, when moreover
+$`\xi` lies in the Jacobson radical and $`m \ge 1`, its image in the graded piece $`X \bmod \xi`
+consists of the matrices supported on the weights $`k i - k j \le m` of $`\mu`.
 
 ## Main definitions
 
-* `TauCeti.diagonalLatticeSubalgebra k ξ`: the matrices whose `(i, j)` entry is divisible by
-  `ξ ^ (k i - k j)` whenever `k j < k i`.
-* `TauCeti.diagonalLatticeStabilizer k ξ`: its group of units, a subgroup of `GL n B`.
+* {forward}`TauCeti.diagonalLatticeSubalgebra` of k and ξ: the matrices whose $`(i, j)` entry is
+  divisible by $`\xi^{k i - k j}` whenever $`k(j) < k(i)`.
+* {forward}`TauCeti.diagonalLatticeStabilizer` of k and ξ: its group of units, a subgroup of
+  $`\operatorname{GL}(n, B)`.
 
 ## Main results
 
-* `TauCeti.mem_diagonalLatticeSubalgebra_iff_map_le`: `A ∈ diagonalLatticeSubalgebra k ξ` iff
-  `A μ(ξ) Bⁿ ⊆ μ(ξ) Bⁿ`.
-* `TauCeti.mem_diagonalLatticeSubalgebra_iff_exists_map_mul_diagonal_eq`: the same condition says
-  that `μ(ξ)⁻¹ A μ(ξ)` has entries in `B`.
-* `TauCeti.mem_diagonalLatticeStabilizer_iff_map_eq`: `g ∈ GLₙ(B)` lies in the stabilizer iff
-  `g μ(ξ) Bⁿ = μ(ξ) Bⁿ`.
-* `TauCeti.diagonalLatticeSubalgebra_zero`: at `ξ = 0` the subalgebra is Mathlib's
-  `Matrix.blockTriangularSubalgebra` of the block-triangular matrices.
-* `TauCeti.map_diagonalLatticeStabilizer`: if `ξ` lies in the Jacobson radical, reduction modulo
-  `ξ` maps the stabilizer onto the block-triangular subgroup of `GLₙ(B ⧸ ξ)`.
-* `TauCeti.pow_smul_mem_diagonalLatticeSubalgebra_iff`: for `ξ` regular,
-  `ξ ^ m X` lies in the subalgebra iff `ξ ^ (k i - k j - m) ∣ X i j` for all `i, j`.
-* `TauCeti.exists_mem_diagonalLatticeStabilizer_eq_one_add_pow_smul_iff`: for `ξ` regular and in
-  the Jacobson radical and `m ≥ 1`, the reductions modulo `ξ` of the `X` with `1 + ξ ^ m X` in the
-  stabilizer are the matrices vanishing at the weights `k i - k j > m`.
+* {forward}`TauCeti.mem_diagonalLatticeSubalgebra_iff_map_le`:
+  $`A \in \operatorname{diagonalLatticeSubalgebra}(k, \xi)` iff
+  $`A \mu(\xi) B^n \subseteq \mu(\xi) B^n`.
+* {forward}`TauCeti.mem_diagonalLatticeSubalgebra_iff_exists_map_mul_diagonal_eq`: the same
+  condition says that $`\mu(\xi)^{-1} A \mu(\xi)` has entries in $`B`.
+* {forward}`TauCeti.mem_diagonalLatticeStabilizer_iff_map_eq`: $`g \in \operatorname{GL}_n(B)` lies
+  in the stabilizer iff $`g \mu(\xi) B^n = \mu(\xi) B^n`.
+* {forward}`TauCeti.diagonalLatticeSubalgebra_zero`: at $`\xi = 0` the subalgebra is Mathlib's
+  {name}`Matrix.blockTriangularSubalgebra` of the block-triangular matrices.
+* {forward}`TauCeti.map_diagonalLatticeStabilizer`: if $`\xi` lies in the Jacobson radical,
+  reduction modulo $`\xi` maps the stabilizer onto the block-triangular subgroup of
+  $`\operatorname{GL}_n(B / \xi)`.
+* {forward}`TauCeti.pow_smul_mem_diagonalLatticeSubalgebra_iff`: for $`\xi` regular,
+  $`\xi^m X` lies in the subalgebra iff $`\xi^{k i - k j - m} \mid X i j` for all $`i, j`.
+* {forward}`TauCeti.exists_mem_diagonalLatticeStabilizer_eq_one_add_pow_smul_iff`: for $`\xi`
+  regular and in the Jacobson radical and $`m \ge 1`, the reductions modulo $`\xi` of the $`X` with
+  $`1 + \xi^m X` in the stabilizer are the matrices vanishing at the weights $`k(i) - k(j) > m`.
 
 ## References
 
-* L. Fargues, P. Scholze, *Geometrization of the local Langlands correspondence*, Proposition
+* L. Fargues, P. Scholze, _Geometrization of the local Langlands correspondence_, Proposition
   VI.2.4 and its proof.
 * A. Caraiani, P. Scholze, *On the generic part of the cohomology of compact unitary Shimura
   varieties*, Ann. of Math. 186 (2017), proof of Proposition 3.4.3.
@@ -78,11 +89,12 @@ namespace TauCeti
 
 open Matrix
 
-/-- **The matrices preserving the lattice of a diagonal cocharacter.** For `k : n → ℤ` and
-`ξ ∈ B`, the subalgebra of matrices `A` whose `(i, j)` entry is divisible by `ξ ^ (k i - k j)`
-whenever `k j < k i`. When `B → K` is injective and `ξ` becomes a unit in `K`, these are the
-matrices `A` with `μ(ξ)⁻¹ A μ(ξ)` integral, for `μ = (k_i)`, equivalently those preserving the
-lattice `μ(ξ) Bⁿ` (`mem_diagonalLatticeSubalgebra_iff_map_le`). -/
+/-- *The matrices preserving the lattice of a diagonal cocharacter.* For $`k : n \to \mathbb{Z}` and
+$`\xi \in B`, the subalgebra of matrices $`A` whose $`(i, j)` entry is divisible by
+$`\xi^{k i - k j}` whenever $`k(j) < k(i)`. When $`B \to K` is injective and {lean}`ξ` becomes a
+unit in $`K`, these are the matrices $`A` with $`\mu(\xi)^{-1} A \mu(\xi)` integral, for
+$`\mu = (k_i)`, equivalently those preserving the lattice $`\mu(\xi) B^n`
+({forward}`mem_diagonalLatticeSubalgebra_iff_map_le`). -/
 def diagonalLatticeSubalgebra (k : n → ℤ) (ξ : B) : Subalgebra B (Matrix n n B) where
   carrier := {A | ∀ i j, ξ ^ (k i - k j).toNat ∣ A i j}
   mul_mem' {A A'} hA hA' i j := by
@@ -97,15 +109,15 @@ def diagonalLatticeSubalgebra (k : n → ℤ) (ξ : B) : Subalgebra B (Matrix n 
     · simp [h]
     · exact dvd_zero _
 
-/-- A matrix lies in the subalgebra iff `ξ ^ (k i - k j)⁺` divides its `(i, j)` entry for all
-`i, j`. -/
+/-- A matrix lies in the subalgebra iff $`\xi^{(k(i) - k(j))^+}` divides its $`(i, j)` entry for all
+$`i, j`. -/
 @[simp]
 theorem mem_diagonalLatticeSubalgebra {k : n → ℤ} {ξ : B} {A : Matrix n n B} :
     A ∈ diagonalLatticeSubalgebra k ξ ↔ ∀ i j, ξ ^ (k i - k j).toNat ∣ A i j :=
   Iff.rfl
 
-/-- Only the entries with `k j < k i` are constrained: the others are divisible by
-`ξ ^ 0 = 1`. -/
+/-- Only the entries with $`k(j) < k(i)` are constrained: the others are divisible by
+$`\xi^0 = 1`. -/
 theorem mem_diagonalLatticeSubalgebra_iff_forall_lt {k : n → ℤ} {ξ : B} {A : Matrix n n B} :
     A ∈ diagonalLatticeSubalgebra k ξ ↔ ∀ i j, k j < k i → ξ ^ (k i - k j).toNat ∣ A i j := by
   refine ⟨fun hA i j _ ↦ hA i j, fun hA i j ↦ ?_⟩
@@ -114,15 +126,15 @@ theorem mem_diagonalLatticeSubalgebra_iff_forall_lt {k : n → ℤ} {ξ : B} {A 
   · rw [show (k i - k j).toNat = 0 by omega, pow_zero]
     exact one_dvd _
 
-/-- A ring map `φ` takes the subalgebra for `ξ` into the subalgebra for `φ ξ`. -/
+/-- A ring map {lean}`φ` takes the subalgebra for {lean}`ξ` into the subalgebra for {lean}`φ ξ`. -/
 theorem map_mem_diagonalLatticeSubalgebra {B' : Type*} [CommRing B'] (φ : B →+* B')
     {k : n → ℤ} {ξ : B} {A : Matrix n n B} (hA : A ∈ diagonalLatticeSubalgebra k ξ) :
     A.map φ ∈ diagonalLatticeSubalgebra k (φ ξ) :=
   mem_diagonalLatticeSubalgebra.2 fun i j ↦ by
     simpa only [map_apply, map_pow] using map_dvd φ (hA i j)
 
-/-- **At `ξ = 0` the subalgebra consists of the block-triangular matrices**: those whose entries
-with `k j < k i` vanish. -/
+/-- *At $`\xi = 0` the subalgebra consists of the block-triangular matrices*: those whose entries
+with $`k(j) < k(i)` vanish. -/
 @[simp]
 theorem diagonalLatticeSubalgebra_zero (k : n → ℤ) :
     diagonalLatticeSubalgebra k (0 : B) = blockTriangularSubalgebra B B k := by
@@ -132,8 +144,8 @@ theorem diagonalLatticeSubalgebra_zero (k : n → ℤ) :
   have := hA i j h
   rwa [zero_pow (by omega), zero_dvd_iff] at this
 
-/-- **Reduction modulo `ξ` is block triangular.** A matrix in the subalgebra for `ξ` reduces
-modulo `ξ` to a block-triangular matrix: its entries with `k j < k i` vanish. -/
+/-- *Reduction modulo {lean}`ξ` is block triangular.* A matrix in the subalgebra for {lean}`ξ`
+reduces modulo {lean}`ξ` to a block-triangular matrix: its entries with {lean}`k j < k i` vanish. -/
 theorem blockTriangular_map_mk_of_mem_diagonalLatticeSubalgebra {k : n → ℤ} {ξ : B}
     {A : Matrix n n B} (hA : A ∈ diagonalLatticeSubalgebra k ξ) :
     (A.map (Ideal.Quotient.mk (Ideal.span {ξ}))).BlockTriangular k := by
@@ -141,9 +153,9 @@ theorem blockTriangular_map_mk_of_mem_diagonalLatticeSubalgebra {k : n → ℤ} 
     ← Ideal.Quotient.mk_singleton_self ξ]
   exact map_mem_diagonalLatticeSubalgebra _ hA
 
-/-- **Multiples of a power of a regular `ξ`.** If `ξ` is regular, `ξ ^ m X` lies in the
-subalgebra exactly when `ξ ^ (k i - k j - m)` divides `X i j` for all `i, j`; so only the entries
-at the weights `k i - k j > m` are constrained. -/
+/-- *Multiples of a power of a regular {lean}`ξ`.* If {lean}`ξ` is regular, $`\xi^m X` lies in the
+subalgebra exactly when $`\xi^{k i - k j - m}` divides $`X(i, j)` for all $`i, j`; so only the
+entries at the weights $`k(i) - k(j) > m` are constrained. -/
 theorem pow_smul_mem_diagonalLatticeSubalgebra_iff {ξ : B} (hξ : IsLeftRegular ξ) (m : ℕ)
     {k : n → ℤ} {X : Matrix n n B} :
     ξ ^ m • X ∈ diagonalLatticeSubalgebra k ξ ↔ ∀ i j, ξ ^ (k i - k j - m).toNat ∣ X i j := by
@@ -155,24 +167,26 @@ theorem pow_smul_mem_diagonalLatticeSubalgebra_iff {ξ : B} (hξ : IsLeftRegular
   · rw [show (k i - k j).toNat = m + (k i - k j - m).toNat by omega, pow_add]
     exact (hξ.pow m).dvd_cancel_left
 
-/-- **The stabilizer of the lattice of a diagonal cocharacter.** The units of
-`diagonalLatticeSubalgebra k ξ`, as a subgroup of `GL n B`. When `B → K` is injective and `ξ`
-becomes a unit in `K`, this is the stabilizer of `μ(ξ) Bⁿ` in `GLₙ(B)`
-(`mem_diagonalLatticeStabilizer_iff_map_eq`), i.e. `GLₙ(B) ∩ μ(ξ) GLₙ(B) μ(ξ)⁻¹`. -/
+/-- *The stabilizer of the lattice of a diagonal cocharacter.* The units of
+{lean}`diagonalLatticeSubalgebra k ξ`, as a subgroup of {lean}`GL n B`. When $`B \to K` is injective
+and {lean}`ξ` becomes a unit in $`K`, this is the stabilizer of $`\mu(\xi) B^n` in
+$`\operatorname{GL}_n(B)` ({forward}`mem_diagonalLatticeStabilizer_iff_map_eq`), i.e.
+$`\operatorname{GL}_n(B) \cap \mu(\xi) \operatorname{GL}_n(B) \mu(\xi)^{-1}`. -/
 def diagonalLatticeStabilizer (k : n → ℤ) (ξ : B) : Subgroup (GL n B) :=
   (diagonalLatticeSubalgebra k ξ).toSubmonoid.units
 
-/-- An element of `GL n B` lies in `diagonalLatticeStabilizer k ξ` iff its matrix lies in
-`diagonalLatticeSubalgebra k ξ`. -/
+/-- An element of {lean}`GL n B` lies in {lean}`diagonalLatticeStabilizer k ξ` iff its matrix lies
+in {lean}`diagonalLatticeSubalgebra k ξ`. -/
 @[simp]
 theorem mem_diagonalLatticeStabilizer {k : n → ℤ} {ξ : B} {g : GL n B} :
     g ∈ diagonalLatticeStabilizer k ξ ↔ (g : Matrix n n B) ∈ diagonalLatticeSubalgebra k ξ := by
   rw [diagonalLatticeStabilizer, Submonoid.mem_units_iff, coe_units_inv]
   exact ⟨And.left, fun h ↦ ⟨h, nonsing_inv_mem h⟩⟩
 
-/-- **Reduction of the stabilizer modulo `ξ`.** If `ξ` lies in the Jacobson radical of `B`, the
-reduction modulo `ξ` maps the stabilizer for `ξ` onto the block-triangular subgroup of
-`GLₙ(B ⧸ ξ)`, the stabilizer for `0` (see `diagonalLatticeSubalgebra_zero`). -/
+/-- *Reduction of the stabilizer modulo {lean}`ξ`.* If {lean}`ξ` lies in the Jacobson radical of
+{lean}`B`, the reduction modulo {lean}`ξ` maps the stabilizer for {lean}`ξ` onto the
+block-triangular subgroup of $`\operatorname{GL}_n(B / \xi)`, the stabilizer for $`0` (see
+{name}`diagonalLatticeSubalgebra_zero`). -/
 theorem map_diagonalLatticeStabilizer {ξ : B} (hξ : ξ ∈ Ring.jacobson B) (k : n → ℤ) :
     (diagonalLatticeStabilizer k ξ).map
         (GeneralLinearGroup.map (Ideal.Quotient.mk (Ideal.span {ξ}))) =
@@ -200,11 +214,11 @@ theorem map_diagonalLatticeStabilizer {ξ : B} (hξ : ξ ∈ Ring.jacobson B) (k
     ext : 1
     simpa using hA
 
-/-- **The graded pieces of the stabilizer.** Let `ξ` be regular and in the Jacobson radical, and
-`1 ≤ m`. A matrix `Y` over `B ⧸ ξ` is `X mod ξ` for an element `1 + ξ ^ m X` of the stabilizer
-iff `Y` vanishes at every entry of weight `k i - k j > m`. So the image of the intersection of the
-stabilizer with the `m`-th congruence subgroup in the `m`-th graded piece consists of the
-matrices supported on the weights `≤ m` of `μ`. -/
+/-- *The graded pieces of the stabilizer.* Let {lean}`ξ` be regular and in the Jacobson radical, and
+$`1 \le m`. A matrix {lean}`Y` over $`B / \xi` is $`X \bmod \xi` for an element $`1 + \xi^m X` of
+the stabilizer iff {lean}`Y` vanishes at every entry of weight $`k(i) - k(j) > m`. So the image of
+the intersection of the stabilizer with the {lean}`m`-th congruence subgroup in the {lean}`m`-th
+graded piece consists of the matrices supported on the weights $`\le m` of $`\mu`. -/
 theorem exists_mem_diagonalLatticeStabilizer_eq_one_add_pow_smul_iff {ξ : B}
     (hreg : IsLeftRegular ξ) (hξ : ξ ∈ Ring.jacobson B) {m : ℕ} (hm : 1 ≤ m) (k : n → ℤ)
     {Y : Matrix n n (B ⧸ Ideal.span {ξ})} :
@@ -239,8 +253,8 @@ section Lattice
 
 variable {K : Type*} [CommRing K] [Algebra B K] {ξ : B}
 
-/-- Entrywise form of `μ(ξ)⁻¹ A μ(ξ)` being integral: `A i j ξ ^ (k j) = ξ ^ (k i) a` in `K`
-for some `a ∈ B`. -/
+/-- Entrywise form of $`\mu(\xi)^{-1} A \mu(\xi)` being integral: $`A i j \xi^{k j} = \xi^{k i} a`
+in {lean}`K` for some $`a \in B`. -/
 private theorem mem_diagonalLatticeSubalgebra_iff_forall_exists
     (hinj : Function.Injective (algebraMap B K)) (hξ : IsUnit (algebraMap B K ξ)) {k : n → ℤ}
     {A : Matrix n n B} :
@@ -265,9 +279,10 @@ private theorem mem_diagonalLatticeSubalgebra_iff_forall_exists
     · rw [show (k i - k j).toNat = 0 by omega, pow_zero]
       exact one_dvd _
 
-/-- **The subalgebra is the intersection with the conjugate.** If `B → K` is injective and `ξ`
-becomes a unit in `K`, a matrix `A` over `B` lies in `diagonalLatticeSubalgebra k ξ` iff
-`μ(ξ)⁻¹ A μ(ξ)` has entries in `B`, i.e. `A μ(ξ) = μ(ξ) A'` for a matrix `A'` over `B`. -/
+/-- *The subalgebra is the intersection with the conjugate.* If $`B \to K` is injective and
+{lean}`ξ` becomes a unit in {lean}`K`, a matrix {lean}`A` over {lean}`B` lies in
+{lean}`diagonalLatticeSubalgebra k ξ` iff $`\mu(\xi)^{-1} A \mu(\xi)` has entries in {lean}`B`, i.e.
+$`A \mu(\xi) = \mu(\xi) A'` for a matrix $`A'` over {lean}`B`. -/
 theorem mem_diagonalLatticeSubalgebra_iff_exists_map_mul_diagonal_eq
     (hinj : Function.Injective (algebraMap B K)) (hξ : IsUnit (algebraMap B K ξ)) {k : n → ℤ}
     {A : Matrix n n B} :
@@ -282,9 +297,9 @@ theorem mem_diagonalLatticeSubalgebra_iff_exists_map_mul_diagonal_eq
   · rintro ⟨A', hA'⟩ i j
     exact ⟨A' i j, by simpa [mul_diagonal, diagonal_mul] using congrFun (congrFun hA' i) j⟩
 
-/-- **The subalgebra preserves the lattice.** If `B → K` is injective and `ξ` becomes a unit
-in `K`, a matrix `A` over `B` lies in `diagonalLatticeSubalgebra k ξ` iff it maps the lattice
-`μ(ξ) Bⁿ` of `μ = (k_i)` into itself. -/
+/-- *The subalgebra preserves the lattice.* If $`B \to K` is injective and {lean}`ξ` becomes a unit
+in {lean}`K`, a matrix {lean}`A` over {lean}`B` lies in {lean}`diagonalLatticeSubalgebra k ξ` iff it
+maps the lattice $`\mu(\xi) B^n` of $`\mu = (k_i)` into itself. -/
 theorem mem_diagonalLatticeSubalgebra_iff_map_le (hinj : Function.Injective (algebraMap B K))
     (hξ : IsUnit (algebraMap B K ξ)) {k : n → ℤ} {A : Matrix n n B} :
     A ∈ diagonalLatticeSubalgebra k ξ ↔
@@ -312,9 +327,9 @@ theorem mem_diagonalLatticeSubalgebra_iff_map_le (hinj : Function.Injective (alg
     obtain ⟨b, hb⟩ := mem_diagonalLattice.1 (h (Submodule.mem_map_of_mem hv)) i
     exact ⟨b, by simpa [mulVec, dotProduct, Pi.single_apply] using hb⟩
 
-/-- **The stabilizer of the lattice of a diagonal cocharacter.** If `B → K` is injective and `ξ`
-becomes a unit in `K`, an element `g ∈ GLₙ(B)` lies in `diagonalLatticeStabilizer k ξ` iff
-`g μ(ξ) Bⁿ = μ(ξ) Bⁿ`. -/
+/-- *The stabilizer of the lattice of a diagonal cocharacter.* If $`B \to K` is injective and
+{lean}`ξ` becomes a unit in {lean}`K`, an element $`g \in \operatorname{GL}_n(B)` lies in
+{lean}`diagonalLatticeStabilizer k ξ` iff $`g \mu(\xi) B^n = \mu(\xi) B^n`. -/
 theorem mem_diagonalLatticeStabilizer_iff_map_eq (hinj : Function.Injective (algebraMap B K))
     (hξ : IsUnit (algebraMap B K ξ)) {k : n → ℤ} {g : GL n B} :
     g ∈ diagonalLatticeStabilizer k ξ ↔

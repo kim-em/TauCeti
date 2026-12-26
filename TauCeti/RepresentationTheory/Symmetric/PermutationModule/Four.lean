@@ -11,30 +11,32 @@ public import TauCeti.RepresentationTheory.CharacterTable.Dixon.Rational.Symmetr
 import TauCeti.RepresentationTheory.CharacterTable.Dixon.ClassData.Character
 import TauCeti.RepresentationTheory.Induction.Permutation
 
+set_option doc.verso true
+
 /-!
 # Young permutation characters on four letters
 
-The Young permutation characters of shapes `(2,2)` and `(2,1,1)` have values
-`6,2,2,0,0` and `12,2,0,0,0`, respectively, on the classes of cycle types
-`1⁴`, `2·1²`, `2²`, `3·1`, and `4`. These are the characters obtained by inducing the
-trivial representation from the corresponding Young subgroups.
+The Young permutation characters of shapes $`(2,2)` and $`(2,1,1)` have values $`6,2,2,0,0` and
+$`12,2,0,0,0`, respectively, on the classes of cycle types $`1^4`, $`2\cdot1^2`, $`2^2`, $`3\cdot1`,
+and $`4`. These are the characters obtained by inducing the trivial representation from the
+corresponding Young subgroups.
 
-Comparing with the certified integer character table of `S₄` gives formal expansion coefficients
-`1,0,1,1,0` and `1,0,1,2,1`, in its row order: trivial, sign, degree two, standard,
+Comparing with the certified integer character table of $`S_4` gives formal expansion coefficients
+$`1,0,1,1,0` and $`1,0,1,2,1`, in its row order: trivial, sign, degree two, standard,
 and sign-twisted standard. These character identities hold over arbitrary fields; in characteristic
 zero, the Hom-dimension theorems recover these coefficients as multiplicities. Together with the
 one-row, all-ones, and singleton-second-row calculations, these give every Young permutation
 character on four letters.
 
-The fixed-tabloid calculation uses `quotientFiberSubgroupEquiv`: a fixed tabloid is a
+The fixed-tabloid calculation uses {name}`TauCeti.quotientFiberSubgroupEquiv`: a fixed tabloid is a
 colouring constant on cycles, with the prescribed row sizes. No division or characteristic
 assumption enters the character values. Characteristic zero is needed only to recover
 natural-number Hom dimensions from the character pairing.
 
 ## References
 
-* G. James and M. Liebeck, *Representations and Characters of Groups*, Chapter 21.
-* J.-P. Serre, *Linear Representations of Finite Groups*, §7.3.
+* G. James and M. Liebeck, _Representations and Characters of Groups_, Chapter 21.
+* J.-P. Serre, _Linear Representations of Finite Groups_, §7.3.
 -/
 
 public section
@@ -108,8 +110,8 @@ namespace Nat.Partition
 
 open TauCeti Equiv Finset
 
-/-- The induced trivial character of the Young subgroup of shape `(2,2)` has values
-`6,2,2,0,0` on the five numbered classes of `S₄`, over every field. -/
+/-- The induced trivial character of the Young subgroup of shape $`(2,2)` has values
+$`6,2,2,0,0` on the five numbered classes of $`S_4`, over every field. -/
 theorem character_indFDRep_trivial_parts_two_two {k : Type*} [Field k]
     (μ : Nat.Partition 4) (hμ : μ.parts = {2, 2}) (j : SymmetricGroupFourClassIndex) :
     (indFDRep (FDRep.of (Representation.trivial k (youngSubgroup μ) k))).character
@@ -131,8 +133,8 @@ theorem character_indFDRep_trivial_parts_two_two {k : Type*} [Field k]
     congr!
   · fin_cases j <;> norm_num [Fin.cast, Matrix.cons_val]
 
-/-- The induced trivial character of the Young subgroup of shape `(2,1,1)` has values
-`12,2,0,0,0` on the five numbered classes of `S₄`, over every field. -/
+/-- The induced trivial character of the Young subgroup of shape $`(2,1,1)` has values
+$`12,2,0,0,0` on the five numbered classes of $`S_4`, over every field. -/
 theorem character_indFDRep_trivial_parts_two_one_one {k : Type*} [Field k]
     (μ : Nat.Partition 4) (hμ : μ.parts = {2, 1, 1}) (j : SymmetricGroupFourClassIndex) :
     (indFDRep (FDRep.of (Representation.trivial k (youngSubgroup μ) k))).character
@@ -154,8 +156,8 @@ theorem character_indFDRep_trivial_parts_two_one_one {k : Type*} [Field k]
     congr!
   · fin_cases j <;> norm_num [Fin.cast, Matrix.cons_val]
 
-/-- The `(2,2)` induced character is the sum of the trivial, degree-two, and standard
-rows of the certified `S₄` character table. -/
+/-- The $`(2,2)` induced character is the sum of the trivial, degree-two, and standard
+rows of the certified $`S_4` character table. -/
 theorem character_indFDRep_trivial_parts_two_two_eq_sum {k : Type*} [Field k]
     (μ : Nat.Partition 4) (hμ : μ.parts = {2, 2}) (g : Perm (Fin 4)) :
     (indFDRep (FDRep.of (Representation.trivial k (youngSubgroup μ) k))).character g =
@@ -177,8 +179,8 @@ theorem character_indFDRep_trivial_parts_two_two_eq_sum {k : Type*} [Field k]
   rw [hc]
   fin_cases j <;> norm_num [Fin.cast, Matrix.cons_val]
 
-/-- The `(2,1,1)` induced character is the sum of the trivial and degree-two rows,
-twice the standard row, and the sign-twisted standard row of the certified `S₄` table. -/
+/-- The $`(2,1,1)` induced character is the sum of the trivial and degree-two rows,
+twice the standard row, and the sign-twisted standard row of the certified $`S_4` table. -/
 theorem character_indFDRep_trivial_parts_two_one_one_eq_sum {k : Type*} [Field k]
     (μ : Nat.Partition 4) (hμ : μ.parts = {2, 1, 1}) (g : Perm (Fin 4)) :
     (indFDRep (FDRep.of (Representation.trivial k (youngSubgroup μ) k))).character g =
@@ -208,8 +210,8 @@ namespace FDRep
 
 open TauCeti Nat.Partition Equiv Finset
 
-/-- The multiplicities in the Young representation of shape `(2,2)`, indexed by the certified
-`S₄` character rows, are `1,0,1,1,0`. The character hypothesis selects a row; no simplicity
+/-- The multiplicities in the Young representation of shape $`(2,2)`, indexed by the certified
+$`S_4` character rows, are $`1,0,1,1,0`. The character hypothesis selects a row; no simplicity
 or algebraic-closure assumption is needed for the Hom-dimension equality. -/
 theorem finrank_hom_indFDRep_trivial_parts_two_two {k : Type*} [Field k] [CharZero k]
     (V : FDRep k (Perm (Fin 4))) (μ : Nat.Partition 4) (hμ : μ.parts = {2, 2})
@@ -229,8 +231,8 @@ theorem finrank_hom_indFDRep_trivial_parts_two_two {k : Type*} [Field k] [CharZe
   · simp only [symmetricGroupFourCharacterTable_apply, Fintype.card_perm, Fintype.card_fin]
     fin_cases i <;> decide
 
-/-- The multiplicities in the Young representation of shape `(2,1,1)`, indexed by the certified
-`S₄` character rows, are `1,0,1,2,1`. The character hypothesis selects a row. -/
+/-- The multiplicities in the Young representation of shape $`(2,1,1)`, indexed by the certified
+$`S_4` character rows, are $`1,0,1,2,1`. The character hypothesis selects a row. -/
 theorem finrank_hom_indFDRep_trivial_parts_two_one_one {k : Type*} [Field k] [CharZero k]
     (V : FDRep k (Perm (Fin 4))) (μ : Nat.Partition 4) (hμ : μ.parts = {2, 1, 1})
     (i : Fin 5)

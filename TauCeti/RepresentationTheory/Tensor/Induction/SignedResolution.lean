@@ -7,6 +7,9 @@ module
 
 public import TauCeti.LinearAlgebra.PiTensorProduct.SignedDifferential
 public import TauCeti.RepresentationTheory.Tensor.Induction.Resolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The signed differential of a tensor-induced resolution
@@ -17,15 +20,18 @@ differential squares to zero over any commutative ring, and a diagonal tensor of
 cocycle is again a cocycle. In characteristic two it is the underlying linear map of
 the usual tensor-induced differential.
 
-`TopRep.gradedResolutionInternalGrading` packages the existing homogeneous pieces for
-`PiTensorProduct.signedDifferential`, which supplies the pure-tensor formula for
-`Subgroup.smoothTensorInducedGradedResolutionSignedDifferential`. Its coefficient naturality
-uses `PiTensorProduct.signedDifferential_comp_map` and the comparison with the slot sum
-uses `PiTensorProduct.signedDifferential_eq_slotSum`.
+{name}`TopRep.gradedResolutionInternalGrading` packages the existing homogeneous pieces for
+{name (full := TauCeti.PiTensorProduct.signedDifferential)}`PiTensorProduct.signedDifferential`,
+which supplies the pure-tensor formula for
+{forward}`Subgroup.smoothTensorInducedGradedResolutionSignedDifferential`. Its coefficient
+naturality uses
+{name (full := TauCeti.PiTensorProduct.signedDifferential_comp_map)}`PiTensorProduct.signedDifferential_comp_map`
+and the comparison with the slot sum uses
+{name (full := TauCeti.PiTensorProduct.signedDifferential_eq_slotSum)}`PiTensorProduct.signedDifferential_eq_slotSum`.
 
 This is the underlying differential for the tensor resolution in Evens' construction
-(*A generalization of the transfer map in the cohomology of groups*, Trans. Amer. Math. Soc.
-**108** (1963), §§2–5).
+(_A generalization of the transfer map in the cohomology of groups_, Trans. Amer. Math. Soc.
+*108* (1963), §§2–5).
 -/
 
 public section

@@ -7,59 +7,67 @@ module
 
 public import Mathlib.RingTheory.AdicCompletion.Basic
 import Mathlib.Algebra.Module.Torsion.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Iterated adic completion
 
-Let `I` and `J` be ideals of a commutative ring `R` and `M` an `R`-module. The `I`-adic completion
-of the `J`-adic completion `M̂_J` maps canonically to the `(I ⊔ J)`-adic completion of `M`
-(`AdicCompletion.iteratedToSup`): at level `n`, a class in `M̂_J ⧸ Iⁿ M̂_J` is sent to the image of
-its `n`-th `J`-adic component in `M ⧸ (I ⊔ J)ⁿ M`.
+Let $`I` and $`J` be ideals of a commutative ring $`R` and $`M` an $`R`-module. The $`I`-adic
+completion of the $`J`-adic completion $`\hat{M}_J` maps canonically to the $`(I \sqcup J)`-adic
+completion of $`M` ({forward}`AdicCompletion.iteratedToSup`): at level $`n`, a class in
+$`\hat{M}_J / I^n \hat{M}_J` is sent to the image of its $`n`-th $`J`-adic component in
+$`M / (I \sqcup J)^n M`.
 
-For `I = (p)` principal, this map is an isomorphism as soon as `p` is regular on `M ⧸ Jᵐ M` for
-every `m` (`AdicCompletion.iteratedEquivSup`). No Noetherian or finite-generation hypothesis is
-needed. The two inputs are the following.
+For $`I = (p)` principal, this map is an isomorphism as soon as $`p` is regular on $`M / J^m M` for
+every $`m` ({forward}`AdicCompletion.iteratedEquivSup`). No Noetherian or finite-generation
+hypothesis is needed. The two inputs are the following.
 
-* Membership in `pⁿ M̂_J` is detected levelwise: if every component of `c ∈ M̂_J` is divisible by
-  `pⁿ` in `M ⧸ Jᵐ M`, then `c` is divisible by `pⁿ` in `M̂_J`, since the quotients are unique
-  (`AdicCompletion.exists_eq_smul_of_forall_exists_val_eq_smul`). Hence `pⁿ M̂_J` is the kernel
-  of the maps `M̂_J → M ⧸ (pⁿ M + Jᵐ M)`, and the canonical map is injective.
-* Every compatible system of classes modulo `pⁿ M + Jᵐ M` lifts to `M̂_J`: the differences of
-  consecutive terms split into a part in `pⁿ M`, which is discarded, and a part in `Jᵐ M`, which
-  is summed `J`-adically. Since `(I ⊔ J)ⁿ⁺ᵐ ≤ Iⁿ ⊔ Jᵐ`, the canonical map is surjective.
+* Membership in $`p^n \hat{M}_J` is detected levelwise: if every component of $`c \in \hat{M}_J` is
+  divisible by $`p^n` in $`M / J^m M`, then $`c` is divisible by $`p^n` in $`\hat{M}_J`, since the
+  quotients are unique ({forward}`AdicCompletion.exists_eq_smul_of_forall_exists_val_eq_smul`).
+  Hence $`p^n \hat{M}_J` is the kernel of the maps $`\hat{M}_J \to M / (p^n M + J^m M)`, and the
+  canonical map is injective.
+* Every compatible system of classes modulo $`p^n M + J^m M` lifts to $`\hat{M}_J`: the differences
+  of consecutive terms split into a part in $`p^n M`, which is discarded, and a part in $`J^m M`,
+  which is summed $`J`-adically. Since $`(I \sqcup J)^{n+m} \le I^n \sqcup J^m`, the canonical map
+  is surjective.
 
-For a weakly regular pair `(p, v)` on `M`, the element `p` is regular on every `M ⧸ vᵐ M`
-(`RingTheory.Sequence.IsWeaklyRegular.isSMulRegular_quotient_pow_smul_top`), so the `p`-adic
-completion of the `(v)`-adic completion of `M` is its `(p, v)`-adic completion, the ideal
-`(p) ⊔ (v)` being `(p, v)` by `Ideal.span_insert`. For `v = v₁` on a chart of the moduli of
-elliptic curves, this identifies the `p`-adically completed `v₁`-adic completion appearing in the
-localization–completion square of `TauCeti.RingTheory.AdicCompletion.Fracture` with the
-`(p, v₁)`-adic completion, the supersingular coefficients.
+For a weakly regular pair $`(p, v)` on $`M`, the element $`p` is regular on every $`M / v^m M`
+({name (scope := "TauCeti.RingTheory.Regular.Pair")}`RingTheory.Sequence.IsWeaklyRegular.isSMulRegular_quotient_pow_smul_top`),
+so the $`p`-adic completion of the $`(v)`-adic completion of $`M` is its $`(p, v)`-adic completion,
+the ideal $`(p) \sqcup (v)` being $`(p, v)` by {name}`Ideal.span_insert`. For $`v = v_1` on a chart
+of the moduli of elliptic curves, this identifies the $`p`-adically completed $`v_1`-adic completion
+appearing in the localization–completion square of
+{module -checked}`TauCeti.RingTheory.AdicCompletion.Fracture` with the $`(p, v_1)`-adic completion,
+the supersingular coefficients.
 
 ## Main definitions
 
-* `AdicCompletion.iteratedToSup`: the canonical map from the `I`-adic completion of the
-  `J`-adic completion to the `(I ⊔ J)`-adic completion.
-* `AdicCompletion.iteratedEquivSup`: for `p` regular modulo every power of `J`, the canonical map
-  for `I = (p)` as a linear equivalence.
+* {forward}`AdicCompletion.iteratedToSup`: the canonical map from the $`I`-adic completion of the
+  $`J`-adic completion to the $`(I \sqcup J)`-adic completion.
+* {forward}`AdicCompletion.iteratedEquivSup`: for $`p` regular modulo every power of $`J`, the
+  canonical map for $`I = (p)` as a linear equivalence.
 
 ## Main results
 
-* `AdicCompletion.exists_eq_smul_of_forall_exists_val_eq_smul`: divisibility by an element regular
-  modulo every `Jᵐ M` is detected on the components of the `J`-adic completion.
-* `AdicCompletion.factor_val_eq_zero_of_mem`: the maps `M̂_J → M ⧸ (Iⁿ M + Jᵐ M)` annihilate
-  `Iⁿ M̂_J`.
-* `AdicCompletion.mem_span_singleton_pow_smul_top_iff`: under regularity, these maps detect
-  membership in `pⁿ M̂_J`.
-* `AdicCompletion.exists_forall_factor_val_eq`: every compatible system of classes modulo
-  `Iⁿ M + Jᵐ M` lifts to `M̂_J`.
-* `AdicCompletion.iteratedToSup_bijective`: the canonical map is bijective for `I = (p)`.
-* `AdicCompletion.iteratedToSup_of_of`: the canonical map restricts to the identity of `M`.
+* {forward}`AdicCompletion.exists_eq_smul_of_forall_exists_val_eq_smul`: divisibility by an element
+  regular modulo every $`J^m M` is detected on the components of the $`J`-adic completion.
+* {forward}`AdicCompletion.factor_val_eq_zero_of_mem`: the maps $`\hat{M}_J \to M / (I^n M + J^m M)`
+  annihilate $`I^n \hat{M}_J`.
+* {forward}`AdicCompletion.mem_span_singleton_pow_smul_top_iff`: under regularity, these maps detect
+  membership in $`p^n \hat{M}_J`.
+* {forward}`AdicCompletion.exists_forall_factor_val_eq`: every compatible system of classes modulo
+  $`I^n M + J^m M` lifts to $`\hat{M}_J`.
+* {forward}`AdicCompletion.iteratedToSup_bijective`: the canonical map is bijective for $`I = (p)`.
+* {forward}`AdicCompletion.iteratedToSup_of_of`: the canonical map restricts to the identity of
+  $`M`.
 
 ## References
 
-* Douglas–Francis–Henriques–Hill, *Topological Modular Forms*, Chapter 12, §8, for the
-  `(p, v₁)`-adic completion as the supersingular coefficients.
+* Douglas–Francis–Henriques–Hill, _Topological Modular Forms_, Chapter 12, §8, for the
+  $`(p, v_1)`-adic completion as the supersingular coefficients.
 -/
 
 public noncomputable section
@@ -72,9 +80,9 @@ section Quotient
 
 variable {R : Type*} [CommRing R] {I J : Ideal R} {M : Type*} [AddCommGroup M] [Module R M]
 
-/-- **Divisibility in a completion is detected levelwise.** If `r` is regular on `M ⧸ Jᵐ M` for
-every `m`, and every component of `c ∈ M̂_J` is divisible by `r`, then `c` is divisible by `r`
-in `M̂_J`. -/
+/-- *Divisibility in a completion is detected levelwise.* If {lean}`r` is regular on $`M / J^m M`
+for every $`m`, and every component of $`c \in \hat{M}_J` is divisible by {lean}`r`, then {lean}`c`
+is divisible by {lean}`r` in $`\hat{M}_J`. -/
 theorem exists_eq_smul_of_forall_exists_val_eq_smul {r : R}
     (hr : ∀ m : ℕ, IsSMulRegular (M ⧸ (J ^ m • ⊤ : Submodule R M)) r) {c : AdicCompletion J M}
     (hc : ∀ m : ℕ, ∃ d, c.val m = r • d) : ∃ d : AdicCompletion J M, c = r • d := by
@@ -83,7 +91,8 @@ theorem exists_eq_smul_of_forall_exists_val_eq_smul {r : R}
   dsimp only
   rw [← map_smul, ← hd, ← hd, c.prop hmn]
 
-/-- The kernel of `M̂_J → M ⧸ (Iⁿ M + Jᵐ M)`, for all `m`, contains `Iⁿ M̂_J`. -/
+/-- The kernel of $`\hat{M}_J \to M / (I^n M + J^m M)`, for all {lean}`m`, contains
+$`I^n \hat{M}_J`. -/
 theorem factor_val_eq_zero_of_mem {n : ℕ} {c : AdicCompletion J M}
     (hc : c ∈ (I ^ n • ⊤ : Submodule R (AdicCompletion J M))) (m : ℕ) :
     factor (le_sup_right : (J ^ m • ⊤ : Submodule R M) ≤ I ^ n • ⊤ ⊔ J ^ m • ⊤) (c.val m) = 0 := by
@@ -96,8 +105,8 @@ theorem factor_val_eq_zero_of_mem {n : ℕ} {c : AdicCompletion J M}
       exact mem_sup_left (smul_mem_smul hr mem_top)
   · rw [val_add_apply, map_add, hc, hc', add_zero]
 
-/-- For `p` regular modulo every `Jᵐ M`, membership in `pⁿ M̂_J` is detected by the maps
-`M̂_J → M ⧸ (pⁿ M + Jᵐ M)`. -/
+/-- For {lean}`p` regular modulo every $`J^m M`, membership in $`p^n \hat{M}_J` is detected by the
+maps $`\hat{M}_J \to M / (p^n M + J^m M)`. -/
 theorem mem_span_singleton_pow_smul_top_iff {p : R}
     (hp : ∀ m : ℕ, IsSMulRegular (M ⧸ (J ^ m • ⊤ : Submodule R M)) p) {n : ℕ}
     {c : AdicCompletion J M} :
@@ -121,7 +130,8 @@ theorem mem_span_singleton_pow_smul_top_iff {p : R}
     rw [Ideal.span_singleton_pow, ideal_span_singleton_smul]
     exact smul_mem_pointwise_smul _ _ _ mem_top
 
-/-- Every compatible system of classes modulo `Iⁿ M + Jᵐ M`, `m ∈ ℕ`, lifts to `M̂_J`. -/
+/-- Every compatible system of classes modulo $`I^n M + J^m M`, $`m \in \mathbb{N}`, lifts to
+$`\hat{M}_J`. -/
 theorem exists_forall_factor_val_eq (n : ℕ) (s : ℕ → M)
     (hs : ∀ m, s m ≡ s (m + 1) [SMOD (I ^ n • ⊤ ⊔ J ^ m • ⊤ : Submodule R M)]) :
     ∃ c : AdicCompletion J M, ∀ m, factor (le_sup_right : (J ^ m • ⊤ : Submodule R M) ≤
@@ -155,7 +165,7 @@ end Quotient
 
 variable {R : Type*} [CommRing R] (I J : Ideal R) (M : Type*) [AddCommGroup M] [Module R M]
 
-/-- The level-`n` component of the canonical map, on the `J`-adic completion. -/
+/-- The level-{lean}`n` component of the canonical map, on the {lean}`J`-adic completion. -/
 private def iteratedToSupAux (n : ℕ) :
     AdicCompletion J M →ₗ[R] M ⧸ ((I ⊔ J) ^ n • ⊤ : Submodule R M) :=
   factor (smul_mono_left (Ideal.pow_right_mono le_sup_right n)) ∘ₗ eval J M n
@@ -168,7 +178,7 @@ private theorem le_ker_iteratedToSupAux (n : ℕ) :
     exact Module.isTorsionBySet_quotient_ideal_smul M ((I ⊔ J) ^ n)
       (a := ⟨r, Ideal.pow_right_mono le_sup_left n hr⟩)
 
-/-- The level-`n` component of the canonical map, on `M̂_J ⧸ Iⁿ M̂_J`. -/
+/-- The level-{lean}`n` component of the canonical map, on $`\hat{M}_J / I^n \hat{M}_J`. -/
 private def iteratedToSupQuot (n : ℕ) :
     AdicCompletion J M ⧸ (I ^ n • ⊤ : Submodule R (AdicCompletion J M)) →ₗ[R]
       M ⧸ ((I ⊔ J) ^ n • ⊤ : Submodule R M) :=
@@ -191,9 +201,10 @@ private theorem transitionMap_iteratedToSupQuot {m n : ℕ} (hmn : m ≤ n)
       rw [← c.prop hmn, ← ha, transitionMap, mapQ_apply, LinearMap.id_apply]
     simp only [transitionMap, mapQ_apply, LinearMap.id_apply, iteratedToSupQuot_mk, ← ha, hm]
 
-/-- The canonical map from the `I`-adic completion of the `J`-adic completion of `M` to the
-`(I ⊔ J)`-adic completion of `M`. At level `n` it sends the class of `c ∈ M̂_J` modulo `Iⁿ M̂_J`
-to the image of the `n`-th component of `c` in `M ⧸ (I ⊔ J)ⁿ M`. -/
+/-- The canonical map from the {lean}`I`-adic completion of the {lean}`J`-adic completion of
+{lean}`M` to the $`(I \sqcup J)`-adic completion of {lean}`M`. At level $`n` it sends the class of
+$`c \in \hat{M}_J` modulo $`I^n \hat{M}_J` to the image of the $`n`-th component of $`c` in
+$`M / (I \sqcup J)^n M`. -/
 def iteratedToSup : AdicCompletion I (AdicCompletion J M) →ₗ[R] AdicCompletion (I ⊔ J) M :=
   lift (I ⊔ J) (fun n ↦ iteratedToSupQuot I J M n ∘ₗ eval I (AdicCompletion J M) n)
     fun {m n} hmn ↦ LinearMap.ext fun x ↦ by
@@ -201,8 +212,9 @@ def iteratedToSup : AdicCompletion I (AdicCompletion J M) →ₗ[R] AdicCompleti
       congr 1
       exact x.prop hmn
 
-/-- The `n`-th component of the image of `x` under `AdicCompletion.iteratedToSup` is the image of
-the `n`-th component of `c` whenever `c ∈ M̂_J` represents the `n`-th component of `x`. -/
+/-- The {lean}`n`-th component of the image of {lean}`x` under {name}`AdicCompletion.iteratedToSup`
+is the image of the {lean}`n`-th component of {lean}`c` whenever $`c \in \hat{M}_J` represents the
+{lean}`n`-th component of {lean}`x`. -/
 theorem iteratedToSup_val {n : ℕ} {x : AdicCompletion I (AdicCompletion J M)}
     {c : AdicCompletion J M} (hc : x.val n = Submodule.Quotient.mk c) :
     (iteratedToSup I J M x).val n =
@@ -211,7 +223,7 @@ theorem iteratedToSup_val {n : ℕ} {x : AdicCompletion I (AdicCompletion J M)}
   calc (iteratedToSup I J M x).val n = iteratedToSupQuot I J M n (x.val n) := rfl
     _ = _ := by rw [hc, iteratedToSupQuot_mk]
 
-/-- The canonical map restricts to the identity on `M`. -/
+/-- The canonical map restricts to the identity on {lean}`M`. -/
 @[simp]
 theorem iteratedToSup_of_of (a : M) :
     iteratedToSup I J M (of I (AdicCompletion J M) (of J M a)) = of (I ⊔ J) M a := by
@@ -222,9 +234,9 @@ theorem iteratedToSup_of_of (a : M) :
 variable {I J M}
 
 variable (M) in
-/-- **The iterated completion is the completion at the sum.** If `p` is regular on `M ⧸ Jᵐ M` for
-every `m`, the canonical map from the `p`-adic completion of the `J`-adic completion of `M` to the
-`((p) ⊔ J)`-adic completion of `M` is bijective. -/
+/-- *The iterated completion is the completion at the sum.* If {lean}`p` is regular on $`M / J^m M`
+for every $`m`, the canonical map from the {lean}`p`-adic completion of the {lean}`J`-adic
+completion of {lean}`M` to the $`((p) \sqcup J)`-adic completion of {lean}`M` is bijective. -/
 theorem iteratedToSup_bijective {p : R}
     (hp : ∀ m : ℕ, IsSMulRegular (M ⧸ (J ^ m • ⊤ : Submodule R M)) p) :
     Function.Bijective (iteratedToSup (Ideal.span {p}) J M) := by
@@ -280,9 +292,10 @@ theorem iteratedToSup_bijective {p : R}
     exact SModEq.sub_mem.1 (t.prop (Nat.le_add_right n n)).symm
 
 variable (M) in
-/-- **The iterated completion is the completion at the sum.** If `p` is regular on `M ⧸ Jᵐ M` for
-every `m`, the `p`-adic completion of the `J`-adic completion of `M` is the `((p) ⊔ J)`-adic
-completion of `M`, by the canonical map `AdicCompletion.iteratedToSup`. -/
+/-- *The iterated completion is the completion at the sum.* If {lean}`p` is regular on $`M / J^m M`
+for every $`m`, the {lean}`p`-adic completion of the {lean}`J`-adic completion of {lean}`M` is the
+$`((p) \sqcup J)`-adic completion of {lean}`M`, by the canonical map
+{name}`AdicCompletion.iteratedToSup`. -/
 def iteratedEquivSup {p : R}
     (hp : ∀ m : ℕ, IsSMulRegular (M ⧸ (J ^ m • ⊤ : Submodule R M)) p) :
     AdicCompletion (Ideal.span {p}) (AdicCompletion J M) ≃ₗ[R]

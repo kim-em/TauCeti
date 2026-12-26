@@ -9,29 +9,33 @@ public import Mathlib.CategoryTheory.Equivalence
 public import Mathlib.CategoryTheory.Preadditive.Biproducts
 public import TauCeti.RepresentationTheory.WeilDeligne.Category.Basic
 public import TauCeti.RepresentationTheory.WeilDeligne.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Direct sums and twists in the category of Weil–Deligne parameters
 
-The direct sum `(V × V', r ⊕ r', N ⊕ N')` of raw Weil–Deligne parameters
-(`TauCeti.WeilDeligneParameter.prod`), with its inclusions and projections, is a binary
-biproduct in `TauCeti.WeilDeligneCat`: the two projections followed by the two inclusions sum to
-the identity. Twisting by a character `χ : W →* Eˣ` with open kernel
-(`TauCeti.WeilDeligneParameter.twist`) keeps the underlying linear maps of morphisms, so it is an
-endofunctor of `TauCeti.WeilDeligneCat`; twisting back by `χ⁻¹` inverts it, so it is an
-auto-equivalence.
+The direct sum $`(V \times V', r \oplus r', N \oplus N')` of raw Weil–Deligne parameters
+({name}`TauCeti.WeilDeligneParameter.prod`), with its inclusions and projections, is a binary
+biproduct in {name}`TauCeti.WeilDeligneCat`: the two projections followed by the two inclusions sum
+to the identity. Twisting by a character $`\chi`, a monoid homomorphism from $`W` to the units
+$`E^\times`, with open kernel ({name}`TauCeti.WeilDeligneParameter.twist`) keeps the underlying
+linear maps of morphisms, so it is an endofunctor of {name}`TauCeti.WeilDeligneCat`; twisting back
+by $`\chi^{-1}` inverts it, so it is an auto-equivalence.
 
 ## Main definitions and results
 
-* `TauCeti.WeilDeligneCat.prodBicone`, `TauCeti.WeilDeligneCat.isBilimitProdBicone`: the direct
-  sum is a binary biproduct, so `WeilDeligneCat` has binary biproducts.
-* `TauCeti.WeilDeligneCat.twist`: the twist by a character, as an endofunctor.
-* `TauCeti.WeilDeligneCat.twistEquivalence`: the twist by a character is an auto-equivalence,
-  with inverse the twist by the inverse character.
+* {forward}`TauCeti.WeilDeligneCat.prodBicone`,
+  {forward}`TauCeti.WeilDeligneCat.isBilimitProdBicone`: the direct sum is a binary biproduct, so
+  {forward_lean (ns := TauCeti.WeilDeligneCat)}`WeilDeligneCat` has binary biproducts.
+* {forward}`TauCeti.WeilDeligneCat.twist`: the twist by a character, as an endofunctor.
+* {forward}`TauCeti.WeilDeligneCat.twistEquivalence`: the twist by a character is an
+  auto-equivalence, with inverse the twist by the inverse character.
 
 ## References
 
-* P. Deligne, *Les constantes des équations fonctionnelles des fonctions L*, in *Modular functions
+* P. Deligne, _Les constantes des équations fonctionnelles des fonctions L_, in *Modular functions
   of one variable II*, Lecture Notes in Math. 349 (1973), §8.4.1, p. 568.
 -/
 
@@ -87,7 +91,7 @@ theorem prodBicone_inl_hom_apply (x : X) : (prodBicone X Y).inl.hom x = (x, 0) :
 theorem prodBicone_inr_hom_apply (y : Y) : (prodBicone X Y).inr.hom y = (0, y) :=
   WeilDeligneParameter.Hom.inr_apply X.param Y.param y
 
-/-- **The direct sum is a biproduct**: the projections followed by the inclusions sum to the
+/-- *The direct sum is a biproduct*: the projections followed by the inclusions sum to the
 identity of the direct sum. -/
 def isBilimitProdBicone : (prodBicone X Y).IsBilimit :=
   isBinaryBilimitOfTotal _ (hom_ext (WeilDeligneParameter.Hom.inl_comp_fst_add_inr_comp_snd ..))
@@ -98,7 +102,7 @@ instance : HasBinaryBiproducts (WeilDeligneCat.{u} E W deg q) where
 variable {X Y}
 
 /-- The morphism into the direct sum given by a pair of morphisms is their pairing
-`WeilDeligneParameter.Hom.prod`. -/
+{name}`WeilDeligneParameter.Hom.prod`. -/
 @[simp]
 theorem isBilimitProdBicone_lift {Z : WeilDeligneCat.{u} E W deg q} (f : Z ⟶ X) (g : Z ⟶ Y) :
     (isBilimitProdBicone X Y).isLimit.lift (BinaryFan.mk f g) = ofHom (f.hom.prod g.hom) :=
@@ -107,7 +111,7 @@ theorem isBilimitProdBicone_lift {Z : WeilDeligneCat.{u} E W deg q} (f : Z ⟶ X
     | ⟨.right⟩ => hom_ext (WeilDeligneParameter.Hom.snd_comp_prod f.hom g.hom)).symm
 
 /-- The morphism out of the direct sum given by a pair of morphisms is their copairing
-`WeilDeligneParameter.Hom.coprod`. -/
+{name}`WeilDeligneParameter.Hom.coprod`. -/
 @[simp]
 theorem isBilimitProdBicone_desc {Z : WeilDeligneCat.{u} E W deg q} (f : X ⟶ Z) (g : Y ⟶ Z) :
     (isBilimitProdBicone X Y).isColimit.desc (BinaryCofan.mk f g) = ofHom (f.hom.coprod g.hom) :=
@@ -118,7 +122,7 @@ theorem isBilimitProdBicone_desc {Z : WeilDeligneCat.{u} E W deg q} (f : X ⟶ Z
 variable (X Y)
 
 /-- The chosen biproduct is isomorphic to the direct sum of parameters, the point
-`of (X.param.prod Y.param)` of `prodBicone X Y` (`prodBicone_pt`). -/
+{lean}`of (X.param.prod Y.param)` of {lean}`prodBicone X Y` ({name}`prodBicone_pt`). -/
 def biprodIsoProd : X ⊞ Y ≅ (prodBicone X Y).pt :=
   (biprod.uniqueUpToIso X Y (isBilimitProdBicone X Y)).symm
 
@@ -162,8 +166,8 @@ section Twist
 
 variable [SeparatelyContinuousMul W] (χ : W →* Eˣ) (hχ : IsOpen (χ.ker : Set W))
 
-/-- The **twist** by a character `χ : W →* Eˣ` with open kernel, as an endofunctor: it twists the
-Weil action of each parameter by `χ` and keeps the underlying linear maps of morphisms. -/
+/-- The *twist* by a character {lean}`χ : W →* Eˣ` with open kernel, as an endofunctor: it twists
+the Weil action of each parameter by {lean}`χ` and keeps the underlying linear maps of morphisms. -/
 -- `@[expose]`: statements about `(twist χ hχ).obj X` use that its carrier is `X`.
 @[expose] def twist : WeilDeligneCat.{u} E W deg q ⥤ WeilDeligneCat.{u} E W deg q where
   obj X := of (X.param.twist χ hχ)
@@ -186,16 +190,16 @@ theorem twist_map_hom_apply {X Y : WeilDeligneCat.{u} E W deg q} (f : X ⟶ Y) (
     ((twist χ hχ).map f).hom v = f.hom v :=
   WeilDeligneParameter.Hom.twist_apply χ hχ f.hom v
 
-/-- The unit of the twist auto-equivalence at `X`: the identity of the underlying space, from `X`
-to its twist by `χ` and then by `χ⁻¹`. -/
+/-- The unit of the twist auto-equivalence at {lean}`X`: the identity of the underlying space, from
+{lean}`X` to its twist by {lean}`χ` and then by $`\chi^{-1}`. -/
 def twistUnitIso (X : WeilDeligneCat.{u} E W deg q) :
     X ≅ (twist χ⁻¹ (by rwa [MonoidHom.ker_inv])).obj ((twist χ hχ).obj X) :=
   isoMk (.refl E X)
     (fun w v ↦ (congrArg (fun D ↦ D.r w v) (X.param.twist_twist_inv χ hχ _)).symm)
     (fun v ↦ (congrArg (fun D ↦ D.N v) (X.param.twist_twist_inv χ hχ _)).symm)
 
-/-- The counit of the twist auto-equivalence at `X`: the identity of the underlying space, from
-the twist of `X` by `χ⁻¹` and then by `χ` to `X`. -/
+/-- The counit of the twist auto-equivalence at {lean}`X`: the identity of the underlying space,
+from the twist of {lean}`X` by $`\chi^{-1}` and then by {lean}`χ` to {lean}`X`. -/
 def twistCounitIso (X : WeilDeligneCat.{u} E W deg q) :
     (twist χ hχ).obj ((twist χ⁻¹ (by rwa [MonoidHom.ker_inv])).obj X) ≅ X :=
   isoMk (.refl E X)
@@ -231,8 +235,9 @@ section Coherence
 
 variable {X Y : WeilDeligneCat.{u} E W deg q}
 
-/-! Private evaluation lemmas on the objects `(𝟭 _).obj X` and `(twist _ ⋙ twist _).obj X` that
-occur in the coherence obligations of `twistEquivalence`. -/
+/-! Private evaluation lemmas on the objects {lean}`(𝟭 _).obj X` and
+$`(\operatorname{twist}(\_) \ggg \operatorname{twist}(\_))(X)` that occur in the coherence
+obligations of {forward}`twistEquivalence`. -/
 
 omit [SeparatelyContinuousMul W] in
 private theorem id_map_hom_apply (f : X ⟶ Y) (x : ((𝟭 (WeilDeligneCat.{u} E W deg q)).obj X)) :
@@ -271,8 +276,8 @@ end Coherence
 -- the objects `(𝟭 _).obj X` and `(twist _ ⋙ twist _).obj X` occurring in the goals. Each rewrite
 -- changes the type of the evaluated vector, so the final step, where a lemma would have to match
 -- across such a change, is an `exact` with a named lemma.
-/-- **Twisting is an auto-equivalence**: the twist by `χ` has inverse the twist by `χ⁻¹`, and
-the unit and counit act as the identity on underlying spaces. -/
+/-- *Twisting is an auto-equivalence*: the twist by {lean}`χ` has inverse the twist by $`\chi^{-1}`,
+and the unit and counit act as the identity on underlying spaces. -/
 -- `@[expose]`: the evaluation lemmas for its unit and counit below are stated on the objects
 -- `twist χ⁻¹ _ (twist χ hχ X)`, which needs its functor and inverse to be `twist` by definition.
 @[expose]

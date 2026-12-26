@@ -7,12 +7,15 @@ module
 
 public import TauCeti.Combinatorics.Young.Garnir.Basic
 public import TauCeti.RepresentationTheory.Symmetric.YoungSubgroup.RowStandardTableau
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The row Garnir belt as a standard parabolic subgroup
 
-In the row-reading tableau, the row Garnir belt at `(i, j)` is the interval from the label
-of `(i, j)` to the label of `(i + 1, j)`. Consequently its full permutation group is a standard
+In the row-reading tableau, the row Garnir belt at $`(i, j)` is the interval from the label
+of $`(i, j)` to the label of $`(i + 1, j)`. Consequently its full permutation group is a standard
 parabolic subgroup of the symmetric group. Its intersection with the row subgroup consists
 exactly of the internal belt permutations, those preserving the upper half of the belt.
 
@@ -21,15 +24,15 @@ Garnir relation. In particular the internal group is the parabolic on the inters
 the two generator sets, so its minimal coset representatives supply a transversal with no
 repeated internal terms. No coefficient ring or Hecke parameter enters these identifications.
 
-When `(i + 1, j) ∈ μ`, conjugating a belt permutation by the Young conjugator of a tableau `t`
-gives a permutation fixing every label outside the Garnir belt of `t`
-(`TauCeti.YoungTableau.rowYoungConjugator_conj_apply_eq_self_of_notMem_rowGarnirBelt`).
+When $`(i + 1, j) \in \mu`, conjugating a belt permutation by the Young conjugator of a tableau $`t`
+gives a permutation fixing every label outside the Garnir belt of $`t`
+({forward}`TauCeti.YoungTableau.rowYoungConjugator_conj_apply_eq_self_of_notMem_rowGarnirBelt`).
 
 ## References
 
-* R. Dipper and G. James, *Representations of Hecke algebras of general linear groups*,
+* R. Dipper and G. James, _Representations of Hecke algebras of general linear groups_,
   Proc. London Math. Soc. (3) 52 (1986), 20–52, Section 3.
-* A. Mathas, *Iwahori–Hecke algebras and Schur algebras of the symmetric group*,
+* A. Mathas, _Iwahori–Hecke algebras and Schur algebras of the symmetric group_,
   University Lecture Series 15, AMS (1999), Sections 3.1–3.3.
 -/
 
@@ -40,7 +43,7 @@ namespace TauCeti
 open BraidGroup YoungTableau
 
 /-- The simple generators inside the row-reading Garnir belt. It is the interval of adjacent
-transpositions between the labels of `(i, j)` and `(i + 1, j)`. -/
+transpositions between the labels of $`(i, j)` and $`(i + 1, j)`. -/
 def rowGarnirParabolicSet (μ : YoungDiagram) (i j : ℕ) : Set (Fin (μ.card - 1)) :=
   {k | μ.readingIndex (i, j) ≤ (k : ℕ) ∧ (k : ℕ) + 1 ≤ μ.readingIndex (i + 1, j)}
 
@@ -151,9 +154,9 @@ namespace TauCeti.YoungTableau
 
 variable {μ : YoungDiagram}
 
-/-- If `(i + 1, j) ∈ μ`, conjugating a permutation of the row-reading Garnir belt at `(i, j)` by
-the Young conjugator of `t` gives a permutation fixing every label outside the Garnir belt of
-`t`. -/
+/-- If $`(i + 1, j) \in \mu`, conjugating a permutation of the row-reading Garnir belt at $`(i, j)`
+by the Young conjugator of {lean}`t` gives a permutation fixing every label outside the Garnir belt
+of {lean}`t`. -/
 theorem rowYoungConjugator_conj_apply_eq_self_of_notMem_rowGarnirBelt (t : YoungTableau μ)
     {i j : ℕ} (hc : (i + 1, j) ∈ μ) {b : Equiv.Perm (Fin μ.card)}
     (hb : b ∈ (permCoxeterSystem μ.card).parabolic (rowGarnirParabolicSet μ i j))

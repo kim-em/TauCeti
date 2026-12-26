@@ -11,51 +11,59 @@ public import TauCeti.RingTheory.Affinoid.Subdomain.Basic
 
 import TauCeti.RingTheory.Affinoid.Restricted.PointNorm
 import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.ClosedIdeal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rational domains of affinoid algebras
 
-Let `A` be an affinoid algebra over a complete nonarchimedean field `K`, and let `g, f₁, …, fₘ`
-generate the unit ideal of `A`. The rational domain
+Let $`A` be an affinoid algebra over a complete nonarchimedean field $`K`, and let
+$`g, f_1, \ldots, f_m` generate the unit ideal of $`A`. The rational domain
 
-`R(f/g) = {x ∈ Sp A : |g(x)| ≠ 0, |fᵢ(x)| ≤ |g(x)| for all i}`
+$`R(f/g) = \{x \in \operatorname{Sp} A : |g(x)| \ne 0,\ |f_i(x)| \le |g(x)| \text{ for all } i\}`
 
-is a set of classical points, that is, of maximal ideals of `A`. This file shows that the rational
-fraction algebra `A⟨f/g⟩ = A⟨X₁, …, Xₘ⟩ ⧸ (g Xᵢ - fᵢ)` represents `R(f/g)` as an affinoid subdomain
-in the sense of [BGR, §7.2.2] (`TauCeti.IsAffinoidSubdomainMap`).
+is a set of classical points, that is, of maximal ideals of $`A`. This file shows that the rational
+fraction algebra $`A\langle f/g\rangle = A\langle X_1, \ldots, X_m\rangle / (g X_i - f_i)`
+represents $`R(f/g)` as an affinoid subdomain in the sense of \[BGR, §7.2.2\]
+({name}`TauCeti.IsAffinoidSubdomainMap`).
 
-* **Universal property.** For an affinoid algebra `B` with a complete ultrametric algebra norm, a
-  `K`-algebra map `φ : A → B` factors through `A⟨f/g⟩` if and only if the induced map
-  `Sp B → Sp A` takes values in `R(f/g)`, and the factorisation is then unique.
-* **Affinoid subdomain.** The same holds for every affinoid algebra `B`, with no chosen norm, since
+* *Universal property.* For an affinoid algebra $`B` with a complete ultrametric algebra norm, a
+  $`K`-algebra map $`\varphi : A \to B` factors through $`A\langle f/g\rangle` if and only if the
+  induced map $`\operatorname{Sp} B \to \operatorname{Sp} A` takes values in $`R(f/g)`, and the
+  factorisation is then unique.
+* *Affinoid subdomain.* The same holds for every affinoid algebra $`B`, with no chosen norm, since
   every affinoid algebra is isomorphic to a quotient of a Tate algebra with its residue norm. The
-  general theory of affinoid subdomains then shows that `Sp A⟨f/g⟩ → Sp A` is injective with image
-  `R(f/g)`.
+  general theory of affinoid subdomains then shows that
+  $`\operatorname{Sp} A\langle f/g\rangle \to \operatorname{Sp} A` is injective with image
+  $`R(f/g)`.
 
-The universal property is the point-free one of `TauCeti.RationalFraction.existsUnique_algHom`
-(`φ g` is a unit and every `φ fᵢ / φ g` is power-bounded), translated by two pointwise criteria on
-`B`: an element is a unit exactly when it vanishes at no classical point
-(`TauCeti.IsAffinoidAlgebra.isUnit_iff_forall_pointNorm_ne_zero`), and `b / c` is power-bounded
-exactly when `|b(y)| ≤ |c(y)|` at every classical point `y`, for a unit `c`
-(`TauCeti.IsAffinoidAlgebra.isPowerBounded_mul_inverse_iff`), by the supremum-seminorm description
-of power-bounded elements.
+The universal property is the point-free one of {name}`TauCeti.RationalFraction.existsUnique_algHom`
+($`\varphi g` is a unit and every $`\varphi f_i / \varphi g` is power-bounded), translated by two
+pointwise criteria on $`B`: an element is a unit exactly when it vanishes at no classical point
+({name}`TauCeti.IsAffinoidAlgebra.isUnit_iff_forall_pointNorm_ne_zero`), and $`b / c` is
+power-bounded exactly when $`|b(y)| \le |c(y)|` at every classical point $`y`, for a unit $`c`
+({name}`TauCeti.IsAffinoidAlgebra.isPowerBounded_mul_inverse_iff`), by the supremum-seminorm
+description of power-bounded elements.
 
 ## Main definitions
 
-* `TauCeti.rationalDomain K g f`: the rational domain `R(f/g) ⊆ Sp A`.
+* {forward}`TauCeti.rationalDomain` applied to $`K`, $`g` and $`f`: the rational domain
+  $`R(f/g) \subseteq \operatorname{Sp} A`.
 
 ## Main results
 
-* `TauCeti.IsAffinoidAlgebra.range_maximalSpectrumComap_subset_rationalDomain_iff`: `Sp B → Sp A`
-  lands in `R(f/g)` if and only if `φ g` is a unit and every `φ fᵢ · (φ g)⁻¹` is power-bounded.
-* `TauCeti.RationalFraction.existsUnique_algHom_iff_range_subset`: the universal property of
-  `A⟨f/g⟩` in terms of classical points.
-* `TauCeti.RationalFraction.isAffinoidSubdomainMap`: `A → A⟨f/g⟩` represents `R(f/g)` as an
-  affinoid subdomain.
+* {forward}`TauCeti.IsAffinoidAlgebra.range_maximalSpectrumComap_subset_rationalDomain_iff`:
+  $`\operatorname{Sp} B \to \operatorname{Sp} A` lands in $`R(f/g)` if and only if $`\varphi g` is a
+  unit and every $`\varphi f_i \cdot (\varphi g)^{-1}` is power-bounded.
+* {forward}`TauCeti.RationalFraction.existsUnique_algHom_iff_range_subset`: the universal property
+  of $`A\langle f/g\rangle` in terms of classical points.
+* {forward}`TauCeti.RationalFraction.isAffinoidSubdomainMap`: $`A \to A\langle f/g\rangle`
+  represents $`R(f/g)` as an affinoid subdomain.
 
 ## References
 
-* [Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*][bosch-guntzer-remmert], §§7.2.2 and
+* {cite "bosch-guntzer-remmert"}[Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_], §§7.2.2 and
   7.2.3.
 -/
 
@@ -72,10 +80,12 @@ section RationalDomain
 variable {A : Type*} [CommRing A] [Algebra K A] {m : ℕ}
 
 variable (K) in
-/-- **The rational domain** `R(f/g) = {x ∈ Sp A : |g(x)| ≠ 0, |fᵢ(x)| ≤ |g(x)| for all i}` of
-classical points of `A`, with absolute values computed by `TauCeti.pointNorm`. When `A` is affinoid
-and `g, f₁, …, fₘ` generate the unit ideal, it is represented by the rational fraction algebra
-`A⟨f/g⟩` (`TauCeti.RationalFraction.isAffinoidSubdomainMap`). -/
+/-- *The rational domain*
+$`R(f/g) = \{x \in \operatorname{Sp} A : |g(x)| \ne 0,\ |f_i(x)| \le |g(x)| \text{ for all } i\}` of
+classical points of {lean}`A`, with absolute values computed by {name}`TauCeti.pointNorm`. When
+{lean}`A` is affinoid and $`g, f_1, \ldots, f_m` generate the unit ideal, it is represented by the
+rational fraction algebra $`A\langle f/g\rangle`
+({forward}`TauCeti.RationalFraction.isAffinoidSubdomainMap`). -/
 def rationalDomain (g : A) (f : Fin m → A) : Set (MaximalSpectrum A) :=
   {x | pointNorm K x g ≠ 0 ∧ ∀ i, pointNorm K x (f i) ≤ pointNorm K x g}
 
@@ -93,9 +103,10 @@ namespace IsAffinoidAlgebra
 variable {A : Type*} [CommRing A] [Algebra K A] {m : ℕ}
   {B : Type*} [NormedCommRing B] [NormedAlgebra K B] [IsUltrametricDist B] [CompleteSpace B]
 
-/-- **Maps landing in a rational domain.** For a `K`-algebra map `φ : A → B` into an affinoid
-algebra with a complete ultrametric algebra norm, the induced map `Sp B → Sp A` takes values in
-the rational domain `R(f/g)` if and only if `φ g` is a unit of `B` and every `φ fᵢ · (φ g)⁻¹` is
+/-- *Maps landing in a rational domain.* For a {lean}`K`-algebra map $`\varphi : A \to B` into an
+affinoid algebra with a complete ultrametric algebra norm, the induced map
+$`\operatorname{Sp} B \to \operatorname{Sp} A` takes values in the rational domain $`R(f/g)` if and
+only if {lean}`φ g` is a unit of {lean}`B` and every $`\varphi f_i \cdot (\varphi g)^{-1}` is
 power-bounded. -/
 theorem range_maximalSpectrumComap_subset_rationalDomain_iff (hB : IsAffinoidAlgebra K B)
     (φ : A →ₐ[K] B) {g : A} {f : Fin m → A} :
@@ -118,17 +129,19 @@ variable {A : Type*} [NormedCommRing A] [IsUltrametricDist A] [NormedAlgebra K A
   (hB : IsAffinoidAlgebra K B)
 
 include hA in
-/-- The ratio `fᵢ/g` has absolute value at most one at every classical point of `A⟨f/g⟩`. -/
+/-- The ratio $`f_i/g` has absolute value at most one at every classical point of
+$`A\langle f/g\rangle`. -/
 theorem pointNorm_ratio_le_one (x : MaximalSpectrum (RationalFraction g f)) (i : Fin m) :
     pointNorm K x (ratio g f i) ≤ 1 :=
   mk_X (g := g) (f := f) i ▸ hA.pointNorm_quotientMk_X_le_one x i
 
 include hA hB in
-/-- **The universal property of `A⟨f/g⟩` in terms of classical points.** Let `A` and `B` be affinoid
-algebras with complete ultrametric algebra norms, and let `g, f₁, …, fₘ` generate the unit ideal of
-`A`. A `K`-algebra map `φ : A → B` extends to a `K`-algebra map `A⟨f/g⟩ → B` if and only if the
-induced map `Sp B → Sp A` takes values in the rational domain `R(f/g)`, and the extension is then
-unique. -/
+/-- *The universal property of $`A\langle f/g\rangle` in terms of classical points.* Let {lean}`A`
+and {lean}`B` be affinoid algebras with complete ultrametric algebra norms, and let
+$`g, f_1, \ldots, f_m` generate the unit ideal of {lean}`A`. A {lean}`K`-algebra map
+$`\varphi : A \to B` extends to a {lean}`K`-algebra map $`A\langle f/g\rangle \to B` if and only if
+the induced map $`\operatorname{Sp} B \to \operatorname{Sp} A` takes values in the rational domain
+$`R(f/g)`, and the extension is then unique. -/
 theorem existsUnique_algHom_iff_range_subset (h : Ideal.span (insert g (Set.range f)) = ⊤)
     (φ : A →ₐ[K] B) :
     (∃! ψ : RationalFraction g f →ₐ[K] B, ∀ a, ψ (algebraMap A _ a) = φ a) ↔
@@ -136,8 +149,8 @@ theorem existsUnique_algHom_iff_range_subset (h : Ideal.span (insert g (Set.rang
   rw [existsUnique_algHom hA hB h, hB.range_maximalSpectrumComap_subset_rationalDomain_iff]
 
 include hA in
-/-- Every classical point of `A⟨f/g⟩` lies over a point of the rational domain `R(f/g)`, when
-`g, f₁, …, fₘ` generate the unit ideal of `A`. -/
+/-- Every classical point of $`A\langle f/g\rangle` lies over a point of the rational domain
+$`R(f/g)`, when $`g, f_1, \ldots, f_m` generate the unit ideal of {lean}`A`. -/
 theorem maximalSpectrumComap_mem_rationalDomain (h : Ideal.span (insert g (Set.range f)) = ⊤)
     (x : MaximalSpectrum (RationalFraction g f)) :
     (isAffinoidAlgebra hA g f).maximalSpectrumComap (IsScalarTower.toAlgHom K A _) x ∈
@@ -149,10 +162,10 @@ theorem maximalSpectrumComap_mem_rationalDomain (h : Ideal.span (insert g (Set.r
     mul_le_of_le_one_right (pointNorm_nonneg _) (pointNorm_ratio_le_one hA x i)⟩
 
 include hA in
-/-- **Rational domains are affinoid subdomains.** When `g, f₁, …, fₘ` generate the unit ideal of
-`A`, the structure map `A → A⟨f/g⟩` represents the rational domain `R(f/g)`. In particular
-`Sp A⟨f/g⟩ → Sp A` is injective with image `R(f/g)`
-(`TauCeti.IsAffinoidSubdomainMap.maximalSpectrumEquiv`). -/
+/-- *Rational domains are affinoid subdomains.* When $`g, f_1, \ldots, f_m` generate the unit ideal
+of {lean}`A`, the structure map $`A \to A\langle f/g\rangle` represents the rational domain
+$`R(f/g)`. In particular $`\operatorname{Sp} A\langle f/g\rangle \to \operatorname{Sp} A` is
+injective with image $`R(f/g)` ({name}`TauCeti.IsAffinoidSubdomainMap.maximalSpectrumEquiv`). -/
 theorem isAffinoidSubdomainMap (h : Ideal.span (insert g (Set.range f)) = ⊤) :
     IsAffinoidSubdomainMap (IsScalarTower.toAlgHom K A (RationalFraction g f))
       (rationalDomain K g f) where

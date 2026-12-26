@@ -21,68 +21,81 @@ import TauCeti.LinearAlgebra.Matrix.Charpoly.Newton
 import TauCeti.LinearAlgebra.Matrix.Charpoly.Roots
 import TauCeti.LinearAlgebra.Matrix.Polynomial.Basic
 import TauCeti.RingTheory.AdjoinRoot.Charpoly
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Traces in the algebra of an adjoined root
 
-Let `g` be a monic polynomial of degree `e` over a commutative ring `R`. The algebra
-`AdjoinRoot g = R[X] ⧸ (g)` is free of rank `e` over `R`, and multiplication by its root `α` has
-characteristic polynomial `g`. Over a field in which `g` splits, the trace of `f(α)` is therefore
-the sum `∑ f(β)` over the roots `β` of `g`, counted with multiplicity, and the traces
-`p_j = Tr(α ^ j)` are the power sums of those roots. This file proves the consequences of that
-description directly over `R`, through the characteristic polynomial, without choosing roots:
+Let $`g` be a monic polynomial of degree $`e` over a commutative ring $`R`. The algebra
+$`\operatorname{AdjoinRoot}(g) = R[X]/(g)` is free of rank $`e` over $`R`, and multiplication by its
+root $`\alpha` has characteristic polynomial $`g`. Over a field in which $`g` splits, the trace of
+$`f(\alpha)` is therefore the sum $`\sum f(\beta)` over the roots $`\beta` of $`g`, counted with
+multiplicity, and the traces $`p_j = \operatorname{Tr}(\alpha^j)` are the power sums of those roots.
+This file proves the consequences of that description directly over $`R`, through the characteristic
+polynomial, without choosing roots:
 
-* the trace is additive along products, `Tr_{gh}(f) = Tr_g(f) + Tr_h(f)` for monic `g` and `h`,
-  because multiplication by the root of `g h` and the direct sum of the multiplications by the
-  roots of `g` and of `h` have the same characteristic polynomial `g h`;
-* `Tr_{X - c}(f) = f(c)`;
-* **Newton's identities** determine `p_r` from the coefficients of `X ^ (e - 1), …, X ^ (e - r)` in
-  `g`, and `p_r` depends on the last of them through the term `-r · g_(e - r)`. So if two monic
-  polynomials of degree `e` agree in the coefficients of `X ^ (e - i)` for `0 < i < r`, their
-  traces `p_j` agree for `j < r`, and their traces `p_r` differ by `-r` times the difference of
-  their coefficients of `X ^ (e - r)`.
+* the trace is additive along products,
+  $`\operatorname{Tr}_{gh}(f) = \operatorname{Tr}_g(f) + \operatorname{Tr}_h(f)` for monic $`g` and
+  $`h`, because multiplication by the root of $`g h` and the direct sum of the multiplications by
+  the roots of $`g` and of $`h` have the same characteristic polynomial $`g h`;
+* $`\operatorname{Tr}_{X - c}(f) = f(c)`;
+* *Newton's identities* determine $`p_r` from the coefficients of $`X^{e - 1}, \ldots, X^{e - r}` in
+  $`g`, and $`p_r` depends on the last of them through the term $`-r \cdot g_{e - r}`. So if two
+  monic polynomials of degree $`e` agree in the coefficients of $`X^{e - i}` for $`0 < i < r`, their
+  traces $`p_j` agree for $`j < r`, and their traces $`p_r` differ by $`-r` times the difference of
+  their coefficients of $`X^{e - r}`.
 
-The last statement is what makes the sums of an additive character over the traces `Tr_g(f)`,
-for `g` running through the monic polynomials of a fixed large degree, vanish when the degree of
-`f` is prime to the characteristic: changing one coefficient of `g` translates the trace.
+The last statement is what makes the sums of an additive character over the traces
+$`\operatorname{Tr}_g(f)`, for $`g` running through the monic polynomials of a fixed large degree,
+vanish when the degree of $`f` is prime to the characteristic: changing one coefficient of $`g`
+translates the trace.
 
-Over a field `K`, the traces on `K[X]/(f)`, for any `f`, are also read off the remainder of `f' g`
-modulo `f`: the coefficient of `Xⁱ` in that remainder is `∑ₐ f_{i + a + 1} Tr(g Xᵃ)`, the sum over
-`a < deg f`, and `lc(f) Tr(g)` is its coefficient of `X ^ (deg f - 1)`. These polynomial identities
-are proved in an algebraic closure, from the partial fractions of `f' g / f`. For nonconstant `f`,
-the invertibility of the Horner matrix identifies the traces `Tr(g Xᵃ)`, for `a < deg f`, with
-the coefficients of `X⁻ᵃ⁻¹` in `f' g / f` at infinity. The general Laurent-coefficient statement
-for all `a` is given by Basu–Pollack–Roy, Proposition 4.55 (p. 129). These identities relate
-Hermite's matrix of the traces `Tr(g Xʲ⁺ᵏ)` to the Bézout matrix of `f` and `f' g % f`.
+Over a field $`K`, the traces on $`K[X]/(f)`, for any $`f`, are also read off the remainder of
+$`f' g` modulo $`f`: the coefficient of $`X^i` in that remainder is
+$`\sum_a f_{i + a + 1} \operatorname{Tr}(g X^a)`, the sum over $`a < \deg f`, and
+$`\operatorname{lc}(f) \operatorname{Tr}(g)` is its coefficient of $`X^{\deg f - 1}`. These
+polynomial identities are proved in an algebraic closure, from the partial fractions of $`f' g / f`.
+For nonconstant $`f`, the invertibility of the Horner matrix identifies the traces
+$`\operatorname{Tr}(g X^a)`, for $`a < \deg f`, with the coefficients of $`X^{-a-1}` in $`f' g / f`
+at infinity. The general Laurent-coefficient statement for all $`a` is given by Basu–Pollack–Roy,
+Proposition 4.55 (p. 129). These identities relate Hermite's matrix of the traces
+$`\operatorname{Tr}(g X^{j+k})` to the Bézout matrix of $`f` and $`f' g \bmod f`.
 
 ## Main results
 
-* `AdjoinRoot.trace_mk_eq_trace_aeval_companion` computes the trace using the companion matrix.
-* `AdjoinRoot.map_trace_mk_eq_sum_roots_of_splits` sums the values at the roots in a splitting
-  domain, with multiplicity.
-* `AdjoinRoot.algebraMap_trace_mk_eq_sum_aroots_of_splits`: the same over a field, for a modulus
-  that need not be monic.
-* `AdjoinRoot.trace_algebraMap`: `Tr_g(x) = deg g · x` for a scalar `x`.
-* `AdjoinRoot.trace_mk_eq_sum`: `Tr_g(f) = ∑ f_i p_i`.
-* `AdjoinRoot.trace_root_pow_mul`, `AdjoinRoot.trace_mk_mul`: additivity along products of monic
-  polynomials.
-* `AdjoinRoot.trace_mk_X_sub_C`: `Tr_{X - c}(f) = f(c)`.
-* `AdjoinRoot.trace_mk_multiset_prod_X_sub_C`: `Tr_g(f) = ∑ f(a)` for `g = ∏ (X - a)`, over a
-  multiset of roots.
-* `AdjoinRoot.traceForm_toMatrix_rootPowBasis`: the Gram matrix of the trace form in the basis
-  `1, root, …, root ^ (n - 1)` is the matrix of traces `Tr(root ^ (i + j))`.
-* `AdjoinRoot.trace_root_pow_sub_trace_root_pow`, `AdjoinRoot.trace_mk_sub_trace_mk`: the change
-  of the traces under a change of the coefficient of `X ^ (e - r)`.
-* `AdjoinRoot.coeff_derivative_mul_mod_eq_sum_trace`: over a field, the coefficients of
-  `f' g % f` are `∑ₐ f_{i + a + 1} Tr(g Xᵃ)`.
-* `AdjoinRoot.leadingCoeff_mul_trace_mk_eq_coeff_derivative_mul_mod`: over a field,
-  `lc(f) Tr(g)` is the coefficient of `X ^ (deg f - 1)` in `f' g % f`.
+* {forward}`AdjoinRoot.trace_mk_eq_trace_aeval_companion` computes the trace using the companion
+  matrix.
+* {forward}`AdjoinRoot.map_trace_mk_eq_sum_roots_of_splits` sums the values at the roots in a
+  splitting domain, with multiplicity.
+* {forward}`AdjoinRoot.algebraMap_trace_mk_eq_sum_aroots_of_splits`: the same over a field, for a
+  modulus that need not be monic.
+* {forward}`AdjoinRoot.trace_algebraMap`: $`\operatorname{Tr}_g(x) = \deg g \cdot x` for a scalar
+  $`x`.
+* {forward}`AdjoinRoot.trace_mk_eq_sum`: $`\operatorname{Tr}_g(f) = \sum f_i p_i`.
+* {forward}`AdjoinRoot.trace_root_pow_mul`, {forward}`AdjoinRoot.trace_mk_mul`: additivity along
+  products of monic polynomials.
+* {forward}`AdjoinRoot.trace_mk_X_sub_C`: $`\operatorname{Tr}_{X - c}(f) = f(c)`.
+* {forward}`AdjoinRoot.trace_mk_multiset_prod_X_sub_C`: $`\operatorname{Tr}_g(f) = \sum f(a)` for
+  $`g = \prod (X - a)`, over a multiset of roots.
+* {forward}`AdjoinRoot.traceForm_toMatrix_rootPowBasis`: the Gram matrix of the trace form in the
+  basis $`1, \operatorname{root}, \ldots, \operatorname{root}^{n - 1}` is the matrix of traces
+  $`\operatorname{Tr}(\operatorname{root}^{i + j})`.
+* {forward}`AdjoinRoot.trace_root_pow_sub_trace_root_pow`,
+  {forward}`AdjoinRoot.trace_mk_sub_trace_mk`: the change of the traces under a change of the
+  coefficient of $`X^{e - r}`.
+* {forward}`AdjoinRoot.coeff_derivative_mul_mod_eq_sum_trace`: over a field, the coefficients of
+  $`f' g \bmod f` are $`\sum_a f_{i + a + 1} \operatorname{Tr}(g X^a)`.
+* {forward}`AdjoinRoot.leadingCoeff_mul_trace_mk_eq_coeff_derivative_mul_mod`: over a field,
+  $`\operatorname{lc}(f) \operatorname{Tr}(g)` is the coefficient of $`X^{\deg f - 1}` in
+  $`f' g \bmod f`.
 
 ## References
 
-* I. G. Macdonald, *Symmetric Functions and Hall Polynomials*, 2nd ed., Oxford (1995), Ch. I,
+* I. G. Macdonald, _Symmetric Functions and Hall Polynomials_, 2nd ed., Oxford (1995), Ch. I,
   §2 (Newton's identities).
-* S. Basu, R. Pollack, M.-F. Roy, *Algorithms in Real Algebraic Geometry*, 2nd ed., Springer
+* S. Basu, R. Pollack, M.-F. Roy, _Algorithms in Real Algebraic Geometry_, 2nd ed., Springer
   (2006), Proposition 4.55 (p. 129).
 -/
 
@@ -94,8 +107,8 @@ namespace AdjoinRoot
 
 variable {R : Type*} [CommRing R]
 
-/-- The trace of a polynomial modulo monic `g` is the matrix trace of that polynomial
-evaluated at the companion matrix of `g`. -/
+/-- The trace of a polynomial modulo monic {lean}`g` is the matrix trace of that polynomial
+evaluated at the companion matrix of {lean}`g`. -/
 theorem trace_mk_eq_trace_aeval_companion {g : R[X]} (hg : g.Monic) (f : R[X]) :
     Algebra.trace R (AdjoinRoot g) (mk g f) = (aeval g.companion f).trace := by
   rw [Algebra.trace_eq_matrix_trace (powerBasis' hg).basis, ← aeval_eq,
@@ -114,11 +127,12 @@ theorem map_trace_mk_eq_sum_roots_of_splits {S : Type*} [CommRing S] [IsDomain S
   rw [trace_mk_eq_trace_aeval_companion hg, AddMonoidHom.map_trace, ← Matrix.aeval_map,
     Matrix.trace_aeval_eq_sum_roots_charpoly_of_splits (hc ▸ hs), hc]
 
-/-- Over a field `K`, the trace of `f` in `AdjoinRoot g` is, in any domain `L` over `K` in which
-`g` splits, the sum of the values of `f` at the roots of `g` in `L`, counted with multiplicity.
-Unlike `AdjoinRoot.map_trace_mk_eq_sum_roots_of_splits`, the modulus need not be monic: a nonzero
-`g` generates the same ideal as the monic `g / lc(g)`. For `g = 0` both sides vanish, as
-`AdjoinRoot 0` is `K[X]`, which is not finite over `K`. -/
+/-- Over a field {lean}`K`, the trace of {lean}`f` in {lean}`AdjoinRoot g` is, in any domain
+{lean}`L` over {lean}`K` in which {lean}`g` splits, the sum of the values of {lean}`f` at the roots
+of {lean}`g` in {lean}`L`, counted with multiplicity. Unlike
+{name}`AdjoinRoot.map_trace_mk_eq_sum_roots_of_splits`, the modulus need not be monic: a nonzero
+{lean}`g` generates the same ideal as the monic $`g / \operatorname{lc}(g)`. For $`g = 0` both sides
+vanish, as {lean}`AdjoinRoot (0 : K[X])` is $`K[X]`, which is not finite over {lean}`K`. -/
 theorem algebraMap_trace_mk_eq_sum_aroots_of_splits {K L : Type*} [Field K] [CommRing L]
     [IsDomain L] [Algebra K L] {g : K[X]} (hs : (g.map (algebraMap K L)).Splits) (f : K[X]) :
     algebraMap K L (Algebra.trace K (AdjoinRoot g) (mk g f)) =
@@ -147,24 +161,26 @@ theorem algebraMap_trace_mk_eq_sum_aroots_of_splits {K L : Type*} [Field K] [Com
     hmap, roots_C_mul _ hc]
   simp [aroots_def, eval_map_algebraMap]
 
-/-- For monic `g`, the trace of a scalar `x` in `AdjoinRoot g` is `deg g · x`, since `AdjoinRoot g`
-is free of rank `deg g`. -/
+/-- For monic {lean}`g`, the trace of a scalar {lean}`x` in {lean}`AdjoinRoot g` is
+$`\deg g \cdot x`, since {lean}`AdjoinRoot g` is free of rank $`\deg g`. -/
 theorem trace_algebraMap {g : R[X]} (hg : g.Monic) (x : R) :
     Algebra.trace R (AdjoinRoot g) (algebraMap R (AdjoinRoot g) x) = g.natDegree • x := by
   nontriviality R
   have := hg.free_adjoinRoot
   rw [Algebra.trace_algebraMap, (powerBasis' hg).finrank, powerBasis'_dim]
 
-/-- The trace of `f` in `AdjoinRoot g` is `∑ i, f_i · Tr(α ^ i)`, for any bound `N` on the number
-of coefficients of `f`. -/
+/-- The trace of {lean}`f` in {lean}`AdjoinRoot g` is
+$`\sum_i f_i \cdot \operatorname{Tr}(\alpha^i)`, for any bound {lean}`N` on the number of
+coefficients of {lean}`f`. -/
 theorem trace_mk_eq_sum (g : R[X]) {f : R[X]} {N : ℕ} (hN : f.natDegree < N) :
     Algebra.trace R (AdjoinRoot g) (mk g f) =
       ∑ i ∈ range N, f.coeff i * Algebra.trace R (AdjoinRoot g) (root g ^ i) := by
   rw [← aeval_eq, aeval_eq_sum_range' hN, map_sum]
   simp [smul_eq_mul]
 
-/-- The traces of the powers of the adjoined root are additive along products of monic
-polynomials: `Tr_{gh}(α ^ j) = Tr_g(α ^ j) + Tr_h(α ^ j)`. -/
+/-- The traces of the powers of the adjoined root are additive along products of monic polynomials:
+$`\operatorname{Tr}_{gh}(\alpha^j) = \operatorname{Tr}_g(\alpha^j) + \operatorname{Tr}_h(\alpha^j)`.
+-/
 theorem trace_root_pow_mul {g h : R[X]} (hg : g.Monic) (hh : h.Monic) (j : ℕ) :
     Algebra.trace R (AdjoinRoot (g * h)) (root (g * h) ^ j) =
       Algebra.trace R (AdjoinRoot g) (root g ^ j) +
@@ -188,15 +204,16 @@ theorem trace_root_pow_mul {g h : R[X]} (hg : g.Monic) (hh : h.Monic) (j : ℕ) 
   rw [LinearMap.trace_pow_eq_of_charpoly_eq hchar j, Module.End.prodMap_pow,
     LinearMap.trace_prodMap']
 
-/-- **Additivity of the trace along products.** For monic `g` and `h`, the trace of `f` in
-`AdjoinRoot (g * h)` is the sum of its traces in `AdjoinRoot g` and in `AdjoinRoot h`. -/
+/-- *Additivity of the trace along products.* For monic {lean}`g` and {lean}`h`, the trace of
+{lean}`f` in {lean}`AdjoinRoot (g * h)` is the sum of its traces in {lean}`AdjoinRoot g` and in
+{lean}`AdjoinRoot h`. -/
 theorem trace_mk_mul {g h : R[X]} (hg : g.Monic) (hh : h.Monic) (f : R[X]) :
     Algebra.trace R (AdjoinRoot (g * h)) (mk (g * h) f) =
       Algebra.trace R (AdjoinRoot g) (mk g f) + Algebra.trace R (AdjoinRoot h) (mk h f) := by
   simp only [trace_mk_eq_sum _ (Nat.lt_succ_self f.natDegree), trace_root_pow_mul hg hh, mul_add,
     sum_add_distrib]
 
-/-- The trace of `f` in `AdjoinRoot (X - C c) ≅ R` is `f(c)`. -/
+/-- The trace of {lean}`f` in {lean}`AdjoinRoot (X - C c) ≅ R` is $`f(c)`. -/
 @[simp]
 theorem trace_mk_X_sub_C (c : R) (f : R[X]) :
     Algebra.trace R (AdjoinRoot (X - C c)) (mk (X - C c) f) = f.eval c := by
@@ -206,8 +223,9 @@ theorem trace_mk_X_sub_C (c : R) (f : R[X]) :
     exact X_sub_C_dvd_sub_C_eval
   rw [hmk, trace_algebraMap (monic_X_sub_C c), natDegree_X_sub_C, one_smul]
 
-/-- The trace of `f` modulo a product `∏ (X - a)` of linear factors, over a multiset `s` of roots,
-is the sum `∑ f(a)` of the values of `f` at the roots, counted with multiplicity. -/
+/-- The trace of {lean}`f` modulo a product $`\prod (X - a)` of linear factors, over a multiset
+{lean}`s` of roots, is the sum $`\sum f(a)` of the values of {lean}`f` at the roots, counted with
+multiplicity. -/
 theorem trace_mk_multiset_prod_X_sub_C (s : Multiset R) (f : R[X]) :
     Algebra.trace R (AdjoinRoot (s.map fun a ↦ X - C a).prod)
         (mk (s.map fun a ↦ X - C a).prod f) = (s.map f.eval).sum := by
@@ -221,8 +239,9 @@ theorem trace_mk_multiset_prod_X_sub_C (s : Multiset R) (f : R[X]) :
       trace_mk_mul (monic_X_sub_C a) (monic_multiset_prod_of_monic _ _ fun b _ ↦ monic_X_sub_C b),
       trace_mk_X_sub_C, ih, Multiset.map_cons, Multiset.sum_cons]
 
-/-- The Gram matrix of the trace form of `AdjoinRoot g` in the basis `1, root, …, root ^ (n - 1)`
-of `AdjoinRoot.rootPowBasis` is the matrix of traces `Tr (root ^ (i + j))`. -/
+/-- The Gram matrix of the trace form of {lean}`AdjoinRoot g` in the basis
+$`1, \operatorname{root}, \ldots, \operatorname{root}^{n - 1}` of {name}`AdjoinRoot.rootPowBasis` is
+the matrix of traces $`\operatorname{Tr}(\operatorname{root}^{i + j})`. -/
 theorem traceForm_toMatrix_rootPowBasis {g : R[X]} (hg : g.Monic) {n : ℕ}
     (hn : g.natDegree = n) (i j : Fin n) :
     (Algebra.traceForm R (AdjoinRoot g)).toMatrix (rootPowBasis hg hn) i j =
@@ -230,9 +249,10 @@ theorem traceForm_toMatrix_rootPowBasis {g : R[X]} (hg : g.Monic) {n : ℕ}
   rw [LinearMap.BilinForm.toMatrix_apply, rootPowBasis_apply, rootPowBasis_apply,
     Algebra.traceForm_apply, ← pow_add, map_pow (mk g), mk_X]
 
-/-- **Newton's identities** for the traces `p_j = Tr(α ^ j)` in `AdjoinRoot g`, `g` monic of degree
-`e`: for `0 < r ≤ e`, the coefficients of `X ^ (e - i)` in `g` satisfy
-`r · g_(e - r) = -(g_(e - r + 1) p_1 + ⋯ + g_(e - 1) p_(r - 1) + p_r)`. -/
+/-- *Newton's identities* for the traces $`p_j = \operatorname{Tr}(\alpha^j)` in
+{lean}`AdjoinRoot g`, {lean}`g` monic of degree $`e`: for $`0 < r \le e`, the coefficients of
+$`X^{e - i}` in {lean}`g` satisfy
+$`r \cdot g_{e - r} = -(g_{e - r + 1} p_1 + \cdots + g_{e - 1} p_{r - 1} + p_r)`. -/
 theorem mul_coeff_natDegree_sub_eq_neg_sum_trace {g : R[X]} (hg : g.Monic) {r : ℕ}
     (hr : r ≤ g.natDegree) :
     (r : R) * g.coeff (g.natDegree - r) =
@@ -249,10 +269,11 @@ theorem mul_coeff_natDegree_sub_eq_neg_sum_trace {g : R[X]} (hg : g.Monic) {r : 
   refine sum_congr rfl fun j _ ↦ ?_
   rw [revAt_le (by omega)]
 
-/-- **The variation of the traces of the powers of the root.** Let `g` and `g'` be monic of the
-same degree `e`, and `r ≤ e`. If they have the same coefficients of `X ^ (e - i)` for `0 < i < r`,
-then `Tr_{g'}(α ^ r) - Tr_g(α ^ r) = -r (g'_(e - r) - g_(e - r))`. In particular the traces of
-`α ^ j` agree for `j < r`. -/
+/-- *The variation of the traces of the powers of the root.* Let {lean}`g` and {lean}`g'` be monic
+of the same degree $`e`, and $`r \le e`. If they have the same coefficients of $`X^{e - i}` for
+$`0 < i < r`, then
+$`\operatorname{Tr}_{g'}(\alpha^r) - \operatorname{Tr}_g(\alpha^r) = -r (g'_{e - r} - g_{e - r})`.
+In particular the traces of $`\alpha^j` agree for $`j < r`. -/
 theorem trace_root_pow_sub_trace_root_pow {g g' : R[X]} (hg : g.Monic) (hg' : g'.Monic)
     (hdeg : g'.natDegree = g.natDegree) {r : ℕ} (hr : r ≤ g.natDegree)
     (hcoeff : ∀ i, 0 < i → i < r → g'.coeff (g.natDegree - i) = g.coeff (g.natDegree - i)) :
@@ -285,10 +306,10 @@ theorem trace_root_pow_sub_trace_root_pow {g g' : R[X]} (hg : g.Monic) (hg' : g'
   rw [hdeg] at h'
   linear_combination h' - h
 
-/-- **The variation of the trace of `f`.** Let `g` and `g'` be monic of the same degree `e`, let
-`n ≤ e`, and let `f` have degree at most `n`. If `g` and `g'` have the same coefficients of
-`X ^ (e - i)` for `0 < i < n`, then
-`Tr_{g'}(f) - Tr_g(f) = -(n f_n) (g'_(e - n) - g_(e - n))`. -/
+/-- *The variation of the trace of {lean}`f`.* Let {lean}`g` and {lean}`g'` be monic of the same
+degree $`e`, let $`n \le e`, and let {lean}`f` have degree at most {lean}`n`. If {lean}`g` and
+{lean}`g'` have the same coefficients of $`X^{e - i}` for $`0 < i < n`, then
+$`\operatorname{Tr}_{g'}(f) - \operatorname{Tr}_g(f) = -(n f_n) (g'_{e - n} - g_{e - n})`. -/
 theorem trace_mk_sub_trace_mk {g g' : R[X]} (hg : g.Monic) (hg' : g'.Monic)
     (hdeg : g'.natDegree = g.natDegree) {f : R[X]} {n : ℕ} (hn : n ≤ g.natDegree)
     (hf : f.natDegree ≤ n)
@@ -311,13 +332,15 @@ section Field
 
 variable {K : Type*} [Field K]
 
-/-- **The remainder of `f' g` modulo `f` and the traces of `g Xᵃ`.** Over a field `K`, the
-coefficient of `Xⁱ` in the remainder of `f' g` modulo `f` is `∑ₐ f_{i + a + 1} Tr(g Xᵃ)`, the sum
-over `a < deg f`, with `Tr` the trace of `K[X]/(f)` over `K`. For `i < deg f` the coefficients
-`f_{i + a + 1}` form row `i` of the Hankel matrix `(f_{i + a + 1})_{i, a < deg f}` of the Horner
-polynomials of `f`. For nonconstant `f`, the invertibility of this matrix identifies `Tr(g Xᵃ)`,
-for `a < deg f`, with the coefficient of `X⁻ᵃ⁻¹` in the expansion of `f' g / f` at infinity
-(cf. Basu–Pollack–Roy, Proposition 4.55, p. 129, for the statement for all `a`). -/
+/-- *The remainder of $`f' g` modulo {lean}`f` and the traces of $`g X^a`.* Over a field {lean}`K`,
+the coefficient of $`X^i` in the remainder of $`f' g` modulo {lean}`f` is
+$`\sum_a f_{i + a + 1} \operatorname{Tr}(g X^a)`, the sum over $`a < \deg f`, with
+$`\operatorname{Tr}` the trace of $`K[X]/(f)` over {lean}`K`. For $`i < \deg f` the coefficients
+$`f_{i + a + 1}` form row {lean}`i` of the Hankel matrix $`(f_{i + a + 1})_{i, a < \deg f}` of the
+Horner polynomials of {lean}`f`. For nonconstant {lean}`f`, the invertibility of this matrix
+identifies $`\operatorname{Tr}(g X^a)`, for $`a < \deg f`, with the coefficient of $`X^{-a-1}` in
+the expansion of $`f' g / f` at infinity (cf. Basu–Pollack–Roy, Proposition 4.55, p. 129, for the
+statement for all $`a`). -/
 theorem coeff_derivative_mul_mod_eq_sum_trace (f g : K[X]) (i : ℕ) :
     (derivative f * g % f).coeff i = ∑ a ∈ range f.natDegree,
       f.coeff (i + a + 1) * Algebra.trace K (AdjoinRoot f) (mk f (g * X ^ a)) := by
@@ -337,11 +360,12 @@ theorem coeff_derivative_mul_mod_eq_sum_trace (f g : K[X]) (i : ℕ) :
     natDegree_map, mul_sum, map_mul, map_pow, aeval_X, eval_map_algebraMap, coeff_map]
   exact sum_congr rfl fun a _ ↦ by ring
 
-/-- **The trace on `K[X]/(f)` as the `X⁻¹` coefficient at infinity.** Over a field `K`,
-`lc(f) Tr(g)` is the coefficient of `X ^ (deg f - 1)` in the remainder of `f' g` modulo `f`.
-This polynomial identity holds for every `f`: for a constant `f` both sides vanish.
-For nonconstant `f`, it identifies `Tr(g)` with the coefficient of `X⁻¹` in the expansion of
-`f' g / f` at infinity. -/
+/-- *The trace on $`K[X]/(f)` as the $`X^{-1}` coefficient at infinity.* Over a field {lean}`K`,
+$`\operatorname{lc}(f) \operatorname{Tr}(g)` is the coefficient of $`X^{\deg f - 1}` in the
+remainder of $`f' g` modulo {lean}`f`. This polynomial identity holds for every {lean}`f`: for a
+constant {lean}`f` both sides vanish. For nonconstant {lean}`f`, it identifies
+$`\operatorname{Tr}(g)` with the coefficient of $`X^{-1}` in the expansion of $`f' g / f` at
+infinity. -/
 theorem leadingCoeff_mul_trace_mk_eq_coeff_derivative_mul_mod (f g : K[X]) :
     f.leadingCoeff * Algebra.trace K (AdjoinRoot f) (mk f g) =
       (derivative f * g % f).coeff (f.natDegree - 1) := by

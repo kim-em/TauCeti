@@ -8,13 +8,16 @@ module
 public import TauCeti.RingTheory.Affinoid.Subdomain.Laurent
 import TauCeti.RingTheory.Affinoid.QuotientNorm
 
+set_option doc.verso true
+
 /-!
 # Iterated Laurent presentations
 
-Let `φ : A → B` represent the Laurent domain `L(f, g⁻¹)`. Imposing a second family of Laurent
-inequalities on `B`, pulled back from `A`, gives the combined presentation
-`A⟨f, f', g⁻¹, (g')⁻¹⟩`. The comparison respects restriction from `B`, not just coefficients
-from `A`. This identifies the coordinate algebras used for intersections of Laurent domains.
+Let $`\varphi : A \to B` represent the Laurent domain $`L(f, g^{-1})`. Imposing a second family of
+Laurent inequalities on $`B`, pulled back from $`A`, gives the combined presentation
+$`A\langle f, f', g^{-1}, (g')^{-1}\rangle`. The comparison respects restriction from $`B`, not just
+coefficients from $`A`. This identifies the coordinate algebras used for intersections of Laurent
+domains.
 
 The first representing algebra may carry any complete ultrametric algebra norm: it need not
 use a particular quotient norm. The final quotient topologies agree under the comparison;
@@ -23,7 +26,7 @@ and nilpotents are retained throughout.
 
 ## References
 
-* Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*, §§6.1.4 and 7.2.2.
+* Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_, §§6.1.4 and 7.2.2.
 -/
 
 public section
@@ -51,8 +54,8 @@ private theorem range_append_subset :
   exact (isAffinoidSubdomainMap hA).range_maximalSpectrumComap_subset.trans
     (by rw [laurentDomain_append]; exact Set.inter_subset_left)
 
-/-- Restriction from the first representing algebra to the combined Laurent presentation. It
-is the unique map extending the structure map from `A`. No norm on the first algebra is needed. -/
+/-- Restriction from the first representing algebra to the combined Laurent presentation. It is the
+unique map extending the structure map from {lean}`A`. No norm on the first algebra is needed. -/
 noncomputable def appendLeft :
     B →ₐ[K] LaurentFraction (Fin.append f f') (Fin.append g g') :=
   hφ.lift (isAffinoidAlgebra hA _ _) (IsScalarTower.toAlgHom K A _)
@@ -77,9 +80,9 @@ variable {A B : Type u}
 local notation "C" => LaurentFraction (φ ∘ f') (φ ∘ g')
 local notation "D" => LaurentFraction (Fin.append f f') (Fin.append g g')
 
-/-- **The iterated Laurent presentation.** For any completely normed algebra representing the
+/-- *The iterated Laurent presentation.* For any completely normed algebra representing the
 first Laurent domain, the second Laurent fraction algebra is isomorphic to the combined
-presentation as a topological `K`-algebra. No equality of quotient norms is asserted. -/
+presentation as a topological {lean}`K`-algebra. No equality of quotient norms is asserted. -/
 noncomputable def iterateEquiv : C ≃A[K] D := by
   let hC := isAffinoidAlgebra hφ.isAffinoidAlgebra (φ ∘ f') (φ ∘ g')
   let hD := isAffinoidAlgebra hA (Fin.append f f') (Fin.append g g')

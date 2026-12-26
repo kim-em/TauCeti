@@ -10,37 +10,43 @@ public import Mathlib.Order.Filter.Cofinite
 public import Mathlib.RingTheory.AdicCompletion.Functoriality
 
 import TauCeti.RingTheory.Ideal.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinates on the adic completion of a free module
 
-Let `I` be an ideal of a commutative ring `R` for which `R` is `I`-adically complete, and let `M`
-be a free `R`-module with basis `b` indexed by `κ`. Every element `x` of the `I`-adic completion of
-`M` has coordinates `b.adicCompletionCoord I i x ∈ R`, the completions of the coordinate
-functionals of `b`. They tend to zero `I`-adically: for every `n`, all but finitely many of them
-lie in `Iⁿ`. Conversely every family with this property is the family of coordinates of exactly
-one element, so that `x` is the convergent sum `∑ i, b.adicCompletionCoord I i x • b i`.
-`Module.Basis.adicCompletionCoordEquiv` identifies the completion with the module
-`I.restrictedFamilies κ` of such families. Over the ring of integers `R` of a complete discretely
-valued field this is the unit ball `c₀(κ, R)` of the Banach space of null families. The order
-of vanishing of `x`, the largest `n` with `x` zero modulo `Iⁿ`, is the least order of vanishing of
-its coordinates (`Module.Basis.eval_eq_zero_iff_forall_adicCompletionCoord_mem`); in Banach-space
-terms, the norm with unit ball the completion is the supremum of the absolute values of the
-coordinates.
+Let $`I` be an ideal of a commutative ring $`R` for which $`R` is $`I`-adically complete, and let
+$`M` be a free $`R`-module with basis $`b` indexed by $`\kappa`. Every element $`x` of the $`I`-adic
+completion of $`M` has coordinates $`\operatorname{adicCompletionCoord}(b, I, i, x) \in R`, the
+completions of the coordinate functionals of $`b`. They tend to zero $`I`-adically: for every $`n`,
+all but finitely many of them lie in $`I^n`. Conversely every family with this property is the
+family of coordinates of exactly one element, so that $`x` is the convergent sum
+$`\sum_i \operatorname{adicCompletionCoord}(b, I, i, x) \cdot b(i)`.
+{forward}`Module.Basis.adicCompletionCoordEquiv` identifies the completion with the module
+{forward}`Ideal.restrictedFamilies` of $`I` and $`\kappa`, the module of such families. Over the
+ring of integers $`R` of a complete discretely valued field this is the unit ball $`c_0(\kappa, R)`
+of the Banach space of null families. The order
+of vanishing of $`x`, the largest $`n` with $`x` zero modulo $`I^n`, is the least order of vanishing
+of its coordinates ({forward}`Module.Basis.eval_eq_zero_iff_forall_adicCompletionCoord_mem`); in
+Banach-space terms, the norm with unit ball the completion is the supremum of the absolute values of
+the coordinates.
 
 ## Main definitions
 
-* `Ideal.restrictedFamilies I κ`: the families `κ → R` tending to zero `I`-adically along the
-  cofinite filter.
-* `Module.Basis.adicCompletionCoord b I i`: the `i`-th coordinate on `AdicCompletion I M`.
-* `Module.Basis.adicCompletionCoordEquiv b I`: the linear equivalence of `AdicCompletion I M`
-  with `I.restrictedFamilies κ`.
+* {forward}`Ideal.restrictedFamilies` of $`I` and κ: the families $`\kappa \to R` tending to zero
+  $`I`-adically along the cofinite filter.
+* {forward}`Module.Basis.adicCompletionCoord` of $`b`, $`I` and $`i`: the $`i`-th coordinate on
+  {name}`AdicCompletion` of $`I` and $`M`.
+* {forward}`Module.Basis.adicCompletionCoordEquiv` of $`b` and $`I`: the linear equivalence of
+  {name}`AdicCompletion` of $`I` and $`M` with {forward}`Ideal.restrictedFamilies` of $`I` and κ.
 
 ## References
 
-* S. Bosch, U. Güntzer and R. Remmert, *Non-Archimedean analysis*, §2.2 (restricted sequences
-  and the Banach spaces `c(I)`).
-* P. Schneider, *Nonarchimedean functional analysis*, §10 (the Banach spaces `c₀(I)`).
+* S. Bosch, U. Güntzer and R. Remmert, _Non-Archimedean analysis_, §2.2 (restricted sequences
+  and the Banach spaces $`c(I)`).
+* P. Schneider, _Nonarchimedean functional analysis_, §10 (the Banach spaces $`c_0(I)`).
 -/
 
 public section
@@ -51,10 +57,10 @@ namespace Ideal
 
 variable {R : Type*} [CommRing R] (I : Ideal R) (κ : Type*)
 
-/-- The families `κ → R` tending to zero `I`-adically along the cofinite filter: for every `n`, all
-but finitely many entries lie in `I ^ n`. Over the ring of integers of a complete discretely valued
-field and its maximal ideal this is the unit ball `c₀(κ, R)` of the Banach space of null
-families. -/
+/-- The families $`\kappa \to R` tending to zero {lean}`I`-adically along the cofinite filter: for
+every $`n`, all but finitely many entries lie in $`I^n`. Over the ring of integers of a complete
+discretely valued field and its maximal ideal this is the unit ball $`c_0(\kappa, R)` of the Banach
+space of null families. -/
 def restrictedFamilies : Submodule R (κ → R) where
   carrier := {c | ∀ n : ℕ, ∀ᶠ i in cofinite, c i ∈ I ^ n}
   add_mem' hc hd n := (hc n).mp ((hd n).mono fun _ hd hc => add_mem hc hd)
@@ -83,27 +89,28 @@ section Coord
 
 variable [IsAdicComplete I R]
 
-/-- The `i`-th coordinate of an element of the `I`-adic completion of a free module, with values in
-the `I`-adically complete ring `R`: the completion of the coordinate functional `b.coord i`. -/
+/-- The {lean}`i`-th coordinate of an element of the {lean}`I`-adic completion of a free module,
+with values in the {lean}`I`-adically complete ring {lean}`R`: the completion of the coordinate
+functional {lean}`b.coord i`. -/
 noncomputable def adicCompletionCoord (i : κ) : AdicCompletion I M →ₗ[R] R :=
   (AdicCompletion.ofLinearEquiv I R).symm.toLinearMap ∘ₗ
     (AdicCompletion.map I (b.coord i)).restrictScalars R
 
-/-- The image in the completion of `R` of a coordinate is the completion of the coordinate
-functional applied to `x`. This characterizes the coordinate, since `R` is `I`-adically
-complete. -/
+/-- The image in the completion of {lean}`R` of a coordinate is the completion of the coordinate
+functional applied to {lean}`x`. This characterizes the coordinate, since {lean}`R` is
+{lean}`I`-adically complete. -/
 theorem of_adicCompletionCoord (i : κ) (x : AdicCompletion I M) :
     AdicCompletion.of I R (b.adicCompletionCoord I i x) = AdicCompletion.map I (b.coord i) x :=
   AdicCompletion.of_ofLinearEquiv_symm I _
 
-/-- On the image of `M`, the coordinates are those of the basis. -/
+/-- On the image of {lean}`M`, the coordinates are those of the basis. -/
 @[simp]
 theorem adicCompletionCoord_of (i : κ) (m : M) :
     b.adicCompletionCoord I i (AdicCompletion.of I M m) = b.repr m i := by
   simp [adicCompletionCoord, AdicCompletion.map_of]
 
-/-- Modulo `Iⁿ`, the coordinates of an element of the completion are those of any representative
-of its image in `M ⧸ Iⁿ M`. -/
+/-- Modulo $`I^n`, the coordinates of an element of the completion are those of any representative
+of its image in $`M / I^n M`. -/
 theorem adicCompletionCoord_sub_repr_mem {n : ℕ} {x : AdicCompletion I M} {m : M}
     (hm : AdicCompletion.eval I M n x = Submodule.Quotient.mk m) (i : κ) :
     b.adicCompletionCoord I i x - b.repr m i ∈ I ^ n := by
@@ -113,8 +120,8 @@ theorem adicCompletionCoord_sub_repr_mem {n : ℕ} {x : AdicCompletion I M} {m :
   rw [← Ideal.mul_top (I ^ n), ← smul_eq_mul, ← Submodule.Quotient.eq]
   exact h
 
-/-- **The order of vanishing is read off from the coordinates.** The image of `x` in `M ⧸ Iⁿ M`
-vanishes exactly when every coordinate of `x` lies in `Iⁿ`. -/
+/-- *The order of vanishing is read off from the coordinates.* The image of {lean}`x` in
+$`M / I^n M` vanishes exactly when every coordinate of {lean}`x` lies in $`I^n`. -/
 theorem eval_eq_zero_iff_forall_adicCompletionCoord_mem {n : ℕ} {x : AdicCompletion I M} :
     AdicCompletion.eval I M n x = 0 ↔ ∀ i, b.adicCompletionCoord I i x ∈ I ^ n := by
   obtain ⟨m, hm⟩ := Submodule.Quotient.mk_surjective _ (AdicCompletion.eval I M n x)
@@ -133,7 +140,7 @@ theorem adicCompletion_ext_elem {x y : AdicCompletion I M}
     b.eval_eq_zero_iff_forall_adicCompletionCoord_mem]
   simp [h]
 
-/-- The coordinates of an element of the completion tend to zero `I`-adically. -/
+/-- The coordinates of an element of the completion tend to zero {lean}`I`-adically. -/
 theorem adicCompletionCoord_mem_restrictedFamilies (x : AdicCompletion I M) :
     (fun i => b.adicCompletionCoord I i x) ∈ I.restrictedFamilies κ := by
   intro n
@@ -141,8 +148,8 @@ theorem adicCompletionCoord_mem_restrictedFamilies (x : AdicCompletion I M) :
   refine (Finsupp.coe_mem_restrictedFamilies (I := I) (b.repr m) n).mono fun i hi => ?_
   simpa using add_mem (b.adicCompletionCoord_sub_repr_mem I hm.symm i) hi
 
-/-- **Every family tending to zero is a family of coordinates.** The element is the limit of the
-finite partial sums of `∑ i, c i • b i`. -/
+/-- *Every family tending to zero is a family of coordinates.* The element is the limit of the
+finite partial sums of $`\sum_i c(i) \cdot b(i)`. -/
 theorem exists_adicCompletionCoord_eq {c : κ → R} (hc : c ∈ I.restrictedFamilies κ) :
     ∃ x : AdicCompletion I M, ∀ i, b.adicCompletionCoord I i x = c i := by
   classical
@@ -168,7 +175,7 @@ theorem exists_adicCompletionCoord_eq {c : κ → R} (hc : c ∈ I.restrictedFam
       AdicCauchySequence.mk_coe]) i
   simpa using add_mem h (hs n i)
 
-/-- **The completion of a free module is the module of families tending to zero**, through the
+/-- *The completion of a free module is the module of families tending to zero*, through the
 coordinates of a basis. -/
 noncomputable def adicCompletionCoordEquiv : AdicCompletion I M ≃ₗ[R] I.restrictedFamilies κ :=
   LinearEquiv.ofBijective
@@ -180,7 +187,7 @@ noncomputable def adicCompletionCoordEquiv : AdicCompletion I M ≃ₗ[R] I.rest
       fun c => (b.exists_adicCompletionCoord_eq I c.property).elim fun x hx =>
         ⟨x, Subtype.ext <| funext hx⟩⟩
 
-/-- The equivalence `Module.Basis.adicCompletionCoordEquiv` sends an element to its family of
+/-- The equivalence {name}`Module.Basis.adicCompletionCoordEquiv` sends an element to its family of
 coordinates. -/
 @[simp]
 theorem adicCompletionCoordEquiv_apply_coe (x : AdicCompletion I M) (i : κ) :
@@ -193,9 +200,9 @@ theorem adicCompletionCoord_adicCompletionCoordEquiv_symm (c : I.restrictedFamil
     b.adicCompletionCoord I i ((b.adicCompletionCoordEquiv I).symm c) = (c : κ → R) i := by
   rw [← adicCompletionCoordEquiv_apply_coe, LinearEquiv.apply_symm_apply]
 
-/-- **Elements of the completion are convergent sums.** If a finite set `t` contains every index
-whose coordinate does not lie in `Iⁿ`, then `x` agrees modulo `Iⁿ` with the partial sum of
-`∑ i, b.adicCompletionCoord I i x • b i` over `t`. -/
+/-- *Elements of the completion are convergent sums.* If a finite set {lean}`t` contains every index
+whose coordinate does not lie in $`I^n`, then {lean}`x` agrees modulo $`I^n` with the partial sum of
+$`\sum_i \operatorname{adicCompletionCoord}(b, I, i, x) \cdot b(i)` over {lean}`t`. -/
 theorem eval_sub_sum_adicCompletionCoord_smul_eq_zero (x : AdicCompletion I M) {n : ℕ}
     (t : Finset κ) (ht : ∀ i ∉ t, b.adicCompletionCoord I i x ∈ I ^ n) :
     AdicCompletion.eval I M n

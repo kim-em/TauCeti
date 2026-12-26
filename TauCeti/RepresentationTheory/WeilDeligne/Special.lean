@@ -8,41 +8,51 @@ module
 public import TauCeti.RepresentationTheory.WeilDeligne.Operations
 public import TauCeti.LinearAlgebra.Eigenspace.Semisimple
 public import TauCeti.LinearAlgebra.End.JordanChain.Shift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The special Weil–Deligne parameters `Sp(n)`
+# The special Weil–Deligne parameters $`\operatorname{Sp}(n)`
 
-Let `W` be a topological group with a continuous arithmetic degree `deg : W →* Multiplicative ℤ`,
-and `q` a natural number which is nonzero in the field `E`. Write `ω(w) = q ^ deg w ∈ Eˣ`. The
-**special parameter** `Sp(n)` is the raw Weil–Deligne parameter on `Eⁿ = Fin n → E` with
-standard basis `e₀, …, e_(n-1)` given by
+Let $`W` be a topological group with a continuous arithmetic degree $`\deg`, a monoid homomorphism
+from $`W` to {lean}`Multiplicative ℤ`, and $`q` a natural number which is nonzero in the field $`E`.
+Write $`\omega(w) = q^{\deg w} \in E^\times`. The *special parameter* $`\operatorname{Sp}(n)` is the
+raw Weil–Deligne parameter on $`E^n = \operatorname{Fin}(n) \to E` with standard basis
+$`e_0, \ldots, e_{n-1}` given by
 
-* `r(w) eᵢ = ω(w) ^ i • eᵢ`, and
-* `N eᵢ = e_(i+1)` for `i + 1 < n`, `N e_(n-1) = 0`, so `N` is the shift `TauCeti.finShift E n`.
+* $`r(w) e_i = \omega(w)^i \cdot e_i`, and
+* $`N e_i = e_{i+1}` for $`i + 1 < n`, $`N e_{n-1} = 0`, so $`N` is the shift
+  {name}`TauCeti.finShift` applied to $`E` and $`n`.
 
-The conjugation relation `r(w) N r(w)⁻¹ = ω(w) • N` holds because `N` raises the weight by one
-power of `ω`. The Weil action is diagonal, so `Sp(n)` is Frobenius semisimple, and for `n ≥ 2` its
-monodromy is nonzero. The dual of `Sp(2)` is its twist by `ω⁻¹`.
+The conjugation relation $`r(w) N r(w)^{-1} = \omega(w) \cdot N` holds because $`N` raises the
+weight by one power of $`\omega`. The Weil action is diagonal, so $`\operatorname{Sp}(n)` is
+Frobenius semisimple, and for $`n \ge 2` its monodromy is nonzero. The dual of
+$`\operatorname{Sp}(2)` is its twist by $`\omega^{-1}`.
 
 ## Main definitions
 
-* `TauCeti.WeilDeligneParameter.omega`: the character `ω(w) = q ^ deg w` of `W`.
-* `TauCeti.WeilDeligneParameter.specialWeight`: the eigenvalues `(ω(w) ^ i)ᵢ` of `r(w)`.
-* `TauCeti.WeilDeligneParameter.special`: the parameter `Sp(n)`.
+* {forward}`TauCeti.WeilDeligneParameter.omega`: the character $`\omega(w) = q^{\deg w}` of $`W`.
+* {forward}`TauCeti.WeilDeligneParameter.specialWeight`: the eigenvalues $`(\omega(w)^i)_i` of
+  $`r(w)`.
+* {forward}`TauCeti.WeilDeligneParameter.special`: the parameter $`\operatorname{Sp}(n)`.
 
 ## Main results
 
-* `TauCeti.WeilDeligneParameter.special_r_single`, `TauCeti.WeilDeligneParameter.special_N_single`,
-  `TauCeti.WeilDeligneParameter.special_N_single_of_add_one_eq`: the action of `r(w)` and `N` on
-  the standard basis.
-* `TauCeti.WeilDeligneParameter.isFrobeniusSemisimple_special`: `Sp(n)` is Frobenius semisimple.
-* `TauCeti.WeilDeligneParameter.special_N_ne_zero`: for `n ≥ 2` the monodromy of `Sp(n)` is
-  nonzero.
-* `TauCeti.WeilDeligneParameter.dualSpecialTwoIso`: `Sp(2)^∨ ≅ Sp(2) ⊗ ω⁻¹`.
+* {forward}`TauCeti.WeilDeligneParameter.special_r_single`,
+  {forward}`TauCeti.WeilDeligneParameter.special_N_single`,
+  {forward}`TauCeti.WeilDeligneParameter.special_N_single_of_add_one_eq`: the action of $`r(w)` and
+  $`N` on the standard basis.
+* {forward}`TauCeti.WeilDeligneParameter.isFrobeniusSemisimple_special`: $`\operatorname{Sp}(n)` is
+  Frobenius semisimple.
+* {forward}`TauCeti.WeilDeligneParameter.special_N_ne_zero`: for $`n \ge 2` the monodromy of
+  $`\operatorname{Sp}(n)` is nonzero.
+* {forward}`TauCeti.WeilDeligneParameter.dualSpecialTwoIso`:
+  $`\operatorname{Sp}(2)^\vee \cong \operatorname{Sp}(2) \otimes \omega^{-1}`.
 
 ## References
 
-* P. Deligne, *Les constantes des équations fonctionnelles des fonctions L*, in *Modular functions
+* P. Deligne, _Les constantes des équations fonctionnelles des fonctions L_, in *Modular functions
   of one variable II*, Lecture Notes in Math. 349 (1973), §8.4.1, p. 568, and the proof of §8.4.3,
   p. 569.
 -/
@@ -58,10 +68,10 @@ namespace WeilDeligneParameter
 variable {E W : Type*} [Field E] [Group W] [TopologicalSpace W] {deg : W →* Multiplicative ℤ}
   {q : ℕ}
 
-/-! ### The character `ω` -/
+/-! ### The character $`\omega` -/
 
 variable (deg) in
-/-- The character `ω(w) = q ^ deg w` of `W`, for `q` nonzero in `E`. -/
+/-- The character $`\omega(w) = q^{\deg w}` of {lean}`W`, for {lean}`q` nonzero in {lean}`E`. -/
 def omega (hq : (q : E) ≠ 0) : W →* Eˣ :=
   (zpowersHom Eˣ (Units.mk0 (q : E) hq)).comp deg
 
@@ -76,12 +86,12 @@ theorem coe_omega_inv_apply (hq : (q : E) ≠ 0) (w : W) :
     ((omega deg hq)⁻¹ w : E) = (q : E) ^ (-(deg w).toAdd) := by
   rw [MonoidHom.inv_apply, Units.val_inv_eq_inv_val, coe_omega_apply, zpow_neg]
 
-/-- For a continuous degree map, the character `ω` has open kernel. -/
+/-- For a continuous degree map, the character $`\omega` has open kernel. -/
 theorem isOpen_ker_omega (hdeg : Continuous deg) (hq : (q : E) ≠ 0) :
     IsOpen ((omega deg hq).ker : Set W) :=
   isOpen_ker_comp_deg hdeg _
 
-/-- For a continuous degree map, the character `ω⁻¹` has open kernel. -/
+/-- For a continuous degree map, the character $`\omega^{-1}` has open kernel. -/
 theorem isOpen_ker_omega_inv (hdeg : Continuous deg) (hq : (q : E) ≠ 0) :
     IsOpen ((omega deg hq)⁻¹.ker : Set W) := by
   rw [omega, ← MonoidHom.inv_comp]
@@ -90,13 +100,14 @@ theorem isOpen_ker_omega_inv (hdeg : Continuous deg) (hq : (q : E) ≠ 0) :
 /-! ### The weights -/
 
 variable (deg) in
-/-- The weights of `Sp(n)`: the vector `(ω(w) ^ i)ᵢ` of eigenvalues of `r(w)`, where
-`ω(w) = q ^ deg w`. -/
+/-- The weights of $`\operatorname{Sp}(n)`: the vector $`(\omega(w)^i)_i` of eigenvalues of $`r(w)`,
+where $`\omega(w) = q^{\deg w}`. -/
 def specialWeight (n : ℕ) (hq : (q : E) ≠ 0) : W →* (Fin n → E) :=
   (MonoidHom.pi fun i : Fin n ↦ (Units.coeHom E).comp (powMonoidHom (i : ℕ))).comp (omega deg hq)
 
 omit [TopologicalSpace W] in
-/-- The weights of `Sp(n)` are the powers of `ω`: `specialWeight w i = ω(w) ^ i`. -/
+/-- The weights of $`\operatorname{Sp}(n)` are the powers of $`\omega`:
+$`\operatorname{specialWeight}(w)(i) = \omega(w)^i`. -/
 theorem specialWeight_apply_eq_omega_pow (n : ℕ) (hq : (q : E) ≠ 0) (w : W) (i : Fin n) :
     specialWeight deg n hq w i = (omega deg hq w : E) ^ (i : ℕ) := by
   simp [specialWeight]
@@ -108,7 +119,8 @@ theorem specialWeight_apply (n : ℕ) (hq : (q : E) ≠ 0) (w : W) (i : Fin n) :
   rw [specialWeight_apply_eq_omega_pow, coe_omega_apply, zpow_mul, zpow_natCast]
 
 omit [TopologicalSpace W] in
-/-- Multiplication by the weights acts coordinatewise; this is the Weil action of `Sp(n)`. -/
+/-- Multiplication by the weights acts coordinatewise; this is the Weil action of
+$`\operatorname{Sp}(n)`. -/
 private theorem lmul_comp_specialWeight_apply (n : ℕ) (hq : (q : E) ≠ 0) (w : W) (v : Fin n → E)
     (i : Fin n) :
     (Algebra.lmul E (Fin n → E)).toMonoidHom.comp (specialWeight deg n hq) w v i =
@@ -118,8 +130,9 @@ private theorem lmul_comp_specialWeight_apply (n : ℕ) (hq : (q : E) ≠ 0) (w 
 /-! ### The special parameter -/
 
 variable (q) in
-/-- **The special parameter** `Sp(n)` on `Fin n → E`: `r(w) eᵢ = ω(w) ^ i • eᵢ` with
-`ω(w) = q ^ deg w`, and `N eᵢ = e_(i+1)`, `N e_(n-1) = 0` (Deligne 1973, §8.4.1, p. 568). -/
+/-- *The special parameter* $`\operatorname{Sp}(n)` on {lean}`Fin n → E`:
+$`r(w) e_i = \omega(w)^i \cdot e_i` with $`\omega(w) = q^{\deg w}`, and $`N e_i = e_{i+1}`,
+$`N e_{n-1} = 0` (Deligne 1973, §8.4.1, p. 568). -/
 def special (n : ℕ) (hdeg : Continuous deg) (hq : (q : E) ≠ 0) :
     WeilDeligneParameter E W (Fin n → E) deg q where
   r := (Algebra.lmul E (Fin n → E)).toMonoidHom.comp (specialWeight deg n hq)
@@ -141,7 +154,7 @@ def special (n : ℕ) (hdeg : Continuous deg) (hq : (q : E) ≠ 0) :
 
 variable (hdeg : Continuous deg) (hq : (q : E) ≠ 0)
 
-/-- The Weil action of `Sp(n)` is multiplication by the weights. -/
+/-- The Weil action of $`\operatorname{Sp}(n)` is multiplication by the weights. -/
 theorem special_r (n : ℕ) (w : W) :
     (special q n hdeg hq).r w = Algebra.lmul E (Fin n → E) (specialWeight deg n hq w) :=
   (rfl)
@@ -155,7 +168,7 @@ theorem special_r_apply (n : ℕ) (w : W) (v : Fin n → E) (i : Fin n) :
 theorem special_N (n : ℕ) : (special q n hdeg hq).N = finShift E n :=
   (rfl)
 
-/-- In `Sp(n)`, `r(w) eᵢ = ω(w) ^ i • eᵢ`. -/
+/-- In $`\operatorname{Sp}(n)`, $`r(w) e_i = \omega(w)^i \cdot e_i`. -/
 theorem special_r_single (n : ℕ) (w : W) (i : Fin n) :
     (special q n hdeg hq).r w (Pi.single i 1) = (q : E) ^ ((deg w).toAdd * i) • Pi.single i 1 := by
   funext j
@@ -164,23 +177,23 @@ theorem special_r_single (n : ℕ) (w : W) (i : Fin n) :
   · subst h; rfl
   · simp [Pi.single_eq_of_ne h]
 
-/-- In `Sp(n)`, `N eᵢ = e_(i+1)` for `i + 1 < n`. -/
+/-- In $`\operatorname{Sp}(n)`, $`N e_i = e_{i+1}` for $`i + 1 < n`. -/
 theorem special_N_single (n : ℕ) (i : Fin n) (hi : (i : ℕ) + 1 < n) :
     (special q n hdeg hq).N (Pi.single i 1) = Pi.single ⟨i + 1, hi⟩ 1 :=
   finShift_single i hi
 
-/-- In `Sp(n)`, `N e_(n-1) = 0`. -/
+/-- In $`\operatorname{Sp}(n)`, $`N e_{n-1} = 0`. -/
 theorem special_N_single_of_add_one_eq (n : ℕ) (i : Fin n) (hi : (i : ℕ) + 1 = n) :
     (special q n hdeg hq).N (Pi.single i 1) = 0 :=
   finShift_single_of_add_one_eq i hi
 
-/-- `Sp(n)` is Frobenius semisimple: every `r(w)` is diagonal. -/
+/-- $`\operatorname{Sp}(n)` is Frobenius semisimple: every $`r(w)` is diagonal. -/
 theorem isFrobeniusSemisimple_special (n : ℕ) : (special q n hdeg hq).IsFrobeniusSemisimple :=
   (isFrobeniusSemisimple_def _).mpr fun w _ ↦ by
     rw [special_r]
     exact isSemisimple_lmul _
 
-/-- For `n ≥ 2` the monodromy of `Sp(n)` is nonzero. -/
+/-- For $`n \ge 2` the monodromy of $`\operatorname{Sp}(n)` is nonzero. -/
 theorem special_N_ne_zero {n : ℕ} (hn : 2 ≤ n) : (special q n hdeg hq).N ≠ 0 := by
   intro h
   have := congr_fun (special_N_single hdeg hq n ⟨0, by omega⟩ (by simp; omega))
@@ -188,10 +201,10 @@ theorem special_N_ne_zero {n : ℕ} (hn : 2 ≤ n) : (special q n hdeg hq).N ≠
   rw [h] at this
   simp at this
 
-/-! ### The dual of `Sp(2)` -/
+/-! ### The dual of $`\operatorname{Sp}(2)` -/
 
-/-- The linear isomorphism `Sp(2)^∨ → Sp(2) ⊗ ω⁻¹` on underlying spaces:
-`f ↦ (-f e₁, f e₀)`. -/
+/-- The linear isomorphism $`\operatorname{Sp}(2)^\vee \to \operatorname{Sp}(2) \otimes \omega^{-1}`
+on underlying spaces: $`f \mapsto (-f e_1, f e_0)`. -/
 private def dualSpecialTwoMap : Module.Dual E (Fin 2 → E) →ₗ[E] (Fin 2 → E) :=
   LinearMap.pi ![-Module.Dual.eval E _ (Pi.single 1 1), Module.Dual.eval E _ (Pi.single 0 1)]
 
@@ -200,7 +213,7 @@ private theorem dualSpecialTwoMap_apply (f : Module.Dual E (Fin 2 → E)) :
   funext i
   fin_cases i <;> simp [dualSpecialTwoMap]
 
-/-- `dualSpecialTwoMap` intertwines the dual monodromy `-Nᵗ` with the shift. -/
+/-- {name}`dualSpecialTwoMap` intertwines the dual monodromy $`-N^t` with the shift. -/
 private theorem dualSpecialTwoMap_neg_dualMap_finShift (f : Module.Dual E (Fin 2 → E)) :
     dualSpecialTwoMap (-(finShift E 2).dualMap f) = finShift E 2 (dualSpecialTwoMap f) := by
   funext i
@@ -219,7 +232,8 @@ private theorem bijective_dualSpecialTwoMap : Function.Bijective (dualSpecialTwo
 
 variable [SeparatelyContinuousMul W]
 
-/-- `dualSpecialTwoMap` intertwines `r^∨ = r(w⁻¹)ᵗ` with the twist of `r` by `ω⁻¹`. -/
+/-- {name}`dualSpecialTwoMap` intertwines $`r^\vee = r(w^{-1})^t` with the twist of {name}`r` by
+$`\omega^{-1}`. -/
 private theorem dualSpecialTwoMap_dual_r_apply (w : W) (f : Module.Dual E (Fin 2 → E)) :
     dualSpecialTwoMap ((special q 2 hdeg hq).dual.r w f) =
       ((special q 2 hdeg hq).twist _ (isOpen_ker_omega_inv hdeg hq)).r w
@@ -230,8 +244,9 @@ private theorem dualSpecialTwoMap_dual_r_apply (w : W) (f : Module.Dual E (Fin 2
     simp [dualSpecialTwoMap_apply, Module.Dual.transpose_apply, special_r_single, ← mul_assoc,
       inv_mul_cancel₀ (zpow_ne_zero _ hq)]
 
-/-- **The dual of `Sp(2)`** is its twist by `ω⁻¹`: `Sp(2)^∨ ≅ Sp(2) ⊗ ω⁻¹`, through
-`e₀^* ↦ e₁` and `e₁^* ↦ -e₀` (Deligne 1973, proof of §8.4.3, p. 569). -/
+/-- *The dual of $`\operatorname{Sp}(2)`* is its twist by $`\omega^{-1}`:
+$`\operatorname{Sp}(2)^\vee \cong \operatorname{Sp}(2) \otimes \omega^{-1}`, through
+$`e_0^* \mapsto e_1` and $`e_1^* \mapsto -e_0` (Deligne 1973, proof of §8.4.3, p. 569). -/
 def dualSpecialTwoIso :
     Iso (special q 2 hdeg hq).dual ((special q 2 hdeg hq).twist _ (isOpen_ker_omega_inv hdeg hq)) :=
   Iso.ofBijective
@@ -243,20 +258,23 @@ def dualSpecialTwoIso :
         simpa using dualSpecialTwoMap_neg_dualMap_finShift f }
     bijective_dualSpecialTwoMap
 
-/-- The isomorphism `Sp(2)^∨ ≅ Sp(2) ⊗ ω⁻¹` sends `f` to `(-f e₁, f e₀)`. -/
+/-- The isomorphism $`\operatorname{Sp}(2)^\vee \cong \operatorname{Sp}(2) \otimes \omega^{-1}`
+sends {lean}`f` to $`(-f e_1, f e_0)`. -/
 @[simp]
 theorem dualSpecialTwoIso_apply (f : Module.Dual E (Fin 2 → E)) :
     dualSpecialTwoIso hdeg hq f = ![-f (Pi.single 1 1), f (Pi.single 0 1)] := by
   rw [dualSpecialTwoIso, Iso.coe_ofBijective]
   exact dualSpecialTwoMap_apply f
 
-/-- The isomorphism `Sp(2)^∨ ≅ Sp(2) ⊗ ω⁻¹` sends `e₀^*` to `e₁`. -/
+/-- The isomorphism $`\operatorname{Sp}(2)^\vee \cong \operatorname{Sp}(2) \otimes \omega^{-1}`
+sends $`e_0^*` to $`e_1`. -/
 theorem dualSpecialTwoIso_proj_zero :
     dualSpecialTwoIso hdeg hq (LinearMap.proj 0) = (Pi.single 1 1 : Fin 2 → E) := by
   funext i
   fin_cases i <;> simp
 
-/-- The isomorphism `Sp(2)^∨ ≅ Sp(2) ⊗ ω⁻¹` sends `e₁^*` to `-e₀`. -/
+/-- The isomorphism $`\operatorname{Sp}(2)^\vee \cong \operatorname{Sp}(2) \otimes \omega^{-1}`
+sends $`e_1^*` to $`-e_0`. -/
 theorem dualSpecialTwoIso_proj_one :
     dualSpecialTwoIso hdeg hq (LinearMap.proj 1) = -(Pi.single 0 1 : Fin 2 → E) := by
   funext i

@@ -8,10 +8,12 @@ module
 public import TauCeti.RepresentationTheory.Symmetric.TensorAction.Faithful
 public import TauCeti.Algebra.MonoidAlgebra.Antipode
 
+set_option doc.verso true
+
 /-!
 # The right place action on tensor space
 
-The right place action sends a word `I` to `I ∘ σ`. As an algebra map to endomorphisms it
+The right place action sends a word $`I` to $`I \circ \sigma`. As an algebra map to endomorphisms it
 therefore has source the opposite group algebra. It is the native left place action
 precomposed with the antipode, the linear extension of permutation inversion. Consequently
 the two actions have the same image, even when the place action is not faithful.
@@ -23,8 +25,8 @@ commutant statement of Schur–Weyl duality over arbitrary commutative rings.
 
 ## References
 
-* J. A. Green, *Polynomial Representations of GLₙ*, §§2 and 6.
-* D. Benson and S. Doty, *Schur–Weyl duality over finite fields*, §3.
+* J. A. Green, _Polynomial Representations of GLₙ_, §§2 and 6.
+* D. Benson and S. Doty, _Schur–Weyl duality over finite fields_, §3.
 -/
 
 public section

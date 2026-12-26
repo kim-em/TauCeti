@@ -6,42 +6,49 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.Symmetric.Specht.Dominance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Specht multiplicities in Young permutation modules
 
-For a Young diagram `lam` and a partition `μ` of its number of cells, the multiplicity of the
-Specht representation `S^lam` in the Young permutation module `M^μ` is the dimension of the
-intertwiner space
+For a Young diagram $`\mathit{lam}` and a partition $`\mu` of its number of cells, the multiplicity
+of the Specht representation $`S^{\mathit{lam}}` in the Young permutation module $`M^{\mu}` is the
+dimension of the intertwiner space
 
-`Hom_{Sₙ}(S^lam, M^μ)`.
+$`\operatorname{Hom}_{S_n}(S^{\mathit{lam}}, M^{\mu})`.
 
-This file defines that number as `TauCeti.spechtMultiplicity lam μ` and proves the unitriangular
+This file defines that number as {forward}`TauCeti.spechtMultiplicity`
+of $`\mathit{lam}` and $`\mu`, and proves the unitriangular
 part of Young's rule:
 
-* it vanishes unless the shape of `lam` dominates `μ`;
-* it is one when `μ` is the shape of `lam`.
+* it vanishes unless the shape of $`\mathit{lam}` dominates $`\mu`;
+* it is one when $`\mu` is the shape of $`\mathit{lam}`.
 
 These results describe the diagonal and the zero region of the Kostka multiplicity matrix.  In
 particular, they supply the unitriangular part of the multiplicity statement in Young's rule.
 
 ## Main definitions
 
-* `TauCeti.spechtMultiplicity`: the multiplicity of `S^lam` in `M^μ`.
-* `TauCeti.spechtSelfMultiplicityEquiv`: the canonical equivalence
-  `ℚ ≃ₗ[ℚ] Hom_{Sₙ}(S^lam, M^lam)` given by scalar multiples of the inclusion.
+* {forward}`TauCeti.spechtMultiplicity`: the multiplicity of $`S^{\mathit{lam}}` in $`M^{\mu}`.
+* {forward}`TauCeti.spechtSelfMultiplicityEquiv`: the canonical equivalence of $`\mathbb{Q}`-vector
+  spaces from $`\mathbb{Q}` to $`\operatorname{Hom}_{S_n}(S^{\mathit{lam}}, M^{\mathit{lam}})` given
+  by scalar multiples of the inclusion.
 
 ## Main results
 
-* `TauCeti.spechtMultiplicity_eq_zero_of_not_dominates`: the multiplicity vanishes outside the
-  dominance cone.
-* `TauCeti.dominates_of_spechtMultiplicity_ne_zero`: a nonzero multiplicity forces dominance.
-* `TauCeti.spechtMultiplicity_self`: the diagonal multiplicity is one.
+* {forward}`TauCeti.spechtMultiplicity_eq_zero_of_not_dominates`: the multiplicity vanishes outside
+  the dominance cone.
+* {forward}`TauCeti.dominates_of_spechtMultiplicity_ne_zero`: a nonzero multiplicity forces
+  dominance.
+* {forward}`TauCeti.spechtMultiplicity_self`: the diagonal multiplicity is one.
 
 ## References
 
-* [G. D. James, *The Representation Theory of the Symmetric Groups*][james1978], Chapters 4 and 13.
-* B. E. Sagan, *The Symmetric Group*, 2nd ed. (2001), Section 2.11.
+* {cite "james1978"}[G. D. James, _The Representation Theory of the Symmetric Groups_], Chapters 4
+  and 13.
+* B. E. Sagan, _The Symmetric Group_, 2nd ed. (2001), Section 2.11.
 -/
 
 public section
@@ -52,12 +59,14 @@ open YoungTableau
 
 variable {lam : YoungDiagram}
 
-/-- **The multiplicity of `S^lam` in the Young permutation module `M^μ`**: the dimension of
-the space of equivariant linear maps from the Specht representation of `lam` to `M^μ`.
+/-- *The multiplicity of $`S^{\mathit{lam}}` in the Young permutation module $`M^{\mu}`*: the
+dimension of the space of equivariant linear maps from the Specht representation of {lean}`lam` to
+$`M^{\mu}`.
 
-Over `ℚ`, the group algebra of the symmetric group is semisimple and the rational Specht modules
-are absolutely irreducible, so this intertwiner dimension is the number of copies of `S^lam` in
-`M^μ`.  Young's rule identifies it with the Kostka number of the same two shapes. -/
+Over $`\mathbb{Q}`, the group algebra of the symmetric group is semisimple and the rational Specht
+modules are absolutely irreducible, so this intertwiner dimension is the number of copies of
+$`S^{\mathit{lam}}` in $`M^{\mu}`. Young's rule identifies it with the Kostka number of the same two
+shapes. -/
 noncomputable def spechtMultiplicity (lam : YoungDiagram) (μ : lam.card.Partition) : ℕ :=
   Module.finrank ℚ
     (Representation.IntertwiningMap (spechtSubrepresentation (R := ℚ) lam).toRepresentation
@@ -69,7 +78,7 @@ theorem spechtMultiplicity_def (lam : YoungDiagram) (μ : lam.card.Partition) :
       (Representation.IntertwiningMap (spechtSubrepresentation (R := ℚ) lam).toRepresentation
         (permutationModule (R := ℚ) μ).ρ) := (rfl)
 
-/-- **The Specht multiplicity vanishes outside the dominance cone.**  This is the zero region of
+/-- *The Specht multiplicity vanishes outside the dominance cone.*  This is the zero region of
 the unitriangular multiplicity matrix in Young's rule. -/
 @[simp]
 theorem spechtMultiplicity_eq_zero_of_not_dominates (μ : lam.card.Partition)
@@ -81,7 +90,7 @@ theorem spechtMultiplicity_eq_zero_of_not_dominates (μ : lam.card.Partition)
       (intertwiningMap_eq_zero_of_not_dominates μ h (f - g))⟩
   exact Module.finrank_zero_of_subsingleton
 
-/-- **A nonzero Specht multiplicity forces dominance.** -/
+/-- *A nonzero Specht multiplicity forces dominance.* -/
 theorem dominates_of_spechtMultiplicity_ne_zero (μ : lam.card.Partition)
     (h : spechtMultiplicity lam μ ≠ 0) : (shapePartition lam).Dominates μ := by
   by_contra hdom
@@ -89,8 +98,9 @@ theorem dominates_of_spechtMultiplicity_ne_zero (μ : lam.card.Partition)
 
 /-! ### The diagonal intertwiner space -/
 
-/-- Every intertwiner `S^lam → M^lam` is a scalar multiple of the canonical inclusion.  This
-characterizes the diagonal intertwiner space and yields the diagonal case of Young's rule. -/
+/-- Every intertwiner $`S^{\mathit{lam}} \to M^{\mathit{lam}}` is a scalar multiple of the canonical
+inclusion. This characterizes the diagonal intertwiner space and yields the diagonal case of Young's
+rule. -/
 private theorem exists_intertwiningMap_eq_smul_subtype
     (f : Representation.IntertwiningMap (spechtSubrepresentation (R := ℚ) lam).toRepresentation
       (permutationModule (R := ℚ) (shapePartition lam)).ρ) :
@@ -132,8 +142,8 @@ private theorem exists_intertwiningMap_eq_smul_subtype
     Representation.IntertwiningMap.smul_apply, Subrepresentation.coe_subtype,
     Subrepresentation.toRepresentation_apply, LinearMap.restrict_apply, map_smul] using hf
 
-/-- Scalar multiplication of the inclusion `S^lam ↪ M^lam`, as a linear map into the diagonal
-intertwiner space. -/
+/-- Scalar multiplication of the inclusion $`S^{\mathit{lam}} \hookrightarrow M^{\mathit{lam}}`, as
+a linear map into the diagonal intertwiner space. -/
 private noncomputable def scalarToSpechtIntertwiningMap (lam : YoungDiagram) :
     ℚ →ₗ[ℚ] Representation.IntertwiningMap (spechtSubrepresentation (R := ℚ) lam).toRepresentation
       (permutationModule (R := ℚ) (shapePartition lam)).ρ where
@@ -161,8 +171,8 @@ private theorem scalarToSpechtIntertwiningMap_injective (lam : YoungDiagram) :
     exact sub_eq_zero.mpr happ
   exact sub_eq_zero.mp ((smul_eq_zero.mp hsub).resolve_right hpoly)
 
-/-- **The diagonal intertwiner space is one-dimensional.**  The equivalence sends a scalar `κ`
-to `κ` times the canonical inclusion `S^lam ↪ M^lam`. -/
+/-- *The diagonal intertwiner space is one-dimensional.*  The equivalence sends a scalar $`\kappa`
+to $`\kappa` times the canonical inclusion $`S^{\mathit{lam}} \hookrightarrow M^{\mathit{lam}}`. -/
 noncomputable def spechtSelfMultiplicityEquiv (lam : YoungDiagram) :
     ℚ ≃ₗ[ℚ] Representation.IntertwiningMap (spechtSubrepresentation (R := ℚ) lam).toRepresentation
       (permutationModule (R := ℚ) (shapePartition lam)).ρ :=
@@ -172,13 +182,14 @@ noncomputable def spechtSelfMultiplicityEquiv (lam : YoungDiagram) :
         obtain ⟨κ, hκ⟩ := exists_intertwiningMap_eq_smul_subtype f
         exact ⟨κ, hκ.symm⟩⟩
 
-/-- The diagonal equivalence sends `κ` to `κ` times the inclusion. -/
+/-- The diagonal equivalence sends {lean}`κ` to {lean}`κ` times the inclusion. -/
 @[simp]
 theorem spechtSelfMultiplicityEquiv_apply (lam : YoungDiagram) (κ : ℚ) :
     spechtSelfMultiplicityEquiv lam κ = κ • (spechtSubrepresentation (R := ℚ) lam).subtype := (rfl)
 
-/-- **The diagonal Specht multiplicity is one.**  There is exactly one copy of `S^lam` in
-`M^lam`: every equivariant map `S^lam → M^lam` is a scalar multiple of the inclusion. -/
+/-- *The diagonal Specht multiplicity is one.* There is exactly one copy of $`S^{\mathit{lam}}` in
+$`M^{\mathit{lam}}`: every equivariant map $`S^{\mathit{lam}} \to M^{\mathit{lam}}` is a scalar
+multiple of the inclusion. -/
 @[simp]
 theorem spechtMultiplicity_self (lam : YoungDiagram) :
     spechtMultiplicity lam (shapePartition lam) = 1 := by

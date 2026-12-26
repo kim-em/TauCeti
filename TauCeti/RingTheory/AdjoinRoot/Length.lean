@@ -8,16 +8,18 @@ module
 public import Mathlib.RingTheory.AdjoinRoot
 public import Mathlib.RingTheory.OrderOfVanishing.Basic
 
+set_option doc.verso true
+
 /-!
 # Length of a thickened polynomial point
 
-For an irreducible polynomial `f` over a field, the algebra `k[X]/(fⁿ)` has length `n`
-as a module over itself, not its dimension `n * natDegree f` over `k`.
+For an irreducible polynomial $`f` over a field, the algebra $`k[X]/(f^n)` has length $`n`
+as a module over itself, not its dimension $`n \cdot \operatorname{natDegree}(f)` over $`k`.
 This computation retains the multiplicity of a nonreduced point in a fibre.
 
 ## References
 
-* Q. Liu, *Algebraic Geometry and Arithmetic Curves*, Section 7.1 (divisor multiplicities).
+* Q. Liu, _Algebraic Geometry and Arithmetic Curves_, Section 7.1 (divisor multiplicities).
 -/
 
 public section
@@ -26,7 +28,7 @@ open Polynomial
 
 namespace AdjoinRoot
 
-/-- The length of `k[X]/(fⁿ)` at an irreducible polynomial `f` is `n`. -/
+/-- The length of $`k[X]/(f^n)` at an irreducible polynomial {lean}`f` is {lean}`n`. -/
 @[simp]
 theorem length_pow {k : Type*} [Field k] {f : k[X]} (hf : Irreducible f) (n : ℕ) :
     Module.length (AdjoinRoot (f ^ n)) (AdjoinRoot (f ^ n)) = n := by

@@ -7,28 +7,41 @@ module
 
 public import TauCeti.RingTheory.AdicRing.CompletedTensorProduct.Restricted
 public import TauCeti.RingTheory.Huber.Restricted.Comparison.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completed-tensor base change on Gauss-normed restricted power series
 
-For adic ultrametric normed commutative rings `R` and `S` connected by a continuous `R`-algebra
-structure, `TauCeti.MvPowerSeries.isAdicRing_isRestricted_subring` makes `R⟨X₁, …, Xₖ⟩` an adic
-ring of finite ideal type and `TauCeti.IsAdicRing.completeSpace` supplies completeness of `R`, `S`.
-This file transports `TauCeti.AdicRing.CompletedTensorProduct.restrictedEquiv` along
-`CompletedTensorProduct.mapRingHom` and `restrictedMvPowerSeriesCompletionGaussAlgEquiv` to obtain a
-topological `R`-algebra isomorphism `R⟨X₁, …, Xₖ⟩ ⊗̂_R S ≃ₐ[R] S⟨X₁, …, Xₖ⟩` acting on `R⟨X⟩` via
-`TauCeti.MvPowerSeries.restrictedMapOfContinuous (continuous_algebraMap R S)`.
+For adic ultrametric normed commutative rings $`R` and $`S` connected by a continuous $`R`-algebra
+structure, {name}`TauCeti.MvPowerSeries.isAdicRing_isRestricted_subring` makes
+$`R\langle X_1, \ldots, X_k\rangle` an adic ring of finite ideal type and
+{name}`TauCeti.IsAdicRing.completeSpace` supplies completeness of $`R`, $`S`. This file transports
+{name}`TauCeti.AdicRing.CompletedTensorProduct.restrictedEquiv` along
+{name (full := TauCeti.AdicRing.CompletedTensorProduct.mapRingHom)}`CompletedTensorProduct.mapRingHom`
+and
+{name (full := TauCeti.Huber.restrictedMvPowerSeriesCompletionGaussAlgEquiv)}`restrictedMvPowerSeriesCompletionGaussAlgEquiv`
+to obtain a topological $`R`-algebra isomorphism
+$`R\langle X_1, \ldots, X_k\rangle \hat{\otimes}_R S \simeq_{R\text{-alg}} S\langle X_1, \ldots, X_k\rangle`
+acting on $`R\langle X\rangle` via {name}`TauCeti.MvPowerSeries.restrictedMapOfContinuous` applied
+to {name}`continuous_algebraMap` for $`R` and $`S`.
 
 ## Main definitions and results
 
-* `TauCeti.AdicRing.CompletedTensorProduct.restrictedGaussEquiv`: `R⟨X⟩ ⊗̂_R S ≃ₐ[R] S⟨X⟩`
-  transported from `TauCeti.AdicRing.CompletedTensorProduct.restrictedEquiv`.
-* `isHomeomorph_restrictedGaussEquiv`, `restrictedGaussEquiv_eq_restrictedEquiv`,
-  `restrictedGaussEquiv_mapRingHom`, `restrictedGaussEquiv_inl`, and `restrictedGaussEquiv_inr`.
+* {forward}`TauCeti.AdicRing.CompletedTensorProduct.restrictedGaussEquiv`:
+  $`R\langle X\rangle \hat{\otimes}_R S \simeq_{R\text{-alg}} S\langle X\rangle` transported from
+  {name}`TauCeti.AdicRing.CompletedTensorProduct.restrictedEquiv`.
+* {forward (full := TauCeti.AdicRing.CompletedTensorProduct.isHomeomorph_restrictedGaussEquiv)}`isHomeomorph_restrictedGaussEquiv`,
+  {forward (full := TauCeti.AdicRing.CompletedTensorProduct.restrictedGaussEquiv_eq_restrictedEquiv)}`restrictedGaussEquiv_eq_restrictedEquiv`,
+  {forward (full := TauCeti.AdicRing.CompletedTensorProduct.restrictedGaussEquiv_mapRingHom)}`restrictedGaussEquiv_mapRingHom`,
+  {forward (full := TauCeti.AdicRing.CompletedTensorProduct.restrictedGaussEquiv_inl)}`restrictedGaussEquiv_inl`,
+  and
+  {forward (full := TauCeti.AdicRing.CompletedTensorProduct.restrictedGaussEquiv_inr)}`restrictedGaussEquiv_inr`.
 
 ## References
 
-* A. Grothendieck and J. Dieudonné, *Éléments de géométrie algébrique I*, Ch. 0, §§7.5.3, 7.7.6,
+* A. Grothendieck and J. Dieudonné, _Éléments de géométrie algébrique I_, Ch. 0, §§7.5.3, 7.7.6,
   and Ch. I, §10.7.
 -/
 
@@ -127,9 +140,9 @@ private theorem completedTensorGaussRingEquiv_apply (z : CompletedTensorProduct 
 
 variable [ContinuousSMul R S]
 
-/-- **Completed-tensor base change on Gauss-normed restricted power series** (transported from
-`TauCeti.AdicRing.CompletedTensorProduct.restrictedEquiv` via `mapRingHom` and
-`restrictedMvPowerSeriesCompletionGaussAlgEquiv`). -/
+/-- *Completed-tensor base change on Gauss-normed restricted power series* (transported from
+{name}`TauCeti.AdicRing.CompletedTensorProduct.restrictedEquiv` via {name}`mapRingHom` and
+{name}`restrictedMvPowerSeriesCompletionGaussAlgEquiv`). -/
 noncomputable def restrictedGaussEquiv : CompletedTensorProduct R (Tate k R) S ≃ₐ[R] Tate k S :=
   AlgEquiv.ofCommutes (e := (completedTensorGaussRingEquiv k R S).trans
       ((restrictedEquiv k R S).trans (GEquiv k S))) fun r ↦ by
@@ -139,7 +152,7 @@ noncomputable def restrictedGaussEquiv : CompletedTensorProduct R (Tate k R) S �
       restrictedMvPowerSeriesCompletionGaussEquiv_weightedMapCompletion_of_continuous]
     simp [← IsScalarTower.algebraMap_apply R S]
 
-/-- `restrictedGaussEquiv` is a homeomorphism of topological `R`-algebras. -/
+/-- {name}`restrictedGaussEquiv` is a homeomorphism of topological {lean}`R`-algebras. -/
 theorem isHomeomorph_restrictedGaussEquiv : IsHomeomorph (restrictedGaussEquiv k R S) :=
   ((GEquiv k S).toEquiv.isHomeomorph_iff.mpr
       ⟨continuous_restrictedMvPowerSeriesCompletionGaussEquiv,
@@ -150,8 +163,9 @@ theorem isHomeomorph_restrictedGaussEquiv : IsHomeomorph (restrictedGaussEquiv k
 
 variable {k R S}
 
-/-- Cross-carrier comparison: `restrictedGaussEquiv` equals `restrictedEquiv` conjugated by
-`CompletedTensorProduct.mapRingHom` and `restrictedMvPowerSeriesCompletionGaussEquiv`. -/
+/-- Cross-carrier comparison: {name}`restrictedGaussEquiv` equals {name}`restrictedEquiv` conjugated
+by {name}`CompletedTensorProduct.mapRingHom` and
+{name}`restrictedMvPowerSeriesCompletionGaussEquiv`. -/
 theorem restrictedGaussEquiv_eq_restrictedEquiv (z : CompletedTensorProduct R (Tate k R) S) :
     restrictedGaussEquiv k R S z = GEquiv k S (restrictedEquiv k R S
       (mapRingHom (.id R) (GEquiv k R).symm.toRingHom (.id S)
@@ -162,7 +176,7 @@ theorem restrictedGaussEquiv_eq_restrictedEquiv (z : CompletedTensorProduct R (T
   rw [restrictedGaussEquiv, AlgEquiv.ofCommutes_apply, RingEquiv.trans_apply,
     RingEquiv.trans_apply, completedTensorGaussRingEquiv_apply, toHuberCompletedTensor_apply]
 
-/-- Cross-carrier commutativity from the Huber completed tensor product via `mapRingHom`. -/
+/-- Cross-carrier commutativity from the Huber completed tensor product via {name}`mapRingHom`. -/
 theorem restrictedGaussEquiv_mapRingHom (x : CompletedTensorProduct R (WComp k R) S) :
     restrictedGaussEquiv k R S
         (mapRingHom (.id R) (GEquiv k R).toRingHom (.id S)
@@ -176,25 +190,29 @@ theorem restrictedGaussEquiv_mapRingHom (x : CompletedTensorProduct R (WComp k R
   exact congrArg (fun y ↦ GEquiv k S (restrictedEquiv k R S y))
     congr($(toHuberCompletedTensor_comp_ofHuberCompletedTensor k R S) x)
 
-/-- On `R⟨X⟩`, `restrictedGaussEquiv` acts unconditionally as `restrictedMapOfContinuous`. -/
+/-- On $`R\langle X\rangle`, {name}`restrictedGaussEquiv` acts unconditionally as
+{name}`restrictedMapOfContinuous`. -/
 @[simp] theorem restrictedGaussEquiv_inl (g : Tate k R) :
     restrictedGaussEquiv k R S (inl R _ S g) =
       restrictedMapOfContinuous (continuous_algebraMap R S) g := by
   rw [restrictedGaussEquiv_eq_restrictedEquiv, mapRingHom_inl, restrictedEquiv_inl,
     restrictedMvPowerSeriesCompletionGaussEquiv_weightedMapCompletion_of_continuous]; simp
 
-/-- On `S`, `restrictedGaussEquiv` is the constant-series embedding `algebraMap`. -/
+/-- On {lean}`S`, {name}`restrictedGaussEquiv` is the constant-series embedding {name}`algebraMap`.
+-/
 @[simp] theorem restrictedGaussEquiv_inr (s : S) :
     restrictedGaussEquiv k R S (inr R (Tate k R) S s) = algebraMap S (Tate k S) s := by
   rw [restrictedGaussEquiv_eq_restrictedEquiv, mapRingHom_inr, RingHom.id_apply,
     restrictedEquiv_inr]; simp
 
-/-- `restrictedGaussEquiv.symm` sends a constant series `s` to `inr s`. -/
+/-- {lean}`(restrictedGaussEquiv k R S).symm` sends a constant series {lean}`s` to
+{forward_lean}`inr s`. -/
 @[simp] theorem restrictedGaussEquiv_symm_algebraMap (s : S) :
     (restrictedGaussEquiv k R S).symm (algebraMap S (Tate k S) s) = inr R (Tate k R) S s := by
   rw [AlgEquiv.symm_apply_eq, restrictedGaussEquiv_inr]
 
-/-- `restrictedGaussEquiv.symm` sends each coordinate `Xᵢ` to `inl Xᵢ`. -/
+/-- {lean}`(restrictedGaussEquiv k R S).symm` sends each coordinate $`X_i` to
+{forward_lean}`inl Xᵢ`. -/
 @[simp] theorem restrictedGaussEquiv_symm_X (i : Fin k) :
     (restrictedGaussEquiv k R S).symm ⟨MvPowerSeries.X i, isRestricted_X _ i⟩ =
       inl R (Tate k R) S ⟨MvPowerSeries.X i, isRestricted_X _ i⟩ := by

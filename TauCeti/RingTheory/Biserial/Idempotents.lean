@@ -9,20 +9,22 @@ public import TauCeti.RingTheory.Biserial.ProjectiveCover
 public import TauCeti.RingTheory.Biserial.Submodule
 import TauCeti.RingTheory.Idempotents.Corner.Opposite
 
+set_option doc.verso true
+
 /-!
 # Biseriality at a complete family of local idempotents
 
 For a complete family of orthogonal idempotents `e i` with local corners, every simple left
-module admits a projective cover by some `R eᵢ` according to
-`CompleteOrthogonalIdempotents.exists_isProjectiveCover_of_isLocalRing_corner`.
+module admits a projective cover by some $`R e_i` according to
+{name}`CompleteOrthogonalIdempotents.exists_isProjectiveCover_of_isLocalRing_corner`.
 Thus the labelled cover criterion applies even if the projectives repeat up to isomorphism.
 Such a family exists over every semiperfect ring by
-`TauCeti.IsSemiperfectRing.exists_completeOrthogonalIdempotents_isLocalRing_corner`.
+{name}`TauCeti.IsSemiperfectRing.exists_completeOrthogonalIdempotents_isLocalRing_corner`.
 
-Writing `J` for the Jacobson radical of `R`, one can exhibit the two branches directly as
-ideals inside `J eᵢ`. The same idempotents work on the right since
-`IsIdempotentElem.cornerOpAlgEquiv` identifies the corresponding corners with opposite rings.
-The right branches then lie in `eᵢ J`. This lets one test biseriality using path-generated
+Writing $`J` for the Jacobson radical of $`R`, one can exhibit the two branches directly as
+ideals inside $`J e_i`. The same idempotents work on the right since
+{name}`IsIdempotentElem.cornerOpAlgEquiv` identifies the corresponding corners with opposite rings.
+The right branches then lie in $`e_i J`. This lets one test biseriality using path-generated
 ideals in a bound quiver algebra.
 -/
 
@@ -37,7 +39,7 @@ universe u
 variable {R : Type u} [Ring R] {ι : Type*} [Fintype ι] {e : ι → R}
 
 /-- A ring with a complete family of orthogonal idempotents with local corners is left
-biserial if and only if each left ideal `J eᵢ` is the sum of two uniserial left ideals
+biserial if and only if each left ideal $`J e_i` is the sum of two uniserial left ideals
 whose intersection is zero or simple. -/
 theorem isLeftBiserial_iff (he : CompleteOrthogonalIdempotents e)
     (hloc : ∀ i, IsLocalRing (he.idem i).Corner) :
@@ -58,9 +60,9 @@ theorem isLeftBiserial_iff (he : CompleteOrthogonalIdempotents e)
     obtain ⟨a, -⟩ := (D.cover j).exists_linearEquiv hf
     exact a.hasBiserialRadical_iff.mp (h i)
 
-/-- **Two-sided idempotent criterion for biseriality.** For the same complete family of
+/-- *Two-sided idempotent criterion for biseriality.* For the same complete family of
 orthogonal idempotents with local corners on both sides, it suffices and is necessary to
-check all left ideals `J eᵢ` and all right ideals `eᵢ J`. -/
+check all left ideals $`J e_i` and all right ideals $`e_i J`. -/
 theorem isBiserial_iff (he : CompleteOrthogonalIdempotents e)
     (hloc : ∀ i, IsLocalRing (he.idem i).Corner) :
     IsBiserial R ↔

@@ -7,6 +7,9 @@ module
 
 public import TauCeti.RepresentationTheory.Symmetric.Specht.Ideal.Irreducible
 public import TauCeti.RepresentationTheory.Symmetric.Specht.SubmoduleTheorem
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparing the two Specht-module presentations
@@ -17,26 +20,27 @@ Young symmetrizer in the rational group algebra.  This file identifies those con
 the convention fixed throughout the symmetric-group development:
 
 * the permutation module is a left module on left cosets;
-* the polytabloid is `e_t = b_t · {t}`;
-* the Young symmetrizer is `c_t = a_t b_t`; and
-* the ideal is the left ideal `ℚ[Sₙ] c_t`.
+* the polytabloid is $`e_t = b_t \cdot \{t\}`;
+* the Young symmetrizer is $`c_t = a_t b_t`; and
+* the ideal is the left ideal $`\mathbb{Q}[S_n] c_t`.
 
-An element of the ideal acts on the tabloid `{t}`, giving an intertwining map into the
-polytabloid Specht module.  The map is nonzero: the coefficient of `{t}` in `c_t · {t}` is the
-order of the row group.  Both sides are irreducible, so this intertwiner is an equivalence.
+An element of the ideal acts on the tabloid $`\{t\}`, giving an intertwining map into the
+polytabloid Specht module. The map is nonzero: the coefficient of $`\{t\}` in $`c_t \cdot \{t\}` is
+the order of the row group. Both sides are irreducible, so this intertwiner is an equivalence.
 
 ## Main results
 
-* `TauCeti.YoungTableau.spechtIdealToSubrepresentation`: the canonical intertwining map from
-  `ℚ[Sₙ] c_t` to the polytabloid Specht module.
-* `TauCeti.YoungTableau.spechtIdealEquivSpechtSubrepresentation`: the resulting equivalence of
-  representations.
-* `TauCeti.YoungTableau.spechtIdealIsoSpechtSubrepresentation`: the categorical isomorphism of
-  `Rep ℚ (Equiv.Perm (Fin μ.card))` objects.
+* {forward}`TauCeti.YoungTableau.spechtIdealToSubrepresentation`: the canonical intertwining map
+  from $`\mathbb{Q}[S_n] c_t` to the polytabloid Specht module.
+* {forward}`TauCeti.YoungTableau.spechtIdealEquivSpechtSubrepresentation`: the resulting equivalence
+  of representations.
+* {forward}`TauCeti.YoungTableau.spechtIdealIsoSpechtSubrepresentation`: the categorical isomorphism
+  of $`\operatorname{Rep}(\mathbb{Q}, \operatorname{Perm}(\operatorname{Fin}(|\mu|)))` objects.
 
 ## References
 
-* [G. D. James, *The Representation Theory of the Symmetric Groups*][james1978], Chapters 3--4.
+* {cite "james1978"}[G. D. James, _The Representation Theory of the Symmetric Groups_], Chapters
+  3--4.
 -/
 
 public section
@@ -64,7 +68,7 @@ private theorem youngSymmetrizer_tabloid_mem (t : YoungTableau μ) :
     (fun g _ hx => (spechtSubrepresentation (R := ℚ) μ).apply_mem_toSubmodule g hx)
     _ (polytabloid_mem_spechtSubrepresentation t) (rowSymmetrizer (R := ℚ) t)
 
-/-- Every element of the Young-symmetrizer ideal sends `{t}` into the polytabloid Specht
+/-- Every element of the Young-symmetrizer ideal sends $`\{t\}` into the polytabloid Specht
 module. -/
 private theorem spechtIdeal_apply_tabloid_mem (t : YoungTableau μ) (x : spechtIdeal t) :
     (permutationRep μ).asAlgebraHom (x : MonoidAlgebra ℚ (Equiv.Perm (Fin μ.card)))
@@ -76,7 +80,7 @@ private theorem spechtIdeal_apply_tabloid_mem (t : YoungTableau μ) (x : spechtI
     (fun g _ hx => (spechtSubrepresentation (R := ℚ) μ).apply_mem_toSubmodule g hx)
     _ (youngSymmetrizer_tabloid_mem t) a
 
-/-- Acting on `{t}` gives the canonical intertwining map from the Young-symmetrizer ideal to
+/-- Acting on $`\{t\}` gives the canonical intertwining map from the Young-symmetrizer ideal to
 the polytabloid Specht module. -/
 def spechtIdealToSubrepresentation (t : YoungTableau μ) :
     (spechtIdealRep t).ρ.IntertwiningMap (spechtSubrepresentation (R := ℚ) μ).toRepresentation where
@@ -109,7 +113,7 @@ def spechtIdealToSubrepresentation (t : YoungTableau μ) :
     rw [spechtIdealRep_ρ_apply_coe, map_mul,
       Representation.asAlgebraHom_single_one, mul_apply_eq_comp]
 
-/-- The canonical comparison map is evaluation of an ideal element on the tabloid `{t}`. -/
+/-- The canonical comparison map is evaluation of an ideal element on the tabloid $`\{t\}`. -/
 @[simp]
 theorem coe_spechtIdealToSubrepresentation_apply (t : YoungTableau μ) (x : spechtIdeal t) :
     ((spechtIdealToSubrepresentation t x : (spechtSubrepresentation (R := ℚ) μ).toSubmodule) :
@@ -119,8 +123,8 @@ theorem coe_spechtIdealToSubrepresentation_apply (t : YoungTableau μ) (x : spec
         (MonoidAlgebra.single (tabloid t) 1) :=
   (rfl)
 
-/-- The coefficient of `{t}` in `c_t · {t}` is the order of the row group.  In particular the
-canonical comparison map does not annihilate the generator of the Young-symmetrizer ideal. -/
+/-- The coefficient of $`\{t\}` in $`c_t \cdot \{t\}` is the order of the row group. In particular
+the canonical comparison map does not annihilate the generator of the Young-symmetrizer ideal. -/
 @[simp]
 theorem youngSymmetrizer_smul_tabloid_coeff_tabloid (t : YoungTableau μ) :
     ((permutationModule (R := ℚ) (shapePartition μ)).ρ.asAlgebraHom (youngSymmetrizer (R := ℚ) t)
@@ -171,8 +175,8 @@ theorem spechtIdealToSubrepresentation_ne_zero (t : YoungTableau μ) :
   exact (Nat.cast_ne_zero.mpr
     (Nat.card_ne_zero.mpr ⟨inferInstance, inferInstance⟩ : Nat.card (rowSubgroup t) ≠ 0)) hcoeff
 
-/-- **The Young-symmetrizer ideal and the polytabloid Specht module are equivalent
-representations.** -/
+/-- *The Young-symmetrizer ideal and the polytabloid Specht module are equivalent
+representations.* -/
 def spechtIdealEquivSpechtSubrepresentation (t : YoungTableau μ) :
     (spechtIdealRep t).ρ.Equiv (spechtSubrepresentation (R := ℚ) μ).toRepresentation := by
   letI : (spechtSubrepresentation (R := ℚ) μ).toRepresentation.IsIrreducible :=
@@ -182,7 +186,7 @@ def spechtIdealEquivSpechtSubrepresentation (t : YoungTableau μ) :
       (spechtIdealToSubrepresentation t)).resolve_right
         (spechtIdealToSubrepresentation_ne_zero t))
 
-/-- The representation equivalence sends an ideal element to its action on the tabloid `{t}`. -/
+/-- The representation equivalence sends an ideal element to its action on the tabloid $`\{t\}`. -/
 @[simp]
 theorem coe_spechtIdealEquivSpechtSubrepresentation_apply (t : YoungTableau μ)
     (x : spechtIdeal t) :
@@ -195,13 +199,13 @@ theorem coe_spechtIdealEquivSpechtSubrepresentation_apply (t : YoungTableau μ)
   exact coe_spechtIdealToSubrepresentation_apply t x
 
 /-- The Young-symmetrizer ideal and the polytabloid Specht module are isomorphic as objects of
-`Rep ℚ (Equiv.Perm (Fin μ.card))`. -/
+{lean}`Rep ℚ (Equiv.Perm (Fin μ.card))`. -/
 def spechtIdealIsoSpechtSubrepresentation (t : YoungTableau μ) :
     spechtIdealRep t ≅ Rep.of (spechtSubrepresentation (R := ℚ) μ).toRepresentation :=
   Rep.mkIso (spechtIdealEquivSpechtSubrepresentation t)
 
 /-- The categorical comparison isomorphism sends an ideal element to its action on the tabloid
-`{t}`. -/
+$`\{t\}`. -/
 @[simp]
 theorem spechtIdealIsoSpechtSubrepresentation_hom_hom_apply_coe (t : YoungTableau μ)
     (x : spechtIdeal t) :

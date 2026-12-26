@@ -8,26 +8,29 @@ module
 public import TauCeti.Combinatorics.Young.Garnir.Composition
 public import TauCeti.RepresentationTheory.Symmetric.YoungSubgroup.Composition
 public import TauCeti.RepresentationTheory.Symmetric.YoungSubgroup.Garnir.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The row Garnir composition and the merged Garnir parabolic
 
-At a cell `(i + 1, j)` of a Young diagram `μ`, the integral Garnir relation lands in the left
-ideal of the symmetrizer of `YoungDiagram.rowGarnirMergedParabolicSet μ i j`, the row-reading
-Garnir belt merged into one block together with the remaining row pieces. The composition
-`YoungDiagram.rowGarnirComposition μ i j` records the sizes of those consecutive blocks; its
-sorted shape is lexicographically larger than `μ`.
+At a cell $`(i + 1, j)` of a Young diagram $`\mu`, the integral Garnir relation lands in the left
+ideal of the symmetrizer of {forward_lean}`YoungDiagram.rowGarnirMergedParabolicSet μ i j`, the
+row-reading Garnir belt merged into one block together with the remaining row pieces. The
+composition {forward_lean}`YoungDiagram.rowGarnirComposition μ i j` records the sizes of those
+consecutive blocks; its sorted shape is lexicographically larger than $`\mu`.
 
 This file proves that the parabolic set of that composition is contained in the merged Garnir
-parabolic set: two adjacent strands in a common block of the composition are either both in
-the belt or both in one row piece outside it. The proof compares the partial sums of the
-composition (`YoungDiagram.exists_sizeUpTo_rowGarnirComposition_eq`) with the starts of the rows
-and the two ends of the belt. This lets the merged
-symmetrizer be placed in the two-sided ideal labelled by the sorted Garnir shape.
+parabolic set: two adjacent strands in a common block of the composition are either both in the belt
+or both in one row piece outside it. The proof compares the partial sums of the composition
+({name}`YoungDiagram.exists_sizeUpTo_rowGarnirComposition_eq`) with the starts of the rows and the
+two ends of the belt. This lets the merged symmetrizer be placed in the two-sided ideal labelled by
+the sorted Garnir shape.
 
 ## References
 
-* A. Mathas, *Iwahori–Hecke algebras and Schur algebras of the symmetric group*,
+* A. Mathas, _Iwahori–Hecke algebras and Schur algebras of the symmetric group_,
   University Lecture Series 15, AMS (1999), proof of Lemma 3.12.
 -/
 

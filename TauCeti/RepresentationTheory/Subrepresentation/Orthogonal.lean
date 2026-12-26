@@ -16,14 +16,17 @@ set_option doc.verso true
 /-!
 # Orthogonal complements of subrepresentations
 
-For a representation $`\rho` of a group $`G` on an $`A`-module $`V` and a sesquilinear pairing
-`B : V →ₛₗ[σ₁] V →ₛₗ[σ₂] W` preserved by $`\rho` up to scalars, `B (ρ g u) (ρ g v) = χ g • B u v`
-for some function $`\chi : G \to A`, the left orthogonal complement `{w : V | ∀ v ∈ M, B w v = 0}`
-of a subrepresentation `M : Subrepresentation ρ` is again a subrepresentation of $`\rho`, with
-underlying submodule `M.toSubmodule.orthogonalBilin B.flip`. The invariant case is $`\chi = 1`; the
-case of a form preserved up to a character `χ : G →* Aˣ` (a similitude, such as the Weil pairing on
-a Tate module, which the Galois group preserves up to the cyclotomic character) is the reason for
-allowing a scalar.
+For a representation $`\rho` of a group $`G` on an $`A`-module $`V` and a sesquilinear pairing $`B`,
+a map from $`V \times V` to $`W` that is $`\sigma_1`-semilinear in the first argument and
+$`\sigma_2`-semilinear in the second preserved by $`\rho` up to scalars,
+$`B(\rho(g)(u), \rho(g)(v)) = \chi(g) \cdot B(u, v)` for some function $`\chi : G \to A`, the left
+orthogonal complement $`\{w \in V \mid \forall v \in M,\ B(w, v) = 0\}` of a subrepresentation $`M`
+(a {name}`Subrepresentation` of $`\rho`) is again a subrepresentation of $`\rho`, with underlying
+submodule the {name}`Submodule.orthogonalBilin` of {name}`Subrepresentation.toSubmodule` $`M` with
+respect to {name}`LinearMap.flip` $`B`. The invariant case is $`\chi = 1`; the case of a
+form preserved up to a character $`\chi`, a monoid homomorphism from $`G` to $`A^\times` (a
+similitude, such as the Weil pairing on a Tate module, which the Galois group preserves up to the
+cyclotomic character) is the reason for allowing a scalar.
 
 For a nondegenerate bilinear form on a finite-dimensional space over a field the left orthogonal
 complement of $`M` has complementary dimension. Consequently, a nonzero subrepresentation of
@@ -39,8 +42,10 @@ large as $`M`. No symmetry of the form is needed.
 ## Main results
 
 * {forward}`Subrepresentation.toSubmodule_leftOrthogonal`: the underlying submodule of
-  `M.leftOrthogonal B hB` is `M.toSubmodule.orthogonalBilin B.flip`.
-* {forward}`Subrepresentation.mem_leftOrthogonal`: `w ∈ M.leftOrthogonal B hB ↔ ∀ v ∈ M, B w v = 0`.
+  $`\operatorname{leftOrthogonal}(M, B, hB)` is the {name}`Submodule.orthogonalBilin` of
+  {name}`Subrepresentation.toSubmodule` $`M` with respect to {name}`LinearMap.flip` $`B`.
+* {forward}`Subrepresentation.mem_leftOrthogonal`:
+  $`w \in \operatorname{leftOrthogonal}(M, B, hB) \iff \forall v \in M,\ B(w, v) = 0`.
 * {forward}`Subrepresentation.finrank_leftOrthogonal`: for a nondegenerate bilinear form, the left
   orthogonal complement of $`M` has dimension
   $`\operatorname{finrank}(V) - \operatorname{finrank}(M)`.

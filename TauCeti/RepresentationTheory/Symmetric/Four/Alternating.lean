@@ -16,73 +16,82 @@ public import Mathlib.NumberTheory.LegendreSymbol.AddCharacter
 public import Mathlib.RingTheory.RootsOfUnity.Basic
 import TauCeti.RepresentationTheory.Induction.Clifford.Alternating.Classification
 import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Restricting the representations of `S₄` to `A₄`
+# Restricting the representations of $`S_4` to $`A_4`
 
-Let `κ : A₄ →* Multiplicative (ZMod 3)` be the quotient of `A₄` by its Klein four-group
-(`TauCeti.alternatingGroupFourZModThreeHom`), normalized by `κ((0 1 2)) = 1`. A cube root of
-unity `ζ` in a commutative monoid `k` gives the linear character
+Let $`\kappa`, a monoid homomorphism from $`A_4` to {lean}`Multiplicative (ZMod 3)` be the quotient
+of $`A_4` by its Klein four-group ({name}`TauCeti.alternatingGroupFourZModThreeHom`), normalized by
+$`\kappa((0 1 2)) = 1`. A cube root of unity $`\zeta` in a commutative monoid $`k` gives the linear
+character
 
-`L_ζ : A₄ →* kˣ`, `g ↦ ζ ^ κ(g)`,
+$`L_{\zeta}`, a monoid homomorphism from $`A_4` to $`k^\times`, $`g \mapsto \zeta^{\kappa}(g)`,
 
-and distinct cube roots of unity give distinct characters. Let `ω ∈ ℂ` be the image of the cube
-root of unity `TauCeti.alternatingGroupFourOmega` under the distinguished embedding of the sixth
-cyclotomic integers into `ℂ`, that is `ω = exp (2πi/3)`. Then the characters of `L₁`, `L_ω`,
-`L_{ω²}` and of the restriction `T` of the standard representation of `S₄` are the four rows of
-the exact character table `TauCeti.alternatingGroupFourExactCharacterTable`, in its row and
-column order.
+and distinct cube roots of unity give distinct characters. Let $`\omega \in \mathbb{C}` be the image
+of the cube root of unity {name}`TauCeti.alternatingGroupFourOmega` under the distinguished
+embedding of the sixth cyclotomic integers into $`\mathbb{C}`, that is $`\omega = \exp(2\pi i/3)`.
+Then the characters of $`L_1`, $`L_{\omega}`, $`L_{\omega^2}` and of the restriction $`T` of the
+standard representation of $`S_4` are the four rows of the exact character table
+{name}`TauCeti.alternatingGroupFourExactCharacterTable`, in its row and column order.
 
-The two-dimensional irreducible representation `E` of `S₄`
-(`TauCeti.symmetricGroupFourTwoDimensionalRepresentation`) is the standard representation of
-`S₃` on the sum-zero vectors of `k[Fin 3]`, pulled back along the action `q` on the three perfect
-matchings `M₀`, `M₁`, `M₂` of `Fin 4`. For `g ∈ A₄`, `q g` is the power `c ^ κ(g)` of the
-three-cycle `c = q((0 1 2))` of the matchings, so on restriction to `A₄` the representation `E`
-splits along the eigenvectors of `c`. For a cube root of unity `ζ ≠ 1` in a field, the vector
+The two-dimensional irreducible representation $`E` of $`S_4`
+({name}`TauCeti.symmetricGroupFourTwoDimensionalRepresentation`) is the standard representation of
+$`S_3` on the sum-zero vectors of $`k[\operatorname{Fin}(3)]`, pulled back along the action $`q` on
+the three perfect matchings $`M_0`, $`M_1`, $`M_2` of {lean}`Fin 4`. For $`g \in A_4`, $`q(g)` is
+the power $`c^{\kappa}(g)` of the three-cycle $`c = q((0 1 2))` of the matchings, so on restriction
+to $`A_4` the representation $`E` splits along the eigenvectors of $`c`. For a cube root of unity
+$`\zeta \ne 1` in a field, the vector
 
-`v_ζ = ∑ r, ζ⁻ʳ δ_{c^r M₀} = δ₀ + ζ² δ₁ + ζ δ₂`
+$`v_{\zeta} = \sum_r \zeta^{-r} \delta_{c^r M_0} = \delta_0 + \zeta^2 \delta_1 + \zeta \delta_2`
 
-(`TauCeti.symmetricGroupThreeEigenvector`, the eigenvector of `c` for the eigenvalue `ζ` on the
-standard module of `S₃`) has coefficient sum `1 + ζ + ζ² = 0`, so lies in `E`, and `g ∈ A₄` acts
-on it by `ζ ^ κ(g)`.
-The vectors `v_ζ` and `v_{ζ²}` form a basis of `E`, which gives the equivalence of
-representations `Res E ≃ L_ζ ⊕ L_{ζ²}`; over `ℂ` and for `ζ = ω` this is `Res E ≃ L_ω ⊕ L_{ω²}`.
+({name}`TauCeti.symmetricGroupThreeEigenvector`, the eigenvector of $`c` for the eigenvalue $`\zeta`
+on the standard module of $`S_3`) has coefficient sum $`1 + \zeta + \zeta^2 = 0`, so lies in $`E`,
+and $`g \in A_4` acts on it by $`\zeta^{\kappa}(g)`. The vectors $`v_{\zeta}` and $`v_{\zeta^2}`
+form a basis of $`E`, which gives the equivalence of representations
+$`\operatorname{Res} E \simeq L_{\zeta} \oplus L_{\zeta^2}`; over $`\mathbb{C}` and for
+$`\zeta = \omega` this is $`\operatorname{Res} E \simeq L_{\omega} \oplus L_{\omega^2}`.
 
-The other irreducible representations of `S₄` restrict as follows: the trivial and sign
-representations to `L₁` (`TauCeti.signLinearCharacter_comp_alternatingGroup_subtype`), and the
-standard representation and its sign twist to `T` (`FDRep.resSignTwistAlternatingGroupIso`).
-Hence, over an algebraically closed field of characteristic zero, each of the four irreducible
-representations `L₁`, `L_ζ`, `L_{ζ²}`, `T` of `A₄` occurs in the restriction of an irreducible
-representation of `S₄`: `E` lies over `L_ζ` and `L_{ζ²}` through the eigenvectors `v_ζ`, `v_{ζ²}`.
+The other irreducible representations of $`S_4` restrict as follows: the trivial and sign
+representations to $`L_1` ({name}`TauCeti.signLinearCharacter_comp_alternatingGroup_subtype`), and
+the standard representation and its sign twist to $`T`
+({name}`FDRep.resSignTwistAlternatingGroupIso`). Hence, over an algebraically closed field of
+characteristic zero, each of the four irreducible representations $`L_1`, $`L_{\zeta}`,
+$`L_{\zeta^2}`, $`T` of $`A_4` occurs in the restriction of an irreducible representation of $`S_4`:
+$`E` lies over $`L_{\zeta}` and $`L_{\zeta^2}` through the eigenvectors $`v_{\zeta}`,
+$`v_{\zeta^2}`.
 
 ## Main definitions
 
-* `TauCeti.alternatingGroupFourLinearCharacter`: the linear character `L_ζ` of `A₄`.
-* `TauCeti.alternatingGroupFourTwoDimensionalEquiv`: the equivalence
-  `Res E ≃ L_ζ ⊕ L_{ζ²}`.
+* {forward}`TauCeti.alternatingGroupFourLinearCharacter`: the linear character $`L_{\zeta}` of
+  $`A_4`.
+* {forward}`TauCeti.alternatingGroupFourTwoDimensionalEquiv`: the equivalence
+  $`\operatorname{Res} E \simeq L_{\zeta} \oplus L_{\zeta^2}`.
 
 ## Main results
 
-* `TauCeti.alternatingGroupFourZModThreeHom_classData_rep`: `κ` takes the values `0, 0, 1, 2`
-  on the class representatives `1, (01)(23), (012), (021)` of `A₄`.
-* `TauCeti.alternatingGroupFourLinearCharacter_injective`: distinct cube roots of unity give
-  distinct linear characters.
-* `TauCeti.complexEmbedding_alternatingGroupFourExactCharacterTable`: the rows of the exact
-  character table of `A₄` are the characters of `L₁`, `L_ω`, `L_{ω²}` and `T`.
-* `TauCeti.symmetricGroupFourTwoDimensionalRepresentation_apply_eigenvector`: `g ∈ A₄` acts on
-  `v_ζ` by `L_ζ(g)`.
-* `TauCeti.alternatingGroupFourTwoDimensionalEquiv_symm_apply`: the inverse of the equivalence
-  sends `(a, b)` to `a v_ζ + b v_{ζ²}`.
-* `TauCeti.symmetricGroupFourTwoDimensionalRepresentation_liesOver`: `E` lies over `L_ζ` for
-  every cube root of unity `ζ ≠ 1`.
-* `FDRep.exists_simple_liesOver_alternatingGroupFour`: every irreducible representation of
-  `A₄` occurs in the restriction of an irreducible representation of `S₄`.
+* {forward}`TauCeti.alternatingGroupFourZModThreeHom_classData_rep`: $`\kappa` takes the values
+  $`0, 0, 1, 2` on the class representatives $`1, (01)(23), (012), (021)` of $`A_4`.
+* {forward}`TauCeti.alternatingGroupFourLinearCharacter_injective`: distinct cube roots of unity
+  give distinct linear characters.
+* {forward}`TauCeti.complexEmbedding_alternatingGroupFourExactCharacterTable`: the rows of the exact
+  character table of $`A_4` are the characters of $`L_1`, $`L_{\omega}`, $`L_{\omega^2}` and $`T`.
+* {forward}`TauCeti.symmetricGroupFourTwoDimensionalRepresentation_apply_eigenvector`: $`g \in A_4`
+  acts on $`v_{\zeta}` by $`L_{\zeta}(g)`.
+* {forward}`TauCeti.alternatingGroupFourTwoDimensionalEquiv_symm_apply`: the inverse of the
+  equivalence sends $`(a, b)` to $`a v_{\zeta} + b v_{\zeta^2}`.
+* {forward}`TauCeti.symmetricGroupFourTwoDimensionalRepresentation_liesOver`: $`E` lies over
+  $`L_{\zeta}` for every cube root of unity $`\zeta \ne 1`.
+* {forward}`FDRep.exists_simple_liesOver_alternatingGroupFour`: every irreducible representation of
+  $`A_4` occurs in the restriction of an irreducible representation of $`S_4`.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, Springer GTM 129 (1991),
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, Springer GTM 129 (1991),
   §2.3.
-* G. James and M. Liebeck, *Representations and Characters of Groups*, Chapter 18.
+* G. James and M. Liebeck, _Representations and Characters of Groups_, Chapter 18.
 -/
 
 public section
@@ -91,8 +100,8 @@ namespace TauCeti
 
 open Equiv
 
-/-- **`κ((0 1 2)) = 1`**: the three-cycle `(0 1 2)` of `Fin 4` acts on the three perfect
-matchings as the three-cycle `c = (0 1 2)` of the matchings. -/
+/-- *$`\kappa((0 1 2)) = 1`*: the three-cycle $`(0 1 2)` of {lean}`Fin 4` acts on the three perfect
+matchings as the three-cycle $`c = (0 1 2)` of the matchings. -/
 @[simp]
 theorem alternatingGroupFourZModThreeHom_threeCycle :
     alternatingGroupFourZModThreeHom alternatingGroupFourThreeCycle = Multiplicative.ofAdd 1 := by
@@ -100,8 +109,8 @@ theorem alternatingGroupFourZModThreeHom_threeCycle :
   rw [alternatingGroupFourZModThreeHom_eq_iff, hc,
     symmetricGroupFourMatchingHom_formPerm_zero_one_two, toAdd_ofAdd, ZMod.val_one, pow_one]
 
-/-- **`κ` on the class representatives of `A₄`**: it takes the values `0, 0, 1, 2` on the
-identity, the double transposition `(01)(23)`, the three-cycle `(012)` and its inverse. -/
+/-- *$`\kappa` on the class representatives of $`A_4`*: it takes the values $`0, 0, 1, 2` on the
+identity, the double transposition $`(01)(23)`, the three-cycle $`(012)` and its inverse. -/
 theorem alternatingGroupFourZModThreeHom_classData_rep
     (i : Fin alternatingGroupFourClassData.numClasses) :
     alternatingGroupFourZModThreeHom (alternatingGroupFourClassData.rep i) =
@@ -121,15 +130,16 @@ section LinearCharacter
 
 variable {k : Type*} [CommMonoid k]
 
-/-- **The linear character `L_ζ` of `A₄`** attached to a cube root of unity `ζ`:
-`g ↦ ζ ^ κ(g)`, where `κ : A₄ →* ℤ/3ℤ` is the quotient by the Klein four-group, normalized by
-`κ((0 1 2)) = 1`. -/
+/-- *The linear character $`L_{\zeta}` of $`A_4`* attached to a cube root of unity {lean}`ζ`:
+$`g \mapsto \zeta^{\kappa}(g)`, where $`\kappa`, a monoid homomorphism from $`A_4` to
+$`\mathbb{Z}/3\mathbb{Z}` is the quotient by the Klein four-group, normalized by
+$`\kappa((0 1 2)) = 1`. -/
 noncomputable def alternatingGroupFourLinearCharacter (ζ : rootsOfUnity 3 k) :
     alternatingGroup (Fin 4) →* kˣ :=
   (AddChar.zmodChar 3 ((mem_rootsOfUnity 3 _).1 ζ.property)).toMonoidHom.comp
     alternatingGroupFourZModThreeHom
 
-/-- `L_ζ(g) = ζ ^ κ(g)`. -/
+/-- $`L_{\zeta}(g) = \zeta^{\kappa}(g)`. -/
 theorem alternatingGroupFourLinearCharacter_apply (ζ : rootsOfUnity 3 k)
     (g : alternatingGroup (Fin 4)) :
     alternatingGroupFourLinearCharacter ζ g =
@@ -142,8 +152,8 @@ theorem alternatingGroupFourLinearCharacter_one :
     alternatingGroupFourLinearCharacter (1 : rootsOfUnity 3 k) = 1 :=
   MonoidHom.ext fun g => by simp [alternatingGroupFourLinearCharacter_apply]
 
-/-- **The values of `L_ζ`** on the class representatives `1, (01)(23), (012), (021)` of `A₄` are
-`1, 1, ζ, ζ²`. -/
+/-- *The values of $`L_{\zeta}`* on the class representatives $`1, (01)(23), (012), (021)` of $`A_4`
+are $`1, 1, \zeta, \zeta^2`. -/
 theorem alternatingGroupFourLinearCharacter_classData_rep (ζ : rootsOfUnity 3 k)
     (i : Fin alternatingGroupFourClassData.numClasses) :
     alternatingGroupFourLinearCharacter ζ (alternatingGroupFourClassData.rep i) =
@@ -153,22 +163,22 @@ theorem alternatingGroupFourLinearCharacter_classData_rep (ζ : rootsOfUnity 3 k
     toAdd_ofAdd]
   fin_cases i <;> simp [Fin.cast, Matrix.cons_val, ZMod.val_one, ZMod.val_ofNat]
 
-/-- `L_ζ` takes the value `ζ` at the three-cycle `(0 1 2)`. -/
+/-- $`L_{\zeta}` takes the value {lean}`ζ` at the three-cycle $`(0 1 2)`. -/
 @[simp]
 theorem alternatingGroupFourLinearCharacter_threeCycle (ζ : rootsOfUnity 3 k) :
     alternatingGroupFourLinearCharacter ζ alternatingGroupFourThreeCycle = ζ := by
   rw [alternatingGroupFourLinearCharacter_apply, alternatingGroupFourZModThreeHom_threeCycle,
     toAdd_ofAdd, ZMod.val_one, pow_one]
 
-/-- **Distinct cube roots of unity give distinct linear characters of `A₄`**, since `L_ζ`
-takes the value `ζ` at `(0 1 2)`. -/
+/-- *Distinct cube roots of unity give distinct linear characters of $`A_4`*, since $`L_{\zeta}`
+takes the value $`\zeta` at $`(0 1 2)`. -/
 theorem alternatingGroupFourLinearCharacter_injective :
     Function.Injective (alternatingGroupFourLinearCharacter (k := k)) := fun ζ ζ' h =>
   Subtype.ext <| by
     rw [← alternatingGroupFourLinearCharacter_threeCycle ζ,
       ← alternatingGroupFourLinearCharacter_threeCycle ζ', h]
 
-/-- `L_{ζ⁻¹}` is the inverse character `(L_ζ)⁻¹`. -/
+/-- $`L_{\zeta^{-1}}` is the inverse character $`(L_{\zeta})^{-1}`. -/
 @[simp]
 theorem alternatingGroupFourLinearCharacter_inv (ζ : rootsOfUnity 3 k) :
     alternatingGroupFourLinearCharacter ζ⁻¹ = (alternatingGroupFourLinearCharacter ζ)⁻¹ :=
@@ -178,13 +188,14 @@ end LinearCharacter
 
 section CharacterTable
 
-/-- **The exact character table of `A₄` is the table of `L₁`, `L_ω`, `L_{ω²}` and `T`.** Let `ω`
-be the image of the cube root of unity `TauCeti.alternatingGroupFourOmega = ζ₆²` under the pinned
-embedding `TauCeti.Cyclotomic.complexEmbedding` (which sends `ζ₆` to `exp (2πi/6)`). The rows of
-`TauCeti.alternatingGroupFourExactCharacterTable`, embedded in `ℂ`, are the characters of the
-linear characters `L₁`, `L_ω`, `L_{ω²}` and of the restriction `T` of the standard representation
-of `S₄`, evaluated at the class representatives `1, (01)(23), (012), (021)` of
-`TauCeti.alternatingGroupFourClassData`. -/
+/-- *The exact character table of $`A_4` is the table of $`L_1`, $`L_{\omega}`, $`L_{\omega^2}` and
+$`T`.* Let {lean}`ω` be the image of the cube root of unity the element $`\zeta_6^2`
+({name}`TauCeti.alternatingGroupFourOmega`) under the pinned embedding
+{name}`TauCeti.Cyclotomic.complexEmbedding` (which sends $`\zeta_6` to $`\exp(2\pi i/6)`). The rows
+of {name}`TauCeti.alternatingGroupFourExactCharacterTable`, embedded in $`\mathbb{C}`, are the
+characters of the linear characters $`L_1`, $`L_{\omega}`, $`L_{\omega^2}` and of the restriction
+$`T` of the standard representation of $`S_4`, evaluated at the class representatives
+$`1, (01)(23), (012), (021)` of {name}`TauCeti.alternatingGroupFourClassData`. -/
 theorem complexEmbedding_alternatingGroupFourExactCharacterTable (ω : rootsOfUnity 3 ℂ)
     (hω : ((ω : ℂˣ) : ℂ) = Cyclotomic.complexEmbedding alternatingGroupFourOmega)
     (i j : AlternatingGroupFourClassIndex) :
@@ -225,9 +236,10 @@ section Decomposition
 
 variable {k : Type*} [Field k]
 
-/-- **`A₄` acts on `v_ζ` by the linear character `L_ζ`**: `g ∈ A₄` acts on the matchings as the
-power `c ^ κ(g)` of the three-cycle `c = (0 1 2)`, which acts on the eigenvector
-`v_ζ = δ₀ + ζ² δ₁ + ζ δ₂` (`TauCeti.symmetricGroupThreeEigenvector`) by `ζ`. -/
+/-- *$`A_4` acts on $`v_{\zeta}` by the linear character $`L_{\zeta}`*: $`g \in A_4` acts on the
+matchings as the power $`c^{\kappa}(g)` of the three-cycle $`c = (0 1 2)`, which acts on the
+eigenvector $`v_{\zeta} = \delta_0 + \zeta^2 \delta_1 + \zeta \delta_2`
+({name}`TauCeti.symmetricGroupThreeEigenvector`) by {lean}`ζ`. -/
 theorem symmetricGroupFourTwoDimensionalRepresentation_apply_eigenvector (ζ : rootsOfUnity 3 k)
     (hζ : ζ ≠ 1) (g : alternatingGroup (Fin 4)) :
     symmetricGroupFourTwoDimensionalRepresentation k g
@@ -246,7 +258,8 @@ theorem symmetricGroupFourTwoDimensionalRepresentation_apply_eigenvector (ζ : r
       standardRepresentation_finRotate_symmetricGroupThreeEigenvector, map_smul, ih, smul_smul,
       pow_succ, mul_comm]
 
-/-- The map `(a, b) ↦ a v_ζ + b v_{ζ²}` from `L_ζ ⊕ L_{ζ²}` to `E`. -/
+/-- The map $`(a, b) \mapsto a v_{\zeta} + b v_{\zeta^2}` from $`L_{\zeta} \oplus L_{\zeta^2}` to
+$`E`. -/
 private noncomputable def eigenvectorMap (ζ : rootsOfUnity 3 k) (hζ : ζ ≠ 1) :
     k × k →ₗ[k] (augmentationSubrepresentation k (Perm (Fin 3)) (Fin 3)).toSubmodule :=
   (LinearMap.toSpanSingleton k _
@@ -277,10 +290,11 @@ private theorem eigenvectorMap_bijective (ζ : rootsOfUnity 3 k) (hζ : ζ ≠ 1
   refine ⟨hinj, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank ?_).1 hinj⟩
   simp
 
-/-- **The restriction of `E` to `A₄` is `L_ζ ⊕ L_{ζ²}`** for a cube root of unity `ζ ≠ 1` in a
-field: the eigenvectors `v_ζ` and `v_{ζ²}` of the three-cycle of the matchings form a basis of
-`E` on which `A₄` acts by `L_ζ` and `L_{ζ²}`. Over `ℂ` and for `ζ = ω = exp (2πi/3)` this is
-`Res E ≃ L_ω ⊕ L_{ω²}`. -/
+/-- *The restriction of $`E` to $`A_4` is $`L_{\zeta} \oplus L_{\zeta^2}`* for a cube root of unity
+$`\zeta \ne 1` in a field: the eigenvectors $`v_{\zeta}` and $`v_{\zeta^2}` of the three-cycle of
+the matchings form a basis of $`E` on which $`A_4` acts by $`L_{\zeta}` and $`L_{\zeta^2}`. Over
+$`\mathbb{C}` and for $`\zeta = \omega = \exp(2\pi i/3)` this is
+$`\operatorname{Res} E \simeq L_{\omega} \oplus L_{\omega^2}`. -/
 noncomputable def alternatingGroupFourTwoDimensionalEquiv (ζ : rootsOfUnity 3 k) (hζ : ζ ≠ 1) :
     Representation.Equiv
       ((symmetricGroupFourTwoDimensionalRepresentation k).comp (alternatingGroup (Fin 4)).subtype)
@@ -294,8 +308,8 @@ noncomputable def alternatingGroupFourTwoDimensionalEquiv (ζ : rootsOfUnity 3 k
           (rootsOfUnity.pow_ne_one_of_ne_one hζ two_ne_zero (by norm_num)), smul_smul,
         mul_comm]).symm
 
-/-- The inverse of `TauCeti.alternatingGroupFourTwoDimensionalEquiv` sends `(a, b)` to
-`a v_ζ + b v_{ζ²}`. -/
+/-- The inverse of {name}`TauCeti.alternatingGroupFourTwoDimensionalEquiv` sends $`(a, b)` to
+$`a v_{\zeta} + b v_{\zeta^2}`. -/
 theorem alternatingGroupFourTwoDimensionalEquiv_symm_apply (ζ : rootsOfUnity 3 k) (hζ : ζ ≠ 1)
     (x : k × k) :
     (alternatingGroupFourTwoDimensionalEquiv ζ hζ).symm x =
@@ -312,8 +326,9 @@ open CategoryTheory
 
 variable {k : Type*} [Field k]
 
-/-- **`E` lies over `L_ζ`** for every cube root of unity `ζ ≠ 1` in a field: `x ↦ x v_ζ` is a
-nonzero intertwiner from `L_ζ` to the restriction of `E` to `A₄`. -/
+/-- *$`E` lies over $`L_{\zeta}`* for every cube root of unity $`\zeta \ne 1` in a field:
+$`x \mapsto x v_{\zeta}` is a nonzero intertwiner from $`L_{\zeta}` to the restriction of $`E` to
+$`A_4`. -/
 theorem symmetricGroupFourTwoDimensionalRepresentation_liesOver (ζ : rootsOfUnity 3 k)
     (hζ : ζ ≠ 1) :
     (FDRep.of (symmetricGroupFourTwoDimensionalRepresentation k)).LiesOver
@@ -339,8 +354,8 @@ open CategoryTheory TauCeti Equiv
 
 variable {k : Type} [Field k] [IsAlgClosed k] [CharZero k]
 
-/-- **Every irreducible representation of `A₄` occurs in the restriction of an irreducible
-representation of `S₄`**, over an algebraically closed field of characteristic zero. -/
+/-- *Every irreducible representation of $`A_4` occurs in the restriction of an irreducible
+representation of $`S_4`*, over an algebraically closed field of characteristic zero. -/
 theorem exists_simple_liesOver_alternatingGroupFour (W : FDRep k (alternatingGroup (Fin 4)))
     [Simple W] :
     ∃ B : FDRep k (Perm (Fin 4)), Simple B ∧ B.LiesOver (alternatingGroup (Fin 4)).subtype W := by

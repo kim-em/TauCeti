@@ -6,37 +6,41 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.WeilDeligne.Determinant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction of raw Weil–Deligne parameters
 
-For a raw Weil–Deligne parameter `(V, r, N)` (`TauCeti.WeilDeligneParameter`) for `W`, `deg` and
-`q`, and a continuous homomorphism `ι : W' →* W` of groups with degree maps satisfying
-`deg (ι w) = f · deg' w`, this file constructs the **restriction** `(V, r ∘ ι, N)`
-(`TauCeti.WeilDeligneParameter.restrict`). It is a raw parameter for `W'` with `q ^ f` in place
-of `q`: for the Weil group `W_L ≤ W_F` of a finite extension of local fields, `f` is the residue
-degree and `q ^ f` the residue cardinality of `L`.
+For a raw Weil–Deligne parameter $`(V, r, N)` ({name}`TauCeti.WeilDeligneParameter`) for $`W`,
+$`\deg` and $`q`, and a continuous homomorphism $`\iota` from $`W'` to $`W` of groups with degree
+maps satisfying $`\deg(\iota(w)) = f \cdot \deg' w`, this file constructs the *restriction*
+$`(V, r \circ \iota, N)` ({forward}`TauCeti.WeilDeligneParameter.restrict`). It is a raw parameter
+for $`W'` with $`q^f` in place of $`q`: for the Weil group $`W_L \le W_F` of a finite extension of
+local fields, $`f` is the residue degree and $`q^f` the residue cardinality of $`L`.
 
-Restriction is functorial, and commutes with rank-one parameters, direct sums, duals, twists,
-tensor products, determinant characters and determinants. The restriction of `Sp(n)` is `Sp(n)`
-for `q ^ f`.
+Restriction is functorial, and commutes with rank-one parameters, direct sums, duals, twists, tensor
+products, determinant characters and determinants. The restriction of $`\operatorname{Sp}(n)` is
+$`\operatorname{Sp}(n)` for $`q^f`.
 
 ## Main definitions
 
-* `TauCeti.WeilDeligneParameter.restrict`: restriction along `ι : W' →* W`.
-* `TauCeti.WeilDeligneParameter.Hom.restrict`, `TauCeti.WeilDeligneParameter.Iso.restrict`: the
-  restriction of morphisms and isomorphisms.
+* {forward}`TauCeti.WeilDeligneParameter.restrict`: restriction along $`\iota` from $`W'` to $`W`.
+* {forward}`TauCeti.WeilDeligneParameter.Hom.restrict`,
+  {forward}`TauCeti.WeilDeligneParameter.Iso.restrict`: the restriction of morphisms and
+  isomorphisms.
 
 ## Main results
 
-* `TauCeti.WeilDeligneParameter.restrict_det`: restriction commutes with determinants.
-* `TauCeti.WeilDeligneParameter.ker_le_comap_ker_of_deg`: `ι` maps `ker deg'` into `ker deg` when
-  `deg ∘ ι = f · deg'`.
-* `TauCeti.WeilDeligneParameter.restrict_special`: restriction of `Sp(n)`.
+* {forward}`TauCeti.WeilDeligneParameter.restrict_det`: restriction commutes with determinants.
+* {forward}`TauCeti.WeilDeligneParameter.ker_le_comap_ker_of_deg`: $`\iota` maps $`\ker \deg'` into
+  $`\ker \deg` when $`\deg \circ \iota = f \cdot \deg'`.
+* {forward}`TauCeti.WeilDeligneParameter.restrict_special`: restriction of $`\operatorname{Sp}(n)`.
 
 ## References
 
-* P. Deligne, *Les constantes des équations fonctionnelles des fonctions L*, in *Modular functions
+* P. Deligne, _Les constantes des équations fonctionnelles des fonctions L_, in *Modular functions
   of one variable II*, Lecture Notes in Math. 349 (1973), §8.4.1, p. 568.
 -/
 
@@ -52,8 +56,8 @@ variable {E W W' V V' : Type*} [Field E] [Group W] [TopologicalSpace W] [Group W
   [TopologicalSpace W'] [AddCommGroup V] [Module E V] [AddCommGroup V'] [Module E V']
   {deg : W →* Multiplicative ℤ} {deg' : W' →* Multiplicative ℤ} {q : ℕ}
 
-/-- Composing a homomorphism with open kernel with a continuous homomorphism `ι : W' →* W`
-gives a homomorphism with open kernel, since its kernel is the preimage under `ι`. -/
+/-- Composing a homomorphism with open kernel with a continuous homomorphism {lean}`ι : W' →* W`
+gives a homomorphism with open kernel, since its kernel is the preimage under {lean}`ι`. -/
 theorem isOpen_ker_comp {G : Type*} [MulOneClass G] {χ : W →* G} (hχ : IsOpen (χ.ker : Set W))
     {ι : W' →* W} (hι : Continuous ι) : IsOpen ((χ.comp ι).ker : Set W') := by
   rw [← MonoidHom.comap_ker, Subgroup.coe_comap]
@@ -62,10 +66,10 @@ theorem isOpen_ker_comp {G : Type*} [MulOneClass G] {χ : W →* G} (hχ : IsOpe
 variable (ι : W' →* W) (hι : Continuous ι) (f : ℕ)
   (hf : ∀ w, (deg (ι w)).toAdd = f * (deg' w).toAdd)
 
-/-- The **restriction** of a raw Weil–Deligne parameter along a continuous homomorphism
-`ι : W' →* W` with `deg (ι w) = f · deg' w`: the parameter `(V, r ∘ ι, N)` for `W'`, with `q ^ f`
-in place of `q`. For the Weil group of a finite extension of local fields, `f` is the residue
-degree. -/
+/-- The *restriction* of a raw Weil–Deligne parameter along a continuous homomorphism
+{lean}`ι : W' →* W` with $`\deg(\iota(w)) = f \cdot \deg' w`: the parameter $`(V, r \circ \iota, N)`
+for {lean}`W'`, with $`q^f` in place of {lean}`q`. For the Weil group of a finite extension of local
+fields, {lean}`f` is the residue degree. -/
 def restrict (D : WeilDeligneParameter E W V deg q) : WeilDeligneParameter E W' V deg' (q ^ f) where
   r := D.r.comp ι
   isOpen_ker := isOpen_ker_comp D.isOpen_ker hι
@@ -85,8 +89,8 @@ theorem restrict_N (D : WeilDeligneParameter E W V deg q) : (D.restrict ι hι f
   (rfl)
 
 omit [TopologicalSpace W] [TopologicalSpace W'] in
-/-- A homomorphism `ι : W' →* W` with `deg (ι w) = f · deg' w` maps the kernel of `deg'` into the
-kernel of `deg`. -/
+/-- A homomorphism {lean}`ι : W' →* W` with $`\deg(\iota(w)) = f \cdot \deg' w` maps the kernel of
+{lean}`deg'` into the kernel of {lean}`deg`. -/
 theorem ker_le_comap_ker_of_deg (hf : ∀ w, (deg (ι w)).toAdd = f * (deg' w).toAdd) :
     deg'.ker ≤ deg.ker.comap ι :=
   MonoidHom.ker_le_comap_ker_of_comp_eq (f₁ := powMonoidHom f) <| by
@@ -163,7 +167,8 @@ theorem Iso.restrict_symm (g : Iso D₁ D₂) :
   Iso.ext (LinearEquiv.ext fun v ↦
     g.restrict.injective ((g.restrict.apply_symm_apply v).trans (by simp)))
 
-/-- The restriction of the rank-one parameter of `χ` is the rank-one parameter of `χ ∘ ι`. -/
+/-- The restriction of the rank-one parameter of {lean}`χ` is the rank-one parameter of
+$`\chi \circ \iota`. -/
 @[simp]
 theorem restrict_ofCharacter (χ : W →* Eˣ) (hχ : IsOpen (χ.ker : Set W)) :
     (ofCharacter deg q χ hχ).restrict ι hι f hf =
@@ -190,7 +195,8 @@ theorem detChar_restrict (D : WeilDeligneParameter E W V deg q) :
   ext w
   simp
 
-/-- Restriction of `Sp(n)` along `ι` is `Sp(n)` for `W'` and `q ^ f`. -/
+/-- Restriction of $`\operatorname{Sp}(n)` along {lean}`ι` is $`\operatorname{Sp}(n)` for {lean}`W'`
+and $`q^f`. -/
 @[simp]
 theorem restrict_special (hdeg : Continuous deg) (hq : (q : E) ≠ 0) (hdeg' : Continuous deg')
     (hq' : ((q ^ f : ℕ) : E) ≠ 0) (n : ℕ) :
@@ -201,7 +207,8 @@ theorem restrict_special (hdeg : Continuous deg) (hq : (q : E) ≠ 0) (hdeg' : C
 
 variable [SeparatelyContinuousMul W] [SeparatelyContinuousMul W']
 
-/-- Restriction commutes with twists: the twist by `χ` restricts to the twist by `χ ∘ ι`. -/
+/-- Restriction commutes with twists: the twist by {lean}`χ` restricts to the twist by
+$`\chi \circ \iota`. -/
 @[simp]
 theorem restrict_twist (D : WeilDeligneParameter E W V deg q) (χ : W →* Eˣ)
     (hχ : IsOpen (χ.ker : Set W)) :

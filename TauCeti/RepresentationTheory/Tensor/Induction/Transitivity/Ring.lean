@@ -7,30 +7,35 @@ module
 
 public import TauCeti.RepresentationTheory.Tensor.Induction.Transitivity.Discrete
 public import TauCeti.RepresentationTheory.Tensor.Induction.Ring.Discrete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Evens's twisted multiplication and tensor-induction transitivity
 
-Let `V ≤ U ≤ G` be open subgroups of finite index in a topological group and let `A` be a discrete
-commutative `R`-algebra on which `G` acts continuously by `R`-algebra automorphisms. Evens's
-twisted multiplication `a₁ ⊗ ⋯ ⊗ a_l ↦ ∏ x, t(x) • a x` (`TauCeti.smoothTensorInducedMulHom`)
-commutes with transitivity of tensor induction: multiplying all the factors of `Ind⊗_V^G A` at
-once, twisted by the composite transversal, agrees with first multiplying the factors of each
-inner tensor power `Ind⊗_V^U A` and then those of `Ind⊗_U^G A`
-(`TauCeti.smoothTensorInducedTransitivityIso_hom_smoothTensorInducedMulHom`). The representative
-of the coset with tower coordinates `(a, b)` is `s(a) t(b)`, so this is the identity
-`∏ (a, b), (s(a) t(b)) • m a b = ∏ a, s(a) • ∏ b, t(b) • m a b`.
+Let $`V \le U \le G` be open subgroups of finite index in a topological group and let $`A` be a
+discrete commutative $`R`-algebra on which $`G` acts continuously by $`R`-algebra automorphisms.
+Evens's twisted multiplication $`a_1 \otimes \cdots \otimes a_l \mapsto \prod_x t(x) \bullet a(x)`
+({name}`TauCeti.smoothTensorInducedMulHom`) commutes with transitivity of tensor induction:
+multiplying all the factors of $`\operatorname{Ind}{\otimes}_V^G A` at once, twisted by the
+composite transversal, agrees with first multiplying the factors of each inner tensor power
+$`\operatorname{Ind}{\otimes}_V^U A` and then those of $`\operatorname{Ind}{\otimes}_U^G A`
+({forward}`TauCeti.smoothTensorInducedTransitivityIso_hom_smoothTensorInducedMulHom`). The
+representative of the coset with tower coordinates $`(a, b)` is $`s(a) t(b)`, so this is the
+identity
+$`\prod_{(a, b)} (s(a) t(b)) \bullet m(a, b) = \prod_a s(a) \bullet \prod_b t(b) \bullet m(a, b)`.
 
-The inner coefficients `TauCeti.smoothResSubgroupOf` of the transitivity isomorphism are `A` with
-the action of `V.subgroupOf U` through `U`, so the inner multiplication is the twisted
-multiplication of the `U`-algebra `A`. Over `R = ℤ` this supplies the coefficient normalization
-for transitivity of the Evens norm with coefficients in a discrete commutative ring of
-characteristic two.
+The inner coefficients {name}`TauCeti.smoothResSubgroupOf` of the transitivity isomorphism are $`A`
+with the action of $`V` (viewed as a subgroup of $`U` via {name}`Subgroup.subgroupOf`) through
+$`U`, so the inner multiplication is the twisted multiplication of the $`U`-algebra $`A`. Over
+$`R = \mathbb{Z}` this supplies the coefficient normalization for transitivity of the Evens norm
+with coefficients in a discrete commutative ring of characteristic two.
 
 ## References
 
-* L. Evens, *A generalization of the transfer map in the cohomology of groups*,
-  Trans. Amer. Math. Soc. **108** (1963), §6, Proposition 1.
+* L. Evens, _A generalization of the transfer map in the cohomology of groups_,
+  Trans. Amer. Math. Soc. *108* (1963), §6, Proposition 1.
 -/
 
 public section
@@ -49,12 +54,14 @@ variable {R : Type u} [CommRing R] [TopologicalSpace R] [DiscreteTopology R]
   (A : Type (max u v w)) [CommRing A] [Algebra R A] [TopologicalSpace A] [DiscreteTopology A]
   [MulSemiringAction G A] [SMulCommClass G R A] [ContinuousSMul R A] [ContinuousSMul G A]
 
-/-- **Evens's twisted multiplication commutes with transitivity of tensor induction.** For
-`V ≤ U ≤ G` and a discrete commutative `R`-algebra `A` with a continuous action of `G` by
-`R`-algebra automorphisms, multiplying the factors of `Ind⊗_V^G A` along
-the composite transversal of `s` and `t` agrees, along the transitivity isomorphism
-`Ind⊗_U^G Ind⊗_V^U A ≅ Ind⊗_V^G A`, with multiplying the factors of each `Ind⊗_V^U A` along `t`
-and then the factors of `Ind⊗_U^G A` along `s`. -/
+/-- *Evens's twisted multiplication commutes with transitivity of tensor induction.* For
+$`V \le U \le G` and a discrete commutative {lean}`R`-algebra {lean}`A` with a continuous action of
+{lean}`G` by {lean}`R`-algebra automorphisms, multiplying the factors of
+$`\operatorname{Ind}{\otimes}_V^G A` along the composite transversal of {lean}`s` and {lean}`t`
+agrees, along the transitivity isomorphism
+$`\operatorname{Ind}{\otimes}_U^G \operatorname{Ind}{\otimes}_V^U A \cong \operatorname{Ind}{\otimes}_V^G A`,
+with multiplying the factors of each $`\operatorname{Ind}{\otimes}_V^U A` along {lean}`t` and then
+the factors of $`\operatorname{Ind}{\otimes}_U^G A` along {lean}`s`. -/
 @[reassoc]
 theorem smoothTensorInducedTransitivityIso_hom_smoothTensorInducedMulHom :
     letI : V.FiniteIndex := Subgroup.finiteIndex_of_finiteIndex_subgroupOf V U

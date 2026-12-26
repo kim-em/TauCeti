@@ -8,52 +8,73 @@ module
 public import TauCeti.RingTheory.AdicCompletion.CompletedGenericField.Lift
 
 import TauCeti.RingTheory.LocalRing.ResidueField.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps of completed generic fields and Frobenius lifts
 
-Let `π ∈ A` and `π' ∈ B` generate prime ideals and let `f : A →+* B` be a ring homomorphism with
-`f⁻¹ (π') = (π)`. Then `f` extends to the localizations at these primes and, being local there,
-to their completions: this gives a local homomorphism of completed generic rings
-`completedGenericIntegersMap f hf`, the unique local homomorphism extending `f`. When `f π` stays
-nonzero in the completion of `B`, the map is injective and extends to the completed generic
-fields; when `f π` is associated to `π'`, the extension preserves the normalized valuations. If
-moreover `A ⧸ (π) → B ⧸ (π')` is surjective, then the map of completed generic rings is
-bijective.
+Let $`\pi \in A` and $`\pi' \in B` generate prime ideals and let $`f : A \to B` be a ring
+homomorphism with $`f^{-1} (\pi') = (\pi)`. Then $`f` extends to the localizations at these primes
+and, being local there, to their completions: this gives a local homomorphism of completed generic
+rings {forward}`completedGenericIntegersMap` applied to $`f` and $`hf`, the unique local
+homomorphism extending $`f`. When $`f \pi` stays nonzero in the completion of $`B`, the map is
+injective and extends to the completed generic fields; when $`f \pi` is associated to $`\pi'`, the
+extension preserves the normalized valuations. If moreover $`A / (\pi) \to B / (\pi')` is
+surjective, then the map of completed generic rings is bijective.
 
-The main example is a Frobenius lift. If `φ` is an endomorphism of `A` congruent modulo `π` to
-`a ↦ a ^ q` with `q ≠ 0`, then `φ⁻¹ (π) = (π)` automatically
-(`Ideal.comap_eq_self_of_forall_sub_pow_mem`), and its extension to the completed generic ring
-is again congruent modulo `π` to `x ↦ x ^ q`, so it induces the `q`-power map on the residue field
-`Frac (A ⧸ π)`. If moreover `φ π` is associated to `π`, as for a lift of an isometric Frobenius of
-the coefficients, then `φ` extends to an isometric endomorphism of the completed generic field.
-This applies, for instance, to the affine line `A = W(k)[t]` with `π = p` and the Frobenius lift
-`t ↦ t ^ p` over the Witt-vector Frobenius, whose completed generic field is the generic field of
-the affine line.
+The main example is a Frobenius lift. If $`\varphi` is an endomorphism of $`A` congruent modulo
+$`\pi` to $`a \mapsto a^q` with $`q \ne 0`, then $`\varphi^{-1} (\pi) = (\pi)` automatically
+({name (scope := "TauCeti.RingTheory.Ideal.Maps")}`Ideal.comap_eq_self_of_forall_sub_pow_mem`), and
+its extension to the completed generic ring is again congruent modulo $`\pi` to $`x \mapsto x^q`, so
+it induces the $`q`-power map on the residue field $`\operatorname{Frac} (A / \pi)`. If moreover
+$`\varphi \pi` is associated to $`\pi`, as for a lift of an isometric Frobenius of the coefficients,
+then $`\varphi` extends to an isometric endomorphism of the completed generic field. This applies,
+for instance, to the affine line $`A = W(k)[t]` with $`\pi = p` and the Frobenius lift
+$`t \mapsto t^p` over the Witt-vector Frobenius, whose completed generic field is the generic field
+of the affine line.
 
 ## Main definitions and results
 
-* `completedGenericIntegersMap`: the local homomorphism of completed generic rings induced by `f`,
-  with `completedGenericIntegersMap_algebraMap`, its uniqueness
-  `completedGenericIntegersMap_unique`, and the functoriality laws
-  `completedGenericIntegersMap_id` and `completedGenericIntegersMap_comp`.
-* `completedGenericIntegersMap_injective`: injectivity when the image of `f π` is nonzero.
-* `completedGenericIntegersMap_surjective` and `completedGenericIntegersMap_bijective`:
-  surjectivity and bijectivity when `f π` is associated to `π'` and `A ⧸ (π) → B ⧸ (π')` is
-  surjective.
-* `completedGenericFieldMap`: the induced homomorphism of completed generic fields, with its
-  uniqueness `completedGenericFieldMap_unique`, the functoriality laws
-  `completedGenericFieldMap_id` and `completedGenericFieldMap_comp`, continuity
-  `continuous_completedGenericFieldMap`, and valuation preservation
-  `valuation_completedGenericFieldMap` when `f π` is associated to `π'`.
-* `completedGenericIntegersMap_sub_pow_mem` and `residue_completedGenericIntegersMap`: the
-  extension of a `q`-Frobenius lift is a `q`-Frobenius lift.
+* {forward (full := TauCeti.AdicCompletion.completedGenericIntegersMap)}`completedGenericIntegersMap`:
+  the local homomorphism of completed generic rings induced by $`f`, with
+  {forward (full := TauCeti.AdicCompletion.completedGenericIntegersMap_algebraMap)}`completedGenericIntegersMap_algebraMap`,
+  its uniqueness
+  {forward (full := TauCeti.AdicCompletion.completedGenericIntegersMap_unique)}`completedGenericIntegersMap_unique`,
+  and the functoriality laws
+  {forward (full := TauCeti.AdicCompletion.completedGenericIntegersMap_id)}`completedGenericIntegersMap_id`
+  and
+  {forward (full := TauCeti.AdicCompletion.completedGenericIntegersMap_comp)}`completedGenericIntegersMap_comp`.
+* {forward (full := TauCeti.AdicCompletion.completedGenericIntegersMap_injective)}`completedGenericIntegersMap_injective`:
+  injectivity when the image of $`f \pi` is nonzero.
+* {forward (full := TauCeti.AdicCompletion.completedGenericIntegersMap_surjective)}`completedGenericIntegersMap_surjective`
+  and
+  {forward (full := TauCeti.AdicCompletion.completedGenericIntegersMap_bijective)}`completedGenericIntegersMap_bijective`:
+  surjectivity and bijectivity when $`f \pi` is associated to $`\pi'` and
+  $`A / (\pi) \to B / (\pi')` is surjective.
+* {forward (full := TauCeti.AdicCompletion.completedGenericFieldMap)}`completedGenericFieldMap`: the
+  induced homomorphism of completed generic fields, with its uniqueness
+  {forward (full := TauCeti.AdicCompletion.completedGenericFieldMap_unique)}`completedGenericFieldMap_unique`,
+  the functoriality laws
+  {forward (full := TauCeti.AdicCompletion.completedGenericFieldMap_id)}`completedGenericFieldMap_id`
+  and
+  {forward (full := TauCeti.AdicCompletion.completedGenericFieldMap_comp)}`completedGenericFieldMap_comp`,
+  continuity
+  {forward (full := TauCeti.AdicCompletion.continuous_completedGenericFieldMap)}`continuous_completedGenericFieldMap`,
+  and valuation preservation
+  {forward (full := TauCeti.AdicCompletion.valuation_completedGenericFieldMap)}`valuation_completedGenericFieldMap`
+  when $`f \pi` is associated to $`\pi'`.
+* {forward (full := TauCeti.AdicCompletion.completedGenericIntegersMap_sub_pow_mem)}`completedGenericIntegersMap_sub_pow_mem`
+  and
+  {forward (full := TauCeti.AdicCompletion.residue_completedGenericIntegersMap)}`residue_completedGenericIntegersMap`:
+  the extension of a $`q`-Frobenius lift is a $`q`-Frobenius lift.
 
 ## References
 
-* [N. Tsuzuki, *Minimal slope conjecture of F-isocrystals*](https://arxiv.org/abs/1910.03871v3),
+* [N. Tsuzuki, _Minimal slope conjecture of F-isocrystals_](https://arxiv.org/abs/1910.03871v3),
   §3.1.
-* [M. D'Addezio, *Parabolicity conjecture of F-isocrystals*](https://arxiv.org/abs/2012.12879v4),
+* [M. D'Addezio, _Parabolicity conjecture of F-isocrystals_](https://arxiv.org/abs/2012.12879v4),
   §4.2.
 -/
 
@@ -66,14 +87,15 @@ namespace TauCeti.AdicCompletion
 variable {A B C : Type*} [CommRing A] [CommRing B] [CommRing C] {π : A} {π' : B} {π'' : C}
   [(Ideal.span {π}).IsPrime] [(Ideal.span {π'}).IsPrime] [(Ideal.span {π''}).IsPrime]
 
-/-- Elements of `A` congruent modulo `π` have the same residue in the generic local ring. -/
+/-- Elements of {lean}`A` congruent modulo {lean}`π` have the same residue in the generic local
+ring. -/
 private theorem residue_algebraMap_eq_of_sub_mem {a₁ a₂ : A} (h : a₁ - a₂ ∈ Ideal.span {π}) :
     residue (genericLocalRing π) (algebraMap A _ a₁) =
       residue (genericLocalRing π) (algebraMap A _ a₂) := by
   rw [residue_eq_residue_iff, ← map_sub, ← Localization.AtPrime.map_eq_maximalIdeal]
   exact Ideal.mem_map_of_mem _ h
 
-/-- An element of `A` outside `(π)` has nonzero residue in the generic local ring. -/
+/-- An element of {lean}`A` outside $`(\pi)` has nonzero residue in the generic local ring. -/
 private theorem residue_algebraMap_ne_zero (s : (Ideal.span {π}).primeCompl) :
     residue (genericLocalRing π) (algebraMap A _ s) ≠ 0 := fun h ↦
   (mem_maximalIdeal _).mp ((residue_eq_zero_iff _).mp h) (IsLocalization.map_units _ s)
@@ -93,9 +115,9 @@ private theorem completedGenericIntegersMap_comap :
   rw [IsScalarTower.algebraMap_eq B (genericLocalRing π') (completedGenericIntegers π'),
     ← Ideal.comap_comap, ← Ideal.comap_comap, IsLocalRing.maximalIdeal_comap, hloc, hf]
 
-/-- A ring homomorphism `f : A →+* B` with `f⁻¹ (π') = (π)` induces a homomorphism of completed
-generic rings: it extends `f` to the localizations at `(π)` and `(π')`, then to their completions
-along the maximal ideals. -/
+/-- A ring homomorphism {lean}`f : A →+* B` with $`f^{-1} (\pi') = (\pi)` induces a homomorphism of
+completed generic rings: it extends {lean}`f` to the localizations at $`(\pi)` and $`(\pi')`, then
+to their completions along the maximal ideals. -/
 noncomputable def completedGenericIntegersMap :
     completedGenericIntegers π →+* completedGenericIntegers π' :=
   completedGenericIntegersLift π ((algebraMap B (completedGenericIntegers π')).comp f)
@@ -115,7 +137,7 @@ theorem completedGenericIntegersMap_algebraMap_genericLocalRing (x : genericLoca
       Localization.localRingHom_to_map, ← IsScalarTower.algebraMap_apply]
   exact DFunLike.congr_fun heq x
 
-/-- The map of completed generic rings extends `f`. -/
+/-- The map of completed generic rings extends {lean}`f`. -/
 @[simp]
 theorem completedGenericIntegersMap_algebraMap (a : A) :
     completedGenericIntegersMap f hf (algebraMap A _ a) = algebraMap B _ (f a) :=
@@ -126,15 +148,15 @@ instance : IsLocalHom (completedGenericIntegersMap f hf) := by
   unfold completedGenericIntegersMap
   infer_instance
 
-/-- **Uniqueness of the extension.** A local homomorphism of completed generic rings extending `f`
-is `completedGenericIntegersMap f hf`. -/
+/-- *Uniqueness of the extension.* A local homomorphism of completed generic rings extending
+{lean}`f` is {lean}`completedGenericIntegersMap f hf`. -/
 theorem completedGenericIntegersMap_unique
     (g : completedGenericIntegers π →+* completedGenericIntegers π') [IsLocalHom g]
     (hg : ∀ a, g (algebraMap A _ a) = algebraMap B _ (f a)) :
     g = completedGenericIntegersMap f hf :=
   completedGenericIntegersLift_unique π _ _ g hg
 
-/-- The identity of `A` induces the identity of the completed generic ring. -/
+/-- The identity of {lean}`A` induces the identity of the completed generic ring. -/
 @[simp]
 theorem completedGenericIntegersMap_id :
     completedGenericIntegersMap (RingHom.id A) (Ideal.comap_id _) =
@@ -149,9 +171,9 @@ theorem completedGenericIntegersMap_comp (g : B →+* C)
       (completedGenericIntegersMap g hg).comp (completedGenericIntegersMap f hf) :=
   (completedGenericIntegersMap_unique _ _ _ fun a ↦ by simp).symm
 
-/-- If `f` induces a surjection `A ⧸ (π) → B ⧸ (π')`, then every element of the completed generic
-ring of `B` is congruent modulo its maximal ideal to the image of an element of the completed
-generic ring of `A`. -/
+/-- If {lean}`f` induces a surjection $`A / (\pi) \to B / (\pi')`, then every element of the
+completed generic ring of {lean}`B` is congruent modulo its maximal ideal to the image of an element
+of the completed generic ring of {lean}`A`. -/
 private theorem exists_sub_completedGenericIntegersMap_mem
     (hsurj : Function.Surjective (Ideal.quotientMap (Ideal.span {π'}) f hf.ge))
     (t : completedGenericIntegers π') :
@@ -183,15 +205,15 @@ private theorem exists_sub_completedGenericIntegersMap_mem
     residue_algebraMap_eq_of_sub_mem ha]
 
 omit [(Ideal.span {π}).IsPrime] in
-/-- If `f π * u = π'`, then the images in the completed generic ring of `B` satisfy the same
-relation. -/
+/-- If {lean}`f π * u = π'`, then the images in the completed generic ring of {lean}`B` satisfy the
+same relation. -/
 private theorem algebraMap_eq_mul_of_mul_eq {u : Bˣ} (hu : f π * u = π') :
     algebraMap B (completedGenericIntegers π') π' =
       algebraMap B _ (f π) * algebraMap B _ u := by
   rw [← map_mul, hu]
 
-/-- **Surjectivity criterion.** If `f π` is associated to `π'` and `f` induces a surjection
-`A ⧸ (π) → B ⧸ (π')`, then the map of completed generic rings is surjective. -/
+/-- *Surjectivity criterion.* If {lean}`f π` is associated to {lean}`π'` and {lean}`f` induces a
+surjection $`A / (\pi) \to B / (\pi')`, then the map of completed generic rings is surjective. -/
 theorem completedGenericIntegersMap_surjective (hfπ : Associated (f π) π')
     (hsurj : Function.Surjective (Ideal.quotientMap (Ideal.span {π'}) f hf.ge)) :
     Function.Surjective (completedGenericIntegersMap f hf) := by
@@ -222,8 +244,8 @@ open scoped WithZero
 variable [IsNoetherianRing A] [IsNoetherianRing B] (f : A →+* B)
   (hf : (Ideal.span {π'}).comap f = Ideal.span {π})
 
-/-- The map of completed generic rings is injective as soon as the image of `f π` in the
-completed generic ring of `B` is nonzero. -/
+/-- The map of completed generic rings is injective as soon as the image of {lean}`f π` in the
+completed generic ring of {lean}`B` is nonzero. -/
 theorem completedGenericIntegersMap_injective (hπ : π ∈ nonZeroDivisors A)
     (hπ' : π' ∈ nonZeroDivisors B)
     (hfπ : algebraMap B (completedGenericIntegers π') (f π) ≠ 0) :
@@ -240,7 +262,8 @@ theorem completedGenericIntegersMap_injective (hπ : π ∈ nonZeroDivisors A)
     (pow_ne_zero n hfπ) hx
 
 omit [(Ideal.span {π}).IsPrime] [IsNoetherianRing A] in
-/-- If `f π` is associated to `π'`, its image in the completed generic ring of `B` is nonzero. -/
+/-- If {lean}`f π` is associated to {lean}`π'`, its image in the completed generic ring of {lean}`B`
+is nonzero. -/
 theorem algebraMap_completedGenericIntegers_ne_zero_of_associated (hπ' : π' ∈ nonZeroDivisors B)
     (hfπ : Associated (f π) π') :
     algebraMap B (completedGenericIntegers π') (f π) ≠ 0 := by
@@ -248,8 +271,8 @@ theorem algebraMap_completedGenericIntegers_ne_zero_of_associated (hπ' : π' �
   exact (Associated.ne_zero_iff (hfπ.map (algebraMap B _))).mpr
     (irreducible_completedGenericIntegers π' hπ').ne_zero
 
-/-- **Bijectivity criterion.** If `f π` is associated to `π'` and `f` induces a surjection
-`A ⧸ (π) → B ⧸ (π')`, then the map of completed generic rings is bijective. -/
+/-- *Bijectivity criterion.* If {lean}`f π` is associated to {lean}`π'` and {lean}`f` induces a
+surjection $`A / (\pi) \to B / (\pi')`, then the map of completed generic rings is bijective. -/
 theorem completedGenericIntegersMap_bijective (hπ : π ∈ nonZeroDivisors A)
     (hπ' : π' ∈ nonZeroDivisors B) (hfπ : Associated (f π) π')
     (hsurj : Function.Surjective (Ideal.quotientMap (Ideal.span {π'}) f hf.ge)) :
@@ -278,7 +301,7 @@ theorem completedGenericFieldMap_algebraMap_completedGenericIntegers
       algebraMap _ _ (completedGenericIntegersMap f hf x) :=
   completedGenericFieldLift_algebraMap_completedGenericIntegers π _ _ hπ hπ' hzero x
 
-/-- The map of completed generic fields extends `f`. -/
+/-- The map of completed generic fields extends {lean}`f`. -/
 @[simp]
 theorem completedGenericFieldMap_algebraMap (a : A) :
     completedGenericFieldMap f hf hπ hπ' hzero (algebraMap A _ a) = algebraMap B _ (f a) := by
@@ -286,8 +309,8 @@ theorem completedGenericFieldMap_algebraMap (a : A) :
     completedGenericFieldLift_algebraMap π _ (completedGenericIntegersMap_comap f hf)
       hπ hπ' hzero a
 
-/-- **Uniqueness of the extension.** A homomorphism of completed generic fields extending the map
-of completed generic rings is `completedGenericFieldMap f hf hπ hπ' hzero`. -/
+/-- *Uniqueness of the extension.* A homomorphism of completed generic fields extending the map
+of completed generic rings is {lean}`completedGenericFieldMap f hf hπ hπ' hzero`. -/
 theorem completedGenericFieldMap_unique
     (g : completedGenericField π hπ →+* completedGenericField π' hπ')
     (hg : ∀ x, g (algebraMap (completedGenericIntegers π) _ x) =
@@ -303,7 +326,7 @@ theorem completedGenericFieldMap_unique
     rw [IsScalarTower.algebraMap_apply A (completedGenericIntegers π), hg,
       completedGenericIntegersMap_algebraMap, RingHom.comp_apply]
 
-/-- The identity of `A` induces the identity of the completed generic field. -/
+/-- The identity of {lean}`A` induces the identity of the completed generic field. -/
 @[simp]
 theorem completedGenericFieldMap_id
     (hzero : algebraMap A (completedGenericIntegers π) π ≠ 0) :
@@ -327,8 +350,8 @@ theorem completedGenericFieldMap_comp [IsNoetherianRing C] (hπ'' : π'' ∈ non
       completedGenericFieldMap_algebraMap_completedGenericIntegers,
       completedGenericIntegersMap_comp f hf g hg, RingHom.comp_apply]).symm
 
-/-- If `f π` is associated to `π'`, the map of completed generic fields preserves the normalized
-valuations, so it is an isometric embedding for these valuations. -/
+/-- If {lean}`f π` is associated to {lean}`π'`, the map of completed generic fields preserves the
+normalized valuations, so it is an isometric embedding for these valuations. -/
 theorem valuation_completedGenericFieldMap (hfπ : Associated (f π) π')
     (x : completedGenericField π hπ) :
     Valued.v (completedGenericFieldMap f hf hπ hπ' hzero x) = Valued.v x :=
@@ -349,9 +372,9 @@ variable {q : ℕ} (φ : A →+* A) (hφ : ∀ a, φ a - a ^ q ∈ Ideal.span {�
 variable (hf : (Ideal.span {π}).comap φ = Ideal.span {π})
 
 include hφ in
-/-- **The extension of a Frobenius lift is a Frobenius lift.** If `φ` is congruent modulo `π` to
-`a ↦ a ^ q`, then its extension to the completed generic ring is congruent modulo `π` to
-`x ↦ x ^ q`. -/
+/-- *The extension of a Frobenius lift is a Frobenius lift.* If {lean}`φ` is congruent modulo
+{lean}`π` to $`a \mapsto a^q`, then its extension to the completed generic ring is congruent modulo
+{lean}`π` to $`x \mapsto x^q`. -/
 theorem completedGenericIntegersMap_sub_pow_mem (x : completedGenericIntegers π) :
     completedGenericIntegersMap φ hf x - x ^ q ∈
       Ideal.span {algebraMap A (completedGenericIntegers π) π} := by
@@ -365,8 +388,8 @@ theorem completedGenericIntegersMap_sub_pow_mem (x : completedGenericIntegers π
     Ideal.mem_map_of_mem (algebraMap A (completedGenericIntegers π)) (hφ a)
 
 include hφ in
-/-- The extension of a `q`-Frobenius lift induces the `q`-power map on the residue field of the
-completed generic ring. -/
+/-- The extension of a {lean}`q`-Frobenius lift induces the {lean}`q`-power map on the residue field
+of the completed generic ring. -/
 theorem residue_completedGenericIntegersMap (x : completedGenericIntegers π) :
     residue _ (completedGenericIntegersMap φ hf x) = residue _ x ^ q := by
   rw [← map_pow, residue_eq_residue_iff, maximalIdeal_completedGenericIntegers]

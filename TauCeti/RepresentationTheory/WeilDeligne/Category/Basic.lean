@@ -8,33 +8,44 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Basic
 public import Mathlib.CategoryTheory.Preadditive.Basic
 public import TauCeti.RepresentationTheory.WeilDeligne.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The category of raw Weil–Deligne parameters
 
-`TauCeti.WeilDeligneCat E W deg q` bundles an `E`-vector space `V` with a raw Weil–Deligne
-parameter `(V, r, N)` (`TauCeti.WeilDeligneParameter`). Its morphisms are the morphisms of
-parameters, `TauCeti.WeilDeligneParameter.Hom`: linear maps intertwining the Weil actions and the
-monodromy operators. The category is concrete, preadditive, and forgets to `ModuleCat E`.
-Isomorphisms of parameters (`TauCeti.WeilDeligneParameter.Iso`) and categorical isomorphisms
-determine each other.
+{forward}`TauCeti.WeilDeligneCat` applied to $`E`, $`W`, $`\mathrm{deg}` and $`q` bundles an
+$`E`-vector space $`V` with a raw Weil–Deligne parameter $`(V, r, N)`
+({name}`TauCeti.WeilDeligneParameter`). Its morphisms are the morphisms of parameters,
+{name}`TauCeti.WeilDeligneParameter.Hom`: linear maps intertwining the Weil actions and the
+monodromy operators. The category is concrete, preadditive, and forgets to {name}`ModuleCat` over
+$`E`. Isomorphisms of parameters ({name}`TauCeti.WeilDeligneParameter.Iso`) and categorical
+isomorphisms determine each other.
 
 ## Main definitions and results
 
-* `TauCeti.WeilDeligneCat`: the bundled category, with object constructor `of`.
-* `TauCeti.WeilDeligneCat.Hom.hom` and `TauCeti.WeilDeligneCat.ofHom`: conversions between
-  categorical morphisms and morphisms of parameters, with `hom_id`, `hom_comp`, `hom_ofHom`,
-  `ofHom_hom`, `hom_ext` and the pointwise `hom_ext_apply`.
-* `TauCeti.WeilDeligneCat.isoMk`: an isomorphism from a linear equivalence intertwining the Weil
-  actions and the monodromy operators.
-* `TauCeti.WeilDeligneParameter.Iso.toWeilDeligneCatIso` and
-  `CategoryTheory.Iso.toWeilDeligneParameterIso`: conversion between isomorphisms of parameters
-  and categorical isomorphisms, with round-trip laws.
-* The `Preadditive` instance, with pointwise addition of morphisms.
+* {forward}`TauCeti.WeilDeligneCat`: the bundled category, with object constructor
+  {forward (full := TauCeti.WeilDeligneCat.of)}`of`.
+* {forward}`TauCeti.WeilDeligneCat.Hom.hom` and {forward}`TauCeti.WeilDeligneCat.ofHom`: conversions
+  between categorical morphisms and morphisms of parameters, with
+  {forward (full := TauCeti.WeilDeligneCat.hom_id)}`hom_id`,
+  {forward (full := TauCeti.WeilDeligneCat.hom_comp)}`hom_comp`,
+  {forward (full := TauCeti.WeilDeligneCat.hom_ofHom)}`hom_ofHom`,
+  {forward (full := TauCeti.WeilDeligneCat.ofHom_hom)}`ofHom_hom`,
+  {forward (full := TauCeti.WeilDeligneCat.hom_ext)}`hom_ext` and the pointwise
+  {forward (full := TauCeti.WeilDeligneCat.hom_ext_apply)}`hom_ext_apply`.
+* {forward}`TauCeti.WeilDeligneCat.isoMk`: an isomorphism from a linear equivalence intertwining the
+  Weil actions and the monodromy operators.
+* {forward}`TauCeti.WeilDeligneParameter.Iso.toWeilDeligneCatIso` and
+  {forward}`CategoryTheory.Iso.toWeilDeligneParameterIso`: conversion between isomorphisms of
+  parameters and categorical isomorphisms, with round-trip laws.
+* The {forward_lean (ns := CategoryTheory.Iso)}`Preadditive` instance, with pointwise addition of
+  morphisms.
 
 ## References
 
-* P. Deligne, *Les constantes des équations fonctionnelles des fonctions L*, in *Modular functions
+* P. Deligne, _Les constantes des équations fonctionnelles des fonctions L_, in *Modular functions
   of one variable II*, Lecture Notes in Math. 349 (1973), §8.4.1, p. 568.
 -/
 
@@ -48,8 +59,9 @@ universe u uE uW
 
 namespace TauCeti
 
-/-- The category of raw Weil–Deligne parameters for a topological group `W` with arithmetic degree
-`deg` and Frobenius scaling `q`: an `E`-vector space carrying a raw Weil–Deligne parameter. -/
+/-- The category of raw Weil–Deligne parameters for a topological group {lean}`W` with arithmetic
+degree {lean}`deg` and Frobenius scaling {lean}`q`: an {lean}`E`-vector space carrying a raw
+Weil–Deligne parameter. -/
 structure WeilDeligneCat (E : Type uE) (W : Type uW) [Field E] [Group W] [TopologicalSpace W]
     (deg : W →* Multiplicative ℤ) (q : ℕ) where
   /-- The underlying vector space. -/
@@ -69,7 +81,7 @@ variable {E : Type uE} {W : Type uW} [Field E] [Group W] [TopologicalSpace W]
 instance : CoeSort (WeilDeligneCat.{u} E W deg q) (Type u) :=
   ⟨carrier⟩
 
-/-- Bundle a raw Weil–Deligne parameter as an object of `WeilDeligneCat`. -/
+/-- Bundle a raw Weil–Deligne parameter as an object of {name}`WeilDeligneCat`. -/
 abbrev of {V : Type u} [AddCommGroup V] [Module E V] (D : WeilDeligneParameter E W V deg q) :
     WeilDeligneCat.{u} E W deg q :=
   ⟨V, D⟩
@@ -77,7 +89,7 @@ abbrev of {V : Type u} [AddCommGroup V] [Module E V] (D : WeilDeligneParameter E
 /-- A morphism of bundled Weil–Deligne parameters. -/
 @[ext]
 structure Hom (X Y : WeilDeligneCat.{u} E W deg q) where
-  /-- The underlying morphism of parameters. Use `Hom.hom` to access it. -/
+  /-- The underlying morphism of parameters. Use {forward}`Hom.hom` to access it. -/
   hom' : WeilDeligneParameter.Hom X.param Y.param
 
 instance : Category (WeilDeligneCat.{u} E W deg q) where

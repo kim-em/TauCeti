@@ -7,50 +7,55 @@ module
 
 public import TauCeti.RepresentationTheory.ClassicalGroups.TensorPower.Basic
 public import TauCeti.RepresentationTheory.Symmetric.TensorAction.SchurWeyl
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Schur-Weyl duality between the images of `k[GLₙ]` and `k[S_d]`
+# Schur-Weyl duality between the images of $`k[\operatorname{GL}_n]` and $`k[S_d]`
 
-The symmetric group `S_d` acts on `(kⁿ)^{⊗d}` by permuting the tensor factors
-(`TauCeti.permTensorAction`) and the general linear group acts diagonally by the tensor power
-`TauCeti.tensorPowerRep` of its standard representation; the two actions commute, by
-`TauCeti.commute_permTensorAction_tensorPowerRep`. Schur-Weyl duality says that inside
-`End_k ((kⁿ)^{⊗d})` the **images of the two group algebras** `k[GLₙ]` and `k[S_d]` are each other's
-centralizers.
+The symmetric group $`S_d` acts on $`(k^n)^{\otimes d}` by permuting the tensor factors
+({name}`TauCeti.permTensorAction`) and the general linear group acts diagonally by the tensor power
+{name}`TauCeti.tensorPowerRep` of its standard representation; the two actions commute, by
+{name}`TauCeti.commute_permTensorAction_tensorPowerRep`. Schur-Weyl duality says that inside
+$`\operatorname{End}_k ((k^n)^{\otimes d})` the *images of the two group algebras*
+$`k[\operatorname{GL}_n]` and $`k[S_d]` are each other's centralizers.
 
-`TauCeti/RepresentationTheory/Symmetric/TensorAction/SchurWeyl.lean` proves the duality with the
-span of *all* the diagonal operators `f^{⊗d}`, for `f` an arbitrary endomorphism of `kⁿ`, in place
-of the image of `k[GLₙ]`. The imported module
-`TauCeti/RepresentationTheory/ClassicalGroups/TensorPower/Basic.lean` identifies the two: the image
-of a monoid algebra is the span of the image of the monoid, and over an infinite field the
+{module}`TauCeti.RepresentationTheory.Symmetric.TensorAction.SchurWeyl` proves the duality with the
+span of _all_ the diagonal operators $`f^{\otimes d}`, for $`f` an arbitrary endomorphism of $`k^n`,
+in place of the image of $`k[\operatorname{GL}_n]`. The imported module
+{module}`TauCeti.RepresentationTheory.ClassicalGroups.TensorPower.Basic` identifies the two: the
+image of a monoid algebra is the span of the image of the monoid, and over an infinite field the
 invertible diagonal operators already span all diagonal operators. This file combines that
 identification with the span-level duality to obtain both mutual-commutant statements.
 
-The two hypotheses on the field play different roles: that `d !` is nonzero is Maschke's theorem for
-`S_d`, which the semisimple half of the duality needs, while the infinitude of `k` is what the
+The two hypotheses on the field play different roles: that $`d!` is nonzero in $`k`
+is Maschke's theorem for
+$`S_d`, which the semisimple half of the duality needs, while the infinitude of $`k` is what the
 density argument identifying the two spans needs.
 
 ## Main results
 
-* `TauCeti.centralizer_range_tensorPowerRep_asAlgebraHom_eq_range_permTensorActionAlgHom` and
-  `TauCeti.centralizer_range_permTensorActionAlgHom_eq_range_tensorPowerRep_asAlgebraHom`: **the
-  images of `k[GLₙ]` and of `k[S_d]` are each other's centralizers.**
-* `TauCeti.centralizer_range_tensorPowerRep_eq_range_permTensorActionAlgHom` and
-  `TauCeti.centralizer_range_permTensorAction_eq_range_tensorPowerRep_asAlgebraHom`: the same
-  mutual-commutant result stated directly for the ranges of the two group actions.
-* `TauCeti.mem_range_permTensorActionAlgHom_iff_forall_commute_tensorPowerRep` and
-  `TauCeti.mem_range_tensorPowerRep_asAlgebraHom_iff_forall_commute_permTensorAction`: the same as
-  membership criteria, an endomorphism acting as an element of `k[S_d]` exactly when it commutes
-  with the whole general linear group, and as an element of `k[GLₙ]` exactly when it commutes with
-  every factor permutation.
-* `Matrix.mem_span_permMatrixHom_piCongrLeft'`: the first criterion for matrices in the monomial
-  basis. A matrix that commutes with the Kronecker power of every invertible matrix is a linear
-  combination of the factor-permutation matrices.
+* {forward}`TauCeti.centralizer_range_tensorPowerRep_asAlgebraHom_eq_range_permTensorActionAlgHom`
+  and
+  {forward}`TauCeti.centralizer_range_permTensorActionAlgHom_eq_range_tensorPowerRep_asAlgebraHom`:
+  *the images of $`k[\operatorname{GL}_n]` and of $`k[S_d]` are each other's centralizers.*
+* {forward}`TauCeti.centralizer_range_tensorPowerRep_eq_range_permTensorActionAlgHom` and
+  {forward}`TauCeti.centralizer_range_permTensorAction_eq_range_tensorPowerRep_asAlgebraHom`: the
+  same mutual-commutant result stated directly for the ranges of the two group actions.
+* {forward}`TauCeti.mem_range_permTensorActionAlgHom_iff_forall_commute_tensorPowerRep` and
+  {forward}`TauCeti.mem_range_tensorPowerRep_asAlgebraHom_iff_forall_commute_permTensorAction`: the
+  same as membership criteria, an endomorphism acting as an element of $`k[S_d]` exactly when it
+  commutes with the whole general linear group, and as an element of $`k[\operatorname{GL}_n]`
+  exactly when it commutes with every factor permutation.
+* {forward}`Matrix.mem_span_permMatrixHom_piCongrLeft'`: the first criterion for matrices in the
+  monomial basis. A matrix that commutes with the Kronecker power of every invertible matrix is a
+  linear combination of the factor-permutation matrices.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, Lecture 6 and Appendix B.1.
-* C. Procesi, *Lie Groups: An Approach through Invariants and Representations*, Chapter 9.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, Lecture 6 and Appendix B.1.
+* C. Procesi, _Lie Groups: An Approach through Invariants and Representations_, Chapter 9.
 -/
 
 public section
@@ -65,7 +70,8 @@ variable {k : Type*} {n d : ℕ} [Field k] [Infinite k]
 
 variable [NeZero (d ! : k)]
 
-/-- **Schur-Weyl duality: the commutant of the image of `k[GLₙ]` is the image of `k[S_d]`.** -/
+/-- *Schur-Weyl duality: the commutant of the image of $`k[\operatorname{GL}_n]` is the image of
+$`k[S_d]`.* -/
 @[simp]
 theorem centralizer_range_tensorPowerRep_asAlgebraHom_eq_range_permTensorActionAlgHom :
     Subalgebra.centralizer k
@@ -75,7 +81,8 @@ theorem centralizer_range_tensorPowerRep_asAlgebraHom_eq_range_permTensorActionA
     toSubmodule_range_tensorPowerRep_asAlgebraHom_eq_span_range_map_const,
     centralizer_span_range_map_const_eq_range_permTensorActionAlgHom]
 
-/-- **Schur-Weyl duality: the commutant of the image of `k[S_d]` is the image of `k[GLₙ]`.** -/
+/-- *Schur-Weyl duality: the commutant of the image of $`k[S_d]` is the image of
+$`k[\operatorname{GL}_n]`.* -/
 @[simp]
 theorem centralizer_range_permTensorActionAlgHom_eq_range_tensorPowerRep_asAlgebraHom :
     Subalgebra.centralizer k
@@ -88,9 +95,9 @@ theorem centralizer_range_permTensorActionAlgHom_eq_range_tensorPowerRep_asAlgeb
       ← Subalgebra.coe_toSubmodule,
       toSubmodule_range_tensorPowerRep_asAlgebraHom_eq_span_range_map_const]
 
-/-- **Schur-Weyl duality, as a membership criterion.** An endomorphism of `(kⁿ)^{⊗d}` is the action
-of an element of the group algebra `k[S_d]` exactly when it commutes with the diagonal action of
-every element of `GLₙ`. -/
+/-- *Schur-Weyl duality, as a membership criterion.* An endomorphism of $`(k^n)^{\otimes d}` is the
+action of an element of the group algebra $`k[S_d]` exactly when it commutes with the diagonal
+action of every element of $`\operatorname{GL}_n`. -/
 theorem mem_range_permTensorActionAlgHom_iff_forall_commute_tensorPowerRep
     (x : Module.End k (⨂[k] _ : Fin d, Fin n → k)) :
     x ∈ (permTensorActionAlgHom k n d).range ↔
@@ -98,11 +105,11 @@ theorem mem_range_permTensorActionAlgHom_iff_forall_commute_tensorPowerRep
   rw [← centralizer_range_tensorPowerRep_asAlgebraHom_eq_range_permTensorActionAlgHom,
     Representation.mem_centralizer_range_asAlgebraHom_iff]
 
-/-- **Schur-Weyl duality, as a membership criterion.** An endomorphism of `(kⁿ)^{⊗d}` is the
-diagonal action of an element of the group algebra `k[GLₙ]` exactly when it commutes with the
-permutation of the tensor factors by every element of `S_d`. This is the companion of
-`TauCeti.mem_range_permTensorActionAlgHom_iff_forall_commute_tensorPowerRep` with the roles of the
-two groups exchanged. -/
+/-- *Schur-Weyl duality, as a membership criterion.* An endomorphism of $`(k^n)^{\otimes d}` is the
+diagonal action of an element of the group algebra $`k[\operatorname{GL}_n]` exactly when it
+commutes with the permutation of the tensor factors by every element of $`S_d`. This is the
+companion of {name}`TauCeti.mem_range_permTensorActionAlgHom_iff_forall_commute_tensorPowerRep` with
+the roles of the two groups exchanged. -/
 theorem mem_range_tensorPowerRep_asAlgebraHom_iff_forall_commute_permTensorAction
     (x : Module.End k (⨂[k] _ : Fin d, Fin n → k)) :
     x ∈ (tensorPowerRep k n d).asAlgebraHom.range ↔
@@ -110,8 +117,8 @@ theorem mem_range_tensorPowerRep_asAlgebraHom_iff_forall_commute_permTensorActio
   rw [← centralizer_range_permTensorActionAlgHom_eq_range_tensorPowerRep_asAlgebraHom,
     permTensorActionAlgHom_def, Representation.mem_centralizer_range_asAlgebraHom_iff]
 
-/-- **Schur-Weyl duality for the group ranges:** the commutant of the general-linear group action
-is the image of `k[S_d]`. -/
+/-- *Schur-Weyl duality for the group ranges:* the commutant of the general-linear group action
+is the image of $`k[S_d]`. -/
 @[simp]
 theorem centralizer_range_tensorPowerRep_eq_range_permTensorActionAlgHom :
     Subalgebra.centralizer k (Set.range (tensorPowerRep k n d)) =
@@ -123,8 +130,8 @@ theorem centralizer_range_tensorPowerRep_eq_range_permTensorActionAlgHom :
   obtain ⟨g, rfl⟩ := hy
   exact (hx g).symm
 
-/-- **Schur-Weyl duality for the group ranges:** the commutant of the symmetric-group action is
-the image of `k[GLₙ]`. -/
+/-- *Schur-Weyl duality for the group ranges:* the commutant of the symmetric-group action is
+the image of $`k[\operatorname{GL}_n]`. -/
 @[simp]
 theorem centralizer_range_permTensorAction_eq_range_tensorPowerRep_asAlgebraHom :
     Subalgebra.centralizer k (Set.range (permTensorAction k n d)) =
@@ -144,9 +151,9 @@ open Equiv
 
 variable {k : Type*} [Field k] [Infinite k] {n d : ℕ} [NeZero (d ! : k)]
 
-/-- **Schur–Weyl duality for matrices.** Over an infinite field in which `d !` is nonzero, a
-matrix that commutes with the Kronecker power `g^{⊗d}` of every invertible matrix `g` is a linear
-combination of the factor-permutation matrices. -/
+/-- *Schur–Weyl duality for matrices.* Over an infinite field in which {lean}`d !` is nonzero, a
+matrix that commutes with the Kronecker power $`g^{\otimes d}` of every invertible matrix $`g` is a
+linear combination of the factor-permutation matrices. -/
 theorem mem_span_permMatrixHom_piCongrLeft' (A : Matrix (Fin d → Fin n) (Fin d → Fin n) k)
     (ha : ∀ g : GL (Fin n) k, A * g.val.kroneckerPower (Fin d) =
       g.val.kroneckerPower (Fin d) * A) :

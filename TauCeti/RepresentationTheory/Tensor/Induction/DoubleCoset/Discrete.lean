@@ -11,53 +11,58 @@ public import TauCeti.RepresentationTheory.Tensor.Induction.DoubleCoset.Basic
 public import TauCeti.RepresentationTheory.Tensor.Induction.Smooth
 public import TauCeti.RepresentationTheory.Tensor.Pi.Discrete
 public import TauCeti.Topology.Algebra.Group.Subgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Mackey formula for discrete tensor induction
 
-Let `U` be an open subgroup of finite index of a topological group `G`, and let `V` be any
+Let $`U` be an open subgroup of finite index of a topological group $`G`, and let $`V` be any
 subgroup. This file lifts the Mackey formula for tensor induction,
-`Subgroup.tensorInducedMackey`, to discrete continuous representations and to smooth discrete
-representations: as discrete `V`-modules,
+{name}`Subgroup.tensorInducedMackey`, to discrete continuous representations and to smooth discrete
+representations: as discrete $`V`-modules,
 
-```text
+```
 Res_V (⨂Ind_U^G A)  ≅  ⨂_{VsU ∈ V\G/U} ⨂Ind_{V ∩ sUs⁻¹}^V (Res_{y ↦ s⁻¹ y s} A).
 ```
 
-Each Mackey subgroup `V ⊓ sUs⁻¹` is open in `V` and of finite index there
-(`Subgroup.isOpen_mackeySubgroup_subgroupOf`, `TauCeti.instIsFiniteRelIndexMackeySubgroup`), and
-the conjugation `y ↦ s⁻¹ y s` into `U` is continuous (`Subgroup.continuous_mackeyToH`), so every
-factor on the right is a discrete tensor induction of a discrete restriction, and the outer tensor
-product is `TauCeti.DiscreteRep.piTensorProduct` over the finitely many double cosets. The
-comparisons are natural in the coefficient representation.
+Each Mackey subgroup $`V \sqcap s U s^{-1}` is open in $`V` and of finite index there
+({name}`Subgroup.isOpen_mackeySubgroup_subgroupOf`,
+{name}`TauCeti.instIsFiniteRelIndexMackeySubgroup`), and the conjugation $`y \mapsto s^{-1} y s`
+into $`U` is continuous ({name}`Subgroup.continuous_mackeyToH`), so every factor on the right is a
+discrete tensor induction of a discrete restriction, and the outer tensor product is
+{name}`TauCeti.DiscreteRep.piTensorProduct` over the finitely many double cosets. The comparisons
+are natural in the coefficient representation.
 
-The double-coset representatives `r` and the transversals `t D` of the Mackey subgroups are
-data of the comparison, as in the algebraic statement; the transversal `s` of `U` is arbitrary.
+The double-coset representatives $`r` and the transversals $`t(D)` of the Mackey subgroups are
+data of the comparison, as in the algebraic statement; the transversal $`s` of $`U` is arbitrary.
 
 ## Main definitions
 
-* `TauCeti.DiscreteRep.tensorInducedMackeyIso`: the Mackey comparison for discrete continuous
-  representations.
-* `TauCeti.DiscreteRep.tensorInducedMackeyIso_inv_apply_tprod` and
-  `Subgroup.smoothTensorInducedMackeyIso_inv_apply_tprod`: inverse Mackey regrouping of pure
-  tensors, using `Subgroup.tensorInducedMackey_symm_tprod`. The invariant diagonal computation is
-  `Subgroup.smoothTensorInducedMackeyIso_inv_apply_tprod_const`.
-* `Subgroup.ρ_smoothTensorInducedMackeyIso_inv_eq_self`: inverse Mackey regrouping preserves
-  fixedness by a restricting subgroup element, by equivariance and the restriction action.
-* `Subgroup.smoothTensorInducedMackeyModule`: the smooth orbitwise tensor representation.
-  Its coefficient map `Subgroup.smoothTensorInducedMackeyModuleMap` applies the coefficient
-  morphism in each slot, using the discrete restriction and tensor-induction functors.
-  Its action tensors the discrete factor actions
-  (`Subgroup.smoothTensorInducedMackeyModule_ρ_apply`), and the tensor of invariant diagonals is
-  fixed (`Subgroup.smoothTensorInducedMackeyModule_ρ_tprod_diagonal`), using
-  `DiscreteRep.piTensorProduct_ρ_apply` and `Representation.tensorInducedDiagonal`.
-* `TauCeti.smoothTensorInducedMackeyIso`: the Mackey comparison for smooth discrete
+* {forward}`TauCeti.DiscreteRep.tensorInducedMackeyIso`: the Mackey comparison for discrete
+  continuous representations.
+* {forward}`TauCeti.DiscreteRep.tensorInducedMackeyIso_inv_apply_tprod` and
+  {forward}`Subgroup.smoothTensorInducedMackeyIso_inv_apply_tprod`: inverse Mackey regrouping of
+  pure tensors, using {name}`Subgroup.tensorInducedMackey_symm_tprod`. The invariant diagonal
+  computation is {forward}`Subgroup.smoothTensorInducedMackeyIso_inv_apply_tprod_const`.
+* {forward}`Subgroup.ρ_smoothTensorInducedMackeyIso_inv_eq_self`: inverse Mackey regrouping
+  preserves fixedness by a restricting subgroup element, by equivariance and the restriction action.
+* {forward}`Subgroup.smoothTensorInducedMackeyModule`: the smooth orbitwise tensor representation.
+  Its coefficient map {forward}`Subgroup.smoothTensorInducedMackeyModuleMap` applies the coefficient
+  morphism in each slot, using the discrete restriction and tensor-induction functors. Its action
+  tensors the discrete factor actions ({forward}`Subgroup.smoothTensorInducedMackeyModule_ρ_apply`),
+  and the tensor of invariant diagonals is fixed
+  ({forward}`Subgroup.smoothTensorInducedMackeyModule_ρ_tprod_diagonal`), using
+  {name (full := TauCeti.DiscreteRep.piTensorProduct_ρ_apply)}`DiscreteRep.piTensorProduct_ρ_apply`
+  and {name}`Representation.tensorInducedDiagonal`.
+* {forward}`TauCeti.smoothTensorInducedMackeyIso`: the Mackey comparison for smooth discrete
   representations.
 
 ## References
 
-* L. Evens, *A generalization of the transfer map in the cohomology of groups*,
-  *Transactions of the American Mathematical Society* 108 (1963), §6.2.
+* L. Evens, _A generalization of the transfer map in the cohomology of groups_,
+  _Transactions of the American Mathematical Society_ 108 (1963), §6.2.
 -/
 
 public section
@@ -80,10 +85,11 @@ variable {R : Type u} [CommRing R] [TopologicalSpace R] [DiscreteTopology R]
   (s : U.LeftTransversal)
 
 include hr in
-/-- **The Mackey formula for discrete tensor induction.** Restricted to `V`, discrete tensor
-induction from `U` to `G` is the tensor product, over the double cosets `V \ G / U`, of the
-discrete tensor inductions from the Mackey subgroups `V ⊓ (r D) U (r D)⁻¹` to `V` of the
-restrictions of `A` along `y ↦ (r D)⁻¹ y (r D)`. -/
+/-- *The Mackey formula for discrete tensor induction.* Restricted to {name}`V`, discrete tensor
+induction from {lean}`U` to {lean}`G` is the tensor product, over the double cosets
+$`V \backslash G / U`, of the discrete tensor inductions from the Mackey subgroups
+$`V \sqcap (r D) U (r D)^{-1}` to {name}`V` of the restrictions of {lean}`A` along
+$`y \mapsto (r D)^{-1} y (r D)`. -/
 noncomputable def tensorInducedMackeyIso (A : DiscreteRep.{u, v, w} R U) :
     piTensorProduct (fun D ↦
         tensorInduced _ (U.isOpen_mackeySubgroup_subgroupOf V hU (r D)) (t D)
@@ -108,7 +114,8 @@ theorem tensorInducedMackeyIso_inv_toLinearMap (A : DiscreteRep.{u, v, w} R U) :
       (Subgroup.tensorInducedMackey U V r hr t A.ρ s).symm.toLinearEquiv.toLinearMap := (rfl)
 
 /-- On orbitwise pure tensors, the discrete Mackey comparison reads the Mackey coordinates of each
-coset and corrects the factor by the difference between `s` and the Mackey-adapted transversal. -/
+coset and corrects the factor by the difference between {lean}`s` and the Mackey-adapted
+transversal. -/
 @[simp] theorem tensorInducedMackeyIso_hom_apply_tprod (A : DiscreteRep.{u, v, w} R U)
     (m : ∀ D : DoubleCoset.Quotient (V : Set G) (U : Set G),
       V ⧸ (mackeySubgroup (r D) U V).subgroupOf V → A.V) :
@@ -169,7 +176,7 @@ variable {R : Type u} [CommRing R] [TopologicalSpace R] [DiscreteTopology R]
   (s : U.LeftTransversal)
 
 /-- The smooth representation on the tensor product over double cosets of the tensor-induced
-restrictions of the coefficient representation `B`. -/
+restrictions of the coefficient representation {lean}`B`. -/
 noncomputable abbrev _root_.Subgroup.smoothTensorInducedMackeyModule
     (B : SmoothDiscreteTopRep.{u, v, w} R U) :=
   (toSmoothDiscrete R V).obj (DiscreteRep.piTensorProduct fun D ↦
@@ -217,7 +224,7 @@ theorem _root_.Subgroup.smoothTensorInducedMackeyModule_ρ_apply
   refine (toSmoothDiscrete_obj_obj_ρ_apply _ g z).trans ?_
   exact DiscreteRep.piTensorProduct_ρ_apply _ g z
 
-/-- The tensor of orbitwise diagonals of a `U`-invariant vector is fixed by each `g : V`. -/
+/-- The tensor of orbitwise diagonals of a {lean}`U`-invariant vector is fixed by each $`g : V`. -/
 theorem _root_.Subgroup.smoothTensorInducedMackeyModule_ρ_tprod_diagonal
     (B : SmoothDiscreteTopRep.{u, v, w} R U) {z : B.obj.V} (hinv : ∀ u, B.obj.ρ u z = z)
     (g : V) :
@@ -242,13 +249,14 @@ theorem _root_.Subgroup.smoothTensorInducedMackeyModule_ρ_tprod_diagonal
   exact h
 
 include hr in
-/-- **The Mackey formula for smooth tensor induction.** Restricted to `V`, smooth tensor induction
-from `U` to `G` is the tensor product, over the double cosets `V \ G / U`, of the smooth tensor
-inductions from the Mackey subgroups `V ⊓ (r D) U (r D)⁻¹` to `V` of the restrictions of `A`
-along `y ↦ (r D)⁻¹ y (r D)`. The tensor product is taken in discrete representations.
+/-- *The Mackey formula for smooth tensor induction.* Restricted to {lean}`V`, smooth tensor
+induction from {lean}`U` to {lean}`G` is the tensor product, over the double cosets
+$`V \backslash G / U`, of the smooth tensor inductions from the Mackey subgroups
+$`V \sqcap (r D) U (r D)^{-1}` to {lean}`V` of the restrictions of {lean}`A` along
+$`y \mapsto (r D)^{-1} y (r D)`. The tensor product is taken in discrete representations.
 
 The source is built directly from the discrete orbit factors. The target uses the object forms
-of `smoothTensorInductionFunctor_obj` and `smoothResFunctor_obj`. -/
+of {name}`smoothTensorInductionFunctor_obj` and {name}`smoothResFunctor_obj`. -/
 noncomputable def smoothTensorInducedMackeyIso (A : SmoothDiscreteTopRep.{u, v, w} R U) :
     U.smoothTensorInducedMackeyModule V hU r t A ≅
       (toSmoothDiscrete R V).obj
@@ -285,7 +293,7 @@ theorem smoothTensorInducedMackeyIso_inv_apply
       U V hU r hr t s ((ofSmoothDiscrete R U).obj A)) z)
 
 /-- Inverse Mackey regrouping sends a vector in the smooth tensor induction fixed by
-`g.val` to an orbitwise tensor fixed by `g : V`. -/
+{lean}`g.val` to an orbitwise tensor fixed by $`g : V`. -/
 theorem _root_.Subgroup.ρ_smoothTensorInducedMackeyIso_inv_eq_self
     (B : SmoothDiscreteTopRep.{u, v, w} R U)
     {z : ((smoothTensorInductionFunctor R G U hU s).obj B).obj.V} (g : V)
@@ -316,7 +324,7 @@ theorem _root_.Subgroup.smoothTensorInducedMackeyIso_inv_apply_tprod
   exact congrArg (PiTensorProduct.tprod R) (funext fun D ↦
     congrArg (PiTensorProduct.tprod R) (funext fun q ↦ ofSmoothDiscrete_obj_ρ_apply R U A _ _))
 
-/-- Inverse Mackey regrouping sends a diagonal tensor of a `U`-invariant vector to the tensor
+/-- Inverse Mackey regrouping sends a diagonal tensor of a {lean}`U`-invariant vector to the tensor
 of its diagonal tensors over the individual double cosets. -/
 theorem _root_.Subgroup.smoothTensorInducedMackeyIso_inv_apply_tprod_const
     (A : SmoothDiscreteTopRep.{u, v, w} R U) {z : A.obj.V}
@@ -352,7 +360,8 @@ theorem smoothTensorInducedMackeyIso_hom_naturality_apply
   exact h
 
 /-- On orbitwise pure tensors, the smooth Mackey comparison reads the Mackey coordinates of each
-coset and corrects the factor by the difference between `s` and the Mackey-adapted transversal. -/
+coset and corrects the factor by the difference between {lean}`s` and the Mackey-adapted
+transversal. -/
 @[simp] theorem smoothTensorInducedMackeyIso_hom_apply_tprod
     (A : SmoothDiscreteTopRep.{u, v, w} R U)
     (m : ∀ D : DoubleCoset.Quotient (V : Set G) (U : Set G),

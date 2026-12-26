@@ -9,28 +9,32 @@ public import Mathlib.Algebra.Module.Torsion.PrimaryComponent
 public import Mathlib.RingTheory.Artinian.Module
 public import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
 import TauCeti.RingTheory.Artinian.Torsion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Artinian modules over commutative local rings
 
-Let `R` be a commutative local ring with maximal ideal `𝔪`, and let `M` be an Artinian
-`R`-module. Since `𝔪` equals the Jacobson radical of `R`,
-`Ideal.primaryComponent_eq_top_of_isArtinian` shows that `M` equals its `𝔪`-primary component
-(`TauCeti.primaryComponent_maximalIdeal_eq_top_of_isArtinian`), with no Noetherian or
-finitely-generated maximal ideal hypothesis on `R`.
+Let $`R` be a commutative local ring with maximal ideal $`\mathfrak{m}`, and let $`M` be an Artinian
+$`R`-module. Since $`\mathfrak{m}` equals the Jacobson radical of $`R`,
+{name}`Ideal.primaryComponent_eq_top_of_isArtinian` shows that $`M` equals its
+$`\mathfrak{m}`-primary component
+({forward}`TauCeti.primaryComponent_maximalIdeal_eq_top_of_isArtinian`), with no Noetherian or
+finitely-generated maximal ideal hypothesis on $`R`.
 
 ## Main results
 
-* `TauCeti.primaryComponent_maximalIdeal_eq_top_of_isArtinian`: over a local ring, every Artinian
-  module is maximal-ideal-power torsion.
-* `TauCeti.mem_primaryComponent_maximalIdeal_of_isArtinian`: every element of an Artinian module
-  over a local ring is annihilated by a power of the maximal ideal.
+* {forward}`TauCeti.primaryComponent_maximalIdeal_eq_top_of_isArtinian`: over a local ring, every
+  Artinian module is maximal-ideal-power torsion.
+* {forward}`TauCeti.mem_primaryComponent_maximalIdeal_of_isArtinian`: every element of an Artinian
+  module over a local ring is annihilated by a power of the maximal ideal.
 
 ## References
 
 * [Stacks Project, Section 47.7](https://stacks.math.columbia.edu/tag/08Z1) and
   [Proposition 47.7.8](https://stacks.math.columbia.edu/tag/08Z9).
-* W. Bruns, J. Herzog, *Cohen–Macaulay rings*, Section 3.2.
+* W. Bruns, J. Herzog, _Cohen–Macaulay rings_, Section 3.2.
 -/
 
 public section

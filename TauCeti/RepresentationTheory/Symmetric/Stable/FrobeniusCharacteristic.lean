@@ -15,78 +15,89 @@ public import TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.Monomial
 import TauCeti.RepresentationTheory.Induction.DoubleCosetPairing
 import TauCeti.RepresentationTheory.Symmetric.PermutationModule.PowerSum
 import TauCeti.RepresentationTheory.Symmetric.Specht.Extremes
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The stable Frobenius characteristic
 
-The finite-variable Frobenius characteristic `TauCeti.frobeniusCharacteristic` identifies the
-complex class functions of `Sₙ` with the symmetric polynomials of degree `n` in an alphabet of at
-least `n` letters. This file removes the dependence on the alphabet: the **Frobenius
-characteristic** `ch_n` is the linear equivalence from the class functions of `Sₙ` onto the
-symmetric functions of degree `n`, `TauCeti.stableSymmetricSubmodule ℂ n`, sending the character
-`χ^μ` of the complex Specht module `S^μ` to the Schur function `s_μ`.
+The finite-variable Frobenius characteristic {name}`TauCeti.frobeniusCharacteristic` identifies the
+complex class functions of $`S_n` with the symmetric polynomials of degree $`n` in an alphabet of at
+least $`n` letters. This file removes the dependence on the alphabet: the *Frobenius characteristic*
+$`ch_n` is the linear equivalence from the class functions of $`S_n` onto the symmetric functions of
+degree $`n`, {forward_lean}`TauCeti.stableSymmetricSubmodule ℂ n`, sending the character
+$`\chi^{\mu}` of the complex Specht module $`S^{\mu}` to the Schur function $`s_{\mu}`.
 
-Projecting `ch_n` to an alphabet of `d ≥ n` letters gives back the finite-variable characteristic.
-The **cycle-type formula** `ch_n(f) = ∑_ρ (f(ρ) / z_ρ) p_ρ` expands `ch_n(f)` in the power-sum
-products `p_ρ = TauCeti.stablePsumPart ℂ ρ`; in every alphabet, including those with fewer than
-`n` letters, the projection of `ch_n(f)` is the ungrouped average
-`(1 / n!) ∑_{π ∈ Sₙ} f(π) p_{ρ(π)}`.
-The trivial character goes to the complete homogeneous symmetric function `h_n` and the sign
-character to the elementary symmetric function `e_n`.
+Projecting $`ch_n` to an alphabet of $`d \ge n` letters gives back the finite-variable
+characteristic. The *cycle-type formula* $`ch_n(f) = \sum_{\rho} (f(\rho) / z_{\rho}) p_{\rho}`
+expands $`ch_n(f)` in the power-sum products $`p_{\rho}` =
+{forward_lean}`TauCeti.stablePsumPart ℂ ρ`; in every alphabet, including those with fewer than $`n`
+letters, the projection of $`ch_n(f)` is the ungrouped average
+$`(1 / n!) \sum_{\pi \in S_n} f(\pi) p_{\rho(\pi)}`. The trivial character goes to the complete
+homogeneous symmetric function $`h_n` and the sign character to the elementary symmetric function
+$`e_n`.
 
-The monomial coordinates of `ch_n(f)` are the pairings `⟨ψ^ν, f⟩` with the permutation characters
-`ψ^ν` of `Sₙ` on the cosets of the Young subgroups `S_ν`, the characters of the Young permutation
-modules `M^ν`. In every alphabet `p_{ρ(π)} = ∑_ν ψ^ν(π) m_ν`, where partitions `ν` with more parts
-than the alphabet has letters contribute nothing, their `m_ν` vanishing there; so the projection
-`(1 / n!) ∑_π f(π) p_{ρ(π)}` of `ch_n(f)` expands as `∑_ν ((1 / n!) ∑_π f(π) ψ^ν(π)) m_ν`, and the
-coefficient `(1 / n!) ∑_π f(π) ψ^ν(π)` is `⟨ψ^ν, f⟩` since `π` and `π⁻¹` fix the same cosets.
-As this holds in every alphabet, `ch_n(f) = ∑_ν ⟨ψ^ν, f⟩ m_ν` as symmetric functions, and the
-pairings are the coordinates of `ch_n(f)` in the monomial basis of the symmetric functions of
-degree `n`. When `f` is the permutation character of a finite `Sₙ`-set `Y`, the pairing
-`⟨ψ^ν, f⟩` is the number `o_ν` of orbits of `S_ν` on `Y`, so that the characteristic of the
-permutation character of `Y` is `∑_ν o_ν m_ν`.
+The monomial coordinates of $`ch_n(f)` are the pairings $`\langle\psi^{\nu}, f\rangle` with the
+permutation characters $`\psi^{\nu}` of $`S_n` on the cosets of the Young subgroups $`S_{\nu}`, the
+characters of the Young permutation modules $`M^{\nu}`. In every alphabet
+$`p_{\rho(\pi)} = \sum_{\nu} \psi^{\nu}(\pi) m_{\nu}`, where partitions $`\nu` with more parts than
+the alphabet has letters contribute nothing, their $`m_{\nu}` vanishing there; so the projection
+$`(1 / n!) \sum_{\pi} f(\pi) p_{\rho(\pi)}` of $`ch_n(f)` expands as
+$`\sum_{\nu} ((1 / n!) \sum_{\pi} f(\pi) \psi^{\nu}(\pi)) m_{\nu}`, and the coefficient
+$`(1 / n!) \sum_{\pi} f(\pi) \psi^{\nu}(\pi)` is $`\langle\psi^{\nu}, f\rangle` since $`\pi` and
+$`\pi^{-1}` fix the same cosets. As this holds in every alphabet,
+$`ch_n(f) = \sum_{\nu} \langle\psi^{\nu}, f\rangle m_{\nu}` as symmetric functions, and the pairings
+are the coordinates of $`ch_n(f)` in the monomial basis of the symmetric functions of degree $`n`.
+When $`f` is the permutation character of a finite $`S_n`-set $`Y`, the pairing
+$`\langle\psi^{\nu}, f\rangle` is the number $`o_{\nu}` of orbits of $`S_{\nu}` on $`Y`, so that the
+characteristic of the permutation character of $`Y` is $`\sum_{\nu} o_{\nu} m_{\nu}`.
 
-The Schur coordinates of `ch_n(f)` are the character pairings `⟨χ^μ, f⟩`, which are the
-multiplicities of the irreducible characters when `f` is a character. Hence `f` is a virtual
-character, an integer combination of characters, exactly when all Schur coordinates of `ch_n(f)`
-are integers: `ch_n` identifies the virtual characters of `Sₙ` with the complex symmetric
-functions of degree `n` having integer Schur coordinates, the `ℤ`-span of the Schur basis.
+The Schur coordinates of $`ch_n(f)` are the character pairings $`\langle\chi^{\mu}, f\rangle`, which
+are the multiplicities of the irreducible characters when $`f` is a character. Hence $`f` is a
+virtual character, an integer combination of characters, exactly when all Schur coordinates of
+$`ch_n(f)` are integers: $`ch_n` identifies the virtual characters of $`S_n` with the complex
+symmetric functions of degree $`n` having integer Schur coordinates, the $`\mathbb{Z}`-span of the
+Schur basis.
 
 ## Main definitions
 
-* `TauCeti.stableFrobeniusCharacteristic n`: the Frobenius characteristic
-  `ClassFunction ℂ (Equiv.Perm (Fin n)) ≃ₗ[ℂ] stableSymmetricSubmodule ℂ n`.
+* {forward_lean}`TauCeti.stableFrobeniusCharacteristic n`: the Frobenius characteristic
+  {forward_lean (ns := TauCeti)}`ClassFunction ℂ (Equiv.Perm (Fin n)) ≃ₗ[ℂ] stableSymmetricSubmodule ℂ n`.
 
 ## Main results
 
-* `TauCeti.stableFrobeniusCharacteristic_spechtCharacter`: `ch_n(χ^μ) = s_μ`, with the inverse
-  form `TauCeti.stableFrobeniusCharacteristic_symm_stableSchur`.
-* `TauCeti.stableSchurBasis_repr_stableFrobeniusCharacteristic`: the Schur coordinates of `ch_n(f)`
-  are the character pairings `⟨χ^μ, f⟩`.
-* `TauCeti.stableSymmetricProj_stableFrobeniusCharacteristic`: in `d ≥ n` variables, `ch_n` is the
-  finite-variable Frobenius characteristic.
-* `TauCeti.stableFrobeniusCharacteristic_eq_sum_stablePsumPart`: the cycle-type formula
-  `ch_n(f) = ∑_ρ (f(ρ) / z_ρ) p_ρ`.
-* `TauCeti.coe_stableSymmetricProj_stableFrobeniusCharacteristic_eq_sum_psumPart`: the ungrouped
-  cycle-type formula, in every alphabet.
-* `TauCeti.stableFrobeniusCharacteristic_trivial`, `TauCeti.stableFrobeniusCharacteristic_sign`:
-  `ch_n(1) = h_n` and `ch_n(sgn) = e_n`, with inverse forms
-  `TauCeti.stableFrobeniusCharacteristic_symm_stableHsymm` and
-  `TauCeti.stableFrobeniusCharacteristic_symm_stableEsymm`.
-* `TauCeti.mem_virtualCharacters_iff_forall_exists_stableSchurBasis_repr_eq_intCast`: a class
-  function is a virtual character exactly when its characteristic has integral Schur coordinates.
-* `TauCeti.stableFrobeniusCharacteristic_eq_sum_stableMsymm`: the monomial expansion
-  `ch_n(f) = ∑_ν ⟨ψ^ν, f⟩ m_ν`, with the coordinate form
-  `TauCeti.stableMsymmBasis_repr_stableFrobeniusCharacteristic`.
-* `TauCeti.stableFrobeniusCharacteristic_ofMulAction`: the characteristic of the permutation
-  character of a finite `Sₙ`-set `Y` is `∑_ν o_ν m_ν`, with `o_ν` the number of orbits of the
-  Young subgroup `S_ν` on `Y`.
+* {forward}`TauCeti.stableFrobeniusCharacteristic_spechtCharacter`: $`ch_n(\chi^{\mu}) = s_{\mu}`,
+  with the inverse form {forward}`TauCeti.stableFrobeniusCharacteristic_symm_stableSchur`.
+* {forward}`TauCeti.stableSchurBasis_repr_stableFrobeniusCharacteristic`: the Schur coordinates of
+  $`ch_n(f)` are the character pairings $`\langle\chi^{\mu}, f\rangle`.
+* {forward}`TauCeti.stableSymmetricProj_stableFrobeniusCharacteristic`: in $`d \ge n` variables,
+  $`ch_n` is the finite-variable Frobenius characteristic.
+* {forward}`TauCeti.stableFrobeniusCharacteristic_eq_sum_stablePsumPart`: the cycle-type formula
+  $`ch_n(f) = \sum_{\rho} (f(\rho) / z_{\rho}) p_{\rho}`.
+* {forward}`TauCeti.coe_stableSymmetricProj_stableFrobeniusCharacteristic_eq_sum_psumPart`: the
+  ungrouped cycle-type formula, in every alphabet.
+* {forward}`TauCeti.stableFrobeniusCharacteristic_trivial`,
+  {forward}`TauCeti.stableFrobeniusCharacteristic_sign`: $`ch_n(1) = h_n` and
+  $`ch_n(\operatorname{sgn}) = e_n`, with inverse forms
+  {forward}`TauCeti.stableFrobeniusCharacteristic_symm_stableHsymm` and
+  {forward}`TauCeti.stableFrobeniusCharacteristic_symm_stableEsymm`.
+* {forward}`TauCeti.mem_virtualCharacters_iff_forall_exists_stableSchurBasis_repr_eq_intCast`: a
+  class function is a virtual character exactly when its characteristic has integral Schur
+  coordinates.
+* {forward}`TauCeti.stableFrobeniusCharacteristic_eq_sum_stableMsymm`: the monomial expansion
+  $`ch_n(f) = \sum_{\nu} \langle\psi^{\nu}, f\rangle m_{\nu}`, with the coordinate form
+  {forward}`TauCeti.stableMsymmBasis_repr_stableFrobeniusCharacteristic`.
+* {forward}`TauCeti.stableFrobeniusCharacteristic_ofMulAction`: the characteristic of the
+  permutation character of a finite $`S_n`-set $`Y` is $`\sum_{\nu} o_{\nu} m_{\nu}`, with
+  $`o_{\nu}` the number of orbits of the Young subgroup $`S_{\nu}` on $`Y`.
 
 ## References
 
-* [I. G. Macdonald, *Symmetric Functions and Hall Polynomials*][macdonald1995], Chapter I,
-  Section 7: the characteristic map `ch : R → Λ`, (7.2) for `ch(f) = ∑_ρ z_ρ⁻¹ f(ρ) p_ρ`, and
-  `ch(χ^λ) = s_λ`, `ch(1) = h_n` and `ch(ε) = e_n`.
+* {cite "macdonald1995"}[I. G. Macdonald, _Symmetric Functions and Hall Polynomials_], Chapter I,
+  Section 7: the characteristic map $`ch : R \to \Lambda`, (7.2) for
+  $`ch(f) = \sum_{\rho} z_{\rho}^{-1} f(\rho) p_{\rho}`, and $`ch(\chi^{\lambda}) = s_{\lambda}`,
+  $`ch(1) = h_n` and $`ch(\varepsilon) = e_n`.
 -/
 
 public section
@@ -98,15 +109,15 @@ open Equiv MvPolynomial
 variable {n : ℕ}
 
 variable (n) in
-/-- **The Frobenius characteristic** `ch_n`: the linear equivalence from the complex class functions
-of `Sₙ` to the symmetric functions of degree `n` sending the character of each complex Specht module
-`S^μ` to the Schur function `s_μ`. -/
+/-- *The Frobenius characteristic* $`ch_n`: the linear equivalence from the complex class functions
+of $`S_n` to the symmetric functions of degree {lean}`n` sending the character of each complex
+Specht module $`S^{\mu}` to the Schur function $`s_{\mu}`. -/
 noncomputable def stableFrobeniusCharacteristic :
     ClassFunction ℂ (Perm (Fin n)) ≃ₗ[ℂ] stableSymmetricSubmodule ℂ n :=
   (spechtCharacterBasis n).equiv (stableSchurBasis ℂ n) (Equiv.refl _)
 
-/-- **The Frobenius characteristic of an irreducible character is its Schur function**,
-`ch_n(χ^μ) = s_μ`. -/
+/-- *The Frobenius characteristic of an irreducible character is its Schur function*,
+$`ch_n(\chi^{\mu}) = s_{\mu}`. -/
 @[simp]
 theorem stableFrobeniusCharacteristic_spechtCharacter (μ : n.Partition) :
     stableFrobeniusCharacteristic n (ClassFunction.ofCharacter (spechtModuleℂ μ).ρ) =
@@ -114,16 +125,17 @@ theorem stableFrobeniusCharacteristic_spechtCharacter (μ : n.Partition) :
   rw [← spechtCharacterBasis_apply, stableFrobeniusCharacteristic, Module.Basis.equiv_apply,
     Equiv.refl_apply, stableSchurBasis_apply]
 
-/-- The inverse of the Frobenius characteristic takes the Schur function `s_μ` to the irreducible
-character `χ^μ`. -/
+/-- The inverse of the Frobenius characteristic takes the Schur function $`s_{\mu}` to the
+irreducible character $`\chi^{\mu}`. -/
 @[simp]
 theorem stableFrobeniusCharacteristic_symm_stableSchur (μ : n.Partition) :
     (stableFrobeniusCharacteristic n).symm (stableSchur ℂ μ) =
       ClassFunction.ofCharacter (spechtModuleℂ μ).ρ := by
   rw [LinearEquiv.symm_apply_eq, stableFrobeniusCharacteristic_spechtCharacter]
 
-/-- **The Schur coordinates of a Frobenius characteristic are character pairings**: the coefficient
-of `s_μ` in `ch_n(f)` is `⟨χ^μ, f⟩`, the multiplicity of `χ^μ` when `f` is a character. -/
+/-- *The Schur coordinates of a Frobenius characteristic are character pairings*: the coefficient of
+$`s_{\mu}` in $`ch_n(f)` is $`\langle\chi^{\mu}, f\rangle`, the multiplicity of $`\chi^{\mu}` when
+{lean}`f` is a character. -/
 @[simp]
 theorem stableSchurBasis_repr_stableFrobeniusCharacteristic (f : ClassFunction ℂ (Perm (Fin n)))
     (μ : n.Partition) :
@@ -135,8 +147,8 @@ theorem stableSchurBasis_repr_stableFrobeniusCharacteristic (f : ClassFunction �
     stableFrobeniusCharacteristic_spechtCharacter, ← stableSchurBasis_apply,
     Module.Basis.repr_self, Finsupp.smul_single_one, Finsupp.univ_sum_single]
 
-/-- **The Schur expansion of a Frobenius characteristic**:
-`ch_n(f) = ∑_μ ⟨χ^μ, f⟩ s_μ`. -/
+/-- *The Schur expansion of a Frobenius characteristic*:
+$`ch_n(f) = \sum_{\mu} \langle\chi^{\mu}, f\rangle s_{\mu}`. -/
 theorem stableFrobeniusCharacteristic_apply (f : ClassFunction ℂ (Perm (Fin n))) :
     stableFrobeniusCharacteristic n f =
       ∑ μ : n.Partition,
@@ -146,8 +158,8 @@ theorem stableFrobeniusCharacteristic_apply (f : ClassFunction ℂ (Perm (Fin n)
   simp only [map_sum, map_smul, spechtCharacterBasis_apply,
     stableFrobeniusCharacteristic_spechtCharacter, spechtCharacterBasis_repr]
 
-/-- **In `d ≥ n` variables the Frobenius characteristic is the finite-variable one**: projecting
-`ch_n(f)` to the alphabet `Fin d` gives `TauCeti.frobeniusCharacteristic (Fin d) n`. -/
+/-- *In $`d \ge n` variables the Frobenius characteristic is the finite-variable one*: projecting
+$`ch_n(f)` to the alphabet {lean}`Fin d` gives {lean}`TauCeti.frobeniusCharacteristic (Fin d) n`. -/
 theorem stableSymmetricProj_stableFrobeniusCharacteristic {d : ℕ} (h : n ≤ d)
     (f : ClassFunction ℂ (Perm (Fin n))) :
     stableSymmetricProj ℂ n d (stableFrobeniusCharacteristic n f) =
@@ -160,10 +172,11 @@ theorem stableSymmetricProj_stableFrobeniusCharacteristic {d : ℕ} (h : n ≤ d
         frobeniusCharacteristic_spechtCharacter]
   exact congr($key f)
 
-/-- **The ungrouped cycle-type formula for the Frobenius characteristic**: in every alphabet
-`Fin d`, the projection of `ch_n(f)` is `(1 / n!) ∑_{π ∈ Sₙ} f(π) p_{ρ(π)}`. Unlike
-`TauCeti.frobeniusCharacteristic_eq_sum_psumPart`, there is no condition on the number of letters:
-in fewer than `n` variables both sides are projections of the same symmetric function. -/
+/-- *The ungrouped cycle-type formula for the Frobenius characteristic*: in every alphabet
+{lean}`Fin d`, the projection of $`ch_n(f)` is $`(1 / n!) \sum_{\pi \in S_n} f(\pi) p_{\rho(\pi)}`.
+Unlike {name}`TauCeti.frobeniusCharacteristic_eq_sum_psumPart`, there is no condition on the number
+of letters: in fewer than {lean}`n` variables both sides are projections of the same symmetric
+function. -/
 theorem coe_stableSymmetricProj_stableFrobeniusCharacteristic_eq_sum_psumPart (d : ℕ)
     (f : ClassFunction ℂ (Perm (Fin n))) :
     (stableSymmetricProj ℂ n d (stableFrobeniusCharacteristic n f) : MvPolynomial (Fin d) ℂ) =
@@ -172,9 +185,10 @@ theorem coe_stableSymmetricProj_stableFrobeniusCharacteristic_eq_sum_psumPart (d
   simp only [stableFrobeniusCharacteristic_apply, map_sum, map_smul, Submodule.coe_sum,
     Submodule.coe_smul, coe_stableSymmetricProj_stableSchur, sum_characterPairing_smul_schurPoly]
 
-/-- **The cycle-type formula for the Frobenius characteristic**, `ch_n(f) = ∑_ρ (f(ρ) / z_ρ) p_ρ`:
-the coefficient of the power-sum product `p_ρ` is the value of `f` on the permutations of cycle
-type `ρ` divided by the order `z_ρ` of their centralizer. -/
+/-- *The cycle-type formula for the Frobenius characteristic*,
+$`ch_n(f) = \sum_{\rho} (f(\rho) / z_{\rho}) p_{\rho}`: the coefficient of the power-sum product
+$`p_{\rho}` is the value of {lean}`f` on the permutations of cycle type $`\rho` divided by the order
+$`z_{\rho}` of their centralizer. -/
 theorem stableFrobeniusCharacteristic_eq_sum_stablePsumPart (f : ClassFunction ℂ (Perm (Fin n))) :
     stableFrobeniusCharacteristic n f =
       ∑ ρ : n.Partition,
@@ -208,8 +222,8 @@ theorem stableFrobeniusCharacteristic_eq_sum_stablePsumPart (f : ClassFunction �
   congr 1
   field_simp
 
-/-- **The Frobenius characteristic of the trivial character is the complete homogeneous symmetric
-function**, `ch_n(1) = h_n`. -/
+/-- *The Frobenius characteristic of the trivial character is the complete homogeneous symmetric
+function*, $`ch_n(1) = h_n`. -/
 @[simp]
 theorem stableFrobeniusCharacteristic_trivial :
     stableFrobeniusCharacteristic n
@@ -223,8 +237,8 @@ theorem stableFrobeniusCharacteristic_trivial :
         spechtChar_indiscrete, Int.cast_one]
   rw [h, stableFrobeniusCharacteristic_spechtCharacter, stableSchur_indiscrete]
 
-/-- **The Frobenius characteristic of the sign character is the elementary symmetric function**,
-`ch_n(sgn) = e_n`. -/
+/-- *The Frobenius characteristic of the sign character is the elementary symmetric function*,
+$`ch_n(\operatorname{sgn}) = e_n`. -/
 @[simp]
 theorem stableFrobeniusCharacteristic_sign :
     stableFrobeniusCharacteristic n
@@ -241,14 +255,14 @@ theorem stableFrobeniusCharacteristic_sign :
   rw [h, stableFrobeniusCharacteristic_spechtCharacter, stableSchur_ones]
 
 /-- The inverse of the Frobenius characteristic takes the complete homogeneous symmetric function
-`h_n` to the trivial character. -/
+$`h_n` to the trivial character. -/
 @[simp]
 theorem stableFrobeniusCharacteristic_symm_stableHsymm :
     (stableFrobeniusCharacteristic n).symm (stableHsymm ℂ n) =
       ClassFunction.ofCharacter (Representation.trivial ℂ (Perm (Fin n)) ℂ) := by
   rw [LinearEquiv.symm_apply_eq, stableFrobeniusCharacteristic_trivial]
 
-/-- The inverse of the Frobenius characteristic takes the elementary symmetric function `e_n` to
+/-- The inverse of the Frobenius characteristic takes the elementary symmetric function $`e_n` to
 the sign character. -/
 @[simp]
 theorem stableFrobeniusCharacteristic_symm_stableEsymm :
@@ -257,20 +271,20 @@ theorem stableFrobeniusCharacteristic_symm_stableEsymm :
         (Representation.ofLinearCharacter (signLinearCharacter ℂ (Fin n))) := by
   rw [LinearEquiv.symm_apply_eq, stableFrobeniusCharacteristic_sign]
 
-/-- The inverse of the Frobenius characteristic in degree `0` takes the unit of the symmetric
-functions to the trivial character of `S₀`. -/
+/-- The inverse of the Frobenius characteristic in degree $`0` takes the unit of the symmetric
+functions to the trivial character of $`S_0`. -/
 @[simp]
 theorem stableFrobeniusCharacteristic_zero_symm_stableSymmetricOne :
     (stableFrobeniusCharacteristic 0).symm (stableSymmetricOne ℂ) =
       ClassFunction.ofCharacter (Representation.trivial ℂ (Perm (Fin 0)) ℂ) := by
   rw [← stableHsymm_zero, stableFrobeniusCharacteristic_symm_stableHsymm]
 
-/-- **The virtual characters are the class functions with integral Schur coordinates**: a class
-function `f` of `Sₙ` is an integer combination of characters exactly when every Schur coordinate
-`⟨χ^μ, f⟩` of its Frobenius characteristic is an integer. The virtual characters form a sublattice
-of the integer-valued class functions, which can be proper: for `n = 2` the class function with
-values `1` at the identity and `0` at the transposition is integer-valued, but its Schur coordinates
-are `1 / 2`. -/
+/-- *The virtual characters are the class functions with integral Schur coordinates*: a class
+function {lean}`f` of $`S_n` is an integer combination of characters exactly when every Schur
+coordinate $`\langle\chi^{\mu}, f\rangle` of its Frobenius characteristic is an integer. The virtual
+characters form a sublattice of the integer-valued class functions, which can be proper: for
+$`n = 2` the class function with values $`1` at the identity and $`0` at the transposition is
+integer-valued, but its Schur coordinates are $`1 / 2`. -/
 theorem mem_virtualCharacters_iff_forall_exists_stableSchurBasis_repr_eq_intCast
     (f : ClassFunction ℂ (Perm (Fin n))) :
     (f : Perm (Fin n) → ℂ) ∈ virtualCharacters ℂ (Perm (Fin n)) ↔
@@ -295,9 +309,10 @@ theorem mem_virtualCharacters_iff_forall_exists_stableSchurBasis_repr_eq_intCast
 
 /-! ### The monomial expansion and permutation characters -/
 
-/-- **The monomial expansion of a Frobenius characteristic**: `ch_n(f) = ∑_ν ⟨ψ^ν, f⟩ m_ν`, where
-`ψ^ν` is the permutation character of `Sₙ` on the cosets of the Young subgroup `S_ν`, the character
-of the Young permutation module `M^ν`. -/
+/-- *The monomial expansion of a Frobenius characteristic*:
+$`ch_n(f) = \sum_{\nu} \langle\psi^{\nu}, f\rangle m_{\nu}`, where $`\psi^{\nu}` is the permutation
+character of $`S_n` on the cosets of the Young subgroup $`S_{\nu}`, the character of the Young
+permutation module $`M^{\nu}`. -/
 theorem stableFrobeniusCharacteristic_eq_sum_stableMsymm (f : ClassFunction ℂ (Perm (Fin n))) :
     stableFrobeniusCharacteristic n f =
       ∑ ν : n.Partition,
@@ -334,9 +349,10 @@ theorem stableFrobeniusCharacteristic_eq_sum_stableMsymm (f : ClassFunction ℂ 
   refine Finset.sum_congr rfl fun ν _ => Finset.sum_congr rfl fun π _ => ?_
   rw [mul_comm (f.val π)]
 
-/-- **The monomial coordinates of a Frobenius characteristic are pairings with permutation
-characters**: the coefficient of `m_ν` in `ch_n(f)` is `⟨ψ^ν, f⟩`, where `ψ^ν` is the permutation
-character of `Sₙ` on the cosets of the Young subgroup `S_ν`. -/
+/-- *The monomial coordinates of a Frobenius characteristic are pairings with permutation
+characters*: the coefficient of $`m_{\nu}` in $`ch_n(f)` is $`\langle\psi^{\nu}, f\rangle`, where
+$`\psi^{\nu}` is the permutation character of $`S_n` on the cosets of the Young subgroup $`S_{\nu}`.
+-/
 @[simp]
 theorem stableMsymmBasis_repr_stableFrobeniusCharacteristic (f : ClassFunction ℂ (Perm (Fin n)))
     (ν : n.Partition) :
@@ -347,9 +363,10 @@ theorem stableMsymmBasis_repr_stableFrobeniusCharacteristic (f : ClassFunction �
   simp [stableFrobeniusCharacteristic_eq_sum_stableMsymm, ← stableMsymmBasis_apply,
     Finsupp.single_apply]
 
-/-- **The Frobenius characteristic of a permutation character**: for a finite set `Y` on which
-`Sₙ` acts, the characteristic of the permutation character `π ↦ #{y ∈ Y | π • y = y}` is
-`∑_ν o_ν m_ν`, where `o_ν` is the number of orbits of the Young subgroup `S_ν` on `Y`. -/
+/-- *The Frobenius characteristic of a permutation character*: for a finite set {lean}`Y` on which
+$`S_n` acts, the characteristic of the permutation character
+$`\pi \mapsto \#\{y \in Y \mid \pi \cdot y = y\}` is $`\sum_{\nu} o_{\nu} m_{\nu}`, where $`o_{\nu}`
+is the number of orbits of the Young subgroup $`S_{\nu}` on {lean}`Y`. -/
 theorem stableFrobeniusCharacteristic_ofMulAction (Y : Type*) [MulAction (Perm (Fin n)) Y]
     [Finite Y] :
     stableFrobeniusCharacteristic n

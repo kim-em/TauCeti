@@ -7,36 +7,50 @@ module
 
 public import TauCeti.RepresentationTheory.WeilDeligne.Local.Extension
 public import TauCeti.RepresentationTheory.WeilDeligne.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction of local Weil–Deligne parameters: functoriality and the operations
 
-Let `L/K` be a finite extension of nonarchimedean local fields embedded by `ι`, and
-`TauCeti.LocalWeilDeligneParameter.restrict ι` the restriction of local Weil–Deligne parameters
-of `K` to `L` along the Weil transfer. This file gives the local forms of the functoriality of
-the raw restriction (`TauCeti.WeilDeligneParameter.Hom.restrict`) and of its compatibility with
-the operations on raw parameters (`TauCeti.WeilDeligneParameter.restrict_prod` and its siblings):
-the restriction to `L` of a direct sum, dual, twist, tensor product, determinant, rank-one
-parameter or `Sp(n)` of `K` is the same operation applied to the restrictions, with the
-characters composed with the Weil transfer and `q_K` replaced by `q_L`.
+Let $`L/K` be a finite extension of nonarchimedean local fields embedded by $`\iota`, and
+{name}`TauCeti.LocalWeilDeligneParameter.restrict` (at $`\iota`) the restriction of local
+Weil–Deligne parameters of $`K` to $`L` along the Weil transfer. This file gives the local forms
+of the functoriality of the raw restriction ({name}`TauCeti.WeilDeligneParameter.Hom.restrict`)
+and of its compatibility with the operations on raw parameters
+({name}`TauCeti.WeilDeligneParameter.restrict_prod` and its siblings): the restriction to $`L` of
+a direct sum, dual, twist, tensor product, determinant, rank-one parameter or
+$`\operatorname{Sp}(n)` of $`K` is the same operation applied to the restrictions, with the
+characters composed with the Weil transfer and $`q_K` replaced by $`q_L`.
 
 ## Main definitions
 
-* `TauCeti.LocalWeilDeligneParameter.restrictHom`,
-  `TauCeti.LocalWeilDeligneParameter.restrictIso`: restriction of morphisms and isomorphisms of
-  local parameters.
+* {forward}`TauCeti.LocalWeilDeligneParameter.restrictHom`,
+  {forward}`TauCeti.LocalWeilDeligneParameter.restrictIso`: restriction of morphisms and
+  isomorphisms of local parameters.
 
 ## Main results
 
-* `TauCeti.LocalWeilDeligneParameter.restrictHom_id`, `restrictHom_comp`, `restrictIso_refl`,
-  `restrictIso_trans`, `restrictIso_symm`: restriction is functorial.
-* `TauCeti.LocalWeilDeligneParameter.restrict_prod`, `restrict_dual`, `restrict_twist`,
-  `restrict_tensor`, `restrict_det`, `detChar_restrict`, `restrict_ofCharacter`,
-  `restrict_special`: restriction commutes with the operations.
+* {forward}`TauCeti.LocalWeilDeligneParameter.restrictHom_id`,
+  {forward (full := TauCeti.LocalWeilDeligneParameter.restrictHom_comp)}`restrictHom_comp`,
+  {forward (full := TauCeti.LocalWeilDeligneParameter.restrictIso_refl)}`restrictIso_refl`,
+  {forward (full := TauCeti.LocalWeilDeligneParameter.restrictIso_trans)}`restrictIso_trans`,
+  {forward (full := TauCeti.LocalWeilDeligneParameter.restrictIso_symm)}`restrictIso_symm`:
+  restriction is functorial.
+* {forward}`TauCeti.LocalWeilDeligneParameter.restrict_prod`,
+  {forward (full := TauCeti.LocalWeilDeligneParameter.restrict_dual)}`restrict_dual`,
+  {forward (full := TauCeti.LocalWeilDeligneParameter.restrict_twist)}`restrict_twist`,
+  {forward (full := TauCeti.LocalWeilDeligneParameter.restrict_tensor)}`restrict_tensor`,
+  {forward (full := TauCeti.LocalWeilDeligneParameter.restrict_det)}`restrict_det`,
+  {forward (full := TauCeti.LocalWeilDeligneParameter.detChar_restrict)}`detChar_restrict`,
+  {forward (full := TauCeti.LocalWeilDeligneParameter.restrict_ofCharacter)}`restrict_ofCharacter`,
+  {forward (full := TauCeti.LocalWeilDeligneParameter.restrict_special)}`restrict_special`:
+  restriction commutes with the operations.
 
 ## References
 
-* P. Deligne, *Les constantes des équations fonctionnelles des fonctions L*, in *Modular functions
+* P. Deligne, _Les constantes des équations fonctionnelles des fonctions L_, in *Modular functions
   of one variable II*, Lecture Notes in Math. 349 (1973), §8.4.1, p. 568.
 -/
 
@@ -65,7 +79,8 @@ section Functoriality
 variable {D₁ : LocalWeilDeligneParameter K E V} {D₂ : LocalWeilDeligneParameter K E V'}
   {D₃ : LocalWeilDeligneParameter K E V''}
 
-/-- The restriction to `L` of a morphism of local parameters of `K`: the same linear map. -/
+/-- The restriction to {lean}`L` of a morphism of local parameters of {lean}`K`: the same linear
+map. -/
 def restrictHom (g : WeilDeligneParameter.Hom D₁ D₂) :
     WeilDeligneParameter.Hom (restrict ι D₁) (restrict ι D₂) where
   toLinearMap := g.toLinearMap
@@ -94,7 +109,7 @@ theorem restrictHom_comp (g : WeilDeligneParameter.Hom D₂ D₃)
   ext1
   simp
 
-/-- The restriction to `L` of an isomorphism of local parameters of `K`: the same linear
+/-- The restriction to {lean}`L` of an isomorphism of local parameters of {lean}`K`: the same linear
 equivalence. -/
 def restrictIso (g : WeilDeligneParameter.Iso D₁ D₂) :
     WeilDeligneParameter.Iso (restrict ι D₁) (restrict ι D₂) where
@@ -132,8 +147,8 @@ end Functoriality
 
 /-! ### The operations -/
 
-/-- The restriction of the rank-one parameter of `χ` is the rank-one parameter of
-`χ ∘ weilTransfer`. -/
+/-- The restriction of the rank-one parameter of {lean}`χ` is the rank-one parameter of
+{lean}`χ.comp (weilTransfer K L ι)`. -/
 @[simp]
 theorem restrict_ofCharacter (χ : WeilGroup K →* Eˣ) (hχ : IsOpen (χ.ker : Set (WeilGroup K))) :
     restrict ι (ofCharacter (weilDegree K) (Nat.card 𝓀[K]) χ hχ) =
@@ -161,8 +176,8 @@ theorem detChar_restrict (D : LocalWeilDeligneParameter K E V) :
   ext w
   simp
 
-/-- Restriction commutes with twists: the twist by `χ` restricts to the twist by
-`χ ∘ weilTransfer`. -/
+/-- Restriction commutes with twists: the twist by {lean}`χ` restricts to the twist by
+{lean}`χ.comp (weilTransfer K L ι)`. -/
 @[simp]
 theorem restrict_twist (D : LocalWeilDeligneParameter K E V) (χ : WeilGroup K →* Eˣ)
     (hχ : IsOpen (χ.ker : Set (WeilGroup K))) :
@@ -184,7 +199,8 @@ theorem restrict_det (D : LocalWeilDeligneParameter K E V) :
     restrict ι D.det = (restrict ι D).det := by
   ext w <;> simp
 
-/-- The restriction of `Sp(n)` of `K` is `Sp(n)` of `L`. -/
+/-- The restriction of $`\operatorname{Sp}(n)` ({name}`WeilDeligneParameter.special`) of
+{lean}`K` is $`\operatorname{Sp}(n)` of {lean}`L`. -/
 @[simp]
 theorem restrict_special (hq : (Nat.card 𝓀[K] : E) ≠ 0) (hq' : (Nat.card 𝓀[L] : E) ≠ 0)
     (n : ℕ) :

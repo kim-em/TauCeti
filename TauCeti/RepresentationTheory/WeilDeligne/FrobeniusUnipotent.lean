@@ -12,6 +12,8 @@ import TauCeti.LinearAlgebra.JordanChevalley.Functoriality
 import TauCeti.RepresentationTheory.WeilDeligne.FiniteInertia
 import TauCeti.RingTheory.Nilpotent.UnipotentRoot
 
+set_option doc.verso true
+
 /-!
 # The unipotent factor of Weil–Deligne Frobenius
 
@@ -22,8 +24,8 @@ commutes with the monodromy, so removing it preserves the arithmetic conjugation
 
 ## References
 
-* P. Deligne, *Les constantes des équations fonctionnelles des fonctions L*, in
-  *Modular functions of one variable II*, Lecture Notes in Math. 349 (1973), §§8.5–8.6.
+* P. Deligne, _Les constantes des équations fonctionnelles des fonctions L_, in
+  _Modular functions of one variable II_, Lecture Notes in Math. 349 (1973), §§8.5–8.6.
 -/
 
 public section

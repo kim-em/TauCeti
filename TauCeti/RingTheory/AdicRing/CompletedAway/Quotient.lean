@@ -7,25 +7,30 @@ module
 
 public import TauCeti.RingTheory.AdicRing.CompletedAway.Map
 public import TauCeti.RingTheory.AdicRing.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completed localisations of quotients
 
-For a noetherian adic ring `A`, an ideal `𝔞` and the quotient `A ⧸ 𝔞` with its quotient topology,
-the map `A_{f} → (A ⧸ 𝔞)_{f}` induced by the quotient map (`TauCeti.AdicRing.CompletedAway.map`)
-is surjective with kernel `𝔞 A_{f}`: completed localisation commutes with passing to a quotient.
-The quotient `A_{f} ⧸ 𝔞 A_{f}` of the noetherian complete ring `A_{f}` is again complete, so it has
-the universal property of `(A ⧸ 𝔞)_{f}`. Hence the closed formal subscheme `Spf (A ⧸ 𝔞)` of
-`Spf A` is cut out on each basic open set `D(f)` by `𝔞`.
+For a noetherian adic ring $`A`, an ideal $`\mathfrak{a}` and the quotient $`A / \mathfrak{a}` with
+its quotient topology, the map $`A_f \to (A / \mathfrak{a})_f` induced by the quotient map
+({name}`TauCeti.AdicRing.CompletedAway.map`) is surjective with kernel $`\mathfrak{a} A_f`:
+completed localisation commutes with passing to a quotient. The quotient $`A_f / \mathfrak{a} A_f`
+of the noetherian complete ring $`A_f` is again complete, so it has the universal property of
+$`(A / \mathfrak{a})_f`. Hence the closed formal subscheme $`\operatorname{Spf}(A / \mathfrak{a})`
+of $`\operatorname{Spf} A` is cut out on each basic open set $`D(f)` by $`\mathfrak{a}`.
 
 ## Main results
 
-* `TauCeti.AdicRing.CompletedAway.map_quotientMk_surjective`: `A_{f} → (A ⧸ 𝔞)_{f}` is surjective.
-* `TauCeti.AdicRing.CompletedAway.ker_map_quotientMk`: its kernel is `𝔞 A_{f}`.
+* {forward}`TauCeti.AdicRing.CompletedAway.map_quotientMk_surjective`:
+  $`A_f \to (A / \mathfrak{a})_f` is surjective.
+* {forward}`TauCeti.AdicRing.CompletedAway.ker_map_quotientMk`: its kernel is $`\mathfrak{a} A_f`.
 
 ## References
 
-* A. Grothendieck and J. Dieudonné, *Éléments de géométrie algébrique I*, Ch. 0, (7.3.5),
+* A. Grothendieck and J. Dieudonné, _Éléments de géométrie algébrique I_, Ch. 0, (7.3.5),
   (7.6.13) and (7.6.15), and Ch. I, (10.14.1).
 -/
 
@@ -42,8 +47,8 @@ variable (𝔞 : Ideal A) (f : A)
 /-- The ideal `𝔞 A_{f}` of the completed localisation. -/
 local notation "𝔞'" => 𝔞.map (algebraMap A (CompletedAway A f))
 
-/-- The quotient `A_{f} ⧸ 𝔞 A_{f}`, with its quotient topology and the induced additive
-uniformity: a complete Hausdorff linearly topologised ring, since `A_{f}` is noetherian. -/
+/-- The quotient $`A_f / \mathfrak{a} A_f`, with its quotient topology and the induced additive
+uniformity: a complete Hausdorff linearly topologised ring, since $`A_f` is noetherian. -/
 private noncomputable abbrev quotientUniformSpace : UniformSpace (CompletedAway A f ⧸ 𝔞') :=
   IsTopologicalAddGroup.rightUniformSpace _
 
@@ -52,7 +57,7 @@ attribute [local instance] quotientUniformSpace
 private instance : IsUniformAddGroup (CompletedAway A f ⧸ 𝔞') :=
   isUniformAddGroup_of_addCommGroup
 
-/-- The map `A ⧸ 𝔞 → A_{f} ⧸ 𝔞 A_{f}` induced by `A → A_{f}`. -/
+/-- The map $`A / \mathfrak{a} \to A_f / \mathfrak{a} A_f` induced by $`A \to A_f`. -/
 private noncomputable def quotientToQuotient : A ⧸ 𝔞 →+* CompletedAway A f ⧸ 𝔞' :=
   Ideal.quotientMap _ (algebraMap A (CompletedAway A f)) Ideal.le_comap_map
 
@@ -71,14 +76,16 @@ private theorem continuous_quotientToQuotient : Continuous (quotientToQuotient �
 
 variable [IsNoetherianRing A]
 
-/-- The inverse `(A ⧸ 𝔞)_{f} → A_{f} ⧸ 𝔞 A_{f}`, from the universal property of `(A ⧸ 𝔞)_{f}`. -/
+/-- The inverse $`(A / \mathfrak{a})_f \to A_f / \mathfrak{a} A_f`, from the universal property of
+$`(A / \mathfrak{a})_f`. -/
 private noncomputable def inverse :
     CompletedAway (A ⧸ 𝔞) (Ideal.Quotient.mk 𝔞 f) →+* CompletedAway A f ⧸ 𝔞' :=
   lift (quotientToQuotient 𝔞 f) (continuous_quotientToQuotient 𝔞 f) <| by
     rw [quotientToQuotient_mk]
     exact (isUnit_algebraMap_self A f).map _
 
-/-- The map `A_{f} ⧸ 𝔞 A_{f} → (A ⧸ 𝔞)_{f}` induced by `map (Ideal.Quotient.mk 𝔞)`. -/
+/-- The map $`A_f / \mathfrak{a} A_f \to (A / \mathfrak{a})_f` induced by
+{lean}`map (Ideal.Quotient.mk 𝔞)`. -/
 private noncomputable def forward :
     CompletedAway A f ⧸ 𝔞' →+* CompletedAway (A ⧸ 𝔞) (Ideal.Quotient.mk 𝔞 f) :=
   Ideal.Quotient.lift _ (map _ (QuotientRing.isOpenQuotientMap_mk 𝔞).continuous f) <| by
@@ -114,8 +121,8 @@ private theorem forward_comp_inverse :
   -- Keep `Ideal.Quotient.mk 𝔞' (algebraMap _ _ a)` unfolded so that `forward_mk` applies.
   simp [inverse, quotientToQuotient_mk, forward_mk, -Ideal.Quotient.mk_algebraMap]
 
-/-- **Completed localisation commutes with quotients.** For a noetherian adic ring `A` and an ideal
-`𝔞`, the map `A_{f} → (A ⧸ 𝔞)_{f}` is surjective. -/
+/-- *Completed localisation commutes with quotients.* For a noetherian adic ring {lean}`A` and an
+ideal {lean}`𝔞`, the map $`A_f \to (A / \mathfrak{a})_f` is surjective. -/
 theorem map_quotientMk_surjective :
     Function.Surjective (map _ (QuotientRing.isOpenQuotientMap_mk 𝔞).continuous f) := by
   intro y
@@ -124,8 +131,8 @@ theorem map_quotientMk_surjective :
   rw [← forward_mk, hx]
   exact congr($(forward_comp_inverse 𝔞 f) y)
 
-/-- **Completed localisation commutes with quotients.** For a noetherian adic ring `A` and an ideal
-`𝔞`, the kernel of the map `A_{f} → (A ⧸ 𝔞)_{f}` is `𝔞 A_{f}`. -/
+/-- *Completed localisation commutes with quotients.* For a noetherian adic ring {lean}`A` and an
+ideal {lean}`𝔞`, the kernel of the map $`A_f \to (A / \mathfrak{a})_f` is $`\mathfrak{a} A_f`. -/
 theorem ker_map_quotientMk :
     RingHom.ker (map _ (QuotientRing.isOpenQuotientMap_mk 𝔞).continuous f) = 𝔞' := by
   refine le_antisymm (fun x hx ↦ ?_) fun x hx ↦ ?_

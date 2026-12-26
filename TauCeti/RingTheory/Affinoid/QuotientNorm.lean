@@ -9,38 +9,44 @@ public import TauCeti.Analysis.Normed.Ring.Quotient.Basic
 public import TauCeti.RingTheory.Affinoid.Continuity
 public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.ClosedIdeal
 public import Mathlib.Topology.Algebra.Algebra.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quotient norms and the topology of affinoid algebras
 
-A Tate presentation `π : K⟨X₁, …, Xₙ⟩ → A` of an affinoid algebra gives the residue algebra
-`K⟨X₁, …, Xₙ⟩ ⧸ ker π` its quotient Gauss norm, a complete ultrametric algebra norm (the
-instances are assembled in `TauCeti.RingTheory.MvPowerSeries.TateAlgebra.ClosedIdeal`). This file
-proves that the resulting topology does not depend on the presentation, and more generally that
-the topology of an affinoid algebra carrying any complete ultrametric algebra norm is determined
-by its algebra structure.
+A Tate presentation $`\pi : K\langle X_1, \ldots, X_n\rangle \to A` of an affinoid algebra gives the
+residue algebra $`K\langle X_1, \ldots, X_n\rangle / \ker \pi` its quotient Gauss norm, a complete
+ultrametric algebra norm (the instances are assembled in
+{module}`TauCeti.RingTheory.MvPowerSeries.TateAlgebra.ClosedIdeal`). This file proves that the
+resulting topology does not depend on the presentation, and more generally that the topology of an
+affinoid algebra carrying any complete ultrametric algebra norm is determined by its algebra
+structure.
 
-All statements follow from automatic continuity, `TauCeti.IsAffinoidAlgebra.continuous_algHom`,
-and the Banach open mapping theorem. Equivalent norms need not be equal or isometric.
+All statements follow from automatic continuity,
+{name}`TauCeti.IsAffinoidAlgebra.continuous_algHom`, and the Banach open mapping theorem. Equivalent
+norms need not be equal or isometric.
 
 ## Main results
 
-* `TauCeti.IsAffinoidAlgebra.isOpenQuotientMap`: a surjective algebra homomorphism from a
+* {forward}`TauCeti.IsAffinoidAlgebra.isOpenQuotientMap`: a surjective algebra homomorphism from a
   noetherian ultrametric Banach algebra onto a completely normed affinoid algebra is an open
   quotient map, so the target carries the quotient topology.
-* `TauCeti.IsAffinoidAlgebra.quotientKerContinuousAlgEquiv`: for such a surjection `f : A → B`,
-  the first isomorphism theorem `A ⧸ ker f ≃ B` is a homeomorphism.
-* `TauCeti.IsAffinoidAlgebra.presentationContinuousAlgEquiv`: two Tate presentations of the same
-  algebra give homeomorphic residue algebras for their quotient Gauss norms.
-* `TauCeti.IsAffinoidAlgebra.residueNormedCommRing`: every affinoid algebra carries a complete
-  ultrametric algebra norm, transported from the residue algebra of a chosen Tate presentation.
-* `TauCeti.IsAffinoidAlgebra.algHom_ext_of_denseRange`: two `K`-algebra homomorphisms from a
-  noetherian ultrametric Banach algebra into an affinoid algebra (with no chosen norm) agreeing on
+* {forward}`TauCeti.IsAffinoidAlgebra.quotientKerContinuousAlgEquiv`: for such a surjection
+  $`f : A \to B`, the first isomorphism theorem $`A / \ker f \simeq B` is a homeomorphism.
+* {forward}`TauCeti.IsAffinoidAlgebra.presentationContinuousAlgEquiv`: two Tate presentations of the
+  same algebra give homeomorphic residue algebras for their quotient Gauss norms.
+* {forward}`TauCeti.IsAffinoidAlgebra.residueNormedCommRing`: every affinoid algebra carries a
+  complete ultrametric algebra norm, transported from the residue algebra of a chosen Tate
+  presentation.
+* {forward}`TauCeti.IsAffinoidAlgebra.algHom_ext_of_denseRange`: two $`K`-algebra homomorphisms from
+  a noetherian ultrametric Banach algebra into an affinoid algebra (with no chosen norm) agreeing on
   a map with dense range are equal.
 
 ## References
 
-* [Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*][bosch-guntzer-remmert],
+* {cite "bosch-guntzer-remmert"}[Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_],
   §§2.8.1 and 6.1.3.
 -/
 
@@ -66,16 +72,16 @@ theorem isOpenQuotientMap (hB : IsAffinoidAlgebra K B) (f : A →ₐ[K] B)
   let g : A →L[K] B := ⟨f.toLinearMap, hB.continuous_algHom f⟩
   ⟨hf, g.continuous, g.isOpenMap hf⟩
 
-/-- For a surjective algebra homomorphism `f` from a noetherian ultrametric Banach algebra onto a
-completely normed affinoid algebra, the algebraic first isomorphism theorem `A ⧸ ker f ≃ B` is a
-homeomorphism for the quotient topology on `A ⧸ ker f`. This is
-`ContinuousAlgHom.quotientKerEquivOfSurjective` applied to `f`, which is automatically
+/-- For a surjective algebra homomorphism {lean}`f` from a noetherian ultrametric Banach algebra
+onto a completely normed affinoid algebra, the algebraic first isomorphism theorem
+$`A / \ker f \simeq B` is a homeomorphism for the quotient topology on $`A / \ker f`. This is
+{name}`ContinuousAlgHom.quotientKerEquivOfSurjective` applied to {lean}`f`, which is automatically
 continuous. -/
 noncomputable def quotientKerContinuousAlgEquiv (hB : IsAffinoidAlgebra K B) (f : A →ₐ[K] B)
     (hf : Function.Surjective f) : (A ⧸ RingHom.ker (f : A →+* B)) ≃A[K] B :=
   ContinuousAlgHom.quotientKerEquivOfSurjective ⟨f, hB.continuous_algHom f⟩ hf
 
-/-- The first isomorphism theorem sends the class of `a` to `f a`. -/
+/-- The first isomorphism theorem sends the class of {lean}`a` to {lean}`f a`. -/
 @[simp]
 theorem quotientKerContinuousAlgEquiv_mk (hB : IsAffinoidAlgebra K B) (f : A →ₐ[K] B)
     (hf : Function.Surjective f) (a : A) :
@@ -96,7 +102,7 @@ section Presentation
 
 local notation "Tate " σ:max => IsRestricted.subring (R := K) (fun _ : σ ↦ 1)
 
-/-- **Independence of presentation.** Two Tate presentations of the same algebra give residue
+/-- *Independence of presentation.* Two Tate presentations of the same algebra give residue
 algebras whose quotient Gauss norms define the same topology: the canonical algebra isomorphism
 between them, compatible with both presentations, is a homeomorphism. -/
 noncomputable def presentationContinuousAlgEquiv {σ τ : Type*} [Finite σ] [Finite τ]
@@ -127,8 +133,9 @@ section ResidueNorm
 
 variable {D : Type*} [CommRing D] [Algebra K D] (hD : IsAffinoidAlgebra K D)
 
-/-- The isomorphism of an affinoid algebra `D` with the residue algebra `K⟨X₁, …, Xₙ⟩ ⧸ ker π`
-of a chosen Tate presentation `π : K⟨X₁, …, Xₙ⟩ → D`. -/
+/-- The isomorphism of an affinoid algebra {lean}`D` with the residue algebra
+$`K\langle X_1, \ldots, X_n\rangle / \ker \pi` of a chosen Tate presentation
+$`\pi : K\langle X_1, \ldots, X_n\rangle \to D`. -/
 noncomputable def residueAlgEquiv :
     D ≃ₐ[K] IsRestricted.subring (R := K)
         (fun _ : Fin ((isAffinoidAlgebra_iff K D).mp hD).choose ↦ 1) ⧸
@@ -136,24 +143,26 @@ noncomputable def residueAlgEquiv :
   (Ideal.quotientKerAlgEquivOfSurjective
     ((isAffinoidAlgebra_iff K D).mp hD).choose_spec.choose_spec).symm
 
-/-- **The residue norm on an affinoid algebra.** The norm `‖x‖ = ‖residueAlgEquiv hD x‖` on `D`,
-transported from the quotient Gauss norm of a chosen Tate presentation. It is a complete
-ultrametric `K`-algebra norm (`TauCeti.IsAffinoidAlgebra.residueNormedAlgebra`,
-`TauCeti.IsAffinoidAlgebra.isUltrametricDist_residueNormedCommRing`,
-`TauCeti.IsAffinoidAlgebra.completeSpace_residueNormedCommRing`). It is not an instance, since it
-depends on the chosen presentation; all such norms define the same topology
-(`TauCeti.IsAffinoidAlgebra.toContinuousAlgEquiv`). -/
+/-- *The residue norm on an affinoid algebra.* The norm $`\|x\| = \|e(x)\|` with $`e` the
+equivalence {lean}`residueAlgEquiv hD` on {lean}`D`, transported from the quotient Gauss norm of a
+chosen Tate presentation. It is a complete ultrametric {lean}`K`-algebra norm
+({forward}`TauCeti.IsAffinoidAlgebra.residueNormedAlgebra`,
+{forward}`TauCeti.IsAffinoidAlgebra.isUltrametricDist_residueNormedCommRing`,
+{forward}`TauCeti.IsAffinoidAlgebra.completeSpace_residueNormedCommRing`). It is not an instance,
+since it depends on the chosen presentation; all such norms define the same topology
+({name}`TauCeti.IsAffinoidAlgebra.toContinuousAlgEquiv`). -/
 noncomputable abbrev residueNormedCommRing : NormedCommRing D :=
   NormedCommRing.induced D _ hD.residueAlgEquiv hD.residueAlgEquiv.injective
 
-/-- The residue norm `TauCeti.IsAffinoidAlgebra.residueNormedCommRing` is a `K`-algebra norm. -/
+/-- The residue norm {name}`TauCeti.IsAffinoidAlgebra.residueNormedCommRing` is a {lean}`K`-algebra
+norm. -/
 noncomputable abbrev residueNormedAlgebra :
     letI := hD.residueNormedCommRing
     NormedAlgebra K D :=
   letI := hD.residueNormedCommRing
   NormedAlgebra.induced K D _ hD.residueAlgEquiv
 
-/-- `TauCeti.IsAffinoidAlgebra.residueAlgEquiv` preserves the residue norm. -/
+/-- {name}`TauCeti.IsAffinoidAlgebra.residueAlgEquiv` preserves the residue norm. -/
 theorem norm_residueAlgEquiv (x : D) :
     letI := hD.residueNormedCommRing
     ‖residueAlgEquiv hD x‖ = ‖x‖ :=
@@ -180,9 +189,9 @@ theorem completeSpace_residueNormedCommRing :
   e.completeSpace_iff.mpr inferInstance
 
 include hD in
-/-- Two `K`-algebra homomorphisms from a noetherian ultrametric Banach algebra into an affinoid
-algebra (with no norm or continuity assumed on the target) that agree on a map with dense range are
-equal. -/
+/-- Two {lean}`K`-algebra homomorphisms from a noetherian ultrametric Banach algebra into an
+affinoid algebra (with no norm or continuity assumed on the target) that agree on a map with dense
+range are equal. -/
 theorem algHom_ext_of_denseRange [IsNoetherianRing A] {ι : Type*} {g : ι → A} (hg : DenseRange g)
     {Φ₁ Φ₂ : A →ₐ[K] D} (h : ∀ i, Φ₁ (g i) = Φ₂ (g i)) : Φ₁ = Φ₂ := by
   let := hD.residueNormedCommRing

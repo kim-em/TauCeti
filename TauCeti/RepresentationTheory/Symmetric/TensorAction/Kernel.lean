@@ -7,35 +7,39 @@ module
 
 public import TauCeti.RepresentationTheory.Symmetric.SignedMurphy
 public import TauCeti.RepresentationTheory.Symmetric.TensorAction.Faithful
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Signed Murphy elements in the kernel of the place action
 
-The group algebra `R[𝔖_n]` acts on the tensor space `(R^d)^{⊗n}` by permuting the tensor places.
-Härterich's lemma identifies the kernel of this action, over every commutative ring `R`, with the
-span of Murphy's signed elements `y_st` (`TauCeti.signedMurphyElement`) whose common shape has
-first row longer than `d`. This file proves that these elements do lie in the kernel.
+The group algebra $`R[\mathfrak{S}_n]` acts on the tensor space $`(R^d)^{\otimes n}` by permuting
+the tensor places. Härterich's lemma identifies the kernel of this action, over every commutative
+ring $`R`, with the span of Murphy's signed elements $`y_{st}` ({name}`TauCeti.signedMurphyElement`)
+whose common shape has first row longer than $`d`. This file proves that these elements do lie in
+the kernel.
 
-The reason is the pigeonhole principle. The element `y_st = d(s)⁻¹ y_μ d(t)` factors through the
-signed sum `y_μ` over the row group of the row-reading tableau, which contains every transposition
-of the `μ₁` places in its first row. When `μ₁ > d`, every basis tensor `v_I` repeats a letter at
-two of those places, so the transposition of those places fixes `v_I`; it pairs off the terms of
-`y_μ v_I` with opposite signs. This argument is
-`TauCeti.permTensorActionAlgHom_subgroupCharSum_sign_eq_zero`, and works over every commutative
-ring, with no assumption that `2` is a nonzerodivisor.
+The reason is the pigeonhole principle. The element $`y_{st} = d(s)^{-1} y_{\mu} d(t)` factors
+through the signed sum $`y_{\mu}` over the row group of the row-reading tableau, which contains
+every transposition of the $`\mu_1` places in its first row. When $`\mu_1 > d`, every basis tensor
+$`v_I` repeats a letter at two of those places, so the transposition of those places fixes $`v_I`;
+it pairs off the terms of $`y_{\mu} v_I` with opposite signs. This argument is
+{name}`TauCeti.permTensorActionAlgHom_subgroupCharSum_sign_eq_zero`, and works over every
+commutative ring, with no assumption that $`2` is a nonzerodivisor.
 
 ## Main results
 
-* `TauCeti.permTensorActionAlgHom_signedMurphyElement_eq_zero`: if the first row of `μ` is longer
-  than `d`, then `y_st` acts by zero on `(R^d)^{⊗n}`.
-* `TauCeti.span_signedMurphyElement_le_ker_permTensorActionAlgHom`: the span of these signed
-  Murphy elements lies in the kernel of the place action.
+* {forward}`TauCeti.permTensorActionAlgHom_signedMurphyElement_eq_zero`: if the first row of $`\mu`
+  is longer than $`d`, then $`y_{st}` acts by zero on $`(R^d)^{\otimes n}`.
+* {forward}`TauCeti.span_signedMurphyElement_le_ker_permTensorActionAlgHom`: the span of these
+  signed Murphy elements lies in the kernel of the place action.
 
 ## References
 
-* M. Härterich, *Murphy bases of generalized Temperley–Lieb algebras*, Arch. Math. 72 (1999),
+* M. Härterich, _Murphy bases of generalized Temperley–Lieb algebras_, Arch. Math. 72 (1999),
   Lemma 3.
-* S. Doty, *Schur–Weyl duality in positive characteristic*, Contemp. Math. 478 (2009), §6.
+* S. Doty, _Schur–Weyl duality in positive characteristic_, Contemp. Math. 478 (2009), §6.
 -/
 
 public section
@@ -48,9 +52,9 @@ open StandardYoungTableau YoungTableau
 
 variable {R : Type*} [CommRing R] {d n : ℕ}
 
-/-- **Signed Murphy elements with a long first row kill tensor space.** If the first row of the
-partition `μ` of `n` is longer than `d`, then Murphy's signed element `y_st` acts by zero on
-`(R^d)^{⊗n}`, over every commutative ring `R`. -/
+/-- *Signed Murphy elements with a long first row kill tensor space.* If the first row of the
+partition {lean}`μ` of {lean}`n` is longer than {lean}`d`, then Murphy's signed element $`y_{st}`
+acts by zero on $`(R^d)^{\otimes n}`, over every commutative ring {lean}`R`. -/
 theorem permTensorActionAlgHom_signedMurphyElement_eq_zero {μ : n.Partition}
     (h : d < (YoungDiagram.ofPartition μ).rowLen 0)
     (s t : StandardYoungTableau (YoungDiagram.ofPartition μ)) :
@@ -77,9 +81,9 @@ theorem permTensorActionAlgHom_signedMurphyElement_eq_zero {μ : n.Partition}
   exact hrange
 
 variable (R d n) in
-/-- **Härterich's lemma, the easy inclusion.** The span of Murphy's signed elements whose shape
-has first row longer than `d` lies in the kernel of the place action of `R[𝔖_n]` on
-`(R^d)^{⊗n}`, over every commutative ring `R`. -/
+/-- *Härterich's lemma, the easy inclusion.* The span of Murphy's signed elements whose shape has
+first row longer than {lean}`d` lies in the kernel of the place action of $`R[\mathfrak{S}_n]` on
+$`(R^d)^{\otimes n}`, over every commutative ring {lean}`R`. -/
 theorem span_signedMurphyElement_le_ker_permTensorActionAlgHom :
     Submodule.span R {a | ∃ (μ : n.Partition)
         (s t : StandardYoungTableau (YoungDiagram.ofPartition μ)),

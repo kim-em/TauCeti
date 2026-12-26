@@ -8,6 +8,8 @@ module
 public import Mathlib.RingTheory.AdjoinRoot
 public import TauCeti.Algebra.Polynomial.DivX
 
+set_option doc.verso true
+
 /-!
 # Horner tails in polynomial quotients
 

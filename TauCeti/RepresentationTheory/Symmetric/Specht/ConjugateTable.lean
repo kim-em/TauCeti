@@ -8,51 +8,61 @@ module
 public import TauCeti.RepresentationTheory.Symmetric.Specht.Extremes
 public import TauCeti.RepresentationTheory.Symmetric.Specht.Orthogonality
 public import TauCeti.RepresentationTheory.Symmetric.Specht.SignTranspose
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Conjugating the shape multiplies a row of the character table of `Sₙ` by the signs
+# Conjugating the shape multiplies a row of the character table of $`S_n` by the signs
 
-Tensoring with the sign representation sends the Specht module `S^μ` to `S^(μᵗ)`
-(`TauCeti.spechtModule_tensor_sign_iso`), so `χ^(μᵗ)(σ) = sgn(σ) χ^μ(σ)`
-(`TauCeti.spechtChar_conjugate`). This file reads that identity on the character table of `Sₙ`.
+Tensoring with the sign representation sends the Specht module $`S^{\mu}` to $`S^{\mu^t}`
+({name}`TauCeti.spechtModule_tensor_sign_iso`), so
+$`\chi^{\mu^t}(\sigma) = \operatorname{sgn}(\sigma) \chi^{\mu}(\sigma)`
+({name}`TauCeti.spechtChar_conjugate`). This file reads that identity on the character table of
+$`S_n`.
 
-On the integer table `TauCeti.symmetricCharacterTable n`, whose columns are the cycle types `ν`,
-the sign of the class of cycle type `ν` is `(-1) ^ (n + ℓ(ν))`, where `ℓ(ν)` is the number of parts
-of `ν` (the fixed points count as parts), equivalently `(-1) ^ (n - ℓ(ν))`. Hence
-`X(μᵗ, ν) = (-1) ^ (n + ℓ(ν)) X(μ, ν)`: the row of `μᵗ` is the row of `μ` multiplied entrywise by
-the row of signs `X((1ⁿ), ·)`. In particular a self-conjugate shape has a character vanishing on
-every odd permutation.
+On the integer table {forward_lean}`TauCeti.symmetricCharacterTable n`, whose columns are the cycle
+types $`\nu`, the sign of the class of cycle type $`\nu` is $`(-1)^{n + \mathcal{l}(\nu)}`, where
+$`\mathcal{l}(\nu)` is the number of parts of $`\nu` (the fixed points count as parts), equivalently
+$`(-1)^{n - \mathcal{l}(\nu)}`. Hence $`X(\mu^t, \nu) = (-1)^{n + \mathcal{l}(\nu)} X(\mu, \nu)`:
+the row of $`\mu^t` is the row of $`\mu` multiplied entrywise by the row of signs
+$`X((1^n), \cdot)`. In particular a self-conjugate shape has a character vanishing on every odd
+permutation.
 
 On the complex table, whose rows are an arbitrary enumeration of the irreducible characters,
-conjugation of partitions becomes a row involution `TauCeti.conjugateIrreducibleIndex n`, carried
-across by `TauCeti.partitionEquivIrreducibleIndex`. The same identity then holds for
-`TauCeti.irreducibleCharacter` and for the table `TauCeti.symmetricCharacterTableℂ n`, which is the
-complex character table of `Sₙ` and satisfies the character-table specification
-`TauCeti.IsCharacterTableSpec` (`TauCeti.isCharacterTableSpec_symmetricCharacterTableℂ`).
+conjugation of partitions becomes a row involution
+{forward_lean}`TauCeti.conjugateIrreducibleIndex n`, carried across by
+{name}`TauCeti.partitionEquivIrreducibleIndex`. The same identity then holds for
+{name}`TauCeti.irreducibleCharacter` and for the table
+{forward_lean}`TauCeti.symmetricCharacterTableℂ n`, which is the complex character table of $`S_n`
+and satisfies the character-table specification {name}`TauCeti.IsCharacterTableSpec`
+({name}`TauCeti.isCharacterTableSpec_symmetricCharacterTableℂ`).
 
 ## Main definitions
 
-* `TauCeti.conjugateIrreducibleIndex`: the involution of the rows of the complex character table
-  of `Sₙ` induced by `Nat.Partition.conjugate`.
+* {forward}`TauCeti.conjugateIrreducibleIndex`: the involution of the rows of the complex character
+  table of $`S_n` induced by {name}`Nat.Partition.conjugate`.
 
 ## Main results
 
-* `TauCeti.spechtCharValue_conjugate`, `TauCeti.symmetricCharacterTable_conjugate`:
-  `X(μᵗ, ν) = (-1) ^ (n + ℓ(ν)) X(μ, ν)`.
-* `TauCeti.spechtCharValue_eq_zero_of_conjugate_eq`: the character value of a self-conjugate shape
-  vanishes on the odd classes.
-* `TauCeti.irreducibleCharacter_conjugateIrreducibleIndex`,
-  `TauCeti.symmetricCharacterTableℂ_conjugateIrreducibleIndex`,
-  `TauCeti.characterTable_conjugateIrreducibleIndex`: the same identity on the complex character
-  table of `Sₙ`.
-* `TauCeti.IsCharacterTableSpec.exists_involutive_apply_eq_neg_one_pow_mul`: the same identity for
-  every matrix satisfying the character-table specification of `Sₙ`, along an involution of its
-  rows.
+* {forward}`TauCeti.spechtCharValue_conjugate`,
+  {forward}`TauCeti.symmetricCharacterTable_conjugate`:
+  $`X(\mu^t, \nu) = (-1)^{n + \mathcal{l}(\nu)} X(\mu, \nu)`.
+* {forward}`TauCeti.spechtCharValue_eq_zero_of_conjugate_eq`: the character value of a
+  self-conjugate shape vanishes on the odd classes.
+* {forward}`TauCeti.irreducibleCharacter_conjugateIrreducibleIndex`,
+  {forward}`TauCeti.symmetricCharacterTableℂ_conjugateIrreducibleIndex`,
+  {forward}`TauCeti.characterTable_conjugateIrreducibleIndex`: the same identity on the complex
+  character table of $`S_n`.
+* {forward}`TauCeti.IsCharacterTableSpec.exists_involutive_apply_eq_neg_one_pow_mul`: the same
+  identity for every matrix satisfying the character-table specification of $`S_n`, along an
+  involution of its rows.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course* (1991), Lecture 4, Exercise 4.4.
-* [G. D. James, *The Representation Theory of the Symmetric Groups*][james1978], Theorem 8.15.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_ (1991), Lecture 4, Exercise 4.4.
+* {cite "james1978"}[G. D. James, _The Representation Theory of the Symmetric Groups_], Theorem
+  8.15.
 -/
 
 public section
@@ -63,9 +73,9 @@ variable {n : ℕ}
 
 /-! ### The integer table -/
 
-/-- **Conjugating the shape multiplies a character value by the sign of the class**:
-`χ^(μᵗ)(ν) = (-1) ^ (n + ℓ(ν)) χ^μ(ν)`, where `ℓ(ν)` is the number of parts of the cycle type
-`ν`. -/
+/-- *Conjugating the shape multiplies a character value by the sign of the class*:
+$`\chi^{\mu^t}(\nu) = (-1)^{n + \mathcal{l}(\nu)} \chi^{\mu}(\nu)`, where $`\mathcal{l}(\nu)` is the
+number of parts of the cycle type {lean}`ν`. -/
 @[simp]
 theorem spechtCharValue_conjugate (μ ν : n.Partition) :
     spechtCharValue μ.conjugate ν = (-1) ^ (n + Multiset.card ν.parts) * spechtCharValue μ ν := by
@@ -74,19 +84,19 @@ theorem spechtCharValue_conjugate (μ ν : n.Partition) :
     spechtCharValue_eq_spechtChar _ _ hσ, spechtCharValue_eq_spechtChar _ _ hσ,
     spechtChar_conjugate, spechtChar_ones]
 
-/-- **The row of `μᵗ` in the character table of `Sₙ` is the row of `μ` times the row of signs**:
-`X(μᵗ, ν) = (-1) ^ (n + ℓ(ν)) X(μ, ν)`, the signs being the row `X((1ⁿ), ·)`
-(`TauCeti.symmetricCharacterTable_ones`).
+/-- *The row of $`\mu^t` in the character table of $`S_n` is the row of {lean}`μ` times the row of
+signs*: $`X(\mu^t, \nu) = (-1)^{n + \mathcal{l}(\nu)} X(\mu, \nu)`, the signs being the row
+$`X((1^n), \cdot)` ({name}`TauCeti.symmetricCharacterTable_ones`).
 
-This is not a `simp` lemma, for the reason given at
-`TauCeti.symmetricCharacterTable_indiscrete`. -/
+This is not a {tactic}`simp` lemma, for the reason given at
+{name}`TauCeti.symmetricCharacterTable_indiscrete`. -/
 theorem symmetricCharacterTable_conjugate (μ ν : n.Partition) :
     symmetricCharacterTable n μ.conjugate ν =
       (-1) ^ (n + Multiset.card ν.parts) * symmetricCharacterTable n μ ν := by
   rw [symmetricCharacterTable_apply, symmetricCharacterTable_apply, spechtCharValue_conjugate]
 
-/-- **The character value of a self-conjugate shape vanishes on the odd classes**: if `μᵗ = μ`
-and `n + ℓ(ν)` is odd, then `χ^μ(ν) = 0`. -/
+/-- *The character value of a self-conjugate shape vanishes on the odd classes*: if $`\mu^t = \mu`
+and $`n + \mathcal{l}(\nu)` is odd, then $`\chi^{\mu}(\nu) = 0`. -/
 theorem spechtCharValue_eq_zero_of_conjugate_eq {μ : n.Partition} (hμ : μ.conjugate = μ)
     {ν : n.Partition} (hν : Odd (n + Multiset.card ν.parts)) : spechtCharValue μ ν = 0 := by
   have h := spechtCharValue_conjugate μ ν
@@ -95,16 +105,17 @@ theorem spechtCharValue_eq_zero_of_conjugate_eq {μ : n.Partition} (hμ : μ.con
 
 /-! ### The complex table -/
 
-/-- The involution of the rows of the complex character table of `Sₙ` induced by conjugating
-partitions: it sends the row of `χ^μ` to the row of `χ^(μᵗ)`
-(`TauCeti.conjugateIrreducibleIndex_partitionEquivIrreducibleIndex`), and multiplies each
-irreducible character by the sign (`TauCeti.irreducibleCharacter_conjugateIrreducibleIndex`). -/
+/-- The involution of the rows of the complex character table of $`S_n` induced by conjugating
+partitions: it sends the row of $`\chi^{\mu}` to the row of $`\chi^{\mu^t}`
+({forward}`TauCeti.conjugateIrreducibleIndex_partitionEquivIrreducibleIndex`), and multiplies each
+irreducible character by the sign
+({forward}`TauCeti.irreducibleCharacter_conjugateIrreducibleIndex`). -/
 noncomputable def conjugateIrreducibleIndex (n : ℕ) :
     Equiv.Perm (Fin (Nat.card (ConjClasses (Equiv.Perm (Fin n))))) :=
   (partitionEquivIrreducibleIndex n).permCongr
     (Function.Involutive.toPerm Nat.Partition.conjugate Nat.Partition.conjugate_conjugate)
 
-/-- The row involution sends the row of `χ^μ` to the row of `χ^(μᵗ)`. -/
+/-- The row involution sends the row of $`\chi^{\mu}` to the row of $`\chi^{\mu^t}`. -/
 @[simp]
 theorem conjugateIrreducibleIndex_partitionEquivIrreducibleIndex (μ : n.Partition) :
     conjugateIrreducibleIndex n (partitionEquivIrreducibleIndex n μ) =
@@ -162,8 +173,9 @@ theorem conjugateIrreducibleIndex_inv :
     (conjugateIrreducibleIndex n)⁻¹ = conjugateIrreducibleIndex n :=
   conjugateIrreducibleIndex_symm
 
-/-- **Conjugating the shape multiplies an irreducible character of `Sₙ` by the sign**: the
-character enumerated at the row `conjugateIrreducibleIndex n i` is `σ ↦ sgn(σ) χᵢ(σ)`. -/
+/-- *Conjugating the shape multiplies an irreducible character of $`S_n` by the sign*: the character
+enumerated at the row {lean}`conjugateIrreducibleIndex n i` is
+$`\sigma \mapsto \operatorname{sgn}(\sigma) \chi_i(\sigma)`. -/
 @[simp]
 theorem irreducibleCharacter_conjugateIrreducibleIndex
     (i : Fin (Nat.card (ConjClasses (Equiv.Perm (Fin n))))) (σ : Equiv.Perm (Fin n)) :
@@ -175,7 +187,7 @@ theorem irreducibleCharacter_conjugateIrreducibleIndex
     irreducibleCharacter_partitionEquivIrreducibleIndex, spechtChar_conjugate]
   norm_cast
 
-/-- The row involution preserves the degrees of the irreducible characters of `Sₙ`. -/
+/-- The row involution preserves the degrees of the irreducible characters of $`S_n`. -/
 @[simp]
 theorem characterDegree_conjugateIrreducibleIndex
     (i : Fin (Nat.card (ConjClasses (Equiv.Perm (Fin n))))) :
@@ -185,10 +197,10 @@ theorem characterDegree_conjugateIrreducibleIndex
     Int.cast_one, one_mul] at h
   exact_mod_cast h
 
-/-- **The sign-transpose identity on the character table of `Sₙ` in the shape of the
-specification**: in `TauCeti.symmetricCharacterTableℂ n`, the row `conjugateIrreducibleIndex n i`
-is the row `i` multiplied by the sign `(-1) ^ (n + ℓ(ν))` of each class, `ν` being the cycle type
-of the class. -/
+/-- *The sign-transpose identity on the character table of $`S_n` in the shape of the
+specification*: in {lean}`TauCeti.symmetricCharacterTableℂ n`, the row
+{lean}`conjugateIrreducibleIndex n i` is the row {lean}`i` multiplied by the sign
+$`(-1)^{n + \mathcal{l}(\nu)}` of each class, $`\nu` being the cycle type of the class. -/
 theorem symmetricCharacterTableℂ_conjugateIrreducibleIndex
     (i : Fin (Nat.card (ConjClasses (Equiv.Perm (Fin n))))) (C : ConjClasses (Equiv.Perm (Fin n))) :
     symmetricCharacterTableℂ n (conjugateIrreducibleIndex n i) C =
@@ -198,10 +210,10 @@ theorem symmetricCharacterTableℂ_conjugateIrreducibleIndex
     conjugateIrreducibleIndex_apply, Equiv.symm_apply_apply, symmetricCharacterTable_conjugate]
   norm_cast
 
-/-- **The sign-transpose identity on the complex character table of `Sₙ`**: in
-`TauCeti.characterTable ℂ (Equiv.Perm (Fin n))`, the row `conjugateIrreducibleIndex n i` is the row
-`i` multiplied by the sign `(-1) ^ (n + ℓ(ν))` of each class, `ν` being the cycle type of the
-class. -/
+/-- *The sign-transpose identity on the complex character table of $`S_n`*: in
+{lean}`TauCeti.characterTable ℂ (Equiv.Perm (Fin n))`, the row {lean}`conjugateIrreducibleIndex n i`
+is the row {lean}`i` multiplied by the sign $`(-1)^{n + \mathcal{l}(\nu)}` of each class, $`\nu`
+being the cycle type of the class. -/
 theorem characterTable_conjugateIrreducibleIndex
     (i : Fin (Nat.card (ConjClasses (Equiv.Perm (Fin n))))) (C : ConjClasses (Equiv.Perm (Fin n))) :
     characterTable ℂ (Equiv.Perm (Fin n)) (conjugateIrreducibleIndex n i) C =
@@ -210,11 +222,12 @@ theorem characterTable_conjugateIrreducibleIndex
   rw [← symmetricCharacterTableℂ_eq_characterTable,
     symmetricCharacterTableℂ_conjugateIrreducibleIndex]
 
-/-- **The sign-transpose identity for every matrix satisfying the character-table specification
-of `Sₙ`**: an involution `τ` of its rows multiplies each row by the sign `(-1) ^ (n + ℓ(ν))` of
-each class, `ν` being the cycle type of the class. Such a matrix is the character table up to a
-permutation `σ` of its rows (`TauCeti.characterTable_unique_rows`), and `τ` is
-`conjugateIrreducibleIndex n` conjugated by `σ`. -/
+/-- *The sign-transpose identity for every matrix satisfying the character-table specification of
+$`S_n`*: an involution $`\tau` of its rows multiplies each row by the sign
+$`(-1)^{n + \mathcal{l}(\nu)}` of each class, $`\nu` being the cycle type of the class. Such a
+matrix is the character table up to a permutation $`\sigma` of its rows
+({name}`TauCeti.characterTable_unique_rows`), and $`\tau` is {lean}`conjugateIrreducibleIndex n`
+conjugated by $`\sigma`. -/
 theorem IsCharacterTableSpec.exists_involutive_apply_eq_neg_one_pow_mul
     {M : Matrix (Fin (Nat.card (ConjClasses (Equiv.Perm (Fin n)))))
       (ConjClasses (Equiv.Perm (Fin n))) ℂ}

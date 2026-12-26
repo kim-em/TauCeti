@@ -12,18 +12,20 @@ import TauCeti.Algebra.Module.Projective.Schanuel
 import TauCeti.RingTheory.Ideal.Idempotent.FG
 import TauCeti.RingTheory.Ideal.Operations
 
+set_option doc.verso true
+
 /-!
 # Almost finite presentation of almost finite projective modules
 
 An almost finite projective module is almost finitely presented. More precisely, if a map
-from a finitely generated module has cokernel killed by a finitely generated ideal `J`, its kernel
-is finitely generated up to multiplication by `J * K` for every finitely generated `K ≤ m`.
+from a finitely generated module has cokernel killed by a finitely generated ideal $`J`, its kernel
+is finitely generated up to multiplication by $`J \cdot K` for every finitely generated $`K \le m`.
 This gives finite relations for the finite free approximations of an almost finite projective
 module, without any assumption that the basic ideal is a filtered union of principal ideals.
 
 ## References
 
-* O. Gabber, L. Ramero, *Almost ring theory*, Lecture Notes in Mathematics 1800, §2.4,
+* O. Gabber, L. Ramero, _Almost ring theory_, Lecture Notes in Mathematics 1800, §2.4,
   Lemma 2.4.15 and Proposition 2.4.18(i).
 -/
 
@@ -37,9 +39,9 @@ namespace TauCeti.Almost.BasicSetup
 variable {V : Type*} [CommRing V] {S : BasicSetup V}
   {M : Type*} [AddCommGroup M] [Module V M]
 
-/-- If `M` is almost finite projective and the cokernel of a map `φ` from a finitely generated
-module is killed by a finitely generated ideal `J`, then its kernel is finitely generated up to
-multiplication by `J * K`, for every finitely generated `K ≤ m`. -/
+/-- If {lean}`M` is almost finite projective and the cokernel of a map {lean}`φ` from a finitely
+generated module is killed by a finitely generated ideal {lean}`J`, then its kernel is finitely
+generated up to multiplication by $`J \cdot K`, for every finitely generated $`K \le m`. -/
 theorem IsAlmostFiniteProjective.exists_fg_smul_ker_le (h : S.IsAlmostFiniteProjective M)
     {J K : Ideal V} (hJ : J.FG) (hK : K ≤ S.ideal) (hKfg : K.FG)
     {P : Type*} [AddCommGroup P] [Module V P] [Module.Finite V P] (φ : P →ₗ[V] M)

@@ -10,28 +10,31 @@ public import TauCeti.RingTheory.AdicCompletion.Regular.Reduction
 import TauCeti.LinearAlgebra.Basis.ExtendedIdeal
 import TauCeti.RingTheory.AdicCompletion.Basic
 import TauCeti.RingTheory.AdicCompletion.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting a basis modulo a regular element
 
-Suppose that multiplication by `r` is injective on `M` and put `I = (r)`. Choose lifts `v` in
-`M` of a basis of `M / IM`. The same family gives a basis modulo every power of `I`
-(`Module.Basis.liftQuotientPow`). When the index set is finite it gives a basis of the
-completion over the completed ring (`Module.Basis.liftAdicCompletion`). The coordinates agree
-under evaluation at every level.
+Suppose that multiplication by $`r` is injective on $`M` and put $`I = (r)`. Choose lifts $`v` in
+$`M` of a basis of $`M / IM`. The same family gives a basis modulo every power of $`I`
+({forward}`Module.Basis.liftQuotientPow`). When the index set is finite it gives a basis of the
+completion over the completed ring ({forward}`Module.Basis.liftAdicCompletion`). The coordinates
+agree under evaluation at every level.
 
 The inclusion of the span of the lifts induces an isomorphism on completions. If the
 coefficient ring is separated, these lifts are linearly independent and their span meets
 the kernel of completion trivially.
 
-There is no finiteness or separatedness assumption on `M`. For example, a divisible summand
-can disappear completely on reduction. The comparison uses
-`IsSMulRegular.bijective_quotSMulTop_map_pow` and `IsSMulRegular.bijective_adicCompletion_map`
-on the map from a free module given by the lifts.
+There is no finiteness or separatedness assumption on $`M`. For example, a divisible summand can
+disappear completely on reduction. The comparison uses
+{name}`IsSMulRegular.bijective_quotSMulTop_map_pow` and
+{name}`IsSMulRegular.bijective_adicCompletion_map` on the map from a free module given by the lifts.
 
 ## References
 
-* C. Weibel, *The K-book*, proof of Proposition VI.7.3 and Warning VI.7.5.
+* C. Weibel, _The K-book_, proof of Proposition VI.7.3 and Warning VI.7.5.
 -/
 
 public section
@@ -46,7 +49,7 @@ variable {R M ι : Type*} [CommRing R] [AddCommGroup M] [Module R M] {I : Ideal 
   (hI : I = Ideal.span {r}) (hr : IsSMulRegular M r)
 
 include hI hr in
-/-- A map taking generators to lifts of a basis modulo an `M`-regular element induces an
+/-- A map taking generators to lifts of a basis modulo an {lean}`M`-regular element induces an
 isomorphism on completions. -/
 theorem bijective_adicCompletion_map_of_lift {N : Type*} [AddCommGroup N] [Module R N]
     {c : ι → N} (hc : span R (Set.range c) = ⊤) {f : N →ₗ[R] M}
@@ -88,7 +91,7 @@ theorem disjoint_span_ker_adicCompletionOf :
 
 end
 
-/-- Any lifts of a basis modulo an `M`-regular element give a basis modulo every power. -/
+/-- Any lifts of a basis modulo an {lean}`M`-regular element give a basis modulo every power. -/
 noncomputable def liftQuotientPow (n : ℕ) :
     Module.Basis ι (R ⧸ I ^ n) (M ⧸ (I ^ n • ⊤ : Submodule R M)) := by
   let c := Finsupp.basisSingleOne (R := R) (ι := ι)
@@ -98,7 +101,7 @@ noncomputable def liftQuotientPow (n : ℕ) :
   exact (Module.Basis.mk (c.linearIndependent_mk_smul_top (I ^ n))
     (c.span_mk_smul_top (I ^ n)).ge).map (LinearEquiv.ofBijective _ hf)
 
-/-- The lifted basis at level `n` consists of the classes of the chosen lifts. -/
+/-- The lifted basis at level {lean}`n` consists of the classes of the chosen lifts. -/
 @[simp]
 theorem liftQuotientPow_apply (n : ℕ) (i : ι) :
     b.liftQuotientPow v hv hI hr n i = Submodule.Quotient.mk (v i) := by
@@ -106,8 +109,8 @@ theorem liftQuotientPow_apply (n : ℕ) (i : ι) :
 
 variable [Finite ι]
 
-/-- A finite basis modulo an `M`-regular element lifts to a basis of the completion over the
-completed ring. The lifts need not generate `M` itself. -/
+/-- A finite basis modulo an {lean}`M`-regular element lifts to a basis of the completion over the
+completed ring. The lifts need not generate {lean}`M` itself. -/
 noncomputable def liftAdicCompletion :
     Module.Basis ι (AdicCompletion I R) (AdicCompletion I M) := by
   classical
@@ -133,7 +136,8 @@ theorem liftAdicCompletion_apply (i : ι) :
     (piEquivOfFintype_symm_single I i)).trans ?_
   simp [map_of, Fintype.linearCombination_apply_single]
 
-/-- Coordinates on the completion reduce to the coordinates in the lifted basis at level `n`. -/
+/-- Coordinates on the completion reduce to the coordinates in the lifted basis at level {lean}`n`.
+-/
 @[simp]
 theorem evalₐ_liftAdicCompletion_repr (n : ℕ) (x : AdicCompletion I M) (i : ι) :
     evalₐ I n ((b.liftAdicCompletion v hv hI hr).repr x i) =

@@ -13,73 +13,84 @@ public import TauCeti.Algebra.Group.Action.Pi
 import TauCeti.Algebra.Algebra.Equiv
 import TauCeti.LinearAlgebra.Matrix.SesquilinearForm
 import TauCeti.LinearAlgebra.PerfectPairing.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equivariant symplectic modules and symplectic pairs
 
-Let a monoid `G` act on a commutative ring `A` by ring endomorphisms (`MulSemiringAction G A`),
-for instance a group acting by ring automorphisms. A *`G`-equivariant symplectic `A`-module* is a
-triple `(V, L, ω)` where
+Let a monoid $`G` act on a commutative ring $`A` by ring endomorphisms ({name}`MulSemiringAction` of
+$`G` on $`A`), for instance a group acting by ring automorphisms. A _$`G`-equivariant symplectic
+$`A`-module_ is a triple $`(V, L, \omega)` where
 
-* `V` is a finite projective (that is, finite locally free) `A`-module,
-* `L` is an `A`-module free of rank one, the *similitude line*,
-* `ω : V × V → L` is an `A`-bilinear alternating pairing that is *perfect*: `x ↦ ω(x, -)` is an
-  isomorphism `V ≃ Hom_A(V, L)`,
+* $`V` is a finite projective (that is, finite locally free) $`A`-module,
+* $`L` is an $`A`-module free of rank one, the _similitude line_,
+* $`\omega : V \times V \to L` is an $`A`-bilinear alternating pairing that is _perfect_:
+  $`x \mapsto \omega(x, -)` is an isomorphism $`V \simeq \operatorname{Hom}_A(V, L)`,
 
-and `G` acts semilinearly on `V` and `L` (`g • (a • x) = (g • a) • (g • x)`), with `ω`
-equivariant: `g • ω(x, y) = ω(g • x, g • y)`. The pair `(A, V)`, with `L` and `ω` understood, is a
-*symplectic pair*.
+and $`G` acts semilinearly on $`V` and $`L`
+($`g \cdot (a \cdot x) = (g \cdot a) \cdot (g \cdot x)`), with $`\omega` equivariant:
+$`g \cdot \omega(x, y) = \omega(g \cdot x, g \cdot y)`. The pair $`(A, V)`, with $`L` and $`\omega`
+understood, is a _symplectic pair_.
 
-The motivating case is that of Betts and Stix: `G` is a profinite group, `A` is a
-finite-dimensional commutative `ℚ_p`-algebra with a continuous action of `G` by `ℚ_p`-algebra
-automorphisms, and `V` and `L` are continuous `ℚ_p`-representations of `G`. For a family
-`X → Y' → Y` of polarised abelian varieties over a finite étale cover and a point `y ∈ Y(F)`, the
-pair `(H⁰_ét(X_y, ℚ_p), H¹_ét(X_y, ℚ_p))` with the polarisation pairing is a symplectic pair of
-representations of the absolute Galois group of `F`; when `Y' = Y` it is the pair
-`(ℚ_p, H¹_ét(X_y, ℚ_p))` with the Weil pairing to `ℚ_p(-1)`. Neither continuity nor
-finite-dimensionality enters the definition here; they are properties of the actions and of `A`
-that applications impose separately. The algebra `A` need be neither reduced nor split. Its
-`ℚ_p`-points `Σ_A = A →ₐ[ℚ_p] ℚ_p` form a finite set (`Finite.algHom`) with the right action of `G`
-by precomposition (`AlgHom.mulActionMulOpposite`); they count `ℚ_p`-points only, so `Σ_A` is empty
-for `A = ℚ_{p²}` although `A` is étale of dimension two.
+The motivating case is that of Betts and Stix: $`G` is a profinite group, $`A` is a
+finite-dimensional commutative $`\mathbb{Q}_p`-algebra with a continuous action of $`G` by
+$`\mathbb{Q}_p`-algebra automorphisms, and $`V` and $`L` are continuous
+$`\mathbb{Q}_p`-representations of $`G`. For a family $`X \to Y' \to Y` of polarised abelian
+varieties over a finite étale cover and a point $`y \in Y(F)`, the pair
+$`(H^0_{\text{ét}}(X_y, \mathbb{Q}_p), H^1_{\text{ét}}(X_y, \mathbb{Q}_p))` with the polarisation
+pairing is a symplectic pair of representations of the absolute Galois group of $`F`; when $`Y' = Y`
+it is the pair $`(\mathbb{Q}_p, H^1_{\text{ét}}(X_y, \mathbb{Q}_p))` with the Weil pairing to
+$`\mathbb{Q}_p(-1)`. Neither continuity nor finite-dimensionality enters the definition here; they
+are properties of the actions and of $`A` that applications impose separately. The algebra $`A` need
+be neither reduced nor split. Its $`\mathbb{Q}_p`-points $`\Sigma_A`, the set of
+$`\mathbb{Q}_p`-algebra maps from $`A` to $`\mathbb{Q}_p`, form a finite set
+({name (scope := "Mathlib.LinearAlgebra.FreeModule.Finite.Matrix")}`Finite.algHom`) with the right
+action of $`G` by precomposition
+({name (scope := "TauCeti.Algebra.GroupAction.AlgHom")}`AlgHom.mulActionMulOpposite`); they count
+$`\mathbb{Q}_p`-points only, so $`\Sigma_A` is empty for $`A = \mathbb{Q}_{p^2}` although $`A` is
+étale of dimension two.
 
-A morphism of symplectic pairs `(A, V) → (A', V')` over a base ring `k` is a triple of
-`G`-equivariant maps: a `k`-algebra map `f_A : A → A'`, and `f_A`-semilinear maps `f_V : V → V'`
-and `f_L : L → L'` with `f_L (ω(x, y)) = ω'(f_V x, f_V y)`. These compose, and a morphism is
-determined by its three components (`TauCeti.EquivariantSymplecticModule.Hom.ext`). A morphism has
-an inverse exactly when its three components are bijective.
+A morphism of symplectic pairs $`(A, V) \to (A', V')` over a base ring $`k` is a triple of
+$`G`-equivariant maps: a $`k`-algebra map $`f_A : A \to A'`, and $`f_A`-semilinear maps
+$`f_V : V \to V'` and $`f_L : L \to L'` with $`f_L (\omega(x, y)) = \omega'(f_V x, f_V y)`. These
+compose, and a morphism is determined by its three components
+({forward}`TauCeti.EquivariantSymplecticModule.Hom.ext`). A morphism has an inverse exactly when its
+three components are bijective.
 
 ## Main definitions
 
-* `TauCeti.EquivariantSymplecticModule G A V L`: a `G`-equivariant symplectic `A`-module structure
-  on `V` with similitude line `L`.
-* `TauCeti.EquivariantSymplecticModule.formEquiv`: the isomorphism `V ≃ₗ[A] (V →ₗ[A] L)` given by
-  a perfect pairing.
-* `TauCeti.EquivariantSymplecticModule.restrict`: the restriction along a monoid homomorphism
-  `H →* G`, for instance to a subgroup of `G`.
-* `TauCeti.EquivariantSymplecticModule.standardPlane`: the standard symplectic plane `A²` with
-  `ω(x, y) = x₀ y₁ - x₁ y₀` and the coordinatewise action of `G`.
-* `TauCeti.EquivariantSymplecticModule.Hom`: morphisms of symplectic pairs, with
-  `TauCeti.EquivariantSymplecticModule.Hom.id` and `TauCeti.EquivariantSymplecticModule.Hom.comp`.
-* `TauCeti.EquivariantSymplecticModule.Hom.invOfBijective`: the inverse of a morphism whose three
-  components are bijective.
+* {forward}`TauCeti.EquivariantSymplecticModule` with parameters $`G`, $`A`, $`V`, $`L`: a
+  $`G`-equivariant symplectic $`A`-module structure on $`V` with similitude line $`L`.
+* {forward}`TauCeti.EquivariantSymplecticModule.formEquiv`: the $`A`-linear isomorphism
+  $`V \cong \operatorname{Hom}_A(V, L)` given by a perfect pairing.
+* {forward}`TauCeti.EquivariantSymplecticModule.restrict`: the restriction along a monoid
+  homomorphism from $`H` to $`G`, for instance to a subgroup of $`G`.
+* {forward}`TauCeti.EquivariantSymplecticModule.standardPlane`: the standard symplectic plane $`A^2`
+  with $`\omega(x, y) = x_0 y_1 - x_1 y_0` and the coordinatewise action of $`G`.
+* {forward}`TauCeti.EquivariantSymplecticModule.Hom`: morphisms of symplectic pairs, with
+  {forward}`TauCeti.EquivariantSymplecticModule.Hom.id` and
+  {forward}`TauCeti.EquivariantSymplecticModule.Hom.comp`.
+* {forward}`TauCeti.EquivariantSymplecticModule.Hom.invOfBijective`: the inverse of a morphism whose
+  three components are bijective.
 
 ## Main results
 
-* `TauCeti.EquivariantSymplecticModule.form_swap`: `ω(y, x) = -ω(x, y)`.
-* `TauCeti.EquivariantSymplecticModule.nondegenerate`: a perfect pairing is nondegenerate.
-* `TauCeti.EquivariantSymplecticModule.Hom.ext`: a morphism of symplectic pairs is determined by
-  its algebra, module and line components.
-* `TauCeti.EquivariantSymplecticModule.Hom.id_comp`,
-  `TauCeti.EquivariantSymplecticModule.Hom.comp_id`,
-  `TauCeti.EquivariantSymplecticModule.Hom.comp_assoc`: the category laws.
-* `TauCeti.EquivariantSymplecticModule.Hom.exists_comp_eq_id_and_comp_eq_id_iff`: a morphism of
-  symplectic pairs is an isomorphism exactly when its algebra, module and line components are
-  bijective.
+* {forward}`TauCeti.EquivariantSymplecticModule.form_swap`: $`\omega(y, x) = -\omega(x, y)`.
+* {forward}`TauCeti.EquivariantSymplecticModule.nondegenerate`: a perfect pairing is nondegenerate.
+* {forward}`TauCeti.EquivariantSymplecticModule.Hom.ext`: a morphism of symplectic pairs is
+  determined by its algebra, module and line components.
+* {forward}`TauCeti.EquivariantSymplecticModule.Hom.id_comp`,
+  {forward}`TauCeti.EquivariantSymplecticModule.Hom.comp_id`,
+  {forward}`TauCeti.EquivariantSymplecticModule.Hom.comp_assoc`: the category laws.
+* {forward}`TauCeti.EquivariantSymplecticModule.Hom.exists_comp_eq_id_and_comp_eq_id_iff`: a
+  morphism of symplectic pairs is an isomorphism exactly when its algebra, module and line
+  components are bijective.
 
 ## References
 
-* L. A. Betts and J. Stix, *Galois sections and p-adic period mappings*, Annals of Mathematics
+* L. A. Betts and J. Stix, _Galois sections and p-adic period mappings_, Annals of Mathematics
   201 (2025); arXiv:2204.13674v1, Definitions 4.3 and 4.4 and Example 4.5.
 -/
 
@@ -87,12 +98,14 @@ public section
 
 namespace TauCeti
 
-/-- A **`G`-equivariant symplectic `A`-module** structure on `V` with similitude line `L`, for a
-monoid `G` acting on the commutative ring `A` by ring endomorphisms (by automorphisms when `G` is
-a group) and semilinearly on `V` and `L`: an alternating `A`-bilinear pairing
-`form : V → V → L` that is perfect (`x ↦ form x` is bijective onto `V →ₗ[A] L`) and
-`G`-equivariant, with `V` finite projective and `L` free of rank one over `A`. Together with `A`
-it is a *symplectic pair* of Betts–Stix. -/
+/-- A *{lean}`G`-equivariant symplectic {lean}`A`-module* structure on {lean}`V` with similitude
+line {lean}`L`, for a monoid {lean}`G` acting on the commutative ring {lean}`A` by ring
+endomorphisms (by automorphisms when {lean}`G` is a group) and semilinearly on {lean}`V` and
+{lean}`L`: an alternating {lean}`A`-bilinear pairing
+{forward (full := TauCeti.EquivariantSymplecticModule.form)}`form` : {lean}`V → V → L` that is
+perfect ($`x \mapsto \operatorname{form}(x)` is bijective onto {lean}`V →ₗ[A] L`) and
+{lean}`G`-equivariant, with {lean}`V` finite projective and {lean}`L` free of rank one over
+{lean}`A`. Together with {lean}`A` it is a _symplectic pair_ of Betts–Stix. -/
 @[ext]
 structure EquivariantSymplecticModule (G A V L : Type*) [Monoid G] [CommRing A]
     [MulSemiringAction G A] [AddCommGroup V] [Module A V] [DistribMulAction G V]
@@ -102,15 +115,16 @@ structure EquivariantSymplecticModule (G A V L : Type*) [Monoid G] [CommRing A]
   form : V →ₗ[A] V →ₗ[A] L
   /-- The pairing is alternating. -/
   isAlt : form.IsAlt
-  /-- The pairing is perfect: it identifies `V` with `V →ₗ[A] L`. -/
+  /-- The pairing is perfect: it identifies {lean}`V` with {lean}`V →ₗ[A] L`. -/
   form_bijective : Function.Bijective form
-  /-- The pairing is `G`-equivariant. -/
+  /-- The pairing is {lean}`G`-equivariant. -/
   smul_form (g : G) (x y : V) : g • form x y = form (g • x) (g • y)
-  /-- The module `V` is finitely generated. -/
+  /-- The module {lean}`V` is finitely generated. -/
   finite : Module.Finite A V
-  /-- The module `V` is projective; together with `finite`, it is finite locally free. -/
+  /-- The module {lean}`V` is projective; together with
+  {name (full := TauCeti.EquivariantSymplecticModule.finite)}`finite`, it is finite locally free. -/
   projective : Module.Projective A V
-  /-- The similitude line `L` is free of rank one. -/
+  /-- The similitude line {lean}`L` is free of rank one. -/
   nonempty_linearEquiv_self : Nonempty (L ≃ₗ[A] A)
 
 namespace EquivariantSymplecticModule
@@ -128,7 +142,7 @@ variable (M : EquivariantSymplecticModule G A V L)
 theorem form_apply_self (x : V) : M.form x x = 0 :=
   M.isAlt x
 
-/-- A symplectic pairing is antisymmetric: `ω(y, x) = -ω(x, y)`. -/
+/-- A symplectic pairing is antisymmetric: $`\omega(y, x) = -\omega(x, y)`. -/
 theorem form_swap (x y : V) : M.form y x = -M.form x y :=
   (M.isAlt.neg x y).symm
 
@@ -137,7 +151,8 @@ theorem nondegenerate : M.form.Nondegenerate :=
   M.isAlt.isRefl.nondegenerate_iff_separatingLeft.2 <|
     LinearMap.separatingLeft_iff_ker_eq_bot.2 <| LinearMap.ker_eq_bot.2 M.form_bijective.1
 
-/-- The isomorphism `V ≃ₗ[A] (V →ₗ[A] L)`, `x ↦ ω(x, -)`, given by a perfect pairing. -/
+/-- The isomorphism {lean}`V ≃ₗ[A] (V →ₗ[A] L)`, $`x \mapsto \omega(x, -)`, given by a perfect
+pairing. -/
 noncomputable def formEquiv : V ≃ₗ[A] (V →ₗ[A] L) :=
   LinearEquiv.ofBijective M.form M.form_bijective
 
@@ -160,9 +175,9 @@ section Restrict
 variable {H : Type*} [Monoid H] [MulSemiringAction H A] [DistribMulAction H V]
   [SMulDistribClass H A V] [DistribMulAction H L] [SMulDistribClass H A L]
 
-/-- The **restriction** of a `G`-equivariant symplectic module along a monoid homomorphism
-`f : H →* G`, for actions of `H` on `V` and `L` through `f`, such as the actions of a subgroup
-of `G`: the same pairing, regarded as `H`-equivariant. -/
+/-- The *restriction* of a {lean}`G`-equivariant symplectic module along a monoid homomorphism
+{lean}`f : H →* G`, for actions of {lean}`H` on {lean}`V` and {lean}`L` through {lean}`f`, such as
+the actions of a subgroup of {lean}`G`: the same pairing, regarded as {lean}`H`-equivariant. -/
 def restrict (M : EquivariantSymplecticModule G A V L) (f : H →* G)
     (hV : ∀ (h : H) (x : V), h • x = f h • x) (hL : ∀ (h : H) (l : L), h • l = f h • l) :
     EquivariantSymplecticModule H A V L where
@@ -186,9 +201,9 @@ section StandardPlane
 
 variable (G A)
 
-/-- The **standard symplectic plane** over `A`: the free module `A²` with the pairing
-`ω(x, y) = x₀ y₁ - x₁ y₀` of matrix `!![0, 1; -1, 0]`, similitude line `A`, and `G` acting on
-each coordinate. -/
+/-- The *standard symplectic plane* over {lean}`A`: the free module $`A^2` with the pairing
+$`\omega(x, y) = x_0 y_1 - x_1 y_0` of matrix {lean}`!![0, 1; -1, 0]`, similitude line {lean}`A`,
+and {lean}`G` acting on each coordinate. -/
 noncomputable def standardPlane : EquivariantSymplecticModule G A (Fin 2 → A) A where
   form := Matrix.toLinearMap₂' A !![0, 1; -1, 0]
   isAlt x := by simp [Matrix.toLinearMap₂'_apply_fin_two, mul_comm]
@@ -218,22 +233,29 @@ variable (k : Type*) [CommSemiring k] [Algebra k A]
   [AddCommGroup V'] [Module A' V'] [DistribMulAction G V'] [SMulDistribClass G A' V']
   [AddCommGroup L'] [Module A' L'] [DistribMulAction G L'] [SMulDistribClass G A' L']
 
-/-- A **morphism of symplectic pairs** `(A, V) → (A', V')` over `k`: a `G`-equivariant
-`k`-algebra map `algHom : A → A'`, together with `G`-equivariant `algHom`-semilinear maps
-`moduleHom : V → V'` and `lineHom : L → L'` carrying the pairing of `M` to that of `M'`. -/
+/-- A *morphism of symplectic pairs* $`(A, V) \to (A', V')` over {lean}`k`: a {lean}`G`-equivariant
+{lean}`k`-algebra map {forward (full := TauCeti.EquivariantSymplecticModule.Hom.algHom)}`algHom` :
+{lean}`A → A'`, together with {lean}`G`-equivariant
+{forward (full := TauCeti.EquivariantSymplecticModule.Hom.algHom)}`algHom`-semilinear maps
+{forward (full := TauCeti.EquivariantSymplecticModule.Hom.moduleHom)}`moduleHom` : {lean}`V → V'`
+and {forward (full := TauCeti.EquivariantSymplecticModule.Hom.lineHom)}`lineHom` : {lean}`L → L'`
+carrying the pairing of {lean}`M` to that of {lean}`M'`.
+-/
 structure Hom (M : EquivariantSymplecticModule G A V L)
     (M' : EquivariantSymplecticModule G A' V' L') where
   /-- The map of coefficient algebras. -/
   algHom : A →ₐ[k] A'
-  /-- The map of coefficient algebras is `G`-equivariant. -/
+  /-- The map of coefficient algebras is {lean}`G`-equivariant. -/
   algHom_smul (g : G) (a : A) : algHom (g • a) = g • algHom a
-  /-- The map of modules, semilinear over `algHom`. -/
+  /-- The map of modules, semilinear over
+  {name (full := TauCeti.EquivariantSymplecticModule.Hom.algHom)}`algHom`. -/
   moduleHom : V →ₛₗ[(algHom : A →+* A')] V'
-  /-- The map of similitude lines, semilinear over `algHom`. -/
+  /-- The map of similitude lines, semilinear over
+  {name (full := TauCeti.EquivariantSymplecticModule.Hom.algHom)}`algHom`. -/
   lineHom : L →ₛₗ[(algHom : A →+* A')] L'
-  /-- The map of modules is `G`-equivariant. -/
+  /-- The map of modules is {lean}`G`-equivariant. -/
   moduleHom_smul (g : G) (x : V) : moduleHom (g • x) = g • moduleHom x
-  /-- The map of similitude lines is `G`-equivariant. -/
+  /-- The map of similitude lines is {lean}`G`-equivariant. -/
   lineHom_smul (g : G) (l : L) : lineHom (g • l) = g • lineHom l
   /-- The maps carry one pairing to the other. -/
   lineHom_form (x y : V) : lineHom (M.form x y) = M'.form (moduleHom x) (moduleHom y)
@@ -334,7 +356,7 @@ section Inverse
 variable (f : Hom k M M') (hA : Function.Bijective f.algHom)
   (hV : Function.Bijective f.moduleHom) (hL : Function.Bijective f.lineHom)
 
-/-- The **inverse** of a morphism of symplectic pairs whose algebra, module and line components are
+/-- The *inverse* of a morphism of symplectic pairs whose algebra, module and line components are
 bijective: the componentwise inverse maps. -/
 noncomputable def invOfBijective : Hom k M' M :=
   letI := AlgEquiv.ringHomInvPair_ofBijective f.algHom hA

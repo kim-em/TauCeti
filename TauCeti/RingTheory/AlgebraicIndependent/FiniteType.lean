@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
 
+set_option doc.verso true
+
 /-!
 # Algebraically independent families in finite-type algebras
 

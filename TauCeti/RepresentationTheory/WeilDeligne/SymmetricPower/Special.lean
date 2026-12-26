@@ -8,36 +8,44 @@ module
 public import TauCeti.LinearAlgebra.SymmetricPower.FinTwo
 public import TauCeti.RepresentationTheory.WeilDeligne.Special
 public import TauCeti.RepresentationTheory.WeilDeligne.SymmetricPower.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Symmetric powers of `Sp(2)`
+# Symmetric powers of $`\operatorname{Sp}(2)`
 
-Let `E` be a field of characteristic zero. The `m`-th symmetric power of the special parameter
-`Sp(2)` (`TauCeti.WeilDeligneParameter.special`) is isomorphic to `Sp(m + 1)`
-(`TauCeti.WeilDeligneParameter.symSpecialTwoIso`), with no twist.
+Let $`E` be a field of characteristic zero. The $`m`-th symmetric power of the special parameter
+$`\operatorname{Sp}(2)` ({name}`TauCeti.WeilDeligneParameter.special`) is isomorphic to
+$`\operatorname{Sp}(m + 1)` ({forward}`TauCeti.WeilDeligneParameter.symSpecialTwoIso`), with no
+twist.
 
-Write `e₀, e₁` for the standard basis of `E²`. In `Sp(2)` the Weil group acts by `r(w) e₀ = e₀`,
-`r(w) e₁ = ω(w) e₁` and the monodromy is the shift `N e₀ = e₁`, `N e₁ = 0`. In `Sym^m ∘ Sp(2)` the
-monomials `e₀ ^ (m - j) e₁ ^ j` (`TauCeti.symFinTwoMonomial`) have weights `ω(w) ^ j`
-(`TauCeti.WeilDeligneParameter.sym_special_r_symFinTwoMonomial`), and the monodromy sends the
-`j`-th to `(m - j)` times the `(j + 1)`-st
-(`TauCeti.WeilDeligneParameter.sym_special_N_symFinTwoMonomial`, from the Leibniz rule
-`TauCeti.differential_finShift_symFinTwoMonomial`). In characteristic zero the
-coefficients `m - j` are nonzero, so the monodromy is a single Jordan block of size `m + 1`:
-rescaling the `j`-th monomial by the falling factorial `m (m - 1) ⋯ (m - j + 1)`
-(`TauCeti.WeilDeligneParameter.symSpecialBasis`) turns it into the shift `eⱼ ↦ e_(j+1)` of
-`Sp(m + 1)`, through the invertibility of `1, …, m` in `E`.
+Write $`e_0, e_1` for the standard basis of $`E^2`. In $`\operatorname{Sp}(2)` the Weil group acts
+by $`r(w) e_0 = e_0`, $`r(w) e_1 = \omega(w) e_1` and the monodromy is the shift $`N e_0 = e_1`,
+$`N e_1 = 0`. In $`\operatorname{Sym}^m \circ \operatorname{Sp}(2)` the monomials
+$`e_0^{m - j} e_1^j` ({name}`TauCeti.symFinTwoMonomial`) have weights $`\omega(w)^j`
+({forward}`TauCeti.WeilDeligneParameter.sym_special_r_symFinTwoMonomial`), and the monodromy sends
+the $`j`-th to $`(m - j)` times the $`(j + 1)`-st
+({forward}`TauCeti.WeilDeligneParameter.sym_special_N_symFinTwoMonomial`, from the Leibniz rule
+{name}`TauCeti.differential_finShift_symFinTwoMonomial`). In characteristic zero the coefficients
+$`m - j` are nonzero, so the monodromy is a single Jordan block of size $`m + 1`: rescaling the
+$`j`-th monomial by the falling factorial $`m (m - 1) \cdots (m - j + 1)`
+({forward}`TauCeti.WeilDeligneParameter.symSpecialBasis`) turns it into the shift
+$`e_j \mapsto e_{j+1}` of $`\operatorname{Sp}(m + 1)`, through the invertibility of $`1, \ldots, m`
+in $`E`.
 
 ## Main definitions
 
-* `TauCeti.WeilDeligneParameter.symSpecialBasis`: the rescaled monomial basis of `Sym^m (E²)`.
-* `TauCeti.WeilDeligneParameter.symSpecialTwoIso`: the isomorphism `Sym^m ∘ Sp(2) ≅ Sp(m + 1)`.
+* {forward}`TauCeti.WeilDeligneParameter.symSpecialBasis`: the rescaled monomial basis of
+  $`\operatorname{Sym}^m (E^2)`.
+* {forward}`TauCeti.WeilDeligneParameter.symSpecialTwoIso`: the isomorphism
+  $`\operatorname{Sym}^m \circ \operatorname{Sp}(2) \cong \operatorname{Sp}(m + 1)`.
 
 ## References
 
-* P. Deligne, *Les constantes des équations fonctionnelles des fonctions L*, in *Modular functions
+* P. Deligne, _Les constantes des équations fonctionnelles des fonctions L_, in *Modular functions
   of one variable II*, Lecture Notes in Math. 349 (1973), §8.4.1, p. 568.
-* J. Tate, *Number theoretic background*, in *Automorphic forms, representations and
+* J. Tate, _Number theoretic background_, in *Automorphic forms, representations and
   L-functions*, Proc. Sympos. Pure Math. 33, Part 2 (1979), §4.1.
 -/
 
@@ -56,8 +64,8 @@ variable {E : Type} [Field E] {W : Type*} [Group W] [TopologicalSpace W]
 
 variable (hdeg : Continuous deg) (hq : (q : E) ≠ 0)
 
-/-- **The weights of the monomials**: in `Sym^m ∘ Sp(2)`, `r(w)` acts on `e₀ ^ (m - j) e₁ ^ j` by
-`ω(w) ^ j`. -/
+/-- *The weights of the monomials*: in $`\operatorname{Sym}^m \circ \operatorname{Sp}(2)`, $`r(w)`
+acts on $`e_0^{m - j} e_1^j` by $`\omega(w)^j`. -/
 theorem sym_special_r_symFinTwoMonomial (m : ℕ) {j : ℕ} (hj : j ≤ m) (w : W) :
     ((special q 2 hdeg hq).sym m).r w (symFinTwoMonomial E m j) =
       (q : E) ^ ((deg w).toAdd * j) • symFinTwoMonomial E m j := by
@@ -67,19 +75,21 @@ theorem sym_special_r_symFinTwoMonomial (m : ℕ) {j : ℕ} (hj : j ≤ m) (w : 
   congr 1
   simp [zpow_mul, Nat.sub_sub_self hj]
 
-/-- **The monodromy on the monomials**: in `Sym^m ∘ Sp(2)`, `N` sends `e₀ ^ (m - j) e₁ ^ j` to
-`(m - j) e₀ ^ (m - j - 1) e₁ ^ (j + 1)`; in characteristic zero, a single Jordan block of size
-`m + 1`. -/
+/-- *The monodromy on the monomials*: in $`\operatorname{Sym}^m \circ \operatorname{Sp}(2)`,
+{name}`N` sends $`e_0^{m - j} e_1^j` to $`(m - j) e_0^{m - j - 1} e_1^{j + 1}`; in characteristic
+zero, a single Jordan block of size $`m + 1`. -/
 theorem sym_special_N_symFinTwoMonomial {m j : ℕ} (hj : j < m) :
     ((special q 2 hdeg hq).sym m).N (symFinTwoMonomial E m j) =
       ((m - j : ℕ) : E) • symFinTwoMonomial E m (j + 1) := by
   rw [sym_N, special_N, differential_finShift_symFinTwoMonomial hj]
 
-/-! ### The isomorphism `Sym^m ∘ Sp(2) ≅ Sp(m + 1)` -/
+/-! ### The isomorphism
+$`\operatorname{Sym}^m \circ \operatorname{Sp}(2) \cong \operatorname{Sp}(m + 1)` -/
 
 variable (E) in
-/-- The basis of `Sym^m (E²)` whose `j`-th vector is the monomial `e₀ ^ (m - j) e₁ ^ j` scaled by
-the falling factorial `m (m - 1) ⋯ (m - j + 1)`, which is invertible in characteristic zero. -/
+/-- The basis of $`\operatorname{Sym}^m (E^2)` whose $`j`-th vector is the monomial
+$`e_0^{m - j} e_1^j` scaled by the falling factorial $`m (m - 1) \cdots (m - j + 1)`, which is
+invertible in characteristic zero. -/
 def symSpecialBasis [CharZero E] (m : ℕ) : Basis (Fin (m + 1)) E (Sym[E]^m (Fin 2 → E)) :=
   (symFinTwoBasis E m).unitsSMul fun j ↦
     Units.mk0 (m.descFactorial j : E) (Nat.cast_ne_zero.2
@@ -99,10 +109,10 @@ private theorem symSpecialBasis_succ [CharZero E] {m j : ℕ} (hj : j < m) :
       (m.descFactorial j : E) • ((m - j : ℕ) : E) • symFinTwoMonomial E m (j + 1) := by
   rw [symSpecialBasis_apply, smul_smul, ← Nat.cast_mul, mul_comm, ← Nat.descFactorial_succ]
 
-/-- **The symmetric powers of `Sp(2)` are the special parameters**: in characteristic zero,
-`Sym^m ∘ Sp(2) ≅ Sp(m + 1)`, sending the rescaled monomial
-`m (m - 1) ⋯ (m - j + 1) e₀ ^ (m - j) e₁ ^ j` to the `j`-th standard basis vector
-(Deligne 1973, §8.4.1, p. 568). -/
+/-- *The symmetric powers of $`\operatorname{Sp}(2)` are the special parameters*: in characteristic
+zero, $`\operatorname{Sym}^m \circ \operatorname{Sp}(2) \cong \operatorname{Sp}(m + 1)`, sending the
+rescaled monomial $`m (m - 1) \cdots (m - j + 1) e_0^{m - j} e_1^j` to the $`j`-th standard basis
+vector (Deligne 1973, §8.4.1, p. 568). -/
 def symSpecialTwoIso [CharZero E] (m : ℕ) :
     Iso ((special q 2 hdeg hq).sym m) (special q (m + 1) hdeg hq) where
   toRepresentationEquiv := .mk (symSpecialBasis E m).equivFun fun w ↦
@@ -123,14 +133,15 @@ def symSpecialTwoIso [CharZero E] (m : ℕ) :
     · rw [finShift_single_of_add_one_eq j (by omega), symSpecialBasis_apply, map_smul, sym_N,
         special_N, hj, differential_finShift_symFinTwoMonomial_self, smul_zero, map_zero]
 
-/-- `Sym^m ∘ Sp(2) ≅ Sp(m + 1)` sends the rescaled monomial basis to the standard basis. -/
+/-- $`\operatorname{Sym}^m \circ \operatorname{Sp}(2) \cong \operatorname{Sp}(m + 1)` sends the
+rescaled monomial basis to the standard basis. -/
 @[simp]
 theorem symSpecialTwoIso_symSpecialBasis [CharZero E] (m : ℕ) (j : Fin (m + 1)) :
     symSpecialTwoIso hdeg hq m (symSpecialBasis E m j) = Pi.single j 1 := by
   rw [symSpecialTwoIso, Iso.coe_mk, Representation.Equiv.mk_apply, equivFun_symSpecialBasis]
 
-/-- The inverse of `Sym^m ∘ Sp(2) ≅ Sp(m + 1)` sends the standard basis to the rescaled monomial
-basis. -/
+/-- The inverse of $`\operatorname{Sym}^m \circ \operatorname{Sp}(2) \cong \operatorname{Sp}(m + 1)`
+sends the standard basis to the rescaled monomial basis. -/
 @[simp]
 theorem symSpecialTwoIso_symm_single [CharZero E] (m : ℕ) (j : Fin (m + 1)) :
     (symSpecialTwoIso hdeg hq m).symm (Pi.single j 1) = symSpecialBasis E m j := by

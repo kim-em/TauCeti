@@ -12,25 +12,27 @@ public import TauCeti.RingTheory.Almost.Monoidal
 import all TauCeti.RingTheory.Almost.Module
 import all TauCeti.RingTheory.Almost.Elements
 
+set_option doc.verso true
+
 /-!
 # Internal Hom of almost modules
 
-For a basic setup `S = (V, m)`, the internal Hom of almost modules `M` and `N` is
-the almostification of the `V`-module of morphisms `M ⟶ N`. It is right adjoint
-to tensoring with `M`, making almost modules a closed symmetric monoidal category.
+For a basic setup $`S = (V, m)`, the internal Hom of almost modules $`M` and $`N` is
+the almostification of the $`V`-module of morphisms $`M \longrightarrow N`. It is right adjoint
+to tensoring with $`M`, making almost modules a closed symmetric monoidal category.
 In particular tensoring preserves arbitrary colimits, and internal Hom preserves limits.
 
-The construction uses the adjoint triple `(−)_! ⊣ (−)^a ⊣ (−)_*`:
+The construction uses the adjoint triple $`(-)_! \dashv (-)^a \dashv (-)_*`:
 the ordinary tensor–Hom adjunction, placed between these adjunctions, has left
-adjoint `N ↦ (M_! ⊗ N_!)^a ≅ M ⊗ N` and right adjoint
-`N ↦ Hom_V(M_!, N_*)^a ≅ Hom(M, N)^a`.
+adjoint $`N \mapsto (M_! \otimes N_!)^a \cong M \otimes N` and right adjoint
+$`N \mapsto \operatorname{Hom}_V(M_!, N_*)^a \cong \operatorname{Hom}(M, N)^a`.
 For ordinary modules this gives the almost-Hom formula
-`alHom(M^a, N^a) ≅ Hom_V(m~ ⊗ M, N)^a`.
+$`\operatorname{alHom}(M^a, N^a) \cong \operatorname{Hom}_V(\tilde{m} \otimes M, N)^a`.
 
 ## References
 
-* O. Gabber, L. Ramero, *Almost ring theory*, §2.2, (2.2.10)–(2.2.11).
-* P. Scholze, *Perfectoid spaces*, §4, Proposition 4.5.
+* O. Gabber, L. Ramero, _Almost ring theory_, §2.2, (2.2.10)–(2.2.11).
+* P. Scholze, _Perfectoid spaces_, §4, Proposition 4.5.
 -/
 
 public section
@@ -43,7 +45,7 @@ namespace TauCeti.Almost.Module
 
 variable {V : Type u} [CommRing V] (S : BasicSetup V)
 
-/-- Internal Hom out of `M`: almostify the `V`-modules of morphisms out of `M`. -/
+/-- Internal Hom out of {lean}`M`: almostify the {lean}`V`-modules of morphisms out of {lean}`M`. -/
 noncomputable def alHom (M : Module S) : Module S ⥤ Module S :=
   (linearCoyoneda V (Module S)).obj (op M) ⋙ toAlmost S
 
@@ -65,7 +67,7 @@ theorem alHom_map {M N N' : Module S} (f : N ⟶ N') :
 instance alHom_additive (M : Module S) : (alHom S M).Additive :=
   inferInstanceAs (((linearCoyoneda V (Module S)).obj (op M) ⋙ toAlmost S).Additive)
 
-/-- Internal Hom is `V`-linear in its target. -/
+/-- Internal Hom is {lean}`V`-linear in its target. -/
 instance alHom_linear (M : Module S) : (alHom S M).Linear V :=
   inferInstanceAs (((linearCoyoneda V (Module S)).obj (op M) ⋙ toAlmost S).Linear V)
 
@@ -117,12 +119,13 @@ the almostification of the module of almost morphisms. -/
 noncomputable instance monoidalClosed : MonoidalClosed (Module S) where
   closed M := ⟨alHom S M, alHomAdj S M⟩
 
-/-- The chosen internal Hom functor is `alHom`. -/
+/-- The chosen internal Hom functor is {name}`alHom`. -/
 @[simp]
 theorem ihom_eq_alHom (M : Module S) : ihom M = alHom S M :=
   (rfl)
 
-/-- Internal Hom between almostifications is computed by linear maps out of `m~ ⊗ M`. -/
+/-- Internal Hom between almostifications is computed by linear maps out of $`\tilde{m} \otimes M`.
+-/
 noncomputable def alHomToAlmost (M N : ModuleCat.{u} V) :
     (alHom S ((toAlmost S).obj M)).obj ((toAlmost S).obj N) ≅
       (toAlmost S).obj (ModuleCat.of V (S.tilde ⊗[V] M →ₗ[V] N)) :=

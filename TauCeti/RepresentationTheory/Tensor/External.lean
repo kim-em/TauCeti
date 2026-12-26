@@ -13,27 +13,32 @@ public import TauCeti.RepresentationTheory.Character.Twist
 import Mathlib.RingTheory.Flat.Basic
 import TauCeti.RepresentationTheory.Irreducible
 import TauCeti.RepresentationTheory.Subrepresentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # External tensor products of representations
 
-For a representation `ρ` of a monoid `G` on `V` and a representation `σ` of a monoid `H` on `W`,
-the **external tensor product** `ρ.externalTensor σ` is the representation of the product
-`G × H` on `V ⊗ W` in which `(g, h)` acts by `ρ g ⊗ σ h`, so that
-`(g, h) • (v ⊗ w) = ρ g v ⊗ σ h w`. It is the internal tensor product `Representation.tprod`
-of the pullbacks of `ρ` and `σ` along the two projections of `G × H`.
+For a representation $`\rho` of a monoid $`G` on $`V` and a representation $`\sigma` of a monoid
+$`H` on $`W`, the *external tensor product* {forward}`Representation.externalTensor` of ρ and σ is
+the representation of the product $`G \times H` on $`V \otimes W` in which $`(g, h)` acts by
+$`\rho g \otimes \sigma h`, so that $`(g, h) \cdot (v \otimes w) = \rho g v \otimes \sigma h w`. It
+is the internal tensor product {name}`Representation.tprod` of the pullbacks of $`\rho` and
+$`\sigma` along the two projections of $`G \times H`.
 
-It is not the direct sum `Representation.prod`, nor the internal tensor product of two
-representations of one group: the internal tensor product of two representations of `G` is the
-restriction of their external tensor product along the diagonal `G → G × G`
-(`Representation.externalTensor_comp_diag`).
+It is not the direct sum {name}`Representation.prod`, nor the internal tensor product of two
+representations of one group: the internal tensor product of two representations of $`G` is the
+restriction of their external tensor product along the diagonal $`G \to G \times G`
+({forward}`Representation.externalTensor_comp_diag`).
 
 This file provides the construction with its functoriality in intertwining maps and equivalences,
 the comparisons of the external tensor product with the swap of the two factors, with
 reassociation, with the trivial line, with duals and with direct sums, and two facts on
 which the classification of the irreducible representations of a product of groups rests:
 
-* the character of `ρ.externalTensor σ` at `(g, h)` is `χ_ρ(g) * χ_σ(h)`;
+* the character of $`\rho \boxtimes \sigma` at $`(g, h)` is
+  $`\chi_{\rho}(g) \cdot \chi_{\sigma}(h)`;
 * over an algebraically closed field, the external tensor product of a finite-dimensional
   irreducible representation and an irreducible representation is irreducible.
 
@@ -42,32 +47,35 @@ representation of a finite group.
 
 ## Main definitions
 
-* `Representation.externalTensor`: the external tensor product of two representations.
-* `Representation.IntertwiningMap.externalTensor` and `Representation.Equiv.externalTensor`: the
-  external tensor product of intertwining maps and of equivalences.
-* `Representation.externalTensorComm`, `Representation.externalTensorAssoc`,
-  `Representation.externalTensorRid`, `Representation.externalTensorLid`,
-  `Representation.externalTensorDual`, `Representation.externalTensorProdLeft`,
-  `Representation.externalTensorProdRight` and `Representation.externalTensorDirectSum`: the
-  comparison equivalences.
+* {forward}`Representation.externalTensor`: the external tensor product of two representations.
+* {forward}`Representation.IntertwiningMap.externalTensor` and
+  {forward}`Representation.Equiv.externalTensor`: the external tensor product of intertwining maps
+  and of equivalences.
+* {forward}`Representation.externalTensorComm`, {forward}`Representation.externalTensorAssoc`,
+  {forward}`Representation.externalTensorRid`, {forward}`Representation.externalTensorLid`,
+  {forward}`Representation.externalTensorDual`, {forward}`Representation.externalTensorProdLeft`,
+  {forward}`Representation.externalTensorProdRight` and
+  {forward}`Representation.externalTensorDirectSum`: the comparison equivalences.
 
 ## Main results
 
-* `Representation.externalTensor_apply_tmul`: `(g, h)` acts on `v ⊗ w` by `ρ g v ⊗ σ h w`.
-* `Representation.externalTensor_comp_diag`: along the diagonal, the external tensor product
-  restricts to the internal one.
-* `Representation.externalTensor_charTwist`: twisting the two factors by linear characters twists
-  the external tensor product by their product.
-* `Representation.char_externalTensor`: the character is `χ_ρ(g) * χ_σ(h)`.
-* `Representation.isIrreducible_externalTensor`: over an algebraically closed field, the external
-  tensor product of a finite-dimensional irreducible representation and an irreducible
+* {forward}`Representation.externalTensor_apply_tmul`: $`(g, h)` acts on $`v \otimes w` by
+  $`\rho g v \otimes \sigma h w`.
+* {forward}`Representation.externalTensor_comp_diag`: along the diagonal, the external tensor
+  product restricts to the internal one.
+* {forward}`Representation.externalTensor_charTwist`: twisting the two factors by linear characters
+  twists the external tensor product by their product.
+* {forward}`Representation.char_externalTensor`: the character is
+  $`\chi_{\rho}(g) \cdot \chi_{\sigma}(h)`.
+* {forward}`Representation.isIrreducible_externalTensor`: over an algebraically closed field, the
+  external tensor product of a finite-dimensional irreducible representation and an irreducible
   representation is irreducible.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, Springer GTM 129 (1991),
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, Springer GTM 129 (1991),
   Exercise 2.36.
-* J.-P. Serre, *Linear Representations of Finite Groups*, Springer GTM 42 (1977), §3.2.
+* J.-P. Serre, _Linear Representations of Finite Groups_, Springer GTM 42 (1977), §3.2.
 -/
 
 public section
@@ -83,10 +91,10 @@ variable {k G H K V V' W W' U : Type*} [CommSemiring k] [Monoid G] [Monoid H] [M
   [AddCommMonoid W] [Module k W] [AddCommMonoid W'] [Module k W']
   [AddCommMonoid U] [Module k U]
 
-/-- **The external tensor product** of a representation `ρ` of `G` on `V` and a representation
-`σ` of `H` on `W`: the representation of `G × H` on `V ⊗ W` in which `(g, h)` acts by
-`ρ g ⊗ σ h`. It is the tensor product of the pullbacks of `ρ` and `σ` along the two
-projections. -/
+/-- *The external tensor product* of a representation {lean}`ρ` of {lean}`G` on {lean}`V` and a
+representation {lean}`σ` of {lean}`H` on {lean}`W`: the representation of $`G \times H` on
+$`V \otimes W` in which $`(g, h)` acts by $`\rho g \otimes \sigma h`. It is the tensor product of
+the pullbacks of {lean}`ρ` and {lean}`σ` along the two projections. -/
 noncomputable def externalTensor (ρ : Representation k G V) (σ : Representation k H W) :
     Representation k (G × H) (V ⊗[k] W) :=
   tprod (ρ.comp (MonoidHom.fst G H)) (σ.comp (MonoidHom.snd G H))
@@ -103,29 +111,29 @@ theorem externalTensor_apply_tmul (p : G × H) (v : V) (w : W) :
     ρ.externalTensor σ p (v ⊗ₜ w) = ρ p.1 v ⊗ₜ σ p.2 w := by
   simp
 
-/-- **The internal tensor product is the diagonal restriction of the external one.** -/
+/-- *The internal tensor product is the diagonal restriction of the external one.* -/
 @[simp]
 theorem externalTensor_comp_diag (σ : Representation k G W) :
     (ρ.externalTensor σ).comp ((MonoidHom.id G).prod (MonoidHom.id G)) = ρ.tprod σ :=
   (rfl)
 
-/-- The first factor `G × 1` acts on the first tensor factor only. -/
+/-- The first factor $`G \times 1` acts on the first tensor factor only. -/
 @[simp]
 theorem externalTensor_comp_inl :
     (ρ.externalTensor σ).comp (MonoidHom.inl G H) = ρ.tprod (trivial k G W) := by
   ext g : 1
   exact TensorProduct.ext' fun _ _ ↦ by simp
 
-/-- The second factor `1 × H` acts on the second tensor factor only. -/
+/-- The second factor $`1 \times H` acts on the second tensor factor only. -/
 @[simp]
 theorem externalTensor_comp_inr :
     (ρ.externalTensor σ).comp (MonoidHom.inr G H) = (trivial k H V).tprod σ := by
   ext h : 1
   exact TensorProduct.ext' fun _ _ ↦ by simp
 
-/-- **Twisting the two factors twists the external tensor product**: the external tensor product
-of `charTwist χ ρ` and `charTwist ψ σ` is the twist of `ρ.externalTensor σ` by the character
-`(g, h) ↦ χ g * ψ h` of `G × H`. -/
+/-- *Twisting the two factors twists the external tensor product*: the external tensor product of
+{lean}`charTwist χ ρ` and {lean}`charTwist ψ σ` is the twist of {lean}`ρ.externalTensor σ` by the
+character {lean}`fun ((g, h) : G × H) ↦ χ g * ψ h` of $`G \times H`. -/
 theorem externalTensor_charTwist (χ : G →* kˣ) (ψ : H →* kˣ) :
     (charTwist χ ρ).externalTensor (charTwist ψ σ) =
       charTwist (χ.comp (MonoidHom.fst G H) * ψ.comp (MonoidHom.snd G H)) (ρ.externalTensor σ) := by
@@ -139,8 +147,8 @@ namespace IntertwiningMap
 
 variable {ρ ρ' σ σ'}
 
-/-- **The external tensor product of two intertwining maps**, acting as `f ⊗ g` on the underlying
-modules. -/
+/-- *The external tensor product of two intertwining maps*, acting as $`f \otimes g` on the
+underlying modules. -/
 noncomputable def externalTensor (f : IntertwiningMap ρ ρ') (g : IntertwiningMap σ σ') :
     IntertwiningMap (ρ.externalTensor σ) (ρ'.externalTensor σ') where
   toLinearMap := TensorProduct.map f.toLinearMap g.toLinearMap
@@ -172,8 +180,8 @@ namespace Equiv
 
 variable {ρ ρ' σ σ'}
 
-/-- **The external tensor product of two equivalences of representations**, acting as
-`e₁ ⊗ e₂` on the underlying modules. -/
+/-- *The external tensor product of two equivalences of representations*, acting as
+$`e_1 \otimes e_2` on the underlying modules. -/
 noncomputable def externalTensor (e₁ : Equiv ρ ρ') (e₂ : Equiv σ σ') :
     Equiv (ρ.externalTensor σ) (ρ'.externalTensor σ') :=
   .mk (_root_.TensorProduct.congr e₁.toLinearEquiv e₂.toLinearEquiv) fun p ↦
@@ -214,8 +222,9 @@ end Equiv
 
 /-! ### Comparisons -/
 
-/-- **Swapping the two factors.** Pulled back along the swap `H × G ≃* G × H`, the external
-tensor product `ρ ⊠ σ` is `σ ⊠ ρ`, through the swap `V ⊗ W ≃ W ⊗ V` of the tensor factors. -/
+/-- *Swapping the two factors.* Pulled back along the swap {lean}`H × G ≃* G × H`, the external
+tensor product $`\rho \boxtimes \sigma` is $`\sigma \boxtimes \rho`, through the swap
+$`V \otimes W \simeq W \otimes V` of the tensor factors. -/
 noncomputable def externalTensorComm :
     Equiv ((ρ.externalTensor σ).comp (MulEquiv.prodComm (M := H) (N := G)).toMonoidHom)
       (σ.externalTensor ρ) :=
@@ -231,8 +240,9 @@ theorem externalTensorComm_symm_tmul (v : V) (w : W) :
     (ρ.externalTensorComm σ).symm (w ⊗ₜ v) = v ⊗ₜ w :=
   (rfl)
 
-/-- **Reassociating.** Pulled back along `(G × H) × K ≃* G × (H × K)`, the external tensor product
-`ρ ⊠ (σ ⊠ τ)` is `(ρ ⊠ σ) ⊠ τ`, through the associator of the tensor product. -/
+/-- *Reassociating.* Pulled back along {lean}`(G × H) × K ≃* G × (H × K)`, the external tensor
+product $`\rho \boxtimes (\sigma \boxtimes \tau)` is $`(\rho \boxtimes \sigma) \boxtimes \tau`,
+through the associator of the tensor product. -/
 noncomputable def externalTensorAssoc :
     Equiv ((ρ.externalTensor σ).externalTensor τ)
       ((ρ.externalTensor (σ.externalTensor τ)).comp
@@ -250,8 +260,8 @@ theorem externalTensorAssoc_symm_tmul (v : V) (w : W) (u : U) :
     (ρ.externalTensorAssoc σ τ).symm (v ⊗ₜ (w ⊗ₜ u)) = (v ⊗ₜ w) ⊗ₜ u :=
   (rfl)
 
-/-- **A trivial line on the right.** Tensoring with the trivial representation of `H` on the
-scalars gives the pullback of `ρ` along the first projection. -/
+/-- *A trivial line on the right.* Tensoring with the trivial representation of {lean}`H` on the
+scalars gives the pullback of {lean}`ρ` along the first projection. -/
 noncomputable def externalTensorRid :
     Equiv (ρ.externalTensor (trivial k H k)) (ρ.comp (MonoidHom.fst G H)) :=
   TensorProduct.rid k (ρ.comp (MonoidHom.fst G H))
@@ -266,8 +276,8 @@ theorem externalTensorRid_symm_apply (v : V) :
     (ρ.externalTensorRid (H := H)).symm v = v ⊗ₜ 1 :=
   (rfl)
 
-/-- **A trivial line on the left.** Tensoring the trivial representation of `G` on the scalars
-with `σ` gives the pullback of `σ` along the second projection. -/
+/-- *A trivial line on the left.* Tensoring the trivial representation of {lean}`G` on the scalars
+with {lean}`σ` gives the pullback of {lean}`σ` along the second projection. -/
 noncomputable def externalTensorLid :
     Equiv ((trivial k G k).externalTensor σ) (σ.comp (MonoidHom.snd G H)) :=
   TensorProduct.lid k (σ.comp (MonoidHom.snd G H))
@@ -282,7 +292,7 @@ theorem externalTensorLid_symm_apply (w : W) :
     (σ.externalTensorLid (G := G)).symm w = 1 ⊗ₜ w :=
   (rfl)
 
-/-- **Direct sums on the left.** The external tensor product distributes over a direct sum in the
+/-- *Direct sums on the left.* The external tensor product distributes over a direct sum in the
 first factor. -/
 noncomputable def externalTensorProdLeft :
     Equiv ((ρ.prod ρ').externalTensor σ) ((ρ.externalTensor σ).prod (ρ'.externalTensor σ)) :=
@@ -300,7 +310,7 @@ theorem externalTensorProdLeft_symm_tmul (v : V) (v' : V') (w : W) :
     (ρ.externalTensorProdLeft ρ' σ).symm (v ⊗ₜ w, v' ⊗ₜ w) = (v, v') ⊗ₜ w :=
   _root_.TensorProduct.prodLeft_symm_tmul k k V V' W v v' w
 
-/-- **Direct sums on the right.** The external tensor product distributes over a direct sum in
+/-- *Direct sums on the right.* The external tensor product distributes over a direct sum in
 the second factor. -/
 noncomputable def externalTensorProdRight :
     Equiv (ρ.externalTensor (σ.prod σ')) ((ρ.externalTensor σ).prod (ρ.externalTensor σ')) :=
@@ -325,9 +335,9 @@ variable {ι κ : Type*} [DecidableEq ι] [DecidableEq κ]
   {W : κ → Type*} [∀ j, AddCommMonoid (W j)] [∀ j, Module k (W j)]
   (ρ : ∀ i, Representation k G (V i)) (σ : ∀ j, Representation k H (W j))
 
-/-- **Direct sums on both sides.** The external tensor product of two direct sums is the direct
+/-- *Direct sums on both sides.* The external tensor product of two direct sums is the direct
 sum, over pairs of indices, of the external tensor products of the summands, through
-`TensorProduct.directSum`. -/
+{name}`TensorProduct.directSum`. -/
 noncomputable def externalTensorDirectSum :
     Equiv ((directSum ρ).externalTensor (directSum σ))
       (directSum fun p : ι × κ ↦ (ρ p.1).externalTensor (σ p.2)) :=
@@ -359,9 +369,9 @@ variable {k G H V W : Type*} [CommSemiring k] [Group G] [Group H]
   [Module.Finite k V] [Module.Projective k V] [Module.Finite k W] [Module.Projective k W]
   (ρ : Representation k G V) (σ : Representation k H W)
 
-/-- **Duals.** For finite projective modules, the external tensor product of the duals is the
-dual of the external tensor product, through `TensorProduct.dualDistribEquiv`, which sends
-`f ⊗ g` to the linear form `v ⊗ w ↦ f v * g w`. -/
+/-- *Duals.* For finite projective modules, the external tensor product of the duals is the
+dual of the external tensor product, through {name}`TensorProduct.dualDistribEquiv`, which sends
+$`f \otimes g` to the linear form $`v \otimes w \mapsto f(v) \cdot g(w)`. -/
 noncomputable def externalTensorDual :
     Equiv (ρ.dual.externalTensor σ.dual) (ρ.externalTensor σ).dual :=
   .mk (_root_.TensorProduct.dualDistribEquiv k V W) fun _ ↦ TensorProduct.ext' fun _ _ ↦
@@ -385,18 +395,18 @@ variable {k G H V W : Type*} [Field k] [Monoid G] [Monoid H]
   [AddCommGroup V] [Module k V] [AddCommGroup W] [Module k W]
   (ρ : Representation k G V) (σ : Representation k H W)
 
-/-- **The character of an external tensor product** is the product of the characters of the two
-factors: `χ_{ρ ⊠ σ}(g, h) = χ_ρ(g) * χ_σ(h)`. -/
+/-- *The character of an external tensor product* is the product of the characters of the two
+factors: $`\chi_{\rho \boxtimes \sigma}(g, h) = \chi_{\rho}(g) \cdot \chi_{\sigma}(h)`. -/
 @[simp]
 theorem char_externalTensor [FiniteDimensional k V] [FiniteDimensional k W] (p : G × H) :
     (ρ.externalTensor σ).character p = ρ.character p.1 * σ.character p.2 :=
   LinearMap.trace_tensorProduct' (ρ p.1) (σ p.2)
 
-/-- **External tensor products of irreducibles are irreducible.** Over an algebraically closed
-field, if `ρ` is a finite-dimensional irreducible representation of `G` and `σ` an irreducible
-representation of `H`, then `ρ.externalTensor σ` is an irreducible representation of `G × H`.
-The proof rests on Burnside's density theorem for the first factor, in the form
-`Representation.exists_ne_zero_forall_tmul_mem`. -/
+/-- *External tensor products of irreducibles are irreducible.* Over an algebraically closed field,
+if {lean}`ρ` is a finite-dimensional irreducible representation of {lean}`G` and {lean}`σ` an
+irreducible representation of {lean}`H`, then {lean}`ρ.externalTensor σ` is an irreducible
+representation of $`G \times H`. The proof rests on Burnside's density theorem for the first factor,
+in the form {name}`Representation.exists_ne_zero_forall_tmul_mem`. -/
 theorem isIrreducible_externalTensor [IsAlgClosed k] [FiniteDimensional k V]
     (hρ : ρ.IsIrreducible) (hσ : σ.IsIrreducible) : (ρ.externalTensor σ).IsIrreducible := by
   have := hρ.nontrivial

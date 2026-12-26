@@ -9,39 +9,47 @@ public import Mathlib.RepresentationTheory.Character
 public import TauCeti.RepresentationTheory.Symmetric.Specht.Ideal.Basic
 import TauCeti.Algebra.MonoidAlgebra.Basic
 import TauCeti.Algebra.MonoidAlgebra.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relabeling a Young tableau conjugates its Young symmetrizer
 
-A Young symmetrizer, and with it the left ideal `ℚ[Sₙ] c_t` it generates, is built from a
-`μ`-tableau `t`, while the Specht module it presents is meant to depend only on the shape `μ`.
-This file supplies that independence.
+A Young symmetrizer, and with it the left ideal $`\mathbb{Q}[S_n] c_t` it generates, is built from a
+$`\mu`-tableau $`t`, while the Specht module it presents is meant to depend only on the shape
+$`\mu`. This file supplies that independence.
 
-Relabeling the labels of `t` by a permutation `σ` conjugates the row group and the column group
-of `t`, hence conjugates the row symmetrizer, the column antisymmetrizer, and the Young
+Relabeling the labels of $`t` by a permutation $`\sigma` conjugates the row group and the column
+group of $`t`, hence conjugates the row symmetrizer, the column antisymmetrizer, and the Young
 symmetrizer:
 
-`c_{σt} = σ c_t σ⁻¹`.
+$`c_{\sigma t} = \sigma c_t \sigma^{-1}`.
 
-Consequently `ℚ[Sₙ] c_{σt} = (ℚ[Sₙ] c_t) σ⁻¹`, and right multiplication by `σ` is an isomorphism
-of representations from `ℚ[Sₙ] c_{σt}` to `ℚ[Sₙ] c_t`.  Since any two tableaux of the same shape
-differ by a relabeling, the representation `ℚ[Sₙ] c_t`, and in particular its dimension and its
-character, depend only on the shape of `t`.
+Consequently $`\mathbb{Q}[S_n] c_{\sigma t} = (\mathbb{Q}[S_n] c_t) \sigma^{-1}`, and right
+multiplication by $`\sigma` is an isomorphism of representations from
+$`\mathbb{Q}[S_n] c_{\sigma t}` to $`\mathbb{Q}[S_n] c_t`. Since any two tableaux of the same shape
+differ by a relabeling, the representation $`\mathbb{Q}[S_n] c_t`, and in particular its dimension
+and its character, depend only on the shape of $`t`.
 
 ## Main results
 
-* `YoungTableau.youngSymmetrizer_relabel`: the Young symmetrizer of a relabeled tableau is the
-  conjugate of the Young symmetrizer, and `YoungTableau.youngSymmetrizerOver_relabel` says the
-  same for its transport to a `ℚ`-algebra.
-* `YoungTableau.spechtIdealRelabelRepEquiv`: right multiplication by `σ` as an isomorphism of
-  representations `ℚ[Sₙ] c_{σt} ≅ ℚ[Sₙ] c_t`.
-* `YoungTableau.spechtIdealRepIso`, `YoungTableau.finrank_spechtIdeal_eq` and
-  `YoungTableau.character_spechtIdealRep_eq`: the representation, its dimension, and its character
-  depend only on the shape of the tableau.
+* {forward (full := TauCeti.YoungTableau.youngSymmetrizer_relabel)}`YoungTableau.youngSymmetrizer_relabel`:
+  the Young symmetrizer of a relabeled tableau is the conjugate of the Young symmetrizer, and
+  {forward (full := TauCeti.YoungTableau.youngSymmetrizerOver_relabel)}`YoungTableau.youngSymmetrizerOver_relabel`
+  says the same for its transport to a $`\mathbb{Q}`-algebra.
+* {forward (full := TauCeti.YoungTableau.spechtIdealRelabelRepEquiv)}`YoungTableau.spechtIdealRelabelRepEquiv`:
+  right multiplication by $`\sigma` as an isomorphism of representations
+  $`\mathbb{Q}[S_n] c_{\sigma t} \cong \mathbb{Q}[S_n] c_t`.
+* {forward (full := TauCeti.YoungTableau.spechtIdealRepIso)}`YoungTableau.spechtIdealRepIso`,
+  {forward (full := TauCeti.YoungTableau.finrank_spechtIdeal_eq)}`YoungTableau.finrank_spechtIdeal_eq`
+  and
+  {forward (full := TauCeti.YoungTableau.character_spechtIdealRep_eq)}`YoungTableau.character_spechtIdealRep_eq`:
+  the representation, its dimension, and its character depend only on the shape of the tableau.
 
 ## References
 
-* [G. D. James, *The Representation Theory of the Symmetric Groups*][james1978], Chapter 4.
+* {cite "james1978"}[G. D. James, _The Representation Theory of the Symmetric Groups_], Chapter 4.
 -/
 
 public section
@@ -56,13 +64,13 @@ variable {μ : YoungDiagram} (σ : Equiv.Perm (Fin μ.card)) (t : YoungTableau �
 
 /-! ## The row and column groups of a relabeled tableau -/
 
-/-- Relabeling by `σ` conjugates the row group by `σ`. -/
+/-- Relabeling by {lean}`σ` conjugates the row group by {lean}`σ`. -/
 theorem rowSubgroup_relabel :
     rowSubgroup (relabel σ t) = (rowSubgroup t).map (MulAut.conj σ).toMonoidHom := by
   rw [rowSubgroup_def, rowSubgroup_def]
   exact (fiberSubgroup_map_conj σ fun _ _ => by simp).symm
 
-/-- Relabeling by `σ` conjugates the column group by `σ`. -/
+/-- Relabeling by {lean}`σ` conjugates the column group by {lean}`σ`. -/
 theorem colSubgroup_relabel :
     colSubgroup (relabel σ t) = (colSubgroup t).map (MulAut.conj σ).toMonoidHom := by
   rw [colSubgroup_def, colSubgroup_def]
@@ -71,8 +79,8 @@ theorem colSubgroup_relabel :
 /-- A permutation preserves the rows of the relabeled tableau exactly when its conjugate preserves
 the rows of the original one.
 
-Not a `simp` lemma: `mem_rowSubgroup` and `rowIndex_relabel` already simplify the left-hand side
-past this normal form, to the pointwise condition on rows. -/
+Not a {tactic}`simp` lemma: {name}`mem_rowSubgroup` and {name}`rowIndex_relabel` already simplify
+the left-hand side past this normal form, to the pointwise condition on rows. -/
 theorem mem_rowSubgroup_relabel {τ : Equiv.Perm (Fin μ.card)} :
     τ ∈ rowSubgroup (relabel σ t) ↔ σ⁻¹ * τ * σ ∈ rowSubgroup t := by
   rw [rowSubgroup_relabel, Subgroup.mem_map_equiv, MulAut.conj_symm_apply]
@@ -80,15 +88,15 @@ theorem mem_rowSubgroup_relabel {τ : Equiv.Perm (Fin μ.card)} :
 /-- A permutation preserves the columns of the relabeled tableau exactly when its conjugate
 preserves the columns of the original one.
 
-Not a `simp` lemma: `mem_colSubgroup` and `colIndex_relabel` already simplify the left-hand side
-past this normal form, to the pointwise condition on columns. -/
+Not a {tactic}`simp` lemma: {name}`mem_colSubgroup` and {name}`colIndex_relabel` already simplify
+the left-hand side past this normal form, to the pointwise condition on columns. -/
 theorem mem_colSubgroup_relabel {τ : Equiv.Perm (Fin μ.card)} :
     τ ∈ colSubgroup (relabel σ t) ↔ σ⁻¹ * τ * σ ∈ colSubgroup t := by
   rw [colSubgroup_relabel, Subgroup.mem_map_equiv, MulAut.conj_symm_apply]
 
 /-! ## The symmetrizers of a relabeled tableau -/
 
-/-- Relabeling by `σ` conjugates the row symmetrizer by `σ`. -/
+/-- Relabeling by {lean}`σ` conjugates the row symmetrizer by {lean}`σ`. -/
 @[simp]
 theorem rowSymmetrizer_relabel :
     rowSymmetrizer (R := R) (relabel σ t) =
@@ -101,8 +109,8 @@ theorem rowSymmetrizer_relabel :
   · rw [ite_eq_left h, ite_eq_left ((mem_rowSubgroup_relabel σ t).mpr h)]
   · rw [ite_eq_right h, ite_eq_right fun hτ => h ((mem_rowSubgroup_relabel σ t).mp hτ)]
 
-/-- Relabeling by `σ` conjugates the column antisymmetrizer by `σ`; the signs are unchanged,
-conjugate permutations having equal signs. -/
+/-- Relabeling by {lean}`σ` conjugates the column antisymmetrizer by {lean}`σ`; the signs are
+unchanged, conjugate permutations having equal signs. -/
 @[simp]
 theorem columnAntisymmetrizer_relabel :
     columnAntisymmetrizer (R := R) (relabel σ t) =
@@ -117,7 +125,8 @@ theorem columnAntisymmetrizer_relabel :
   · rw [ite_eq_left h, ite_eq_left ((mem_colSubgroup_relabel σ t).mpr h), hsign]
   · rw [ite_eq_right h, ite_eq_right fun hτ => h ((mem_colSubgroup_relabel σ t).mp hτ)]
 
-/-- Relabeling by `σ` conjugates the Young symmetrizer by `σ`: `c_{σt} = σ c_t σ⁻¹`. -/
+/-- Relabeling by {lean}`σ` conjugates the Young symmetrizer by {lean}`σ`:
+$`c_{\sigma t} = \sigma c_t \sigma^{-1}`. -/
 @[simp]
 theorem youngSymmetrizer_relabel :
     youngSymmetrizer (R := R) (relabel σ t) =
@@ -129,7 +138,7 @@ theorem youngSymmetrizer_relabel :
   simp only [mul_assoc]
   rw [← mul_assoc (MonoidAlgebra.single σ⁻¹ (1 : R)), hσ, one_mul]
 
-/-- Relabeling by `σ` conjugates the transported Young symmetrizer, as it does the rational
+/-- Relabeling by {lean}`σ` conjugates the transported Young symmetrizer, as it does the rational
 one. -/
 theorem youngSymmetrizerOver_relabel (k : Type*) [CommSemiring k] [Algebra ℚ k] :
     youngSymmetrizerOver k (relabel σ t) =
@@ -139,8 +148,8 @@ theorem youngSymmetrizerOver_relabel (k : Type*) [CommSemiring k] [Algebra ℚ k
 
 /-! ## The Young-symmetrizer left ideal of a relabeled tableau -/
 
-/-- Membership in the left ideal generated by `c_{σt}` is membership in the right translate by
-`σ⁻¹` of the left ideal generated by `c_t`. -/
+/-- Membership in the left ideal generated by $`c_{\sigma t}` is membership in the right translate
+by $`\sigma^{-1}` of the left ideal generated by $`c_t`. -/
 theorem mem_spechtIdeal_relabel_iff {x : MonoidAlgebra ℚ (Equiv.Perm (Fin μ.card))} :
     x ∈ spechtIdeal (relabel σ t) ↔ x * MonoidAlgebra.single σ 1 ∈ spechtIdeal t := by
   have hσ : MonoidAlgebra.single σ⁻¹ (1 : ℚ) * MonoidAlgebra.single σ 1 = 1 := by
@@ -162,9 +171,9 @@ theorem mem_spechtIdeal_relabel_iff {x : MonoidAlgebra ℚ (Equiv.Perm (Fin μ.c
 
 noncomputable section
 
-/-- Right multiplication by `σ` as an equivalence of left `ℚ[Sₙ]`-modules from `ℚ[Sₙ] c_{σt}` to
-`ℚ[Sₙ] c_t`: it is right multiplication by the unit `σ` of the group algebra, restricted to the
-two ideals. -/
+/-- Right multiplication by {lean}`σ` as an equivalence of left $`\mathbb{Q}[S_n]`-modules from
+$`\mathbb{Q}[S_n] c_{\sigma t}` to $`\mathbb{Q}[S_n] c_t`: it is right multiplication by the unit
+{lean}`σ` of the group algebra, restricted to the two ideals. -/
 def spechtIdealRelabelEquiv :
     spechtIdeal (relabel σ t) ≃ₗ[MonoidAlgebra ℚ (Equiv.Perm (Fin μ.card))] spechtIdeal t :=
   (Units.mulRightLinearEquiv (MonoidAlgebra ℚ (Equiv.Perm (Fin μ.card)))
@@ -188,8 +197,9 @@ theorem spechtIdealRelabelEquiv_symm_apply_coe (y : spechtIdeal t) :
       (y : MonoidAlgebra ℚ (Equiv.Perm (Fin μ.card))) * MonoidAlgebra.single σ⁻¹ 1 := by
   simp [spechtIdealRelabelEquiv, LinearEquiv.ofSubmodules_symm_apply]
 
-/-- Right multiplication by `σ` is an isomorphism of representations from `ℚ[Sₙ] c_{σt}` to
-`ℚ[Sₙ] c_t`: being a map of left modules over the group algebra, it commutes with the action. -/
+/-- Right multiplication by {lean}`σ` is an isomorphism of representations from
+$`\mathbb{Q}[S_n] c_{\sigma t}` to $`\mathbb{Q}[S_n] c_t`: being a map of left modules over the
+group algebra, it commutes with the action. -/
 def spechtIdealRelabelRepEquiv :
     (spechtIdealRep (relabel σ t)).ρ.Equiv (spechtIdealRep t).ρ :=
   Representation.Equiv.mk ((spechtIdealRelabelEquiv σ t).restrictScalars ℚ) fun g =>

@@ -12,50 +12,55 @@ import TauCeti.Algebra.Polynomial.AlgebraMap
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import Mathlib.RingTheory.Ideal.GoingUp
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minimal polynomials and the supremum seminorm
 
-Let `B` be an affinoid algebra over a complete nonarchimedean field `K`, integral over a
-`K`-algebra `A`, and let `f : B` be a root of a monic polynomial
-`p = X ^ d + ∑_{i < d} aᵢ X ^ i` over `A` which divides every polynomial over `A` vanishing
-at `f`. Then the supremum seminorm of `f` is the spectral value of `p` for the supremum
-seminorm of `A`:
+Let $`B` be an affinoid algebra over a complete nonarchimedean field $`K`, integral over a
+$`K`-algebra $`A`, and let $`f : B` be a root of a monic polynomial
+$`p = X^d + \sum_{i < d} a_i X^i` over $`A` which divides every polynomial over $`A` vanishing
+at $`f`. Then the supremum seminorm of $`f` is the spectral value of $`p` for the supremum
+seminorm of $`A`:
 
-`|f|sup = max_{i < d} |aᵢ|sup ^ (1 / (d - i))`.
+$`|f|\sup = \max_{i < d} |a_i|\sup^{1 / (d - i)}`.
 
-For `d = 0` both sides vanish, since then `B = 0`.
+For $`d = 0` both sides vanish, since then $`B = 0`.
 
-The inequality `≤` holds for every monic equation of `f`, by
-`TauCeti.IsAffinoidAlgebra.supSeminorm_le_iSup_coeff_rpow_of_eval_eq_zero`. For `≥`, fix a
-classical point `x` of `A` and a root `α` of the reduction of `p` in an algebraic closure of
-`A ⧸ x`. Evaluation at `α` factors through `A[f] ≅ A[X] ⧸ (p)`, and its kernel is a maximal
-ideal of `A[f]` lying under a classical point `y` of `B`, at which `|f(y)| = |α|`. Taking `α` of
-largest absolute value, the coefficients of the reduction satisfy `|aᵢ(x)| ≤ |f(y)| ^ (d - i)`,
-and in particular `|aᵢ(x)| ^ (1 / (d - i)) ≤ |f|sup`.
+The inequality $`\le` holds for every monic equation of $`f`, by
+{name}`TauCeti.IsAffinoidAlgebra.supSeminorm_le_iSup_coeff_rpow_of_eval_eq_zero`. For $`\ge`, fix a
+classical point $`x` of $`A` and a root $`\alpha` of the reduction of $`p` in an algebraic closure
+of $`A / x`. Evaluation at $`\alpha` factors through $`A[f] \cong A[X] / (p)`, and its kernel is a
+maximal ideal of $`A[f]` lying under a classical point $`y` of $`B`, at which $`|f(y)| = |\alpha|`.
+Taking $`\alpha` of largest absolute value, the coefficients of the reduction satisfy
+$`|a_i(x)| \le |f(y)|^{d - i}`, and in particular $`|a_i(x)|^{1 / (d - i)} \le |f|\sup`.
 
-When `A` is an integrally closed domain and `B` is a torsion-free algebra, the minimal polynomial
-of `f` over `A` satisfies these hypotheses. This applies to a finite injective map from a Tate
+When $`A` is an integrally closed domain and $`B` is a torsion-free algebra, the minimal polynomial
+of $`f` over $`A` satisfies these hypotheses. This applies to a finite injective map from a Tate
 algebra into an affinoid algebra which is torsion-free over it, possibly with several components
 or nilpotents, since Tate algebras are unique factorisation domains and hence integrally closed.
 The statement with a divisibility hypothesis also applies without torsion-freeness when an
-annihilating polynomial with the required divisibility property is supplied. Nilpotents in `B`
+annihilating polynomial with the required divisibility property is supplied. Nilpotents in $`B`
 are retained throughout.
 
 ## Main results
 
-* `TauCeti.IsAffinoidAlgebra.exists_pointNorm_coeff_le_pointNorm_pow`: over each classical point
-  `x` of `A` lies a classical point `y` of `B` with `|aᵢ(x)| ≤ |f(y)| ^ (d - i)` for all `i`.
-* `TauCeti.IsAffinoidAlgebra.supSeminorm_eq_iSup_coeff_rpow_of_dvd`: `|f|sup` is the spectral
-  value of a monic polynomial generating the annihilator of `f`.
-* `TauCeti.IsAffinoidAlgebra.supSeminorm_eq_iSup_minpoly_coeff_rpow`: `|f|sup` is the spectral
-  value of the minimal polynomial of `f` over an integrally closed domain.
-* `TauCeti.IsAffinoidAlgebra.supSeminorm_smul_of_isTorsionFree`: scaling `f` by an element `a` of
-  `A` whose multiplication scales `|·|sup` on `A` multiplies `|f|sup` by `|a|sup`.
+* {forward}`TauCeti.IsAffinoidAlgebra.exists_pointNorm_coeff_le_pointNorm_pow`: over each classical
+  point $`x` of $`A` lies a classical point $`y` of $`B` with $`|a_i(x)| \le |f(y)|^{d - i}` for all
+  $`i`.
+* {forward}`TauCeti.IsAffinoidAlgebra.supSeminorm_eq_iSup_coeff_rpow_of_dvd`: $`|f|\sup` is the
+  spectral value of a monic polynomial generating the annihilator of $`f`.
+* {forward}`TauCeti.IsAffinoidAlgebra.supSeminorm_eq_iSup_minpoly_coeff_rpow`: $`|f|\sup` is the
+  spectral value of the minimal polynomial of $`f` over an integrally closed domain.
+* {forward}`TauCeti.IsAffinoidAlgebra.supSeminorm_smul_of_isTorsionFree`: scaling $`f` by an element
+  $`a` of $`A` whose multiplication scales $`|\cdot|\sup` on $`A` multiplies $`|f|\sup` by
+  $`|a|\sup`.
 
 ## References
 
-* [Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*][bosch-guntzer-remmert], §3.8.1,
+* {cite "bosch-guntzer-remmert"}[Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_], §3.8.1,
   Proposition 7.
 -/
 
@@ -69,8 +74,9 @@ variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [Complete
   {A : Type*} [CommRing A] [Algebra K A] {B : Type*} [CommRing B] [Algebra K B]
   [Algebra A B] [IsScalarTower K A B]
 
-/-- A root `α` of `p` in a field `Ω` over `A`, whose kernel on `A` is maximal, is the value of
-`f` at a classical point of `B`, provided `p` divides every polynomial vanishing at `f`. -/
+/-- A root {lean}`α` of {lean}`p` in a field {lean}`Ω` over {lean}`A`, whose kernel on {lean}`A` is
+maximal, is the value of {lean}`f` at a classical point of {lean}`B`, provided {lean}`p` divides
+every polynomial vanishing at {lean}`f`. -/
 private theorem exists_pointNorm_eq_spectralNorm (hB : IsAffinoidAlgebra K B)
     [Algebra.IsIntegral A B] {f : B} {p : A[X]} (hdvd : ∀ q : A[X], aeval f q = 0 → p ∣ q)
     {Ω : Type*} [Field Ω] [Algebra A Ω] [Algebra K Ω] [IsScalarTower K A Ω]
@@ -118,11 +124,11 @@ private theorem exists_pointNorm_eq_spectralNorm (hB : IsAffinoidAlgebra K B)
     hB.pointNorm_maximalSpectrumComap]
   simp only [AlgHom.restrictScalars_apply, Subalgebra.coe_val]
 
-/-- **Coefficients of a minimal equation at a classical point.** Let `B` be an affinoid algebra
-integral over `A`, and let `f : B` be a root of a monic polynomial
-`p = X ^ d + ∑_{i < d} aᵢ X ^ i` over `A` of positive degree dividing every polynomial over `A`
-which vanishes at `f`. Over each classical point `x` of `A` there is a classical point `y` of `B`
-with `|aᵢ(x)| ≤ |f(y)| ^ (d - i)` for every `i`. -/
+/-- *Coefficients of a minimal equation at a classical point.* Let {lean}`B` be an affinoid algebra
+integral over {lean}`A`, and let $`f : B` be a root of a monic polynomial
+$`p = X^d + \sum_{i < d} a_i X^i` over {lean}`A` of positive degree dividing every polynomial over
+{lean}`A` which vanishes at {lean}`f`. Over each classical point {lean}`x` of {lean}`A` there is a
+classical point $`y` of {lean}`B` with $`|a_i(x)| \le |f(y)|^{d - i}` for every $`i`. -/
 theorem exists_pointNorm_coeff_le_pointNorm_pow (hB : IsAffinoidAlgebra K B)
     [Algebra.IsIntegral A B] {f : B} {p : A[X]} (hp : p.Monic)
     (hpos : 0 < p.natDegree) (hdvd : ∀ q : A[X], aeval f q = 0 → p ∣ q)
@@ -166,10 +172,10 @@ theorem exists_pointNorm_coeff_le_pointNorm_pow (hB : IsAffinoidAlgebra K B)
     hroots hM i
   rwa [spectralMulAlgNorm_def, coeff_map, hp.natDegree_map] at h
 
-/-- **The supremum seminorm is the spectral value of a minimal equation.** Let `B` be an
-affinoid algebra integral over `A`, and let `f : B` be a root of a monic polynomial
-`p = X ^ d + ∑_{i < d} aᵢ X ^ i` over `A` dividing every polynomial over `A` which vanishes at
-`f`. Then `|f|sup = max_{i < d} |aᵢ|sup ^ (1 / (d - i))`. -/
+/-- *The supremum seminorm is the spectral value of a minimal equation.* Let {lean}`B` be an
+affinoid algebra integral over {lean}`A`, and let $`f : B` be a root of a monic polynomial
+$`p = X^d + \sum_{i < d} a_i X^i` over {lean}`A` dividing every polynomial over {lean}`A` which
+vanishes at {lean}`f`. Then $`|f|\sup = \max_{i < d} |a_i|\sup^{1 / (d - i)}`. -/
 theorem supSeminorm_eq_iSup_coeff_rpow_of_dvd (hB : IsAffinoidAlgebra K B)
     [Algebra.IsIntegral A B] {p : A[X]} (hp : p.Monic) {f : B} (hf : aeval f p = 0)
     (hdvd : ∀ q : A[X], aeval f q = 0 → p ∣ q) :
@@ -200,10 +206,10 @@ theorem supSeminorm_eq_iSup_coeff_rpow_of_dvd (hB : IsAffinoidAlgebra K B)
     exact (Real.rpow_one_div_natCast_sub_le_iff (supSeminorm_nonneg _) (supSeminorm_nonneg f)
       i.isLt).mpr hle
 
-/-- **The supremum seminorm is the spectral value of the minimal polynomial.** Let `B` be an
-affinoid algebra which is integral and torsion-free over an integrally closed domain `A`. For
-`f : B` with minimal polynomial `X ^ d + ∑_{i < d} aᵢ X ^ i` over `A`,
-`|f|sup = max_{i < d} |aᵢ|sup ^ (1 / (d - i))`. -/
+/-- *The supremum seminorm is the spectral value of the minimal polynomial.* Let {lean}`B` be an
+affinoid algebra which is integral and torsion-free over an integrally closed domain {lean}`A`. For
+$`f : B` with minimal polynomial $`X^d + \sum_{i < d} a_i X^i` over {lean}`A`,
+$`|f|\sup = \max_{i < d} |a_i|\sup^{1 / (d - i)}`. -/
 theorem supSeminorm_eq_iSup_minpoly_coeff_rpow (hB : IsAffinoidAlgebra K B) [IsDomain A]
     [IsIntegrallyClosed A] [Module.IsTorsionFree A B] [Algebra.IsIntegral A B]
     (f : B) :
@@ -213,11 +219,11 @@ theorem supSeminorm_eq_iSup_minpoly_coeff_rpow (hB : IsAffinoidAlgebra K B) [IsD
   hB.supSeminorm_eq_iSup_coeff_rpow_of_dvd (minpoly.monic hf) (minpoly.aeval A f)
     fun _ ↦ (TauCeti.minpoly.isIntegrallyClosed_dvd_iff_of_isTorsionFree hf).mpr
 
-/-- **Multiplicativity of the supremum seminorm under torsion-free integral scalar
-multiplication.** Let `B` be an affinoid algebra which is integral and torsion-free
-over an integrally closed domain `A`. If right multiplication by `a : A` scales the supremum
-seminorm on `A` (for instance when `A` is a Tate algebra), then
-`|a • f|sup = |a|sup * |f|sup` for every `f : B`. -/
+/-- *Multiplicativity of the supremum seminorm under torsion-free integral scalar
+multiplication.* Let {lean}`B` be an affinoid algebra which is integral and torsion-free
+over an integrally closed domain {lean}`A`. If right multiplication by $`a : A` scales the supremum
+seminorm on {lean}`A` (for instance when {lean}`A` is a Tate algebra), then
+$`|a \cdot f|\sup = |a|\sup \cdot |f|\sup` for every $`f : B`. -/
 theorem supSeminorm_smul_of_isTorsionFree (hB : IsAffinoidAlgebra K B) [IsDomain A]
     [IsIntegrallyClosed A] [Module.IsTorsionFree A B] [Algebra.IsIntegral A B]
     {a : A} (ha : ∀ x : A, supSeminorm K (x * a) = supSeminorm K x * supSeminorm K a)

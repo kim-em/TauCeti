@@ -9,27 +9,31 @@ public import TauCeti.RepresentationTheory.TriangularGroup
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.Calculus.Deriv.Shift
 import TauCeti.Analysis.SpecialFunctions.Complex.Exp.RealParameter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Infinitesimal operators of the triangular group
 
-The representations `T_χ`, `χ = (σ, ω)`, of the triangular group act on functions on the line by
-`(T_χ(g) f)(x) = e^{ωτ + σ(dx + b)} f(e^τ x + a)` (`TauCeti.triangularAction`). Along the four
-one-parameter subgroups (translations, modulations, central elements and dilations) the
-derivatives at the identity of `t ↦ (T_χ(g(t)) f)(x)` are the infinitesimal operators
-`f'`, `σ x f`, `σ f` and `ω f + x f'` (`TauCeti.hasDerivAt_triangularAction`).
+The representations $`T_{\chi}`, $`\chi = (\sigma, \omega)`, of the triangular group act on
+functions on the line by $`(T_{\chi}(g) f)(x) = e^{\omega\tau + \sigma(dx + b)} f(e^{\tau} x + a)`
+({name}`TauCeti.triangularAction`). Along the four one-parameter subgroups (translations,
+modulations, central elements and dilations) the derivatives at the identity of
+$`t \mapsto (T_{\chi}(g(t)) f)(x)` are the infinitesimal operators $`f'`, $`\sigma x f`, $`\sigma f`
+and $`\omega f + x f'` ({forward}`TauCeti.hasDerivAt_triangularAction`).
 
 ## Main results
 
-* `TauCeti.hasDerivAt_triangularAction`: the infinitesimal operators.
+* {forward}`TauCeti.hasDerivAt_triangularAction`: the infinitesimal operators.
 
 ## References
 
-* N. Ja. Vilenkin and A. U. Klimyk, *Representation of Lie Groups and Special Functions*,
+* N. Ja. Vilenkin and A. U. Klimyk, _Representation of Lie Groups and Special Functions_,
   Vol. 1, Kluwer, 1991, §5.1.2 (2)–(3), p. 209.
 
-Adapted from B. Braams, `lean-SFVK`, `SFVK/AffineHeisenberg/Triangular.lean`
-(<https://github.com/bjbraams/lean-SFVK>).
+Adapted from B. Braams, [lean-SFVK](https://github.com/bjbraams/lean-SFVK), file
+SFVK/AffineHeisenberg/Triangular.lean ({url}`https://github.com/bjbraams/lean-SFVK`).
 -/
 
 public section
@@ -40,9 +44,9 @@ namespace TauCeti
 
 open TriangularGroup
 
-/-- **Infinitesimal operators.** For a function `f` differentiable at `x`, the derivatives at
-`t = 0` of `t ↦ (T_χ(g(t)) f)(x)` along translations, modulations, central elements and dilations
-are `f'(x)`, `σ x f(x)`, `σ f(x)` and `ω f(x) + x f'(x)`. -/
+/-- *Infinitesimal operators.* For a function {lean}`f` differentiable at {lean}`x`, the derivatives
+at $`t = 0` of $`t \mapsto (T_{\chi}(g(t)) f)(x)` along translations, modulations, central elements
+and dilations are $`f'(x)`, $`\sigma x f(x)`, $`\sigma f(x)` and $`\omega f(x) + x f'(x)`. -/
 theorem hasDerivAt_triangularAction (σ ω : ℂ) (f : ℝ → ℂ) (x : ℝ) (hf : DifferentiableAt ℝ f x) :
     HasDerivAt (fun t => triangularAction σ ω (translationElement t) f x) (deriv f x) 0 ∧
     HasDerivAt (fun t => triangularAction σ ω (modulationElement t) f x) (σ * x * f x) 0 ∧

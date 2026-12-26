@@ -13,37 +13,41 @@ import Mathlib.LinearAlgebra.Vandermonde
 import TauCeti.NumberTheory.DedekindDomain.RelNorm
 import TauCeti.RingTheory.AdjoinRoot.Basic
 import TauCeti.RingTheory.Flat.NonZeroDivisors
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Norms on a Kummer cover as products of conjugates
 
-Let `A` be a domain containing a primitive `e`-th root of unity `ζ`, let `f ∈ A` be nonzero, and
-let `σ` be the `A`-algebra automorphism `y ↦ ζ y` of the standard cover `S = A[y] ⧸ (y ^ e - f)`,
-which `TauCeti.standardTameCoverAut` provides. The norm from `S` to `A` is the product of the
-`e` conjugates `σ ^ i`: `N(r) = r · σ r ⋯ σ ^ (e - 1) r` in `S`. No Galois theory is needed. If
-`M` is the matrix of multiplication by `r` in the basis `1, y, …, y ^ (e - 1)` and `V` is the
-Vandermonde matrix of `y, ζ y, …, ζ ^ (e - 1) y`, applying `σ ^ i` to the identity
-`r y ^ j = ∑ₖ M k j y ^ k` gives `V M = diag(σ ^ i r) V`. The determinant of `V` is a product of
-the nonzerodivisors `(ζ ^ j - ζ ^ i) y`, so it cancels.
+Let $`A` be a domain containing a primitive $`e`-th root of unity $`\zeta`, let $`f \in A` be
+nonzero, and let $`\sigma` be the $`A`-algebra automorphism $`y \mapsto \zeta y` of the standard
+cover $`S = A[y] / (y^e - f)`, which {name}`TauCeti.standardTameCoverAut` provides. The norm from
+$`S` to $`A` is the product of the $`e` conjugates $`\sigma^i`:
+$`N(r) = r \cdot \sigma r \cdots \sigma^{e - 1} r` in $`S`. No Galois theory is needed. If $`M` is
+the matrix of multiplication by $`r` in the basis $`1, y, \ldots, y^{e - 1}` and $`V` is the
+Vandermonde matrix of $`y, \zeta y, \ldots, \zeta^{e - 1} y`, applying $`\sigma^i` to the identity
+$`r y^j = \sum_k M_{k j} y^k` gives $`V M = \operatorname{diag}(\sigma^i r) V`. The determinant of
+$`V` is a product of the nonzerodivisors $`(\zeta^j - \zeta^i) y`, so it cancels.
 
-When `A` and `S` are Dedekind domains, the same holds for ideals: `∏ i < e, σ ^ i (I)` is the
-extension of the relative norm of `I`. When `A` is moreover a principal ideal domain this
-extension is principal, so the automorphism of `Cl(S)` induced by `σ` satisfies
-`1 + σ + ⋯ + σ ^ (e - 1) = 0`. For the cyclic cover `y ^ p = f(x)` over `A = K[x]`, this is the
-relation `1 + ζ + ⋯ + ζ ^ (p - 1) = 0` satisfied by the automorphism `ζ` of the Jacobian, read on
-`Cl(K[x, y] ⧸ (y ^ p - f(x)))`.
+When $`A` and $`S` are Dedekind domains, the same holds for ideals: $`\prod_{i < e} \sigma^i(I)` is
+the extension of the relative norm of $`I`. When $`A` is moreover a principal ideal domain this
+extension is principal, so the automorphism of $`\operatorname{Cl}(S)` induced by $`\sigma`
+satisfies $`1 + \sigma + \cdots + \sigma^{e - 1} = 0`. For the cyclic cover $`y^p = f(x)` over
+$`A = K[x]`, this is the relation $`1 + \zeta + \cdots + \zeta^{p - 1} = 0` satisfied by the
+automorphism $`\zeta` of the Jacobian, read on $`\operatorname{Cl}(K[x, y] / (y^p - f(x)))`.
 
 ## Main results
 
-* `TauCeti.algebraMap_norm_standardTameCover_eq_prod`: `N(r) = ∏ i < e, σ ^ i r`.
-* `TauCeti.prod_map_standardTameCover_eq_map_relNorm`: `∏ i < e, σ ^ i (I)` is the extension of
-  `Ideal.relNorm A I`.
-* `TauCeti.prod_classGroupMulEquiv_standardTameCover_eq_one`: over a principal ideal domain,
-  `∏ i < e, σ ^ i [I] = 1` in the class group of `S`.
+* {forward}`TauCeti.algebraMap_norm_standardTameCover_eq_prod`: $`N(r) = \prod_{i < e} \sigma^i r`.
+* {forward}`TauCeti.prod_map_standardTameCover_eq_map_relNorm`: $`\prod_{i < e} \sigma^i(I)` is the
+  extension of the relative norm $`\operatorname{relNorm}_A(I)`.
+* {forward}`TauCeti.prod_classGroupMulEquiv_standardTameCover_eq_one`: over a principal ideal
+  domain, $`\prod_{i < e} \sigma^i [I] = 1` in the class group of $`S`.
 
 ## References
 
-* E. F. Schaefer, *Computing a Selmer group of a Jacobian using functions on the curve*,
+* E. F. Schaefer, _Computing a Selmer group of a Jacobian using functions on the curve_,
   Math. Ann. 310 (1998), 447–471, Section 3.
 -/
 
@@ -56,7 +60,7 @@ namespace TauCeti
 variable {A : Type*} [CommRing A] {f : A} {e : ℕ} {ζ : A}
   {σ : standardTameCover A f e ≃ₐ[A] standardTameCover A f e}
 
-/-- The power `σ ^ i` of `y ↦ ζ y` is `y ↦ ζ ^ i y`. -/
+/-- The power $`\sigma^i` of $`y \mapsto \zeta y` is $`y \mapsto \zeta^i y`. -/
 private theorem pow_apply_root
     (hσ : σ (AdjoinRoot.root _) = algebraMap A _ ζ * AdjoinRoot.root _) (i : ℕ) :
     (σ ^ i) (AdjoinRoot.root _) = algebraMap A _ (ζ ^ i) * AdjoinRoot.root _ := by
@@ -65,9 +69,10 @@ private theorem pow_apply_root
   | succ i ih => rw [pow_succ', AlgEquiv.mul_apply, ih, map_mul, AlgEquiv.commutes, hσ, pow_succ,
       map_mul, mul_assoc]
 
-/-- **The norm on a Kummer cover is the product of the conjugates.** If `ζ` is a primitive
-`e`-th root of unity in the domain `A`, `f ≠ 0`, and `σ` is the automorphism `y ↦ ζ y` of
-`A[y] ⧸ (y ^ e - f)`, then the norm of `r` to `A` is `r · σ r ⋯ σ ^ (e - 1) r`. -/
+/-- *The norm on a Kummer cover is the product of the conjugates.* If {lean}`ζ` is a primitive
+{lean}`e`-th root of unity in the domain {lean}`A`, $`f \ne 0`, and {lean}`σ` is the automorphism
+$`y \mapsto \zeta y` of $`A[y] / (y^e - f)`, then the norm of {lean}`r` to {lean}`A` is
+$`r \cdot \sigma r \cdots \sigma^{e - 1} r`. -/
 theorem algebraMap_norm_standardTameCover_eq_prod [IsDomain A] [NeZero e]
     (hζ : IsPrimitiveRoot ζ e) (hf : f ≠ 0)
     (hσ : σ (AdjoinRoot.root _) = algebraMap A _ ζ * AdjoinRoot.root _)
@@ -109,9 +114,10 @@ theorem algebraMap_norm_standardTameCover_eq_prod [IsDomain A] [NeZero e]
     mul_comm _ V.det, mul_cancel_left_mem_nonZeroDivisors hdet] at h
   rw [h, Fin.prod_univ_eq_prod_range (fun i ↦ (σ ^ i) r)]
 
-/-- **The product of the conjugates of an ideal is its extended norm.** If `ζ` is a primitive
-`e`-th root of unity, `f ≠ 0`, `A` and `S = A[y] ⧸ (y ^ e - f)` are Dedekind domains and `σ` is
-`y ↦ ζ y`, then `I · σ I ⋯ σ ^ (e - 1) I` is the extension to `S` of `Ideal.relNorm A I`. -/
+/-- *The product of the conjugates of an ideal is its extended norm.* If {lean}`ζ` is a primitive
+{lean}`e`-th root of unity, $`f \ne 0`, {lean}`A` and $`S = A[y] / (y^e - f)` are Dedekind domains
+and {lean}`σ` is $`y \mapsto \zeta y`, then $`I \cdot \sigma I \cdots \sigma^{e - 1} I` is the
+extension to $`S` of {lean}`Ideal.relNorm A I`. -/
 theorem prod_map_standardTameCover_eq_map_relNorm [NeZero e] [IsDedekindDomain A]
     [IsDedekindDomain (standardTameCover A f e)] (hζ : IsPrimitiveRoot ζ e) (hf : f ≠ 0)
     (hσ : σ (AdjoinRoot.root _) = algebraMap A _ ζ * AdjoinRoot.root _)
@@ -123,10 +129,11 @@ theorem prod_map_standardTameCover_eq_map_relNorm [NeZero e] [IsDedekindDomain A
   · rw [Finset.card_range, (standardTameCover_free A f e NeZero.one_le).2]
   · rw [Algebra.intNorm_eq_norm, algebraMap_norm_standardTameCover_eq_prod hζ hf hσ]
 
-/-- **`1 + σ + ⋯ + σ ^ (e - 1)` kills the class group.** If `ζ` is a primitive `e`-th root of
-unity in the principal ideal domain `A`, `f ≠ 0`, `S = A[y] ⧸ (y ^ e - f)` is a Dedekind domain and
-`σ` is the automorphism `y ↦ ζ y` of `S`, then for every ideal class `c` of `S`, the product of its
-images under the automorphisms of `Cl(S)` induced by `σ ^ i`, `i < e`, is trivial. -/
+/-- *$`1 + \sigma + \cdots + \sigma^{e - 1}` kills the class group.* If {lean}`ζ` is a primitive
+{lean}`e`-th root of unity in the principal ideal domain {lean}`A`, $`f \ne 0`,
+$`S = A[y] / (y^e - f)` is a Dedekind domain and {lean}`σ` is the automorphism $`y \mapsto \zeta y`
+of $`S`, then for every ideal class {lean}`c` of $`S`, the product of its images under the
+automorphisms of $`\operatorname{Cl}(S)` induced by $`\sigma^i`, $`i < e`, is trivial. -/
 theorem prod_classGroupMulEquiv_standardTameCover_eq_one [NeZero e] [IsDomain A]
     [IsPrincipalIdealRing A] [IsDedekindDomain (standardTameCover A f e)]
     (hζ : IsPrimitiveRoot ζ e) (hf : f ≠ 0)

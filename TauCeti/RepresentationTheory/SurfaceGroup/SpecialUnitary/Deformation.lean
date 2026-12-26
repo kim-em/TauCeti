@@ -8,72 +8,80 @@ module
 public import TauCeti.RepresentationTheory.Coboundary
 public import TauCeti.RepresentationTheory.SurfaceGroup.SpecialUnitary.Linearization
 import TauCeti.LinearAlgebra.Matrix.SpecialUnitaryGroup.Center
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The deformation complex of the commutator relation in `SU(r)`
+# The deformation complex of the commutator relation in $`\operatorname{SU}(r)`
 
-For a tuple `x = (A₁, B₁, …, A_g, B_g)` in `SU(r)` with ordered commutator product
-`P = [A₁, B₁] ⋯ [A_g, B_g]` (`TauCeti.commutatorProduct`), this file studies the sequence of
-real-linear maps
+For a tuple $`x = (A_1, B_1, \ldots, A_g, B_g)` in $`\operatorname{SU}(r)` with ordered commutator
+product $`P = [A_1, B_1] \cdots [A_g, B_g]` ({name}`TauCeti.commutatorProduct`), this file studies
+the sequence of real-linear maps
 
-`𝔰𝔲(r) --δ--> 𝔰𝔲(r)^{2g} --L--> 𝔰𝔲(r)`.
+$`\mathfrak{su}(r) \xrightarrow{\delta} \mathfrak{su}(r)^{2g} \xrightarrow{L} \mathfrak{su}(r)`.
 
-Here `L` is the linearized relation `TauCeti.commutatorProductLinearizationSpecialUnitary`, and
-`δ` (`TauCeti.commutatorProductCoboundary`) is the infinitesimal conjugation action
+Here $`L` is the linearized relation {name}`TauCeti.commutatorProductLinearizationSpecialUnitary`,
+and $`\delta` ({forward}`TauCeti.commutatorProductCoboundary`) is the infinitesimal conjugation
+action
 
-`δ Y = (Aⱼ⁻¹ Y Aⱼ - Y, Bⱼ⁻¹ Y Bⱼ - Y)ⱼ`:
+$`\delta Y = (A_j^{-1} Y A_j - Y, B_j^{-1} Y B_j - Y)_j`:
 
-moving every entry of `x` by `u ↦ (1 + t Y) u (1 - t Y)` moves `Aⱼ` to `Aⱼ (1 + t (δ Y)ⱼ.1)` to
-first order. In the Fox-calculus description of the cochains of the surface group
-`π₁Σ = ⟨a₁, b₁, …, a_g, b_g | [a₁, b₁] ⋯ [a_g, b_g]⟩` with coefficients in `𝔰𝔲(r)` twisted by the
-adjoint action of `x`, `δ` is the coboundary of degree zero and `L` the coboundary of degree one;
-the kernel of `L` is the space `Z¹` of first-order deformations of `x` preserving the commutator
-product, the range of `δ` is the space `B¹` of deformations tangent to the conjugation orbit of
-`x`, and the kernel of `δ` is the trace-free infinitesimal centralizer `H⁰` of `x`
-(`TauCeti.mem_ker_commutatorProductCoboundary_iff`), which vanishes when the trace-free
-centralizer of `x` does (`TauCeti.ker_commutatorProductCoboundary_eq_bot`).
+moving every entry of $`x` by $`u \mapsto (1 + t Y) u (1 - t Y)` moves $`A_j` to
+$`A_j (1 + t (\delta Y)_{j,1})` to first order. In the Fox-calculus description of the cochains of
+the surface group
+$`\pi_1\Sigma = \langle a_1, b_1, \ldots, a_g, b_g | [a_1, b_1] \cdots [a_g, b_g]\rangle` with
+coefficients in $`\mathfrak{su}(r)` twisted by the adjoint action of $`x`, $`\delta` is the
+coboundary of degree zero and $`L` the coboundary of degree one; the kernel of $`L` is the space
+$`Z^1` of first-order deformations of $`x` preserving the commutator product, the range of $`\delta`
+is the space $`B^1` of deformations tangent to the conjugation orbit of $`x`, and the kernel of
+$`\delta` is the trace-free infinitesimal centralizer $`H^0` of $`x`
+({forward}`TauCeti.mem_ker_commutatorProductCoboundary_iff`), which vanishes when the trace-free
+centralizer of $`x` does ({forward}`TauCeti.ker_commutatorProductCoboundary_eq_bot`).
 
-* **The composite.** The four terms of the `j`-th summand of `L (δ Y)` telescope, and
-  `L (δ Y) = Y - P Y P⁻¹`
-  (`TauCeti.coe_commutatorProductLinearizationSpecialUnitary_commutatorProductCoboundary`). So
-  `L ∘ δ = 0` exactly when `P` commutes with `𝔰𝔲(r)`, for instance on every twisted relation set
-  `P = ζ • 1`
-  (`TauCeti.range_commutatorProductCoboundary_le_ker_commutatorProductLinearizationSpecialUnitary`).
-* **Duality.** For the invariant inner product `⟪X, Y⟫ = Re tr(X Yᴴ)` on `𝔰𝔲(r)`, the orthogonal
-  complement of the range of `L` is the kernel of `δ`
-  (`TauCeti.orthogonal_range_commutatorProductLinearizationSpecialUnitary`, Goldman). Hence
-  `dim range L + dim H⁰ = r² - 1`
-  (`TauCeti.finrank_range_commutatorProductLinearizationSpecialUnitary_add_finrank_ker`), and
-  `dim Z¹ + (r² - 1) = 2g (r² - 1) + dim H⁰`
-  (`TauCeti.finrank_ker_commutatorProductLinearizationSpecialUnitary_add`), so that for `g ≥ 1`
-  `dim Z¹ = (2g - 1)(r² - 1) + dim H⁰`
-  (`TauCeti.finrank_ker_commutatorProductLinearizationSpecialUnitary_eq_add`), with no hypothesis
-  on the centralizer: this is the dimension of the space of first-order deformations of a framed
-  representation at a possibly reducible point. When the trace-free centralizer vanishes it is
-  `(2g - 1)(r² - 1)` (`TauCeti.finrank_ker_commutatorProductLinearizationSpecialUnitary`).
-* **The Euler formula.** On a twisted relation set, the quotient `H¹ = Z¹ / B¹` has dimension
-  `dim H¹ = (2g - 2)(r² - 1) + 2 dim H⁰`
-  (`TauCeti.finrank_ker_quotient_range_commutatorProductCoboundary_add`, and
-  `TauCeti.finrank_ker_quotient_range_commutatorProductCoboundary_eq_add` for `g ≥ 1`), since `B¹`
-  is the image of `𝔰𝔲(r) / H⁰`. For a primitive `r`-th root of unity `ζ` the centralizer vanishes
-  and `dim H¹ = (2g - 2)(r² - 1)`
-  (`TauCeti.finrank_ker_quotient_range_commutatorProductCoboundary_of_isPrimitiveRoot`); for
-  `r = 2`, `ζ = -1` this is `6g - 6`.
-* **Central twists.** Multiplying the entries of `x` by central elements of `SU(r)` changes neither
-  `δ` (`TauCeti.commutatorProductCoboundary_center_mul`) nor `L`
-  (`TauCeti.commutatorProductLinearizationSpecialUnitary_center_mul`), so the deformation complex
-  of `x` depends only on the image of `x` in `PSU(r)^{2g}`.
+* *The composite.* The four terms of the $`j`-th summand of $`L(\delta(Y))` telescope, and
+  $`L(\delta(Y)) = Y - P Y P^{-1}`
+  ({forward}`TauCeti.coe_commutatorProductLinearizationSpecialUnitary_commutatorProductCoboundary`).
+  So $`L \circ \delta = 0` exactly when $`P` commutes with $`\mathfrak{su}(r)`, for instance on
+  every twisted relation set $`P = \zeta \cdot 1`
+  ({forward}`TauCeti.range_commutatorProductCoboundary_le_ker_commutatorProductLinearizationSpecialUnitary`).
+* *Duality.* For the invariant inner product
+  $`\langle X, Y \rangle = \operatorname{Re} \operatorname{tr}(X Y^H)` on $`\mathfrak{su}(r)`, the
+  orthogonal complement of the range of $`L` is the kernel of $`\delta`
+  ({forward}`TauCeti.orthogonal_range_commutatorProductLinearizationSpecialUnitary`, Goldman). Hence
+  $`\dim \operatorname{range} L + \dim H^0 = r^2 - 1`
+  ({forward}`TauCeti.finrank_range_commutatorProductLinearizationSpecialUnitary_add_finrank_ker`),
+  and $`\dim Z^1 + (r^2 - 1) = 2g (r^2 - 1) + \dim H^0`
+  ({forward}`TauCeti.finrank_ker_commutatorProductLinearizationSpecialUnitary_add`), so that for
+  $`g \ge 1` $`\dim Z^1 = (2g - 1)(r^2 - 1) + \dim H^0`
+  ({forward}`TauCeti.finrank_ker_commutatorProductLinearizationSpecialUnitary_eq_add`), with no
+  hypothesis on the centralizer: this is the dimension of the space of first-order deformations of a
+  framed representation at a possibly reducible point. When the trace-free centralizer vanishes it
+  is $`(2g - 1)(r^2 - 1)`
+  ({forward}`TauCeti.finrank_ker_commutatorProductLinearizationSpecialUnitary`).
+* *The Euler formula.* On a twisted relation set, the quotient $`H^1 = Z^1 / B^1` has dimension
+  $`\dim H^1 = (2g - 2)(r^2 - 1) + 2 \dim H^0`
+  ({forward}`TauCeti.finrank_ker_quotient_range_commutatorProductCoboundary_add`, and
+  {forward}`TauCeti.finrank_ker_quotient_range_commutatorProductCoboundary_eq_add` for $`g \ge 1`),
+  since $`B^1` is the image of $`\mathfrak{su}(r) / H^0`. For a primitive $`r`-th root of unity
+  $`\zeta` the centralizer vanishes and $`\dim H^1 = (2g - 2)(r^2 - 1)`
+  ({forward}`TauCeti.finrank_ker_quotient_range_commutatorProductCoboundary_of_isPrimitiveRoot`);
+  for $`r = 2`, $`\zeta = -1` this is $`6g - 6`.
+* *Central twists.* Multiplying the entries of $`x` by central elements of $`\operatorname{SU}(r)`
+  changes neither $`\delta` ({forward}`TauCeti.commutatorProductCoboundary_center_mul`) nor $`L`
+  ({name}`TauCeti.commutatorProductLinearizationSpecialUnitary_center_mul`), so the deformation
+  complex of $`x` depends only on the image of $`x` in $`\operatorname{PSU}(r)^{2g}`.
 
-The named carrier `TauCeti.SpecialUnitaryDeformation.SurfaceH1` packages this quotient using
-`TauCeti.SpecialUnitaryDeformation.surfaceCoboundary`, the coboundary with codomain restricted
-to the cocycles. This permits linear maps on cocycles that preserve coboundaries to descend
-using `Submodule.mapQ`.
+The named carrier {forward}`TauCeti.SpecialUnitaryDeformation.SurfaceH1` packages this quotient
+using {forward}`TauCeti.SpecialUnitaryDeformation.surfaceCoboundary`, the coboundary with codomain
+restricted to the cocycles. This permits linear maps on cocycles that preserve coboundaries to
+descend using {name}`Submodule.mapQ`.
 
 ## References
 
-* W. M. Goldman, *The symplectic nature of fundamental groups of surfaces*, Advances in
+* W. M. Goldman, _The symplectic nature of fundamental groups of surfaces_, Advances in
   Mathematics 54 (1984), 200–225, §§1.4 and 3 (Proposition 3.7 and its proof).
-* J. Huebschmann, *Symplectic and Poisson structures of certain moduli spaces*, Duke
+* J. Huebschmann, _Symplectic and Poisson structures of certain moduli spaces_, Duke
   Mathematical Journal 80 (1995), 737–756, §1.
 -/
 
@@ -88,15 +96,16 @@ variable {r g : ℕ}
 
 /-! ### The coboundary -/
 
-/-- **The coboundary of the deformation complex.** For a tuple `x = (A₁, B₁, …, A_g, B_g)` in
-`SU(r)`, the real-linear map `𝔰𝔲(r) → 𝔰𝔲(r)^{2g}`,
+/-- *The coboundary of the deformation complex.* For a tuple $`x = (A_1, B_1, \ldots, A_g, B_g)` in
+$`\operatorname{SU}(r)`, the real-linear map $`\mathfrak{su}(r) \to \mathfrak{su}(r)^{2g}`,
 
-`Y ↦ (Aⱼ⁻¹ Y Aⱼ - Y, Bⱼ⁻¹ Y Bⱼ - Y)ⱼ`,
+$`Y \mapsto (A_j^{-1} Y A_j - Y, B_j^{-1} Y B_j - Y)_j`,
 
-the infinitesimal action of conjugation on `x`, read through left translation as in
-`TauCeti.commutatorProductLinearizationSpecialUnitary`. It is the degree-zero coboundary
-`Representation.coboundary` of the adjoint action of `U(r)` on `𝔰𝔲(r)`, evaluated at the
-inverses of the entries of `x`. Its kernel is the trace-free infinitesimal centralizer of `x`. -/
+the infinitesimal action of conjugation on {lean}`x`, read through left translation as in
+{name}`TauCeti.commutatorProductLinearizationSpecialUnitary`. It is the degree-zero coboundary
+{name}`Representation.coboundary` of the adjoint action of $`U(r)` on $`\mathfrak{su}(r)`, evaluated
+at the inverses of the entries of {lean}`x`. Its kernel is the trace-free infinitesimal centralizer
+of {lean}`x`. -/
 noncomputable def commutatorProductCoboundary
     (x : Fin g → specialUnitaryGroup (Fin r) ℂ × specialUnitaryGroup (Fin r) ℂ) :
     specialUnitaryLieAlgebra (Fin r) →ₗ[ℝ]
@@ -122,8 +131,8 @@ theorem coe_snd_commutatorProductCoboundary_apply
       star ((x j).2 : Matrix (Fin r) (Fin r) ℂ) * Y * (x j).2 - Y := by
   simp [commutatorProductCoboundary, ← Matrix.star_eq_inv]
 
-/-- **The kernel of the coboundary is the infinitesimal centralizer**: `δ Y = 0` exactly when `Y`
-commutes with every entry of `x`. -/
+/-- *The kernel of the coboundary is the infinitesimal centralizer*: $`\delta Y = 0` exactly when
+{lean}`Y` commutes with every entry of {lean}`x`. -/
 theorem mem_ker_commutatorProductCoboundary_iff
     {x : Fin g → specialUnitaryGroup (Fin r) ℂ × specialUnitaryGroup (Fin r) ℂ}
     {Y : specialUnitaryLieAlgebra (Fin r)} :
@@ -137,7 +146,7 @@ theorem mem_ker_commutatorProductCoboundary_iff
     rw [Commute.symm_iff, commute_unitary_iff_star_left_conjugate
       (specialUnitaryGroup_le_unitaryGroup (Subtype.property _))]
 
-/-- If the only trace-free matrix commuting with every entry of `x` is `0`, the coboundary is
+/-- If the only trace-free matrix commuting with every entry of {lean}`x` is $`0`, the coboundary is
 injective. -/
 theorem ker_commutatorProductCoboundary_eq_bot
     {x : Fin g → specialUnitaryGroup (Fin r) ℂ × specialUnitaryGroup (Fin r) ℂ}
@@ -149,8 +158,8 @@ theorem ker_commutatorProductCoboundary_eq_bot
 
 /-! ### The composite of the coboundary and the linearized relation -/
 
-/-- The `j`-th summand of `L (δ Y)` telescopes: with `p = pⱼ`, `A = Aⱼ`, `B = Bⱼ`, it is
-`p Y p⁻¹ - pⱼ₊₁ Y pⱼ₊₁⁻¹` for `pⱼ₊₁ = p [A, B]`. -/
+/-- The $`j`-th summand of $`L(\delta(Y))` telescopes: with $`p = p_j`, $`A = A_j`, $`B = B_j`, it
+is $`p Y p^{-1} - p_{j+1} Y p_{j+1}^{-1}` for $`p_{j+1} = p [A, B]`. -/
 private theorem summand_coboundary (p A B : specialUnitaryGroup (Fin r) ℂ)
     (Y : Matrix (Fin r) (Fin r) ℂ) :
     ((p * A : specialUnitaryGroup (Fin r) ℂ) : Matrix (Fin r) (Fin r) ℂ) *
@@ -182,9 +191,9 @@ private theorem summand_coboundary (p A B : specialUnitaryGroup (Fin r) ℂ)
   simp only [Matrix.mul_sub, Matrix.sub_mul, hconj, mul_inv_cancel_right, hcomm]
   abel
 
-/-- **The linearized relation of an infinitesimal conjugation.** For every tuple `x` with
-commutator product `P` and every `Y ∈ 𝔰𝔲(r)`, `L (δ Y) = Y - P Y P⁻¹`: conjugation moves `P` to
-`(1 + t Y) P (1 - t Y) = (1 + t (Y - P Y P⁻¹)) P` to first order. -/
+/-- *The linearized relation of an infinitesimal conjugation.* For every tuple {lean}`x` with
+commutator product $`P` and every $`Y \in \mathfrak{su}(r)`, $`L(\delta(Y)) = Y - P Y P^{-1}`:
+conjugation moves $`P` to $`(1 + t Y) P (1 - t Y) = (1 + t (Y - P Y P^{-1})) P` to first order. -/
 theorem coe_commutatorProductLinearizationSpecialUnitary_commutatorProductCoboundary
     (x : Fin g → specialUnitaryGroup (Fin r) ℂ × specialUnitaryGroup (Fin r) ℂ)
     (Y : specialUnitaryLieAlgebra (Fin r)) :
@@ -209,7 +218,8 @@ theorem coe_commutatorProductLinearizationSpecialUnitary_commutatorProductCoboun
         rw [Fin.sum_univ_eq_sum_range (fun n ↦ f n - f (n + 1)), Finset.sum_range_sub', hf]
         simp [commutatorPrefix_of_le x le_rfl]
 
-/-- The linearized relation kills `δ Y` exactly when `Y` commutes with the commutator product. -/
+/-- The linearized relation kills $`\delta Y` exactly when {lean}`Y` commutes with the commutator
+product. -/
 theorem commutatorProductLinearizationSpecialUnitary_commutatorProductCoboundary_eq_zero_iff
     {x : Fin g → specialUnitaryGroup (Fin r) ℂ × specialUnitaryGroup (Fin r) ℂ}
     {Y : specialUnitaryLieAlgebra (Fin r)} :
@@ -222,9 +232,9 @@ theorem commutatorProductLinearizationSpecialUnitary_commutatorProductCoboundary
       (specialUnitaryGroup_le_unitaryGroup (commutatorProduct g x).property)]
   exact Commute.symm_iff
 
-/-- **The deformation complex is a complex on a twisted relation set**: if the commutator product
-of `x` is a scalar matrix `ζ • 1`, every infinitesimal conjugation of `x` preserves it to first
-order. -/
+/-- *The deformation complex is a complex on a twisted relation set*: if the commutator product of
+{lean}`x` is a scalar matrix $`\zeta \cdot 1`, every infinitesimal conjugation of {lean}`x`
+preserves it to first order. -/
 theorem range_commutatorProductCoboundary_le_ker_commutatorProductLinearizationSpecialUnitary
     {ζ : ℂ} {x : Fin g → specialUnitaryGroup (Fin r) ℂ × specialUnitaryGroup (Fin r) ℂ}
     (hx : x ∈ relationSet r ζ g) :
@@ -238,9 +248,10 @@ theorem range_commutatorProductCoboundary_le_ker_commutatorProductLinearizationS
 
 /-! ### Dimensions -/
 
-/-- **The orthogonal complement of the image of the linearized relation** (Goldman). For the
-invariant inner product `⟪X, Y⟫ = Re tr(X Yᴴ)` on `𝔰𝔲(r)`, the elements orthogonal to every
-value of `L` are exactly the elements of the infinitesimal centralizer, the kernel of `δ`. -/
+/-- *The orthogonal complement of the image of the linearized relation* (Goldman). For the invariant
+inner product $`\langle X, Y \rangle = \operatorname{Re} \operatorname{tr}(X Y^H)` on
+$`\mathfrak{su}(r)`, the elements orthogonal to every value of $`L` are exactly the elements of the
+infinitesimal centralizer, the kernel of $`\delta`. -/
 theorem orthogonal_range_commutatorProductLinearizationSpecialUnitary
     (x : Fin g → specialUnitaryGroup (Fin r) ℂ × specialUnitaryGroup (Fin r) ℂ) :
     (specialUnitaryLieAlgebra (Fin r)).reTraceForm.orthogonal
@@ -251,8 +262,9 @@ theorem orthogonal_range_commutatorProductLinearizationSpecialUnitary
     forall_apply_eq_imp_iff, mem_ker_commutatorProductCoboundary_iff]
   exact forall_reTraceForm_commutatorProductLinearizationSpecialUnitary_eq_zero_iff x Y
 
-/-- **The image of the linearized relation** is the orthogonal complement, for
-`⟪X, Y⟫ = Re tr(X Yᴴ)`, of the infinitesimal centralizer of `x`. -/
+/-- *The image of the linearized relation* is the orthogonal complement, for
+$`\langle X, Y \rangle = \operatorname{Re} \operatorname{tr}(X Y^H)`, of the infinitesimal
+centralizer of {lean}`x`. -/
 theorem range_commutatorProductLinearizationSpecialUnitary
     (x : Fin g → specialUnitaryGroup (Fin r) ℂ × specialUnitaryGroup (Fin r) ℂ) :
     LinearMap.range (commutatorProductLinearizationSpecialUnitary x) =
@@ -262,8 +274,8 @@ theorem range_commutatorProductLinearizationSpecialUnitary
     LinearMap.BilinForm.orthogonal_orthogonal (LieSubalgebra.nondegenerate_reTraceForm _)
       (LieSubalgebra.isSymm_reTraceForm _).isRefl]
 
-/-- The image of the linearized relation and the infinitesimal centralizer, the kernel of `δ`,
-have complementary dimensions in `𝔰𝔲(r)`. -/
+/-- The image of the linearized relation and the infinitesimal centralizer, the kernel of $`\delta`,
+have complementary dimensions in $`\mathfrak{su}(r)`. -/
 theorem finrank_range_commutatorProductLinearizationSpecialUnitary_add_finrank_ker
     (x : Fin g → specialUnitaryGroup (Fin r) ℂ × specialUnitaryGroup (Fin r) ℂ) :
     finrank ℝ (LinearMap.range (commutatorProductLinearizationSpecialUnitary x)) +
@@ -278,8 +290,8 @@ theorem finrank_range_commutatorProductLinearizationSpecialUnitary_add_finrank_k
   rw [finrank_specialUnitaryLieAlgebra, Fintype.card_fin] at hle
   omega
 
-/-- The space `𝔰𝔲(r)^{2g}` of first-order deformations of a tuple `x` has real dimension
-`2g (r² - 1)`. -/
+/-- The space $`\mathfrak{su}(r)^{2g}` of first-order deformations of a tuple $`x` has real
+dimension $`2g (r^2 - 1)`. -/
 theorem finrank_fin_fun_specialUnitaryLieAlgebra_prod :
     finrank ℝ (Fin g → specialUnitaryLieAlgebra (Fin r) × specialUnitaryLieAlgebra (Fin r)) =
       2 * g * (r * r - 1) := by
@@ -287,10 +299,11 @@ theorem finrank_fin_fun_specialUnitaryLieAlgebra_prod :
     Fintype.card_fin, Finset.sum_const, Finset.card_univ, smul_eq_mul]
   ring
 
-/-- **Dimension of the space of first-order deformations.** For every tuple `x`, the kernel `Z¹`
-of the linearized relation on `𝔰𝔲(r)^{2g}` satisfies `dim Z¹ + (r² - 1) = 2g (r² - 1) + dim H⁰`,
-where `H⁰`, the kernel of `δ`, is the trace-free infinitesimal centralizer of `x`. It is stated
-additively, so that it holds also for `g = 0`. -/
+/-- *Dimension of the space of first-order deformations.* For every tuple {lean}`x`, the kernel
+$`Z^1` of the linearized relation on $`\mathfrak{su}(r)^{2g}` satisfies
+$`\dim Z^1 + (r^2 - 1) = 2g (r^2 - 1) + \dim H^0`, where $`H^0`, the kernel of $`\delta`, is the
+trace-free infinitesimal centralizer of {lean}`x`. It is stated additively, so that it holds also
+for $`g = 0`. -/
 theorem finrank_ker_commutatorProductLinearizationSpecialUnitary_add
     (x : Fin g → specialUnitaryGroup (Fin r) ℂ × specialUnitaryGroup (Fin r) ℂ) :
     finrank ℝ (LinearMap.ker (commutatorProductLinearizationSpecialUnitary x)) + (r * r - 1) =
@@ -300,10 +313,11 @@ theorem finrank_ker_commutatorProductLinearizationSpecialUnitary_add
   rw [finrank_fin_fun_specialUnitaryLieAlgebra_prod] at h
   omega
 
-/-- For `g ≥ 1` and every tuple `x`, the kernel of the linearized relation on `𝔰𝔲(r)^{2g}` has
-real dimension `(2g - 1)(r² - 1) + dim H⁰`, where `H⁰`, the kernel of `δ`, is the trace-free
-infinitesimal centralizer of `x`: this is the dimension of the space of first-order deformations
-of a framed representation at a possibly reducible point. -/
+/-- For $`g \ge 1` and every tuple {lean}`x`, the kernel of the linearized relation on
+$`\mathfrak{su}(r)^{2g}` has real dimension $`(2g - 1)(r^2 - 1) + \dim H^0`, where $`H^0`, the
+kernel of $`\delta`, is the trace-free infinitesimal centralizer of {lean}`x`: this is the dimension
+of the space of first-order deformations of a framed representation at a possibly reducible point.
+-/
 theorem finrank_ker_commutatorProductLinearizationSpecialUnitary_eq_add (hg : g ≠ 0)
     (x : Fin g → specialUnitaryGroup (Fin r) ℂ × specialUnitaryGroup (Fin r) ℂ) :
     finrank ℝ (LinearMap.ker (commutatorProductLinearizationSpecialUnitary x)) =
@@ -313,10 +327,10 @@ theorem finrank_ker_commutatorProductLinearizationSpecialUnitary_eq_add (hg : g 
     rw [← Nat.succ_mul, Nat.succ_eq_add_one, Nat.sub_add_cancel (by omega)]
   omega
 
-/-- **Dimension of the linearized relation set.** At a tuple `x` whose trace-free centralizer
+/-- *Dimension of the linearized relation set.* At a tuple {lean}`x` whose trace-free centralizer
 vanishes, for instance a point of the coprime twisted relation set
-(`TauCeti.eq_zero_of_commute_relationSet_of_trace_eq_zero`), the kernel of the linearized relation
-on `𝔰𝔲(r)^{2g}` has real dimension `(2g - 1)(r² - 1)`. -/
+({name}`TauCeti.eq_zero_of_commute_relationSet_of_trace_eq_zero`), the kernel of the linearized
+relation on $`\mathfrak{su}(r)^{2g}` has real dimension $`(2g - 1)(r^2 - 1)`. -/
 theorem finrank_ker_commutatorProductLinearizationSpecialUnitary
     {x : Fin g → specialUnitaryGroup (Fin r) ℂ × specialUnitaryGroup (Fin r) ℂ}
     (hcent : ∀ Y : Matrix (Fin r) (Fin r) ℂ, (∀ j, Commute Y ((x j).1 : Matrix (Fin r) (Fin r) ℂ) ∧
@@ -328,11 +342,11 @@ theorem finrank_ker_commutatorProductLinearizationSpecialUnitary
   rw [Nat.sub_mul, one_mul]
   omega
 
-/-- **The Euler formula.** On a twisted relation set, the first cohomology `H¹ = Z¹ / B¹` of the
+/-- *The Euler formula.* On a twisted relation set, the first cohomology $`H^1 = Z^1 / B^1` of the
 deformation complex, the quotient of the kernel of the linearized relation by the image of the
-coboundary, has dimension `(2g - 2)(r² - 1) + 2 dim H⁰`, where `H⁰`, the kernel of `δ`, is the
-trace-free infinitesimal centralizer of `x`. It is stated additively, so that it holds also for
-`g = 0`. -/
+coboundary, has dimension $`(2g - 2)(r^2 - 1) + 2 \dim H^0`, where $`H^0`, the kernel of $`\delta`,
+is the trace-free infinitesimal centralizer of {lean}`x`. It is stated additively, so that it holds
+also for $`g = 0`. -/
 theorem finrank_ker_quotient_range_commutatorProductCoboundary_add {ζ : ℂ}
     {x : Fin g → specialUnitaryGroup (Fin r) ℂ × specialUnitaryGroup (Fin r) ℂ}
     (hx : x ∈ relationSet r ζ g) :
@@ -352,12 +366,13 @@ theorem finrank_ker_quotient_range_commutatorProductCoboundary_add {ζ : ℂ}
   rw [finrank_specialUnitaryLieAlgebra, Fintype.card_fin] at hδ
   omega
 
-/-- **The Euler formula**, for positive genus: on a twisted relation set, the first cohomology
-`H¹ = Z¹ / B¹` of the deformation complex has dimension `(2g - 2)(r² - 1) + 2 dim H⁰`, where
-`H⁰`, the kernel of `δ`, is the trace-free infinitesimal centralizer of `x`. For the untwisted
-relation set `ζ = 1` this is the Euler characteristic count `dim H¹ = (2g - 2) dim G + 2 dim H⁰`
-of the group cohomology of the surface group with coefficients in `𝔰𝔲(r)` twisted by `Ad x`, for
-`G = SU(r)`. -/
+/-- *The Euler formula*, for positive genus: on a twisted relation set, the first cohomology
+$`H^1 = Z^1 / B^1` of the deformation complex has dimension $`(2g - 2)(r^2 - 1) + 2 \dim H^0`, where
+$`H^0`, the kernel of $`\delta`, is the trace-free infinitesimal centralizer of {lean}`x`. For the
+untwisted relation set $`\zeta = 1` this is the Euler characteristic count
+$`\dim H^1 = (2g - 2) \dim G + 2 \dim H^0` of the group cohomology of the surface group with
+coefficients in $`\mathfrak{su}(r)` twisted by $`\operatorname{Ad} x`, for
+$`G = \operatorname{SU}(r)`. -/
 theorem finrank_ker_quotient_range_commutatorProductCoboundary_eq_add (hg : g ≠ 0) {ζ : ℂ}
     {x : Fin g → specialUnitaryGroup (Fin r) ℂ × specialUnitaryGroup (Fin r) ℂ}
     (hx : x ∈ relationSet r ζ g) :
@@ -372,9 +387,10 @@ theorem finrank_ker_quotient_range_commutatorProductCoboundary_eq_add (hg : g �
   rw [Nat.sub_mul]
   omega
 
-/-- **The Euler formula at an irreducible point.** For a primitive `r`-th root of unity `ζ`, the
-first cohomology of the deformation complex at a point of the twisted relation set `relationSet
-r ζ g` has dimension `(2g - 2)(r² - 1)`; for `r = 2`, `ζ = -1` this is `6g - 6`. -/
+/-- *The Euler formula at an irreducible point.* For a primitive {lean}`r`-th root of unity
+{lean}`ζ`, the first cohomology of the deformation complex at a point of the twisted relation set
+{lean}`relationSet r ζ g` has dimension $`(2g - 2)(r^2 - 1)`; for $`r = 2`, $`\zeta = -1` this is
+$`6g - 6`. -/
 theorem finrank_ker_quotient_range_commutatorProductCoboundary_of_isPrimitiveRoot {ζ : ℂ}
     (hζ : IsPrimitiveRoot ζ r)
     {x : Fin g → specialUnitaryGroup (Fin r) ℂ × specialUnitaryGroup (Fin r) ℂ}
@@ -405,11 +421,11 @@ theorem commutatorProductCoboundary_snoc
   refine Fin.lastCases ?_ (fun i ↦ ?_) j <;>
     apply Prod.ext <;> apply Subtype.ext <;> simp [← Matrix.star_eq_inv]
 
-/-- **Central twists do not change the coboundary.** Multiplying the entries of a tuple by central
-elements of `SU(r)` leaves the infinitesimal conjugation action `δ` unchanged, since conjugation of
-matrices by a central element, a scalar of modulus one, is trivial. Together with
-`TauCeti.commutatorProductLinearizationSpecialUnitary_center_mul`, the deformation complex of a
-tuple depends only on its image in `PSU(r)^{2g}`. -/
+/-- *Central twists do not change the coboundary.* Multiplying the entries of a tuple by central
+elements of $`\operatorname{SU}(r)` leaves the infinitesimal conjugation action $`\delta` unchanged,
+since conjugation of matrices by a central element, a scalar of modulus one, is trivial. Together
+with {name}`TauCeti.commutatorProductLinearizationSpecialUnitary_center_mul`, the deformation
+complex of a tuple depends only on its image in $`\operatorname{PSU}(r)^{2g}`. -/
 @[simp]
 theorem commutatorProductCoboundary_center_mul
     (ε : Fin g → Subgroup.center (specialUnitaryGroup (Fin r) ℂ) ×
@@ -463,7 +479,7 @@ theorem surfaceCoboundary_injective (hζ : IsPrimitiveRoot ζ r) (x : relationSe
     (eq_zero_of_commute_relationSet_of_trace_eq_zero hζ x.property)))
       (congrArg Subtype.val h)
 
-/-- At a primitive twist, surface deformation cohomology has dimension `(2g - 2)(r² - 1)`. -/
+/-- At a primitive twist, surface deformation cohomology has dimension $`(2g - 2)(r^2 - 1)`. -/
 theorem finrank_surfaceH1 (hζ : IsPrimitiveRoot ζ r) (x : relationSet r ζ g) :
     finrank ℝ (SurfaceH1 x) = (2 * g - 2) * (r * r - 1) := by
   unfold SurfaceH1

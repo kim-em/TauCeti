@@ -14,77 +14,84 @@ import TauCeti.Algebra.Star.Basic
 import TauCeti.GroupTheory.Commutator.Basic
 import TauCeti.LinearAlgebra.Matrix.SpecialUnitaryGroup.Basic
 import TauCeti.LinearAlgebra.Matrix.SpecialUnitaryGroup.Center
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The linearized commutator relation in `SU(r)`
+# The linearized commutator relation in $`\operatorname{SU}(r)`
 
-For a tuple `x = (A₁, B₁, …, A_g, B_g)` in `SU(r)`, write `cⱼ = ⁅Aⱼ, Bⱼ⁆` and
-`pⱼ = c₁ ⋯ cⱼ₋₁` for the ordered product of the commutators before the `j`-th one
-(`TauCeti.commutatorPrefix`). Moving `Aⱼ` to `Aⱼ (1 + t ξⱼ)` and `Bⱼ` to `Bⱼ (1 + t ηⱼ)` moves the
-commutator product `P = c₁ ⋯ c_g` (`TauCeti.commutatorProduct`) to first order in `t` to
-`P + t L(ξ, η) P`, where `L = L_x` is the complex-linear map
-(`TauCeti.commutatorProductLinearization`)
+For a tuple $`x = (A_1, B_1, \ldots, A_g, B_g)` in $`\operatorname{SU}(r)`, write
+$`c_j = [A_j, B_j]` and $`p_j = c_1 \cdots c_{j-1}` for the ordered product of the commutators
+before the $`j`-th one ({forward}`TauCeti.commutatorPrefix`). Moving $`A_j` to $`A_j (1 + t \xi_j)`
+and $`B_j` to $`B_j (1 + t \eta_j)` moves the commutator product $`P = c_1 \cdots c_g`
+({name}`TauCeti.commutatorProduct`) to first order in $`t` to $`P + t L(\xi, \eta) P`, where
+$`L = L_x` is the complex-linear map ({forward}`TauCeti.commutatorProductLinearization`)
 
-`L(ξ, η) = ∑ⱼ (Ad_{aⱼ} ξⱼ - Ad_{bⱼ} ξⱼ + Ad_{bⱼ} ηⱼ - Ad_{dⱼ} ηⱼ)`,
+$`L(\xi, \eta) = \sum_j (\operatorname{Ad}_{a_j} \xi_j - \operatorname{Ad}_{b_j} \xi_j + \operatorname{Ad}_{b_j} \eta_j - \operatorname{Ad}_{d_j} \eta_j)`,
 
-`aⱼ = pⱼ Aⱼ`, `bⱼ = pⱼ Aⱼ Bⱼ`, `dⱼ = pⱼ Aⱼ Bⱼ Aⱼ⁻¹ = pⱼ₊₁ Bⱼ`, with `Ad_u M = u M u⁻¹`. This is
-the Fox-calculus formula for the right-trivialized differential of the surface-group relation.
-The identification of `L` with the Fréchet derivative of the commutator product is made in
-`TauCeti.Geometry.Symplectic.GaugeModuli.RelationModel.Submersion`.
+$`a_j = p_j A_j`, $`b_j = p_j A_j B_j`, $`d_j = p_j A_j B_j A_j^{-1} = p_{j+1} B_j`, with
+$`\operatorname{Ad}_u M = u M u^{-1}`. This is the Fox-calculus formula for the right-trivialized
+differential of the surface-group relation. The identification of $`L` with the Fréchet derivative
+of the commutator product is made in
+{module -checked}`TauCeti.Geometry.Symplectic.GaugeModuli.RelationModel.Submersion`.
 
-The trace pairing `(Y, M) ↦ tr (Y M)` is nondegenerate, and conjugation by a unitary matrix is its
-own adjoint up to inversion. So a matrix `Y` pairs to zero with the whole image of `L` exactly when
-it commutes with every `Aⱼ` and `Bⱼ`
-(`TauCeti.forall_trace_mul_commutatorProductLinearization_eq_zero_iff`): the annihilator of the
-image is the infinitesimal centralizer of the tuple (Goldman). Every value of `L` is trace-free
-(`TauCeti.trace_commutatorProductLinearization`).
+The trace pairing $`(Y, M) \mapsto \operatorname{tr}(Y M)` is nondegenerate, and conjugation by a
+unitary matrix is its own adjoint up to inversion. So a matrix $`Y` pairs to zero with the whole
+image of $`L` exactly when it commutes with every $`A_j` and $`B_j`
+({forward}`TauCeti.forall_trace_mul_commutatorProductLinearization_eq_zero_iff`): the annihilator of
+the image is the infinitesimal centralizer of the tuple (Goldman). Every value of $`L` is trace-free
+({forward}`TauCeti.trace_commutatorProductLinearization`).
 
-If the trace-free centralizer of `x` vanishes, that is, the only trace-free matrix commuting with
-every `Aⱼ` and `Bⱼ` is `0`, the image of `L` is therefore the whole space of trace-free matrices
-(`TauCeti.range_commutatorProductLinearization`). This holds for `x` in the twisted relation set
-`TauCeti.relationSet r ζ g` with `ζ` a primitive `r`-th root of unity, by Schur's lemma
-(`TauCeti.eq_zero_of_commute_relationSet_of_trace_eq_zero`).
+If the trace-free centralizer of $`x` vanishes, that is, the only trace-free matrix commuting with
+every $`A_j` and $`B_j` is $`0`, the image of $`L` is therefore the whole space of trace-free
+matrices ({forward}`TauCeti.range_commutatorProductLinearization`). This holds for $`x` in the
+twisted relation set {forward_lean}`TauCeti.relationSet r ζ g` with $`\zeta` a primitive $`r`-th
+root of unity, by Schur's lemma ({name}`TauCeti.eq_zero_of_commute_relationSet_of_trace_eq_zero`).
 
-The same holds on the real forms. `L` commutes with `M ↦ Mᴴ` and kills scalar matrices, so it
-restricts to a real-linear map `𝔰𝔲(r)^{2g} → 𝔰𝔲(r)`
-(`TauCeti.commutatorProductLinearizationSpecialUnitary`), the linearized relation on the tangent
-space of `SU(r)^{2g}` at `x`, and this restriction is onto
-(`TauCeti.commutatorProductLinearizationSpecialUnitary_surjective`).
+The same holds on the real forms. $`L` commutes with $`M \mapsto M^H` and kills scalar matrices, so
+it restricts to a real-linear map $`\mathfrak{su}(r)^{2g} \to \mathfrak{su}(r)`
+({forward}`TauCeti.commutatorProductLinearizationSpecialUnitary`), the linearized relation on the
+tangent space of $`\operatorname{SU}(r)^{2g}` at $`x`, and this restriction is onto
+({forward}`TauCeti.commutatorProductLinearizationSpecialUnitary_surjective`).
 
-At an arbitrary tuple the annihilator statement holds on the real forms too: an element `Y` of
-`𝔰𝔲(r)` is orthogonal, for the invariant inner product `⟪X, Y⟫ = Re tr(X Yᴴ)`, to every value of
-the restricted map exactly when it commutes with every `Aⱼ` and `Bⱼ`
-(`TauCeti.forall_reTraceForm_commutatorProductLinearizationSpecialUnitary_eq_zero_iff`). The
-resulting dimension of the kernel, `(2g - 1)(r² - 1)` at a point with trivial trace-free
+At an arbitrary tuple the annihilator statement holds on the real forms too: an element $`Y` of
+$`\mathfrak{su}(r)` is orthogonal, for the invariant inner product
+$`\langle\langle X, Y \rangle\rangle = \operatorname{Re} \operatorname{tr}(X Y^H)`, to every value
+of the restricted map exactly when it commutes with every $`A_j` and $`B_j`
+({forward}`TauCeti.forall_reTraceForm_commutatorProductLinearizationSpecialUnitary_eq_zero_iff`).
+The resulting dimension of the kernel, $`(2g - 1)(r^2 - 1)` at a point with trivial trace-free
 infinitesimal stabilizer, is computed in
-`TauCeti.RepresentationTheory.SurfaceGroup.SpecialUnitary.Deformation`.
+{module -checked}`TauCeti.RepresentationTheory.SurfaceGroup.SpecialUnitary.Deformation`.
 
 ## Main definitions
 
-* `TauCeti.commutatorPrefix`: the ordered product of the first `j` commutators of a tuple.
-* `TauCeti.commutatorProductLinearization`: the right-trivialized linearization `L_x` of the
-  commutator product, a complex-linear map `(Mₙ(ℂ) × Mₙ(ℂ))^g → Mₙ(ℂ)`.
-* `TauCeti.commutatorProductLinearizationSpecialUnitary`: its restriction `𝔰𝔲(r)^{2g} → 𝔰𝔲(r)`.
+* {forward}`TauCeti.commutatorPrefix`: the ordered product of the first $`j` commutators of a tuple.
+* {forward}`TauCeti.commutatorProductLinearization`: the right-trivialized linearization $`L_x` of
+  the commutator product, a complex-linear map
+  $`(M_n(\mathbb{C}) \times M_n(\mathbb{C}))^g \to M_n(\mathbb{C})`.
+* {forward}`TauCeti.commutatorProductLinearizationSpecialUnitary`: its restriction
+  $`\mathfrak{su}(r)^{2g} \to \mathfrak{su}(r)`.
 
 ## Main results
 
-* `TauCeti.forall_trace_mul_commutatorProductLinearization_eq_zero_iff`: the trace annihilator of
-  the image of `L_x` is the commutant of the entries of `x`.
-* `TauCeti.range_commutatorProductLinearization`: when the trace-free centralizer of `x` vanishes,
-  the image of `L_x` is the space of trace-free matrices.
-* `TauCeti.commutatorProductLinearizationSpecialUnitary_surjective`: there, the linearized
-  relation on `𝔰𝔲(r)^{2g}` is onto `𝔰𝔲(r)`.
-* `TauCeti.forall_reTraceForm_commutatorProductLinearizationSpecialUnitary_eq_zero_iff`: the
-  orthogonal complement in `𝔰𝔲(r)` of the image of the linearized relation on `𝔰𝔲(r)^{2g}` is the
-  trace-free commutant of the entries of `x`.
-* `TauCeti.commutatorProductLinearization_center_mul`: multiplying the entries of `x` by central
-  elements of `SU(r)` does not change `L_x`.
+* {forward}`TauCeti.forall_trace_mul_commutatorProductLinearization_eq_zero_iff`: the trace
+  annihilator of the image of $`L_x` is the commutant of the entries of $`x`.
+* {forward}`TauCeti.range_commutatorProductLinearization`: when the trace-free centralizer of $`x`
+  vanishes, the image of $`L_x` is the space of trace-free matrices.
+* {forward}`TauCeti.commutatorProductLinearizationSpecialUnitary_surjective`: there, the linearized
+  relation on $`\mathfrak{su}(r)^{2g}` is onto $`\mathfrak{su}(r)`.
+* {forward}`TauCeti.forall_reTraceForm_commutatorProductLinearizationSpecialUnitary_eq_zero_iff`:
+  the orthogonal complement in $`\mathfrak{su}(r)` of the image of the linearized relation on
+  $`\mathfrak{su}(r)^{2g}` is the trace-free commutant of the entries of $`x`.
+* {forward}`TauCeti.commutatorProductLinearization_center_mul`: multiplying the entries of $`x` by
+  central elements of $`\operatorname{SU}(r)` does not change $`L_x`.
 
 ## References
 
-* W. M. Goldman, *The symplectic nature of fundamental groups of surfaces*, Advances in
+* W. M. Goldman, _The symplectic nature of fundamental groups of surfaces_, Advances in
   Mathematics 54 (1984), 200–225, §3 (Proposition 3.7 and its proof).
-* K. Wehrheim and C. T. Woodward, *Floer field theory for coprime rank and degree*,
+* K. Wehrheim and C. T. Woodward, _Floer field theory for coprime rank and degree_,
   arXiv:1601.04924, §3 (Theorem 3.3.3).
 -/
 
@@ -99,8 +106,9 @@ variable {r g : ℕ}
 
 /-! ### Prefix products of commutators -/
 
-/-- The ordered product `c₁ ⋯ cⱼ` of the first `j` commutators `cᵢ = ⁅Aᵢ, Bᵢ⁆` of a tuple
-`(A₁, B₁, …, A_g, B_g)` in `SU(r)`; for `j ≥ g` it is the full commutator product. -/
+/-- The ordered product $`c_1 \cdots c_j` of the first {lean}`j` commutators $`c_i = [A_i, B_i]` of
+a tuple $`(A_1, B_1, \ldots, A_g, B_g)` in $`\operatorname{SU}(r)`; for $`j \ge g` it is the full
+commutator product. -/
 def commutatorPrefix
     (x : Fin g → specialUnitaryGroup (Fin r) ℂ × specialUnitaryGroup (Fin r) ℂ) (j : ℕ) :
     specialUnitaryGroup (Fin r) ℂ :=
@@ -132,14 +140,16 @@ theorem commutatorPrefix_of_le
 
 /-! ### The linearization -/
 
-/-- **The linearized commutator relation.** For a tuple `x = (A₁, B₁, …, A_g, B_g)` in `SU(r)`,
-the complex-linear map
+/-- *The linearized commutator relation.* For a tuple $`x = (A_1, B_1, \ldots, A_g, B_g)` in
+$`\operatorname{SU}(r)`, the complex-linear map
 
-`(ξ, η) ↦ ∑ⱼ (Ad_{aⱼ} ξⱼ - Ad_{bⱼ} ξⱼ + Ad_{bⱼ} ηⱼ - Ad_{dⱼ} ηⱼ)`,
+$`(\xi, \eta) \mapsto \sum_j (\operatorname{Ad}_{a_j} \xi_j - \operatorname{Ad}_{b_j} \xi_j + \operatorname{Ad}_{b_j} \eta_j - \operatorname{Ad}_{d_j} \eta_j)`,
 
-with `aⱼ = pⱼ Aⱼ`, `bⱼ = pⱼ Aⱼ Bⱼ`, `dⱼ = pⱼ₊₁ Bⱼ = pⱼ Aⱼ Bⱼ Aⱼ⁻¹` for the prefix products
-`pⱼ = TauCeti.commutatorPrefix x j`, and `Ad_u M = u M u⁻¹`. Moving `Aⱼ` to `Aⱼ (1 + t ξⱼ)` and
-`Bⱼ` to `Bⱼ (1 + t ηⱼ)` moves the commutator product `P` to `P + t L(ξ, η) P` to first order. -/
+with $`a_j = p_j A_j`, $`b_j = p_j A_j B_j`, $`d_j = p_{j+1} B_j = p_j A_j B_j A_j^{-1}` for the
+prefix products {forward_lean}`pⱼ = TauCeti.commutatorPrefix x j`, and
+$`\operatorname{Ad}_u M = u M u^{-1}`. Moving $`A_j` to $`A_j (1 + t \xi_j)` and $`B_j` to
+$`B_j (1 + t \eta_j)` moves the commutator product $`P` to $`P + t L(\xi, \eta) P` to first order.
+-/
 noncomputable def commutatorProductLinearization
     (x : Fin g → specialUnitaryGroup (Fin r) ℂ × specialUnitaryGroup (Fin r) ℂ) :
     (Fin g → Matrix (Fin r) (Fin r) ℂ × Matrix (Fin r) (Fin r) ℂ) →ₗ[ℂ]
@@ -168,7 +178,7 @@ noncomputable def commutatorProductLinearization
     simp only [Pi.smul_apply, Prod.smul_fst, Prod.smul_snd, Matrix.mul_smul, Matrix.smul_mul,
       Finset.smul_sum, smul_add, smul_sub, RingHom.id_apply]
 
-/-- Evaluation of `TauCeti.commutatorProductLinearization`. -/
+/-- Evaluation of {name}`TauCeti.commutatorProductLinearization`. -/
 theorem commutatorProductLinearization_apply
     (x : Fin g → specialUnitaryGroup (Fin r) ℂ × specialUnitaryGroup (Fin r) ℂ)
     (v : Fin g → Matrix (Fin r) (Fin r) ℂ × Matrix (Fin r) (Fin r) ℂ) :
@@ -195,9 +205,10 @@ theorem commutatorProductLinearization_apply
 
 section Conj
 
-/-- Conjugation `Ad_u : M ↦ u M u⁻¹` of matrices by an element `u` of `SU(r)`, as a star-algebra
-automorphism: `Unitary.conjStarAlgAut` restricted to `SU(r)`. The inverse `M ↦ u⁻¹ M u` is the
-adjoint of `Ad_u` for the trace pairing. -/
+/-- Conjugation $`\operatorname{Ad}_u : M \mapsto u M u^{-1}` of matrices by an element $`u` of
+$`\operatorname{SU}(r)`, as a star-algebra automorphism: {name}`Unitary.conjStarAlgAut` restricted
+to $`\operatorname{SU}(r)`. The inverse $`M \mapsto u^{-1} M u` is the adjoint of
+$`\operatorname{Ad}_u` for the trace pairing. -/
 private noncomputable def conjAut : specialUnitaryGroup (Fin r) ℂ →*
     (Matrix (Fin r) (Fin r) ℂ ≃⋆ₐ[ℂ] Matrix (Fin r) (Fin r) ℂ) :=
   (Unitary.conjStarAlgAut ℂ _).comp (Submonoid.inclusion specialUnitaryGroup_le_unitaryGroup)
@@ -209,7 +220,7 @@ private theorem conjAut_inv_apply :
   rw [StarAlgEquiv.aut_inv, conjAut, MonoidHom.comp_apply, Unitary.conjStarAlgAut_symm_apply,
     Submonoid.coe_inclusion]
 
-/-- `(conjAut u)⁻¹` fixes `Y` exactly when `Y` commutes with `u`. -/
+/-- {lean}`(conjAut u)⁻¹` fixes {lean}`Y` exactly when {lean}`Y` commutes with {lean}`u`. -/
 private theorem conjAut_inv_apply_eq_self_iff :
     (conjAut u)⁻¹ Y = Y ↔ Commute Y (u : Matrix (Fin r) (Fin r) ℂ) := by
   rw [conjAut_inv_apply]
@@ -222,8 +233,8 @@ private theorem conjAut_inv_apply_eq_self_iff :
     rw [Matrix.mul_assoc, h.eq, ← Matrix.mul_assoc, specialUnitaryGroup.star_mul_self,
       Matrix.one_mul]
 
-/-- `Ad_u` and its inverse are adjoint for the trace pairing:
-`tr (Y (u M u⁻¹)) = tr (M (u⁻¹ Y u))`. -/
+/-- $`\operatorname{Ad}_u` and its inverse are adjoint for the trace pairing:
+$`tr(Y(u(M, u^{-1}))) = tr(M(u^{-1}(Y, u)))`. -/
 private theorem trace_mul_conj_eq_trace_mul_conjAut_inv :
     (Y * ((u : Matrix (Fin r) (Fin r) ℂ) * M * star (u : Matrix (Fin r) (Fin r) ℂ))).trace =
       (M * (conjAut u)⁻¹ Y).trace := by
@@ -231,8 +242,8 @@ private theorem trace_mul_conj_eq_trace_mul_conjAut_inv :
     ← Matrix.mul_assoc, ← conjAut_inv_apply]
   exact trace_mul_comm _ _
 
-/-- `(conjAut a)⁻¹ Y = (conjAut b)⁻¹ Y` as soon as `Y` pairs to zero, under the trace pairing,
-with `Ad_a M - Ad_b M` for every `M`. -/
+/-- {lean}`(conjAut a)⁻¹ Y = (conjAut b)⁻¹ Y` as soon as {lean}`Y` pairs to zero, under the trace
+pairing, with $`\operatorname{Ad}_a M - \operatorname{Ad}_b M` for every $`M`. -/
 private theorem conjAut_inv_apply_eq_of_forall_trace {a b : specialUnitaryGroup (Fin r) ℂ}
     {Y : Matrix (Fin r) (Fin r) ℂ}
     (h : ∀ M, (Y * ((a : Matrix (Fin r) (Fin r) ℂ) * M * star (a : Matrix (Fin r) (Fin r) ℂ) -
@@ -247,7 +258,7 @@ end Conj
 
 /-! ### The annihilator of the image -/
 
-/-- The value of `L_x` on a tuple concentrated in the first slot `j`. -/
+/-- The value of $`L_x` on a tuple concentrated in the first slot {lean}`j`. -/
 private theorem commutatorProductLinearization_single_fst
     (x : Fin g → specialUnitaryGroup (Fin r) ℂ × specialUnitaryGroup (Fin r) ℂ) (j : Fin g)
     (M : Matrix (Fin r) (Fin r) ℂ) :
@@ -264,7 +275,7 @@ private theorem commutatorProductLinearization_single_fst
     simp [hi]) (by simp)]
   simp
 
-/-- The value of `L_x` on a tuple concentrated in the second slot `j`. -/
+/-- The value of $`L_x` on a tuple concentrated in the second slot {lean}`j`. -/
 private theorem commutatorProductLinearization_single_snd
     (x : Fin g → specialUnitaryGroup (Fin r) ℂ × specialUnitaryGroup (Fin r) ℂ) (j : Fin g)
     (M : Matrix (Fin r) (Fin r) ℂ) :
@@ -282,9 +293,10 @@ private theorem commutatorProductLinearization_single_snd
   simp
 
 /-- One step of the induction behind
-`TauCeti.forall_trace_mul_commutatorProductLinearization_eq_zero_iff`: if `Y` commutes with `p`,
-`Ad_{p A}⁻¹ Y = Ad_{p A B}⁻¹ Y` and `Ad_{p A B}⁻¹ Y = Ad_{p ⁅A, B⁆ B}⁻¹ Y`, then `Y` commutes with
-`A` and with `B`. -/
+{forward}`TauCeti.forall_trace_mul_commutatorProductLinearization_eq_zero_iff`: if {lean}`Y`
+commutes with {lean}`p`, $`\operatorname{Ad}_{p A}^{-1} Y = \operatorname{Ad}_{p A B}^{-1} Y` and
+$`\operatorname{Ad}_{p A B}^{-1} Y = \operatorname{Ad}_{p [A, B] B}^{-1} Y`, then {lean}`Y` commutes
+with {lean}`A` and with {lean}`B`. -/
 private theorem commute_of_conjAut_inv_apply_eq (p A B : specialUnitaryGroup (Fin r) ℂ)
     {Y : Matrix (Fin r) (Fin r) ℂ} (hp : Commute Y (p : Matrix (Fin r) (Fin r) ℂ))
     (h₁ : (conjAut (p * A))⁻¹ Y = (conjAut (p * A * B))⁻¹ Y)
@@ -307,9 +319,9 @@ private theorem commute_of_conjAut_inv_apply_eq (p A B : specialUnitaryGroup (Fi
   rw [h₂] at h₁
   exact ⟨(conjAut_inv_apply_eq_self_iff A Y).mp h₂, (conjAut_inv_apply_eq_self_iff B Y).mp h₁.symm⟩
 
-/-- A matrix pairing to zero with every value of `L_x` commutes with every entry of `x`: testing
-against single slots shows that `Y` commutes with `Aⱼ` and `Bⱼ` as soon as it commutes with the
-prefix product `pⱼ`, and the prefix products are built from these entries. -/
+/-- A matrix pairing to zero with every value of $`L_x` commutes with every entry of {lean}`x`:
+testing against single slots shows that {lean}`Y` commutes with $`A_j` and $`B_j` as soon as it
+commutes with the prefix product $`p_j`, and the prefix products are built from these entries. -/
 private theorem commute_of_forall_trace_mul_commutatorProductLinearization_eq_zero
     (x : Fin g → specialUnitaryGroup (Fin r) ℂ × specialUnitaryGroup (Fin r) ℂ)
     {Y : Matrix (Fin r) (Fin r) ℂ}
@@ -343,8 +355,8 @@ private theorem commute_of_forall_trace_mul_commutatorProductLinearization_eq_ze
         (S.commutator_le_self (Subgroup.commutator_mem_commutator hA hB))
   exact commute_of_conjAut_inv_apply_eq _ _ _ (hpre j j.isLt.le) (hfst j) (hsnd j)
 
-/-- A matrix commuting with every entry of `x` pairs to zero with every value of `L_x`: it is fixed
-by every conjugation in the formula for `L_x`, and the four terms then cancel. -/
+/-- A matrix commuting with every entry of {lean}`x` pairs to zero with every value of $`L_x`: it is
+fixed by every conjugation in the formula for $`L_x`, and the four terms then cancel. -/
 private theorem trace_mul_commutatorProductLinearization_eq_zero_of_commute
     (x : Fin g → specialUnitaryGroup (Fin r) ℂ × specialUnitaryGroup (Fin r) ℂ)
     {Y : Matrix (Fin r) (Fin r) ℂ}
@@ -378,8 +390,9 @@ private theorem trace_mul_commutatorProductLinearization_eq_zero_of_commute
     hfix ha, hfix hb, hfix hb, hfix hd]
   ring
 
-/-- **The annihilator of the linearized relation** (Goldman). A matrix `Y` pairs to zero, under
-the trace pairing, with every value of `L_x` exactly when it commutes with every entry of `x`. -/
+/-- *The annihilator of the linearized relation* (Goldman). A matrix {lean}`Y` pairs to zero, under
+the trace pairing, with every value of $`L_x` exactly when it commutes with every entry of
+{lean}`x`. -/
 theorem forall_trace_mul_commutatorProductLinearization_eq_zero_iff
     (x : Fin g → specialUnitaryGroup (Fin r) ℂ × specialUnitaryGroup (Fin r) ℂ)
     (Y : Matrix (Fin r) (Fin r) ℂ) :
@@ -418,11 +431,11 @@ private theorem commutatorProductLinearization_smul_one
   simp only [specialUnitaryGroup.mul_star_self]
   abel
 
-/-- **The linearized relation is onto the trace-free matrices** at a tuple `x` whose trace-free
-centralizer vanishes: if the only trace-free matrix commuting with every entry of `x` is `0`, the
-image of `L_x` is the space of trace-free matrices, since its trace annihilator consists of the
-matrices commuting with every entry of `x`. On the coprime twisted relation set this hypothesis is
-`TauCeti.eq_zero_of_commute_relationSet_of_trace_eq_zero`. -/
+/-- *The linearized relation is onto the trace-free matrices* at a tuple {lean}`x` whose trace-free
+centralizer vanishes: if the only trace-free matrix commuting with every entry of {lean}`x` is $`0`,
+the image of $`L_x` is the space of trace-free matrices, since its trace annihilator consists of the
+matrices commuting with every entry of {lean}`x`. On the coprime twisted relation set this
+hypothesis is {name}`TauCeti.eq_zero_of_commute_relationSet_of_trace_eq_zero`. -/
 theorem range_commutatorProductLinearization
     {x : Fin g → specialUnitaryGroup (Fin r) ℂ × specialUnitaryGroup (Fin r) ℂ}
     (hcent : ∀ Y : Matrix (Fin r) (Fin r) ℂ, (∀ j, Commute Y ((x j).1 : Matrix (Fin r) (Fin r) ℂ) ∧
@@ -461,7 +474,7 @@ theorem range_commutatorProductLinearization
 
 /-! ### The real form -/
 
-/-- `L_x` maps tuples of trace-free skew-Hermitian matrices to trace-free skew-Hermitian
+/-- $`L_x` maps tuples of trace-free skew-Hermitian matrices to trace-free skew-Hermitian
 matrices. -/
 private theorem commutatorProductLinearization_mem_specialUnitaryLieAlgebra
     (x : Fin g → specialUnitaryGroup (Fin r) ℂ × specialUnitaryGroup (Fin r) ℂ)
@@ -474,11 +487,13 @@ private theorem commutatorProductLinearization_mem_specialUnitaryLieAlgebra
   funext j
   simp [star_eq_conjTranspose]
 
-/-- **The linearized relation on `𝔰𝔲(r)`.** For a tuple `x = (A₁, B₁, …, A_g, B_g)` in `SU(r)`, the
-real-linear map `𝔰𝔲(r)^{2g} → 𝔰𝔲(r)` induced by `TauCeti.commutatorProductLinearization x`. Read
-through left translation, `(ξ, η) ↦ (Aⱼ ξⱼ, Bⱼ ηⱼ)`, its domain is the tangent space of
-`SU(r)^{2g}` at `x`; its kernel is the space of first-order deformations of `x` preserving the
-commutator product. -/
+/-- *The linearized relation on $`\mathfrak{su}(r)`.* For a tuple
+$`x = (A_1, B_1, \ldots, A_g, B_g)` in $`\operatorname{SU}(r)`, the real-linear map
+$`\mathfrak{su}(r)^{2g} \to \mathfrak{su}(r)` induced by
+{lean}`TauCeti.commutatorProductLinearization x`. Read through left translation,
+$`(\xi, \eta) \mapsto (A_j \xi_j, B_j \eta_j)`, its domain is the tangent space of
+$`\operatorname{SU}(r)^{2g}` at {lean}`x`; its kernel is the space of first-order deformations of
+{lean}`x` preserving the commutator product. -/
 noncomputable def commutatorProductLinearizationSpecialUnitary
     (x : Fin g → specialUnitaryGroup (Fin r) ℂ × specialUnitaryGroup (Fin r) ℂ) :
     (Fin g → specialUnitaryLieAlgebra (Fin r) × specialUnitaryLieAlgebra (Fin r)) →ₗ[ℝ]
@@ -499,8 +514,8 @@ theorem coe_commutatorProductLinearizationSpecialUnitary_apply
         (fun j ↦ (((w j).1 : Matrix (Fin r) (Fin r) ℂ), ((w j).2 : Matrix (Fin r) (Fin r) ℂ))) :=
   (rfl)
 
-/-- `L_x` of the trace-free skew-Hermitian parts is the skew-Hermitian part of `L_x`: `L_x`
-commutes with `M ↦ Mᴴ` and kills the scalar parts. -/
+/-- $`L_x` of the trace-free skew-Hermitian parts is the skew-Hermitian part of $`L_x`: $`L_x`
+commutes with $`M \mapsto M^H` and kills the scalar parts. -/
 private theorem commutatorProductLinearization_suPart
     (x : Fin g → specialUnitaryGroup (Fin r) ℂ × specialUnitaryGroup (Fin r) ℂ)
     (v : Fin g → Matrix (Fin r) (Fin r) ℂ × Matrix (Fin r) (Fin r) ℂ) :
@@ -518,9 +533,9 @@ private theorem commutatorProductLinearization_suPart
     LinearMap.map_smul_of_tower, map_sub, commutatorProductLinearization_star,
     skewAdjointPart_apply_coe]
 
-/-- **The linearized relation is onto `𝔰𝔲(r)`** at a tuple `x` whose trace-free centralizer
-vanishes: every trace-free skew-Hermitian matrix is a value of `L_x` on a tuple of trace-free
-skew-Hermitian matrices. -/
+/-- *The linearized relation is onto $`\mathfrak{su}(r)`* at a tuple {lean}`x` whose trace-free
+centralizer vanishes: every trace-free skew-Hermitian matrix is a value of $`L_x` on a tuple of
+trace-free skew-Hermitian matrices. -/
 theorem commutatorProductLinearizationSpecialUnitary_surjective
     {x : Fin g → specialUnitaryGroup (Fin r) ℂ × specialUnitaryGroup (Fin r) ℂ}
     (hcent : ∀ Y : Matrix (Fin r) (Fin r) ℂ, (∀ j, Commute Y ((x j).1 : Matrix (Fin r) (Fin r) ℂ) ∧
@@ -538,10 +553,12 @@ theorem commutatorProductLinearizationSpecialUnitary_surjective
   rw [commutatorProductLinearization_suPart, hv]
   exact skewAdjoint.coe_skewAdjointPart_apply ℝ (star_coe_specialUnitaryLieAlgebra Z)
 
-/-- **The annihilator of the linearized relation on `𝔰𝔲(r)`.** An element `Y` of `𝔰𝔲(r)` is
-orthogonal, for the invariant inner product `⟪X, Y⟫ = Re tr(X Yᴴ)`, to every value of the
-linearized relation on `𝔰𝔲(r)^{2g}` exactly when it commutes with every entry of `x`. This is the
-real form of `TauCeti.forall_trace_mul_commutatorProductLinearization_eq_zero_iff`. -/
+/-- *The annihilator of the linearized relation on $`\mathfrak{su}(r)`.* An element {lean}`Y` of
+$`\mathfrak{su}(r)` is orthogonal, for the invariant inner product
+$`\langle\langle X, Y \rangle\rangle = \operatorname{Re} \operatorname{tr}(X Y^H)`, to every value
+of the linearized relation on $`\mathfrak{su}(r)^{2g}` exactly when it commutes with every entry of
+{lean}`x`. This is the real form of
+{name}`TauCeti.forall_trace_mul_commutatorProductLinearization_eq_zero_iff`. -/
 theorem forall_reTraceForm_commutatorProductLinearizationSpecialUnitary_eq_zero_iff
     (x : Fin g → specialUnitaryGroup (Fin r) ℂ × specialUnitaryGroup (Fin r) ℂ)
     (Y : specialUnitaryLieAlgebra (Fin r)) :
@@ -586,7 +603,7 @@ theorem commutatorPrefix_snoc
         exact (commutatorPrefix_succ x ⟨i, hi'⟩).symm
 
 /-- A variation extending across a one-handle has the same linearized relation as its incoming
-restriction: the new pair `(C, 1)` is varied only in its first entry. -/
+restriction: the new pair $`(C, 1)` is varied only in its first entry. -/
 @[simp]
 theorem commutatorProductLinearizationSpecialUnitary_snoc_one
     (x : Fin g → specialUnitaryGroup (Fin r) ℂ × specialUnitaryGroup (Fin r) ℂ)
@@ -608,8 +625,8 @@ theorem commutatorProductLinearizationSpecialUnitary_snoc_one
 
 /-! ### Central twists -/
 
-/-- Multiplying the entries of a tuple by central elements of `SU(r)` does not change the prefix
-products of its commutators. -/
+/-- Multiplying the entries of a tuple by central elements of $`\operatorname{SU}(r)` does not
+change the prefix products of its commutators. -/
 @[simp]
 theorem commutatorPrefix_center_mul
     (ε : Fin g → Subgroup.center (specialUnitaryGroup (Fin r) ℂ) ×
@@ -619,10 +636,10 @@ theorem commutatorPrefix_center_mul
       commutatorPrefix x j := by
   simp [commutatorPrefix_def, commutatorElement_mul_mul_of_mem_center_left]
 
-/-- **Central twists do not change the linearized relation.** Multiplying the entries of a tuple
-by central elements of `SU(r)` leaves `L_x` unchanged: every term of `L_x` is a conjugation by a
-product of entries and prefixes, which changes by a central factor, and conjugation by a central
-element, a scalar of modulus one, is trivial. -/
+/-- *Central twists do not change the linearized relation.* Multiplying the entries of a tuple by
+central elements of $`\operatorname{SU}(r)` leaves $`L_x` unchanged: every term of $`L_x` is a
+conjugation by a product of entries and prefixes, which changes by a central factor, and conjugation
+by a central element, a scalar of modulus one, is trivial. -/
 @[simp]
 theorem commutatorProductLinearization_center_mul
     (ε : Fin g → Subgroup.center (specialUnitaryGroup (Fin r) ℂ) ×
@@ -647,7 +664,7 @@ theorem commutatorProductLinearization_center_mul
   simp only [specialUnitaryGroup.mul_mul_star_of_mem_center h₁,
     specialUnitaryGroup.mul_mul_star_of_mem_center h₂]
 
-/-- Central twists do not change the linearized relation on `𝔰𝔲(r)^{2g}`. -/
+/-- Central twists do not change the linearized relation on $`\mathfrak{su}(r)^{2g}`. -/
 @[simp]
 theorem commutatorProductLinearizationSpecialUnitary_center_mul
     (ε : Fin g → Subgroup.center (specialUnitaryGroup (Fin r) ℂ) ×

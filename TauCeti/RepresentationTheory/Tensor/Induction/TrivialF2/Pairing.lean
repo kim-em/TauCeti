@@ -7,23 +7,27 @@ module
 
 public import TauCeti.RepresentationTheory.Tensor.Induction.TrivialF2.Basic
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.TrivialF2.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplication under the trivial F₂ tensor-induction comparison
 
-The coefficient identification `TauCeti.smoothTensorInducedTrivialF2Iso` multiplies the tensor
-factors. It carries the factorwise multiplication pairing to `TauCeti.trivialF2TopPairing` of
+The coefficient identification {name}`TauCeti.smoothTensorInducedTrivialF2Iso` multiplies the tensor
+factors. It carries the factorwise multiplication pairing to {name}`TauCeti.trivialF2TopPairing` of
 the ambient group. Thus the pairing used for a product of tensor-induced cohomology classes
 agrees with the canonical mod-two cup pairing after identifying the coefficients.
 
-`TauCeti.smoothTensorInducedTrivialF2Iso_hom_apply_piTensorProduct_map₂` states this as an
+{forward}`TauCeti.smoothTensorInducedTrivialF2Iso_hom_apply_piTensorProduct_map₂` states this as an
 equation on arbitrary tensors, rather than only on pure tensors. For pure tensors it is the identity
-`∏ i, (a i * b i) = (∏ i, a i) * (∏ i, b i)` in `ZMod 2`.
+{lean}`∀ {ι : Type} [Fintype ι] (a b : ι → ZMod 2), ∏ i, (a i * b i) = (∏ i, a i) * (∏ i, b i)` in
+{lean}`ZMod 2`.
 
 ## References
 
-* L. Evens, *A generalization of the transfer map in the cohomology of groups*,
-  Trans. Amer. Math. Soc. **108** (1963), §6, Proposition 1, for multiplicativity of the norm.
+* L. Evens, _A generalization of the transfer map in the cohomology of groups_,
+  Trans. Amer. Math. Soc. *108* (1963), §6, Proposition 1, for multiplicativity of the norm.
 -/
 
 public section
@@ -41,9 +45,9 @@ variable (G : Type u) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 attribute [local instance 1100] DiscreteRep.module
 attribute [local instance 1200] TopRep.hV2
 
-/-- The canonical identification of tensor-induced trivial `𝔽₂` coefficients preserves the
-factorwise multiplication pairing. This is the coefficient compatibility needed to transport
-cup products from tensor-induced coefficients to the canonical trivial coefficients. -/
+/-- The canonical identification of tensor-induced trivial $`\mathbb{F}_2` coefficients preserves
+the factorwise multiplication pairing. This is the coefficient compatibility needed to transport cup
+products from tensor-induced coefficients to the canonical trivial coefficients. -/
 theorem smoothTensorInducedTrivialF2Iso_hom_apply_piTensorProduct_map₂
     (a b : ⨂[ℤ] _ : G ⧸ U, (DiscreteRep.trivialF2 U).V) :
     (smoothTensorInducedTrivialF2Iso G U hU s).hom.hom.hom

@@ -9,59 +9,68 @@ public import Mathlib.RingTheory.AdicCompletion.Completeness
 
 import TauCeti.Algebra.Module.Submodule.Pointwise
 import TauCeti.RingTheory.Ideal.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adic limits and the map to the adic completion
 
-Let `I` be an ideal of a commutative ring `R` and `M` an `I`-adically Hausdorff `R`-module. An
-`I`-adic limit of a sequence in `M` is unique, and `R`-linear maps preserve `I`-adic convergence,
-since they map `I ^ n • M` into `I ^ n • M`. Consequently a linear map fixing every term of a
-sequence fixes its `I`-adic limit. This is how a fixed-point equation such as `c * x = x` passes
-from the terms of an `I`-adically convergent sequence in an algebra to its limit.
+Let $`I` be an ideal of a commutative ring $`R` and $`M` an $`I`-adically Hausdorff $`R`-module. An
+$`I`-adic limit of a sequence in $`M` is unique, and $`R`-linear maps preserve $`I`-adic
+convergence, since they map $`I^n \cdot M` into $`I^n \cdot M`. Consequently a linear map fixing
+every term of a sequence fixes its $`I`-adic limit. This is how a fixed-point equation such as
+$`c \cdot x = x` passes from the terms of an $`I`-adically convergent sequence in an algebra to its
+limit.
 
-The coordinates of an element of the completion `AdicCompletion I M` are compatible: a
-representative of its coordinate modulo `I ^ n` also represents its coordinate modulo `I ^ m` for
-every `m ≤ n`. The canonical map `M → AdicCompletion I M` reflects the `I`-adic filtration:
-`x ∈ I ^ n • M` exactly when its image lies in `I ^ n` times the completion.
+The coordinates of an element of the completion {name}`AdicCompletion` of $`M` at $`I` are
+compatible: a representative of its coordinate modulo $`I^n` also represents its coordinate modulo
+$`I^m` for every $`m \le n`. The canonical map $`M \to \operatorname{AdicCompletion}(I, M)` reflects
+the $`I`-adic filtration: $`x \in I^n \cdot M` exactly when its image lies in $`I^n` times the
+completion.
 
-The kernel of the canonical map `AdicCompletion.of I M : M → M̂` is `⋂ₙ Iⁿ M`, so it vanishes
-exactly when `M` is `I`-adically Hausdorff. When `I` is finitely generated, `I M̂` is the kernel of
-the evaluation at level one; hence the image of `M` and `I M̂` together span `M̂`, and an element of
-`M` whose image lies in `I M̂` already lies in `I M`. These are the facts that the regular-element
-reduction results in `TauCeti.RingTheory.AdicCompletion.Regular.Reduction` consume.
+The kernel of the canonical map {name}`AdicCompletion.of` $`M \to \hat{M}` is
+$`\bigcap_n I^n M`, so it vanishes exactly when $`M` is $`I`-adically Hausdorff. When $`I` is
+finitely generated, $`I \hat{M}` is the kernel of the evaluation at level one; hence the image of
+$`M` and $`I \hat{M}` together span $`\hat{M}`, and an element of $`M` whose image lies in
+$`I \hat{M}` already lies in $`I M`. These are the facts that the regular-element reduction
+results in {module -checked}`TauCeti.RingTheory.AdicCompletion.Regular.Reduction` consume.
 
 ## Main results
 
-* `IsPrecomplete.exists_eventually_sub_mem`, `IsHausdorff.eq_of_eventually_sub_mem`: a sequence
-  that is eventually constant modulo each `I ^ n • M` has an `I`-adic limit in a precomplete
-  module, and this limit is unique in a Hausdorff module.
-* `IsHausdorff.map_eq_of_forall_sub_mem`: an `R`-linear endomorphism of an `I`-adically Hausdorff
-  module that fixes every term of a sequence fixes its `I`-adic limit.
-* `AdicCompletion.transitionMap_mk`: the transition maps send the class of an element to its
-  class.
-* `AdicCompletion.val_eq_mk_of_le`: a representative of a coordinate of an element of the
+* {forward}`IsPrecomplete.exists_eventually_sub_mem`,
+  {forward}`IsHausdorff.eq_of_eventually_sub_mem`: a sequence that is eventually constant modulo
+  each $`I^n \cdot M` has an $`I`-adic limit in a precomplete module, and this limit is unique in a
+  Hausdorff module.
+* {forward}`IsHausdorff.map_eq_of_forall_sub_mem`: an $`R`-linear endomorphism of an $`I`-adically
+  Hausdorff module that fixes every term of a sequence fixes its $`I`-adic limit.
+* {forward}`AdicCompletion.transitionMap_mk`: the transition maps send the class of an element to
+  its class.
+* {forward}`AdicCompletion.val_eq_mk_of_le`: a representative of a coordinate of an element of the
   completion represents all its lower coordinates.
-* `IsHausdorff.iInf_pow_smul_top_eq_bot_of_span_singleton`: in an `(r)`-adically Hausdorff
-  module, `⋂ₙ rⁿ M = 0`.
-* `IsAdicComplete.span_algebraMap_iff`: an `S`-module `M` over an `R`-algebra `S` is
-  `(algebraMap R S r)`-adically complete if and only if it is `(r)`-adically complete over `R`.
-* `AdicCompletion.ker_of`, `AdicCompletion.ker_of_span_singleton`: the kernel of `M → M̂` is
-  `⋂ₙ Iⁿ M`.
-* `AdicCompletion.of_span_singleton_eq_zero_iff`: the image of `x` in the `(r)`-adic completion of
-  `R` vanishes exactly when every power of `r` divides `x`.
-* `AdicCompletion.range_of_sup_smul_top_eq_top`: for finitely generated `I`, the image of `M` and
-  `I M̂` span `M̂`.
-* `AdicCompletion.comap_of_smul_top_le`: for finitely generated `I`, an element of `M` whose image
-  lies in `I M̂` lies in `I M`.
-* `AdicCompletion.of_mem_pow_smul_top_iff`: `of I M x ∈ I ^ n • ⊤` if and only if
-  `x ∈ I ^ n • ⊤`.
-* `IsHausdorff.span_natCast_iff`, `IsAdicComplete.span_natCast_iff`: separatedness and
-  completeness for the ideal generated by a natural number do not depend on the ring of scalars.
-* `IsAdicComplete.of_linearEquiv`: `I`-adic completeness transfers along a linear equivalence.
-* `IsHausdorff.ne_top`, `IsHausdorff.not_isUnit_of_span_singleton`: a nonzero module is not
-  separated for the unit ideal, in particular not for the ideal generated by a unit.
-* `AdicCompletion.subsingleton_iff`, `Ideal.subsingleton_adicCompletion_iff`: the `I`-adic
-  completion of `M` is zero exactly when `I M = M`; for `M = R` this says `I = R`.
+* {forward}`IsHausdorff.iInf_pow_smul_top_eq_bot_of_span_singleton`: in an $`(r)`-adically Hausdorff
+  module, $`\bigcap_n r^n M = 0`.
+* {forward}`IsAdicComplete.span_algebraMap_iff`: an $`S`-module $`M` over an $`R`-algebra $`S` is
+  $`(\operatorname{algebraMap}(R, S, r))`-adically complete if and only if it is $`(r)`-adically
+  complete over $`R`.
+* {forward}`AdicCompletion.ker_of`, {forward}`AdicCompletion.ker_of_span_singleton`: the kernel of
+  $`M \to \hat{M}` is $`\bigcap_n I^n M`.
+* {forward}`AdicCompletion.of_span_singleton_eq_zero_iff`: the image of $`x` in the $`(r)`-adic
+  completion of $`R` vanishes exactly when every power of $`r` divides $`x`.
+* {forward}`AdicCompletion.range_of_sup_smul_top_eq_top`: for finitely generated $`I`, the image of
+  $`M` and $`I \hat{M}` span $`\hat{M}`.
+* {forward}`AdicCompletion.comap_of_smul_top_le`: for finitely generated $`I`, an element of $`M`
+  whose image lies in $`I \hat{M}` lies in $`I M`.
+* {forward}`AdicCompletion.of_mem_pow_smul_top_iff`: $`of I M x \in I^n \cdot \top` if and only if
+  $`x \in I^n \cdot \top`.
+* {forward}`IsHausdorff.span_natCast_iff`, {forward}`IsAdicComplete.span_natCast_iff`: separatedness
+  and completeness for the ideal generated by a natural number do not depend on the ring of scalars.
+* {forward}`IsAdicComplete.of_linearEquiv`: $`I`-adic completeness transfers along a linear
+  equivalence.
+* {forward}`IsHausdorff.ne_top`, {forward}`IsHausdorff.not_isUnit_of_span_singleton`: a nonzero
+  module is not separated for the unit ideal, in particular not for the ideal generated by a unit.
+* {forward}`AdicCompletion.subsingleton_iff`, {forward}`Ideal.subsingleton_adicCompletion_iff`: the
+  $`I`-adic completion of $`M` is zero exactly when $`I M = M`; for $`M = R` this says $`I = R`.
 -/
 
 public section
@@ -69,8 +78,8 @@ public section
 variable {R : Type*} [CommRing R] (I : Ideal R) {M : Type*} [AddCommGroup M] [Module R M]
 
 variable {I} in
-/-- In an `I`-adically precomplete module, a sequence which is eventually constant modulo each
-`I ^ n • M` has an `I`-adic limit. -/
+/-- In an {lean}`I`-adically precomplete module, a sequence which is eventually constant modulo each
+$`I^n \cdot M` has an {lean}`I`-adic limit. -/
 theorem IsPrecomplete.exists_eventually_sub_mem [IsPrecomplete I M] {u : ℕ → M}
     (hu : ∀ n, ∃ b, ∀ k, b ≤ k → u k - u b ∈ I ^ n • (⊤ : Submodule R M)) :
     ∃ L : M, ∀ n, ∀ᶠ k in Filter.atTop, u k - L ∈ I ^ n • (⊤ : Submodule R M) := by
@@ -89,7 +98,7 @@ theorem IsPrecomplete.exists_eventually_sub_mem [IsPrecomplete I M] {u : ℕ →
   rwa [sub_sub_sub_cancel_right, sub_add_sub_cancel] at this
 
 variable {I} in
-/-- In an `I`-adically Hausdorff module, a sequence has at most one `I`-adic limit. -/
+/-- In an {lean}`I`-adically Hausdorff module, a sequence has at most one {lean}`I`-adic limit. -/
 theorem IsHausdorff.eq_of_eventually_sub_mem [IsHausdorff I M] {u : ℕ → M} {L L' : M}
     (hL : ∀ n, ∀ᶠ k in Filter.atTop, u k - L ∈ I ^ n • (⊤ : Submodule R M))
     (hL' : ∀ n, ∀ᶠ k in Filter.atTop, u k - L' ∈ I ^ n • (⊤ : Submodule R M)) : L = L' := by
@@ -98,8 +107,8 @@ theorem IsHausdorff.eq_of_eventually_sub_mem [IsHausdorff I M] {u : ℕ → M} {
   have := sub_mem hk' hk
   rwa [sub_sub_sub_cancel_left] at this
 
-/-- In an `I`-adically Hausdorff module, an `R`-linear endomorphism that fixes every term of a
-sequence fixes its `I`-adic limit. -/
+/-- In an {lean}`I`-adically Hausdorff module, an {lean}`R`-linear endomorphism that fixes every
+term of a sequence fixes its {lean}`I`-adic limit. -/
 theorem IsHausdorff.map_eq_of_forall_sub_mem [IsHausdorff I M] (g : M →ₗ[R] M) {L : M}
     {x : ℕ → M} (hx : ∀ n, g (x n) = x n) (hL : ∀ n, L - x n ∈ I ^ n • (⊤ : Submodule R M)) :
     g L = L := by
@@ -109,23 +118,24 @@ theorem IsHausdorff.map_eq_of_forall_sub_mem [IsHausdorff I M] (g : M →ₗ[R] 
   rw [hsplit]
   exact sub_mem (Submodule.smul_top_le_comap_smul_top _ g (hL n)) (hL n)
 
-/-- The transition map `M ⧸ I ^ n • M → M ⧸ I ^ m • M` sends the class of `a` to the class
-of `a`. -/
+/-- The transition map $`M / I^n \cdot M \to M / I^m \cdot M` sends the class of {lean}`a` to the
+class of {lean}`a`. -/
 @[simp]
 theorem AdicCompletion.transitionMap_mk {m n : ℕ} (hmn : m ≤ n) (a : M) :
     transitionMap I M hmn (Submodule.Quotient.mk a) = Submodule.Quotient.mk a :=
   rfl
 
-/-- A representative of the coordinate modulo `I ^ n` of an element of the `I`-adic completion
-also represents its coordinate modulo `I ^ m` for every `m ≤ n`. -/
+/-- A representative of the coordinate modulo $`I^n` of an element of the {lean}`I`-adic completion
+also represents its coordinate modulo $`I^m` for every $`m \le n`. -/
 theorem AdicCompletion.val_eq_mk_of_le {x : AdicCompletion I M} {m n : ℕ} (hmn : m ≤ n) {a : M}
     (ha : x.val n = Submodule.Quotient.mk a) : x.val m = Submodule.Quotient.mk a := by
   rw [← x.property hmn, ha, AdicCompletion.transitionMap_mk]
 
 variable {I} in
-/-- The canonical map `M → AdicCompletion I M` reflects the `I`-adic filtration: `of I M x` lies in
-`I ^ n` times the completion exactly when `x ∈ I ^ n • M`. The `n`-th coordinate of `of I M x` is
-the class of `x` modulo `I ^ n • M`, and it vanishes on `I ^ n` times the completion. -/
+/-- The canonical map {lean}`M → AdicCompletion I M` reflects the {lean}`I`-adic filtration:
+{lean}`AdicCompletion.of I M x` lies in $`I^n` times the completion exactly when
+$`x \in I^n \cdot M`. The {lean}`n`-th coordinate of {lean}`AdicCompletion.of I M x` is the class of
+{lean}`x` modulo $`I^n \cdot M`, and it vanishes on $`I^n` times the completion. -/
 theorem AdicCompletion.of_mem_pow_smul_top_iff {n : ℕ} {x : M} :
     of I M x ∈ (I ^ n • ⊤ : Submodule R (AdicCompletion I M)) ↔
       x ∈ (I ^ n • ⊤ : Submodule R M) := by
@@ -133,16 +143,16 @@ theorem AdicCompletion.of_mem_pow_smul_top_iff {n : ℕ} {x : M} :
   have := pow_smul_top_le_ker_eval I n hx
   rwa [LinearMap.mem_ker, eval_of, Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero] at this
 
-/-- Adic separatedness for the ideal generated by a natural number `n` does not depend on the
-ring of scalars in which `n` is taken. -/
+/-- Adic separatedness for the ideal generated by a natural number {lean}`n` does not depend on the
+ring of scalars in which {lean}`n` is taken. -/
 theorem IsHausdorff.span_natCast_iff {S : Type*} [CommRing S] [Algebra R S] [Module S M]
     [IsScalarTower R S M] (n : ℕ) :
     IsHausdorff (Ideal.span {(n : R)}) M ↔ IsHausdorff (Ideal.span {(n : S)}) M := by
   rw [← IsHausdorff.map_algebraMap_iff (S := S), Ideal.map_span, Set.image_singleton,
     map_natCast]
 
-/-- Adic completeness for the ideal generated by a natural number `n` does not depend on the
-ring of scalars in which `n` is taken. -/
+/-- Adic completeness for the ideal generated by a natural number {lean}`n` does not depend on the
+ring of scalars in which {lean}`n` is taken. -/
 theorem IsAdicComplete.span_natCast_iff {S : Type*} [CommRing S] [Algebra R S] [Module S M]
     [IsScalarTower R S M] (n : ℕ) :
     IsAdicComplete (Ideal.span {(n : R)}) M ↔ IsAdicComplete (Ideal.span {(n : S)}) M := by
@@ -151,20 +161,21 @@ theorem IsAdicComplete.span_natCast_iff {S : Type*} [CommRing S] [Algebra R S] [
 
 open Pointwise
 
-/-- In an `(r)`-adically Hausdorff module, `⋂ₙ rⁿ M = 0`. -/
+/-- In an $`(r)`-adically Hausdorff module, $`\bigcap_n r^n M = 0`. -/
 theorem IsHausdorff.iInf_pow_smul_top_eq_bot_of_span_singleton {r : R}
     (h : IsHausdorff (Ideal.span {r}) M) : ⨅ n : ℕ, (r ^ n • ⊤ : Submodule R M) = ⊥ := by
   simpa only [Ideal.span_singleton_pow, Submodule.ideal_span_singleton_smul] using h.iInf_pow_smul
 
-/-- An `S`-module `M` over an `R`-algebra `S` is `(algebraMap R S r)`-adically complete if and only
-if it is `(r)`-adically complete as an `R`-module. -/
+/-- An {lean}`S`-module {lean}`M` over an {lean}`R`-algebra {lean}`S` is
+{lean}`(algebraMap R S r)`-adically complete if and only if it is $`(r)`-adically complete as an
+{lean}`R`-module. -/
 theorem IsAdicComplete.span_algebraMap_iff {S : Type*} [CommRing S] [Algebra R S] [Module S M]
     [IsScalarTower R S M] (r : R) :
     IsAdicComplete (Ideal.span {algebraMap R S r}) M ↔ IsAdicComplete (Ideal.span {r}) M := by
   simpa [Ideal.map_span] using IsAdicComplete.map_algebraMap_iff (Ideal.span {r}) (S := S) M
 
 variable {I} in
-/-- `I`-adic completeness transfers along a linear equivalence. -/
+/-- {lean}`I`-adic completeness transfers along a linear equivalence. -/
 theorem IsAdicComplete.of_linearEquiv {N : Type*} [AddCommGroup N] [Module R N]
     [IsAdicComplete I M] (e : M ≃ₗ[R] N) : IsAdicComplete I N := by
   rw [← AdicCompletion.of_bijective_iff]
@@ -195,7 +206,7 @@ open Submodule
 theorem of_one : of I R 1 = 1 :=
   (rfl)
 
-/-- The kernel of the map from a module to its `I`-adic completion is `⋂ₙ Iⁿ M`. -/
+/-- The kernel of the map from a module to its {lean}`I`-adic completion is $`\bigcap_n I^n M`. -/
 @[simp]
 theorem ker_of (M : Type*) [AddCommGroup M] [Module R M] :
     LinearMap.ker (of I M) = ⨅ n : ℕ, I ^ n • (⊤ : Submodule R M) := by
@@ -206,8 +217,8 @@ theorem ker_of (M : Type*) [AddCommGroup M] [Module R M] :
     simpa [of_apply, Submodule.Quotient.mk_eq_zero] using this
   · simpa [of_apply, Submodule.Quotient.mk_eq_zero] using hx n
 
-/-- For a finitely generated ideal `I`, the image of `M` and `I M̂` span the `I`-adic
-completion `M̂`. -/
+/-- For a finitely generated ideal {lean}`I`, the image of {lean}`M` and $`I \hat{M}` span the
+{lean}`I`-adic completion $`\hat{M}`. -/
 theorem range_of_sup_smul_top_eq_top {I : Ideal R} (hI : I.FG) (M : Type*) [AddCommGroup M]
     [Module R M] : LinearMap.range (of I M) ⊔ I • ⊤ = ⊤ := by
   refine eq_top_iff.mpr fun y _ ↦ ?_
@@ -217,8 +228,8 @@ theorem range_of_sup_smul_top_eq_top {I : Ideal R} (hI : I.FG) (M : Type*) [AddC
       sub_self]
   simpa using add_mem_sup (LinearMap.mem_range_self (of I M) m) hy
 
-/-- For a finitely generated ideal `I`, an element of `M` whose image in the `I`-adic completion
-lies in `I M̂` already lies in `I M`. -/
+/-- For a finitely generated ideal {lean}`I`, an element of {lean}`M` whose image in the
+{lean}`I`-adic completion lies in $`I \hat{M}` already lies in $`I M`. -/
 theorem comap_of_smul_top_le {I : Ideal R} (hI : I.FG) (M : Type*) [AddCommGroup M]
     [Module R M] : (I • ⊤ : Submodule R (AdicCompletion I M)).comap (of I M) ≤ I • ⊤ := by
   intro m hm
@@ -226,20 +237,20 @@ theorem comap_of_smul_top_le {I : Ideal R} (hI : I.FG) (M : Type*) [AddCommGroup
   rwa [pow_smul_top_eq_ker_eval hI, LinearMap.mem_ker, eval_of, mkQ_apply,
     Submodule.Quotient.mk_eq_zero, pow_one] at hm'
 
-/-- The kernel of the map from a module to its `(r)`-adic completion is `⋂ₙ rⁿ M`. -/
+/-- The kernel of the map from a module to its $`(r)`-adic completion is $`\bigcap_n r^n M`. -/
 theorem ker_of_span_singleton (r : R) (M : Type*) [AddCommGroup M] [Module R M] :
     LinearMap.ker (of (Ideal.span {r}) M) = ⨅ n : ℕ, r ^ n • (⊤ : Submodule R M) := by
   simp [Ideal.span_singleton_pow, ideal_span_singleton_smul]
 
-/-- The image of `x` in the `(r)`-adic completion of `R` vanishes exactly when every power of `r`
-divides `x`. -/
+/-- The image of {lean}`x` in the $`(r)`-adic completion of {lean}`R` vanishes exactly when every
+power of {lean}`r` divides {lean}`x`. -/
 theorem of_span_singleton_eq_zero_iff {r x : R} :
     of (Ideal.span {r}) R x = 0 ↔ ∀ n, r ^ n ∣ x := by
   rw [← LinearMap.mem_ker, ker_of]
   simp only [Submodule.mem_iInf, Ideal.mem_span_singleton_pow_smul_top_iff]
 
 variable {I} in
-/-- The `I`-adic completion of `M` is zero exactly when `I M = M`. -/
+/-- The {lean}`I`-adic completion of {lean}`M` is zero exactly when $`I M = M`. -/
 @[simp]
 theorem subsingleton_iff : Subsingleton (AdicCompletion I M) ↔ I • (⊤ : Submodule R M) = ⊤ := by
   refine ⟨fun h ↦ ?_, fun h ↦ ⟨fun x y ↦ AdicCompletion.ext fun n ↦ ?_⟩⟩

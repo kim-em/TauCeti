@@ -9,49 +9,57 @@ public import TauCeti.RepresentationTheory.Tensor.Induction.Resolution
 public import TauCeti.RepresentationTheory.Tensor.Induction.Transitivity.Discrete
 public import TauCeti.RepresentationTheory.Tensor.Induction.Transitivity.Differential
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Resolution.ChangeOfGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transitivity of the norm of a cocycle on tensor-induced resolutions
 
-Let `V ≤ U ≤ G` be compact open subgroups of finite index in a topological group, and let `A` be a
-smooth discrete `V`-representation in which every element is its own additive inverse. For a
-`V`-invariant cocycle `z` of degree `n` of the total coinduced resolution of `A`, Evens' norm of
-`z` from `V` to `G` is the class of the diagonal tensor `z ⊗ ⋯ ⊗ z` in the tensor-induced
-resolution (`TauCeti.smoothTensorInducedDiagonalClass`). This file proves that the norm is
-transitive at the level of cocycles: the norm from `V` to `G` is the norm from `U` to `G` of a
-cocycle representing the norm from `V` to `U`.
+Let $`V \le U \le G` be compact open subgroups of finite index in a topological group, and let $`A`
+be a smooth discrete $`V`-representation in which every element is its own additive inverse. For a
+$`V`-invariant cocycle $`z` of degree $`n` of the total coinduced resolution of $`A`, Evens' norm of
+$`z` from $`V` to $`G` is the class of the diagonal tensor $`z \otimes \cdots \otimes z` in the
+tensor-induced resolution ({name}`TauCeti.smoothTensorInducedDiagonalClass`). This file proves that
+the norm is transitive at the level of cocycles: the norm from $`V` to $`G` is the norm from $`U` to
+$`G` of a cocycle representing the norm from $`V` to $`U`.
 
-To take the norm from `V` to `U`, the coefficients are restricted to `V.subgroupOf U ≃ V`
-(`TauCeti.smoothResSubgroupOf`), together with the total resolution and the cocycle `z`
-(`TauCeti.smoothGradedResolutionResMap`). The norm from `V` to `U` lives on the tensor-induced
-resolution, not on the total resolution of the intermediate coefficients `Ind⊗_{V}^{U} A`
-(`TauCeti.smoothTensorInducedSubgroupOf`), which is where the norm from `U` to `G` is computed.
-The comparison of the two resolutions (`TauCeti.smoothTensorInducedGradedResolutionComparison`)
-preserves classes (`TauCeti.gradedCohomologyClass_smoothTensorInducedGradedResolutionComparison`),
-so the norm from `V` to `U` of `z` is represented on the total resolution by the image `y` of the
-diagonal tensor.
+To take the norm from $`V` to $`U`, the coefficients are restricted along the identification of
+$`V`, viewed as a subgroup of $`U` ({name}`Subgroup.subgroupOf`), with $`V`
+({name}`TauCeti.smoothResSubgroupOf`), together with the total resolution and the cocycle $`z`
+({name}`TauCeti.smoothGradedResolutionResMap`). The norm from $`V` to $`U` lives on the
+tensor-induced resolution, not on the total resolution of the intermediate coefficients
+$`\operatorname{Ind}{\otimes}_{V}^{U} A` ({name}`TauCeti.smoothTensorInducedSubgroupOf`), which is
+where the norm from $`U` to $`G` is computed. The comparison of the two resolutions
+({name}`TauCeti.smoothTensorInducedGradedResolutionComparison`) preserves classes
+({name}`TauCeti.gradedCohomologyClass_smoothTensorInducedGradedResolutionComparison`), so the norm
+from $`V` to $`U` of $`z` is represented on the total resolution by the image $`y` of the diagonal
+tensor.
 
-The main theorem `TauCeti.coeffMap_smoothTensorInducedDiagonalClass_transitivity` states that
-transporting the norm from `V` to `G` of `z` along the inverse of the transitivity isomorphism
-`Ind⊗_{U}^{G} Ind⊗_{V}^{U} A ≅ Ind⊗_{V}^{G} A` (`TauCeti.smoothTensorInducedTransitivityIso`) gives
-the norm from `U` to `G` of `y`, in the degree `[G : U] ([U : V] n) = [G : V] n`. Regrouping the
-tensor factors, restricting each factor and applying the comparison in each factor is a morphism of
-degree zero from the tensor-induced resolution for `V` to the one for `U`. It commutes with the
-slot-sum differentials, lies over the inverse transitivity isomorphism of the coefficients, and
-carries the diagonal tensor of `z` to the diagonal tensor of `y`, so it identifies the two classes.
+The main theorem {forward}`TauCeti.coeffMap_smoothTensorInducedDiagonalClass_transitivity` states
+that transporting the norm from $`V` to $`G` of $`z` along the inverse of the transitivity
+isomorphism
+$`\operatorname{Ind}{\otimes}_{U}^{G} \operatorname{Ind}{\otimes}_{V}^{U} A \cong \operatorname{Ind}{\otimes}_{V}^{G} A`
+({name}`TauCeti.smoothTensorInducedTransitivityIso`) gives the norm from $`U` to $`G` of $`y`, in
+the degree $`[G : U]\,([U : V]\,n) = [G : V]\,n`. Regrouping the tensor factors, restricting each
+factor and applying the comparison in each factor is a morphism of degree zero from the
+tensor-induced resolution for $`V` to the one for $`U`. It commutes with the slot-sum differentials,
+lies over the inverse transitivity isomorphism of the coefficients, and carries the diagonal tensor
+of $`z` to the diagonal tensor of $`y`, so it identifies the two classes.
 
-The coefficient ring lives in `Type` and the coefficients in the universe of the group, which is
-the setting of trivial `𝔽₂` coefficients over `ℤ`, on which the Evens norm is defined.
+The coefficient ring lives in {lean}`Type` and the coefficients in the universe of the group, which
+is the setting of trivial $`\mathbb{F}_2` coefficients over $`\mathbb{Z}`, on which the Evens norm
+is defined.
 
 ## Main results
 
-* `TauCeti.coeffMap_smoothTensorInducedDiagonalClass_transitivity`: transitivity of the norm of a
-  cocycle along `V ≤ U ≤ G`.
+* {forward}`TauCeti.coeffMap_smoothTensorInducedDiagonalClass_transitivity`: transitivity of the
+  norm of a cocycle along $`V \le U \le G`.
 
 ## References
 
-* L. Evens, *A generalization of the transfer map in the cohomology of groups*,
-  Trans. Amer. Math. Soc. **108** (1963), §6, Proposition 1.
+* L. Evens, _A generalization of the transfer map in the cohomology of groups_,
+  Trans. Amer. Math. Soc. *108* (1963), §6, Proposition 1.
 -/
 
 public section
@@ -69,15 +77,15 @@ variable {R : Type} [CommRing R] [TopologicalSpace R] [DiscreteTopology R]
   (t : (V.subgroupOf U).LeftTransversal) (hU : IsOpen (U : Set G)) (hV : IsOpen (V : Set G))
   [(V.subgroupOf U).FiniteIndex]
 
-/-! ### The comparison of the tensor-induced resolutions along `V ≤ U ≤ G` -/
+/-! ### The comparison of the tensor-induced resolutions along $`V \le U \le G` -/
 
 variable [U.FiniteIndex] [CompactSpace U] [CompactSpace V] [CompactSpace (V.subgroupOf U)]
   [Fintype (U ⧸ V.subgroupOf U)] [LinearOrder (U ⧸ V.subgroupOf U)]
 
-/-- The comparison of the tensor-induced resolution for `V` with the one for `U`, applied to the
-intermediate coefficients: regroup the tensor factors along the inverse transitivity isomorphism,
-restrict each factor to `V.subgroupOf U`, and apply the comparison
-`TauCeti.smoothTensorInducedGradedResolutionComparison` in each factor over `G ⧸ U`. -/
+/-- The comparison of the tensor-induced resolution for {lean}`V` with the one for {lean}`U`,
+applied to the intermediate coefficients: regroup the tensor factors along the inverse transitivity
+isomorphism, restrict each factor to {lean}`V.subgroupOf U`, and apply the comparison
+{name}`TauCeti.smoothTensorInducedGradedResolutionComparison` in each factor over $`G / U`. -/
 private noncomputable def transitivityHom (A : SmoothDiscreteTopRep.{0, v, v} R V)
     (hA : ∀ a : A.obj.V, a + a = 0) :
     letI : V.FiniteIndex := Subgroup.finiteIndex_of_finiteIndex_subgroupOf V U
@@ -96,7 +104,7 @@ private noncomputable def transitivityHom (A : SmoothDiscreteTopRep.{0, v, v} R 
         (smoothResSubgroupOf hVU A) hA)
 
 /-- The comparison regroups the tensor factors, restricts them and applies the comparison over
-`G ⧸ U`. -/
+$`G / U`. -/
 private theorem transitivityHom_apply (A : SmoothDiscreteTopRep.{0, v, v} R V)
     (hA : ∀ a : A.obj.V, a + a = 0) (x : ⨂[R] _ : G ⧸ V, A.obj.gradedResolutionModule) :
     (transitivityHom hVU s t hU hV A hA).hom.hom x =
@@ -122,8 +130,8 @@ private theorem transitivityHom_apply (A : SmoothDiscreteTopRep.{0, v, v} R V)
   refine (smoothTensorInductionFunctor_map_hom_hom_apply R G U hU s _ _).trans ?_
   exact congrArg₂ (fun f y ↦ PiTensorProduct.map f y) (funext fun _ ↦ hinner) h1
 
-/-- The comparison carries the diagonal tensor of `z` to the diagonal tensor of the image under
-the comparison over `U` of the diagonal tensor of the restriction of `z`. -/
+/-- The comparison carries the diagonal tensor of {lean}`z` to the diagonal tensor of the image
+under the comparison over {lean}`U` of the diagonal tensor of the restriction of {lean}`z`. -/
 private theorem transitivityHom_tprod_const (A : SmoothDiscreteTopRep.{0, v, v} R V)
     (hA : ∀ a : A.obj.V, a + a = 0) (z : A.obj.gradedResolutionModule) :
     (transitivityHom hVU s t hU hV A hA).hom.hom
@@ -284,15 +292,18 @@ private theorem transitivityHom_differential (A : SmoothDiscreteTopRep.{0, v, v}
   exact (LinearMap.congr_fun (PiTensorProduct.slotSum_comp_map (fun _ ↦ κ) fun _ ↦ hκ) _).symm
 
 omit [CompactSpace (V.subgroupOf U)] in
-/-- **Transitivity of the norm of a cocycle.** Let `V ≤ U ≤ G` be compact open subgroups of finite
-index and `z` a `V`-invariant cocycle of degree `n` of the total resolution of `A`, in which every
-element is its own additive inverse. Let `y` be the cocycle of the total resolution of the
-intermediate coefficients `Ind⊗_V^U A` representing the norm from `V` to `U` of `z`
-(`TauCeti.gradedCohomologyClass_smoothTensorInducedGradedResolutionComparison`): the image under
-the comparison of the diagonal tensor of the restriction of `z` to `V.subgroupOf U`. Then the norm
-from `V` to `G` of `z`, transported along the inverse of the transitivity isomorphism
-`Ind⊗_U^G Ind⊗_V^U A ≅ Ind⊗_V^G A`, is the norm from `U` to `G` of `y`, after transporting the
-degree `[G : U] ([U : V] n)` to `[G : V] n`. -/
+/-- *Transitivity of the norm of a cocycle.* Let $`V \le U \le G` be compact open subgroups of
+finite index and {lean}`z` a {lean}`V`-invariant cocycle of degree {lean}`n` of the total resolution
+of {lean}`A`, in which every element is its own additive inverse. Let {lean}`y` be the cocycle of
+the total resolution of the intermediate coefficients $`\operatorname{Ind}{\otimes}_V^U A`
+representing the norm from {lean}`V` to {lean}`U` of {lean}`z`
+({name}`TauCeti.gradedCohomologyClass_smoothTensorInducedGradedResolutionComparison`): the image
+under the comparison of the diagonal tensor of the restriction of {lean}`z` to
+{lean}`V.subgroupOf U`. Then the norm from {lean}`V` to {lean}`G` of {lean}`z`, transported along
+the inverse of the transitivity isomorphism
+$`\operatorname{Ind}{\otimes}_U^G \operatorname{Ind}{\otimes}_V^U A \cong \operatorname{Ind}{\otimes}_V^G A`,
+is the norm from {lean}`U` to {lean}`G` of {lean}`y`, after transporting the degree
+$`[G : U]\,([U : V]\,n)` to $`[G : V]\,n`. -/
 theorem coeffMap_smoothTensorInducedDiagonalClass_transitivity
     (A : SmoothDiscreteTopRep.{0, v, v} R V) (hA : ∀ a : A.obj.V, a + a = 0) {n : ℕ}
     {z : A.obj.gradedResolutionModule} (hz : z ∈ A.obj.gradedResolutionPiece n)

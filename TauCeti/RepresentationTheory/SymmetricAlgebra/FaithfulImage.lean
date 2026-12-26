@@ -9,13 +9,15 @@ public import TauCeti.RepresentationTheory.Quotient
 public import TauCeti.RepresentationTheory.SymmetricAlgebra.Basic
 import TauCeti.RepresentationTheory.Dual
 
+set_option doc.verso true
+
 /-!
 # Polynomial invariants of a faithful quotient
 
 Removing a normal subgroup acting trivially does not change the invariant subalgebra of the
 symmetric algebra, including its grading. This applies both to a representation and to its
 contragredient action on polynomial functions. In particular, the faithful representation of
-`G ⧸ ker ρ` has exactly the original polynomial invariants. The kernel acts trivially even on
+$`G / \ker \rho` has exactly the original polynomial invariants. The kernel acts trivially even on
 the entire polynomial algebra, not just on its invariant subalgebra.
 -/
 
@@ -26,7 +28,7 @@ namespace Representation
 variable {R G M : Type*} [CommSemiring R] [Group G] [AddCommMonoid M] [Module R M]
     (ρ : Representation R G M) (S : Subgroup G) [S.Normal] [IsTrivial (ρ.comp S.subtype)]
 
-/-- Removing a trivially acting normal subgroup preserves the invariant subalgebra of `Sym M`,
+/-- Removing a trivially acting normal subgroup preserves the invariant subalgebra of {lean}`Sym M`,
 as a subalgebra of the same ambient graded algebra. -/
 @[simp]
 theorem symmetricAlgebraInvariants_ofQuotient :
@@ -36,7 +38,8 @@ theorem symmetricAlgebraInvariants_ofQuotient :
       (congrArg symmetricAlgebraInvariants (ρ.ofQuotient_comp_mk' S))
 
 /-- Removing a trivially acting normal subgroup preserves the polynomial invariant algebra
-`Sym(M*)^G`, with its original coefficient and dual-module structures and its grading. -/
+$`\operatorname{Sym}(M^*)^G`, with its original coefficient and dual-module structures and its
+grading. -/
 @[simp]
 theorem symmetricAlgebraInvariants_dual_ofQuotient :
     (ρ.ofQuotient S).dual.symmetricAlgebraInvariants = ρ.dual.symmetricAlgebraInvariants := by

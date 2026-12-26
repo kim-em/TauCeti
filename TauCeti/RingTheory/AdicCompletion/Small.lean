@@ -6,17 +6,21 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.RingTheory.AdicCompletion.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Universe smallness of adic completions
 
-The `I`-adic completion `AdicCompletion I M` is a subtype of `∀ n : ℕ, M ⧸ (I ^ n • ⊤)`, so
-whenever `M` is `v`-small, its quotients, their countable product, and hence `AdicCompletion I M`
-are `v`-small as well (`AdicCompletion.small`).
+The $`I`-adic completion {name}`AdicCompletion` for $`I` and $`M` is a subtype of
+$`\prod_{n \in \mathbb{N}} M / (I^n \cdot \top)`, so whenever $`M` is $`v`-small, its quotients,
+their countable product, and hence {name}`AdicCompletion` for $`I` and $`M` are $`v`-small as well
+({forward}`AdicCompletion.small`).
 
 ## Main declarations
 
-* `AdicCompletion.small`: the `I`-adic completion of a `v`-small module is `v`-small.
+* {forward}`AdicCompletion.small`: the $`I`-adic completion of a $`v`-small module is $`v`-small.
 -/
 
 public section
@@ -27,7 +31,7 @@ universe v
 
 variable {R : Type*} [CommRing R] (I : Ideal R) (M : Type*) [AddCommGroup M] [Module R M]
 
-/-- The `I`-adic completion of a `v`-small module is `v`-small. -/
+/-- The {lean}`I`-adic completion of a $`v`-small module is $`v`-small. -/
 instance small [Small.{v} M] : Small.{v} (AdicCompletion I M) :=
   small_of_injective Subtype.val_injective
 

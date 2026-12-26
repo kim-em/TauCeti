@@ -10,24 +10,26 @@ public import TauCeti.LinearAlgebra.Dual.Lemmas
 public import TauCeti.RepresentationTheory.Dual
 public import TauCeti.RepresentationTheory.SymmetricAlgebra.DividedDifference
 
+set_option doc.verso true
+
 /-!
 # Polynomial divided differences from pseudoreflections
 
-Let `ρ` act on a vector space `V`, and suppose the fixed space of `g` has codimension one,
-as it does for a pseudoreflection. This hyperplane is the kernel of a nonzero form `ℓ`.
-On polynomial functions `Sym(V*)`, every difference
-`p - g • p` is divisible by `ℓ`, and there is a unique linear operator over the invariant
-algebra satisfying `ℓ * δ p = p - g • p`. This operator lowers homogeneous degree by one.
+Let $`\rho` act on a vector space $`V`, and suppose the fixed space of $`g` has codimension one, as
+it does for a pseudoreflection. This hyperplane is the kernel of a nonzero form $`\mathcal{l}`. On
+polynomial functions $`\operatorname{Sym}(V^*)`, every difference $`p - g \cdot p` is divisible by
+$`\mathcal{l}`, and there is a unique linear operator over the invariant algebra satisfying
+$`\mathcal{l} \cdot \delta(p) = p - g \cdot p`. This operator lowers homogeneous degree by one.
 
-This connects the geometric codimension-one condition with the divided-difference construction
-and its operator identity in `TauCeti.RepresentationTheory.SymmetricAlgebra.DividedDifference`.
-It requires neither finite-dimensionality nor any assumption on the characteristic or the order
-of the ambient group. Finite order is not needed: the codimension-one condition suffices.
+This connects the geometric codimension-one condition with the divided-difference construction and
+its operator identity in {module}`TauCeti.RepresentationTheory.SymmetricAlgebra.DividedDifference`.
+It requires neither finite-dimensionality nor any assumption on the characteristic or the order of
+the ambient group. Finite order is not needed: the codimension-one condition suffices.
 
 ## References
 
-* R. Kane, *Reflection Groups and Invariant Theory*, Springer (2001), §§ 17–18.
-* L. Smith, *Polynomial Invariants of Finite Groups*, A K Peters (1995), § 7.2.
+* R. Kane, _Reflection Groups and Invariant Theory_, Springer (2001), §§ 17–18.
+* L. Smith, _Polynomial Invariants of Finite Groups_, A K Peters (1995), § 7.2.
 -/
 
 public section
@@ -39,7 +41,7 @@ open TauCeti.SymmetricAlgebra
 variable {K G V : Type*} [Field K] [Group G] [AddCommGroup V] [Module K V]
 variable (ρ : Representation K G V) (g : G)
 
-/-- If the fixed space of `g` has codimension one, it has a defining form and a unique
+/-- If the fixed space of {lean}`g` has codimension one, it has a defining form and a unique
 divided-difference operator on polynomial functions, linear over the invariant algebra.
 The operator lowers homogeneous degree by one. In particular this constructs the
 divided difference of every pseudoreflection, without requiring its order to be two. -/

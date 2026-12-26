@@ -7,43 +7,51 @@ module
 
 public import TauCeti.RingTheory.AdicCompletion.Pi
 public import TauCeti.RingTheory.LocalRing.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adic completeness of pullbacks of rings
 
-Let `f : R →+* T` and `g : S →+* T` be ring homomorphisms and `C = R ×_T S` their pullback, the
-subring `f.pullback g` of `R × S` on which `f` and `g` agree. Fix a natural number `n`. This file
-compares the `n`-adic filtration of `C` with the one induced from `R × S`.
+Let $`f` from $`R` to $`T` and $`g` from $`S` to $`T` be ring homomorphisms and $`C = R \times_T S`
+their pullback, the subring {name}`RingHom.pullback` of $`R \times S` on which $`f` and $`g` agree.
+Fix a natural number $`n`. This file compares the $`n`-adic filtration of $`C` with the one
+induced from $`R \times S`.
 
-* If `n ^ (k + 1)` divides `x ∈ C` in `R × S` and the `n ^ (k + 1)`-torsion of `T` is killed by
-  `n`, then `n ^ k` divides `x` in `C`: writing `x = n ^ (k + 1) (a, b)`, the defect `f a - g b` is
-  killed by `n ^ (k + 1)`, hence by `n`, so `(n a, n b)` lies in `C` and `x = n ^ k (n a, n b)`.
-* Consequently, when `R` and `S` are `n`-adically complete, `T` is `n`-adically Hausdorff and the
-  `n`-power torsion of `T` is killed by `n`, the pullback `C` is `n`-adically complete: limits are
-  taken componentwise, they lie in `C` because `T` is separated, and the shifted comparison of
-  filtrations turns componentwise convergence into convergence in `C`.
+* If $`n^{k + 1}` divides $`x \in C` in $`R \times S` and the $`n^{k + 1}`-torsion of $`T` is killed
+  by $`n`, then $`n^k` divides $`x` in $`C`: writing $`x = n^{k + 1} (a, b)`, the defect
+  $`f(a) - g(b)` is killed by $`n^{k + 1}`, hence by $`n`, so $`(n a, n b)` lies in $`C` and
+  $`x = n^k (n a, n b)`.
+* Consequently, when $`R` and $`S` are $`n`-adically complete, $`T` is $`n`-adically Hausdorff and
+  the $`n`-power torsion of $`T` is killed by $`n`, the pullback $`C` is $`n`-adically complete:
+  limits are taken componentwise, they lie in $`C` because $`T` is separated, and the shifted
+  comparison of filtrations turns componentwise convergence into convergence in $`C`.
 
 The torsion hypothesis is needed for the first step, the comparison of filtrations. For
-`R = S = ℤ_p`, `T = ℤ ⧸ p ^ 2` and `f = g` the reduction, `n = p`, the element `(p ^ 2, 0)` of `C`
-is divisible by `p ^ 2` in `ℤ_p × ℤ_p` but not by `p` in `C`, since `(p, 0) ∉ C`.
+$`R = S = \mathbb{Z}_p`, $`T = \mathbb{Z} / p^2` and $`f = g` the reduction, $`n = p`, the element
+$`(p^2, 0)` of $`C` is divisible by $`p^2` in $`\mathbb{Z}_p \times \mathbb{Z}_p` but not by $`p` in
+$`C`, since $`(p, 0) \notin C`.
 
-This is the completeness input for tilting fibre products of perfectoid rings, where `T` is
-integral perfectoid, whose `p`-power torsion is killed by `p`.
+This is the completeness input for tilting fibre products of perfectoid rings, where $`T` is
+integral perfectoid, whose $`p`-power torsion is killed by $`p`.
 
 ## Main results
 
-* `RingHom.pullback_natCast_pow_dvd_of_pow_succ_dvd`: `n ^ (k + 1) (R × S) ∩ C ⊆ n ^ k C` when the
-  `n ^ (k + 1)`-torsion of `T` is killed by `n`.
-* `RingHom.pullback_natCast_pow_dvd_fst`, `RingHom.pullback_natCast_pow_dvd_snd`: divisibility by
-  `n ^ k` in `C` passes to the components.
-* `IsHausdorff.pullback_span_natCast`: `C` is `n`-adically Hausdorff when `R` and `S` are.
-* `IsPrecomplete.pullback_span_natCast`, `IsAdicComplete.pullback_span_natCast`: `C` is
-  `n`-adically precomplete, respectively complete, when `R` and `S` are, `T` is `n`-adically
-  Hausdorff and its `n`-power torsion is killed by `n`.
+* {forward}`RingHom.pullback_natCast_pow_dvd_of_pow_succ_dvd`:
+  $`n^{k + 1} (R \times S) \cap C \subseteq n^k C` when the $`n^{k + 1}`-torsion of $`T` is killed
+  by $`n`.
+* {forward}`RingHom.pullback_natCast_pow_dvd_fst`, {forward}`RingHom.pullback_natCast_pow_dvd_snd`:
+  divisibility by $`n^k` in $`C` passes to the components.
+* {forward}`IsHausdorff.pullback_span_natCast`: $`C` is $`n`-adically Hausdorff when $`R` and $`S`
+  are.
+* {forward}`IsPrecomplete.pullback_span_natCast`, {forward}`IsAdicComplete.pullback_span_natCast`:
+  $`C` is $`n`-adically precomplete, respectively complete, when $`R` and $`S` are, $`T` is
+  $`n`-adically Hausdorff and its $`n`-power torsion is killed by $`n`.
 
 ## References
 
-* K. Česnavičius, P. Scholze, *Purity for flat cohomology*, proof of Proposition 2.1.4, p. 12.
+* K. Česnavičius, P. Scholze, _Purity for flat cohomology_, proof of Proposition 2.1.4, p. 12.
 -/
 
 public section
@@ -56,8 +64,9 @@ variable {R S T : Type*} [CommRing R] [CommRing S] [CommRing T] (f : R →+* T) 
 namespace RingHom
 
 variable {f g n} in
-/-- If `n ^ (k + 1)` divides an element `x` of the pullback `R ×_T S` in `R × S`, and `n` kills
-the `n ^ (k + 1)`-torsion of `T`, then `n ^ k` divides `x` in the pullback. -/
+/-- If $`n^{k + 1}` divides an element {lean}`x` of the pullback $`R \times_T S` in $`R \times S`,
+and {lean}`n` kills the $`n^{k + 1}`-torsion of {lean}`T`, then $`n^k` divides {lean}`x` in the
+pullback. -/
 theorem pullback_natCast_pow_dvd_of_pow_succ_dvd {k : ℕ}
     (htors : ∀ y : T, (n : T) ^ (k + 1) * y = 0 → (n : T) * y = 0) {x : f.pullback g}
     (hx : (n : R × S) ^ (k + 1) ∣ (x : R × S)) : (n : f.pullback g) ^ k ∣ x := by
@@ -73,22 +82,23 @@ theorem pullback_natCast_pow_dvd_of_pow_succ_dvd {k : ℕ}
   simp only [hab, Subring.coe_mul, Subring.coe_pow, Subring.coe_natCast, pow_succ, mul_assoc]
 
 variable {f g n} in
-/-- If `n ^ k` divides an element `x` of the pullback `R ×_T S`, then `n ^ k` divides its first
-component. -/
+/-- If $`n^k` divides an element {lean}`x` of the pullback $`R \times_T S`, then $`n^k` divides its
+first component. -/
 theorem pullback_natCast_pow_dvd_fst {k : ℕ} {x : f.pullback g}
     (hx : (n : f.pullback g) ^ k ∣ x) : (n : R) ^ k ∣ (x : R × S).1 := by
   simpa using map_dvd (f.pullbackFst g) hx
 
 variable {f g n} in
-/-- If `n ^ k` divides an element `x` of the pullback `R ×_T S`, then `n ^ k` divides its second
-component. -/
+/-- If $`n^k` divides an element {lean}`x` of the pullback $`R \times_T S`, then $`n^k` divides its
+second component. -/
 theorem pullback_natCast_pow_dvd_snd {k : ℕ} {x : f.pullback g}
     (hx : (n : f.pullback g) ^ k ∣ x) : (n : S) ^ k ∣ (x : R × S).2 := by
   simpa using map_dvd (f.pullbackSnd g) hx
 
 end RingHom
 
-/-- The pullback `R ×_T S` is `n`-adically Hausdorff when `R` and `S` are. -/
+/-- The pullback $`R \times_T S` is {lean}`n`-adically Hausdorff when {lean}`R` and {lean}`S` are.
+-/
 instance IsHausdorff.pullback_span_natCast [IsHausdorff (span {(n : R)}) R]
     [IsHausdorff (span {(n : S)}) S] :
     IsHausdorff (span {(n : f.pullback g)}) (f.pullback g) := by
@@ -103,8 +113,9 @@ instance IsHausdorff.pullback_span_natCast [IsHausdorff (span {(n : R)}) R]
 
 variable {f g n}
 
-/-- The pullback `R ×_T S` is `n`-adically precomplete when `R` and `S` are, `T` is `n`-adically
-Hausdorff and the `n`-power torsion of `T` is killed by `n`. -/
+/-- The pullback $`R \times_T S` is {lean}`n`-adically precomplete when {lean}`R` and {lean}`S` are,
+{lean}`T` is {lean}`n`-adically Hausdorff and the {lean}`n`-power torsion of {lean}`T` is killed by
+{lean}`n`. -/
 theorem IsPrecomplete.pullback_span_natCast [IsPrecomplete (span {(n : R)}) R]
     [IsPrecomplete (span {(n : S)}) S] [IsHausdorff (span {(n : T)}) T]
     (htors : ∀ (k : ℕ) (y : T), (n : T) ^ k * y = 0 → (n : T) * y = 0) :
@@ -141,8 +152,9 @@ theorem IsPrecomplete.pullback_span_natCast [IsPrecomplete (span {(n : R)}) R]
       Prod.mk_dvd_mk.mpr ⟨by simpa using ha (k + 1), by simpa using hb (k + 1)⟩
   simpa using dvd_add (hφ k.le_succ) hlim
 
-/-- The pullback `R ×_T S` is `n`-adically complete when `R` and `S` are, `T` is `n`-adically
-Hausdorff and the `n`-power torsion of `T` is killed by `n`. -/
+/-- The pullback $`R \times_T S` is {lean}`n`-adically complete when {lean}`R` and {lean}`S` are,
+{lean}`T` is {lean}`n`-adically Hausdorff and the {lean}`n`-power torsion of {lean}`T` is killed by
+{lean}`n`. -/
 theorem IsAdicComplete.pullback_span_natCast [IsAdicComplete (span {(n : R)}) R]
     [IsAdicComplete (span {(n : S)}) S] [IsHausdorff (span {(n : T)}) T]
     (htors : ∀ (k : ℕ) (y : T), (n : T) ^ k * y = 0 → (n : T) * y = 0) :

@@ -11,65 +11,73 @@ import Mathlib.LinearAlgebra.Basis.VectorSpace
 public import Mathlib.RingTheory.PowerSeries.Inverse
 import TauCeti.LinearAlgebra.SymmetricAlgebra.Trace
 public import TauCeti.RepresentationTheory.SymmetricAlgebra.Reynolds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Molien's formula
 
-Let a finite group `G` act linearly on a finite-dimensional vector space `M` over a field `K` in
-which `#G` is invertible. The invariant subalgebra `Sym(M)^G` is homogeneous, and its Hilbert
-series records the dimensions of its homogeneous components:
-`Hilb(Sym(M)^G, t) = ∑ₙ dim (Sym(M)^G ∩ Symⁿ M) tⁿ`.
+Let a finite group $`G` act linearly on a finite-dimensional vector space $`M` over a field $`K` in
+which $`\#G` is invertible. The invariant subalgebra $`\operatorname{Sym}(M)^G` is homogeneous, and
+its Hilbert series records the dimensions of its homogeneous components:
+$`\operatorname{Hilb}(\operatorname{Sym}(M)^G, t) = \sum_n \dim(\operatorname{Sym}(M)^G \cap \operatorname{Sym}^n M)\, t^n`.
 
-On each homogeneous component `Symⁿ M` the Reynolds operator is the averaging projection of the
-degree-`n` representation (`Representation.coe_averageMap_symmetricAlgebraHomogeneous`). A
-projection has trace equal in `K` to the dimension of its image, and the trace of the average is
-the average of the traces. Hence, in `K`,
+On each homogeneous component $`\operatorname{Sym}^n M` the Reynolds operator is the averaging
+projection of the degree-$`n` representation
+({name}`Representation.coe_averageMap_symmetricAlgebraHomogeneous`). A projection has trace equal in
+$`K` to the dimension of its image, and the trace of the average is the average of the traces.
+Hence, in $`K`,
 
-`dim (Sym(M)^G ∩ Symⁿ M) = #G⁻¹ ∑_{g ∈ G} tr(g | Symⁿ M)`,
+$`\dim(\operatorname{Sym}(M)^G \cap \operatorname{Sym}^n M) = \#G^{-1} \sum_{g \in G} \operatorname{tr}(g \mid \operatorname{Sym}^n M)`,
 
-and summing over `n`, in `K⟦t⟧`,
+and summing over $`n`, in $`K[\![t]\!]`,
 
-`Hilb(Sym(M)^G, t) = #G⁻¹ ∑_{g ∈ G} ∑ₙ tr(g | Symⁿ M) tⁿ`.
+$`\operatorname{Hilb}(\operatorname{Sym}(M)^G, t) = \#G^{-1} \sum_{g \in G} \sum_n \operatorname{tr}(g \mid \operatorname{Sym}^n M)\, t^n`.
 
-These identities hold for the dimensions cast into `K`. In characteristic zero they determine the
-dimensions, and hence the Hilbert series; in characteristic `p` they determine the dimensions only
-modulo `p`, and the left-hand side is the image of the Hilbert series in `K⟦t⟧`.
+These identities hold for the dimensions cast into $`K`. In characteristic zero they determine the
+dimensions, and hence the Hilbert series; in characteristic $`p` they determine the dimensions only
+modulo $`p`, and the left-hand side is the image of the Hilbert series in $`K[\![t]\!]`.
 
-This is Molien's formula in trace form. Each inner series is the graded trace of `g` on the
-symmetric algebra. Since `g ^ #G = 1` and `#G` is invertible in `K`, the graded trace formula for
-endomorphisms of finite order
-(`Module.End.mk_trace_homogeneousSubmoduleMapₛₗ_mul_reverse_charpoly_of_pow_eq_one`) identifies it
-with `det(1 - t g | M)⁻¹`, the inverse of the reverse of the characteristic polynomial of `g`.
-Substituting gives **Molien's formula**
+This is Molien's formula in trace form. Each inner series is the graded trace of $`g` on the
+symmetric algebra. Since $`g^{\#G} = 1` and $`\#G` is invertible in $`K`, the graded trace formula
+for endomorphisms of finite order
+({name}`Module.End.mk_trace_homogeneousSubmoduleMapₛₗ_mul_reverse_charpoly_of_pow_eq_one`)
+identifies it with $`\det(1 - t g | M)^{-1}`, the inverse of the reverse of the characteristic
+polynomial of $`g`. Substituting gives *Molien's formula*
 
-`Hilb(Sym(M)^G, t) = #G⁻¹ ∑_{g ∈ G} det(1 - t g | M)⁻¹`
+$`\operatorname{Hilb}(\operatorname{Sym}(M)^G, t) = \#G^{-1} \sum_{g \in G} \det(1 - t g \mid M)^{-1}`
 
-in `K⟦t⟧`, over any field in which `#G` is invertible: the eigenvalues of the elements of `G` need
-not lie in `K`. Applied to the contragredient representation `ρ.dual` on `M = V*`, it computes the
-Hilbert series of the ring of polynomial invariants on `V`.
+in $`K[\![t]\!]`, over any field in which $`\#G` is invertible: the eigenvalues of the elements of
+$`G` need not lie in $`K`. Applied to the contragredient representation $`\rho^*` on $`M = V^*`, it
+computes the Hilbert series of the ring of polynomial invariants on $`V`.
 
-The action of `g` on `Symⁿ M` is written `homogeneousSubmoduleMapₛₗ (ρ g) n`, the map induced by
-`ρ g` on degree `n` (`Representation.symmetricAlgebraHomogeneous_apply`).
+The action of $`g` on $`\operatorname{Sym}^n M` is written
+{name (full := TauCeti.SymmetricAlgebra.homogeneousSubmoduleMapₛₗ)}`homogeneousSubmoduleMapₛₗ`
+applied to $`\rho(g)` and $`n`, the map induced by $`\rho g` on degree $`n`
+({name}`Representation.symmetricAlgebraHomogeneous_apply`).
 
 ## Main results
 
-* `Representation.trace_averageMap_symmetricAlgebraHomogeneous`: the trace of the Reynolds
-  operator on `Symⁿ M` is equal in `K` to the dimension of the degree-`n` invariants.
-* `Representation.finrank_symmetricAlgebraInvariants_inf_homogeneousSubmodule`: the dimension of
-  the degree-`n` invariants, cast into `K`, is the average over `G` of the traces on `Symⁿ M`.
-* `Representation.mk_finrank_symmetricAlgebraInvariants_inf_homogeneousSubmodule`: Molien's
-  formula in trace form, as an identity of formal power series over `K`.
-* `mk_finrank_symmetricAlgebraInvariants_inf_homogeneousSubmodule_eq_sum_inv_reverse_charpoly`:
-  (in the namespace `Representation`) Molien's formula, with the graded traces replaced by
-  `det(1 - t g | M)⁻¹`.
+* {forward}`Representation.trace_averageMap_symmetricAlgebraHomogeneous`: the trace of the Reynolds
+  operator on $`\operatorname{Sym}^n M` is equal in $`K` to the dimension of the degree-$`n`
+  invariants.
+* {forward}`Representation.finrank_symmetricAlgebraInvariants_inf_homogeneousSubmodule`: the
+  dimension of the degree-$`n` invariants, cast into $`K`, is the average over $`G` of the traces on
+  $`\operatorname{Sym}^n M`.
+* {forward}`Representation.mk_finrank_symmetricAlgebraInvariants_inf_homogeneousSubmodule`: Molien's
+  formula in trace form, as an identity of formal power series over $`K`.
+* {forward (full := Representation.mk_finrank_symmetricAlgebraInvariants_inf_homogeneousSubmodule_eq_sum_inv_reverse_charpoly)}`mk_finrank_symmetricAlgebraInvariants_inf_homogeneousSubmodule_eq_sum_inv_reverse_charpoly`:
+  (in the namespace {name}`Representation`) Molien's formula, with the graded traces replaced by
+  $`\det(1 - t g | M)^{-1}`.
 
 ## References
 
-* T. Molien, *Über die Invarianten der linearen Substitutionsgruppen*, Sitzungsber. König.
+* T. Molien, _Über die Invarianten der linearen Substitutionsgruppen_, Sitzungsber. König.
   Preuss. Akad. Wiss. (1897), 1152–1156.
-* R. P. Stanley, *Invariants of finite groups and their applications to combinatorics*,
-  Bull. Amer. Math. Soc. (N.S.) **1** (1979), 475–511, Theorem 2.1.
-* L. Smith, *Polynomial Invariants of Finite Groups*, A K Peters (1995), Section 4.3.
+* R. P. Stanley, _Invariants of finite groups and their applications to combinatorics_,
+  Bull. Amer. Math. Soc. (N.S.) *1* (1979), 475–511, Theorem 2.1.
+* L. Smith, _Polynomial Invariants of Finite Groups_, A K Peters (1995), Section 4.3.
 -/
 
 public section
@@ -81,9 +89,10 @@ namespace Representation
 variable {K G M : Type*} [Field K] [Group G] [AddCommGroup M] [Module K M] [FiniteDimensional K M]
 variable (ρ : Representation K G M) [Fintype G] [Invertible (Fintype.card G : K)]
 
-/-- **The trace of the Reynolds operator.** On the degree-`n` component `Symⁿ M`, the Reynolds
-operator (the averaging projection of the degree-`n` representation) has trace equal in `K` to
-the dimension (cast into `K`) of the degree-`n` part of the invariant subalgebra. -/
+/-- *The trace of the Reynolds operator.* On the degree-{lean}`n` component
+$`\operatorname{Sym}^n M`, the Reynolds operator (the averaging projection of the degree-{lean}`n`
+representation) has trace equal in {lean}`K` to the dimension (cast into {lean}`K`) of the
+degree-{lean}`n` part of the invariant subalgebra. -/
 theorem trace_averageMap_symmetricAlgebraHomogeneous (n : ℕ) :
     LinearMap.trace K _ (ρ.symmetricAlgebraHomogeneous n).averageMap =
       Module.finrank K
@@ -95,15 +104,16 @@ theorem trace_averageMap_symmetricAlgebraHomogeneous (n : ℕ) :
   have := Module.Free.of_divisionRing K (LinearMap.ker (ρ.symmetricAlgebraHomogeneous n).averageMap)
   rw [(isProj_averageMap _).trace, finrank_invariants_symmetricAlgebraHomogeneous]
 
-/-- **Molien's formula, degreewise.** The dimension of the degree-`n` part of the invariant
-subalgebra, cast into `K`, is equal in `K` to the average over the group of the traces
-`tr(g | Symⁿ M)`. In characteristic zero this determines the dimension; in characteristic `p` it
-determines it only modulo `p`.
+/-- *Molien's formula, degreewise.* The dimension of the degree-{lean}`n` part of the invariant
+subalgebra, cast into {lean}`K`, is equal in {lean}`K` to the average over the group of the traces
+$`tr(g | \operatorname{Sym}^n M)`. In characteristic zero this determines the dimension; in
+characteristic $`p` it determines it only modulo $`p`.
 
-This is the instance on `Symⁿ M` of the character formula
-`Representation.card_inv_mul_sum_char_eq_finrank` for the dimension of the invariants, stated
-with the normalisation `⅟#G` of the Reynolds operator and the degree-`n` maps
-`homogeneousSubmoduleMapₛₗ (ρ g) n`. -/
+This is the instance on $`\operatorname{Sym}^n M` of the character formula
+{name (scope := "Mathlib.RepresentationTheory.Character")}`Representation.card_inv_mul_sum_char_eq_finrank`
+for the dimension of the invariants, stated with the normalisation {lean}`⅟(Fintype.card G : K)` of
+the Reynolds operator and the degree-{lean}`n` maps
+{lean}`fun g => homogeneousSubmoduleMapₛₗ (ρ g) n`. -/
 theorem finrank_symmetricAlgebraInvariants_inf_homogeneousSubmodule (n : ℕ) :
     (Module.finrank K
         ↥(Subalgebra.toSubmodule ρ.symmetricAlgebraInvariants ⊓ homogeneousSubmodule K M n) : K) =
@@ -113,10 +123,11 @@ theorem finrank_symmetricAlgebraInvariants_inf_homogeneousSubmodule (n : ℕ) :
     map_smul, norm, map_sum, smul_eq_mul]
   simp only [symmetricAlgebraHomogeneous_apply]
 
-/-- **Molien's formula**, trace form: the image in `K⟦X⟧` of the Hilbert series of the invariant
-subalgebra (its coefficients are the dimensions of the homogeneous components, cast into `K`) is
-the average over the group of the graded traces `∑ₙ tr(g | Symⁿ M) tⁿ`. In characteristic zero
-this determines the Hilbert series. -/
+/-- *Molien's formula*, trace form: the image in $`K[\![X]\!]` of the Hilbert series of the
+invariant subalgebra (its coefficients are the dimensions of the homogeneous components, cast into
+{lean}`K`) is the average over the group of the graded traces
+$`\sum_n \operatorname{tr}(g \mid \operatorname{Sym}^n M)\, t^n`. In characteristic zero this
+determines the Hilbert series. -/
 theorem mk_finrank_symmetricAlgebraInvariants_inf_homogeneousSubmodule :
     PowerSeries.mk (fun n ↦ (Module.finrank K
         ↥(Subalgebra.toSubmodule ρ.symmetricAlgebraInvariants ⊓ homogeneousSubmodule K M n) : K)) =
@@ -128,13 +139,13 @@ theorem mk_finrank_symmetricAlgebraInvariants_inf_homogeneousSubmodule :
     PowerSeries.coeff_smul, map_sum, smul_eq_mul]
   simp only [PowerSeries.coeff_mk]
 
-/-- **Molien's formula**: the image in `K⟦X⟧` of the Hilbert series of the invariant subalgebra
-is the average over the group of the inverses of `det(1 - t g | M)`, the reverse of the
-characteristic polynomial of `ρ g`:
-`Hilb(Sym(M)^G, t) = #G⁻¹ ∑_{g ∈ G} det(1 - t g | M)⁻¹`.
+/-- *Molien's formula*: the image in $`K[\![X]\!]` of the Hilbert series of the invariant subalgebra
+is the average over the group of the inverses of $`\det(1 - t g \mid M)`, the reverse of the
+characteristic polynomial of $`\rho g`:
+$`\operatorname{Hilb}(\operatorname{Sym}(M)^G, t) = \#G^{-1} \sum_{g \in G} \det(1 - t g \mid M)^{-1}`.
 
-The field `K` is arbitrary, subject only to `#G` being invertible in it; in characteristic zero
-this determines the Hilbert series. -/
+The field {lean}`K` is arbitrary, subject only to $`\#G` being invertible in it; in characteristic
+zero this determines the Hilbert series. -/
 theorem mk_finrank_symmetricAlgebraInvariants_inf_homogeneousSubmodule_eq_sum_inv_reverse_charpoly :
     PowerSeries.mk (fun n ↦ (Module.finrank K
         ↥(Subalgebra.toSubmodule ρ.symmetricAlgebraInvariants ⊓ homogeneousSubmodule K M n) : K)) =

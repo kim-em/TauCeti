@@ -8,12 +8,14 @@ module
 public import TauCeti.RingTheory.Biserial.Basic
 public import TauCeti.RingTheory.Jacobson.Semiprimary
 
+set_option doc.verso true
+
 /-!
 # Biserial radicals in an ambient module
 
 An embedding identifies a submodule and all its branches with their images. Thus for a
-submodule `U` over a semilocal ring, we may test its radical inside the ambient module:
-`Submodule.map_subtype_jacobson_eq_jacobson_smul` identifies this radical with `J • U`.
+submodule $`U` over a semilocal ring, we may test its radical inside the ambient module:
+{name}`Submodule.map_subtype_jacobson_eq_jacobson_smul` identifies this radical with $`J \cdot U`.
 In particular the branches for a projective left ideal can be given as ideals in the ring.
 -/
 
@@ -70,8 +72,8 @@ theorem isBiserial_map_iff_of_injOn {f : M →ₛₗ[σ] N} (W : Submodule R M) 
 
 end Map
 
-/-- Over a ring with semisimple radical quotient, test the biserial radical of `U` by
-decomposing `J • U` into branches of the ambient module. -/
+/-- Over a ring with semisimple radical quotient, test the biserial radical of {lean}`U` by
+decomposing $`J \cdot U` into branches of the ambient module. -/
 theorem hasBiserialRadical_iff {R M : Type*} [Ring R] [AddCommGroup M] [Module R M]
     [IsSemisimpleRing (R ⧸ Ring.jacobson R)] (U : Submodule R M) :
     TauCeti.HasBiserialRadical R U ↔ (Ring.jacobson R • U).IsBiserial := by

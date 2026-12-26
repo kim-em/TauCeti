@@ -15,37 +15,42 @@ import TauCeti.Algebra.MonoidAlgebra.ComapDomain
 import TauCeti.LinearAlgebra.Basis.Basic
 import TauCeti.LinearAlgebra.Matrix.ToLinearEquiv
 import TauCeti.LinearAlgebra.Matrix.Triangular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The standard basis of the Specht module
 
-The polytabloid `e_t` of a `μ`-tableau `t` is the signed sum, over the column group of `t`, of the
-tabloids `{q t}`, and the Specht module `S^μ` is the span of all of them.  This file proves that
-the polytabloids of the **standard** tableaux -- those increasing along rows and down columns --
-are a basis of `S^μ` over any commutative ring `R`. Thus `S^μ` is finite free, and when `R` is
-nontrivial its rank is the number `f^μ` of standard Young tableaux of shape `μ`.
+The polytabloid $`e_t` of a $`\mu`-tableau $`t` is the signed sum, over the column group of $`t`, of
+the tabloids $`\{q t\}`, and the Specht module $`S^{\mu}` is the span of all of them. This file
+proves that the polytabloids of the *standard* tableaux -- those increasing along rows and down
+columns -- are a basis of $`S^{\mu}` over any commutative ring $`R`. Thus $`S^{\mu}` is finite free,
+and when $`R` is nontrivial its rank is the number $`f^{\mu}` of standard Young tableaux of shape
+$`\mu`.
 
 ## Linear independence
 
-The first half is the triangularity of the standard polytabloids against the tabloid basis.  Order
-the tabloids by **dominance**: `{t}` dominates `{u}` when, for every `m` and every `i`, at least as
-many of the labels below `m` sit in the first `i + 1` rows of `t` as sit in the first `i + 1` rows
-of `u` (`TauCeti.YoungTableau.rowCount`, `TauCeti.YoungTableau.TabloidDominates`).  Two facts about
-that order do the work.
+The first half is the triangularity of the standard polytabloids against the tabloid basis. Order
+the tabloids by *dominance*: $`\{t\}` dominates $`\{u\}` when, for every $`m` and every $`i`, at
+least as many of the labels below $`m` sit in the first $`i + 1` rows of $`t` as sit in the first
+$`i + 1` rows of $`u` ({name}`TauCeti.YoungTableau.rowCount`,
+{name}`TauCeti.YoungTableau.TabloidDominates`). Two facts about that order do the work.
 
-* **The tabloid of a standard tableau is the largest one occurring in its polytabloid**
-  (`TauCeti.YoungTableau.tabloidDominates_relabel_of_mem_colSubgroup`).  Fix a column `j` and a row
-  bound `i`.  The labels of `T` in column `j` and in the first `i + 1` rows are, because `T`
-  increases down its columns, exactly the smallest ones of that column, so no other set of that
-  many labels of the column has more members below a given `m`.  A column permutation `q` replaces
-  them by another such set, and summing the resulting inequality over the columns is the claim.
-* **A standard tableau is determined by its tabloid**
-  (`TauCeti.StandardYoungTableau.rowIndex_injective`), since a standard tableau writes the labels
-  of each row in increasing order.
+* *The tabloid of a standard tableau is the largest one occurring in its polytabloid*
+  ({forward}`TauCeti.YoungTableau.tabloidDominates_relabel_of_mem_colSubgroup`). Fix a column $`j`
+  and a row bound $`i`. The labels of $`T` in column $`j` and in the first $`i + 1` rows are,
+  because $`T` increases down its columns, exactly the smallest ones of that column, so no other set
+  of that many labels of the column has more members below a given $`m`. A column permutation $`q`
+  replaces them by another such set, and summing the resulting inequality over the columns is the
+  claim.
+* *A standard tableau is determined by its tabloid*
+  ({name}`TauCeti.StandardYoungTableau.rowIndex_injective`), since a standard tableau writes the
+  labels of each row in increasing order.
 
-With standard tabloids as rows and standard polytabloids as columns, an entry `(S, T)` vanishes
-unless `S ≤ T` in the dominance order on standard tableaux. Applying
-`Matrix.det_eq_prod_diag_of_apply_eq_zero_of_not_le` to the transpose gives the product of the
+With standard tabloids as rows and standard polytabloids as columns, an entry $`(S, T)` vanishes
+unless $`S \le T` in the dominance order on standard tableaux. Applying
+{name}`Matrix.det_eq_prod_diag_of_apply_eq_zero_of_not_le` to the transpose gives the product of the
 diagonal entries, all one, without choosing a total order. Thus the minor has determinant one over
 any commutative ring. For a combination of standard polytabloids, applying the inverse minor to its
 standard tabloid coefficients recovers the coefficients of the combination. This proves linear
@@ -53,32 +58,34 @@ independence without a spanning assumption.
 
 ## Spanning: the straightening algorithm
 
-The second half is `TauCeti.spechtSubrepresentation_eq_span_standard` from
-`TauCeti/RepresentationTheory/Symmetric/Specht/Straightening.lean`: over any commutative ring,
+The second half is {name}`TauCeti.spechtSubrepresentation_eq_span_standard` from
+{module}`TauCeti.RepresentationTheory.Symmetric.Specht.Straightening`: over any commutative ring,
 straightening writes every polytabloid as a linear combination of standard ones, so the standard
-polytabloids span `S^μ`.
+polytabloids span $`S^{\mu}`.
 
 ## Main results
 
-* `TauCeti.YoungTableau.TabloidDominates.antisymm`: dominance both ways is equality of tabloids.
-* `TauCeti.YoungTableau.tabloidDominates_relabel_of_mem_colSubgroup`: a column permutation of a
-  column-increasing tableau lowers its tabloid.
-* `TauCeti.det_standardPolytabloidMatrix`: the standard tabloid coefficient minor has determinant
-  one.
-* `TauCeti.standardPolytabloidCoords`: a linear map on the ambient tabloid module that recovers
-  the coordinates of a Specht vector in the standard basis
-  (`TauCeti.standardPolytabloidCoords_coe_apply`).
-* `TauCeti.linearIndependent_polytabloid`: the standard polytabloids are linearly independent over
-  any commutative ring.
-* `TauCeti.standardPolytabloidBasis`: **the standard basis** of the Specht module, with
-  `TauCeti.spechtModuleStandardBasis` its partition-indexed form.
-* `TauCeti.finrank_spechtSubrepresentation` and `TauCeti.finrank_spechtModule`: the rank over a
-  nontrivial commutative ring is `f^μ`.
+* {forward}`TauCeti.YoungTableau.TabloidDominates.antisymm`: dominance both ways is equality of
+  tabloids.
+* {forward}`TauCeti.YoungTableau.tabloidDominates_relabel_of_mem_colSubgroup`: a column permutation
+  of a column-increasing tableau lowers its tabloid.
+* {forward}`TauCeti.det_standardPolytabloidMatrix`: the standard tabloid coefficient minor has
+  determinant one.
+* {forward}`TauCeti.standardPolytabloidCoords`: a linear map on the ambient tabloid module that
+  recovers the coordinates of a Specht vector in the standard basis
+  ({forward}`TauCeti.standardPolytabloidCoords_coe_apply`).
+* {forward}`TauCeti.linearIndependent_polytabloid`: the standard polytabloids are linearly
+  independent over any commutative ring.
+* {forward}`TauCeti.standardPolytabloidBasis`: *the standard basis* of the Specht module, with
+  {forward}`TauCeti.spechtModuleStandardBasis` its partition-indexed form.
+* {forward}`TauCeti.finrank_spechtSubrepresentation` and {forward}`TauCeti.finrank_spechtModule`:
+  the rank over a nontrivial commutative ring is $`f^{\mu}`.
 
 ## References
 
-* [G. D. James, *The Representation Theory of the Symmetric Groups*][james1978], Sections 7 and 8.
-* [B. E. Sagan, *The Symmetric Group*][sagan2001], Sections 2.5 and 2.6.
+* {cite "james1978"}[G. D. James, _The Representation Theory of the Symmetric Groups_], Sections 7
+  and 8.
+* {cite "sagan2001"}[B. E. Sagan, _The Symmetric Group_], Sections 2.5 and 2.6.
 -/
 
 public section
@@ -94,7 +101,7 @@ variable {μ : YoungDiagram}
 
 /-! ### The dominance order on tabloids -/
 
-/-- **Dominance depends on the tableaux only through their tabloids.** -/
+/-- *Dominance depends on the tableaux only through their tabloids.* -/
 theorem tabloidDominates_congr {t t' u u' : YoungTableau μ} (ht : tabloid t = tabloid t')
     (hu : tabloid u = tabloid u') : TabloidDominates t u ↔ TabloidDominates t' u' := by
   rw [tabloid_eq_iff_rowIndex_eq] at ht hu
@@ -102,7 +109,7 @@ theorem tabloidDominates_congr {t t' u u' : YoungTableau μ} (ht : tabloid t = t
   exact forall_congr' fun m ↦ forall_congr' fun i ↦ by
     rw [rowCount_congr ht m i, rowCount_congr hu m i]
 
-/-- **Dominance is antisymmetric up to equality of tabloids.** -/
+/-- *Dominance is antisymmetric up to equality of tabloids.* -/
 theorem TabloidDominates.antisymm {t u : YoungTableau μ} (h : TabloidDominates t u)
     (h' : TabloidDominates u t) : tabloid t = tabloid u :=
   tabloid_eq_iff_rowIndex_eq.mpr
@@ -111,9 +118,10 @@ theorem TabloidDominates.antisymm {t u : YoungTableau μ} (h : TabloidDominates 
 
 /-! ### A column permutation lowers the tabloid of a column-increasing tableau -/
 
-/-- If `A` is a lower set of `S`, then no subset of `S` with at most as many members as `A` meets a
-lower set `p` in more members than `A` does: either `p` contains all of `A`, and cardinality
-settles it, or `p` misses a member of `A` and hence lies inside `A` already. -/
+/-- If {lean}`A` is a lower set of {lean}`S`, then no subset of {lean}`S` with at most as many
+members as {lean}`A` meets a lower set {lean}`p` in more members than {lean}`A` does: either
+{lean}`p` contains all of {lean}`A`, and cardinality settles it, or {lean}`p` misses a member of
+{lean}`A` and hence lies inside {lean}`A` already. -/
 private theorem card_filter_le_of_isLowerSet {α : Type*} [LinearOrder α]
     {S A C : Finset α} {p : α → Prop} [DecidablePred p] (hCS : C ⊆ S) (hcard : C.card ≤ A.card)
     (hdown : ∀ x ∈ A, ∀ y ∈ S, y < x → y ∈ A) (hp : ∀ x y : α, y < x → p x → p y) :
@@ -218,7 +226,8 @@ theorem standardPolytabloidMatrix_def :
           (fun S ↦ tabloid S.toTableau) id :=
   (rfl)
 
-/-- The `(S, T)` entry is the coefficient of the tabloid of `S` in the polytabloid of `T`. -/
+/-- The $`(S, T)` entry is the coefficient of the tabloid of {lean}`S` in the polytabloid of
+{lean}`T`. -/
 @[simp]
 theorem standardPolytabloidMatrix_apply (S T : StandardYoungTableau μ) :
     standardPolytabloidMatrix R μ S T = (polytabloid (R := R) T.toTableau).coeff
@@ -226,7 +235,7 @@ theorem standardPolytabloidMatrix_apply (S T : StandardYoungTableau μ) :
   rw [standardPolytabloidMatrix_def, Matrix.submatrix_apply, Module.Basis.toMatrix_apply,
     permutationModuleBasis, MonoidAlgebra.basis_repr, id_eq]
 
-/-- The `(S, T)` entry vanishes unless `T` dominates `S`. -/
+/-- The $`(S, T)` entry vanishes unless {lean}`T` dominates {lean}`S`. -/
 theorem standardPolytabloidMatrix_apply_eq_zero_of_not_le {S T : StandardYoungTableau μ}
     (h : ¬ S ≤ T) : standardPolytabloidMatrix R μ S T = 0 := by
   rw [standardPolytabloidMatrix_apply]
@@ -252,7 +261,7 @@ noncomputable def standardPolytabloidCoords :
     (MonoidAlgebra.basis (StandardYoungTableau μ) R).equivFun.toLinearMap ∘ₗ
     MonoidAlgebra.comapDomainOfFinite R (fun S : StandardYoungTableau μ ↦ tabloid S.toTableau)
 
-/-- Only the coefficients of the standard tabloids of `v` enter the coordinate formula. -/
+/-- Only the coefficients of the standard tabloids of {lean}`v` enter the coordinate formula. -/
 theorem standardPolytabloidCoords_apply (v : (permutationModule (R := R) (shapePartition μ)).V) :
     standardPolytabloidCoords R μ v =
       (standardPolytabloidMatrix R μ)⁻¹ *ᵥ fun S ↦ v.coeff (tabloid S.toTableau) := by
@@ -292,7 +301,7 @@ theorem standardPolytabloidCoords_polytabloid (T : StandardYoungTableau μ) :
 
 end
 
-/-- **The standard polytabloids are linearly independent over any commutative ring.** -/
+/-- *The standard polytabloids are linearly independent over any commutative ring.* -/
 theorem linearIndependent_polytabloid {R : Type*} [CommRing R] (μ : YoungDiagram) :
     LinearIndependent R fun T : StandardYoungTableau μ ↦ polytabloid (R := R) T.toTableau := by
   apply LinearIndependent.of_comp (standardPolytabloidCoords R μ)
@@ -303,10 +312,10 @@ theorem linearIndependent_polytabloid {R : Type*} [CommRing R] (μ : YoungDiagra
 
 variable {R : Type*} [CommRing R]
 
-/-- **The standard basis theorem.**  The polytabloids of the standard `μ`-tableaux are a basis of
-the Specht module `S^μ`: they are linearly independent by
-`TauCeti.linearIndependent_polytabloid` and they span by
-`TauCeti.spechtSubrepresentation_eq_span_standard`. -/
+/-- *The standard basis theorem.* The polytabloids of the standard {lean}`μ`-tableaux are a basis of
+the Specht module $`S^{\mu}`: they are linearly independent by
+{name}`TauCeti.linearIndependent_polytabloid` and they span by
+{name}`TauCeti.spechtSubrepresentation_eq_span_standard`. -/
 noncomputable def standardPolytabloidBasis (μ : YoungDiagram) :
     Module.Basis (StandardYoungTableau μ) R (spechtSubrepresentation (R := R) μ).toSubmodule :=
   Module.Basis.ofSpanEq (linearIndependent_polytabloid (R := R) μ)
@@ -316,8 +325,8 @@ noncomputable def standardPolytabloidBasis (μ : YoungDiagram) :
 -- `(permutationModule _).V` of the coercion and of the submodule is indexed unreduced, as
 -- `Rep.V` of a `Rep` structure literal, while `simp` reduces it to the underlying monoid
 -- algebra before it looks a term up, so the plain form is never found.
-/-- The basis vector of the standard polytabloid basis indexed by a standard Young tableau `T` is
-the polytabloid of `T`. -/
+/-- The basis vector of the standard polytabloid basis indexed by a standard Young tableau {lean}`T`
+is the polytabloid of {lean}`T`. -/
 @[simp]
 theorem coe_standardPolytabloidBasis (μ : YoungDiagram) (T : StandardYoungTableau μ) :
     (dsimp% only (standardPolytabloidBasis (R := R) μ T :
@@ -343,10 +352,10 @@ instance (μ : YoungDiagram) :
     Module.Free R (spechtSubrepresentation (R := R) μ).toSubmodule :=
   Module.Free.of_basis (standardPolytabloidBasis (R := R) μ)
 
-/-- **The standard basis of the Specht module `S^μ` of a partition `μ` of `n`**, the
-partition-indexed packaging `TauCeti.spechtModule` of
-`TauCeti.standardPolytabloidBasis`: `S^μ` has the polytabloids of the standard tableaux of shape
-`YoungDiagram.ofPartition μ` as a basis. -/
+/-- *The standard basis of the Specht module $`S^{\mu}` of a partition {lean}`μ` of {lean}`n`*, the
+partition-indexed packaging {name}`TauCeti.spechtModule` of
+{name}`TauCeti.standardPolytabloidBasis`: $`S^{\mu}` has the polytabloids of the standard tableaux
+of shape {lean}`YoungDiagram.ofPartition μ` as a basis. -/
 noncomputable def spechtModuleStandardBasis {n : ℕ} (μ : n.Partition) :
     Module.Basis (StandardYoungTableau (ofPartition μ)) R (spechtModule (R := R) μ) :=
   standardPolytabloidBasis (R := R) (ofPartition μ)
@@ -354,8 +363,8 @@ noncomputable def spechtModuleStandardBasis {n : ℕ} (μ : n.Partition) :
 -- `simp` also rewrites the `FGModuleCat` carrier of `spechtModule μ` by
 -- `FGModuleCat.of_carrier` before it looks this left-hand side up, so it is stated with that
 -- rewrite applied as well.
-/-- The basis vector of the standard basis of the Specht module `S^μ` indexed by a standard Young
-tableau `T` is the polytabloid of `T`. -/
+/-- The basis vector of the standard basis of the Specht module $`S^{\mu}` indexed by a standard
+Young tableau {lean}`T` is the polytabloid of {lean}`T`. -/
 @[simp]
 theorem coe_spechtModuleStandardBasis {n : ℕ} (μ : n.Partition)
     (T : StandardYoungTableau (ofPartition μ)) :
@@ -378,8 +387,8 @@ theorem finrank_spechtSubrepresentation [Nontrivial R] (μ : YoungDiagram) :
 -- `FGModuleCat.of_carrier` to that of the Specht subrepresentation, and then
 -- `finrank_spechtSubrepresentation` proves this statement, so no form of this left-hand side is
 -- ever looked up.
-/-- Over a nontrivial commutative ring, the Specht module of a partition `μ` has rank `f^μ`,
-the number of standard Young tableaux of shape `μ`. -/
+/-- Over a nontrivial commutative ring, the Specht module of a partition {lean}`μ` has rank
+$`f^{\mu}`, the number of standard Young tableaux of shape {lean}`μ`. -/
 theorem finrank_spechtModule [Nontrivial R] {n : ℕ} (μ : n.Partition) :
     Module.finrank R (spechtModule (R := R) μ) = standardCount (ofPartition μ) :=
   finrank_spechtSubrepresentation (R := R) (ofPartition μ)

@@ -8,38 +8,43 @@ module
 public import TauCeti.RepresentationTheory.WeilDeligne.Special
 
 import TauCeti.LinearAlgebra.Monomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rescaling the monodromy of a Weil–Deligne parameter
 
-For a raw Weil–Deligne parameter `(V, r, N)` and a scalar `a`, the pair `(r, a N)` is again a
-raw Weil–Deligne parameter (`TauCeti.WeilDeligneParameter.rescale`): `a N` is nilpotent and
+For a raw Weil–Deligne parameter $`(V, r, N)` and a scalar $`a`, the pair $`(r, a N)` is again a raw
+Weil–Deligne parameter ({forward}`TauCeti.WeilDeligneParameter.rescale`): $`a N` is nilpotent and
 satisfies the same conjugation relation. Rescaling is functorial in morphisms and isomorphisms,
 composes multiplicatively, and commutes with transport and with twists by characters.
 
-For `q ≥ 2` and finite inertia image, `(r, N) ≅ (r, a N)` for every `a ≠ 0` (Deligne 1973, proof
-of §8.4.3). This file proves it for the special parameters `Sp(n)`, where the diagonal matrix
-`diag(1, a, …, a^(n-1))` commutes with the Weil action and conjugates `N` to `a N`
-(`TauCeti.WeilDeligneParameter.specialRescaleIso`). The hypothesis `q ≥ 2` is needed in general:
-if some `r(w)` equals `1 + N`, as happens for `q = 1`, then every automorphism commuting with the
-Weil action commutes with `N`, so a nonzero `N` is isomorphic to its rescaling by `a` only for
-`a = 1` (`TauCeti.WeilDeligneParameter.eq_one_of_iso_rescale`).
+For $`q \ge 2` and finite inertia image, $`(r, N) \cong (r, a N)` for every $`a \ne 0` (Deligne
+1973, proof of §8.4.3). This file proves it for the special parameters $`\operatorname{Sp}(n)`,
+where the diagonal matrix $`\operatorname{diag}(1, a, \ldots, a^{n-1})` commutes with the Weil
+action and conjugates $`N` to $`a N` ({forward}`TauCeti.WeilDeligneParameter.specialRescaleIso`).
+The hypothesis $`q \ge 2` is needed in general: if some $`r(w)` equals $`1 + N`, as happens for
+$`q = 1`, then every automorphism commuting with the Weil action commutes with $`N`, so a nonzero
+$`N` is isomorphic to its rescaling by $`a` only for $`a = 1`
+({forward}`TauCeti.WeilDeligneParameter.eq_one_of_iso_rescale`).
 
 ## Main definitions
 
-* `TauCeti.WeilDeligneParameter.rescale`: the parameter `(r, a N)`.
-* `TauCeti.WeilDeligneParameter.Hom.rescale`: rescaling a morphism.
-* `TauCeti.WeilDeligneParameter.Iso.rescale`: rescaling an isomorphism.
-* `TauCeti.WeilDeligneParameter.specialRescaleIso`: `Sp(n) ≅ Sp(n)` rescaled by a unit `a`.
+* {forward}`TauCeti.WeilDeligneParameter.rescale`: the parameter $`(r, a N)`.
+* {forward}`TauCeti.WeilDeligneParameter.Hom.rescale`: rescaling a morphism.
+* {forward}`TauCeti.WeilDeligneParameter.Iso.rescale`: rescaling an isomorphism.
+* {forward}`TauCeti.WeilDeligneParameter.specialRescaleIso`:
+  $`\operatorname{Sp}(n) \cong \operatorname{Sp}(n)` rescaled by a unit $`a`.
 
 ## Main results
 
-* `TauCeti.WeilDeligneParameter.eq_one_of_iso_rescale`: if `r(w) = 1 + N` for some `w` and
-  `N ≠ 0`, an isomorphism `(r, N) ≅ (r, a N)` forces `a = 1`.
+* {forward}`TauCeti.WeilDeligneParameter.eq_one_of_iso_rescale`: if $`r(w) = 1 + N` for some $`w`
+  and $`N \ne 0`, an isomorphism $`(r, N) \cong (r, a N)` forces $`a = 1`.
 
 ## References
 
-* P. Deligne, *Les constantes des équations fonctionnelles des fonctions L*, in *Modular functions
+* P. Deligne, _Les constantes des équations fonctionnelles des fonctions L_, in *Modular functions
   of one variable II*, Lecture Notes in Math. 349 (1973), §8.4.1, p. 568, and the proof of §8.4.3,
   p. 569.
 -/
@@ -56,7 +61,7 @@ variable {E W V V' V'' : Type*} [Field E] [Group W] [TopologicalSpace W]
   [AddCommGroup V] [Module E V] [AddCommGroup V'] [Module E V'] [AddCommGroup V''] [Module E V'']
   {deg : W →* Multiplicative ℤ} {q : ℕ}
 
-/-- **Rescaling the monodromy**: the parameter `(r, a N)` with the same Weil action. -/
+/-- *Rescaling the monodromy*: the parameter $`(r, a N)` with the same Weil action. -/
 def rescale (D : WeilDeligneParameter E W V deg q) (a : E) : WeilDeligneParameter E W V deg q where
   r := D.r
   isOpen_ker := D.isOpen_ker
@@ -148,9 +153,9 @@ theorem Iso.rescale_symm (f : Iso D D') : (f.rescale a).symm = f.symm.rescale a 
 
 end Functoriality
 
-/-- **Rescaling is not always trivial**: if some `r(w)` is `1 + N` and `N ≠ 0`, then an
-isomorphism `(r, N) ≅ (r, a N)` forces `a = 1`. The isomorphism commutes with `r(w)`, hence with
-`N`, while it conjugates `N` to `a N`. -/
+/-- *Rescaling is not always trivial*: if some $`r(w)` is $`1 + N` and $`N \ne 0`, then an
+isomorphism $`(r, N) \cong (r, a N)` forces $`a = 1`. The isomorphism commutes with $`r(w)`, hence
+with {name}`N`, while it conjugates {name}`N` to $`a N`. -/
 theorem eq_one_of_iso_rescale (D : WeilDeligneParameter E W V deg q) {w : W}
     (hw : D.r w = 1 + D.N) (hN : D.N ≠ 0) {a : E} (f : Iso D (D.rescale a)) : a = 1 := by
   have hcomm : ∀ v, f (D.N v) = D.N (f v) := fun v ↦ by
@@ -171,8 +176,8 @@ theorem eq_one_of_iso_rescale (D : WeilDeligneParameter E W V deg q) {w : W}
 variable (hdeg : Continuous deg) (hq : (q : E) ≠ 0)
 
 variable (q) in
-/-- **`Sp(n)` is isomorphic to its rescaling** by any unit `a`, through
-`diag(1, a, …, a^(n-1))`. -/
+/-- *$`\operatorname{Sp}(n)` is isomorphic to its rescaling* by any unit {lean}`a`, through
+$`\operatorname{diag}(1, a, \ldots, a^{n-1})`. -/
 def specialRescaleIso (n : ℕ) (a : Eˣ) :
     Iso (special q n hdeg hq) ((special q n hdeg hq).rescale a) where
   toRepresentationEquiv := .mk (monomialEquiv (fun i : Fin n ↦ a ^ (i : ℕ)) (.refl _)) fun w ↦ by

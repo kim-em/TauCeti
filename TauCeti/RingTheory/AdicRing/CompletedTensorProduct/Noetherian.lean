@@ -14,36 +14,41 @@ import Mathlib.RingTheory.FiniteStability
 import Mathlib.RingTheory.TensorProduct.Quotient
 import TauCeti.RingTheory.AdicCompletion.Noetherian
 import TauCeti.RingTheory.Huber.TopologicallyFiniteType.Adic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Noetherianity of the completed tensor product
 
-Let `B` and `C` be adic rings of finite ideal type which are algebras over a commutative ring
-`A`, with ideals of definition `I_B` and `I_C`, and let `J = I_B ⊗ 1 + 1 ⊗ I_C`. If `C` is
-noetherian and `B ⧸ I_B` is a finitely generated `A`-algebra, then `(B ⊗[A] C) ⧸ J` is a quotient
-of the finitely generated `C`-algebra `C ⊗[A] (B ⧸ I_B)`, hence noetherian, and so its `J`-adic
-completion `B ⊗̂_A C` is noetherian.
+Let $`B` and $`C` be adic rings of finite ideal type which are algebras over a commutative ring
+$`A`, with ideals of definition $`I_B` and $`I_C`, and let $`J = I_B \otimes 1 + 1 \otimes I_C`. If
+$`C` is noetherian and $`B / I_B` is a finitely generated $`A`-algebra, then
+$`(B \otimes_{A} C) / J` is a quotient of the finitely generated $`C`-algebra
+$`C \otimes_{A} (B / I_B)`, hence noetherian, and so its $`J`-adic completion
+$`B \hat{\otimes}_{A} C` is noetherian.
 
-Now let `A` carry the `I`-adic topology for a finitely generated ideal `I`, and let `B` and `C` be
-adic rings of finite ideal type which are `A`-algebras. If `B` is strictly topologically of finite
-type over `A`, that is, an open quotient of some `A⟨X₁, …, Xₖ⟩`, and `C` is noetherian, then the
-completed tensor product `B ⊗̂_A C` is noetherian. This reduces to the previous statement, since
-`B ⧸ I_B` is then a finitely generated `A`-algebra.
+Now let $`A` carry the $`I`-adic topology for a finitely generated ideal $`I`, and let $`B` and $`C`
+be adic rings of finite ideal type which are $`A`-algebras. If $`B` is strictly topologically of
+finite type over $`A`, that is, an open quotient of some $`A\langle X_1, \ldots, X_k\rangle`, and
+$`C` is noetherian, then the completed tensor product $`B \hat{\otimes}_{A} C` is noetherian. This
+reduces to the previous statement, since $`B / I_B` is then a finitely generated $`A`-algebra.
 
 ## Main results
 
-* `TauCeti.AdicRing.CompletedTensorProduct.isNoetherianRing_quotient_tensorIdeal`: the quotient
-  `(B ⊗[A] C) ⧸ J` is noetherian when `C` is noetherian and `B ⧸ I_B` is a finitely generated
-  `A`-algebra.
-* `TauCeti.AdicRing.CompletedTensorProduct.isNoetherianRing_of_finiteType`: `B ⊗̂_A C` is
-  noetherian when `C` is noetherian and `B ⧸ I_B` is a finitely generated `A`-algebra.
-* `TauCeti.AdicRing.CompletedTensorProduct.isNoetherianRing`: `B ⊗̂_A C` is noetherian when `C`
-  is noetherian and `B` is strictly topologically of finite type over `A` with an `I`-adic
-  topology, `I` finitely generated.
+* {forward}`TauCeti.AdicRing.CompletedTensorProduct.isNoetherianRing_quotient_tensorIdeal`: the
+  quotient $`(B \otimes_{A} C) / J` is noetherian when $`C` is noetherian and $`B / I_B` is a
+  finitely generated $`A`-algebra.
+* {forward}`TauCeti.AdicRing.CompletedTensorProduct.isNoetherianRing_of_finiteType`:
+  $`B \hat{\otimes}_{A} C` is noetherian when $`C` is noetherian and $`B / I_B` is a finitely
+  generated $`A`-algebra.
+* {forward}`TauCeti.AdicRing.CompletedTensorProduct.isNoetherianRing`: $`B \hat{\otimes}_{A} C` is
+  noetherian when $`C` is noetherian and $`B` is strictly topologically of finite type over $`A`
+  with an $`I`-adic topology, $`I` finitely generated.
 
 ## References
 
-* A. Grothendieck and J. Dieudonné, *Éléments de géométrie algébrique I*, Ch. I, 10.13.5.
+* A. Grothendieck and J. Dieudonné, _Éléments de géométrie algébrique I_, Ch. I, 10.13.5.
 -/
 
 public section
@@ -56,8 +61,8 @@ variable (A B C : Type*) [CommRing A]
   [CommRing B] [TopologicalSpace B] [IsTopologicalRing B] [IsAdicRing B] [Algebra A B]
   [CommRing C] [TopologicalSpace C] [IsTopologicalRing C] [IsAdicRing C] [Algebra A C]
 
-/-- The quotient of `B ⊗[A] C` by `I_B ⊗ 1 + 1 ⊗ I_C` is noetherian when `C` is noetherian and
-`B ⧸ I_B` is a finitely generated `A`-algebra. -/
+/-- The quotient of $`B \otimes_{A} C` by $`I_B \otimes 1 + 1 \otimes I_C` is noetherian when
+{lean}`C` is noetherian and $`B / I_B` is a finitely generated {lean}`A`-algebra. -/
 theorem isNoetherianRing_quotient_tensorIdeal [IsNoetherianRing C]
     [Algebra.FiniteType A (B ⧸ IsAdicRing.ideal B)] :
     IsNoetherianRing (B ⊗[A] C ⧸ tensorIdeal A B C) := by
@@ -76,8 +81,8 @@ theorem isNoetherianRing_quotient_tensorIdeal [IsNoetherianRing C]
   exact isNoetherianRing_of_surjective _ _ ((Ideal.Quotient.factor hle).comp e.toRingHom)
     ((Ideal.Quotient.factor_surjective hle).comp e.surjective)
 
-/-- **Noetherianity of the completed tensor product.** If `C` is noetherian and `B ⧸ I_B` is a
-finitely generated `A`-algebra, then `B ⊗̂_A C` is noetherian. -/
+/-- *Noetherianity of the completed tensor product.* If {lean}`C` is noetherian and $`B / I_B` is a
+finitely generated {lean}`A`-algebra, then $`B \hat{\otimes}_{A} C` is noetherian. -/
 theorem isNoetherianRing_of_finiteType [IsNoetherianRing C]
     [Algebra.FiniteType A (B ⧸ IsAdicRing.ideal B)] :
     IsNoetherianRing (CompletedTensorProduct A B C) :=
@@ -86,10 +91,11 @@ theorem isNoetherianRing_of_finiteType [IsNoetherianRing C]
 
 variable {A} [TopologicalSpace A] [NonarchimedeanRing A]
 
-/-- **Noetherianity of the completed tensor product** (EGA I, Ch. I, 10.13.5). Let `A` carry the
-`I`-adic topology for a finitely generated ideal `I`. If `B` is strictly topologically of finite
-type over `A`, that is, an open quotient of some `A⟨X₁, …, Xₖ⟩`, and `C` is noetherian, then
-`B ⊗̂_A C` is noetherian. Neither `A` nor `B` needs to be noetherian here. -/
+/-- *Noetherianity of the completed tensor product* (EGA I, Ch. I, 10.13.5). Let {lean}`A` carry the
+{lean}`I`-adic topology for a finitely generated ideal {lean}`I`. If {lean}`B` is strictly
+topologically of finite type over {lean}`A`, that is, an open quotient of some
+$`A\langle X_1, \ldots, X_k\rangle`, and {lean}`C` is noetherian, then $`B \hat{\otimes}_{A} C` is
+noetherian. Neither {lean}`A` nor {lean}`B` needs to be noetherian here. -/
 theorem isNoetherianRing [IsNoetherianRing C] {I : Ideal A} (hI : IsAdic I) (hfg : I.FG)
     (hB : Huber.IsStrictlyTopologicallyFiniteType (algebraMap A B)) :
     IsNoetherianRing (CompletedTensorProduct A B C) := by

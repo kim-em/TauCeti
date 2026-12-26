@@ -13,24 +13,27 @@ public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Nullstellensatz
 import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 import Mathlib.RingTheory.Ideal.GoingUp
 import TauCeti.RingTheory.Spectrum.Maximal.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maximal ideals of affinoid algebras
 
-The residue field at every maximal ideal of an affinoid algebra over a complete ultrametric
-field is finite over the ground field. Consequently, an algebra map into an affinoid algebra
-contracts maximal ideals to maximal ideals, even when its source is not affinoid. This gives the
-contravariant map on maximal spectra used for classical points of affinoid spaces, which is
-surjective for integral injective maps; so residue fields of an integral subalgebra of an affinoid
-algebra are finite over the ground field as well. Every affinoid
-algebra is moreover a Jacobson ring, so its maximal ideals, the classical points, determine every
-radical ideal: each prime ideal is the intersection of the maximal ideals containing it. In
-particular, `Sp A` is Zariski connected if and only if `A` is nontrivial and has only trivial
-idempotents (`TauCeti.IsAffinoidAlgebra.connectedSpace_maximalSpectrum_iff_idempotent`).
+The residue field at every maximal ideal of an affinoid algebra over a complete ultrametric field is
+finite over the ground field. Consequently, an algebra map into an affinoid algebra contracts
+maximal ideals to maximal ideals, even when its source is not affinoid. This gives the contravariant
+map on maximal spectra used for classical points of affinoid spaces, which is surjective for
+integral injective maps; so residue fields of an integral subalgebra of an affinoid algebra are
+finite over the ground field as well. Every affinoid algebra is moreover a Jacobson ring, so its
+maximal ideals, the classical points, determine every radical ideal: each prime ideal is the
+intersection of the maximal ideals containing it. In particular, $`\operatorname{Sp}(A)` is Zariski
+connected if and only if $`A` is nontrivial and has only trivial idempotents
+({forward}`TauCeti.IsAffinoidAlgebra.connectedSpace_maximalSpectrum_iff_idempotent`).
 
 The residue-field finiteness is the affinoid form of the Tate-algebra Nullstellensatz proved in
-`TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Nullstellensatz`, and the Jacobson property descends
-from `TauCeti.MvPowerSeries.isJacobsonRing` along a presentation.
+{module}`TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Nullstellensatz`, and the Jacobson property
+descends from {name}`TauCeti.MvPowerSeries.isJacobsonRing` along a presentation.
 -/
 
 public section
@@ -52,7 +55,7 @@ theorem finite_quotient_of_isMaximal (hA : IsAffinoidAlgebra K A) (m : Ideal A)
   obtain ⟨n, π, hπ⟩ := (isAffinoidAlgebra_iff K A).mp hA
   exact _root_.TauCeti.MvPowerSeries.finite_quotient_of_surjective hπ m
 
-/-- **Affinoid algebras are Jacobson rings.** Every prime ideal of an affinoid algebra is the
+/-- *Affinoid algebras are Jacobson rings.* Every prime ideal of an affinoid algebra is the
 intersection of the maximal ideals containing it. -/
 theorem isJacobsonRing (hA : IsAffinoidAlgebra K A) : IsJacobsonRing A := by
   obtain ⟨n, π, hπ⟩ := (isAffinoidAlgebra_iff K A).mp hA
@@ -125,8 +128,8 @@ theorem maximalSpectrumComap_surjective (hB : IsAffinoidAlgebra K B) (f : A →�
   apply MaximalSpectrum.ext
   exact hmcomap
 
-/-- The residue field of a maximal ideal of `A` is finite over the ground field when `A` maps
-integrally and injectively into an affinoid algebra, since the ideal lies under a maximal ideal
+/-- The residue field of a maximal ideal of {lean}`A` is finite over the ground field when {lean}`A`
+maps integrally and injectively into an affinoid algebra, since the ideal lies under a maximal ideal
 of the affinoid algebra. The source algebra need not itself be affinoid. -/
 theorem finite_quotient_of_isIntegral (hB : IsAffinoidAlgebra K B) (f : A →ₐ[K] B)
     (hf : f.toRingHom.IsIntegral) (hfi : Function.Injective f) (m : Ideal A) [m.IsMaximal] :
@@ -137,9 +140,9 @@ theorem finite_quotient_of_isIntegral (hB : IsAffinoidAlgebra K B) (f : A →ₐ
   exact Module.Finite.of_injective (Ideal.quotientMapₐ y.asIdeal f le_rfl).toLinearMap
     Ideal.quotientMap_injective
 
-/-- **Zariski connectedness criterion for affinoid spectra.** The classical spectrum `Sp A` of an
-affinoid algebra is connected in the Zariski topology if and only if `A` is nontrivial and its only
-idempotents are `0` and `1`. -/
+/-- *Zariski connectedness criterion for affinoid spectra.* The classical spectrum
+$`\operatorname{Sp}(A)` of an affinoid algebra is connected in the Zariski topology if and only if
+{lean}`A` is nontrivial and its only idempotents are $`0` and $`1`. -/
 theorem connectedSpace_maximalSpectrum_iff_idempotent
     (hA : IsAffinoidAlgebra K A) :
     ConnectedSpace (MaximalSpectrum A) ↔

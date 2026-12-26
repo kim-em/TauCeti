@@ -10,6 +10,8 @@ import TauCeti.RepresentationTheory.PGroupInvariants
 import TauCeti.GroupTheory.Perm.FinThree.Basic
 import TauCeti.RepresentationTheory.Intertwining
 
+set_option doc.verso true
+
 /-!
 # Simple representations of S₃ in characteristic two
 
@@ -24,7 +26,7 @@ as the trivial line and the irreducible standard representation.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, Part III, §14.
+* J.-P. Serre, _Linear Representations of Finite Groups_, Part III, §14.
 -/
 
 public section

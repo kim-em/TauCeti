@@ -8,14 +8,16 @@ module
 public import TauCeti.RingTheory.AdicCompletion.DerivedComplete.Module
 import TauCeti.RingTheory.AdicCompletion.Basic
 
+set_option doc.verso true
+
 /-!
 # Bounded torsion in the completion of a derived complete module
 
-A derived `(r)`-complete module need not be separated. If the `r`-power torsion of its
-classical completion is bounded, however, the kernel of completion is `r`-divisible and
+A derived $`(r)`-complete module need not be separated. If the $`r`-power torsion of its
+classical completion is bounded, however, the kernel of completion is $`r`-divisible and
 therefore zero. This is the last step of Lue Pan, *On locally analytic vectors of the
 completed cohomology of modular curves*, Lemma 4.4.4. We give the argument for maps out of
-derived complete modules using `TauCeti.IsDerivedComplete.eq_bot_of_le_pointwise_smul`.
+derived complete modules using {name}`TauCeti.IsDerivedComplete.eq_bot_of_le_pointwise_smul`.
 -/
 
 public section
@@ -28,7 +30,7 @@ variable {R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M]
   [AddCommGroup N] [Module R N] {r : R} {k : ℕ}
 
 /-- A map from a derived complete module is injective if its kernel is contained in
-`r^(k+1) M` and the `r`-power torsion of its target stabilizes at exponent `k`. -/
+$`r^{k+1} M` and the {lean}`r`-power torsion of its target stabilizes at exponent {lean}`k`. -/
 theorem injective_of_ker_le_of_bounded_torsion {I : Ideal R} (hM : IsDerivedComplete I M)
     (hr : r ∈ I) (g : M →ₗ[R] N) (hg : g.ker ≤ r ^ (k + 1) • (⊤ : Submodule R M))
     (ht : ∀ x : N, r ^ (k + 1) • x = 0 → r ^ k • x = 0) : Function.Injective g := by
@@ -40,8 +42,8 @@ theorem injective_of_ker_le_of_bounded_torsion {I : Ideal R} (hM : IsDerivedComp
     ⟨r ^ k • y, by rw [LinearMap.mem_ker, map_smul]; exact ht _ hx,
       by rw [← mul_smul, pow_succ']⟩
 
-/-- A derived `(r)`-complete module is classically complete if its completion has bounded
-`r`-power torsion. There is no torsion hypothesis on the module itself. -/
+/-- A derived $`(r)`-complete module is classically complete if its completion has bounded
+{lean}`r`-power torsion. There is no torsion hypothesis on the module itself. -/
 theorem isAdicComplete_of_bounded_torsion (hM : IsDerivedComplete (Ideal.span {r}) M)
     (ht : ∀ x : AdicCompletion (Ideal.span {r}) M, r ^ (k + 1) • x = 0 → r ^ k • x = 0) :
     IsAdicComplete (Ideal.span {r}) M := by

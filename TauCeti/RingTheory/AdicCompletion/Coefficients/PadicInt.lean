@@ -10,15 +10,17 @@ public import TauCeti.RingTheory.AdicCompletion.Coefficients.Basic
 import TauCeti.NumberTheory.Padics.PadicInt.Basic
 import TauCeti.RingTheory.Regular.RegularSequence
 
+set_option doc.verso true
+
 /-!
 # The ℓ-adic integers as coefficients
 
-The principal ideal `(ℓ)` in `ℤ_[ℓ]` gives an adic coefficient pair for every prime `p ≠ ℓ`.
-At `p = ℓ` the unit condition rules out this pair.
+The principal ideal $`(\mathcal{l})` in $`\mathbb{Z}_{\mathcal{l}}` gives an adic coefficient pair
+for every prime $`p \ne \mathcal{l}`. At $`p = \mathcal{l}` the unit condition rules out this pair.
 
 ## References
 
-* P. Scholze, *Étale cohomology of diamonds*, §26, pp. 161–162.
+* P. Scholze, _Étale cohomology of diamonds_, §26, pp. 161–162.
 -/
 
 public section
@@ -27,7 +29,7 @@ namespace TauCeti
 
 variable {p : ℕ}
 
-/-- The ℓ-adic integers with ideal `(ℓ)` are coefficients exactly away from ℓ. -/
+/-- The ℓ-adic integers with ideal $`(\mathcal{l})` are coefficients exactly away from ℓ. -/
 @[simp]
 theorem isAdicCoefficientPair_padicInt_span_singleton_iff {ℓ : ℕ} [Fact ℓ.Prime] :
     IsAdicCoefficientPair p (Ideal.span {(ℓ : ℤ_[ℓ])}) ↔ ℓ.Coprime p := by

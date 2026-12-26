@@ -7,29 +7,33 @@ module
 
 public import Mathlib.LinearAlgebra.PiTensorProduct.Basic
 public import Mathlib.RepresentationTheory.Intertwining
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor products of families of representations
 
-A family of representations `ρ i` of one monoid `G` on modules `M i` gives a representation of
-`G` on the indexed tensor product `⨂[R] i, M i`, in which every element acts factorwise:
+A family of representations $`\rho i` of one monoid $`G` on modules $`M i` gives a representation of
+$`G` on the indexed tensor product $`\bigotimes[R] i, M i`, in which every element acts factorwise:
 
-```text
+```
 g • (⨂ₜ i, m i) = ⨂ₜ i, ρ i g (m i).
 ```
 
-This is the indexed analogue of Mathlib's binary `Representation.tprod`. It is the form in which
-the restriction of a tensor-induced representation splits over double cosets: each double coset
-contributes one factor, and the subgroup acts on all factors at once.
+This is the indexed analogue of Mathlib's binary {name}`Representation.tprod`. It is the form in
+which the restriction of a tensor-induced representation splits over double cosets: each double
+coset contributes one factor, and the subgroup acts on all factors at once.
 
-A family of intertwining maps `f i : ρ i → τ i` tensors to an intertwining map between the
-tensor products, applying `f i` in the `i`-th factor; this is functorial in the family.
+A family of intertwining maps $`f i : \rho i \to \tau i` tensors to an intertwining map between the
+tensor products, applying $`f i` in the $`i`-th factor; this is functorial in the family.
 
 ## Main definitions
 
-* `Representation.piTensorProduct`: the factorwise representation on an indexed tensor product.
-* `Representation.IntertwiningMap.piTensorProduct`: the factorwise tensor product of a family of
-  intertwining maps.
+* {forward}`Representation.piTensorProduct`: the factorwise representation on an indexed tensor
+  product.
+* {forward}`Representation.IntertwiningMap.piTensorProduct`: the factorwise tensor product of a
+  family of intertwining maps.
 -/
 
 public section
@@ -43,8 +47,8 @@ universe u v w x y z
 variable {R : Type u} {G : Type v} {ι : Type w} {M : ι → Type x}
   [CommSemiring R] [Monoid G] [∀ i, AddCommMonoid (M i)] [∀ i, Module R (M i)]
 
-/-- The tensor product of a family of representations of `G`: an element of `G` acts on
-`⨂[R] i, M i` by acting in every tensor factor. -/
+/-- The tensor product of a family of representations of {lean}`G`: an element of {lean}`G` acts on
+{lean}`⨂[R] i, M i` by acting in every tensor factor. -/
 noncomputable def piTensorProduct (ρ : ∀ i, Representation R G (M i)) :
     Representation R G (⨂[R] i, M i) :=
   PiTensorProduct.mapMonoidHom.comp (MonoidHom.pi ρ)

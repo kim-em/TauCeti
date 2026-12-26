@@ -8,6 +8,8 @@ module
 public import Mathlib.RingTheory.AdicCompletion.Algebra
 public import TauCeti.RingTheory.MvPowerSeries.Ideal.LocalOrder
 
+set_option doc.verso true
+
 /-!
 # Ideal order and completion
 
@@ -95,7 +97,7 @@ theorem localOrder_span_singleton_eq_order_of_completion_equiv (f : R)
   simp [Ideal.map_span]
 
 /-- In a chosen formal chart of the completion, the local order of a generated ideal is the
-infimum of its generators' expansion orders. This includes an empty family, with infimum `∞`.
+infimum of its generators' expansion orders. This includes an empty family, with infimum $`\infty`.
 No finiteness hypothesis on the generating family is needed. -/
 theorem localOrder_span_range_eq_iInf_order_of_completion_equiv {ι : Type*} (f : ι → R)
     (e : AdicCompletion (maximalIdeal R) R ≃+* MvPowerSeries σ k) :

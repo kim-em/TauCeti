@@ -11,75 +11,87 @@ public import TauCeti.RepresentationTheory.Symmetric.Stable.FrobeniusCharacteris
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.MultiplicativeBasis
 import TauCeti.GroupTheory.DoubleCoset.Orbits
 import TauCeti.GroupTheory.GroupAction.DomAct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cycle index of a permutation group
 
-Let `G` be a subgroup of `Sₙ = Equiv.Perm (Fin n)`. For a partition `μ` of `n` let `o_μ` be the
-number of orbits of the Young subgroup `S_μ` (`TauCeti.youngSubgroup μ`) on the cosets `Sₙ ⧸ G`.
-The **cycle index** of `G` is the symmetric function of degree `n`
+Let $`G` be a subgroup of {forward_lean}`Sₙ = Equiv.Perm (Fin n)`. For a partition $`\mu` of $`n`
+let $`o_{\mu}` be the number of orbits of the Young subgroup $`S_{\mu}`
+({forward_lean}`TauCeti.youngSubgroup μ`) on the cosets $`S_n / G`. The *cycle index* of $`G` is the
+symmetric function of degree $`n`
 
-`Z_G = ∑_{μ ⊢ n} o_μ m_μ`,
+$`Z_G = \sum_{\mu \vdash n} o_{\mu} m_{\mu}`,
 
-`TauCeti.cycleIndex R G`, defined over every commutative semiring `R`; changing the coefficients
-carries `Z_G` over one ring to `Z_G` over the other.
+{forward}`TauCeti.cycleIndex` applied to $`R` and $`G`, defined over every commutative semiring
+$`R`; changing the coefficients carries $`Z_G` over one ring to $`Z_G` over the other.
 
-**Burnside's formula.** `|G| • Z_G = ∑_{g ∈ G} p_{cyc(g)}`, where `cyc(g)` is the cycle type of
-`g`, fixed points included, as a partition of `n`. It holds over every commutative semiring. The
-coordinate of `p_{cyc(g)}` at `m_μ` is the number of cosets in `Sₙ ⧸ S_μ` fixed by `g`
-(`TauCeti.coeff_psumPart_eq_card_fixedPoints`), and the number of orbits of `G` on `Sₙ ⧸ S_μ` is
-`o_μ`, both counting the double cosets of `S_μ` and `G`
-(`TauCeti.orbitRelQuotientEquivOrbitRelQuotient`).
+*Burnside's formula.* $`|G| \cdot Z_G = \sum_{g \in G} p_{\operatorname{cyc}(g)}`, where
+$`\operatorname{cyc}(g)` is the cycle type of $`g`, fixed points included, as a partition of $`n`.
+It holds over every commutative semiring. The coordinate of $`p_{\operatorname{cyc}(g)}` at
+$`m_{\mu}` is the number of cosets in $`S_n / S_{\mu}` fixed by $`g`
+({name}`TauCeti.coeff_psumPart_eq_card_fixedPoints`), and the number of orbits of $`G` on
+$`S_n / S_{\mu}` is $`o_{\mu}`, both counting the double cosets of $`S_{\mu}` and $`G`
+({name}`TauCeti.orbitRelQuotientEquivOrbitRelQuotient`).
 
-**Pólya's theorem.** Let `G` act on the colourings `c : Fin n → Fin d` by precomposition, through
-`Gᵈᵐᵃ` (`DomMulAct`). In `d` variables the cycle index is the sum of the monomials
-`∏_i x_{c(i)}` over a set of representatives `c` of the orbits. So its value at any
-`x : Fin d → A` is `∑_c ∏_i x_{c(i)}`, and its value at `x = 1` is the number of orbits. This is
-Burnside's formula read through the expansion of `p_{cyc(g)}` as the generating function of the
-colourings fixed by `g` (`TauCeti.sum_psumPart_partition_eq_natCard_nsmul_sum_quotient`).
+*Pólya's theorem.* Let $`G` act on the colourings $`c` of type {forward_lean}`Fin n → Fin d` by
+precomposition, through $`G^{dma}` ({name}`DomMulAct`). In $`d` variables the cycle index is the sum
+of the monomials $`\prod_i x_{c(i)}` over a set of representatives $`c` of the orbits. So its value
+at any $`x` of type {forward_lean}`Fin d → A` is $`\sum_c \prod_i x_{c(i)}`, and its value at
+$`x = 1` is the number of orbits. This is Burnside's formula read through the expansion of
+$`p_{\operatorname{cyc}(g)}` as the generating function of the colourings fixed by $`g`
+({name}`TauCeti.sum_psumPart_partition_eq_natCard_nsmul_sum_quotient`).
 
-**Transitive permutation characters.** Over `ℂ` the cycle index is the Frobenius characteristic of
-the permutation character of `Sₙ` on the cosets `Sₙ ⧸ G`. More generally, for a finite `Sₙ`-set
-`Y` on which `Sₙ` acts transitively, the Frobenius characteristic of the permutation character of
-`Y` is the cycle index of the stabilizer of any point of `Y`, since `Y` is the coset space of that
-stabilizer.
+*Transitive permutation characters.* Over $`\mathbb{C}` the cycle index is the Frobenius
+characteristic of the permutation character of $`S_n` on the cosets $`S_n / G`. More generally, for
+a finite $`S_n`-set $`Y` on which $`S_n` acts transitively, the Frobenius characteristic of the
+permutation character of $`Y` is the cycle index of the stabilizer of any point of $`Y`, since $`Y`
+is the coset space of that stabilizer.
 
 ## Main definitions
 
-* `TauCeti.cycleIndex R G`: the cycle index `Z_G = ∑_μ o_μ m_μ` of a permutation group `G`.
+* {forward}`TauCeti.cycleIndex` applied to $`R` and $`G`: the cycle index
+  $`Z_G = \sum_{\mu} o_{\mu} m_{\mu}` of a permutation group $`G`.
 
 ## Main results
 
-* `TauCeti.stableMsymmBasis_repr_cycleIndex`: the monomial coordinates of `Z_G` are the orbit
-  counts `o_μ`.
-* `TauCeti.stableSymmetricMap_cycleIndex`: changing the coefficients preserves the cycle index.
-* `TauCeti.natCard_smul_cycleIndex`: **Burnside's formula** `|G| • Z_G = ∑_{g ∈ G} p_{cyc(g)}`.
-* `TauCeti.coe_stableSymmetricProj_cycleIndex_eq_sum_orbits`: in `d` variables, `Z_G` is the sum
-  over the orbits of `G` on the colourings `Fin n → Fin d` of the monomial of one colouring in each
-  orbit.
-* `TauCeti.aeval_stableSymmetricProj_cycleIndex`: **Pólya's theorem**, the value of `Z_G` at
-  `x : Fin d → A` is `∑_c ∏_i x_{c(i)}` over any set of representatives `c` of the orbits.
-* `TauCeti.natCard_orbitRel_quotient_eq_eval_one`: the number of orbits of `G` on the colourings
-  `Fin n → Fin d` is the value of `Z_G` at `d` variables equal to `1`.
-* `TauCeti.stableFrobeniusCharacteristic_ofMulAction_eq_cycleIndex`: the Frobenius characteristic
-  of the permutation character of a transitive finite `Sₙ`-set is the cycle index of a point
-  stabilizer; in particular (`TauCeti.stableFrobeniusCharacteristic_ofMulAction_quotient`) the
-  cycle index of `G` is the characteristic of the permutation character on `Sₙ ⧸ G`.
-* `TauCeti.cycleIndex_bot`, `TauCeti.cycleIndex_top`: the cycle index of the trivial group is
-  `p_{(1ⁿ)} = p_1ⁿ`, and that of the whole group `Sₙ` is `h_n`.
+* {forward}`TauCeti.stableMsymmBasis_repr_cycleIndex`: the monomial coordinates of $`Z_G` are the
+  orbit counts $`o_{\mu}`.
+* {forward}`TauCeti.stableSymmetricMap_cycleIndex`: changing the coefficients preserves the cycle
+  index.
+* {forward}`TauCeti.natCard_smul_cycleIndex`: *Burnside's formula*
+  $`|G| \cdot Z_G = \sum_{g \in G} p_{\operatorname{cyc}(g)}`.
+* {forward}`TauCeti.coe_stableSymmetricProj_cycleIndex_eq_sum_orbits`: in $`d` variables, $`Z_G` is
+  the sum over the orbits of $`G` on the colourings {forward_lean}`Fin n → Fin d` of the monomial of
+  one colouring in each orbit.
+* {forward}`TauCeti.aeval_stableSymmetricProj_cycleIndex`: *Pólya's theorem*, the value of $`Z_G` at
+  $`x` of type {forward_lean}`Fin d → A` is $`\sum_c \prod_i x_{c(i)}` over any set of
+  representatives $`c` of the orbits.
+* {forward}`TauCeti.natCard_orbitRel_quotient_eq_eval_one`: the number of orbits of $`G` on the
+  colourings {forward_lean}`Fin n → Fin d` is the value of $`Z_G` at $`d` variables equal to $`1`.
+* {forward}`TauCeti.stableFrobeniusCharacteristic_ofMulAction_eq_cycleIndex`: the Frobenius
+  characteristic of the permutation character of a transitive finite $`S_n`-set is the cycle index
+  of a point stabilizer; in particular
+  ({forward}`TauCeti.stableFrobeniusCharacteristic_ofMulAction_quotient`) the cycle index of $`G` is
+  the characteristic of the permutation character on $`S_n / G`.
+* {forward}`TauCeti.cycleIndex_bot`, {forward}`TauCeti.cycleIndex_top`: the cycle index of the
+  trivial group is $`p_{(1^n)} = p_1^n`, and that of the whole group $`S_n` is $`h_n`.
 
 ## Implementation notes
 
-The cycle type of `g` is the partition of `n` indexing its conjugacy class,
-`(TauCeti.partitionEquivConjClasses n).symm (ConjClasses.mk g)`, whose parts are those of
-Mathlib's `Equiv.Perm.partition g` (`TauCeti.parts_partitionEquivConjClasses_symm_mk`); Mathlib's
-partition is one of `Fintype.card (Fin n)` rather than of `n`.
+The cycle type of $`g` is the partition of $`n` indexing its conjugacy class,
+{forward_lean}`(TauCeti.partitionEquivConjClasses n).symm (ConjClasses.mk g)`, whose parts are those
+of Mathlib's {name}`Equiv.Perm.partition` of $`g`
+({name}`TauCeti.parts_partitionEquivConjClasses_symm_mk`); Mathlib's partition is one of
+{forward_lean}`Fintype.card (Fin n)` rather than of $`n`.
 
 ## References
 
-* [I. G. Macdonald, *Symmetric Functions and Hall Polynomials*][macdonald1995], Chapter I,
+* {cite "macdonald1995"}[I. G. Macdonald, _Symmetric Functions and Hall Polynomials_], Chapter I,
   Section 7, for the cycle index of a permutation group.
-* R. P. Stanley, *Enumerative Combinatorics, Vol. 2*, §7.24, for the cycle index and Pólya's
+* R. P. Stanley, _Enumerative Combinatorics, Vol. 2_, §7.24, for the cycle index and Pólya's
   theorem.
 -/
 
@@ -92,17 +104,17 @@ open Equiv Finset _root_.MulAction MvPolynomial
 variable {R : Type*} [CommSemiring R] {n : ℕ}
 
 variable (R) in
-/-- **The cycle index** `Z_G` of a group `G` of permutations of `Fin n`: the symmetric function
-`∑_μ o_μ m_μ` of degree `n`, where `o_μ` is the number of orbits of the Young subgroup of `μ` on
-the cosets `Sₙ ⧸ G`. -/
+/-- *The cycle index* $`Z_G` of a group {lean}`G` of permutations of {lean}`Fin n`: the symmetric
+function $`\sum_{\mu} o_{\mu} m_{\mu}` of degree {lean}`n`, where $`o_{\mu}` is the number of orbits
+of the Young subgroup of $`\mu` on the cosets $`S_n / G`. -/
 noncomputable def cycleIndex (G : Subgroup (Perm (Fin n))) : stableSymmetricSubmodule R n :=
   ∑ μ : n.Partition,
     Nat.card (orbitRel.Quotient (youngSubgroup μ) (Perm (Fin n) ⧸ G)) • stableMsymm R μ
 
 variable (G : Subgroup (Perm (Fin n)))
 
-/-- In `d` variables the cycle index is `∑_μ o_μ m_μ`, a combination of the monomial symmetric
-polynomials. -/
+/-- In {lean}`d` variables the cycle index is $`\sum_{\mu} o_{\mu} m_{\mu}`, a combination of the
+monomial symmetric polynomials. -/
 theorem coe_stableSymmetricProj_cycleIndex (d : ℕ) :
     (stableSymmetricProj R n d (cycleIndex R G) : MvPolynomial (Fin d) R) =
       ∑ μ : n.Partition,
@@ -110,23 +122,24 @@ theorem coe_stableSymmetricProj_cycleIndex (d : ℕ) :
           msymm (Fin d) R μ := by
   simp [cycleIndex]
 
-/-- **Changing the coefficients preserves the cycle index.** -/
+/-- *Changing the coefficients preserves the cycle index.* -/
 @[simp]
 theorem stableSymmetricMap_cycleIndex {S : Type*} [CommSemiring S] (f : R →+* S) :
     stableSymmetricMap f n (cycleIndex R G) = cycleIndex S G := by
   simp [cycleIndex]
 
-/-- **The monomial coordinates of the cycle index are orbit counts**: the coordinate of `Z_G` at
-`m_μ` is the number of orbits of the Young subgroup of `μ` on `Sₙ ⧸ G`. -/
+/-- *The monomial coordinates of the cycle index are orbit counts*: the coordinate of $`Z_G` at
+$`m_{\mu}` is the number of orbits of the Young subgroup of {lean}`μ` on $`S_n / G`. -/
 @[simp]
 theorem stableMsymmBasis_repr_cycleIndex {R : Type*} [CommRing R] (μ : n.Partition) :
     (stableMsymmBasis R n).repr (cycleIndex R G) μ =
       Nat.card (orbitRel.Quotient (youngSubgroup μ) (Perm (Fin n) ⧸ G)) := by
   simp [cycleIndex, Finsupp.single_apply]
 
-/-- **Burnside's formula for the cycle index**: `|G| • Z_G = ∑_{g ∈ G} p_{cyc(g)}`, where the
-partition `cyc(g)` of `n` is the cycle type of `g`, fixed points included. It holds over every
-commutative semiring. -/
+/-- *Burnside's formula for the cycle index*:
+$`|G| \cdot Z_G = \sum_{g \in G} p_{\operatorname{cyc}(g)}`, where the partition
+$`\operatorname{cyc}(g)` of {lean}`n` is the cycle type of $`g`, fixed points included. It holds
+over every commutative semiring. -/
 theorem natCard_smul_cycleIndex [Fintype G] :
     Nat.card G • cycleIndex R G =
       ∑ g : G, stablePsumPart R
@@ -161,9 +174,9 @@ theorem natCard_smul_cycleIndex [Fintype G] :
     -- The coefficient formula decides equality of letters classically.
     convert hB _
 
-/-- **The cycle index in `d` variables is the orbit sum of the colourings**: it is the sum, over
-the orbits of `G` on the colourings `c : Fin n → Fin d`, of the monomial `∏_i x_{c(i)}` of one
-colouring in each orbit. -/
+/-- *The cycle index in {lean}`d` variables is the orbit sum of the colourings*: it is the sum, over
+the orbits of {lean}`G` on the colourings $`c : \operatorname{Fin}(n) \to \operatorname{Fin}(d)`, of
+the monomial $`\prod_i x_{c(i)}` of one colouring in each orbit. -/
 theorem coe_stableSymmetricProj_cycleIndex_eq_sum_orbits (d : ℕ)
     [Fintype (orbitRel.Quotient Gᵈᵐᵃ (Fin n → Fin d))] :
     (stableSymmetricProj R n d (cycleIndex R G) : MvPolynomial (Fin d) R) =
@@ -185,9 +198,9 @@ theorem coe_stableSymmetricProj_cycleIndex_eq_sum_orbits (d : ℕ)
     coe_stableSymmetricProj_stableSymmetricMap, hℕ]
   simp
 
-/-- **Pólya's theorem.** For `x : Fin d → A`, the value of the cycle index of `G` in `d` variables
-is `∑_c ∏_i x_{c(i)}`, the sum over a set of representatives `c` of the orbits of `G` on the
-colourings `Fin n → Fin d`. -/
+/-- *Pólya's theorem.* For {lean}`x : Fin d → A`, the value of the cycle index of {lean}`G` in
+{lean}`d` variables is $`\sum_c \prod_i x_{c(i)}`, the sum over a set of representatives $`c` of the
+orbits of {lean}`G` on the colourings {lean}`Fin n → Fin d`. -/
 theorem aeval_stableSymmetricProj_cycleIndex {A : Type*} [CommSemiring A] [Algebra R A] {d : ℕ}
     [Fintype (orbitRel.Quotient Gᵈᵐᵃ (Fin n → Fin d))] (x : Fin d → A)
     (r : orbitRel.Quotient Gᵈᵐᵃ (Fin n → Fin d) → Fin n → Fin d)
@@ -202,8 +215,8 @@ theorem aeval_stableSymmetricProj_cycleIndex {A : Type*} [CommSemiring A] [Algeb
   rw [← hc, DomMulAct.prod_smul_apply, map_prod]
   simp
 
-/-- **Counting orbits by the cycle index**: the number of orbits of `G` on the colourings
-`Fin n → Fin d` is the value of `Z_G` at `d` variables equal to `1`. -/
+/-- *Counting orbits by the cycle index*: the number of orbits of {lean}`G` on the colourings
+{lean}`Fin n → Fin d` is the value of $`Z_G` at {lean}`d` variables equal to $`1`. -/
 theorem natCard_orbitRel_quotient_eq_eval_one (d : ℕ) :
     (Nat.card (orbitRel.Quotient Gᵈᵐᵃ (Fin n → Fin d)) : R) =
       eval 1 (stableSymmetricProj R n d (cycleIndex R G) : MvPolynomial (Fin d) R) := by
@@ -211,9 +224,10 @@ theorem natCard_orbitRel_quotient_eq_eval_one (d : ℕ) :
   rw [coe_stableSymmetricProj_cycleIndex_eq_sum_orbits, Nat.card_eq_fintype_card]
   simp
 
-/-- **The characteristic of a transitive permutation character is the cycle index of a point
-stabilizer.** For a finite set `Y` on which `Sₙ` acts transitively and `y : Y`, the Frobenius
-characteristic of the permutation character of `Y` is the cycle index of the stabilizer of `y`. -/
+/-- *The characteristic of a transitive permutation character is the cycle index of a point
+stabilizer.* For a finite set {lean}`Y` on which $`S_n` acts transitively and $`y : Y`, the
+Frobenius characteristic of the permutation character of {lean}`Y` is the cycle index of the
+stabilizer of {lean}`y`. -/
 theorem stableFrobeniusCharacteristic_ofMulAction_eq_cycleIndex (Y : Type*)
     [MulAction (Perm (Fin n)) Y] [IsPretransitive (Perm (Fin n)) Y] [Finite Y] (y : Y) :
     stableFrobeniusCharacteristic n
@@ -236,9 +250,9 @@ theorem stableFrobeniusCharacteristic_ofMulAction_eq_cycleIndex (Y : Type*)
   rw [Subgroup.smul_def, Subgroup.smul_def, ← ofQuotientStabilizer_smul]
   exact (injective_ofQuotientStabilizer _ y).eq_iff.symm
 
-/-- **The cycle index is the characteristic of a permutation character**: over `ℂ`, the cycle index
-of `G` is the Frobenius characteristic of the permutation character of `Sₙ` on the cosets
-`Sₙ ⧸ G`. -/
+/-- *The cycle index is the characteristic of a permutation character*: over $`\mathbb{C}`, the
+cycle index of {lean}`G` is the Frobenius characteristic of the permutation character of $`S_n` on
+the cosets $`S_n / G`. -/
 theorem stableFrobeniusCharacteristic_ofMulAction_quotient :
     stableFrobeniusCharacteristic n (ClassFunction.ofCharacter
         (Representation.ofMulAction ℂ (Perm (Fin n)) (Perm (Fin n) ⧸ G))) =
@@ -246,7 +260,7 @@ theorem stableFrobeniusCharacteristic_ofMulAction_quotient :
   rw [stableFrobeniusCharacteristic_ofMulAction_eq_cycleIndex _ ((1 : Perm (Fin n)) : _ ⧸ G),
     stabilizer_quotient]
 
-/-- **The cycle index of the trivial group** is the power-sum product `p_{(1ⁿ)} = p_1ⁿ`. -/
+/-- *The cycle index of the trivial group* is the power-sum product $`p_{(1^n)} = p_1^n`. -/
 @[simp]
 theorem cycleIndex_bot :
     cycleIndex R (⊥ : Subgroup (Perm (Fin n))) = stablePsumPart R (Nat.Partition.ones n) := by
@@ -260,8 +274,8 @@ theorem cycleIndex_bot :
   rw [parts_partitionEquivConjClasses_symm_mk, Nat.Partition.ones_parts, Perm.parts_partition]
   simp
 
-/-- **The cycle index of the whole symmetric group** is the complete homogeneous symmetric
-function `h_n`: each Young subgroup has one orbit on the single coset `Sₙ ⧸ Sₙ`. -/
+/-- *The cycle index of the whole symmetric group* is the complete homogeneous symmetric
+function $`h_n`: each Young subgroup has one orbit on the single coset $`S_n / S_n`. -/
 @[simp]
 theorem cycleIndex_top : cycleIndex R (⊤ : Subgroup (Perm (Fin n))) = stableHsymm R n := by
   rw [stableHsymm_eq_sum_stableMsymm, cycleIndex]

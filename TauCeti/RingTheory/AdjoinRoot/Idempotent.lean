@@ -10,29 +10,34 @@ import TauCeti.Algebra.Polynomial.AlgebraMap
 import TauCeti.Algebra.Polynomial.Derivative
 import TauCeti.RingTheory.Idempotents.Nakayama
 import TauCeti.RingTheory.Idempotents.Projective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Simple roots modulo an ideal and idempotents of `R[X]/(f)`
+# Simple roots modulo an ideal and idempotents of $`R[X]/(f)`
 
-Let `I` be an ideal of `R` and `f` a polynomial over `R`. A simple root `a₀` of `f` modulo `I`
-gives an element of `R[X]/(f)` that is idempotent modulo `I` and cuts out the factor
-`R[X]/(X - a₀)`. Conversely, if `f` is monic and `I` lies in the Jacobson radical, an idempotent
-of `R[X]/(f)` cutting out such a factor modulo `I` yields a root `a ≡ a₀` of `f`. These are the
-two halves of the passage from lifting idempotents of finite algebras to lifting simple roots.
+Let $`I` be an ideal of $`R` and $`f` a polynomial over $`R`. A simple root $`a_0` of $`f` modulo
+$`I` gives an element of $`R[X]/(f)` that is idempotent modulo $`I` and cuts out the factor
+$`R[X]/(X - a_0)`. Conversely, if $`f` is monic and $`I` lies in the Jacobson radical, an idempotent
+of $`R[X]/(f)` cutting out such a factor modulo $`I` yields a root $`a \equiv a_0` of $`f`. These
+are the two halves of the passage from lifting idempotents of finite algebras to lifting simple
+roots.
 
 ## Main results
 
-* `TauCeti.exists_mul_self_sub_mem_of_isUnit_eval_derivative`: a simple root `a₀` of `f` modulo
-  `I` gives an element `γ` of `R[X]/(f)`, idempotent modulo `I`, with `(X - a₀) γ ≡ 0` and
-  `r γ ≡ 0` modulo `I` only for `r ∈ I`.
-* `Polynomial.Monic.exists_isRoot_of_isIdempotentElem`: for monic `f` and `I` in the Jacobson
-  radical, an idempotent `e` of `R[X]/(f)` with these properties gives a root `a ≡ a₀` of `f`.
+* {forward}`TauCeti.exists_mul_self_sub_mem_of_isUnit_eval_derivative`: a simple root $`a_0` of $`f`
+  modulo $`I` gives an element $`\gamma` of $`R[X]/(f)`, idempotent modulo $`I`, with
+  $`(X - a_0) \gamma \equiv 0` and $`r \gamma \equiv 0` modulo $`I` only for $`r \in I`.
+* {forward}`Polynomial.Monic.exists_isRoot_of_isIdempotentElem`: for monic $`f` and $`I` in the
+  Jacobson radical, an idempotent $`e` of $`R[X]/(f)` with these properties gives a root
+  $`a \equiv a_0` of $`f`.
 
 ## Implementation notes
 
-For the root: Nakayama's lemma gives `e R[X]/(f) = R e`, so `X e = a e` for some `a : R`. The
-`R`-module `R e` is projective, being a direct summand of the free module `R[X]/(f)`, and this
-forces it to be free on `e`, so `f(a) e = f(X) e = 0` gives `f(a) = 0`.
+For the root: Nakayama's lemma gives $`e \, R[X]/(f) = R e`, so $`X e = a e` for some $`a : R`. The
+$`R`-module $`R e` is projective, being a direct summand of the free module $`R[X]/(f)`, and this
+forces it to be free on $`e`, so $`f(a) e = f(X) e = 0` gives $`f(a) = 0`.
 
 ## References
 
@@ -48,9 +53,10 @@ variable {R : Type*} [CommRing R]
 
 namespace TauCeti
 
-/-- Let `a₀` be a simple root modulo `I` of `f`. Then `R[X]/(f)` has an element `γ` that is
-idempotent modulo `I`, with `(X - a₀) γ ≡ 0` modulo `I`, such that `r γ ≡ 0` modulo `I` only for
-`r ∈ I`: with `f = (X - a₀) q + f(a₀)` and `u f'(a₀) ≡ 1`, take `γ = u q(X)`. -/
+/-- Let {lean}`a₀` be a simple root modulo {lean}`I` of {lean}`f`. Then $`R[X]/(f)` has an element
+$`\gamma` that is idempotent modulo {lean}`I`, with $`(X - a_0) \gamma \equiv 0` modulo {lean}`I`,
+such that $`r \gamma \equiv 0` modulo {lean}`I` only for $`r \in I`: with
+$`f = (X - a_0) q + f(a_0)` and $`u f'(a_0) \equiv 1`, take $`\gamma = u q(X)`. -/
 theorem exists_mul_self_sub_mem_of_isUnit_eval_derivative {I : Ideal R} {f : R[X]}
     {a₀ : R} (hfa₀ : f.eval a₀ ∈ I)
     (hunit : IsUnit (Ideal.Quotient.mk I (f.derivative.eval a₀))) :
@@ -109,10 +115,11 @@ end TauCeti
 
 namespace Polynomial.Monic
 
-/-- Let `I` lie in the Jacobson radical of `R`, let `f` be monic and let `e` be an idempotent of
-`R[X]/(f)` with `(X - a₀) e ≡ 0` modulo `I`, such that `r e ≡ 0` modulo `I` only for `r ∈ I`.
-Then `f` has a root `a ≡ a₀` modulo `I`: Nakayama's lemma gives `e R[X]/(f) = R e`, so
-`X e = a e`, and `R e` is free on `e`. -/
+/-- Let {lean}`I` lie in the Jacobson radical of {lean}`R`, let {lean}`f` be monic and let {lean}`e`
+be an idempotent of $`R[X]/(f)` with $`(X - a_0) e \equiv 0` modulo {lean}`I`, such that
+$`r e \equiv 0` modulo {lean}`I` only for $`r \in I`. Then {lean}`f` has a root $`a \equiv a_0`
+modulo {lean}`I`: Nakayama's lemma gives $`e \, R[X]/(f) = R e`, so $`X e = a e`, and $`R e` is free
+on {lean}`e`. -/
 theorem exists_isRoot_of_isIdempotentElem {I : Ideal R} {f : R[X]} (hf : f.Monic)
     (hjac : I ≤ Ring.jacobson R) {a₀ : R} {e : AdjoinRoot f} (he : IsIdempotentElem e)
     (hxe : (AdjoinRoot.root f - algebraMap R _ a₀) * e ∈ I.map (algebraMap R (AdjoinRoot f)))

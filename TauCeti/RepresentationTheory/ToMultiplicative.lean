@@ -6,13 +6,16 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.RepresentationTheory.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Representations as multiplicative automorphisms
 
-`Representation.toMulAut` views a representation of a group on a module
+{forward}`Representation.toMulAut` views a representation of a group on a module
 as an action by automorphisms on its multiplicative type tag. This lets the representation act
-on exponents in a group algebra via `MonoidAlgebra.domCongrAut`.
+on exponents in a group algebra via {name}`MonoidAlgebra.domCongrAut`.
 -/
 
 public section
@@ -21,8 +24,8 @@ namespace Representation
 
 variable {R G M : Type*} [Semiring R] [Group G] [AddCommMonoid M] [Module R M]
 
-/-- A representation, acting by automorphisms in multiplicative notation: `g` acts on
-`Multiplicative M` by `ofAdd m ↦ ofAdd (ρ g m)`. -/
+/-- A representation, acting by automorphisms in multiplicative notation: $`g` acts on
+{lean}`Multiplicative M` by $`\operatorname{ofAdd}(m) \mapsto \operatorname{ofAdd}(\rho(g)(m))`. -/
 def toMulAut (ρ : Representation R G M) : G →* MulAut (Multiplicative M) where
   toFun g :=
     { toFun m := .ofAdd (ρ g m.toAdd)

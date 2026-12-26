@@ -9,45 +9,47 @@ public import Mathlib.LinearAlgebra.Charpoly.Basic
 public import Mathlib.RingTheory.Algebraic.Basic
 public import Mathlib.RingTheory.Algebraic.Integral
 import Mathlib.Algebra.Polynomial.Roots
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transcendental elements under translations, algebra maps, and automorphisms
 
-Adding a base-ring constant does not change transcendence, over an arbitrary commutative ring and
-in an arbitrary ring algebra (`TauCeti.transcendental_add_algebraMap_iff`). Neither does applying an
-injective algebra homomorphism (`TauCeti.transcendental_algHom_iff`), the transcendental counterpart
-of Mathlib's `isAlgebraic_algHom_iff`, nor, in a field, inversion
-(`TauCeti.transcendental_inv_iff`, `Transcendental.inv`).
-An algebraic extension of scalars without zero divisors also preserves transcendence
-under an injective algebra map into a common overring, and so does a nonconstant polynomial
-with coefficients in a field, mapped into an algebra (`Transcendental.aeval_map`).
-An element of an algebra finite free over a commutative `k`-algebra `F` that is transcendental over
-the field `k` has a characteristic polynomial over `F` with a coefficient transcendental over `k`
-(`Transcendental.exists_transcendental_coeff_charpoly_lmul`).
-Dually, every root in `A` of a polynomial over `R` is algebraic over `R`
-(`isAlgebraic_of_mem_aroots`).
-The kernel of an algebra map into a domain algebraic over the base field is a maximal ideal
-(`AlgHom.ker_isMaximal_of_isAlgebraic`).
-In a domain `A` faithful over `R`, the iterates of an `R`-algebra endomorphism on an algebraic
-element eventually collide (`IsAlgebraic.exists_pow_apply_eq_of_algHom`), every algebraic element is
-fixed by some positive power of any `R`-algebra automorphism
-(`IsAlgebraic.exists_pow_apply_eq_self_of_algEquiv`), and an element moved by every positive power
-of an `R`-algebra automorphism is transcendental over `R`
-(`AlgEquiv.transcendental_of_forall_pow_algEquiv_ne_self`).
+Adding a base-ring constant does not change transcendence, over an arbitrary commutative ring and in
+an arbitrary ring algebra ({forward}`TauCeti.transcendental_add_algebraMap_iff`). Neither does
+applying an injective algebra homomorphism ({forward}`TauCeti.transcendental_algHom_iff`), the
+transcendental counterpart of Mathlib's {name}`isAlgebraic_algHom_iff`, nor, in a field, inversion
+({forward}`TauCeti.transcendental_inv_iff`, {forward}`Transcendental.inv`). An algebraic extension
+of scalars without zero divisors also preserves transcendence under an injective algebra map into a
+common overring, and so does a nonconstant polynomial with coefficients in a field, mapped into an
+algebra ({forward}`Transcendental.aeval_map`). An element of an algebra finite free over a
+commutative $`k`-algebra $`F` that is transcendental over the field $`k` has a characteristic
+polynomial over $`F` with a coefficient transcendental over $`k`
+({forward}`Transcendental.exists_transcendental_coeff_charpoly_lmul`). Dually, every root in $`A` of
+a polynomial over $`R` is algebraic over $`R` ({forward}`isAlgebraic_of_mem_aroots`). The kernel of
+an algebra map into a domain algebraic over the base field is a maximal ideal
+({forward}`AlgHom.ker_isMaximal_of_isAlgebraic`). In a domain $`A` faithful over $`R`, the iterates
+of an $`R`-algebra endomorphism on an algebraic element eventually collide
+({forward}`IsAlgebraic.exists_pow_apply_eq_of_algHom`), every algebraic element is fixed by some
+positive power of any $`R`-algebra automorphism
+({forward}`IsAlgebraic.exists_pow_apply_eq_self_of_algEquiv`), and an element moved by every
+positive power of an $`R`-algebra automorphism is transcendental over $`R`
+({forward}`AlgEquiv.transcendental_of_forall_pow_algEquiv_ne_self`).
 -/
 
 public section
 
 open Polynomial
 
-/-- A root in `A` of a polynomial over `R` is algebraic over `R`. -/
+/-- A root in {lean}`A` of a polynomial over {lean}`R` is algebraic over {lean}`R`. -/
 theorem isAlgebraic_of_mem_aroots {R A : Type*} [CommRing R] [CommRing A] [IsDomain A]
     [Algebra R A] {p : R[X]} {x : A} (hx : x ∈ p.aroots A) : IsAlgebraic R x :=
   ⟨p, fun hp ↦ by simp [hp] at hx, (mem_aroots'.1 hx).2⟩
 
-/-- The kernel of an `F`-algebra map into a (not necessarily commutative) domain algebraic over
-the field `F` is a maximal ideal, since every nonzero element of the image is integral over `F`,
-hence a unit in the image. -/
+/-- The kernel of an {lean}`F`-algebra map into a (not necessarily commutative) domain algebraic
+over the field {lean}`F` is a maximal ideal, since every nonzero element of the image is integral
+over {lean}`F`, hence a unit in the image. -/
 theorem AlgHom.ker_isMaximal_of_isAlgebraic {F A E : Type*} [Field F] [Ring A] [Algebra F A]
     [Ring E] [IsDomain E] [Algebra F E] [Algebra.IsAlgebraic F E] (ψ : A →ₐ[F] E) :
     (RingHom.ker (ψ : A →+* E)).IsMaximal := by
@@ -89,7 +91,7 @@ theorem transcendental_algHom_iff {B G : Type*} [Ring B] [Algebra R B] [FunLike 
   (isAlgebraic_algHom_iff (AlgHom.ofClass f) hf).not
 
 /-- In a field, the inverse of an element is transcendental exactly when the element is: the
-transcendental counterpart of Mathlib's `IsAlgebraic.inv_iff`. -/
+transcendental counterpart of Mathlib's {name}`IsAlgebraic.inv_iff`. -/
 @[simp]
 theorem transcendental_inv_iff {K : Type*} [Field K] [Algebra R K] {y : K} :
     Transcendental R y⁻¹ ↔ Transcendental R y :=
@@ -114,8 +116,8 @@ theorem algebraMap_of_isAlgebraic {R S A B : Type*}
     Transcendental S (algebraMap A B x) :=
   ((transcendental_algebraMap_iff (FaithfulSMul.algebraMap_injective A B)).2 hx).extendScalars S
 
-/-- A nonconstant polynomial with coefficients in a field `K`, mapped into a `K`-algebra `R`,
-carries an element transcendental over `R` to a transcendental element. -/
+/-- A nonconstant polynomial with coefficients in a field {lean}`K`, mapped into a {lean}`K`-algebra
+{lean}`R`, carries an element transcendental over {lean}`R` to a transcendental element. -/
 theorem aeval_map {K : Type*} [Field K] [Algebra K R] (hx : Transcendental R x)
     {q : K[X]} (hq : 0 < q.natDegree) :
     Transcendental R (Polynomial.aeval x (q.map (algebraMap K R))) := by
@@ -126,11 +128,12 @@ theorem aeval_map {K : Type*} [Field K] [Algebra K R] (hx : Transcendental R x)
     exact IsUnit.mem_nonZeroDivisors <|
       (leadingCoeff_ne_zero.mpr (ne_zero_of_natDegree_gt hq)).isUnit.map _)
 
-/-- **A transcendental element has a transcendental characteristic coefficient**: if `z` lies in a
-(not necessarily commutative) algebra `A` that is finite free over a commutative `k`-algebra `F`,
-and is transcendental over the field `k`, then some coefficient of the characteristic polynomial of
-`z` over `F` is transcendental over `k`. Otherwise `z` would be a root of a monic polynomial with
-coefficients integral over `k`. -/
+/-- *A transcendental element has a transcendental characteristic coefficient*: if {lean}`z` lies in
+a (not necessarily commutative) algebra {lean}`A` that is finite free over a commutative
+{lean}`k`-algebra {lean}`F`, and is transcendental over the field {lean}`k`, then some coefficient
+of the characteristic polynomial of {lean}`z` over {lean}`F` is transcendental over {lean}`k`.
+Otherwise {lean}`z` would be a root of a monic polynomial with coefficients integral over {lean}`k`.
+-/
 theorem exists_transcendental_coeff_charpoly_lmul {k F A : Type*} [Field k] [CommRing F]
     [Ring A] [Algebra k F] [Algebra F A] [Algebra k A] [IsScalarTower k F A] [Module.Free F A]
     [Module.Finite F A] {z : A} (hz : Transcendental k z) :
@@ -156,8 +159,8 @@ namespace IsAlgebraic
 
 variable {R A : Type*} [CommRing R] [CommRing A] [IsDomain A] [Algebra R A] [FaithfulSMul R A]
 
-/-- In a domain `A` faithful over `R`, the iterates of an `R`-algebra endomorphism `σ : A →ₐ[R] A`
-on an algebraic element `x` eventually repeat. -/
+/-- In a domain {lean}`A` faithful over {lean}`R`, the iterates of an {lean}`R`-algebra endomorphism
+{lean}`σ : A →ₐ[R] A` on an algebraic element {lean}`x` eventually repeat. -/
 theorem exists_pow_apply_eq_of_algHom {x : A} (hx : IsAlgebraic R x) (σ : A →ₐ[R] A) :
     ∃ i j : ℕ, i < j ∧ (σ ^ i) x = (σ ^ j) x := by
   obtain ⟨p, hp0, hpx⟩ := hx
@@ -169,8 +172,8 @@ theorem exists_pow_apply_eq_of_algHom {x : A} (hx : IsAlgebraic R x) (σ : A →
   · exact ⟨i, j, hlt, congrArg Subtype.val hij.2⟩
   · exact ⟨j, i, hgt, (congrArg Subtype.val hij.2).symm⟩
 
-/-- In a domain `A` faithful over `R`, every element algebraic over `R` is fixed by some nonzero
-power of any `R`-algebra automorphism `σ : A ≃ₐ[R] A`. -/
+/-- In a domain {lean}`A` faithful over {lean}`R`, every element algebraic over {lean}`R` is fixed
+by some nonzero power of any {lean}`R`-algebra automorphism {lean}`σ : A ≃ₐ[R] A`. -/
 theorem exists_pow_apply_eq_self_of_algEquiv {x : A} (hx : IsAlgebraic R x) (σ : A ≃ₐ[R] A) :
     ∃ n : ℕ, n ≠ 0 ∧ (σ ^ n) x = x := by
   obtain ⟨i, j, hij, heq⟩ := hx.exists_pow_apply_eq_of_algHom σ.toAlgHom
@@ -184,8 +187,8 @@ namespace AlgEquiv
 
 variable {R A : Type*} [CommRing R] [CommRing A] [IsDomain A] [Algebra R A] [FaithfulSMul R A]
 
-/-- In a domain `A` faithful over `R`, an element moved by every positive power of an `R`-algebra
-automorphism `σ : A ≃ₐ[R] A` is transcendental over `R`. -/
+/-- In a domain {lean}`A` faithful over {lean}`R`, an element moved by every positive power of an
+{lean}`R`-algebra automorphism {lean}`σ : A ≃ₐ[R] A` is transcendental over {lean}`R`. -/
 theorem transcendental_of_forall_pow_algEquiv_ne_self (σ : A ≃ₐ[R] A) {x : A}
     (h : ∀ n : ℕ, n ≠ 0 → (σ ^ n) x ≠ x) : Transcendental R x :=
   fun hx ↦ let ⟨n, hn0, hnx⟩ := hx.exists_pow_apply_eq_self_of_algEquiv σ; h n hn0 hnx

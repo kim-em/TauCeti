@@ -8,6 +8,8 @@ module
 public import TauCeti.RepresentationTheory.Symmetric.TensorAction.Basic
 public import TauCeti.RepresentationTheory.AsAlgebraHom
 
+set_option doc.verso true
+
 /-!
 # The tensor bicentralizer in the faithful range
 
@@ -24,8 +26,8 @@ centralizer of place permutations.
 
 ## References
 
-* J. A. Green, *Polynomial Representations of GLₙ*, §2 and §6.
-* D. Benson and S. Doty, *Schur–Weyl duality over finite fields*, §3.
+* J. A. Green, _Polynomial Representations of GLₙ_, §2 and §6.
+* D. Benson and S. Doty, _Schur–Weyl duality over finite fields_, §3.
 -/
 
 public section

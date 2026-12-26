@@ -8,47 +8,52 @@ module
 public import TauCeti.RepresentationTheory.Tensor.Induction.Cup.Basic
 public import TauCeti.RepresentationTheory.Tensor.Induction.Resolution
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Contraction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cup products of tensor-induced diagonal classes
 
-Let `U` be a compact open finite-index subgroup of a topological group `G` with `l` cosets, and
-let `P : A × B → C` be a coefficient pairing of smooth discrete `U`-representations in which every
-element is its own additive inverse. For a cocycle `z` of the total resolution of `A`, the class
-`TauCeti.smoothTensorInducedDiagonalClass` of its diagonal tensor `z ⊗ ⋯ ⊗ z` is Evens' norm of
-`z`. This file proves that the norm is multiplicative on cocycles: the norm of the cup `z ⌣ z'`
-is the cup product of the norms, for the pairing `TauCeti.TopPairing.smoothTensorInduced` of the
-tensor inductions that applies `P` in every coset factor
-(`TauCeti.smoothTensorInducedDiagonalClass_gradedResolutionCupPairing`).
+Let $`U` be a compact open finite-index subgroup of a topological group $`G` with $`l` cosets, and
+let $`P : A \times B \to C` be a coefficient pairing of smooth discrete $`U`-representations in
+which every element is its own additive inverse. For a cocycle $`z` of the total resolution of $`A`,
+the class {name}`TauCeti.smoothTensorInducedDiagonalClass` of its diagonal tensor
+$`z \otimes \cdots \otimes z` is Evens' norm of $`z`. This file proves that the norm is
+multiplicative on cocycles: the norm of the cup $`z \smile z'` is the cup product of the norms, for
+the pairing {name}`TauCeti.TopPairing.smoothTensorInduced` of the tensor inductions that applies
+$`P` in every coset factor
+({forward}`TauCeti.smoothTensorInducedDiagonalClass_gradedResolutionCupPairing`).
 
-The factorwise cup of the tensor-induced resolutions pairs diagonal tensors to diagonal tensors,
-so the theorem amounts to computing the class of a factorwise product. The contraction of the
-tensor-induced resolution is not multiplicative, but pairing on the left with a tensor of
-augmented coefficients commutes with its retraction and with its slot homotopy
-(`TauCeti.smoothTensorInducedGradedResolutionProjection_tensorInducedGradedResolutionCupPairing`,
-`TauCeti.smoothTensorInducedGradedResolutionHomotopy_tensorInducedGradedResolutionCupPairing`),
+The factorwise cup of the tensor-induced resolutions pairs diagonal tensors to diagonal tensors, so
+the theorem amounts to computing the class of a factorwise product. The contraction of the
+tensor-induced resolution is not multiplicative, but pairing on the left with a tensor of augmented
+coefficients commutes with its retraction and with its slot homotopy
+({forward}`TauCeti.smoothTensorInducedGradedResolutionProjection_tensorInducedGradedResolutionCupPairing`,
+{forward}`TauCeti.smoothTensorInducedGradedResolutionHomotopy_tensorInducedGradedResolutionCupPairing`),
 because in each factor the contraction of the total resolution commutes with the cup with an
-augmented coefficient. This is what `TopRep.ResolutionContraction.gradedCohomologyClass_pairing`
-needs to identify the class of a product with the cup product of the classes.
+augmented coefficient. This is what
+{name}`TopRep.ResolutionContraction.gradedCohomologyClass_pairing` needs to identify the class of a
+product with the cup product of the classes.
 
 ## Main definitions
 
-* `TauCeti.TopPairing.smoothTensorInducedGradedResolutionCupPairing`: the factorwise cup, read on
-  the carriers of the smooth tensor-induced total resolutions.
+* {forward}`TauCeti.TopPairing.smoothTensorInducedGradedResolutionCupPairing`: the factorwise cup,
+  read on the carriers of the smooth tensor-induced total resolutions.
 
 ## Main results
 
-* `TauCeti.gradedCohomologyClass_smoothTensorInducedGradedResolutionCupPairing`: the class of the
-  factorwise cup of two invariant cocycles of the tensor-induced resolutions is the cup product of
-  their classes.
-* `TauCeti.smoothTensorInducedDiagonalClass_gradedResolutionCupPairing`: the norm of a cup of
-  cocycles is the cup product of their norms, read in degree `l m + l n = l (m + n)`.
+* {forward}`TauCeti.gradedCohomologyClass_smoothTensorInducedGradedResolutionCupPairing`: the class
+  of the factorwise cup of two invariant cocycles of the tensor-induced resolutions is the cup
+  product of their classes.
+* {forward}`TauCeti.smoothTensorInducedDiagonalClass_gradedResolutionCupPairing`: the norm of a cup
+  of cocycles is the cup product of their norms, read in degree $`l m + l n = l (m + n)`.
 
 ## References
 
-* L. Evens, *A generalization of the transfer map in the cohomology of groups*, Trans. Amer. Math.
-  Soc. **108** (1963), §6, Proposition 1, for the multiplicativity of the norm.
-* K. S. Brown, *Cohomology of Groups*, GTM 87, Springer (1982), Chapter V, §3, for the cup
+* L. Evens, _A generalization of the transfer map in the cohomology of groups_, Trans. Amer. Math.
+  Soc. *108* (1963), §6, Proposition 1, for the multiplicativity of the norm.
+* K. S. Brown, _Cohomology of Groups_, GTM 87, Springer (1982), Chapter V, §3, for the cup
   product and its independence of the resolution.
 -/
 
@@ -74,9 +79,9 @@ section Contraction
 variable [Fintype (G ⧸ U)]
 
 omit [DiscreteTopology R] [U.FiniteIndex] [CompactSpace U] [Fintype (G ⧸ U)] in
-/-- The projection of the tensor-induced total resolution carries the induced cup with a tensor
-of augmented coefficients `x` on the left to the factorwise coefficient pairing of `x` with the
-projection. -/
+/-- The projection of the tensor-induced total resolution carries the induced cup with a tensor of
+augmented coefficients {lean}`x` on the left to the factorwise coefficient pairing of {lean}`x` with
+the projection. -/
 theorem smoothTensorInducedGradedResolutionProjection_tensorInducedGradedResolutionCupPairing
     (x : ⨂[R] _ : G ⧸ U, A.obj.V) (w : ⨂[R] _ : G ⧸ U, B.obj.gradedResolutionModule) :
     smoothTensorInducedGradedResolutionProjection U C
@@ -125,8 +130,8 @@ end Contraction
 
 /-! ### The norm of a cup product -/
 
-/-- **The induced cup on the tensor-induced total resolutions**: the factorwise cup
-`TopPairing.tensorInducedGradedResolutionCupPairing`, read on the carriers of the smooth
+/-- *The induced cup on the tensor-induced total resolutions*: the factorwise cup
+{name}`TopPairing.tensorInducedGradedResolutionCupPairing`, read on the carriers of the smooth
 tensor-induced total resolutions, so that it pairs their elements with no change of type. -/
 noncomputable def TopPairing.smoothTensorInducedGradedResolutionCupPairing :
     ((smoothTensorInducedGradedResolutionFunctor U hU s).obj A).obj.V →ₗ[R]
@@ -200,8 +205,8 @@ theorem TopPairing.smoothTensorInducedGradedResolutionDifferential_cupPairing
 
 variable [LinearOrder (G ⧸ U)]
 
-/-- The retraction of the contraction of the tensor-induced total resolution of `C` carries the
-induced cup with an augmented element on the left to the tensor-induced coefficient pairing. -/
+/-- The retraction of the contraction of the tensor-induced total resolution of {lean}`C` carries
+the induced cup with an augmented element on the left to the tensor-induced coefficient pairing. -/
 private theorem smoothTensorInducedGradedResolutionContraction_proj_cupPairing
     (hA : ∀ a : A.obj.V, a + a = 0) (hB : ∀ b : B.obj.V, b + b = 0)
     (hC : ∀ c : C.obj.V, c + c = 0)
@@ -232,7 +237,7 @@ private theorem smoothTensorInducedGradedResolutionContraction_proj_cupPairing
       (smoothTensorInducedGradedResolutionContraction_proj_apply U hU s B hB ⟨w, hw⟩).symm).trans
       (LinearMap.congr_fun₂ (P.smoothTensorInduced_bil U hU s).symm _ _)
 
-/-- The contracting homotopy of the contraction of the tensor-induced total resolution of `C`
+/-- The contracting homotopy of the contraction of the tensor-induced total resolution of {lean}`C`
 commutes with the induced cup with an augmented element on the left. -/
 private theorem smoothTensorInducedGradedResolutionContraction_hom_cupPairing
     (hA : ∀ a : A.obj.V, a + a = 0) (hB : ∀ b : B.obj.V, b + b = 0)
@@ -266,10 +271,10 @@ private theorem smoothTensorInducedGradedResolutionContraction_hom_cupPairing
       (smoothTensorInducedGradedResolutionContraction_ι_apply U hU s A hA x).symm
       (smoothTensorInducedGradedResolutionContraction_hom_apply U hU s B hB q ⟨w, hw⟩).symm
 
-/-- **The class of an induced cup is the cup product of the classes.** For an order on the cosets,
-the class through the contraction of the tensor-induced total resolution of the induced cup of two
-homogeneous `G`-invariant cocycles is the cup product, for the tensor-induced coefficient pairing,
-of their classes. -/
+/-- *The class of an induced cup is the cup product of the classes.* For an order on the cosets, the
+class through the contraction of the tensor-induced total resolution of the induced cup of two
+homogeneous {lean}`G`-invariant cocycles is the cup product, for the tensor-induced coefficient
+pairing, of their classes. -/
 theorem gradedCohomologyClass_smoothTensorInducedGradedResolutionCupPairing
     (hA : ∀ a : A.obj.V, a + a = 0) (hB : ∀ b : B.obj.V, b + b = 0)
     (hC : ∀ c : C.obj.V, c + c = 0) {p q : ℕ}
@@ -313,11 +318,12 @@ theorem gradedCohomologyClass_smoothTensorInducedGradedResolutionCupPairing
 
 omit [LinearOrder (G ⧸ U)]
 
-/-- **The norm of a cup product is the cup product of the norms.** Let `P : A × B → C` be a
-coefficient pairing of smooth discrete `U`-representations of characteristic two, and let `z` and
-`z'` be `U`-invariant cocycles of degrees `m` and `n` of their total resolutions. Then the class of
-the diagonal tensor of `z ⌣ z'` is the cup product, for the tensor-induced pairing, of the classes
-of the diagonal tensors of `z` and `z'`, read in degree `l m + l n = l (m + n)`. -/
+/-- *The norm of a cup product is the cup product of the norms.* Let $`P : A \times B \to C` be a
+coefficient pairing of smooth discrete {lean}`U`-representations of characteristic two, and let
+{lean}`z` and {lean}`z'` be {lean}`U`-invariant cocycles of degrees {lean}`m` and {lean}`n` of their
+total resolutions. Then the class of the diagonal tensor of $`z \smile z'` is the cup product, for
+the tensor-induced pairing, of the classes of the diagonal tensors of {lean}`z` and {lean}`z'`, read
+in degree $`l m + l n = l (m + n)`. -/
 theorem smoothTensorInducedDiagonalClass_gradedResolutionCupPairing
     (hA : ∀ a : A.obj.V, a + a = 0) (hB : ∀ b : B.obj.V, b + b = 0)
     (hC : ∀ c : C.obj.V, c + c = 0) {m n : ℕ} {z : A.obj.gradedResolutionModule}

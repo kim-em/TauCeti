@@ -14,34 +14,37 @@ import TauCeti.RingTheory.DiscreteValuationRing.MinimalPrime
 import TauCeti.RingTheory.Ideal.GoingDown
 import TauCeti.RingTheory.Ideal.GoingUp
 import TauCeti.RingTheory.RegularLocalRing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ramification of standard covers along their divisor
 
-Let `A` be a Noetherian ring, `f ∈ A` a nonzerodivisor with `A ⧸ (f)` reduced and `e ≠ 0`. The
-standard cover `C = A[x]/(x^e − f)` is tamely ramified along `f` iff `e` is invertible in the
-residue field of every prime minimal over `f`; in particular it is when `e` is invertible in `A`.
-If `f` is not a unit, `C` is unramified along `f` only for `e = 1`.
+Let $`A` be a Noetherian ring, $`f \in A` a nonzerodivisor with $`A / (f)` reduced and $`e \ne 0`.
+The standard cover $`C = A[x]/(x^e - f)` is tamely ramified along $`f` iff $`e` is invertible in the
+residue field of every prime minimal over $`f`; in particular it is when $`e` is invertible in $`A`.
+If $`f` is not a unit, $`C` is unramified along $`f` only for $`e = 1`.
 
-Let `Q` be a prime of `C` minimal over `fC` and `P = Q ∩ A`. Since `C` is free over `A`, going
-down shows that `P` is minimal over `f`, so `A_P` is a discrete valuation ring with uniformizer
-`f`. Since `C ⧸ (x) ≅ A ⧸ (f)` is reduced, `C_Q` is a discrete valuation ring with uniformizer `x`.
-Then `P C_Q = f C_Q = x^e C_Q`, so the ramification index of `Q` over `A` is `e`. Every element of
-`C` is congruent modulo `x` to an element of `A`, so the residue field extension `κ(Q) / κ(P)` is
-trivial, in particular separable.
+Let $`Q` be a prime of $`C` minimal over $`fC` and $`P = Q \cap A`. Since $`C` is free over $`A`,
+going down shows that $`P` is minimal over $`f`, so $`A_P` is a discrete valuation ring with
+uniformizer $`f`. Since $`C / (x) \cong A / (f)` is reduced, $`C_Q` is a discrete valuation ring
+with uniformizer $`x`. Then $`P C_Q = f C_Q = x^e C_Q`, so the ramification index of $`Q` over $`A`
+is $`e`. Every element of $`C` is congruent modulo $`x` to an element of $`A`, so the residue field
+extension $`\kappa(Q) / \kappa(P)` is trivial, in particular separable.
 
 ## Main results
 
-* `TauCeti.standardTameCover_ramificationIdx_eq`: a prime of `C` minimal over `fC` has
-  ramification index `e` over `A`.
-* `TauCeti.standardTameCover_algebraMap_residueField_surjective` and
-  `TauCeti.standardTameCover_isSeparable_residueField`: at a prime of `C` containing `f`, the
-  residue field extension is trivial, in particular separable.
-* `TauCeti.standardTameCover_isTamelyRamifiedAlong_iff` and
-  `TauCeti.standardTameCover_isTamelyRamifiedAlong`: `C` is tamely ramified along `f` iff `e` is
-  invertible at the primes minimal over `f`, in particular when `e` is invertible in `A`.
-* `TauCeti.standardTameCover_isUnramifiedAlong_iff`: for `f` not a unit, `C` is unramified along
-  `f` iff `e = 1`.
+* {forward}`TauCeti.standardTameCover_ramificationIdx_eq`: a prime of $`C` minimal over $`fC` has
+  ramification index $`e` over $`A`.
+* {forward}`TauCeti.standardTameCover_algebraMap_residueField_surjective` and
+  {forward}`TauCeti.standardTameCover_isSeparable_residueField`: at a prime of $`C` containing $`f`,
+  the residue field extension is trivial, in particular separable.
+* {forward}`TauCeti.standardTameCover_isTamelyRamifiedAlong_iff` and
+  {forward}`TauCeti.standardTameCover_isTamelyRamifiedAlong`: $`C` is tamely ramified along $`f` iff
+  $`e` is invertible at the primes minimal over $`f`, in particular when $`e` is invertible in $`A`.
+* {forward}`TauCeti.standardTameCover_isUnramifiedAlong_iff`: for $`f` not a unit, $`C` is
+  unramified along $`f` iff $`e = 1`.
 
 ## References
 
@@ -56,9 +59,9 @@ namespace TauCeti
 
 variable {A : Type*} [CommRing A] {f : A} {e : ℕ}
 
-/-- **The residue fields of a standard cover over its divisor.** At a prime `Q` of
-`A[x]/(x^e − f)` containing `f`, for `e ≠ 0`, the residue field extension `κ(Q) / κ(Q ∩ A)` is
-trivial. -/
+/-- *The residue fields of a standard cover over its divisor.* At a prime {lean}`Q` of
+$`A[x]/(x^e - f)` containing {lean}`f`, for $`e \ne 0`, the residue field extension
+$`\kappa(Q) / \kappa(Q \cap A)` is trivial. -/
 theorem standardTameCover_algebraMap_residueField_surjective (he : e ≠ 0)
     (Q : Ideal (standardTameCover A f e)) [Q.IsPrime]
     (hfQ : algebraMap A (standardTameCover A f e) f ∈ Q)
@@ -87,8 +90,8 @@ theorem standardTameCover_algebraMap_residueField_surjective (he : e ≠ 0)
     Ideal.algebraMap_quotient_residueField_mk, ha, hb, ← IsScalarTower.algebraMap_apply,
     ← IsScalarTower.algebraMap_apply]
 
-/-- At a prime `Q` of `A[x]/(x^e − f)` containing `f`, for `e ≠ 0`, the residue field extension
-`κ(Q) / κ(Q ∩ A)` is separable. -/
+/-- At a prime {lean}`Q` of $`A[x]/(x^e - f)` containing {lean}`f`, for $`e \ne 0`, the residue
+field extension $`\kappa(Q) / \kappa(Q \cap A)` is separable. -/
 theorem standardTameCover_isSeparable_residueField (he : e ≠ 0)
     (Q : Ideal (standardTameCover A f e)) [Q.IsPrime]
     (hfQ : algebraMap A (standardTameCover A f e) f ∈ Q)
@@ -99,9 +102,9 @@ theorem standardTameCover_isSeparable_residueField (he : e ≠ 0)
   obtain ⟨y, rfl⟩ := standardTameCover_algebraMap_residueField_surjective he Q hfQ z
   exact isSeparable_algebraMap y
 
-/-- **The ramification index of a standard cover along its divisor.** Let `A` be Noetherian, `f` a
-nonzerodivisor with `A ⧸ (f)` reduced and `e ≠ 0`. Every prime of `A[x]/(x^e − f)` minimal over
-`f` has ramification index `e` over `A`. -/
+/-- *The ramification index of a standard cover along its divisor.* Let {lean}`A` be Noetherian,
+{lean}`f` a nonzerodivisor with $`A / (f)` reduced and $`e \ne 0`. Every prime of $`A[x]/(x^e - f)`
+minimal over {lean}`f` has ramification index {lean}`e` over {lean}`A`. -/
 theorem standardTameCover_ramificationIdx_eq [IsNoetherianRing A] (hf : f ∈ nonZeroDivisors A)
     [IsReduced (A ⧸ Ideal.span {f})] (he : e ≠ 0) (Q : Ideal (standardTameCover A f e)) [Q.IsPrime]
     (hQ : Q ∈ (Ideal.span {algebraMap A (standardTameCover A f e) f}).minimalPrimes) :
@@ -142,8 +145,8 @@ theorem standardTameCover_ramificationIdx_eq [IsNoetherianRing A] (hf : f ∈ no
   refine Ideal.IsDedekindDomain.ramificationIdx_eq_of_map_eq_pow P Q e ?_
   rw [hPCQ, hfx, hirr.maximalIdeal_eq, Ideal.span_singleton_pow]
 
-/-- For `e ≠ 0`, every prime of `A` minimal over `f` lies under a prime of `A[x]/(x^e − f)`
-minimal over `f`. -/
+/-- For $`e \ne 0`, every prime of {lean}`A` minimal over {lean}`f` lies under a prime of
+$`A[x]/(x^e - f)` minimal over {lean}`f`. -/
 private theorem exists_mem_minimalPrimes_under_eq (he : e ≠ 0) {P : Ideal A} [P.IsPrime]
     (hP : P ∈ (Ideal.span {f}).minimalPrimes) :
     ∃ (Q : Ideal (standardTameCover A f e)) (_ : Q.IsPrime),
@@ -155,9 +158,10 @@ private theorem exists_mem_minimalPrimes_under_eq (he : e ≠ 0) {P : Ideal A} [
   rw [Ideal.map_span, Set.image_singleton] at this
   exact ⟨Q, hQ, this, (Q.over_def P).symm⟩
 
-/-- **Tame ramification of standard covers along their divisor.** Let `A` be Noetherian, `f` a
-nonzerodivisor with `A ⧸ (f)` reduced and `e ≠ 0`. The standard cover `A[x]/(x^e − f)` is tamely
-ramified along `f` iff `e` is invertible in the residue field of every prime minimal over `f`. -/
+/-- *Tame ramification of standard covers along their divisor.* Let {lean}`A` be Noetherian,
+{lean}`f` a nonzerodivisor with $`A / (f)` reduced and $`e \ne 0`. The standard cover
+$`A[x]/(x^e - f)` is tamely ramified along {lean}`f` iff {lean}`e` is invertible in the residue
+field of every prime minimal over {lean}`f`. -/
 theorem standardTameCover_isTamelyRamifiedAlong_iff [IsNoetherianRing A]
     (hf : f ∈ nonZeroDivisors A) [IsReduced (A ⧸ Ideal.span {f})] (he : e ≠ 0) :
     Algebra.IsTamelyRamifiedAlong A (standardTameCover A f e) f ↔
@@ -172,9 +176,9 @@ theorem standardTameCover_isTamelyRamifiedAlong_iff [IsNoetherianRing A]
       (hQ.1.2 (Ideal.mem_span_singleton_self _)),
       by rw [standardTameCover_ramificationIdx_eq hf he Q hQ]; exact h _ hP⟩
 
-/-- **Standard covers are tamely ramified along their divisor.** If `A` is Noetherian, `f` is a
-nonzerodivisor with `A ⧸ (f)` reduced and `e` is invertible in `A`, the standard cover
-`A[x]/(x^e − f)` is tamely ramified along `f`. -/
+/-- *Standard covers are tamely ramified along their divisor.* If {lean}`A` is Noetherian, {lean}`f`
+is a nonzerodivisor with $`A / (f)` reduced and {lean}`e` is invertible in {lean}`A`, the standard
+cover $`A[x]/(x^e - f)` is tamely ramified along {lean}`f`. -/
 @[stacks 0EYF "tamely ramified along f"]
 theorem standardTameCover_isTamelyRamifiedAlong [IsNoetherianRing A]
     (hf : f ∈ nonZeroDivisors A) [IsReduced (A ⧸ Ideal.span {f})] (he : IsUnit (e : A)) :
@@ -188,9 +192,9 @@ theorem standardTameCover_isTamelyRamifiedAlong [IsNoetherianRing A]
     ((standardTameCover_isTamelyRamifiedAlong_iff hf he0).mpr fun P _ _ ↦ ?_) Q hQ hP
   simpa only [map_natCast] using he.map (algebraMap A P.ResidueField)
 
-/-- **A standard cover is unramified along its divisor only for `e = 1`.** Let `A` be Noetherian,
-`f` a nonunit nonzerodivisor with `A ⧸ (f)` reduced, and `e ≠ 0`. The standard cover
-`A[x]/(x^e − f)` is unramified along `f` iff `e = 1`. -/
+/-- *A standard cover is unramified along its divisor only for $`e = 1`.* Let {lean}`A` be
+Noetherian, {lean}`f` a nonunit nonzerodivisor with $`A / (f)` reduced, and $`e \ne 0`. The standard
+cover $`A[x]/(x^e - f)` is unramified along {lean}`f` iff $`e = 1`. -/
 theorem standardTameCover_isUnramifiedAlong_iff [IsNoetherianRing A]
     (hf : f ∈ nonZeroDivisors A) (hfu : ¬IsUnit f) [IsReduced (A ⧸ Ideal.span {f})] (he : e ≠ 0) :
     Algebra.IsUnramifiedAlong A (standardTameCover A f e) f ↔ e = 1 := by

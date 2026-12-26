@@ -9,12 +9,14 @@ public import TauCeti.RingTheory.MvPolynomial.Symmetric.Coinvariant.Basic
 public import TauCeti.RepresentationTheory.SymmetricAlgebra.HilbertIdeal
 public import TauCeti.RepresentationTheory.SymmetricAlgebra.Permutation
 
+set_option doc.verso true
+
 /-!
 # Polynomial coordinates for the symmetric coinvariant ideal
 
-The symmetric augmentation ideal in finitely many polynomial variables is the Hilbert ideal
-of the dual permutation representation, transported along `SymmetricAlgebra.equivMvPolynomial`.
-This identifies the defining ideal of `TauCeti.PolynomialCoinvariant` with the
+The symmetric augmentation ideal in finitely many polynomial variables is the Hilbert ideal of the
+dual permutation representation, transported along {name}`SymmetricAlgebra.equivMvPolynomial`. This
+identifies the defining ideal of {name}`TauCeti.PolynomialCoinvariant` with the
 representation-theoretic construction: symmetric polynomials vanish modulo their constant
 coefficients.
 -/

@@ -8,23 +8,26 @@ module
 public import Mathlib.RingTheory.AlgebraicIndependent.Basic
 import Mathlib.Algebra.Ring.Hom.InjSurj
 import Mathlib.LinearAlgebra.Eigenspace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Algebraic independence of eigenvectors of an algebra endomorphism
 
-Let `A` be a commutative integral domain that is a faithful algebra over a commutative ring `R`,
-and let `σ : A →ₐ[R] A` be an `R`-algebra endomorphism. Suppose `(yᵢ)` is a family of nonzero
-elements of `A` satisfying `σ (yᵢ) = algebraMap R A (uᵢ) * yᵢ` for scalars `uᵢ : R`. If the
-monomial-eigenvalue map `d ↦ ∏ᵢ uᵢ ^ (d i)` on finitely supported exponent tuples `ι →₀ ℕ` is
-injective, then distinct monomials in the `yᵢ` are nonzero `σ`-eigenvectors with distinct
-eigenvalues, hence `R`-linearly independent by `Module.End.eigenvectors_linearIndependent'`, so
-`(yᵢ)` is algebraically independent over `R`
-(`AlgHom.algebraicIndependent_of_algHom_eigenvectors`).
+Let $`A` be a commutative integral domain that is a faithful algebra over a commutative ring $`R`,
+and let $`\sigma : A \to A` be an $`R`-algebra endomorphism. Suppose $`(y_i)` is a family of nonzero
+elements of $`A` satisfying $`\sigma(y_i) = \operatorname{algebraMap}(R, A, u_i) \cdot y_i` for
+scalars $`u_i : R`. If the monomial-eigenvalue map $`d \mapsto \prod_i u_i^{d(i)}` on finitely
+supported exponent tuples {forward_lean}`ι →₀ ℕ` is injective, then distinct monomials in the $`y_i`
+are nonzero $`\sigma`-eigenvectors with distinct eigenvalues, hence $`R`-linearly independent by
+{name}`Module.End.eigenvectors_linearIndependent'`, so $`(y_i)` is algebraically independent over
+$`R` ({forward}`AlgHom.algebraicIndependent_of_algHom_eigenvectors`).
 
 ## Main results
 
-* `AlgHom.algebraicIndependent_of_algHom_eigenvectors`: nonzero `σ`-eigenvectors whose eigenvalues
-  have injective monomial products are algebraically independent over `R`.
+* {forward}`AlgHom.algebraicIndependent_of_algHom_eigenvectors`: nonzero $`\sigma`-eigenvectors
+  whose eigenvalues have injective monomial products are algebraically independent over $`R`.
 -/
 
 public section
@@ -33,11 +36,12 @@ namespace AlgHom
 
 variable {R A ι : Type*} [CommRing R] [CommRing A] [Algebra R A]
 
-/-- **Algebraic independence of eigenvectors with multiplicatively independent eigenvalues.**
-Let `σ : A →ₐ[R] A` be an `R`-algebra endomorphism of a domain `A` faithful over `R`, and let
-`y : ι → A` be nonzero elements satisfying `σ (y i) = algebraMap R A (u i) * y i`. If distinct
-monomial exponent tuples `d : ι →₀ ℕ` produce distinct products `∏ i, u i ^ d i` in `R`, then `y`
-is algebraically independent over `R`. -/
+/-- *Algebraic independence of eigenvectors with multiplicatively independent eigenvalues.* Let
+{lean}`σ : A →ₐ[R] A` be an {lean}`R`-algebra endomorphism of a domain {lean}`A` faithful over
+{lean}`R`, and let $`y : \iota \to A` be nonzero elements satisfying
+{lean}`∀ i, σ (y i) = algebraMap R A (u i) * y i`. If distinct monomial exponent tuples $`d` in
+{lean}`ι →₀ ℕ` produce distinct products $`\prod_i u(i)^{d(i)}` in {lean}`R`, then {lean}`y` is
+algebraically independent over {lean}`R`. -/
 theorem algebraicIndependent_of_algHom_eigenvectors [IsDomain A] [FaithfulSMul R A]
     (σ : A →ₐ[R] A) {u : ι → R} {y : ι → A}
     (hy0 : ∀ i, y i ≠ 0) (hσ : ∀ i, σ (y i) = algebraMap R A (u i) * y i)

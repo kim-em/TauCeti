@@ -8,29 +8,35 @@ module
 public import TauCeti.LinearAlgebra.SymmetricAlgebra.Grading
 public import TauCeti.LinearAlgebra.SymmetricAlgebra.Translation
 public import TauCeti.RepresentationTheory.SymmetricAlgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Translation automorphisms of symmetric-algebra invariants
 
-For a representation `ρ` of a monoid `G` on an `R`-module `M`, translating `SymmetricAlgebra R M`
-along `f : M →ₗ[R] R` (`SymmetricAlgebra.translation f`) intertwines `ρ.symmetricAlgebra g` with
-translation by `f ∘ₗ ρ g`. When `f` is `G`-invariant, `SymmetricAlgebra.translation f` restricts to
-`Representation.translationSymmetricAlgebraInvariantsEquiv` on `ρ.symmetricAlgebraInvariants`,
-carrying `(RingHom.ker (SymmetricAlgebra.lift f)).under _` onto the contraction of the homogeneous
-irrelevant ideal.
+For a representation $`\rho` of a monoid $`G` on an $`R`-module $`M`, translating
+$`\operatorname{SymmetricAlgebra}(R, M)` along $`f`, an $`R`-linear map from $`M` to $`R`
+({name}`SymmetricAlgebra.translation` $`f`) intertwines the action of $`g` on the symmetric algebra
+induced by $`\rho` with translation by $`f \circ \rho(g)`. When $`f` is $`G`-invariant,
+{name}`SymmetricAlgebra.translation` $`f` restricts to
+{forward}`Representation.translationSymmetricAlgebraInvariantsEquiv` on $`\operatorname{Sym}(M)^G`,
+carrying $`\ker(\operatorname{lift}(f)) \cap \operatorname{Sym}(M)^G` onto the contraction of the
+homogeneous irrelevant ideal.
 
 ## Main definitions and results
 
-* `Representation.translation_symmetricAlgebra`: equivariance of `SymmetricAlgebra.translation`.
-* `Representation.translationSymmetricAlgebraInvariantsEquiv`: `R`-algebra automorphism of
-  `ρ.symmetricAlgebraInvariants` induced by a `G`-invariant linear form `f`.
-* `Representation.map_translationSymmetricAlgebraInvariantsEquiv_under_ker_lift`: image of
-  `(ker (lift f)) ∩ Sym(M)^G` under translation by `f`.
+* {forward}`Representation.translation_symmetricAlgebra`: equivariance of
+  {name}`SymmetricAlgebra.translation`.
+* {forward}`Representation.translationSymmetricAlgebraInvariantsEquiv`: $`R`-algebra automorphism of
+  $`\operatorname{Sym}(M)^G` induced by a $`G`-invariant linear form $`f`.
+* {forward}`Representation.map_translationSymmetricAlgebraInvariantsEquiv_under_ker_lift`: image of
+  $`\ker(\operatorname{lift}(f)) \cap \operatorname{Sym}(M)^G` under translation by $`f`.
 
 ## References
 
-* L. Smith, *Polynomial Invariants of Finite Groups*, A K Peters (1995), § 7.5.
-* R. Kane, *Reflection Groups and Invariant Theory*, CMS Books in Mathematics, Springer (2001),
+* L. Smith, _Polynomial Invariants of Finite Groups_, A K Peters (1995), § 7.5.
+* R. Kane, _Reflection Groups and Invariant Theory_, CMS Books in Mathematics, Springer (2001),
   § 22.
 -/
 
@@ -43,8 +49,8 @@ namespace Representation
 variable {R G M : Type*} [CommRing R] [Monoid G] [AddCommMonoid M] [Module R M]
   (ρ : Representation R G M)
 
-/-- Translating `SymmetricAlgebra R M` by `f` after `ρ.symmetricAlgebra g` equals applying
-`ρ.symmetricAlgebra g` after translating by `f ∘ₗ ρ g`. -/
+/-- Translating {lean}`SymmetricAlgebra R M` by {lean}`f` after {lean}`ρ.symmetricAlgebra g` equals
+applying {lean}`ρ.symmetricAlgebra g` after translating by {lean}`f ∘ₗ ρ g`. -/
 theorem translation_symmetricAlgebra (f : M →ₗ[R] R) (g : G) (p : SymmetricAlgebra R M) :
     SymmetricAlgebra.translation f (ρ.symmetricAlgebra g p) =
       ρ.symmetricAlgebra g (SymmetricAlgebra.translation (f ∘ₗ ρ g) p) := by
@@ -62,8 +68,8 @@ private noncomputable def translationInvariantsAlgHom (f : M →ₗ[R] R)
       simpa [hf g, (ρ.mem_symmetricAlgebraInvariants x.val).mp x.property g] using
         (ρ.translation_symmetricAlgebra f g x.val).symm
 
-/-- When `f : M →ₗ[R] R` is `G`-invariant (`∀ g, f ∘ₗ ρ g = f`), translation by `f` restricts to an
-`R`-algebra automorphism of `ρ.symmetricAlgebraInvariants`. -/
+/-- When {lean}`f : M →ₗ[R] R` is {lean}`G`-invariant ({lean}`∀ g, f ∘ₗ ρ g = f`), translation by
+{lean}`f` restricts to an {lean}`R`-algebra automorphism of {lean}`ρ.symmetricAlgebraInvariants`. -/
 noncomputable def translationSymmetricAlgebraInvariantsEquiv (f : M →ₗ[R] R)
     (hf : ∀ g : G, f ∘ₗ ρ g = f) :
     ρ.symmetricAlgebraInvariants ≃ₐ[R] ρ.symmetricAlgebraInvariants :=
@@ -71,8 +77,8 @@ noncomputable def translationSymmetricAlgebraInvariantsEquiv (f : M →ₗ[R] R)
     (ρ.translationInvariantsAlgHom (-f) fun g ↦ by rw [LinearMap.neg_comp, hf g])
     (by ext; simp [translationInvariantsAlgHom]) (by ext; simp [translationInvariantsAlgHom])
 
-/-- Within `SymmetricAlgebra R M`, `translationSymmetricAlgebraInvariantsEquiv f hf` acts as
-`SymmetricAlgebra.translation f`. -/
+/-- Within {lean}`SymmetricAlgebra R M`, {lean}`ρ.translationSymmetricAlgebraInvariantsEquiv f hf`
+acts as {lean}`SymmetricAlgebra.translation f`. -/
 @[simp] theorem coe_translationSymmetricAlgebraInvariantsEquiv_apply (f : M →ₗ[R] R)
     (hf : ∀ g : G, f ∘ₗ ρ g = f) (x : ρ.symmetricAlgebraInvariants) :
     (ρ.translationSymmetricAlgebraInvariantsEquiv f hf x : SymmetricAlgebra R M) =
@@ -80,8 +86,9 @@ noncomputable def translationSymmetricAlgebraInvariantsEquiv (f : M →ₗ[R] R)
   rw [translationSymmetricAlgebraInvariantsEquiv, AlgEquiv.ofAlgHom_apply,
     translationInvariantsAlgHom]; rfl
 
-/-- Within `SymmetricAlgebra R M`, `(translationSymmetricAlgebraInvariantsEquiv f hf).symm` acts as
-`SymmetricAlgebra.translation (-f)`. -/
+/-- Within {lean}`SymmetricAlgebra R M`,
+{lean}`(ρ.translationSymmetricAlgebraInvariantsEquiv f hf).symm` acts as
+{lean}`SymmetricAlgebra.translation (-f)`. -/
 @[simp] theorem coe_translationSymmetricAlgebraInvariantsEquiv_symm_apply (f : M →ₗ[R] R)
     (hf : ∀ g : G, f ∘ₗ ρ g = f) (x : ρ.symmetricAlgebraInvariants) :
     ((ρ.translationSymmetricAlgebraInvariantsEquiv f hf).symm x : SymmetricAlgebra R M) =
@@ -89,8 +96,9 @@ noncomputable def translationSymmetricAlgebraInvariantsEquiv (f : M →ₗ[R] R)
   rw [translationSymmetricAlgebraInvariantsEquiv, AlgEquiv.ofAlgHom_symm_apply,
     translationInvariantsAlgHom]; rfl
 
-/-- Translation by a `G`-invariant linear form `f` carries the contraction of `ker (lift f)` to
-`ρ.symmetricAlgebraInvariants` onto the contraction of the homogeneous irrelevant ideal. -/
+/-- Translation by a {lean}`G`-invariant linear form {lean}`f` carries the contraction of
+{lean}`RingHom.ker (SymmetricAlgebra.lift f : SymmetricAlgebra R M →+* R)` to
+{lean}`ρ.symmetricAlgebraInvariants` onto the contraction of the homogeneous irrelevant ideal. -/
 theorem map_translationSymmetricAlgebraInvariantsEquiv_under_ker_lift
     (f : M →ₗ[R] R) (hf : ∀ g : G, f ∘ₗ ρ g = f) :
     Ideal.map (ρ.translationSymmetricAlgebraInvariantsEquiv f hf :

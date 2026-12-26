@@ -7,27 +7,32 @@ module
 
 public import TauCeti.RingTheory.AdicCompletion.DerivedComplete.Endomorphism
 import TauCeti.Algebra.Module.LinearMap.End
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Telescope maps of sequences on derived complete modules
 
-Let `M` be a derived `I`-complete module and `a` a sequence of scalars. The telescope map
-`TauCeti.seqTelescope M a`, `(xₖ) ↦ (xₖ - aₖ • xₖ₊₁)`, is bijective as soon as some `f ∈ I` divides
-the product of every `m` consecutive terms of `a`
-(`TauCeti.IsDerivedComplete.bijective_seqTelescope`). For a constant sequence `a = f ∈ I` and
-`m = 1` this is the bijectivity of `TauCeti.telescope M f` that defines derived completeness. It
-shows for instance that a module that is derived complete along `q ^ m - 1` for some `m ≥ 1` has
-vanishing `lim` and `lim¹` for the tower `M ←(q - 1) M ←(q² - 1) M ← ⋯`, although its transitions
-are not individually multiples of `q ^ m - 1`.
+Let $`M` be a derived $`I`-complete module and $`a` a sequence of scalars. The telescope map
+{forward}`TauCeti.seqTelescope` of $`M` and $`a`, $`(x_k) \mapsto (x_k - a_k \cdot x_{k+1})`, is
+bijective as soon as some $`f \in I` divides the product of every $`m` consecutive terms of $`a`
+({forward}`TauCeti.IsDerivedComplete.bijective_seqTelescope`). For a constant sequence
+$`a = f \in I` and $`m = 1` this is the bijectivity of {name}`TauCeti.telescope` of $`M` and $`f`
+that defines derived completeness. It shows for instance that a module that is derived complete
+along $`q^m - 1` for some $`m \ge 1` has vanishing $`\lim` and $`\lim^1` for the tower
+$`M \leftarrow(q - 1) M \leftarrow(q^2 - 1) M \leftarrow \cdots`, although its transitions are not
+individually multiples of $`q^m - 1`.
 
 ## Implementation notes
 
-The telescope map is `1 - D` for the weighted shift `D = TauCeti.weightedShift M a`. The power
-`Dᵐ` multiplies `xₖ₊ₘ` by the product of `m` consecutive terms of `a`
-(`TauCeti.weightedShift_pow_apply`), so it is `f` times an endomorphism of `ℕ → M`, and `1 - Dᵐ` is
-bijective on the derived `I`-complete module `ℕ → M`
-(`TauCeti.IsDerivedComplete.bijective_one_sub_smul`). By the geometric series, `1 - Dᵐ` is `1 - D`
-composed on either side with `∑_{i < m} Dⁱ`, so `1 - D` is injective and surjective.
+The telescope map is $`1 - D` for the weighted shift $`D` = {name}`TauCeti.weightedShift` of $`M`
+and $`a`. The power $`D^m` multiplies $`x_{k+m}` by the product of $`m` consecutive terms of $`a`
+({name}`TauCeti.weightedShift_pow_apply`), so it is $`f` times an endomorphism of
+$`\mathbb{N} \to M`, and $`1 - D^m` is bijective on the derived $`I`-complete module
+$`\mathbb{N} \to M` ({name}`TauCeti.IsDerivedComplete.bijective_one_sub_smul`). By the geometric
+series, $`1 - D^m` is $`1 - D` composed on either side with $`\sum_{i < m} D^i`, so $`1 - D` is
+injective and surjective.
 
 ## References
 
@@ -43,8 +48,9 @@ namespace TauCeti
 
 variable {R : Type*} [CommRing R] {M : Type*} [AddCommGroup M] [Module R M]
 
-/-- On a derived `I`-complete module, the telescope map of a sequence `a` of scalars is bijective
-if some `f ∈ I` divides the product of every `m` consecutive terms of `a`. -/
+/-- On a derived {lean}`I`-complete module, the telescope map of a sequence {lean}`a` of scalars is
+bijective if some $`f \in I` divides the product of every {lean}`m` consecutive terms of {lean}`a`.
+-/
 theorem IsDerivedComplete.bijective_seqTelescope {I : Ideal R} (hM : IsDerivedComplete I M)
     {f : R} (hf : f ∈ I) {a : ℕ → R} {m : ℕ} (h : ∀ k, f ∣ ∏ j ∈ Ico k (k + m), a j) :
     Bijective (seqTelescope M a) := by

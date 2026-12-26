@@ -8,55 +8,70 @@ module
 public import TauCeti.Combinatorics.Young.RowStandardTableau.Basic
 public import TauCeti.RepresentationTheory.Symmetric.Specht.Module
 public import TauCeti.RepresentationTheory.Symmetric.YoungSubgroup.Parabolic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Row-standard tableaux, minimal coset representatives, and tabloids
 
-Every `μ`-tableau `t` determines its conjugator `TauCeti.YoungTableau.rowYoungConjugator t`, the
-permutation of `Fin μ.card` carrying the consecutive-block labeling of `shapePartition μ` to `t`.
-This file proves that:
+Every $`\mu`-tableau $`t` determines its conjugator
+{forward_lean}`TauCeti.YoungTableau.rowYoungConjugator t`, the permutation of
+{forward_lean (ns := TauCeti.RowStandardTableau)}`Fin (μ : YoungDiagram).card` carrying the
+consecutive-block labeling of {forward_lean (ns := TauCeti.RowStandardTableau)}`shapePartition μ` to
+$`t`. This file proves that:
 
-1. `rowYoungConjugator` identifies row-standard `μ`-tableaux bijectively with the minimal
-   left-coset representatives of `(permCoxeterSystem μ.card).parabolic
-   (youngParabolicSet (shapePartition μ))` (`TauCeti.RowStandardTableau.minimalCosetRepEquiv`);
-2. `YoungTableau.tabloid` identifies row-standard `μ`-tableaux
-   `Equiv.Perm (Fin μ.card)`-equivariantly with the left cosets
-   `Equiv.Perm (Fin μ.card) ⧸ youngSubgroup (shapePartition μ)`
-   (`TauCeti.RowStandardTableau.tabloidEquiv`);
-3. for a row-standard tableau `t` and a simple reflection `s_i`, `s_i * rowYoungConjugator t` is
-   minimal in its left coset if and only if `i` and `i + 1` lie in distinct rows of `t`, and `i` is
-   a left descent of `rowYoungConjugator t` if and only if `i + 1` lies in a strictly higher
-   (smaller-numbered) row of `t` than `i`;
-4. for a row-standard tableau `t`, the inverse conjugator carrying `t` to the row-superstandard
+1. {name (full := TauCeti.YoungTableau.rowYoungConjugator)}`rowYoungConjugator` identifies
+   row-standard $`\mu`-tableaux bijectively with the minimal left-coset representatives of
+   {forward_lean (ns := TauCeti.RowStandardTableau)}`(permCoxeterSystem (μ : YoungDiagram).card).parabolic (youngParabolicSet (shapePartition μ))`
+   ({forward}`TauCeti.RowStandardTableau.minimalCosetRepEquiv`);
+2. {name (full := TauCeti.YoungTableau.tabloid)}`YoungTableau.tabloid` identifies row-standard
+   $`\mu`-tableaux, equivariantly for
+   {forward_lean (ns := TauCeti.RowStandardTableau)}`Equiv.Perm (Fin (μ : YoungDiagram).card)`,
+   with the left cosets
+   {forward_lean (ns := TauCeti.RowStandardTableau)}`Equiv.Perm (Fin (μ : YoungDiagram).card) ⧸ youngSubgroup (shapePartition μ)`
+   ({forward}`TauCeti.RowStandardTableau.tabloidEquiv`);
+3. for a row-standard tableau $`t` and a simple reflection $`s_i`,
+   $`s_i \cdot \operatorname{rowYoungConjugator}(t)` is minimal in its left coset if and only if
+   $`i` and $`i + 1` lie in distinct rows of $`t`, and $`i` is a left descent of
+   $`\operatorname{rowYoungConjugator}(t)` if and only if $`i + 1` lies in a strictly higher
+   (smaller-numbered) row of $`t` than $`i`;
+4. for a row-standard tableau $`t`, the inverse conjugator carrying $`t` to the row-superstandard
    tableau is minimal in its right coset
-   (`TauCeti.RowStandardTableau.length_relabelPerm_rowSuperstandard_le_length_mul`).
+   ({forward}`TauCeti.RowStandardTableau.length_relabelPerm_rowSuperstandard_le_length_mul`).
 
-Together with `TauCeti.TypeAHeckeAlgebra.permutationModuleBasis`, these equivalences and descent
-criteria translate the parabolic Hecke basis and generator formulas directly into the combinatorial
-row-standard-tableau basis of Dipper–James and Mathas.
+Together with
+{name (scope := "TauCeti.Algebra.TypeAHeckeAlgebra.Parabolic.PermutationModule")}`TauCeti.TypeAHeckeAlgebra.permutationModuleBasis`,
+these equivalences and descent criteria translate the parabolic Hecke basis and generator formulas
+directly into the combinatorial row-standard-tableau basis of Dipper–James and Mathas.
 
 ## Main definitions
 
-* `TauCeti.RowStandardTableau.ofIsMinimalCosetRep`: the row-standard tableau obtained by relabeling
-  the row-superstandard tableau by a minimal left-coset representative.
-* `TauCeti.RowStandardTableau.minimalCosetRepEquiv`: the equivalence between `RowStandardTableau μ`
-  and minimal left-coset representatives of `youngParabolicSet (shapePartition μ)`.
-* `TauCeti.RowStandardTableau.tabloidEquiv`: the `S_n`-equivariant equivalence between
-  `RowStandardTableau μ` and `Equiv.Perm (Fin μ.card) ⧸ youngSubgroup (shapePartition μ)`.
+* {forward}`TauCeti.RowStandardTableau.ofIsMinimalCosetRep`: the row-standard tableau obtained by
+  relabeling the row-superstandard tableau by a minimal left-coset representative.
+* {forward}`TauCeti.RowStandardTableau.minimalCosetRepEquiv`: the equivalence between
+  {forward_lean (ns := TauCeti.RowStandardTableau)}`RowStandardTableau μ` and minimal left-coset
+  representatives of
+  {forward_lean (ns := TauCeti.RowStandardTableau)}`youngParabolicSet (shapePartition μ)`.
+* {forward}`TauCeti.RowStandardTableau.tabloidEquiv`: the $`S_n`-equivariant equivalence between
+  {forward_lean (ns := TauCeti.RowStandardTableau)}`RowStandardTableau μ` and
+  {forward_lean (ns := TauCeti.RowStandardTableau)}`Equiv.Perm (Fin (μ : YoungDiagram).card) ⧸ youngSubgroup (shapePartition μ)`.
 
 ## Main results
 
-* `TauCeti.RowStandardTableau.rowYoungConjugator_smul`: `rowYoungConjugator` intertwines the
-  `S_n`-action on `RowStandardTableau μ` with `CoxeterSystem.minimalCosetRep`.
-* `TauCeti.RowStandardTableau.isMinimalCosetRep_transposition_mul_rowYoungConjugator_iff` and
-  `TauCeti.RowStandardTableau.isLeftDescent_rowYoungConjugator_iff`: the combinatorial criteria for
-  minimal left multiplication and left descents on row-standard tableaux.
+* {forward}`TauCeti.RowStandardTableau.rowYoungConjugator_smul`:
+  {name (full := TauCeti.YoungTableau.rowYoungConjugator)}`rowYoungConjugator` intertwines the
+  $`S_n`-action on {forward_lean (ns := TauCeti.RowStandardTableau)}`RowStandardTableau μ` with
+  {name}`CoxeterSystem.minimalCosetRep`.
+* {forward}`TauCeti.RowStandardTableau.isMinimalCosetRep_transposition_mul_rowYoungConjugator_iff`
+  and {forward}`TauCeti.RowStandardTableau.isLeftDescent_rowYoungConjugator_iff`: the combinatorial
+  criteria for minimal left multiplication and left descents on row-standard tableaux.
 
 ## References
 
-* R. Dipper and G. James, *Representations of Hecke algebras of general linear groups*,
+* R. Dipper and G. James, _Representations of Hecke algebras of general linear groups_,
   Proc. London Math. Soc. (3) 52 (1986), 20–52, Section 3.
-* A. Mathas, *Iwahori–Hecke algebras and Schur algebras of the symmetric group*,
+* A. Mathas, _Iwahori–Hecke algebras and Schur algebras of the symmetric group_,
   University Lecture Series 15, AMS (1999), Lemma 3.3 and Lemma 3.4.
 -/
 
@@ -73,7 +88,7 @@ variable {μ : YoungDiagram}
 /-! ### Equivalence with minimal left-coset representatives -/
 
 /-- The Young conjugator of a row-standard tableau is a minimal left-coset representative for
-`youngParabolicSet (shapePartition μ)`. -/
+{lean}`youngParabolicSet (shapePartition μ)`. -/
 theorem isMinimalCosetRep_rowYoungConjugator (t : RowStandardTableau μ) :
     (permCoxeterSystem μ.card).IsMinimalCosetRep
       (youngParabolicSet (shapePartition μ))
@@ -91,9 +106,10 @@ theorem isMinimalCosetRep_rowYoungConjugator (t : RowStandardTableau μ) :
       YoungTableau.rowYoungConjugator_youngBlocksEquiv, toTableau_apply, toTableau_apply]
     exact t.row_strict hj _
 
-/-- For a row-standard tableau `t`, the permutation from `t` to the row-superstandard tableau
-has minimal Coxeter length in its right coset under the Young subgroup of `shapePartition μ`.
-This is the permutation in Murphy’s cellular basis (Mathas, Example 2.15). -/
+/-- For a row-standard tableau {lean}`t`, the permutation from {lean}`t` to the row-superstandard
+tableau has minimal Coxeter length in its right coset under the Young subgroup of
+{lean}`shapePartition μ`. This is the permutation in Murphy’s cellular basis (Mathas, Example 2.15).
+-/
 theorem length_relabelPerm_rowSuperstandard_le_length_mul (t : RowStandardTableau μ)
     {v : Equiv.Perm (Fin μ.card)} (hv : v ∈ youngSubgroup (shapePartition μ)) :
     (permCoxeterSystem μ.card).length
@@ -113,8 +129,9 @@ theorem length_relabelPerm_rowSuperstandard_le_length_mul (t : RowStandardTablea
   rw [cs.length_mul_of_forall_not_isLeftDescent hv hnd]
   exact Nat.le_add_left _ _
 
-/-- Relabeling the row-superstandard tableau by a minimal left-coset representative `d` for
-`youngParabolicSet (shapePartition μ)` produces a row-standard tableau directly, without sorting. -/
+/-- Relabeling the row-superstandard tableau by a minimal left-coset representative {lean}`d` for
+{lean}`youngParabolicSet (shapePartition μ)` produces a row-standard tableau directly, without
+sorting. -/
 noncomputable def ofIsMinimalCosetRep {d : Equiv.Perm (Fin μ.card)}
     (hd : (permCoxeterSystem μ.card).IsMinimalCosetRep
       (youngParabolicSet (shapePartition μ)) d) :
@@ -133,8 +150,8 @@ noncomputable def ofIsMinimalCosetRep {d : Equiv.Perm (Fin μ.card)}
     exact (isMinimalCosetRep_youngParabolicSet_iff (shapePartition μ) d).mp hd hblk
       (s.row_strict hlt hcell)
 
-/-- The underlying tableau of `ofIsMinimalCosetRep hd` is `relabel d` applied to the
-row-superstandard tableau. -/
+/-- The underlying tableau of {lean}`ofIsMinimalCosetRep hd` is $`\operatorname{relabel}(d)` applied
+to the row-superstandard tableau. -/
 @[simp]
 theorem toTableau_ofIsMinimalCosetRep {d : Equiv.Perm (Fin μ.card)}
     (hd : (permCoxeterSystem μ.card).IsMinimalCosetRep
@@ -143,8 +160,8 @@ theorem toTableau_ofIsMinimalCosetRep {d : Equiv.Perm (Fin μ.card)}
       YoungTableau.relabel d (StandardYoungTableau.rowSuperstandard μ).toTableau :=
   (rfl)
 
-/-- **Bijection between row-standard `μ`-tableaux and minimal left-coset representatives of
-`youngParabolicSet (shapePartition μ)`.** -/
+/-- *Bijection between row-standard {lean}`μ`-tableaux and minimal left-coset representatives of
+{lean}`youngParabolicSet (shapePartition μ)`.* -/
 noncomputable def minimalCosetRepEquiv (μ : YoungDiagram) :
     RowStandardTableau μ ≃
       {d : Equiv.Perm (Fin μ.card) //
@@ -158,14 +175,14 @@ noncomputable def minimalCosetRepEquiv (μ : YoungDiagram) :
       YoungTableau.relabel_rowYoungConjugator_rowSuperstandard, toTableau_apply]
   right_inv _ := Subtype.ext (by simp)
 
-/-- `minimalCosetRepEquiv` sends a row-standard tableau to its Young conjugator. -/
+/-- {name}`minimalCosetRepEquiv` sends a row-standard tableau to its Young conjugator. -/
 @[simp]
 theorem minimalCosetRepEquiv_apply_coe (t : RowStandardTableau μ) :
     (minimalCosetRepEquiv μ t : Equiv.Perm (Fin μ.card)) =
       YoungTableau.rowYoungConjugator t.toTableau :=
   (rfl)
 
-/-- The inverse of `minimalCosetRepEquiv` constructs `ofIsMinimalCosetRep`. -/
+/-- The inverse of {name}`minimalCosetRepEquiv` constructs {name}`ofIsMinimalCosetRep`. -/
 @[simp]
 theorem minimalCosetRepEquiv_symm_apply
     (d : {d : Equiv.Perm (Fin μ.card) //
@@ -174,7 +191,7 @@ theorem minimalCosetRepEquiv_symm_apply
     (minimalCosetRepEquiv μ).symm d = ofIsMinimalCosetRep d.property :=
   (rfl)
 
-/-- `minimalCosetRepEquiv` sends the row-superstandard tableau to `1`. -/
+/-- {name}`minimalCosetRepEquiv` sends the row-superstandard tableau to $`1`. -/
 @[simp]
 theorem minimalCosetRepEquiv_rowSuperstandard (μ : YoungDiagram) :
     minimalCosetRepEquiv μ (rowSuperstandard μ) =
@@ -193,8 +210,8 @@ theorem rowYoungConjugator_smul_rowSuperstandard (t : RowStandardTableau μ) :
     YoungTableau.rowStandardize_toTableau]
 
 open YoungTableau in
-/-- Conjugating a permutation `b` by the Young conjugator `d(t)` and letting it act on `t` is
-letting `d(t) b` act on the row superstandard tableau. -/
+/-- Conjugating a permutation {lean}`b` by the Young conjugator $`d(t)` and letting it act on
+{lean}`t` is letting $`d(t)\, b` act on the row superstandard tableau. -/
 theorem rowYoungConjugator_conj_smul (t : RowStandardTableau μ) (b : Equiv.Perm (Fin μ.card)) :
     (rowYoungConjugator t.toTableau * b * (rowYoungConjugator t.toTableau)⁻¹) • t =
       (rowYoungConjugator t.toTableau * b) • rowSuperstandard μ := by
@@ -204,8 +221,8 @@ theorem rowYoungConjugator_conj_smul (t : RowStandardTableau μ) (b : Equiv.Perm
       congrArg _ t.rowYoungConjugator_smul_rowSuperstandard.symm
     _ = _ := by simp only [← mul_smul, inv_mul_cancel_right]
 
-/-- **Acting on a row-standard tableau sends its Young conjugator to the minimal coset
-representative of the translated conjugator.** -/
+/-- *Acting on a row-standard tableau sends its Young conjugator to the minimal coset
+representative of the translated conjugator.* -/
 theorem rowYoungConjugator_smul (σ : Equiv.Perm (Fin μ.card)) (t : RowStandardTableau μ) :
     YoungTableau.rowYoungConjugator (σ • t).toTableau =
       (permCoxeterSystem μ.card).minimalCosetRep
@@ -246,7 +263,7 @@ theorem rowYoungConjugator_smul_inv_injective (t : RowStandardTableau μ) :
 
 open YoungTableau in
 open StandardYoungTableau in
-/-- The identity is the only minimal row shuffle whose transport fixes `t`. -/
+/-- The identity is the only minimal row shuffle whose transport fixes {lean}`t`. -/
 @[simp]
 theorem rowYoungConjugator_smul_inv_eq_self_iff (t : RowStandardTableau μ)
     {w : Equiv.Perm (Fin μ.card)}
@@ -267,7 +284,7 @@ theorem rowYoungConjugator_smul_inv_eq_self_iff (t : RowStandardTableau μ)
 
 /-! ### Equivariant equivalence with tabloids -/
 
-/-- **Bijection between row-standard `μ`-tableaux and `μ`-tabloids.** -/
+/-- *Bijection between row-standard {lean}`μ`-tableaux and {lean}`μ`-tabloids.* -/
 noncomputable def tabloidEquiv (μ : YoungDiagram) :
     RowStandardTableau μ ≃ Equiv.Perm (Fin μ.card) ⧸ youngSubgroup (shapePartition μ) :=
   Equiv.ofBijective (fun t => YoungTableau.tabloid t.toTableau)
@@ -278,7 +295,7 @@ noncomputable def tabloidEquiv (μ : YoungDiagram) :
       refine ⟨YoungTableau.rowStandardize t₀, ?_⟩
       rw [YoungTableau.tabloid_eq_iff_rowIndex_eq, YoungTableau.rowIndex_rowStandardize]⟩
 
-/-- `tabloidEquiv` evaluates `YoungTableau.tabloid` on the underlying tableau. -/
+/-- {name}`tabloidEquiv` evaluates {name}`YoungTableau.tabloid` on the underlying tableau. -/
 @[simp]
 theorem tabloidEquiv_apply (t : RowStandardTableau μ) :
     tabloidEquiv μ t = YoungTableau.tabloid t.toTableau :=
@@ -291,12 +308,13 @@ theorem tabloid_smul (σ : Equiv.Perm (Fin μ.card)) (t : RowStandardTableau μ)
   rw [← YoungTableau.tabloid_relabel, YoungTableau.tabloid_eq_iff_rowIndex_eq, smul_def,
     YoungTableau.rowIndex_rowStandardize]
 
-/-- `tabloidEquiv` is `Equiv.Perm (Fin μ.card)`-equivariant. -/
+/-- {name}`tabloidEquiv` is {lean}`Equiv.Perm (Fin μ.card)`-equivariant. -/
 theorem tabloidEquiv_smul (σ : Equiv.Perm (Fin μ.card)) (t : RowStandardTableau μ) :
     tabloidEquiv μ (σ • t) = σ • tabloidEquiv μ t := by
   simp
 
-/-- The number of row-standard `μ`-tableaux is the multinomial index `|μ|! / ∏ i, μ_i!`. -/
+/-- The number of row-standard {lean}`μ`-tableaux is the multinomial index
+$`|\mu|! / \prod_i \mu_i!`. -/
 theorem card_rowStandardTableau (μ : YoungDiagram) :
     Fintype.card (RowStandardTableau μ) =
       μ.card.factorial / ((shapePartition μ).parts.map Nat.factorial).prod := by
@@ -305,8 +323,8 @@ theorem card_rowStandardTableau (μ : YoungDiagram) :
 
 /-! ### Simple reflections and left descents on row-standard tableaux -/
 
-/-- When `i` and `i + 1` lie in distinct rows of `t`, left multiplication by `s_i` agrees with
-acting by `s_i` on `t` without row re-sorting. -/
+/-- When {lean}`i` and $`i + 1` lie in distinct rows of {lean}`t`, left multiplication by $`s_i`
+agrees with acting by $`s_i` on {lean}`t` without row re-sorting. -/
 theorem transposition_mul_rowYoungConjugator_of_rowIndex_ne {t : RowStandardTableau μ}
     {i : Fin (μ.card - 1)}
     (h : YoungTableau.rowIndex t.toTableau (strand i) ≠
@@ -316,8 +334,9 @@ theorem transposition_mul_rowYoungConjugator_of_rowIndex_ne {t : RowStandardTabl
   rw [← YoungTableau.rowYoungConjugator_relabel, transposition_eq_swap,
     ← toTableau_swap_smul_of_rowIndex_ne (by simp) h]
 
-/-- **Minimality of `s_i * rowYoungConjugator t`:** left multiplication by `s_i` stays minimal in
-its Young coset if and only if strands `i` and `i + 1` occupy distinct rows of `t`. -/
+/-- *Minimality of $`s_i \cdot \operatorname{rowYoungConjugator}(t)`:* left multiplication by $`s_i`
+stays minimal in its Young coset if and only if strands {lean}`i` and $`i + 1` occupy distinct rows
+of {lean}`t`. -/
 theorem isMinimalCosetRep_transposition_mul_rowYoungConjugator_iff
     (t : RowStandardTableau μ) (i : Fin (μ.card - 1)) :
     (permCoxeterSystem μ.card).IsMinimalCosetRep
@@ -338,9 +357,9 @@ theorem isMinimalCosetRep_transposition_mul_rowYoungConjugator_iff
   · rw [transposition_mul_rowYoungConjugator_of_rowIndex_ne hne]
     exact (transposition i • t).isMinimalCosetRep_rowYoungConjugator
 
-/-- **Left descents of `rowYoungConjugator t`:** `i` is a left descent of `rowYoungConjugator t` if
-and only if `strandSucc i` (`i + 1`) lies in a strictly smaller-numbered (higher) row of `t` than
-`strand i` (`i`). -/
+/-- *Left descents of $`\operatorname{rowYoungConjugator}(t)`:* {lean}`i` is a left descent of
+$`\operatorname{rowYoungConjugator}(t)` if and only if {lean}`strandSucc i` ($`i + 1`) lies in a
+strictly smaller-numbered (higher) row of {lean}`t` than {lean}`strand i` ({lean}`i`). -/
 theorem isLeftDescent_rowYoungConjugator_iff
     (t : RowStandardTableau μ) (i : Fin (μ.card - 1)) :
     (permCoxeterSystem μ.card).IsLeftDescent

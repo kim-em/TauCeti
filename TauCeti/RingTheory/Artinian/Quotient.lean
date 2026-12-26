@@ -11,41 +11,45 @@ public import Mathlib.RingTheory.Ideal.Quotient.Noetherian
 public import Mathlib.RingTheory.Jacobson.Ideal
 import Mathlib.RingTheory.HopkinsLevitzki
 import Mathlib.RingTheory.Artinian.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Artinian quotients of a noetherian ring
 
-A noetherian ring is Artinian exactly when it has Krull dimension zero. So, for an ideal `I` of a
-noetherian ring `A`, the quotient `A ⧸ I` is an Artinian ring exactly when every minimal prime over
-`I` is maximal, which depends only on the radical of `I`
-(`Ideal.isArtinianRing_quotient_iff_of_radical_eq`). In particular, if `A ⧸ I` is Artinian, then
-so is `A ⧸ I ^ n` for every `n` (`Ideal.isArtinianRing_quotient_pow`); with
-`TauCeti.isFiniteLength_of_isTorsionBySet`, a finitely generated `A`-module killed by a power of
-`I` then has finite length.
+A noetherian ring is Artinian exactly when it has Krull dimension zero. So, for an ideal $`I` of a
+noetherian ring $`A`, the quotient $`A / I` is an Artinian ring exactly when every minimal prime
+over $`I` is maximal, which depends only on the radical of $`I`
+({forward}`Ideal.isArtinianRing_quotient_iff_of_radical_eq`). In particular, if $`A / I` is
+Artinian, then so is $`A / I^n` for every $`n` ({forward}`Ideal.isArtinianRing_quotient_pow`); with
+{name (scope := "TauCeti.RingTheory.Artinian.FiniteLength")}`TauCeti.isFiniteLength_of_isTorsionBySet`,
+a finitely generated $`A`-module killed by a power of $`I` then has finite length.
 
-Over any commutative ring, if `A ⧸ I` is Artinian, its Jacobson radical is nilpotent, so some power
-of the Jacobson radical of `I` lies in `I`
-(`Ideal.exists_jacobson_pow_le_of_isArtinianRing_quotient`). For a local ring and a proper ideal
-`I`, this is Mathlib's `IsLocalRing.exists_maximalIdeal_pow_le_of_isArtinianRing_quotient`.
+Over any commutative ring, if $`A / I` is Artinian, its Jacobson radical is nilpotent, so some power
+of the Jacobson radical of $`I` lies in $`I`
+({forward}`Ideal.exists_jacobson_pow_le_of_isArtinianRing_quotient`). For a local ring and a proper
+ideal $`I`, this is Mathlib's
+{name (scope := "Mathlib.RingTheory.LocalRing.Quotient")}`IsLocalRing.exists_maximalIdeal_pow_le_of_isArtinianRing_quotient`.
 
-Every prime containing `I` is then minimal over `I`, since primes of an Artinian ring are
+Every prime containing $`I` is then minimal over $`I`, since primes of an Artinian ring are
 both minimal and maximal.
 
 ## Main results
 
-* `Ideal.isArtinianRing_quotient_iff_of_radical_eq`: over a noetherian ring, whether the quotient
-  by an ideal is Artinian depends only on the radical of the ideal.
-* `Ideal.exists_jacobson_pow_le_of_isArtinianRing_quotient`: if `A ⧸ I` is Artinian, some power of
-  the Jacobson radical of `I` lies in `I`.
+* {forward}`Ideal.isArtinianRing_quotient_iff_of_radical_eq`: over a noetherian ring, whether the
+  quotient by an ideal is Artinian depends only on the radical of the ideal.
+* {forward}`Ideal.exists_jacobson_pow_le_of_isArtinianRing_quotient`: if $`A / I` is Artinian, some
+  power of the Jacobson radical of $`I` lies in $`I`.
 
 ## Main instances
 
-* `Ideal.isArtinianRing_quotient_pow`: over a noetherian ring, if `A ⧸ I` is Artinian, then so is
-  `A ⧸ I ^ n`.
+* {forward}`Ideal.isArtinianRing_quotient_pow`: over a noetherian ring, if $`A / I` is Artinian,
+  then so is $`A / I^n`.
 
 ## References
 
-* M. F. Atiyah and I. G. Macdonald, *Introduction to Commutative Algebra*, Addison-Wesley, 1969,
+* M. F. Atiyah and I. G. Macdonald, _Introduction to Commutative Algebra_, Addison-Wesley, 1969,
   Theorem 8.5.
 -/
 
@@ -55,15 +59,15 @@ namespace Ideal
 
 variable {A : Type*} [CommRing A]
 
-/-- If `A ⧸ I` is Artinian, every prime containing `I` is minimal over `I`. -/
+/-- If $`A / I` is Artinian, every prime containing {lean}`I` is minimal over {lean}`I`. -/
 theorem mem_minimalPrimes_of_isArtinianRing_quotient {I p : Ideal A}
     [IsArtinianRing (A ⧸ I)] [p.IsPrime] (hIp : I ≤ p) : p ∈ I.minimalPrimes := by
   have : (p.map (Quotient.mk I)).IsPrime := isPrime_map_quotientMk_of_isPrime hIp
   rw [minimalPrimes_eq_comap]
   exact ⟨p.map (Quotient.mk I), IsArtinianRing.mem_minimalPrimes bot_le, comap_map_mk hIp⟩
 
-/-- If `A ⧸ I` is an Artinian ring, then some power of the Jacobson radical of `I` lies in `I`: the
-Jacobson radical of an Artinian ring is nilpotent. -/
+/-- If $`A / I` is an Artinian ring, then some power of the Jacobson radical of {lean}`I` lies in
+{lean}`I`: the Jacobson radical of an Artinian ring is nilpotent. -/
 theorem exists_jacobson_pow_le_of_isArtinianRing_quotient (I : Ideal A) [IsArtinianRing (A ⧸ I)] :
     ∃ n : ℕ, I.jacobson ^ n ≤ I := by
   obtain ⟨n, hn⟩ := IsArtinianRing.isNilpotent_jacobson (A ⧸ I)
@@ -87,7 +91,8 @@ theorem isArtinianRing_quotient_iff_of_radical_eq {I J : Ideal A} (h : I.radical
     krullDimLE_zero_quotient_iff_forall_minimalPrimes_isMaximal, ← radical_minimalPrimes, h,
     radical_minimalPrimes]
 
-/-- Over a noetherian ring, if `A ⧸ I` is an Artinian ring, then so is `A ⧸ I ^ n` for every `n`. -/
+/-- Over a noetherian ring, if $`A / I` is an Artinian ring, then so is $`A / I^n` for every
+{lean}`n`. -/
 instance isArtinianRing_quotient_pow (I : Ideal A) [IsArtinianRing (A ⧸ I)] (n : ℕ) :
     IsArtinianRing (A ⧸ I ^ n) := by
   obtain rfl | hn := eq_or_ne n 0

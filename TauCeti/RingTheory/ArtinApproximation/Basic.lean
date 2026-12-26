@@ -11,36 +11,44 @@ public import Mathlib.RingTheory.LocalRing.RingHom.Basic
 import Mathlib.RingTheory.MvPolynomial.Tower
 import TauCeti.Algebra.MvPolynomial.Eval
 import TauCeti.RingTheory.AdicCompletion.AlgHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Artin approximation property of a local ring
 
-Let `A` be a local ring with maximal ideal `𝔪` and `𝔪`-adic completion `Â`. We say that `A` has
-the *Artin approximation property* (`TauCeti.HasArtinApproximation`) if formal solutions of
-polynomial systems over `A` can be approximated to every order by genuine solutions: for every
-finitely presented `A`-algebra `B`, every `A`-algebra map `φ : B → Â` and every `n`, there is an
-`A`-algebra map `ψ : B → A` such that `φ b ≡ ψ b` modulo `(𝔪Â)ⁿ` for every `b : B`.
+Let $`A` be a local ring with maximal ideal $`\mathfrak{m}` and $`\mathfrak{m}`-adic completion
+{forward_lean}`Â`. We say that $`A` has the _Artin approximation property_
+({forward}`TauCeti.HasArtinApproximation`) if formal solutions of polynomial systems over $`A` can
+be approximated to every order by genuine solutions: for every finitely presented $`A`-algebra $`B`,
+every $`A`-algebra map $`\varphi : B \to \hat{A}` and every $`n`, there is an $`A`-algebra map
+$`\psi : B \to A` such that $`\varphi b \equiv \psi b` modulo $`(\mathfrak{m}\hat{A})^n` for every
+$`b : B`.
 
-The definition asks neither that `A` be Noetherian, complete nor henselian. Artin's approximation
+The definition asks neither that $`A` be Noetherian, complete nor henselian. Artin's approximation
 theorem gives the property for henselian Noetherian local rings whose completion map is regular
 (Stacks, Tag 07QY); without henselianity it fails in general, see
-`TauCeti/Examples/RingTheory/ArtinApproximation.lean`.
+{module -checked}`TauCeti.Examples.RingTheory.ArtinApproximation`.
 
 ## Main definitions and results
 
-* `TauCeti.HasArtinApproximation`: the approximation property of a local ring.
-* `TauCeti.hasArtinApproximation_iff_aeval`: the approximation property in coordinates. A formal
-  solution `x : Fin k → Â` of finitely many polynomial equations `f : Fin m → A[X₀, …, Xₖ₋₁]` can
-  be approximated modulo `(𝔪Â)ⁿ` by a solution `y : Fin k → A`. Congruence of the solutions on
-  the chosen generators gives congruence on all of `B` by `MvPolynomial.aeval_sub_aeval_mem`.
-* `TauCeti.HasArtinApproximation.of_ringEquiv`: the property is invariant under ring isomorphism.
-* `TauCeti.HasArtinApproximation.of_isAdicComplete`: an `𝔪`-adically complete local ring has the
-  property, with exact solutions at every order; in particular every field has it
-  (`TauCeti.hasArtinApproximation_of_field`).
+* {forward}`TauCeti.HasArtinApproximation`: the approximation property of a local ring.
+* {forward}`TauCeti.hasArtinApproximation_iff_aeval`: the approximation property in coordinates. A
+  formal solution $`x : \operatorname{Fin}(k) \to \hat{A}` of finitely many polynomial equations
+  $`f : \operatorname{Fin}(m) \to A[X_0, \ldots, X_{k-1}]` can be approximated modulo
+  $`(\mathfrak{m}\hat{A})^n` by a solution $`y : \operatorname{Fin}(k) \to A`. Congruence of the
+  solutions on the chosen generators gives congruence on all of $`B` by
+  {name}`MvPolynomial.aeval_sub_aeval_mem`.
+* {forward}`TauCeti.HasArtinApproximation.of_ringEquiv`: the property is invariant under ring
+  isomorphism.
+* {forward}`TauCeti.HasArtinApproximation.of_isAdicComplete`: an $`\mathfrak{m}`-adically complete
+  local ring has the property, with exact solutions at every order; in particular every field has it
+  ({forward}`TauCeti.hasArtinApproximation_of_field`).
 
 ## References
 
-* M. Artin, *Algebraic approximation of structures over complete local rings*, Publ. Math.
+* M. Artin, _Algebraic approximation of structures over complete local rings_, Publ. Math.
   IHÉS 36 (1969), 23–58.
 * The Stacks Project, Smoothing Ring Maps, Section 16.13, Tags 07QY and 07QZ.
 -/
@@ -57,12 +65,14 @@ open MvPolynomial
 
 variable (A : Type u) [CommRing A] [IsLocalRing A]
 
-/-- A local ring `A` has the **Artin approximation property** if every formal solution of a finite
-system of polynomial equations over `A` can be approximated to every order by a solution in `A`.
-Without coordinates: for every finitely presented `A`-algebra `B`, every `A`-algebra map `φ` from
-`B` to the completion `Â` of `A` at its maximal ideal `𝔪`, and every `n`, there is an `A`-algebra
-map `ψ : B → A` with `φ b ≡ ψ b` modulo `(𝔪Â)ⁿ` for all `b : B`.
-See `TauCeti.hasArtinApproximation_iff_aeval` for the formulation in coordinates. -/
+/-- A local ring {lean}`A` has the *Artin approximation property* if every formal solution of a
+finite system of polynomial equations over {lean}`A` can be approximated to every order by a
+solution in {lean}`A`. Without coordinates: for every finitely presented {lean}`A`-algebra $`B`,
+every {lean}`A`-algebra map $`\varphi` from $`B` to the completion {forward_lean}`Â` of {lean}`A` at
+its maximal ideal $`\mathfrak{m}`, and every $`n`, there is an {lean}`A`-algebra map
+$`\psi : B \to A` with $`\varphi b \equiv \psi b` modulo $`(\mathfrak{m}\hat{A})^n` for all
+$`b : B`. See {forward}`TauCeti.hasArtinApproximation_iff_aeval` for the formulation in coordinates.
+-/
 def HasArtinApproximation : Prop :=
   ∀ (B : Type u) [CommRing B] [Algebra A B] [Algebra.FinitePresentation A B]
     (φ : B →ₐ[A] AdicCompletion (maximalIdeal A) A) (n : ℕ),
@@ -70,8 +80,9 @@ def HasArtinApproximation : Prop :=
       φ b - algebraMap A (AdicCompletion (maximalIdeal A) A) (ψ b) ∈
         (maximalIdeal A).map (algebraMap A (AdicCompletion (maximalIdeal A) A)) ^ n
 
-/-- Unfolding `TauCeti.HasArtinApproximation`: every `A`-algebra map from a finitely presented
-`A`-algebra to the completion `Â` agrees modulo every `(𝔪Â)ⁿ` with an `A`-algebra map to `A`. -/
+/-- Unfolding {name}`TauCeti.HasArtinApproximation`: every {lean}`A`-algebra map from a finitely
+presented {lean}`A`-algebra to the completion {forward_lean}`Â` agrees modulo every
+$`(\mathfrak{m}\hat{A})^n` with an {lean}`A`-algebra map to {lean}`A`. -/
 theorem hasArtinApproximation_iff :
     HasArtinApproximation A ↔
       ∀ (B : Type u) [CommRing B] [Algebra A B] [Algebra.FinitePresentation A B]
@@ -81,10 +92,11 @@ theorem hasArtinApproximation_iff :
             (maximalIdeal A).map (algebraMap A (AdicCompletion (maximalIdeal A) A)) ^ n :=
   Iff.rfl
 
-/-- **The Artin approximation property in coordinates.** A local ring `A` has the Artin
+/-- *The Artin approximation property in coordinates.* A local ring {lean}`A` has the Artin
 approximation property if and only if, for every finite system of polynomial equations
-`f : Fin m → MvPolynomial (Fin k) A`, every solution `x` in the completion `Â` and every `n`, there
-is a solution `y` in `A` with `x j ≡ y j` modulo `(𝔪Â)ⁿ` for every coordinate `j`. -/
+$`f : \operatorname{Fin}(m) \to \operatorname{MvPolynomial}(\operatorname{Fin}(k), A)`, every
+solution $`x` in the completion {forward_lean}`Â` and every $`n`, there is a solution $`y` in
+{lean}`A` with $`x j \equiv y j` modulo $`(\mathfrak{m}\hat{A})^n` for every coordinate $`j`. -/
 theorem hasArtinApproximation_iff_aeval :
     HasArtinApproximation A ↔
       ∀ (k m : ℕ) (f : Fin m → MvPolynomial (Fin k) A)
@@ -184,8 +196,9 @@ theorem of_ringEquiv {A' : Type*} [CommRing A'] [IsLocalRing A'] (e : A ≃+* A'
   convert Ideal.mem_map_of_mem (ê : _ →+* AdicCompletion (maximalIdeal A') A') (hxy j) using 1
   simp [hê]
 
-/-- An `𝔪`-adically complete local ring has the Artin approximation property: a formal solution
-is already a solution in `A`, which agrees with it modulo every power of `𝔪Â`. -/
+/-- An $`\mathfrak{m}`-adically complete local ring has the Artin approximation property: a formal
+solution is already a solution in {lean}`A`, which agrees with it modulo every power of
+$`\mathfrak{m}\hat{A}`. -/
 theorem of_isAdicComplete [IsAdicComplete (maximalIdeal A) A] : HasArtinApproximation A :=
   fun _ _ _ _ φ _ ↦ ⟨((AdicCompletion.ofAlgEquiv (maximalIdeal A)).symm : _ →ₐ[A] A).comp φ,
     fun b ↦ by simp [AdicCompletion.algebraMap_apply]⟩

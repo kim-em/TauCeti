@@ -10,16 +10,20 @@ public import TauCeti.RepresentationTheory.Unipotent.Solvable
 import TauCeti.RepresentationTheory.Unipotent.Quotient
 import Mathlib.RepresentationTheory.Invariants
 import Mathlib.RingTheory.Nilpotent.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Joins of normal unipotent linear groups
 
-Let `U` and `W` be subgroups of a group acting on a finite-dimensional vector space, with `W`
-normalizing `U`. If every element of each subgroup acts unipotently, then every element of `U ⊔ W`
-acts unipotently. The key point is that the common fixed space of `U` is invariant under `W`.
-Kolchin's common fixed-vector theorem applied to `W` on that space therefore produces a line fixed
-by both subgroups. Repeating the argument on the quotient gives a simultaneous upper-unitriangular
-basis for their join. In particular, the result applies when `U` is normal in the ambient group.
+Let $`U` and $`W` be subgroups of a group acting on a finite-dimensional vector space, with $`W`
+normalizing $`U`. If every element of each subgroup acts unipotently, then every element of
+$`U \sqcup W` acts unipotently. The key point is that the common fixed space of $`U` is invariant
+under $`W`. Kolchin's common fixed-vector theorem applied to $`W` on that space therefore produces a
+line fixed by both subgroups. Repeating the argument on the quotient gives a simultaneous
+upper-unitriangular basis for their join. In particular, the result applies when $`U` is normal in
+the ambient group.
 
 This is the linear-algebraic core of closure of connected normal unipotent affine subgroups under
 binary products. The scheme-theoretic argument additionally has to identify the geometric points
@@ -27,17 +31,17 @@ of the multiplication image with products of points of the two source subgroups.
 
 ## Main declarations
 
-* `Representation.exists_common_fixed_vector_of_le_normalizer_isUnipotent`: two subgroups, one
-  normalized by the other, acting unipotently have a common nonzero fixed vector.
-* `Representation.exists_basis_isUpperUnitriangular_of_le_normalizer_isUnipotent`: if they generate
-  the ambient group, it is simultaneously upper unitriangular.
-* `Representation.isNilpotent_sub_one_of_mem_sup_of_le_normalizer_isUnipotent`: the corresponding
-  result for an arbitrary join inside a larger group.
+* {forward}`Representation.exists_common_fixed_vector_of_le_normalizer_isUnipotent`: two subgroups,
+  one normalized by the other, acting unipotently have a common nonzero fixed vector.
+* {forward}`Representation.exists_basis_isUpperUnitriangular_of_le_normalizer_isUnipotent`: if they
+  generate the ambient group, it is simultaneously upper unitriangular.
+* {forward}`Representation.isNilpotent_sub_one_of_mem_sup_of_le_normalizer_isUnipotent`: the
+  corresponding result for an arbitrary join inside a larger group.
 
 ## References
 
-* A. Borel, *Linear Algebraic Groups*, Theorem 4.8 and Proposition 14.4.
-* T. A. Springer, *Linear Algebraic Groups*, Proposition 2.4.12.
+* A. Borel, _Linear Algebraic Groups_, Theorem 4.8 and Proposition 14.4.
+* T. A. Springer, _Linear Algebraic Groups_, Proposition 2.4.12.
 -/
 
 public section
@@ -89,8 +93,8 @@ private theorem exists_common_fixed_vector_of_normal_isUnipotent_aux
   refine ⟨y, fun h ↦ hy (Subtype.ext h), y.property, fun w ↦ ?_⟩
   exact congrArg Subtype.val (hyW w)
 
-/-- **Common fixed vector for two unipotent subgroups, one normalized by the other.**
-If `W` normalizes `U` and both subgroups act unipotently in a nonzero finite-dimensional
+/-- *Common fixed vector for two unipotent subgroups, one normalized by the other.*
+If {lean}`W` normalizes {lean}`U` and both subgroups act unipotently in a nonzero finite-dimensional
 representation, they fix a common nonzero vector. -/
 theorem exists_common_fixed_vector_of_le_normalizer_isUnipotent
     [FiniteDimensional K V] [Nontrivial V]
@@ -154,7 +158,8 @@ private theorem isNilpotent_sub_one_of_normal_isUnipotent
 simultaneously upper unitriangular.
 
 The generation hypothesis is the natural form used for a product subgroup: after restricting an
-ambient representation to `U ⊔ W`, the images of `U` and `W` generate the whole restricted group.
+ambient representation to $`U \sqcup W`, the images of {lean}`U` and {lean}`W` generate the whole
+restricted group.
 -/
 theorem exists_basis_isUpperUnitriangular_of_le_normalizer_isUnipotent
     [FiniteDimensional K V]

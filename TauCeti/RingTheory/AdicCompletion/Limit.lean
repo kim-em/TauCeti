@@ -11,42 +11,51 @@ public import Mathlib.CategoryTheory.Limits.IsLimit
 public import Mathlib.RingTheory.AdicCompletion.RingHom
 
 import TauCeti.RingTheory.AdicCompletion.AlgHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adic completions as limits of commutative rings
 
-Let `I` be an ideal of a commutative ring `R`. The quotients `R ⧸ I ^ (n + 1)` and the quotient
-maps `R ⧸ I ^ (n + 1) → R ⧸ I ^ (m + 1)` for `m ≤ n` form a diagram `ℕᵒᵖ ⥤ CommRingCat`, and the
-quotient maps `R → R ⧸ I ^ (n + 1)` form a cone over it with apex `R`. If `R` is `I`-adically
-complete, this cone is a limit cone: this is the universal property of `R` among commutative
-rings, Mathlib's `IsAdicComplete.liftRingHom`, restated in `CommRingCat`.
+Let $`I` be an ideal of a commutative ring $`R`. The quotients $`R / I^{n + 1}` and the quotient
+maps $`R / I^{n + 1} \to R / I^{m + 1}` for $`m \le n` form a diagram a functor from
+$`\mathbb{N}^{\mathrm{op}}` to {name}`CommRingCat`, and the quotient maps $`R \to R / I^{n + 1}`
+form a cone over it with apex $`R`. If $`R` is $`I`-adically complete, this cone is a limit cone:
+this is the universal property of $`R` among commutative rings, Mathlib's
+{name}`IsAdicComplete.liftRingHom`, restated in {name}`CommRingCat`.
 
-Without any completeness assumption, the adic completion `AdicCompletion I R` with its
-evaluation maps `AdicCompletion I R → R ⧸ I ^ (n + 1)` is a limit cone over the same diagram:
-this is Mathlib's universal property `AdicCompletion.liftRingHom`, restated in `CommRingCat`.
-It identifies the rings of sections of the formal spectrum over basic open sets, limits of the
-sections of the thickenings, with adic completions.
+Without any completeness assumption, the adic completion {name}`AdicCompletion` of $`R` at $`I`,
+with its evaluation maps $`\operatorname{AdicCompletion}(I, R) \to R / I^{n + 1}`, is a limit cone
+over the same diagram: this is Mathlib's universal property
+{name}`AdicCompletion.liftRingHom`, restated in {name}`CommRingCat`. It identifies the rings of
+sections of the formal spectrum over basic open sets, limits of the sections of the thickenings,
+with adic completions.
 
-The diagram starts at `R ⧸ I`, not at the zero ring `R ⧸ I ^ 0`. These are the rings of the
-thickenings `Spec (R ⧸ I ^ (n + 1))` of `Spec (R ⧸ I)` whose structure sheaves define the formal
-spectrum, and the form used to identify its global sections with `R`.
+The diagram starts at $`R / I`, not at the zero ring $`R / I^0`. These are the rings of the
+thickenings $`\operatorname{Spec} (R / I^{n + 1})` of $`\operatorname{Spec} (R / I)` whose structure
+sheaves define the formal spectrum, and the form used to identify its global sections with $`R`.
 
 ## Main definitions
 
-* `TauCeti.antitoneQuotientDiagram K hK`: quotients by a decreasing sequence of ideals.
-* `Ideal.quotientPowSuccDiagram I`: the diagram `n ↦ R ⧸ I ^ (n + 1)` of commutative rings.
-* `Ideal.quotientPowSuccCone I`: the cone over it with apex `R` given by the quotient maps.
-* `AdicCompletion.quotientPowSuccCone I`: the cone over it with apex `AdicCompletion I R` given by
-  the evaluation maps.
+* {forward}`TauCeti.antitoneQuotientDiagram` applied to $`K` and $`hK`: quotients by a decreasing
+  sequence of ideals.
+* {forward}`Ideal.quotientPowSuccDiagram` applied to $`I`: the diagram $`n \mapsto R / I^{n + 1}` of
+  commutative rings.
+* {forward}`Ideal.quotientPowSuccCone` applied to $`I`: the cone over it with apex $`R` given by the
+  quotient maps.
+* {forward}`AdicCompletion.quotientPowSuccCone` applied to $`I`: the cone over it with apex
+  {name}`AdicCompletion` of $`R` with respect to $`I` given by the evaluation maps.
 
 ## Main results
 
-* `IsAdicComplete.isLimitQuotientPowSuccCone`: if `R` is `I`-adically complete, the cone of
-  quotient maps is a limit cone.
-* `AdicCompletion.isLimitQuotientPowSuccCone`: the cone of evaluation maps is a limit cone.
-* `Ideal.factor_comp_quotEquivOfEq_map_pow`: along a ring homomorphism `f : R →+* S`, the
-  quotient maps of `S` by the extended ideals `I ^ (n + 1) S` are, through `Ideal.map_pow`, the
-  transition maps of `Ideal.quotientPowSuccDiagram (I.map f)`.
+* {forward}`IsAdicComplete.isLimitQuotientPowSuccCone`: if $`R` is $`I`-adically complete, the cone
+  of quotient maps is a limit cone.
+* {forward}`AdicCompletion.isLimitQuotientPowSuccCone`: the cone of evaluation maps is a limit cone.
+* {forward}`Ideal.factor_comp_quotEquivOfEq_map_pow`: along a ring homomorphism $`f` from $`R` to
+  $`S`, the quotient maps of $`S` by the extended ideals $`I^{n + 1} S` are, through
+  {name}`Ideal.map_pow`, the transition maps of {forward}`Ideal.quotientPowSuccDiagram` applied to
+  the extended ideal {name}`Ideal.map` of $`I` along $`f`.
 -/
 
 universe u
@@ -71,14 +80,14 @@ namespace Ideal
 
 variable {R : Type u} [CommRing R] (I : Ideal R)
 
-/-- The diagram `R ⧸ I ← R ⧸ I ^ 2 ← R ⧸ I ^ 3 ← ⋯` of commutative rings, with the quotient
-maps as transitions. -/
+/-- The diagram $`R / I \leftarrow R / I^2 \leftarrow R / I^3 \leftarrow \cdots` of commutative
+rings, with the quotient maps as transitions. -/
 @[simps]
 noncomputable def quotientPowSuccDiagram : ℕᵒᵖ ⥤ CommRingCat.{u} :=
   TauCeti.antitoneQuotientDiagram (fun n ↦ I ^ (n + 1))
     (fun _ _ h ↦ pow_le_pow_right (Nat.succ_le_succ h))
 
-/-- The cone of quotient maps `R → R ⧸ I ^ (n + 1)` over `Ideal.quotientPowSuccDiagram I`. -/
+/-- The cone of quotient maps $`R \to R / I^{n + 1}` over {lean}`Ideal.quotientPowSuccDiagram I`. -/
 @[simps]
 noncomputable def quotientPowSuccCone : Cone (quotientPowSuccDiagram I) where
   pt := CommRingCat.of R
@@ -87,9 +96,9 @@ noncomputable def quotientPowSuccCone : Cone (quotientPowSuccDiagram I) where
     ext x
     rfl
 
-/-- Read through `Ideal.map_pow`, the quotient map `S ⧸ I ^ (m + 1) S → S ⧸ I ^ (n + 1) S` along
-a ring homomorphism `f : R →+* S` is the transition map of the diagram of the quotients of `S` by
-the powers of `I S`. -/
+/-- Read through {name}`Ideal.map_pow`, the quotient map $`S / I^{m + 1} S \to S / I^{n + 1} S`
+along a ring homomorphism {lean}`f : R →+* S` is the transition map of the diagram of the quotients
+of {lean}`S` by the powers of $`I S`. -/
 theorem factor_comp_quotEquivOfEq_map_pow {S : Type u} [CommRing S] (f : R →+* S) {m n : ℕ}
     (h : n ≤ m) :
     CommRingCat.ofHom (Quotient.factor (map_mono (pow_le_pow_right (I := I)
@@ -109,8 +118,8 @@ namespace AdicCompletion
 
 variable {R : Type u} [CommRing R] (I : Ideal R)
 
-/-- The cone of evaluation maps `AdicCompletion I R → R ⧸ I ^ (n + 1)` over
-`Ideal.quotientPowSuccDiagram I`. -/
+/-- The cone of evaluation maps $`\operatorname{AdicCompletion}(I, R) \to R / I^{n + 1}` over
+{lean}`Ideal.quotientPowSuccDiagram I`. -/
 @[simps]
 noncomputable def quotientPowSuccCone : Cone (Ideal.quotientPowSuccDiagram I) where
   pt := CommRingCat.of (AdicCompletion I R)
@@ -129,8 +138,8 @@ namespace IsAdicComplete
 
 variable {R : Type u} [CommRing R] (I : Ideal R) [IsAdicComplete I R]
 
-/-- If `R` is `I`-adically complete, then `R` is the limit of the rings `R ⧸ I ^ (n + 1)` in
-`CommRingCat`, with the quotient maps as projections. -/
+/-- If {lean}`R` is {lean}`I`-adically complete, then {lean}`R` is the limit of the rings
+$`R / I^{n + 1}` in {name}`CommRingCat`, with the quotient maps as projections. -/
 noncomputable def isLimitQuotientPowSuccCone : IsLimit (Ideal.quotientPowSuccCone I) where
   lift s := CommRingCat.ofHom <| StrictMono.liftRingHom I (strictMono_id.add_const 1)
     (fun n ↦ (s.π.app (op n)).hom)
@@ -151,8 +160,8 @@ namespace AdicCompletion
 
 variable {R : Type u} [CommRing R] {I : Ideal R}
 
-/-- The compatible family of ring homomorphisms `X → R ⧸ I ^ n` underlying a cone with apex `X`
-over the diagram of the quotients `R ⧸ I ^ (n + 1)`. -/
+/-- The compatible family of ring homomorphisms $`X \to R / I^n` underlying a cone with apex $`X`
+over the diagram of the quotients $`R / I^{n + 1}`. -/
 private noncomputable def coneFamily (s : Cone (Ideal.quotientPowSuccDiagram I)) (n : ℕ) :
     s.pt →+* R ⧸ I ^ n :=
   (Ideal.Quotient.factorPow I n.le_succ).comp (s.π.app (op n)).hom
@@ -173,8 +182,8 @@ private theorem factorPow_comp_coneFamily (s : Cone (Ideal.quotientPowSuccDiagra
 
 variable (I)
 
-/-- The adic completion `AdicCompletion I R` is the limit of the rings `R ⧸ I ^ (n + 1)` in
-`CommRingCat`, with the evaluation maps as projections. -/
+/-- The adic completion {lean}`AdicCompletion I R` is the limit of the rings $`R / I^{n + 1}` in
+{name}`CommRingCat`, with the evaluation maps as projections. -/
 noncomputable def isLimitQuotientPowSuccCone : IsLimit (quotientPowSuccCone I) where
   lift s := CommRingCat.ofHom <| liftRingHom I (coneFamily s) (factorPow_comp_coneFamily s)
   fac s n := by

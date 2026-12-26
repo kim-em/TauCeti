@@ -8,14 +8,17 @@ module
 public import Mathlib.RingTheory.AdjoinRoot
 import TauCeti.RingTheory.AdjoinRoot.Basic
 import TauCeti.RingTheory.Ideal.Quotient.ChineseRemainder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chinese remainder decompositions for polynomial quotients
 
 When a polynomial is associated to a product of pairwise coprime factors, its root algebra
 decomposes as the product of the root algebras of the factors. For linear factors
-`X - C (r i)` with pairwise unit differences `r i - r j`, this is evaluation at the roots,
-`AdjoinRoot.equivPiOfPairwiseIsUnitSub`.
+$`X - C(r(i))` with pairwise unit differences $`r(i) - r(j)`, this is evaluation at the roots,
+{forward}`AdjoinRoot.equivPiOfPairwiseIsUnitSub`.
 -/
 
 public section
@@ -44,8 +47,9 @@ noncomputable def equivPiOfPairwiseCoprime {R ι : Type*} [CommRing R] [Fintype 
   exact (congrFun (AlgEquiv.ofCommutes_apply _ _ _) i).trans
     (Ideal.quotientSpanEquivPiOfAssociatedProd_mk h hg q i)
 
-/-- Evaluation at a finite family of roots `r` with pairwise unit differences: the root algebra
-of a polynomial associated to `∏ i, (X - C (r i))` is the product of copies of `R`. -/
+/-- Evaluation at a finite family of roots {lean}`r` with pairwise unit differences: the root
+algebra of a polynomial associated to {lean}`∏ i, (X - C (r i))` is the product of copies of
+{lean}`R`. -/
 noncomputable def equivPiOfPairwiseIsUnitSub {R ι : Type*} [CommRing R] [Fintype ι]
     {r : ι → R} {g : R[X]} (h : Pairwise fun i j ↦ IsUnit (r i - r j))
     (hg : Associated g (∏ i, (X - C (r i)))) :
@@ -53,8 +57,8 @@ noncomputable def equivPiOfPairwiseIsUnitSub {R ι : Type*} [CommRing R] [Fintyp
   (equivPiOfPairwiseCoprime (fun _ _ hij ↦ isCoprime_X_sub_C_of_isUnit_sub (h hij)) hg).trans
     (AlgEquiv.piCongrRight fun i ↦ quotientSpanXSubCAlgEquiv (r i))
 
-/-- Evaluation at roots with pairwise unit differences sends the class of `q` to the values
-of `q` at the roots. -/
+/-- Evaluation at roots with pairwise unit differences sends the class of {lean}`q` to the values
+of {lean}`q` at the roots. -/
 @[simp] theorem equivPiOfPairwiseIsUnitSub_mk {R ι : Type*} [CommRing R] [Fintype ι]
     {r : ι → R} {g : R[X]} (h : Pairwise fun i j ↦ IsUnit (r i - r j))
     (hg : Associated g (∏ i, (X - C (r i)))) (q : R[X]) (i : ι) :

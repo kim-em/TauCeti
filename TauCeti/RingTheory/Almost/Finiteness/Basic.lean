@@ -12,63 +12,66 @@ import Mathlib.RingTheory.Finiteness.Cardinality
 import Mathlib.RingTheory.Finiteness.Ideal
 import TauCeti.Algebra.Module.Projective.Schanuel
 import TauCeti.RingTheory.Ideal.Idempotent.FG
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Almost finitely generated and almost finitely presented modules
 
-Let `(V, m)` be a basic setup. A `V`-module `N` is *almost finitely generated* if for every
-finitely generated ideal `m₀ ≤ m` there is a linear map `φ : Vⁿ → N` whose cokernel is killed by
-`m₀`, and *almost finitely presented* if moreover `φ` can be completed to a complex
-`Vʳ → Vⁿ → N` whose homology at `Vⁿ` is killed by `m₀`; the integers and maps may depend on `m₀`.
-These are Gabber–Ramero's honest-module descriptions of the corresponding notions for almost
-modules (Proposition 2.3.10). The *uniform* variant fixes the number `n` of generators for all
-`m₀` at once.
+Let $`(V, m)` be a basic setup. A $`V`-module $`N` is _almost finitely generated_ if for every
+finitely generated ideal $`m_0 \le m` there is a linear map $`\varphi : V^n \to N` whose cokernel is
+killed by $`m_0`, and _almost finitely presented_ if moreover $`\varphi` can be completed to a
+complex $`V^r \to V^n \to N` whose homology at $`V^n` is killed by $`m_0`; the integers and maps may
+depend on $`m_0`. These are Gabber–Ramero's honest-module descriptions of the corresponding notions
+for almost modules (Proposition 2.3.10). The _uniform_ variant fixes the number $`n` of generators
+for all $`m_0` at once.
 
-Finite generation, finite presentation and `n` generators give the corresponding almost notions
-for every setup, and for the classical setup `(V, V)` the almost notions are the ordinary ones.
-An almost zero module is almost finitely presented, and the uniform bound `0` characterises almost
-zero modules. Almost finite generation is invariant under almost isomorphisms. The uniform bound
-is preserved along a map with almost zero cokernel for every setup, and under Gabber–Ramero's
-condition (A), `BasicSetup.IsFilteredPrincipal`, it is invariant under almost isomorphisms with
-the same bound. So almost finite generation, and under condition (A) the uniform bound, are
-properties of the almost module `N^a` rather than of the representative `N`. Finally, almost
-finite generation is closed under extensions.
+Finite generation, finite presentation and $`n` generators give the corresponding almost notions for
+every setup, and for the classical setup $`(V, V)` the almost notions are the ordinary ones. An
+almost zero module is almost finitely presented, and the uniform bound $`0` characterises almost
+zero modules. Almost finite generation is invariant under almost isomorphisms. The uniform bound is
+preserved along a map with almost zero cokernel for every setup, and under Gabber–Ramero's condition
+(A), {name (full := TauCeti.Almost.BasicSetup.IsFilteredPrincipal)}`BasicSetup.IsFilteredPrincipal`,
+it is invariant under almost isomorphisms with the same bound. So almost finite generation, and
+under condition (A) the uniform bound, are properties of the almost module $`N^a` rather than of the
+representative $`N`. Finally, almost finite generation is closed under extensions.
 
 ## Main definitions
 
-* `TauCeti.Almost.BasicSetup.AlmostFG`: almost finitely generated modules.
-* `TauCeti.Almost.BasicSetup.UniformlyAlmostFG`: almost finitely generated with a uniform bound
-  on the number of generators.
-* `TauCeti.Almost.BasicSetup.AlmostFP`: almost finitely presented modules.
+* {forward}`TauCeti.Almost.BasicSetup.AlmostFG`: almost finitely generated modules.
+* {forward}`TauCeti.Almost.BasicSetup.UniformlyAlmostFG`: almost finitely generated with a uniform
+  bound on the number of generators.
+* {forward}`TauCeti.Almost.BasicSetup.AlmostFP`: almost finitely presented modules.
 
 ## Main results
 
-* `TauCeti.Almost.BasicSetup.almostFG_iff_exists_fg`: almost finite generation in terms of
-  finitely generated submodules containing `m₀ • N`.
-* `TauCeti.Almost.BasicSetup.almostFG_of_finite`,
-  `TauCeti.Almost.BasicSetup.almostFP_of_finitePresentation`: finite generation and finite
+* {forward}`TauCeti.Almost.BasicSetup.almostFG_iff_exists_fg`: almost finite generation in terms of
+  finitely generated submodules containing $`m_0 \cdot N`.
+* {forward}`TauCeti.Almost.BasicSetup.almostFG_of_finite`,
+  {forward}`TauCeti.Almost.BasicSetup.almostFP_of_finitePresentation`: finite generation and finite
   presentation imply their almost counterparts.
-* `TauCeti.Almost.BasicSetup.almostFG_classical_iff`,
-  `TauCeti.Almost.BasicSetup.almostFP_classical_iff`,
-  `TauCeti.Almost.BasicSetup.uniformlyAlmostFG_classical_iff`: the classical setup recovers
-  `Module.Finite`, `Module.FinitePresentation` and surjections from `Vⁿ`.
-* `TauCeti.Almost.BasicSetup.uniformlyAlmostFG_bound_zero_iff`: the uniform bound `0` means
-  almost zero; `TauCeti.Almost.BasicSetup.IsAlmostZero.almostFP`: almost zero modules are almost
-  finitely presented.
-* `TauCeti.Almost.BasicSetup.IsAlmostIso.almostFG_iff`: almost finite generation is invariant
-  under almost isomorphisms.
-* `TauCeti.Almost.BasicSetup.UniformlyAlmostFG.of_isAlmostZero_quotient_range` and
-  `TauCeti.Almost.BasicSetup.UniformlyAlmostFG.iff_of_isAlmostIso`: the uniform bound passes
-  along maps with almost zero cokernel, and under condition (A) it is invariant under almost
+* {forward}`TauCeti.Almost.BasicSetup.almostFG_classical_iff`,
+  {forward}`TauCeti.Almost.BasicSetup.almostFP_classical_iff`,
+  {forward}`TauCeti.Almost.BasicSetup.uniformlyAlmostFG_classical_iff`: the classical setup recovers
+  {name}`Module.Finite`, {name}`Module.FinitePresentation` and surjections from $`V^n`.
+* {forward}`TauCeti.Almost.BasicSetup.uniformlyAlmostFG_bound_zero_iff`: the uniform bound $`0`
+  means almost zero; {forward}`TauCeti.Almost.BasicSetup.IsAlmostZero.almostFP`: almost zero modules
+  are almost finitely presented.
+* {forward}`TauCeti.Almost.BasicSetup.IsAlmostIso.almostFG_iff`: almost finite generation is
+  invariant under almost isomorphisms.
+* {forward}`TauCeti.Almost.BasicSetup.UniformlyAlmostFG.of_isAlmostZero_quotient_range` and
+  {forward}`TauCeti.Almost.BasicSetup.UniformlyAlmostFG.iff_of_isAlmostIso`: the uniform bound
+  passes along maps with almost zero cokernel, and under condition (A) it is invariant under almost
   isomorphisms (Gabber–Ramero Remark 2.3.9).
-* `TauCeti.Almost.BasicSetup.AlmostFG.extension`: extensions of almost finitely generated modules
-  (Gabber–Ramero Lemma 2.3.17(i)).
+* {forward}`TauCeti.Almost.BasicSetup.AlmostFG.extension`: extensions of almost finitely generated
+  modules (Gabber–Ramero Lemma 2.3.17(i)).
 
 ## References
 
-* O. Gabber, L. Ramero, *Almost ring theory*, Lecture Notes in Mathematics 1800, §2.3:
+* O. Gabber, L. Ramero, _Almost ring theory_, Lecture Notes in Mathematics 1800, §2.3:
   Definition 2.3.8, Remark 2.3.9, Proposition 2.3.10 and Lemma 2.3.17(i).
-* P. Scholze, *Perfectoid spaces*, Publ. Math. IHÉS 116 (2012), §4, Definition/Proposition 4.7.
+* P. Scholze, _Perfectoid spaces_, Publ. Math. IHÉS 116 (2012), §4, Definition/Proposition 4.7.
 -/
 
 public section
@@ -84,25 +87,25 @@ variable {V : Type u} [CommRing V] (S : BasicSetup V)
 
 /-! ### Definitions -/
 
-/-- A `V`-module `N` is *almost finitely generated* for the basic setup `(V, m)` if for every
-finitely generated ideal `m₀ ≤ m` there is a linear map `Vⁿ → N` whose cokernel is killed by `m₀`
-(Gabber–Ramero Proposition 2.3.10(i)). -/
+/-- A {lean}`V`-module {lean}`N` is _almost finitely generated_ for the basic setup $`(V, m)` if for
+every finitely generated ideal $`m_0 \le m` there is a linear map $`V^n \to N` whose cokernel is
+killed by $`m_0` (Gabber–Ramero Proposition 2.3.10(i)). -/
 def AlmostFG (N : Type*) [AddCommGroup N] [Module V N] : Prop :=
   ∀ m₀ : Ideal V, m₀ ≤ S.ideal → m₀.FG → ∃ (n : ℕ) (φ : (Fin n → V) →ₗ[V] N),
     m₀ • (⊤ : Submodule V N) ≤ range φ
 
-/-- A `V`-module `N` is *uniformly almost finitely generated with bound `n`* if for every finitely
-generated ideal `m₀ ≤ m` there is a linear map `Vⁿ → N`, with this fixed `n`, whose cokernel is
-killed by `m₀`. Under condition (A) this is Gabber–Ramero's uniform bound of the almost module
-`N^a` (Definition 2.3.8(iii) and Remark 2.3.9). -/
+/-- A {lean}`V`-module {lean}`N` is _uniformly almost finitely generated with bound {lean}`n`_ if
+for every finitely generated ideal $`m_0 \le m` there is a linear map $`V^n \to N`, with this fixed
+{lean}`n`, whose cokernel is killed by $`m_0`. Under condition (A) this is Gabber–Ramero's uniform
+bound of the almost module $`N^a` (Definition 2.3.8(iii) and Remark 2.3.9). -/
 def UniformlyAlmostFG (N : Type*) [AddCommGroup N] [Module V N] (n : ℕ) : Prop :=
   ∀ m₀ : Ideal V, m₀ ≤ S.ideal → m₀.FG → ∃ φ : (Fin n → V) →ₗ[V] N,
     m₀ • (⊤ : Submodule V N) ≤ range φ
 
-/-- A `V`-module `N` is *almost finitely presented* for the basic setup `(V, m)` if for every
-finitely generated ideal `m₀ ≤ m` there is a complex `Vʳ → Vⁿ → N` whose cokernel and whose
-homology at `Vⁿ` are killed by `m₀` (Gabber–Ramero Proposition 2.3.10(ii)(c)). The integers and
-the maps may depend on `m₀`. -/
+/-- A {lean}`V`-module {lean}`N` is _almost finitely presented_ for the basic setup $`(V, m)` if for
+every finitely generated ideal $`m_0 \le m` there is a complex $`V^r \to V^n \to N` whose cokernel
+and whose homology at $`V^n` are killed by $`m_0` (Gabber–Ramero Proposition 2.3.10(ii)(c)). The
+integers and the maps may depend on $`m_0`. -/
 def AlmostFP (N : Type*) [AddCommGroup N] [Module V N] : Prop :=
   ∀ m₀ : Ideal V, m₀ ≤ S.ideal → m₀.FG → ∃ (r n : ℕ) (ψ : (Fin r → V) →ₗ[V] (Fin n → V))
     (φ : (Fin n → V) →ₗ[V] N), φ ∘ₗ ψ = 0 ∧ m₀ • (⊤ : Submodule V N) ≤ range φ ∧
@@ -124,8 +127,8 @@ theorem almostFP_iff : S.AlmostFP N ↔ ∀ m₀ : Ideal V, m₀ ≤ S.ideal →
       φ ∘ₗ ψ = 0 ∧ m₀ • (⊤ : Submodule V N) ≤ range φ ∧ m₀ • ker φ ≤ range ψ :=
   Iff.rfl
 
-/-- Almost finite generation in terms of submodules: for every finitely generated `m₀ ≤ m`,
-some finitely generated submodule of `N` contains `m₀ • N`. -/
+/-- Almost finite generation in terms of submodules: for every finitely generated $`m_0 \le m`,
+some finitely generated submodule of {lean}`N` contains $`m_0 \cdot N`. -/
 theorem almostFG_iff_exists_fg : S.AlmostFG N ↔ ∀ m₀ : Ideal V, m₀ ≤ S.ideal → m₀.FG →
     ∃ P : Submodule V N, P.FG ∧ m₀ • (⊤ : Submodule V N) ≤ P := by
   refine forall₃_congr fun m₀ _ _ ↦ ⟨fun ⟨n, φ, h⟩ ↦
@@ -153,7 +156,8 @@ theorem AlmostFP.almostFG (h : S.AlmostFP N) : S.AlmostFG N := fun m₀ hm hfg �
   ⟨n, φ, hφ⟩
 
 variable (S) in
-/-- A module generated by `n` elements is uniformly almost finitely generated with bound `n`. -/
+/-- A module generated by {lean}`n` elements is uniformly almost finitely generated with bound
+{lean}`n`. -/
 theorem uniformlyAlmostFG_of_surjective {n : ℕ} (φ : (Fin n → V) →ₗ[V] N)
     (hφ : Function.Surjective φ) : S.UniformlyAlmostFG N n :=
   fun _ _ _ ↦ ⟨φ, by simp [range_eq_top.mpr hφ]⟩
@@ -174,7 +178,7 @@ theorem almostFP_of_finitePresentation [Module.FinitePresentation V N] : S.Almos
 
 /-! ### Almost zero modules -/
 
-/-- The uniform bound `0` characterises the almost zero modules. -/
+/-- The uniform bound $`0` characterises the almost zero modules. -/
 @[simp]
 theorem uniformlyAlmostFG_bound_zero_iff : S.UniformlyAlmostFG N 0 ↔ S.IsAlmostZero N := by
   refine ⟨fun h ↦ isAlmostZero_iff.mpr fun ε hε x ↦ ?_, fun h m₀ hm _ ↦
@@ -195,7 +199,7 @@ theorem almostFP_zero : (zero V).AlmostFP N :=
 
 /-! ### The classical setup -/
 
-/-- For the classical setup, the uniform bound `n` means generation by `n` elements. -/
+/-- For the classical setup, the uniform bound {lean}`n` means generation by {lean}`n` elements. -/
 @[simp]
 theorem uniformlyAlmostFG_classical_iff {n : ℕ} :
     (classical V).UniformlyAlmostFG N n ↔
@@ -228,8 +232,8 @@ section Invariance
 
 variable {f : M →ₗ[V] N} {K : Ideal V}
 
-/-- If `f : M → N` has almost zero cokernel, `K ≤ m` and `K • M ≤ P`, then
-`K ^ 2 • N ≤ f(P)`. -/
+/-- If $`f : M \to N` has almost zero cokernel, $`K \le m` and $`K \cdot M \le P`, then
+$`K^2 \cdot N \le f(P)`. -/
 theorem pow_two_smul_top_le_map (hf : S.IsAlmostZero (N ⧸ range f)) (hK : K ≤ S.ideal)
     {P : Submodule V M} (hP : K • (⊤ : Submodule V M) ≤ P) :
     (K ^ 2) • (⊤ : Submodule V N) ≤ P.map f := by
@@ -238,8 +242,8 @@ theorem pow_two_smul_top_le_map (hf : S.IsAlmostZero (N ⧸ range f)) (hK : K �
   rw [range_eq_map, ← map_smul'']
   exact map_mono hP
 
-/-- Backward transfer: if `K • N ≤ P`, `K • P ≤ f(Q)` and `f` has almost zero kernel, then
-`K ^ 3 • M ≤ Q`. -/
+/-- Backward transfer: if $`K \cdot N \le P`, $`K \cdot P \le f(Q)` and {lean}`f` has almost zero
+kernel, then $`K^3 \cdot M \le Q`. -/
 private theorem pow_three_smul_top_le (hf : S.IsAlmostZero (ker f)) (hK : K ≤ S.ideal)
     {P : Submodule V N} {Q : Submodule V M} (hP : K • (⊤ : Submodule V N) ≤ P)
     (hQ : K • P ≤ Q.map f) : (K ^ 3) • (⊤ : Submodule V M) ≤ Q := by
@@ -328,8 +332,8 @@ section Extension
 
 variable {P : Type*} [AddCommGroup P] [Module V P] {f : M →ₗ[V] N} {g : N →ₗ[V] P}
 
-/-- If `M → N → P → 0` is exact with `M` and `P` almost finitely generated, then `N` is almost
-finitely generated (Gabber–Ramero Lemma 2.3.17(i)). -/
+/-- If $`M \to N \to P \to 0` is exact with {lean}`M` and {lean}`P` almost finitely generated, then
+{lean}`N` is almost finitely generated (Gabber–Ramero Lemma 2.3.17(i)). -/
 theorem AlmostFG.extension (h₁ : S.AlmostFG M) (h₃ : S.AlmostFG P) (hfg : Function.Exact f g)
     (hg : Function.Surjective g) : S.AlmostFG N := by
   rw [almostFG_iff_exists_fg] at h₁ h₃ ⊢

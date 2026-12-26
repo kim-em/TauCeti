@@ -10,30 +10,37 @@ public import TauCeti.RepresentationTheory.Symmetric.Standard
 import TauCeti.RingTheory.RootsOfUnity.Basic
 -- Non-public: eigenvectors for distinct eigenvalues are linearly independent.
 import Mathlib.LinearAlgebra.Eigenspace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Eigenvectors of the three-cycle on the standard representation of `S₃`
+# Eigenvectors of the three-cycle on the standard representation of $`S_3`
 
-Let `V₃ = {(z₀, z₁, z₂) : z₀ + z₁ + z₂ = 0}` be the standard representation
-`TauCeti.standardRepresentation k (Fin 3)` of `S₃`, and let `τ = (0 1 2) = finRotate 3`. For a
-primitive cube root of unity `ζ` in the field `k`, the vector
+Let $`V_3 = \{(z_0, z_1, z_2) : z_0 + z_1 + z_2 = 0\}` be the standard representation
+{name}`TauCeti.standardRepresentation` applied to $`k` and {lean}`Fin 3` of $`S_3`, and let
+$`\tau = (0 1 2) = \operatorname{finRotate}(3)`. For a primitive cube root of unity $`\zeta` in the
+field $`k`, the vector
 
-`v_ζ = δ₀ + ζ² δ₁ + ζ δ₂`
+$`v_{\zeta} = \delta_0 + \zeta^2 \delta_1 + \zeta \delta_2`
 
-has coordinate sum `1 + ζ + ζ² = 0`, so lies in `V₃`, and `τ v_ζ = ζ v_ζ`. Eigenvectors for
-distinct primitive cube roots of unity are linearly independent, so for a primitive cube root of
-unity `ζ` the vectors `v_ζ` and `v_{ζ²}` form an eigenbasis of `τ` on `V₃`.
+has coordinate sum $`1 + \zeta + \zeta^2 = 0`, so lies in $`V_3`, and
+$`\tau v_{\zeta} = \zeta v_{\zeta}`. Eigenvectors for distinct primitive cube roots of unity are
+linearly independent, so for a primitive cube root of unity $`\zeta` the vectors $`v_{\zeta}` and
+$`v_{\zeta^2}` form an eigenbasis of $`\tau` on $`V_3`.
 
 ## Main definitions
 
-* `TauCeti.symmetricGroupThreeEigenvector`: the vector `v_ζ`.
+* {forward}`TauCeti.symmetricGroupThreeEigenvector`: the vector $`v_{\zeta}`.
 
 ## Main results
 
-* `TauCeti.standardRepresentation_finRotate_symmetricGroupThreeEigenvector`: `τ v_ζ = ζ v_ζ`.
-* `TauCeti.symmetricGroupThreeEigenvector_ne_zero`: `v_ζ ≠ 0`.
-* `TauCeti.linearIndependent_symmetricGroupThreeEigenvector`: `v_ζ` and `v_ζ'` are linearly
-  independent for distinct primitive cube roots of unity `ζ` and `ζ'`.
+* {forward}`TauCeti.standardRepresentation_finRotate_symmetricGroupThreeEigenvector`:
+  $`\tau v_{\zeta} = \zeta v_{\zeta}`.
+* {forward}`TauCeti.symmetricGroupThreeEigenvector_ne_zero`: $`v_{\zeta} \ne 0`.
+* {forward}`TauCeti.linearIndependent_symmetricGroupThreeEigenvector`: $`v_{\zeta}` and
+  $`v_{\zeta}'` are linearly independent for distinct primitive cube roots of unity $`\zeta` and
+  $`\zeta'`.
 -/
 
 public section
@@ -44,9 +51,9 @@ namespace TauCeti
 
 variable {k : Type*} [Field k] {ζ : k}
 
-/-- **The eigenvector `v_ζ = δ₀ + ζ² δ₁ + ζ δ₂` of the three-cycle `(0 1 2)`** on the standard
-module of `S₃`, for a primitive cube root of unity `ζ`. Its coordinates sum to
-`1 + ζ² + ζ = 0`. -/
+/-- *The eigenvector $`v_{\zeta} = \delta_0 + \zeta^2 \delta_1 + \zeta \delta_2` of the three-cycle
+$`(0\ 1\ 2)`* on the standard module of $`S_3`, for a primitive cube root of unity {lean}`ζ`. Its
+coordinates sum to $`1 + \zeta^2 + \zeta = 0`. -/
 noncomputable def symmetricGroupThreeEigenvector (hζ : IsPrimitiveRoot ζ 3) :
     (augmentationSubrepresentation k (Equiv.Perm (Fin 3)) (Fin 3)).toSubmodule :=
   ⟨single 0 1 + ζ ^ 2 • single 1 1 + ζ • single 2 1, by
@@ -55,14 +62,15 @@ noncomputable def symmetricGroupThreeEigenvector (hζ : IsPrimitiveRoot ζ 3) :
       smul_eq_mul, mul_one]
     linear_combination hζ.one_add_add_sq⟩
 
-/-- The coordinates of `v_ζ`. -/
+/-- The coordinates of $`v_{\zeta}`. -/
 @[simp]
 theorem coe_symmetricGroupThreeEigenvector (hζ : IsPrimitiveRoot ζ 3) :
     (symmetricGroupThreeEigenvector hζ : MonoidAlgebra k (Fin 3)) =
       single 0 1 + ζ ^ 2 • single 1 1 + ζ • single 2 1 :=
   (rfl)
 
-/-- **`τ v_ζ = ζ v_ζ`**: the three-cycle `τ = (0 1 2)` acts on `v_ζ` by `ζ`. -/
+/-- *$`\tau v_{\zeta} = \zeta v_{\zeta}`*: the three-cycle $`\tau = (0 1 2)` acts on $`v_{\zeta}` by
+{lean}`ζ`. -/
 @[simp]
 theorem standardRepresentation_finRotate_symmetricGroupThreeEigenvector
     (hζ : IsPrimitiveRoot ζ 3) :
@@ -76,7 +84,7 @@ theorem standardRepresentation_finRotate_symmetricGroupThreeEigenvector
   linear_combination (norm := module)
     hζ.pow_eq_one • (-(single 1 1) : MonoidAlgebra k (Fin 3))
 
-/-- `v_ζ` is nonzero: its coefficient at `0` is `1`. -/
+/-- $`v_{\zeta}` is nonzero: its coefficient at $`0` is $`1`. -/
 @[simp]
 theorem symmetricGroupThreeEigenvector_ne_zero (hζ : IsPrimitiveRoot ζ 3) :
     symmetricGroupThreeEigenvector hζ ≠ 0 := by
@@ -84,7 +92,7 @@ theorem symmetricGroupThreeEigenvector_ne_zero (hζ : IsPrimitiveRoot ζ 3) :
   have h0 := congrArg (fun v : MonoidAlgebra k (Fin 3) => v.coeff 0) (Subtype.ext_iff.mp h)
   simp at h0
 
-/-- `v_ζ` is an eigenvector of `τ = (0 1 2)` for the eigenvalue `ζ`. -/
+/-- $`v_{\zeta}` is an eigenvector of $`\tau = (0 1 2)` for the eigenvalue {lean}`ζ`. -/
 private theorem hasEigenvector_symmetricGroupThreeEigenvector (hζ : IsPrimitiveRoot ζ 3) :
     Module.End.HasEigenvector (standardRepresentation k (Fin 3) (finRotate 3)) ζ
       (symmetricGroupThreeEigenvector hζ) :=
@@ -92,8 +100,9 @@ private theorem hasEigenvector_symmetricGroupThreeEigenvector (hζ : IsPrimitive
     (standardRepresentation_finRotate_symmetricGroupThreeEigenvector hζ),
     symmetricGroupThreeEigenvector_ne_zero hζ⟩
 
-/-- **Eigenvectors of `τ` for distinct eigenvalues are linearly independent**: `v_ζ` and `v_ζ'`
-are linearly independent for distinct primitive cube roots of unity `ζ` and `ζ'`. -/
+/-- *Eigenvectors of $`\tau` for distinct eigenvalues are linearly independent*: $`v_{\zeta}` and
+$`v_{\zeta}'` are linearly independent for distinct primitive cube roots of unity {lean}`ζ` and
+{lean}`ζ'`. -/
 theorem linearIndependent_symmetricGroupThreeEigenvector (hζ : IsPrimitiveRoot ζ 3) {ζ' : k}
     (hζ' : IsPrimitiveRoot ζ' 3) (hne : ζ ≠ ζ') :
     LinearIndependent k

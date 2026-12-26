@@ -8,89 +8,99 @@ module
 public import TauCeti.RepresentationTheory.Rep.OfMulAction
 public import TauCeti.RepresentationTheory.Symmetric.Specht.Module
 public import TauCeti.RepresentationTheory.Symmetric.Standard
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Specht module of the shape `(N-1, 1)` is the standard representation
+# The Specht module of the shape $`(N-1, 1)` is the standard representation
 
-Throughout, `N` is the degree of the symmetric group, and `n` the parameter the declarations for
-the concrete partition carry, so that `N = n + 2`.
+Throughout, $`N` is the degree of the symmetric group, and $`n` the parameter the declarations for
+the concrete partition carry, so that $`N = n + 2`.
 
-Over any commutative ring `R`, the Specht module `S^{(N-1,1)}` is the **standard representation**
-of `S_N`: the kernel of the coefficient sum on `R[Fin N]`.  This includes `N = 2`, when swapping
-the two labels negates their basis difference.  The identification does not require `N` to be a
-unit in `R`.  For instance, over `ZMod 3` the sum-zero plane `S^{(2,1)}` contains the invariant
-line of constant vectors, rather than complementing it.
+Over any commutative ring $`R`, the Specht module $`S^{(N-1,1)}` is the *standard representation* of
+$`S_N`: the kernel of the coefficient sum on $`R[\operatorname{Fin} N]`. This includes $`N = 2`,
+when swapping the two labels negates their basis difference. The identification does not require
+$`N` to be a unit in $`R`. For instance, over {lean}`ZMod 3` the sum-zero plane $`S^{(2,1)}`
+contains the invariant line of constant vectors, rather than complementing it.
 
-The shape is pinned by its row lengths: `μ.rowLen 1 = 1` says the second row is a single cell, and
-`μ.rowLen 2 = 0` says there is no third row, so `μ` is a shape `(m, 1)`; the partition `(n+1, 1)`
-of `n+2` is `TauCeti.Nat.Partition.singletonSecondRow n`, and both hypotheses hold for its diagram.
-Everything is stated on the diagram, where the polytabloids live, and specialized to that partition
-at the end.
+The shape is pinned by its row lengths: {forward_lean}`(μ : YoungDiagram).rowLen 1 = 1` says the
+second row is a single cell, and {forward_lean}`(μ : YoungDiagram).rowLen 2 = 0` says there is no
+third row, so $`\mu` is a shape $`(m, 1)`; the partition $`(n+1, 1)` of $`n+2` is
+{forward_lean}`TauCeti.Nat.Partition.singletonSecondRow n`, and both hypotheses hold for its
+diagram. Everything is stated on the diagram, where the polytabloids live, and specialized to that
+partition at the end.
 
-Three facts about such a shape drive the whole file, and each is elementary once the two row
-lengths are fixed.  The second row holds a single label, `TauCeti.YoungTableau.secondRowLabel`; the
-first column holds exactly two, that one and `TauCeti.YoungTableau.firstColumnLabel`; and every
-other nonempty column holds exactly one.  Hence the column group of a tableau is
-`{1, (firstColumnLabel secondRowLabel)}` (`TauCeti.YoungTableau.mem_colSubgroup_iff`), so the
-antisymmetrization defining the polytabloid has just two terms and
+Three facts about such a shape drive the whole file, and each is elementary once the two row lengths
+are fixed. The second row holds a single label, {forward}`TauCeti.YoungTableau.secondRowLabel`; the
+first column holds exactly two, that one and {forward}`TauCeti.YoungTableau.firstColumnLabel`; and
+every other nonempty column holds exactly one. Hence the column group of a tableau is
+$`\{1, (\operatorname{firstColumnLabel}\;\operatorname{secondRowLabel})\}`
+({forward}`TauCeti.YoungTableau.mem_colSubgroup_iff`), so the antisymmetrization defining the
+polytabloid has just two terms and
 
-`e_t = {t} - (a b) · {t}`
+$`e_t = \{t\} - (a\;b) \cdot \{t\}`
 
-is a **difference of two tabloid basis vectors**
-(`TauCeti.YoungTableau.polytabloid_eq_single_sub_single`).  Differences of basis vectors span
-exactly the vectors whose coefficients sum to zero, which is what
-`TauCeti.augmentationSubrepresentation` is; and conversely the difference for any two distinct
+is a *difference of two tabloid basis vectors*
+({forward}`TauCeti.YoungTableau.polytabloid_eq_single_sub_single`). Differences of basis vectors
+span exactly the vectors whose coefficients sum to zero, which is what
+{name}`TauCeti.augmentationSubrepresentation` is; and conversely the difference for any two distinct
 tabloids is a polytabloid, because a tableau can be relabelled, without moving the label of its
-short row, so that the top of its first column carries any prescribed other label.  The Specht
-module is therefore the augmentation subrepresentation of the Young permutation module
-(`TauCeti.spechtSubrepresentation_eq_augmentationSubrepresentation`), which is what
-`TauCeti.standardRepresentation` is by definition.
+short row, so that the top of its first column carries any prescribed other label. The Specht module
+is therefore the augmentation subrepresentation of the Young permutation module
+({forward}`TauCeti.spechtSubrepresentation_eq_augmentationSubrepresentation`), which is what
+{name}`TauCeti.standardRepresentation` is by definition.
 
 To read that on the labels rather than on the tabloids, the file also names the tabloids of such a
 shape by the labels: a tabloid splits the labels into the long row and a single short one, so it is
-named by the label of the short row, equivariantly
-(`TauCeti.labelTabloidEquiv`, `TauCeti.labelTabloid_smul`).  Transporting `R[Fin μ.card]` along
-that naming carries the standard representation of `Fin μ.card` onto the Specht module
-(`TauCeti.standardRepresentationEquivSpechtSubrepresentation`).  When `R` is nontrivial, the rank
-is therefore `μ.card - 1`.  Relabelling along `YoungDiagram.card_ofPartition` states both results
-for the partition `(n+1, 1)` itself.
+named by the label of the short row, equivariantly ({forward}`TauCeti.labelTabloidEquiv`,
+{forward}`TauCeti.labelTabloid_smul`). Transporting
+$`R[\operatorname{Fin}(\operatorname{card}(\mu))]` along that naming carries the standard
+representation of {forward_lean}`Fin (μ : YoungDiagram).card` onto the Specht module
+({forward}`TauCeti.standardRepresentationEquivSpechtSubrepresentation`). When $`R` is nontrivial,
+the rank is therefore {forward_lean}`(μ : YoungDiagram).card - 1`. Relabelling along
+{name}`YoungDiagram.card_ofPartition` states both results for the partition $`(n+1, 1)` itself.
 
-The splitting `M^{(N-1,1)} = triv ⊕ standard` is proved **over `ℚ`** for the partition `(n+1, 1)` in
-`TauCeti.RepresentationTheory.Symmetric.PermutationModule.SingletonSecondRow`; that file names the
-tabloids by the labels through the Young subgroup, which is the stabilizer of a point, whereas the
-naming here is built from the tableau combinatorics, so that it is available on the diagram the
-polytabloids are indexed by.
+The splitting $`M^{(N-1,1)} = \operatorname{triv} \oplus \operatorname{standard}` is proved *over
+$`\mathbb{Q}`* for the partition $`(n+1, 1)` in
+{module -checked}`TauCeti.RepresentationTheory.Symmetric.PermutationModule.SingletonSecondRow`; that
+file names the tabloids by the labels through the Young subgroup, which is the stabilizer of a
+point, whereas the naming here is built from the tableau combinatorics, so that it is available on
+the diagram the polytabloids are indexed by.
 
 ## Main definitions
 
-* `TauCeti.YoungTableau.secondRowLabel` and `TauCeti.YoungTableau.firstColumnLabel`: the label of
-  the single cell of the second row, and the label above it.
-* `TauCeti.labelTabloid` and `TauCeti.labelTabloidEquiv`: the tabloids of a shape `(m, 1)` are the
-  labels, `TauCeti.labelTabloidRepresentationEquiv` being the induced identification of `M^μ` with
-  the permutation module on the labels.
-* `TauCeti.standardRepresentationEquivSpechtSubrepresentation`: **`S^{(N-1,1)}` is the standard
-  representation**, and `TauCeti.standardRepresentationEquivSpechtModuleSingletonSecondRow` the
-  same identification for the partition-indexed `TauCeti.spechtModule`.
+* {forward}`TauCeti.YoungTableau.secondRowLabel` and
+  {forward}`TauCeti.YoungTableau.firstColumnLabel`: the label of the single cell of the second row,
+  and the label above it.
+* {forward}`TauCeti.labelTabloid` and {forward}`TauCeti.labelTabloidEquiv`: the tabloids of a shape
+  $`(m, 1)` are the labels, {forward}`TauCeti.labelTabloidRepresentationEquiv` being the induced
+  identification of $`M^{\mu}` with the permutation module on the labels.
+* {forward}`TauCeti.standardRepresentationEquivSpechtSubrepresentation`: *$`S^{(N-1,1)}` is the
+  standard representation*, and
+  {forward}`TauCeti.standardRepresentationEquivSpechtModuleSingletonSecondRow` the same
+  identification for the partition-indexed {name}`TauCeti.spechtModule`.
 
 ## Main results
 
-* `TauCeti.YoungTableau.mem_colSubgroup_iff`: the column group of a tableau of a shape `(m, 1)` has
-  two elements, and `TauCeti.YoungTableau.rowSubgroup_eq_stabilizer`: its row group is the
-  stabilizer of the label of the short row.
-* `TauCeti.YoungTableau.polytabloid_eq_single_sub_single`: a polytabloid of such a shape is a
-  difference of two tabloids, and `TauCeti.YoungTableau.tabloid_eq_iff_secondRowLabel_eq`: a
-  tabloid is named by the label of its short row.
-* `TauCeti.spechtSubrepresentation_eq_augmentationSubrepresentation`: **the Specht module of a
-  shape `(m, 1)` is the augmentation subrepresentation of `M^μ`**.
-* `TauCeti.finrank_spechtSubrepresentation_of_rowLen` and
-  `TauCeti.finrank_spechtModule_singletonSecondRow`: over a nontrivial ring its rank is one less
-  than the number of labels, so `S^{(n+1,1)}` has rank `n+1`.
+* {forward}`TauCeti.YoungTableau.mem_colSubgroup_iff`: the column group of a tableau of a shape
+  $`(m, 1)` has two elements, and {forward}`TauCeti.YoungTableau.rowSubgroup_eq_stabilizer`: its row
+  group is the stabilizer of the label of the short row.
+* {forward}`TauCeti.YoungTableau.polytabloid_eq_single_sub_single`: a polytabloid of such a shape is
+  a difference of two tabloids, and
+  {forward}`TauCeti.YoungTableau.tabloid_eq_iff_secondRowLabel_eq`: a tabloid is named by the label
+  of its short row.
+* {forward}`TauCeti.spechtSubrepresentation_eq_augmentationSubrepresentation`: *the Specht module of
+  a shape $`(m, 1)` is the augmentation subrepresentation of $`M^{\mu}`*.
+* {forward}`TauCeti.finrank_spechtSubrepresentation_of_rowLen` and
+  {forward}`TauCeti.finrank_spechtModule_singletonSecondRow`: over a nontrivial ring its rank is one
+  less than the number of labels, so $`S^{(n+1,1)}` has rank $`n+1`.
 
 ## References
 
-* [G. D. James, *The Representation Theory of the Symmetric Groups*][james1978], Chapter 5, where
-  `S^{(N-1,1)}` is identified with the standard representation.
-* [W. Fulton, *Young Tableaux*][fulton1997], Section 7.2.
+* {cite "james1978"}[G. D. James, _The Representation Theory of the Symmetric Groups_], Chapter 5,
+  where $`S^{(N-1,1)}` is identified with the standard representation.
+* {cite "fulton1997"}[W. Fulton, _Young Tableaux_], Section 7.2.
 -/
 
 public section
@@ -169,7 +179,7 @@ private theorem colIndex_eq_zero_of_rowIndex_eq_one (h1 : μ.rowLen 1 = 1) (t : 
   rw [hk, YoungDiagram.mem_iff_lt_rowLen, h1] at hmem
   omega
 
-/-- **The second row holds exactly one label.** -/
+/-- *The second row holds exactly one label.* -/
 theorem rowIndex_eq_one_iff (h1 : μ.rowLen 1 = 1) (t : YoungTableau μ) {k : Fin μ.card} :
     rowIndex t k = 1 ↔ k = secondRowLabel h1 t := by
   refine ⟨fun hk => rowIndex_colIndex_injective t ?_, fun hk => by rw [hk, rowIndex_secondRowLabel]⟩
@@ -185,7 +195,7 @@ theorem secondRowLabel_ne_firstColumnLabel (h1 : μ.rowLen 1 = 1) (t : YoungTabl
   rw [h, rowIndex_firstColumnLabel] at this
   omega
 
-/-- **The first column holds exactly two labels.** -/
+/-- *The first column holds exactly two labels.* -/
 theorem colIndex_eq_zero_iff (h1 : μ.rowLen 1 = 1) (h2 : μ.rowLen 2 = 0) (t : YoungTableau μ)
     {k : Fin μ.card} :
     colIndex t k = 0 ↔ k = firstColumnLabel h1 t ∨ k = secondRowLabel h1 t := by
@@ -204,7 +214,7 @@ theorem colIndex_eq_zero_iff (h1 : μ.rowLen 1 = 1) (h2 : μ.rowLen 2 = 0) (t : 
 
 /-! ## The row and the column group -/
 
-/-- **On a shape `(m, 1)` the row group is the stabilizer of the second-row label.**  A permutation
+/-- *On a shape $`(m, 1)` the row group is the stabilizer of the second-row label.*  A permutation
 keeps every label in its row exactly when it fixes the one label of the short row. -/
 theorem rowSubgroup_eq_stabilizer (h1 : μ.rowLen 1 = 1) (h2 : μ.rowLen 2 = 0)
     (t : YoungTableau μ) :
@@ -225,7 +235,7 @@ theorem rowSubgroup_eq_stabilizer (h1 : μ.rowLen 1 = 1) (h2 : μ.rowLen 2 = 0)
       have := rowIndex_le_one h2 t (σ k)
       omega
 
-/-- **On a shape `(m, 1)` the column group has two elements**: the identity and the transposition
+/-- *On a shape $`(m, 1)` the column group has two elements*: the identity and the transposition
 of the two labels of the first column. -/
 theorem mem_colSubgroup_iff (h1 : μ.rowLen 1 = 1) (h2 : μ.rowLen 2 = 0) (t : YoungTableau μ)
     {σ : Equiv.Perm (Fin μ.card)} :
@@ -281,7 +291,7 @@ theorem mem_colSubgroup_iff (h1 : μ.rowLen 1 = 1) (h2 : μ.rowLen 2 = 0) (t : Y
         · rw [Equiv.swap_apply_right, hcola, hcolb]
         · rw [Equiv.swap_apply_of_ne_of_ne hka hkb]
 
-/-! ## The polytabloid of a shape `(m, 1)` -/
+/-! ## The polytabloid of a shape $`(m, 1)` -/
 
 /-- The transposition of the two labels of the first column does move the tabloid: the two labels
 lie in different rows. -/
@@ -291,9 +301,9 @@ theorem swap_smul_tabloid_ne (h1 : μ.rowLen 1 = 1) (h2 : μ.rowLen 2 = 0) (t : 
     MulAction.mem_stabilizer_iff, Equiv.Perm.smul_def, Equiv.swap_apply_right]
   exact (secondRowLabel_ne_firstColumnLabel h1 t).symm
 
-/-- **The polytabloid of a shape `(m, 1)` is a difference of two tabloids.**  The column group of
-`t` consists of the identity and the transposition of the two labels of the first column, so the
-antisymmetrization of `{t}` has just two terms, with opposite signs. -/
+/-- *The polytabloid of a shape $`(m, 1)` is a difference of two tabloids.* The column group of
+{lean}`t` consists of the identity and the transposition of the two labels of the first column, so
+the antisymmetrization of $`\{t\}` has just two terms, with opposite signs. -/
 theorem polytabloid_eq_single_sub_single (h1 : μ.rowLen 1 = 1) (h2 : μ.rowLen 2 = 0)
     (t : YoungTableau μ) :
     polytabloid (R := R) t = MonoidAlgebra.single (tabloid t) (1 : R) -
@@ -312,7 +322,7 @@ theorem polytabloid_eq_single_sub_single (h1 : μ.rowLen 1 = 1) (h2 : μ.rowLen 
     · exact (hq.1 (Subtype.ext h)).elim
     · exact (hq.2 (Subtype.ext h)).elim
 
-/-- **A tabloid of a shape `(m, 1)` is named by the label of its short row.** -/
+/-- *A tabloid of a shape $`(m, 1)` is named by the label of its short row.* -/
 theorem tabloid_eq_iff_secondRowLabel_eq (h1 : μ.rowLen 1 = 1) (h2 : μ.rowLen 2 = 0)
     {t u : YoungTableau μ} :
     tabloid t = tabloid u ↔ secondRowLabel h1 t = secondRowLabel h1 u := by
@@ -332,7 +342,7 @@ theorem tabloid_eq_iff_secondRowLabel_eq (h1 : μ.rowLen 1 = 1) (h2 : μ.rowLen 
 
 end YoungTableau
 
-/-! ## The Specht module of a shape `(m, 1)` -/
+/-! ## The Specht module of a shape $`(m, 1)` -/
 
 open YoungTableau
 
@@ -356,7 +366,7 @@ theorem polytabloid_mem_augmentationSubrepresentation (h1 : 0 < μ.rowLen 1)
   simpa only [map_smul, ← MonoidAlgebra.basis_apply, Module.Basis.sumCoords_self_apply,
     Representation.trivial_apply] using hzero
 
-/-- **Every difference of two tabloids of a shape `(m, 1)` lies in the Specht module.**  For
+/-- *Every difference of two tabloids of a shape $`(m, 1)` lies in the Specht module.*  For
 distinct tabloids the difference is a polytabloid: relabel a tableau for the first tabloid so
 that the top of its first column carries the short-row label of the second tabloid, without moving
 its own short-row label. -/
@@ -392,13 +402,14 @@ theorem single_sub_single_mem_spechtSubrepresentation (h1 : μ.rowLen 1 = 1) (h2
   rw [← hpoly]
   exact polytabloid_mem_spechtSubrepresentation _
 
-/-- **The Specht module of a shape `(m, 1)` is the standard representation of the tabloids.**  The
+/-- *The Specht module of a shape $`(m, 1)` is the standard representation of the tabloids.*  The
 polytabloids are exactly the differences of basis vectors for distinct tabloids, and those span
 the subrepresentation on which the coefficients sum to zero.
 
-Since `TauCeti.standardRepresentation` is by definition the action carried by the augmentation
-subrepresentation of a permutation module, this is the identification `S^μ = standard`,
-read on the tabloids; `TauCeti.labelTabloidEquiv` names the tabloids by the labels. -/
+Since {name}`TauCeti.standardRepresentation` is by definition the action carried by the augmentation
+subrepresentation of a permutation module, this is the identification
+$`S^\mu = \operatorname{standard}`, read on the tabloids; {forward}`TauCeti.labelTabloidEquiv` names
+the tabloids by the labels. -/
 theorem spechtSubrepresentation_eq_augmentationSubrepresentation (h1 : μ.rowLen 1 = 1)
     (h2 : μ.rowLen 2 = 0) :
     spechtSubrepresentation (R := R) μ =
@@ -414,20 +425,21 @@ theorem spechtSubrepresentation_eq_augmentationSubrepresentation (h1 : μ.rowLen
     rintro _ ⟨X, rfl⟩
     exact single_sub_single_mem_spechtSubrepresentation h1 h2 X (tabloid t₀)
 
-/-! ## The tabloids of a shape `(m, 1)` are the labels -/
+/-! ## The tabloids of a shape $`(m, 1)` are the labels -/
 
-/-- **The tabloid named by a label**: the tabloid of a shape `(m, 1)` whose short row carries the
+/-- *The tabloid named by a label*: the tabloid of a shape $`(m, 1)` whose short row carries the
 prescribed label.  Relabelling a tableau of the shape by the transposition carrying its own
 short-row label to the prescribed one produces it; which tableau is relabelled is irrelevant, since
 a tabloid of such a shape is named by the label of its short row, so the naming is canonical
-(`TauCeti.labelTabloid_eq_tabloid_relabel`). -/
+({forward}`TauCeti.labelTabloid_eq_tabloid_relabel`). -/
 noncomputable def labelTabloid (h1 : μ.rowLen 1 = 1) (k : Fin μ.card) :
     Equiv.Perm (Fin μ.card) ⧸ youngSubgroup (shapePartition μ) :=
   tabloid (relabel (Equiv.swap (secondRowLabel h1 (YoungTableau.nonempty μ).some) k)
     (YoungTableau.nonempty μ).some)
 
-/-- The tableau `TauCeti.labelTabloid` relabels is the one `TauCeti.YoungTableau.nonempty`
-chooses; `TauCeti.labelTabloid_eq_tabloid_relabel` is the statement freed of that choice. -/
+/-- The tableau {name}`TauCeti.labelTabloid` relabels is the one
+{name}`TauCeti.YoungTableau.nonempty` chooses; {forward}`TauCeti.labelTabloid_eq_tabloid_relabel` is
+the statement freed of that choice. -/
 private theorem labelTabloid_def (h1 : μ.rowLen 1 = 1) (k : Fin μ.card) :
     labelTabloid h1 k =
       tabloid (relabel (Equiv.swap (secondRowLabel h1 (YoungTableau.nonempty μ).some) k)
@@ -436,14 +448,14 @@ private theorem labelTabloid_def (h1 : μ.rowLen 1 = 1) (k : Fin μ.card) :
   -- inferred `@[defeq]`.
   (rfl)
 
-/-- Relabelling a tableau by the transposition carrying the label of its short row to `k` puts `k`
-in its short row. -/
+/-- Relabelling a tableau by the transposition carrying the label of its short row to {lean}`k` puts
+{lean}`k` in its short row. -/
 private theorem secondRowLabel_relabel_swap (h1 : μ.rowLen 1 = 1) (t : YoungTableau μ)
     (k : Fin μ.card) :
     secondRowLabel h1 (relabel (Equiv.swap (secondRowLabel h1 t) k) t) = k := by
   rw [secondRowLabel_relabel, Equiv.swap_apply_left]
 
-/-- **The tabloid named by a label is read off any tableau of the shape**: relabel it by the
+/-- *The tabloid named by a label is read off any tableau of the shape*: relabel it by the
 transposition carrying the label of its short row to the prescribed one. -/
 theorem labelTabloid_eq_tabloid_relabel (h1 : μ.rowLen 1 = 1) (h2 : μ.rowLen 2 = 0)
     (t : YoungTableau μ) (k : Fin μ.card) :
@@ -466,9 +478,9 @@ theorem labelTabloid_bijective (h1 : μ.rowLen 1 = 1) (h2 : μ.rowLen 2 = 0) :
     rw [labelTabloid_eq_tabloid_relabel h1 h2 u, tabloid_eq_iff_secondRowLabel_eq h1 h2,
       secondRowLabel_relabel_swap]
 
-/-- Naming a tabloid by the label of its short row is equivariant.  The left-hand side is stated
-with `σ k` rather than the `σ • k` of the equivariance interfaces, since `Equiv.Perm.smul_def`
-is `simp`; the two are definitionally equal. -/
+/-- Naming a tabloid by the label of its short row is equivariant. The left-hand side is stated with
+{lean}`σ k` rather than the $`\sigma \cdot k` of the equivariance interfaces, since
+{name}`Equiv.Perm.smul_def` is {tactic}`simp`; the two are definitionally equal. -/
 @[simp]
 theorem labelTabloid_smul (h1 : μ.rowLen 1 = 1) (h2 : μ.rowLen 2 = 0)
     (σ : Equiv.Perm (Fin μ.card)) (k : Fin μ.card) :
@@ -478,7 +490,7 @@ theorem labelTabloid_smul (h1 : μ.rowLen 1 = 1) (h2 : μ.rowLen 2 = 0)
     ← tabloid_relabel, tabloid_eq_iff_secondRowLabel_eq h1 h2, secondRowLabel_relabel_swap]
   simp
 
-/-- **The tabloids of a shape `(m, 1)` are the labels.**  A tabloid of such a shape splits the
+/-- *The tabloids of a shape $`(m, 1)` are the labels.*  A tabloid of such a shape splits the
 labels into a long row and a single short one, so it is named by the label of the short row. -/
 noncomputable def labelTabloidEquiv (h1 : μ.rowLen 1 = 1) (h2 : μ.rowLen 2 = 0) :
     Fin μ.card ≃ (Equiv.Perm (Fin μ.card) ⧸ youngSubgroup (shapePartition μ)) :=
@@ -499,7 +511,7 @@ theorem labelTabloidEquiv_symm_tabloid (h1 : μ.rowLen 1 = 1) (h2 : μ.rowLen 2 
   rw [Equiv.symm_apply_eq, labelTabloidEquiv_apply, labelTabloid_eq_tabloid_relabel h1 h2 u,
     tabloid_eq_iff_secondRowLabel_eq h1 h2, secondRowLabel_relabel_swap]
 
-/-- **The Young permutation module of a shape `(m, 1)` is the permutation module on the labels.** -/
+/-- *The Young permutation module of a shape $`(m, 1)` is the permutation module on the labels.* -/
 noncomputable def labelTabloidRepresentationEquiv (h1 : μ.rowLen 1 = 1) (h2 : μ.rowLen 2 = 0) :
     (Representation.ofMulAction R (Equiv.Perm (Fin μ.card)) (Fin μ.card)).Equiv
       (permutationModule (R := R) (shapePartition μ)).ρ :=
@@ -514,8 +526,9 @@ theorem labelTabloidRepresentationEquiv_apply_single (h1 : μ.rowLen 1 = 1) (h2 
       MonoidAlgebra.single (labelTabloid h1 k) r := by
   rw [labelTabloidRepresentationEquiv, ofMulActionEquivCongr_apply_single, labelTabloidEquiv_apply]
 
-/-- The transport of `R[Fin μ.card]` onto the Young permutation module carries the augmentation
-subrepresentation of the labels onto the Specht module of the shape. -/
+/-- The transport of $`R[\operatorname{Fin}(\operatorname{card}(\mu))]` onto the Young permutation
+module carries the augmentation subrepresentation of the labels onto the Specht module of the shape.
+-/
 private theorem map_augmentationSubrepresentation (h1 : μ.rowLen 1 = 1) (h2 : μ.rowLen 2 = 0) :
     Submodule.map (labelTabloidRepresentationEquiv (R := R) h1 h2).toLinearMap
         (augmentationSubrepresentation R (Equiv.Perm (Fin μ.card)) (Fin μ.card)).toSubmodule =
@@ -534,11 +547,12 @@ private theorem map_augmentationSubrepresentation (h1 : μ.rowLen 1 = 1) (h2 : �
   exact Submodule.map_comap_eq_of_surjective
     (labelTabloidRepresentationEquiv (R := R) h1 h2).toLinearEquiv.surjective _
 
-/-- **The Specht module of a shape `(m, 1)` is the standard representation.**  Naming the tabloids
-by the labels of their short rows carries `R[Fin μ.card]` onto the Young permutation module and its
-augmentation subrepresentation -- the standard representation -- onto the Specht module, which
-`TauCeti.spechtSubrepresentation_eq_augmentationSubrepresentation` identifies as the augmentation
-subrepresentation on the tabloids. -/
+/-- *The Specht module of a shape $`(m, 1)` is the standard representation.* Naming the tabloids by
+the labels of their short rows carries $`R[\operatorname{Fin}(\operatorname{card}(\mu))]` onto the
+Young permutation module and its augmentation subrepresentation -- the standard representation --
+onto the Specht module, which
+{name}`TauCeti.spechtSubrepresentation_eq_augmentationSubrepresentation` identifies as the
+augmentation subrepresentation on the tabloids. -/
 noncomputable def standardRepresentationEquivSpechtSubrepresentation (h1 : μ.rowLen 1 = 1)
     (h2 : μ.rowLen 2 = 0) :
     (standardRepresentation R (Fin μ.card)).Equiv
@@ -565,10 +579,10 @@ theorem coe_standardRepresentationEquivSpechtSubrepresentation_apply (h1 : μ.ro
   -- `(rfl)`, not `rfl`: the body of the equivalence is not `@[expose]`d.
   (rfl)
 
-/-- The identification of the Specht module with the standard representation, read on `Fin N`
-along an identification `μ.card = N` of the labels.  This is the shape in which the
-partition-indexed `TauCeti.spechtModule`, which relabels the symmetric group along
-`YoungDiagram.card_ofPartition`, consumes it. -/
+/-- The identification of the Specht module with the standard representation, read on {lean}`Fin N`
+along an identification {lean}`μ.card = N` of the labels.  This is the shape in which the
+partition-indexed {name}`TauCeti.spechtModule`, which relabels the symmetric group along
+{name}`YoungDiagram.card_ofPartition`, consumes it. -/
 private noncomputable def standardRepresentationEquivSpechtSubrepresentationOfCard {N : ℕ}
     (h1 : μ.rowLen 1 = 1) (h2 : μ.rowLen 2 = 0) (hN : μ.card = N) :
     (standardRepresentation R (Fin N)).Equiv
@@ -594,7 +608,7 @@ private theorem coe_standardRepresentationEquivSpechtSubrepresentationOfCard_app
   rw [hrefl]
   exact coe_standardRepresentationEquivSpechtSubrepresentation_apply h1 h2 v
 
-/-- Over a nontrivial commutative ring the Specht module of a shape `(m, 1)` has rank one less
+/-- Over a nontrivial commutative ring the Specht module of a shape $`(m, 1)` has rank one less
 than the number of labels. -/
 theorem finrank_spechtSubrepresentation_of_rowLen [Nontrivial R] (h1 : μ.rowLen 1 = 1)
     (h2 : μ.rowLen 2 = 0) :
@@ -602,13 +616,13 @@ theorem finrank_spechtSubrepresentation_of_rowLen [Nontrivial R] (h1 : μ.rowLen
   let e := standardRepresentationEquivSpechtSubrepresentation (R := R) h1 h2
   rw [← e.toLinearEquiv.finrank_eq, finrank_augmentationSubrepresentation, Fintype.card_fin]
 
-/-! ## The shape `(n+1, 1)` -/
+/-! ## The shape $`(n+1, 1)` -/
 
 -- A pre-lemma (`simp↓`): otherwise `simp` first rewrites the carrier of `spechtModule _` to that
 -- of the Specht subrepresentation by `FGModuleCat.of_carrier`, and then, wherever
 -- `TauCeti.finrank_spechtSubrepresentation` is imported, the dimension to a `standardCount`, so
 -- the plain left-hand side is never looked up. The pattern follows #8642.
-/-- **`S^{(n+1,1)}` has rank `n + 1`** over a nontrivial commutative ring. -/
+/-- *$`S^{(n+1,1)}` has rank $`n + 1`* over a nontrivial commutative ring. -/
 @[simp↓]
 theorem finrank_spechtModule_singletonSecondRow [Nontrivial R] (n : ℕ) :
     Module.finrank R (spechtModule (R := R) (Nat.Partition.singletonSecondRow n)) = n + 1 := by
@@ -617,10 +631,11 @@ theorem finrank_spechtModule_singletonSecondRow [Nontrivial R] (n : ℕ) :
     (YoungDiagram.rowLen_ofPartition_singletonSecondRow_two n)).trans
       (by rw [YoungDiagram.card_ofPartition]; omega)
 
-/-- **`S^{(n+1,1)}` is the standard representation** over any commutative ring.  This is
-`TauCeti.standardRepresentationEquivSpechtSubrepresentation` for the shape `(n+1, 1)`, with the
-symmetric group on the labels of the diagram identified with `S_{n+2}` along
-`YoungDiagram.card_ofPartition`, the relabelling `TauCeti.spechtModule` is defined by. -/
+/-- *$`S^{(n+1,1)}` is the standard representation* over any commutative ring. This is
+{name}`TauCeti.standardRepresentationEquivSpechtSubrepresentation` for the shape $`(n+1, 1)`, with
+the symmetric group on the labels of the diagram identified with $`S_{n+2}` along
+{name}`YoungDiagram.card_ofPartition`, the relabelling {name}`TauCeti.spechtModule` is defined by.
+-/
 noncomputable def standardRepresentationEquivSpechtModuleSingletonSecondRow (n : ℕ) :
     (standardRepresentation R (Fin (n + 2))).Equiv
       (spechtModule (R := R) (Nat.Partition.singletonSecondRow n)).ρ :=
@@ -629,8 +644,8 @@ noncomputable def standardRepresentationEquivSpechtModuleSingletonSecondRow (n :
     (YoungDiagram.rowLen_ofPartition_singletonSecondRow_two n)
     (YoungDiagram.card_ofPartition _)
 
-/-- The identification of `S^{(n+1,1)}` with the standard representation is the transport of the
-tabloids, read on the labels of the diagram along `YoungDiagram.card_ofPartition`. -/
+/-- The identification of $`S^{(n+1,1)}` with the standard representation is the transport of the
+tabloids, read on the labels of the diagram along {name}`YoungDiagram.card_ofPartition`. -/
 @[simp]
 theorem coe_standardRepresentationEquivSpechtModuleSingletonSecondRow_apply (n : ℕ)
     (v : (augmentationSubrepresentation R (Equiv.Perm (Fin (n + 2))) (Fin (n + 2))).toSubmodule) :

@@ -13,46 +13,52 @@ import TauCeti.RingTheory.Affinoid.FiniteQuotient
 import TauCeti.RingTheory.Huber.Normed
 import TauCeti.Topology.Algebra.Nonarchimedean.Quotient
 import TauCeti.Topology.Algebra.Ring.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The affinoid pushout is the completed tensor product
 
-Let `A` be an affinoid algebra over a complete nonarchimedean field `K`, carrying a complete
-ultrametric algebra norm, and let `B = A⟨X₁, …, Xₘ⟩ ⧸ I` and `C = A⟨Y₁, …, Yₙ⟩ ⧸ J`, with their
-quotient topologies. This file identifies the affinoid pushout
-`TauCeti.AffinoidPushout I J = A⟨X, Y⟩ ⧸ (I, J)` with the completed tensor product
-`B ⊗̂_A C = TauCeti.Huber.CompletedTensor A B C`, the separated completion of `B ⊗[A] C` for the
-tensor topology of the Huber rings `A`, `B` and `C`. The isomorphism is an isomorphism of
-topological `A`-algebras and is compatible with the two coprojections on each side.
+Let $`A` be an affinoid algebra over a complete nonarchimedean field $`K`, carrying a complete
+ultrametric algebra norm, and let $`B = A\langle X_1, \ldots, X_m\rangle / I` and
+$`C = A\langle Y_1, \ldots, Y_n\rangle / J`, with their quotient topologies. This file identifies
+the affinoid pushout {name}`TauCeti.AffinoidPushout` of $`I` and $`J`, that is
+$`A\langle X, Y\rangle / (I, J)` with the completed tensor product $`B \widehat{\otimes}_A C`, that
+is {name}`TauCeti.Huber.CompletedTensor` of $`A`, $`B` and $`C`, the separated completion of
+$`B \otimes_{A} C` for the tensor topology of the Huber rings $`A`, $`B` and $`C`. The isomorphism
+is an isomorphism of topological $`A`-algebras and is compatible with the two coprojections on each
+side.
 
-The structure maps `A → B` and `A → C` are adic for the quotient topologies
-(`TauCeti.MvPowerSeries.isAdicHom_algebraMap_isRestrictedSubring_quotient`), which is what the
-completed tensor product requires of them. As in `TauCeti.Huber.CompletedTensor`, these facts
+The structure maps $`A \to B` and $`A \to C` are adic for the quotient topologies
+({name}`TauCeti.MvPowerSeries.isAdicHom_algebraMap_isRestrictedSubring_quotient`), which is what the
+completed tensor product requires of them. As in {name}`TauCeti.Huber.CompletedTensor`, these facts
 enter the isomorphism as instance arguments. Only the rings are compared here; rings of integral
 elements are not.
 
-The map `B ⊗̂_A C → A⟨X, Y⟩ ⧸ (I, J)` comes from the universal property of the completed tensor
-product, `TauCeti.Huber.CompletedTensor.lift`, applied to the continuous coprojections of the
-affinoid pushout; its target is complete and separated because every ideal of `A⟨X, Y⟩` is
-closed. The inverse map sends the variables `Xᵢ` and `Yⱼ` to `Xᵢ ⊗ 1` and `1 ⊗ Yⱼ`
-by the universal property of the affinoid pushout for continuous maps,
-`TauCeti.AffinoidPushout.liftRingHom`, which applies because the images of the variables are
-power-bounded. Both composites are the identity since continuous maps out of either side are
-determined by the coprojections.
+The map $`B \widehat{\otimes}_A C \to A\langle X, Y\rangle / (I, J)` comes from the universal
+property of the completed tensor product, {name}`TauCeti.Huber.CompletedTensor.lift`, applied to the
+continuous coprojections of the affinoid pushout; its target is complete and separated because every
+ideal of $`A\langle X, Y\rangle` is closed. The inverse map sends the variables $`X_i` and $`Y_j` to
+$`X_i \otimes 1` and $`1 \otimes Y_j` by the universal property of the affinoid pushout for
+continuous maps, {name}`TauCeti.AffinoidPushout.liftRingHom`, which applies because the images of
+the variables are power-bounded. Both composites are the identity since continuous maps out of
+either side are determined by the coprojections.
 
 In particular, results about completed tensor products of Huber rings apply to affinoid pushouts.
 
 ## Main results
 
-* `TauCeti.AffinoidPushout.completedTensorEquiv`: the isomorphism of topological `A`-algebras
-  `A⟨X, Y⟩ ⧸ (I, J) ≃ B ⊗̂_A C`.
-* `TauCeti.AffinoidPushout.completedTensorEquiv_inl` and
-  `TauCeti.AffinoidPushout.completedTensorEquiv_inr`: it is compatible with the coprojections.
+* {forward}`TauCeti.AffinoidPushout.completedTensorEquiv`: the isomorphism of topological
+  $`A`-algebras $`A\langle X, Y\rangle / (I, J) \simeq B \widehat{\otimes}_A C`.
+* {forward}`TauCeti.AffinoidPushout.completedTensorEquiv_inl` and
+  {forward}`TauCeti.AffinoidPushout.completedTensorEquiv_inr`: it is compatible with the
+  coprojections.
 
 ## References
 
-* [Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*][bosch-guntzer-remmert], §6.1.1.
-* R. Huber, *A generalization of formal schemes and rigid analytic varieties*, Math. Z. 217
+* {cite "bosch-guntzer-remmert"}[Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_], §6.1.1.
+* R. Huber, _A generalization of formal schemes and rigid analytic varieties_, Math. Z. 217
   (1994), §3, proof of Proposition 3.7.
 -/
 
@@ -85,7 +91,8 @@ private theorem isClosed_pushoutIdeal (hA : IsAffinoidAlgebra K A) :
     IsClosed (pushoutIdeal I J : Set (IsRestricted.subring (R := A) (fun _ : Fin (m + n) ↦ 1))) :=
   (hA.isRestricted_subring (τ := Fin (m + n))).isClosed_ideal _
 
-/-- The map `B ⊗̂_A C → A⟨X, Y⟩ ⧸ (I, J)` induced by the coprojections of the affinoid pushout. -/
+/-- The map $`B \widehat{\otimes}_A C \to A\langle X, Y\rangle / (I, J)` induced by the
+coprojections of the affinoid pushout. -/
 private noncomputable def ofCompletedTensor (hA : IsAffinoidAlgebra K A) :
     CompletedTensor A B C →+* AffinoidPushout I J :=
   have := isClosed_pushoutIdeal I J hA
@@ -130,7 +137,8 @@ private theorem isPowerBounded_inr_X (j : Fin n) :
     ((IsAdicHom.of_isOpenQuotientMap (QuotientRing.isOpenQuotientMap_mk J)).isPowerBounded_map
       (isPowerBounded_X j))
 
-/-- The map `A⟨X, Y⟩ ⧸ (I, J) → B ⊗̂_A C` sending `Xᵢ` to `Xᵢ ⊗ 1` and `Yⱼ` to `1 ⊗ Yⱼ`. -/
+/-- The map $`A\langle X, Y\rangle / (I, J) \to B \widehat{\otimes}_A C` sending $`X_i` to
+$`X_i \otimes 1` and $`Y_j` to $`1 \otimes Y_j`. -/
 private noncomputable def toCompletedTensor : AffinoidPushout I J →+* CompletedTensor A B C :=
   liftRingHom (CompletedTensor.continuous_inl A B C) (CompletedTensor.continuous_inr A B C)
     (isPowerBounded_inl_X (K := K) I J) (isPowerBounded_inr_X (K := K) I J)
@@ -175,11 +183,13 @@ private theorem toCompletedTensor_ofCompletedTensor (y : CompletedTensor A B C) 
   · simp [ofCompletedTensor_inl, toCompletedTensor_inl]
   · simp [ofCompletedTensor_inr, toCompletedTensor_inr]
 
-/-- **The affinoid pushout is the completed tensor product.** For an affinoid algebra `A` with a
-complete ultrametric algebra norm, `A⟨X, Y⟩ ⧸ (I, J)` is isomorphic, as a topological
-`A`-algebra, to the completed tensor product `B ⊗̂_A C` of `B = A⟨X⟩ ⧸ I` and `C = A⟨Y⟩ ⧸ J`
-with their quotient topologies. It sends `inl x` to `x ⊗ 1` and `inr y` to `1 ⊗ y`
-(`completedTensorEquiv_inl` and `completedTensorEquiv_inr`). -/
+/-- *The affinoid pushout is the completed tensor product.* For an affinoid algebra {lean}`A` with a
+complete ultrametric algebra norm, $`A\langle X, Y\rangle / (I, J)` is isomorphic, as a topological
+{lean}`A`-algebra, to the completed tensor product $`B \widehat{\otimes}_A C` of
+$`B = A\langle X\rangle / I` and $`C = A\langle Y\rangle / J` with their quotient topologies. It
+sends {name (full := TauCeti.AffinoidPushout.inl)}`inl` of $`x` to $`x \otimes 1` and
+{name (full := TauCeti.AffinoidPushout.inr)}`inr` of $`y` to $`1 \otimes y`
+({forward}`completedTensorEquiv_inl` and {forward}`completedTensorEquiv_inr`). -/
 noncomputable def completedTensorEquiv : AffinoidPushout I J ≃A[A] CompletedTensor A B C where
   toFun := toCompletedTensor (K := K) I J
   invFun := ofCompletedTensor I J hA
@@ -194,25 +204,27 @@ noncomputable def completedTensorEquiv : AffinoidPushout I J ≃A[A] CompletedTe
   continuous_toFun := continuous_toCompletedTensor I J
   continuous_invFun := continuous_ofCompletedTensor I J hA
 
-/-- `completedTensorEquiv` sends the left coprojection to the left coprojection. -/
+/-- {name}`completedTensorEquiv` sends the left coprojection to the left coprojection. -/
 @[simp]
 theorem completedTensorEquiv_inl (x : B) :
     completedTensorEquiv I J hA (inl I J x) = CompletedTensor.inl A B C x :=
   toCompletedTensor_inl I J x
 
-/-- `completedTensorEquiv` sends the right coprojection to the right coprojection. -/
+/-- {name}`completedTensorEquiv` sends the right coprojection to the right coprojection. -/
 @[simp]
 theorem completedTensorEquiv_inr (y : C) :
     completedTensorEquiv I J hA (inr I J y) = CompletedTensor.inr A B C y :=
   toCompletedTensor_inr I J y
 
-/-- The inverse of `completedTensorEquiv` sends the left coprojection to the left coprojection. -/
+/-- The inverse of {name}`completedTensorEquiv` sends the left coprojection to the left
+coprojection. -/
 @[simp]
 theorem completedTensorEquiv_symm_inl (x : B) :
     (completedTensorEquiv I J hA).symm (CompletedTensor.inl A B C x) = inl I J x :=
   ofCompletedTensor_inl I J hA x
 
-/-- The inverse of `completedTensorEquiv` sends the right coprojection to the right coprojection. -/
+/-- The inverse of {name}`completedTensorEquiv` sends the right coprojection to the right
+coprojection. -/
 @[simp]
 theorem completedTensorEquiv_symm_inr (y : C) :
     (completedTensorEquiv I J hA).symm (CompletedTensor.inr A B C y) = inr I J y :=

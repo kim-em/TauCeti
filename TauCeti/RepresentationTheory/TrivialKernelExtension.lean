@@ -8,70 +8,93 @@ module
 public import Mathlib.CategoryTheory.Limits.MorphismProperty
 public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
 public import Mathlib.RepresentationTheory.Rep.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extensions of a representation by a module with trivial action
 
-Let `k` be a commutative semiring, `G` a group, `H ≤ G` a subgroup and `M` a `k`-linear
-representation of `G`. This file sets up two categories of extensions of `M` whose kernel carries
-the trivial `G`-action, following Feng, Galatius and Venkatesh:
+Let $`k` be a commutative semiring, $`G` a group, $`H \le G` a subgroup and $`M` a $`k`-linear
+representation of $`G`. This file sets up two categories of extensions of $`M` whose kernel carries
+the trivial $`G`-action, following Feng, Galatius and Venkatesh:
 
-* the category `C_k(G; M)` (`TauCeti.TrivialKernelExtension k M`) of pairs `(V, π)`, with
-  `π : V ⟶ M` a surjective map of representations such that `G` acts trivially on `T = ker π`;
-* the category `C_k(G, H; M)` (`TauCeti.SectionedExtension k H M`) of triples `(V, π, s)` as
-  above, together with an `H`-equivariant `k`-linear section `s` of `π`.
+* the category $`C_k(G; M)` ({forward}`TauCeti.TrivialKernelExtension` of $`k` and $`M`) of pairs
+  $`(V, \pi)`, with $`\pi : V \longrightarrow M` a surjective map of representations such that
+  $`G` acts trivially on $`T = \ker \pi`;
+* the category $`C_k(G, H; M)` ({forward}`TauCeti.SectionedExtension` of $`k`, $`H` and $`M`) of
+  triples $`(V, \pi, s)` as above, together with an $`H`-equivariant $`k`-linear section
+  {forward (full := TauCeti.SectionedExtension.s)}`s` of $`\pi`.
 
-The first is the subcategory `MorphismProperty.Over` of `Over M` cut out by the morphism property
-`TauCeti.trivialKernelSurjections`, so an object `E` has middle term `E.left` and projection
-`E.hom`. Morphisms in both categories are `G`-equivariant maps over `M`, and in `C_k(G, H; M)` they
-must in addition carry one chosen section to the other. They need not induce the identity on
-kernels; `SectionedExtension.homEquiv` below describes exactly which kernel maps arise.
+The first is the subcategory
+{name (full := CategoryTheory.MorphismProperty.Over)}`MorphismProperty.Over` of
+{name}`CategoryTheory.Over` $`M` cut out by the morphism property
+{forward}`TauCeti.trivialKernelSurjections`, so an object $`E` has middle term
+{name}`CategoryTheory.Comma.left` of $`E` and projection {name}`CategoryTheory.Comma.hom` of $`E`.
+Morphisms in both categories are $`G`-equivariant maps over $`M`, and in $`C_k(G, H; M)` they must
+in addition carry one chosen section to the other. They need not induce the identity on kernels;
+{forward (full := TauCeti.SectionedExtension.homEquiv)}`SectionedExtension.homEquiv` below describes
+exactly which kernel maps arise.
 
-The section of an object `(V, π, s)` of `C_k(G, H; M)` measures the failure of `V` to split
-`G`-equivariantly by the function `α(g, m) = g • s m - s (g • m)` (`SectionedExtension.cocycle`).
-It takes values in `T`, vanishes for `g ∈ H` and satisfies the cocycle relation
-`α(g g', m) = α(g, g' • m) + α(g', m)`. Through `(m, t) ↦ s m + t` the module `V` is `M × T`,
-on which `g` acts by `(m, t) ↦ (g • m, t + α(g, m))`. In particular the extension is recovered
-from its kernel and its cocycle. A morphism `E ⟶ E'` is the same as a `k`-linear map on kernels
-which carries the cocycle of `E` to that of `E'` (`SectionedExtension.homEquiv`).
+The section of an object $`(V, \pi, s)` of $`C_k(G, H; M)` measures the failure of $`V` to split
+$`G`-equivariantly by the function $`\alpha(g, m) = g \cdot s m - s (g \cdot m)`
+({forward (full := TauCeti.SectionedExtension.cocycle)}`SectionedExtension.cocycle`). It takes
+values in $`T`, vanishes for $`g \in H` and satisfies the cocycle relation
+$`\alpha(g g', m) = \alpha(g, g' \cdot m) + \alpha(g', m)`. Through $`(m, t) \mapsto s m + t` the
+module $`V` is $`M \times T`, on which $`g` acts by $`(m, t) \mapsto (g \cdot m, t + \alpha(g, m))`.
+In particular the extension is recovered from its kernel and its cocycle. A morphism
+$`E \longrightarrow E'` is the same as a $`k`-linear map on kernels which carries the cocycle of
+$`E` to that of $`E'`
+({forward (full := TauCeti.SectionedExtension.homEquiv)}`SectionedExtension.homEquiv`).
 
-This is the extension category whose initial object is the universal extension of `M` by the
-relative homology `H₁(G, H; M)`, the algebraic input to the universality of the Galois action on
+This is the extension category whose initial object is the universal extension of $`M` by the
+relative homology $`H_1(G, H; M)`, the algebraic input to the universality of the Galois action on
 symplectic K-theory.
 
 ## Main definitions
 
-* `TauCeti.trivialKernelSurjections k G`: the surjective maps of representations whose kernel
-  carries the trivial action.
-* `TauCeti.TrivialKernelExtension k M`: the category `C_k(G; M)`. Its terminal object is
-  `𝟙 M`, by `MorphismProperty.Over.mkIdTerminal`.
-* `TauCeti.TrivialKernelExtension.ker` and `kerMap`: the kernel `T` of an extension and the
-  `k`-linear map induced on kernels by a morphism.
-* `TauCeti.TrivialKernelExtension.IsSplitOver H`: the objects admitting an `H`-equivariant
-  `k`-linear section; they span the `H`-split subcategory of `C_k(G; M)`.
-* `TauCeti.SectionedExtension k H M`: the category `C_k(G, H; M)`, with the functor
-  `SectionedExtension.forget` to `C_k(G; M)` forgetting the section.
-* `TauCeti.SectionedExtension.cocycle`: the cocycle `α(g, m) = g • s m - s (g • m)`.
-* `TauCeti.SectionedExtension.prodEquiv`: the `k`-linear identification `M × T ≃ V`.
-* `TauCeti.SectionedExtension.ofCocycle`: conversely, the extension `M × T ⟶ M` with action
-  `(m, t) ↦ (g • m, t + α(g, m))` built from any family `α` of `k`-linear maps `M → T`
-  vanishing on `H` and satisfying the cocycle relation; `ofCocycleKerEquiv` identifies its kernel
-  with `T`, carrying its cocycle to `α`.
+* {forward}`TauCeti.trivialKernelSurjections` of $`k` and $`G`: the surjective maps of
+  representations whose kernel carries the trivial action.
+* {forward}`TauCeti.TrivialKernelExtension` of $`k` and $`M`: the category $`C_k(G; M)`. Its
+  terminal object is {name}`CategoryTheory.CategoryStruct.id` of $`M`, by
+  {name (full := CategoryTheory.MorphismProperty.Over.mkIdTerminal)}`MorphismProperty.Over.mkIdTerminal`.
+* {forward}`TauCeti.TrivialKernelExtension.ker` and
+  {forward (full := TauCeti.TrivialKernelExtension.kerMap)}`kerMap`: the kernel $`T` of an extension
+  and the $`k`-linear map induced on kernels by a morphism.
+* {forward}`TauCeti.TrivialKernelExtension.IsSplitOver` $`H`: the objects admitting an
+  $`H`-equivariant $`k`-linear section; they span the $`H`-split subcategory of $`C_k(G; M)`.
+* {forward}`TauCeti.SectionedExtension` of $`k`, $`H` and $`M`: the category $`C_k(G, H; M)`,
+  with the functor
+  {forward (full := TauCeti.SectionedExtension.forget)}`SectionedExtension.forget` to $`C_k(G; M)`
+  forgetting the section.
+* {forward}`TauCeti.SectionedExtension.cocycle`: the cocycle
+  $`\alpha(g, m) = g \cdot s m - s (g \cdot m)`.
+* {forward}`TauCeti.SectionedExtension.prodEquiv`: the $`k`-linear identification
+  $`M \times T \simeq V`.
+* {forward}`TauCeti.SectionedExtension.ofCocycle`: conversely, the extension
+  $`M \times T \longrightarrow M` with action $`(m, t) \mapsto (g \cdot m, t + \alpha(g, m))` built
+  from any family $`\alpha` of $`k`-linear maps $`M \to T` vanishing on $`H` and satisfying the
+  cocycle relation;
+  {forward (full := TauCeti.SectionedExtension.ofCocycleKerEquiv)}`ofCocycleKerEquiv` identifies its
+  kernel with $`T`, carrying its cocycle to $`\alpha`.
 
 ## Main results
 
-* `TauCeti.SectionedExtension.cocycle_mul`, `cocycle_eq_zero_of_mem`: the cocycle relation and
-  the vanishing on `H`.
-* `TauCeti.SectionedExtension.ρ_prodEquiv`: the action on `M × T` is
-  `(m, t) ↦ (g • m, t + α(g, m))`.
-* `TauCeti.SectionedExtension.homEquiv`: morphisms `E ⟶ E'` are the `k`-linear maps of kernels
-  carrying the cocycle of `E` to that of `E'`.
-* `TauCeti.SectionedExtension.mkIdTerminal` and `mkIdInitial`: `𝟙 M` is terminal in
-  `C_k(G, H; M)`, and also initial when `H = G`.
+* {forward}`TauCeti.SectionedExtension.cocycle_mul`,
+  {forward (full := TauCeti.SectionedExtension.cocycle_eq_zero_of_mem)}`cocycle_eq_zero_of_mem`: the
+  cocycle relation and the vanishing on $`H`.
+* {forward}`TauCeti.SectionedExtension.ρ_prodEquiv`: the action on $`M \times T` is
+  $`(m, t) \mapsto (g \cdot m, t + \alpha(g, m))`.
+* {forward}`TauCeti.SectionedExtension.homEquiv`: morphisms $`E \longrightarrow E'` are the
+  $`k`-linear maps of kernels carrying the cocycle of $`E` to that of $`E'`.
+* {forward}`TauCeti.SectionedExtension.mkIdTerminal` and
+  {forward (full := TauCeti.SectionedExtension.mkIdInitial)}`mkIdInitial`:
+  {name}`CategoryTheory.CategoryStruct.id` of $`M` is terminal in $`C_k(G, H; M)`, and also initial
+  when $`H = G`.
 
 ## References
 
-* T. Feng, S. Galatius, A. Venkatesh, *The Galois action on symplectic K-theory*, Invent. Math.
+* T. Feng, S. Galatius, A. Venkatesh, _The Galois action on symplectic K-theory_, Invent. Math.
   (2023), Definition 7.3 and equations (7.4)–(7.6).
 -/
 
@@ -85,8 +108,8 @@ namespace TauCeti
 
 variable (k : Type u) (G : Type v) [CommSemiring k] [Group G]
 
-/-- The surjective maps of representations `π : V ⟶ M` such that `G` acts trivially on the
-kernel of `π`. -/
+/-- The surjective maps of representations $`\pi : V \longrightarrow M` such that {lean}`G` acts
+trivially on the kernel of $`\pi`. -/
 def trivialKernelSurjections : MorphismProperty (Rep.{w} k G) :=
   fun V _ π ↦ Function.Surjective π.hom ∧ ∀ (g : G) (v : V), π.hom v = 0 → V.ρ g v = v
 
@@ -102,10 +125,11 @@ instance : (trivialKernelSurjections.{w} k G).ContainsIdentities where
 
 variable (k)
 
-/-- **An extension of a representation by a module with trivial action**, an object of the
-category `C_k(G; M)`: a representation `V = E.left` of `G` together with a surjective map of
-representations `π = E.hom : V ⟶ M` such that `G` acts trivially on the kernel of `π`.
-Morphisms are maps of representations over `M`. -/
+/-- *An extension of a representation by a module with trivial action*, an object of the category
+$`C_k(G; M)`: a representation $`V`, the {name}`CategoryTheory.Comma.left` of $`E`, of {lean}`G`
+together with a surjective map of representations $`\pi : V \longrightarrow M`, the
+{name}`CategoryTheory.Comma.hom` of $`E` such that {lean}`G` acts trivially on the kernel of
+$`\pi`. Morphisms are maps of representations over {lean}`M`. -/
 abbrev TrivialKernelExtension (M : Rep.{w} k G) :=
   (trivialKernelSurjections.{w} k G).Over ⊤ M
 
@@ -121,13 +145,14 @@ variable (E : TrivialKernelExtension k M)
 lemma hom_surjective : Function.Surjective E.hom.hom :=
   E.prop.1
 
-/-- Every element of `G` fixes every vector in the kernel of the projection. -/
+/-- Every element of {lean}`G` fixes every vector in the kernel of the projection. -/
 lemma ρ_apply_of_hom_apply_eq_zero (g : G) {v : E.left} (hv : E.hom.hom v = 0) :
     E.left.ρ g v = v :=
   E.prop.2 g v hv
 
-/-- The kernel `T = ker π` of an extension, a `k`-submodule of `V` on which `G` acts trivially:
-the underlying submodule of the kernel `Representation.IntertwiningMap.ker` of `π`. -/
+/-- The kernel $`T = \ker \pi` of an extension, a {lean}`k`-submodule of $`V` on which {lean}`G`
+acts trivially: the underlying submodule of the kernel {name}`Representation.IntertwiningMap.ker` of
+$`\pi`. -/
 def ker : Submodule k E.left :=
   E.hom.hom.ker.toSubmodule
 
@@ -140,7 +165,7 @@ lemma mem_ker {v : E.left} : v ∈ E.ker ↔ E.hom.hom v = 0 :=
 lemma hom_apply_coe_ker (t : E.ker) : (Rep.Hom.hom (A := E.left) (B := M) E.hom) t = 0 :=
   E.mem_ker.1 t.property
 
-/-- Every element of `G` fixes every vector of the kernel. -/
+/-- Every element of {lean}`G` fixes every vector of the kernel. -/
 lemma ρ_apply_of_mem_ker (g : G) {v : E.left} (hv : v ∈ E.ker) : E.left.ρ g v = v :=
   E.ρ_apply_of_hom_apply_eq_zero g (E.mem_ker.1 hv)
 
@@ -153,7 +178,7 @@ lemma hom_apply_left_apply (f : E ⟶ E') (v : E.left) :
     (Rep.Hom.hom (A := E'.left) (B := M) E'.hom) (f.left.hom v) = E.hom.hom v := by
   rw [← Representation.IntertwiningMap.comp_apply, ← Rep.hom_comp, MorphismProperty.Over.w f]
 
-/-- The `k`-linear map induced on kernels by a morphism of extensions. -/
+/-- The {lean}`k`-linear map induced on kernels by a morphism of extensions. -/
 def kerMap (f : E ⟶ E') : E.ker →ₗ[k] E'.ker :=
   f.left.hom.toLinearMap.restrict fun v hv ↦ by
     rw [mem_ker] at hv ⊢
@@ -177,9 +202,10 @@ section Split
 
 variable (H : Subgroup G)
 
-/-- An extension `π : V ⟶ M` **splits over** a subgroup `H` if `π` has an `H`-equivariant
-`k`-linear section. The extensions which split over `H` span the `H`-split subcategory
-`ObjectProperty.FullSubcategory (IsSplitOver H)` of `C_k(G; M)`. -/
+/-- An extension $`\pi : V \longrightarrow M` *splits over* a subgroup {lean}`H` if $`\pi` has an
+{lean}`H`-equivariant {lean}`k`-linear section. The extensions which split over {lean}`H` span the
+{lean}`H`-split subcategory {lean}`ObjectProperty.FullSubcategory (IsSplitOver (k := k) (M := M) H)`
+of $`C_k(G; M)`. -/
 def IsSplitOver (E : TrivialKernelExtension k M) : Prop :=
   ∃ s : M.V →ₗ[k] E.left.V, (∀ h ∈ H, ∀ m, s (M.ρ h m) = E.left.ρ h (s m)) ∧
     ∀ m, E.hom.hom (s m) = m
@@ -193,17 +219,18 @@ end Split
 
 end TrivialKernelExtension
 
-/-- **An extension with a chosen section over a subgroup**, an object of the category
-`C_k(G, H; M)`: an extension `π : V ⟶ M` of `M` by a module with trivial `G`-action, together with
-an `H`-equivariant `k`-linear section `s` of `π`. -/
+/-- *An extension with a chosen section over a subgroup*, an object of the category $`C_k(G, H; M)`:
+an extension $`\pi : V \longrightarrow M` of {lean}`M` by a module with trivial {lean}`G`-action,
+together with an {lean}`H`-equivariant {lean}`k`-linear section
+{forward (full := TauCeti.SectionedExtension.s)}`s` of $`\pi`. -/
 structure SectionedExtension (H : Subgroup G) (M : Rep.{w} k G)
     extends toTrivialKernelExtension : TrivialKernelExtension k M where
-  /-- The chosen section `s : M → V` of `π`. -/
+  /-- The chosen section $`s : M \to V` of $`\pi`. -/
   s : M.V →ₗ[k] left.V
-  /-- The section is `H`-equivariant. -/
+  /-- The section is {lean}`H`-equivariant. -/
   s_ρ_apply (h : G) (hh : h ∈ H) (m : M.V) : s (M.ρ h m) = left.ρ h (s m)
-  /-- The section is a section of `π`, stated with the source and target of `π` written as
-  `left` and `M` as in `simp` normal form. -/
+  /-- The section is a section of $`\pi`, stated with the source and target of $`\pi` written as
+  {tactic}`left` and {lean}`M` as in {tactic}`simp` normal form. -/
   hom_s_apply (m : M.V) : (Rep.Hom.hom (A := left) (B := M) hom) (s m) = m
 
 namespace SectionedExtension
@@ -214,9 +241,10 @@ variable {k} {H : Subgroup G} {M : Rep.{w} k G}
 
 attribute [simp] hom_s_apply
 
-/-- The extension with a chosen section over `H` given by a map of representations `π : V ⟶ M`
-whose kernel carries the trivial action and an `H`-equivariant `k`-linear section `s` of `π`.
-The surjectivity of `π` follows from the section. -/
+/-- The extension with a chosen section over {lean}`H` given by a map of representations
+$`\pi : V \longrightarrow M` whose kernel carries the trivial action and an {lean}`H`-equivariant
+{lean}`k`-linear section {name}`s` of {lean}`π`. The surjectivity of {lean}`π` follows from the
+section. -/
 @[expose] def ofSection (V : Rep.{w} k G) (π : V ⟶ M)
     (hρ : ∀ (g : G) (v : V), π.hom v = 0 → V.ρ g v = v) (s : M.V →ₗ[k] V.V)
     (hs : ∀ h ∈ H, ∀ m, s (M.ρ h m) = V.ρ h (s m))
@@ -250,9 +278,9 @@ variable (E : SectionedExtension k H M)
 lemma isSplitOver : IsSplitOver H E.toTrivialKernelExtension :=
   ⟨E.s, E.s_ρ_apply, E.hom_s_apply⟩
 
-/-- The **cocycle** `α(g, m) = g • s m - s (g • m)` of an extension with a chosen section,
-valued in the kernel `T` of `π`. It measures the failure of the section to be
-`g`-equivariant. -/
+/-- The *cocycle* $`\alpha(g, m) = g \cdot s m - s (g \cdot m)` of an extension with a chosen
+section, valued in the kernel $`T` of $`\pi`. It measures the failure of the section to be
+{lean}`g`-equivariant. -/
 def cocycle (g : G) : M.V →ₗ[k] ker E.toTrivialKernelExtension :=
   LinearMap.codRestrict (ker E.toTrivialKernelExtension) (E.left.ρ g ∘ₗ E.s - E.s ∘ₗ M.ρ g)
     fun m ↦ by simp [Rep.hom_comm_apply]
@@ -265,7 +293,7 @@ lemma cocycle_apply_eq_zero_iff (g : G) (m : M.V) :
     E.cocycle g m = 0 ↔ E.left.ρ g (E.s m) = E.s (M.ρ g m) := by
   rw [← Subtype.coe_inj, coe_cocycle_apply, Submodule.coe_zero, sub_eq_zero]
 
-/-- The cocycle vanishes on `H`, where the section is equivariant. -/
+/-- The cocycle vanishes on {lean}`H`, where the section is equivariant. -/
 lemma cocycle_eq_zero_of_mem {h : G} (hh : h ∈ H) : E.cocycle h = 0 := by
   ext m
   simp [E.s_ρ_apply h hh]
@@ -274,7 +302,7 @@ lemma cocycle_eq_zero_of_mem {h : G} (hh : h ∈ H) : E.cocycle h = 0 := by
 lemma cocycle_one : E.cocycle 1 = 0 :=
   E.cocycle_eq_zero_of_mem H.one_mem
 
-/-- The **cocycle relation** `α(g g', m) = α(g, g' • m) + α(g', m)`. -/
+/-- The *cocycle relation* $`\alpha(g g', m) = \alpha(g, g' \cdot m) + \alpha(g', m)`. -/
 lemma cocycle_mul (g g' : G) (m : M.V) :
     E.cocycle (g * g') m = E.cocycle g (M.ρ g' m) + E.cocycle g' m := by
   ext
@@ -285,8 +313,8 @@ lemma cocycle_mul (g g' : G) (m : M.V) :
   rw [← h]
   abel
 
-/-- The `k`-linear identification `(m, t) ↦ s m + t` of `M × T` with the middle term `V`,
-where `T` is the kernel of `π`. -/
+/-- The {lean}`k`-linear identification $`(m, t) \mapsto s m + t` of $`M \times T` with the middle
+term $`V`, where $`T` is the kernel of $`\pi`. -/
 def prodEquiv : (M.V × ker E.toTrivialKernelExtension) ≃ₗ[k] E.left where
   toFun x := E.s x.1 + x.2
   map_add' x y := by
@@ -320,23 +348,24 @@ lemma prodEquiv_symm_coe_ker (t : ker E.toTrivialKernelExtension) :
     E.prodEquiv.symm t = (0, t) := by
   rw [LinearEquiv.symm_apply_eq, prodEquiv_apply, map_zero, zero_add]
 
-/-- On `M × T`, the element `g` acts by `(m, t) ↦ (g • m, t + α(g, m))`. -/
+/-- On $`M \times T`, the element {lean}`g` acts by $`(m, t) \mapsto (g \cdot m, t + \alpha(g, m))`.
+-/
 lemma ρ_prodEquiv (g : G) (x : M.V × ker E.toTrivialKernelExtension) :
     E.left.ρ g (E.prodEquiv x) = E.prodEquiv (M.ρ g x.1, x.2 + E.cocycle g x.1) := by
   simp only [prodEquiv_apply, map_add, Submodule.coe_add, coe_cocycle_apply,
     ρ_apply_of_mem_ker _ g x.2.property]
   abel
 
-/-- On `M × T`, an element `h ∈ H` acts diagonally, by `(m, t) ↦ (h • m, t)`. -/
+/-- On $`M \times T`, an element $`h \in H` acts diagonally, by $`(m, t) \mapsto (h \cdot m, t)`. -/
 lemma ρ_prodEquiv_of_mem {h : G} (hh : h ∈ H) (x : M.V × ker E.toTrivialKernelExtension) :
     E.left.ρ h (E.prodEquiv x) = E.prodEquiv (M.ρ h x.1, x.2) := by
   rw [ρ_prodEquiv, E.cocycle_eq_zero_of_mem hh, LinearMap.zero_apply, add_zero]
 
 end Cocycle
 
-/-- A morphism of extensions with chosen sections over `H`: a morphism of the underlying
+/-- A morphism of extensions with chosen sections over {lean}`H`: a morphism of the underlying
 extensions carrying one chosen section to the other. The induced map on kernels need not be the
-identity; it must carry the cocycle of `E` to that of `E'` (see `homEquiv`). -/
+identity; it must carry the cocycle of {lean}`E` to that of {lean}`E'` (see {forward}`homEquiv`). -/
 @[ext]
 structure Hom (E E' : SectionedExtension k H M) where
   /-- The underlying morphism of extensions, forgetting the sections. -/
@@ -365,15 +394,16 @@ lemma id_toHom (E : SectionedExtension k H M) : Hom.toHom (𝟙 E) = 𝟙 E.toTr
 @[simp]
 lemma comp_toHom (f : E ⟶ E') (g : E' ⟶ E'') : (f ≫ g).toHom = f.toHom ≫ g.toHom := (rfl)
 
-/-- A morphism carries the cocycle of `E` to the cocycle of `E'` through its kernel map. -/
+/-- A morphism carries the cocycle of {lean}`E` to the cocycle of {lean}`E'` through its kernel map.
+-/
 @[simp]
 lemma kerMap_cocycle (f : E ⟶ E') (g : G) (m : M.V) :
     kerMap f.toHom (E.cocycle g m) = E'.cocycle g m := by
   ext
   simp [Rep.hom_comm_apply]
 
-/-- The middle-term map of a morphism, in the coordinates `M × T` of `prodEquiv`, is the identity
-on `M` and the kernel map on `T`. -/
+/-- The middle-term map of a morphism, in the coordinates $`M \times T` of {name}`prodEquiv`, is the
+identity on {lean}`M` and the kernel map on $`T`. -/
 lemma left_prodEquiv (f : E ⟶ E') (x : M.V × ker E.toTrivialKernelExtension) :
     f.toHom.left.hom (E.prodEquiv x) = E'.prodEquiv (x.1, kerMap f.toHom x.2) := by
   simp
@@ -384,9 +414,9 @@ lemma hom_ext_kerMap {f g : E ⟶ E'} (h : kerMap f.toHom = kerMap g.toHom) : f 
   obtain ⟨x, rfl⟩ := E.prodEquiv.surjective v
   simp only [Representation.IntertwiningMap.toLinearMap_apply, left_prodEquiv, h]
 
-/-- The morphism of extensions with chosen sections induced by a `k`-linear map of kernels
-carrying the cocycle of `E` to that of `E'`: in the coordinates of `prodEquiv`, it is
-`(m, t) ↦ (m, φ t)`. -/
+/-- The morphism of extensions with chosen sections induced by a {lean}`k`-linear map of kernels
+carrying the cocycle of {lean}`E` to that of {lean}`E'`: in the coordinates of {name}`prodEquiv`, it
+is $`(m, t) \mapsto (m, \varphi t)`. -/
 def homOfKerMap (φ : ker E.toTrivialKernelExtension →ₗ[k] ker E'.toTrivialKernelExtension)
     (hφ : ∀ g m, φ (E.cocycle g m) = E'.cocycle g m) : E ⟶ E' where
   toHom := MorphismProperty.Over.homMk (Rep.ofHom
@@ -411,9 +441,9 @@ lemma kerMap_homOfKerMap
   ext t
   simp [homOfKerMap]
 
-/-- **Morphisms of extensions with chosen sections are kernel maps compatible with the
-cocycles**: a morphism `E ⟶ E'` is the same as a `k`-linear map `φ : T → T'` of kernels with
-`φ (α(g, m)) = α'(g, m)`. -/
+/-- *Morphisms of extensions with chosen sections are kernel maps compatible with the cocycles*: a
+morphism $`E \longrightarrow E'` is the same as a {lean}`k`-linear map $`\varphi : T \to T'` of
+kernels with $`\varphi (\alpha(g, m)) = \alpha'(g, m)`. -/
 def homEquiv (E E' : SectionedExtension k H M) :
     (E ⟶ E') ≃ {φ : ker E.toTrivialKernelExtension →ₗ[k] ker E'.toTrivialKernelExtension //
       ∀ g m, φ (E.cocycle g m) = E'.cocycle g m} where
@@ -437,15 +467,16 @@ section OfCocycle
 
 variable {T : Type w} [AddCommGroup T] [Module k T] (α : G → M.V →ₗ[k] T)
 
-/-- A family `α g : M → T` satisfying the cocycle relation vanishes at `g = 1`. -/
+/-- A family $`\alpha g : M \to T` satisfying the cocycle relation vanishes at $`g = 1`. -/
 lemma map_one_of_cocycle_mul (hα : ∀ g g' m, α (g * g') m = α g (M.ρ g' m) + α g' m) :
     α 1 = 0 := by
   ext m
   simpa using hα 1 1 m
 
-/-- **The representation twisted by a cocycle**: for a family of `k`-linear maps `α g : M → T`
-satisfying the cocycle relation `α(g g', m) = α(g, g' • m) + α(g', m)`, the representation of `G`
-on `M × T` in which `g` acts by `(m, t) ↦ (g • m, t + α(g, m))`. -/
+/-- *The representation twisted by a cocycle*: for a family of {lean}`k`-linear maps
+$`\alpha g : M \to T` satisfying the cocycle relation
+$`\alpha(g g', m) = \alpha(g, g' \cdot m) + \alpha(g', m)`, the representation of {lean}`G` on
+$`M \times T` in which $`g` acts by $`(m, t) \mapsto (g \cdot m, t + \alpha(g, m))`. -/
 def cocycleRepresentation (hα : ∀ g g' m, α (g * g') m = α g (M.ρ g' m) + α g' m) :
     Representation k G (M.V × T) where
   toFun g := (M.ρ g ∘ₗ LinearMap.fst k M.V T).prod
@@ -462,11 +493,11 @@ lemma cocycleRepresentation_apply (g : G) (x : M.V × T) :
 variable (hH : ∀ h ∈ H, α h = 0)
 
 variable (α) in
-/-- **The extension of `M` by `T` with a prescribed cocycle**: for a family of `k`-linear maps
-`α g : M → T` vanishing on `H` and satisfying the cocycle relation, the projection
-`M × T ⟶ M` from the twisted representation `cocycleRepresentation α hα`, with the
-`H`-equivariant section `m ↦ (m, 0)`. Its kernel is `T` and its cocycle is `α`
-(`ofCocycleKerEquiv_cocycle`). -/
+/-- *The extension of {lean}`M` by {lean}`T` with a prescribed cocycle*: for a family of
+{lean}`k`-linear maps $`\alpha g : M \to T` vanishing on {lean}`H` and satisfying the cocycle
+relation, the projection $`M \times T \longrightarrow M` from the twisted representation
+{lean}`cocycleRepresentation α hα`, with the {lean}`H`-equivariant section $`m \mapsto (m, 0)`. Its
+kernel is {lean}`T` and its cocycle is {lean}`α` ({forward}`ofCocycleKerEquiv_cocycle`). -/
 @[expose] def ofCocycle : SectionedExtension k H M :=
   ofSection (Rep.of (cocycleRepresentation α hα))
     (Rep.ofHom ⟨LinearMap.fst k M.V T, fun _ ↦ LinearMap.ext fun _ ↦ by simp⟩)
@@ -495,7 +526,8 @@ lemma mem_ker_ofCocycle_iff (x : M.V × T) :
     x ∈ ker (ofCocycle α hα hH).toTrivialKernelExtension ↔ x.1 = 0 :=
   (mem_ker _).trans (Eq.congr_left (ofCocycle_hom_apply hα hH x))
 
-/-- The kernel of `ofCocycle α hα hH`, the vectors `(0, t)` of `M × T`, is `T`. -/
+/-- The kernel of {lean}`ofCocycle α hα hH`, the vectors $`(0, t)` of $`M \times T`, is {lean}`T`.
+-/
 def ofCocycleKerEquiv : ker (ofCocycle α hα hH).toTrivialKernelExtension ≃ₗ[k] T where
   toFun x := (x.val : M.V × T).2
   map_add' _ _ := (rfl)
@@ -511,7 +543,7 @@ lemma ofCocycleKerEquiv_apply (x : ker (ofCocycle α hα hH).toTrivialKernelExte
 lemma coe_ofCocycleKerEquiv_symm_apply (t : T) :
     (((ofCocycleKerEquiv hα hH).symm t).val : M.V × T) = (0, t) := (rfl)
 
-/-- The cocycle of `ofCocycle α hα hH` is `α`. -/
+/-- The cocycle of {lean}`ofCocycle α hα hH` is {lean}`α`. -/
 @[simp]
 lemma ofCocycleKerEquiv_cocycle (g : G) (m : M.V) :
     ofCocycleKerEquiv hα hH ((ofCocycle α hα hH).cocycle g m) = α g m := by
@@ -524,28 +556,28 @@ end OfCocycle
 
 variable (H M)
 
-/-- The functor `C_k(G, H; M) ⥤ C_k(G; M)` forgetting the chosen section. -/
+/-- The functor $`C_k(G, H; M) \longrightarrow C_k(G; M)` forgetting the chosen section. -/
 @[expose, simps]
 def forget : SectionedExtension k H M ⥤ TrivialKernelExtension k M where
   obj E := E.toTrivialKernelExtension
   map f := f.toHom
 
-/-- The functor `C_k(G, H; M) ⥤ C_k(G; M)` forgetting the chosen section lands in the `H`-split
-subcategory. -/
+/-- The functor $`C_k(G, H; M) \longrightarrow C_k(G; M)` forgetting the chosen section lands in the
+{lean}`H`-split subcategory. -/
 @[expose, simps!]
 def forgetToSplit :
     SectionedExtension k H M ⥤
       ObjectProperty.FullSubcategory (TrivialKernelExtension.IsSplitOver (M := M) H) :=
   ObjectProperty.lift _ (forget H M) isSplitOver
 
-/-- Every extension which splits over `H` is the underlying extension of an object of
-`C_k(G, H; M)`. -/
+/-- Every extension which splits over {lean}`H` is the underlying extension of an object of
+$`C_k(G, H; M)`. -/
 lemma exists_forget_obj_eq {E : TrivialKernelExtension k M} (hE : E.IsSplitOver H) :
     ∃ E' : SectionedExtension k H M, (forget H M).obj E' = E := by
   obtain ⟨s, hs, hπs⟩ := hE
   exact ⟨{ toTrivialKernelExtension := E, s, s_ρ_apply := hs, hom_s_apply := hπs }, rfl⟩
 
-/-- The extension `𝟙 M : M ⟶ M`, with zero kernel and the identity section. -/
+/-- The extension $`𝟙 M : M \longrightarrow M`, with zero kernel and the identity section. -/
 @[expose] def mkId : SectionedExtension k H M :=
   ofSection M (𝟙 M) (fun _ _ hv ↦ by simp_all) LinearMap.id (fun _ _ _ ↦ rfl) fun _ ↦ by simp
 
@@ -555,14 +587,14 @@ lemma exists_forget_obj_eq {E : TrivialKernelExtension k M} (hE : E.IsSplitOver 
 
 @[simp] lemma mkId_s : (mkId H M).s = LinearMap.id := (rfl)
 
-/-- Forgetting the section sends `mkId H M` to the terminal object `𝟙 M` of `C_k(G; M)`
-(`MorphismProperty.Over.mkIdTerminal`). -/
+/-- Forgetting the section sends {lean}`mkId H M` to the terminal object {lean}`𝟙 M` of $`C_k(G; M)`
+({name}`MorphismProperty.Over.mkIdTerminal`). -/
 lemma forget_obj_mkId :
     (forget H M).obj (mkId H M) =
       MorphismProperty.Over.mk ⊤ (𝟙 M) ((trivialKernelSurjections k G).id_mem M) :=
   (rfl)
 
-/-- The extension `𝟙 M` has zero kernel. -/
+/-- The extension {lean}`𝟙 M` has zero kernel. -/
 @[simp]
 lemma mkId_ker : ker (mkId H M).toTrivialKernelExtension = ⊥ := by
   refine (Submodule.eq_bot_iff _).2 fun v hv ↦ ?_
@@ -575,14 +607,14 @@ instance : Subsingleton (ker (mkId H M).toTrivialKernelExtension) := by
   rw [mkId_ker]
   infer_instance
 
-/-- The extension `𝟙 M` is terminal in `C_k(G, H; M)`: a morphism to it is a kernel map to the
-zero kernel. -/
+/-- The extension {lean}`𝟙 M` is terminal in $`C_k(G, H; M)`: a morphism to it is a kernel map to
+the zero kernel. -/
 def mkIdTerminal : IsTerminal (mkId H M) :=
   .ofUniqueHom (fun E ↦ (homEquiv E _).symm ⟨0, fun _ _ ↦ Subsingleton.elim _ _⟩)
     fun _ _ ↦ hom_ext_kerMap (Subsingleton.elim _ _)
 
-/-- For `H = G`, the extension `𝟙 M` is also initial in `C_k(G, G; M)`: the unique morphism to
-`E` is its section, which is then `G`-equivariant. -/
+/-- For $`H = G`, the extension {lean}`𝟙 M` is also initial in $`C_k(G, G; M)`: the unique morphism
+to $`E` is its section, which is then {lean}`G`-equivariant. -/
 def mkIdInitial : IsInitial (mkId ⊤ M) :=
   .ofUniqueHom (fun E ↦ (homEquiv _ E).symm
       ⟨0, fun g m ↦ by simp [E.cocycle_eq_zero_of_mem (Subgroup.mem_top g)]⟩)

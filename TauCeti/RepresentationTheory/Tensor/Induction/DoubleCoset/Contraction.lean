@@ -8,6 +8,9 @@ module
 public import TauCeti.RepresentationTheory.Tensor.Induction.DoubleCoset.Complex
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Resolution.Transport
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Resolution.ChangeOfGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Contracting the Mackey-decomposed tensor resolution
@@ -17,21 +20,22 @@ of the tensor-induced coefficients. Restrict the contraction of the ambient tens
 and pull it back along the Mackey chain isomorphism. Its augmentation is the inverse coefficient
 Mackey comparison followed by the orbitwise tensor augmentation in every factor.
 
-When `V` is locally compact, an invariant cocycle in the orbitwise complex has a canonical
+When $`V` is locally compact, an invariant cocycle in the orbitwise complex has a canonical
 continuous cohomology class. Restriction of a class computed in the ambient tensor resolution can be
 computed in the orbitwise complex via the Mackey comparison. This is
 the additive comparison needed before identifying the orbitwise class with a cup product.
 
-`Subgroup.res_smoothTensorInducedDiagonalClass` specializes the class comparison to a
+{forward}`Subgroup.res_smoothTensorInducedDiagonalClass` specializes the class comparison to a
 diagonal cocycle and identifies the representative explicitly as the tensor of its orbitwise
-diagonals, using `Subgroup.smoothTensorInducedMackeyIso_inv_apply_tprod_const` and
-the orbitwise degree and differential rules in `DoubleCoset.Complex` and fixedness rule in
-`DoubleCoset.Discrete`.
+diagonals, using {name}`Subgroup.smoothTensorInducedMackeyIso_inv_apply_tprod_const` and the
+orbitwise degree and differential rules in
+{module}`TauCeti.RepresentationTheory.Tensor.Induction.DoubleCoset.Complex` and fixedness rule in
+{module}`TauCeti.RepresentationTheory.Tensor.Induction.DoubleCoset.Discrete`.
 
 ## References
 
-* L. Evens, *A generalization of the transfer map in the cohomology of groups*, Trans. Amer.
-  Math. Soc. **108** (1963), §6, Proposition 2.
+* L. Evens, _A generalization of the transfer map in the cohomology of groups_, Trans. Amer.
+  Math. Soc. *108* (1963), §6, Proposition 2.
 -/
 
 public section
@@ -55,8 +59,9 @@ variable {R : Type u} [CommRing R] [TopologicalSpace R] [DiscreteTopology R]
   [LinearOrder (G ⧸ U)]
   (hA : ∀ a : A.obj.V, a + a = 0)
 
-/-- The Mackey-decomposed tensor complex contracts onto the restriction to `V` of the
-coefficients tensor induced from `U` to `G`. No compactness or openness of `V` is needed. -/
+/-- The Mackey-decomposed tensor complex contracts onto the restriction to {lean}`V` of the
+coefficients tensor induced from {lean}`U` to {lean}`G`. No compactness or openness of {lean}`V` is
+needed. -/
 noncomputable def smoothTensorInducedMackeyResolutionContraction :
     TopRep.ResolutionContraction.{u, v, max u w}
       (TopRep.res V.subtype ((toSmoothDiscrete R G).obj
@@ -259,9 +264,9 @@ theorem res_gradedCohomologyClass_smoothTensorInducedGradedResolutionContraction
     Submodule.coe_inclusion, TopRep.gradedCochainComplexInvariant_val,
     TopRep.gradedCochainComplexInvariant_val]
 
-/-- For smooth discrete coefficients killed by `2`, restricting the class of the diagonal tensor
-of a `U`-invariant cocycle gives the class of the tensor of its orbitwise diagonals in the
-Mackey-decomposed resolution of the locally compact subgroup `V`. -/
+/-- For smooth discrete coefficients killed by $`2`, restricting the class of the diagonal tensor
+of a {lean}`U`-invariant cocycle gives the class of the tensor of its orbitwise diagonals in the
+Mackey-decomposed resolution of the locally compact subgroup {lean}`V`. -/
 theorem _root_.Subgroup.res_smoothTensorInducedDiagonalClass [LocallyCompactSpace V] {n : ℕ}
     {z : A.obj.gradedResolutionModule} (hdz : A.obj.gradedResolutionDifferential z = 0)
     (hinv : ∀ u, A.obj.gradedResolutionTopRep.ρ u z = z)

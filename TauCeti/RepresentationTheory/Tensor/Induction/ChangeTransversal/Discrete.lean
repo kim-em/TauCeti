@@ -7,36 +7,39 @@ module
 
 public import TauCeti.RepresentationTheory.Tensor.Induction.ChangeTransversal.Basic
 public import TauCeti.RepresentationTheory.Tensor.Induction.TrivialF2.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Change of transversal for discrete tensor induction
 
 Tensor induction of a discrete continuous representation is independent of the chosen left
 transversal.  This file lifts the algebraic comparison
-`Subgroup.tensorInducedChangeTransversal` to the categories of discrete and smooth discrete
+{name}`Subgroup.tensorInducedChangeTransversal` to the categories of discrete and smooth discrete
 representations.  The comparisons are natural in the coefficient representation.
 
-For trivial `𝔽₂` coefficients, the comparison commutes with the canonical identification of
-the tensor-induced coefficient object with the ambient trivial coefficient object.  Consequently,
+For trivial $`\mathbb{F}_2` coefficients, the comparison commutes with the canonical identification
+of the tensor-induced coefficient object with the ambient trivial coefficient object. Consequently,
 changing the transversal does not change the coefficient identification used by the cochain-level
 Evens norm.
 
 ## Main definitions
 
-* `TauCeti.DiscreteRep.tensorInducedChangeTransversalIso`: the comparison on discrete continuous
-  representations.
-* `TauCeti.DiscreteRep.tensorInductionChangeTransversalNatIso`: the comparison as a natural
+* {forward}`TauCeti.DiscreteRep.tensorInducedChangeTransversalIso`: the comparison on discrete
+  continuous representations.
+* {forward}`TauCeti.DiscreteRep.tensorInductionChangeTransversalNatIso`: the comparison as a natural
   isomorphism of tensor-induction functors.
-* `TauCeti.smoothTensorInducedChangeTransversalIso`: the comparison on smooth discrete
+* {forward}`TauCeti.smoothTensorInducedChangeTransversalIso`: the comparison on smooth discrete
   representations.
-* `TauCeti.smoothTensorInductionChangeTransversalNatIso`: its functorial form.
-* `TauCeti.smoothTensorInducedTrivialF2Iso_changeTransversal_hom`: compatibility with
-  the canonical trivial-`𝔽₂` coefficient identification.
+* {forward}`TauCeti.smoothTensorInductionChangeTransversalNatIso`: its functorial form.
+* {forward}`TauCeti.smoothTensorInducedTrivialF2Iso_changeTransversal_hom`: compatibility with
+  the canonical trivial-$`\mathbb{F}_2` coefficient identification.
 
 ## References
 
-* L. Evens, *A generalization of the transfer map in the cohomology of groups*,
-  *Transactions of the American Mathematical Society* 108 (1963), §§2–5.
+* L. Evens, _A generalization of the transfer map in the cohomology of groups_,
+  _Transactions of the American Mathematical Society_ 108 (1963), §§2–5.
 -/
 
 public section
@@ -141,8 +144,9 @@ variable {R : Type u} [CommRing R] [TopologicalSpace R] [DiscreteTopology R]
 /-- Changing the transversal gives an isomorphism between the corresponding smooth tensor-induced
 representations.
 
-The objects are written in the simp-normal form produced by `smoothTensorInductionFunctor_obj`,
-so that the pure-tensor computation rules below can be simp lemmas. -/
+The objects are written in the simp-normal form produced by
+{name}`smoothTensorInductionFunctor_obj`, so that the pure-tensor computation rules below can be
+simp lemmas. -/
 noncomputable def smoothTensorInducedChangeTransversalIso
     (A : SmoothDiscreteTopRep.{u, v, w} R U) :
     (toSmoothDiscrete R G).obj (DiscreteRep.tensorInduced U hU t ((ofSmoothDiscrete R U).obj A)) ≅
@@ -152,8 +156,8 @@ noncomputable def smoothTensorInducedChangeTransversalIso
     (DiscreteRep.tensorInducedChangeTransversalIso U hU s t
       ((ofSmoothDiscrete R U).obj A))
 
-/-- `smoothTensorInducedChangeTransversalIso` is `(toSmoothDiscrete R G).mapIso` of
-`DiscreteRep.tensorInducedChangeTransversalIso`. -/
+/-- {name}`smoothTensorInducedChangeTransversalIso` is {lean}`(toSmoothDiscrete R G).mapIso` of
+{name}`DiscreteRep.tensorInducedChangeTransversalIso`. -/
 theorem smoothTensorInducedChangeTransversalIso_def
     (A : SmoothDiscreteTopRep.{u, v, w} R U) :
     smoothTensorInducedChangeTransversalIso U hU s t A =
@@ -173,8 +177,8 @@ theorem smoothTensorInducedChangeTransversalIso_hom_apply_tprod
   DiscreteRep.tensorInducedChangeTransversalIso_hom_apply_tprod U hU s t
     ((ofSmoothDiscrete R U).obj A) m
 
-/-- The smooth comparison sends the named pure tensor for trivial `𝔽₂` coefficients to the
-corresponding named pure tensor for the new transversal. -/
+/-- The smooth comparison sends the named pure tensor for trivial $`\mathbb{F}_2` coefficients to
+the corresponding named pure tensor for the new transversal. -/
 @[simp]
 theorem smoothTensorInducedChangeTransversalIso_hom_apply_trivialF2Tprod
     (G : Type v) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
@@ -223,7 +227,8 @@ theorem smoothTensorInductionChangeTransversalNatIso_app
   exact NatIso.ofComponents.app _ _ A
 
 /-- On pure tensors, changing the transversal does not change the canonical identification of
-tensor-induced trivial `𝔽₂` coefficients with ambient trivial `𝔽₂` coefficients. -/
+tensor-induced trivial $`\mathbb{F}_2` coefficients with ambient trivial $`\mathbb{F}_2`
+coefficients. -/
 theorem smoothTensorInducedTrivialF2Iso_changeTransversal_apply_tprod
     (G : Type v) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     (U : Subgroup G) (hU : IsOpen (U : Set G)) (s t : U.LeftTransversal) [U.FiniteIndex]
@@ -248,8 +253,8 @@ theorem smoothTensorInducedTrivialF2Iso_changeTransversal_apply_tprod
   change (trivialF2 U).ρ _ (m x) = m x
   exact trivialF2_ρ_apply_apply U _ _
 
-/-- The canonical identification of tensor-induced trivial `𝔽₂` coefficients commutes with
-change of transversal. -/
+/-- The canonical identification of tensor-induced trivial $`\mathbb{F}_2` coefficients commutes
+with change of transversal. -/
 @[reassoc]
 theorem smoothTensorInducedTrivialF2Iso_changeTransversal_hom
     (G : Type v) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]

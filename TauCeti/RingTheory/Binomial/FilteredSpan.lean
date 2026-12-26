@@ -7,33 +7,41 @@ module
 
 public import TauCeti.RingTheory.Binomial
 public import Mathlib.Algebra.Algebra.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded integral spans of ordered binomial products
 
-`ringChooseFilteredSpan h n` is the integral span of the ordered products
-`∏ᵢ (h i choose a i)` with `∑ᵢ a i ≤ n`. Products are expressed with `List.ofFn`, as in
-`TauCeti.RingTheory.Binomial.IntegralSpan`, so their order is explicit even when the ambient
-ring is noncommutative.
+{forward}`TauCeti.ringChooseFilteredSpan` applied to $`h` and $`n` is the integral span of the
+ordered products $`\prod_i \binom{h(i)}{a(i)}` with $`\sum_i a(i) \le n`. Products are expressed
+with {name}`List.ofFn`, as in {module -checked}`TauCeti.RingTheory.Binomial.IntegralSpan`, so their
+order is explicit even when the ambient ring is noncommutative.
 
-For pairwise commuting `h i`, the degree-`n` binomial coefficient of any integer linear
-combination of the `h i`, translated by any integer, belongs to this span. In particular,
+For pairwise commuting $`h(i)`, the degree-$`n` binomial coefficient of any integer linear
+combination of the $`h(i)`, translated by any integer, belongs to this span. In particular,
 neither integer multiplication of an argument nor integer translation increases the degree
 bound. This controls the shifted coroot binomials in integral enveloping-algebra straightening.
 
-The main results are `ringChoose_sum_zsmul_mem_ringChooseFilteredSpan` and its translated form
-`ringChoose_sum_zsmul_add_intCast_mem_ringChooseFilteredSpan`, together with
-`mul_le_ringChooseFilteredSpan`: for a commuting family, multiplication adds the degree bounds.
-`mem_ringChooseFilteredSpan_iff` turns membership into an explicit finite integral expansion
-indexed by multi-indices of bounded total degree.
+The main results are
+{forward (full := TauCeti.ringChoose_sum_zsmul_mem_ringChooseFilteredSpan)}`ringChoose_sum_zsmul_mem_ringChooseFilteredSpan`
+and its translated form
+{forward (full := TauCeti.ringChoose_sum_zsmul_add_intCast_mem_ringChooseFilteredSpan)}`ringChoose_sum_zsmul_add_intCast_mem_ringChooseFilteredSpan`,
+together with
+{forward (full := TauCeti.mul_le_ringChooseFilteredSpan)}`mul_le_ringChooseFilteredSpan`: for a
+commuting family, multiplication adds the degree bounds.
+{forward (full := TauCeti.mem_ringChooseFilteredSpan_iff)}`mem_ringChooseFilteredSpan_iff` turns
+membership into an explicit finite integral expansion indexed by multi-indices of bounded total
+degree.
 
 The bounded expansion adapts the formalization of the Tau Ceti contributors in
 [TauCeti PR #47467](https://github.com/TauCetiProject/TauCeti/pull/47467).
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §26.2.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §26.2.
 -/
 
 public section
@@ -45,7 +53,7 @@ open scoped Pointwise
 
 variable {R : Type*} [Ring R] [BinomialRing R]
 
-/-- The integral span of ordered binomial products with total degree at most `n`. No
+/-- The integral span of ordered binomial products with total degree at most {lean}`n`. No
 commutativity or independence of the family is required to define the span. -/
 def ringChooseFilteredSpan {r : ℕ} (h : Fin r → R) (n : ℕ) : Submodule ℤ R :=
   span ℤ ((fun a : Fin r → ℕ => (List.ofFn fun i => Ring.choose (h i) (a i)).prod) ''
@@ -196,8 +204,8 @@ theorem mul_le_ringChooseFilteredSpan {r : ℕ} (h : Fin r → R)
     simpa only [List.ofFn_succ, List.prod_cons, hswap.mul_mul_mul_comm,
       ← Fin.tail_def, Fin.cons_self_tail] using hmem
 
-/-- The degree-`n` binomial coefficient of an integer linear combination of a commuting family
-has an integral ordered expansion of total degree at most `n`. -/
+/-- The degree-{lean}`n` binomial coefficient of an integer linear combination of a commuting family
+has an integral ordered expansion of total degree at most {lean}`n`. -/
 theorem ringChoose_sum_zsmul_mem_ringChooseFilteredSpan {r : ℕ} (h : Fin r → R)
     (hcomm : ∀ i j, Commute (h i) (h j)) (z : Fin r → ℤ) (n : ℕ) :
     Ring.choose (∑ i, z i • h i) n ∈ ringChooseFilteredSpan h n := by

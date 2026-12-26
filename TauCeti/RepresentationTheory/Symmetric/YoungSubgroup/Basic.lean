@@ -11,27 +11,32 @@ public import Mathlib.Data.List.GetD
 public import Mathlib.GroupTheory.Index
 public import TauCeti.GroupTheory.Perm.FiberSubgroup
 import TauCeti.Data.Fin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Young subgroups of symmetric groups
 
-For a partition `μ` of `n`, this file defines its Young subgroup of `Equiv.Perm (Fin n)`.
-The decreasing parts of `μ` cut `Fin n` into consecutive blocks (ordered lexicographically by
-`TauCeti.youngBlocksEquiv`, so `TauCeti.youngBlock` is monotone), and the Young subgroup consists
-exactly of the permutations preserving those blocks.  We identify it with the product of the
-symmetric groups on the individual blocks and compute its cardinality and index.  Counting the
-labels lying in the first `k` blocks recovers the partial sums of the decreasing parts
-(`TauCeti.card_filter_youngBlock_lt`), which is the form in which the parts enter the dominance
-order; since `youngBlock` is monotone, those labels are exactly the ones below that partial sum
-(`TauCeti.youngBlock_lt_iff`).
+For a partition $`\mu` of $`n`, this file defines its Young subgroup of
+{forward_lean}`Equiv.Perm (Fin n)`. The decreasing parts of $`\mu` cut {forward_lean}`Fin n` into
+consecutive blocks (ordered lexicographically by {forward}`TauCeti.youngBlocksEquiv`, so
+{forward}`TauCeti.youngBlock` is monotone), and the Young subgroup consists exactly of the
+permutations preserving those blocks. We identify it with the product of the symmetric groups on the
+individual blocks and compute its cardinality and index. Counting the labels lying in the first $`k`
+blocks recovers the partial sums of the decreasing parts
+({forward}`TauCeti.card_filter_youngBlock_lt`), which is the form in which the parts enter the
+dominance order; since {forward (full := TauCeti.youngBlock)}`youngBlock` is monotone, those labels
+are exactly the ones below that partial sum ({forward}`TauCeti.youngBlock_lt_iff`).
 
 The Young subgroups of the shapes that have a name are computed here as well: the coarsest shape
-`(n)` gives the whole symmetric group, the finest shape `(1ⁿ)` the trivial subgroup, and the shape
-`(n+1, 1)` the stabilizer of the last label (`TauCeti.youngSubgroup_singletonSecondRow`), its two
-blocks being all the labels but the last one and the last one alone.
+$`(n)` gives the whole symmetric group, the finest shape $`(1^n)` the trivial subgroup, and the
+shape $`(n+1, 1)` the stabilizer of the last label
+({forward}`TauCeti.youngSubgroup_singletonSecondRow`), its two blocks being all the labels but the
+last one and the last one alone.
 
-The construction uses Mathlib's `finSigmaFinEquiv` to enumerate the consecutive blocks and
-`DomMulAct.stabilizerMulEquiv` to decompose their stabilizer.
+The construction uses Mathlib's {name}`finSigmaFinEquiv` to enumerate the consecutive blocks and
+{name}`DomMulAct.stabilizerMulEquiv` to decompose their stabilizer.
 -/
 
 public section
@@ -41,9 +46,9 @@ namespace TauCeti
 open Equiv
 
 /-- The equivalence which enumerates the consecutive blocks whose sizes are the decreasing parts
-of `μ`.
+of {lean}`μ`.
 
-The coordinate `⟨i, j⟩` denotes position `j` in block `i`. -/
+The coordinate $`\langle i, j\rangle` denotes position $`j` in block $`i`. -/
 noncomputable def youngBlocksEquiv {n : ℕ} (μ : n.Partition) :
     (Σ i : Fin (μ.parts.sort (· ≥ ·)).length,
       Fin ((μ.parts.sort (· ≥ ·)).get i)) ≃ Fin n :=
@@ -62,8 +67,8 @@ theorem youngBlocksEquiv_apply {n : ℕ} (μ : n.Partition)
         (μ.parts.sort (· ≥ ·)).get (Fin.castLE x.1.isLt.le i) + x.2 := by
   simp [youngBlocksEquiv]
 
-/-- `youngBlocksEquiv μ` orders block coordinates lexicographically: first by block index, then by
-position within the block. -/
+/-- {lean}`youngBlocksEquiv μ` orders block coordinates lexicographically: first by block index,
+then by position within the block. -/
 theorem youngBlocksEquiv_lt_youngBlocksEquiv_iff {n : ℕ} (μ : n.Partition)
     {x y : Σ i : Fin (μ.parts.sort (· ≥ ·)).length, Fin ((μ.parts.sort (· ≥ ·)).get i)} :
     youngBlocksEquiv μ x < youngBlocksEquiv μ y ↔
@@ -73,7 +78,7 @@ theorem youngBlocksEquiv_lt_youngBlocksEquiv_iff {n : ℕ} (μ : n.Partition)
     ← finSigmaFinEquiv_apply (n := fun i => (μ.parts.sort (· ≥ ·)).get i),
     ← Fin.lt_def, finSigmaFinEquiv_lt_finSigmaFinEquiv_iff]
 
-/-- The block containing an element of `Fin n`. -/
+/-- The block containing an element of {lean}`Fin n`. -/
 noncomputable def youngBlock {n : ℕ} (μ : n.Partition) (j : Fin n) :
     Fin (μ.parts.sort (· ≥ ·)).length :=
   ((youngBlocksEquiv μ).symm j).1
@@ -86,7 +91,7 @@ theorem youngBlock_youngBlocksEquiv {n : ℕ} (μ : n.Partition)
     youngBlock μ (youngBlocksEquiv μ x) = x.1 := by
   simp [youngBlock]
 
-/-- **The consecutive-block label `youngBlock μ` is monotone.** -/
+/-- *The consecutive-block label {lean}`youngBlock μ` is monotone.* -/
 theorem youngBlock_mono {n : ℕ} (μ : n.Partition) : Monotone (youngBlock μ) := by
   intro a b hab
   obtain ⟨x, rfl⟩ := (youngBlocksEquiv μ).surjective a
@@ -98,7 +103,8 @@ theorem youngBlock_mono {n : ℕ} (μ : n.Partition) : Monotone (youngBlock μ) 
     · exact hlt.le
     · exact heq.le
 
-/-- The local coordinates in block `i` are equivalent to the fiber of `youngBlock μ` over `i`. -/
+/-- The local coordinates in block {lean}`i` are equivalent to the fiber of {lean}`youngBlock μ`
+over {lean}`i`. -/
 noncomputable def youngBlockEquiv {n : ℕ} (μ : n.Partition)
     (i : Fin (μ.parts.sort (· ≥ ·)).length) :
     Fin ((μ.parts.sort (· ≥ ·))[(i : ℕ)]) ≃
@@ -134,8 +140,8 @@ private theorem youngBlockEquiv_val {n : ℕ} (μ : n.Partition)
     (youngBlockEquiv μ i j).val = youngBlocksEquiv μ ⟨i, j⟩ := by
   simpa only using congrArg Subtype.val (youngBlockEquiv_apply μ i j)
 
-/-- The labels whose `μ`-block is among the first `k` are as many as the first `k` parts of `μ`
-add up to. -/
+/-- The labels whose {lean}`μ`-block is among the first {lean}`k` are as many as the first {lean}`k`
+parts of {lean}`μ` add up to. -/
 theorem card_filter_youngBlock_lt {n : ℕ} (μ : n.Partition) (k : ℕ) :
     (Finset.univ.filter fun x : Fin n => (youngBlock μ x : ℕ) < k).card =
       ((μ.parts.sort (· ≥ ·)).take k).sum := by
@@ -177,8 +183,8 @@ theorem card_filter_youngBlock_lt {n : ℕ} (μ : n.Partition) (k : ℕ) :
   simp only [Finset.mem_filter, Finset.mem_univ, true_and, and_iff_right_iff_imp]
   exact fun h => h ▸ Finset.mem_range.mp hi
 
-/-- A label lies in one of the first `k` blocks of `μ` exactly when it precedes the sum of the
-first `k` parts. -/
+/-- A label lies in one of the first {lean}`k` blocks of {lean}`μ` exactly when it precedes the sum
+of the first {lean}`k` parts. -/
 theorem youngBlock_lt_iff {n : ℕ} (μ : n.Partition) (x : Fin n) (k : ℕ) :
     (youngBlock μ x : ℕ) < k ↔ (x : ℕ) < ((μ.parts.sort (· ≥ ·)).take k).sum := by
   classical
@@ -187,8 +193,8 @@ theorem youngBlock_lt_iff {n : ℕ} (μ : n.Partition) (x : Fin n) (k : ℕ) :
   exact (Fin.lt_card_filter_univ_iff_apply_of_imp _
     fun a b hba h => (Fin.le_def.mp (youngBlock_mono μ hba)).trans_lt h).symm
 
-/-- The Young subgroup associated to `μ`, acting independently on the consecutive blocks whose
-sizes are the decreasing parts of `μ`. -/
+/-- The Young subgroup associated to {lean}`μ`, acting independently on the consecutive blocks whose
+sizes are the decreasing parts of {lean}`μ`. -/
 noncomputable def youngSubgroup {n : ℕ} (μ : n.Partition) :
     Subgroup (Equiv.Perm (Fin n)) :=
   (MulAction.stabilizer (Equiv.Perm (Fin n))ᵈᵐᵃ (youngBlock μ)).unop
@@ -293,12 +299,12 @@ theorem youngSubgroup_eq_fiberSubgroup {n : ℕ} (μ : n.Partition) :
   rw [mem_youngSubgroup_iff, mem_fiberSubgroup]
   simp only [funext_iff, Function.comp_apply]
 
-/-- The index of a Young subgroup times its order is `n!`. -/
+/-- The index of a Young subgroup times its order is $`n!`. -/
 theorem youngSubgroup_index_mul {n : ℕ} (μ : n.Partition) :
     (youngSubgroup μ).index * (μ.parts.map Nat.factorial).prod = n.factorial := by
   rw [← card_youngSubgroup, Subgroup.index_mul_card, Nat.card_perm, Nat.card_fin]
 
-/-- The Young subgroup of the coarsest partition `(n)` is the whole symmetric group: its at most
+/-- The Young subgroup of the coarsest partition $`(n)` is the whole symmetric group: its at most
 one block imposes no condition. -/
 @[simp]
 theorem youngSubgroup_indiscrete (n : ℕ) :
@@ -307,7 +313,7 @@ theorem youngSubgroup_indiscrete (n : ℕ) :
     rw [card_youngSubgroup, Nat.Partition.prod_map_factorial_indiscrete, Nat.card_perm,
       Nat.card_fin]
 
-/-- The Young subgroup of the all-ones partition `(1ⁿ)` is trivial: every block is a singleton,
+/-- The Young subgroup of the all-ones partition $`(1^n)` is trivial: every block is a singleton,
 so only the identity preserves them all. -/
 @[simp]
 theorem youngSubgroup_ones (n : ℕ) : youngSubgroup (Nat.Partition.ones n) = ⊥ :=
@@ -327,21 +333,21 @@ theorem youngSubgroup_index {n : ℕ} (μ : n.Partition) :
       exact Nat.factorial_ne_zero x hx)
     (by simpa only [mul_comm] using youngSubgroup_index_mul μ)
 
-/-! ### The shape `(n+1, 1)`
+/-! ## The shape $`(n+1, 1)`
 
-The blocks of `Nat.Partition.singletonSecondRow n = (n+1, 1)` are the first `n+1` labels and the
-last one, so its Young subgroup is the stabilizer of `Fin.last (n+1)`. -/
+The blocks of {name}`Nat.Partition.singletonSecondRow` $`n = (n+1, 1)` are the first $`n+1` labels
+and the last one, so its Young subgroup is the stabilizer of {forward_lean}`Fin.last (n+1)`. -/
 
-/-- Entries of the sorted parts of `(n+1, 1)`, in a form whose index is a bare natural number, so
+/-- Entries of the sorted parts of $`(n+1, 1)`, in a form whose index is a bare natural number, so
 that rewriting the sorted list does not disturb the bound on the index. -/
 private theorem getElem_sort_parts_singletonSecondRow (n i : ℕ)
     (h : i < ((Nat.Partition.singletonSecondRow n).parts.sort (· ≥ ·)).length) :
     ((Nat.Partition.singletonSecondRow n).parts.sort (· ≥ ·))[i] = [n + 1, 1].getD i 0 := by
   rw [← List.getD_eq_getElem _ (0 : ℕ) h, Nat.Partition.sort_parts_singletonSecondRow]
 
-/-- **The last label lies in the second block of the shape `(n+1, 1)`.**  The blocks are
-consecutive with sizes `n+1` and `1`, so the block-coordinate equivalence sends the single
-coordinate of the second block to `Fin.last (n+1)`. -/
+/-- *The last label lies in the second block of the shape $`(n+1, 1)`.*  The blocks are
+consecutive with sizes $`n+1` and $`1`, so the block-coordinate equivalence sends the single
+coordinate of the second block to {lean}`Fin.last (n+1)`. -/
 @[simp]
 theorem youngBlock_singletonSecondRow_last (n : ℕ) :
     ((youngBlock (Nat.Partition.singletonSecondRow n) (Fin.last (n + 1))) : ℕ) = 1 := by
@@ -360,9 +366,9 @@ theorem youngBlock_singletonSecondRow_last (n : ℕ) :
     simp
   rw [← hlast, youngBlock_youngBlocksEquiv]
 
-/-- **Every other label lies in the first block of the shape `(n+1, 1)`.**  The first block has
-`n+1` of the `n+2` labels, so its complement is the single label already located by
-`TauCeti.youngBlock_singletonSecondRow_last`. -/
+/-- *Every other label lies in the first block of the shape $`(n+1, 1)`.*  The first block has
+$`n+1` of the $`n+2` labels, so its complement is the single label already located by
+{name}`TauCeti.youngBlock_singletonSecondRow_last`. -/
 @[simp]
 theorem youngBlock_singletonSecondRow_eq_zero (n : ℕ) {x : Fin (n + 2)}
     (hx : x ≠ Fin.last (n + 1)) :
@@ -383,7 +389,7 @@ theorem youngBlock_singletonSecondRow_eq_zero (n : ℕ) {x : Fin (n + 2)}
     Finset.one_lt_card.mpr ⟨x, by simpa using hx', Fin.last (n + 1), by simp, hx⟩
   omega
 
-/-- **The Young subgroup of the shape `(n+1, 1)` is a point stabilizer.**  Its blocks are the last
+/-- *The Young subgroup of the shape $`(n+1, 1)` is a point stabilizer.*  Its blocks are the last
 label alone and all the others, so a permutation preserves them exactly when it fixes the last
 label. -/
 @[simp]

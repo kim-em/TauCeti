@@ -11,84 +11,94 @@ public import TauCeti.RingTheory.Idempotents.Localization
 import TauCeti.Algebra.Polynomial.AlgebraMap
 import TauCeti.RingTheory.AdicCompletion.DerivedComplete.Endomorphism
 import TauCeti.RingTheory.Ideal.Quotient.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Taylor–Wiles projector
 
-Let `R` be a commutative ring with an ideal `I`, and let `S` be a commutative `R`-algebra which is
-`I`-adically complete with finite quotients `S ⧸ I ^ k • S`; the typical case is a finite algebra
-over a complete noetherian local ring `O` with finite residue field, such as a Hecke algebra
-at Taylor–Wiles level. Fix a finite set `Q`, and for each `x ∈ Q` an element `V x : S` and a
-polynomial `q x : R[X]`. The **Taylor–Wiles projector** is the `I`-adic limit
+Let $`R` be a commutative ring with an ideal $`I`, and let $`S` be a commutative $`R`-algebra which
+is $`I`-adically complete with finite quotients $`S / I^k \cdot S`; the typical case is a finite
+algebra over a complete noetherian local ring $`O` with finite residue field, such as a Hecke
+algebra at Taylor–Wiles level. Fix a finite set $`Q`, and for each $`x \in Q` an element
+$`V(x) \in S` and a polynomial $`q(x) \in R[X]`. The *Taylor–Wiles projector* is the $`I`-adic limit
 
-  `e_Q = lim_n (∏ x ∈ Q, q x (V x)) ^ n !`,
+  $`e_Q = \lim_n \left(\prod_{x \in Q} q(x)(V(x))\right)^{n!}`,
 
-the factorial idempotent (`Ideal.factorialIdempotent`) of `∏ x ∈ Q, q x (V x)`.
+the factorial idempotent ({name}`Ideal.factorialIdempotent`) of $`\prod_{x \in Q} q(x)(V(x))`.
 
-In the application, `V x` is the Hecke operator at an auxiliary prime `x`, and the reduction of
-`P_x = (X - α_x) * q x` is the characteristic polynomial of a residual Frobenius at `x` with
-simple root `α_x`. When every residual eigenvalue of every `V x` is a root of `P_x`, the
-projector `e_Q` cuts out the part of the Hecke algebra where `V x` has residual eigenvalue `α_x`
-for every `x ∈ Q`. This file proves the ring-theoretic properties behind that:
+In the application, $`V(x)` is the Hecke operator at an auxiliary prime $`x`, and the reduction of
+$`P_x = (X - \alpha_x) \cdot q(x)` is the characteristic polynomial of a residual Frobenius at $`x`
+with simple root $`\alpha_x`. When every residual eigenvalue of every $`V(x)` is a root of $`P_x`,
+the projector $`e_Q` cuts out the part of the Hecke algebra where $`V(x)` has residual eigenvalue
+$`\alpha_x` for every $`x \in Q`. This file proves the ring-theoretic properties behind that:
 
-* `Ideal.isIdempotentElem_taylorWilesProjector`: `e_Q` is idempotent;
-* `Ideal.taylorWilesProjector_eq_prod`: `e_Q` is the product over `x ∈ Q` of the factorial
-  idempotents of the `q x (V x)`; in particular `e_∅ = 1`;
-* `Ideal.taylorWilesProjector_congr`: `e_Q` depends on the polynomials `q x` only through their
-  reductions modulo `I`, so it does not depend on the choice of lifts of residual polynomials;
-* `Ideal.Quotient.mk_taylorWilesProjector_eq_one_iff`,
-  `Ideal.Quotient.mk_taylorWilesProjector_eq_zero_iff`: modulo a prime `𝔭` over `I`, `e_Q` is
-  `1` if no `V x` is a root of `q x` modulo `𝔭`, and `0` otherwise;
-* `Ideal.Quotient.mk_taylorWilesProjector_eq_one_iff_of_mem`: if moreover every `V x` is a root
-  of `(X - a x) * q x` modulo `𝔭`, with `a x` not a root of `q x` modulo `𝔭`, then `e_Q` is `1`
-  modulo `𝔭` exactly when `V x ≡ a x` modulo `𝔭` for every `x ∈ Q`;
-* `AlgHom.map_taylorWilesProjector`: `e_Q` is natural for algebra homomorphisms between
+* {forward}`Ideal.isIdempotentElem_taylorWilesProjector`: $`e_Q` is idempotent;
+* {forward}`Ideal.taylorWilesProjector_eq_prod`: $`e_Q` is the product over $`x \in Q` of the
+  factorial idempotents of the $`q(x)(V(x))`; in particular $`e_\emptyset = 1`;
+* {forward}`Ideal.taylorWilesProjector_congr`: $`e_Q` depends on the polynomials $`q(x)` only
+  through their reductions modulo $`I`, so it does not depend on the choice of lifts of residual
+  polynomials;
+* {forward}`Ideal.Quotient.mk_taylorWilesProjector_eq_one_iff`,
+  {forward}`Ideal.Quotient.mk_taylorWilesProjector_eq_zero_iff`: modulo a prime $`\mathfrak{p}` over
+  $`I`, $`e_Q` is $`1` if no $`V(x)` is a root of $`q(x)` modulo $`\mathfrak{p}`, and $`0`
+  otherwise;
+* {forward}`Ideal.Quotient.mk_taylorWilesProjector_eq_one_iff_of_mem`: if moreover every $`V(x)` is
+  a root of $`(X - a(x)) \cdot q(x)` modulo $`\mathfrak{p}`, with $`a(x)` not a root of $`q(x)`
+  modulo $`\mathfrak{p}`, then $`e_Q` is $`1` modulo $`\mathfrak{p}` exactly when $`V x \equiv a x`
+  modulo $`\mathfrak{p}` for every $`x \in Q`;
+* {forward}`AlgHom.map_taylorWilesProjector`: $`e_Q` is natural for algebra homomorphisms between
   commutative algebras, for instance for the surjection of a Hecke algebra onto the commutative
   algebra by which it acts on a single module.
 
-The **Taylor–Wiles ideal** `m_Q` (`Ideal.taylorWilesIdeal`) is the candidate for the maximal ideal
-selected by `e_Q`; the theorems at the end of this docstring identify the two under the eigenvalue
-and support hypotheses there. Given an algebra map `A → S` (in the application, the inclusion of the
-anemic Hecke algebra in the Hecke algebra generated over it by the `V x`), an ideal `m` of `A` and
-elements `a x ∈ A`, it is the ideal of `S` generated by the extension of `m` and the `V x - a x`.
+The *Taylor–Wiles ideal* $`m_Q` ({forward}`Ideal.taylorWilesIdeal`) is the candidate for the maximal
+ideal selected by $`e_Q`; the theorems at the end of this docstring identify the two under the
+eigenvalue and support hypotheses there. Given an algebra map $`A \to S` (in the application, the
+inclusion of the anemic Hecke algebra in the Hecke algebra generated over it by the $`V(x)`), an
+ideal $`m` of $`A` and elements $`a x \in A`, it is the ideal of $`S` generated by the extension of
+$`m` and the $`V(x) - a(x)`.
 
-* `Ideal.taylorWilesIdeal_le_iff`: an ideal contains `m_Q` exactly when it contains the extension
-  of `m` and every `V x - a x`; in particular `m_∅` is the extension of `m`;
-* `Ideal.taylorWilesIdeal_congr`: `m_Q` depends on the `a x` only modulo `m`;
-* `Ideal.isMaximal_or_eq_top_taylorWilesIdeal`: if `m` is maximal and `S` is generated over `A`
-  by the `V x`, then `m_Q` is maximal or the unit ideal, and
-  `Ideal.taylorWilesIdeal_eq_of_le` identifies it with every proper ideal containing it.
+* {forward}`Ideal.taylorWilesIdeal_le_iff`: an ideal contains $`m_Q` exactly when it contains the
+  extension of $`m` and every $`V(x) - a(x)`; in particular $`m_\emptyset` is the extension of $`m`;
+* {forward}`Ideal.taylorWilesIdeal_congr`: $`m_Q` depends on the $`a(x)` only modulo $`m`;
+* {forward}`Ideal.isMaximal_or_eq_top_taylorWilesIdeal`: if $`m` is maximal and $`S` is generated
+  over $`A` by the $`V(x)`, then $`m_Q` is maximal or the unit ideal, and
+  {forward}`Ideal.taylorWilesIdeal_eq_of_le` identifies it with every proper ideal containing it.
 
-On an `S`-module `M` the projector cuts out the part of `M` living at the maximal ideals of `S`
-where no `V x` is a root of `q x` (every maximal ideal of `S` contains the extension of `I`,
-because `S` is `I`-adically complete): localized at such a maximal ideal `𝔫`, the module `e_Q M`
-is `M_𝔫`, and localized at any other maximal ideal it is zero. For a finite module over a finite
-algebra over a complete local ring, which is the sum of its localizations at maximal ideals, this
-is the statement that `e_Q M` is the sum of the `M_𝔫` over the selected `𝔫`.
+On an $`S`-module $`M` the projector cuts out the part of $`M` living at the maximal ideals of $`S`
+where no $`V(x)` is a root of $`q(x)` (every maximal ideal of $`S` contains the extension of $`I`,
+because $`S` is $`I`-adically complete): localized at such a maximal ideal $`\mathfrak{n}`, the
+module $`e_Q M` is $`M_{\mathfrak{n}}`, and localized at any other maximal ideal it is zero. For a
+finite module over a finite algebra over a complete local ring, which is the sum of its
+localizations at maximal ideals, this is the statement that $`e_Q M` is the sum of the
+$`M_{\mathfrak{n}}` over the selected $`\mathfrak{n}`.
 
-* `Ideal.taylorWilesProjector_smul_localizedModule_eq_self`,
-  `Ideal.taylorWilesProjector_smul_localizedModule_eq_zero`: on the localization `M_𝔭` at a prime
-  `𝔭` over `I`, `e_Q` acts as the identity if no `V x` is a root of `q x` modulo `𝔭`, and as zero
-  otherwise;
-* `Ideal.mem_taylorWilesProjector_smul_top_iff`: an element of `M` lies in `e_Q M` exactly when it
-  vanishes in `M_𝔫` for every maximal ideal `𝔫` at which some `V x` is a root of `q x`;
-* `Ideal.isLocalizedModule_smulTopRetraction_taylorWilesProjector`: if `𝔪` is the only maximal
-  ideal in the support of `M` at which no `V x` is a root of `q x`, then the projection
-  `M → e_Q M` is the localization of `M` at `𝔪`;
-* `Ideal.isLocalizedModule_smulTopRetraction_taylorWilesProjector_of_mem`: in particular, if every
-  `V x` acts on `M` with residual eigenvalues that are roots of `(X - a x) * q x`, with `q x (a x)`
-  a unit, then `e_Q M` is the localization of `M` at the maximal ideal `𝔪` where `V x ≡ a x` for
-  every `x ∈ Q`, provided `𝔪` is the only such maximal ideal in the support of `M`.
-* `Ideal.isLocalizedModule_smulTopRetraction_taylorWilesProjector_taylorWilesIdeal`,
-  `Ideal.taylorWilesProjector_smul_eq_zero_of_taylorWilesIdeal_eq_top`: if moreover `M` is
-  supported above an ideal `m` of `A`, then `e_Q M` is the localization of `M` at `m_Q` when `m_Q`
-  is maximal, and `e_Q M = 0` when `m_Q` is the unit ideal.
+* {forward}`Ideal.taylorWilesProjector_smul_localizedModule_eq_self`,
+  {forward}`Ideal.taylorWilesProjector_smul_localizedModule_eq_zero`: on the localization
+  $`M_{\mathfrak{p}}` at a prime $`\mathfrak{p}` over $`I`, $`e_Q` acts as the identity if no
+  $`V(x)` is a root of $`q(x)` modulo $`\mathfrak{p}`, and as zero otherwise;
+* {forward}`Ideal.mem_taylorWilesProjector_smul_top_iff`: an element of $`M` lies in $`e_Q M`
+  exactly when it vanishes in $`M_{\mathfrak{n}}` for every maximal ideal $`\mathfrak{n}` at which
+  some $`V(x)` is a root of $`q(x)`;
+* {forward}`Ideal.isLocalizedModule_smulTopRetraction_taylorWilesProjector`: if $`\mathfrak{m}` is
+  the only maximal ideal in the support of $`M` at which no $`V(x)` is a root of $`q(x)`, then the
+  projection $`M \to e_Q M` is the localization of $`M` at $`\mathfrak{m}`;
+* {forward}`Ideal.isLocalizedModule_smulTopRetraction_taylorWilesProjector_of_mem`: in particular,
+  if every $`V(x)` acts on $`M` with residual eigenvalues that are roots of
+  $`(X - a(x)) \cdot q(x)`, with $`q(x)(a(x))` a unit, then $`e_Q M` is the localization of $`M` at
+  the maximal ideal $`\mathfrak{m}` where $`V x \equiv a x` for every $`x \in Q`, provided
+  $`\mathfrak{m}` is the only such maximal ideal in the support of $`M`.
+* {forward}`Ideal.isLocalizedModule_smulTopRetraction_taylorWilesProjector_taylorWilesIdeal`,
+  {forward}`Ideal.taylorWilesProjector_smul_eq_zero_of_taylorWilesIdeal_eq_top`: if moreover $`M` is
+  supported above an ideal $`m` of $`A`, then $`e_Q M` is the localization of $`M` at $`m_Q` when
+  $`m_Q` is maximal, and $`e_Q M = 0` when $`m_Q` is the unit ideal.
 
 ## References
 
-* F. Calegari, D. Geraghty, *Modularity lifting beyond the Taylor–Wiles method*, Invent. Math.
+* F. Calegari, D. Geraghty, _Modularity lifting beyond the Taylor–Wiles method_, Invent. Math.
   211 (2018), §7.1 and §9.3, Conjecture B(5).
-* F. Calegari, D. Geraghty, M. Harris, *Bloch–Kato conjectures for automorphic motives*,
+* F. Calegari, D. Geraghty, M. Harris, _Bloch–Kato conjectures for automorphic motives_,
   appendix to Duke Math. J. 169 (2020), arXiv:1907.08694v1, §3.1, Theorem 3.2.
 -/
 
@@ -101,8 +111,8 @@ namespace Ideal
 
 variable {R S ι : Type*} [CommRing R] [CommRing S] [Algebra R S] (I : Ideal R)
 
-/-- The **Taylor–Wiles projector** `e_Q = lim_n (∏ x ∈ Q, q x (V x)) ^ n !`: the factorial
-idempotent of the product over `x ∈ Q` of the values `q x (V x)`. -/
+/-- The *Taylor–Wiles projector* $`e_Q = \lim_n \left(\prod_{x \in Q} q(x)(V(x))\right)^{n!}`: the
+factorial idempotent of the product over $`x \in Q` of the values $`q(x)(V(x))`. -/
 noncomputable def taylorWilesProjector (Q : Finset ι) (q : ι → R[X]) (V : ι → S) : S :=
   I.factorialIdempotent (∏ x ∈ Q, aeval (V x) (q x))
 
@@ -112,7 +122,7 @@ theorem taylorWilesProjector_def (Q : Finset ι) (q : ι → R[X]) (V : ι → S
 
 variable {I} {Q : Finset ι} {q : ι → R[X]} {V : ι → S}
 
-/-- The Taylor–Wiles projector of the empty set is `1`. -/
+/-- The Taylor–Wiles projector of the empty set is $`1`. -/
 @[simp]
 theorem taylorWilesProjector_empty [IsHausdorff I S] :
     I.taylorWilesProjector (∅ : Finset ι) q V = 1 := by
@@ -129,22 +139,22 @@ theorem isIdempotentElem_taylorWilesProjector :
     IsIdempotentElem (I.taylorWilesProjector Q q V) :=
   isIdempotentElem_factorialIdempotent _
 
-/-- The Taylor–Wiles projector is the product over `x ∈ Q` of the factorial idempotents of the
-values `q x (V x)`. -/
+/-- The Taylor–Wiles projector is the product over $`x \in Q` of the factorial idempotents of the
+values $`q(x)(V(x))`. -/
 theorem taylorWilesProjector_eq_prod :
     I.taylorWilesProjector Q q V = ∏ x ∈ Q, I.factorialIdempotent (aeval (V x) (q x)) :=
   factorialIdempotent_prod _ _
 
-/-- Adding a point `y` to `Q` multiplies the Taylor–Wiles projector by the factorial idempotent of
-`q y (V y)`. -/
+/-- Adding a point {lean}`y` to {lean}`Q` multiplies the Taylor–Wiles projector by the factorial
+idempotent of $`q(y)(V(y))`. -/
 theorem taylorWilesProjector_insert [DecidableEq ι] {y : ι} (hy : y ∉ Q) :
     I.taylorWilesProjector (insert y Q) q V =
       I.factorialIdempotent (aeval (V y) (q y)) * I.taylorWilesProjector Q q V := by
   rw [taylorWilesProjector_eq_prod, taylorWilesProjector_eq_prod, Finset.prod_insert hy]
 
-/-- **The Taylor–Wiles projector does not depend on the lifts of the polynomials.** If `q x` and
-`q' x` have the same reduction modulo `I` for every `x ∈ Q`, the two Taylor–Wiles projectors
-agree. -/
+/-- *The Taylor–Wiles projector does not depend on the lifts of the polynomials.* If $`q(x)` and
+$`q'(x)` have the same reduction modulo {lean}`I` for every $`x \in Q`, the two Taylor–Wiles
+projectors agree. -/
 theorem taylorWilesProjector_congr {q' : ι → R[X]}
     (h : ∀ x ∈ Q, (q x).map (Quotient.mk I) = (q' x).map (Quotient.mk I)) :
     I.taylorWilesProjector Q q V = I.taylorWilesProjector Q q' V := by
@@ -160,9 +170,9 @@ section Precomplete
 
 variable [IsPrecomplete I S]
 
-/-- **The Taylor–Wiles projector modulo a prime.** Modulo a prime ideal `𝔭` containing the
-extension of `I`, the Taylor–Wiles projector is `1` exactly when no `V x` is a root of `q x`
-modulo `𝔭`. -/
+/-- *The Taylor–Wiles projector modulo a prime.* Modulo a prime ideal {lean}`𝔭` containing the
+extension of {lean}`I`, the Taylor–Wiles projector is $`1` exactly when no $`V(x)` is a root of
+$`q(x)` modulo {lean}`𝔭`. -/
 theorem Quotient.mk_taylorWilesProjector_eq_one_iff (𝔭 : Ideal S) [𝔭.IsPrime]
     (hI : I.map (algebraMap R S) ≤ 𝔭) :
     Quotient.mk 𝔭 (I.taylorWilesProjector Q q V) = 1 ↔ ∀ x ∈ Q, aeval (V x) (q x) ∉ 𝔭 := by
@@ -173,8 +183,8 @@ theorem Quotient.mk_taylorWilesProjector_eq_one_iff (𝔭 : Ideal S) [𝔭.IsPri
     exact iff_of_false zero_ne_one fun h' ↦ h' x hx hmem
   · exact iff_of_true rfl fun x hx hmem ↦ h ⟨x, hx, hmem⟩
 
-/-- Modulo a prime ideal `𝔭` containing the extension of `I`, the Taylor–Wiles projector is `0`
-exactly when some `V x` is a root of `q x` modulo `𝔭`. -/
+/-- Modulo a prime ideal {lean}`𝔭` containing the extension of {lean}`I`, the Taylor–Wiles projector
+is $`0` exactly when some $`V(x)` is a root of $`q(x)` modulo {lean}`𝔭`. -/
 theorem Quotient.mk_taylorWilesProjector_eq_zero_iff (𝔭 : Ideal S) [𝔭.IsPrime]
     (hI : I.map (algebraMap R S) ≤ 𝔭) :
     Quotient.mk 𝔭 (I.taylorWilesProjector Q q V) = 0 ↔ ∃ x ∈ Q, aeval (V x) (q x) ∈ 𝔭 := by
@@ -184,18 +194,18 @@ theorem Quotient.mk_taylorWilesProjector_eq_zero_iff (𝔭 : Ideal S) [𝔭.IsPr
   · exact iff_of_true rfl h
   · exact iff_of_false one_ne_zero h
 
-/-- A prime ideal `𝔭` containing the extension of `I` contains the Taylor–Wiles projector exactly
-when some `V x` is a root of `q x` modulo `𝔭`. -/
+/-- A prime ideal {lean}`𝔭` containing the extension of {lean}`I` contains the Taylor–Wiles
+projector exactly when some $`V(x)` is a root of $`q(x)` modulo {lean}`𝔭`. -/
 theorem taylorWilesProjector_mem_iff (𝔭 : Ideal S) [𝔭.IsPrime]
     (hI : I.map (algebraMap R S) ≤ 𝔭) :
     I.taylorWilesProjector Q q V ∈ 𝔭 ↔ ∃ x ∈ Q, aeval (V x) (q x) ∈ 𝔭 := by
   rw [← Quotient.eq_zero_iff_mem, Quotient.mk_taylorWilesProjector_eq_zero_iff 𝔭 hI]
 
-/-- **The Taylor–Wiles projector selects the eigenvalue `a x`.** Let `𝔭` be a prime ideal
-containing the extension of `I` such that, for every `x ∈ Q`, `V x` is a root of
-`P_x = (X - a x) * q x` modulo `𝔭` and `a x` is not a root of `q x` modulo `𝔭`. Then the
-Taylor–Wiles projector is `1` modulo `𝔭` exactly when `V x ≡ a x` modulo `𝔭` for every `x ∈ Q`,
-that is, when `𝔭` contains every `V x - a x`. -/
+/-- *The Taylor–Wiles projector selects the eigenvalue $`a(x)`.* Let {lean}`𝔭` be a prime ideal
+containing the extension of {lean}`I` such that, for every $`x \in Q`, $`V(x)` is a root of
+$`P_x = (X - a(x)) \cdot q(x)` modulo {lean}`𝔭` and $`a(x)` is not a root of $`q(x)` modulo
+{lean}`𝔭`. Then the Taylor–Wiles projector is $`1` modulo {lean}`𝔭` exactly when $`V x \equiv a x`
+modulo {lean}`𝔭` for every $`x \in Q`, that is, when {lean}`𝔭` contains every $`V(x) - a(x)`. -/
 theorem Quotient.mk_taylorWilesProjector_eq_one_iff_of_mem (𝔭 : Ideal S) [𝔭.IsPrime]
     (hI : I.map (algebraMap R S) ≤ 𝔭) (a : ι → R)
     (hroot : ∀ x ∈ Q, aeval (V x) ((X - C (a x)) * q x) ∈ 𝔭)
@@ -212,8 +222,9 @@ theorem Quotient.mk_taylorWilesProjector_eq_one_iff_of_mem (𝔭 : Ideal S) [�
     rw [mul_one] at key
     simpa using sub_mem hq key
 
-/-- **Naturality of the Taylor–Wiles projector.** An algebra homomorphism into an `I`-adically
-separated commutative algebra carries the Taylor–Wiles projector of `V` to that of its image. -/
+/-- *Naturality of the Taylor–Wiles projector.* An algebra homomorphism into an {lean}`I`-adically
+separated commutative algebra carries the Taylor–Wiles projector of {lean}`V` to that of its image.
+-/
 @[simp]
 theorem _root_.AlgHom.map_taylorWilesProjector {S' : Type*} [CommRing S'] [Algebra R S']
     [IsHausdorff I S'] (f : S →ₐ[R] S') :
@@ -228,10 +239,10 @@ section MaximalIdeal
 
 variable {A : Type*} [CommRing A] [Algebra A S] {m : Ideal A} {a : ι → A}
 
-/-- The **Taylor–Wiles maximal ideal** `m_Q`: the ideal of `S` generated by the extension of an
-ideal `m` of `A` and by the elements `V x - a x` for `x ∈ Q`. If `m` is maximal and `S` is
-generated over `A` by the `V x`, it is maximal or the unit ideal
-(`Ideal.isMaximal_or_eq_top_taylorWilesIdeal`). -/
+/-- The *Taylor–Wiles maximal ideal* $`m_Q`: the ideal of {lean}`S` generated by the extension of an
+ideal {lean}`m` of {lean}`A` and by the elements $`V(x) - a(x)` for $`x \in Q`. If {lean}`m` is
+maximal and {lean}`S` is generated over {lean}`A` by the $`V(x)`, it is maximal or the unit ideal
+({forward}`Ideal.isMaximal_or_eq_top_taylorWilesIdeal`). -/
 def taylorWilesIdeal (m : Ideal A) (Q : Finset ι) (a : ι → A) (V : ι → S) : Ideal S :=
   m.map (algebraMap A S) ⊔ span ((fun x ↦ V x - algebraMap A S (a x)) '' Q)
 
@@ -240,30 +251,30 @@ theorem taylorWilesIdeal_def (m : Ideal A) (Q : Finset ι) (a : ι → A) (V : �
       m.map (algebraMap A S) ⊔ span ((fun x ↦ V x - algebraMap A S (a x)) '' Q) := by
   rw [taylorWilesIdeal]
 
-/-- The Taylor–Wiles ideal contains the extension of `m`. -/
+/-- The Taylor–Wiles ideal contains the extension of {lean}`m`. -/
 theorem map_le_taylorWilesIdeal : m.map (algebraMap A S) ≤ m.taylorWilesIdeal Q a V :=
   le_sup_left
 
-/-- The Taylor–Wiles ideal contains `V x - a x` for every `x ∈ Q`. -/
+/-- The Taylor–Wiles ideal contains $`V(x) - a(x)` for every $`x \in Q`. -/
 theorem sub_mem_taylorWilesIdeal {x : ι} (hx : x ∈ Q) :
     V x - algebraMap A S (a x) ∈ m.taylorWilesIdeal Q a V :=
   mem_sup_right (subset_span ⟨x, hx, rfl⟩)
 
-/-- An ideal contains the Taylor–Wiles ideal exactly when it contains the extension of `m` and
-every `V x - a x`. -/
+/-- An ideal contains the Taylor–Wiles ideal exactly when it contains the extension of {lean}`m` and
+every $`V(x) - a(x)`. -/
 theorem taylorWilesIdeal_le_iff {J : Ideal S} :
     m.taylorWilesIdeal Q a V ≤ J ↔
       m.map (algebraMap A S) ≤ J ∧ ∀ x ∈ Q, V x - algebraMap A S (a x) ∈ J := by
   simp [taylorWilesIdeal_def, span_le, Set.subset_def]
 
-/-- The Taylor–Wiles ideal of the empty set is the extension of `m`. -/
+/-- The Taylor–Wiles ideal of the empty set is the extension of {lean}`m`. -/
 @[simp]
 theorem taylorWilesIdeal_empty :
     m.taylorWilesIdeal (∅ : Finset ι) a V = m.map (algebraMap A S) := by
   simp [taylorWilesIdeal_def]
 
-/-- **The Taylor–Wiles ideal does not depend on the lifts of the eigenvalues.** If `a x` and
-`a' x` are congruent modulo `m` for every `x ∈ Q`, the two Taylor–Wiles ideals agree. -/
+/-- *The Taylor–Wiles ideal does not depend on the lifts of the eigenvalues.* If $`a(x)` and
+$`a'(x)` are congruent modulo {lean}`m` for every $`x \in Q`, the two Taylor–Wiles ideals agree. -/
 theorem taylorWilesIdeal_congr {a' : ι → A} (h : ∀ x ∈ Q, a x - a' x ∈ m) :
     m.taylorWilesIdeal Q a V = m.taylorWilesIdeal Q a' V := by
   have key {b b' : ι → A} (h : ∀ x ∈ Q, b' x - b x ∈ m) :
@@ -275,8 +286,8 @@ theorem taylorWilesIdeal_congr {a' : ι → A} (h : ∀ x ∈ Q, a x - a' x ∈ 
       (map_le_taylorWilesIdeal (mem_map_of_mem _ (h x hx)))
   exact le_antisymm (key fun x hx ↦ sub_mem_comm_iff.1 (h x hx)) (key h)
 
-/-- If `S` is generated over `A` by the `V x`, every element of `S` is congruent modulo the
-Taylor–Wiles ideal to an element of `A`. -/
+/-- If {lean}`S` is generated over {lean}`A` by the $`V(x)`, every element of {lean}`S` is congruent
+modulo the Taylor–Wiles ideal to an element of {lean}`A`. -/
 theorem surjective_algebraMap_quotient_taylorWilesIdeal (hV : Algebra.adjoin A (V '' Q) = ⊤) :
     Function.Surjective (algebraMap A (S ⧸ m.taylorWilesIdeal Q a V)) := by
   refine surjective_algebraMap_quotient_of_adjoin_eq_top _ hV ?_
@@ -285,23 +296,23 @@ theorem surjective_algebraMap_quotient_taylorWilesIdeal (hV : Algebra.adjoin A (
   rw [← Quotient.mk_algebraMap, Quotient.eq, sub_mem_comm_iff]
   exact sub_mem_taylorWilesIdeal hx
 
-/-- **The Taylor–Wiles ideal is maximal or the unit ideal.** If `m` is a maximal ideal of `A` and
-`S` is generated over `A` by the `V x`, then `S ⧸ m_Q` is a quotient of the field `A ⧸ m`, so
-`m_Q` is maximal or the unit ideal. -/
+/-- *The Taylor–Wiles ideal is maximal or the unit ideal.* If {lean}`m` is a maximal ideal of
+{lean}`A` and {lean}`S` is generated over {lean}`A` by the $`V(x)`, then $`S / m_Q` is a quotient of
+the field $`A / m`, so $`m_Q` is maximal or the unit ideal. -/
 theorem isMaximal_or_eq_top_taylorWilesIdeal [m.IsMaximal] (hV : Algebra.adjoin A (V '' Q) = ⊤) :
     (m.taylorWilesIdeal Q a V).IsMaximal ∨ m.taylorWilesIdeal Q a V = ⊤ :=
   isMaximal_or_eq_top_of_surjective_algebraMap_quotient map_le_taylorWilesIdeal
     (surjective_algebraMap_quotient_taylorWilesIdeal hV)
 
-/-- If `m` is maximal and `S` is generated over `A` by the `V x`, the Taylor–Wiles ideal is
-maximal exactly when it is proper. -/
+/-- If {lean}`m` is maximal and {lean}`S` is generated over {lean}`A` by the $`V(x)`, the
+Taylor–Wiles ideal is maximal exactly when it is proper. -/
 theorem isMaximal_taylorWilesIdeal_iff [m.IsMaximal] (hV : Algebra.adjoin A (V '' Q) = ⊤) :
     (m.taylorWilesIdeal Q a V).IsMaximal ↔ m.taylorWilesIdeal Q a V ≠ ⊤ :=
   ⟨IsMaximal.ne_top, (isMaximal_or_eq_top_taylorWilesIdeal hV).resolve_right⟩
 
-/-- **The Taylor–Wiles ideal is the selected maximal ideal.** If `m` is maximal and `S` is
-generated over `A` by the `V x`, then every proper ideal containing the extension of `m` and every
-`V x - a x` is the Taylor–Wiles ideal. -/
+/-- *The Taylor–Wiles ideal is the selected maximal ideal.* If {lean}`m` is maximal and {lean}`S` is
+generated over {lean}`A` by the $`V(x)`, then every proper ideal containing the extension of
+{lean}`m` and every $`V(x) - a(x)` is the Taylor–Wiles ideal. -/
 theorem taylorWilesIdeal_eq_of_le [m.IsMaximal] (hV : Algebra.adjoin A (V '' Q) = ⊤)
     {J : Ideal S} (hJ : J ≠ ⊤) (hle : m.taylorWilesIdeal Q a V ≤ J) :
     m.taylorWilesIdeal Q a V = J :=
@@ -315,27 +326,27 @@ section Module
 
 variable [IsAdicComplete I S] {M : Type*} [AddCommMonoid M] [Module S M]
 
-/-- **The Taylor–Wiles projector is the identity at a selected prime.** On the localization `M_𝔭`
-at a prime `𝔭` over `I` at which no `V x` is a root of `q x`, the Taylor–Wiles projector acts as
-the identity. -/
+/-- *The Taylor–Wiles projector is the identity at a selected prime.* On the localization
+$`M_{\mathfrak{p}}` at a prime {lean}`𝔭` over {lean}`I` at which no $`V(x)` is a root of $`q(x)`,
+the Taylor–Wiles projector acts as the identity. -/
 theorem taylorWilesProjector_smul_localizedModule_eq_self (𝔭 : Ideal S) [𝔭.IsPrime]
     (hI : I.map (algebraMap R S) ≤ 𝔭) (h : ∀ x ∈ Q, aeval (V x) (q x) ∉ 𝔭)
     (y : LocalizedModule 𝔭.primeCompl M) : I.taylorWilesProjector Q q V • y = y :=
   isIdempotentElem_taylorWilesProjector.smul_localizedModule_eq_self
     ((taylorWilesProjector_mem_iff 𝔭 hI).not.2 fun ⟨x, hx, hmem⟩ ↦ h x hx hmem) y
 
-/-- **The Taylor–Wiles projector vanishes at a discarded prime.** On the localization `M_𝔭` at a
-prime `𝔭` over `I` at which some `V x` is a root of `q x`, the Taylor–Wiles projector acts as
-zero. -/
+/-- *The Taylor–Wiles projector vanishes at a discarded prime.* On the localization
+$`M_{\mathfrak{p}}` at a prime {lean}`𝔭` over {lean}`I` at which some $`V(x)` is a root of $`q(x)`,
+the Taylor–Wiles projector acts as zero. -/
 theorem taylorWilesProjector_smul_localizedModule_eq_zero (𝔭 : Ideal S) [𝔭.IsPrime]
     (hI : I.map (algebraMap R S) ≤ 𝔭) (h : ∃ x ∈ Q, aeval (V x) (q x) ∈ 𝔭)
     (y : LocalizedModule 𝔭.primeCompl M) : I.taylorWilesProjector Q q V • y = 0 :=
   isIdempotentElem_taylorWilesProjector.smul_localizedModule_primeCompl_eq_zero 𝔭
     ((taylorWilesProjector_mem_iff 𝔭 hI).2 h) y
 
-/-- **The range of the Taylor–Wiles projector on a module.** An element of an `S`-module `M`
-lies in `e_Q M` exactly when it maps to zero in `M_𝔫` for every maximal ideal `𝔫` of `S` at
-which some `V x` is a root of `q x`. -/
+/-- *The range of the Taylor–Wiles projector on a module.* An element of an {lean}`S`-module
+{lean}`M` lies in $`e_Q M` exactly when it maps to zero in $`M_{\mathfrak{n}}` for every maximal
+ideal $`\mathfrak{n}` of {lean}`S` at which some $`V(x)` is a root of $`q(x)`. -/
 theorem mem_taylorWilesProjector_smul_top_iff {m : M} :
     m ∈ I.taylorWilesProjector Q q V • (⊤ : Submodule S M) ↔
       ∀ (𝔫 : Ideal S) [𝔫.IsMaximal], (∃ x ∈ Q, aeval (V x) (q x) ∈ 𝔫) →
@@ -344,10 +355,10 @@ theorem mem_taylorWilesProjector_smul_top_iff {m : M} :
   exact forall_congr' fun 𝔫 ↦ forall_congr' fun _ ↦ by
     rw [taylorWilesProjector_mem_iff 𝔫 (IsAdicComplete.map_le_of_isMaximal I 𝔫)]
 
-/-- **The Taylor–Wiles projector cuts out a localization.** Let `𝔪` be a maximal ideal of `S` at
-which no `V x` is a root of `q x`, such that `M_𝔫 = 0` at every other maximal ideal `𝔫` with this
-property. Then the projection `m ↦ e_Q • m` of `M` onto `e_Q M` is a localization of `M` at
-`𝔪`. -/
+/-- *The Taylor–Wiles projector cuts out a localization.* Let {lean}`𝔪` be a maximal ideal of
+{lean}`S` at which no $`V(x)` is a root of $`q(x)`, such that $`M_{\mathfrak{n}} = 0` at every other
+maximal ideal $`\mathfrak{n}` with this property. Then the projection $`m \mapsto e_Q \cdot m` of
+{lean}`M` onto $`e_Q M` is a localization of {lean}`M` at {lean}`𝔪`. -/
 theorem isLocalizedModule_smulTopRetraction_taylorWilesProjector (𝔪 : Ideal S) [𝔪.IsMaximal]
     (h𝔪 : ∀ x ∈ Q, aeval (V x) (q x) ∉ 𝔪)
     (h : ∀ (𝔫 : Ideal S) [𝔫.IsMaximal], (∀ x ∈ Q, aeval (V x) (q x) ∉ 𝔫) → 𝔫 ≠ 𝔪 →
@@ -362,11 +373,11 @@ theorem isLocalizedModule_smulTopRetraction_taylorWilesProjector (𝔪 : Ideal S
   · exact (taylorWilesProjector_mem_iff 𝔫 (IsAdicComplete.map_le_of_isMaximal I 𝔫)).2
       ⟨x, hx, hmem⟩
 
-/-- **The Taylor–Wiles projector cuts out the localization at `m_Q`.** Suppose that `q x (a x)`
-is a unit for every `x ∈ Q`, that at every maximal ideal in the support of `M` each `V x` is a
-root of `(X - a x) * q x`, and that `𝔪` is a maximal ideal containing every `V x - a x` which is
-the only such maximal ideal in the support of `M`. Then the projection `m ↦ e_Q • m` of `M` onto
-`e_Q M` is a localization of `M` at `𝔪`. -/
+/-- *The Taylor–Wiles projector cuts out the localization at $`m_Q`.* Suppose that $`q(x)(a(x))` is
+a unit for every $`x \in Q`, that at every maximal ideal in the support of {lean}`M` each $`V(x)` is
+a root of $`(X - a(x)) \cdot q(x)`, and that {lean}`𝔪` is a maximal ideal containing every
+$`V(x) - a(x)` which is the only such maximal ideal in the support of {lean}`M`. Then the projection
+$`m \mapsto e_Q \cdot m` of {lean}`M` onto $`e_Q M` is a localization of {lean}`M` at {lean}`𝔪`. -/
 theorem isLocalizedModule_smulTopRetraction_taylorWilesProjector_of_mem (𝔪 : Ideal S)
     [𝔪.IsMaximal] (a : ι → R)
     (hsimple : ∀ x ∈ Q, IsUnit (algebraMap R S ((q x).eval (a x))))
@@ -398,11 +409,12 @@ theorem isLocalizedModule_smulTopRetraction_taylorWilesProjector_of_mem (𝔪 : 
 
 variable {A : Type*} [CommRing A] [Algebra R A] [Algebra A S] [IsScalarTower R A S]
 
-/-- **The Taylor–Wiles projector cuts out the localization at `m_Q`.** Let `m` be an ideal of `A`
-such that `M` is supported above `m`, and suppose that `q x (a x)` is a unit for every `x ∈ Q` and
-that at every maximal ideal in the support of `M` each `V x` is a root of `(X - a x) * q x`. If the
-Taylor–Wiles ideal `m_Q` generated by `m` and the `V x - a x` is maximal, then the projection
-`y ↦ e_Q • y` of `M` onto `e_Q M` is a localization of `M` at `m_Q`. -/
+/-- *The Taylor–Wiles projector cuts out the localization at $`m_Q`.* Let {lean}`m` be an ideal of
+{lean}`A` such that {lean}`M` is supported above {lean}`m`, and suppose that $`q(x)(a(x))` is a unit
+for every $`x \in Q` and that at every maximal ideal in the support of {lean}`M` each $`V(x)` is a
+root of $`(X - a(x)) \cdot q(x)`. If the Taylor–Wiles ideal $`m_Q` generated by {lean}`m` and the
+$`V(x) - a(x)` is maximal, then the projection $`y \mapsto e_Q \cdot y` of {lean}`M` onto $`e_Q M`
+is a localization of {lean}`M` at $`m_Q`. -/
 theorem isLocalizedModule_smulTopRetraction_taylorWilesProjector_taylorWilesIdeal
     (m : Ideal A) (a : ι → R) [(m.taylorWilesIdeal Q (algebraMap R A ∘ a) V).IsMaximal]
     (hsimple : ∀ x ∈ Q, IsUnit (algebraMap R S ((q x).eval (a x))))
@@ -422,11 +434,11 @@ theorem isLocalizedModule_smulTopRetraction_taylorWilesProjector_taylorWilesIdea
   exact (IsMaximal.eq_of_le inferInstance h𝔫.ne_top
     (taylorWilesIdeal_le_iff.2 ⟨hsupp 𝔫 hM, (hsub 𝔫).1 hV⟩)).symm
 
-/-- **The Taylor–Wiles projector vanishes when `m_Q` is the unit ideal.** Let `m` be an ideal of
-`A` such that `M` is supported above `m`, and suppose that `q x (a x)` is a unit for every `x ∈ Q`
-and that at every maximal ideal in the support of `M` each `V x` is a root of `(X - a x) * q x`.
-If the Taylor–Wiles ideal `m_Q` generated by `m` and the `V x - a x` is the unit ideal, then `e_Q`
-acts as zero on `M`. -/
+/-- *The Taylor–Wiles projector vanishes when $`m_Q` is the unit ideal.* Let {lean}`m` be an ideal
+of {lean}`A` such that {lean}`M` is supported above {lean}`m`, and suppose that $`q(x)(a(x))` is a
+unit for every $`x \in Q` and that at every maximal ideal in the support of {lean}`M` each $`V(x)`
+is a root of $`(X - a(x)) \cdot q(x)`. If the Taylor–Wiles ideal $`m_Q` generated by {lean}`m` and
+the $`V(x) - a(x)` is the unit ideal, then $`e_Q` acts as zero on {lean}`M`. -/
 theorem taylorWilesProjector_smul_eq_zero_of_taylorWilesIdeal_eq_top (m : Ideal A) (a : ι → R)
     (htop : m.taylorWilesIdeal Q (algebraMap R A ∘ a) V = ⊤)
     (hsimple : ∀ x ∈ Q, IsUnit (algebraMap R S ((q x).eval (a x))))

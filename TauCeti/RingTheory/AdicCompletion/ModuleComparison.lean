@@ -10,22 +10,26 @@ public import TauCeti.RingTheory.Huber.Adic
 public import TauCeti.RingTheory.Huber.ModuleTopology.Completion
 public import Mathlib.RingTheory.AdicCompletion.AsTensorProduct
 
+set_option doc.verso true
+
 /-!
 # Uniform and adic completions of finite modules
 
-For a finite module `M` over a noetherian adic ring `R`, its separated uniform completion
+For a finite module $`M` over a noetherian adic ring $`R`, its separated uniform completion
 is linearly isomorphic to its algebraic adic completion. The module has its natural topology;
 neither the ring nor the module is assumed separated or complete.
 
-Both completions are scalar extension: `Huber.PairOfDefinition.ofTensorProductEquiv` gives
-`M̂ ≃ R̂ ⊗[R] M` and Mathlib's `AdicCompletion.ofTensorProductEquivOfFiniteNoetherian` gives
-the analogous algebraic statement. The comparison of the completed rings identifies the
-scalars. The resulting equivalence sends each original element to its compatible residue
-classes. This is useful for computing reductions of completed defining lattices.
+Both completions are scalar extension:
+{name (full := TauCeti.Huber.PairOfDefinition.ofTensorProductEquiv)}`Huber.PairOfDefinition.ofTensorProductEquiv`
+gives $`\hat{M} \simeq \hat{R} \otimes_{R} M` and Mathlib's
+{name}`AdicCompletion.ofTensorProductEquivOfFiniteNoetherian` gives the analogous algebraic
+statement. The comparison of the completed rings identifies the scalars. The resulting equivalence
+sends each original element to its compatible residue classes. This is useful for computing
+reductions of completed defining lattices.
 
 ## References
 
-* R. Huber, *A generalization of formal schemes and rigid analytic varieties*, Math. Z. 217
+* R. Huber, _A generalization of formal schemes and rigid analytic varieties_, Math. Z. 217
   (1994), §2, Lemma 2.3(iii).
 -/
 

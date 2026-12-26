@@ -12,39 +12,43 @@ import TauCeti.LinearAlgebra.Charpoly.Dual
 import TauCeti.LinearAlgebra.RootSystem.Inversions.Length
 import TauCeti.RepresentationTheory.SymmetricAlgebra.Degrees
 import TauCeti.LinearAlgebra.Matrix.Charpoly.Reverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Molien's formula for a Weyl group, and degrees from the Cartan matrix
 
-Let `b` be a base of a finite crystallographic root system `P` over a field `K` of characteristic
-zero, with Weyl group `W` acting on the weight space `M`. Every `w ∈ W` acts on the simple roots by
-an integer matrix `B w` (`RootPairing.Base.weylGroupToMatrix`), its matrix on `M` in the basis of
-simple roots. Molien's formula therefore expresses the Hilbert series of the invariant polynomial
-functions `Sym(M*)^W` through these integer matrices alone: with the dimensions read in `ℚ`,
-`∑ₙ dim (Sym(M*)^W)ₙ tⁿ = |W|⁻¹ ∑_w det(1 - t B w)⁻¹`.
+Let $`b` be a base of a finite crystallographic root system $`P` over a field $`K` of characteristic
+zero, with Weyl group $`W` acting on the weight space $`M`. Every $`w \in W` acts on the simple
+roots by an integer matrix $`B w` ({name}`RootPairing.Base.weylGroupToMatrix`), its matrix on $`M`
+in the basis of simple roots. Molien's formula therefore expresses the Hilbert series of the
+invariant polynomial functions $`\operatorname{Sym}(M^*)^W` through these integer matrices alone:
+with the dimensions read in $`\mathbb{Q}`,
+$`\sum_n \dim (\operatorname{Sym}(M^*)^W)_n t^n = |W|^{-1} \sum_w \det(1 - t B w)^{-1}`.
 
-The matrices `B w` are the products of the simple-reflection matrices of the Cartan matrix of `b`
-(`RootPairing.Base.exists_weylGroupToMatrix_eq_reindex`). So two root systems over possibly
+The matrices $`B w` are the products of the simple-reflection matrices of the Cartan matrix of $`b`
+({name}`RootPairing.Base.exists_weylGroupToMatrix_eq_reindex`). So two root systems over possibly
 different fields of characteristic zero, whose bases have the same Cartan matrix up to relabelling,
-have invariant algebras of the same dimension in every degree, and hence the same degrees of
-basic invariants. Results about the degrees proved over a convenient field such as `ℂ` thereby hold
-over every field of characteristic zero.
+have invariant algebras of the same dimension in every degree, and hence the same degrees of basic
+invariants. Results about the degrees proved over a convenient field such as $`\mathbb{C}` thereby
+hold over every field of characteristic zero.
 
 ## Main results
 
-* `RootPairing.mk_finrank_symmetricAlgebraInvariants_inf_homogeneousSubmodule_eq_sum`: Molien's
-  formula for the Weyl group in simple-root coordinates, over `ℚ`.
-* `RootPairing.finrank_symmetricAlgebraInvariants_inf_homogeneousSubmodule_eq_of_cartanMatrix_eq`:
-  root systems whose bases have the same Cartan matrix have invariant algebras of the same
-  dimension in every degree.
-* `RootPairing.map_univ_eq_of_cartanMatrix_eq`: root systems whose bases have the same Cartan
-  matrix have the same multiset of degrees of basic invariants.
+* {forward}`RootPairing.mk_finrank_symmetricAlgebraInvariants_inf_homogeneousSubmodule_eq_sum`:
+  Molien's formula for the Weyl group in simple-root coordinates, over $`\mathbb{Q}`.
+* {forward}`RootPairing.finrank_symmetricAlgebraInvariants_inf_homogeneousSubmodule_eq_of_cartanMatrix_eq`:
+  root systems whose bases have the same Cartan matrix have invariant algebras of the same dimension
+  in every degree.
+* {forward}`RootPairing.map_univ_eq_of_cartanMatrix_eq`: root systems whose bases have the same
+  Cartan matrix have the same multiset of degrees of basic invariants.
 
 ## References
 
-* T. Molien, *Über die Invarianten der linearen Substitutionsgruppen*, Sitzungsber. Königl. Preuss.
+* T. Molien, _Über die Invarianten der linearen Substitutionsgruppen_, Sitzungsber. Königl. Preuss.
   Akad. Wiss. (1897), 1152–1156.
-* J. E. Humphreys, *Reflection Groups and Coxeter Groups*, Cambridge University Press (1990), §3.9.
+* J. E. Humphreys, _Reflection Groups and Coxeter Groups_, Cambridge University Press (1990), §3.9.
 -/
 
 public section
@@ -56,11 +60,11 @@ namespace RootPairing
 variable {ι K M N : Type*} [Field K] [CharZero K] [AddCommGroup M] [Module K M]
   [AddCommGroup N] [Module K N] (P : RootPairing ι K M N) [P.IsRootSystem]
 
-/-- **Molien's formula for a Weyl group in simple-root coordinates.** For a base `b` of a root
+/-- *Molien's formula for a Weyl group in simple-root coordinates.* For a base {lean}`b` of a root
 system with finite Weyl group over a field of characteristic zero, the Hilbert series
-`∑ₙ dim (Sym(M*)^W)ₙ tⁿ` of the invariant polynomial functions, with the dimensions read in `ℚ`,
-is the average over the Weyl group of `det(1 - t B w)⁻¹`, where `B w` is the integer matrix by
-which `w` acts on the simple roots. -/
+$`\sum_n \dim (\operatorname{Sym}(M^*)^W)_n t^n` of the invariant polynomial functions, with the
+dimensions read in $`\mathbb{Q}`, is the average over the Weyl group of $`\det(1 - t B w)^{-1}`,
+where $`B w` is the integer matrix by which $`w` acts on the simple roots. -/
 theorem mk_finrank_symmetricAlgebraInvariants_inf_homogeneousSubmodule_eq_sum [DecidableEq ι]
     [Fintype P.weylGroup] (b : P.Base) :
     PowerSeries.mk (fun n ↦ (Module.finrank K
@@ -108,11 +112,11 @@ variable [Finite ι] [P.IsCrystallographic] [P.IsReduced] {ι₂ K₂ M₂ N₂ 
   {P₂ : RootPairing ι₂ K₂ M₂ N₂} [Finite ι₂] [P₂.IsCrystallographic] [P₂.IsReduced]
   [P₂.IsRootSystem]
 
-/-- **Root systems with the same Cartan matrix have invariant algebras of the same dimensions.**
-Let `b` and `b₂` be bases of finite reduced crystallographic root systems `P` and `P₂`, over
-possibly different fields of characteristic zero, and let `e` identify their simple roots
-compatibly with the Cartan matrices. Then in every degree `n`, the invariant polynomial functions
-of degree `n` on the two weight spaces have the same dimension. -/
+/-- *Root systems with the same Cartan matrix have invariant algebras of the same dimensions.* Let
+{lean}`b` and {lean}`b₂` be bases of finite reduced crystallographic root systems {lean}`P` and
+{lean}`P₂`, over possibly different fields of characteristic zero, and let {lean}`e` identify their
+simple roots compatibly with the Cartan matrices. Then in every degree {lean}`n`, the invariant
+polynomial functions of degree {lean}`n` on the two weight spaces have the same dimension. -/
 theorem finrank_symmetricAlgebraInvariants_inf_homogeneousSubmodule_eq_of_cartanMatrix_eq
     (b : P.Base) (b₂ : P₂.Base) (e : b.support ≃ b₂.support)
     (he : ∀ i j, b₂.cartanMatrix (e i) (e j) = b.cartanMatrix i j) (n : ℕ) :
@@ -164,11 +168,11 @@ theorem finrank_symmetricAlgebraInvariants_inf_homogeneousSubmodule_eq_of_cartan
       ← P₂.mk_finrank_symmetricAlgebraInvariants_inf_homogeneousSubmodule_eq_sum b₂]
   simpa only [PowerSeries.coeff_mk, Nat.cast_inj] using congrArg (PowerSeries.coeff n) h
 
-/-- **Root systems with the same Cartan matrix have the same degrees.** Let `b` and `b₂` be bases
-of finite reduced crystallographic root systems `P` and `P₂`, over possibly different fields of
-characteristic zero, and let `e` identify their simple roots compatibly with the Cartan matrices.
-Then any finite homogeneous basic invariant systems of the two Weyl groups, with degrees `d` and
-`d₂`, have the same multiset of degrees. -/
+/-- *Root systems with the same Cartan matrix have the same degrees.* Let {lean}`b` and {lean}`b₂`
+be bases of finite reduced crystallographic root systems {lean}`P` and {lean}`P₂`, over possibly
+different fields of characteristic zero, and let {lean}`e` identify their simple roots compatibly
+with the Cartan matrices. Then any finite homogeneous basic invariant systems of the two Weyl
+groups, with degrees {lean}`d` and {lean}`d₂`, have the same multiset of degrees. -/
 theorem map_univ_eq_of_cartanMatrix_eq {κ κ₂ : Type*} [Fintype κ] [Fintype κ₂]
     (b : P.Base) (b₂ : P₂.Base) (e : b.support ≃ b₂.support)
     (he : ∀ i j, b₂.cartanMatrix (e i) (e j) = b.cartanMatrix i j)

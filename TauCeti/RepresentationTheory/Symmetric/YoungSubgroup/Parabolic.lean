@@ -14,50 +14,65 @@ public import TauCeti.Combinatorics.Young.Partitions
 public import TauCeti.Combinatorics.Young.StandardTableau.Order
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import TauCeti.RepresentationTheory.Symmetric.TableauSubgroupConjugacy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Young subgroups as standard parabolic subgroups of `Sₙ`
+# Young subgroups as standard parabolic subgroups of $`S_n`
 
-For a partition `μ` of `n`, the decreasing parts `μ₁ ≥ μ₂ ≥ ⋯` partition `Fin n` into consecutive
-blocks recorded by `TauCeti.youngBlock μ`. Let `TauCeti.youngParabolicSet μ` be the set of simple
-reflection indices `i : Fin (n - 1)` whose adjacent strands `i` and `i + 1` lie in the same block
-of `μ`.
+For a partition $`\mu` of $`n`, the decreasing parts $`\mu_1 \ge \mu_2 \ge \cdots` partition
+{forward_lean}`Fin n` into consecutive blocks recorded by {forward_lean}`TauCeti.youngBlock μ`. Let
+{forward_lean}`TauCeti.youngParabolicSet μ` be the set of simple reflection indices
+{forward_lean}`(i : Fin (n - 1))` whose adjacent strands $`i` and $`i + 1` lie in the same block of
+$`\mu`.
 
-This file identifies the standard parabolic subgroup `(permCoxeterSystem n).parabolic
-(youngParabolicSet μ)` of the type-`A` Coxeter system on `Equiv.Perm (Fin n)` with the Young
-subgroup `TauCeti.youngSubgroup μ`, shows that Coxeter length on `youngSubgroup μ` splits additively
-across the block decomposition `TauCeti.youngSubgroupMulEquiv`, evaluates the parabolic length
-generating function as the product of the quantum factorials of the parts of `μ`, and characterizes
-minimal left-coset representatives as the permutations strictly increasing on every `μ`-block.
-Since `youngBlock μ` is monotone, `youngParabolicSet μ` is its set of level indices
-`TauCeti.levelParabolicSet (youngBlock μ)`, and the parabolic identification and the minimal-coset
-criterion are the case `f = youngBlock μ` of `TauCeti.parabolic_levelParabolicSet_eq_fiberSubgroup`
-and `TauCeti.isMinimalCosetRep_levelParabolicSet_iff`.
+This file identifies the standard parabolic subgroup
+{forward_lean (ns := TauCeti.YoungTableau)}`(permCoxeterSystem n).parabolic (youngParabolicSet μ)`
+of the type-$`A` Coxeter system on {forward_lean}`Equiv.Perm (Fin n)` with the Young subgroup
+{forward_lean}`TauCeti.youngSubgroup μ`, shows that Coxeter length on
+{forward_lean (ns := TauCeti.YoungTableau)}`youngSubgroup μ` splits additively across the block
+decomposition {name}`TauCeti.youngSubgroupMulEquiv`, evaluates the parabolic length generating
+function as the product of the quantum factorials of the parts of $`\mu`, and characterizes minimal
+left-coset representatives as the permutations strictly increasing on every $`\mu`-block. Since
+{forward_lean (ns := TauCeti.YoungTableau)}`youngBlock μ` is monotone,
+{forward_lean (ns := TauCeti.YoungTableau)}`youngParabolicSet μ` is its set of level indices
+{forward_lean (ns := TauCeti.YoungTableau)}`TauCeti.levelParabolicSet (youngBlock μ)`, and the
+parabolic identification and the minimal-coset criterion are the case
+$`f = \operatorname{youngBlock}(\mu)` of
+{name}`TauCeti.parabolic_levelParabolicSet_eq_fiberSubgroup` and
+{name}`TauCeti.isMinimalCosetRep_levelParabolicSet_iff`.
 
 ## Main definitions
 
-* `TauCeti.youngParabolicSet`: the set of simple reflection indices `i : Fin (n - 1)` whose
-  strands `i` and `i + 1` belong to the same consecutive block of `μ`.
+* {forward}`TauCeti.youngParabolicSet`: the set of simple reflection indices
+  {forward_lean}`(i : Fin (n - 1))` whose strands $`i` and $`i + 1` belong to the same consecutive
+  block of $`\mu`.
 
 ## Main results
 
-* `TauCeti.parabolic_youngParabolicSet_eq_youngSubgroup`: the standard parabolic subgroup of
-  `youngParabolicSet μ` in `permCoxeterSystem n` is `youngSubgroup μ`.
-* `TauCeti.length_coe_youngSubgroup`: the Coxeter length of an element of `youngSubgroup μ` is the
-  sum of the Coxeter lengths of its block components.
-* `TauCeti.sum_pow_length_youngSubgroup` and
-  `TauCeti.sum_pow_length_parabolic_youngParabolicSet`: the length generating function of a Young
-  subgroup is the product of the quantum factorials of the parts of `μ`.
-* `TauCeti.isMinimalCosetRep_youngParabolicSet_iff`: `d` is a minimal left-coset representative for
-  `youngParabolicSet μ` if and only if `d` is strictly increasing on each block of `μ`.
-* `TauCeti.mem_youngParabolicSet_iff_forall_ne`: `i ∈ youngParabolicSet μ` exactly when `i + 1` is
-  not a partial sum of the decreasing parts of `μ`.
+* {forward}`TauCeti.parabolic_youngParabolicSet_eq_youngSubgroup`: the standard parabolic subgroup
+  of {forward_lean (ns := TauCeti.YoungTableau)}`youngParabolicSet μ` in
+  {forward_lean (ns := TauCeti.YoungTableau)}`permCoxeterSystem n` is
+  {forward_lean (ns := TauCeti.YoungTableau)}`youngSubgroup μ`.
+* {forward}`TauCeti.length_coe_youngSubgroup`: the Coxeter length of an element of
+  {forward_lean (ns := TauCeti.YoungTableau)}`youngSubgroup μ` is the sum of the Coxeter lengths of
+  its block components.
+* {forward}`TauCeti.sum_pow_length_youngSubgroup` and
+  {forward}`TauCeti.sum_pow_length_parabolic_youngParabolicSet`: the length generating function of a
+  Young subgroup is the product of the quantum factorials of the parts of $`\mu`.
+* {forward}`TauCeti.isMinimalCosetRep_youngParabolicSet_iff`: $`d` is a minimal left-coset
+  representative for {forward_lean (ns := TauCeti.YoungTableau)}`youngParabolicSet μ` if and only if
+  $`d` is strictly increasing on each block of $`\mu`.
+* {forward}`TauCeti.mem_youngParabolicSet_iff_forall_ne`:
+  {forward_lean (ns := TauCeti.YoungTableau)}`i ∈ youngParabolicSet μ` exactly when $`i + 1` is not
+  a partial sum of the decreasing parts of $`\mu`.
 
 ## References
 
-* A. Björner and F. Brenti, *Combinatorics of Coxeter Groups*, Springer GTM 231 (2005),
+* A. Björner and F. Brenti, _Combinatorics of Coxeter Groups_, Springer GTM 231 (2005),
   Section 2.4.
-* A. Mathas, *Iwahori–Hecke algebras and Schur algebras of the symmetric group*,
+* A. Mathas, _Iwahori–Hecke algebras and Schur algebras of the symmetric group_,
   University Lecture Series 15, AMS (1999), Sections 1.3 and 3.1.
 -/
 
@@ -67,27 +82,28 @@ namespace TauCeti
 
 open BraidGroup
 
-/-- **The parabolic index set of a partition `μ` of `n`:** the simple reflection indices
-`i : Fin (n - 1)` whose adjacent strands `strand i` and `strandSucc i` lie in the same consecutive
-block of `μ`. -/
+/-- *The parabolic index set of a partition {lean}`μ` of {lean}`n`:* the simple reflection indices
+{forward_lean}`(i : Fin (n - 1))` whose adjacent strands {forward_lean}`strand i` and
+{forward_lean}`strandSucc i` lie in the same consecutive block of {lean}`μ`. -/
 noncomputable def youngParabolicSet {n : ℕ} (μ : n.Partition) : Set (Fin (n - 1)) :=
   levelParabolicSet (youngBlock μ)
 
-/-- Membership in `youngParabolicSet μ` means that strands `i` and `i + 1` share a `μ`-block. -/
+/-- Membership in {lean}`youngParabolicSet μ` means that strands {lean}`i` and $`i + 1` share a
+{lean}`μ`-block. -/
 @[simp]
 theorem mem_youngParabolicSet_iff {n : ℕ} (μ : n.Partition) (i : Fin (n - 1)) :
     i ∈ youngParabolicSet μ ↔ youngBlock μ (strand i) = youngBlock μ (strandSucc i) :=
   mem_levelParabolicSet
 
-/-- Strands `i` and `i + 1` share a `μ`-block exactly when `i + 1` is not a partial sum of the
-decreasingly sorted parts of `μ`. -/
+/-- Strands {lean}`i` and $`i + 1` share a {lean}`μ`-block exactly when $`i + 1` is not a partial
+sum of the decreasingly sorted parts of {lean}`μ`. -/
 theorem mem_youngParabolicSet_iff_forall_ne {n : ℕ} (μ : n.Partition) (i : Fin (n - 1)) :
     i ∈ youngParabolicSet μ ↔ ∀ k, ((μ.parts.sort (· ≥ ·)).take k).sum ≠ i + 1 := by
   rw [youngParabolicSet, ← levelParabolicSet_comp Fin.val_injective]
   exact mem_levelParabolicSet_iff_forall_ne (fun x k ↦ youngBlock_lt_iff μ x k) i
 
-/-- An adjacent transposition belongs to `youngSubgroup μ` if and only if its index lies in
-`youngParabolicSet μ`. -/
+/-- An adjacent transposition belongs to {lean}`youngSubgroup μ` if and only if its index lies in
+{lean}`youngParabolicSet μ`. -/
 theorem transposition_mem_youngSubgroup_iff {n : ℕ} (μ : n.Partition) (i : Fin (n - 1)) :
     transposition i ∈ youngSubgroup μ ↔ i ∈ youngParabolicSet μ := by
   rw [mem_youngSubgroup_iff, mem_youngParabolicSet_iff]
@@ -102,7 +118,7 @@ theorem transposition_mem_youngSubgroup_iff {n : ℕ} (μ : n.Partition) (i : Fi
       · rw [Equiv.swap_apply_right, h]
       · rw [Equiv.swap_apply_of_ne_of_ne hx₁ hx₂]
 
-/-- The parabolic index set of the single-row partition `(n)` is the full generator set. -/
+/-- The parabolic index set of the single-row partition $`(n)` is the full generator set. -/
 @[simp]
 theorem youngParabolicSet_indiscrete (n : ℕ) :
     youngParabolicSet (Nat.Partition.indiscrete n) = Set.univ := by
@@ -110,7 +126,7 @@ theorem youngParabolicSet_indiscrete (n : ℕ) :
   rw [← transposition_mem_youngSubgroup_iff, youngSubgroup_indiscrete]
   simp
 
-/-- The parabolic index set of the single-column partition `(1ⁿ)` is empty. -/
+/-- The parabolic index set of the single-column partition $`(1^n)` is empty. -/
 @[simp]
 theorem youngParabolicSet_ones (n : ℕ) :
     youngParabolicSet (Nat.Partition.ones n) = ∅ := by
@@ -122,8 +138,8 @@ theorem youngParabolicSet_ones (n : ℕ) :
   rw [transposition_apply_strand, Equiv.Perm.one_apply] at hi
   exact strand_ne_strandSucc i hi.symm
 
-/-- **The Young subgroup of `μ` is the standard parabolic subgroup of `youngParabolicSet μ` in
-`permCoxeterSystem n`.** -/
+/-- *The Young subgroup of {lean}`μ` is the standard parabolic subgroup of
+{lean}`youngParabolicSet μ` in {lean}`permCoxeterSystem n`.* -/
 theorem parabolic_youngParabolicSet_eq_youngSubgroup {n : ℕ} (μ : n.Partition) :
     (permCoxeterSystem n).parabolic (youngParabolicSet μ) = youngSubgroup μ := by
   rw [youngSubgroup_eq_fiberSubgroup, youngParabolicSet]
@@ -139,7 +155,7 @@ theorem coe_youngSubgroup_youngBlocksEquiv {n : ℕ} (μ : n.Partition) (σ : yo
   apply (youngBlocksEquiv μ).symm.injective
   rw [youngSubgroupMulEquiv_apply_youngBlocksEquiv, Equiv.symm_apply_apply]
 
-/-- **Coxeter length on a Young subgroup is the sum of the Coxeter lengths on its blocks.** -/
+/-- *Coxeter length on a Young subgroup is the sum of the Coxeter lengths on its blocks.* -/
 theorem length_coe_youngSubgroup {n : ℕ} (μ : n.Partition) (σ : youngSubgroup μ) :
     (permCoxeterSystem n).length (σ : Equiv.Perm (Fin n)) =
       ∑ i, (permCoxeterSystem ((μ.parts.sort (· ≥ ·)).get i)).length
@@ -176,8 +192,8 @@ theorem length_coe_youngSubgroup {n : ℕ} (μ : n.Partition) (σ : youngSubgrou
       simp only [Finset.mem_sigma, Finset.mem_univ, Finset.mem_filter, true_and]
       exact ⟨Fin.lt_def.mpr hab, Fin.lt_def.mpr hba⟩
 
-/-- **The length generating function of `youngSubgroup μ` is the product of the quantum factorials
-of the parts of `μ`.** -/
+/-- *The length generating function of {lean}`youngSubgroup μ` is the product of the quantum
+factorials of the parts of {lean}`μ`.* -/
 theorem sum_pow_length_youngSubgroup {R : Type*} [CommSemiring R] (x : R) {n : ℕ}
     (μ : n.Partition) [Fintype (youngSubgroup μ)] :
     (∑ σ : youngSubgroup μ, x ^ (permCoxeterSystem n).length (σ : Equiv.Perm (Fin n))) =
@@ -206,9 +222,9 @@ theorem sum_pow_length_youngSubgroup {R : Type*} [CommSemiring R] (x : R) {n : �
           rw [Fin.prod_univ_fun_getElem L f, ← Multiset.prod_coe, ← Multiset.map_coe]
           simp [L]
 
-/-- **The length generating function of the standard parabolic subgroup
-`(permCoxeterSystem n).parabolic (youngParabolicSet μ)` is the product of the quantum factorials of
-the parts of `μ`.** -/
+/-- *The length generating function of the standard parabolic subgroup
+{lean}`(permCoxeterSystem n).parabolic (youngParabolicSet μ)` is the product of the quantum
+factorials of the parts of {lean}`μ`.* -/
 theorem sum_pow_length_parabolic_youngParabolicSet {R : Type*} [CommSemiring R] (x : R) {n : ℕ}
     (μ : n.Partition)
     [Fintype ((permCoxeterSystem n).parabolic (youngParabolicSet μ))] :
@@ -226,8 +242,8 @@ theorem sum_pow_length_parabolic_youngParabolicSet {R : Type*} [CommSemiring R] 
 
 /-! ### Minimal left-coset representatives -/
 
-/-- **A permutation `d` is a minimal left-coset representative for `youngParabolicSet μ` if and
-only if `d` is strictly increasing on each `μ`-block.** -/
+/-- *A permutation {lean}`d` is a minimal left-coset representative for {lean}`youngParabolicSet μ`
+if and only if {lean}`d` is strictly increasing on each {lean}`μ`-block.* -/
 theorem isMinimalCosetRep_youngParabolicSet_iff {n : ℕ} (μ : n.Partition)
     (d : Equiv.Perm (Fin n)) :
     (permCoxeterSystem n).IsMinimalCosetRep (youngParabolicSet μ) d ↔

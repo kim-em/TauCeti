@@ -6,15 +6,20 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.Binomial.FilteredSpan
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral spans of finitely supported binomial products
 
-`prodRingChooseSpan` is the integral additive span of finite products of binomial
-coefficients in an arbitrary family in a commutative binomial ring. It is closed under
-multiplication (`mul_mem_prodRingChooseSpan`). For every finite tuple of coordinates, possibly
-with repetitions, the bounded ordered span of `TauCeti.RingTheory.Binomial.FilteredSpan` on
-that tuple is contained in it (`ringChooseFilteredSpan_le_prodRingChooseSpan`).
+{forward (full := TauCeti.prodRingChooseSpan)}`prodRingChooseSpan` is the integral additive span of
+finite products of binomial coefficients in an arbitrary family in a commutative binomial ring. It
+is closed under multiplication
+({forward (full := TauCeti.mul_mem_prodRingChooseSpan)}`mul_mem_prodRingChooseSpan`). For every
+finite tuple of coordinates, possibly with repetitions, the bounded ordered span of
+{module}`TauCeti.RingTheory.Binomial.FilteredSpan` on that tuple is contained in it
+({forward (full := TauCeti.ringChooseFilteredSpan_le_prodRingChooseSpan)}`ringChooseFilteredSpan_le_prodRingChooseSpan`).
 
 Under linear independence, membership is equivalent to a unique finite integral expansion.
 -/
@@ -56,8 +61,8 @@ theorem prodRingChooseSpan_le_iff {r : σ → R} {S : AddSubgroup R} :
   rw [prodRingChooseSpan_def, AddSubgroup.closure_le, Set.range_subset_iff]
   rfl
 
-/-- The `ℤ`-linear span of the binomial products is the integral submodule associated to
-`prodRingChooseSpan r`. -/
+/-- The $`\mathbb{Z}`-linear span of the binomial products is the integral submodule associated to
+{lean}`prodRingChooseSpan r`. -/
 @[simp]
 theorem span_int_range_prod_ringChoose (r : σ → R) :
     Submodule.span ℤ (Set.range fun n : σ →₀ ℕ =>
@@ -72,9 +77,9 @@ theorem span_int_range_prod_ringChoose (r : σ → R) :
 theorem one_mem_prodRingChooseSpan (r : σ → R) : 1 ∈ prodRingChooseSpan r := by
   simpa using prod_ringChoose_mem_prodRingChooseSpan r 0
 
-/-- A bounded ordered span on a subfamily with distinct coordinates is contained in the full
-product span. The exponents outside the subfamily are extended by zero. This injective case is
-used to prove multiplicative closure; `ringChooseFilteredSpan_le_prodRingChooseSpan` drops the
+/-- A bounded ordered span on a subfamily with distinct coordinates is contained in the full product
+span. The exponents outside the subfamily are extended by zero. This injective case is used to prove
+multiplicative closure; {forward}`ringChooseFilteredSpan_le_prodRingChooseSpan` drops the
 injectivity. -/
 private theorem ringChooseFilteredSpan_le_prodRingChooseSpan_of_embedding (r : σ → R) {k : ℕ}
     (e : Fin k ↪ σ) (n : ℕ) :

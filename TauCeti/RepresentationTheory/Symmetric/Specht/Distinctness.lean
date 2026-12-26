@@ -7,6 +7,8 @@ module
 
 public import TauCeti.RepresentationTheory.Symmetric.Specht.Dominance
 
+set_option doc.verso true
+
 /-!
 # Distinctness of Specht modules
 
@@ -16,8 +18,8 @@ representations of the symmetric group.
 
 ## References
 
-* [G. D. James, *The Representation Theory of the Symmetric Groups*][james1978], Chapter 4.
-* B. E. Sagan, *The Symmetric Group*, 2nd ed. (2001), Section 2.4.
+* {cite "james1978"}[G. D. James, _The Representation Theory of the Symmetric Groups_], Chapter 4.
+* B. E. Sagan, _The Symmetric Group_, 2nd ed. (2001), Section 2.4.
 -/
 
 public section
@@ -31,7 +33,7 @@ open scoped BigOperators
 
 variable {lam m : YoungDiagram}
 
-/-- The column antisymmetrizer after relabelling its entries along `e`. -/
+/-- The column antisymmetrizer after relabelling its entries along {lean}`e`. -/
 private noncomputable def transportedColumnAntisymmetrizer
     (e : Fin lam.card ≃ Fin m.card) (t : YoungTableau lam) :
     MonoidAlgebra ℚ (Equiv.Perm (Fin m.card)) :=
@@ -50,8 +52,8 @@ private theorem asAlgebraHom_comp_apply (e : Fin lam.card ≃ Fin m.card)
       simpa only [map_add, LinearMap.add_apply] using congrArg₂ (fun u v => u + v) ha hb
   | single g r => simp [Representation.asAlgebraHom_single]
 
-/-- **A transposition of two entries in the same column negates the transported column
-antisymmetrizer.** -/
+/-- *A transposition of two entries in the same column negates the transported column
+antisymmetrizer.* -/
 private theorem transportedColumnAntisymmetrizer_mul_single_swap
     (e : Fin lam.card ≃ Fin m.card) (t : YoungTableau lam) {x y : Fin m.card} (hxy : x ≠ y)
     (hcol : colIndex t (e.symm x) = colIndex t (e.symm y)) :
@@ -230,7 +232,7 @@ private theorem spechtToPermutationIntertwiningMapOfIso_apply {n : ℕ}
           (permutationModule (R := ℚ) (shapePartition (ofPartition ν))).V) :=
   rfl
 
-/-- An isomorphism from `S^μ` to `S^ν` forces `μ` to dominate `ν`. -/
+/-- An isomorphism from $`S^{\mu}` to $`S^{\nu}` forces {lean}`μ` to dominate {lean}`ν`. -/
 private theorem dominates_of_spechtModule_iso {n : ℕ} {μ ν : n.Partition}
     (i : spechtModule (R := ℚ) μ ≅ spechtModule (R := ℚ) ν) : μ.Dominates ν := by
   refine Nat.Partition.dominates_iff.mpr fun k => ?_
@@ -254,7 +256,7 @@ private theorem dominates_of_spechtModule_iso {n : ℕ} {μ ν : n.Partition}
         exact hv (spechtIntertwiningMapOfIso_injective i
           (hinner.trans (map_zero (spechtIntertwiningMapOfIso i)).symm)))
 
-/-- **Specht modules have distinct partition labels.** Two rational Specht modules for `Sₙ` are
+/-- *Specht modules have distinct partition labels.* Two rational Specht modules for $`S_n` are
 isomorphic if and only if their indexing partitions are equal. -/
 @[simp]
 theorem spechtModule_iso_iff {n : ℕ} (μ ν : n.Partition) :

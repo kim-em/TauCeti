@@ -9,6 +9,9 @@ public import TauCeti.LinearAlgebra.PiTensorProduct.SlotSum
 public import TauCeti.RepresentationTheory.Tensor.Pi.Discrete
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Resolution.Graded.Contraction
 import TauCeti.Algebra.Ring.Commute
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Contracted resolutions of finite dependent tensor products
@@ -26,10 +29,11 @@ space and coefficient representation vary with the orbit. The construction suppl
 contracted complex used for products of orbitwise cohomology classes.
 
 The contraction data are supplied on the factors' total modules, as for
-`TopRep.ResolutionContraction.ofGraded`. Its conjugate-continuity conditions hold because the
-representations are smooth discrete. The index type's `Fintype` and order are parameters,
+{name}`TopRep.ResolutionContraction.ofGraded`. Its conjugate-continuity conditions hold because the
+representations are smooth discrete. The index type's {name}`Fintype` and order are parameters,
 including for the empty family, whose tensor product is the scalar ring. The total contraction
-identity is the dependent tensor trick `TauCeti.PiTensorProduct.slotSum_comp_slotHomotopy_add`.
+identity is the dependent tensor trick
+{name}`TauCeti.PiTensorProduct.slotSum_comp_slotHomotopy_add`.
 
 The characteristic augmentation, retraction and homotopy equations are named rewrites. Their
 native tensor carriers and the bundled representation carriers have different presentations of
@@ -37,18 +41,19 @@ the same module instances, so these equations are not reliable simplifier normal
 
 ## Main definitions
 
-* `TauCeti.smoothPiTensorProductDifferential`: the slot differential on that carrier.
-* `TauCeti.smoothPiTensorProductContraction`: the contraction onto tensor-product coefficients.
+* {forward}`TauCeti.smoothPiTensorProductDifferential`: the slot differential on that carrier.
+* {forward}`TauCeti.smoothPiTensorProductContraction`: the contraction onto tensor-product
+  coefficients.
 
 ## Main results
 
-* `TauCeti.smoothPiTensorProductDifferential_reindex`: the slot differential commutes with
+* {forward}`TauCeti.smoothPiTensorProductDifferential_reindex`: the slot differential commutes with
   reindexing the factors.
 
 ## References
 
-* L. Evens, *A generalization of the transfer map in the cohomology of groups*, Trans. Amer. Math.
-  Soc. **108** (1963), §§2–6, for tensor products of contracted resolutions.
+* L. Evens, _A generalization of the transfer map in the cohomology of groups_, Trans. Amer. Math.
+  Soc. *108* (1963), §§2–6, for tensor products of contracted resolutions.
 -/
 
 public section

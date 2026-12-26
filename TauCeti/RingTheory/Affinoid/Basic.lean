@@ -7,14 +7,17 @@ module
 
 public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Basic
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Affinoid algebras
 
 An affinoid algebra is a quotient of a Tate algebra in finitely many variables. The predicate
-`TauCeti.IsAffinoidAlgebra` is algebraic: it chooses neither a norm nor a topology. In particular,
-it includes nonreduced algebras and the zero algebra. The native restricted-series subring at
-unit polyradius is used throughout.
+{forward}`TauCeti.IsAffinoidAlgebra` is algebraic: it chooses neither a norm nor a topology. In
+particular, it includes nonreduced algebras and the zero algebra. The native restricted-series
+subring at unit polyradius is used throughout.
 -/
 
 public section
@@ -47,7 +50,7 @@ theorem isAffinoidAlgebra_tate {σ : Type*} [Finite σ] :
     IsRestricted.renameAlgEquiv (Fintype.equivFin σ).symm fun _ ↦ 1
   exact (isAffinoidAlgebra_iff K _).mpr ⟨_, e.toAlgHom, e.surjective⟩
 
-/-- A Tate algebra in finitely many variables is affinoid, registered as a `Fact` instance. -/
+/-- A Tate algebra in finitely many variables is affinoid, registered as a {name}`Fact` instance. -/
 instance instFactIsAffinoidAlgebraTate {σ : Type*} [Finite σ] :
     Fact (IsAffinoidAlgebra K (IsRestricted.subring (R := K) (fun _ : σ ↦ 1))) :=
   ⟨isAffinoidAlgebra_tate⟩

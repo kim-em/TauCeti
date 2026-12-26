@@ -8,6 +8,9 @@ module
 public import TauCeti.RepresentationTheory.Tensor.Induction.DoubleCoset.Discrete
 public import TauCeti.RepresentationTheory.Tensor.Induction.TrivialF2.Basic
 public import TauCeti.RingTheory.PiTensorProduct.Surjective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Trivial F₂ coefficients in the tensor-induction Mackey formula
@@ -15,9 +18,10 @@ public import TauCeti.RingTheory.PiTensorProduct.Surjective
 The coefficient identification for tensor induction multiplies the tensor factors. The Mackey
 comparison regroups those factors by double cosets, so normalization after that comparison is
 normalization in each orbit followed by multiplication over the orbits. The theorem
-`smoothTensorInducedTrivialF2Iso_mackey` establishes this as an equality of linear maps, not just
-on pure tensors. It is the coefficient compatibility needed to read the double-coset formula for
-the Evens norm in canonical trivial coefficients.
+{forward (full := TauCeti.smoothTensorInducedTrivialF2Iso_mackey)}`smoothTensorInducedTrivialF2Iso_mackey`
+establishes this as an equality of linear maps, not just on pure tensors. It is the coefficient
+compatibility needed to read the double-coset formula for the Evens norm in canonical trivial
+coefficients.
 
 The subgroup receiving the restriction need not be open or have finite index. Only the subgroup
 from which tensor induction is taken must be open and have finite index. We state the square on
@@ -26,7 +30,7 @@ carrier in every factor; restriction and conjugation change its action, not its 
 
 ## References
 
-* L. Evens, *A generalization of the transfer map in the cohomology of groups*,
+* L. Evens, _A generalization of the transfer map in the cohomology of groups_,
   Transactions of the American Mathematical Society 108 (1963), §6, Proposition 2.
 -/
 
@@ -48,7 +52,7 @@ variable (G : Type u) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 /-- The finite coset set indexing the original tensor induction. -/
 noncomputable local instance mackeyTrivialF2QuotientFintype : Fintype (G ⧸ U) :=
   U.fintypeQuotientOfFiniteIndex
-/-- The finite set of orbits of `V` on the original coset set. -/
+/-- The finite set of orbits of {lean}`V` on the original coset set. -/
 noncomputable local instance mackeyTrivialF2DoubleCosetFintype :
     Fintype (DoubleCoset.Quotient (V : Set G) (U : Set G)) := Fintype.ofFinite _
 /-- The finite coset set indexing one orbitwise tensor induction. -/

@@ -8,40 +8,46 @@ module
 public import TauCeti.NumberTheory.ClassFieldTheory.WeilGroup.Transfer
 public import TauCeti.RepresentationTheory.WeilDeligne.Induction.Basic
 public import TauCeti.RepresentationTheory.WeilDeligne.Local.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction and induction of local Weil–Deligne parameters along a finite extension
 
-Let `L/K` be a finite extension of nonarchimedean local fields, embedded in a separable closure of
-`K` by `ι`, with residue degree `f = f(L/K)`. The Weil transfer
-`TauCeti.ClassFieldTheory.weilTransfer K L ι : W_L →* W_K` is an open embedding of index `[L : K]`
-with `deg_K ∘ weilTransfer = f · deg_L`, and the residue fields have `q_L = q_K ^ f` elements
-(`TauCeti.natCard_residueField`). So the restriction and the finite-index induction of raw
-Weil–Deligne parameters along an abstract homomorphism (`TauCeti.WeilDeligneParameter.restrict`,
-`TauCeti.WeilDeligneParameter.ind`) specialize to the local parameters of `K` and `L`:
+Let $`L/K` be a finite extension of nonarchimedean local fields, embedded in a separable closure of
+$`K` by $`\iota`, with residue degree $`f = f(L/K)`. The Weil transfer
+{name}`TauCeti.ClassFieldTheory.weilTransfer` K L ι, a group homomorphism from $`W_L` to $`W_K` is
+an open embedding of index $`[L : K]` with
+$`\deg_K \circ \operatorname{weilTransfer} = f \cdot \deg_L`, and the residue fields have
+$`q_L = q_K^f` elements ({name}`TauCeti.natCard_residueField`). So the restriction and the
+finite-index induction of raw Weil–Deligne parameters along an abstract homomorphism
+({name}`TauCeti.WeilDeligneParameter.restrict`, {name}`TauCeti.WeilDeligneParameter.ind`) specialize
+to the local parameters of $`K` and $`L`:
 
-* `TauCeti.LocalWeilDeligneParameter.restrict ι`: a parameter `(V, r, N)` of `K` restricts to the
-  parameter `(V, r ∘ weilTransfer, N)` of `L`;
-* `TauCeti.LocalWeilDeligneParameter.ind ι`: over a field `E` in which `q_K` is invertible (for
-  instance of characteristic zero), a parameter `(V', r', N')` of `L` induces the parameter of `K`
-  on the coinduced representation, with `(N F)(w) = q_K ^ deg w • N' (F w)`.
+* {forward}`TauCeti.LocalWeilDeligneParameter.restrict` ι: a parameter $`(V, r, N)` of $`K`
+  restricts to the parameter $`(V, r \circ \operatorname{weilTransfer}, N)` of $`L`;
+* {forward}`TauCeti.LocalWeilDeligneParameter.ind` ι: over a field $`E` in which $`q_K` is
+  invertible (for instance of characteristic zero), a parameter $`(V', r', N')` of $`L` induces the
+  parameter of $`K` on the coinduced representation, with $`N(F)(w) = q_K^{\deg w} \cdot N'(F(w))`.
 
-Frobenius reciprocity `TauCeti.LocalWeilDeligneParameter.restrictIndHomEquiv` identifies
-morphisms from the restriction of `D` to `D'` with morphisms from `D` to the induction of `D'`.
+Frobenius reciprocity {forward}`TauCeti.LocalWeilDeligneParameter.restrictIndHomEquiv` identifies
+morphisms from the restriction of $`D` to $`D'` with morphisms from $`D` to the induction of $`D'`.
 
-The raw constructions produce parameters with Frobenius scaling `q_K ^ f`, while the local
-parameters of `L` have scaling `q_L`; the transport `TauCeti.WeilDeligneParameter.castQ` along
-`q_L = q_K ^ f` identifies them.
+The raw constructions produce parameters with Frobenius scaling $`q_K^f`, while the local parameters
+of $`L` have scaling $`q_L`; the transport {name}`TauCeti.WeilDeligneParameter.castQ` along
+$`q_L = q_K^f` identifies them.
 
 ## Main definitions
 
-* `TauCeti.LocalWeilDeligneParameter.restrict`, `TauCeti.LocalWeilDeligneParameter.ind`:
-  restriction and induction along the Weil transfer of `L/K`.
-* `TauCeti.LocalWeilDeligneParameter.restrictIndHomEquiv`: Frobenius reciprocity.
+* {forward}`TauCeti.LocalWeilDeligneParameter.restrict`,
+  {forward}`TauCeti.LocalWeilDeligneParameter.ind`: restriction and induction along the Weil
+  transfer of $`L/K`.
+* {forward}`TauCeti.LocalWeilDeligneParameter.restrictIndHomEquiv`: Frobenius reciprocity.
 
 ## References
 
-* P. Deligne, *Les constantes des équations fonctionnelles des fonctions L*, in *Modular functions
+* P. Deligne, _Les constantes des équations fonctionnelles des fonctions L_, in *Modular functions
   of one variable II*, Lecture Notes in Math. 349 (1973), §8.4.1, p. 568.
 -/
 
@@ -63,8 +69,9 @@ variable {K L : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   (ι : L →ₐ[K] SeparableClosure K) {E V V' : Type*} [Field E] [AddCommGroup V] [Module E V]
   [AddCommGroup V'] [Module E V']
 
-/-- The **restriction** of a local Weil–Deligne parameter of `K` to the finite extension `L`
-embedded by `ι`: the parameter `(V, r ∘ weilTransfer, N)` of `L`. -/
+/-- The *restriction* of a local Weil–Deligne parameter of {lean}`K` to the finite extension
+{lean}`L` embedded by {lean}`ι`: the parameter $`(V, r \circ \operatorname{weilTransfer}, N)` of
+{lean}`L`. -/
 def restrict (D : LocalWeilDeligneParameter K E V) : LocalWeilDeligneParameter L E V :=
   (WeilDeligneParameter.restrict (weilTransfer K L ι) (continuous_weilTransfer K L ι)
     (inertiaDegree K L) (toAdd_weilDegree_weilTransfer ι) D).castQ
@@ -79,9 +86,10 @@ theorem restrict_r_apply (D : LocalWeilDeligneParameter K E V) (w : WeilGroup L)
 theorem restrict_N (D : LocalWeilDeligneParameter K E V) : (restrict ι D).N = D.N := by
   simp [restrict]
 
-/-- The **induction** of a local Weil–Deligne parameter `(V', r', N')` of the finite extension `L`
-embedded by `ι` to `K`, given that `q_K` is invertible in `E`: the coinduced representation along
-the Weil transfer, with monodromy `(N F)(w) = q_K ^ deg w • N' (F w)`. -/
+/-- The *induction* of a local Weil–Deligne parameter $`(V', r', N')` of the finite extension
+{lean}`L` embedded by {lean}`ι` to {lean}`K`, given that $`q_K` is invertible in {lean}`E`: the
+coinduced representation along the Weil transfer, with monodromy
+$`N(F)(w) = q_K^{\deg w} \cdot N'(F(w))`. -/
 def ind (hq : (Nat.card 𝓀[K] : E) ≠ 0) (D' : LocalWeilDeligneParameter L E V') :
     LocalWeilDeligneParameter K E (Representation.coindV (weilTransfer K L ι) D'.r) :=
   -- The body has carrier `coindV … (D'.castQ _).r`; it matches the stated carrier
@@ -103,9 +111,9 @@ theorem ind_N (hq : (Nat.card 𝓀[K] : E) ≠ 0) (D' : LocalWeilDeligneParamete
       (toAdd_weilDegree_weilTransfer ι) hq (D'.castQ (natCard_residueField K L)) :=
   WeilDeligneParameter.ind_N _
 
-/-- **Frobenius reciprocity for local Weil–Deligne parameters** along a finite extension `L/K`:
-morphisms from the restriction of `D` to `L` into `D'` correspond to morphisms from `D` into the
-induction of `D'` to `K`. -/
+/-- *Frobenius reciprocity for local Weil–Deligne parameters* along a finite extension $`L/K`:
+morphisms from the restriction of {lean}`D` to {lean}`L` into {lean}`D'` correspond to morphisms
+from {lean}`D` into the induction of {lean}`D'` to {lean}`K`. -/
 def restrictIndHomEquiv (hq : (Nat.card 𝓀[K] : E) ≠ 0) (D : LocalWeilDeligneParameter K E V)
     (D' : LocalWeilDeligneParameter L E V') :
     WeilDeligneParameter.Hom (restrict ι D) D' ≃ WeilDeligneParameter.Hom D (ind ι hq D') :=
@@ -113,7 +121,7 @@ def restrictIndHomEquiv (hq : (Nat.card 𝓀[K] : E) ≠ 0) (D : LocalWeilDelign
     (WeilDeligneParameter.restrictIndHomEquiv (isOpenMap_weilTransfer K L ι)
       (continuous_weilTransfer K L ι) D _)
 
-/-- Frobenius reciprocity sends `φ` to `v ↦ (w ↦ φ (r(w) v))`. -/
+/-- Frobenius reciprocity sends {lean}`φ` to $`v \mapsto (w \mapsto \varphi (r(w) v))`. -/
 @[simp]
 theorem restrictIndHomEquiv_apply_apply_val (hq : (Nat.card 𝓀[K] : E) ≠ 0)
     (D : LocalWeilDeligneParameter K E V) (D' : LocalWeilDeligneParameter L E V')
@@ -131,7 +139,8 @@ theorem restrictIndHomEquiv_apply_apply_val (hq : (Nat.card 𝓀[K] : E) ≠ 0)
     (WeilDeligneParameter.Hom.toInd_apply_val ..)).trans
       (WeilDeligneParameter.homCastQEquiv_apply_apply ..)
 
-/-- The inverse of Frobenius reciprocity evaluates at `1`: `Ψ ↦ (v ↦ (Ψ v)(1))`. -/
+/-- The inverse of Frobenius reciprocity evaluates at $`1`: $`\Psi \mapsto (v \mapsto (\Psi v)(1))`.
+-/
 @[simp]
 theorem restrictIndHomEquiv_symm_apply_apply (hq : (Nat.card 𝓀[K] : E) ≠ 0)
     (D : LocalWeilDeligneParameter K E V) (D' : LocalWeilDeligneParameter L E V')

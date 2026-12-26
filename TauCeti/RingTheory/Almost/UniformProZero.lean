@@ -8,25 +8,31 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Abelian
 public import TauCeti.RingTheory.Almost.ProZero
 import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniformly almost-pro-zero module towers
 
-`IsUniformlyAlmostProZero` measures uniform annihilation of tower transitions in a
-basic setup and is preserved by subtowers and quotient towers with the same scalars and constants.
-If `F` is uniformly almost-pro-zero for `g` in `S`, the elements `t k` lie in
-`S.ideal`, and the products `g k * t k` form a compatible root system, then `F` is
-almost-pro-zero for the root setup of those products.
+{forward (full := TauCeti.Almost.BasicSetup.IsUniformlyAlmostProZero)}`IsUniformlyAlmostProZero`
+measures uniform annihilation of tower transitions in a basic setup and is preserved by subtowers
+and quotient towers with the same scalars and constants. If $`F` is uniformly almost-pro-zero for
+$`g` in $`S`, the elements $`t(k)` lie in {name}`TauCeti.Almost.BasicSetup.ideal` of $`S`, and the
+products $`g(k) \cdot t(k)` form a compatible root system, then $`F` is almost-pro-zero for the root
+setup of those products.
 
-A morphism `f : L ⟶ F` from a constant tower of modules is a *uniform almost-pro-isomorphism*
-(`IsUniformAlmostProIso`) if each component `L → F_n` has almost zero kernel and the cokernel
-tower is uniformly almost-pro-zero. Bhatt's quantitative Riemann extension theorem asserts that the
-map from `A ⧸ tᵐ` to the tower of bounded functions on the rational annuli `{|tⁿ| ≤ |g|}`, modulo
-`tᵐ`, is one, with constants `c k = pᵏ m`. Such a morphism is an almost-pro-isomorphism for the
-root setup of the products `g k * t k`
-(`IsUniformAlmostProIso.almostProIsomorphisms_ofCompatibleRoots`).
+A morphism $`f : L \longrightarrow F` from a constant tower of modules is a _uniform
+almost-pro-isomorphism_
+({forward (full := TauCeti.Almost.BasicSetup.IsUniformAlmostProIso)}`IsUniformAlmostProIso`) if each
+component $`L \to F_n` has almost zero kernel and the cokernel tower is uniformly almost-pro-zero.
+Bhatt's quantitative Riemann extension theorem asserts that the map from $`A / t^m` to the tower of
+bounded functions on the rational annuli $`\{|t^n| \le |g|\}`, modulo $`t^m`, is one, with constants
+$`c k = p^k m`. Such a morphism is an almost-pro-isomorphism for the root setup of the products
+$`g(k) \cdot t(k)`
+({forward (full := TauCeti.Almost.BasicSetup.IsUniformAlmostProIso.almostProIsomorphisms_ofCompatibleRoots)}`IsUniformAlmostProIso.almostProIsomorphisms_ofCompatibleRoots`).
 
-See Bhatt, *On the direct summand conjecture and its derived variant*, Theorem 4.2(2)
+See Bhatt, _On the direct summand conjecture and its derived variant_, Theorem 4.2(2)
 and Remark 4.3.
 -/
 
@@ -40,10 +46,11 @@ universe v u
 
 variable {V : Type u} [CommRing V]
 
-/-- A module tower `F` is uniformly almost-pro-zero for scalars `g` in the basic setup `S`
-with constants `c` if, at each precision `k` and every level `n`, the image of the
-transition from `n + c k` to `n` is killed by `g k * ε` for every `ε ∈ S.ideal`.
-No compatibility of `g` is needed to state the condition. -/
+/-- A module tower {lean}`F` is uniformly almost-pro-zero for scalars {lean}`g` in the basic setup
+{lean}`S` with constants {lean}`c` if, at each precision $`k` and every level $`n`, the image of the
+transition from $`n + c(k)` to $`n` is killed by $`g(k) \cdot \varepsilon` for every
+$`\varepsilon \in` {lean}`S.ideal`. No compatibility of {lean}`g` is needed to state the condition.
+-/
 def IsUniformlyAlmostProZero (S : BasicSetup V) (g : ℕ → V) (c : ℕ → ℕ)
     (F : ModuleTower.{v} V) : Prop :=
   ∀ k n, ∀ ε ∈ S.ideal, ∀ x, (g k * ε) • F.transitionOfLE (Nat.le_add_right n (c k)) x = 0
@@ -60,7 +67,7 @@ theorem isUniformlyAlmostProZero_iff (S : BasicSetup V) (g : ℕ → V) (c : ℕ
   Iff.rfl
 
 /-- Uniform almost-pro-zero holds iff each specified tower map is annihilated as a morphism
-by every product `g k * ε` with `ε ∈ S.ideal`. -/
+by every product $`g(k) \cdot \varepsilon` with $`\varepsilon \in` {lean}`S.ideal`. -/
 theorem isUniformlyAlmostProZero_iff_map (S : BasicSetup V) (g : ℕ → V) (c : ℕ → ℕ)
     (F : ModuleTower.{v} V) :
     S.IsUniformlyAlmostProZero g c F ↔
@@ -69,14 +76,15 @@ theorem isUniformlyAlmostProZero_iff_map (S : BasicSetup V) (g : ℕ → V) (c :
     ModuleCat.hom_zero, LinearMap.ext_iff, LinearMap.smul_apply, LinearMap.zero_apply,
     ModuleTower.transitionOfLE_def]
 
-/-- The zero module tower is uniformly almost-pro-zero for any scalars `g` and constants `c`. -/
+/-- The zero module tower is uniformly almost-pro-zero for any scalars {lean}`g` and constants
+{lean}`c`. -/
 @[simp]
 theorem isUniformlyAlmostProZero_zero (S : BasicSetup V) (g : ℕ → V) (c : ℕ → ℕ) :
     S.IsUniformlyAlmostProZero g c (0 : ModuleTower.{v} V) := by
   intro k n ε _ x
   simp [ModuleTower.transitionOfLE_def]
 
-/-- Uniform almost-pro-zero for `T` implies it for a setup `S` with smaller ideal. -/
+/-- Uniform almost-pro-zero for {lean}`T` implies it for a setup {lean}`S` with smaller ideal. -/
 theorem IsUniformlyAlmostProZero.mono {S T : BasicSetup V} {g : ℕ → V} {c : ℕ → ℕ}
     {F : ModuleTower.{v} V} (hF : T.IsUniformlyAlmostProZero g c F) (hST : S.ideal ≤ T.ideal) :
     S.IsUniformlyAlmostProZero g c F := by
@@ -105,9 +113,9 @@ theorem IsUniformlyAlmostProZero.of_epi {S : BasicSetup V} {g : ℕ → V} {c : 
   rw [Linear.comp_smul, ← f.naturality, ← Linear.smul_comp,
     (isUniformlyAlmostProZero_iff_map S g c F).mp hF k n ε hε, zero_comp]
 
-/-- For a uniformly almost-pro-zero tower for `g` in `S`, compatible products
-`g k * t k` give an almost-pro-zero bound if every `t k` is in `S.ideal`.
-In the root setup of `t`, the latter holds by `root_mem_ofCompatibleRoots_ideal`. -/
+/-- For a uniformly almost-pro-zero tower for {lean}`g` in {lean}`S`, compatible products
+$`g(k) \cdot t(k)` give an almost-pro-zero bound if every $`t(k)` is in {lean}`S.ideal`.
+In the root setup of {lean}`t`, the latter holds by {name}`root_mem_ofCompatibleRoots_ideal`. -/
 theorem ofCompatibleRoots_isAlmostProZero_of_isUniformlyAlmostProZero
     {S : BasicSetup V} {p : ℕ} (hp : 2 ≤ p)
     {g t : ℕ → V} (hgt : ∀ k, (g (k + 1) * t (k + 1)) ^ p = g k * t k)
@@ -118,7 +126,7 @@ theorem ofCompatibleRoots_isAlmostProZero_of_isUniformlyAlmostProZero
     (ϖ := fun k ↦ g k * t k) hp hgt F).mpr fun k n ↦ ?_
   exact ⟨n + c k, Nat.le_add_right n (c k), hF k n (t k) (ht k)⟩
 
-/-- The constants `c` of a uniformly almost-pro-zero tower can be increased pointwise. -/
+/-- The constants {lean}`c` of a uniformly almost-pro-zero tower can be increased pointwise. -/
 theorem IsUniformlyAlmostProZero.of_le_constants {S : BasicSetup V} {g : ℕ → V} {c d : ℕ → ℕ}
     {F : ModuleTower.{v} V} (hF : S.IsUniformlyAlmostProZero g c F) (hcd : c ≤ d) :
     S.IsUniformlyAlmostProZero g d F := by
@@ -129,8 +137,8 @@ theorem IsUniformlyAlmostProZero.of_le_constants {S : BasicSetup V} {g : ℕ →
     hF k n ε hε (F.transitionOfLE hnd x)
   simpa only [F.transitionOfLE_transitionOfLE] using hx
 
-/-- In a uniformly almost-pro-zero tower for `g` in `S`, every `g k * ε` with `ε ∈ S.ideal` kills
-the tower as a pro-object. -/
+/-- In a uniformly almost-pro-zero tower for {lean}`g` in {lean}`S`, every {lean}`g k * ε` with
+{lean}`ε ∈ S.ideal` kills the tower as a pro-object. -/
 theorem IsUniformlyAlmostProZero.isProTorsionBy {S : BasicSetup V} {g : ℕ → V} {c : ℕ → ℕ}
     {F : ModuleTower.{v} V} (hF : S.IsUniformlyAlmostProZero g c F) (k : ℕ) {ε : V}
     (hε : ε ∈ S.ideal) : F.IsProTorsionBy (g k * ε) :=
@@ -143,9 +151,9 @@ theorem isUniformlyAlmostProZero_of_forall_isAlmostZero {S : BasicSetup V} {g : 
     S.IsUniformlyAlmostProZero g c F := fun _ _ _ hε _ ↦ by
   rw [mul_smul, (hF _).smul_eq_zero hε, smul_zero]
 
-/-- For the root setup of a compatible system of `p`-power roots `t`, a tower of modules is
-uniformly almost-pro-zero iff for all `k`, `n` and `l` the image of the transition
-`F_{n + c k} → F_n` is killed by `g k * t l` (Bhatt, Theorem 4.2(2)). -/
+/-- For the root setup of a compatible system of {lean}`p`-power roots {lean}`t`, a tower of modules
+is uniformly almost-pro-zero iff for all $`k`, $`n` and $`l` the image of the transition
+$`F_{n + c k} \to F_n` is killed by $`g(k) \cdot t(l)` (Bhatt, Theorem 4.2(2)). -/
 theorem ofCompatibleRoots_isUniformlyAlmostProZero_iff {p : ℕ} (hp : 2 ≤ p) {t : ℕ → V}
     (ht : ∀ n, t (n + 1) ^ p = t n) (g : ℕ → V) (c : ℕ → ℕ) (F : ModuleTower.{v} V) :
     (ofCompatibleRoots hp ht).IsUniformlyAlmostProZero g c F ↔
@@ -155,10 +163,11 @@ theorem ofCompatibleRoots_isUniformlyAlmostProZero_iff {p : ℕ} (hp : 2 ≤ p) 
   obtain ⟨l, d, rfl⟩ := (mem_ofCompatibleRoots_ideal hp ht).mp hε
   rw [← mul_assoc, mul_comm (g k * t l) d, mul_smul, hF, smul_zero]
 
-/-- **The cokernel tower.** For a morphism of module towers `f : G ⟶ F`, the cokernel tower
-is uniformly almost-pro-zero iff for all `k` and `n`, every `ε ∈ S.ideal` and every
-`x ∈ F_{n + c k}`, the element `(g k * ε) • ρ(x)` lies in the image of `G_n → F_n`, where
-`ρ : F_{n + c k} → F_n` is the transition. -/
+/-- *The cokernel tower.* For a morphism of module towers $`f : G \longrightarrow F`, the cokernel
+tower is uniformly almost-pro-zero iff for all $`k` and $`n`, every $`\varepsilon \in`
+{lean}`S.ideal` and every $`x \in F_{n + c k}`, the element
+$`(g(k) \cdot \varepsilon) \cdot \rho(x)` lies in the image of $`G_n \to F_n`, where
+$`\rho : F_{n + c k} \to F_n` is the transition. -/
 theorem isUniformlyAlmostProZero_cokernel_iff {S : BasicSetup V} {g : ℕ → V} {c : ℕ → ℕ}
     {G F : ModuleTower.{v} V} (f : G ⟶ F) :
     S.IsUniformlyAlmostProZero g c (cokernel f) ↔
@@ -177,10 +186,11 @@ theorem isUniformlyAlmostProZero_cokernel_iff {S : BasicSetup V} {g : ℕ → V}
   rw [← LinearMap.comp_apply, ← ModuleTower.app_comp_transitionOfLE, LinearMap.comp_apply,
     ← map_smul, hexact n, LinearMap.mem_range, Set.mem_range]
 
-/-- A morphism `f : L ⟶ F` from a constant tower of modules to a module tower `F` is a *uniform
-almost-pro-isomorphism* for scalars `g` in the basic setup `S` with constants `c` if every
-component `L → F_n` has almost zero kernel and the cokernel tower is uniformly almost-pro-zero
-for `g` in `S` with constants `c` (Bhatt, Theorem 4.2). -/
+/-- A morphism $`f : L \longrightarrow F` from a constant tower of modules to a module tower
+{lean}`F` is a *uniform almost-pro-isomorphism* for scalars {lean}`g` in the basic setup {lean}`S`
+with constants {lean}`c` if every component $`L \to F_n` has almost zero kernel and the cokernel
+tower is uniformly almost-pro-zero for {lean}`g` in {lean}`S` with constants {lean}`c` (Bhatt,
+Theorem 4.2). -/
 def IsUniformAlmostProIso (S : BasicSetup V) (g : ℕ → V) (c : ℕ → ℕ) {L : ModuleCat.{v} V}
     {F : ModuleTower.{v} V} (f : (Functor.const ℕᵒᵖ).obj L ⟶ F) : Prop :=
   (∀ n, S.IsAlmostZero (LinearMap.ker (f.app (op n)).hom)) ∧
@@ -198,10 +208,11 @@ theorem isUniformAlmostProIso_iff (f : (Functor.const ℕᵒᵖ).obj L ⟶ F) :
         S.IsUniformlyAlmostProZero g c (cokernel f) :=
   Iff.rfl
 
-/-- **Elementwise form.** A morphism `f : L ⟶ F` from a constant tower is a uniform
-almost-pro-isomorphism iff every `ε ∈ S.ideal` kills every `a ∈ L` with `f_n a = 0`, and for all
-`k` and `n`, every `ε ∈ S.ideal` and every `x ∈ F_{n + c k}`, the element `(g k * ε) • ρ(x)` lies
-in the image of `f_n`, where `ρ : F_{n + c k} → F_n` is the transition. -/
+/-- *Elementwise form.* A morphism $`f : L \longrightarrow F` from a constant tower is a uniform
+almost-pro-isomorphism iff every $`\varepsilon \in` {lean}`S.ideal` kills every $`a \in L` with
+$`f_n a = 0`, and for all $`k` and $`n`, every $`\varepsilon \in` {lean}`S.ideal` and every
+$`x \in F_{n + c k}`, the element $`(g(k) \cdot \varepsilon) \cdot \rho(x)` lies in the image of
+$`f_n`, where $`\rho : F_{n + c k} \to F_n` is the transition. -/
 theorem isUniformAlmostProIso_iff_forall (f : (Functor.const ℕᵒᵖ).obj L ⟶ F) :
     S.IsUniformAlmostProIso g c f ↔
       (∀ n, ∀ ε ∈ S.ideal, ∀ a, (f.app (op n)).hom a = 0 → ε • a = 0) ∧
@@ -218,10 +229,10 @@ theorem IsUniformAlmostProIso.of_le_constants {f : (Functor.const ℕᵒᵖ).obj
     S.IsUniformAlmostProIso g d f :=
   ⟨hf.1, hf.2.of_le_constants hcd⟩
 
-/-- **Uniform almost-pro-isomorphisms are almost-pro-isomorphisms.** If every `t k` lies in
-`S.ideal` and the products `g k * t k` form a compatible system of `p`-power roots, then a uniform
-almost-pro-isomorphism for `g` in `S` from a constant tower is an almost-pro-isomorphism for the
-root setup of those products (Bhatt, Theorem 4.2(3)). -/
+/-- *Uniform almost-pro-isomorphisms are almost-pro-isomorphisms.* If every $`t(k)` lies in
+{lean}`S.ideal` and the products $`g(k) \cdot t(k)` form a compatible system of {lean}`p`-power
+roots, then a uniform almost-pro-isomorphism for {lean}`g` in {lean}`S` from a constant tower is an
+almost-pro-isomorphism for the root setup of those products (Bhatt, Theorem 4.2(3)). -/
 theorem IsUniformAlmostProIso.almostProIsomorphisms_ofCompatibleRoots {p : ℕ} (hp : 2 ≤ p)
     {t : ℕ → V} (hgt : ∀ k, (g (k + 1) * t (k + 1)) ^ p = g k * t k)
     (ht : ∀ k, t k ∈ S.ideal) {f : (Functor.const ℕᵒᵖ).obj L ⟶ F}

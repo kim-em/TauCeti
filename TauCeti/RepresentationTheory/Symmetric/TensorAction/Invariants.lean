@@ -9,47 +9,53 @@ public import TauCeti.LinearAlgebra.Multilinear.Polarization
 public import TauCeti.LinearAlgebra.SymmetricPower.Basic
 public import TauCeti.RepresentationTheory.Invariants
 public import TauCeti.RepresentationTheory.Symmetric.TensorAction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The symmetric tensors are spanned by the pure powers
 
-The symmetric group of `ι` acts on the tensor power `⨂[R] (_ : ι), M` by permuting the factors.
-This file identifies the invariants of that action, once `(#ι)!` is invertible in `R`: they are
-exactly the span of the **pure powers** `⨂ₜ i, x`, the tensors with the same vector in every slot.
+The symmetric group of $`\iota` acts on the tensor power $`\bigotimes_{R} (\_ : \iota), M` by
+permuting the factors. This file identifies the invariants of that action, once $`(\#\iota)!` is
+invertible in $`R`: they are exactly the span of the *pure powers* $`\bigotimes_{i} x`, the tensors
+with the same vector in every slot.
 
 The engine is the polarization identity
-`PiTensorProduct.sum_neg_one_pow_card_smul_tprod_sum_compl`, which writes the full symmetrization
-of a pure tensor as an alternating sum of pure powers and needs no invertibility. Dividing by
-`(#ι)!` then turns the symmetrization into a projection onto the invariants; that step is not
-special to permutations of tensor factors, and is taken here from
-`Representation.range_norm_eq_invariants`, which says that the group sum of any finite-group
+{name}`PiTensorProduct.sum_neg_one_pow_card_smul_tprod_sum_compl`, which writes the full
+symmetrization of a pure tensor as an alternating sum of pure powers and needs no invertibility.
+Dividing by $`(\#\iota)!` then turns the symmetrization into a projection onto the invariants; that
+step is not special to permutations of tensor factors, and is taken here from
+{name}`Representation.range_norm_eq_invariants`, which says that the group sum of any finite-group
 representation has the invariants as its range once the group order is invertible.
 
-This is the spanning half of the double centralizer in Schur-Weyl duality. There `ι` is finite and
-`V` is a finite projective module, so that the canonical map `(End V)^{⊗ι} → End (V^{⊗ι})` is an
-isomorphism; the results below need neither hypothesis on `M`. Under that identification the
-endomorphisms commuting with the factor permutations are the invariants of the permutation action
-on `(End V)^{⊗ι}`, and this file says they are spanned by the pure powers `f^{⊗ι}` — the diagonal
-operators through which the general linear group acts.
+This is the spanning half of the double centralizer in Schur-Weyl duality. There $`\iota` is finite
+and $`V` is a finite projective module, so that the canonical map
+$`(\operatorname{End} V)^{\otimes\iota} \to \operatorname{End} (V^{\otimes\iota})` is an
+isomorphism; the results below need neither hypothesis on $`M`. Under that identification the
+endomorphisms commuting with the factor permutations are the invariants of the permutation action on
+$`(\operatorname{End} V)^{\otimes\iota}`, and this file says they are spanned by the pure powers
+$`f^{\otimes\iota}` — the diagonal operators through which the general linear group acts.
 
 ## Main results
 
-* `PiTensorProduct.invariants_reindexRepresentation`: the invariants of the permutation action on
-  the tensor power are the span of the pure powers, when `(#ι)!` is invertible.
-* `PiTensorProduct.range_sum_reindexRepresentation`: the symmetrization operator has that same
-  span as its range.
-* `SymmetricPower.range_toTensorPower_eq_span`: consequently the symmetric power sits inside the
-  tensor power as the span of the pure powers.
-* `SymmetricPower.toInvariantsEquiv`: unnormalized symmetrization identifies the symmetric power
-  with the permutation invariants in the tensor power, with inverse the quotient map divided by
-  `(#ι)!`.
-* `TauCeti.invariants_permTensorAction` and `TauCeti.range_permTensorActionAlgHom_sum_single`: the
-  statement specialized to the `S_d`-action on `(Rⁿ)^{⊗d}`, the setting of Schur-Weyl duality, in
-  its invariant-subspace and its group-algebra-image forms.
+* {forward}`PiTensorProduct.invariants_reindexRepresentation`: the invariants of the permutation
+  action on the tensor power are the span of the pure powers, when $`(\#\iota)!` is invertible.
+* {forward}`PiTensorProduct.range_sum_reindexRepresentation`: the symmetrization operator has that
+  same span as its range.
+* {forward}`SymmetricPower.range_toTensorPower_eq_span`: consequently the symmetric power sits
+  inside the tensor power as the span of the pure powers.
+* {forward}`SymmetricPower.toInvariantsEquiv`: unnormalized symmetrization identifies the symmetric
+  power with the permutation invariants in the tensor power, with inverse the quotient map divided
+  by $`(\#\iota)!`.
+* {forward}`TauCeti.invariants_permTensorAction` and
+  {forward}`TauCeti.range_permTensorActionAlgHom_sum_single`: the statement specialized to the
+  $`S_d`-action on $`(R^n)^{\otimes d}`, the setting of Schur-Weyl duality, in its
+  invariant-subspace and its group-algebra-image forms.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, Lecture 6, and Appendix B.1 for
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, Lecture 6, and Appendix B.1 for
   the polarization argument.
 -/
 
@@ -66,7 +72,7 @@ section
 variable {R : Type u} {M : Type v} {ι : Type w}
 variable [CommRing R] [AddCommGroup M] [Module R M]
 
-/-- A pure power `⨂ₜ i, x` is fixed by every permutation of the tensor factors. -/
+/-- A pure power $`\bigotimes_{i} x` is fixed by every permutation of the tensor factors. -/
 theorem tprod_const_mem_invariants (x : M) :
     (⨂ₜ[R] (_ : ι), x) ∈ (reindexRepresentation R M ι).invariants := by
   intro σ
@@ -105,9 +111,9 @@ theorem sum_reindexRepresentation_mem_span (y : ⨂[R] _ : ι, M) :
   | add z z' hz hz' ihz ihz' => simpa [Finset.sum_add_distrib] using Submodule.add_mem _ ihz ihz'
   | smul r z hz ihz => simpa [← Finset.smul_sum] using Submodule.smul_mem _ r ihz
 
-/-- **The symmetrization operator has the symmetric tensors as its range.** The range of `∑_σ σ` is
-the span of the pure powers; the operator scales an invariant tensor by `(#ι)!`, so it is the
-projection onto that span only up to that factor. -/
+/-- *The symmetrization operator has the symmetric tensors as its range.* The range of
+$`\sum_{\sigma} \sigma` is the span of the pure powers; the operator scales an invariant tensor by
+$`(\#\iota)!`, so it is the projection onto that span only up to that factor. -/
 theorem range_sum_reindexRepresentation (h : IsUnit ((Fintype.card ι)! : R)) :
     LinearMap.range (∑ σ : Equiv.Perm ι, reindexRepresentation R M ι σ) =
       Submodule.span R (Set.range fun x : M => ⨂ₜ[R] (_ : ι), x) := by
@@ -130,9 +136,9 @@ section
 variable {R : Type u} {M : Type v} {ι : Type w}
 variable [CommRing R] [AddCommGroup M] [Module R M] [Fintype ι]
 
-/-- **The symmetric tensors are the span of the pure powers.** When `(#ι)!` is invertible in `R`,
-the invariants of the permutation action on `⨂[R] (_ : ι), M` are spanned by the pure powers
-`⨂ₜ i, x`. -/
+/-- *The symmetric tensors are the span of the pure powers.* When $`(\#\iota)!` is invertible in
+{lean}`R`, the invariants of the permutation action on {lean}`⨂[R] (_ : ι), M` are spanned by the
+pure powers $`\bigotimes_{i} x`. -/
 @[simp]
 theorem invariants_reindexRepresentation (h : IsUnit ((Fintype.card ι)! : R)) :
     (reindexRepresentation R M ι).invariants =
@@ -155,12 +161,13 @@ namespace SymmetricPower
 variable {R : Type u} {M : Type v} {ι : Type u}
 variable [CommRing R] [AddCommMonoid M] [Module R M] [Fintype ι] [DecidableEq ι]
 
-/-- **The symmetric power sits inside the tensor power as the span of the pure powers.** The
-symmetrization `SymmetricPower.toTensorPower` has as its image the span of the tensors `⨂ₜ i, x`.
+/-- *The symmetric power sits inside the tensor power as the span of the pure powers.* The
+symmetrization {name}`SymmetricPower.toTensorPower` has as its image the span of the tensors
+$`\bigotimes_{i} x`.
 
-Together with `SymmetricPower.toTensorPower_injective` this presents `Sym[R] ι M` concretely: it
-is the subspace of `⨂[R] (_ : ι), M` generated by the pure powers. The index type is confined to
-the universe of `R` because `SymmetricPower` is. -/
+Together with {name}`SymmetricPower.toTensorPower_injective` this presents {lean}`Sym[R] ι M`
+concretely: it is the subspace of {lean}`⨂[R] (_ : ι), M` generated by the pure powers. The index
+type is confined to the universe of {lean}`R` because {name}`SymmetricPower` is. -/
 theorem range_toTensorPower_eq_span (h : IsUnit ((Fintype.card ι)! : R)) :
     LinearMap.range (toTensorPower R ι M) =
       Submodule.span R (Set.range fun x : M => ⨂ₜ[R] (_ : ι), x) := by
@@ -175,7 +182,7 @@ section Invariants
 variable {R : Type u} {M : Type v} {ι : Type u}
 variable [CommRing R] [AddCommGroup M] [Module R M] [Fintype ι] [DecidableEq ι]
 
-/-- If `(#ι)!` is a unit, unnormalized symmetrization identifies the symmetric power
+/-- If $`(\#\iota)!` is a unit, unnormalized symmetrization identifies the symmetric power
 with the permutation invariants in the tensor power. -/
 noncomputable def toInvariantsEquiv (h : IsUnit ((Fintype.card ι)! : R)) :
     Sym[R] ι M ≃ₗ[R] (PiTensorProduct.reindexRepresentation R M ι).invariants :=
@@ -190,7 +197,7 @@ theorem coe_toInvariantsEquiv_apply (h : IsUnit ((Fintype.card ι)! : R)) (z : S
     (toInvariantsEquiv h z : ⨂[R] (_ : ι), M) = toTensorPower R ι M z :=
   (rfl)
 
-/-- The inverse comparison is the quotient map divided by `(#ι)!`. -/
+/-- The inverse comparison is the quotient map divided by $`(\#\iota)!`. -/
 theorem toInvariantsEquiv_symm_apply (h : IsUnit ((Fintype.card ι)! : R))
     (z : (PiTensorProduct.reindexRepresentation R M ι).invariants) :
     (toInvariantsEquiv h).symm z = (↑h.unit⁻¹ : R) • mk R ι M (z : ⨂[R] (_ : ι), M) := by
@@ -209,9 +216,9 @@ namespace TauCeti
 
 variable {R : Type u} {n d : ℕ} [CommRing R]
 
-/-- **The symmetric tensors in `(Rⁿ)^{⊗d}`.** The invariants of the `S_d`-action permuting the
-tensor factors are spanned by the pure powers `⨂ₜ i, x`; this is the spanning half of the
-Schur-Weyl double centralizer, read on the tensor power itself. -/
+/-- *The symmetric tensors in $`(R^n)^{\otimes d}`.* The invariants of the $`S_d`-action permuting
+the tensor factors are spanned by the pure powers $`\bigotimes_{i} x`; this is the spanning half of
+the Schur-Weyl double centralizer, read on the tensor power itself. -/
 @[simp]
 theorem invariants_permTensorAction (h : IsUnit (d ! : R)) :
     (permTensorAction R n d).invariants =
@@ -219,10 +226,11 @@ theorem invariants_permTensorAction (h : IsUnit (d ! : R)) :
   rw [permTensorAction_def]
   exact PiTensorProduct.invariants_reindexRepresentation (by rwa [Fintype.card_fin])
 
-/-- **The symmetrizer of `R[S_d]` cuts out the same subspace.** The image of the group-algebra
-element `∑_σ σ` acting on `(Rⁿ)^{⊗d}` is the span of the pure powers, hence the invariants: it is
-the projection onto them, up to the factor `d!`. This is the Young symmetrizer of a one-row shape,
-read at the level of the image subalgebra of `R[S_d]` in which Schur-Weyl duality is stated. -/
+/-- *The symmetrizer of $`R[S_d]` cuts out the same subspace.* The image of the group-algebra
+element $`\sum_{\sigma} \sigma` acting on $`(R^n)^{\otimes d}` is the span of the pure powers, hence
+the invariants: it is the projection onto them, up to the factor $`d!`. This is the Young
+symmetrizer of a one-row shape, read at the level of the image subalgebra of $`R[S_d]` in which
+Schur-Weyl duality is stated. -/
 theorem range_permTensorActionAlgHom_sum_single (h : IsUnit (d ! : R)) :
     LinearMap.range (permTensorActionAlgHom R n d
         (∑ σ : Equiv.Perm (Fin d), MonoidAlgebra.single σ (1 : R))) =

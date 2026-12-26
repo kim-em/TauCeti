@@ -8,6 +8,9 @@ module
 public import TauCeti.RepresentationTheory.WeilDeligne.Basic
 import TauCeti.LinearAlgebra.End.FiniteOrder
 import TauCeti.LinearAlgebra.GeneralLinearGroup.Semisimple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Central powers for Weil actions with finite inertia image
@@ -18,11 +21,11 @@ The argument uses the conjugation action on the finite inertia image. Moreover, 
 the same degree, such as two Frobenius lifts, act with a common nonzero power: by the pigeonhole
 principle on the finite inertia image. Hence, in characteristic zero, Frobenius semisimplicity of
 a finite-dimensional parameter can be tested on one element of nonzero degree
-(`TauCeti.WeilDeligneParameter.isFrobeniusSemisimple_iff_isSemisimple_r`).
+({forward}`TauCeti.WeilDeligneParameter.isFrobeniusSemisimple_iff_isSemisimple_r`).
 
 ## References
 
-* P. Deligne, *Les constantes des équations fonctionnelles des fonctions L*, in *Modular functions
+* P. Deligne, _Les constantes des équations fonctionnelles des fonctions L_, in *Modular functions
   of one variable II*, Lecture Notes in Math. 349 (1973), §8.4.1, p. 568.
 -/
 
@@ -33,9 +36,9 @@ namespace TauCeti.WeilDeligneParameter
 variable {E W V : Type*} [Field E] [Group W] [TopologicalSpace W]
   [AddCommGroup V] [Module E V] {deg : W →* Multiplicative ℤ} {q : ℕ}
 
-/-- **A power of `r(Φ)` commuting with the inertia image.** If the image under `r` of the kernel
-of the degree is finite, then for every `Φ` some nonzero power `r(Φ ^ d)` commutes with every
-`r(i)`, `i ∈ ker deg`. -/
+/-- *A power of $`r(\Phi)` commuting with the inertia image.* If the image under {name}`r` of the
+kernel of the degree is finite, then for every {lean}`Φ` some nonzero power $`r(\Phi^d)` commutes
+with every $`r(i)`, $`i \in \ker \deg`. -/
 theorem exists_zpow_commute_of_finite (D : WeilDeligneParameter E W V deg q)
     (hI : (D.r '' (deg.ker : Set W)).Finite) (Φ : W) :
     ∃ d : ℤ, d ≠ 0 ∧ ∀ i ∈ deg.ker, Commute (D.r (Φ ^ d)) (D.r i) := by
@@ -61,7 +64,7 @@ theorem exists_zpow_commute_of_finite (D : WeilDeligneParameter E W V deg q)
         congr 1
         group
 
-/-- If the degree of `Φ` generates the degree image, a nonzero power of `r(Φ)` centralizes
+/-- If the degree of {lean}`Φ` generates the degree image, a nonzero power of $`r(\Phi)` centralizes
 the entire Weil action when the inertia image is finite. -/
 theorem exists_zpow_commute_r_of_range_eq_zpowers (D : WeilDeligneParameter E W V deg q)
     (hI : (D.r '' (deg.ker : Set W)).Finite) {Φ : W}
@@ -80,9 +83,10 @@ theorem exists_zpow_commute_r_of_range_eq_zpowers (D : WeilDeligneParameter E W 
   rw [hw]
   exact ((Commute.zpow_zpow_self Φ d k).map D.r).mul_right (hcomm _ hi)
 
-/-- **Common powers in one degree.** If the inertia image is finite, two elements `w` and `w'` of
-the same degree act with a common nonzero power: `r(w) ^ n = r(w') ^ n` for some `n ≠ 0`. For two
-Frobenius lifts this compares their eigenvalues, which agree after raising to the `n`-th power. -/
+/-- *Common powers in one degree.* If the inertia image is finite, two elements {lean}`w` and
+{lean}`w'` of the same degree act with a common nonzero power: $`r(w)^n = r(w')^n` for some
+$`n \ne 0`. For two Frobenius lifts this compares their eigenvalues, which agree after raising to
+the $`n`-th power. -/
 theorem exists_pow_r_eq_pow_r_of_deg_eq (D : WeilDeligneParameter E W V deg q)
     (hI : (D.r '' (deg.ker : Set W)).Finite) {w w' : W} (h : deg w = deg w') :
     ∃ n : ℕ, n ≠ 0 ∧ D.r w ^ n = D.r w' ^ n := by
@@ -104,10 +108,10 @@ theorem exists_pow_r_eq_pow_r_of_deg_eq (D : WeilDeligneParameter E W V deg q)
         congr 1
         group
 
-/-- **Frobenius semisimplicity can be tested on one element.** Let the inertia image be finite, and
-let `Φ` be an element of nonzero degree; the degree of `Φ` may be zero only if all degrees are zero.
-In characteristic zero, a finite-dimensional parameter is Frobenius semisimple exactly when `r(Φ)`
-is semisimple. -/
+/-- *Frobenius semisimplicity can be tested on one element.* Let the inertia image be finite, and
+let {lean}`Φ` be an element of nonzero degree; the degree of {lean}`Φ` may be zero only if all
+degrees are zero. In characteristic zero, a finite-dimensional parameter is Frobenius semisimple
+exactly when $`r(\Phi)` is semisimple. -/
 theorem isFrobeniusSemisimple_iff_isSemisimple_r [CharZero E] [FiniteDimensional E V]
     (D : WeilDeligneParameter E W V deg q) (hI : (D.r '' (deg.ker : Set W)).Finite) {Φ : W}
     (hΦ : deg Φ = 1 → deg = 1) :

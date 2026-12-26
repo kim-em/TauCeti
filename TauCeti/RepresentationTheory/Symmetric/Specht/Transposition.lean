@@ -14,52 +14,58 @@ import TauCeti.GroupTheory.Perm.Partition
 import TauCeti.RepresentationTheory.Symmetric.Specht.Extremes
 import TauCeti.RepresentationTheory.Symmetric.Specht.MurnaghanNakayama
 import TauCeti.RepresentationTheory.Symmetric.Specht.StandardBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Specht characters at a transposition
 
-**Frobenius's formula** computes the value of the character `χ^λ` of the Specht module `S^λ` at a
-transposition `τ` of `Sₙ` from the contents `j - i` of the cells `(i, j)` of the Young diagram of
-`λ`:
+*Frobenius's formula* computes the value of the character $`\chi^\lambda` of the Specht module
+$`S^\lambda` at a transposition $`\tau` of $`S_n` from the contents $`j - i` of the cells $`(i, j)`
+of the Young diagram of $`\lambda`:
 
-`n (n - 1) · χ^λ(τ) = 2 · (∑_{(i, j) ∈ λ} (j - i)) · χ^λ(1)`
+$`n(n - 1) \cdot \chi^\lambda(\tau) = 2 \cdot \left(\sum_{(i, j) \in \lambda} (j - i)\right) \cdot \chi^\lambda(1)`
 
-(`TauCeti.mul_spechtChar_swap`).  For the shapes `(n)` and `(1ⁿ)` the contents are
-`0, 1, …, n - 1` and their negatives, matching the values `1` and `-1` of the trivial and the sign
-characters.  Through the central characters, the formula says that the sum of the `n (n - 1) / 2`
-transpositions in the group algebra acts on `S^λ` by the content sum of `λ`.  The ratios
-`χ^λ(τ) / χ^λ(1)` determine the Fourier coefficients of the random transposition measure on
-`Sₙ`, whose convergence to the uniform law Diaconis and Shahshahani analysed with this formula.
+({forward}`TauCeti.mul_spechtChar_swap`). For the shapes $`(n)` and $`(1^n)` the contents are
+$`0, 1, \ldots, n - 1` and their negatives, matching the values $`1` and $`-1` of the trivial and
+the sign characters. Through the central characters, the formula says that the sum of the
+$`n(n - 1) / 2` transpositions in the group algebra acts on $`S^\lambda` by the content sum of
+$`\lambda`. The ratios $`\chi^\lambda(\tau) / \chi^\lambda(1)` determine the Fourier coefficients of
+the random transposition measure on $`S_n`, whose convergence to the uniform law Diaconis and
+Shahshahani analysed with this formula.
 
 ## The route
 
-The proof is by induction on `n ≥ 2`.  For `n = 2` the shapes are `(2)` and `(1, 1)`, whose
-characters are the trivial and the sign characters.  For `n ≥ 3` a transposition fixes a point, so
-its cycle type has a part `1`, and the Murnaghan–Nakayama rule with that part
-(`TauCeti.spechtChar_eq_sum_rimHook`), whose rim hooks are the corners `c` of `λ`
-(`YoungDiagram.sum_isRimHook_ofPartition_eq_sum_corners`), gives
-`χ^λ(τ) = ∑_c χ^{λ ∖ c}(τ')` for a transposition `τ'` of `Sₙ₋₁`.  Removing a corner lowers the
-content sum by the content of the corner, so the induction hypothesis turns the right side into
-`2 / ((n - 1) (n - 2))` times `C(λ) ∑_c f^{λ ∖ c} - ∑_c content(c) f^{λ ∖ c}`, where `C(λ)` is the
-content sum and `f^λ = χ^λ(1)` the number of standard tableaux.  The first sum is `f^λ`
-(`TauCeti.standardCount_eq_sum_corners`) and the second is `2 C(λ) f^λ / n`
-(`TauCeti.card_mul_sum_cellContent_mul_standardCount_erase`, a consequence of the hook-length
-formula), which leaves `2 C(λ) f^λ / (n (n - 1))`.
+The proof is by induction on $`n \ge 2`. For $`n = 2` the shapes are $`(2)` and $`(1, 1)`, whose
+characters are the trivial and the sign characters. For $`n \ge 3` a transposition fixes a point, so
+its cycle type has a part $`1`, and the Murnaghan–Nakayama rule with that part
+({name}`TauCeti.spechtChar_eq_sum_rimHook`), whose rim hooks are the corners $`c` of $`\lambda`
+({name}`YoungDiagram.sum_isRimHook_ofPartition_eq_sum_corners`), gives
+$`\chi^\lambda(\tau) = \sum_c \chi^{\lambda \setminus c}(\tau')` for a transposition $`\tau'` of
+$`S_{n-1}`. Removing a corner lowers the content sum by the content of the corner, so the induction
+hypothesis turns the right side into $`2 / ((n - 1)(n - 2))` times
+$`C(\lambda) \sum_c f^{\lambda \setminus c} - \sum_c \operatorname{content}(c) f^{\lambda \setminus c}`,
+where $`C(\lambda)` is the content sum and $`f^\lambda = \chi^\lambda(1)` the number of standard
+tableaux. The first sum is $`f^\lambda` ({name}`TauCeti.standardCount_eq_sum_corners`) and the
+second is $`2 C(\lambda) f^\lambda / n`
+({name}`TauCeti.card_mul_sum_cellContent_mul_standardCount_erase`, a consequence of the hook-length
+formula), which leaves $`2 C(\lambda) f^\lambda / (n(n - 1))`.
 
 ## Main results
 
-* `TauCeti.mul_spechtChar_swap`: **Frobenius's formula** for the Specht characters at a
+* {forward}`TauCeti.mul_spechtChar_swap`: *Frobenius's formula* for the Specht characters at a
   transposition.
 
 ## References
 
-* G. Frobenius, *Über die Charaktere der symmetrischen Gruppe*, Sitzungsber. Preuss. Akad. Wiss.
+* G. Frobenius, _Über die Charaktere der symmetrischen Gruppe_, Sitzungsber. Preuss. Akad. Wiss.
   Berlin (1900), 516–534.
-* P. Diaconis and M. Shahshahani, *Generating a random permutation with random transpositions*,
+* P. Diaconis and M. Shahshahani, _Generating a random permutation with random transpositions_,
   Z. Wahrsch. Verw. Gebiete 57 (1981), 159–179.
-* L. Saloff-Coste, *Random walks on finite groups*, in H. Kesten (ed.), *Probability on discrete
+* L. Saloff-Coste, _Random walks on finite groups_, in H. Kesten (ed.), *Probability on discrete
   structures*, Encyclopaedia Math. Sci. 110, Springer, 2004, pp. 263–346, Section 9.2.
-* I. G. Macdonald, *Symmetric Functions and Hall Polynomials*, second edition, Chapter I,
+* I. G. Macdonald, _Symmetric Functions and Hall Polynomials_, second edition, Chapter I,
   Section 7, Example 7.
 -/
 
@@ -69,8 +75,8 @@ namespace TauCeti
 
 open Equiv Finset YoungDiagram
 
-/-- Frobenius's formula in `S₂`, where the shapes `(2)` and `(1, 1)` carry the trivial and the sign
-characters, of contents `0, 1` and `0, -1`. -/
+/-- Frobenius's formula in $`S_2`, where the shapes $`(2)` and $`(1, 1)` carry the trivial and the
+sign characters, of contents $`0, 1` and $`0, -1`. -/
 private theorem mul_spechtChar_swap_two (μ : Nat.Partition 2) {i j : Fin 2} (hij : i ≠ j) :
     (2 : ℤ) * (2 - 1) * spechtChar μ (swap i j)
       = 2 * (∑ c ∈ (ofPartition μ).cells, cellContent c) * standardCount (ofPartition μ) := by
@@ -94,7 +100,7 @@ private theorem mul_spechtChar_swap_two (μ : Nat.Partition 2) {i j : Fin 2} (hi
     rw [hC]
     simp [finrank_spechtModule_ones, Perm.sign_swap hij]
 
-/-- The induction step of Frobenius's formula, from `Sₘ` to `Sₘ₊₁` for `m ≥ 2`. -/
+/-- The induction step of Frobenius's formula, from $`S_m` to $`S_{m+1}` for $`m \ge 2`. -/
 private theorem mul_spechtChar_swap_succ {m : ℕ} (hm : 2 ≤ m)
     (ih : ∀ (μ : m.Partition) (i j : Fin m), i ≠ j →
       (m : ℤ) * (m - 1) * spechtChar μ (swap i j)
@@ -145,14 +151,14 @@ private theorem mul_spechtChar_swap_succ {m : ℕ} (hm : 2 ≤ m)
   push_cast at hcont ⊢
   linear_combination ((m : ℤ) + 1) * hsum - 2 * hcont - 2 * C * ((m : ℤ) + 1) * hf
 
-/-- **Frobenius's formula for the Specht characters at a transposition.**  For a partition `μ` of
-`n` and a transposition `(i j)` of `Sₙ`,
+/-- *Frobenius's formula for the Specht characters at a transposition.* For a partition {lean}`μ` of
+{lean}`n` and a transposition $`(i\ j)` of $`S_n`,
 
-`n (n - 1) · χ^μ((i j)) = 2 · (∑_{(r, c) ∈ μ} (c - r)) · χ^μ(1)`,
+$`n (n - 1) \cdot \chi^{\mu}((i j)) = 2 \cdot (\sum_{(r, c) \in \mu} (c - r)) \cdot \chi^{\mu}(1)`,
 
-the sum running over the cells of the Young diagram of `μ`, with `c - r` the content of the cell
-in row `r` and column `c` (`YoungDiagram.cellContent`).  The degree `χ^μ(1)` is the number of
-standard Young tableaux of shape `μ`. -/
+the sum running over the cells of the Young diagram of {lean}`μ`, with $`c - r` the content of the
+cell in row $`r` and column $`c` ({name}`YoungDiagram.cellContent`). The degree $`\chi^{\mu}(1)` is
+the number of standard Young tableaux of shape {lean}`μ`. -/
 theorem mul_spechtChar_swap {n : ℕ} (μ : n.Partition) {i j : Fin n} (hij : i ≠ j) :
     (n : ℤ) * (n - 1) * spechtChar μ (swap i j)
       = 2 * (∑ c ∈ (ofPartition μ).cells, cellContent c) * spechtChar μ 1 := by

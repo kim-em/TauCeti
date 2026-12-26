@@ -17,78 +17,88 @@ import TauCeti.LinearAlgebra.RootSystem.Basic
 import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgebra.BaseChange
 import TauCeti.RepresentationTheory.SymmetricAlgebra.Weyl.Molien
 import TauCeti.RingTheory.Polynomial.Roots
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Coxeter number and the exponents of a Weyl group
 
-Let `b` be a base of a finite irreducible reduced crystallographic root system of rank `r`, on a
-finite-dimensional space over a field `K` of characteristic zero. Let `c` be a Coxeter element, a
-product of the `r` simple reflections in some order, and let `h` be its order, the **Coxeter
-number**. This file proves:
+Let $`b` be a base of a finite irreducible reduced crystallographic root system of rank $`r`, on a
+finite-dimensional space over a field $`K` of characteristic zero. Let $`c` be a Coxeter element, a
+product of the $`r` simple reflections in some order, and let $`h` be its order, the *Coxeter
+number*. This file proves:
 
-* the number of roots is `|Φ| = r h`, equivalently `|Φ⁺| = r h / 2`, here over an algebraically
-  closed field containing `ℝ`;
-* the multiset of basic-invariant exponents `dᵢ - 1` equals `(classifiedDynkinType b).exponents`,
-  and the multiset of invariant degrees `dᵢ` equals `(classifiedDynkinType b).degrees`;
-* every exponent `dᵢ - 1`, for the degrees `dᵢ` of a homogeneous basic invariant system, is less
-  than `h`;
-* every `a < h` coprime to `h` is an exponent.
+* the number of roots is $`|\Phi| = r h`, equivalently $`|\Phi^+| = r h / 2`, here over an
+  algebraically closed field containing $`\mathbb{R}`;
+* the multiset of basic-invariant exponents $`d_i - 1` equals the list
+  {name}`TauCeti.DynkinType.exponents` of the Dynkin type {name}`TauCeti.classifiedDynkinType` of
+  $`b`, and the multiset of invariant degrees $`d_i` equals its list
+  {name}`TauCeti.DynkinType.degrees`;
+* every exponent $`d_i - 1`, for the degrees $`d_i` of a homogeneous basic invariant system, is less
+  than $`h`;
+* every $`a < h` coprime to $`h` is an exponent.
 
-With the computation of the eigenvalues of the bipartite Coxeter element at a regular
-eigenvector (`RootPairing.exists_isPrimitiveRoot_charpoly_bipartiteCoxeterElement_eq_prod`), the
-exponents are first identified over an algebraically closed field `K` containing `ℝ`, such as `ℂ`:
-the eigenvalues of `c` are `ζ ^ eᵢ` for a primitive `h`-th root of unity `ζ`, with exponents
-`1 ≤ eᵢ < h` (the lower bound is `RootPairing.two_le_of_injective_aeval_weylGroupRootRep_dual`).
-Comparing this rational characteristic polynomial with the Coxeter-matrix factorization from
-`TauCeti.Coxeter.map_charpoly_coxeterElement_eq_prod` then identifies the basic-invariant exponents
-and degrees with the Dynkin-type lists `exponents` and `degrees`.
+With the computation of the eigenvalues of the bipartite Coxeter element at a regular eigenvector
+({name}`RootPairing.exists_isPrimitiveRoot_charpoly_bipartiteCoxeterElement_eq_prod`), the exponents
+are first identified over an algebraically closed field $`K` containing $`\mathbb{R}`, such as
+$`\mathbb{C}`: the eigenvalues of $`c` are $`\zeta^e_i` for a primitive $`h`-th root of unity
+$`\zeta`, with exponents $`1 \le e_i < h` (the lower bound is
+{name}`RootPairing.two_le_of_injective_aeval_weylGroupRootRep_dual`). Comparing this rational
+characteristic polynomial with the Coxeter-matrix factorization from
+{name}`TauCeti.Coxeter.map_charpoly_coxeterElement_eq_prod` then identifies the basic-invariant
+exponents and degrees with the Dynkin-type lists {name}`TauCeti.DynkinType.exponents` and
+{name}`TauCeti.DynkinType.degrees`.
 
 Over an arbitrary field of characteristic zero, the degrees are those of the pinned model of the
-same Dynkin type over `ℂ` (`TauCeti.DynkinType.rootSystemBaseChange`), since root systems whose
-bases have the same Cartan matrix have the same degrees
-(`RootPairing.map_univ_eq_of_cartanMatrix_eq`, from Molien's formula). The coprime statement
+same Dynkin type over $`\mathbb{C}` ({name}`TauCeti.DynkinType.rootSystemBaseChange`), since root
+systems whose bases have the same Cartan matrix have the same degrees
+({name}`RootPairing.map_univ_eq_of_cartanMatrix_eq`, from Molien's formula). The coprime statement
 then follows from the corresponding property of the exponent lists
-(`TauCeti.DynkinType.mem_exponents_of_coprime`), as the order of a Coxeter element is the Coxeter
-number of the classified type over any such field
-(`RootPairing.Base.orderOf_wordProd_eq_coxeterNumber_classifiedDynkinType`).
+({name}`TauCeti.DynkinType.mem_exponents_of_coprime`), as the order of a Coxeter element is the
+Coxeter number of the classified type over any such field
+({name}`RootPairing.Base.orderOf_wordProd_eq_coxeterNumber_classifiedDynkinType`).
 
 ## The argument over an algebraically closed field
 
-The bipartite Coxeter element `c` has a regular eigenvector for a primitive `h`-th root of unity
-`ζ`, and since its characteristic polynomial is rational, the eigenvalue computation there holds
-with `ζ` replaced by any primitive `h`-th root of unity
-(`RootPairing.charpoly_weylGroupRootRep_of_isRegularWeight_of_isPrimitiveRoot`). Using `ζ` and
-`ζ⁻¹` shows that the exponents `eᵢ` modulo `h` are stable under `e ↦ -e`, with multiplicity.
-None of them is `0` modulo `h`, as `1` is not an eigenvalue of `c`, so they pair off and
-`2 ∑ᵢ (eᵢ % h) = r h`. On the other hand `∑ᵢ eᵢ = |Φ⁺|`
-(`RootPairing.sum_sub_one_eq_ncard_posRoots_of_bijective_aeval_weylGroupRootRep_dual`) and every
-`⟨c⟩`-orbit of roots meets the inversion set of `c`, which has `r` elements, within `h` steps,
-so `2 |Φ⁺| = |Φ| ≤ r h` (`TauCeti.natCard_le_orderOf_wordProd_mul_length`). As `eᵢ % h ≤ eᵢ`,
-all these inequalities are equalities: `|Φ| = r h` and `eᵢ % h = eᵢ`. Since all Coxeter elements
+The bipartite Coxeter element $`c` has a regular eigenvector for a primitive $`h`-th root of unity
+$`\zeta`, and since its characteristic polynomial is rational, the eigenvalue computation there
+holds with $`\zeta` replaced by any primitive $`h`-th root of unity
+({name}`RootPairing.charpoly_weylGroupRootRep_of_isRegularWeight_of_isPrimitiveRoot`). Using
+$`\zeta` and $`\zeta^{-1}` shows that the exponents $`e_i` modulo $`h` are stable under
+$`e \mapsto -e`, with multiplicity. None of them is $`0` modulo $`h`, as $`1` is not an eigenvalue
+of $`c`, so they pair off and $`2 \sum_i (e_i \bmod h) = r h`. On the other hand
+$`\sum_i e_i = |\Phi^+|`
+({name}`RootPairing.sum_sub_one_eq_ncard_posRoots_of_bijective_aeval_weylGroupRootRep_dual`) and
+every $`\langle c\rangle`-orbit of roots meets the inversion set of $`c`, which has $`r` elements,
+within $`h` steps, so $`2 |\Phi^+| = |\Phi| \le r h`
+({name}`TauCeti.natCard_le_orderOf_wordProd_mul_length`). As $`e_i \bmod h \le e_i`, all these
+inequalities are equalities: $`|\Phi| = r h` and $`e_i \bmod h = e_i`. Since all Coxeter elements
 are conjugate, the results hold for every Coxeter element.
 
 ## Main results
 
-* `RootPairing.natCard_eq_finrank_mul_orderOf_wordProd`: the number of roots is the rank times the
-  order of any Coxeter element.
-* `RootPairing.map_sub_one_eq_exponents_classifiedDynkinType`: the multiset of exponents `dᵢ - 1`
-  of any homogeneous basic invariant system equals
-  `Multiset.ofList (classifiedDynkinType b).exponents`.
-* `RootPairing.map_eq_degrees_classifiedDynkinType`: the multiset of degrees `dᵢ` of any
-  homogeneous basic invariant system equals `Multiset.ofList (classifiedDynkinType b).degrees`.
-* `RootPairing.degree_sub_one_lt_orderOf_wordProd`: every exponent `dᵢ - 1` of a homogeneous basic
-  invariant system is less than the order of any Coxeter element.
-* `RootPairing.exists_degree_eq_of_coprime`: every `a` less than and coprime to the order of a
-  Coxeter element is an exponent.
+* {forward}`RootPairing.natCard_eq_finrank_mul_orderOf_wordProd`: the number of roots is the rank
+  times the order of any Coxeter element.
+* {forward}`RootPairing.map_sub_one_eq_exponents_classifiedDynkinType`: the multiset of exponents
+  $`d_i - 1` of any homogeneous basic invariant system equals, as a multiset, the list
+  {name}`TauCeti.DynkinType.exponents` of {name}`TauCeti.classifiedDynkinType` of $`b`.
+* {forward}`RootPairing.map_eq_degrees_classifiedDynkinType`: the multiset of degrees $`d_i` of any
+  homogeneous basic invariant system equals, as a multiset, the list
+  {name}`TauCeti.DynkinType.degrees` of {name}`TauCeti.classifiedDynkinType` of $`b`.
+* {forward}`RootPairing.degree_sub_one_lt_orderOf_wordProd`: every exponent $`d_i - 1` of a
+  homogeneous basic invariant system is less than the order of any Coxeter element.
+* {forward}`RootPairing.exists_degree_eq_of_coprime`: every $`a` less than and coprime to the order
+  of a Coxeter element is an exponent.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Ch. V, §6, no. 2.
-* J. E. Humphreys, *Reflection Groups and Coxeter Groups*, Cambridge University Press (1990),
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Ch. V, §6, no. 2.
+* J. E. Humphreys, _Reflection Groups and Coxeter Groups_, Cambridge University Press (1990),
   §§3.18–3.20.
-* R. Steinberg, *Finite reflection groups*, Trans. Amer. Math. Soc. **91** (1959), 493–504,
+* R. Steinberg, _Finite reflection groups_, Trans. Amer. Math. Soc. *91* (1959), 493–504,
   Corollary 4.3.
-* T. A. Springer, *Regular elements of finite reflection groups*, Invent. Math. **25** (1974),
+* T. A. Springer, _Regular elements of finite reflection groups_, Invent. Math. *25* (1974),
   159–198, §4.
 -/
 
@@ -105,7 +115,8 @@ variable {ι K M N κ : Type*} [Field K] [CharZero K] [Algebra ℝ K] [IsAlgClos
   (P : RootPairing ι K M N) [Finite ι] [Nonempty ι] [P.IsCrystallographic] [P.IsReduced]
   [P.IsIrreducible]
 
-/-- The two results of this file for the bipartite Coxeter element: `|Φ| = r h` and `eᵢ < h`. -/
+/-- The two results of this file for the bipartite Coxeter element: $`|\Phi| = r h` and $`e_i < h`.
+-/
 private theorem natCard_eq_and_degree_sub_one_lt_orderOf_bipartiteCoxeterElement
     [FiniteDimensional K M] [Finite κ]
     (b : P.Base) (c : (coxeterMatrixOfBase P b).graph.Coloring Bool)
@@ -160,11 +171,11 @@ private theorem natCard_eq_and_degree_sub_one_lt_orderOf_bipartiteCoxeterElement
   rw [← this]
   exact Nat.mod_lt _ (orderOf_pos g)
 
-/-- **The Coxeter number is the number of roots divided by the rank.** For a base of a finite
+/-- *The Coxeter number is the number of roots divided by the rank.* For a base of a finite
 irreducible reduced crystallographic root system over an algebraically closed field containing
-`ℝ`, the number of roots is the rank `r` times the order `h`
+$`\mathbb{R}`, the number of roots is the rank $`r` times the order $`h`
 of any Coxeter element, a product of all the simple reflections, each exactly once. Equivalently
-(`TauCeti.two_mul_ncard_posRoots`), there are `r h / 2` positive roots. -/
+({name}`TauCeti.two_mul_ncard_posRoots`), there are $`r h / 2` positive roots. -/
 theorem natCard_eq_finrank_mul_orderOf_wordProd (b : P.Base) {l : List b.support}
     (hl : l.Nodup) (hl' : ∀ i, i ∈ l) :
     Nat.card ι = Module.finrank K M * orderOf (wordProd P b l) := by
@@ -176,7 +187,7 @@ theorem natCard_eq_finrank_mul_orderOf_wordProd (b : P.Base) {l : List b.support
   exact (P.natCard_eq_and_degree_sub_one_lt_orderOf_bipartiteCoxeterElement b c hd hbij).1
 
 /-- The exponents of a basic invariant system are those of the classified Dynkin type, over an
-algebraically closed field containing `ℝ`. -/
+algebraically closed field containing $`\mathbb{R}`. -/
 private theorem map_sub_one_eq_exponents_classifiedDynkinType_of_isAlgClosed [Fintype κ]
     (b : P.Base)
     {f : κ → P.weylGroupRootRep.dual.symmetricAlgebraInvariants} {d : κ → ℕ}
@@ -242,11 +253,11 @@ variable {ι K M N κ : Type*} [Field K] [CharZero K] [AddCommGroup M] [Module K
   [AddCommGroup N] [Module K N] (P : RootPairing ι K M N) [Finite ι] [Nonempty ι]
   [P.IsCrystallographic] [P.IsReduced] [P.IsIrreducible]
 
-/-- **The basic-invariant exponents of `Sym(M*)^W` equal the exponents of the classified Dynkin
-type.** For any base `b` of a finite irreducible reduced crystallographic root system over a field
-of characteristic zero, and any finite homogeneous basic invariant system of `Sym(M*)^W` with
-degrees `d`, the multiset of exponents `d k - 1` equals
-`Multiset.ofList (classifiedDynkinType b).exponents`. -/
+/-- *The basic-invariant exponents of $`\operatorname{Sym}(M^*)^W` equal the exponents of the
+classified Dynkin type.* For any base {lean}`b` of a finite irreducible reduced crystallographic
+root system over a field of characteristic zero, and any finite homogeneous basic invariant system
+of $`\operatorname{Sym}(M^*)^W` with degrees {lean}`d`, the multiset of exponents $`d(k) - 1` equals
+{lean}`Multiset.ofList (classifiedDynkinType b).exponents`. -/
 theorem map_sub_one_eq_exponents_classifiedDynkinType [Fintype κ] (b : P.Base)
     {f : κ → P.weylGroupRootRep.dual.symmetricAlgebraInvariants} {d : κ → ℕ}
     (hf : ∀ k, (f k : SymmetricAlgebra K (Module.Dual K M)) ∈
@@ -271,11 +282,11 @@ theorem map_sub_one_eq_exponents_classifiedDynkinType [Fintype κ] (b : P.Base)
   rw [← hexp]
   simpa only [Multiset.map_map, Function.comp_def] using congrArg (Multiset.map (· - 1)) hdeg
 
-/-- **The basic invariant degrees of `Sym(M*)^W` equal the fundamental degrees of the classified
-Dynkin type.** For any base `b` of a finite irreducible reduced crystallographic root system over
-a field of characteristic zero, and any finite homogeneous basic invariant system of
-`Sym(M*)^W` with degrees `d`, the multiset of degrees `d k` equals
-`Multiset.ofList (classifiedDynkinType b).degrees`. -/
+/-- *The basic invariant degrees of $`\operatorname{Sym}(M^*)^W` equal the fundamental degrees of
+the classified Dynkin type.* For any base {lean}`b` of a finite irreducible reduced crystallographic
+root system over a field of characteristic zero, and any finite homogeneous basic invariant system
+of $`\operatorname{Sym}(M^*)^W` with degrees {lean}`d`, the multiset of degrees $`d(k)` equals
+{lean}`Multiset.ofList (classifiedDynkinType b).degrees`. -/
 theorem map_eq_degrees_classifiedDynkinType [Fintype κ] (b : P.Base)
     {f : κ → P.weylGroupRootRep.dual.symmetricAlgebraInvariants} {d : κ → ℕ}
     (hf : ∀ k, (f k : SymmetricAlgebra K (Module.Dual K M)) ∈
@@ -291,10 +302,10 @@ theorem map_eq_degrees_classifiedDynkinType [Fintype κ] (b : P.Base)
   dsimp only [Function.comp_apply]
   omega
 
-/-- **The exponents are less than the Coxeter number.** For a base of a finite irreducible reduced
-crystallographic root system over a field of characteristic zero, every exponent `d k - 1` of a
-finite homogeneous basic invariant system of `Sym(M*)^W` is less than the order of any Coxeter
-element. -/
+/-- *The exponents are less than the Coxeter number.* For a base of a finite irreducible reduced
+crystallographic root system over a field of characteristic zero, every exponent {lean}`d k - 1` of
+a finite homogeneous basic invariant system of $`\operatorname{Sym}(M^*)^W` is less than the order
+of any Coxeter element. -/
 theorem degree_sub_one_lt_orderOf_wordProd [Finite κ] (b : P.Base) {l : List b.support}
     (hl : l.Nodup) (hl' : ∀ i, i ∈ l)
     {f : κ → P.weylGroupRootRep.dual.symmetricAlgebraInvariants} {d : κ → ℕ}
@@ -308,11 +319,11 @@ theorem degree_sub_one_lt_orderOf_wordProd [Finite κ] (b : P.Base) {l : List b.
   rw [← Multiset.mem_coe, ← P.map_sub_one_eq_exponents_classifiedDynkinType b hf hbij]
   exact Multiset.mem_map_of_mem _ (Finset.mem_univ_val k)
 
-/-- **The coprime exponents.** For a base of a finite irreducible reduced crystallographic root
-system over a field of characteristic zero, let `h` be the order of a Coxeter element, a product
-of all the simple reflections, each exactly once. Every `a < h` coprime to `h` is an exponent:
-`a + 1` is the degree of some member of any finite homogeneous basic invariant system of
-`Sym(M*)^W`. -/
+/-- *The coprime exponents.* For a base of a finite irreducible reduced crystallographic root
+system over a field of characteristic zero, let $`h` be the order of a Coxeter element, a product
+of all the simple reflections, each exactly once. Every $`a < h` coprime to $`h` is an exponent:
+$`a + 1` is the degree of some member of any finite homogeneous basic invariant system of
+$`\operatorname{Sym}(M^*)^W`. -/
 theorem exists_degree_eq_of_coprime [Finite κ] (b : P.Base) {l : List b.support}
     (hl : l.Nodup) (hl' : ∀ i, i ∈ l)
     {f : κ → P.weylGroupRootRep.dual.symmetricAlgebraInvariants} {d : κ → ℕ}

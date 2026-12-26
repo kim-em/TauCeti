@@ -13,49 +13,55 @@ import Mathlib.RingTheory.AdicCompletion.Noetherian
 import Mathlib.RingTheory.FiniteLength
 import TauCeti.RingTheory.Ideal.KrullIntersection
 import TauCeti.RingTheory.Length
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chevalley's lemma
 
-Let `R` be a Noetherian local ring with maximal ideal `𝔪` and let `M` be a finite `R`-module that
-is precomplete for the `𝔪`-adic topology, for instance a finite module over a complete Noetherian
-local ring. *Chevalley's lemma* says that a decreasing sequence of submodules `N₀ ⊇ N₁ ⊇ ⋯` of `M`
-with zero intersection is eventually contained in every `𝔪 ^ q M`. Equivalently, on `M` every
-decreasing sequence of submodules with zero intersection defines a topology at least as fine as the
-`𝔪`-adic one: each truncation `M ⧸ 𝔪 ^ q M` is a quotient of some `M ⧸ Nₙ`.
+Let $`R` be a Noetherian local ring with maximal ideal $`\mathfrak{m}` and let $`M` be a finite
+$`R`-module that is precomplete for the $`\mathfrak{m}`-adic topology, for instance a finite module
+over a complete Noetherian local ring. _Chevalley's lemma_ says that a decreasing sequence of
+submodules $`N_0 \supseteq N_1 \supseteq \cdots` of $`M` with zero intersection is eventually
+contained in every $`\mathfrak{m}^q M`. Equivalently, on $`M` every decreasing sequence of
+submodules with zero intersection defines a topology at least as fine as the $`\mathfrak{m}`-adic
+one: each truncation $`M / \mathfrak{m}^q M` is a quotient of some $`M / N_n`.
 
-The lemma is proved here in its general form, for an arbitrary family `(N i)` of submodules: for
-every `q`, a finite intersection of the `N i` lies in `(⨅ i, N i) ⊔ 𝔪 ^ q M`. When the family is
-directed downwards, as a decreasing sequence is, a single member of it does. Applied to the
-pullbacks of the powers of the maximal ideals along a family of maps `fᵢ : R → Sᵢ` of local rings
-whose kernels have zero intersection, with `R` complete Noetherian and each `Sᵢ` separated, it says
-that every power of `𝔪_R` contains finitely many such pullbacks; for a single injective map `f`,
-it contains the pullback of some power of `𝔪_S`.
+The lemma is proved here in its general form, for an arbitrary family $`(N(i))` of submodules: for
+every $`q`, a finite intersection of the $`N(i)` lies in
+$`\left(\inf_i N(i)\right) \sqcup \mathfrak{m}^q M`. When the family is directed downwards, as a
+decreasing sequence is, a single member of it does. Applied to the pullbacks of the powers of the
+maximal ideals along a family of maps $`f_i : R \to S_i` of local rings whose kernels have zero
+intersection, with $`R` complete Noetherian and each $`S_i` separated, it says that every power of
+$`\mathfrak{m}_R` contains finitely many such pullbacks; for a single injective map $`f`, it
+contains the pullback of some power of $`\mathfrak{m}_S`.
 
-The proof works one truncation at a time. Modulo `𝔪 ^ (r + 1) M`, which has finite length, the
-images of the finite intersections have a smallest member. These smallest members are compatible
-as `r` grows, so an element of the one at level `q` lifts to a compatible sequence of elements of
+The proof works one truncation at a time. Modulo $`\mathfrak{m}^{r + 1} M`, which has finite length,
+the images of the finite intersections have a smallest member. These smallest members are compatible
+as $`r` grows, so an element of the one at level $`q` lifts to a compatible sequence of elements of
 the smallest members at all higher levels. By precompleteness the sequence has a limit, which lies
-in every `N i`, since submodules of a finite module over a Noetherian local ring are closed by
+in every $`N(i)`, since submodules of a finite module over a Noetherian local ring are closed by
 Krull's intersection theorem.
 
 ## Main results
 
-* `TauCeti.exists_finset_biInf_le_iInf_sup_pow_smul_top`: **Chevalley's lemma** for an arbitrary
-  family of submodules.
-* `Directed.exists_le_iInf_sup_pow_smul_top`: the same for a family directed downwards, such as a
-  decreasing sequence, where a single member of the family suffices.
-* `TauCeti.exists_finset_biInf_comap_pow_le_pow`: for a family of ring homomorphisms
-  `fᵢ : R →+* Sᵢ` to separated local rings whose kernels have zero intersection, with `R`
-  complete, every power of `𝔪_R` contains finitely many pullbacks of powers of the `𝔪_{Sᵢ}`.
-* `TauCeti.exists_comap_pow_le_pow_of_injective`: for an injective ring homomorphism `f : R →+* S`
-  to a separated local ring, with `R` complete, every power of `𝔪_R` contains the pullback of a
-  power of `𝔪_S`.
+* {forward}`TauCeti.exists_finset_biInf_le_iInf_sup_pow_smul_top`: *Chevalley's lemma* for an
+  arbitrary family of submodules.
+* {forward}`Directed.exists_le_iInf_sup_pow_smul_top`: the same for a family directed downwards,
+  such as a decreasing sequence, where a single member of the family suffices.
+* {forward}`TauCeti.exists_finset_biInf_comap_pow_le_pow`: for a family of ring homomorphisms
+  $`f_i \colon R \to_{+*} S_i` to separated local rings whose kernels have zero intersection,
+  with $`R` complete, every power of $`\mathfrak{m}_R` contains finitely many pullbacks of powers
+  of the $`\mathfrak{m}_{S_i}`.
+* {forward}`TauCeti.exists_comap_pow_le_pow_of_injective`: for an injective ring homomorphism
+  $`f \colon R \to_{+*} S` to a separated local ring, with $`R` complete, every power of
+  $`\mathfrak{m}_R` contains the pullback of a power of $`\mathfrak{m}_S`.
 
 ## References
 
-* C. Chevalley, *On the theory of local rings*, Ann. of Math. 44 (1943), Lemma 7.
-* H. Matsumura, *Commutative ring theory*, Exercise 8.7.
+* C. Chevalley, _On the theory of local rings_, Ann. of Math. 44 (1943), Lemma 7.
+* H. Matsumura, _Commutative ring theory_, Exercise 8.7.
 * [Stacks Project, Lemma 90.4.7 (06GZ)](https://stacks.math.columbia.edu/tag/06GZ)
 -/
 
@@ -68,8 +74,8 @@ namespace TauCeti
 variable {R : Type*} [CommRing R] [IsNoetherianRing R] [IsLocalRing R]
   {M : Type*} [AddCommGroup M] [Module R M] [Module.Finite R M]
 
-/-- Modulo `𝔪 ^ (r + 1) M` the images of the finite intersections of a family of submodules have
-a smallest member, since `M ⧸ 𝔪 ^ (r + 1) M` has finite length. -/
+/-- Modulo $`\mathfrak{m}^{r + 1} M` the images of the finite intersections of a family of
+submodules have a smallest member, since $`M / \mathfrak{m}^{r + 1} M` has finite length. -/
 private theorem exists_finset_biInf_sup_le {ι : Type*} (F : ι → Submodule R M) (r : ℕ) :
     ∃ s₀ : Finset ι, ∀ s : Finset ι,
       (⨅ i ∈ s₀, F i) ⊔ maximalIdeal R ^ (r + 1) • (⊤ : Submodule R M) ≤
@@ -94,10 +100,11 @@ private theorem exists_finset_biInf_sup_le {ι : Type*} (F : ι → Submodule R 
   have := Submodule.comap_mono (f := N.mkQ) hle
   simpa only [φ, Submodule.comap_map_mkQ, sup_comm] using this
 
-/-- **Chevalley's lemma.** Let `M` be a finite module over a Noetherian local ring `R`, precomplete
-for the `𝔪`-adic topology. For every family of submodules `F i` of `M` and every `q`, some finite
-intersection of the `F i` lies in `(⨅ i, F i) ⊔ 𝔪 ^ q M`. In particular, if the `F i` have zero
-intersection, then some finite intersection of them lies in `𝔪 ^ q M`. -/
+/-- *Chevalley's lemma.* Let {lean}`M` be a finite module over a Noetherian local ring {lean}`R`,
+precomplete for the $`\mathfrak{m}`-adic topology. For every family of submodules $`F(i)` of
+{lean}`M` and every {lean}`q`, some finite intersection of the $`F(i)` lies in
+$`\left(\inf_i F(i)\right) \sqcup \mathfrak{m}^q M`. In particular, if the $`F(i)` have zero
+intersection, then some finite intersection of them lies in $`\mathfrak{m}^q M`. -/
 theorem exists_finset_biInf_le_iInf_sup_pow_smul_top [IsPrecomplete (maximalIdeal R) M]
     {ι : Type*} (F : ι → Submodule R M) (q : ℕ) :
     ∃ s : Finset ι, ⨅ i ∈ s, F i ≤ (⨅ i, F i) ⊔ maximalIdeal R ^ q • (⊤ : Submodule R M) := by
@@ -153,10 +160,12 @@ theorem exists_finset_biInf_le_iInf_sup_pow_smul_top [IsPrecomplete (maximalIdea
 end TauCeti
 
 open TauCeti in
-/-- **Chevalley's lemma** for a family directed downwards, such as a decreasing sequence. Let `M` be
-a finite module over a Noetherian local ring `R`, precomplete for the `𝔪`-adic topology, and let
-`F` be a nonempty family of submodules of `M` directed downwards. For every `q`, some `F i` lies
-in `(⨅ i, F i) ⊔ 𝔪 ^ q M`; if the `F i` have zero intersection, some `F i` lies in `𝔪 ^ q M`. -/
+/-- *Chevalley's lemma* for a family directed downwards, such as a decreasing sequence. Let
+{lean}`M` be a finite module over a Noetherian local ring {lean}`R`, precomplete for the
+$`\mathfrak{m}`-adic topology, and let {lean}`F` be a nonempty family of submodules of {lean}`M`
+directed downwards. For every {lean}`q`, some $`F(i)` lies in
+$`\left(\inf_i F(i)\right) \sqcup \mathfrak{m}^q M`; if the $`F(i)` have zero intersection, some
+$`F(i)` lies in $`\mathfrak{m}^q M`. -/
 theorem Directed.exists_le_iInf_sup_pow_smul_top {R : Type*} [CommRing R] [IsNoetherianRing R]
     [IsLocalRing R] {M : Type*} [AddCommGroup M] [Module R M] [Module.Finite R M]
     [IsPrecomplete (maximalIdeal R) M] {ι : Type*} [Nonempty ι] {F : ι → Submodule R M}
@@ -168,11 +177,11 @@ theorem Directed.exists_le_iInf_sup_pow_smul_top {R : Type*} [CommRing R] [IsNoe
 
 namespace TauCeti
 
-/-- Let `fᵢ : R →+* Sᵢ` be ring homomorphisms from a complete Noetherian local ring to local rings
-that are separated for their maximal-ideal-adic topologies, such as Noetherian local rings, and
-suppose that the kernels of the `fᵢ` have zero intersection. Then every power of the maximal ideal
-of `R` contains the intersection of finitely many pullbacks of powers of the maximal ideals of the
-`Sᵢ`. This is Chevalley's lemma applied to all these pullbacks. -/
+/-- Let $`f_i` from $`R` to $`S_i` be ring homomorphisms from a complete Noetherian local ring to
+local rings that are separated for their maximal-ideal-adic topologies, such as Noetherian local
+rings, and suppose that the kernels of the $`f_i` have zero intersection. Then every power of the
+maximal ideal of {lean}`R` contains the intersection of finitely many pullbacks of powers of the
+maximal ideals of the $`S_i`. This is Chevalley's lemma applied to all these pullbacks. -/
 theorem exists_finset_biInf_comap_pow_le_pow {R : Type*} [CommRing R] [IsNoetherianRing R]
     [IsLocalRing R] [IsPrecomplete (maximalIdeal R) R] {ι : Type*} {S : ι → Type*}
     [∀ i, CommRing (S i)] [∀ i, IsLocalRing (S i)] [∀ i, IsHausdorff (maximalIdeal (S i)) (S i)]
@@ -190,10 +199,10 @@ theorem exists_finset_biInf_comap_pow_le_pow {R : Type*} [CommRing R] [IsNoether
   refine ⟨s, hs.trans ?_⟩
   rw [hbot, bot_sup_eq, smul_eq_mul, Ideal.mul_top]
 
-/-- Let `f : R →+* S` be an injective ring homomorphism from a complete Noetherian local ring to a
-local ring `S` that is separated for its maximal-ideal-adic topology, such as a Noetherian local
-ring. Then every power of the maximal ideal of `R` contains the pullback of some
-power of the maximal ideal of `S`. -/
+/-- Let {lean}`f : R →+* S` be an injective ring homomorphism from a complete Noetherian local ring
+to a local ring {lean}`S` that is separated for its maximal-ideal-adic topology, such as a
+Noetherian local ring. Then every power of the maximal ideal of {lean}`R` contains the pullback of
+some power of the maximal ideal of {lean}`S`. -/
 theorem exists_comap_pow_le_pow_of_injective {R S : Type*} [CommRing R] [IsNoetherianRing R]
     [IsLocalRing R] [IsPrecomplete (maximalIdeal R) R] [CommRing S] [IsLocalRing S]
     [IsHausdorff (maximalIdeal S) S] {f : R →+* S} (hf : Function.Injective f) (q : ℕ) :

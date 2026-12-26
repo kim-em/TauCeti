@@ -13,62 +13,71 @@ public import Mathlib.CategoryTheory.Preadditive.Injective.Preserves
 public import Mathlib.RingTheory.Flat.CategoryTheory
 public import TauCeti.RingTheory.Almost.Hom
 public import TauCeti.RingTheory.Almost.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Almost elements and the left adjoint of almostification
 
-Let `S = (V, m)` be a basic setup and `m~ = m ⊗[V] m`. The almostification functor
-`M ↦ M^a` from `V`-modules to almost `V`-modules has a right adjoint, the functor of
-*almost elements* `M ↦ M_* = Hom(V^a, M)`, and a left adjoint `M ↦ M_! = m~ ⊗[V] M_*`. Both
-adjoints are fully faithful, so the category of almost modules is at once a reflective and a
-coreflective subcategory of `ModuleCat V`. The left adjoint is moreover exact, since `m~` is
-flat.
+Let $`S = (V, m)` be a basic setup and $`\tilde{m} = m \otimes_V m`. The almostification functor
+$`M \mapsto M^a` from $`V`-modules to almost $`V`-modules has a right adjoint, the functor of
+_almost elements_ $`M \mapsto M_* = \operatorname{Hom}(V^a, M)`, and a left adjoint
+$`M \mapsto M_! = \tilde{m} \otimes_V M_*`. Both adjoints are fully faithful, so the category of
+almost modules is at once a reflective and a coreflective subcategory of {name}`ModuleCat` $`V`. The
+left adjoint is moreover exact, since $`\tilde{m}` is flat.
 
 These adjunctions carry the basic properties of the category of almost modules: it is complete
 and cocomplete, almostification preserves all limits and colimits, and it has enough injectives.
-For every `V`-module `N` the unit `N → (N^a)_*` and the counit `(N^a)_! → N` are almost
+For every $`V`-module $`N` the unit $`N \to (N^a)_*` and the counit $`(N^a)_! \to N` are almost
 isomorphisms; they are not isomorphisms in general.
 
 Both adjunctions are built from Bhatt's model of almost modules as firm modules: the category
-`Module S` is equivalent to the category `S.Firm` of firm modules
-(`TauCeti.Almost.Module.firmEquiv`), under which almostification becomes `M ↦ m~ ⊗[V] M`, almost
-elements become `N ↦ Hom_V(m~, N)` and `M_!` becomes the inclusion of firm modules.
+{forward_lean}`Module S` is equivalent to the category $`\operatorname{Firm}(S)` of firm modules
+({name}`TauCeti.Almost.Module.firmEquiv`), under which almostification becomes
+$`M \mapsto \tilde{m} \otimes_V M`, almost elements become
+$`N \mapsto \operatorname{Hom}_V(\tilde{m}, N)` and $`M_!` becomes the inclusion of firm modules.
 
 ## Main definitions
 
-* `TauCeti.Almost.Module.elements`: the functor of almost elements `M ↦ M_* = Hom(V^a, M)`.
-* `TauCeti.Almost.Module.shriek`: the functor `M ↦ M_! = m~ ⊗[V] M_*`.
+* {forward}`TauCeti.Almost.Module.elements`: the functor of almost elements
+  $`M \mapsto M_* = \operatorname{Hom}(V^a, M)`.
+* {forward}`TauCeti.Almost.Module.shriek`: the functor $`M \mapsto M_! = \tilde{m} \otimes_V M_*`.
 
 ## Main results
 
-* `TauCeti.Almost.Module.adjElements`: almostification is left adjoint to `elements`, with unit
-  `x ↦ (V → M, 1 ↦ x)^a` (`TauCeti.Almost.Module.adjElements_unit_app_hom_apply`).
-* `TauCeti.Almost.Module.adjShriek`: `shriek` is left adjoint to almostification.
-* `TauCeti.Almost.Module.fullyFaithfulElements` and `TauCeti.Almost.Module.fullyFaithfulShriek`:
-  both adjoints are fully faithful, so the counit `(M_*)^a → M` and the unit `M → (M_!)^a` are
-  isomorphisms.
-* `TauCeti.Almost.Module.isAlmostIso_adjElements_unit_app` and
-  `TauCeti.Almost.Module.isAlmostIso_adjShriek_counit_app`: the unit `N → (N^a)_*` and the counit
-  `(N^a)_! → N` are almost isomorphisms.
-* `TauCeti.Almost.Module.toAlmostCompShriekIso`: `(N^a)_! ≅ m~ ⊗[V] N`, naturally in `N`, under
-  which the counit `(N^a)_! → N` is the action map (`TauCeti.Almost.Module.adjShriek_counit_app`).
-  This counit is an isomorphism exactly when `N` is firm
-  (`TauCeti.Almost.Module.isIso_adjShriek_counit_app_iff`).
-* `TauCeti.Almost.Module.toAlmostCompElementsIso`: `(N^a)_* ≅ Hom_V(m~, N)`, naturally in `N`.
-* `TauCeti.Almost.Module.adjTriple` and `TauCeti.Almost.Module.shriekToElements`: the adjoint triple
-  `(−)_! ⊣ (−)^a ⊣ (−)_*` and its comparison `M_! → M_*`, an almost isomorphism
-  (`TauCeti.Almost.Module.isAlmostIso_shriekToElements_app`).
-* `TauCeti.Almost.Module.hasLimits`, `TauCeti.Almost.Module.hasColimits` and
-  `TauCeti.Almost.Module.enoughInjectives`: almost modules form a complete and cocomplete category
-  with enough injectives.
+* {forward}`TauCeti.Almost.Module.adjElements`: almostification is left adjoint to
+  {forward (full := TauCeti.Almost.Module.elements)}`elements`, with unit
+  $`x \mapsto (V \to M, 1 \mapsto x)^a`
+  ({forward}`TauCeti.Almost.Module.adjElements_unit_app_hom_apply`).
+* {forward}`TauCeti.Almost.Module.adjShriek`:
+  {forward (full := TauCeti.Almost.Module.shriek)}`shriek` is left adjoint to almostification.
+* {forward}`TauCeti.Almost.Module.fullyFaithfulElements` and
+  {forward}`TauCeti.Almost.Module.fullyFaithfulShriek`: both adjoints are fully faithful, so the
+  counit $`(M_*)^a \to M` and the unit $`M \to (M_!)^a` are isomorphisms.
+* {forward}`TauCeti.Almost.Module.isAlmostIso_adjElements_unit_app` and
+  {forward}`TauCeti.Almost.Module.isAlmostIso_adjShriek_counit_app`: the unit $`N \to (N^a)_*` and
+  the counit $`(N^a)_! \to N` are almost isomorphisms.
+* {forward}`TauCeti.Almost.Module.toAlmostCompShriekIso`: $`(N^a)_! \cong \tilde{m} \otimes_V N`,
+  naturally in $`N`, under which the counit $`(N^a)_! \to N` is the action map
+  ({forward}`TauCeti.Almost.Module.adjShriek_counit_app`). This counit is an isomorphism exactly
+  when $`N` is firm ({forward}`TauCeti.Almost.Module.isIso_adjShriek_counit_app_iff`).
+* {forward}`TauCeti.Almost.Module.toAlmostCompElementsIso`:
+  $`(N^a)_* \cong \operatorname{Hom}_V(\tilde{m}, N)`, naturally in $`N`.
+* {forward}`TauCeti.Almost.Module.adjTriple` and {forward}`TauCeti.Almost.Module.shriekToElements`:
+  the adjoint triple $`(-)_! \dashv (-)^a \dashv (-)_*` and its comparison $`M_! \to M_*`, an almost
+  isomorphism ({forward}`TauCeti.Almost.Module.isAlmostIso_shriekToElements_app`).
+* {forward}`TauCeti.Almost.Module.hasLimits`, {forward}`TauCeti.Almost.Module.hasColimits` and
+  {forward}`TauCeti.Almost.Module.enoughInjectives`: almost modules form a complete and cocomplete
+  category with enough injectives.
 
 ## References
 
-* O. Gabber, L. Ramero, *Almost ring theory*, Lecture Notes in Mathematics 1800, §2.2,
+* O. Gabber, L. Ramero, _Almost ring theory_, Lecture Notes in Mathematics 1800, §2.2,
   Proposition 2.2.13, Corollary 2.2.15 and Proposition 2.2.21.
-* B. Bhatt, *Lecture notes for a class on perfectoid spaces*, §4.1, Construction 4.1.5 and
+* B. Bhatt, _Lecture notes for a class on perfectoid spaces_, §4.1, Construction 4.1.5 and
   Proposition 4.1.7.
-* P. Scholze, *Perfectoid spaces*, Publ. Math. IHÉS 116 (2012), §4.
+* P. Scholze, _Perfectoid spaces_, Publ. Math. IHÉS 116 (2012), §4.
 -/
 
 public section
@@ -89,8 +98,8 @@ private noncomputable def firmCompInverseIso : S.firm ⋙ (firmEquiv S).inverse 
 
 /-! ### Almost elements -/
 
-/-- The functor of **almost elements** `M ↦ M_* = Hom(V^a, M)` (Gabber–Ramero, §2.2), with the
-`V`-module structure of the Hom-modules of almost modules. -/
+/-- The functor of *almost elements* $`M \mapsto M_* = \operatorname{Hom}(V^a, M)` (Gabber–Ramero,
+§2.2), with the {lean}`V`-module structure of the Hom-modules of almost modules. -/
 @[expose] noncomputable def elements : Module S ⥤ ModuleCat.{u} V :=
   (linearCoyoneda V (Module S)).obj (op ((toAlmost S).obj (ModuleCat.of V V)))
 
@@ -111,16 +120,17 @@ instance : (elements S).Additive :=
 instance : (elements S).Linear V :=
   inferInstanceAs (Functor.Linear V ((linearCoyoneda V (Module S)).obj _))
 
-/-- The right adjoint of almostification in the firm model, `N ↦ Hom_V(m~, N)`. -/
+/-- The right adjoint of almostification in the firm model,
+$`N \mapsto \operatorname{Hom}_V(\tilde{m}, N)`. -/
 private noncomputable def elementsFirm : Module S ⥤ ModuleCat.{u} V :=
   (firmEquiv S).functor ⋙ S.closure
 
-/-- Almostification is left adjoint to `elementsFirm`. -/
+/-- Almostification is left adjoint to {name}`elementsFirm`. -/
 private noncomputable def adjElementsFirm : toAlmost S ⊣ elementsFirm S :=
   (S.firmAdj.comp (firmEquiv S).symm.toAdjunction).ofNatIsoLeft (firmCompInverseIso S)
 
-/-- The inverse of the Hom-equivalence of an adjunction out of `toAlmost S`, as a `V`-linear
-equivalence. -/
+/-- The inverse of the Hom-equivalence of an adjunction out of {lean}`toAlmost S`, as a
+{lean}`V`-linear equivalence. -/
 private noncomputable def homEquivSymmLinearEquiv {R : Module S ⥤ ModuleCat.{u} V}
     (adj : toAlmost S ⊣ R) (M : ModuleCat.{u} V) (N : Module S) :
     (M ⟶ R.obj N) ≃ₗ[V] ((toAlmost S).obj M ⟶ N) where
@@ -128,8 +138,8 @@ private noncomputable def homEquivSymmLinearEquiv {R : Module S ⥤ ModuleCat.{u
   map_add' f g := by simp [Adjunction.homEquiv_counit]
   map_smul' c f := by simp [Adjunction.homEquiv_counit]
 
-/-- For a right adjoint `R` of almostification, `R N ≃ Hom(V^a, N)`, sending `x` to the map
-corresponding to `V → R N`, `1 ↦ x`. -/
+/-- For a right adjoint {lean}`R` of almostification, $`R N \simeq \operatorname{Hom}(V^a, N)`,
+sending $`x` to the map corresponding to $`V \to R N`, $`1 \mapsto x`. -/
 private noncomputable def rightAdjointElementsEquiv {R : Module S ⥤ ModuleCat.{u} V}
     (adj : toAlmost S ⊣ R) (N : Module S) : R.obj N ≃ₗ[V] (elements S).obj N :=
   (LinearMap.ringLmapEquivSelf V V (R.obj N)).symm ≪≫ₗ
@@ -142,7 +152,8 @@ private theorem rightAdjointElementsEquiv_apply {R : Module S ⥤ ModuleCat.{u} 
       (adj.homEquiv _ _).symm (ModuleCat.ofHom (LinearMap.toSpanSingleton V _ x)) :=
   (rfl)
 
-/-- A right adjoint `R` of almostification computes almost elements: `R N ≅ Hom(V^a, N)`. -/
+/-- A right adjoint {lean}`R` of almostification computes almost elements:
+$`R N \cong \operatorname{Hom}(V^a, N)`. -/
 private noncomputable def rightAdjointIsoElements {R : Module S ⥤ ModuleCat.{u} V}
     (adj : toAlmost S ⊣ R) : R ≅ elements S :=
   NatIso.ofComponents (fun N ↦ (rightAdjointElementsEquiv S adj N).toModuleIso)
@@ -164,13 +175,13 @@ private theorem rightAdjointIsoElements_hom_app_hom_apply {R : Module S ⥤ Modu
       (adj.homEquiv _ _).symm (ModuleCat.ofHom (LinearMap.toSpanSingleton V _ x)) :=
   (rfl)
 
-/-- **Almostification is left adjoint to almost elements** (Gabber–Ramero, Proposition
+/-- *Almostification is left adjoint to almost elements* (Gabber–Ramero, Proposition
 2.2.13(ii)). -/
 noncomputable def adjElements : toAlmost S ⊣ elements S :=
   (adjElementsFirm S).ofNatIsoRight (rightAdjointIsoElements S (adjElementsFirm S))
 
-/-- The unit `M → (M^a)_*` of `adjElements` sends `x` to the almostification of the map `V → M`,
-`1 ↦ x`. -/
+/-- The unit $`M \to (M^a)_*` of {name}`adjElements` sends {lean}`x` to the almostification of the
+map $`V \to M`, $`1 \mapsto x`. -/
 theorem adjElements_unit_app_hom_apply (M : ModuleCat.{u} V) (x : M) :
     ((adjElements S).unit.app M).hom x =
       (toAlmost S).map (ModuleCat.ofHom (LinearMap.toSpanSingleton V M x)) := by
@@ -185,8 +196,9 @@ theorem adjElements_unit_app_hom_apply (M : ModuleCat.{u} V) (x : M) :
   -- carrier is a Hom-type of `Module S` only up to unfolding its category instance.
   exact (congrArg _ ((adjElementsFirm S).left_triangle_components M)).trans (Category.comp_id _)
 
-/-- The Hom-equivalence of `adjElements` sends `f : M^a ⟶ N` to the map `M → N_*` sending `x` to
-the composite of `f` with the almostification of `V → M`, `1 ↦ x`. -/
+/-- The Hom-equivalence of {name}`adjElements` sends $`f : M^a \longrightarrow N` to the map
+$`M \to N_*` sending {lean}`x` to the composite of {lean}`f` with the almostification of $`V \to M`,
+$`1 \mapsto x`. -/
 @[simp]
 theorem adjElements_homEquiv_apply_hom_apply {M : ModuleCat.{u} V} {N : Module S}
     (f : (toAlmost S).obj M ⟶ N) (x : M) :
@@ -206,20 +218,20 @@ instance : (elements S).Full :=
 instance : (elements S).Faithful :=
   (fullyFaithfulElements S).faithful
 
-/-- Almost modules form a reflective subcategory of `ModuleCat V`, through almost elements. -/
+/-- Almost modules form a reflective subcategory of {lean}`ModuleCat V`, through almost elements. -/
 noncomputable instance : Reflective (elements S) where
   L := toAlmost S
   adj := adjElements S
 
-/-- For every `V`-module `N`, the unit `N → (N^a)_*` is an almost isomorphism (Gabber–Ramero,
-(2.2.9)). -/
+/-- For every {lean}`V`-module {lean}`N`, the unit $`N \to (N^a)_*` is an almost isomorphism
+(Gabber–Ramero, (2.2.9)). -/
 theorem isAlmostIso_adjElements_unit_app (N : ModuleCat.{u} V) :
     S.IsAlmostIso ((adjElements S).unit.app N).hom := by
   rw [← isIso_toAlmost_map_iff]
   infer_instance
 
-/-- The counit `(M_*)^a → M` of `adjElements` sends the almostification of `1 ↦ x : V → M_*` to
-the almost element `x : V^a → M` itself. -/
+/-- The counit $`(M_*)^a \to M` of {name}`adjElements` sends the almostification of
+$`1 \mapsto x : V \to M_*` to the almost element $`x : V^a \to M` itself. -/
 @[simp]
 theorem toAlmost_map_toSpanSingleton_comp_adjElements_counit_app (M : Module S)
     (x : (toAlmost S).obj (ModuleCat.of V V) ⟶ M) :
@@ -229,8 +241,9 @@ theorem toAlmost_map_toSpanSingleton_comp_adjElements_counit_app (M : Module S)
   rw [Adjunction.homEquiv_unit, Adjunction.right_triangle_components] at h
   exact h.symm.trans (ModuleCat.id_apply ((elements S).obj M) x)
 
-/-- The almost-Hom formula for `Hom(V^a, N^a)`:
-`Hom(V^a, N^a) ≅ Hom_V(m~ ⊗[V] V, N) ≅ Hom_V(m~, N)`. -/
+/-- The almost-Hom formula for $`\operatorname{Hom}(V^a, N^a)`:
+$`\operatorname{Hom}(V^a, N^a) \cong \operatorname{Hom}_V(\tilde{m} \otimes_V V, N) \cong \operatorname{Hom}_V(\tilde{m}, N)`.
+-/
 private noncomputable def toAlmostElementsEquiv (N : ModuleCat.{u} V) :
     ((toAlmost S).obj (ModuleCat.of V V) ⟶ (toAlmost S).obj N) ≃ₗ[V]
       (ModuleCat.of V S.tilde ⟶ N) :=
@@ -244,9 +257,10 @@ private theorem toAlmostElementsEquiv_apply (N : ModuleCat.{u} V)
       (homLinearEquiv S _ N f ∘ₗ (TensorProduct.rid V S.tilde).symm.toLinearMap) :=
   rfl
 
-/-- **The almost elements of an almostification**: `(N^a)_* ≅ Hom_V(m~, N)`, naturally in `N`
-(Gabber–Ramero, Proposition 2.2.13(iii)). It is given by the almost-Hom formula `homLinearEquiv`
-(`toAlmostCompElementsIso_hom_app_apply`). -/
+/-- *The almost elements of an almostification*:
+$`(N^a)_* \cong \operatorname{Hom}_V(\tilde{m}, N)`, naturally in $`N` (Gabber–Ramero, Proposition
+2.2.13(iii)). It is given by the almost-Hom formula {name}`homLinearEquiv`
+({forward}`toAlmostCompElementsIso_hom_app_apply`). -/
 noncomputable def toAlmostCompElementsIso :
     toAlmost S ⋙ elements S ≅ ihom (ModuleCat.of V S.tilde) :=
   NatIso.ofComponents (fun N ↦ (toAlmostElementsEquiv S N).toModuleIso) fun {N N'} g ↦ by
@@ -261,8 +275,9 @@ noncomputable def toAlmostCompElementsIso :
     ext t
     simp
 
-/-- The isomorphism `(N^a)_* ≅ Hom_V(m~, N)` is the almost-Hom formula `homLinearEquiv` for
-`Hom(V^a, N^a)`, composed with `m~ ≅ m~ ⊗[V] V`. -/
+/-- The isomorphism $`(N^a)_* \cong \operatorname{Hom}_V(\tilde{m}, N)` is the almost-Hom formula
+{name}`homLinearEquiv` for $`\operatorname{Hom}(V^a, N^a)`, composed with
+$`\tilde{m} \cong \tilde{m} \otimes_V V`. -/
 @[simp]
 theorem toAlmostCompElementsIso_hom_app_apply (N : ModuleCat.{u} V)
     (f : (toAlmost S).obj (ModuleCat.of V V) ⟶ (toAlmost S).obj N) :
@@ -270,10 +285,10 @@ theorem toAlmostCompElementsIso_hom_app_apply (N : ModuleCat.{u} V)
       (homLinearEquiv S _ N f ∘ₗ (TensorProduct.rid V S.tilde).symm.toLinearMap) :=
   toAlmostElementsEquiv_apply S N f
 
-/-! ### The left adjoint `M ↦ M_!` -/
+/-! ### The left adjoint $`M \mapsto M_!` -/
 
-/-- The functor `M ↦ M_! = m~ ⊗[V] M_*` (Gabber–Ramero, (2.2.20)), left adjoint to
-almostification. -/
+/-- The functor $`M \mapsto M_! = \tilde{m} \otimes_V M_*` (Gabber–Ramero, (2.2.20)), left adjoint
+to almostification. -/
 @[expose] noncomputable def shriek : Module S ⥤ ModuleCat.{u} V :=
   elements S ⋙ MonoidalCategory.tensorLeft (ModuleCat.of V S.tilde)
 
@@ -292,12 +307,12 @@ theorem shriek_map_hom_tmul {M N : Module S} (f : M ⟶ N) (t : S.tilde)
 private noncomputable def shriekFirm : Module S ⥤ ModuleCat.{u} V :=
   (firmEquiv S).functor ⋙ S.isFirm.ι
 
-/-- `shriekFirm` is left adjoint to almostification. -/
+/-- {name}`shriekFirm` is left adjoint to almostification. -/
 private noncomputable def adjShriekFirm : shriekFirm S ⊣ toAlmost S :=
   ((firmEquiv S).toAdjunction.comp S.firmInclusionAdj).ofNatIsoRight (firmCompInverseIso S)
 
-/-- `M_!` is the firm module corresponding to `M`: for a firm module `N`, the evaluation map
-`m~ ⊗[V] Hom_V(m~, N) → N` is an isomorphism. -/
+/-- $`M_!` is the firm module corresponding to $`M`: for a firm module $`N`, the evaluation map
+$`\tilde{m} \otimes_V \operatorname{Hom}_V(\tilde{m}, N) \to N` is an isomorphism. -/
 private noncomputable def shriekIsoShriekFirm : shriek S ≅ shriekFirm S :=
   Functor.isoWhiskerRight (rightAdjointIsoElements S (adjElementsFirm S)).symm _ ≪≫
     Functor.associator _ _ _ ≪≫
@@ -306,11 +321,11 @@ private noncomputable def shriekIsoShriekFirm : shriek S ≅ shriekFirm S :=
         (Functor.associator _ _ _).symm ≪≫ Functor.isoWhiskerRight (asIso S.firmAdj.counit) _ ≪≫
         Functor.leftUnitor _)
 
-/-- **`M ↦ M_!` is left adjoint to almostification** (Gabber–Ramero, Proposition 2.2.21). -/
+/-- *$`M \mapsto M_!` is left adjoint to almostification* (Gabber–Ramero, Proposition 2.2.21). -/
 noncomputable def adjShriek : shriek S ⊣ toAlmost S :=
   (adjShriekFirm S).ofNatIsoLeft (shriekIsoShriekFirm S).symm
 
-/-- The functor `M ↦ M_!` is fully faithful (Gabber–Ramero, Proposition 2.2.21). -/
+/-- The functor $`M \mapsto M_!` is fully faithful (Gabber–Ramero, Proposition 2.2.21). -/
 noncomputable def fullyFaithfulShriek : (shriek S).FullyFaithful :=
   ((firmEquiv S).fullyFaithfulFunctor.comp S.isFirm.fullyFaithfulι).ofIso
     (shriekIsoShriekFirm S).symm
@@ -321,19 +336,23 @@ instance : (shriek S).Full :=
 instance : (shriek S).Faithful :=
   (fullyFaithfulShriek S).faithful
 
-/-- Almost modules form a coreflective subcategory of `ModuleCat V`, through `M ↦ M_!`. -/
+/-- Almost modules form a coreflective subcategory of {lean}`ModuleCat V`, through $`M \mapsto M_!`.
+-/
 noncomputable instance : Coreflective (shriek S) where
   R := toAlmost S
   adj := adjShriek S
 
-/-- For a `V`-module `N`, `(N^a)_! ≅ m~ ⊗[V] N`, naturally in `N` (Gabber–Ramero, (2.2.20)). -/
+/-- For a {lean}`V`-module $`N`, $`(N^a)_! \cong \tilde{m} \otimes_V N`, naturally in $`N`
+(Gabber–Ramero, (2.2.20)).
+-/
 noncomputable def toAlmostCompShriekIso :
     toAlmost S ⋙ shriek S ≅ MonoidalCategory.tensorLeft (ModuleCat.of V S.tilde) :=
   Functor.isoWhiskerLeft _ (shriekIsoShriekFirm S) ≪≫ (Functor.associator _ _ _).symm ≪≫
     Functor.isoWhiskerRight (toAlmostCompFirmIso S) _ ≪≫ S.isFirm.liftCompιIso _ _
 
-/-- Under `(N^a)_! ≅ m~ ⊗[V] N`, the counit `(N^a)_! → N` of `adjShriek` is the action map
-`m~ ⊗[V] N → N`, `(x ⊗ y) ⊗ n ↦ (x * y) • n`. -/
+/-- Under $`(N^a)_! \cong \tilde{m} \otimes_V N`, the counit $`(N^a)_! \to N` of {name}`adjShriek`
+is the action map $`\tilde{m} \otimes_V N \to N`,
+$`(x \otimes y) \otimes n \mapsto (x \cdot y) \cdot n`. -/
 theorem adjShriek_counit_app (N : ModuleCat.{u} V) :
     (adjShriek S).counit.app N =
       (toAlmostCompShriekIso S).hom.app N ≫ ModuleCat.ofHom (S.tildeAct N) := by
@@ -359,50 +378,51 @@ theorem adjShriek_counit_app (N : ModuleCat.{u} V) :
   congr 1
   exact ModuleCat.hom_ext (S.firmInclusionAdj_counit_app_hom N)
 
-/-- The counit `(N^a)_! → N` is an isomorphism exactly when `N` is firm. -/
+/-- The counit $`(N^a)_! \to N` is an isomorphism exactly when {lean}`N` is firm. -/
 theorem isIso_adjShriek_counit_app_iff (N : ModuleCat.{u} V) :
     IsIso ((adjShriek S).counit.app N) ↔ S.IsFirm N := by
   rw [adjShriek_counit_app, isIso_comp_left_iff, ConcreteCategory.isIso_iff_bijective,
     S.isFirm_iff_bijective]
   simp
 
-/-- For every `V`-module `N`, the counit `(N^a)_! → N` is an almost isomorphism (Gabber–Ramero,
-(2.2.9)). -/
+/-- For every {lean}`V`-module {lean}`N`, the counit $`(N^a)_! \to N` is an almost isomorphism
+(Gabber–Ramero, (2.2.9)). -/
 theorem isAlmostIso_adjShriek_counit_app (N : ModuleCat.{u} V) :
     S.IsAlmostIso ((adjShriek S).counit.app N).hom := by
   rw [← isIso_toAlmost_map_iff]
   infer_instance
 
-/-- The functor `M ↦ M_!` is left exact, because `m~` is flat; being a left adjoint, it is
-therefore exact. -/
+/-- The functor $`M \mapsto M_!` is left exact, because $`\tilde{m}` is flat; being a left adjoint,
+it is therefore exact. -/
 instance : PreservesFiniteLimits (shriek S) :=
   inferInstanceAs (PreservesFiniteLimits (elements S ⋙ _))
 
-/-- The module `M_!` is firm. -/
+/-- The module $`M_!` is firm. -/
 theorem isFirm_shriek_obj (M : Module S) : S.isFirm ((shriek S).obj M) :=
   S.isFirm.prop_of_iso ((shriekIsoShriekFirm S).app M).symm ((firmEquiv S).functor.obj M).property
 
-/-! ### The comparison `M_! → M_*` -/
+/-! ### The comparison $`M_! \to M_*` -/
 
-/-- The adjoint triple `(−)_! ⊣ (−)^a ⊣ (−)_*`. -/
+/-- The adjoint triple $`(-)_! \dashv (-)^a \dashv (-)_*`. -/
 noncomputable def adjTriple : Adjunction.Triple (shriek S) (toAlmost S) (elements S) :=
   ⟨adjShriek S, adjElements S⟩
 
-/-- The natural map `M_! → M_*` (Gabber–Ramero, (2.2.9)): Mathlib's comparison
-`Adjunction.Triple.leftToRight` for the adjoint triple `adjTriple`, whose outer functors are fully
-faithful. It corresponds under `adjElements` to the inverse of the unit isomorphism
-`M ≅ (M_!)^a` (`shriekToElements_app`). -/
+/-- The natural map $`M_! \to M_*` (Gabber–Ramero, (2.2.9)): Mathlib's comparison
+{name}`Adjunction.Triple.leftToRight` for the adjoint triple {name}`adjTriple`, whose outer functors
+are fully faithful. It corresponds under {name}`adjElements` to the inverse of the unit isomorphism
+$`M \cong (M_!)^a` ({forward}`shriekToElements_app`). -/
 noncomputable abbrev shriekToElements : shriek S ⟶ elements S :=
   (adjTriple S).leftToRight
 
-/-- The component `M_! → M_*` is the image under `adjElements` of the inverse of the unit
-isomorphism `M ≅ (M_!)^a` of `adjShriek`. -/
+/-- The component $`M_! \to M_*` is the image under {name}`adjElements` of the inverse of the unit
+isomorphism $`M \cong (M_!)^a` of {name}`adjShriek`. -/
 theorem shriekToElements_app (M : Module S) :
     (shriekToElements S).app M = (adjElements S).homEquiv _ _ (inv ((adjShriek S).unit.app M)) := by
   rw [Adjunction.Triple.leftToRight_app, Adjunction.homEquiv_unit, Functor.map_inv]
   simp only [adjTriple]
 
-/-- The map `M_! → M_*` sends `x` to `(V → M_!, 1 ↦ x)^a` followed by `(M_!)^a ≅ M`. -/
+/-- The map $`M_! \to M_*` sends {lean}`x` to $`(V \to M_!, 1 \mapsto x)^a` followed by
+$`(M_!)^a \cong M`. -/
 @[simp]
 theorem shriekToElements_app_apply (M : Module S) (x : (shriek S).obj M) :
     ((shriekToElements S).app M).hom x =
@@ -411,7 +431,7 @@ theorem shriekToElements_app_apply (M : Module S) (x : (shriek S).obj M) :
   rw [shriekToElements_app]
   exact adjElements_homEquiv_apply_hom_apply S _ x
 
-/-- The map `M_! → M_*` is an almost isomorphism (Gabber–Ramero, (2.2.9)). -/
+/-- The map $`M_! \to M_*` is an almost isomorphism (Gabber–Ramero, (2.2.9)). -/
 theorem isAlmostIso_shriekToElements_app (M : Module S) :
     S.IsAlmostIso ((shriekToElements S).app M).hom := by
   rw [← isIso_toAlmost_map_iff, shriekToElements_app]
@@ -425,15 +445,15 @@ theorem isAlmostIso_shriekToElements_app (M : Module S) :
 
 /-! ### Limits, colimits and injectives -/
 
-/-- **Almost modules form a complete category** (Gabber–Ramero, Corollary 2.2.15). -/
+/-- *Almost modules form a complete category* (Gabber–Ramero, Corollary 2.2.15). -/
 instance hasLimits : HasLimits (Module S) :=
   hasLimits_of_reflective (elements S)
 
-/-- **Almost modules form a cocomplete category** (Gabber–Ramero, Corollary 2.2.15). -/
+/-- *Almost modules form a cocomplete category* (Gabber–Ramero, Corollary 2.2.15). -/
 instance hasColimits : HasColimits (Module S) :=
   hasColimits_of_reflective (elements S)
 
-/-- Almostification preserves all limits, being right adjoint to `M ↦ M_!`. -/
+/-- Almostification preserves all limits, being right adjoint to $`M \mapsto M_!`. -/
 instance : PreservesLimits (toAlmost S) :=
   (adjShriek S).rightAdjoint_preservesLimits
 
@@ -445,20 +465,20 @@ instance : PreservesColimits (toAlmost S) :=
 instance : PreservesLimits (elements S) :=
   (adjElements S).rightAdjoint_preservesLimits
 
-/-- `M ↦ M_!` preserves all colimits. -/
+/-- $`M \mapsto M_!` preserves all colimits. -/
 instance : PreservesColimits (shriek S) :=
   (adjShriek S).leftAdjoint_preservesColimits
 
-/-- Almost elements of an injective almost module form an injective `V`-module. -/
+/-- Almost elements of an injective almost module form an injective {lean}`V`-module. -/
 instance : (elements S).PreservesInjectiveObjects :=
   Functor.preservesInjectiveObjects_of_adjunction_of_preservesMonomorphisms (adjElements S)
 
 /-- Almostification preserves injective objects, being right adjoint to the exact functor
-`M ↦ M_!`. -/
+$`M \mapsto M_!`. -/
 instance : (toAlmost S).PreservesInjectiveObjects :=
   Functor.preservesInjectiveObjects_of_adjunction_of_preservesMonomorphisms (adjShriek S)
 
-/-- **Almost modules have enough injectives** (Gabber–Ramero, Corollary 2.2.15). -/
+/-- *Almost modules have enough injectives* (Gabber–Ramero, Corollary 2.2.15). -/
 instance enoughInjectives : EnoughInjectives (Module S) :=
   EnoughInjectives.of_adjunction (adjShriek S)
 

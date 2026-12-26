@@ -10,20 +10,24 @@ public import TauCeti.Combinatorics.Young.StandardTableau.Reading
 public import TauCeti.GroupTheory.Perm.Parabolic
 public import TauCeti.RepresentationTheory.Symmetric.RowColumnSubgroup
 public import TauCeti.RepresentationTheory.Symmetric.YoungSubgroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tableau row groups and Young subgroups
 
-The row group of a tableau depends on its labeling, whereas the Young subgroup attached to its
-shape uses consecutive blocks. This file constructs the permutation sending the consecutive-block
-labeling to a given tableau, proves that it conjugates the corresponding Young subgroup onto
-the tableau's row group, and records its normalization on the row-superstandard tableau
-`StandardYoungTableau.rowSuperstandard μ` (where the conjugator is `1` and the row group is
-`youngSubgroup (shapePartition μ)` on the nose).
+The row group of a tableau depends on its labeling, whereas the Young subgroup attached to its shape
+uses consecutive blocks. This file constructs the permutation sending the consecutive-block labeling
+to a given tableau, proves that it conjugates the corresponding Young subgroup onto the tableau's
+row group, and records its normalization on the row-superstandard tableau
+{forward_lean (ns := TauCeti.YoungTableau)}`StandardYoungTableau.rowSuperstandard μ` (where the
+conjugator is $`1` and the row group is
+{forward_lean (ns := TauCeti.YoungTableau)}`youngSubgroup (shapePartition μ)` on the nose).
 
 ## References
 
-* [G. James, *The Representation Theory of the Symmetric Groups*][james1978], Chapter 3.
+* {cite "james1978"}[G. James, _The Representation Theory of the Symmetric Groups_], Chapter 3.
 -/
 
 public section
@@ -78,14 +82,16 @@ private theorem sortedBlocksEquivRows_snd (μ : YoungDiagram)
     ((sortedBlocksEquivRows μ x).2 : ℕ) = x.2 :=
   cast_rowBlocks_snd (shapePartition_parts_sort μ) x
 
-/-- The permutation carrying the consecutive-block labeling of a Young diagram to the labeling
-of `t`. It sends each block of the shape partition to the correspondingly numbered row of `t`. -/
+/-- The permutation carrying the consecutive-block labeling of a Young diagram to the labeling of
+{lean}`t`. It sends each block of the shape partition to the correspondingly numbered row of
+{lean}`t`. -/
 noncomputable def rowYoungConjugator {μ : YoungDiagram} (t : YoungTableau μ) :
     Equiv.Perm (Fin μ.card) :=
   (youngBlocksEquiv (shapePartition μ)).symm |>.trans <|
     (sortedBlocksEquivRows μ).trans ((rowCellsEquiv μ).trans t)
 
-/-- The row of a label after applying `rowYoungConjugator t` is its consecutive-block number. -/
+/-- The row of a label after applying {lean}`rowYoungConjugator t` is its consecutive-block number.
+-/
 @[simp]
 theorem rowIndex_rowYoungConjugator {μ : YoungDiagram} (t : YoungTableau μ)
     (k : Fin μ.card) :
@@ -102,8 +108,8 @@ theorem rowIndex_rowYoungConjugator {μ : YoungDiagram} (t : YoungTableau μ)
 -- Not `@[simp]`: with `shapePartition_parts` and `Multiset.coe_sort` in the default simp set,
 -- the left-hand side is no longer in simp normal form (the sorted parts reduce to `μ.rowLens`),
 -- so the tag would be a `simpNF` violation. The lemma is for explicit `rw`/`exact` use.
-/-- On consecutive-block coordinates, `rowYoungConjugator t` sends position `j` in block `i`
-to the label in position `j` of row `i` of `t`. -/
+/-- On consecutive-block coordinates, {lean}`rowYoungConjugator t` sends position $`j` in block $`i`
+to the label in position $`j` of row $`i` of {lean}`t`. -/
 theorem rowYoungConjugator_youngBlocksEquiv {μ : YoungDiagram} (t : YoungTableau μ)
     (x : Σ i : Fin
         ((shapePartition μ).parts.sort (· ≥ ·)).length,
@@ -126,7 +132,7 @@ theorem rowYoungConjugator_youngBlocksEquiv {μ : YoungDiagram} (t : YoungTablea
   · exact sortedBlocksEquivRows_snd μ x
 
 /-- Relabeling a tableau translates its conjugator on the left: the consecutive-block labeling is
-carried to the relabeled tableau by first carrying it to `t` and then applying `σ`. -/
+carried to the relabeled tableau by first carrying it to {lean}`t` and then applying {lean}`σ`. -/
 @[simp]
 theorem rowYoungConjugator_relabel {μ : YoungDiagram} (σ : Equiv.Perm (Fin μ.card))
     (t : YoungTableau μ) :
@@ -134,8 +140,8 @@ theorem rowYoungConjugator_relabel {μ : YoungDiagram} (σ : Equiv.Perm (Fin μ.
   have h : relabel σ t = t.trans σ := Equiv.ext fun c => relabel_apply σ t c
   simp only [rowYoungConjugator, Equiv.Perm.mul_def, Equiv.trans_assoc, h]
 
-/-- `rowYoungConjugator` determines the tableau: two `μ`-tableaux with the same conjugator are
-equal. -/
+/-- {name}`rowYoungConjugator` determines the tableau: two {lean}`μ`-tableaux with the same
+conjugator are equal. -/
 theorem rowYoungConjugator_injective {μ : YoungDiagram} :
     Function.Injective (rowYoungConjugator (μ := μ)) := by
   intro t u h
@@ -144,8 +150,8 @@ theorem rowYoungConjugator_injective {μ : YoungDiagram} :
     ((rowYoungConjugator_relabel σ t).symm.trans (h.symm.trans (one_mul _).symm))
   rw [hσ, relabel_one]
 
-/-- Conjugation by `rowYoungConjugator t` carries the Young subgroup of the shape partition
-onto the row group of `t`. -/
+/-- Conjugation by {lean}`rowYoungConjugator t` carries the Young subgroup of the shape partition
+onto the row group of {lean}`t`. -/
 theorem youngSubgroup_map_conj_eq_rowSubgroup {μ : YoungDiagram} (t : YoungTableau μ) :
     (youngSubgroup (shapePartition μ)).map
         (MulAut.conj (rowYoungConjugator t)).toMonoidHom = rowSubgroup t := by
@@ -155,8 +161,8 @@ theorem youngSubgroup_map_conj_eq_rowSubgroup {μ : YoungDiagram} (t : YoungTabl
   simp only [rowIndex_rowYoungConjugator]
   exact Fin.ext_iff
 
-/-- Conjugation by `rowYoungConjugator t` as a multiplicative equivalence from the Young
-subgroup of the shape partition to the row group of `t`. -/
+/-- Conjugation by {lean}`rowYoungConjugator t` as a multiplicative equivalence from the Young
+subgroup of the shape partition to the row group of {lean}`t`. -/
 noncomputable def youngSubgroupConjMulEquiv {μ : YoungDiagram} (t : YoungTableau μ) :
     youngSubgroup (shapePartition μ) ≃*
       rowSubgroup t :=
@@ -164,7 +170,7 @@ noncomputable def youngSubgroupConjMulEquiv {μ : YoungDiagram} (t : YoungTablea
       (youngSubgroup (shapePartition μ))).trans
     (MulEquiv.subgroupCongr (youngSubgroup_map_conj_eq_rowSubgroup t))
 
-/-- The subgroup equivalence acts by conjugation with `rowYoungConjugator t`. -/
+/-- The subgroup equivalence acts by conjugation with {lean}`rowYoungConjugator t`. -/
 @[simp]
 theorem youngSubgroupConjMulEquiv_apply_coe {μ : YoungDiagram} (t : YoungTableau μ)
     (σ : youngSubgroup (shapePartition μ)) :
@@ -175,7 +181,7 @@ theorem youngSubgroupConjMulEquiv_apply_coe {μ : YoungDiagram} (t : YoungTablea
     rfl
 
 /-- The inverse subgroup equivalence acts by conjugation with the inverse of
-`rowYoungConjugator t`. -/
+{lean}`rowYoungConjugator t`. -/
 @[simp]
 theorem youngSubgroupConjMulEquiv_symm_apply_coe {μ : YoungDiagram} (t : YoungTableau μ)
     (τ : rowSubgroup t) :
@@ -188,8 +194,8 @@ theorem youngSubgroupConjMulEquiv_symm_apply_coe {μ : YoungDiagram} (t : YoungT
 
 /-! ### Normalization on the row-superstandard tableau -/
 
-/-- **The row-superstandard tableau has trivial Young conjugator:** reading order agrees on the nose
-with the consecutive-block enumeration of `shapePartition μ`. -/
+/-- *The row-superstandard tableau has trivial Young conjugator:* reading order agrees on the nose
+with the consecutive-block enumeration of {lean}`shapePartition μ`. -/
 @[simp]
 theorem rowYoungConjugator_rowSuperstandard (μ : YoungDiagram) :
     rowYoungConjugator (StandardYoungTableau.rowSuperstandard μ).toTableau = 1 := by
@@ -210,8 +216,8 @@ theorem rowYoungConjugator_rowSuperstandard (μ : YoungDiagram) :
           ((shapePartition μ).parts.sort (· ≥ ·)).get (Fin.castLE x.1.isLt.le i) :=
         Finset.sum_congr rfl fun i _ => (hpart (Fin.castLE x.1.isLt.le i)).symm
 
-/-- Every `μ`-tableau is obtained from the row-superstandard tableau by relabeling with its
-`rowYoungConjugator`. -/
+/-- Every {lean}`μ`-tableau is obtained from the row-superstandard tableau by relabeling with its
+{name}`rowYoungConjugator`. -/
 @[simp]
 theorem relabel_rowYoungConjugator_rowSuperstandard {μ : YoungDiagram} (t : YoungTableau μ) :
     relabel (rowYoungConjugator t) (StandardYoungTableau.rowSuperstandard μ).toTableau = t :=
@@ -228,7 +234,7 @@ theorem colIndex_rowYoungConjugator {μ : YoungDiagram} (t : YoungTableau μ)
     (relabel_rowYoungConjugator_rowSuperstandard t)
   simpa only [colIndex_relabel, Equiv.Perm.inv_def, Equiv.symm_apply_apply] using h.symm
 
-/-- The relabeling from the row-superstandard tableau to `t` is its Young conjugator. -/
+/-- The relabeling from the row-superstandard tableau to {lean}`t` is its Young conjugator. -/
 @[simp]
 theorem relabelPerm_rowSuperstandard {μ : YoungDiagram} (t : YoungTableau μ) :
     relabelPerm (StandardYoungTableau.rowSuperstandard μ).toTableau t = rowYoungConjugator t := by
@@ -237,7 +243,7 @@ theorem relabelPerm_rowSuperstandard {μ : YoungDiagram} (t : YoungTableau μ) :
   simpa only [rowYoungConjugator_relabel, rowYoungConjugator_rowSuperstandard, mul_one] using h
 
 /-- In the row-superstandard tableau, the row index of each label is its consecutive-block index in
-`shapePartition μ`. -/
+{lean}`shapePartition μ`. -/
 @[simp]
 theorem rowIndex_rowSuperstandard (μ : YoungDiagram) (k : Fin μ.card) :
     rowIndex (StandardYoungTableau.rowSuperstandard μ).toTableau k =
@@ -273,7 +279,7 @@ theorem parabolic_levelParabolicSet_colIndex_colSuperstandard (μ : YoungDiagram
   rw [parabolic_levelParabolicSet_eq_fiberSubgroup (monotone_colIndex_colSuperstandard μ),
     colSubgroup_def]
 
-/-- **The row group of the row-superstandard tableau is `youngSubgroup (shapePartition μ)`.** -/
+/-- *The row group of the row-superstandard tableau is {lean}`youngSubgroup (shapePartition μ)`.* -/
 @[simp]
 theorem rowSubgroup_rowSuperstandard (μ : YoungDiagram) :
     rowSubgroup (StandardYoungTableau.rowSuperstandard μ).toTableau =

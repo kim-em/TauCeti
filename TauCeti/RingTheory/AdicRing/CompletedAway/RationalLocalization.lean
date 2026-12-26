@@ -13,48 +13,52 @@ import TauCeti.RingTheory.AdicCompletion.UniformCompletion
 import TauCeti.RingTheory.Huber.Completion.Noetherian
 import TauCeti.RingTheory.Huber.LocalizationTopology.Adic
 import TauCeti.RingTheory.Ideal.Maps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The completed localisation as a rational localisation
 
-Let `A` be an adic ring of finite ideal type and `f ∈ A`. Two constructions attach a complete
-ring to the basic open set `D(f)`. The theory of formal schemes uses the completed localisation
-`A_{f}` (`TauCeti.AdicRing.CompletedAway`), the adic completion of `A_f` along the extension of
-an ideal of definition (EGA I, Ch. 0, 7.6.1–7.6.2). Huber's theory uses the coordinate ring
-`A⟨1/f⟩` of the rational subset `R(1/f)`: the uniform completion of `A_f` for Wedhorn's
-localisation topology (`TauCeti.Huber.PairOfDefinition.locTopology`), computed with the pair of
-definition `(A, I)` for a finitely generated ideal of definition `I`, with numerator `1` and
-denominator `f`.
+Let $`A` be an adic ring of finite ideal type and $`f \in A`. Two constructions attach a complete
+ring to the basic open set $`D(f)`. The theory of formal schemes uses the completed localisation
+$`A_f` ({name}`TauCeti.AdicRing.CompletedAway`), the adic completion of $`A_f` along the extension
+of an ideal of definition (EGA I, Ch. 0, 7.6.1–7.6.2). Huber's theory uses the coordinate ring
+$`A\langle1/f\rangle` of the rational subset $`R(1/f)`: the uniform completion of $`A_f` for
+Wedhorn's localisation topology ({name}`TauCeti.Huber.PairOfDefinition.locTopology`), computed with
+the pair of definition $`(A, I)` for a finitely generated ideal of definition $`I`, with numerator
+$`1` and denominator $`f`.
 
-This file identifies the two by a homeomorphic ring isomorphism intertwining the structure maps
-from `A`, for every finitely generated ideal of definition `I`. The localisation topology is the
-`I A_f`-adic topology (`TauCeti.Huber.PairOfDefinition.isAdic_locTopology_adic_one`), so `A⟨1/f⟩`
-is the `I A_f`-adic completion of `A_f` (`IsAdic.completionEquivAdicCompletion`). The comparison
-composes this with the change of ideal of definition `TauCeti.AdicRing.CompletedAway.idealEquiv`
-and the transport of adic completions along `Localization.Away f ≃ₐ[A] A_f`
-(`AdicCompletion.congrₐ`). It is bicontinuous because both directions carry an ideal of
-definition into the radical of the other one. The comparison
-lets results about Huber's rational localisations be applied to the completed localisations,
-which are the rings of sections of the formal spectrum over basic open sets.
+This file identifies the two by a homeomorphic ring isomorphism intertwining the structure maps from
+$`A`, for every finitely generated ideal of definition $`I`. The localisation topology is the
+$`I A_f`-adic topology ({name}`TauCeti.Huber.PairOfDefinition.isAdic_locTopology_adic_one`), so
+$`A\langle1/f\rangle` is the $`I A_f`-adic completion of $`A_f`
+({name}`IsAdic.completionEquivAdicCompletion`). The comparison composes this with the change of
+ideal of definition {name}`TauCeti.AdicRing.CompletedAway.idealEquiv` and the transport of adic
+completions along the $`A`-algebra isomorphism between {name}`Localization.Away` $`f` and $`A_f`
+({name}`AdicCompletion.congrₐ`). It is bicontinuous because both directions carry an ideal of
+definition into the radical of the other one. The comparison lets results about Huber's rational
+localisations be applied to the completed localisations, which are the rings of sections of the
+formal spectrum over basic open sets.
 
 ## Main definitions
 
-* `TauCeti.AdicRing.CompletedAway.completionLocEquiv`: the ring isomorphism
-  `A_{f} ≃+* A⟨1/f⟩`.
+* {forward}`TauCeti.AdicRing.CompletedAway.completionLocEquiv`: the ring isomorphism
+  $`A_{f} \simeq_{+*} A\langle 1/f\rangle`.
 
 ## Main results
 
-* `TauCeti.AdicRing.CompletedAway.completionLocEquiv_algebraMap`: it sends the image of `a ∈ A`
-  in `A_{f}` to its image `toCompletionLoc a` in `A⟨1/f⟩`.
-* `TauCeti.AdicRing.CompletedAway.completionLocEquiv_symm_coe`: its inverse restricted to `A_f`
-  is the canonical map `A_f → A_{f}`.
-* `TauCeti.AdicRing.CompletedAway.isHomeomorph_completionLocEquiv`: it is a homeomorphism.
+* {forward}`TauCeti.AdicRing.CompletedAway.completionLocEquiv_algebraMap`: it sends the image of
+  $`a \in A` in $`A_f` to its image $`\operatorname{toCompletionLoc}(a)` in $`A\langle1/f\rangle`.
+* {forward}`TauCeti.AdicRing.CompletedAway.completionLocEquiv_symm_coe`: its inverse restricted to
+  $`A_f` is the canonical map $`A_f \to A_f`.
+* {forward}`TauCeti.AdicRing.CompletedAway.isHomeomorph_completionLocEquiv`: it is a homeomorphism.
 
 ## References
 
-* A. Grothendieck and J. Dieudonné, *Éléments de géométrie algébrique I*, Ch. 0, §7.6
+* A. Grothendieck and J. Dieudonné, _Éléments de géométrie algébrique I_, Ch. 0, §7.6
   (7.6.1, 7.6.2 and 7.6.6).
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Proposition 5.51.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Proposition 5.51.
 -/
 
 public section
@@ -68,18 +72,18 @@ variable {A : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [Is
   [IsLocalization.Away f S] (hden : HasDenominatorPower (adic I hI hfg) {1} f S)
 
 omit [IsAdicRing A] in
-/-- The localisation topology on `A_f`, through its uniform structure, is the adic topology of
-`I A_f`. -/
+/-- The localisation topology on $`A_f`, through its uniform structure, is the adic topology of
+$`I A_f`. -/
 private theorem isAdic_locUniformSpace :
     letI := locUniformSpace (adic I hI hfg) {1} f S hden
     IsAdic (I.map (algebraMap A S)) := by
   have h := isAdic_locTopology_adic_one hI hfg f S hden
   rwa [← locUniformSpace_toTopologicalSpace] at h
 
-/-- The **completed localisation is the rational localisation** `A⟨1/f⟩`: for an adic ring `A`
-of finite ideal type and a finitely generated ideal of definition `I`, the completed localisation
-`A_{f}` is isomorphic to the uniform completion of `A_f` for the localisation topology of the pair
-of definition `(A, I)` with numerator `1` and denominator `f`. -/
+/-- The *completed localisation is the rational localisation* $`A\langle1/f\rangle`: for an adic
+ring {lean}`A` of finite ideal type and a finitely generated ideal of definition {lean}`I`, the
+completed localisation $`A_f` is isomorphic to the uniform completion of $`A_f` for the localisation
+topology of the pair of definition $`(A, I)` with numerator $`1` and denominator {lean}`f`. -/
 noncomputable def completionLocEquiv :
     letI := locUniformSpace (adic I hI hfg) {1} f S hden
     letI := isUniformAddGroup_locUniformSpace (adic I hI hfg) {1} f S hden
@@ -92,8 +96,8 @@ noncomputable def completionLocEquiv :
       (IsLocalization.algEquiv (Submonoid.powers f) (Localization.Away f) S) I)).toRingEquiv.trans
     (IsAdic.completionEquivAdicCompletion (isAdic_locUniformSpace hI hfg S hden) (hfg.map _)).symm
 
-/-- The comparison sends the image of `a ∈ A` in the completed localisation to its image in
-`A⟨1/f⟩`. -/
+/-- The comparison sends the image of $`a \in A` in the completed localisation to its image in
+$`A\langle1/f\rangle`. -/
 @[simp]
 theorem completionLocEquiv_algebraMap (a : A) :
     letI := locUniformSpace (adic I hI hfg) {1} f S hden
@@ -103,7 +107,7 @@ theorem completionLocEquiv_algebraMap (a : A) :
       toCompletionLoc (adic I hI hfg) {1} f S hden a := by
   simp [completionLocEquiv, IsScalarTower.algebraMap_apply A S (AdicCompletion _ S)]
 
-/-- The inverse comparison is the canonical map `A_f → A_{f}` on the image of `A_f`. -/
+/-- The inverse comparison is the canonical map $`A_f \to A_f` on the image of $`A_f`. -/
 @[simp]
 theorem completionLocEquiv_symm_coe (x : S) :
     letI := locUniformSpace (adic I hI hfg) {1} f S hden
@@ -123,9 +127,10 @@ theorem completionLocEquiv_symm_coe (x : S) :
     AdicCompletion.congrₐ_symm_of]
   exact (idealEquiv_symm_algebraMap_away f I hI hfg _).trans (DFunLike.congr_fun h x)
 
-/-- The inverse comparison sends the image of `a ∈ A` in `A⟨1/f⟩` to its image in the completed
-localisation. Use it with `rw`: `simp` first rewrites `toCompletionLoc` by `toCompletionLoc_apply`,
-so the left-hand side is not in simp normal form. -/
+/-- The inverse comparison sends the image of $`a \in A` in $`A\langle1/f\rangle` to its image in
+the completed localisation. Use it with {tactic}`rw`: {tactic}`simp` first rewrites
+{name}`toCompletionLoc` by {name}`toCompletionLoc_apply`, so the left-hand side is not in simp
+normal form. -/
 theorem completionLocEquiv_symm_toCompletionLoc (a : A) :
     letI := locUniformSpace (adic I hI hfg) {1} f S hden
     letI := isUniformAddGroup_locUniformSpace (adic I hI hfg) {1} f S hden
@@ -134,7 +139,7 @@ theorem completionLocEquiv_symm_toCompletionLoc (a : A) :
       algebraMap A (CompletedAway A f) a := by
   rw [RingEquiv.symm_apply_eq, completionLocEquiv_algebraMap]
 
-/-- The comparison `A_{f} ≃+* A⟨1/f⟩` is a homeomorphism. -/
+/-- The comparison $`A_{f} \simeq_{+*} A\langle 1/f\rangle` is a homeomorphism. -/
 theorem isHomeomorph_completionLocEquiv :
     letI := locUniformSpace (adic I hI hfg) {1} f S hden
     letI := isUniformAddGroup_locUniformSpace (adic I hI hfg) {1} f S hden

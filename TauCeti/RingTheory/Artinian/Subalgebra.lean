@@ -7,14 +7,16 @@ module
 
 public import Mathlib.RingTheory.Artinian.Module
 
+set_option doc.verso true
+
 /-!
 # Subalgebras of Artinian algebras are Artinian rings
 
-If an `R`-algebra `A` is Artinian as an `R`-module, then every subalgebra `S` of `A` is an
-Artinian ring: each ideal of `S` is an `R`-submodule of `A`, so a descending chain of ideals
+If an $`R`-algebra $`A` is Artinian as an $`R`-module, then every subalgebra $`S` of $`A` is an
+Artinian ring: each ideal of $`S` is an $`R`-submodule of $`A`, so a descending chain of ideals
 stabilises. In particular, every subalgebra of a module-finite algebra over an Artinian
-commutative ring is Artinian, as is, for instance, the centre of the monoid algebra `K[G]` of a
-finite monoid `G` over an Artinian commutative ring `K`.
+commutative ring is Artinian, as is, for instance, the centre of the monoid algebra $`K[G]` of a
+finite monoid $`G` over an Artinian commutative ring $`K`.
 
 The Artinian centre supplies the structure theory used to split the centre of a finite group
 algebra into its residue fields.

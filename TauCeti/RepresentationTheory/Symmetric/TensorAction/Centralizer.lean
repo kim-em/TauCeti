@@ -7,44 +7,51 @@ module
 
 public import TauCeti.LinearAlgebra.PiTensorProduct.Hom
 public import TauCeti.RepresentationTheory.Symmetric.TensorAction.Invariants
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The commutant of the permutation action on a tensor power
 
-The symmetric group of `ι` acts on `⨂[R] (_ : ι), M` by permuting the tensor factors, and every
-**diagonal** endomorphism `f^{⊗ι} = PiTensorProduct.map (fun _ ↦ f)` commutes with that action
-(`PiTensorProduct.commute_reindexRepresentation_map`). This file proves the converse when `M` is
-finite projective and `(#ι)!` is invertible in `R`: an endomorphism of the tensor power commuting
-with all the factor permutations is an `R`-linear combination of diagonal ones.
+The symmetric group of $`\iota` acts on $`\bigotimes_{R}^{(\_ : \iota)} M` by permuting the tensor
+factors, and every *diagonal* endomorphism $`f^{\otimes\iota}`, which is {name}`PiTensorProduct.map`
+applied to the constant family $`i \mapsto f` commutes with that action
+({name}`PiTensorProduct.commute_reindexRepresentation_map`). This file proves the converse when $`M`
+is finite projective and $`(\#\iota)!` is invertible in $`R`: an endomorphism of the tensor power
+commuting with all the factor permutations is an $`R`-linear combination of diagonal ones.
 
-That is one half of the double centralizer of Schur-Weyl duality, at the level of image
-subalgebras: the commutant of the image of `R[S_ι]` in `End (M^{⊗ι})` is the span of the diagonal
-operators, through which the general linear group acts. The other half, that the commutant of the
-diagonal operators is the symmetric-group image, needs semisimplicity and is proved in
-`TauCeti/RepresentationTheory/Symmetric/TensorAction/SchurWeyl.lean`.
+That is one half of the double centralizer of Schur-Weyl duality, at the level of image subalgebras:
+the commutant of the image of $`R[S_{\iota}]` in $`\operatorname{End} (M^{\otimes\iota})` is the
+span of the diagonal operators, through which the general linear group acts. The other half, that
+the commutant of the diagonal operators is the symmetric-group image, needs semisimplicity and is
+proved in {module -checked}`TauCeti.RepresentationTheory.Symmetric.TensorAction.SchurWeyl`.
 
 The proof runs the computation on the other side of the comparison isomorphism
-`PiTensorProduct.piTensorHomEquiv`, which identifies `End (M^{⊗ι})` with `(End M)^{⊗ι}`. Under that
-identification conjugation by a factor permutation on `End (M^{⊗ι})` becomes the permutation action
-on `(End M)^{⊗ι}`, so a commuting endomorphism is an invariant tensor; and the invariants of a
-permutation action are the span of the pure powers
-(`PiTensorProduct.invariants_reindexRepresentation`), which are exactly the diagonal operators.
-Both hypotheses are used once: projectivity and finiteness make the comparison map an isomorphism,
-and the invertibility of `(#ι)!` is what averaging over the symmetric group needs.
+{name}`PiTensorProduct.piTensorHomEquiv`, which identifies $`\operatorname{End} (M^{\otimes\iota})`
+with $`(\operatorname{End} M)^{\otimes\iota}`. Under that identification conjugation by a factor
+permutation on $`\operatorname{End} (M^{\otimes\iota})` becomes the permutation action on
+$`(\operatorname{End} M)^{\otimes\iota}`, so a commuting endomorphism is an invariant tensor; and
+the invariants of a permutation action are the span of the pure powers
+({name}`PiTensorProduct.invariants_reindexRepresentation`), which are exactly the diagonal
+operators. Both hypotheses are used once: projectivity and finiteness make the comparison map an
+isomorphism, and the invertibility of $`(\#\iota)!` is what averaging over the symmetric group
+needs.
 
 ## Main results
 
-* `PiTensorProduct.piTensorHomEquiv_reindexRepresentation_mul`: the comparison isomorphism
-  intertwines the permutation action on `(End M)^{⊗ι}` with conjugation by the factor permutations
-  on `End (M^{⊗ι})`.
-* `PiTensorProduct.mem_span_range_map_const_iff_forall_commute`: **the commutant of the permutation
-  action is the span of the diagonal operators.**
-* `TauCeti.mem_span_range_map_const_iff_forall_commute_permTensorAction`: the same statement in the
-  Schur-Weyl setting `M = Rⁿ`, `ι = Fin d`, where the invertibility hypothesis reads `d !`.
+* {forward}`PiTensorProduct.piTensorHomEquiv_reindexRepresentation_mul`: the comparison isomorphism
+  intertwines the permutation action on $`(\operatorname{End} M)^{\otimes\iota}` with conjugation by
+  the factor permutations on $`\operatorname{End} (M^{\otimes\iota})`.
+* {forward}`PiTensorProduct.mem_span_range_map_const_iff_forall_commute`: *the commutant of the
+  permutation action is the span of the diagonal operators.*
+* {forward}`TauCeti.mem_span_range_map_const_iff_forall_commute_permTensorAction`: the same
+  statement in the Schur-Weyl setting $`M = R^n`, {forward_lean}`ι = Fin d`, where the invertibility
+  hypothesis reads $`d!`.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, Lecture 6 and Appendix B.1.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, Lecture 6 and Appendix B.1.
 -/
 
 public section
@@ -68,9 +75,9 @@ private theorem reindexRepresentation_mul_inv (σ : Equiv.Perm ι) :
 
 variable [Finite ι] [Module.Projective R M] [Module.Finite R M]
 
-/-- **The comparison isomorphism carries a permuted pure tensor to the conjugated map.** This is
-the pure-tensor case of `PiTensorProduct.piTensorHomEquiv_reindexRepresentation_mul`, and is
-Mathlib's compatibility of `PiTensorProduct.map` with `PiTensorProduct.reindex`. -/
+/-- *The comparison isomorphism carries a permuted pure tensor to the conjugated map.* This is the
+pure-tensor case of {forward}`PiTensorProduct.piTensorHomEquiv_reindexRepresentation_mul`, and is
+Mathlib's compatibility of {name}`PiTensorProduct.map` with {name}`PiTensorProduct.reindex`. -/
 theorem piTensorHomEquiv_reindexRepresentation_tprod_mul (σ : Equiv.Perm ι)
     (f : ι → (M →ₗ[R] M)) :
     piTensorHomEquiv R (fun _ : ι => M) (fun _ : ι => M)
@@ -83,7 +90,7 @@ theorem piTensorHomEquiv_reindexRepresentation_tprod_mul (σ : Equiv.Perm ι)
     Module.End.mul_eq_comp, Module.End.mul_eq_comp]
   exact map_comp_reindex_eq f σ
 
-/-- **The comparison isomorphism intertwines the two actions.** Permuting the factors of a tensor
+/-- *The comparison isomorphism intertwines the two actions.* Permuting the factors of a tensor
 of endomorphisms is conjugating the corresponding endomorphism of the tensor power by the
 permutation of the factors. -/
 theorem piTensorHomEquiv_reindexRepresentation_mul (σ : Equiv.Perm ι)
@@ -108,13 +115,14 @@ variable {R : Type u} {M : Type v} {ι : Type w}
 variable [CommRing R] [AddCommGroup M] [Module R M] [Fintype ι]
   [Module.Projective R M] [Module.Finite R M]
 
-/-- **The commutant of the permutation action on a tensor power is the span of the diagonal
-operators.** For a finite projective module `M` and `(#ι)!` invertible in `R`, an endomorphism of
-`⨂[R] (_ : ι), M` commutes with every permutation of the tensor factors exactly when it is an
-`R`-linear combination of the operators `f^{⊗ι}` applying one endomorphism `f` in every factor.
+/-- *The commutant of the permutation action on a tensor power is the span of the diagonal
+operators.* For a finite projective module {lean}`M` and $`(\#\iota)!` invertible in {lean}`R`, an
+endomorphism of {lean}`⨂[R] (_ : ι), M` commutes with every permutation of the tensor factors
+exactly when it is an {lean}`R`-linear combination of the operators $`f^{\otimes\iota}` applying one
+endomorphism $`f` in every factor.
 
-One direction is `PiTensorProduct.commute_reindexRepresentation_map`; the substance is the other,
-which says that the diagonal operators already exhaust the commutant. -/
+One direction is {name}`PiTensorProduct.commute_reindexRepresentation_map`; the substance is the
+other, which says that the diagonal operators already exhaust the commutant. -/
 theorem mem_span_range_map_const_iff_forall_commute (h : IsUnit ((Fintype.card ι)! : R))
     (T : (⨂[R] _ : ι, M) →ₗ[R] ⨂[R] _ : ι, M) :
     T ∈ Submodule.span R (Set.range fun f : M →ₗ[R] M => map fun _ : ι => f) ↔
@@ -154,11 +162,11 @@ open PiTensorProduct
 
 variable {R : Type*} {n d : ℕ} [CommRing R]
 
-/-- **The commutant of the symmetric group on `(Rⁿ)^{⊗d}`**, the Schur-Weyl reading of
-`PiTensorProduct.mem_span_range_map_const_iff_forall_commute`: when `d !` is invertible in `R`, the
-endomorphisms of `(Rⁿ)^{⊗d}` commuting with the permutations of the tensor factors are exactly the
-`R`-linear combinations of the diagonal operators `f^{⊗d}`, through which the general linear group
-acts. -/
+/-- *The commutant of the symmetric group on $`(R^n)^{\otimes d}`*, the Schur-Weyl reading of
+{name}`PiTensorProduct.mem_span_range_map_const_iff_forall_commute`: when {lean}`d !` is invertible
+in {lean}`R`, the endomorphisms of $`(R^n)^{\otimes d}` commuting with the permutations of the
+tensor factors are exactly the {lean}`R`-linear combinations of the diagonal operators
+$`f^{\otimes d}`, through which the general linear group acts. -/
 theorem mem_span_range_map_const_iff_forall_commute_permTensorAction (h : IsUnit (d ! : R))
     (T : (⨂[R] _ : Fin d, Fin n → R) →ₗ[R] ⨂[R] _ : Fin d, Fin n → R) :
     T ∈ Submodule.span R

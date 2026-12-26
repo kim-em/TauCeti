@@ -8,52 +8,58 @@ module
 public import TauCeti.Algebra.Module.Torsion.Snake
 public import TauCeti.RepresentationTheory.QuotSMulTop
 import TauCeti.Algebra.Module.Torsion.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The torsion of a representation, and the connecting map of multiplication by a scalar
 
-For a representation `ρ` of a monoid `G` on a module `V` over a commutative ring `k` and an
-element `r : k`, every operator `ρ g` is `k`-linear and so preserves the `r`-torsion
-`V[r] = Submodule.torsionBy k V r`. The representation therefore restricts to it; this is
-`Representation.torsionBy`, the kernel counterpart of the reduction `Representation.quotSMulTop`
-on the cokernel `V ⧸ rV`. An intertwining map restricts to the torsion
-(`Representation.IntertwiningMap.torsionBy`), as it reduces modulo `r`
-(`Representation.IntertwiningMap.quotSMulTop`).
+For a representation $`\rho` of a monoid $`G` on a module $`V` over a commutative ring $`k` and an
+element $`r : k`, every operator $`\rho g` is $`k`-linear and so preserves the $`r`-torsion $`V[r]`,
+i.e. {name}`Submodule.torsionBy` applied to $`k`, $`V` and $`r`. The representation therefore
+restricts to it; this is {forward}`Representation.torsionBy`, the kernel counterpart of the
+reduction {name}`Representation.quotSMulTop` on the cokernel $`V / rV`. An intertwining map
+restricts to the torsion ({forward}`Representation.IntertwiningMap.torsionBy`), as it reduces modulo
+$`r` ({name}`Representation.IntertwiningMap.quotSMulTop`).
 
-For a short exact sequence `0 → V₁ → V₂ → V₃ → 0` of representations, the snake lemma for
-multiplication by `r` gives the six-term exact sequence
+For a short exact sequence $`0 \to V_1 \to V_2 \to V_3 \to 0` of representations, the snake lemma
+for multiplication by $`r` gives the six-term exact sequence
 
-`0 → V₁[r] → V₂[r] → V₃[r] → V₁ ⧸ rV₁ → V₂ ⧸ rV₂ → V₃ ⧸ rV₃ → 0`
+$`0 \to V_1[r] \to V_2[r] \to V_3[r] \to V_1 / rV_1 \to V_2 / rV_2 \to V_3 / rV_3 \to 0`
 
-of `TauCeti/Algebra/Module/Torsion/Snake.lean`. Each `g : G` acts on the short exact sequence by
+of {module}`TauCeti.Algebra.Module.Torsion.Snake`. Each $`g : G` acts on the short exact sequence by
 a morphism of short exact sequences, so naturality of the connecting map
-(`TauCeti.torsionByδ_comp_torsionByMap`) makes it intertwining
-(`Representation.IntertwiningMap.torsionByδ`): the whole six-term sequence is a sequence of
-representations. For `k = ℤ`, `r = ℓ` a prime and `G` a group acting on abelian groups, this is
-the sequence of `G`-modules behind the comparison of `V ⧸ ℓV` with `V[ℓ]` in
-Neukirch–Schmidt–Wingberg, *Cohomology of Number Fields*, (7.3.3).
+({name}`TauCeti.torsionByδ_comp_torsionByMap`) makes it intertwining
+({forward}`Representation.IntertwiningMap.torsionByδ`): the whole six-term sequence is a sequence of
+representations. For $`k = \mathbb{Z}`, $`r = \mathcal{l}` a prime and $`G` a group acting on
+abelian groups, this is the sequence of $`G`-modules behind the comparison of $`V / \ell V` with
+$`V[\mathcal{l}]` in Neukirch–Schmidt–Wingberg, _Cohomology of Number Fields_, (7.3.3).
 
-Every operator `ρ g` also preserves the whole torsion submodule, so `ρ` descends to the quotient
-of `V` by its torsion, `Representation.quotientTorsion`. For `k = ℤ` this is the action on a
-finitely generated abelian group modulo its torsion, a lattice.
+Every operator $`\rho g` also preserves the whole torsion submodule, so $`\rho` descends to the
+quotient of $`V` by its torsion, {forward}`Representation.quotientTorsion`. For $`k = \mathbb{Z}`
+this is the action on a finitely generated abelian group modulo its torsion, a lattice.
 
-The vectors annihilated by an ideal `I` similarly carry a representation over `k ⧸ I`,
-`Representation.torsionByIdeal`, functorial in intertwining maps. For the maximal ideal of a
-local coefficient ring this gives the representation on the socle over the residue field.
+The vectors annihilated by an ideal $`I` similarly carry a representation over $`k / I`,
+{forward}`Representation.torsionByIdeal`, functorial in intertwining maps. For the maximal ideal of
+a local coefficient ring this gives the representation on the socle over the residue field.
 
 ## Main definitions
 
-* `Representation.torsionBySubrepresentation`: the `r`-torsion `V[r]` as a subrepresentation.
-* `Representation.torsionBy`: the representation induced by `ρ` on the `r`-torsion `V[r]`.
-* `Representation.quotientTorsion`: the representation induced by `ρ` on `V` modulo its torsion.
-* `Representation.IntertwiningMap.torsionBy`: the restriction of an intertwining map to the
-  `r`-torsion.
-* `Representation.IntertwiningMap.torsionByδ`: the connecting map `V₃[r] → V₁ ⧸ rV₁` of a short
-  exact sequence of representations, as an intertwining map.
+* {forward}`Representation.torsionBySubrepresentation`: the $`r`-torsion $`V[r]` as a
+  subrepresentation.
+* {forward}`Representation.torsionBy`: the representation induced by $`\rho` on the $`r`-torsion
+  $`V[r]`.
+* {forward}`Representation.quotientTorsion`: the representation induced by $`\rho` on $`V` modulo
+  its torsion.
+* {forward}`Representation.IntertwiningMap.torsionBy`: the restriction of an intertwining map to the
+  $`r`-torsion.
+* {forward}`Representation.IntertwiningMap.torsionByδ`: the connecting map $`V_3[r] \to V_1 / rV_1`
+  of a short exact sequence of representations, as an intertwining map.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Springer (2008),
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Springer (2008),
   §VII.3, (7.3.3).
 -/
 
@@ -65,36 +71,40 @@ namespace Representation
 
 variable {k G V : Type*} [CommRing k] [Monoid G] [AddCommGroup V] [Module k V]
 
-/-- The `r`-torsion `V[r] = Submodule.torsionBy k V r` as a subrepresentation of `ρ`: it is
-`G`-stable because every operator `ρ g` is `k`-linear. -/
+/-- The {lean}`r`-torsion $`V[r]`, i.e. {name}`Submodule.torsionBy` applied to $`k`, $`V` and $`r`
+as a subrepresentation of {lean}`ρ`: it is {lean}`G`-stable because every operator $`\rho g` is
+{lean}`k`-linear. -/
 def torsionBySubrepresentation (ρ : Representation k G V) (r : k) : Subrepresentation ρ where
   toSubmodule := Submodule.torsionBy k V r
   apply_mem_toSubmodule g x hx := by
     rw [Submodule.mem_torsionBy_iff] at hx ⊢
     rw [← map_smul, hx, map_zero]
 
-/-- The submodule underlying the `r`-torsion subrepresentation is `Submodule.torsionBy k V r`. -/
+/-- The submodule underlying the {lean}`r`-torsion subrepresentation is
+{lean}`Submodule.torsionBy k V r`. -/
 @[simp]
 theorem toSubmodule_torsionBySubrepresentation (ρ : Representation k G V) (r : k) :
     (ρ.torsionBySubrepresentation r).toSubmodule = Submodule.torsionBy k V r :=
   (rfl)
 
-/-- A vector lies in the `r`-torsion subrepresentation exactly when `r` kills it. -/
+/-- A vector lies in the {lean}`r`-torsion subrepresentation exactly when {lean}`r` kills it. -/
 @[simp]
 theorem mem_torsionBySubrepresentation {ρ : Representation k G V} {r : k} {x : V} :
     x ∈ ρ.torsionBySubrepresentation r ↔ r • x = 0 :=
   Submodule.mem_torsionBy_iff r x
 
-/-- The representation induced by `ρ` on the `r`-torsion `V[r] = Submodule.torsionBy k V r`:
-Mathlib's subrepresentation on the `G`-stable submodule `V[r]`
-(`Representation.torsionBySubrepresentation`). Its operators are the restrictions
-`TauCeti.torsionByMap r (ρ g)` (`Representation.torsionBy_apply`). -/
+/-- The representation induced by {lean}`ρ` on the {lean}`r`-torsion $`V[r]`, i.e.
+{name}`Submodule.torsionBy` applied to $`k`, $`V` and $`r`: Mathlib's subrepresentation on the
+{lean}`G`-stable submodule $`V[r]` ({name}`Representation.torsionBySubrepresentation`). Its
+operators are the restrictions {lean}`fun g : G => TauCeti.torsionByMap r (ρ g)`
+({forward}`Representation.torsionBy_apply`). -/
 noncomputable def torsionBy (ρ : Representation k G V) (r : k) :
     Representation k G (Submodule.torsionBy k V r) :=
   ρ.subrepresentation (Submodule.torsionBy k V r)
     (ρ.torsionBySubrepresentation r).apply_mem_toSubmodule
 
-/-- The operators of `ρ.torsionBy r` are the restrictions `TauCeti.torsionByMap r (ρ g)`. -/
+/-- The operators of {lean}`ρ.torsionBy r` are the restrictions
+{lean}`TauCeti.torsionByMap r (ρ g)`. -/
 @[simp]
 theorem torsionBy_apply (ρ : Representation k G V) (r : k) (g : G) :
     ρ.torsionBy r g = TauCeti.torsionByMap r (ρ g) := by
@@ -102,18 +112,18 @@ theorem torsionBy_apply (ρ : Representation k G V) (r : k) (g : G) :
   rw [TauCeti.coe_torsionByMap_apply]
   rfl
 
-/-- `ρ.torsionBy r g` acts on an `r`-torsion vector as `ρ g`. -/
+/-- {lean}`ρ.torsionBy r g` acts on an {lean}`r`-torsion vector as {lean}`ρ g`. -/
 theorem coe_torsionBy_apply (ρ : Representation k G V) (r : k) (g : G)
     (x : Submodule.torsionBy k V r) : (ρ.torsionBy r g x : V) = ρ g x :=
   (rfl)
 
-/-- The representation induced by `ρ` on the quotient `V ⧸ Submodule.torsion k V` of `V` by its
-torsion, which every `k`-linear operator `ρ g` preserves. -/
+/-- The representation induced by {lean}`ρ` on the quotient {lean}`V ⧸ Submodule.torsion k V` of
+{lean}`V` by its torsion, which every {lean}`k`-linear operator $`\rho g` preserves. -/
 noncomputable def quotientTorsion (ρ : Representation k G V) :
     Representation k G (V ⧸ Submodule.torsion k V) :=
   ρ.quotient _ fun g ↦ (ρ g).le_comap_torsion
 
-/-- `ρ.quotientTorsion g` sends the class of `x` to the class of `ρ g x`. -/
+/-- {lean}`ρ.quotientTorsion g` sends the class of {lean}`x` to the class of {lean}`ρ g x`. -/
 @[simp]
 theorem quotientTorsion_mk (ρ : Representation k G V) (g : G) (x : V) :
     ρ.quotientTorsion g (Submodule.Quotient.mk x) = Submodule.Quotient.mk (ρ g x) :=
@@ -126,7 +136,7 @@ open Submodule
 variable {A G V W : Type*} [CommRing A] [Monoid G] [AddCommGroup V] [Module A V]
   [AddCommGroup W] [Module A W]
 
-/-- The action on the vectors killed by `I`, as a representation over the quotient ring. -/
+/-- The action on the vectors killed by {lean}`I`, as a representation over the quotient ring. -/
 def torsionByIdeal (ρ : Representation A G V) (I : Ideal A) :
     Representation (A ⧸ I) G (torsionBySet A V I) where
   toFun g := (ρ g).torsionByIdeal I
@@ -164,8 +174,9 @@ namespace IntertwiningMap
 variable {W : Type*} [AddCommGroup W] [Module k W] {ρ : Representation k G V}
   {σ : Representation k G W}
 
-/-- **Restriction of an intertwining map to the `r`-torsion**: `TauCeti.torsionByMap r f`
-intertwines `ρ.torsionBy r` and `σ.torsionBy r`. -/
+/-- *Restriction of an intertwining map to the {lean}`r`-torsion*:
+{lean}`TauCeti.torsionByMap r f.toLinearMap` intertwines {lean}`ρ.torsionBy r` and
+{lean}`σ.torsionBy r`. -/
 noncomputable def torsionBy (f : IntertwiningMap ρ σ) (r : k) :
     IntertwiningMap (ρ.torsionBy r) (σ.torsionBy r) where
   toLinearMap := TauCeti.torsionByMap r f.toLinearMap
@@ -173,7 +184,8 @@ noncomputable def torsionBy (f : IntertwiningMap ρ σ) (r : k) :
     rw [torsionBy_apply, torsionBy_apply, ← TauCeti.torsionByMap_comp,
       ← TauCeti.torsionByMap_comp, f.isIntertwining']
 
-/-- The linear map underlying the restriction of an intertwining map is `TauCeti.torsionByMap`. -/
+/-- The linear map underlying the restriction of an intertwining map is
+{name}`TauCeti.torsionByMap`. -/
 @[simp]
 theorem toLinearMap_torsionBy (f : IntertwiningMap ρ σ) (r : k) :
     (f.torsionBy r).toLinearMap = TauCeti.torsionByMap r f.toLinearMap :=
@@ -183,10 +195,11 @@ variable {V₁ V₂ V₃ : Type*} [AddCommGroup V₁] [Module k V₁] [AddCommGr
   [AddCommGroup V₃] [Module k V₃] {ρ₁ : Representation k G V₁} {ρ₂ : Representation k G V₂}
   {ρ₃ : Representation k G V₃} {f : IntertwiningMap ρ₁ ρ₂} {g : IntertwiningMap ρ₂ ρ₃}
 
-/-- **The connecting map of a short exact sequence of representations** for multiplication by
-`r`: the snake-lemma map `TauCeti.torsionByδ r : V₃[r] → V₁ ⧸ rV₁` of
-`0 → V₁ → V₂ → V₃ → 0` intertwines `ρ₃.torsionBy r` and `ρ₁.quotSMulTop r`. Each `γ : G` acts on
-the sequence by the morphism `(ρ₁ γ, ρ₂ γ, ρ₃ γ)`, which the connecting map commutes with by
+/-- *The connecting map of a short exact sequence of representations* for multiplication by
+{lean}`r`: the snake-lemma map {name}`TauCeti.torsionByδ` $`V_3[r] \to V_1 / rV_1` of
+$`0 \to V_1 \to V_2 \to V_3 \to 0` intertwines {lean}`ρ₃.torsionBy r` and {lean}`ρ₁.quotSMulTop r`.
+Each $`\gamma : G` acts on the sequence by the morphism
+$`(\rho_1 \gamma, \rho_2 \gamma, \rho_3 \gamma)`, which the connecting map commutes with by
 naturality. -/
 noncomputable def torsionByδ (r : k) (hfg : Exact f g) (hf : Injective f) (hg : Surjective g) :
     IntertwiningMap (ρ₃.torsionBy r) (ρ₁.quotSMulTop r) where
@@ -196,7 +209,8 @@ noncomputable def torsionByδ (r : k) (hfg : Exact f g) (hf : Injective f) (hg :
     exact TauCeti.torsionByδ_comp_torsionByMap hfg hf hg hfg hf hg (f.isIntertwining' γ).symm
       (g.isIntertwining' γ).symm
 
-/-- The linear map underlying the connecting map of representations is `TauCeti.torsionByδ`. -/
+/-- The linear map underlying the connecting map of representations is {name}`TauCeti.torsionByδ`.
+-/
 @[simp]
 theorem toLinearMap_torsionByδ (r : k) (hfg : Exact f g) (hf : Injective f)
     (hg : Surjective g) :

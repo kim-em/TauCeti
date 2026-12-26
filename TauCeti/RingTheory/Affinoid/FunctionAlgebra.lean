@@ -23,46 +23,50 @@ import TauCeti.RingTheory.Ideal.MinimalPrime.Basic
 import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Groebner
 import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.UniqueFactorization
 import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.WeaklyStable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reduced affinoid algebras are Banach function algebras
 
-Let `A` be a reduced affinoid algebra over a complete nonarchimedean field `K`, with a complete
-ultrametric algebra norm `‖·‖`. The supremum seminorm `|·|sup` is then equivalent to `‖·‖`: there
-is `C > 0` with
+Let $`A` be a reduced affinoid algebra over a complete nonarchimedean field $`K`, with a complete
+ultrametric algebra norm $`\|\cdot\|`. The supremum seminorm $`|\cdot|\sup` is then equivalent to
+$`\|\cdot\|`: there is $`C > 0` with
 
-`|f|sup ≤ ‖f‖ ≤ C |f|sup` for every `f : A`.
+$`|f|\sup \le \|f\| \le C |f|\sup` for every $`f : A`.
 
 The lower bound holds for every affinoid algebra
-(`TauCeti.IsAffinoidAlgebra.supSeminorm_le_norm`); the upper bound fails as soon as `A` has a
+({name}`TauCeti.IsAffinoidAlgebra.supSeminorm_le_norm`); the upper bound fails as soon as $`A` has a
 nonzero nilpotent, whose supremum seminorm vanishes. Thus the supremum seminorm of a reduced
-affinoid algebra is a norm equivalent to `‖·‖`: `A` is a Banach function algebra. In particular
-the power-bounded elements `{f | |f|sup ≤ 1}` form a bounded set, so reduced affinoid algebras
-are uniform.
+affinoid algebra is a norm equivalent to $`\|\cdot\|`: $`A` is a Banach function algebra. In
+particular the power-bounded elements $`\{f \mid |f|\sup \le 1\}` form a bounded set, so reduced
+affinoid algebras are uniform.
 
-For an affinoid domain `A`, choose a Noether normalisation `T = K⟨X₁, …, X_d⟩ → A`. The
-Gauss-normed fraction field `F` of `T` is weakly stable, so on the finite extension
-`L = Frac A` of `F` the coordinates in an `F`-basis are bounded by the spectral norm. For
-`f : A`, the minimal polynomial of `f` over `F` is that over the integrally closed `T`, so the
-spectral norm of `f` is at most its supremum seminorm. Clearing denominators, the coordinates of
-`s f`, for a fixed nonzero `s : T`, lie in `T` and define an injective `T`-linear map `A → T^m`
-whose Gauss norm is at most a constant times `|f|sup`. Its target `T^m` is a complete noetherian
-`T`-module, so the injective map is bounded below and `‖f‖` is at most a constant times the Gauss
-norm of the image of `f` (`LinearMap.antilipschitz_of_injective_of_isNoetherian`). A reduced
-affinoid algebra embeds in the product of its quotients by minimal primes, a complete noetherian
-`A`-module, so the same lemma bounds `‖f‖` by the norms of the images of `f`, and the supremum
-seminorm of each quotient is at most that of `A`.
+For an affinoid domain $`A`, choose a Noether normalisation
+$`T = K\langle X_1, \ldots, X_d\rangle \to A`. The Gauss-normed fraction field $`F` of $`T` is
+weakly stable, so on the finite extension $`L = \operatorname{Frac} A` of $`F` the coordinates in an
+$`F`-basis are bounded by the spectral norm. For $`f : A`, the minimal polynomial of $`f` over $`F`
+is that over the integrally closed $`T`, so the spectral norm of $`f` is at most its supremum
+seminorm. Clearing denominators, the coordinates of $`s f`, for a fixed nonzero $`s : T`, lie in
+$`T` and define an injective $`T`-linear map $`A \to T^m` whose Gauss norm is at most a constant
+times $`|f|\sup`. Its target $`T^m` is a complete noetherian $`T`-module, so the injective map is
+bounded below and $`\|f\|` is at most a constant times the Gauss norm of the image of $`f`
+({name}`LinearMap.antilipschitz_of_injective_of_isNoetherian`). A reduced affinoid algebra embeds in
+the product of its quotients by minimal primes, a complete noetherian $`A`-module, so the same lemma
+bounds $`\|f\|` by the norms of the images of $`f`, and the supremum seminorm of each quotient is at
+most that of $`A`.
 
 ## Main results
 
-* `TauCeti.IsAffinoidAlgebra.exists_norm_le_mul_supSeminorm`: for reduced `A` there is `C > 0`
-  with `‖f‖ ≤ C |f|sup` for all `f`.
-* `TauCeti.IsAffinoidAlgebra.isUniform`: a reduced affinoid algebra with a complete ultrametric
-  algebra norm is uniform.
+* {forward}`TauCeti.IsAffinoidAlgebra.exists_norm_le_mul_supSeminorm`: for reduced $`A` there is
+  $`C > 0` with $`\|f\| \le C |f|\sup` for all $`f`.
+* {forward}`TauCeti.IsAffinoidAlgebra.isUniform`: a reduced affinoid algebra with a complete
+  ultrametric algebra norm is uniform.
 
 ## References
 
-* [Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*][bosch-guntzer-remmert], §§3.8.3 and
+* {cite "bosch-guntzer-remmert"}[Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_], §§3.8.3 and
   6.2.4, Theorem 1.
 -/
 
@@ -86,10 +90,10 @@ variable {n : ℕ} {A : Type*} [CommRing A] [IsDomain A] [Algebra K A]
 
 local notation "Frac " n:max => MvPowerSeries.GaussFractionField (Fin n) K (fun _ ↦ 1)
 
-/-- Let `A` be an affinoid domain that is a finite faithful algebra over a Tate algebra `T`, and
-let `L` be a field that is an algebra over `A` and over the Gauss-normed fraction field of `T`,
-with both actions extending that of `T`. The spectral norm of `f : A` in `L` over the fraction
-field of `T` is at most the supremum seminorm of `f`. -/
+/-- Let {lean}`A` be an affinoid domain that is a finite faithful algebra over a Tate algebra $`T`,
+and let {lean}`L` be a field that is an algebra over {lean}`A` and over the Gauss-normed fraction
+field of $`T`, with both actions extending that of $`T`. The spectral norm of $`f : A` in {lean}`L`
+over the fraction field of $`T` is at most the supremum seminorm of {lean}`f`. -/
 private theorem spectralNorm_algebraMap_le_supSeminorm (hA : IsAffinoidAlgebra K A)
     {L : Type*} [Field L] [Algebra A L] [Algebra (Tate (Fin n)) L]
     [IsScalarTower (Tate (Fin n)) A L] [Algebra (Frac n) L]
@@ -110,9 +114,9 @@ private theorem spectralNorm_algebraMap_le_supSeminorm (hA : IsAffinoidAlgebra K
       (Set.finite_range _).bddAbove ⟨i, hi⟩
   · exact supSeminorm_nonneg f
 
-/-- An affinoid domain `A` that is a finite faithful algebra over a Tate algebra `T` admits an
-injective `T`-linear map into a finite free `T`-module whose Gauss norm is bounded by a multiple
-of the supremum seminorm. -/
+/-- An affinoid domain {lean}`A` that is a finite faithful algebra over a Tate algebra $`T` admits
+an injective $`T`-linear map into a finite free $`T`-module whose Gauss norm is bounded by a
+multiple of the supremum seminorm. -/
 private theorem exists_linearMap_injective_norm_le_mul_supSeminorm
     (hA : IsAffinoidAlgebra K A) :
     ∃ (m : ℕ) (Φ : A →ₗ[Tate (Fin n)] (Fin m → Tate (Fin n))), Function.Injective Φ ∧
@@ -192,10 +196,11 @@ private theorem exists_norm_le_mul_supSeminorm_of_isDomain [IsDomain A]
   rw [mul_assoc]
   exact mul_le_mul (by simp) (hΦC f) (norm_nonneg _) (by positivity)
 
-/-- **Reduced affinoid algebras are Banach function algebras** [BGR, 6.2.4/1]. For a reduced
-affinoid algebra `A` with a complete ultrametric algebra norm, there is `C > 0` with
-`‖f‖ ≤ C |f|sup` for every `f : A`. Together with `TauCeti.IsAffinoidAlgebra.supSeminorm_le_norm`
-this says that the supremum seminorm is a norm equivalent to `‖·‖`. -/
+/-- *Reduced affinoid algebras are Banach function algebras* \[BGR, 6.2.4/1\]. For a reduced
+affinoid algebra {lean}`A` with a complete ultrametric algebra norm, there is $`C > 0` with
+$`\|f\| \le C |f|\sup` for every $`f : A`. Together with
+{name}`TauCeti.IsAffinoidAlgebra.supSeminorm_le_norm` this says that the supremum seminorm is a norm
+equivalent to $`\|\cdot\|`. -/
 theorem exists_norm_le_mul_supSeminorm [IsReduced A] (hA : IsAffinoidAlgebra K A) :
     ∃ C : ℝ, 0 < C ∧ ∀ f : A, ‖f‖ ≤ C * supSeminorm K f := by
   classical
@@ -231,7 +236,7 @@ theorem exists_norm_le_mul_supSeminorm [IsReduced A] (hA : IsAffinoidAlgebra K A
   rw [hΨf]
   exact mul_le_mul hle hsup (supSeminorm_nonneg _) hD.le
 
-/-- **Reduced affinoid algebras are uniform.** In a reduced affinoid algebra with a complete
+/-- *Reduced affinoid algebras are uniform.* In a reduced affinoid algebra with a complete
 ultrametric algebra norm, the set of power-bounded elements is bounded. -/
 theorem isUniform [IsReduced A] (hA : IsAffinoidAlgebra K A) : Huber.IsUniform A := by
   obtain ⟨C, hC₀, hC⟩ := hA.exists_norm_le_mul_supSeminorm

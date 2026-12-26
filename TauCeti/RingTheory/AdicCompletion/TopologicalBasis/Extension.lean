@@ -8,28 +8,35 @@ module
 public import TauCeti.RingTheory.AdicCompletion.TopologicalBasis
 
 import TauCeti.Algebra.Algebra.Tower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Extended-coordinate approximation for `I`-adic topological bases
+# Extended-coordinate approximation for $`I`-adic topological bases
 
 This file develops extended-coordinate approximation, submodule membership, and uniqueness for an
-`I`-adic topological basis `c : TauCeti.AdicBasis ι I A` of an `S`-algebra `A` mapped into an
-enlargement `B`.
+$`I`-adic topological basis $`c`, a {name}`TauCeti.AdicBasis` indexed by $`\iota` of an $`S`-algebra
+$`A` mapped into an enlargement $`B`.
 
-* `TauCeti.AdicBasis.eventually_sub_sum_extendedCoord_mem`,
-  `TauCeti.AdicBasis.mem_of_extendedCoord_mem`,
-  `TauCeti.AdicBasis.eq_zero_of_forall_extendedCoord_eq_zero`,
-  `TauCeti.AdicBasis.eq_of_forall_extendedCoord_eq`: extended-coordinate approximation, submodule
-  membership, and uniqueness on an enlargement `B` with an `A`-submodule `M` and a scalar `r : S`
-  acting regularly on `B`.
+* {forward}`TauCeti.AdicBasis.eventually_sub_sum_extendedCoord_mem`,
+  {forward}`TauCeti.AdicBasis.mem_of_extendedCoord_mem`,
+  {forward}`TauCeti.AdicBasis.eq_zero_of_forall_extendedCoord_eq_zero`,
+  {forward}`TauCeti.AdicBasis.eq_of_forall_extendedCoord_eq`: extended-coordinate approximation,
+  submodule membership, and uniqueness on an enlargement $`B` with an $`A`-submodule $`M` and a
+  scalar $`r : S` acting regularly on $`B`.
 
 ## Provenance
 
-Adapted from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/PadicHodge/Kisin/Bicommutant.lean` (`New.Lift.Chart.eventually_approx_sum_extendedCoord`),
-generalized from `c.S`, `A_inf`, `A_max`, and `B⁺` to arbitrary algebras, `A`-submodules, and
-scalars acting regularly on `B`.
+Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), file [src/Lib/PadicHodge/Kisin/Bicommutant.lean][Bicommutant] (the source's lemma on eventual
+approximation by sums of extended coordinates), generalized from the source chart's base ring,
+$`A_{\inf}`, $`A_{\max}`, and $`B^+` to arbitrary algebras, $`A`-submodules, and scalars acting
+regularly on $`B`.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[Bicommutant]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Kisin/Bicommutant.lean
 -/
 
 public section
@@ -51,9 +58,10 @@ variable {ι S A B : Type*} [CommRing S] [CommRing A] [Ring B] [Algebra S A] [Al
 
 include hr hext_alg hext_mem hI
 
-/-- **Extended-coordinate approximation.** If each `r ^ n • M` contains the image of `I ^ N • A`
-for some `N` and `r ^ k • y = algebraMap A B a + r ^ (k + m) • w` with `w ∈ M`, then eventually
-`y - ∑ i ∈ F, c.b i • extCoord i y ∈ r ^ m • M`. -/
+/-- *Extended-coordinate approximation.* If each $`r^n \cdot M` contains the image of $`I^N \cdot A`
+for some $`N` and $`r^k \cdot y = \operatorname{algebraMap}_{A,B}(a) + r^{k+m} \cdot w` with
+$`w \in M`, then eventually
+$`y - \sum_{i \in F} b_i \cdot \operatorname{extCoord}_i(y) \in r^m \cdot M`. -/
 theorem eventually_sub_sum_extendedCoord_mem {y : B} {m : ℕ}
     (happrox : ∃ (k : ℕ) (a : A), ∃ w ∈ M, r ^ k • y = algebraMap A B a + r ^ (k + m) • w) :
     ∀ᶠ F : Finset ι in Filter.atTop,
@@ -80,8 +88,9 @@ theorem eventually_sub_sum_extendedCoord_mem {y : B} {m : ℕ}
     abel
   exact hr.pow k hEq
 
-/-- If `r ^ k • y` agrees with an element of `A` modulo `r ^ (k + m) • M` for some `k`, then any
-`A`-submodule `P : Submodule A B` containing `r ^ m • M` and every `extCoord i y` contains `y`. -/
+/-- If $`r^k \cdot y` agrees with an element of {lean}`A` modulo $`r^{k + m} \cdot M` for some $`k`,
+then any {lean}`A`-submodule {lean}`P : Submodule A B` containing $`r^m \cdot M` and every
+$`\operatorname{extCoord}(i, y)` contains {lean}`y`. -/
 theorem mem_of_extendedCoord_mem {P : Submodule A B} {y : B} {m : ℕ}
     (happrox : ∃ (k : ℕ) (a : A), ∃ w ∈ M, r ^ k • y = algebraMap A B a + r ^ (k + m) • w)
     (hP : ∀ w ∈ M, r ^ m • w ∈ P) (hy : ∀ i : ι, extCoord i y ∈ P) : y ∈ P := by
@@ -89,9 +98,9 @@ theorem mem_of_extendedCoord_mem {P : Submodule A B} {y : B} {m : ℕ}
     (c.eventually_sub_sum_extendedCoord_mem hr hext_alg hext_mem hI happrox).exists
   exact (sub_mem_iff_left P (sum_mem fun i _ ↦ P.smul_mem _ (hy i))).mp (hF ▸ hP w' hw')
 
-/-- If `M` is `r`-adically separated (`IsHausdorff (Ideal.span {r}) M`) and `y : B` is approximable
-from `A` modulo every `r ^ m • M`, then `y = 0` as soon as all its extended coordinates
-`extCoord i y` vanish. -/
+/-- If {lean}`M` is {lean}`r`-adically separated ({lean}`IsHausdorff (Ideal.span {r}) M`) and
+$`y : B` is approximable from {lean}`A` modulo every $`r^m \cdot M`, then $`y = 0` as soon as all
+its extended coordinates $`\operatorname{extCoord}(i, y)` vanish. -/
 theorem eq_zero_of_forall_extendedCoord_eq_zero [H : IsHausdorff (Ideal.span {r}) M] {y : B}
     (happrox : ∀ m : ℕ,
       ∃ (k : ℕ) (a : A), ∃ w ∈ M, r ^ k • y = algebraMap A B a + r ^ (k + m) • w)
@@ -108,9 +117,9 @@ theorem eq_zero_of_forall_extendedCoord_eq_zero [H : IsHausdorff (Ideal.span {r}
   rw [hmem, Ideal.span_singleton_pow]
   exact smul_mem_smul (Ideal.subset_span rfl) mem_top
 
-/-- If `M` is `r`-adically separated (`IsHausdorff (Ideal.span {r}) M`) and `x, y : B` are both
-approximable from `A` modulo every `r ^ m • M`, then `x = y` as soon as they have the same extended
-coordinates. -/
+/-- If {lean}`M` is {lean}`r`-adically separated ({lean}`IsHausdorff (Ideal.span {r}) M`) and
+$`x, y : B` are both approximable from {lean}`A` modulo every $`r^m \cdot M`, then $`x = y` as soon
+as they have the same extended coordinates. -/
 theorem eq_of_forall_extendedCoord_eq [IsHausdorff (Ideal.span {r}) M] {x y : B}
     (hx : ∀ m : ℕ, ∃ (k : ℕ) (a : A), ∃ w ∈ M, r ^ k • x = algebraMap A B a + r ^ (k + m) • w)
     (hy : ∀ m : ℕ, ∃ (k : ℕ) (a : A), ∃ w ∈ M, r ^ k • y = algebraMap A B a + r ^ (k + m) • w)

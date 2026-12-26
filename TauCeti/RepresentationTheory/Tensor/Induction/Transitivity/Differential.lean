@@ -8,10 +8,12 @@ module
 public import TauCeti.RepresentationTheory.Tensor.Induction.Transitivity.Basic
 public import TauCeti.LinearAlgebra.PiTensorProduct.Regrouping
 
+set_option doc.verso true
+
 /-!
 # Differential compatibility of tensor-induction transitivity
 
-For a finite-index tower `V ≤ U ≤ G`, the transitivity regrouping of tensor induction preserves
+For a finite-index tower $`V \le U \le G`, the transitivity regrouping of tensor induction preserves
 total degree and intertwines the iterated slot differential with the direct slot differential.
 Consequently the coefficient-level regrouping is also available for the sign-free tensor
 complexes used to construct the Evens norm. This is the chain-level regrouping needed to
@@ -21,12 +23,12 @@ The results concern arbitrary endomorphisms and families of submodules, not only
 differentials and gradings. They require no topology, equivariance, or characteristic
 assumption. When the endomorphism is a differential in characteristic two, the slot sums are
 the differentials of the tensor complexes. The composite transversal and representation
-comparison are those of `Subgroup.tensorInducedTransitivity`.
+comparison are those of {name}`Subgroup.tensorInducedTransitivity`.
 
 ## References
 
-* L. Evens, *A generalization of the transfer map in the cohomology of groups*,
-  Trans. Amer. Math. Soc. **108** (1963), §6, Proposition 1.
+* L. Evens, _A generalization of the transfer map in the cohomology of groups_,
+  Trans. Amer. Math. Soc. *108* (1963), §6, Proposition 1.
 -/
 
 public section
@@ -64,7 +66,7 @@ theorem tensorInducedTransitivityLinearEquiv_slotSum (d : Module.End R M)
 
 omit [DecidableEq (G ⧸ U)] [DecidableEq (U ⧸ V.subgroupOf U)] [DecidableEq (G ⧸ V)] in
 /-- The transitivity regrouping detects and preserves total degree: summing the degrees first
-inside each `U/V`-fibre and then over `G/U` gives the degree over `G/V`. -/
+inside each $`U/V`-fibre and then over $`G/U` gives the degree over $`G/V`. -/
 @[simp]
 theorem tensorInducedTransitivityLinearEquiv_mem_totalDegreePiece_iff
     {A : Type*} [AddCommMonoid A] (ℳ : A → Submodule R M) (n : A)

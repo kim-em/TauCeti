@@ -10,13 +10,15 @@ public import Mathlib.RingTheory.LocalRing.ResidueField.Defs
 import Mathlib.RingTheory.HopkinsLevitzki
 import Mathlib.RingTheory.Ideal.Quotient.Index
 
+set_option doc.verso true
+
 /-!
 # Finiteness of Artinian rings with finite residue fields
 
 A commutative Artinian ring is finite if its quotients by maximal ideals are finite.
 In particular, an Artinian local ring with finite residue field is finite.
-This applies Mathlib's `IsArtinianRing.quotNilradicalPowEquivPi` at a power killing the
-nilradical, and `Ideal.finite_quotient_pow` to its factors.
+This applies Mathlib's {name}`IsArtinianRing.quotNilradicalPowEquivPi` at a power killing the
+nilradical, and {name}`Ideal.finite_quotient_pow` to its factors.
 -/
 
 public section
@@ -37,7 +39,7 @@ theorem finite_of_isArtinianRing (R : Type*) [CommRing R] [IsArtinianRing R]
   exact Finite.of_equiv _ (RingEquiv.quotientBot R).toEquiv
 
 /-- An Artinian commutative local ring with finite residue field is finite,
-the local case of `TauCeti.finite_of_isArtinianRing`. -/
+the local case of {name}`TauCeti.finite_of_isArtinianRing`. -/
 theorem IsLocalRing.finite_of_isArtinianRing (R : Type*) [CommRing R] [IsLocalRing R]
     [IsArtinianRing R] [Finite (IsLocalRing.ResidueField R)] : Finite R := by
   apply TauCeti.finite_of_isArtinianRing

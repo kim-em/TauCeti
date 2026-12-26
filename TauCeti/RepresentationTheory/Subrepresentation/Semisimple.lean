@@ -31,7 +31,8 @@ A trivial representation is semisimple, in every characteristic
 
 The dual of a finite-dimensional semisimple representation is semisimple
 ({forward}`Representation.isSemisimpleRepresentation_dual`): annihilators exchange the
-subrepresentations of $`\sigma` and of `σ.dual` and carry complements to complements.
+subrepresentations of $`\sigma` and of its dual {name}`Representation.dual` and carry complements
+to complements.
 
 A representation is semisimple exactly when it is the sum of its irreducible subrepresentations
 ({forward}`Representation.isSemisimpleRepresentation_iff_iSup_atoms_eq_top`).

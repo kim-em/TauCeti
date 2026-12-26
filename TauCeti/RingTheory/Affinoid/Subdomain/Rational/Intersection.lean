@@ -10,18 +10,20 @@ public import TauCeti.RingTheory.Affinoid.QuotientNorm
 
 import TauCeti.RingTheory.Huber.ClosedSubmodule
 
+set_option doc.verso true
+
 /-!
 # Iterated rational fractions and intersection coordinates
 
-Restricting a rational domain of `Sp A` to an affinoid subdomain represented by
-`φ : A → B` gives the rational fraction with denominator `φ g` and numerators `φ fᵢ`.
-Its composite structure map represents the intersection in `Sp A`.
+Restricting a rational domain of $`\operatorname{Sp}(A)` to an affinoid subdomain represented by
+$`\varphi : A \to B` gives the rational fraction with denominator $`\varphi g` and numerators
+$`\varphi f_i`. Its composite structure map represents the intersection in $`\operatorname{Sp}(A)`.
 
-In particular, if `B` represents `R(f/g)`, then
-`B⟨φ f'/φ g'⟩` is canonically isomorphic to
-`A⟨F/(g g')⟩`, where `F` is the family of all products of entries of `(g,f)`
-and `(g',f')`. The comparison is a homeomorphism for the quotient topologies
-and preserves restriction from `B`, not just the structure map from `A`.
+In particular, if $`B` represents $`R(f/g)`, then
+$`B\langle\varphi f'/\varphi g'\rangle` is canonically isomorphic to
+$`A\langle F/(g g')\rangle`, where $`F` is the family of all products of entries of $`(g,f)`
+and $`(g',f')`. The comparison is a homeomorphism for the quotient topologies
+and preserves restriction from $`B`, not just the structure map from $`A`.
 These compatibilities identify the coordinate rings and restrictions on overlaps
 in rational-cover Čech complexes. No assertion that an ordinary algebraic tensor
 product is already complete is involved.
@@ -31,7 +33,7 @@ Empty numerator families, empty domains, zero algebras and nilpotents are retain
 
 ## References
 
-* Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*, §§6.1.4, 7.2.2–7.2.3 and 8.2.
+* Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_, §§6.1.4, 7.2.2–7.2.3 and 8.2.
 -/
 
 public section
@@ -97,7 +99,7 @@ noncomputable def interRestrict :
   hB.lift (isAffinoidAlgebra hA _ _) (IsScalarTower.toAlgHom K A _)
     (fun _ hx ↦ ((isAffinoidSubdomainMap_inter hA hf hf').range_maximalSpectrumComap_subset hx).1)
 
-/-- Restriction to the intersection extends the structure map from `A`. -/
+/-- Restriction to the intersection extends the structure map from {lean}`A`. -/
 @[simp]
 theorem interRestrict_apply (a : A) :
     interRestrict hA hB hf hf' (φ a) =
@@ -115,8 +117,8 @@ variable {B : Type u} [NormedCommRing B] [NormedAlgebra K B]
   (hf : Ideal.span (insert g (Set.range f)) = ⊤)
   (hf' : Ideal.span (insert g' (Set.range f')) = ⊤)
 
-/-- **Intersection coordinates by successive rational localisation.** The rational fraction
-of any representing algebra of `R(f/g)` at the images of `g',f'` is the single rational
+/-- *Intersection coordinates by successive rational localisation.* The rational fraction
+of any representing algebra of $`R(f/g)` at the images of $`g',f'` is the single rational
 fraction with product denominator and product numerators. -/
 noncomputable def interAlgEquiv :
     RationalFraction (φ g') (φ ∘ f') ≃ₐ[K]
@@ -169,9 +171,9 @@ theorem interAlgEquiv_ratio (i : Fin n) :
     isUnit_inter_secondDenominator hf hf'
   exact congrArg (algebraMap A _ (f' i) * ·) (Ring.inverse_of_isUnit hu)
 
-/-- The inverse sends each product numerator divided by `g g'` to the same expression
+/-- The inverse sends each product numerator divided by {lean}`g * g'` to the same expression
 in the iterated fraction algebra. This includes the redundant denominator numerator.
-As in the forward formula, use the inverse of the known unit rather than `Ring.inverse`. -/
+As in the forward formula, use the inverse of the known unit rather than {name}`Ring.inverse`. -/
 @[simp]
 theorem interAlgEquiv_symm_ratio (i : Fin ((m + 1) * (n + 1))) :
     (interAlgEquiv hA hB hf hf').symm (ratio (g * g') (rationalInterNumerator g f g' f') i) =

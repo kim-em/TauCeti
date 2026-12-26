@@ -9,6 +9,8 @@ public import TauCeti.RingTheory.Almost.Finiteness.Basic
 
 import TauCeti.RingTheory.Ideal.Colon
 
+set_option doc.verso true
+
 /-!
 # Finite approximations of almost finitely generated and presented modules
 
@@ -21,15 +23,15 @@ The approximating module is the quotient of a finite free module by the finitely
 in an almost presentation.
 
 When the setup ideal is a filtered union of principal ideals, it suffices to test individual
-elements `ε` of the ideal. This gives the epsilon criteria for almost finite generation, almost
-finite presentation, and a fixed bound on the number of generators. The finite-generation
+elements $`\varepsilon` of the ideal. This gives the epsilon criteria for almost finite generation,
+almost finite presentation, and a fixed bound on the number of generators. The finite-generation
 criterion requires only cokernel annihilation; the finite-presentation criterion requires both
 kernel and cokernel annihilation.
 
 ## References
 
-* O. Gabber, L. Ramero, *Almost ring theory*, §2.3, Proposition 2.3.10.
-* P. Scholze, *Perfectoid spaces*, §4, Definition/Proposition 4.7(iii).
+* O. Gabber, L. Ramero, _Almost ring theory_, §2.3, Proposition 2.3.10.
+* P. Scholze, _Perfectoid spaces_, §4, Definition/Proposition 4.7(iii).
 -/
 
 public section
@@ -131,7 +133,7 @@ theorem uniformlyAlmostFG_iff_forall_mem_exists_smul_mem_range
       fun h x ⟨y, _, hy⟩ ↦ hy ▸ h y⟩
 
 /-- Under condition (A), almost finite generation is equivalent to approximation by finite
-modules with cokernel killed by each `ε` in the setup ideal. -/
+modules with cokernel killed by each $`\varepsilon` in the setup ideal. -/
 theorem almostFG_iff_forall_mem_exists_finite (hS : S.IsFilteredPrincipal) : S.AlmostFG N ↔
     ∀ ε ∈ S.ideal, ∃ (P : Type u) (_ : AddCommGroup P) (_ : Module V P),
       Module.Finite V P ∧ ∃ f : P →ₗ[V] N,
@@ -142,7 +144,7 @@ theorem almostFG_iff_forall_mem_exists_finite (hS : S.IsFilteredPrincipal) : S.A
   simp only [Ideal.span_singleton_le_iff_mem]
 
 /-- Under condition (A), almost finite presentation is equivalent to approximation by finitely
-presented modules with kernel and cokernel killed by each `ε` in the setup ideal. -/
+presented modules with kernel and cokernel killed by each $`\varepsilon` in the setup ideal. -/
 theorem almostFP_iff_forall_mem_exists_finitePresentation (hS : S.IsFilteredPrincipal) :
     S.AlmostFP N ↔ ∀ ε ∈ S.ideal,
       ∃ (P : Type u) (_ : AddCommGroup P) (_ : Module V P),

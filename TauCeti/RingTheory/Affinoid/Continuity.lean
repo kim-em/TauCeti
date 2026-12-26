@@ -16,6 +16,9 @@ import TauCeti.RingTheory.Huber.ClosedSubmodule
 import TauCeti.RingTheory.Huber.Normed
 import TauCeti.RingTheory.Huber.OpenIdeal
 import TauCeti.Topology.Algebra.Ring.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Automatic continuity for affinoid algebras
@@ -24,13 +27,13 @@ Every algebra homomorphism from a noetherian ultrametric Banach algebra into an 
 algebra carrying a complete compatible ultrametric algebra norm is continuous. No continuity
 of a Tate presentation is assumed. Finite quotients by powers of all maximal ideals separate
 the target, including its nilpotents; continuity into these quotients closes the graph.
-Consequently such homomorphisms also preserve power-boundedness, and every `K`-algebra
+Consequently such homomorphisms also preserve power-boundedness, and every $`K`-algebra
 isomorphism between completely normed affinoid algebras is a homeomorphism
-(`TauCeti.IsAffinoidAlgebra.toContinuousAlgEquiv`).
+({forward}`TauCeti.IsAffinoidAlgebra.toContinuousAlgEquiv`).
 
 ## References
 
-* [Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*][bosch-guntzer-remmert],
+* {cite "bosch-guntzer-remmert"}[Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_],
   §§3.7.5 and 6.1.3.
 -/
 
@@ -86,7 +89,7 @@ theorem isPowerBounded_map (hA : IsAffinoidAlgebra K A)
   have := Huber.IsTateRing.of_normedAlgebra K A
   hb.map_of_isTateRing (f := (f : B →+* A)) (hA.continuous_algHom f).continuousAt
 
-/-- **Equivalence of complete affinoid norms.** An algebra isomorphism between completely normed
+/-- *Equivalence of complete affinoid norms.* An algebra isomorphism between completely normed
 affinoid algebras is a homeomorphism, whatever complete ultrametric algebra norms they carry.
 Applied to two such norms on one algebra, this says that they define the same topology. -/
 noncomputable def toContinuousAlgEquiv {B : Type*} [NormedCommRing B] [NormedAlgebra K B]

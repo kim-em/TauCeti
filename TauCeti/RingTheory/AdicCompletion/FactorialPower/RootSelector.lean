@@ -8,65 +8,73 @@ module
 public import TauCeti.LinearAlgebra.End.GenEigenspaceProjection
 public import TauCeti.RingTheory.AdicCompletion.FactorialPower
 import TauCeti.LinearAlgebra.End.CompositionRange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Root selectors and joint root selectors
 
-Let `R` be a commutative ring with an ideal `I`, and let `S` be an `R`-algebra which is
-`I`-adically complete with finite quotients `S ⧸ I ^ k • S`; the typical case is a finite algebra
-over a complete noetherian local ring `O` with finite residue field, such as a Hecke algebra. For
-`t : S` and `c : R` the **root selector**
+Let $`R` be a commutative ring with an ideal $`I`, and let $`S` be an $`R`-algebra which is
+$`I`-adically complete with finite quotients $`S / I^k \cdot S`; the typical case is a finite
+algebra over a complete noetherian local ring $`O` with finite residue field, such as a Hecke
+algebra. For $`t : S` and $`c : R` the *root selector*
 
-  `e(t, c) = 1 - lim_n (t - c) ^ n !`
+  $`e(t, c) = 1 - \lim_{n} (t - c)^{n!}`
 
-is the complement of the factorial idempotent (`Ideal.factorialIdempotent`) of `t - c`. It cuts out
-the summand of `S` on which `t - c` is topologically nilpotent, that is, on which `c` is the
-residual eigenvalue of `t`.
+is the complement of the factorial idempotent ({name}`Ideal.factorialIdempotent`) of $`t - c`. It
+cuts out the summand of $`S` on which $`t - c` is topologically nilpotent, that is, on which $`c` is
+the residual eigenvalue of $`t`.
 
-For two commuting elements `t` and `u` and scalars `c`, `d`, the **joint root selector** is the
-product `e(t, c) * e(u, d)`. It cuts out the summand on which both `t - c` and `u - d` are
-topologically nilpotent. In the ordinary theory of Siegel modular forms of weight `(a, 2)`,
-`t` and `u` are the `p`-operators `T_{p,1}` and `Q_{p,2}`, and `c = α + β`, `d = α * β` for the
-ordinary roots `α`, `β`. The joint selector is the product of the two complements, not the
-complement of the factorial idempotent of the product `(t - c) * (u - d)`: the latter cuts out the
-summand on which *at least one* of the two differences is topologically nilpotent.
+For two commuting elements $`t` and $`u` and scalars $`c`, $`d`, the *joint root selector* is the
+product $`e(t, c) \cdot e(u, d)`. It cuts out the summand on which both $`t - c` and $`u - d` are
+topologically nilpotent. In the ordinary theory of Siegel modular forms of weight $`(a, 2)`, $`t`
+and $`u` are the $`p`-operators $`T_{p,1}` and $`Q_{p,2}`, and $`c = \alpha + \beta`,
+$`d = \alpha \cdot \beta` for the ordinary roots $`\alpha`, $`\beta`. The joint selector is the
+product of the two complements, not the complement of the factorial idempotent of the product
+$`(t - c) \cdot (u - d)`: the latter cuts out the summand on which _at least one_ of the two
+differences is topologically nilpotent.
 
 ## Main definitions
 
-* `Ideal.rootSelector I t c`: the root selector `1 - lim_n (t - c) ^ n !`.
-* `Ideal.jointRootSelector I t c u d`: the joint root selector `e(t, c) * e(u, d)`.
+* {forward}`Ideal.rootSelector` applied to $`I`, $`t` and $`c`: the root selector
+  $`1 - \lim_{n} (t - c)^{n!}`.
+* {forward}`Ideal.jointRootSelector` applied to $`I`, $`t`, $`c`, $`u` and $`d`: the joint root
+  selector $`e(t, c) \cdot e(u, d)`.
 
 ## Main results
 
-* `Ideal.isIdempotentElem_rootSelector`, `Ideal.isIdempotentElem_jointRootSelector`: the
-  selectors are idempotent, the joint one when `t` and `u` commute.
-* `Commute.rootSelector_right`, `Commute.jointRootSelector_right`: the selectors commute with
-  everything that commutes with `t` and `u`.
-* `Ideal.one_sub_jointRootSelector`: the complement of the joint selector is the sum of the
-  factorial idempotent of `t - c` (where `t - c` is invertible) and the summand on which `t - c` is
-  topologically nilpotent but `u - d` is invertible.
-* `AlgHom.map_rootSelector`, `AlgHom.map_jointRootSelector`: the selectors are natural for
-  algebra homomorphisms, for instance for reduction of coefficients modulo `ϖ ^ m`.
-* `Ideal.Quotient.mk_rootSelector`, `Ideal.Quotient.mk_jointRootSelector`: for commutative `S`,
-  modulo a prime ideal `𝔪` over `I` the joint selector is `1` when both `t ≡ c` and `u ≡ d`
-  modulo `𝔪`, and `0` otherwise.
-* `Ideal.range_lsmul_rootSelector`, `Ideal.range_lsmul_jointRootSelector`: **finite-level
-  selected images.** On a module `M` killed by a power of `I`, for instance a module over
-  `O ⧸ ϖ ^ m` or a vector space over the residue field, the image of the root selector is the
-  generalized eigenspace `maxGenEigenspace t c`, and the image of the joint root selector is
-  the intersection of the generalized eigenspaces `maxGenEigenspace t c` and
-  `maxGenEigenspace u d`. Membership allows separate exponents for the two operators.
-* `Ideal.lsmul_rootSelector_eq_maxGenEigenspaceProjection`: on a finite module killed by a power
-  of `I`, the root selector acts as `Module.End.maxGenEigenspaceProjection`, the projection onto
-  the maximal generalized eigenspace, so the finite-level API of
-  `TauCeti.LinearAlgebra.End.GenEigenspaceProjection` (joint projections, kernels, naturality)
-  applies to the selectors and, through `map_mul`, to the joint selector.
+* {forward}`Ideal.isIdempotentElem_rootSelector`,
+  {forward}`Ideal.isIdempotentElem_jointRootSelector`: the selectors are idempotent, the joint one
+  when $`t` and $`u` commute.
+* {forward}`Commute.rootSelector_right`, {forward}`Commute.jointRootSelector_right`: the selectors
+  commute with everything that commutes with $`t` and $`u`.
+* {forward}`Ideal.one_sub_jointRootSelector`: the complement of the joint selector is the sum of the
+  factorial idempotent of $`t - c` (where $`t - c` is invertible) and the summand on which $`t - c`
+  is topologically nilpotent but $`u - d` is invertible.
+* {forward}`AlgHom.map_rootSelector`, {forward}`AlgHom.map_jointRootSelector`: the selectors are
+  natural for algebra homomorphisms, for instance for reduction of coefficients modulo $`\varpi^m`.
+* {forward}`Ideal.Quotient.mk_rootSelector`, {forward}`Ideal.Quotient.mk_jointRootSelector`: for
+  commutative $`S`, modulo a prime ideal $`\mathfrak{m}` over $`I` the joint selector is $`1` when
+  both $`t \equiv c` and $`u \equiv d` modulo $`\mathfrak{m}`, and $`0` otherwise.
+* {forward}`Ideal.range_lsmul_rootSelector`, {forward}`Ideal.range_lsmul_jointRootSelector`:
+  *finite-level selected images.* On a module $`M` killed by a power of $`I`, for instance a module
+  over $`O / \varpi^m` or a vector space over the residue field, the image of the root selector is
+  the generalized eigenspace $`\operatorname{maxGenEigenspace}(t, c)`, and the image of the joint
+  root selector is the intersection of the generalized eigenspaces
+  $`\operatorname{maxGenEigenspace}(t, c)` and $`\operatorname{maxGenEigenspace}(u, d)`. Membership
+  allows separate exponents for the two operators.
+* {forward}`Ideal.lsmul_rootSelector_eq_maxGenEigenspaceProjection`: on a finite module killed by a
+  power of $`I`, the root selector acts as {name}`Module.End.maxGenEigenspaceProjection`, the
+  projection onto the maximal generalized eigenspace, so the finite-level API of
+  {module}`TauCeti.LinearAlgebra.End.GenEigenspaceProjection` (joint projections, kernels,
+  naturality) applies to the selectors and, through {name}`map_mul`, to the joint selector.
 
 ## References
 
 * F. Calegari, D. Geraghty, *Minimal modularity lifting for nonregular symplectic
   representations*, Duke Math. J. 169 (2020), §6.3, p. 841 and §6.4, p. 845.
-* H. Hida, *Iwasawa modules attached to congruences of cusp forms*, Ann. Sci. École Norm. Sup.
+* H. Hida, _Iwasawa modules attached to congruences of cusp forms_, Ann. Sci. École Norm. Sup.
   19 (1986), §1.
 -/
 
@@ -79,8 +87,8 @@ namespace Ideal
 
 variable {R S : Type*} [CommRing R] [Ring S] [Algebra R S] (I : Ideal R)
 
-/-- The **root selector** `e(t, c) = 1 - lim_n (t - c) ^ n !`: the complement of the factorial
-idempotent of `t - c`. It cuts out the summand on which `t - c` is topologically nilpotent. -/
+/-- The *root selector* $`e(t, c) = 1 - \lim_{n} (t - c)^{n!}`: the complement of the factorial
+idempotent of $`t - c`. It cuts out the summand on which $`t - c` is topologically nilpotent. -/
 noncomputable def rootSelector (t : S) (c : R) : S :=
   1 - I.factorialIdempotent (t - algebraMap R S c)
 
@@ -88,9 +96,9 @@ theorem rootSelector_def (t : S) (c : R) :
     I.rootSelector t c = 1 - I.factorialIdempotent (t - algebraMap R S c) := by
   rw [rootSelector]
 
-/-- The **joint root selector** `e(t, c) * e(u, d)`: the product of the root selectors of `t` at
-`c` and of `u` at `d`. When `t` and `u` commute it cuts out the summand on which both `t - c` and
-`u - d` are topologically nilpotent. -/
+/-- The *joint root selector* $`e(t, c) \cdot e(u, d)`: the product of the root selectors of
+{lean}`t` at {lean}`c` and of {lean}`u` at {lean}`d`. When {lean}`t` and {lean}`u` commute it cuts
+out the summand on which both $`t - c` and $`u - d` are topologically nilpotent. -/
 noncomputable def jointRootSelector (t : S) (c : R) (u : S) (d : R) : S :=
   I.rootSelector t c * I.rootSelector u d
 
@@ -100,20 +108,20 @@ theorem jointRootSelector_def (t : S) (c : R) (u : S) (d : R) :
 
 variable {I}
 
-/-- The root selector of `t` at `c` is `1` when `t - c` is nilpotent. -/
+/-- The root selector of {lean}`t` at {lean}`c` is $`1` when $`t - c` is nilpotent. -/
 theorem rootSelector_eq_one_of_isNilpotent [IsHausdorff I S] {t : S} {c : R}
     (h : IsNilpotent (t - algebraMap R S c)) : I.rootSelector t c = 1 := by
   rw [rootSelector_def, factorialIdempotent_eq_zero_of_isNilpotent h, sub_zero]
 
-/-- The root selector of a scalar `c` at `c` is `1`. -/
+/-- The root selector of a scalar {lean}`c` at {lean}`c` is $`1`. -/
 @[simp]
 theorem rootSelector_algebraMap_self [IsHausdorff I S] (c : R) :
     I.rootSelector (algebraMap R S c) c = 1 := by
   rw [rootSelector_def, sub_self, factorialIdempotent_zero, sub_zero]
 
-/-- **Naturality of the root selector.** An algebra homomorphism out of an `I`-adically
-precomplete algebra with finite quotients `S ⧸ I ^ k • S`, into an `I`-adically separated
-algebra, carries the root selector of `t` at `c` to that of its image. -/
+/-- *Naturality of the root selector.* An algebra homomorphism out of an {lean}`I`-adically
+precomplete algebra with finite quotients $`S / I^k \cdot S`, into an {lean}`I`-adically separated
+algebra, carries the root selector of {lean}`t` at {lean}`c` to that of its image. -/
 @[simp]
 theorem _root_.AlgHom.map_rootSelector {S' : Type*} [Ring S'] [Algebra R S']
     [∀ k, Finite (S ⧸ (I ^ k • ⊤ : Submodule R S))] [IsPrecomplete I S] [IsHausdorff I S']
@@ -121,7 +129,7 @@ theorem _root_.AlgHom.map_rootSelector {S' : Type*} [Ring S'] [Algebra R S']
   rw [rootSelector_def, rootSelector_def, map_sub, map_one, f.map_factorialIdempotent, map_sub,
     f.commutes]
 
-/-- **Naturality of the joint root selector** for algebra homomorphisms. -/
+/-- *Naturality of the joint root selector* for algebra homomorphisms. -/
 @[simp]
 theorem _root_.AlgHom.map_jointRootSelector {S' : Type*} [Ring S'] [Algebra R S']
     [∀ k, Finite (S ⧸ (I ^ k • ⊤ : Submodule R S))] [IsPrecomplete I S] [IsHausdorff I S']
@@ -130,12 +138,12 @@ theorem _root_.AlgHom.map_jointRootSelector {S' : Type*} [Ring S'] [Algebra R S'
   rw [jointRootSelector_def, jointRootSelector_def, map_mul, f.map_rootSelector,
     f.map_rootSelector]
 
-/-- **The complement of the joint root selector** is the sum of the factorial idempotent of
-`t - c`, which cuts out the summand on which `t - c` is invertible, and the product of the root
-selector of `t` at `c` with the factorial idempotent of `u - d`, which cuts out the summand on
-which `t - c` is topologically nilpotent and `u - d` is invertible. When `t` and `u` commute and
-`S` is complete these are orthogonal idempotents; neither `t - c` nor `u - d` need be invertible
-on the whole complement. -/
+/-- *The complement of the joint root selector* is the sum of the factorial idempotent of $`t - c`,
+which cuts out the summand on which $`t - c` is invertible, and the product of the root selector of
+{lean}`t` at {lean}`c` with the factorial idempotent of $`u - d`, which cuts out the summand on
+which $`t - c` is topologically nilpotent and $`u - d` is invertible. When {lean}`t` and {lean}`u`
+commute and {lean}`S` is complete these are orthogonal idempotents; neither $`t - c` nor $`u - d`
+need be invertible on the whole complement. -/
 theorem one_sub_jointRootSelector (t : S) (c : R) (u : S) (d : R) :
     1 - I.jointRootSelector t c u d =
       I.factorialIdempotent (t - algebraMap R S c) +
@@ -151,17 +159,17 @@ variable [∀ k, Finite (S ⧸ (I ^ k • ⊤ : Submodule R S))] [IsAdicComplete
 theorem isIdempotentElem_rootSelector (t : S) (c : R) : IsIdempotentElem (I.rootSelector t c) :=
   (isIdempotentElem_factorialIdempotent _).one_sub
 
-/-- The root selector of `t` commutes with every element commuting with `t`. -/
+/-- The root selector of {lean}`t` commutes with every element commuting with {lean}`t`. -/
 theorem _root_.Commute.rootSelector_right {s t : S} (h : Commute s t) (c : R) :
     Commute s (I.rootSelector t c) :=
   (Commute.one_right s).sub_right
     (h.sub_right (Algebra.commutes c s).symm).factorialIdempotent_right
 
-/-- The root selector of `t` commutes with `t`. -/
+/-- The root selector of {lean}`t` commutes with {lean}`t`. -/
 theorem commute_rootSelector (t : S) (c : R) : Commute t (I.rootSelector t c) :=
   (Commute.refl t).rootSelector_right c
 
-/-- The root selector of `t` at `c` is `0` when `t - c` is a unit. -/
+/-- The root selector of {lean}`t` at {lean}`c` is $`0` when $`t - c` is a unit. -/
 theorem rootSelector_eq_zero_of_isUnit {t : S} {c : R} (h : IsUnit (t - algebraMap R S c)) :
     I.rootSelector t c = 0 := by
   rw [rootSelector_def, factorialIdempotent_eq_one_of_isUnit h, sub_self]
@@ -182,17 +190,18 @@ theorem jointRootSelector_comm {t u : S} (h : Commute t u) (c d : R) :
     I.jointRootSelector t c u d = I.jointRootSelector u d t c :=
   (commute_rootSelector_rootSelector h c d).eq
 
-/-- The joint root selector of `t` and `u` commutes with every element commuting with both. -/
+/-- The joint root selector of {lean}`t` and {lean}`u` commutes with every element commuting with
+both. -/
 theorem _root_.Commute.jointRootSelector_right {s t u : S} (ht : Commute s t) (hu : Commute s u)
     (c d : R) : Commute s (I.jointRootSelector t c u d) :=
   (ht.rootSelector_right c).mul_right (hu.rootSelector_right d)
 
 end Complete
 
-/-- **The root selector modulo a prime ideal.** Let `S` be commutative, `I`-adically precomplete
-with finite quotients `S ⧸ I ^ k • S`, and let `𝔪` be a prime ideal of `S` containing the
-extension of `I`. Modulo `𝔪`, the root selector of `t` at `c` is `1` if `t ≡ c` modulo `𝔪`, and
-`0` otherwise. -/
+/-- *The root selector modulo a prime ideal.* Let {lean}`S` be commutative, {lean}`I`-adically
+precomplete with finite quotients $`S / I^k \cdot S`, and let {lean}`𝔪` be a prime ideal of
+{lean}`S` containing the extension of {lean}`I`. Modulo {lean}`𝔪`, the root selector of {lean}`t` at
+{lean}`c` is $`1` if $`t \equiv c` modulo {lean}`𝔪`, and $`0` otherwise. -/
 theorem Quotient.mk_rootSelector {S : Type*} [CommRing S] [Algebra R S]
     [∀ k, Finite (S ⧸ (I ^ k • ⊤ : Submodule R S))] [IsPrecomplete I S] (𝔪 : Ideal S)
     [𝔪.IsPrime] (hI : I.map (algebraMap R S) ≤ 𝔪) (t : S) (c : R)
@@ -201,9 +210,10 @@ theorem Quotient.mk_rootSelector {S : Type*} [CommRing S] [Algebra R S]
   rw [rootSelector_def, map_sub, map_one, Quotient.mk_factorialIdempotent 𝔪 hI]
   split_ifs <;> simp
 
-/-- **The joint root selector modulo a prime ideal.** Modulo a prime ideal `𝔪` over `I`, the joint
-root selector is `1` if `t ≡ c` and `u ≡ d` modulo `𝔪`, and `0` otherwise: on every residual
-factor outside the selected one, at least one of `t - c` and `u - d` is invertible. -/
+/-- *The joint root selector modulo a prime ideal.* Modulo a prime ideal {lean}`𝔪` over {lean}`I`,
+the joint root selector is $`1` if $`t \equiv c` and $`u \equiv d` modulo {lean}`𝔪`, and $`0`
+otherwise: on every residual factor outside the selected one, at least one of $`t - c` and $`u - d`
+is invertible. -/
 theorem Quotient.mk_jointRootSelector {S : Type*} [CommRing S] [Algebra R S]
     [∀ k, Finite (S ⧸ (I ^ k • ⊤ : Submodule R S))] [IsPrecomplete I S] (𝔪 : Ideal S)
     [𝔪.IsPrime] (hI : I.map (algebraMap R S) ≤ 𝔪) (t : S) (c : R) (u : S) (d : R)
@@ -218,8 +228,8 @@ section Module
 variable {M : Type*} [AddCommGroup M] [Module R M] [Module S M] [IsScalarTower R S M]
   [∀ k, Finite (S ⧸ (I ^ k • ⊤ : Submodule R S))]
 
-/-- The root selector of `t` at `c` acts on a module killed by `I ^ k` as the identity exactly on
-the generalized eigenspace of `t` for `c`. -/
+/-- The root selector of {lean}`t` at {lean}`c` acts on a module killed by $`I^k` as the identity
+exactly on the generalized eigenspace of {lean}`t` for {lean}`c`. -/
 theorem rootSelector_smul_eq_self_iff [IsPrecomplete I S] {k : ℕ}
     (hM : IsTorsionBySet R M (I ^ k : Ideal R)) {t : S} {c : R} {m : M} :
     I.rootSelector t c • m = m ↔ m ∈ (Algebra.lsmul R R M t).maxGenEigenspace c := by
@@ -231,8 +241,8 @@ theorem rootSelector_smul_eq_self_iff [IsPrecomplete I S] {k : ℕ}
     Module.End.mem_maxGenEigenspace]
   simp only [hpow]
 
-/-- **The image of the root selector at finite level.** On a module killed by `I ^ k`, the image
-of the root selector of `t` at `c` is the generalized eigenspace of `t` for `c`. -/
+/-- *The image of the root selector at finite level.* On a module killed by $`I^k`, the image of the
+root selector of {lean}`t` at {lean}`c` is the generalized eigenspace of {lean}`t` for {lean}`c`. -/
 theorem range_lsmul_rootSelector [IsAdicComplete I S] {k : ℕ}
     (hM : IsTorsionBySet R M (I ^ k : Ideal R)) (t : S) (c : R) :
     LinearMap.range (Algebra.lsmul R R M (I.rootSelector t c)) =
@@ -242,10 +252,10 @@ theorem range_lsmul_rootSelector [IsAdicComplete I S] {k : ℕ}
     ((isIdempotentElem_rootSelector t c).map (Algebra.lsmul R R M)),
     Algebra.lsmul_apply, rootSelector_smul_eq_self_iff hM]
 
-/-- **The selected image at finite level.** On a module killed by `I ^ k`, for instance a module
-over `O ⧸ ϖ ^ m` or a vector space over the residue field, the image of the joint root selector of
-commuting `t` and `u` at `c` and `d` is the intersection of the generalized eigenspace of `t`
-for `c` and that of `u` for `d`. -/
+/-- *The selected image at finite level.* On a module killed by $`I^k`, for instance a module over
+$`O / \varpi^m` or a vector space over the residue field, the image of the joint root selector of
+commuting {lean}`t` and {lean}`u` at {lean}`c` and {lean}`d` is the intersection of the generalized
+eigenspace of {lean}`t` for {lean}`c` and that of {lean}`u` for {lean}`d`. -/
 theorem range_lsmul_jointRootSelector [IsAdicComplete I S] {k : ℕ}
     (hM : IsTorsionBySet R M (I ^ k : Ideal R)) {t u : S} (h : Commute t u) (c d : R) :
     LinearMap.range (Algebra.lsmul R R M (I.jointRootSelector t c u d)) =
@@ -256,9 +266,9 @@ theorem range_lsmul_jointRootSelector [IsAdicComplete I S] {k : ℕ}
         ((isIdempotentElem_rootSelector t c).map (Algebra.lsmul R R M))).symm,
     range_lsmul_rootSelector hM, range_lsmul_rootSelector hM]
 
-/-- The joint root selector of commuting elements acts on a module killed by `I ^ k` as the
-identity exactly on the intersection of the generalized eigenspace of `t` for `c` and that of `u`
-for `d`. -/
+/-- The joint root selector of commuting elements acts on a module killed by $`I^k` as the identity
+exactly on the intersection of the generalized eigenspace of {lean}`t` for {lean}`c` and that of
+{lean}`u` for {lean}`d`. -/
 theorem jointRootSelector_smul_eq_self_iff [IsAdicComplete I S] {k : ℕ}
     (hM : IsTorsionBySet R M (I ^ k : Ideal R)) {t u : S} (h : Commute t u) {c d : R} {m : M} :
     I.jointRootSelector t c u d • m = m ↔
@@ -267,10 +277,10 @@ theorem jointRootSelector_smul_eq_self_iff [IsAdicComplete I S] {k : ℕ}
   rw [← range_lsmul_jointRootSelector hM h, LinearMap.IsIdempotentElem.mem_range_iff
     ((isIdempotentElem_jointRootSelector h c d).map (Algebra.lsmul R R M)), Algebra.lsmul_apply]
 
-/-- **The root selector is the projection onto the generalized eigenspace.** On a finite module
-killed by `I ^ k`, the root selector of `t` at `c` acts as
-`Module.End.maxGenEigenspaceProjection`, the projection onto the maximal generalized eigenspace of
-`t` for `c`. -/
+/-- *The root selector is the projection onto the generalized eigenspace.* On a finite module killed
+by $`I^k`, the root selector of {lean}`t` at {lean}`c` acts as
+{name}`Module.End.maxGenEigenspaceProjection`, the projection onto the maximal generalized
+eigenspace of {lean}`t` for {lean}`c`. -/
 theorem lsmul_rootSelector_eq_maxGenEigenspaceProjection [IsAdicComplete I S] [Finite M] {k : ℕ}
     (hM : IsTorsionBySet R M (I ^ k : Ideal R)) (t : S) (c : R) :
     Algebra.lsmul R R M (I.rootSelector t c) =

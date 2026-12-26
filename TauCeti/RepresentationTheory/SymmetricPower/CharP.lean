@@ -16,51 +16,63 @@ import TauCeti.LinearAlgebra.Charpoly.TensorProduct
 import TauCeti.LinearAlgebra.SymmetricPower.Charpoly
 import TauCeti.RepresentationTheory.BrauerNesbitt
 import TauCeti.RepresentationTheory.Semisimple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Symmetric powers of a two-dimensional representation in characteristic `p`
+# Symmetric powers of a two-dimensional representation in characteristic $`p`
 
-Let `k` be a perfect field of characteristic `p`, `ρ` a representation of a group `G` on a
-two-dimensional `k`-vector space `V`, and `0 < r < p`. Modulo `p` the symmetric power
-`Sym^{p+r-1} V` breaks into two blocks: up to semisimplification it is the direct sum of
-`det^r ⊗ Sym^{p-r-1} V` and `Frob V ⊗ Sym^{r-1} V`, where `Frob V` is the twist of `V` by the
-Frobenius automorphism of `k` (`Representation.coeffTwist (frobeniusEquiv k p) ρ`), on which `g`
-acts through the matrix of `ρ g` with every entry raised to the `p`-th power. For instance, for
-`r = 1` the semisimplification of `Sym^p V` is that of `det ⊗ Sym^{p-2} V` plus `Frob V`.
+Let $`k` be a perfect field of characteristic $`p`, $`\rho` a representation of a group $`G` on a
+two-dimensional $`k`-vector space $`V`, and $`0 < r < p`. Modulo $`p` the symmetric power
+$`\operatorname{Sym}^{p+r-1} V` breaks into two blocks: up to semisimplification it is the direct
+sum of $`\det^r \otimes \operatorname{Sym}^{p-r-1} V` and
+$`\operatorname{Frob} V \otimes \operatorname{Sym}^{r-1} V`, where $`\operatorname{Frob} V` is the
+twist of $`V` by the Frobenius automorphism of $`k` ({name}`Representation.coeffTwist` applied to
+{name}`frobeniusEquiv` for $`k` and $`p`, and to ρ), on which $`g` acts through the matrix of
+$`\rho g` with every entry raised to the $`p`-th power. For instance, for $`r = 1` the
+semisimplification of $`\operatorname{Sym}^p V` is that of
+$`\det \otimes \operatorname{Sym}^{p-2} V` plus $`\operatorname{Frob} V`.
 
-Applied to the reduction modulo `p` of a two-dimensional Galois representation, this is the shape
-of the residual representation of its `(p + r - 1)`-st symmetric power used in the inductive proof
+Applied to the reduction modulo $`p` of a two-dimensional Galois representation, this is the shape
+of the residual representation of its $`(p + r - 1)`-st symmetric power used in the inductive proof
 of symmetric power functoriality, where automorphic lifts of the two blocks are combined into one
-of `Sym^{p+r-1}`.
+of $`\operatorname{Sym}^{p+r-1}`.
 
-The proof compares characteristic polynomials, which determine semisimplifications by
-Brauer–Nesbitt (`Representation.nonempty_equiv_of_charpoly_eq_of_isSemisimpleRepresentation`).
-If `ρ g` has eigenvalues `α, β` in an algebraic closure of `k`, then `Sym^n` has the eigenvalues
-`α^{n-j} β^j`, `0 ≤ j ≤ n` (`LinearMap.map_charpoly_symmetricPower_map`), `Frob V` has `α^p, β^p`
-(`Representation.charpoly_coeffTwist_apply`) and `det^r` is `(αβ)^r`. So the exponents of `β` on
-`Sym^{p+r-1} V` split as `[0, r) ∪ [r, p) ∪ [p, p + r)`: the middle range is
-`det^r ⊗ Sym^{p-r-1} V`, and the outer ranges are `α^p ⊗ Sym^{r-1} V` and `β^p ⊗ Sym^{r-1} V`.
-The identity holds at every `g`, whether or not `ρ g` is semisimple, so no hypothesis on `G` is
-needed. The natural submodule `Frob V ⊗ Sym^{r-1} V → Sym^{p+r-1} V`, `v ⊗ m ↦ v^p m`, with
-quotient `det^r ⊗ Sym^{p-r-1} V`, realises the decomposition by an exact sequence, which in
-general does not split; it is not constructed here.
+The proof compares characteristic polynomials, which determine semisimplifications by Brauer–Nesbitt
+({name}`Representation.nonempty_equiv_of_charpoly_eq_of_isSemisimpleRepresentation`). If $`\rho g`
+has eigenvalues $`\alpha, \beta` in an algebraic closure of $`k`, then $`\operatorname{Sym}^n` has
+the eigenvalues $`\alpha^{n-j} \beta^j`, $`0 \le j \le n`
+({name}`LinearMap.map_charpoly_symmetricPower_map`), $`\operatorname{Frob} V` has
+$`\alpha^p, \beta^p` ({name}`Representation.charpoly_coeffTwist_apply`) and $`\det^r` is
+$`(\alpha\beta)^r`. So the exponents of $`\beta` on $`\operatorname{Sym}^{p+r-1} V` split as
+$`[0, r) \cup [r, p) \cup [p, p + r)`: the middle range is
+$`\det^r \otimes \operatorname{Sym}^{p-r-1} V`, and the outer ranges are
+$`\alpha^p \otimes \operatorname{Sym}^{r-1} V` and $`\beta^p \otimes \operatorname{Sym}^{r-1} V`.
+The identity holds at every $`g`, whether or not $`\rho g` is semisimple, so no hypothesis on $`G`
+is needed. The natural submodule
+$`\operatorname{Frob} V \otimes \operatorname{Sym}^{r-1} V \to \operatorname{Sym}^{p+r-1} V`,
+$`v \otimes m \mapsto v^p m`, with quotient $`\det^r \otimes \operatorname{Sym}^{p-r-1} V`, realises
+the decomposition by an exact sequence, which in general does not split; it is not constructed here.
 
 ## Main results
 
-* `Representation.charpoly_symmetricPower_add_sub_one_apply`: at every `g`, the characteristic
-  polynomial of `Sym^{p+r-1} ρ` is the product of those of `det^r ⊗ Sym^{p-r-1} ρ` and of
-  `Frob ρ ⊗ Sym^{r-1} ρ`.
-* `Representation.nonempty_equiv_semisimplification_symmetricPower_add_sub_one`:
-  `(Sym^{p+r-1} V)^ss ≅ (det^r ⊗ Sym^{p-r-1} V)^ss ⊕ (Frob V ⊗ Sym^{r-1} V)^ss`.
+* {forward}`Representation.charpoly_symmetricPower_add_sub_one_apply`: at every $`g`, the
+  characteristic polynomial of $`\operatorname{Sym}^{p+r-1} \rho` is the product of those of
+  $`\det^r \otimes \operatorname{Sym}^{p-r-1} \rho` and of
+  $`\operatorname{Frob} \rho \otimes \operatorname{Sym}^{r-1} \rho`.
+* {forward}`Representation.nonempty_equiv_semisimplification_symmetricPower_add_sub_one`:
+  $`(\operatorname{Sym}^{p+r-1} V)^{ss} \cong (\det^r \otimes \operatorname{Sym}^{p-r-1} V)^{ss} \oplus (\operatorname{Frob} V \otimes \operatorname{Sym}^{r-1} V)^{ss}`.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, 2nd ed., Mathematical Surveys and
-  Monographs 107, AMS (2003), II.2.16, for the submodule `Frob V ⊗ Sym^{r-1} V` of
-  `Sym^{p+r-1} V` and its quotient.
-* J. A. Thorne, *A p-adic approach to the existence of level-raising congruences*, Proc. Lond.
+* J. C. Jantzen, _Representations of Algebraic Groups_, 2nd ed., Mathematical Surveys and Monographs
+  107, AMS (2003), II.2.16, for the submodule
+  $`\operatorname{Frob} V \otimes \operatorname{Sym}^{r-1} V` of $`\operatorname{Sym}^{p+r-1} V` and
+  its quotient.
+* J. A. Thorne, _A p-adic approach to the existence of level-raising congruences_, Proc. Lond.
   Math. Soc. 128 (2024), proof of Proposition 7.4, for the two residual blocks of the
-  `(p + r - 1)`-st symmetric power of a residual Galois representation.
+  $`(p + r - 1)`-st symmetric power of a residual Galois representation.
 -/
 
 public section
@@ -74,9 +86,10 @@ namespace Representation
 variable {k : Type} {G V : Type*} [Field k] [Group G] [AddCommGroup V] [Module k V]
   [FiniteDimensional k V]
 
-/-- The eigenvalues `α^{p+r-1-j} β^j` of `Sym^{p+r-1}` sorted by the exponent `j` of `β`:
-`j < r` and `j ≥ p` give `α^p` and `β^p` times those of `Sym^{r-1}`, and `r ≤ j < p` gives
-`(αβ)^r` times those of `Sym^{p-r-1}`. -/
+/-- The eigenvalues $`\alpha^{p+r-1-j} \beta^j` of $`\operatorname{Sym}^{p+r-1}` sorted by the
+exponent $`j` of {lean}`β`: $`j < r` and $`j \ge p` give $`\alpha^p` and $`\beta^p` times those of
+$`\operatorname{Sym}^{r-1}`, and $`r \le j < p` gives $`(\alpha\beta)^r` times those of
+$`\operatorname{Sym}^{p-r-1}`. -/
 private theorem prod_X_sub_C_pow_mul_pow_add_sub_one {Ω : Type*} [Field Ω] (α β : Ω) {p r : ℕ}
     (hr : 0 < r) (hrp : r < p) :
     ∏ j ∈ Finset.range (p + r - 1 + 1), (X - C (α ^ (p + r - 1 - j) * β ^ j)) =
@@ -122,11 +135,13 @@ private theorem prod_X_sub_C_pow_mul_pow_add_sub_one {Ω : Type*} [Field Ω] (α
 
 variable {p : ℕ} [ExpChar k p] [PerfectRing k p] (ρ : Representation k G V)
 
-/-- **The characteristic polynomial of `Sym^{p+r-1}` modulo `p`.** Let `ρ` be a representation of a
-group on a two-dimensional vector space over a perfect field `k` of characteristic `p`, and
-`0 < r < p`. At every `g`, the characteristic polynomial of `Sym^{p+r-1} ρ` is the product of
-those of `det^r ⊗ Sym^{p-r-1} ρ` and of `Frob ρ ⊗ Sym^{r-1} ρ`, where `Frob ρ` is the twist of `ρ`
-by the Frobenius automorphism of `k`. -/
+/-- *The characteristic polynomial of $`\operatorname{Sym}^{p+r-1}` modulo {lean}`p`.* Let {lean}`ρ`
+be a representation of a group on a two-dimensional vector space over a perfect field {lean}`k` of
+characteristic {lean}`p`, and $`0 < r < p`. At every {lean}`g`, the characteristic polynomial of
+$`\operatorname{Sym}^{p+r-1} \rho` is the product of those of
+$`\det^r \otimes \operatorname{Sym}^{p-r-1} \rho` and of
+$`\operatorname{Frob} \rho \otimes \operatorname{Sym}^{r-1} \rho`, where $`\operatorname{Frob} \rho`
+is the twist of {lean}`ρ` by the Frobenius automorphism of {lean}`k`. -/
 theorem charpoly_symmetricPower_add_sub_one_apply (hV : finrank k V = 2) {r : ℕ} (hr : 0 < r)
     (hrp : r < p) (g : G) :
     (ρ.symmetricPower (p + r - 1) g).charpoly =
@@ -160,10 +175,12 @@ theorem charpoly_symmetricPower_add_sub_one_apply (hV : finrank k V = 2) {r : �
   simp only [Multiset.map_add, Multiset.prod_add, Multiset.map_singleton, Multiset.prod_singleton]
   exact prod_X_sub_C_pow_mul_pow_add_sub_one α β hr hrp
 
-/-- **Symmetric powers modulo `p` break into two blocks.** Let `ρ` be a representation of a group
-on a two-dimensional vector space `V` over a perfect field `k` of characteristic `p`, and
-`0 < r < p`. Then `(Sym^{p+r-1} V)^ss ≅ (det^r ⊗ Sym^{p-r-1} V)^ss ⊕ (Frob V ⊗ Sym^{r-1} V)^ss`,
-where `Frob V` is the twist of `V` by the Frobenius automorphism of `k`. -/
+/-- *Symmetric powers modulo {lean}`p` break into two blocks.* Let {lean}`ρ` be a representation of
+a group on a two-dimensional vector space {lean}`V` over a perfect field {lean}`k` of characteristic
+{lean}`p`, and $`0 < r < p`. Then
+$`(\operatorname{Sym}^{p+r-1} V)^{ss} \cong (\det^r \otimes \operatorname{Sym}^{p-r-1} V)^{ss} \oplus (\operatorname{Frob} V \otimes \operatorname{Sym}^{r-1} V)^{ss}`,
+where $`\operatorname{Frob} V` is the twist of {lean}`V` by the Frobenius automorphism of {lean}`k`.
+-/
 theorem nonempty_equiv_semisimplification_symmetricPower_add_sub_one (hV : finrank k V = 2)
     {r : ℕ} (hr : 0 < r) (hrp : r < p) :
     Nonempty ((ρ.symmetricPower (p + r - 1)).semisimplification.Equiv

@@ -13,31 +13,39 @@ public import TauCeti.RingTheory.Localization.Away.Basic
 import Mathlib.RingTheory.Coprime.Lemmas
 import TauCeti.Algebra.Regular.NatCast
 import TauCeti.RingTheory.Regular.Pair
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Regularity and `ℤ`-torsion-freeness on principal-adic completions
+# Regularity and $`\mathbb{Z}`-torsion-freeness on principal-adic completions
 
-If multiplication by `r` is injective on a module, it remains injective on its `(r)`-adic
-completion (`IsSMulRegular.adicCompletion`). This needs neither Noetherianity nor finite
+If multiplication by $`r` is injective on a module, it remains injective on its $`(r)`-adic
+completion ({forward}`IsSMulRegular.adicCompletion`). This needs neither Noetherianity nor finite
 generation. In particular the parameter remains a non-zero-divisor when forming a localization of
-its own adic completion (`IsRegular.adicCompletion`).
+its own adic completion ({forward}`IsRegular.adicCompletion`).
 
-An element that is regular modulo every power of an ideal `I` is regular on the `I`-adic
-completion (`AdicCompletion.isSMulRegular_of_forall_isSMulRegular_quotient`). For a weakly regular
-pair `(a, b)` on `M`, the element `a` is regular on `M ⧸ bⁿ M` for every `n`, so it is regular on
-the `(b)`-adic completion of `M`, even when `b` itself is not regular on `M`. Likewise, any element
-`a` coprime to `b` is regular on the `(b)`-adic completion of any module `M`
-(`AdicCompletion.isSMulRegular_of_isCoprime`). Combining regularity at prime divisors of `n` with
-coprime primes shows that the `(n)`-adic completion of a `ℤ`-torsion-free `R`-module is
-`ℤ`-torsion-free (`AdicCompletion.isSMulRegular_natCast_span_natCast`,
-`AdicCompletion.isTorsionFree_int_span_natCast`).
+An element that is regular modulo every power of an ideal $`I` is regular on the $`I`-adic
+completion ({forward}`AdicCompletion.isSMulRegular_of_forall_isSMulRegular_quotient`). For a weakly
+regular pair $`(a, b)` on $`M`, the element $`a` is regular on $`M / b^n M` for every $`n`, so it is
+regular on the $`(b)`-adic completion of $`M`, even when $`b` itself is not regular on $`M`.
+Likewise, any element $`a` coprime to $`b` is regular on the $`(b)`-adic completion of any module
+$`M` ({forward}`AdicCompletion.isSMulRegular_of_isCoprime`). Combining regularity at prime divisors
+of $`n` with coprime primes shows that the $`(n)`-adic completion of a $`\mathbb{Z}`-torsion-free
+$`R`-module is $`\mathbb{Z}`-torsion-free
+({forward}`AdicCompletion.isSMulRegular_natCast_span_natCast`,
+{forward}`AdicCompletion.isTorsionFree_int_span_natCast`).
 
 ## References
 
-* The `ℤ`-torsion-freeness results for `(n)`-adic completions are adapted and generalized from
-  https://github.com/lsernau/grh-lean (Apache 2.0, Copyright 2026 Anthropic, PBC) at commit
-  `72fead102f663d5c7a407964a13dc0cf9d977207`, file
-  `src/Lib/PadicComparison/Crystalline/DividedPowerEnvelope.lean` (`New.Variety.Envelope`).
+* The $`\mathbb{Z}`-torsion-freeness results for $`(n)`-adic completions are adapted and generalized
+  from https://github.com/lsernau/grh-lean (Apache 2.0, Copyright 2026 Anthropic, PBC) at commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], file
+  [src/Lib/PadicComparison/Crystalline/DividedPowerEnvelope.lean][DividedPowerEnvelope]
+  (the source's namespace New.Variety.Envelope).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[DividedPowerEnvelope]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/Crystalline/DividedPowerEnvelope.lean
 -/
 
 public section
@@ -80,8 +88,8 @@ theorem IsRegular.adicCompletion (hr : IsRegular r) :
     ((isSMulRegular_algebraMap_iff (AdicCompletion (Ideal.span {r}) R)).mpr
       hr.left.isSMulRegular.adicCompletion)
 
-/-- Multiplication by `p` is injective on the `p`-adic completion of any subalgebra of
-`R[1/p]`. -/
+/-- Multiplication by {lean}`p` is injective on the {lean}`p`-adic completion of any subalgebra of
+$`R[1/p]`. -/
 theorem Subalgebra.isSMulRegular_natCast_adicCompletion_localizationAway (p : ℕ)
     (S : Subalgebra R (Localization.Away (p : R))) :
     IsSMulRegular (AdicCompletion (Ideal.span {(p : S)}) S)
@@ -91,23 +99,23 @@ theorem Subalgebra.isSMulRegular_natCast_adicCompletion_localizationAway (p : �
       (Subalgebra.isSMulRegular_natCast_localizationAway p S)
   simpa only [map_natCast] using h.adicCompletion.left.isSMulRegular
 
-/-- An element that is regular on `M ⧸ Iⁿ M` for every `n` is regular on the `I`-adic completion
-of `M`. -/
+/-- An element that is regular on $`M / I^n M` for every $`n` is regular on the {lean}`I`-adic
+completion of {lean}`M`. -/
 theorem AdicCompletion.isSMulRegular_of_forall_isSMulRegular_quotient {I : Ideal R}
     (h : ∀ n : ℕ, IsSMulRegular (M ⧸ (I ^ n • ⊤ : Submodule R M)) r) :
     IsSMulRegular (AdicCompletion I M) r :=
   fun x y hxy ↦ AdicCompletion.ext fun n ↦ h n <| by
     simpa only [val_smul_apply] using congrArg (fun z ↦ z.val n) hxy
 
-/-- For a weakly regular pair `(a, b)` on `M`, the element `a` is regular on the `(b)`-adic
-completion of `M`. The element `b` need not be regular on `M`. -/
+/-- For a weakly regular pair $`(a, b)` on {lean}`M`, the element {lean}`a` is regular on the
+$`(b)`-adic completion of {lean}`M`. The element {lean}`b` need not be regular on {lean}`M`. -/
 theorem RingTheory.Sequence.IsWeaklyRegular.isSMulRegular_adicCompletion {a b : R}
     (h : IsWeaklyRegular M [a, b]) : IsSMulRegular (AdicCompletion (Ideal.span {b}) M) a :=
   AdicCompletion.isSMulRegular_of_forall_isSMulRegular_quotient
     h.isSMulRegular_quotient_pow_smul_top
 
-/-- If `a` and `b` are coprime in `R`, then `a` is regular on the `(b)`-adic completion of any
-`R`-module `M`. -/
+/-- If {lean}`a` and {lean}`b` are coprime in {lean}`R`, then {lean}`a` is regular on the
+$`(b)`-adic completion of any {lean}`R`-module {lean}`M`. -/
 theorem AdicCompletion.isSMulRegular_of_isCoprime {a b : R} (h : IsCoprime a b) :
     IsSMulRegular (AdicCompletion (Ideal.span {b}) M) a := by
   refine AdicCompletion.isSMulRegular_of_forall_isSMulRegular_quotient fun j ↦ ?_
@@ -122,8 +130,8 @@ theorem AdicCompletion.isSMulRegular_of_isCoprime {a b : R} (h : IsCoprime a b) 
   rw [heq]
   exact Submodule.add_mem _ (Submodule.smul_mem _ _ hx) hb
 
-/-- Every nonzero natural number is regular on the `(n)`-adic completion of a `ℤ`-torsion-free
-`R`-module `M`. -/
+/-- Every nonzero natural number is regular on the $`(n)`-adic completion of a
+$`\mathbb{Z}`-torsion-free {lean}`R`-module {lean}`M`. -/
 theorem AdicCompletion.isSMulRegular_natCast_span_natCast [Module.IsTorsionFree ℤ M] (n : ℕ)
     {k : ℕ} (hk : k ≠ 0) :
     IsSMulRegular (AdicCompletion (Ideal.span {(n : R)}) M) (k : R) := by
@@ -143,8 +151,9 @@ theorem AdicCompletion.isSMulRegular_natCast_span_natCast [Module.IsTorsionFree 
     · exact AdicCompletion.isSMulRegular_of_isCoprime
         (hp_prime.coprime_iff_not_dvd.mpr hpn).cast
 
-/-- If an `R`-module `M` is `ℤ`-torsion-free, then its `(n)`-adic completion
-`AdicCompletion (Ideal.span {n}) M` is `ℤ`-torsion-free for every `n : ℕ`. -/
+/-- If an {lean}`R`-module {lean}`M` is $`\mathbb{Z}`-torsion-free, then its $`(n)`-adic completion
+{lean}`AdicCompletion (Ideal.span {(n : R)}) M` is $`\mathbb{Z}`-torsion-free for every
+$`n : \mathbb{N}`. -/
 theorem AdicCompletion.isTorsionFree_int_span_natCast [Module.IsTorsionFree ℤ M] (n : ℕ) :
     Module.IsTorsionFree ℤ (AdicCompletion (Ideal.span {(n : R)}) M) :=
   Module.isTorsionFree_int_iff_hasUniqueDiv.mpr <|

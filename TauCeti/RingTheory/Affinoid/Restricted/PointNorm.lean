@@ -7,25 +7,29 @@ module
 
 public import TauCeti.RingTheory.Affinoid.PowerBounded
 public import TauCeti.RingTheory.Affinoid.Restricted
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Classical points of quotients of restricted series
 
-Let `A` be an affinoid algebra over a complete nonarchimedean field `K`, carrying a complete
-ultrametric algebra norm, and let `I` be an ideal of the restricted series algebra
-`A⟨X₁, …, Xₖ⟩`. This file shows that each variable `Xᵢ` has absolute value at most one at every
-classical point of `A⟨X₁, …, Xₖ⟩ ⧸ I`: the variable is power-bounded in `A⟨X₁, …, Xₖ⟩`, hence has
-supremum seminorm at most one, and the classical points of the quotient are among those of
-`A⟨X₁, …, Xₖ⟩`. Rational and Laurent fraction algebras are quotients of this form.
+Let $`A` be an affinoid algebra over a complete nonarchimedean field $`K`, carrying a complete
+ultrametric algebra norm, and let $`I` be an ideal of the restricted series algebra
+$`A\langle X_1, \ldots, X_k\rangle`. This file shows that each variable $`X_i` has absolute value at
+most one at every classical point of $`A\langle X_1, \ldots, X_k\rangle / I`: the variable is
+power-bounded in $`A\langle X_1, \ldots, X_k\rangle`, hence has supremum seminorm at most one, and
+the classical points of the quotient are among those of $`A\langle X_1, \ldots, X_k\rangle`.
+Rational and Laurent fraction algebras are quotients of this form.
 
 ## Main results
 
-* `TauCeti.IsAffinoidAlgebra.pointNorm_quotientMk_X_le_one`: each variable has absolute value at
-  most one at every classical point of a quotient of `A⟨X₁, …, Xₖ⟩`.
+* {forward}`TauCeti.IsAffinoidAlgebra.pointNorm_quotientMk_X_le_one`: each variable has absolute
+  value at most one at every classical point of a quotient of $`A\langle X_1, \ldots, X_k\rangle`.
 
 ## References
 
-* [Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*][bosch-guntzer-remmert], §§6.1.4 and
+* {cite "bosch-guntzer-remmert"}[Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_], §§6.1.4 and
   7.2.2.
 -/
 
@@ -41,9 +45,10 @@ namespace IsAffinoidAlgebra
 
 variable {A : Type*} [NormedCommRing A] [IsUltrametricDist A] [NormedAlgebra K A] [CompleteSpace A]
 
-/-- **The variables have absolute value at most one.** For an affinoid algebra `A` with a complete
-ultrametric algebra norm and an ideal `I` of `A⟨X₁, …, Xₖ⟩`, each variable `Xᵢ` has absolute value
-at most one at every classical point of `A⟨X₁, …, Xₖ⟩ ⧸ I`. -/
+/-- *The variables have absolute value at most one.* For an affinoid algebra {lean}`A` with a
+complete ultrametric algebra norm and an ideal {lean}`I` of $`A\langle X_1, \ldots, X_k\rangle`,
+each variable $`X_i` has absolute value at most one at every classical point of
+$`A\langle X_1, \ldots, X_k\rangle / I`. -/
 theorem pointNorm_quotientMk_X_le_one {k : ℕ} (hA : IsAffinoidAlgebra K A)
     {I : Ideal (IsRestricted.subring (R := A) (fun _ : Fin k ↦ 1))}
     (x : MaximalSpectrum (IsRestricted.subring (R := A) (fun _ : Fin k ↦ 1) ⧸ I)) (i : Fin k) :

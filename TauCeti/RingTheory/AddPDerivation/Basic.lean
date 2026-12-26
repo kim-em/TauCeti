@@ -9,44 +9,50 @@ public import Mathlib.NumberTheory.Padics.PadicVal.Basic
 public import TauCeti.RingTheory.DeltaRing.Basic
 public import TauCeti.RingTheory.RationalSubring
 import TauCeti.Data.Int.Fermat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Additive `p`-derivations
+# Additive $`p`-derivations
 
-Fix a prime `p`. An *additive `p`-derivation* on a commutative ring `R` (`TauCeti.AddPDerivation`,
-defined with its sum-rule API in `TauCeti.RingTheory.DeltaRing.Basic`) is a function
-`δ : R → R` with `δ 1 = 0` and `δ (x + y) = δ x + δ y + (x ^ p + y ^ p - (x + y) ^ p) / p`, where
-the quotient is the integral polynomial `TauCeti.DeltaRing.addCorrection p x y`. Unlike the
-`δ`-operation of a `δ`-ring, no product rule is required. Additive `p`-derivations arise as the
-semiadditive power operations on the endomorphism ring of the unit of a stable `1`-semiadditive
-symmetric monoidal `∞`-category, where they detect higher semiadditivity.
+Fix a prime $`p`. An _additive $`p`-derivation_ on a commutative ring $`R`
+({name}`TauCeti.AddPDerivation`, defined with its sum-rule API in
+{module}`TauCeti.RingTheory.DeltaRing.Basic`) is a function $`\delta : R \to R` with $`\delta 1 = 0`
+and $`\delta (x + y) = \delta x + \delta y + (x^p + y^p - (x + y)^p) / p`, where the quotient is the
+integral polynomial {name}`TauCeti.DeltaRing.addCorrection` applied to $`p`, $`x` and $`y`. Unlike
+the $`\delta`-operation of a $`\delta`-ring, no product rule is required. Additive $`p`-derivations
+arise as the semiadditive power operations on the endomorphism ring of the unit of a stable
+$`1`-semiadditive symmetric monoidal $`\infty`-category, where they detect higher semiadditivity.
 
-On `ℚ` the map `t ↦ (t - t ^ p) / p` is an additive `p`-derivation, and it is the only one.
-It preserves the subring `ℤ[S⁻¹]` of rationals whose denominator is invertible in a ring
-`R`, and every additive `p`-derivation `δ` on `R` is compatible with it on rational multiples:
-`δ (t * x) = t * δ x + (t - t ^ p) / p * x ^ p` for `t ∈ ℤ[S⁻¹]`. Moreover this map
-lowers the `p`-adic valuation of rationals of positive valuation by exactly one.
+On $`\mathbb{Q}` the map $`t \mapsto (t - t^p) / p` is an additive $`p`-derivation, and it is the
+only one. It preserves the subring $`\mathbb{Z}[S^{-1}]` of rationals whose denominator is
+invertible in a ring $`R`, and every additive $`p`-derivation $`\delta` on $`R` is compatible with
+it on rational multiples: $`\delta(t \cdot x) = t \cdot \delta(x) + (t - t^p) / p \cdot x^p` for
+$`t \in \mathbb{Z}[S^{-1}]`. Moreover this map lowers the $`p`-adic valuation of rationals of
+positive valuation by exactly one.
 
 ## Main definitions
 
-* `TauCeti.AddPDerivation.rat p`: the additive `p`-derivation `t ↦ (t - t ^ p) / p` of `ℚ`.
+* {forward}`TauCeti.AddPDerivation.rat` at $`p`: the additive $`p`-derivation
+  $`t \mapsto (t - t^p) / p` of $`\mathbb{Q}`.
 
 ## Main results
 
-* `TauCeti.AddPDerivation.rat_mem_unitDenSubring`: the additive `p`-derivation of `ℚ` preserves
-  `ℤ[S⁻¹]`.
-* `TauCeti.AddPDerivation.map_unitDenSubringHom_mul`: the formula for `δ (t * x)` with `t`
-  rational, and its integral case `TauCeti.AddPDerivation.map_intCast_mul`.
-* `TauCeti.AddPDerivation.map_unitDenSubringHom`: `δ` restricts to the additive `p`-derivation of
-  `ℚ` on the rational elements.
-* `TauCeti.AddPDerivation.eq_rat`: `TauCeti.AddPDerivation.rat p` is the only additive
-  `p`-derivation on `ℚ`.
-* `TauCeti.AddPDerivation.padicValRat_rat`: if `0 < v_p(t)` then `(t - t ^ p) / p` has
-  valuation `v_p(t) - 1`.
+* {forward}`TauCeti.AddPDerivation.rat_mem_unitDenSubring`: the additive $`p`-derivation of
+  $`\mathbb{Q}` preserves $`\mathbb{Z}[S^{-1}]`.
+* {forward}`TauCeti.AddPDerivation.map_unitDenSubringHom_mul`: the formula for $`\delta(t \cdot x)`
+  with $`t` rational, and its integral case {forward}`TauCeti.AddPDerivation.map_intCast_mul`.
+* {forward}`TauCeti.AddPDerivation.map_unitDenSubringHom`: $`\delta` restricts to the additive
+  $`p`-derivation of $`\mathbb{Q}` on the rational elements.
+* {forward}`TauCeti.AddPDerivation.eq_rat`: {forward}`TauCeti.AddPDerivation.rat` at $`p` is the
+  only additive $`p`-derivation on $`\mathbb{Q}`.
+* {forward}`TauCeti.AddPDerivation.padicValRat_rat`: if $`0 < v_p(t)` then $`(t - t^p) / p` has
+  valuation $`v_p(t) - 1`.
 
 ## References
 
-* S. Carmeli, T. M. Schlank and L. Yanovski, *Ambidexterity in chromatic homotopy theory*,
+* S. Carmeli, T. M. Schlank and L. Yanovski, _Ambidexterity in chromatic homotopy theory_,
   Invent. Math. 228 (2022), §4.1: Definition 4.1.1, Example 4.1.5, Lemmas 4.1.7 and 4.1.9 and
   Proposition 4.1.11.
 -/
@@ -63,10 +69,10 @@ section RatDef
 
 variable (p : ℕ) [hp : Fact p.Prime]
 
-/-- The additive `p`-derivation `t ↦ (t - t ^ p) / p` of `ℚ` (Carmeli, Schlank and Yanovski,
-Example 4.1.5); it is the only one (`eq_rat`). On integers it is the `δ`-operation
-`n ↦ (n - n ^ p) / p` of `ℤ` (`rat_intCast`). It is `-t` times the classical Fermat quotient
-`(t ^ (p - 1) - 1) / p`. -/
+/-- The additive {lean}`p`-derivation $`t \mapsto (t - t^p) / p` of $`\mathbb{Q}` (Carmeli, Schlank
+and Yanovski, Example 4.1.5); it is the only one ({forward}`eq_rat`). On integers it is the
+$`\delta`-operation $`n \mapsto (n - n^p) / p` of $`\mathbb{Z}` ({forward}`rat_intCast`). It is
+$`-t` times the classical Fermat quotient $`(t^{p - 1} - 1) / p`. -/
 noncomputable def rat : AddPDerivation p ℚ where
   toFun t := (t - t ^ p) / p
   map_add' x y := by
@@ -81,21 +87,21 @@ variable {p}
 theorem rat_apply (t : ℚ) : rat p t = (t - t ^ p) / p :=
   (rfl)
 
-/-- `p` times `rat p t` is `t - t ^ p`. -/
+/-- {lean}`p` times {lean}`rat p t` is $`t - t^p`. -/
 theorem natCast_mul_rat (t : ℚ) : (p : ℚ) * rat p t = t - t ^ p := by
   rw [rat_apply, mul_div_cancel₀ _ (Nat.cast_ne_zero.mpr hp.out.ne_zero)]
 
-/-- On integers, `rat p` is the exact integer quotient `(n - n ^ p) / p`. -/
+/-- On integers, {lean}`rat p` is the exact integer quotient $`(n - n^p) / p`. -/
 theorem rat_intCast (n : ℤ) :
     rat p n = ((n - n ^ p) / p : ℤ) := by
   rw [rat_apply, Int.cast_div (Int.ModEq.pow_prime_eq_self hp.out n).dvd
     (by exact_mod_cast hp.out.ne_zero)]
   simp only [Int.cast_sub, Int.cast_pow, Int.cast_natCast]
 
-/-- The additive `p`-derivation of `ℚ` preserves the subring `ℤ[S⁻¹]` of rationals whose
-denominator is invertible in `R`. If `p` is invertible in `R` this is clear; otherwise `p` does not
-divide the denominator `b` of `t = a / b`, and `(t - t ^ p) / p` is `c / b ^ p` with
-`p * c = a * b ^ (p - 1) - a ^ p`. -/
+/-- The additive {lean}`p`-derivation of $`\mathbb{Q}` preserves the subring $`\mathbb{Z}[S^{-1}]`
+of rationals whose denominator is invertible in $`R`. If {lean}`p` is invertible in $`R` this is
+clear; otherwise {lean}`p` does not divide the denominator $`b` of $`t = a / b`, and
+$`(t - t^p) / p` is $`c / b^p` with $`p \cdot c = a \cdot b^{p - 1} - a^p`. -/
 theorem rat_mem_unitDenSubring {S : Type*} [Semiring S] {t : ℚ}
     (ht : t ∈ unitDenSubring S) : rat p t ∈ unitDenSubring S := by
   have hp0 : (p : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr hp.out.ne_zero
@@ -134,9 +140,11 @@ section Rational
 
 variable [hp : Fact p.Prime] (δ : AddPDerivation p R)
 
-/-- **Rational multiples** (Carmeli, Schlank and Yanovski, Lemma 4.1.9): for `t ∈ ℤ[S⁻¹]` with
-image `t` in `R` and every `x : R`, `δ (t * x) = t * δ x + (t - t ^ p) / p * x ^ p`, where
-`(t - t ^ p) / p = rat p t` is again taken in `ℤ[S⁻¹]` and mapped to `R`. -/
+/-- *Rational multiples* (Carmeli, Schlank and Yanovski, Lemma 4.1.9): for
+$`t \in \mathbb{Z}[S^{-1}]` with image {lean}`t` in {lean}`R` and every $`x : R`,
+$`\delta(t \cdot x) = t \cdot \delta(x) + (t - t^p) / p \cdot x^p`, where
+{lean}`(t - t ^ p) / p = rat p t` is again taken in $`\mathbb{Z}[S^{-1}]` and mapped to {lean}`R`.
+-/
 theorem map_unitDenSubringHom_mul (t : unitDenSubring R) (x : R) :
     δ (unitDenSubringHom R t * x) =
       unitDenSubringHom R t * δ x +
@@ -169,15 +177,15 @@ theorem map_unitDenSubringHom_mul (t : unitDenSubring R) (x : R) :
     map_zero, zero_mul, sub_zero] at h
   linear_combination h
 
-/-- `δ` sends the image in `R` of `t ∈ ℤ[S⁻¹]` to the image of
-`rat p t = (t - t ^ p) / p` (Carmeli, Schlank and Yanovski, Proposition 4.1.11). -/
+/-- {lean}`δ` sends the image in {lean}`R` of $`t \in \mathbb{Z}[S^{-1}]` to the image of
+{lean}`rat p t = (t - t ^ p) / p` (Carmeli, Schlank and Yanovski, Proposition 4.1.11). -/
 theorem map_unitDenSubringHom (t : unitDenSubring R) :
     δ (unitDenSubringHom R t) =
       unitDenSubringHom R ⟨rat p t, rat_mem_unitDenSubring t.property⟩ := by
   simpa using δ.map_unitDenSubringHom_mul t 1
 
-/-- **Integer multiples**: `δ (n * x) = n * δ x + (n - n ^ p) / p * x ^ p` for every integer `n`,
-where `(n - n ^ p) / p` is an exact integer quotient. -/
+/-- *Integer multiples*: $`\delta(n \cdot x) = n \cdot \delta(x) + (n - n^p) / p \cdot x^p` for
+every integer {lean}`n`, where $`(n - n^p) / p` is an exact integer quotient. -/
 theorem map_intCast_mul (n : ℤ) (x : R) :
     δ (n * x) = n * δ x + ((n - n ^ p) / p : ℤ) * x ^ p := by
   have h := δ.map_unitDenSubringHom_mul n x
@@ -193,7 +201,7 @@ section Rat
 
 variable [hp : Fact p.Prime]
 
-/-- `rat p` is the only additive `p`-derivation on `ℚ` (Carmeli, Schlank and
+/-- {lean}`rat p` is the only additive {lean}`p`-derivation on $`\mathbb{Q}` (Carmeli, Schlank and
 Yanovski, Proposition 4.1.11). -/
 theorem eq_rat (δ : AddPDerivation p ℚ) : δ = rat p := by
   -- Every rational lies in `ℤ[S⁻¹]` for `S = ℚ`, whose homomorphism to `ℚ` is the inclusion.
@@ -207,7 +215,7 @@ theorem eq_rat (δ : AddPDerivation p ℚ) : δ = rat p := by
 instance : Subsingleton (AddPDerivation p ℚ) :=
   ⟨fun δ₁ δ₂ ↦ (eq_rat δ₁).trans (eq_rat δ₂).symm⟩
 
-/-- `rat p` is nonzero at a rational of positive `p`-adic valuation. -/
+/-- {lean}`rat p` is nonzero at a rational of positive {lean}`p`-adic valuation. -/
 theorem rat_ne_zero {t : ℚ} (ht : 0 < padicValRat p t) : rat p t ≠ 0 := by
   rw [rat_apply]
   refine div_ne_zero (fun h ↦ ?_) (Nat.cast_ne_zero.mpr hp.out.ne_zero)
@@ -217,8 +225,8 @@ theorem rat_ne_zero {t : ℚ} (ht : 0 < padicValRat p t) : rat p t ≠ 0 := by
   have : (2 : ℤ) ≤ p := by exact_mod_cast hp.out.two_le
   nlinarith
 
-/-- **The additive `p`-derivation of `ℚ` lowers valuation by one** (Carmeli, Schlank and
-Yanovski, Lemma 4.1.7): if `0 < v_p(t)` then `v_p((t - t ^ p) / p) = v_p(t) - 1`. -/
+/-- *The additive {lean}`p`-derivation of $`\mathbb{Q}` lowers valuation by one* (Carmeli, Schlank
+and Yanovski, Lemma 4.1.7): if $`0 < v_p(t)` then $`v_p((t - t^p) / p) = v_p(t) - 1`. -/
 theorem padicValRat_rat {t : ℚ} (ht : 0 < padicValRat p t) :
     padicValRat p (rat p t) = padicValRat p t - 1 := by
   have ht0 : t ≠ 0 := by

@@ -10,22 +10,25 @@ public import Mathlib.LinearAlgebra.DirectSum.Finite
 import TauCeti.RepresentationTheory.Rep.DirectSum.Character
 import TauCeti.RepresentationTheory.CharacterTable.Determined
 
+set_option doc.verso true
+
 /-!
 # The Specht decomposition of Young permutation modules
 
-A Young permutation module over `ℚ` is equivalent to the direct sum of the Specht modules,
-with one copy for each unit of its Kostka multiplicity. The sum is indexed by pairs
-`(λ, j)` with `j : Fin (kostkaNumber λ μ)`, so zero multiplicities contribute no summands.
+A Young permutation module over $`\mathbb{Q}` is equivalent to the direct sum of the Specht modules,
+with one copy for each unit of its Kostka multiplicity. The sum is indexed by pairs $`(\lambda, j)`
+with $`j : \operatorname{Fin}(\operatorname{kostkaNumber}(\lambda, \mu))`, so zero multiplicities
+contribute no summands.
 
 This is the representation form of Young's rule. It upgrades the character identity
-`char_permutationModule_eq_sum_kostkaNumber_mul_spechtChar` using characteristic-zero
-character determination and the character formula for finite direct sums. Both the
-unbundled representation equivalence and the categorical isomorphism are provided.
+{name (full := TauCeti.char_permutationModule_eq_sum_kostkaNumber_mul_spechtChar)}`char_permutationModule_eq_sum_kostkaNumber_mul_spechtChar`
+using characteristic-zero character determination and the character formula for finite direct sums.
+Both the unbundled representation equivalence and the categorical isomorphism are provided.
 
 ## References
 
-* G. D. James, *The Representation Theory of the Symmetric Groups* (1978), Chapter 14.
-* B. E. Sagan, *The Symmetric Group*, 2nd ed. (2001), Section 2.11.
+* G. D. James, _The Representation Theory of the Symmetric Groups_ (1978), Chapter 14.
+* B. E. Sagan, _The Symmetric Group_, 2nd ed. (2001), Section 2.11.
 -/
 
 public section
@@ -54,8 +57,8 @@ theorem nonempty_equiv_permutationModule_directSum_spechtModule (μ : n.Partitio
       (Fin.sum_const (kostkaNumber lam μ) (Representation.character (spechtModule (R := ℚ)
         lam).ρ g)).symm
 
-/-- The categorical form of Young's rule: `M^μ` is isomorphic to the finite direct sum
-of `K_{λμ}` copies of each Specht module `S^λ`. -/
+/-- The categorical form of Young's rule: $`M^{\mu}` is isomorphic to the finite direct sum
+of $`K_{\lambda\mu}` copies of each Specht module $`S^{\lambda}`. -/
 theorem nonempty_iso_permutationModuleFDRep_directSum_spechtModule (μ : n.Partition) :
     Nonempty (permutationModuleFDRep (R := ℚ) μ ≅
       FDRep.of (Representation.directSum fun i : Σ lam : n.Partition, Fin (kostkaNumber lam μ) ↦

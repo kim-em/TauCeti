@@ -35,86 +35,100 @@ import TauCeti.RingTheory.RegularLocalRing.OfQuotient
 import TauCeti.RingTheory.RegularLocalRing.ProjectiveDimension
 import TauCeti.RingTheory.Unramified.Field
 import TauCeti.RingTheory.Unramified.RootExtraction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kummer splitting and products of standard tamely ramified covers
 
-Let `A` be a Noetherian local ring and `f` a nonzerodivisor of `A` with `A ⧸ (f)` regular. Let
-`A_f` be a localization of `A` away from `f`, let `S_f` be a finite étale `A_f`-algebra, and let
-`C` be the integral closure of `A` in `S_f`. This file proves the local structure step of
-Abhyankar's lemma for a regular divisor (Stacks, Lemma 58.31.5 (0EYG)): if `S_f` splits after
-base change to a tame root cover `A' = A[x]/(x^e − f)` with `¬ f ∣ (e : A)` (or, over a strictly
-henselian base `A`, extends across `f` to a finite étale `A'`-algebra), then `C` is `A`-isomorphic
-to a finite product of standard tamely ramified covers `∏ᵢ A[x]/(x^{eᵢ} − f)` with `eᵢ ≥ 1`
-invertible in `A` (`TauCeti.IsFiniteProductOfStandardTameCovers A C f`). Conversely, over any
-commutative ring `A`, after base change to `A' = A[x]/(x^e − f)` (`e = ∏ᵢ eᵢ`), the restriction
-away from `f` of a finite product of standard tame covers extends across `f` to a finite étale
-`A'`-algebra, yielding an exact characterization over a strictly henselian local base.
+Let $`A` be a Noetherian local ring and $`f` a nonzerodivisor of $`A` with $`A / (f)` regular. Let
+$`A_f` be a localization of $`A` away from $`f`, let $`S_f` be a finite étale $`A_f`-algebra, and
+let $`C` be the integral closure of $`A` in $`S_f`. This file proves the local structure step of
+Abhyankar's lemma for a regular divisor (Stacks, Lemma 58.31.5 (0EYG)): if $`S_f` splits after base
+change to a tame root cover $`A' = A[x]/(x^e - f)` with $`\neg f \mid (e : A)` (or, over a strictly
+henselian base $`A`, extends across $`f` to a finite étale $`A'`-algebra), then $`C` is
+$`A`-isomorphic to a finite product of standard tamely ramified covers $`\prod_i A[x]/(x^{e_i} - f)`
+with $`e_i \ge 1` invertible in $`A` ({name}`TauCeti.IsFiniteProductOfStandardTameCovers` for $`A`,
+$`C` and $`f`). Conversely, over any commutative ring $`A`, after base change to
+$`A' = A[x]/(x^e - f)` ($`e = \prod_i e_i`), the restriction away from $`f` of a finite product of
+standard tame covers extends across $`f` to a finite étale $`A'`-algebra, yielding an exact
+characterization over a strictly henselian local base.
 
 ## Mathematical overview
 
-1. **Kummer subextensions along a reduced divisor.** Over any Noetherian ring `A` in which `f` is a
-   nonzerodivisor with `A ⧸ (f)` reduced and `¬ f ∣ (e : A)` (which holds whenever `e` is invertible
-   in `A`, and also in mixed-characteristic situations such as `A = ℤ_p⟦t⟧`, `f = t`, `e = p`), the
-   radical ideal `(f)` is the intersection of its minimal primes, so there is a minimal prime `𝔭` of
-   `(f)` not containing `e`. Localizing `A` at `𝔭` gives a discrete valuation ring `A_𝔭` with
-   uniformizer `f` (`TauCeti.isDiscreteValuationRing_of_mem_minimalPrimes`) in whose residue field
-   `e` is invertible, and Stacks, Lemma 15.116.2 (6)
-   (`TauCeti.IsDiscreteValuationRing.eq_adjoin_pow_finrank_of_pow_eq_of_irreducible`) shows that
-   every subextension `L` of a fraction field `K'` of `A[x]/(x^e − f)` is generated over `K` by an
-   `[L : K]`-th root of `f` mapping to `x^{e / [L : K]}` in `K'`. (The foundational reduced-divisor
-   generic-fibre irreducibility, fieldhood, and degree results are in
-   `TauCeti.RingTheory.AdjoinRoot.StandardTameCover.ReducedDivisor`.)
+1. *Kummer subextensions along a reduced divisor.* Over any Noetherian ring $`A` in which $`f` is a
+   nonzerodivisor with $`A / (f)` reduced and $`\neg f \mid (e : A)` (which holds whenever $`e` is
+   invertible in $`A`, and also in mixed-characteristic situations such as $`A = \mathbb{Z}_p[[t]]`,
+   $`f = t`, $`e = p`), the radical ideal $`(f)` is the intersection of its minimal primes, so there
+   is a minimal prime $`\mathfrak{p}` of $`(f)` not containing $`e`. Localizing $`A` at
+   $`\mathfrak{p}` gives a discrete valuation ring $`A_{\mathfrak{p}}` with uniformizer $`f`
+   ({name}`TauCeti.isDiscreteValuationRing_of_mem_minimalPrimes`) in whose residue field $`e` is
+   invertible, and Stacks, Lemma 15.116.2 (6)
+   ({name}`TauCeti.IsDiscreteValuationRing.eq_adjoin_pow_finrank_of_pow_eq_of_irreducible`) shows
+   that every subextension $`L` of a fraction field $`K'` of $`A[x]/(x^e - f)` is generated over
+   $`K` by an $`[L : K]`-th root of $`f` mapping to $`x^{e / [L : K]}` in $`K'`. (The foundational
+   reduced-divisor generic-fibre irreducibility, fieldhood, and degree results are in
+   {module}`TauCeti.RingTheory.AdjoinRoot.StandardTameCover.ReducedDivisor`.)
 
-2. **Single-component integral closure over a regular-divisor local base.** When `A` is local with
-   `f ∈ 𝔪_A` and `A ⧸ (f)` is regular, `TauCeti.standardTameCoverIntegralClosureAlgEquiv` (from
-   `TauCeti.RingTheory.AdjoinRoot.StandardTameCover.Normalization`) identifies `A[x]/(x^n − f)`
-   with `integralClosure A L` for any root extension `L = K(γ)` (`γ^n = f`). Note that locality of
-   `A` with `f ∈ 𝔪_A` is essential here: for a non-local ring `A`, regularity of `A ⧸ (f)` does not
-   control singularities away from `V(f)`, so `A` need not be normal. Together with step 1, this
-   gives `integralClosure A L ≃ₐ[A] A[x]/(x^{[L : K]} − f)` for subextensions of `K'`.
+2. *Single-component integral closure over a regular-divisor local base.* When $`A` is local with
+   $`f \in \mathfrak{m}_A` and $`A / (f)` is regular,
+   {name}`TauCeti.standardTameCoverIntegralClosureAlgEquiv` (from
+   {module}`TauCeti.RingTheory.AdjoinRoot.StandardTameCover.Normalization`) identifies
+   $`A[x]/(x^n - f)` with $`\operatorname{integralClosure}(A, L)` for any root extension
+   $`L = K(\gamma)` ($`\gamma^n = f`). Note that locality of $`A` with $`f \in \mathfrak{m}_A` is
+   essential here: for a non-local ring $`A`, regularity of $`A / (f)` does not control
+   singularities away from $`V(f)`, so $`A` need not be normal. Together with step 1, this gives an
+   $`A`-algebra isomorphism
+   $`\operatorname{integralClosure}(A, L) \simeq_{A} A[x]/(x^{[L : K]} - f)` for subextensions of
+   $`K'`.
 
-3. **Multi-component covers and invertibility of the exponents.** By
-   `TauCeti.IsIntegralClosure.equivPiIntegralClosureQuotient`, `C` decomposes as the product over
-   the maximal ideals `m` of `K ⊗[A_f] S_f` of the integral closures of `A` in the field factors
-   `L_m = (K ⊗[A_f] S_f) ⧸ m`. When each `L_m` embeds into `K'` over `K` for `¬ f ∣ (e : A)`
-   (which already forces `f ∈ 𝔪_A`), step 2 identifies `C` with `∏ᵢ A[x]/(x^{eᵢ} − f)` where
-   `eᵢ ∣ e`, so `¬ f ∣ (eᵢ : A)`. Localizing away from `f` via
-   `TauCeti.standardTameCoverPiAwayAlgEquiv` identifies `S_f` with `∏ᵢ A_f[x]/(x^{eᵢ} − f)`; since
-   `S_f` is étale over `A_f`, each factor is formally unramified over `A_f`, and
-   `Prime.isUnit_natCast_of_formallyUnramified_adjoinRoot_X_pow_sub_C_away` descends invertibility
-   of `eᵢ` from `A_f` to `A`.
+3. *Multi-component covers and invertibility of the exponents.* By
+   {name}`TauCeti.IsIntegralClosure.equivPiIntegralClosureQuotient`, $`C` decomposes as the product
+   over the maximal ideals $`m` of $`K \otimes_{A_f} S_f` of the integral closures of $`A` in the
+   field factors $`L_m = (K \otimes_{A_f} S_f) / m`. When each $`L_m` embeds into $`K'` over $`K`
+   for $`\neg f \mid (e : A)` (which already forces $`f \in \mathfrak{m}_A`), step 2 identifies $`C`
+   with $`\prod_i A[x]/(x^{e_i} - f)` where $`e_i \mid e`, so $`\neg f \mid (e_i : A)`. Localizing
+   away from $`f` via {name}`TauCeti.standardTameCoverPiAwayAlgEquiv` identifies $`S_f` with
+   $`\prod_i A_f[x]/(x^{e_i} - f)`; since $`S_f` is étale over $`A_f`, each factor is formally
+   unramified over $`A_f`, and
+   {name}`Prime.isUnit_natCast_of_formallyUnramified_adjoinRoot_X_pow_sub_C_away` descends
+   invertibility of $`e_i` from $`A_f` to $`A`.
 
-4. **Strict henselianity and the converse.** If `A` is strictly henselian, so is the root cover
-   `A' = A[x]/(x^e − f)` (`TauCeti.standardTameCover_henselianLocalRing`,
-   `TauCeti.standardTameCover_isSepClosed_residueField`), so any finite étale `A'`-algebra `T`
-   splits (`Algebra.IsFiniteSplit.of_isFiniteEtaleSplit`); if `T` agrees with `S_f` away from `f`,
-   then `S_f` splits over `A'_f` and hence over `K'`. Conversely, over any commutative ring `A`,
-   for a finite product `C ≃ₐ[A] ∏ᵢ A[x]/(x^{eᵢ} − f)` with `eᵢ ≥ 1` invertible in `A`, setting
-   `e = ∏ᵢ eᵢ` and `T = ∏ᵢ A'[u]/(u^{eᵢ} − 1)` over `A' = A[x]/(x^e − f)` gives a finite étale
-   `A'`-algebra whose base change to `A'_f` is `A'_f`-isomorphic to `A'_f ⊗[A] C` by scaling `u` by
-   `x^{e / eᵢ}` (`TauCeti.standardTameCoverAlgEquivOfMulPowEq`).
+4. *Strict henselianity and the converse.* If $`A` is strictly henselian, so is the root cover
+   $`A' = A[x]/(x^e - f)` ({name}`TauCeti.standardTameCover_henselianLocalRing`,
+   {name}`TauCeti.standardTameCover_isSepClosed_residueField`), so any finite étale $`A'`-algebra
+   $`T` splits ({name}`Algebra.IsFiniteSplit.of_isFiniteEtaleSplit`); if $`T` agrees with $`S_f`
+   away from $`f`, then $`S_f` splits over $`A'_f` and hence over $`K'`. Conversely, over any
+   commutative ring $`A`, for a finite product $`C \simeq_{A} \prod_i A[x]/(x^{e_i} - f)` (an
+   $`A`-algebra isomorphism) with $`e_i \ge 1` invertible in $`A`, setting $`e = \prod_i e_i` and
+   $`T = \prod_i A'[u]/(u^{e_i} - 1)` over $`A' = A[x]/(x^e - f)` gives a finite étale $`A'`-algebra
+   whose base change to $`A'_f` is $`A'_f`-isomorphic to $`A'_f \otimes_{A} C` by scaling $`u` by
+   $`x^{e / e_i}` ({name}`TauCeti.standardTameCoverAlgEquivOfMulPowEq`).
 
 ## Main definitions and results
 
-* `TauCeti.exists_pow_eq_and_adjoin_eq_top_of_algHom_standardTameCover`: under `A ⧸ (f)` reduced
-  and `¬ f ∣ (e : A)`, every subfield `L` of a fraction field `K'` of `A[x]/(x^e − f)` over `K` is
-  generated by an `[L : K]`-th root `γ` of `f` mapping to `x^{e / [L : K]}` in `K'`.
-* `TauCeti.integralClosureAlgEquivStandardTameCover`: over a Noetherian local ring `A` with
-  regular quotient `A ⧸ (f)`, `integralClosure A L ≃ₐ[A] A[x]/(x^{[L : K]} − f)` for subfields of
-  a tame root cover (via `TauCeti.standardTameCoverIntegralClosureAlgEquiv` in
-  `TauCeti.RingTheory.AdjoinRoot.StandardTameCover.Normalization`).
-* `TauCeti.isFiniteProductOfStandardTameCovers_of_forall_algHom`,
-  `TauCeti.isFiniteProductOfStandardTameCovers_of_isFiniteSplit_fractionRing`,
-  `TauCeti.isFiniteProductOfStandardTameCovers_of_isFiniteSplit_away`: criteria for
-  `IsFiniteProductOfStandardTameCovers A C f` from generic-fibre maps or splitting over `A'_f`.
-* `TauCeti.isFiniteProductOfStandardTameCovers_of_etale_standardTameCover`: over a strictly
-  henselian local ring `A`, extending `S_f` to a finite étale algebra over `A[x]/(x^e − f)` forces
-  `IsFiniteProductOfStandardTameCovers A C f`.
-* `TauCeti.IsFiniteProductOfStandardTameCovers.exists_etale_standardTameCover_tensorProduct`,
-  `TauCeti.isFiniteProductOfStandardTameCovers_iff_exists_etale_standardTameCover`: the converse
-  over an arbitrary ring and the resulting `↔` characterization over a strictly henselian
-  regular-divisor local base.
+* {forward}`TauCeti.exists_pow_eq_and_adjoin_eq_top_of_algHom_standardTameCover`: under $`A / (f)`
+  reduced and $`\neg f \mid (e : A)`, every subfield $`L` of a fraction field $`K'` of
+  $`A[x]/(x^e - f)` over $`K` is generated by an $`[L : K]`-th root $`\gamma` of $`f` mapping to
+  $`x^{e / [L : K]}` in $`K'`.
+* {forward}`TauCeti.integralClosureAlgEquivStandardTameCover`: over a Noetherian local ring $`A`
+  with regular quotient $`A / (f)`, an $`A`-algebra isomorphism
+  $`\operatorname{integralClosure}(A, L) \simeq_{A} A[x]/(x^{[L : K]} - f)` for subfields of a tame
+  root cover (via {name}`TauCeti.standardTameCoverIntegralClosureAlgEquiv` in
+  {module}`TauCeti.RingTheory.AdjoinRoot.StandardTameCover.Normalization`).
+* {forward}`TauCeti.isFiniteProductOfStandardTameCovers_of_forall_algHom`,
+  {forward}`TauCeti.isFiniteProductOfStandardTameCovers_of_isFiniteSplit_fractionRing`,
+  {forward}`TauCeti.isFiniteProductOfStandardTameCovers_of_isFiniteSplit_away`: criteria for
+  {name}`TauCeti.IsFiniteProductOfStandardTameCovers` for $`A`, $`C` and $`f` from generic-fibre
+  maps or splitting over $`A'_f`.
+* {forward}`TauCeti.isFiniteProductOfStandardTameCovers_of_etale_standardTameCover`: over a strictly
+  henselian local ring $`A`, extending $`S_f` to a finite étale algebra over $`A[x]/(x^e - f)`
+  forces {name}`TauCeti.IsFiniteProductOfStandardTameCovers` for $`A`, $`C` and $`f`.
+* {forward}`TauCeti.IsFiniteProductOfStandardTameCovers.exists_etale_standardTameCover_tensorProduct`,
+  {forward}`TauCeti.isFiniteProductOfStandardTameCovers_iff_exists_etale_standardTameCover`: the
+  converse over an arbitrary ring and the resulting $`\Leftrightarrow` characterization over a
+  strictly henselian regular-divisor local base.
 
 ## References
 
@@ -137,11 +151,12 @@ section ReducedDivisor
 
 variable {A : Type*} [CommRing A] [IsNoetherianRing A] {f : A} [IsReduced (A ⧸ Ideal.span {f})]
 
-/-- **Subextensions of the fraction field of a tame root cover.** Let `A` be a Noetherian ring and
-`f` a nonzerodivisor with `A ⧸ (f)` reduced and `¬ f ∣ (e : A)`, and let `K'` be a fraction field of
-`A[x]/(x^e − f)` over a fraction field `K` of `A`. For every `K`-algebra map `φ : L →ₐ[K] K'` from a
-field `L`, `L` is generated over `K` by an `[L : K]`-th root `γ` of `f` whose image under `φ` is the
-`(e / [L : K])`-th power of the root of `A[x]/(x^e − f)` in `K'`. -/
+/-- *Subextensions of the fraction field of a tame root cover.* Let {lean}`A` be a Noetherian ring
+and {lean}`f` a nonzerodivisor with $`A / (f)` reduced and $`\neg f \mid (e : A)`, and let
+{lean}`K'` be a fraction field of $`A[x]/(x^e - f)` over a fraction field {lean}`K` of {lean}`A`.
+For every {lean}`K`-algebra map {lean}`φ : L →ₐ[K] K'` from a field {lean}`L`, {lean}`L` is
+generated over {lean}`K` by an $`[L : K]`-th root $`\gamma` of {lean}`f` whose image under {lean}`φ`
+is the $`(e / [L : K])`-th power of the root of $`A[x]/(x^e - f)` in {lean}`K'`. -/
 @[stacks 0EYG "subfields of the generic fibre of A[x]/(x^e - f)"]
 theorem exists_pow_eq_and_adjoin_eq_top_of_algHom_standardTameCover {e : ℕ}
     {K K' L : Type*} [Field K] [Algebra A K] [IsFractionRing A K]
@@ -224,10 +239,11 @@ variable [IsRegularRing (A ⧸ Ideal.span {f})] {e : ℕ}
   [IsFractionRing (standardTameCover A f e) K']
   [Field L] [Algebra A L] [Algebra K L] [IsScalarTower A K L]
 
-/-- **Integral closure in a subfield of a tame root cover.** Let `A` be a Noetherian local ring,
-`f` a nonzerodivisor of `A` with `A ⧸ (f)` regular and `¬ f ∣ (e : A)`, and `φ : L →ₐ[K] K'` a
-`K`-algebra embedding into a fraction field `K'` of `A[x]/(x^e − f)`. Then `integralClosure A L` is
-`A`-isomorphic to `A[x]/(x^{[L : K]} − f)`. -/
+/-- *Integral closure in a subfield of a tame root cover.* Let {lean}`A` be a Noetherian local ring,
+{lean}`f` a nonzerodivisor of {lean}`A` with $`A / (f)` regular and $`\neg f \mid (e : A)`, and
+{lean}`φ : L →ₐ[K] K'` a {lean}`K`-algebra embedding into a fraction field {lean}`K'` of
+$`A[x]/(x^e - f)`. Then {lean}`integralClosure A L` is {lean}`A`-isomorphic to
+$`A[x]/(x^{[L : K]} - f)`. -/
 noncomputable def integralClosureAlgEquivStandardTameCover
     (hf₀ : f ∈ nonZeroDivisors A) (hfe : ¬ f ∣ (e : A)) (φ : L →ₐ[K] K') :
     integralClosure A L ≃ₐ[A] standardTameCover A f (Module.finrank K L) :=
@@ -236,8 +252,8 @@ noncomputable def integralClosureAlgEquivStandardTameCover
     (TauCeti.IsLocalRing.mem_maximalIdeal_of_not_dvd hfe) hf₀
     h.choose_spec.1 h.choose_spec.2.1).symm
 
-/-- The inverse of `integralClosureAlgEquivStandardTameCover` maps the root of
-`X^{[L : K]} − f` to an `[L : K]`-th root of `f` in `L`. -/
+/-- The inverse of {name}`integralClosureAlgEquivStandardTameCover` maps the root of
+$`X^{[L : K]} - f` to an $`[L : K]`-th root of {lean}`f` in {lean}`L`. -/
 @[simp]
 theorem coe_integralClosureAlgEquivStandardTameCover_symm_root_pow
     (hf₀ : f ∈ nonZeroDivisors A) (hfe : ¬ f ∣ (e : A)) (φ : L →ₐ[K] K') :
@@ -248,8 +264,8 @@ theorem coe_integralClosureAlgEquivStandardTameCover_symm_root_pow
     coe_standardTameCoverIntegralClosureAlgEquiv_root]
   exact (exists_pow_eq_and_adjoin_eq_top_of_algHom_standardTameCover hf₀ hfe φ).choose_spec.1
 
-/-- The image of the root under `(integralClosureAlgEquivStandardTameCover ...).symm` generates `L`
-over `K`. -/
+/-- The image of the root under {lean}`(integralClosureAlgEquivStandardTameCover hf₀ hfe φ).symm`
+generates {lean}`L` over {lean}`K`. -/
 @[simp]
 theorem adjoin_coe_integralClosureAlgEquivStandardTameCover_symm_root
     (hf₀ : f ∈ nonZeroDivisors A) (hfe : ¬ f ∣ (e : A)) (φ : L →ₐ[K] K') :
@@ -258,8 +274,9 @@ theorem adjoin_coe_integralClosureAlgEquivStandardTameCover_symm_root
     coe_standardTameCoverIntegralClosureAlgEquiv_root]
   exact (exists_pow_eq_and_adjoin_eq_top_of_algHom_standardTameCover hf₀ hfe φ).choose_spec.2.1
 
-/-- Under `φ : L →ₐ[K] K'`, the image of `(integralClosureAlgEquivStandardTameCover ...).symm` on
-the root of `X^{[L : K]} − f` is the `(e / [L : K])`-th power of the root of `X^e − f` in `K'`. -/
+/-- Under {lean}`φ : L →ₐ[K] K'`, the image of
+{lean}`(integralClosureAlgEquivStandardTameCover hf₀ hfe φ).symm` on the root of $`X^{[L : K]} - f`
+is the $`(e / [L : K])`-th power of the root of $`X^e - f` in {lean}`K'`. -/
 @[simp]
 theorem map_coe_integralClosureAlgEquivStandardTameCover_symm_root
     (hf₀ : f ∈ nonZeroDivisors A) (hfe : ¬ f ∣ (e : A)) (φ : L →ₐ[K] K') :
@@ -270,8 +287,8 @@ theorem map_coe_integralClosureAlgEquivStandardTameCover_symm_root
     coe_standardTameCoverIntegralClosureAlgEquiv_root]
   exact (exists_pow_eq_and_adjoin_eq_top_of_algHom_standardTameCover hf₀ hfe φ).choose_spec.2.2
 
-/-- `(integralClosureAlgEquivStandardTameCover ...).symm` intertwines `φ : L →ₐ[K] K'` with the
-root-power transition map `TauCeti.rootChartTransition`. -/
+/-- {lean}`(integralClosureAlgEquivStandardTameCover hf₀ hfe φ).symm` intertwines
+{lean}`φ : L →ₐ[K] K'` with the root-power transition map {name}`TauCeti.rootChartTransition`. -/
 theorem map_coe_integralClosureAlgEquivStandardTameCover_symm
     (hf₀ : f ∈ nonZeroDivisors A) (hfe : ¬ f ∣ (e : A)) (φ : L →ₐ[K] K')
     (hdvd : Module.finrank K L ∣ e) (x : standardTameCover A f (Module.finrank K L)) :
@@ -294,9 +311,9 @@ section MultiComponent
 
 variable [IsRegularRing (A ⧸ Ideal.span {f})]
 
-/-- Localizing an `A`-algebra decomposition `C ≃ₐ[A] ∏ᵢ A[x]/(x^{eᵢ} − f)` away from `f` transfers
-étaleness of `S_f` to each factor and descends invertibility of `eᵢ` from `A_f` to `A` when
-`¬ f ∣ (eᵢ : A)`. -/
+/-- Localizing an {lean}`A`-algebra decomposition $`C \simeq_{A} \prod_i A[x]/(x^{e_i} - f)` (an
+$`A`-algebra isomorphism) away from {lean}`f` transfers étaleness of $`S_f` to each factor and
+descends invertibility of $`e_i` from $`A_f` to {lean}`A` when $`\neg f \mid (e_i : A)`. -/
 private theorem isFiniteProductOfStandardTameCovers_of_algEquiv_pi (hf : f ∈ maximalIdeal A)
     (hf₀ : f ∈ nonZeroDivisors A) (Af Sf : Type*) [CommRing Af] [Algebra A Af]
     [IsLocalization.Away f Af] [CommRing Sf] [Algebra A Sf] [Algebra Af Sf]
@@ -324,12 +341,13 @@ private theorem isFiniteProductOfStandardTameCovers_of_algEquiv_pi (hf : f ∈ m
   exact hfprime.isUnit_natCast_of_formallyUnramified_adjoinRoot_X_pow_sub_C_away
     (algebraMap A Af f) (he_ndvd i)
 
-/-- **Multi-component Kummer identification from generic-fibre embeddings.** Let `A` be a
-Noetherian local ring, `f` a nonzerodivisor of `A` with `A ⧸ (f)` regular, `A_f` a localization of
-`A` away from `f`, `S_f` a finite étale `A_f`-algebra, and `C` the integral closure of `A` in
-`S_f`. If every field factor `(K ⊗[A_f] S_f) ⧸ m` of the generic fibre admits a `K`-algebra map
-into a fraction field `K'` of `A[x]/(x^e − f)` for some `e` with `¬ f ∣ (e : A)`, then `C` is a
-finite product of standard tamely ramified covers along `f`. -/
+/-- *Multi-component Kummer identification from generic-fibre embeddings.* Let {lean}`A` be a
+Noetherian local ring, {lean}`f` a nonzerodivisor of {lean}`A` with $`A / (f)` regular, $`A_f` a
+localization of {lean}`A` away from {lean}`f`, $`S_f` a finite étale $`A_f`-algebra, and {name}`C`
+the integral closure of {lean}`A` in $`S_f`. If every field factor $`(K \otimes_{A_f} S_f) / m` of
+the generic fibre admits a {lean}`K`-algebra map into a fraction field {lean}`K'` of
+$`A[x]/(x^e - f)` for some {lean}`e` with $`\neg f \mid (e : A)`, then {name}`C` is a finite product
+of standard tamely ramified covers along {lean}`f`. -/
 @[stacks 0EYG "product of standard tame covers from generic-fibre embeddings"]
 theorem isFiniteProductOfStandardTameCovers_of_forall_algHom
     (hf₀ : f ∈ nonZeroDivisors A) (Af Sf : Type*) [CommRing Af] [Algebra A Af]
@@ -369,10 +387,10 @@ theorem isFiniteProductOfStandardTameCovers_of_forall_algHom
     (fun i ↦ hd_pos (σ.symm i)) (fun i ↦ hd_ndvd (σ.symm i))
     (e₁.trans ((AlgEquiv.piCongrRight e₂).trans (AlgEquiv.piCongrLeft' A _ σ)))
 
-/-- **Multi-component Kummer identification from splitting over the fraction field of the root
-cover.** If `K' ⊗[Af] Sf` is totally split (`Algebra.IsFiniteSplit`) over a fraction field `K'` of
-`A[x]/(x^e − f)` with `¬ f ∣ (e : A)`, then `C` is a finite product of standard tamely ramified
-covers along `f`. -/
+/-- *Multi-component Kummer identification from splitting over the fraction field of the root
+cover.* If {lean}`K' ⊗[Af] Sf` is totally split ({name}`Algebra.IsFiniteSplit`) over a fraction
+field {lean}`K'` of $`A[x]/(x^e - f)` with $`\neg f \mid (e : A)`, then {name}`C` is a finite
+product of standard tamely ramified covers along {lean}`f`. -/
 theorem isFiniteProductOfStandardTameCovers_of_isFiniteSplit_fractionRing
     (hf₀ : f ∈ nonZeroDivisors A) (Af Sf : Type*) [CommRing Af]
     [Algebra A Af] [IsLocalization.Away f Af] [CommRing Sf] [Algebra A Sf] [Algebra Af Sf]
@@ -391,11 +409,11 @@ theorem isFiniteProductOfStandardTameCovers_of_isFiniteSplit_fractionRing
     fun m ↦ ?_
   exact (Ideal.Quotient.mkₐ K m.asIdeal).nonempty_algHom_of_surjective Ideal.Quotient.mk_surjective
 
-/-- **Multi-component Kummer identification from splitting away from the divisor.** Let `A'_f` be a
-localization of `A' = A[x]/(x^e − f)` away from the image of `f` (with `¬ f ∣ (e : A)`). If
-`A'_f ⊗[Af] Sf` is totally split over `A'_f`, then the integral closure `C` of `A` in `Sf` is a
-finite product of standard tamely ramified covers along `f`. No fraction fields need to be supplied
-by the caller. -/
+/-- *Multi-component Kummer identification from splitting away from the divisor.* Let $`A'_f` be a
+localization of $`A' = A[x]/(x^e - f)` away from the image of {lean}`f` (with
+$`\neg f \mid (e : A)`). If $`A'_f \otimes_{A_f} S_f` is totally split over $`A'_f`, then the
+integral closure {name}`C` of {lean}`A` in {lean}`Sf` is a finite product of standard tamely
+ramified covers along {lean}`f`. No fraction fields need to be supplied by the caller. -/
 @[stacks 0EYG "product of standard tame covers from splitting over A[x]/(x^e - f)_f"]
 theorem isFiniteProductOfStandardTameCovers_of_isFiniteSplit_away
     (hf₀ : f ∈ nonZeroDivisors A) (Af Sf : Type*) [CommRing Af]
@@ -456,13 +474,14 @@ end RegularDivisorLocal
 
 section StrictlyHenselian
 
-/-- **Kummer-extension identification over a strictly henselian base (Stacks 0EYG).** Let `A` be a
-strictly henselian Noetherian local ring, `f` a nonzerodivisor of `A` with `A ⧸ (f)` regular,
-`A_f` a localization of `A` away from `f`, `S_f` a finite étale `A_f`-algebra, and `C` the integral
-closure of `A` in `S_f`. Suppose that for `A' = A[x]/(x^e − f)` with `¬ f ∣ (e : A)` (in particular
-when `f ∈ 𝔪_A` and `IsUnit (e : A)`), the pullback `A'_f ⊗[A_f] S_f` away from `f` is
-`A'_f`-isomorphic to `A'_f ⊗[A'] T` for a finite étale `A'`-algebra `T`. Then `C` is a finite
-product of standard tamely ramified covers along `f`. -/
+/-- *Kummer-extension identification over a strictly henselian base (Stacks 0EYG).* Let {lean}`A` be
+a strictly henselian Noetherian local ring, {lean}`f` a nonzerodivisor of {lean}`A` with $`A / (f)`
+regular, $`A_f` a localization of {lean}`A` away from {lean}`f`, $`S_f` a finite étale
+$`A_f`-algebra, and {name}`C` the integral closure of {lean}`A` in $`S_f`. Suppose that for
+$`A' = A[x]/(x^e - f)` with $`\neg f \mid (e : A)` (in particular when $`f \in \mathfrak{m}_A` and
+{lean}`IsUnit (e : A)`), the pullback $`A'_f \otimes_{A_f} S_f` away from {lean}`f` is
+$`A'_f`-isomorphic to $`A'_f \otimes_{A'} T` for a finite étale $`A'`-algebra {lean}`T`. Then
+{name}`C` is a finite product of standard tamely ramified covers along {lean}`f`. -/
 @[stacks 0EYG "local identification from a finite étale cover of A[x]/(x^e - f)"]
 theorem isFiniteProductOfStandardTameCovers_of_etale_standardTameCover
     {A : Type*} [CommRing A] [IsNoetherianRing A] [HenselianLocalRing A]
@@ -492,10 +511,11 @@ end StrictlyHenselian
 
 section Converse
 
-/-- **Extension across the divisor after a tame root extraction.** Over any commutative ring `A`, if
-`C` is a finite product of standard tame covers along `f`, then there exist an exponent `e ≥ 1`
-invertible in `A` and a finite étale `(A[x]/(x^e − f))`-algebra `T` whose base change to any
-localization `A'_f` of `A[x]/(x^e − f)` away from `f` is `A'_f`-isomorphic to `A'_f ⊗[A] C`. -/
+/-- *Extension across the divisor after a tame root extraction.* Over any commutative ring
+{lean}`A`, if {name}`C` is a finite product of standard tame covers along {lean}`f`, then there
+exist an exponent $`e \ge 1` invertible in {lean}`A` and a finite étale $`(A[x]/(x^e - f))`-algebra
+$`T` whose base change to any localization $`A'_f` of $`A[x]/(x^e - f)` away from {lean}`f` is
+$`A'_f`-isomorphic to $`A'_f \otimes_{A} C`. -/
 theorem IsFiniteProductOfStandardTameCovers.exists_etale_standardTameCover_tensorProduct
     {A : Type u} [CommRing A] {C : Type*} [CommRing C] [Algebra A C] {f : A}
     (h : IsFiniteProductOfStandardTameCovers A C f) :
@@ -541,13 +561,13 @@ theorem IsFiniteProductOfStandardTameCovers.exists_etale_standardTameCover_tenso
       (Algebra.TensorProduct.piRight A A'f A'f (fun i ↦ standardTameCover A f (d i))).symm.trans <|
         Algebra.TensorProduct.congr AlgEquiv.refl ψ.symm
 
-/-- **Characterization of products of standard tame covers over a strictly henselian regular-divisor
-local base.** Let `A` be a strictly henselian Noetherian local ring with regular divisor `f ∈ 𝔪_A`,
-let `A_f` be a localization of `A` away from `f`, let `S_f` be a finite étale `A_f`-algebra, and
-let `C` be the integral closure of `A` in `S_f`. Then `C` is a finite product of standard tamely
-ramified covers along `f` if and only if there exist a unit exponent `e ≥ 1` in `A` and a finite
-étale `(A[x]/(x^e − f))`-algebra `T` whose restriction away from `f` is isomorphic to the pullback
-of `S_f`. -/
+/-- *Characterization of products of standard tame covers over a strictly henselian regular-divisor
+local base.* Let {lean}`A` be a strictly henselian Noetherian local ring with regular divisor
+$`f \in \mathfrak{m}_A`, let $`A_f` be a localization of {lean}`A` away from {lean}`f`, let $`S_f`
+be a finite étale $`A_f`-algebra, and let {name}`C` be the integral closure of {lean}`A` in $`S_f`.
+Then {name}`C` is a finite product of standard tamely ramified covers along {lean}`f` if and only if
+there exist a unit exponent $`e \ge 1` in {lean}`A` and a finite étale $`(A[x]/(x^e - f))`-algebra
+$`T` whose restriction away from {lean}`f` is isomorphic to the pullback of $`S_f`. -/
 @[stacks 0EYG "characterization of standard tame covers via Kummer root extraction"]
 theorem isFiniteProductOfStandardTameCovers_iff_exists_etale_standardTameCover
     {A : Type u} [CommRing A] [IsNoetherianRing A] [HenselianLocalRing A]

@@ -6,47 +6,51 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.T3.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Miller's matrix elements of `T₃` as Bessel functions
+# Miller's matrix elements of $`T_3` as Bessel functions
 
-In the coordinates `b = r v / 2`, `c = -r / (2 v)` of Miller's complex group `T₃` (W. Miller, Jr.,
-*Lie Theory and Special Functions*, Academic Press, 1968, §3-1, (3.13)), with `v ≠ 0`, the exponent
-`ω b z + ω c / z` of the multiplier representation becomes `(-ω r / 2) (w - 1 / w)` with
-`w = -v z`. So the matrix elements of `T₃` on the Laurent monomials are Bessel functions of
-integer order (Miller (3.14)):
+In the coordinates $`b = r v / 2`, $`c = -r / (2 v)` of Miller's complex group $`T_3` (W. Miller,
+Jr., _Lie Theory and Special Functions_, Academic Press, 1968, §3-1, (3.13)), with $`v \ne 0`, the
+exponent $`\omega b z + \omega c / z` of the multiplier representation becomes
+$`(-\omega r / 2) (w - 1 / w)` with $`w = -v z`. So the matrix elements of $`T_3` on the Laurent
+monomials are Bessel functions of integer order (Miller (3.14)):
 
-`A_{lk}(r v / 2, -r / (2 v), τ) = e^{(m₀ + k) τ} (-v) ^ (l - k) J_{l - k}(-ω r)`.
+$`A_{lk}(r v / 2, -r / (2 v), \tau) = e^{(m_0 + k) \tau} (-v)^{l - k} J_{l - k}(-\omega r)`.
 
-Read in these coordinates, the addition theorem `A_{lk}(g h) = ∑_j A_{lj}(g) A_{jk}(h)` of the
+Read in these coordinates, the addition theorem $`A_{lk}(g h) = \sum_j A_{lj}(g) A_{jk}(h)` of the
 matrix elements (Miller (3.10)) is an addition theorem for the Bessel functions of integer order.
-For nonzero `v`, `v₁`, `v₂` the product of `(r₁ v₁ / 2, -r₁ / (2 v₁), 0)` and
-`(r₂ v₂ / 2, -r₂ / (2 v₂), 0)` is `(r v / 2, -r / (2 v), 0)` exactly when
-`r v = r₁ v₁ + r₂ v₂` and `r / v = r₁ / v₁ + r₂ / v₂`, and then
+For nonzero $`v`, $`v_1`, $`v_2` the product of $`(r_1 v_1 / 2, -r_1 / (2 v_1), 0)` and
+$`(r_2 v_2 / 2, -r_2 / (2 v_2), 0)` is $`(r v / 2, -r / (2 v), 0)` exactly when
+$`r v = r_1 v_1 + r_2 v_2` and $`r / v = r_1 / v_1 + r_2 / v_2`, and then
 
-`v ^ n J_n(r) = ∑_j v₁ ^ (n - j) J_{n - j}(r₁) v₂ ^ j J_j(r₂)`.
+$`v^n J_n(r) = \sum_j v_1^{n - j} J_{n - j}(r_1) v_2^j J_j(r_2)`.
 
-At `(r, v) = (w, e^{iχ})`, `(r₁, v₁) = (u, 1)` and `(r₂, v₂) = (s, -e^{-iα})` the two conditions
-are Graf's relations `u - s cos α = w cos χ`, `s sin α = w sin χ` (DLMF 10.23.6), and after the
-substitution `j = -k` the identity is Graf's addition theorem DLMF 10.23.7 for integer order. At
-`v = v₁ = v₂ = 1` it is Neumann's addition theorem DLMF 10.23.2. Both hold here for all complex
-arguments, since for integer order every term is entire.
+At $`(r, v) = (w, e^{i\chi})`, $`(r_1, v_1) = (u, 1)` and $`(r_2, v_2) = (s, -e^{-i\alpha})` the two
+conditions are Graf's relations $`u - s \cos \alpha = w \cos \chi`, $`s \sin \alpha = w \sin \chi`
+(DLMF 10.23.6), and after the substitution $`j = -k` the identity is Graf's addition theorem DLMF
+10.23.7 for integer order. At $`v = v_1 = v_2 = 1` it is Neumann's addition theorem DLMF 10.23.2.
+Both hold here for all complex arguments, since for integer order every term is entire.
 
 ## Main statements
 
-* `TauCeti.T3.millerMatrix_eq_besselJ`: the Bessel form of Miller's matrix elements
+* {forward}`TauCeti.T3.millerMatrix_eq_besselJ`: the Bessel form of Miller's matrix elements
   (Miller (3.14)).
-* `Complex.hasSum_zpow_mul_besselJ_mul_zpow_mul_besselJ`: the addition theorem of the matrix
-  elements in the coordinates `(r, v)`.
-* `Complex.hasSum_besselJ_intCast_mul_besselJ_mul_exp`: Graf's addition theorem for integer
+* {forward}`Complex.hasSum_zpow_mul_besselJ_mul_zpow_mul_besselJ`: the addition theorem of the
+  matrix elements in the coordinates $`(r, v)`.
+* {forward}`Complex.hasSum_besselJ_intCast_mul_besselJ_mul_exp`: Graf's addition theorem for integer
   order (DLMF 10.23.7).
-* `Complex.hasSum_besselJ_intCast_add`: Neumann's addition theorem for integer order (DLMF 10.23.2).
+* {forward}`Complex.hasSum_besselJ_intCast_add`: Neumann's addition theorem for integer order (DLMF
+  10.23.2).
 
 ## References
 
-* W. Miller, Jr., *Lie Theory and Special Functions*, Mathematics in Science and Engineering 43,
+* W. Miller, Jr., _Lie Theory and Special Functions_, Mathematics in Science and Engineering 43,
   Academic Press, 1968, §§3-1–3-3.
-* NIST *Digital Library of Mathematical Functions*, §10.23, <https://dlmf.nist.gov/10.23>.
+* NIST _Digital Library of Mathematical Functions_, §10.23, {url}`https://dlmf.nist.gov/10.23`.
 -/
 
 public section
@@ -57,9 +61,9 @@ namespace TauCeti
 
 namespace T3
 
-/-- **Bessel form of Miller's matrix elements** (Miller (3.14)): in the coordinates
-`b = r v / 2`, `c = -r / (2 v)` with `v ≠ 0`,
-`A_{lk}(b, c, τ) = e^{(m₀ + k) τ} (-v) ^ (l - k) J_{l - k}(-ω r)`. -/
+/-- *Bessel form of Miller's matrix elements* (Miller (3.14)): in the coordinates
+$`b = r v / 2`, $`c = -r / (2 v)` with $`v \ne 0`,
+$`A_{lk}(b, c, \tau) = e^{(m_0 + k) \tau} (-v)^{l - k} J_{l - k}(-\omega r)`. -/
 theorem millerMatrix_eq_besselJ (ω m₀ : ℂ) (l k : ℤ) (r v τ : ℂ) (hv : v ≠ 0) :
     millerMatrix ω m₀ l k ⟨r * v / 2, -r / (2 * v), τ⟩ =
       exp ((m₀ + k) * τ) * (-v) ^ (l - k) * besselJ (l - k : ℤ) (-ω * r) := by
@@ -78,12 +82,12 @@ namespace Complex
 
 open TauCeti
 
-/-- **Addition theorem in Bessel coordinates**: if `v, v₁, v₂ ≠ 0`,
-`r v = r₁ v₁ + r₂ v₂` and `r / v = r₁ / v₁ + r₂ / v₂`, then for every integer `n`,
-`v ^ n J_n(r) = ∑_j v₁ ^ (n - j) J_{n - j}(r₁) v₂ ^ j J_j(r₂)`. This is the addition theorem
-`TauCeti.T3.hasSum_millerMatrix_mul` of Miller's matrix elements at
-`g = (r₁ v₁ / 2, -r₁ / (2 v₁), 0)` and `h = (r₂ v₂ / 2, -r₂ / (2 v₂), 0)`, whose product is
-`(r v / 2, -r / (2 v), 0)`. -/
+/-- *Addition theorem in Bessel coordinates*: if $`v, v_1, v_2 \ne 0`, $`r v = r_1 v_1 + r_2 v_2`
+and $`r / v = r_1 / v_1 + r_2 / v_2`, then for every integer {lean}`n`,
+$`v^n J_n(r) = \sum_j v_1^{n - j} J_{n - j}(r_1) v_2^j J_j(r_2)`. This is the addition theorem
+{name}`TauCeti.T3.hasSum_millerMatrix_mul` of Miller's matrix elements at
+$`g = (r_1 v_1 / 2, -r_1 / (2 v_1), 0)` and $`h = (r_2 v_2 / 2, -r_2 / (2 v_2), 0)`, whose product
+is $`(r v / 2, -r / (2 v), 0)`. -/
 theorem hasSum_zpow_mul_besselJ_mul_zpow_mul_besselJ {r r₁ r₂ v v₁ v₂ : ℂ} (hv : v ≠ 0)
     (hv₁ : v₁ ≠ 0) (hv₂ : v₂ ≠ 0) (hrv : r * v = r₁ * v₁ + r₂ * v₂)
     (hrv' : r / v = r₁ / v₁ + r₂ / v₂) (n : ℤ) :
@@ -113,10 +117,10 @@ theorem hasSum_zpow_mul_besselJ_mul_zpow_mul_besselJ {r r₁ r₂ v v₁ v₂ : 
   have hn : (-1 : ℂ) ^ n ≠ 0 := zpow_ne_zero n (neg_ne_zero.2 one_ne_zero)
   exact (hasSum_mul_left_iff hn).1 (by simpa only [mul_assoc] using h)
 
-/-- **Graf's addition theorem for integer order** (DLMF 10.23.7 at `𝒞 = J`, `ν = n`; Miller
-(3.32)): if
-`u - s cos α = w cos χ` and `s sin α = w sin χ` (DLMF 10.23.6), then
-`J_n(w) e^{i n χ} = ∑_k J_{n + k}(u) J_k(s) e^{i k α}`, for all complex `u`, `s`, `w`, `α`, `χ`. -/
+/-- *Graf's addition theorem for integer order* (DLMF 10.23.7 at $`\mathcal{C} = J`, $`\nu = n`;
+Miller (3.32)): if $`u - s \cos \alpha = w \cos \chi` and $`s \sin \alpha = w \sin \chi` (DLMF
+10.23.6), then $`J_n(w) e^{i n \chi} = \sum_k J_{n + k}(u) J_k(s) e^{i k \alpha}`, for all complex
+{lean}`u`, {lean}`s`, {lean}`w`, {lean}`α`, {lean}`χ`. -/
 theorem hasSum_besselJ_intCast_mul_besselJ_mul_exp {u s w α χ : ℂ}
     (hcos : u - s * cos α = w * cos χ) (hsin : s * sin α = w * sin χ) (n : ℤ) :
     HasSum (fun k : ℤ => besselJ (n + k : ℤ) u * besselJ k s * exp (k * α * I))
@@ -143,8 +147,8 @@ theorem hasSum_besselJ_intCast_mul_besselJ_mul_exp {u s w α χ : ℂ}
     simp only [exp_mul_I]
     linear_combination -hcos + I * hsin
 
-/-- **Neumann's addition theorem for integer order** (DLMF 10.23.2 at `𝒞 = J`, `ν = n`):
-`J_n(u + s) = ∑_j J_{n - j}(u) J_j(s)` for all complex `u`, `s`. -/
+/-- *Neumann's addition theorem for integer order* (DLMF 10.23.2 at $`\mathcal{C} = J`, $`\nu = n`):
+$`J_n(u + s) = \sum_j J_{n - j}(u) J_j(s)` for all complex {lean}`u`, {lean}`s`. -/
 theorem hasSum_besselJ_intCast_add (u s : ℂ) (n : ℤ) :
     HasSum (fun j : ℤ => besselJ (n - j : ℤ) u * besselJ j s) (besselJ n (u + s)) := by
   simpa using hasSum_zpow_mul_besselJ_mul_zpow_mul_besselJ (r := u + s) (r₁ := u) (r₂ := s)

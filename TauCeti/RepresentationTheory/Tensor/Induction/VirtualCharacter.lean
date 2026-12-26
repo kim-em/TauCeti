@@ -29,45 +29,54 @@ import TauCeti.GroupTheory.QuotientGroup.Index
 import TauCeti.RepresentationTheory.Induction.Character
 import TauCeti.RepresentationTheory.LinearCharacter.Basic
 import TauCeti.RepresentationTheory.Tensor.Induction.PrimeIndex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor induction and virtual characters
 
-Tensor induction `Subgroup.tensorIndClassFun` preserves `TauCeti.virtualCharacters` for every
-finite-index subgroup `U ≤ G` and every coefficient field `k` (Evens' theorem on virtual
-characters): if `ψ = χ_A - χ_B` is a virtual character of `U`, then `U.tensorIndClassFun ψ` is an
-alternating sum of induced characters with one term for the setwise stabilizer
-`MulAction.stabilizer G S` of a representative subset `S ⊆ G ⧸ U` in each `G`-orbit.
+Tensor induction {name}`Subgroup.tensorIndClassFun` preserves {name}`TauCeti.virtualCharacters` for
+every finite-index subgroup $`U \le G` and every coefficient field $`k` (Evens' theorem on virtual
+characters): if $`\psi = \chi_A - \chi_B` is a virtual character of $`U`, then
+$`\operatorname{tensorIndClassFun}_U(\psi)` is an alternating sum of induced characters with one
+term for the setwise stabilizer $`\operatorname{stabilizer}_G(S)` of a representative subset
+$`S \subseteq G / U` in each $`G`-orbit.
 
-For each stabilizer representation `W_S = ε_S ⊗ B_S ⊗ A_{Sᶜ}`, the pieces assemble via
-`Subgroup.monomialHom`, `Representation.wreathTensor`,
-`Equiv.Perm.sign_eq_neg_one_pow_card_sub_orbitCount`, and `Subgroup.indClassFun_ofFDRep_character`:
-at each `g : G`, expanding `∏ ω, (χ_A(m_ω) - χ_B(m_ω))` sums over `g`-invariant subsets
-`T ⊆ G ⧸ U` with sign `(-1)^{c(T)} = (-1)^{|T|} · sgn(g|_T)` determined by the cycle count
-`c(T)`. Grouping invariant subsets by their `G`-orbit matches the alternating sum
-`∑ O, (-1)^{|O.out|} • (MulAction.stabilizer G O.out).indClassFun W_{O.out}.character`.
+For each stabilizer representation $`W_S = \varepsilon_S \otimes B_S \otimes A_{S^c}`, the pieces
+assemble via {name}`Subgroup.monomialHom`, {name}`Representation.wreathTensor`,
+{name}`Equiv.Perm.sign_eq_neg_one_pow_card_sub_orbitCount`, and
+{name}`Subgroup.indClassFun_ofFDRep_character`: at each $`g : G`, expanding
+$`\prod_{\omega} (\chi_A(m_\omega) - \chi_B(m_\omega))` sums over $`g`-invariant subsets
+$`T \subseteq G / U` with sign $`(-1)^{c(T)} = (-1)^{|T|} \cdot \operatorname{sgn}(g|_T)` determined
+by the cycle count $`c(T)`. Grouping invariant subsets by their $`G`-orbit matches the alternating
+sum
+$`\sum_{O} (-1)^{|S_O|} \cdot \operatorname{indClassFun}_{\operatorname{stabilizer}_G(S_O)}(\chi_{W_{S_O}})`
+(with $`S_O` the chosen representative of the orbit $`O`, induced via {name}`Subgroup.indClassFun`).
 
-In prime index `l` for a normal subgroup `H ≤ G`, the explicit formula
-`Subgroup.tensorIndClassFun_sub_of_index_prime` decomposes `H.tensorIndClassFun (ψ₁ - ψ₂)`, for
-`H`-conjugation-invariant functions `ψ₁, ψ₂`, using the sign `H.quotientSign` of the action of `G`
-on `G ⧸ H` and induced class functions indexed by cyclic-shift orbits on nonempty proper subsets
-of `Fin l`.
+In prime index $`l` for a normal subgroup $`H \le G`, the explicit formula
+{forward}`Subgroup.tensorIndClassFun_sub_of_index_prime` decomposes
+$`\operatorname{tensorIndClassFun}_H(\psi_1 - \psi_2)`, for $`H`-conjugation-invariant functions
+$`\psi_1, \psi_2`, using the sign $`\operatorname{quotientSign}_H` of the action of $`G` on $`G / H`
+and induced class functions indexed by cyclic-shift orbits on nonempty proper subsets of
+{forward_lean}`Fin l`.
 
 ## Main results
 
-* `Subgroup.tensorIndClassFun_character_mem_virtualCharacters`: tensor induction of a genuine
-  character of a finite-index subgroup is a virtual character of `G`.
-* `Subgroup.tensorIndClassFun_mem_virtualCharacters`: tensor induction of any virtual character of
-  a finite-index subgroup is a virtual character of `G`.
-* `Subgroup.tensorIndClassFun_sub_of_index_prime`: prime-index decomposition of
-  `H.tensorIndClassFun (ψ₁ - ψ₂)` for conjugation-invariant functions `ψ₁, ψ₂`; for characters
-  `ψ₁, ψ₂` each term of the orbit sum is a signed induced character.
+* {forward}`Subgroup.tensorIndClassFun_character_mem_virtualCharacters`: tensor induction of a
+  genuine character of a finite-index subgroup is a virtual character of $`G`.
+* {forward}`Subgroup.tensorIndClassFun_mem_virtualCharacters`: tensor induction of any virtual
+  character of a finite-index subgroup is a virtual character of $`G`.
+* {forward}`Subgroup.tensorIndClassFun_sub_of_index_prime`: prime-index decomposition of
+  $`\operatorname{tensorIndClassFun}_H(\psi_1 - \psi_2)` for conjugation-invariant functions
+  $`\psi_1, \psi_2`; for characters $`\psi_1, \psi_2` each term of the orbit sum is a signed induced
+  character.
 
 ## References
 
-* L. Evens, *A generalization of the transfer map in the cohomology of groups*,
+* L. Evens, _A generalization of the transfer map in the cohomology of groups_,
   Transactions of the American Mathematical Society 108 (1963), §§2–3.
-* L. Alpöge, *The Riemann Hypothesis for Dirichlet L-Functions* (2026).
+* L. Alpöge, _The Riemann Hypothesis for Dirichlet L-Functions_ (2026).
 -/
 
 public section
@@ -354,9 +363,10 @@ private theorem sum_orbitStabTerm_apply {k G : Type*} [Field k] [Group G] (U : S
     (p := fun T : Finset (G ⧸ U) ↦ g • T = T) (fun T ↦ by simp)
     fun T ↦ evalOrbitFactor U s A B g T
 
-/-- **Tensor induction preserves virtual characters.** For any finite-index subgroup `U ≤ G` and
-any virtual character `ψ ∈ TauCeti.virtualCharacters k U` over any field `k`, the tensor-induced
-function `U.tensorIndClassFun ψ` belongs to `TauCeti.virtualCharacters k G`. -/
+/-- *Tensor induction preserves virtual characters.* For any finite-index subgroup $`U \le G` and
+any virtual character {lean}`ψ ∈ TauCeti.virtualCharacters k U` over any field {lean}`k`, the
+tensor-induced function {lean}`U.tensorIndClassFun ψ` belongs to
+{lean}`TauCeti.virtualCharacters k G`. -/
 theorem tensorIndClassFun_mem_virtualCharacters {k G : Type*} [Field k] [Group G]
     (U : Subgroup G) [U.FiniteIndex] {ψ : U → k} (hψ : ψ ∈ TauCeti.virtualCharacters k U) :
     U.tensorIndClassFun ψ ∈ TauCeti.virtualCharacters k G := by
@@ -571,12 +581,13 @@ private theorem tensorIndClassFun_sub_of_index_prime_mem {k G : Type*} [CommRing
           mul_assoc, mul_comm (∏ _ ∈ Finset.univ \ S, _)]
   simp only [hsplit, Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
 
-/-- **Prime-index decomposition of tensor induction.** For a normal subgroup `H ≤ G` of
-prime index `l`, `x ∉ H`, and `H`-conjugation-invariant functions `ψ₁, ψ₂ : H → k` over a
-commutative ring `k`, `H.tensorIndClassFun (ψ₁ - ψ₂)` decomposes as `H.tensorIndClassFun ψ₁`,
-`(-1) ^ l • (H.quotientSign * H.tensorIndClassFun ψ₂)`, and the alternating sum over
-cyclic-shift orbits on nonempty proper subsets of `Fin l` of `H.indClassFun` applied to the twisted
-product along the subset. -/
+/-- *Prime-index decomposition of tensor induction.* For a normal subgroup $`H \le G` of prime index
+{lean}`l`, $`x \notin H`, and {lean}`H`-conjugation-invariant functions $`\psi_1, \psi_2 : H \to k`
+over a commutative ring {lean}`k`, {lean}`H.tensorIndClassFun (ψ₁ - ψ₂)` decomposes as
+{lean}`H.tensorIndClassFun ψ₁`,
+$`(-1)^l \cdot (\operatorname{quotientSign}_H \cdot \operatorname{tensorIndClassFun}_H(\psi_2))`,
+and the alternating sum over cyclic-shift orbits on nonempty proper subsets of {lean}`Fin l` of
+{name}`Subgroup.indClassFun` (for {lean}`H`) applied to the twisted product along the subset. -/
 theorem tensorIndClassFun_sub_of_index_prime {k G : Type*} [CommRing k] [Group G]
     (H : Subgroup G) [H.Normal] [H.FiniteIndex] {l : ℕ} (hl : l.Prime) (hH : H.index = l)
     {x : G} (hx : x ∉ H) {ψ₁ ψ₂ : H → k}

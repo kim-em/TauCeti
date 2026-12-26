@@ -20,114 +20,131 @@ import TauCeti.Algebra.Exact.Pi
 import TauCeti.RingTheory.Ideal.Operations
 import TauCeti.RingTheory.AdicCompletion.Nilpotent
 import TauCeti.RingTheory.Ideal.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derived completeness of modules
 
-Let `I` be an ideal of a commutative ring `R`. For `f ∈ R`, the *telescope* map
-`(xₙ) ↦ (xₙ - f • xₙ₊₁)` on sequences `ℕ → M` is the shift map `TauCeti.ModuleTower.shift` of the
-tower `M ←f M ←f ⋯` (`TauCeti.ModuleTower.shift_smulTower`), so its kernel and cokernel are the
-`lim` and `lim¹` of this tower. A module `M` is *derived `I`-complete* when the telescope map is
-bijective for every `f ∈ I`, that is, when `lim` and `lim¹` of every tower `M ←f M ←f ⋯` with
-`f ∈ I` vanish (`TauCeti.isDerivedComplete_iff_lim_eq_bot_and_subsingleton_limOne`). Since the
-derived limit of this tower is `RHom_R(R[1/f], M)`, this is the condition `RHom_R(R[1/f], M) = 0`
-for all `f ∈ I` (Stacks, Tag 091P), stated without derived categories.
+Let $`I` be an ideal of a commutative ring $`R`. For $`f \in R`, the _telescope_ map
+$`(x_n) \mapsto (x_n - f \cdot x_{n+1})` on sequences $`\mathbb{N} \to M` is the shift map
+{name}`TauCeti.ModuleTower.shift` of the tower $`M \leftarrow f M \leftarrow f \cdots`
+({forward}`TauCeti.ModuleTower.shift_smulTower`), so its kernel and cokernel are the $`\lim` and
+$`\lim^1` of this tower. A module $`M` is _derived $`I`-complete_ when the telescope map is
+bijective for every $`f \in I`, that is, when $`\lim` and $`\lim^1` of every tower
+$`M \leftarrow f M \leftarrow f \cdots` with $`f \in I` vanish
+({forward}`TauCeti.isDerivedComplete_iff_lim_eq_bot_and_subsingleton_limOne`). Since the derived
+limit of this tower is $`\operatorname{RHom}_R(R[1/f], M)`, this is the condition
+$`\operatorname{RHom}_R(R[1/f], M) = 0` for all $`f \in I` (Stacks, Tag 091P), stated without
+derived categories.
 
-Derived completeness is a homological replacement for classical completeness that behaves well
-in exact sequences. Derived complete modules are closed under kernels, cokernels, extensions and
-arbitrary products, although not under submodules (`ℤ ⊆ ℤ_[p]`). A classically `I`-adically
-complete module is derived `I`-complete. Conversely, for a finitely generated ideal `I`, a
-derived complete module is `I`-adically precomplete, so it is classically complete exactly when
-it is `I`-adically Hausdorff; Bhatt and Scholze give a derived complete module which is not
-Hausdorff. Derived completeness is not closed under direct sums: if `f` is a non-zero-divisor and
-not a unit, the free module `⊕_ℕ R` is not derived `f`-complete, although `R` is when it is
-`f`-adically complete.
+Derived completeness is a homological replacement for classical completeness that behaves well in
+exact sequences. Derived complete modules are closed under kernels, cokernels, extensions and
+arbitrary products, although not under submodules ($`\mathbb{Z} \subseteq \mathbb{Z}_p`). A
+classically $`I`-adically complete module is derived $`I`-complete. Conversely, for a finitely
+generated ideal $`I`, a derived complete module is $`I`-adically precomplete, so it is classically
+complete exactly when it is $`I`-adically Hausdorff; Bhatt and Scholze give a derived complete
+module which is not Hausdorff. Derived completeness is not closed under direct sums: if $`f` is a
+non-zero-divisor and not a unit, the free module $`\bigoplus_{\mathbb{N}} R` is not derived
+$`f`-complete, although $`R` is when it is $`f`-adically complete.
 
-The telescope map of `f` is the telescope map of the constant sequence `f`
-(`TauCeti.seqTelescope_const`), and its basic properties are special cases of those of
-`TauCeti.seqTelescope`.
+The telescope map of $`f` is the telescope map of the constant sequence $`f`
+({forward}`TauCeti.seqTelescope_const`), and its basic properties are special cases of those of
+{name}`TauCeti.seqTelescope`.
 
-The elements `f` whose telescope map is bijective on `M` form an ideal: a multiple `r * f` and a
-sum `f + g` reduce to the invertibility of `1 - f • W` for endomorphisms `W` of `ℕ → M`
-(`Function.Bijective.seqTelescope_const_mul`, `Function.Bijective.seqTelescope_const_add`). Hence
-derived completeness for `Ideal.span s` may be tested on the generators in `s` (Stacks, Tag 091Q).
+The elements $`f` whose telescope map is bijective on $`M` form an ideal: a multiple $`r \cdot f`
+and a sum $`f + g` reduce to the invertibility of $`1 - f \cdot W` for endomorphisms $`W` of
+$`\mathbb{N} \to M` ({name}`Function.Bijective.seqTelescope_const_mul`,
+{name}`Function.Bijective.seqTelescope_const_add`). Hence derived completeness for
+{name}`Ideal.span` of $`s` may be tested on the generators in $`s` (Stacks, Tag 091Q).
 
 ## Main definitions
 
-* `TauCeti.telescope M f`: the map `(xₙ) ↦ (xₙ - f • xₙ₊₁)` on `ℕ → M`.
-* `TauCeti.IsDerivedComplete I M`: `M` is derived `I`-complete.
+* {forward}`TauCeti.telescope` of $`M` and $`f`: the map $`(x_n) \mapsto (x_n - f \cdot x_{n+1})` on
+  $`\mathbb{N} \to M`.
+* {forward}`TauCeti.IsDerivedComplete` of $`I` and $`M`: $`M` is derived $`I`-complete.
 
 ## Main results
 
-* `TauCeti.isDerivedComplete_iff_lim_eq_bot_and_subsingleton_limOne`: `M` is derived
-  `I`-complete if and only if every tower `M ←f M ←f ⋯` with `f ∈ I` has vanishing `lim` and
-  `lim¹`.
-* `TauCeti.isDerivedComplete_span_iff`, `TauCeti.isDerivedComplete_span_singleton_iff`: `M` is
-  derived `(Ideal.span s)`-complete if and only if the telescope map of every `f ∈ s` is bijective.
-* `TauCeti.IsDerivedComplete.ker`, `TauCeti.IsDerivedComplete.quotient_range`,
-  `TauCeti.IsDerivedComplete.range`, `TauCeti.IsDerivedComplete.of_exact`: kernels, cokernels,
-  images and extensions of derived complete modules are derived complete;
-  `TauCeti.IsDerivedComplete.span_singleton`: so are cyclic submodules when `R` is.
-* `TauCeti.IsDerivedComplete.pi`: products of derived complete modules are derived complete.
-* `TauCeti.telescope_injective_of_isHausdorff`: injectivity of `telescope M f` on an
-  `(f)`-adically Hausdorff module.
-* `TauCeti.mem_range_of_telescope_approx`, `TauCeti.IsDerivedComplete.mem_range_of_approx`:
-  cross-ring successive approximation via the telescope map.
-* `TauCeti.IsDerivedComplete.of_isAdicComplete`: an `I`-adically complete module is derived
-  `I`-complete.
-* `TauCeti.IsDerivedComplete.subset_range_of_subset_range_add_smul`: successive approximation.
-  For `u : M → N` between derived `I`-complete modules and `f ∈ I`, a set `S` with
-  `S ⊆ range u + f • S` lies in the range of `u`.
-* `TauCeti.IsDerivedComplete.surjective_of_le_range_sup_smul`: derived Nakayama surjectivity — a
-  linear map between derived `I`-complete modules that is surjective modulo `f • N` (`f ∈ I`) is
-  surjective.
-* `TauCeti.IsDerivedComplete.eq_bot_of_le_pointwise_smul`: Nakayama's lemma, a submodule `K` of
-  a derived `I`-complete module with `K ≤ f • K` for some `f ∈ I` is zero.
-* `TauCeti.IsDerivedComplete.subsingleton_of_smul_top_eq_top`: a derived `I`-complete module
-  with `I • M = M` is zero when `I` is finitely generated.
-* `TauCeti.IsDerivedComplete.isLeftRegular_of_quotient`: if `I` is flat and finitely generated
-  and `R` is derived `I`-complete, regularity modulo `I` lifts to `R`.
-* `TauCeti.IsDerivedComplete.finite_of_le_span_sup_smul`: derived Nakayama finiteness lifting — if
-  `R` and `M` are derived `I`-complete, `f ∈ I`, and `M` is generated modulo `f • M` by a finite
-  set `s`, then `M` is finitely generated over `R`.
-* `TauCeti.IsDerivedComplete.finite_of_finite_quotient_smul`: derived Nakayama finiteness lifting
-  from the quotient — if `R` and `M` are derived `I`-complete, `f ∈ I`, and `M ⧸ f • M` is
-  finitely generated over `R`, then `M` is finitely generated over `R`.
-* `TauCeti.IsDerivedComplete.of_comp_eq_smul`: derived completeness passes along maps
-  `a : M → N`, `b : N → M` with `a ∘ b = c` whenever every element of `I` has a power divisible
-  by `c`; in particular to retracts.
-* `TauCeti.IsDerivedComplete.isPrecomplete`: for a finitely generated ideal, a derived complete
-  module is `I`-adically precomplete.
-* `TauCeti.isAdicComplete_iff_isDerivedComplete_and_isHausdorff`: for a finitely generated ideal,
-  a module is `I`-adically complete if and only if it is derived complete and `I`-adically
+* {forward}`TauCeti.isDerivedComplete_iff_lim_eq_bot_and_subsingleton_limOne`: $`M` is derived
+  $`I`-complete if and only if every tower $`M \leftarrow f M \leftarrow f \cdots` with $`f \in I`
+  has vanishing $`\lim` and $`\lim^1`.
+* {forward}`TauCeti.isDerivedComplete_span_iff`,
+  {forward}`TauCeti.isDerivedComplete_span_singleton_iff`: $`M` is derived
+  $`(s)`-complete, for the ideal {name}`Ideal.span` of $`s`, if and only if the telescope map
+  of every $`f \in s` is bijective.
+* {forward}`TauCeti.IsDerivedComplete.ker`, {forward}`TauCeti.IsDerivedComplete.quotient_range`,
+  {forward}`TauCeti.IsDerivedComplete.range`, {forward}`TauCeti.IsDerivedComplete.of_exact`:
+  kernels, cokernels, images and extensions of derived complete modules are derived complete;
+  {forward}`TauCeti.IsDerivedComplete.span_singleton`: so are cyclic submodules when $`R` is.
+* {forward}`TauCeti.IsDerivedComplete.pi`: products of derived complete modules are derived
+  complete.
+* {forward}`TauCeti.telescope_injective_of_isHausdorff`: injectivity of
+  {forward}`TauCeti.telescope` of $`M` and $`f` on an $`(f)`-adically Hausdorff module.
+* {forward}`TauCeti.mem_range_of_telescope_approx`,
+  {forward}`TauCeti.IsDerivedComplete.mem_range_of_approx`: cross-ring successive approximation via
+  the telescope map.
+* {forward}`TauCeti.IsDerivedComplete.of_isAdicComplete`: an $`I`-adically complete module is
+  derived $`I`-complete.
+* {forward}`TauCeti.IsDerivedComplete.subset_range_of_subset_range_add_smul`: successive
+  approximation. For $`u : M \to N` between derived $`I`-complete modules and $`f \in I`, a set $`S`
+  with $`S \subseteq \operatorname{range}(u) + f \cdot S` lies in the range of $`u`.
+* {forward}`TauCeti.IsDerivedComplete.surjective_of_le_range_sup_smul`: derived Nakayama
+  surjectivity — a linear map between derived $`I`-complete modules that is surjective modulo
+  $`f \cdot N` ($`f \in I`) is surjective.
+* {forward}`TauCeti.IsDerivedComplete.eq_bot_of_le_pointwise_smul`: Nakayama's lemma, a submodule
+  $`K` of a derived $`I`-complete module with $`K \le f \cdot K` for some $`f \in I` is zero.
+* {forward}`TauCeti.IsDerivedComplete.subsingleton_of_smul_top_eq_top`: a derived $`I`-complete
+  module with $`I \cdot M = M` is zero when $`I` is finitely generated.
+* {forward}`TauCeti.IsDerivedComplete.isLeftRegular_of_quotient`: if $`I` is flat and finitely
+  generated and $`R` is derived $`I`-complete, regularity modulo $`I` lifts to $`R`.
+* {forward}`TauCeti.IsDerivedComplete.finite_of_le_span_sup_smul`: derived Nakayama finiteness
+  lifting — if $`R` and $`M` are derived $`I`-complete, $`f \in I`, and $`M` is generated modulo
+  $`f \cdot M` by a finite set $`s`, then $`M` is finitely generated over $`R`.
+* {forward}`TauCeti.IsDerivedComplete.finite_of_finite_quotient_smul`: derived Nakayama finiteness
+  lifting from the quotient — if $`R` and $`M` are derived $`I`-complete, $`f \in I`, and
+  $`M / f \cdot M` is finitely generated over $`R`, then $`M` is finitely generated over $`R`.
+* {forward}`TauCeti.IsDerivedComplete.of_comp_eq_smul`: derived completeness passes along maps
+  $`a : M \to N`, $`b : N \to M` with $`a \circ b = c` whenever every element of $`I` has a power
+  divisible by $`c`; in particular to retracts.
+* {forward}`TauCeti.IsDerivedComplete.isPrecomplete`: for a finitely generated ideal, a derived
+  complete module is $`I`-adically precomplete.
+* {forward}`TauCeti.isAdicComplete_iff_isDerivedComplete_and_isHausdorff`: for a finitely generated
+  ideal, a module is $`I`-adically complete if and only if it is derived complete and $`I`-adically
   Hausdorff.
-* `TauCeti.not_isDerivedComplete_finsupp`: `⊕_ℕ R` is not derived `f`-complete when `f` is a
-  non-zero-divisor and not a unit.
+* {forward}`TauCeti.not_isDerivedComplete_finsupp`: $`\bigoplus_{\mathbb{N}} R` is not derived
+  $`f`-complete when $`f` is a non-zero-divisor and not a unit.
 
 ## References
 
-* ShortProof, `grh/src/Lib/PadicComparison/Completion.lean` in
-  <https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207>,
-  Apache 2.0, Copyright 2026 Anthropic, PBC. The statements and proof plans of successive
-  approximation, Nakayama and scalar retracts follow `New.Variety.IsDerivedComplete`'s
-  `exists_apply_eq_of_approx`, `eq_zero_of_mem_of_isSMulDivisible` and `of_retract`.
-  The cross-ring telescope successive approximation (`mem_range_of_telescope_approx`,
-  `IsDerivedComplete.mem_range_of_approx`) is adapted and generalized from
-  `src/Lib/General/Algebra/AdicCompletion.lean` (`New.mem_range_of_approx`) at the same commit.
-  `IsDerivedComplete.finite_of_le_span_sup_smul` is adapted and generalized from the successive
-  approximation argument in `New.Variety.finite_H_ellAdicCoeff`
-  (`src/Lib/Cohomology/Etale/EllAdicCohomology.lean`) at the same commit.
-* `src/Lib/PadicComparison/Completion.lean` (`New.Variety.IsDerivedComplete.toTauCeti` and
-  `New.Variety.IsDerivedComplete.ofTauCeti`) in
-  <https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5>,
+* ShortProof, grh/src/Lib/PadicComparison/Completion.lean in
+  {url}`https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207`, Apache
+  2.0, Copyright 2026 Anthropic, PBC. The statements and proof plans of successive approximation,
+  Nakayama and scalar retracts follow the source's derived completeness predicate's successive
+  approximation lemma, Nakayama lemma for divisible elements and retract lemma. The cross-ring
+  telescope successive approximation
+  ({forward (full := TauCeti.mem_range_of_telescope_approx)}`mem_range_of_telescope_approx`,
+  {forward (full := TauCeti.IsDerivedComplete.mem_range_of_approx)}`IsDerivedComplete.mem_range_of_approx`)
+  is adapted and generalized from src/Lib/General/Algebra/AdicCompletion.lean (the source's
+  successive approximation lemma) at the same commit.
+  {forward (full := TauCeti.IsDerivedComplete.finite_of_le_span_sup_smul)}`IsDerivedComplete.finite_of_le_span_sup_smul`
+  is adapted and generalized from the successive approximation argument in the source's finiteness
+  lemma for ℓ-adic cohomology coefficients
+  ([src/Lib/Cohomology/Etale/EllAdicCohomology.lean][EllAdicCohomology]) at the same commit.
+* src/Lib/PadicComparison/Completion.lean (the source's conversion lemma to TauCeti's derived
+  completeness and its conversion lemma back from TauCeti's derived completeness) in
+  {url}`https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5`,
   Apache 2.0, Copyright 2026 Anthropic, PBC, which descends from
-  <https://github.com/lsernau/grh-lean>. `TauCeti.isDerivedComplete_span_singleton_iff` follows
-  these two lemmas.
-* B. Bhatt and P. Scholze, *The pro-étale topology for schemes*, Astérisque 369 (2015),
+  {url}`https://github.com/lsernau/grh-lean`.
+  {forward}`TauCeti.isDerivedComplete_span_singleton_iff` follows these two lemmas.
+* B. Bhatt and P. Scholze, _The pro-étale topology for schemes_, Astérisque 369 (2015),
   Section 3.4, Definition 3.4.1, Proposition 3.4.2, Remark 3.4.3 and Lemma 3.4.14.
 * [Stacks Project, Section 15.93, Tag 091N](https://stacks.math.columbia.edu/tag/091N), in
   particular Lemma 15.93.1 (Tag 091P) for the telescope description and Lemma 15.93.2
   (Tag 091Q) for testing on generators.
+
+[EllAdicCohomology]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Cohomology/Etale/EllAdicCohomology.lean
 -/
 
 public section
@@ -143,24 +160,25 @@ variable {R : Type*} [CommRing R] {I J : Ideal R}
 section Telescope
 
 variable (M) in
-/-- The telescope map `(xₙ) ↦ (xₙ - f • xₙ₊₁)` on sequences in `M`. It is the shift map of the
-tower `M ←f M ←f ⋯` (`TauCeti.ModuleTower.shift_smulTower`), so its kernel and cokernel are the
-`lim` and `lim¹` of this tower. -/
+/-- The telescope map $`(x_n) \mapsto (x_n - f \cdot x_{n+1})` on sequences in {lean}`M`. It is the
+shift map of the tower $`M \leftarrow f M \leftarrow f \cdots`
+({forward}`TauCeti.ModuleTower.shift_smulTower`), so its kernel and cokernel are the $`\lim` and
+$`\lim^1` of this tower. -/
 def telescope (f : R) : (ℕ → M) →ₗ[R] (ℕ → M) :=
   LinearMap.id - f • LinearMap.funLeft R M Nat.succ
 
-/-- The `n`-th term of the telescope of `x` is `xₙ - f • xₙ₊₁`. -/
+/-- The {lean}`n`-th term of the telescope of {lean}`x` is $`x_n - f \cdot x_{n+1}`. -/
 @[simp]
 theorem telescope_apply (f : R) (x : ℕ → M) (n : ℕ) :
     telescope M f x n = x n - f • x (n + 1) :=
   (rfl)
 
-/-- The telescope map of `f` is the telescope map of the constant sequence `f`. -/
+/-- The telescope map of {lean}`f` is the telescope map of the constant sequence {lean}`f`. -/
 theorem seqTelescope_const (f : R) : seqTelescope M (fun _ ↦ f) = telescope M f := by
   ext x k
   simp
 
-/-- The telescope map of `0` is the identity. -/
+/-- The telescope map of $`0` is the identity. -/
 @[simp]
 theorem telescope_zero : telescope M (0 : R) = LinearMap.id := by
   ext x n
@@ -194,14 +212,14 @@ theorem telescope_symm_compLeft {f : R} (hM : Function.Bijective (telescope M f)
   congr 1
   exact (congrFun ((LinearEquiv.ofBijective (telescope M f) hM).apply_symm_apply s) j).symm
 
-/-- The telescope map of `f` is bijective on `M` if and only if it is bijective on a module
-linearly equivalent to `M`. -/
+/-- The telescope map of {lean}`f` is bijective on {lean}`M` if and only if it is bijective on a
+module linearly equivalent to {lean}`M`. -/
 theorem bijective_telescope_iff_of_linearEquiv (e : M ≃ₗ[R] N) (f : R) :
     Bijective (telescope M f) ↔ Bijective (telescope N f) := by
   simpa only [seqTelescope_const] using bijective_seqTelescope_iff_of_linearEquiv e fun _ ↦ f
 
-/-- A sequence `z` with `zₖ - f • zₖ₊₁ = cₖ` is determined by its later terms through the partial
-sums `zₖ = ∑_{j < n} fʲ • cₖ₊ⱼ + fⁿ • zₖ₊ₙ`. -/
+/-- A sequence {lean}`z` with $`z_k - f \cdot z_{k+1} = c_k` is determined by its later terms
+through the partial sums $`z_k = \sum_{j < n} f^j \cdot c_{k+j} + f^n \cdot z_{k+n}`. -/
 theorem eq_sum_range_add_pow_smul_of_telescope_eq {f : R} {z c : ℕ → M}
     (h : telescope M f z = c) (k n : ℕ) :
     z k = ∑ j ∈ range n, f ^ j • c (k + j) + f ^ n • z (k + n) := by
@@ -212,7 +230,8 @@ theorem eq_sum_range_add_pow_smul_of_telescope_eq {f : R} {z c : ℕ → M}
       rw [← h, telescope_apply, sub_add_cancel]
     rw [ih, hn, smul_add, smul_smul, ← pow_succ, sum_range_succ, add_assoc, add_assoc]
 
-/-- The telescope map sends the partial sums `∑_{j < n} fʲ • yₖ₊ⱼ` to `yₖ - fⁿ • yₖ₊ₙ`. -/
+/-- The telescope map sends the partial sums $`\sum_{j < n} f^j \cdot y_{k+j}` to
+$`y_k - f^n \cdot y_{k+n}`. -/
 theorem telescope_sum_range_pow_smul (f : R) (y : ℕ → M) (n : ℕ) :
     telescope M f (fun k ↦ ∑ j ∈ range n, f ^ j • y (k + j)) = fun k ↦ y k - f ^ n • y (k + n) := by
   induction n with
@@ -229,7 +248,8 @@ theorem telescope_sum_range_pow_smul (f : R) (y : ℕ → M) (n : ℕ) :
           f ^ n • y (k + n) - f ^ (n + 1) • y (k + (n + 1)) := by abel
       _ = _ := by rw [hk]; abel
 
-/-- The telescope map of `f` is the shift map of the tower `M ←f M ←f ⋯`. -/
+/-- The telescope map of {lean}`f` is the shift map of the tower
+$`M \leftarrow f M \leftarrow f \cdots`. -/
 theorem ModuleTower.shift_smulTower (f : R) :
     (ModuleTower.smulTower M f).shift = telescope M f := by
   ext x n
@@ -238,7 +258,7 @@ theorem ModuleTower.shift_smulTower (f : R) :
   -- `LinearMap.smul_apply` and `telescope_apply` rewrites do not fire across this identification
   rfl
 
-/-- On an `(f)`-adically Hausdorff module, `telescope M f` is injective. -/
+/-- On an $`(f)`-adically Hausdorff module, {lean}`telescope M f` is injective. -/
 theorem telescope_injective_of_isHausdorff {f : R} [IsHausdorff (Ideal.span {f}) M] :
     Function.Injective (telescope M f) := by
   refine (injective_iff_map_eq_zero _).2 fun z hz ↦ funext fun k ↦ ?_
@@ -248,9 +268,9 @@ theorem telescope_injective_of_isHausdorff {f : R} [IsHausdorff (Ideal.span {f})
     Submodule.smul_mem_smul (Ideal.pow_mem_pow (Ideal.mem_span_singleton_self f) n)
       (trivial : z (k + n) ∈ (⊤ : Submodule R M))
 
-/-- **Successive approximation via the telescope map.** If `φ : M →+ M'` intertwines `f : R` with
-`f' : S`, `telescope M f` is surjective, `telescope M' f'` is injective, and every `g x` has the
-form `φ m + f' • g y`, then `g x ∈ Set.range φ`. -/
+/-- *Successive approximation via the telescope map.* If {lean}`φ : M →+ M'` intertwines $`f : R`
+with $`f' : S`, {lean}`telescope M f` is surjective, {lean}`telescope M' f'` is injective, and every
+{lean}`g x` has the form $`\varphi m + f' \cdot g y`, then {lean}`g x ∈ Set.range φ`. -/
 theorem mem_range_of_telescope_approx {S M' X : Type*} [CommRing S] [AddCommGroup M']
     [Module S M'] {f : R} {f' : S}
     (hM : Function.Surjective (telescope M f)) (hM' : Function.Injective (telescope M' f'))
@@ -268,10 +288,10 @@ theorem mem_range_of_telescope_approx {S M' X : Type*} [CommRing S] [AddCommGrou
 end Telescope
 
 variable (I M) in
-/-- A module `M` is *derived `I`-complete* when for every `f ∈ I` the telescope map
-`(xₙ) ↦ (xₙ - f • xₙ₊₁)` on `ℕ → M` is bijective, that is, when the tower `M ←f M ←f ⋯` has
-vanishing `lim` and `lim¹`. By Stacks, Tag 091P, this says that `RHom_R(R[1/f], M) = 0` for
-every `f ∈ I`. -/
+/-- A module {lean}`M` is _derived {lean}`I`-complete_ when for every $`f \in I` the telescope map
+$`(x_n) \mapsto (x_n - f \cdot x_{n+1})` on $`\mathbb{N} \to M` is bijective, that is, when the
+tower $`M \leftarrow f M \leftarrow f \cdots` has vanishing $`\lim` and $`\lim^1`. By Stacks, Tag
+091P, this says that $`\operatorname{RHom}_R(R[1/f], M) = 0` for every $`f \in I`. -/
 def IsDerivedComplete : Prop :=
   ∀ f ∈ I, Bijective (telescope M f)
 
@@ -280,8 +300,8 @@ theorem isDerivedComplete_iff :
     IsDerivedComplete I M ↔ ∀ f ∈ I, Bijective (telescope M f) :=
   Iff.rfl
 
-/-- A module `M` is derived `(Ideal.span s)`-complete if and only if the telescope map
-`(xₙ) ↦ (xₙ - f • xₙ₊₁)` is bijective on `M` for every `f ∈ s`. -/
+/-- A module {lean}`M` is derived {lean}`(Ideal.span s)`-complete if and only if the telescope map
+$`(x_n) \mapsto (x_n - f \cdot x_{n+1})` is bijective on {lean}`M` for every $`f \in s`. -/
 theorem isDerivedComplete_span_iff {s : Set R} :
     IsDerivedComplete (Ideal.span s) M ↔ ∀ f ∈ s, Bijective (telescope M f) := by
   simp only [isDerivedComplete_iff, ← seqTelescope_const]
@@ -292,14 +312,14 @@ theorem isDerivedComplete_span_iff {s : Set R} :
   | add f g _ _ hf hg => exact hf.seqTelescope_const_add hg
   | smul r f _ hf => exact hf.seqTelescope_const_mul r
 
-/-- A module `M` is derived `(f)`-complete if and only if the telescope map
-`(xₙ) ↦ (xₙ - f • xₙ₊₁)` is bijective on `M`. -/
+/-- A module {lean}`M` is derived $`(f)`-complete if and only if the telescope map
+$`(x_n) \mapsto (x_n - f \cdot x_{n+1})` is bijective on {lean}`M`. -/
 theorem isDerivedComplete_span_singleton_iff {f : R} :
     IsDerivedComplete (Ideal.span {f}) M ↔ Bijective (telescope M f) := by
   simp [isDerivedComplete_span_iff]
 
-/-- A module `M` is derived `I`-complete exactly when for every `f ∈ I` the tower
-`M ←f M ←f ⋯` has vanishing `lim` and `lim¹`. -/
+/-- A module {lean}`M` is derived {lean}`I`-complete exactly when for every $`f \in I` the tower
+$`M \leftarrow f M \leftarrow f \cdots` has vanishing $`\lim` and $`\lim^1`. -/
 theorem isDerivedComplete_iff_lim_eq_bot_and_subsingleton_limOne :
     IsDerivedComplete I M ↔ ∀ f ∈ I, (ModuleTower.smulTower M f).lim = ⊥ ∧
       Subsingleton (ModuleTower.smulTower M f).limOne := by
@@ -310,7 +330,8 @@ theorem isDerivedComplete_iff_lim_eq_bot_and_subsingleton_limOne :
 
 namespace IsDerivedComplete
 
-/-- For `f ∈ I`, the telescope map of `f` on a derived `I`-complete module is bijective. -/
+/-- For $`f \in I`, the telescope map of {lean}`f` on a derived {lean}`I`-complete module is
+bijective. -/
 theorem bijective (h : IsDerivedComplete I M) {f : R} (hf : f ∈ I) :
     Bijective (telescope M f) :=
   h f hf
@@ -323,8 +344,8 @@ theorem of_le (h : IsDerivedComplete I M) (hJ : J ≤ I) : IsDerivedComplete J M
 theorem of_linearEquiv (h : IsDerivedComplete I M) (e : M ≃ₗ[R] N) : IsDerivedComplete I N :=
   fun f hf ↦ (bijective_telescope_iff_of_linearEquiv e f).1 (h.bijective hf)
 
-/-- Derived completeness of an `S`-module `M` for `I.map (algebraMap W S)` implies derived
-completeness for `I` as a `W`-module. -/
+/-- Derived completeness of an {lean}`S`-module $`M` for {lean}`I.map (algebraMap W S)` implies
+derived completeness for {lean}`I` as a {lean}`W`-module. -/
 theorem of_map {W S M' : Type*} [CommRing W] [CommRing S] [Algebra W S]
     [AddCommGroup M'] [Module W M'] [Module S M'] [IsScalarTower W S M'] {I : Ideal W}
     (h : IsDerivedComplete (I.map (algebraMap W S)) M') :
@@ -373,14 +394,16 @@ protected theorem range (hM : IsDerivedComplete I M) (hN : IsDerivedComplete I N
   rw [Submodule.range_subtype] at h
   exact h.of_linearEquiv g.quotKerEquivRange
 
-/-- If `R` and `M` are derived complete, then so is the submodule of `M` spanned by any `x : M`. -/
+/-- If {lean}`R` and {lean}`M` are derived complete, then so is the submodule of {lean}`M` spanned
+by any $`x : M`. -/
 theorem span_singleton (hR : IsDerivedComplete I R) (hM : IsDerivedComplete I M) (x : M) :
     IsDerivedComplete I (Submodule.span R {x}) :=
   (hR.range hM (LinearMap.toSpanSingleton R M x)).of_linearEquiv
     (LinearEquiv.ofEq _ _ (LinearMap.range_toSpanSingleton x))
 
 /-- Extensions of derived complete modules are derived complete: in a short exact sequence
-`0 → M₁ → M → M₂ → 0`, if `M₁` and `M₂` are derived complete then so is `M`. -/
+$`0 \to M_1 \to M \to M_2 \to 0`, if {lean}`M₁` and {lean}`M₂` are derived complete then so is
+{lean}`M`. -/
 theorem of_exact {M₁ M₂ : Type*} [AddCommGroup M₁] [Module R M₁] [AddCommGroup M₂]
     [Module R M₂] {g : M₁ →ₗ[R] M} {g' : M →ₗ[R] M₂} (hg : Injective g) (hgg' : Exact g g')
     (hg' : Surjective g') (h₁ : IsDerivedComplete I M₁) (h₂ : IsDerivedComplete I M₂) :
@@ -409,8 +432,8 @@ theorem pi {ι : Type*} {M : ι → Type*} [∀ i, AddCommGroup (M i)] [∀ i, M
       rw [seqTelescope_const]
       exact (h i).bijective hf
 
-/-- In a derived `I`-complete module, every series `∑ fʲ • cⱼ` with `f ∈ I` has a sum `L` whose
-remainder after `n` terms lies in `(f)ⁿ M`. -/
+/-- In a derived {lean}`I`-complete module, every series $`\sum f^j \cdot c_j` with $`f \in I` has a
+sum $`L` whose remainder after $`n` terms lies in $`(f)^n M`. -/
 theorem exists_smodEq_sum_range (h : IsDerivedComplete I M) {f : R} (hf : f ∈ I) (c : ℕ → M) :
     ∃ L : M, ∀ n,
       (∑ j ∈ range n, f ^ j • c j) ≡ L [SMOD (Ideal.span {f} ^ n • ⊤ : Submodule R M)] := by
@@ -422,7 +445,7 @@ theorem exists_smodEq_sum_range (h : IsDerivedComplete I M) {f : R} (hf : f ∈ 
   exact Submodule.neg_mem _ (Submodule.smul_mem_smul
     (Ideal.pow_mem_pow (Ideal.mem_span_singleton_self f) n) trivial)
 
-/-- An `I`-adically complete module is derived `I`-complete. -/
+/-- An {lean}`I`-adically complete module is derived {lean}`I`-complete. -/
 theorem of_isAdicComplete [IsAdicComplete I M] : IsDerivedComplete I M := by
   intro f hf
   have : IsHausdorff (Ideal.span {f}) M := IsHausdorff.of_le (I.span_singleton_le_iff_mem.2 hf)
@@ -442,14 +465,14 @@ theorem of_isAdicComplete [IsAdicComplete I M] : IsDerivedComplete I M := by
   have h := h₁.symm.sub h₂.symm
   rwa [add_sub_cancel_left] at h
 
-/-- A module annihilated by a power of `I` is derived `I`-complete. -/
+/-- A module annihilated by a power of {lean}`I` is derived {lean}`I`-complete. -/
 theorem of_pow_smul_eq_bot {k : ℕ} (hk : I ^ k • (⊤ : Submodule R M) = ⊥) :
     IsDerivedComplete I M :=
   have := isAdicComplete_of_pow_smul_eq_bot hk
   of_isAdicComplete
 
-/-- Successive approximation from a derived `I`-complete source (`f ∈ I`) to an `(f')`-adically
-Hausdorff target over a possibly different ring `S`. -/
+/-- Successive approximation from a derived {lean}`I`-complete source ($`f \in I`) to an
+$`(f')`-adically Hausdorff target over a possibly different ring {lean}`S`. -/
 theorem mem_range_of_approx {S M' X : Type*} [CommRing S] [AddCommGroup M'] [Module S M']
     {f : R} {f' : S} (hM : IsDerivedComplete I M) (hf : f ∈ I)
     [IsHausdorff (Ideal.span {f'}) M'] (φ : M →+ M') (hφ : ∀ m : M, φ (f • m) = f' • φ m)
@@ -458,9 +481,10 @@ theorem mem_range_of_approx {S M' X : Type*} [CommRing S] [AddCommGroup M'] [Mod
   mem_range_of_telescope_approx (hM.bijective hf).surjective telescope_injective_of_isHausdorff
     φ hφ g h x
 
-/-- **Successive approximation.** Let `u : M → N` be a linear map between derived `I`-complete
-modules and `f ∈ I`. If every point of a set `S ⊆ N` is the sum of a point of the range of `u` and
-of `f` times a point of `S`, then `S` lies in the range of `u`. -/
+/-- *Successive approximation.* Let $`u : M \to N` be a linear map between derived
+{lean}`I`-complete modules and $`f \in I`. If every point of a set $`S \subseteq N` is the sum of a
+point of the range of {lean}`u` and of {lean}`f` times a point of {lean}`S`, then {lean}`S` lies in
+the range of {lean}`u`. -/
 theorem subset_range_of_subset_range_add_smul (hM : IsDerivedComplete I M)
     (hN : IsDerivedComplete I N) {f : R} (hf : f ∈ I) (u : M →ₗ[R] N) {S : Set N}
     (hS : S ⊆ (LinearMap.range u : Set N) + f • S) : S ⊆ LinearMap.range u := by
@@ -471,9 +495,9 @@ theorem subset_range_of_subset_range_add_smul (hM : IsDerivedComplete I M)
   exact mem_range_of_telescope_approx (hM.bijective hf).2 (hN.bijective hf).1
     u.toAddMonoidHom (map_smul u f) Subtype.val key ⟨x, hx⟩
 
-/-- **Derived Nakayama surjectivity.** If `u : M →ₗ[R] N` is a linear map between derived
-`I`-complete modules, `f ∈ I`, and `u` is surjective modulo `f • N`
-(`⊤ ≤ LinearMap.range u ⊔ f • ⊤`), then `u` is surjective. -/
+/-- *Derived Nakayama surjectivity.* If {lean}`u : M →ₗ[R] N` is a linear map between derived
+{lean}`I`-complete modules, $`f \in I`, and {lean}`u` is surjective modulo $`f \cdot N`
+({lean}`⊤ ≤ LinearMap.range u ⊔ f • ⊤`), then {lean}`u` is surjective. -/
 theorem surjective_of_le_range_sup_smul (hM : IsDerivedComplete I M) (hN : IsDerivedComplete I N)
     {f : R} (hf : f ∈ I) (u : M →ₗ[R] N)
     (h : (⊤ : Submodule R N) ≤ LinearMap.range u ⊔ f • (⊤ : Submodule R N)) :
@@ -483,8 +507,9 @@ theorem surjective_of_le_range_sup_smul (hM : IsDerivedComplete I M) (hN : IsDer
       simpa only [Submodule.top_coe, Submodule.coe_sup, Submodule.coe_pointwise_smul]
         using SetLike.coe_subset_coe.mpr h) (Set.mem_univ x)
 
-/-- **Nakayama's lemma for derived complete modules.** A submodule `K` of a derived `I`-complete
-module with `K ≤ f • K` for some `f ∈ I` is zero. No finiteness of `K` is needed. -/
+/-- *Nakayama's lemma for derived complete modules.* A submodule {lean}`K` of a derived
+{lean}`I`-complete module with $`K \le f \cdot K` for some $`f \in I` is zero. No finiteness of
+{lean}`K` is needed. -/
 theorem eq_bot_of_le_pointwise_smul (hM : IsDerivedComplete I M) {f : R} (hf : f ∈ I)
     {K : Submodule R M} (hK : K ≤ f • K) : K = ⊥ := by
   have h := hM.subset_range_of_subset_range_add_smul hM hf (0 : M →ₗ[R] M) (S := K) fun x hx ↦ by
@@ -493,8 +518,8 @@ theorem eq_bot_of_le_pointwise_smul (hM : IsDerivedComplete I M) {f : R} (hf : f
   rw [LinearMap.range_zero] at h
   exact (Submodule.eq_bot_iff K).2 fun x hx ↦ h hx
 
-/-- An `R`-linear map into a derived `I`-complete module annihilates every `f`-divisible submodule
-(`f ∈ I`). -/
+/-- An {lean}`R`-linear map into a derived {lean}`I`-complete module annihilates every
+{lean}`f`-divisible submodule ($`f \in I`). -/
 theorem map_eq_bot_of_le_pointwise_smul (hM : IsDerivedComplete I M) {f : R} (hf : f ∈ I)
     {E : Type*} [AddCommGroup E] [Module R E] (ω : E →ₗ[R] M)
     {K : Submodule R E} (hK : K ≤ f • K) : K.map ω = ⊥ := by
@@ -504,16 +529,17 @@ theorem map_eq_bot_of_le_pointwise_smul (hM : IsDerivedComplete I M) {f : R} (hf
   exact (Submodule.mem_smul_pointwise_iff_exists _ f _).mpr
     ⟨ω y, ⟨y, hy, rfl⟩, (map_smul ω f y).symm⟩
 
-/-- Elementwise form of `TauCeti.IsDerivedComplete.map_eq_bot_of_le_pointwise_smul`: an `R`-linear
-map into a derived `I`-complete module vanishes on every element of an `f`-divisible submodule. -/
+/-- Elementwise form of {name}`TauCeti.IsDerivedComplete.map_eq_bot_of_le_pointwise_smul`: an
+{lean}`R`-linear map into a derived {lean}`I`-complete module vanishes on every element of an
+{lean}`f`-divisible submodule. -/
 theorem apply_eq_zero_of_le_pointwise_smul (hM : IsDerivedComplete I M) {f : R} (hf : f ∈ I)
     {E : Type*} [AddCommGroup E] [Module R E] (ω : E →ₗ[R] M)
     {K : Submodule R E} (hK : K ≤ f • K) {x : E} (hx : x ∈ K) : ω x = 0 :=
   (Submodule.eq_bot_iff _).mp (hM.map_eq_bot_of_le_pointwise_smul hf ω hK) _
     (Submodule.mem_map_of_mem hx)
 
-/-- **Derived Nakayama for a finitely generated ideal.** If `M` is derived `I`-complete
-and `I • M = M`, then `M` is zero (cf. Stacks, Tag 0G1U). -/
+/-- *Derived Nakayama for a finitely generated ideal.* If {lean}`M` is derived {lean}`I`-complete
+and $`I \cdot M = M`, then {lean}`M` is zero (cf. Stacks, Tag 0G1U). -/
 theorem subsingleton_of_smul_top_eq_top (hM : IsDerivedComplete I M) (hI : I.FG)
     (h : I • (⊤ : Submodule R M) = ⊤) : Subsingleton M := by
   classical
@@ -541,9 +567,9 @@ theorem subsingleton_of_smul_top_eq_top (hM : IsDerivedComplete I M) (hI : I.FG)
     rw [← hg, top_le_iff, LinearMap.range_eq_top]
     exact (IsDerivedComplete.pi fun _ ↦ hM).surjective_of_le_range_sup_smul hM hf g ht
 
-/-- **Derived Nakayama finiteness lifting.** If `R` and `M` are derived `I`-complete, `f ∈ I`,
-and `M` is generated modulo `f • M` by a finite set `s`, then `M` is a finitely generated
-`R`-module. -/
+/-- *Derived Nakayama finiteness lifting.* If {lean}`R` and {lean}`M` are derived
+{lean}`I`-complete, $`f \in I`, and {lean}`M` is generated modulo $`f \cdot M` by a finite set
+{lean}`s`, then {lean}`M` is a finitely generated {lean}`R`-module. -/
 theorem finite_of_le_span_sup_smul (hR : IsDerivedComplete I R) (hM : IsDerivedComplete I M)
     {f : R} (hf : f ∈ I) {s : Set M} (hs : s.Finite)
     (h : (⊤ : Submodule R M) ≤ Submodule.span R s ⊔ f • (⊤ : Submodule R M)) :
@@ -557,9 +583,9 @@ theorem finite_of_le_span_sup_smul (hR : IsDerivedComplete I R) (hM : IsDerivedC
   exact Module.Finite.of_surjective u
     ((IsDerivedComplete.pi fun _ ↦ hR).surjective_of_le_range_sup_smul hM hf u h)
 
-/-- **Derived Nakayama finiteness lifting from the quotient modulo `f`.** If `R` and `M` are
-derived `I`-complete, `f ∈ I`, and `M ⧸ f • M` is a finitely generated `R`-module, then `M` is a
-finitely generated `R`-module. -/
+/-- *Derived Nakayama finiteness lifting from the quotient modulo {lean}`f`.* If {lean}`R` and
+{lean}`M` are derived {lean}`I`-complete, $`f \in I`, and $`M / f \cdot M` is a finitely generated
+{lean}`R`-module, then {lean}`M` is a finitely generated {lean}`R`-module. -/
 theorem finite_of_finite_quotient_smul (hR : IsDerivedComplete I R) (hM : IsDerivedComplete I M)
     {f : R} (hf : f ∈ I) (h : Module.Finite R (M ⧸ f • (⊤ : Submodule R M))) :
     Module.Finite R M := by
@@ -571,8 +597,8 @@ theorem finite_of_finite_quotient_smul (hR : IsDerivedComplete I R) (hM : IsDeri
     simp [t]
   rw [top_le_iff, sup_comm, ← Submodule.map_mkQ_eq_top, Submodule.map_span, hmk, hs]
 
-/-- If `I` is a finitely generated flat ideal and `R` is derived `I`-complete, an element
-that is regular in `R ⧸ I` is regular in `R`. -/
+/-- If {lean}`I` is a finitely generated flat ideal and {lean}`R` is derived {lean}`I`-complete, an
+element that is regular in $`R / I` is regular in {lean}`R`. -/
 theorem isLeftRegular_of_quotient [Module.Flat R I] (hc : IsDerivedComplete I R)
     (hfg : I.FG) {a : R} (h : IsLeftRegular (Ideal.Quotient.mk I a)) : IsLeftRegular a := by
   let K := LinearMap.ker (LinearMap.mulLeft R a)
@@ -592,11 +618,12 @@ theorem isLeftRegular_of_quotient [Module.Flat R I] (hc : IsDerivedComplete I R)
   exact (injective_iff_map_eq_zero (LinearMap.mulLeft R a)).mpr fun x hx ↦
     congrArg Subtype.val (hzero.elim (⟨x, hx⟩ : K) 0)
 
-/-- **Retracts up to a scalar.** Let `a : M → N` and `b : N → M` be linear maps with
-`a (b x) = c • x` for all `x`, where every element of `I` has a power divisible by `c`. If `M` is
-derived `I`-complete, so is `N`. For `c = 1` this says that a retract of a derived complete module
-is derived complete; for `I = (π)` and `c = πᵐ` it says that derived `π`-completeness passes along
-maps which are inverse to each other up to `πᵐ`. -/
+/-- *Retracts up to a scalar.* Let $`a : M \to N` and $`b : N \to M` be linear maps with
+$`a(b(x)) = c \cdot x` for all $`x`, where every element of {lean}`I` has a power divisible by
+{lean}`c`. If {lean}`M` is derived {lean}`I`-complete, so is {lean}`N`. For $`c = 1` this says that
+a retract of a derived complete module is derived complete; for $`I = (\pi)` and $`c = \pi^m` it
+says that derived $`\pi`-completeness passes along maps which are inverse to each other up to
+$`\pi^m`. -/
 theorem of_comp_eq_smul (hM : IsDerivedComplete I M) (a : M →ₗ[R] N) (b : N →ₗ[R] M) {c : R}
     (hab : ∀ x, a (b x) = c • x) (hI : I ≤ (Ideal.span {c}).radical) : IsDerivedComplete I N := by
   intro f hf
@@ -633,7 +660,7 @@ theorem isDerivedComplete_bot : IsDerivedComplete (⊥ : Ideal R) M := by
   exact bijective_id
 
 /-- Only the zero module is derived complete for the unit ideal: a constant sequence is killed by
-the telescope map of `1`. -/
+the telescope map of $`1`. -/
 @[simp]
 theorem isDerivedComplete_top_iff : IsDerivedComplete (⊤ : Ideal R) M ↔ Subsingleton M := by
   refine ⟨fun h ↦ ⟨fun x y ↦ ?_⟩, fun _ f _ ↦ ⟨fun _ _ _ ↦ Subsingleton.elim _ _,
@@ -642,8 +669,8 @@ theorem isDerivedComplete_top_iff : IsDerivedComplete (⊤ : Ideal R) M ↔ Subs
     (by ext; simp)
   exact congr_fun this 0
 
-/-- For a finitely generated ideal `I`, a derived `I`-complete module is `I`-adically
-precomplete: every `I`-adic Cauchy sequence has a limit. -/
+/-- For a finitely generated ideal {lean}`I`, a derived {lean}`I`-complete module is
+{lean}`I`-adically precomplete: every {lean}`I`-adic Cauchy sequence has a limit. -/
 theorem IsDerivedComplete.isPrecomplete (h : IsDerivedComplete I M) (hI : I.FG) :
     IsPrecomplete I M := by
   classical
@@ -682,16 +709,18 @@ theorem IsDerivedComplete.isPrecomplete (h : IsDerivedComplete I M) (hI : I.FG) 
   refine (SModEq.refl _).add (SModEq.sum fun i _ ↦ (hy i n).mono ?_)
   exact Submodule.smul_mono_left (Ideal.pow_right_mono (I.span_singleton_le_iff_mem.2 (hv i)) n)
 
-/-- **Classical and derived completeness.** For a finitely generated ideal `I`, a module is
-`I`-adically complete if and only if it is derived `I`-complete and `I`-adically Hausdorff. -/
+/-- *Classical and derived completeness.* For a finitely generated ideal {lean}`I`, a module is
+{lean}`I`-adically complete if and only if it is derived {lean}`I`-complete and {lean}`I`-adically
+Hausdorff. -/
 theorem isAdicComplete_iff_isDerivedComplete_and_isHausdorff (hI : I.FG) :
     IsAdicComplete I M ↔ IsDerivedComplete I M ∧ IsHausdorff I M :=
   ⟨fun _ ↦ ⟨.of_isAdicComplete, inferInstance⟩, fun ⟨h, hH⟩ ↦
     { toIsHausdorff := hH, toIsPrecomplete := h.isPrecomplete hI }⟩
 
-/-- Derived completeness is not closed under direct sums: if `f` is a non-zero-divisor and not a
-unit, the free module `⊕_ℕ R` is not derived `f`-complete. The sequence of basis vectors is not
-a telescope difference, since the series `∑ₙ fⁿ • eₙ` would have to converge. -/
+/-- Derived completeness is not closed under direct sums: if {lean}`f` is a non-zero-divisor and not
+a unit, the free module $`\bigoplus_{\mathbb{N}} R` is not derived {lean}`f`-complete. The sequence
+of basis vectors is not a telescope difference, since the series $`\sum_n f^n \cdot e_n` would have
+to converge. -/
 theorem not_isDerivedComplete_finsupp {f : R} (hf : f ∈ nonZeroDivisors R) (hu : ¬IsUnit f) :
     ¬IsDerivedComplete (Ideal.span {f}) (ℕ →₀ R) := by
   intro h

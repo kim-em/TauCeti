@@ -8,64 +8,75 @@ module
 public import TauCeti.RepresentationTheory.Symmetric.Stable.FrobeniusCharacteristic
 public import TauCeti.RepresentationTheory.Symmetric.Stable.HallInner
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.Kronecker
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The symmetry of the internal product, its unit and the Kronecker coefficients
 
-This file continues `TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.Kronecker` with the
-properties of the internal product `f ∗ g` (`TauCeti.SymmetricFunction.internalMul`) that rest on
-the orthogonality of the power sums, `⟨p_μ, p_ν⟩ = δ_(μν) z_μ`, which comes from the character
-table of the symmetric group.
+This file continues {module}`TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.Kronecker` with the
+properties of the internal product $`f * g` ({name}`TauCeti.SymmetricFunction.internalMul`) that
+rest on the orthogonality of the power sums,
+$`\langle p_{\mu}, p_{\nu}\rangle = \delta_{\mu\nu} z_{\mu}`, which comes from the character table
+of the symmetric group.
 
-The power sums are group-like for the internal coproduct, so over a `ℚ`-algebra, where they form a
-basis, the power-sum products are orthogonal idempotents up to scalars, so that `⟨f ∗ g, h⟩` is
-symmetric in its three arguments. This passes to `ℤ`, since changing the coefficients along the
-injection `ℤ → ℚ` is injective, and then to every commutative ring `R`, along `ℤ → R`, since the
-Schur functions are defined over `ℤ`. Rotating the pairing then evaluates the internal product
-directly over every commutative ring: `p_μ ∗ p_ν = δ_(μν) z_μ p_μ`, since
-`δ(p_ν) = p_ν ⊗ p_ν`; `hₙ` is the unit of the internal product on `Λⁿ`, since `δ(hₙ)` is the Cauchy
-element; and `eₙ ∗ f = ω f` on `Λⁿ`.
+The power sums are group-like for the internal coproduct, so over a $`\mathbb{Q}`-algebra, where
+they form a basis, the power-sum products are orthogonal idempotents up to scalars, so that
+$`\langle f * g, h\rangle` is symmetric in its three arguments. This passes to $`\mathbb{Z}`, since
+changing the coefficients along the injection $`\mathbb{Z} \to \mathbb{Q}` is injective, and then to
+every commutative ring $`R`, along $`\mathbb{Z} \to R`, since the Schur functions are defined over
+$`\mathbb{Z}`. Rotating the pairing then evaluates the internal product directly over every
+commutative ring: $`p_{\mu} * p_{\nu} = \delta_{\mu\nu} z_{\mu} p_{\mu}`, since
+$`\delta(p_{\nu}) = p_{\nu} \otimes p_{\nu}`; $`h_n` is the unit of the internal product on
+$`\Lambda^n`, since $`\delta(h_n)` is the Cauchy element; and $`e_n * f = \omega f` on $`\Lambda^n`.
 
-The Kronecker coefficients `g(μ, ν, ρ) = ⟨s_μ ∗ s_ν, s_ρ⟩` (`Nat.Partition.kroneckerCoeff`) are
-therefore symmetric in their three arguments, `g(μ, ν, (n)) = δ_(μν)` and
-`g(μ, ν, (1ⁿ)) = δ_(μ νᵗ)`, and they expand the internal coproduct of a Schur function,
-`δ(s_μ) = ∑_(ν, ρ) g(μ, ν, ρ) s_ν ⊗ s_ρ`.
+The Kronecker coefficients $`g(\mu, \nu, \rho) = \langle s_{\mu} * s_{\nu}, s_{\rho}\rangle`
+({name}`Nat.Partition.kroneckerCoeff`) are therefore symmetric in their three arguments,
+$`g(\mu, \nu, (n)) = \delta_{\mu\nu}` and $`g(\mu, \nu, (1^n)) = \delta_{\mu \nu^t}`, and they
+expand the internal coproduct of a Schur function,
+$`\delta(s_{\mu}) = \sum_{\nu, \rho} g(\mu, \nu, \rho) s_{\nu} \otimes s_{\rho}`.
 
-Under the Frobenius characteristic `ch_n`, which sends the class function of cycle type `μ` to
-`p_μ / z_μ`, the pointwise product of class functions over `ℂ` corresponds to the internal product,
-`ch_n(f g) = ch_n(f) ∗ ch_n(g)`: both sides expand in the power sums with coefficients
-`f(ρ) g(ρ) / z_ρ`, by the value of `p_μ ∗ p_ν`. For two characters, `f g` is the character of the
-inner tensor product of the representations of the symmetric group. Since `ch_n(χ^μ) = s_μ`, the
-Kronecker coefficient `g(μ, ν, ρ)` is the character pairing `⟨χ^ρ, χ^μ χ^ν⟩`, which is the
-multiplicity of the complex Specht module `S^ρ` in `S^μ ⊗ S^ν`; in particular it is a natural
-number.
+Under the Frobenius characteristic $`ch_n`, which sends the class function of cycle type $`\mu` to
+$`p_{\mu} / z_{\mu}`, the pointwise product of class functions over $`\mathbb{C}` corresponds to the
+internal product, $`ch_n(f g) = ch_n(f) * ch_n(g)`: both sides expand in the power sums with
+coefficients $`f(\rho) g(\rho) / z_{\rho}`, by the value of $`p_{\mu} * p_{\nu}`. For two
+characters, $`f g` is the character of the inner tensor product of the representations of the
+symmetric group. Since $`ch_n(\chi^{\mu}) = s_{\mu}`, the Kronecker coefficient $`g(\mu, \nu, \rho)`
+is the character pairing $`\langle\chi^{\rho}, \chi^{\mu} \chi^{\nu}\rangle`, which is the
+multiplicity of the complex Specht module $`S^{\rho}` in $`S^{\mu} \otimes S^{\nu}`; in particular
+it is a natural number.
 
 ## Main results
 
-* `TauCeti.SymmetricFunction.hallInner_internalMul_right`: `⟨f, g ∗ h⟩ = ⟨f ∗ g, h⟩`.
-* `TauCeti.SymmetricFunction.internalMul_of_stablePsumPart_of_stablePsumPart`:
-  `p_μ ∗ p_ν = δ_(μν) z_μ p_μ`.
-* `TauCeti.SymmetricFunction.internalMul_of_stableHsymm`: `hₙ ∗ f` is the component of `f` of
-  degree `n`; `TauCeti.SymmetricFunction.internalMul_of_stableEsymm`: `eₙ ∗ f` is its image
-  under `ω`.
-* `Nat.Partition.kroneckerCoeff_rotate`: with `Nat.Partition.kroneckerCoeff_comm`, the Kronecker
-  coefficients are symmetric in their three arguments;
-  `Nat.Partition.kroneckerCoeff_indiscrete`, `Nat.Partition.kroneckerCoeff_ones`: their values at
-  `(n)` and `(1ⁿ)`.
-* `TauCeti.SymmetricFunction.internalComul_of_stableSchur`: `δ(s_μ) = ∑ g(μ, ν, ρ) s_ν ⊗ s_ρ`.
-* `TauCeti.stableFrobeniusCharacteristic_mul`: `ch_n(f g) = ch_n(f) ∗ ch_n(g)`.
-* `Nat.Partition.kroneckerCoeff_eq_characterPairing`: `g(μ, ν, ρ) = ⟨χ^ρ, χ^μ χ^ν⟩`;
-  `Nat.Partition.kroneckerCoeff_eq_finrank`: `g(μ, ν, ρ)` is the dimension of the space of
-  intertwiners `S^ρ ⟶ S^μ ⊗ S^ν`, `Nat.Partition.kroneckerCoeff_eq_finrank_tensor_hom`: also that
-  of the space of intertwiners `S^μ ⊗ S^ν ⟶ S^ρ`, and `Nat.Partition.kroneckerCoeff_nonneg`: it is
-  nonnegative.
+* {forward}`TauCeti.SymmetricFunction.hallInner_internalMul_right`:
+  $`\langle f, g * h\rangle = \langle f * g, h\rangle`.
+* {forward}`TauCeti.SymmetricFunction.internalMul_of_stablePsumPart_of_stablePsumPart`:
+  $`p_{\mu} * p_{\nu} = \delta_{\mu\nu} z_{\mu} p_{\mu}`.
+* {forward}`TauCeti.SymmetricFunction.internalMul_of_stableHsymm`: $`h_n * f` is the component of
+  $`f` of degree $`n`; {forward}`TauCeti.SymmetricFunction.internalMul_of_stableEsymm`: $`e_n * f`
+  is its image under $`\omega`.
+* {forward}`Nat.Partition.kroneckerCoeff_rotate`: with {name}`Nat.Partition.kroneckerCoeff_comm`,
+  the Kronecker coefficients are symmetric in their three arguments;
+  {forward}`Nat.Partition.kroneckerCoeff_indiscrete`, {forward}`Nat.Partition.kroneckerCoeff_ones`:
+  their values at $`(n)` and $`(1^n)`.
+* {forward}`TauCeti.SymmetricFunction.internalComul_of_stableSchur`:
+  $`\delta(s_{\mu}) = \sum g(\mu, \nu, \rho) s_{\nu} \otimes s_{\rho}`.
+* {forward}`TauCeti.stableFrobeniusCharacteristic_mul`: $`ch_n(f g) = ch_n(f) * ch_n(g)`.
+* {forward}`Nat.Partition.kroneckerCoeff_eq_characterPairing`:
+  $`g(\mu, \nu, \rho) = \langle\chi^{\rho}, \chi^{\mu} \chi^{\nu}\rangle`;
+  {forward}`Nat.Partition.kroneckerCoeff_eq_finrank`: $`g(\mu, \nu, \rho)` is the dimension of the
+  space of intertwiners $`S^{\rho} \longrightarrow S^{\mu} \otimes S^{\nu}`,
+  {forward}`Nat.Partition.kroneckerCoeff_eq_finrank_tensor_hom`: also that of the space of
+  intertwiners $`S^{\mu} \otimes S^{\nu} \longrightarrow S^{\rho}`, and
+  {forward}`Nat.Partition.kroneckerCoeff_nonneg`: it is nonnegative.
 
 ## References
 
-* [I. G. Macdonald, *Symmetric Functions and Hall Polynomials*][macdonald1995], Chapter I,
+* {cite "macdonald1995"}[I. G. Macdonald, _Symmetric Functions and Hall Polynomials_], Chapter I,
   Section 7: the internal product (7.12), its value on the power sums, its comparison with the
   pointwise product of class functions, and the Kronecker coefficients; Example 7.
-* D. Grinberg and V. Reiner, *Hopf algebras in combinatorics*, Exercise 2.9.4 and Remark 2.9.5.
+* D. Grinberg and V. Reiner, _Hopf algebras in combinatorics_, Exercise 2.9.4 and Remark 2.9.5.
 -/
 
 public section
@@ -78,8 +89,8 @@ namespace SymmetricFunction
 
 variable {R : Type*} [CommRing R]
 
-/-- A bilinear map `β` satisfies `β (f ∗ g) h = β f (g ∗ h)` once it does on a basis. With `β` the
-Hall inner product this is the symmetry of `⟨f ∗ g, h⟩`. -/
+/-- A bilinear map {lean}`β` satisfies $`\beta (f * g) h = \beta f (g * h)` once it does on a basis.
+With {lean}`β` the Hall inner product this is the symmetry of $`\langle f * g, h\rangle`. -/
 private theorem apply_internalMul_of_basis {T ι N : Type*} [CommRing T] [AddCommGroup N]
     [Module T N] (b : Module.Basis ι T (SymmetricFunction T))
     (β : SymmetricFunction T →ₗ[T] SymmetricFunction T →ₗ[T] N)
@@ -91,7 +102,8 @@ private theorem apply_internalMul_of_basis {T ι N : Type*} [CommRing T] [AddCom
     b.ext fun i => b.ext fun j => b.ext fun k => h i j k
   exact LinearMap.congr_fun (LinearMap.congr_fun₂ h3 x y) z
 
-/-- Changing the coefficients along `ℤ → R` carries the integral Schur basis to the Schur basis. -/
+/-- Changing the coefficients along $`\mathbb{Z} \to R` carries the integral Schur basis to the
+Schur basis. -/
 private theorem map_intCast_schurBasis (μ : Σ n : ℕ, n.Partition) :
     map (Int.castRingHom R) (schurBasis ℤ μ) = schurBasis R μ := by
   simp
@@ -100,7 +112,8 @@ section Rat
 
 variable {K : Type*} [CommRing K] [Algebra ℚ K]
 
-/-- Over a `ℚ`-algebra, `p_μ ∗ p_ν = δ_(μν) z_μ p_μ`, read off the power-sum basis. -/
+/-- Over a $`\mathbb{Q}`-algebra, $`p_{\mu} * p_{\nu} = \delta_{\mu\nu} z_{\mu} p_{\mu}`, read off
+the power-sum basis. -/
 private theorem internalMul_psumPartBasis (μ ν : Σ n : ℕ, n.Partition) :
     internalMul K (psumPartBasis K μ) (psumPartBasis K ν) =
       if μ = ν then (zPart μ.2 : K) • psumPartBasis K μ else 0 := by
@@ -120,7 +133,8 @@ private theorem internalMul_psumPartBasis (μ ν : Σ n : ℕ, n.Partition) :
       simp [hμν]
     · simp [hμν, hνγ]
 
-/-- Over `ℚ`, `⟨f, g ∗ h⟩ = ⟨f ∗ g, h⟩`, checked on the power-sum basis. -/
+/-- Over $`\mathbb{Q}`, $`\langle f, g * h\rangle = \langle f * g, h\rangle`, checked on the
+power-sum basis. -/
 private theorem hallInner_internalMul_right_rat (x y z : SymmetricFunction ℚ) :
     hallInner ℚ x (internalMul ℚ y z) = hallInner ℚ (internalMul ℚ x y) z :=
   (apply_internalMul_of_basis (psumPartBasis ℚ) (hallInner ℚ) (fun i j k => Eq.symm <| by
@@ -138,15 +152,16 @@ private theorem hallInner_internalMul_right_rat (x y z : SymmetricFunction ℚ) 
 
 end Rat
 
-/-- Over `ℤ`, `⟨f, g ∗ h⟩ = ⟨f ∗ g, h⟩`, since changing the coefficients along `ℤ → ℚ` is
-injective. -/
+/-- Over $`\mathbb{Z}`, $`\langle f, g * h\rangle = \langle f * g, h\rangle`, since changing the
+coefficients along $`\mathbb{Z} \to \mathbb{Q}` is injective. -/
 private theorem hallInner_internalMul_right_int (x y z : SymmetricFunction ℤ) :
     hallInner ℤ x (internalMul ℤ y z) = hallInner ℤ (internalMul ℤ x y) z :=
   (Int.castRingHom ℚ).injective_int <| by
     simp only [← hallInner_map, map_internalMul, hallInner_internalMul_right_rat]
 
-/-- **The pairing `⟨f ∗ g, h⟩` is symmetric in its three arguments**: `⟨f, g ∗ h⟩ = ⟨f ∗ g, h⟩`,
-which with the commutativity of `∗` and of the Hall inner product gives every permutation. -/
+/-- *The pairing $`\langle f * g, h\rangle` is symmetric in its three arguments*:
+$`\langle f, g * h\rangle = \langle f * g, h\rangle`, which with the commutativity of $`*` and of
+the Hall inner product gives every permutation. -/
 theorem hallInner_internalMul_right (x y z : SymmetricFunction R) :
     hallInner R x (internalMul R y z) = hallInner R (internalMul R x y) z :=
   (apply_internalMul_of_basis (schurBasis R) (hallInner R) (fun i j k => by
@@ -154,9 +169,10 @@ theorem hallInner_internalMul_right (x y z : SymmetricFunction R) :
       congrArg (Int.castRingHom R) (hallInner_internalMul_right_int (schurBasis ℤ i)
         (schurBasis ℤ j) (schurBasis ℤ k)).symm) x y z).symm
 
-/-- **The power-sum products are orthogonal idempotents up to scalars for the internal product**:
-`p_μ ∗ p_ν = δ_(μν) z_μ p_μ`, over every commutative ring, since `δ(p_ν) = p_ν ⊗ p_ν`. Over `𝔽₂`
-it gives `p_((2)) ∗ p_((2)) = 0`, as `z_((2)) = 2`. -/
+/-- *The power-sum products are orthogonal idempotents up to scalars for the internal product*:
+$`p_{\mu} * p_{\nu} = \delta_{\mu\nu} z_{\mu} p_{\mu}`, over every commutative ring, since
+$`\delta(p_{\nu}) = p_{\nu} \otimes p_{\nu}`. Over $`\mathbb{F}_2` it gives
+$`p_{(2)} * p_{(2)} = 0`, as $`z_{(2)} = 2`. -/
 @[simp]
 theorem internalMul_of_stablePsumPart_of_stablePsumPart {n : ℕ} (μ ν : n.Partition) :
     internalMul R (of _ n (stablePsumPart R μ)) (of _ n (stablePsumPart R ν)) =
@@ -170,8 +186,8 @@ theorem internalMul_of_stablePsumPart_of_stablePsumPart {n : ℕ} (μ ν : n.Par
     simp [hallInner_comm z, mul_comm]
   · simp
 
-/-- **`hₙ` is the unit of the internal product in degree `n`**: `hₙ ∗ f` is the homogeneous
-component of `f` of degree `n`, since `δ(hₙ)` is the Cauchy element. -/
+/-- *$`h_n` is the unit of the internal product in degree {lean}`n`*: $`h_n * f` is the homogeneous
+component of $`f` of degree {lean}`n`, since $`\delta(h_n)` is the Cauchy element. -/
 @[simp]
 theorem internalMul_of_stableHsymm (n : ℕ) (x : SymmetricFunction R) :
     internalMul R (of _ n (stableHsymm R n)) x = of _ n (x n) := by
@@ -183,8 +199,8 @@ theorem internalMul_of_stableHsymm (n : ℕ) (x : SymmetricFunction R) :
   rw [TensorProduct.map_tmul, LinearMap.BilinForm.tensorDistrib_tmul, lof_eq_of,
     hallInner_of_stableSchur_right, hallInner_of_stableSchur_right, smul_eq_mul, mul_comm]
 
-/-- **`eₙ ∗ f` is `ω` of the component of `f` of degree `n`.** On `Λⁿ`, the internal product with
-`eₙ` is the involution `ω`. -/
+/-- *$`e_n * f` is $`\omega` of the component of $`f` of degree {lean}`n`.* On $`\Lambda^n`, the
+internal product with $`e_n` is the involution $`\omega`. -/
 @[simp]
 theorem internalMul_of_stableEsymm (n : ℕ) (x : SymmetricFunction R) :
     internalMul R (of _ n (stableEsymm R n)) x = omega R (of _ n (x n)) := by
@@ -200,25 +216,25 @@ open TauCeti TauCeti.SymmetricFunction
 
 variable {n : ℕ}
 
-/-- **The Kronecker coefficients are invariant under rotating their arguments**:
-`g(μ, ν, ρ) = g(ν, ρ, μ)`. With `Nat.Partition.kroneckerCoeff_comm` this makes them symmetric in
-all three arguments. -/
+/-- *The Kronecker coefficients are invariant under rotating their arguments*:
+$`g(\mu, \nu, \rho) = g(\nu, \rho, \mu)`. With {name}`Nat.Partition.kroneckerCoeff_comm` this makes
+them symmetric in all three arguments. -/
 theorem kroneckerCoeff_rotate (μ ν ρ : n.Partition) :
     μ.kroneckerCoeff ν ρ = ν.kroneckerCoeff ρ μ := by
   rw [kroneckerCoeff_def, kroneckerCoeff_def, ← hallInner_internalMul_right,
     SymmetricFunction.hallInner_comm]
 
-/-- **The Kronecker coefficients with the trivial partition**: `g(μ, ν, (n))` is `1` when `μ = ν`
-and `0` otherwise, as `hₙ = s_((n))` is the unit of the internal product. -/
+/-- *The Kronecker coefficients with the trivial partition*: $`g(\mu, \nu, (n))` is $`1` when
+$`\mu = \nu` and $`0` otherwise, as $`h_n = s_{(n)}` is the unit of the internal product. -/
 @[simp]
 theorem kroneckerCoeff_indiscrete (μ ν : n.Partition) :
     μ.kroneckerCoeff ν (Nat.Partition.indiscrete n) = if μ = ν then 1 else 0 := by
   rw [kroneckerCoeff_def, stableSchur_indiscrete, ← hallInner_internalMul_right, internalMul_comm,
     internalMul_of_stableHsymm, of_eq_same, hallInner_of_of, stableHallInner_stableSchur]
 
-/-- **The Kronecker coefficients with the sign partition**: `g(μ, ν, (1ⁿ))` is `1` when `μ = νᵗ`
-and `0` otherwise, as `eₙ = s_((1ⁿ))` acts on `Λⁿ` by the involution `ω`, which sends `s_ν` to
-`s_(νᵗ)`. -/
+/-- *The Kronecker coefficients with the sign partition*: $`g(\mu, \nu, (1^n))` is $`1` when
+$`\mu = \nu^t` and $`0` otherwise, as $`e_n = s_{(1^n)}` acts on $`\Lambda^n` by the involution
+$`\omega`, which sends $`s_{\nu}` to $`s_{\nu^t}`. -/
 @[simp]
 theorem kroneckerCoeff_ones (μ ν : n.Partition) :
     μ.kroneckerCoeff ν (Nat.Partition.ones n) = if μ = ν.conjugate then 1 else 0 := by
@@ -234,8 +250,9 @@ namespace SymmetricFunction
 
 variable {R : Type*} [CommRing R]
 
-/-- **The internal coproduct of a Schur function**: `δ(s_μ) = ∑_(ν, ρ) g(μ, ν, ρ) s_ν ⊗ s_ρ`, the
-sum over the partitions `ν` and `ρ` of `n`. -/
+/-- *The internal coproduct of a Schur function*:
+$`\delta(s_{\mu}) = \sum_{\nu, \rho} g(\mu, \nu, \rho) s_{\nu} \otimes s_{\rho}`, the sum over the
+partitions $`\nu` and $`\rho` of {lean}`n`. -/
 theorem internalComul_of_stableSchur {n : ℕ} (μ : n.Partition) :
     internalComul R (of _ n (stableSchur R μ)) = ∑ ν : n.Partition, ∑ ρ : n.Partition,
       (μ.kroneckerCoeff ν ρ : R) • (of _ n (stableSchur R ν) ⊗ₜ[R] of _ n (stableSchur R ρ)) := by
@@ -269,8 +286,8 @@ open Equiv SymmetricFunction
 
 variable {n : ℕ}
 
-/-- **The internal product of two power-sum products of degree `n`**:
-`p_μ ∗ p_ν = δ_(μν) z_μ p_μ` in `Λⁿ`. -/
+/-- *The internal product of two power-sum products of degree {lean}`n`*:
+$`p_{\mu} * p_{\nu} = \delta_{\mu\nu} z_{\mu} p_{\mu}` in $`\Lambda^n`. -/
 @[simp]
 theorem stableInternalMul_stablePsumPart {R : Type*} [CommRing R] (μ ν : n.Partition) :
     stableInternalMul R n (stablePsumPart R μ) (stablePsumPart R ν) =
@@ -279,9 +296,9 @@ theorem stableInternalMul_stablePsumPart {R : Type*} [CommRing R] (μ ν : n.Par
   rw [of_stableInternalMul, internalMul_of_stablePsumPart_of_stablePsumPart]
   split_ifs <;> simp [DirectSum.of_smul]
 
-/-- **The Frobenius characteristic carries the pointwise product of class functions to the
-internal product**: `ch_n(f g) = ch_n(f) ∗ ch_n(g)`. For two characters, `f g` is the character of
-the inner tensor product of the representations (`TauCeti.ClassFunction.ofFDRep_tensor`). -/
+/-- *The Frobenius characteristic carries the pointwise product of class functions to the internal
+product*: $`ch_n(f g) = ch_n(f) * ch_n(g)`. For two characters, {lean}`f * g` is the character of
+the inner tensor product of the representations ({name}`TauCeti.ClassFunction.ofFDRep_tensor`). -/
 @[simp]
 theorem stableFrobeniusCharacteristic_mul (f g : ClassFunction ℂ (Perm (Fin n))) :
     stableFrobeniusCharacteristic n (f * g) =
@@ -304,9 +321,10 @@ open TauCeti TauCeti.SymmetricFunction CategoryTheory MonoidalCategory
 
 variable {n : ℕ}
 
-/-- **The Kronecker coefficients are character pairings**: `g(μ, ν, ρ) = ⟨χ^ρ, χ^μ χ^ν⟩`, the
-multiplicity of the irreducible character `χ^ρ` in the product of the characters of the complex
-Specht modules `S^μ` and `S^ν`. -/
+/-- *The Kronecker coefficients are character pairings*:
+$`g(\mu, \nu, \rho) = \langle\chi^{\rho}, \chi^{\mu} \chi^{\nu}\rangle`, the multiplicity of the
+irreducible character $`\chi^{\rho}` in the product of the characters of the complex Specht modules
+$`S^{\mu}` and $`S^{\nu}`. -/
 theorem kroneckerCoeff_eq_characterPairing (μ ν ρ : n.Partition) :
     (μ.kroneckerCoeff ν ρ : ℂ) =
       ClassFunction.characterPairing (ClassFunction.ofCharacter (spechtModuleℂ ρ).ρ)
@@ -317,9 +335,9 @@ theorem kroneckerCoeff_eq_characterPairing (μ ν ρ : n.Partition) :
     ← stableHallInner_stableSchur_right, ← hallInner_of_of, of_stableInternalMul,
     hallInner_internalMul_of_stableSchur]
 
-/-- **The Kronecker coefficients are the multiplicities of the Specht modules in the inner tensor
-products of Specht modules**: `g(μ, ν, ρ)` is the dimension of the space of intertwiners
-`S^ρ ⟶ S^μ ⊗ S^ν` between complex representations of `Sₙ`. -/
+/-- *The Kronecker coefficients are the multiplicities of the Specht modules in the inner tensor
+products of Specht modules*: $`g(\mu, \nu, \rho)` is the dimension of the space of intertwiners
+$`S^{\rho} \longrightarrow S^{\mu} \otimes S^{\nu}` between complex representations of $`S_n`. -/
 theorem kroneckerCoeff_eq_finrank (μ ν ρ : n.Partition) :
     μ.kroneckerCoeff ν ρ =
       Module.finrank ℂ (spechtModuleℂ ρ ⟶ spechtModuleℂ μ ⊗ spechtModuleℂ ν) := by
@@ -332,13 +350,14 @@ theorem kroneckerCoeff_eq_finrank (μ ν ρ : n.Partition) :
     ClassFunction.characterPairing_ofFDRep_eq_finrank]
   simp
 
-/-- **The Kronecker coefficients are nonnegative.** -/
+/-- *The Kronecker coefficients are nonnegative.* -/
 theorem kroneckerCoeff_nonneg (μ ν ρ : n.Partition) : 0 ≤ μ.kroneckerCoeff ν ρ := by
   rw [kroneckerCoeff_eq_finrank]
   exact Int.natCast_nonneg _
 
-/-- **The Kronecker coefficient `g(μ, ν, ρ)` is the dimension of the space of `Sₙ`-equivariant maps
-from `S^μ ⊗ S^ν` to `S^ρ`**, for the complex Specht modules. -/
+/-- *The Kronecker coefficient $`g(\mu, \nu, \rho)` is the dimension of the space of
+$`S_n`-equivariant maps from $`S^{\mu} \otimes S^{\nu}` to $`S^{\rho}`*, for the complex Specht
+modules. -/
 theorem kroneckerCoeff_eq_finrank_tensor_hom (μ ν ρ : n.Partition) :
     μ.kroneckerCoeff ν ρ =
       Module.finrank ℂ (spechtModuleℂ μ ⊗ spechtModuleℂ ν ⟶ spechtModuleℂ ρ) := by

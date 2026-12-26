@@ -8,6 +8,8 @@ module
 public import TauCeti.Combinatorics.Young.StandardTableau.Order
 public import TauCeti.RepresentationTheory.Symmetric.YoungSubgroup.RowStandardTableau
 
+set_option doc.verso true
+
 /-!
 # Distinguished row-column matchings
 
@@ -19,9 +21,9 @@ step in the row-symmetrizer/column-antisymmetrizer sandwich calculation for Heck
 
 ## References
 
-* R. Dipper and G. James, *Representations of Hecke algebras of general linear groups*,
+* R. Dipper and G. James, _Representations of Hecke algebras of general linear groups_,
   Proc. London Math. Soc. (3) 52 (1986), 20–52, Section 3.
-* A. Mathas, *Iwahori–Hecke algebras and Schur algebras of the symmetric group*,
+* A. Mathas, _Iwahori–Hecke algebras and Schur algebras of the symmetric group_,
   University Lecture Series 15, AMS (1999), Chapter 3.
 -/
 

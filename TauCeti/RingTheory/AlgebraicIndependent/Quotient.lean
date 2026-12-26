@@ -12,29 +12,35 @@ public import Mathlib.RingTheory.Ideal.Span
 import Mathlib.Algebra.MvPolynomial.CommRing
 import Mathlib.RingTheory.Ideal.Quotient.Operations
 import Mathlib.RingTheory.MvPolynomial.Tower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Algebraic independence modulo an integer
 
-Let `A` be a commutative ring and `p > 1` a natural number that is a non-zero-divisor of `A`.
-If the reductions modulo `p` of a family `x` of elements of `A` are algebraically independent over
-`ZMod p`, then `x` itself is algebraically independent over `ℤ`.
+Let $`A` be a commutative ring and $`p > 1` a natural number that is a non-zero-divisor of $`A`. If
+the reductions modulo $`p` of a family $`x` of elements of $`A` are algebraically independent over
+{forward_lean}`ZMod p`, then $`x` itself is algebraically independent over $`\mathbb{Z}`.
 
-Indeed, if `f(x) = 0` for an integer polynomial `f`, then the reduction of `f` modulo `p`
-vanishes at the reduction of `x`, so every coefficient of `f` is divisible by `p`. Writing
-`f = p g`, the element `p` cancels in `A`, so `g(x) = 0` as well. Repeating, the coefficients of
-`f` are divisible by every power of `p`, hence zero.
+Indeed, if $`f(x) = 0` for an integer polynomial $`f`, then the reduction of $`f` modulo $`p`
+vanishes at the reduction of $`x`, so every coefficient of $`f` is divisible by $`p`. Writing
+$`f = p g`, the element $`p` cancels in $`A`, so $`g(x) = 0` as well. Repeating, the coefficients of
+$`f` are divisible by every power of $`p`, hence zero.
 
-Consequently reduction modulo `p` does not increase transcendence degree:
-`trdeg (ZMod p) (A ⧸ (p)) ≤ trdeg ℤ A`. For a finitely generated domain `A` of characteristic
-zero, the right-hand side is the transcendence degree over `ℚ` of the fraction field, so this
-bounds the dimension of the fibre of `Spec A → Spec ℤ` over `p`.
+Consequently reduction modulo $`p` does not increase transcendence degree:
+$`\operatorname{trdeg}(\operatorname{ZMod}(p), A ⧸ (p)) \le \operatorname{trdeg}(\mathbb{Z}, A)`.
+For a finitely generated domain $`A` of characteristic zero, the right-hand side is the
+transcendence degree over $`\mathbb{Q}` of the fraction field, so this bounds the dimension of the
+fibre of $`\operatorname{Spec} A \to \operatorname{Spec} \mathbb{Z}` over $`p`.
 
 ## Main results
 
-* `AlgebraicIndependent.of_comp_quotientMk_span_natCast`: a family whose reduction modulo `p` is
-  algebraically independent over `ZMod p` is algebraically independent over `ℤ`.
-* `TauCeti.trdeg_quotient_span_natCast_le`: `trdeg (ZMod p) (A ⧸ (p)) ≤ trdeg ℤ A`.
+* {forward}`AlgebraicIndependent.of_comp_quotientMk_span_natCast`: a family whose reduction modulo
+  $`p` is algebraically independent over {forward_lean}`ZMod p` is algebraically independent over
+  $`\mathbb{Z}`.
+* {forward}`TauCeti.trdeg_quotient_span_natCast_le`:
+  $`\operatorname{trdeg}(\operatorname{ZMod}(p), A ⧸ (p)) \le \operatorname{trdeg}(\mathbb{Z}, A)`.
 -/
 
 public section
@@ -44,8 +50,9 @@ open MvPolynomial
 variable {A : Type*} [CommRing A] {p : ℕ}
   [Algebra (ZMod p) (A ⧸ Ideal.span {(p : A)})]
 
-/-- If `p > 1` is a non-zero-divisor of `A` and the reductions modulo `p` of a family `x` are
-algebraically independent over `ZMod p`, then `x` is algebraically independent over `ℤ`. -/
+/-- If $`p > 1` is a non-zero-divisor of {lean}`A` and the reductions modulo {lean}`p` of a family
+{lean}`x` are algebraically independent over {lean}`ZMod p`, then {lean}`x` is algebraically
+independent over $`\mathbb{Z}`. -/
 theorem AlgebraicIndependent.of_comp_quotientMk_span_natCast {ι : Type*} {x : ι → A}
     (hp : 1 < p) (hpA : (p : A) ∈ nonZeroDivisors A)
     (hx : AlgebraicIndependent (ZMod p) (Ideal.Quotient.mk (Ideal.span {(p : A)}) ∘ x)) :
@@ -83,8 +90,9 @@ theorem AlgebraicIndependent.of_comp_quotientMk_span_natCast {ι : Type*} {x : �
 
 namespace TauCeti
 
-/-- Reduction modulo a natural number `p > 1` that is a non-zero-divisor of `A` does not increase
-transcendence degree: `trdeg (ZMod p) (A ⧸ (p)) ≤ trdeg ℤ A`. -/
+/-- Reduction modulo a natural number $`p > 1` that is a non-zero-divisor of {lean}`A` does not
+increase transcendence degree:
+{lean}`Algebra.trdeg (ZMod p) (A ⧸ Ideal.span {(p : A)}) ≤ Algebra.trdeg ℤ A`. -/
 theorem trdeg_quotient_span_natCast_le (hp : 1 < p) (hpA : (p : A) ∈ nonZeroDivisors A) :
     Algebra.trdeg (ZMod p) (A ⧸ Ideal.span {(p : A)}) ≤ Algebra.trdeg ℤ A := by
   refine ciSup_le' fun s ↦ ?_

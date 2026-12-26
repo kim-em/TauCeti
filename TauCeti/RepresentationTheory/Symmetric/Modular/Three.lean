@@ -10,6 +10,8 @@ public import TauCeti.RepresentationTheory.Symmetric.SignCharacter
 public import TauCeti.RepresentationTheory.LinearCharacter.Basic
 import TauCeti.GroupTheory.Perm.FinThree.Character
 
+set_option doc.verso true
+
 /-!
 # The standard representation of S₃ in characteristic three
 
@@ -22,7 +24,7 @@ coefficient ring of characteristic three, it has no equivariant section.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, Part III, §14.
+* J.-P. Serre, _Linear Representations of Finite Groups_, Part III, §14.
 -/
 
 public section

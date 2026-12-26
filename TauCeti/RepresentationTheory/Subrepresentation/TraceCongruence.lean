@@ -18,13 +18,16 @@ an ideal multiple can be tested on a set of orbit generators by conjugating the 
 The trace of the restriction then vanishes modulo that ideal. This applies to the restriction
 of a Schur operator to the span of the Levi translates of high-weight tensors.
 
-The congruence mechanism is the one in `New.Average.dualOperator_mulVec_mem_smul` and
-`New.Average.largeWeightTrace_mem` in
+The congruence mechanism is the one in
+[New.Average.dualOperator\_mulVec\_mem\_smul][InvariantAverage-833] and
+[New.Average.largeWeightTrace\_mem][InvariantAverage-906] in
 [New/UpperBound/ElementaryDivisors/InvariantAverage.lean][InvariantAverage] of
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean) at [72fead1][grhlean-72fead1].
 
 [InvariantAverage]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/ElementaryDivisors/InvariantAverage.lean
 [grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[InvariantAverage-833]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/ElementaryDivisors/InvariantAverage.lean#L833
+[InvariantAverage-906]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/ElementaryDivisors/InvariantAverage.lean#L906
 -/
 
 public section

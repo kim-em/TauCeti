@@ -7,57 +7,65 @@ module
 
 public import TauCeti.RepresentationTheory.Coinduced
 public import TauCeti.RepresentationTheory.WeilDeligne.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Induction of raw Weil–Deligne parameters
 
-Let `ι : W' →* W` be a homomorphism of groups with degree maps satisfying
-`deg (ι w) = f · deg' w`, for instance the inclusion of the Weil group of a finite extension of
-local fields, with `f` the residue degree. For a raw Weil–Deligne parameter `(V', r', N')` for
-`W'` and `q ^ f` (`TauCeti.WeilDeligneParameter`), this file constructs the **induced**
-parameter on Mathlib's coinduced representation `Representation.coind ι r'`, the space of
-functions `F : W → V'` with `F (ι g * w) = r'(g) (F w)`, on which `W` acts by right translation.
-Its monodromy is `(N F)(w) = q ^ deg w • N' (F w)`, which is again `W'`-equivariant because
-`N' r'(g) = (q ^ f) ^ (-deg' g) • r'(g) N'` (`TauCeti.WeilDeligneParameter.N_apply_r_apply`), is
-nilpotent, and satisfies the conjugation relation for `q`. When `ι` is an open map whose image has
-finite index, the kernel of the action is open (`Representation.isOpen_ker_coind`). For an image of
-finite index the coinduced representation is the induced one; this file works with the function
-model, and `TauCeti.RepresentationTheory.WeilDeligne.Induction.Tensor` puts the monodromy on
-Mathlib's tensor model `Representation.ind ι r'` and shows that, for a subgroup `S ≤ W`,
-`Rep.indToCoind` intertwines it with `TauCeti.WeilDeligneParameter.indN`.
+Let $`\iota : W' \to W` be a homomorphism of groups with degree maps satisfying
+$`\deg(\iota(w)) = f \cdot \deg' w`, for instance the inclusion of the Weil group of a finite
+extension of local fields, with $`f` the residue degree. For a raw Weil–Deligne parameter
+$`(V', r', N')` for $`W'` and $`q^f` ({name}`TauCeti.WeilDeligneParameter`), this file constructs
+the *induced* parameter on Mathlib's coinduced representation {name}`Representation.coind` of
+$`\iota` and $`r'`, the space of functions $`F : W \to V'` with $`F(\iota(g) w) = r'(g)(F(w))`,
+on which $`W` acts by right translation. Its monodromy is
+$`(N F)(w) = q^{\deg w} \cdot N'(F(w))`, which is again $`W'`-equivariant because
+$`N' r'(g) = (q^f)^{-\deg' g} \cdot r'(g) N'`
+({name}`TauCeti.WeilDeligneParameter.N_apply_r_apply`), is nilpotent, and satisfies the conjugation
+relation for $`q`. When $`\iota` is an open map whose image has finite index, the kernel of the
+action is open ({name}`Representation.isOpen_ker_coind`). For an image of finite index the coinduced
+representation is the induced one; this file works with the function model, and
+{module -checked}`TauCeti.RepresentationTheory.WeilDeligne.Induction.Tensor` puts the monodromy on
+Mathlib's tensor model
+{name (scope := "Mathlib.RepresentationTheory.Induced")}`Representation.ind`
+of $`\iota` and $`r'` and shows that, for a subgroup $`S \le W`,
+{name (scope := "Mathlib.RepresentationTheory.FiniteIndex")}`Rep.indToCoind` intertwines it with
+{forward}`TauCeti.WeilDeligneParameter.indN`.
 
-Induction is right adjoint to restriction: morphisms from the restriction of a parameter `D` for
-`W` to `D'` correspond to morphisms from `D` to the induced parameter
-(`TauCeti.WeilDeligneParameter.restrictIndHomEquiv`, Frobenius reciprocity), by
-`φ ↦ (v ↦ (w ↦ φ (r(w) v)))` with inverse evaluation at `1`. These maps adapt Mathlib's
-`Rep.resCoindToHom` and `Rep.resCoindHomEquiv` (the hom-equivalence of `Rep.resCoindAdjunction`)
-to parameters with monodromy. Induction is functorial (`TauCeti.WeilDeligneParameter.Hom.ind`,
-`F ↦ φ ∘ F`, built on Mathlib's `Representation.coindMap`, the action of `Rep.coindFunctor` on
-morphisms; and `TauCeti.WeilDeligneParameter.Iso.ind`), and Frobenius reciprocity is natural in
-both parameters
-(`TauCeti.WeilDeligneParameter.Hom.toInd_comp`,
-`TauCeti.WeilDeligneParameter.Hom.toInd_comp_restrict`, and for the inverse direction
-`TauCeti.WeilDeligneParameter.Hom.ofInd_comp`,
-`TauCeti.WeilDeligneParameter.Hom.ofInd_comp_restrict`).
+Induction is right adjoint to restriction: morphisms from the restriction of a parameter $`D` for
+$`W` to $`D'` correspond to morphisms from $`D` to the induced parameter
+({forward}`TauCeti.WeilDeligneParameter.restrictIndHomEquiv`, Frobenius reciprocity), by
+$`\varphi \mapsto (v \mapsto (w \mapsto \varphi (r(w) v)))` with inverse evaluation at $`1`. These
+maps adapt Mathlib's {name}`Rep.resCoindToHom` and {name}`Rep.resCoindHomEquiv` (the hom-equivalence
+of {name}`Rep.resCoindAdjunction`) to parameters with monodromy. Induction is functorial
+({forward}`TauCeti.WeilDeligneParameter.Hom.ind`, $`F \mapsto \varphi \circ F`, built on Mathlib's
+{name}`Representation.coindMap`, the action of {name}`Rep.coindFunctor` on morphisms; and
+{forward}`TauCeti.WeilDeligneParameter.Iso.ind`), and Frobenius reciprocity is natural in both
+parameters ({forward}`TauCeti.WeilDeligneParameter.Hom.toInd_comp`,
+{forward}`TauCeti.WeilDeligneParameter.Hom.toInd_comp_restrict`, and for the inverse direction
+{forward}`TauCeti.WeilDeligneParameter.Hom.ofInd_comp`,
+{forward}`TauCeti.WeilDeligneParameter.Hom.ofInd_comp_restrict`).
 
 ## Main definitions
 
-* `TauCeti.WeilDeligneParameter.indN`: the monodromy `(N F)(w) = q ^ deg w • N' (F w)` on the
-  coinduced representation.
-* `TauCeti.WeilDeligneParameter.ind`: the induced parameter along an open map `ι` with image of
-  finite index.
-* `TauCeti.WeilDeligneParameter.restrictIndHomEquiv`: Frobenius reciprocity.
-* `TauCeti.WeilDeligneParameter.Hom.ind`, `TauCeti.WeilDeligneParameter.Iso.ind`: the induction
-  of morphisms and isomorphisms of parameters.
+* {forward}`TauCeti.WeilDeligneParameter.indN`: the monodromy
+  $`(N F)(w) = q^{\deg w} \cdot N'(F(w))` on the coinduced representation.
+* {forward}`TauCeti.WeilDeligneParameter.ind`: the induced parameter along an open map $`\iota` with
+  image of finite index.
+* {forward}`TauCeti.WeilDeligneParameter.restrictIndHomEquiv`: Frobenius reciprocity.
+* {forward}`TauCeti.WeilDeligneParameter.Hom.ind`, {forward}`TauCeti.WeilDeligneParameter.Iso.ind`:
+  the induction of morphisms and isomorphisms of parameters.
 
 ## Main results
 
-* `TauCeti.WeilDeligneParameter.coind_mul_indN_mul_coind_inv`: the conjugation relation for the
-  induced monodromy.
+* {forward}`TauCeti.WeilDeligneParameter.coind_mul_indN_mul_coind_inv`: the conjugation relation for
+  the induced monodromy.
 
 ## References
 
-* P. Deligne, *Les constantes des équations fonctionnelles des fonctions L*, in *Modular functions
+* P. Deligne, _Les constantes des équations fonctionnelles des fonctions L_, in *Modular functions
   of one variable II*, Lecture Notes in Math. 349 (1973), §8.4.1, p. 568.
 -/
 
@@ -80,7 +88,8 @@ variable (ι : W' →* W) (f : ℕ) (hf : ∀ w, (deg (ι w)).toAdd = f * (deg' 
 
 omit [TopologicalSpace W'] in
 include hf hq in
-/-- The exponent identity `deg (ι g * w) - f · deg' g = deg w` behind the induced monodromy. -/
+/-- The exponent identity $`\deg(\iota(g) \cdot w) - f \cdot \deg' g = \deg w` behind the induced
+monodromy. -/
 theorem zpow_deg_map_mul_mul_zpow_neg (g : W') (w : W) :
     (q : E) ^ (deg (ι g * w)).toAdd * ((q ^ f : ℕ) : E) ^ (-(deg' g).toAdd) =
       (q : E) ^ (deg w).toAdd := by
@@ -88,7 +97,7 @@ theorem zpow_deg_map_mul_mul_zpow_neg (g : W') (w : W) :
   ring_nf
 
 include hf hq in
-/-- The monodromy formula preserves `W'`-equivariance. -/
+/-- The monodromy formula preserves {lean}`W'`-equivariance. -/
 theorem indN_mem (D' : WeilDeligneParameter E W' V' deg' (q ^ f)) {F : W → V'}
     (hF : F ∈ coindV ι D'.r) :
     (fun w ↦ (q : E) ^ (deg w).toAdd • D'.N (F w)) ∈ coindV ι D'.r := by
@@ -96,7 +105,7 @@ theorem indN_mem (D' : WeilDeligneParameter E W' V' deg' (q ^ f)) {F : W → V'}
   simp only [hF g w, N_apply_r_apply, map_smul, smul_smul,
     zpow_deg_map_mul_mul_zpow_neg ι f hf hq g w]
 
-/-- The **monodromy of the induced parameter**: `(N F)(w) = q ^ deg w • N' (F w)` on the
+/-- The *monodromy of the induced parameter*: $`(N F)(w) = q^{\deg w} \cdot N'(F(w))` on the
 coinduced representation. -/
 def indN (D' : WeilDeligneParameter E W' V' deg' (q ^ f)) : Module.End E (coindV ι D'.r) where
   toFun F := ⟨fun w ↦ (q : E) ^ (deg w).toAdd • D'.N (F.val w), indN_mem ι f hf hq D' F.property⟩
@@ -114,7 +123,7 @@ theorem indN_apply (D' : WeilDeligneParameter E W' V' deg' (q ^ f)) (F : coindV 
     (w : W) : (indN ι f hf hq D' F).val w = (q : E) ^ (deg w).toAdd • D'.N (F.val w) :=
   (rfl)
 
-/-- Powers of the induced monodromy: `(N ^ k F)(w) = q ^ (k deg w) • N' ^ k (F w)`. -/
+/-- Powers of the induced monodromy: $`(N^k F)(w) = q^{k \deg w} \cdot N'^k(F(w))`. -/
 theorem indN_pow_apply (D' : WeilDeligneParameter E W' V' deg' (q ^ f)) (k : ℕ)
     (F : coindV ι D'.r) (w : W) :
     ((indN ι f hf hq D' ^ k) F).val w = ((q : E) ^ (deg w).toAdd) ^ k • (D'.N ^ k) (F.val w) := by
@@ -131,7 +140,7 @@ theorem isNilpotent_indN (D' : WeilDeligneParameter E W' V' deg' (q ^ f)) :
   rw [indN_pow_apply, hk]
   simp
 
-/-- The induced monodromy satisfies the conjugation relation for `q`. -/
+/-- The induced monodromy satisfies the conjugation relation for {lean}`q`. -/
 theorem coind_mul_indN_mul_coind_inv (D' : WeilDeligneParameter E W' V' deg' (q ^ f)) (x : W) :
     coind ι D'.r x * indN ι f hf hq D' * coind ι D'.r x⁻¹ =
       (q : E) ^ (deg x).toAdd • indN ι f hf hq D' := by
@@ -147,10 +156,10 @@ section Topology
 
 variable [TopologicalSpace W] [SeparatelyContinuousMul W]
 
-/-- The **induced parameter** of a raw Weil–Deligne parameter `(V', r', N')` for `W'` and
-`q ^ f` along `ι : W' →* W` with `deg (ι w) = f · deg' w`, for `ι` an open map with image of
-finite index: the coinduced representation `Representation.coind ι r'` with monodromy
-`(N F)(w) = q ^ deg w • N' (F w)`. -/
+/-- The *induced parameter* of a raw Weil–Deligne parameter $`(V', r', N')` for {lean}`W'` and
+$`q^f` along {lean}`ι : W' →* W` with $`\deg(\iota(w)) = f \cdot \deg' w`, for {lean}`ι` an open map
+with image of finite index: the coinduced representation {lean}`Representation.coind ι D'.r` with
+monodromy $`(N F)(w) = q^{\deg w} \cdot N'(F(w))`. -/
 def ind (ι : W' →* W) (f : ℕ) (hf : ∀ w, (deg (ι w)).toAdd = f * (deg' w).toAdd)
     (hq : (q : E) ≠ 0) (hι : IsOpenMap ι) [ι.range.FiniteIndex]
     (D' : WeilDeligneParameter E W' V' deg' (q ^ f)) :
@@ -173,8 +182,8 @@ theorem ind_N (D' : WeilDeligneParameter E W' V' deg' (q ^ f)) :
     (ind ι f hf hq hι D').N = indN ι f hf hq D' :=
   (rfl)
 
-/-- A morphism into the induced parameter is determined by its values at `1`:
-`(Ψ (r(w) v))(1) = (Ψ v)(w)`. -/
+/-- A morphism into the induced parameter is determined by its values at $`1`:
+$`(\Psi (r(w) v))(1) = (\Psi v)(w)`. -/
 @[simp]
 theorem Hom.map_r_apply_val_one {D : WeilDeligneParameter E W V deg q}
     {D' : WeilDeligneParameter E W' V' deg' (q ^ f)} (Ψ : Hom D (ind ι f hf hq hι D')) (w : W)
@@ -184,7 +193,7 @@ theorem Hom.map_r_apply_val_one {D : WeilDeligneParameter E W V deg q}
 variable (hι) (hιc : Continuous ι)
 
 /-- The morphism to the induced parameter corresponding to a morphism from the restriction:
-`v ↦ (w ↦ φ (r(w) v))`. -/
+$`v \mapsto (w \mapsto \varphi (r(w) v))`. -/
 def Hom.toInd {D : WeilDeligneParameter E W V deg q}
     {D' : WeilDeligneParameter E W' V' deg' (q ^ f)}
     (φ : Hom (D.restrict ι hιc f hf) D') : Hom D (ind ι f hf hq hι D') where
@@ -210,7 +219,7 @@ theorem Hom.toInd_apply_val {D : WeilDeligneParameter E W V deg q}
   (rfl)
 
 /-- The morphism from the restriction corresponding to a morphism to the induced parameter:
-evaluation at `1`. -/
+evaluation at $`1`. -/
 def Hom.ofInd {D : WeilDeligneParameter E W V deg q}
     {D' : WeilDeligneParameter E W' V' deg' (q ^ f)}
     (Ψ : Hom D (ind ι f hf hq hι D')) : Hom (D.restrict ι hιc f hf) D' where
@@ -232,8 +241,8 @@ theorem Hom.ofInd_apply {D : WeilDeligneParameter E W V deg q}
     Ψ.ofInd hι hιc v = (Ψ v).val 1 :=
   (rfl)
 
-/-- **Frobenius reciprocity for Weil–Deligne parameters**: morphisms from the restriction of `D`
-to `D'` correspond to morphisms from `D` to the induced parameter of `D'`. -/
+/-- *Frobenius reciprocity for Weil–Deligne parameters*: morphisms from the restriction of {lean}`D`
+to {lean}`D'` correspond to morphisms from {lean}`D` to the induced parameter of {lean}`D'`. -/
 def restrictIndHomEquiv (D : WeilDeligneParameter E W V deg q)
     (D' : WeilDeligneParameter E W' V' deg' (q ^ f)) :
     Hom (D.restrict ι hιc f hf) D' ≃ Hom D (ind ι f hf hq hι D') where
@@ -263,9 +272,10 @@ section Functoriality
 
 variable {V'' : Type*} [AddCommGroup V''] [Module E V'']
 
-/-- **Functoriality of induction**: a morphism `φ : D₁' → D₂'` of parameters for `W'` induces the
-morphism `F ↦ φ ∘ F` between the induced parameters. Its underlying intertwining map is
-Mathlib's `Representation.coindMap`; only compatibility with the monodromy is new. -/
+/-- *Functoriality of induction*: a morphism $`\varphi : D_1' \to D_2'` of parameters for {lean}`W'`
+induces the morphism $`F \mapsto \varphi \circ F` between the induced parameters. Its underlying
+intertwining map is Mathlib's {name}`Representation.coindMap`; only compatibility with the monodromy
+is new. -/
 def Hom.ind {D₁' : WeilDeligneParameter E W' V' deg' (q ^ f)}
     {D₂' : WeilDeligneParameter E W' V'' deg' (q ^ f)} (φ : Hom D₁' D₂') :
     Hom (D₁'.ind ι f hf hq hι) (D₂'.ind ι f hf hq hι) where
@@ -299,8 +309,8 @@ theorem Hom.ind_comp {V''' : Type*} [AddCommGroup V'''] [Module E V''']
   ext F w
   simp
 
-/-- An isomorphism `D₁' ≅ D₂'` of parameters for `W'` induces an isomorphism between the induced
-parameters. -/
+/-- An isomorphism $`D_1' \cong D_2'` of parameters for {lean}`W'` induces an isomorphism between
+the induced parameters. -/
 def Iso.ind {D₁' : WeilDeligneParameter E W' V' deg' (q ^ f)}
     {D₂' : WeilDeligneParameter E W' V'' deg' (q ^ f)} (φ : Iso D₁' D₂') :
     Iso (D₁'.ind ι f hf hq hι) (D₂'.ind ι f hf hq hι) :=
@@ -343,8 +353,8 @@ theorem Iso.ind_symm {D₁' : WeilDeligneParameter E W' V' deg' (q ^ f)}
   Iso.ext (LinearEquiv.ext fun F ↦
     (φ.ind hι).injective (((φ.ind hι).apply_symm_apply F).trans (by ext w; simp)))
 
-/-- Frobenius reciprocity is natural in the parameter for `W'`: composing with `ψ : D₁' → D₂'`
-corresponds to composing with its induction. -/
+/-- Frobenius reciprocity is natural in the parameter for {lean}`W'`: composing with
+$`\psi : D_1' \to D_2'` corresponds to composing with its induction. -/
 theorem Hom.toInd_comp {D : WeilDeligneParameter E W V deg q}
     {D₁' : WeilDeligneParameter E W' V' deg' (q ^ f)}
     {D₂' : WeilDeligneParameter E W' V'' deg' (q ^ f)} (ψ : Hom D₁' D₂')
@@ -354,8 +364,8 @@ theorem Hom.toInd_comp {D : WeilDeligneParameter E W V deg q}
   ext v w
   simp
 
-/-- Frobenius reciprocity is natural in the parameter for `W`: precomposing with the restriction
-of `g : D₀ → D` corresponds to precomposing with `g`. -/
+/-- Frobenius reciprocity is natural in the parameter for {lean}`W`: precomposing with the
+restriction of $`g : D_0 \to D` corresponds to precomposing with {lean}`g`. -/
 theorem Hom.toInd_comp_restrict {V₀ : Type*} [AddCommGroup V₀] [Module E V₀]
     {D₀ : WeilDeligneParameter E W V₀ deg q} {D : WeilDeligneParameter E W V deg q}
     {D' : WeilDeligneParameter E W' V' deg' (q ^ f)} (φ : Hom (D.restrict ι hιc f hf) D')
@@ -365,8 +375,8 @@ theorem Hom.toInd_comp_restrict {V₀ : Type*} [AddCommGroup V₀] [Module E V�
   ext v w
   simp [g.map_r_apply]
 
-/-- Naturality of the inverse of Frobenius reciprocity in the parameter for `W'`: composing with
-the induction of `ψ : D₁' → D₂'` corresponds to composing with `ψ`. -/
+/-- Naturality of the inverse of Frobenius reciprocity in the parameter for {lean}`W'`: composing
+with the induction of $`\psi : D_1' \to D_2'` corresponds to composing with {lean}`ψ`. -/
 theorem Hom.ofInd_comp {D : WeilDeligneParameter E W V deg q}
     {D₁' : WeilDeligneParameter E W' V' deg' (q ^ f)}
     {D₂' : WeilDeligneParameter E W' V'' deg' (q ^ f)} (ψ : Hom D₁' D₂')
@@ -375,8 +385,8 @@ theorem Hom.ofInd_comp {D : WeilDeligneParameter E W V deg q}
   ext v
   simp
 
-/-- Naturality of the inverse of Frobenius reciprocity in the parameter for `W`: precomposing
-with `g : D₀ → D` corresponds to precomposing with the restriction of `g`. -/
+/-- Naturality of the inverse of Frobenius reciprocity in the parameter for {lean}`W`: precomposing
+with $`g : D_0 \to D` corresponds to precomposing with the restriction of {lean}`g`. -/
 theorem Hom.ofInd_comp_restrict {V₀ : Type*} [AddCommGroup V₀] [Module E V₀]
     {D₀ : WeilDeligneParameter E W V₀ deg q} {D : WeilDeligneParameter E W V deg q}
     {D' : WeilDeligneParameter E W' V' deg' (q ^ f)} (Ψ : Hom D (D'.ind ι f hf hq hι))

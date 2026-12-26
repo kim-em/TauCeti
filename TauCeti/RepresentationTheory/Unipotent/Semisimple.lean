@@ -11,33 +11,36 @@ public import TauCeti.RepresentationTheory.Unipotent.PowerOrder
 import TauCeti.GroupTheory.PGroup.Basic
 import TauCeti.RepresentationTheory.Invariants
 import TauCeti.RepresentationTheory.Subrepresentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Semisimple representations of `p`-groups in characteristic `p` are trivial
+# Semisimple representations of $`p`-groups in characteristic $`p` are trivial
 
-Let `k` be a field of exponential characteristic `p` and `ρ` a finite-dimensional representation of
-a group `G` over `k` in which every element acts with `p`-power order, for instance any
-representation of a `p`-group. A nonzero such representation fixes a nonzero vector
-(`Representation.exists_common_fixed_vector_of_forall_pow_expChar_pow_eq_one`). Hence:
+Let $`k` be a field of exponential characteristic $`p` and $`\rho` a finite-dimensional
+representation of a group $`G` over $`k` in which every element acts with $`p`-power order, for
+instance any representation of a $`p`-group. A nonzero such representation fixes a nonzero vector
+({name}`Representation.exists_common_fixed_vector_of_forall_pow_expChar_pow_eq_one`). Hence:
 
-* every irreducible subrepresentation of `V` lies in the invariants `V^G`
-  (`Subrepresentation.toSubmodule_le_invariants_of_forall_pow_expChar_pow_eq_one`);
+* every irreducible subrepresentation of $`V` lies in the invariants $`V^G`
+  ({forward}`Subrepresentation.toSubmodule_le_invariants_of_forall_pow_expChar_pow_eq_one`);
 * every nonzero invariant vector lies in an irreducible subrepresentation
-  (`Representation.exists_isIrreducible_mem_of_mem_invariants`), so `V^G` is the sum of the
-  irreducible subrepresentations of `V`, its socle;
+  ({name}`Representation.exists_isIrreducible_mem_of_mem_invariants`), so $`V^G` is the sum of the
+  irreducible subrepresentations of $`V`, its socle;
 * a semisimple such representation is trivial
-  (`Representation.IsSemisimpleRepresentation.eq_trivial_of_forall_pow_expChar_pow_eq_one`): an
-  invariant complement of `V^G` would be a nonzero representation without nonzero invariant
+  ({forward}`Representation.IsSemisimpleRepresentation.eq_trivial_of_forall_pow_expChar_pow_eq_one`):
+  an invariant complement of $`V^G` would be a nonzero representation without nonzero invariant
   vectors.
 
-Each result is then specialized to a `p`-group, where every element acts with `p`-power order.
+Each result is then specialized to a $`p`-group, where every element acts with $`p`-power order.
 
 ## Main results
 
-* `Subrepresentation.toSubmodule_le_invariants_of_forall_pow_expChar_pow_eq_one`
-* `Subrepresentation.toSubmodule_le_invariants_of_isPGroup`
-* `Representation.IsSemisimpleRepresentation.eq_trivial_of_forall_pow_expChar_pow_eq_one`
-* `Representation.IsSemisimpleRepresentation.eq_trivial_of_isPGroup`
+* {forward}`Subrepresentation.toSubmodule_le_invariants_of_forall_pow_expChar_pow_eq_one`
+* {forward}`Subrepresentation.toSubmodule_le_invariants_of_isPGroup`
+* {forward}`Representation.IsSemisimpleRepresentation.eq_trivial_of_forall_pow_expChar_pow_eq_one`
+* {forward}`Representation.IsSemisimpleRepresentation.eq_trivial_of_isPGroup`
 -/
 
 public section
@@ -53,9 +56,9 @@ variable {k : Type u} {G : Type v} {V : Type w} [Field k] [Group G] [AddCommGrou
 
 variable [ExpChar k p] [FiniteDimensional k V]
 
-/-- **Irreducible subrepresentations lie in the invariants when every element acts with `p`-power
-order.** In exponential characteristic `p`, an irreducible subrepresentation of such a
-finite-dimensional representation is trivial, so it lies in `V^G`. -/
+/-- *Irreducible subrepresentations lie in the invariants when every element acts with
+{lean}`p`-power order.* In exponential characteristic {lean}`p`, an irreducible subrepresentation of
+such a finite-dimensional representation is trivial, so it lies in $`V^G`. -/
 theorem toSubmodule_le_invariants_of_forall_pow_expChar_pow_eq_one
     (hρ : ∀ g : G, ∃ n : ℕ, ρ g ^ p ^ n = 1) (U : Subrepresentation ρ)
     (hU : U.toRepresentation.IsIrreducible) : U.toSubmodule ≤ ρ.invariants := by
@@ -65,10 +68,10 @@ theorem toSubmodule_le_invariants_of_forall_pow_expChar_pow_eq_one
       fun g ↦ (hρ g).imp fun _ ↦ U.toRepresentation_pow_eq_one, Representation.trivial_apply]
   exact Subrepresentation.toRepresentation_apply_coe.1 h
 
-/-- **Irreducible subrepresentations of a `p`-group lie in the invariants.** The specialization of
-`Subrepresentation.toSubmodule_le_invariants_of_forall_pow_expChar_pow_eq_one` to a
-`p`-group: in exponential characteristic `p`, an irreducible subrepresentation of a
-finite-dimensional representation of a `p`-group is trivial, so it lies in `V^G`. -/
+/-- *Irreducible subrepresentations of a {lean}`p`-group lie in the invariants.* The specialization
+of {name}`Subrepresentation.toSubmodule_le_invariants_of_forall_pow_expChar_pow_eq_one` to a
+{lean}`p`-group: in exponential characteristic {lean}`p`, an irreducible subrepresentation of a
+finite-dimensional representation of a {lean}`p`-group is trivial, so it lies in $`V^G`. -/
 theorem toSubmodule_le_invariants_of_isPGroup (hG : IsPGroup p G)
     (U : Subrepresentation ρ) (hU : U.toRepresentation.IsIrreducible) :
     U.toSubmodule ≤ ρ.invariants :=
@@ -86,10 +89,10 @@ variable {k : Type u} {G : Type v} {V : Type w} [Field k] [Group G] [AddCommGrou
 
 variable [ExpChar k p] [FiniteDimensional k V]
 
-/-- **Semisimple representations in which every element acts with `p`-power order are trivial.**
-In exponential characteristic `p`, such a semisimple finite-dimensional representation is trivial:
-an invariant complement of `V^G` would be a nonzero representation without nonzero invariant
-vectors. -/
+/-- *Semisimple representations in which every element acts with {lean}`p`-power order are trivial.*
+In exponential characteristic {lean}`p`, such a semisimple finite-dimensional representation is
+trivial: an invariant complement of $`V^G` would be a nonzero representation without nonzero
+invariant vectors. -/
 theorem IsSemisimpleRepresentation.eq_trivial_of_forall_pow_expChar_pow_eq_one
     (h : ρ.IsSemisimpleRepresentation) (hρ : ∀ g : G, ∃ n : ℕ, ρ g ^ p ^ n = 1) :
     ρ = trivial k G V := by
@@ -109,11 +112,11 @@ theorem IsSemisimpleRepresentation.eq_trivial_of_forall_pow_expChar_pow_eq_one
   have htop := hC.sup_eq_top
   rwa [hCbot, sup_bot_eq, invariantsSubrepresentation_eq_top_iff] at htop
 
-/-- **Semisimple representations of `p`-groups in characteristic `p` are trivial.** The
+/-- *Semisimple representations of {lean}`p`-groups in characteristic {lean}`p` are trivial.* The
 specialization of
-`Representation.IsSemisimpleRepresentation.eq_trivial_of_forall_pow_expChar_pow_eq_one` to a
-`p`-group: in exponential characteristic `p`, a semisimple finite-dimensional representation of
-a `p`-group is trivial. -/
+{name}`Representation.IsSemisimpleRepresentation.eq_trivial_of_forall_pow_expChar_pow_eq_one` to a
+{lean}`p`-group: in exponential characteristic {lean}`p`, a semisimple finite-dimensional
+representation of a {lean}`p`-group is trivial. -/
 theorem IsSemisimpleRepresentation.eq_trivial_of_isPGroup (h : ρ.IsSemisimpleRepresentation)
     (hG : IsPGroup p G) : ρ = trivial k G V :=
   h.eq_trivial_of_forall_pow_expChar_pow_eq_one (hG.exists_pow_pow_eq_one_map ρ)

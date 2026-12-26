@@ -8,22 +8,25 @@ module
 public import TauCeti.RepresentationTheory.Graded.Complement
 public import TauCeti.RepresentationTheory.SymmetricAlgebra.Free
 
+set_option doc.verso true
+
 /-!
 # Homogeneous invariant coinvariant complements
 
-For a finite linear group whose order is invertible in the coefficient field, the Hilbert ideal
-in the symmetric algebra has a homogeneous invariant vector-space complement. Thus the
-coinvariant algebra can be realized inside the symmetric algebra, compatibly with degree and
-the group action. This complement is not asserted to be a subalgebra, nor to be canonical.
-For a faithful pseudoreflection group on `V`, such a complement in `Sym(V*)` has dimension `|G|`.
+For a finite linear group whose order is invertible in the coefficient field, the Hilbert ideal in
+the symmetric algebra has a homogeneous invariant vector-space complement. Thus the coinvariant
+algebra can be realized inside the symmetric algebra, compatibly with degree and the group action.
+This complement is not asserted to be a subalgebra, nor to be canonical. For a faithful
+pseudoreflection group on $`V`, such a complement in $`\operatorname{Sym}(V^*)` has dimension
+$`|G|`.
 
 These are coinvariant complements chosen by linear splitting and averaging; no inner product
 or differential-operator characterization of harmonic polynomials is used.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras*, Chapters 4–6, Chapter V, § 5.
-* J. E. Humphreys, *Reflection Groups and Coxeter Groups*, Chapter 3.
+* N. Bourbaki, _Lie Groups and Lie Algebras_, Chapters 4–6, Chapter V, § 5.
+* J. E. Humphreys, _Reflection Groups and Coxeter Groups_, Chapter 3.
 -/
 
 public section
@@ -63,8 +66,8 @@ theorem exists_isCompl_symmetricAlgebraHilbertIdeal_isHomogeneous
     RingHom.coe_coe, symmetricAlgebra_apply]
     using hle hf
 
-/-- For a faithful pseudoreflection group of order invertible in the field, there is a
-homogeneous invariant complement to the Hilbert ideal of `Sym(V*)`, of dimension `|G|`. -/
+/-- For a faithful pseudoreflection group of order invertible in the field, there is a homogeneous
+invariant complement to the Hilbert ideal of $`\operatorname{Sym}(V^*)`, of dimension $`|G|`. -/
 theorem exists_coinvariant_complement_dual_of_pseudoreflectionSubgroup_eq_top
     [FiniteDimensional k M] (ρ : Representation k G M)
     (hG : ρ.pseudoreflectionSubgroup = ⊤) (hρ : Function.Injective ρ) :

@@ -9,50 +9,57 @@ public import Mathlib.RepresentationTheory.Coinvariants
 public import Mathlib.RingTheory.HopfAlgebra.Convolution
 public import Mathlib.RingTheory.HopfAlgebra.MonoidAlgebra
 import TauCeti.RepresentationTheory.OfMulAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor coinvariants with a retract of the regular representation
 
-Let `τ` and `ρ` be representations of a group `G` on `k`-modules `V` and `W`. The coinvariants
-`(V ⊗ W)_G` are the balanced tensor product `V ⊗_{k[G]} W`, with `V` made a right `k[G]`-module
-by `v · g = τ(g⁻¹) v`: the coinvariant kernel of `τ ⊗ ρ` is spanned by the balancing relations
-`τ(g⁻¹) v ⊗ w - v ⊗ ρ(g) w` (`Representation.coinvariantsKer_tprod_eq_span`).
+Let $`\tau` and $`\rho` be representations of a group $`G` on $`k`-modules $`V` and $`W`. The
+coinvariants $`(V \otimes W)_G` are the balanced tensor product $`V \otimes_{k[G]} W`, with $`V`
+made a right $`k[G]`-module by $`v \cdot g = \tau(g^{-1}) v`: the coinvariant kernel of
+$`\tau \otimes \rho` is spanned by the balancing relations
+$`\tau(g^{-1}) v \otimes w - v \otimes \rho(g) w`
+({forward}`Representation.coinvariantsKer_tprod_eq_span`).
 
-For the regular representation Mathlib identifies `(V ⊗ k[G])_G` with `V`
-(`Representation.coinvariantsTprodLeftRegularLEquiv`), sending the class of `v ⊗ x` to the action
-on `v` of the antipode `S(x)` of `x`, the linear extension of `g ↦ g⁻¹`
-(`Representation.ofCoinvariantsTprodLeftRegular_mk_tmul`). This file extends the identification
-to a retract of the regular representation: a representation `ρ` with intertwining maps
-`i : ρ → k[G]` and `p : k[G] → ρ` such that `p ∘ i = id`, that is, a direct summand of `k[G]`.
-The contraction `v ⊗ w ↦ S(i w) · v` then has kernel exactly the coinvariant kernel of `τ ⊗ ρ`
-(`Representation.IntertwiningMap.ker_tprodContraction`), so it identifies `V ⊗_{k[G]} W` with its
-image, and that image is the image of the action of `S(e)` on `V` for the idempotent
-`e = i (p 1)` of `k[G]` (`Representation.IntertwiningMap.range_tprodContraction`).
+For the regular representation Mathlib identifies $`(V \otimes k[G])_G` with $`V`
+({name}`Representation.coinvariantsTprodLeftRegularLEquiv`), sending the class of $`v \otimes x` to
+the action on $`v` of the antipode $`S(x)` of $`x`, the linear extension of $`g \mapsto g^{-1}`
+({forward}`Representation.ofCoinvariantsTprodLeftRegular_mk_tmul`). This file extends the
+identification to a retract of the regular representation: a representation $`\rho` with
+intertwining maps $`i : \rho \to k[G]` and $`p : k[G] \to \rho` such that $`p \circ i = id`, that
+is, a direct summand of $`k[G]`. The contraction $`v \otimes w \mapsto S(i w) \cdot v` then has
+kernel exactly the coinvariant kernel of $`\tau \otimes \rho`
+({forward}`Representation.IntertwiningMap.ker_tprodContraction`), so it identifies
+$`V \otimes_{k[G]} W` with its image, and that image is the image of the action of $`S(e)` on $`V`
+for the idempotent $`e = i(p(1))` of $`k[G]`
+({forward}`Representation.IntertwiningMap.range_tprodContraction`).
 
-This is the module-theoretic fact `V ⊗_A Ae ≅ V e` for an idempotent `e` of an algebra `A`,
-stated for group algebras in the language of representations. Over `ℂ` it identifies a balanced
-tensor product of a tensor power with a Specht module with a Schur functor.
+This is the module-theoretic fact $`V \otimes_A Ae \cong V e` for an idempotent $`e` of an algebra
+$`A`, stated for group algebras in the language of representations. Over $`\mathbb{C}` it identifies
+a balanced tensor product of a tensor power with a Specht module with a Schur functor.
 
 ## Main definitions
 
-* `Representation.IntertwiningMap.tprodContraction`: the contraction `V ⊗ W → V`,
-  `v ⊗ w ↦ S(i w) · v`, of an intertwining map `i : ρ → k[G]`.
+* {forward}`Representation.IntertwiningMap.tprodContraction`: the contraction $`V \otimes W \to V`,
+  $`v \otimes w \mapsto S(i w) \cdot v`, of an intertwining map $`i : \rho \to k[G]`.
 
 ## Main results
 
-* `Representation.coinvariantsKer_tprod_eq_span`: the coinvariant kernel of a tensor product
-  is spanned by the balancing relations.
-* `Representation.IntertwiningMap.coinvariantsKer_le_ker_tprodContraction`: the contraction
+* {forward}`Representation.coinvariantsKer_tprod_eq_span`: the coinvariant kernel of a tensor
+  product is spanned by the balancing relations.
+* {forward}`Representation.IntertwiningMap.coinvariantsKer_le_ker_tprodContraction`: the contraction
   vanishes on the coinvariant kernel.
-* `Representation.IntertwiningMap.ker_tprodContraction` and
-  `Representation.IntertwiningMap.range_tprodContraction`: for a retract of the regular
+* {forward}`Representation.IntertwiningMap.ker_tprodContraction` and
+  {forward}`Representation.IntertwiningMap.range_tprodContraction`: for a retract of the regular
   representation, the kernel of the contraction is the coinvariant kernel and its image is the
-  image of `S(e)`.
+  image of $`S(e)`.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, Springer, 1982, Chapter III, for the coinvariants
-  `(V ⊗ W)_G` as the tensor product over the group algebra.
+* K. S. Brown, _Cohomology of Groups_, Springer, 1982, Chapter III, for the coinvariants
+  $`(V \otimes W)_G` as the tensor product over the group algebra.
 -/
 
 public section
@@ -64,9 +71,9 @@ namespace Representation
 variable {k G V W : Type*} [CommRing k] [Group G] [AddCommGroup V] [Module k V]
   [AddCommGroup W] [Module k W]
 
-/-- **The coinvariant kernel of a tensor product is spanned by the balancing relations**
-`τ(g⁻¹) v ⊗ w - v ⊗ ρ(g) w`, those of the balanced tensor product `V ⊗_{k[G]} W` for the right
-action `v · g = τ(g⁻¹) v`. -/
+/-- *The coinvariant kernel of a tensor product is spanned by the balancing relations*
+$`\tau(g^{-1}) v \otimes w - v \otimes \rho(g) w`, those of the balanced tensor product
+$`V \otimes_{k[G]} W` for the right action $`v \cdot g = \tau(g^{-1}) v`. -/
 theorem coinvariantsKer_tprod_eq_span (τ : Representation k G V) (ρ : Representation k G W) :
     Coinvariants.ker (τ.tprod ρ) = Submodule.span k {x | ∃ (v : V) (w : W) (g : G),
       x = τ g⁻¹ v ⊗ₜ w - v ⊗ₜ ρ g w} := by
@@ -81,8 +88,8 @@ theorem coinvariantsKer_tprod_eq_span (τ : Representation k G V) (ρ : Represen
   · rintro _ ⟨v, w, g, rfl⟩
     exact Coinvariants.mem_ker_of_eq g⁻¹ (v ⊗ₜ ρ g w) _ (by simp)
 
-/-- The identification `(V ⊗ k[G])_G ≅ V` sends the class of `v ⊗ x` to the action of the
-antipode of `x` on `v`. -/
+/-- The identification $`(V \otimes k[G])_G \cong V` sends the class of $`v \otimes x` to the action
+of the antipode of {lean}`x` on {lean}`v`. -/
 @[simp]
 theorem ofCoinvariantsTprodLeftRegular_mk_tmul (τ : Representation k G V) (v : V)
     (x : MonoidAlgebra k G) :
@@ -99,34 +106,36 @@ variable {τ : Representation k G V} {ρ : Representation k G W}
 
 variable (i : ρ.IntertwiningMap (leftRegular k G))
 
-/-- **The contraction of `V ⊗ W` along an intertwining map `i : W → k[G]`**: the map
-`v ⊗ w ↦ S(i w) · v` to `V`, where `S` is the antipode of `k[G]`. It factors through the
-coinvariants `(V ⊗ W)_G` as the map induced by `i` to `(V ⊗ k[G])_G`, followed by the
-identification of the latter with `V`. -/
+/-- *The contraction of $`V \otimes W` along an intertwining map $`i : W \to k[G]`*: the map
+$`v \otimes w \mapsto S(i w) \cdot v` to {lean}`V`, where $`S` is the antipode of $`k[G]`. It
+factors through the coinvariants $`(V \otimes W)_G` as the map induced by {lean}`i` to
+$`(V \otimes k[G])_G`, followed by the identification of the latter with {lean}`V`. -/
 noncomputable def tprodContraction (τ : Representation k G V) : V ⊗[k] W →ₗ[k] V :=
   ofCoinvariantsTprodLeftRegular τ ∘ₗ
     Coinvariants.map (τ.tprod ρ) (τ.tprod (leftRegular k G)) (i.lTensor τ) ∘ₗ Coinvariants.mk _
 
-/-- The contraction as the composite of the coinvariant projection, the map induced by `i` and
-the identification `(V ⊗ k[G])_G ≅ V`. -/
+/-- The contraction as the composite of the coinvariant projection, the map induced by {lean}`i` and
+the identification $`(V \otimes k[G])_G \cong V`. -/
 theorem tprodContraction_def (τ : Representation k G V) :
     i.tprodContraction τ = ofCoinvariantsTprodLeftRegular τ ∘ₗ
       Coinvariants.map (τ.tprod ρ) (τ.tprod (leftRegular k G)) (i.lTensor τ) ∘ₗ
         Coinvariants.mk _ :=
   (rfl)
 
-/-- The contraction vanishes on the coinvariant kernel: it factors through `(V ⊗ W)_G`. -/
+/-- The contraction vanishes on the coinvariant kernel: it factors through $`(V \otimes W)_G`. -/
 theorem coinvariantsKer_le_ker_tprodContraction (τ : Representation k G V) :
     Coinvariants.ker (τ.tprod ρ) ≤ LinearMap.ker (i.tprodContraction τ) := by
   rw [tprodContraction_def, ← LinearMap.comp_assoc]
   exact (Submodule.ker_mkQ _).ge.trans (LinearMap.ker_le_ker_comp _ _)
 
-/-- The contraction is `G`-invariant: it is unchanged by the action of `τ ⊗ ρ`. -/
+/-- The contraction is {lean}`G`-invariant: it is unchanged by the action of $`\tau \otimes \rho`.
+-/
 theorem tprodContraction_tprod_apply (τ : Representation k G V) (g : G) (x : V ⊗[k] W) :
     i.tprodContraction τ (τ.tprod ρ g x) = i.tprodContraction τ x := by
   simp only [tprodContraction_def, LinearMap.comp_apply, Coinvariants.mk_self_apply]
 
-/-- The contraction sends `v ⊗ w` to the action of the antipode of `i w` on `v`. -/
+/-- The contraction sends $`v \otimes w` to the action of the antipode of {lean}`i w` on {lean}`v`.
+-/
 @[simp]
 theorem tprodContraction_tmul (v : V) (w : W) :
     i.tprodContraction τ (v ⊗ₜ w) = τ.asAlgebraHom (HopfAlgebra.antipode k (i w)) v := by
@@ -134,8 +143,8 @@ theorem tprodContraction_tmul (v : V) (w : W) :
 
 variable {i} {p : (leftRegular k G).IntertwiningMap ρ}
 
-/-- **For a retract of the regular representation, the kernel of the contraction is the
-coinvariant kernel**: the contraction identifies `(V ⊗ W)_G` with its image. -/
+/-- *For a retract of the regular representation, the kernel of the contraction is the
+coinvariant kernel*: the contraction identifies $`(V \otimes W)_G` with its image. -/
 theorem ker_tprodContraction (h : p.comp i = .id ρ) :
     LinearMap.ker (i.tprodContraction τ) = Coinvariants.ker (τ.tprod ρ) := by
   have hpi (w : W) : p (i w) = w := DFunLike.congr_fun h w
@@ -153,8 +162,8 @@ theorem ker_tprodContraction (h : p.comp i = .id ρ) :
   · rw [LinearMap.ker_eq_bot]
     exact (coinvariantsTprodLeftRegularLEquiv τ).injective.comp hinj
 
-/-- **For a retract of the regular representation, the image of the contraction is the image of
-the antipode of the idempotent** `e = i (p 1)` acting on `V`. -/
+/-- *For a retract of the regular representation, the image of the contraction is the image of
+the antipode of the idempotent* $`e = i(p(1))` acting on {lean}`V`. -/
 theorem range_tprodContraction (h : p.comp i = .id ρ) :
     LinearMap.range (i.tprodContraction τ) = LinearMap.range
       (τ.asAlgebraHom (HopfAlgebra.antipode k (i (p (MonoidAlgebra.single 1 1))))) := by

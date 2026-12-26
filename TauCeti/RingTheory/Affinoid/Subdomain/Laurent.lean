@@ -12,63 +12,71 @@ public import TauCeti.RingTheory.Affinoid.Subdomain.Basic
 import TauCeti.RingTheory.Affinoid.QuotientNorm
 
 import TauCeti.RingTheory.Affinoid.Restricted.PointNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Laurent domains of affinoid algebras
 
-Let `A` be an affinoid algebra over a complete nonarchimedean field `K`, and let
-`f = (f₁, …, f_r)` and `g = (g₁, …, g_s)` be families in `A`. The Laurent domain
+Let $`A` be an affinoid algebra over a complete nonarchimedean field $`K`, and let
+$`f = (f_1, \ldots, f_r)` and $`g = (g_1, \ldots, g_s)` be families in $`A`. The Laurent domain
 
-`L(f, g⁻¹) = {x ∈ Sp A : |fᵢ(x)| ≤ 1 and |gⱼ(x)| ≥ 1 for all i, j}`
+$`L(f, g^{-1}) = \{x \in \operatorname{Sp} A : |f_i(x)| \le 1 \text{ and } |g_j(x)| \ge 1 \text{ for all } i, j\}`
 
-is a set of classical points, that is, of maximal ideals of `A`. This file proves the universal
-property of the Laurent fraction algebra `A⟨f, g⁻¹⟩ = A⟨X, Y⟩ ⧸ (Xᵢ - fᵢ, gⱼ Yⱼ - 1)` in terms of
-classical points: for an affinoid algebra `B` with a complete ultrametric algebra norm, a
-`K`-algebra map `φ : A → B` factors through `A⟨f, g⁻¹⟩` if and only if the induced map
-`Sp B → Sp A` takes values in `L(f, g⁻¹)`, and the factorisation is then unique. In particular
-every classical point of `A⟨f, g⁻¹⟩` lies over a point of `L(f, g⁻¹)`. The structure map
-represents this set as an affinoid subdomain (`LaurentFraction.isAffinoidSubdomainMap`), with
-no norm or topology required on the test algebras in that universal property. This file also
+is a set of classical points, that is, of maximal ideals of $`A`. This file proves the universal
+property of the Laurent fraction algebra
+$`A\langle f, g^{-1}\rangle = A\langle X, Y\rangle / (X_i - f_i, g_j Y_j - 1)` in terms of classical
+points: for an affinoid algebra $`B` with a complete ultrametric algebra norm, a $`K`-algebra map
+$`\varphi : A \to B` factors through $`A\langle f, g^{-1}\rangle` if and only if the induced map
+$`\operatorname{Sp} B \to \operatorname{Sp} A` takes values in $`L(f, g^{-1})`, and the
+factorisation is then unique. In particular every classical point of $`A\langle f, g^{-1}\rangle`
+lies over a point of $`L(f, g^{-1})`. The structure map represents this set as an affinoid subdomain
+({forward (full := TauCeti.LaurentFraction.isAffinoidSubdomainMap)}`LaurentFraction.isAffinoidSubdomainMap`),
+with no norm or topology required on the test algebras in that universal property. This file also
 handles intersections of Laurent domains and iterated Laurent presentations.
 
-The universal property is the point-free one of `TauCeti.LaurentFraction.existsUnique_algHom`
-(each `φ fᵢ` is power-bounded, each `φ gⱼ` is a unit with power-bounded inverse), translated by
-the pointwise descriptions of power-bounded elements
-(`TauCeti.IsAffinoidAlgebra.isPowerBounded_iff_forall_pointNorm_le_one`) and of units with
-power-bounded inverse (`TauCeti.IsAffinoidAlgebra.isUnit_and_isPowerBounded_inverse_iff`) in `B`.
+The universal property is the point-free one of {name}`TauCeti.LaurentFraction.existsUnique_algHom`
+(each $`\varphi f_i` is power-bounded, each $`\varphi g_j` is a unit with power-bounded inverse),
+translated by the pointwise descriptions of power-bounded elements
+({name}`TauCeti.IsAffinoidAlgebra.isPowerBounded_iff_forall_pointNorm_le_one`) and of units with
+power-bounded inverse ({name}`TauCeti.IsAffinoidAlgebra.isUnit_and_isPowerBounded_inverse_iff`) in
+$`B`.
 
 ## Main definitions
 
-* `TauCeti.laurentDomain K f g`: the Laurent domain `L(f, g⁻¹) ⊆ Sp A`.
+* {forward}`TauCeti.laurentDomain` applied to $`K`, $`f` and $`g`: the Laurent domain
+  $`L(f, g^{-1}) \subseteq \operatorname{Sp} A`.
 
 ## Main results
 
-* `TauCeti.laurentDomain_smul_one_sub_eq_basicOpen`: the clopen Zariski domain `D(e)` of an
-  idempotent `e` is a Weierstrass domain.
-* `TauCeti.laurentDomain_append`: concatenating two families of Laurent inequalities gives
+* {forward}`TauCeti.laurentDomain_smul_one_sub_eq_basicOpen`: the clopen Zariski domain $`D(e)` of
+  an idempotent $`e` is a Weierstrass domain.
+* {forward}`TauCeti.laurentDomain_append`: concatenating two families of Laurent inequalities gives
   the intersection of their Laurent domains.
-* `TauCeti.IsAffinoidSubdomainMap.image_laurentDomain`: under a map representing the first
+* {forward}`TauCeti.IsAffinoidSubdomainMap.image_laurentDomain`: under a map representing the first
   Laurent domain, the image of the second Laurent domain is the concatenated Laurent domain.
-* `TauCeti.IsAffinoidAlgebra.range_maximalSpectrumComap_subset_laurentDomain_iff`: `Sp B → Sp A`
-  lands in `L(f, g⁻¹)` if and only if every `φ fᵢ` is power-bounded and every `φ gⱼ` is a unit
-  with power-bounded inverse.
-* `TauCeti.LaurentFraction.existsUnique_algHom_iff_range_subset`: the universal property of
-  `A⟨f, g⁻¹⟩` in terms of classical points.
-* `TauCeti.LaurentFraction.pointNorm_algebraMap_le_one` and
-  `TauCeti.LaurentFraction.one_le_pointNorm_algebraMap`: `|fᵢ| ≤ 1` and `|gⱼ| ≥ 1` at every
-  classical point of `A⟨f, g⁻¹⟩`.
-* `TauCeti.LaurentFraction.isAffinoidSubdomainMap`: the Laurent fraction algebra represents
+* {forward}`TauCeti.IsAffinoidAlgebra.range_maximalSpectrumComap_subset_laurentDomain_iff`:
+  $`\operatorname{Sp} B \to \operatorname{Sp} A` lands in $`L(f, g^{-1})` if and only if every
+  $`\varphi f_i` is power-bounded and every $`\varphi g_j` is a unit with power-bounded inverse.
+* {forward}`TauCeti.LaurentFraction.existsUnique_algHom_iff_range_subset`: the universal property of
+  $`A\langle f, g^{-1}\rangle` in terms of classical points.
+* {forward}`TauCeti.LaurentFraction.pointNorm_algebraMap_le_one` and
+  {forward}`TauCeti.LaurentFraction.one_le_pointNorm_algebraMap`: $`|f_i| \le 1` and $`|g_j| \ge 1`
+  at every classical point of $`A\langle f, g^{-1}\rangle`.
+* {forward}`TauCeti.LaurentFraction.isAffinoidSubdomainMap`: the Laurent fraction algebra represents
   the Laurent domain as an affinoid subdomain, including empty domains and nonreduced algebras.
-* `TauCeti.LaurentFraction.isAffinoidSubdomainMap_iterate`: successively imposing Laurent
+* {forward}`TauCeti.LaurentFraction.isAffinoidSubdomainMap_iterate`: successively imposing Laurent
   inequalities represents the concatenated Laurent domain via the composite structure map.
-* `TauCeti.LaurentFraction.maximalSpectrumComap_mem_laurentDomain`: the map
-  `Sp A⟨f, g⁻¹⟩ → Sp A` takes values in `L(f, g⁻¹)`.
-* `TauCeti.IsAffinoidSubdomainMap.surjective_restrictedLift`: the coordinate ring of the
-  Weierstrass domain `{|fᵢ| ≤ 1}` is generated over `A` by the images of the `fᵢ`.
+* {forward}`TauCeti.LaurentFraction.maximalSpectrumComap_mem_laurentDomain`: the map
+  $`\operatorname{Sp} A\langle f, g^{-1}\rangle \to \operatorname{Sp} A` takes values in
+  $`L(f, g^{-1})`.
+* {forward}`TauCeti.IsAffinoidSubdomainMap.surjective_restrictedLift`: the coordinate ring of the
+  Weierstrass domain $`\{|f_i| \le 1\}` is generated over $`A` by the images of the $`f_i`.
 
 ## References
 
-* [Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*][bosch-guntzer-remmert], §§7.2.2 and
+* {cite "bosch-guntzer-remmert"}[Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_], §§7.2.2 and
   7.2.3.
 -/
 
@@ -85,10 +93,12 @@ section LaurentDomain
 variable {A : Type*} [CommRing A] [Algebra K A] {r s : ℕ}
 
 variable (K) in
-/-- **The Laurent domain** `L(f, g⁻¹) = {x ∈ Sp A : |fᵢ(x)| ≤ 1, |gⱼ(x)| ≥ 1 for all i, j}` of
-classical points of `A`, with absolute values computed by `TauCeti.pointNorm`. When `A` is affinoid,
-maps factoring through the Laurent fraction algebra `A⟨f, g⁻¹⟩` are exactly those whose classical
-points land in it (`TauCeti.LaurentFraction.existsUnique_algHom_iff_range_subset`). -/
+/-- *The Laurent domain*
+$`L(f, g^{-1}) = \{x \in \operatorname{Sp} A : |f_i(x)| \le 1, |g_j(x)| \ge 1 \text{ for all } i, j\}`
+of classical points of {lean}`A`, with absolute values computed by {name}`TauCeti.pointNorm`. When
+{lean}`A` is affinoid, maps factoring through the Laurent fraction algebra
+$`A\langle f, g^{-1}\rangle` are exactly those whose classical points land in it
+({forward}`TauCeti.LaurentFraction.existsUnique_algHom_iff_range_subset`). -/
 def laurentDomain (f : Fin r → A) (g : Fin s → A) : Set (MaximalSpectrum A) :=
   {x | (∀ i, pointNorm K x (f i) ≤ 1) ∧ ∀ j, 1 ≤ pointNorm K x (g j)}
 
@@ -108,8 +118,9 @@ theorem laurentDomain_append {r' s' : ℕ} (f : Fin r → A) (g : Fin s → A)
     Fin.append_left, Fin.append_right]
   tauto
 
-/-- **Clopen Zariski domains are Weierstrass domains.** For an idempotent `e` and `c ∈ K` with
-`1 < ‖c‖`, the Weierstrass domain `{x ∈ Sp A : |c (1 - e)(x)| ≤ 1}` is `D(e)`. -/
+/-- *Clopen Zariski domains are Weierstrass domains.* For an idempotent {lean}`e` and $`c \in K`
+with $`1 < \|c\|`, the Weierstrass domain $`\{x \in \operatorname{Sp} A : |c (1 - e)(x)| \le 1\}` is
+$`D(e)`. -/
 theorem laurentDomain_smul_one_sub_eq_basicOpen {e : A} (he : IsIdempotentElem e) {c : K}
     (hc : 1 < ‖c‖) :
     laurentDomain K ![c • (1 - e)] ![] = MaximalSpectrum.basicOpen e := by
@@ -140,10 +151,11 @@ namespace IsAffinoidAlgebra
 variable {A : Type*} [CommRing A] [Algebra K A] {r s : ℕ}
   {B : Type*} [NormedCommRing B] [NormedAlgebra K B] [IsUltrametricDist B] [CompleteSpace B]
 
-/-- **Maps landing in a Laurent domain.** For a `K`-algebra map `φ : A → B` into an affinoid
-algebra with a complete ultrametric algebra norm, the induced map `Sp B → Sp A` takes values in
-the Laurent domain `L(f, g⁻¹)` if and only if every `φ fᵢ` is power-bounded and every `φ gⱼ` is a
-unit of `B` with power-bounded inverse. -/
+/-- *Maps landing in a Laurent domain.* For a {lean}`K`-algebra map $`\varphi : A \to B` into an
+affinoid algebra with a complete ultrametric algebra norm, the induced map
+$`\operatorname{Sp} B \to \operatorname{Sp} A` takes values in the Laurent domain $`L(f, g^{-1})` if
+and only if every $`\varphi f_i` is power-bounded and every $`\varphi g_j` is a unit of {lean}`B`
+with power-bounded inverse. -/
 theorem range_maximalSpectrumComap_subset_laurentDomain_iff (hB : IsAffinoidAlgebra K B)
     (φ : A →ₐ[K] B) {f : Fin r → A} {g : Fin s → A} :
     Set.range (hB.maximalSpectrumComap φ) ⊆ laurentDomain K f g ↔
@@ -163,7 +175,7 @@ variable {A B : Type u} [CommRing A] [Algebra K A] [CommRing B] [Algebra K B]
 
 /-- The image of the Laurent domain defined by a second family is the Laurent domain defined
 by concatenating both families. This is a statement on classical points, with the first
-Laurent domain represented by `φ`. -/
+Laurent domain represented by {lean}`φ`. -/
 theorem image_laurentDomain (hφ : IsAffinoidSubdomainMap φ (laurentDomain K f g))
     (hA : IsAffinoidAlgebra K A) (f' : Fin r' → A) (g' : Fin s' → A) :
     hφ.isAffinoidAlgebra.maximalSpectrumComap φ ''
@@ -192,23 +204,27 @@ variable {A : Type*} [NormedCommRing A] [IsUltrametricDist A] [NormedAlgebra K A
   (hB : IsAffinoidAlgebra K B)
 
 include hA hB in
-/-- **The universal property of `A⟨f, g⁻¹⟩` in terms of classical points.** Let `A` and `B` be
-affinoid algebras with complete ultrametric algebra norms. A `K`-algebra map `φ : A → B` extends to
-a `K`-algebra map `A⟨f, g⁻¹⟩ → B` if and only if the induced map `Sp B → Sp A` takes values in the
-Laurent domain `L(f, g⁻¹)`, and the extension is then unique. -/
+/-- *The universal property of $`A\langle f, g^{-1}\rangle` in terms of classical points.* Let
+{lean}`A` and {lean}`B` be affinoid algebras with complete ultrametric algebra norms. A
+{lean}`K`-algebra map $`\varphi : A \to B` extends to a {lean}`K`-algebra map
+$`A\langle f, g^{-1}\rangle \to B` if and only if the induced map
+$`\operatorname{Sp} B \to \operatorname{Sp} A` takes values in the Laurent domain $`L(f, g^{-1})`,
+and the extension is then unique. -/
 theorem existsUnique_algHom_iff_range_subset (φ : A →ₐ[K] B) :
     (∃! ψ : LaurentFraction f g →ₐ[K] B, ∀ a, ψ (algebraMap A _ a) = φ a) ↔
       Set.range (hB.maximalSpectrumComap φ) ⊆ laurentDomain K f g := by
   rw [existsUnique_algHom hA hB, hB.range_maximalSpectrumComap_subset_laurentDomain_iff]
 
 include hA in
-/-- Each `fᵢ` has absolute value at most one at every classical point of `A⟨f, g⁻¹⟩`. -/
+/-- Each $`f_i` has absolute value at most one at every classical point of
+$`A\langle f, g^{-1}\rangle`. -/
 theorem pointNorm_algebraMap_le_one (x : MaximalSpectrum (LaurentFraction f g)) (i : Fin r) :
     pointNorm K x (algebraMap A (LaurentFraction f g) (f i)) ≤ 1 :=
   mk_X_castAdd (g := g) i ▸ hA.pointNorm_quotientMk_X_le_one x _
 
 include hA in
-/-- Each `gⱼ` has absolute value at least one at every classical point of `A⟨f, g⁻¹⟩`. -/
+/-- Each $`g_j` has absolute value at least one at every classical point of
+$`A\langle f, g^{-1}\rangle`. -/
 theorem one_le_pointNorm_algebraMap (x : MaximalSpectrum (LaurentFraction f g)) (j : Fin s) :
     1 ≤ pointNorm K x (algebraMap A (LaurentFraction f g) (g j)) := by
   -- `|gⱼ(x)| · |gⱼ⁻¹(x)| = 1` with `|gⱼ⁻¹(x)| ≤ 1`.
@@ -218,7 +234,8 @@ theorem one_le_pointNorm_algebraMap (x : MaximalSpectrum (LaurentFraction f g)) 
     (mk_X_natAdd (f := f) j ▸ hA.pointNorm_quotientMk_X_le_one x _))
 
 include hA in
-/-- Every classical point of `A⟨f, g⁻¹⟩` lies over a point of the Laurent domain `L(f, g⁻¹)`. -/
+/-- Every classical point of $`A\langle f, g^{-1}\rangle` lies over a point of the Laurent domain
+$`L(f, g^{-1})`. -/
 theorem maximalSpectrumComap_mem_laurentDomain (x : MaximalSpectrum (LaurentFraction f g)) :
     (isAffinoidAlgebra hA f g).maximalSpectrumComap (IsScalarTower.toAlgHom K A _) x ∈
       laurentDomain K f g := by
@@ -227,9 +244,9 @@ theorem maximalSpectrumComap_mem_laurentDomain (x : MaximalSpectrum (LaurentFrac
   exact ⟨pointNorm_algebraMap_le_one hA x, one_le_pointNorm_algebraMap hA x⟩
 
 include hA in
-/-- **Laurent domains are affinoid subdomains.** The structure map
-`A → A⟨f, g⁻¹⟩` represents `L(f, g⁻¹)` among all affinoid test algebras, without choosing
-norms on those test algebras. No unit-ideal condition on `f` and `g` is required. -/
+/-- *Laurent domains are affinoid subdomains.* The structure map $`A \to A\langle f, g^{-1}\rangle`
+represents $`L(f, g^{-1})` among all affinoid test algebras, without choosing norms on those test
+algebras. No unit-ideal condition on {lean}`f` and {lean}`g` is required. -/
 theorem isAffinoidSubdomainMap :
     IsAffinoidSubdomainMap (IsScalarTower.toAlgHom K A (LaurentFraction f g))
       (laurentDomain K f g) where
@@ -252,7 +269,7 @@ variable {A B : Type u} [CommRing A] [Algebra K A]
   {r s r' s' : ℕ} {f : Fin r → A} {g : Fin s → A} {φ : A →ₐ[K] B}
 
 /-- Successively imposing Laurent inequalities represents the concatenated Laurent domain,
-compatibly with the composite structure map from `A`. -/
+compatibly with the composite structure map from {lean}`A`. -/
 theorem isAffinoidSubdomainMap_iterate
     (hφ : IsAffinoidSubdomainMap φ (laurentDomain K f g)) (hA : IsAffinoidAlgebra K A)
     (f' : Fin r' → A) (g' : Fin s' → A) :
@@ -272,11 +289,14 @@ variable {A : Type u} [NormedCommRing A] [NormedAlgebra K A] [IsUltrametricDist 
   [CompleteSpace A] {W : Type u} [NormedCommRing W] [NormedAlgebra K W] [IsUltrametricDist W]
   [CompleteSpace W] {k : ℕ} {f : Fin k → A} {ι : A →ₐ[K] W}
 
-/-- **Weierstrass domains are generated by their defining functions.** Let `ι : A → W` represent
-the Weierstrass domain `{x ∈ Sp A : |f₁(x)|, …, |fₖ(x)| ≤ 1}`, for affinoid algebras `A` and `W`
-with complete ultrametric algebra norms. Then the extension `A⟨X₁, …, Xₖ⟩ → W` of `ι` sending
-`Xᵢ` to `ι fᵢ` is surjective: it is the quotient map onto the Weierstrass fraction algebra
-`A⟨f⟩ = A⟨X⟩ ⧸ (Xᵢ - fᵢ)` followed by the isomorphism `A⟨f⟩ ≃ W` (`algEquiv`). -/
+/-- *Weierstrass domains are generated by their defining functions.* Let $`\iota : A \to W`
+represent the Weierstrass domain
+$`\{x \in \operatorname{Sp} A : |f_1(x)|, \ldots, |f_k(x)| \le 1\}`, for affinoid algebras {lean}`A`
+and {lean}`W` with complete ultrametric algebra norms. Then the extension
+$`A\langle X_1, \ldots, X_k\rangle \to W` of {lean}`ι` sending $`X_i` to $`\iota f_i` is surjective:
+it is the quotient map onto the Weierstrass fraction algebra
+$`A\langle f\rangle = A\langle X\rangle / (X_i - f_i)` followed by the isomorphism
+$`A\langle f\rangle \simeq W` ({name}`algEquiv`). -/
 theorem surjective_restrictedLift (hA : IsAffinoidAlgebra K A)
     (h : IsAffinoidSubdomainMap ι (laurentDomain K f ![]))
     (hf : ∀ i, Huber.IsPowerBounded (ι (f i))) :

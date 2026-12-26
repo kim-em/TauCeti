@@ -10,52 +10,56 @@ public import TauCeti.LinearAlgebra.RootSystem.Coxeter.Element.ActsBy
 public import TauCeti.RepresentationTheory.SymmetricAlgebra.Weyl.Invariants
 public import TauCeti.RingTheory.Polynomial.Cyclotomic.Exponents
 import Mathlib.LinearAlgebra.Eigenspace.Charpoly
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular Weyl eigenvalues and coprime exponents
 
-Let `P` be a finite reduced crystallographic root system over a field `K` of characteristic zero,
-with a base `b`, and let `d k` be the degrees of a homogeneous basic invariant system of the Weyl
-group `W` acting on the polynomial functions `Sym(M*)`. Suppose that `w ∈ W` has a regular
-eigenvector `x` (one lying on no root hyperplane) whose eigenvalue `ζ` is a primitive `h`-th root
-of unity. Springer's calculation
-(`RootPairing.charpoly_weylGroupRootRep_of_isRegularWeight_of_smul_eq`) gives the characteristic
-polynomial of `w` acting on `M` as `∏ k, (X - ζ⁻¹ ^ (d k - 1))`.
+Let $`P` be a finite reduced crystallographic root system over a field $`K` of characteristic zero,
+with a base $`b`, and let $`d(k)` be the degrees of a homogeneous basic invariant system of the Weyl
+group $`W` acting on the polynomial functions $`\operatorname{Sym}(M^*)`. Suppose that $`w \in W`
+has a regular eigenvector $`x` (one lying on no root hyperplane) whose eigenvalue $`\zeta` is a
+primitive $`h`-th root of unity. Springer's calculation
+({name}`RootPairing.charpoly_weylGroupRootRep_of_isRegularWeight_of_smul_eq`) gives the
+characteristic polynomial of $`w` acting on $`M` as
+$`\prod_k \left(X - (\zeta^{-1})^{d(k) - 1}\right)`.
 
-The point of this file is that `w` acts on the simple roots by an integer matrix
-(`RootPairing.Base.exists_charpoly_weylGroupRootRep_eq_map`), so this characteristic polynomial
-is rational, and its roots are closed under Galois conjugation. Hence the primitive root `ζ⁻¹` in
-Springer's formula may be replaced by any primitive `h`-th root of unity `ξ`:
+The point of this file is that $`w` acts on the simple roots by an integer matrix
+({name}`RootPairing.Base.exists_charpoly_weylGroupRootRep_eq_map`), so this characteristic
+polynomial is rational, and its roots are closed under Galois conjugation. Hence the primitive root
+$`\zeta^{-1}` in Springer's formula may be replaced by any primitive $`h`-th root of unity $`\xi`:
 
-`charpoly w = ∏ k, (X - ξ ^ (d k - 1))`.
+$`\operatorname{charpoly}(w) = \prod_k \left(X - \xi^{d(k) - 1}\right)`.
 
-Over `ℂ`, taking `ξ = exp(2πi / h)` says that the eigenvalues of `w` are the numbers
-`exp(2πi (d k - 1) / h)`, with multiplicity. Since `ζ` itself is an eigenvalue, the cyclotomic
-argument `IsPrimitiveRoot.exists_eq_of_isRoot_of_map_eq_prod` also gives the **coprime exponent
-theorem**: if the exponents `d k - 1` are less than `h`, then every residue less than `h` and
-coprime to `h` is one of them.
+Over $`\mathbb{C}`, taking $`\xi = \exp(2\pi i / h)` says that the eigenvalues of $`w` are the
+numbers $`\exp(2\pi i (d(k) - 1) / h)`, with multiplicity. Since $`\zeta` itself is an eigenvalue,
+the cyclotomic argument {name}`IsPrimitiveRoot.exists_eq_of_isRoot_of_map_eq_prod` also gives the
+*coprime exponent theorem*: if the exponents $`d(k) - 1` are less than $`h`, then every residue less
+than $`h` and coprime to $`h` is one of them.
 
 These statements do not construct the regular eigenvector. For a Coxeter element of an
-irreducible root system, with `h` its order, that construction is the remaining input to the
-classical theorem that the eigenvalues of a Coxeter element are `exp(2πi eᵢ / h)` for the
-exponents `eᵢ = dᵢ - 1`, and that every integer coprime to `h` between `1` and `h - 1` is an
-exponent. Crystallographicity is essential: the noncrystallographic group `H₃` has Coxeter number
-`10` and exponents `1, 5, 9`, so the coprime residues `3` and `7` do not occur.
+irreducible root system, with $`h` its order, that construction is the remaining input to the
+classical theorem that the eigenvalues of a Coxeter element are $`\exp(2\pi i e_i / h)` for the
+exponents $`e_i = d_i - 1`, and that every integer coprime to $`h` between $`1` and $`h - 1` is an
+exponent. Crystallographicity is essential: the noncrystallographic group $`H_3` has Coxeter number
+$`10` and exponents $`1, 5, 9`, so the coprime residues $`3` and $`7` do not occur.
 
 ## Main results
 
-* `RootPairing.charpoly_weylGroupRootRep_of_isRegularWeight_of_isPrimitiveRoot`: at a regular
-  eigenvector with primitive `h`-th root eigenvalue, the characteristic polynomial of `w` is
-  `∏ k, (X - ξ ^ (d k - 1))` for every primitive `h`-th root of unity `ξ`.
-* `RootPairing.charpoly_weylGroupRootRep_eq_prod_exp`: over `ℂ`, the eigenvalues of `w` are
-  `exp(2πi (d k - 1) / h)`.
-* `RootPairing.exists_degree_sub_one_eq_of_isRegularWeight_of_isPrimitiveRoot`: the coprime
-  exponent theorem, for exponents less than `h`.
+* {forward}`RootPairing.charpoly_weylGroupRootRep_of_isRegularWeight_of_isPrimitiveRoot`: at a
+  regular eigenvector with primitive $`h`-th root eigenvalue, the characteristic polynomial of $`w`
+  is $`\prod_k \left(X - \xi^{d(k) - 1}\right)` for every primitive $`h`-th root of unity $`\xi`.
+* {forward}`RootPairing.charpoly_weylGroupRootRep_eq_prod_exp`: over $`\mathbb{C}`, the eigenvalues
+  of $`w` are $`\exp(2\pi i (d(k) - 1) / h)`.
+* {forward}`RootPairing.exists_degree_sub_one_eq_of_isRegularWeight_of_isPrimitiveRoot`: the coprime
+  exponent theorem, for exponents less than $`h`.
 
 ## References
 
-* J. E. Humphreys, *Reflection Groups and Coxeter Groups*, Cambridge (1990), §§3.17–3.20.
-* T. A. Springer, *Regular elements of finite reflection groups*, Invent. Math. **25** (1974),
+* J. E. Humphreys, _Reflection Groups and Coxeter Groups_, Cambridge (1990), §§3.17–3.20.
+* T. A. Springer, _Regular elements of finite reflection groups_, Invent. Math. *25* (1974),
   159–198, §4.
 -/
 
@@ -73,8 +77,8 @@ variable {ι K M N κ : Type*} [Field K] [CharZero K] [AddCommGroup M] [Module K
 
 omit [CharZero K] [FiniteDimensional K M] [Finite ι] [P.IsCrystallographic] [P.IsReduced]
   [P.IsRootSystem] in
-/-- If there is a root, a regular weight with `w • x = ζ • x` is an eigenvector of `w` for the
-eigenvalue `ζ`. -/
+/-- If there is a root, a regular weight with $`w \cdot x = \zeta \cdot x` is an eigenvector of
+{lean}`w` for the eigenvalue {lean}`ζ`. -/
 private lemma hasEigenvector_of_isRegularWeight [Nonempty ι] {w : P.weylGroup} {x : M} {ζ : K}
     (hx : P.IsRegularWeight x) (hw : w • x = ζ • x) :
     Module.End.HasEigenvector (P.weylGroupRootRep w) ζ x :=
@@ -82,8 +86,8 @@ private lemma hasEigenvector_of_isRegularWeight [Nonempty ι] {w : P.weylGroup} 
     ⟨Module.End.mem_eigenspace_iff.mpr ((P.weylGroupRootRep_apply w x).trans hw), hx.ne_zero⟩
 
 omit [FiniteDimensional K M] in
-/-- If a regular weight is an eigenvector of a Weyl-group element for a primitive `h`-th root of
-unity, then `h` is positive, unless there are no roots at all. -/
+/-- If a regular weight is an eigenvector of a Weyl-group element for a primitive {lean}`h`-th root
+of unity, then {lean}`h` is positive, unless there are no roots at all. -/
 private lemma pos_or_finrank_eq_zero (b : P.Base) {w : P.weylGroup} {x : M} {ζ : K} {h : ℕ}
     (hx : P.IsRegularWeight x) (hw : w • x = ζ • x) (hζ : IsPrimitiveRoot ζ h) :
     0 < h ∨ Module.finrank K M = 0 := by
@@ -104,7 +108,7 @@ private lemma pos_or_finrank_eq_zero (b : P.Base) {w : P.weylGroup} {x : M} {ζ 
 
 omit [P.IsRootSystem] in
 /-- On a zero-dimensional weight space, a basic invariant system is empty and the characteristic
-polynomial of every Weyl-group element is `1`, so it equals every product over the invariants. -/
+polynomial of every Weyl-group element is $`1`, so it equals every product over the invariants. -/
 private lemma charpoly_eq_prod_of_finrank_eq_zero (b : P.Base)
     {f : κ → P.weylGroupRootRep.dual.symmetricAlgebraInvariants}
     (hbij : Function.Bijective (MvPolynomial.aeval (R := K) f))
@@ -117,11 +121,13 @@ private lemma charpoly_eq_prod_of_finrank_eq_zero (b : P.Base)
   exact eq_one_of_monic_natDegree_zero (P.weylGroupRootRep w).charpoly_monic
     (by rw [LinearMap.charpoly_natDegree, hM])
 
-/-- **Galois conjugates of a regular Weyl eigenvalue.** For a base `b` of a finite reduced
-crystallographic root system over a field of characteristic zero, let `d k` be the degrees of a
-finite homogeneous basic invariant system of `Sym(M*)^W`. If `x ∈ M` is a regular weight with
-`w • x = ζ • x` for a primitive `h`-th root of unity `ζ`, then the characteristic polynomial of `w`
-acting on `M` is `∏ k, (X - ξ ^ (d k - 1))` for every primitive `h`-th root of unity `ξ`. -/
+/-- *Galois conjugates of a regular Weyl eigenvalue.* For a base {lean}`b` of a finite reduced
+crystallographic root system over a field of characteristic zero, let $`d(k)` be the degrees of a
+finite homogeneous basic invariant system of $`\operatorname{Sym}(M^*)^W`. If $`x \in M` is a
+regular weight with $`w \cdot x = \zeta \cdot x` for a primitive {lean}`h`-th root of unity
+{lean}`ζ`, then the characteristic polynomial of {lean}`w` acting on {lean}`M` is
+$`\prod_k \left(X - \xi^{d(k) - 1}\right)` for every primitive {lean}`h`-th root of unity {lean}`ξ`.
+-/
 theorem charpoly_weylGroupRootRep_of_isRegularWeight_of_isPrimitiveRoot (b : P.Base)
     {f : κ → P.weylGroupRootRep.dual.symmetricAlgebraInvariants} {d : κ → ℕ}
     (hf : ∀ k, (f k : SymmetricAlgebra K (Module.Dual K M)) ∈
@@ -143,11 +149,12 @@ theorem charpoly_weylGroupRootRep_of_isRegularWeight_of_isPrimitiveRoot (b : P.B
   exact hζ.inv.map_eq_prod_of_map_eq_prod hh hξ hc
 
 omit [Fintype κ] in
-/-- **The coprime exponent theorem at a regular Weyl eigenvector.** For a base `b` of a finite
+/-- *The coprime exponent theorem at a regular Weyl eigenvector.* For a base {lean}`b` of a finite
 reduced crystallographic root system with at least one root, over a field of characteristic zero,
-let `d k` be the degrees of a finite homogeneous basic invariant system of `Sym(M*)^W`. If `x ∈ M`
-is a regular weight with `w • x = ζ • x` for a primitive `h`-th root of unity `ζ`, and every
-exponent `d k - 1` is less than `h`, then every `a < h` coprime to `h` is one of the exponents. -/
+let $`d(k)` be the degrees of a finite homogeneous basic invariant system of
+$`\operatorname{Sym}(M^*)^W`. If $`x \in M` is a regular weight with $`w \cdot x = \zeta \cdot x`
+for a primitive {lean}`h`-th root of unity {lean}`ζ`, and every exponent $`d(k) - 1` is less than
+{lean}`h`, then every $`a < h` coprime to {lean}`h` is one of the exponents. -/
 theorem exists_degree_sub_one_eq_of_isRegularWeight_of_isPrimitiveRoot [Nonempty ι] [Finite κ]
     (b : P.Base)
     {f : κ → P.weylGroupRootRep.dual.symmetricAlgebraInvariants} {d : κ → ℕ}
@@ -172,11 +179,12 @@ end Field
 section Complex
 
 open Complex in
-/-- **The eigenvalues at a regular Weyl eigenvector are `exp(2πi (d k - 1) / h)`.** For a base `b`
-of a finite reduced crystallographic root system over `ℂ`, let `d k` be the degrees of a finite
-homogeneous basic invariant system of `Sym(M*)^W`. If `x ∈ M` is a regular weight with
-`w • x = ζ • x` for a primitive `h`-th root of unity `ζ`, then the characteristic polynomial of `w`
-acting on `M` is `∏ k, (X - exp(2πi (d k - 1) / h))`. -/
+/-- *The eigenvalues at a regular Weyl eigenvector are $`\exp(2\pi i (d(k) - 1) / h)`.* For a base
+{lean}`b` of a finite reduced crystallographic root system over $`\mathbb{C}`, let $`d(k)` be the
+degrees of a finite homogeneous basic invariant system of $`\operatorname{Sym}(M^*)^W`. If
+$`x \in M` is a regular weight with $`w \cdot x = \zeta \cdot x` for a primitive {lean}`h`-th root
+of unity {lean}`ζ`, then the characteristic polynomial of {lean}`w` acting on {lean}`M` is
+$`\prod_k \left(X - \exp(2\pi i (d(k) - 1) / h)\right)`. -/
 theorem charpoly_weylGroupRootRep_eq_prod_exp {ι M N κ : Type*} [AddCommGroup M] [Module ℂ M]
     [FiniteDimensional ℂ M] [AddCommGroup N] [Module ℂ N] (P : RootPairing ι ℂ M N)
     [Finite ι] [P.IsCrystallographic] [P.IsReduced] [P.IsRootSystem] [Fintype κ] (b : P.Base)

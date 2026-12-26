@@ -8,6 +8,9 @@ module
 public import Mathlib.RingTheory.DedekindDomain.IntegralClosure
 public import TauCeti.RingTheory.AdicCompletion.Finite
 public import TauCeti.RingTheory.Henselian.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completeness of integral closures
@@ -17,22 +20,22 @@ separable extension of its fraction field is complete at its own maximal ideal. 
 hypothesis, finiteness or perfection of the residue field, or normality of the field extension
 is needed. In particular, this supplies completeness for the integral closures of complete DVRs.
 
-Mathlib's `IsIntegralClosure.finite` supplies module-finiteness. Locality follows from
-`TauCeti.IsIntegralClosure.isLocalRing` over the henselian base, and completeness then passes
-to the finite local algebra by `IsAdicComplete.of_finite_of_isLocalRing`.
+Mathlib's {name}`IsIntegralClosure.finite` supplies module-finiteness. Locality follows from
+{name}`TauCeti.IsIntegralClosure.isLocalRing` over the henselian base, and completeness then passes
+to the finite local algebra by {name}`IsAdicComplete.of_finite_of_isLocalRing`.
 
 ## Main results
 
-* `TauCeti.IsIntegralClosure.isAdicComplete`: completeness for any local model of the integral
-  closure and any chosen fraction field.
-* `TauCeti.integralClosure.isAdicComplete`: completeness for `integralClosure A L` and any chosen
-  fraction field.
-* `TauCeti.integralClosure.isAdicComplete_fractionRing`: the instance using `FractionRing A`,
-  as in Mathlib's integral-closure instances.
+* {forward}`TauCeti.IsIntegralClosure.isAdicComplete`: completeness for any local model of the
+  integral closure and any chosen fraction field.
+* {forward}`TauCeti.integralClosure.isAdicComplete`: completeness for
+  $`\operatorname{integralClosure}(A, L)` and any chosen fraction field.
+* {forward}`TauCeti.integralClosure.isAdicComplete_fractionRing`: the instance using
+  {name}`FractionRing` $`A`, as in Mathlib's integral-closure instances.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter II, §2, Proposition 3, for complete DVRs.
+* J.-P. Serre, _Local Fields_, Chapter II, §2, Proposition 3, for complete DVRs.
 -/
 
 public section
@@ -54,9 +57,10 @@ theorem IsIntegralClosure.isAdicComplete
   exact _root_.IsAdicComplete.of_finite_of_isLocalRing A B
 
 /-- The integral closure of a complete integrally closed Noetherian local domain in a finite
-separable extension of a chosen fraction field is complete at its own maximal ideal. This is not
-an instance because `K` cannot be inferred; see `integralClosure.isAdicComplete_fractionRing` for
-the instance using `FractionRing A`. -/
+separable extension of a chosen fraction field is complete at its own maximal ideal. This is not an
+instance because {lean}`K` cannot be inferred; see
+{forward}`integralClosure.isAdicComplete_fractionRing` for the instance using
+{lean}`FractionRing A`. -/
 theorem integralClosure.isAdicComplete (A K L : Type*) [CommRing A]
     [IsIntegrallyClosed A] [IsNoetherianRing A] [IsLocalRing A]
     [IsAdicComplete (IsLocalRing.maximalIdeal A) A]
@@ -67,7 +71,7 @@ theorem integralClosure.isAdicComplete (A K L : Type*) [CommRing A]
   IsIntegralClosure.isAdicComplete A K L _
 
 /-- The integral closure of a complete integrally closed Noetherian local domain in a finite
-separable extension of `FractionRing A` is complete at its own maximal ideal. -/
+separable extension of {lean}`FractionRing A` is complete at its own maximal ideal. -/
 instance integralClosure.isAdicComplete_fractionRing (A L : Type*) [CommRing A] [IsDomain A]
     [Field L] [Algebra A L] [Algebra (FractionRing A) L]
     [IsScalarTower A (FractionRing A) L] [FiniteDimensional (FractionRing A) L]

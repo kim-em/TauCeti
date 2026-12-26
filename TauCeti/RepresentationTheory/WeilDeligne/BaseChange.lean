@@ -11,46 +11,56 @@ public import TauCeti.RepresentationTheory.WeilDeligne.Operations
 public import TauCeti.RepresentationTheory.WeilDeligne.Special
 public import Mathlib.LinearAlgebra.TensorProduct.Prod
 public import Mathlib.LinearAlgebra.TensorProduct.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar extension of raw Weil–Deligne parameters
 
-For a field extension `E'` of `E`, a raw Weil–Deligne parameter `(V, r, N)` over `E`
-(`TauCeti.WeilDeligneParameter`) gives the parameter `(E' ⊗[E] V, E' ⊗ r, E' ⊗ N)` over `E'`
-(`TauCeti.WeilDeligneParameter.baseChange`). Over a field the kernel does not change, so it stays
-open, the monodromy stays nilpotent, and the conjugation relation is the base change of the
-original one, the scalar `q ^ deg w` of `E` becoming the same scalar of `E'`.
+For a field extension $`E'` of $`E`, a raw Weil–Deligne parameter $`(V, r, N)` over $`E`
+({name}`TauCeti.WeilDeligneParameter`) gives the parameter
+$`(E' \otimes_{E} V, E' \otimes r, E' \otimes N)` over $`E'`
+({forward}`TauCeti.WeilDeligneParameter.baseChange`). Over a field the kernel does not change, so it
+stays open, the monodromy stays nilpotent, and the conjugation relation is the base change of the
+original one, the scalar $`q^{\operatorname{deg}(w)}` of $`E` becoming the same scalar of $`E'`.
 
 Scalar extension is functorial on morphisms and isomorphisms of parameters, and it commutes with
 transport along a linear equivalence (base-changed), with direct sums (through
-`TensorProduct.prodRight`), with tensor products (through
-`TensorProduct.AlgebraTensorModule.distribBaseChange`), with duals of finite-dimensional
-parameters (through `IsBaseChange.toDualBaseChange`), with twists by a character (the character
-read in `E'ˣ`), and with the special parameters `Sp(n)` (through `TensorProduct.piScalarRight`).
+{name}`TensorProduct.prodRight`), with tensor products (through
+{name}`TensorProduct.AlgebraTensorModule.distribBaseChange`), with duals of finite-dimensional
+parameters (through {name}`IsBaseChange.toDualBaseChange`), with twists by a character (the
+character read in $`E'^x`), and with the special parameters $`\operatorname{Sp}(n)` (through
+{name}`TensorProduct.piScalarRight`).
 
 ## Main definitions
 
-* `TauCeti.WeilDeligneParameter.baseChange E' D`: the scalar extension of `D` to `E'`.
-* `TauCeti.WeilDeligneParameter.Hom.baseChange`, `TauCeti.WeilDeligneParameter.Iso.baseChange`:
-  scalar extension of morphisms and isomorphisms.
-* `TauCeti.WeilDeligneParameter.baseChangeProdIso`: `E' ⊗ (D ⊕ D') ≅ E' ⊗ D ⊕ E' ⊗ D'`.
-* `TauCeti.WeilDeligneParameter.baseChangeTensorIso`:
-  `E' ⊗ (D ⊗ D') ≅ (E' ⊗ D) ⊗_{E'} (E' ⊗ D')`.
-* `TauCeti.WeilDeligneParameter.baseChangeDualIso`: `E' ⊗ D^∨ ≅ (E' ⊗ D)^∨` for
-  finite-dimensional `V`.
-* `TauCeti.WeilDeligneParameter.baseChangeSpecialIso`: `E' ⊗ Sp(n) ≅ Sp(n)` over `E'`.
+* {forward}`TauCeti.WeilDeligneParameter.baseChange` applied to $`E'` and $`D`: the scalar extension
+  of $`D` to $`E'`.
+* {forward}`TauCeti.WeilDeligneParameter.Hom.baseChange`,
+  {forward}`TauCeti.WeilDeligneParameter.Iso.baseChange`: scalar extension of morphisms and
+  isomorphisms.
+* {forward}`TauCeti.WeilDeligneParameter.baseChangeProdIso`:
+  $`E' \otimes (D \oplus D') \cong E' \otimes D \oplus E' \otimes D'`.
+* {forward}`TauCeti.WeilDeligneParameter.baseChangeTensorIso`:
+  $`E' \otimes (D \otimes D') \cong (E' \otimes D) \otimes_{E'} (E' \otimes D')`.
+* {forward}`TauCeti.WeilDeligneParameter.baseChangeDualIso`:
+  $`E' \otimes D^\vee \cong (E' \otimes D)^\vee` for finite-dimensional $`V`.
+* {forward}`TauCeti.WeilDeligneParameter.baseChangeSpecialIso`:
+  $`E' \otimes \operatorname{Sp}(n) \cong \operatorname{Sp}(n)` over $`E'`.
 
 ## Main results
 
-* `TauCeti.WeilDeligneParameter.Hom.baseChange_id`,
-  `TauCeti.WeilDeligneParameter.Hom.baseChange_comp`, and their counterparts for isomorphisms:
-  scalar extension is functorial.
-* `TauCeti.WeilDeligneParameter.baseChange_transport`: scalar extension commutes with transport.
-* `TauCeti.WeilDeligneParameter.baseChange_twist`: scalar extension commutes with twists.
+* {forward}`TauCeti.WeilDeligneParameter.Hom.baseChange_id`,
+  {forward}`TauCeti.WeilDeligneParameter.Hom.baseChange_comp`, and their counterparts for
+  isomorphisms: scalar extension is functorial.
+* {forward}`TauCeti.WeilDeligneParameter.baseChange_transport`: scalar extension commutes with
+  transport.
+* {forward}`TauCeti.WeilDeligneParameter.baseChange_twist`: scalar extension commutes with twists.
 
 ## References
 
-* P. Deligne, *Les constantes des équations fonctionnelles des fonctions L*, in *Modular functions
+* P. Deligne, _Les constantes des équations fonctionnelles des fonctions L_, in *Modular functions
   of one variable II*, Lecture Notes in Math. 349 (1973), §8.4.1, p. 568.
 -/
 
@@ -71,8 +81,8 @@ variable {E W V V' V₁ V₂ V₃ : Type*} [Field E] [Group W] [TopologicalSpace
   {deg : W →* Multiplicative ℤ} {q : ℕ}
   (E' : Type*) [Field E'] [Algebra E E']
 
-/-- The **scalar extension** `(E' ⊗[E] V, E' ⊗ r, E' ⊗ N)` of a raw Weil–Deligne parameter along
-a field extension `E → E'`. -/
+/-- The *scalar extension* $`(E' \otimes_{E} V, E' \otimes r, E' \otimes N)` of a raw Weil–Deligne
+parameter along a field extension $`E \to E'`. -/
 def baseChange (D : WeilDeligneParameter E W V deg q) :
     WeilDeligneParameter E' W (E' ⊗[E] V) deg q where
   r := Representation.baseChange E' D.r
@@ -176,8 +186,8 @@ theorem Iso.baseChange_symm (f : Iso D₁ D₂) : (f.baseChange E').symm = f.sym
   apply (f.baseChange E').injective
   simp
 
-/-- **Scalar extension commutes with transport**: extending the scalars of the transport along `e`
-gives the transport of the scalar extension along `E' ⊗ e`. -/
+/-- *Scalar extension commutes with transport*: extending the scalars of the transport along
+{lean}`e` gives the transport of the scalar extension along $`E' \otimes e`. -/
 theorem baseChange_transport (e : V ≃ₗ[E] V') :
     (D.transport e).baseChange E' = (D.baseChange E').transport (e.baseChange E E' V V') := by
   refine WeilDeligneParameter.ext ?_ ?_
@@ -186,8 +196,9 @@ theorem baseChange_transport (e : V ≃ₗ[E] V') :
   · ext v
     simp [transport_N_apply]
 
-/-- **Scalar extension commutes with direct sums**: `E' ⊗ (D ⊕ D') ≅ E' ⊗ D ⊕ E' ⊗ D'`, through
-`TensorProduct.prodRight`. -/
+/-- *Scalar extension commutes with direct sums*:
+$`E' \otimes (D \oplus D') \cong E' \otimes D \oplus E' \otimes D'`, through
+{name}`TensorProduct.prodRight`. -/
 def baseChangeProdIso :
     Iso ((D.prod D').baseChange E') ((D.baseChange E').prod (D'.baseChange E')) where
   toRepresentationEquiv := .mk (TensorProduct.prodRight E E' E' V V') fun w ↦ by
@@ -200,8 +211,8 @@ theorem baseChangeProdIso_tmul (a : E') (x : V × V') :
     D.baseChangeProdIso E' D' (a ⊗ₜ x) = (a ⊗ₜ x.1, a ⊗ₜ x.2) :=
   TensorProduct.prodRight_tmul ..
 
-/-- **Scalar extension commutes with twists**: extending the scalars of the twist by `χ` gives the
-twist of the scalar extension by `χ` read in `E'ˣ`. -/
+/-- *Scalar extension commutes with twists*: extending the scalars of the twist by {lean}`χ` gives
+the twist of the scalar extension by {lean}`χ` read in $`E'^x`. -/
 theorem baseChange_twist [SeparatelyContinuousMul W] (χ : W →* Eˣ) (hχ : IsOpen (χ.ker : Set W)) :
     (D.twist χ hχ).baseChange E' =
       (D.baseChange E').twist ((Units.map (algebraMap E E' : E →* E')).comp χ)
@@ -215,9 +226,9 @@ theorem baseChange_twist [SeparatelyContinuousMul W] (χ : W →* Eˣ) (hχ : Is
   · ext v
     simp
 
-/-- **Scalar extension commutes with tensor products**:
-`E' ⊗ (D ⊗ D') ≅ (E' ⊗ D) ⊗_{E'} (E' ⊗ D')`, through
-`TensorProduct.AlgebraTensorModule.distribBaseChange`. -/
+/-- *Scalar extension commutes with tensor products*:
+$`E' \otimes (D \otimes D') \cong (E' \otimes D) \otimes_{E'} (E' \otimes D')`, through
+{name}`TensorProduct.AlgebraTensorModule.distribBaseChange`. -/
 def baseChangeTensorIso [SeparatelyContinuousMul W] :
     Iso ((D.tensor D').baseChange E') ((D.baseChange E').tensor (D'.baseChange E')) where
   toRepresentationEquiv :=
@@ -233,8 +244,9 @@ theorem baseChangeTensorIso_tmul [SeparatelyContinuousMul W] (a : E') (v : V) (v
     D.baseChangeTensorIso E' D' (a ⊗ₜ (v ⊗ₜ v')) = (a ⊗ₜ v) ⊗ₜ (1 ⊗ₜ v') :=
   AlgebraTensorModule.distribBaseChange_tmul ..
 
-/-- **Scalar extension commutes with `Sp(n)`**: `E' ⊗ Sp(n) ≅ Sp(n)` over `E'`, through
-`TensorProduct.piScalarRight`. -/
+/-- *Scalar extension commutes with $`\operatorname{Sp}(n)`*:
+$`E' \otimes \operatorname{Sp}(n) \cong \operatorname{Sp}(n)` over {lean}`E'`, through
+{name}`TensorProduct.piScalarRight`. -/
 def baseChangeSpecialIso (n : ℕ) (hdeg : Continuous deg) (hq : (q : E) ≠ 0) :
     Iso ((special q n hdeg hq).baseChange E')
       (special q n hdeg (by rwa [← map_natCast (algebraMap E E'), map_ne_zero])) where
@@ -251,8 +263,9 @@ theorem baseChangeSpecialIso_tmul (n : ℕ) (hdeg : Continuous deg) (hq : (q : E
     baseChangeSpecialIso E' n hdeg hq (a ⊗ₜ v) i = a * algebraMap E E' (v i) := by
   simp [baseChangeSpecialIso, Algebra.smul_def, mul_comm]
 
-/-- **Scalar extension commutes with duals** for finite-dimensional `V`:
-`E' ⊗ D^∨ ≅ (E' ⊗ D)^∨`, through Mathlib's `IsBaseChange.toDualBaseChange`. -/
+/-- *Scalar extension commutes with duals* for finite-dimensional {lean}`V`:
+$`E' \otimes D^\vee \cong (E' \otimes D)^\vee`, through Mathlib's
+{name}`IsBaseChange.toDualBaseChange`. -/
 def baseChangeDualIso [FiniteDimensional E V] :
     Iso (D.dual.baseChange E') (D.baseChange E').dual where
   toRepresentationEquiv :=

@@ -9,17 +9,20 @@ public import TauCeti.RingTheory.AdicRing.Basic
 public import Mathlib.RingTheory.Ideal.Quotient.Noetherian
 
 import TauCeti.RingTheory.AdicCompletion.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quotients of noetherian complete adic rings
 
-The instance `TauCeti.IsAdicRing.quotient` shows that the quotient of a noetherian complete
+The instance {forward}`TauCeti.IsAdicRing.quotient` shows that the quotient of a noetherian complete
 adic ring by any ideal is again a complete adic ring with its quotient topology. Thus imposing
 ideal relations preserves the complete adic structure in the noetherian setting.
 
 ## References
 
-* A. Grothendieck and J. Dieudonné, *Éléments de géométrie algébrique I*, Ch. 0,
+* A. Grothendieck and J. Dieudonné, _Éléments de géométrie algébrique I_, Ch. 0,
   (7.3.5) and (7.3.6).
 -/
 

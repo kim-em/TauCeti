@@ -10,54 +10,63 @@ public import TauCeti.RingTheory.Affinoid.Subdomain.Preimage
 
 import TauCeti.RingTheory.Affinoid.QuotientNorm
 import TauCeti.RingTheory.Affinoid.Restricted.Perturbation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Runge immersions of affinoid spaces
 
-A `K`-algebra map `φ : A → B` of affinoid algebras is a *Runge immersion*
-(`TauCeti.IsRungeImmersion`) if `Sp B → Sp A` is a closed immersion into a Weierstrass domain
-`W = {x ∈ Sp A : |f₁(x)|, …, |fₖ(x)| ≤ 1}` followed by the inclusion of `W`: the map `φ` factors
-as a map `A → A⟨f⟩` representing `W` as an affinoid subdomain, followed by a surjection
-`A⟨f⟩ → B`. The definition is algebraic, with no norm chosen on `A`, `B` or `A⟨f⟩`, like the
-affinoid subdomains `TauCeti.IsAffinoidSubdomainMap` it is built from.
+A $`K`-algebra map $`\varphi : A \to B` of affinoid algebras is a _Runge immersion_
+({forward}`TauCeti.IsRungeImmersion`) if $`\operatorname{Sp} B \to \operatorname{Sp} A` is a closed
+immersion into a Weierstrass domain
+$`W = \{x \in \operatorname{Sp} A : |f_1(x)|, \ldots, |f_k(x)| \le 1\}` followed by the inclusion of
+$`W`: the map $`\varphi` factors as a map $`A \to A\langle f\rangle` representing $`W` as an
+affinoid subdomain, followed by a surjection $`A\langle f\rangle \to B`. The definition is
+algebraic, with no norm chosen on $`A`, $`B` or $`A\langle f\rangle`, like the affinoid subdomains
+{name}`TauCeti.IsAffinoidSubdomainMap` it is built from.
 
-For complete ultrametric algebra norms on `A` and `B` there are two equivalent descriptions.
+For complete ultrametric algebra norms on $`A` and $`B` there are two equivalent descriptions.
 
-* `φ` is a Runge immersion if and only if some `φ f₁, …, φ fₖ` form a system of affinoid
-  generators of `B` over `A`: they are power-bounded and the extension `A⟨X₁, …, Xₖ⟩ → B` of `φ`
-  sending `Xᵢ` to `φ fᵢ` is surjective.
-* `φ` is a Runge immersion if and only if its image is dense in `B`. The image of `A` is dense in a
-  Weierstrass domain because polynomials are dense in restricted series; conversely, affinoid
-  generators of `B` over `A` can be approximated by elements of the image of `A`, and they stay
-  generators (`TauCeti.IsAffinoidAlgebra.exists_surjective_restrictedLift_of_denseRange`).
+* $`\varphi` is a Runge immersion if and only if some $`\varphi f_1, \ldots, \varphi f_k` form a
+  system of affinoid generators of $`B` over $`A`: they are power-bounded and the extension
+  $`A\langle X_1, \ldots, X_k\rangle \to B` of $`\varphi` sending $`X_i` to $`\varphi f_i` is
+  surjective.
+* $`\varphi` is a Runge immersion if and only if its image is dense in $`B`. The image of $`A` is
+  dense in a Weierstrass domain because polynomials are dense in restricted series; conversely,
+  affinoid generators of $`B` over $`A` can be approximated by elements of the image of $`A`, and
+  they stay generators
+  ({name}`TauCeti.IsAffinoidAlgebra.exists_surjective_restrictedLift_of_denseRange`).
 
-Closed immersions and inclusions of Weierstrass domains are Runge immersions. The density
-criterion shows that Runge immersions compose. They are stable under base change along a
-pushout of affinoid algebras, so restricting a Runge immersion `Sp B → Sp A` over an affinoid
-subdomain `U ⊆ Sp A` gives a Runge immersion into `U`. The Gerritzen–Grauert theorem asserts that
-every locally closed immersion becomes a Runge immersion over the members of a finite rational
-covering of the target.
+Closed immersions and inclusions of Weierstrass domains are Runge immersions. The density criterion
+shows that Runge immersions compose. They are stable under base change along a pushout of affinoid
+algebras, so restricting a Runge immersion $`\operatorname{Sp} B \to \operatorname{Sp} A` over an
+affinoid subdomain $`U \subseteq \operatorname{Sp} A` gives a Runge immersion into $`U`. The
+Gerritzen–Grauert theorem asserts that every locally closed immersion becomes a Runge immersion over
+the members of a finite rational covering of the target.
 
 ## Main definitions
 
-* `TauCeti.IsRungeImmersion φ`: `φ : A → B` is a Runge immersion.
+* {forward}`TauCeti.IsRungeImmersion` φ: $`\varphi : A \to B` is a Runge immersion.
 
 ## Main results
 
-* `TauCeti.isRungeImmersion_of_surjective`: closed immersions are Runge immersions.
-* `TauCeti.IsAffinoidSubdomainMap.isRungeImmersion`: inclusions of Weierstrass domains are Runge
-  immersions.
-* `TauCeti.isRungeImmersion_iff_exists_surjective_restrictedLift`: Runge immersions are the maps
-  whose image contains a system of affinoid generators.
-* `TauCeti.isRungeImmersion_iff_denseRange`: Runge immersions are the maps with dense image.
-* `TauCeti.IsRungeImmersion.comp`: Runge immersions compose.
-* `TauCeti.IsRungeImmersion.baseChange`: Runge immersions are stable under affinoid pushouts.
-* `TauCeti.IsRungeImmersion.exists_preimage`: the restriction of a Runge immersion over an
+* {forward}`TauCeti.isRungeImmersion_of_surjective`: closed immersions are Runge immersions.
+* {forward}`TauCeti.IsAffinoidSubdomainMap.isRungeImmersion`: inclusions of Weierstrass domains are
+  Runge immersions.
+* {forward}`TauCeti.isRungeImmersion_iff_exists_surjective_restrictedLift`: Runge immersions are the
+  maps whose image contains a system of affinoid generators.
+* {forward}`TauCeti.isRungeImmersion_iff_denseRange`: Runge immersions are the maps with dense
+  image.
+* {forward}`TauCeti.IsRungeImmersion.comp`: Runge immersions compose.
+* {forward}`TauCeti.IsRungeImmersion.baseChange`: Runge immersions are stable under affinoid
+  pushouts.
+* {forward}`TauCeti.IsRungeImmersion.exists_preimage`: the restriction of a Runge immersion over an
   affinoid subdomain of the target is a Runge immersion.
 
 ## References
 
-* S. Bosch, *Lectures on Formal and Rigid Geometry*, Lecture Notes in Math. 2105, Springer,
+* S. Bosch, _Lectures on Formal and Rigid Geometry_, Lecture Notes in Math. 2105, Springer,
   2014, §4.2, Definition 5, Remark 6 and Proposition 7.
 -/
 
@@ -75,16 +84,17 @@ section Definition
 
 variable {A : Type u} [CommRing A] [Algebra K A] {B : Type*} [CommRing B] [Algebra K B]
 
-/-- **Runge immersions.** The `K`-algebra map `φ : A → B` is a Runge immersion if it factors as a
-map `ι : A → W` representing a Weierstrass domain `{x ∈ Sp A : |f₁(x)|, …, |fₖ(x)| ≤ 1}` as an
-affinoid subdomain, followed by a surjection `W → B`: geometrically, `Sp B → Sp A` is a closed
-immersion into a Weierstrass domain followed by its inclusion. -/
+/-- *Runge immersions.* The {lean}`K`-algebra map $`\varphi : A \to B` is a Runge immersion if it
+factors as a map $`\iota : A \to W` representing a Weierstrass domain
+$`\{x \in \operatorname{Sp} A : |f_1(x)|, \ldots, |f_k(x)| \le 1\}` as an affinoid subdomain,
+followed by a surjection $`W \to B`: geometrically, $`\operatorname{Sp} B \to \operatorname{Sp} A`
+is a closed immersion into a Weierstrass domain followed by its inclusion. -/
 def IsRungeImmersion (φ : A →ₐ[K] B) : Prop :=
   ∃ (k : ℕ) (f : Fin k → A) (W : Type u) (_ : CommRing W) (_ : Algebra K W) (ι : A →ₐ[K] W)
     (π : W →ₐ[K] B), IsAffinoidSubdomainMap ι (laurentDomain K f ![]) ∧
       Function.Surjective π ∧ π.comp ι = φ
 
-/-- Unfolding lemma for `TauCeti.IsRungeImmersion`. -/
+/-- Unfolding lemma for {name}`TauCeti.IsRungeImmersion`. -/
 theorem isRungeImmersion_iff {φ : A →ₐ[K] B} :
     IsRungeImmersion φ ↔ ∃ (k : ℕ) (f : Fin k → A) (W : Type u) (_ : CommRing W)
       (_ : Algebra K W) (ι : A →ₐ[K] W) (π : W →ₐ[K] B),
@@ -97,14 +107,14 @@ theorem IsRungeImmersion.isAffinoidAlgebra {φ : A →ₐ[K] B} (h : IsRungeImme
   let ⟨_, _, _, _, _, _, π, hι, hπ, _⟩ := h
   hι.isAffinoidAlgebra.of_surjective π hπ
 
-/-- **Inclusions of Weierstrass domains are Runge immersions.** -/
+/-- *Inclusions of Weierstrass domains are Runge immersions.* -/
 theorem IsAffinoidSubdomainMap.isRungeImmersion {W : Type u} [CommRing W] [Algebra K W]
     {ι : A →ₐ[K] W} {k : ℕ} {f : Fin k → A} (h : IsAffinoidSubdomainMap ι (laurentDomain K f ![])) :
     IsRungeImmersion ι :=
   ⟨k, f, W, _, _, ι, AlgHom.id K W, h, Function.surjective_id, AlgHom.id_comp ι⟩
 
-/-- **Closed immersions are Runge immersions**, into the Weierstrass domain `Sp A` defined by no
-inequalities. -/
+/-- *Closed immersions are Runge immersions*, into the Weierstrass domain $`\operatorname{Sp} A`
+defined by no inequalities. -/
 theorem isRungeImmersion_of_surjective (hA : IsAffinoidAlgebra K A) {φ : A →ₐ[K] B}
     (hφ : Function.Surjective φ) : IsRungeImmersion φ := by
   have hW : laurentDomain K (![] : Fin 0 → A) ![] = Set.univ := by
@@ -124,10 +134,11 @@ variable {B : Type*} [NormedCommRing B] [NormedAlgebra K B] [IsUltrametricDist B
   (hB : IsAffinoidAlgebra K B)
 
 include hA hB in
-/-- **Runge immersions are the maps whose image contains affinoid generators** (Bosch §4.2,
-Remark 6). For affinoid algebras with complete ultrametric algebra norms, `φ : A → B` is a Runge
-immersion if and only if for some `f₁, …, fₖ ∈ A` the images `φ fᵢ` are power-bounded and the
-extension `A⟨X₁, …, Xₖ⟩ → B` of `φ` sending `Xᵢ` to `φ fᵢ` is surjective. -/
+/-- *Runge immersions are the maps whose image contains affinoid generators* (Bosch §4.2, Remark 6).
+For affinoid algebras with complete ultrametric algebra norms, $`\varphi : A \to B` is a Runge
+immersion if and only if for some $`f_1, \ldots, f_k \in A` the images $`\varphi f_i` are
+power-bounded and the extension $`A\langle X_1, \ldots, X_k\rangle \to B` of {lean}`φ` sending
+$`X_i` to $`\varphi f_i` is surjective. -/
 theorem isRungeImmersion_iff_exists_surjective_restrictedLift {φ : A →ₐ[K] B} :
     IsRungeImmersion φ ↔ ∃ (k : ℕ) (f : Fin k → A) (hf : ∀ i, Huber.IsPowerBounded (φ (f i))),
       Function.Surjective (hA.restrictedLift hB φ hf) := by
@@ -163,9 +174,9 @@ theorem isRungeImmersion_iff_exists_surjective_restrictedLift {φ : A →ₐ[K] 
     exact ⟨Ideal.Quotient.mk _ t, by rw [hcomp, AlgHom.comp_apply, Ideal.Quotient.mkₐ_eq_mk]⟩
 
 include hA hB in
-/-- **Runge immersions are the maps with dense image** (Bosch §4.2, Remark 6). For affinoid
-algebras with complete ultrametric algebra norms, `φ : A → B` is a Runge immersion if and only if
-its image is dense in `B`. -/
+/-- *Runge immersions are the maps with dense image* (Bosch §4.2, Remark 6). For affinoid algebras
+with complete ultrametric algebra norms, $`\varphi : A \to B` is a Runge immersion if and only if
+its image is dense in {lean}`B`. -/
 theorem isRungeImmersion_iff_denseRange {φ : A →ₐ[K] B} :
     IsRungeImmersion φ ↔ DenseRange φ := by
   rw [isRungeImmersion_iff_exists_surjective_restrictedLift hA hB]
@@ -189,7 +200,7 @@ section Composition
 variable {A : Type u} [CommRing A] [Algebra K A] {B : Type v} [CommRing B] [Algebra K B]
   {C : Type*} [CommRing C] [Algebra K C]
 
-/-- **Runge immersions compose** (Bosch §4.2, Proposition 7). -/
+/-- *Runge immersions compose* (Bosch §4.2, Proposition 7). -/
 theorem IsRungeImmersion.comp (hA : IsAffinoidAlgebra K A) {φ : A →ₐ[K] B} {ψ : B →ₐ[K] C}
     (hψ : IsRungeImmersion ψ) (hφ : IsRungeImmersion φ) : IsRungeImmersion (ψ.comp φ) := by
   have hB := hφ.isAffinoidAlgebra
@@ -224,10 +235,11 @@ variable {A B C D : Type u} [NormedCommRing A] [NormedAlgebra K A] [IsUltrametri
   (hD : IsAffinoidAlgebra K D) {ψ : A →ₐ[K] C} {φ : A →ₐ[K] B} {χ : B →ₐ[K] D} {θ : C →ₐ[K] D}
 
 include hA hB hC hD in
-/-- Affinoid generators `ψ fᵢ` of `C` over `A` give affinoid generators `χ (φ fᵢ)` of a pushout
-`D` of `B` and `C` over `A`. The quotient `Q = B⟨X⟩ ⧸ ker Λ'` of the extension
-`Λ' : B⟨X⟩ → D` receives compatible maps from `B` and `C`, hence a map `D → Q`, which `Λ'`
-lifts back to the identity of `D`. -/
+/-- Affinoid generators $`\psi f_i` of {name}`C` over {lean}`A` give affinoid generators
+$`\chi(\varphi(f_i))` of a pushout {lean}`D` of {lean}`B` and {name}`C` over {lean}`A`. The quotient
+$`Q = B\langle X\rangle / \ker \Lambda'` of the extension $`\Lambda' : B\langle X\rangle \to D`
+receives compatible maps from {lean}`B` and {name}`C`, hence a map $`D \to Q`, which $`\Lambda'`
+lifts back to the identity of {lean}`D`. -/
 private theorem surjective_restrictedLift_of_pushout (hsq : χ.comp φ = θ.comp ψ)
     (hpush : ∀ {E : Type u} [CommRing E] [Algebra K E], IsAffinoidAlgebra K E →
       ∀ (β : B →ₐ[K] E) (γ : C →ₐ[K] E), β.comp φ = γ.comp ψ →
@@ -287,7 +299,8 @@ private theorem surjective_restrictedLift_of_pushout (hsq : χ.comp φ = θ.comp
   exact AlgHom.congr_fun hid d
 
 include hA hB hC hD in
-/-- `IsRungeImmersion.baseChange` for affinoid algebras with complete ultrametric algebra norms. -/
+/-- {forward}`IsRungeImmersion.baseChange` for affinoid algebras with complete ultrametric algebra
+norms. -/
 private theorem IsRungeImmersion.baseChange_of_normed (hψ : IsRungeImmersion ψ)
     (hsq : χ.comp φ = θ.comp ψ)
     (hpush : ∀ {E : Type u} [CommRing E] [Algebra K E], IsAffinoidAlgebra K E →
@@ -310,11 +323,12 @@ section BaseChange
 variable {A B C D : Type u} [CommRing A] [Algebra K A] [CommRing B] [Algebra K B]
   [CommRing C] [Algebra K C] [CommRing D] [Algebra K D]
 
-/-- **Runge immersions are stable under affinoid base change.** Let `ψ : A → C` be a Runge
-immersion, `φ : A → B` a map of affinoid algebras, and `χ ∘ φ = θ ∘ ψ` a commutative square with
-`D` affinoid which is a pushout for maps into affinoid algebras: two maps `β : B → E` and
-`γ : C → E` into an affinoid algebra with `β ∘ φ = γ ∘ ψ` factor through exactly one map
-`D → E`. Then `χ : B → D` is a Runge immersion. -/
+/-- *Runge immersions are stable under affinoid base change.* Let $`\psi : A \to C` be a Runge
+immersion, $`\varphi : A \to B` a map of affinoid algebras, and
+$`\chi \circ \varphi = \theta \circ \psi` a commutative square with {lean}`D` affinoid which is a
+pushout for maps into affinoid algebras: two maps $`\beta : B \to E` and $`\gamma : C \to E` into an
+affinoid algebra with $`\beta \circ \varphi = \gamma \circ \psi` factor through exactly one map
+$`D \to E`. Then $`\chi : B \to D` is a Runge immersion. -/
 theorem IsRungeImmersion.baseChange (hA : IsAffinoidAlgebra K A) (hB : IsAffinoidAlgebra K B)
     (hD : IsAffinoidAlgebra K D) {ψ : A →ₐ[K] C} (hψ : IsRungeImmersion ψ) {φ : A →ₐ[K] B}
     {χ : B →ₐ[K] D} {θ : C →ₐ[K] D} (hsq : χ.comp φ = θ.comp ψ)
@@ -341,10 +355,12 @@ theorem IsRungeImmersion.baseChange (hA : IsAffinoidAlgebra K A) (hB : IsAffinoi
   have := hD.completeSpace_residueNormedCommRing
   exact hψ.baseChange_of_normed hA hB hC hD hsq hpush
 
-/-- **Restricting a Runge immersion over an affinoid subdomain** (Bosch §4.2, Proposition 7).
-Let `ψ : A → C` be a Runge immersion and let `φ : A → B` represent an affinoid subdomain
-`U ⊆ Sp A`. Then some `θ : C → D` represents the inverse image of `U` in `Sp C`, and the induced
-map `χ : B → D`, with `χ ∘ φ = θ ∘ ψ`, is a Runge immersion: `Sp D → U` is a Runge immersion. -/
+/-- *Restricting a Runge immersion over an affinoid subdomain* (Bosch §4.2, Proposition 7). Let
+$`\psi : A \to C` be a Runge immersion and let $`\varphi : A \to B` represent an affinoid subdomain
+$`U \subseteq \operatorname{Sp} A`. Then some $`\theta : C \to D` represents the inverse image of
+{lean}`U` in $`\operatorname{Sp} C`, and the induced map $`\chi : B \to D`, with
+$`\chi \circ \varphi = \theta \circ \psi`, is a Runge immersion: $`\operatorname{Sp} D \to U` is a
+Runge immersion. -/
 theorem IsRungeImmersion.exists_preimage (hA : IsAffinoidAlgebra K A) {ψ : A →ₐ[K] C}
     (hψ : IsRungeImmersion ψ) {φ : A →ₐ[K] B} {U : Set (MaximalSpectrum A)}
     (h : IsAffinoidSubdomainMap φ U) :

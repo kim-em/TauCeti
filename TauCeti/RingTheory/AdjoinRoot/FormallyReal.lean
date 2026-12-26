@@ -11,12 +11,14 @@ public import TauCeti.Algebra.Ring.IsFormallyReal
 import TauCeti.Algebra.Polynomial.RealClosed.Map
 import TauCeti.Algebra.Ring.Pi
 
+set_option doc.verso true
+
 /-!
 # Formally real polynomial quotients over real closed fields
 
 If the algebra obtained by adjoining a root of a polynomial is formally real, the polynomial
 splits. For a nonzero polynomial the quotient is reduced, so the Chinese remainder isomorphism
-`AdjoinRoot.equivPiFactors` applies. Each field factor is formally real by its inclusion into
+{name}`AdjoinRoot.equivPiFactors` applies. Each field factor is formally real by its inclusion into
 the product, hence can only come from a linear factor over a real closed field.
 
 This detects splitting of the minimal polynomial in a formally real algebra without assuming

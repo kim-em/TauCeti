@@ -17,57 +17,64 @@ public import TauCeti.Combinatorics.Young.StandardTableau.Reading
 public import TauCeti.RepresentationTheory.SubgroupCharSum
 public import TauCeti.RepresentationTheory.Symmetric.RowColumnSubgroup
 public import TauCeti.RepresentationTheory.Symmetric.SignCharacter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Young symmetrizers
 
-For a Young tableau `t`, this file defines the row symmetrizer `a_t`, the column
-antisymmetrizer `b_t`, and the Young symmetrizer `c_t = a_t b_t` in the group algebra of the
-symmetric group on the entries of `t` over any commutative ring.
+For a Young tableau $`t`, this file defines the row symmetrizer $`a_t`, the column
+antisymmetrizer $`b_t`, and the Young symmetrizer $`c_t = a_t b_t` in the group algebra of the
+symmetric group on the entries of $`t` over any commutative ring.
 
-The defining coefficient formulas are accompanied by the translation laws that characterize
-the two factors: the row group fixes `a_t`, while the column group acts on `b_t` through the
-sign character.  In particular, each factor squares to its subgroup order times itself.
-Both factors are instances of a single construction: the character sum
-`∑_{h ∈ H} χ(h) h` of a multiplicative character over a finite subgroup,
-`TauCeti.subgroupCharSum`.  The row symmetrizer is the trivial character over the row group and
-the column antisymmetrizer is the sign character over the column group, so the coefficient
-formula, the two translation laws, the square, and the values on a trivial or full subgroup are
-read off from that shared API instead of being proved once for each factor.
-Both factors are also fixed by the antipode `σ ↦ σ⁻¹` of the group algebra, which therefore
-reverses the Young symmetrizer to `b_t a_t` (`TauCeti.YoungTableau.antipode_youngSymmetrizer`);
-this is the element by which `c_t` acts on a module made a right module through `σ ↦ σ⁻¹`.
-These are the elementary inputs to the essential-idempotence theorem for `c_t` and the
-construction of Specht modules.  The two extreme shapes are also evaluated here: a trivial row or
-column group collapses the corresponding factor to `1`, so on a shape with at most one row the
-whole group fixes `c_t`, and on a shape with at most one column it scales `c_t` by the sign.  The
-same two degeneracies evaluate the transported symmetrizer `youngSymmetrizerOver` outright, as the
-full symmetrization `∑_σ σ` and the full antisymmetrization `∑_σ sgn(σ) σ` of the group algebra.
-Finally, `b_t` acting on an arbitrary representation is unfolded into the signed sum over the
-column group, which is how every downstream computation with the operator `b_t` begins.
+The defining coefficient formulas are accompanied by the translation laws that characterize the two
+factors: the row group fixes $`a_t`, while the column group acts on $`b_t` through the sign
+character. In particular, each factor squares to its subgroup order times itself. Both factors are
+instances of a single construction: the character sum $`\sum_{h \in H} \chi(h) h` of a
+multiplicative character over a finite subgroup, {name}`TauCeti.subgroupCharSum`. The row
+symmetrizer is the trivial character over the row group and the column antisymmetrizer is the sign
+character over the column group, so the coefficient formula, the two translation laws, the square,
+and the values on a trivial or full subgroup are read off from that shared API instead of being
+proved once for each factor. Both factors are also fixed by the antipode
+$`\sigma \mapsto \sigma^{-1}` of the group algebra, which therefore reverses the Young symmetrizer
+to $`b_t a_t` ({forward}`TauCeti.YoungTableau.antipode_youngSymmetrizer`); this is the element by
+which $`c_t` acts on a module made a right module through $`\sigma \mapsto \sigma^{-1}`. These are
+the elementary inputs to the essential-idempotence theorem for $`c_t` and the construction of Specht
+modules. The two extreme shapes are also evaluated here: a trivial row or column group collapses the
+corresponding factor to $`1`, so on a shape with at most one row the whole group fixes $`c_t`, and
+on a shape with at most one column it scales $`c_t` by the sign. The same two degeneracies evaluate
+the transported symmetrizer
+{forward (full := TauCeti.YoungTableau.youngSymmetrizerOver)}`youngSymmetrizerOver` outright, as the
+full symmetrization $`\sum_{\sigma} \sigma` and the full antisymmetrization
+$`\sum_{\sigma} \operatorname{sgn}(\sigma) \sigma` of the group algebra. Finally, $`b_t` acting on
+an arbitrary representation is unfolded into the signed sum over the column group, which is how
+every downstream computation with the operator $`b_t` begins.
 
-The file closes with a third signed sum at the sign character,
-`TauCeti.antisymmetrizerOn R X`: the sum `∑ sgn(σ) σ`, over any commutative ring `R`, over the
-permutations of an arbitrary type fixing everything outside a finite set `X`.  It is `b_t` with
-the column group replaced by the pointwise fixing subgroup of the complement of `X`, so it shares
-the coefficient formula, the translation law and the vanishing criterion with `b_t`, and it is the
-element the Garnir relations of `TauCeti/RepresentationTheory/Symmetric/Specht/Garnir.lean` are
-stated for.  Nothing about it refers to a tableau, only to the sign character
-`TauCeti.signLinearCharacter`.
+The file closes with a third signed sum at the sign character, {forward}`TauCeti.antisymmetrizerOn`
+applied to $`R` and $`X`: the sum $`\sum \operatorname{sgn}(\sigma) \sigma`, over any commutative
+ring $`R`, over the permutations of an arbitrary type fixing everything outside a finite set $`X`.
+It is $`b_t` with the column group replaced by the pointwise fixing subgroup of the complement of
+$`X`, so it shares the coefficient formula, the translation law and the vanishing criterion with
+$`b_t`, and it is the element the Garnir relations of
+{module -checked}`TauCeti.RepresentationTheory.Symmetric.Specht.Garnir` are stated for. Nothing
+about it refers to a tableau, only to the sign character {name}`TauCeti.signLinearCharacter`.
 
-For a partition `μ` of `d`, `Nat.Partition.youngSymmetrizer` is the transported Young symmetrizer
-of the row-superstandard tableau of the diagram of `μ`, with the labels of the diagram identified
-with `Fin d`: the partition-indexed element `c_μ ∈ k[S_d]`.
+For a partition $`\mu` of $`d`, {forward}`Nat.Partition.youngSymmetrizer` is the transported Young
+symmetrizer of the row-superstandard tableau of the diagram of $`\mu`, with the labels of the
+diagram identified with {forward_lean}`Fin d`: the partition-indexed element $`c_{\mu} \in k[S_d]`.
 
-The elementary symmetrizers and their coefficient, translation, and relabeling identities are
-valid over any commutative ring. Their coefficients are integral sums of signs; nonvanishing of
-`c_t` needs only a nontrivial coefficient ring. The separate transport `youngSymmetrizerOver`
-retains the rational specialization as its source and also permits noncommutative target
-`ℚ`-algebras. The direct construction `youngSymmetrizer` needs no `ℚ`-algebra structure.
+The elementary symmetrizers and their coefficient, translation, and relabeling identities are valid
+over any commutative ring. Their coefficients are integral sums of signs; nonvanishing of $`c_t`
+needs only a nontrivial coefficient ring. The separate transport
+{forward (full := TauCeti.YoungTableau.youngSymmetrizerOver)}`youngSymmetrizerOver` retains the
+rational specialization as its source and also permits noncommutative target $`\mathbb{Q}`-algebras.
+The direct construction {forward_lean (ns := Nat.Partition)}`youngSymmetrizer` needs no
+$`\mathbb{Q}`-algebra structure.
 
 ## References
 
-* [G. D. James, *The Representation Theory of the Symmetric Groups*][james1978], Chapter 2.
+* {cite "james1978"}[G. D. James, _The Representation Theory of the Symmetric Groups_], Chapter 2.
 -/
 
 public section
@@ -92,20 +99,20 @@ local instance decidablePredMemColSubgroup (t : YoungTableau μ) :
     DecidablePred (· ∈ colSubgroup t) :=
   Classical.decPred _
 
-/-- The **row symmetrizer** `a_t`, the sum of the permutations preserving the rows of `t`. -/
+/-- The *row symmetrizer* $`a_t`, the sum of the permutations preserving the rows of {lean}`t`. -/
 def rowSymmetrizer (t : YoungTableau μ) :
     MonoidAlgebra R (Equiv.Perm (Fin μ.card)) :=
   ∑ p : rowSubgroup t, MonoidAlgebra.of R (Equiv.Perm (Fin μ.card)) p
 
-/-- The **column antisymmetrizer** `b_t`, the signed sum of the permutations preserving the
-columns of `t`. -/
+/-- The *column antisymmetrizer* $`b_t`, the signed sum of the permutations preserving the
+columns of {lean}`t`. -/
 def columnAntisymmetrizer (t : YoungTableau μ) :
     MonoidAlgebra R (Equiv.Perm (Fin μ.card)) :=
   ∑ q : colSubgroup t,
     ((Equiv.Perm.sign (q : Equiv.Perm (Fin μ.card)) : ℤ) : R) •
       MonoidAlgebra.of R (Equiv.Perm (Fin μ.card)) q
 
-/-- The **Young symmetrizer** of `t`, with the convention `c_t = a_t b_t`. On a left module it
+/-- The *Young symmetrizer* of {lean}`t`, with the convention $`c_t = a_t b_t`. On a left module it
 acts by column-antisymmetrization followed by row-symmetrization. -/
 def youngSymmetrizer (t : YoungTableau μ) :
     MonoidAlgebra R (Equiv.Perm (Fin μ.card)) :=
@@ -126,7 +133,7 @@ theorem columnAntisymmetrizer_def (t : YoungTableau μ) :
           MonoidAlgebra.of R (Equiv.Perm (Fin μ.card)) q :=
   (rfl)
 
-/-- The Young symmetrizer is the product `c_t = a_t b_t`. -/
+/-- The Young symmetrizer is the product $`c_t = a_t b_t`. -/
 theorem youngSymmetrizer_def (t : YoungTableau μ) :
     youngSymmetrizer (R := R) t = rowSymmetrizer (R := R) t * columnAntisymmetrizer (R := R) t :=
   (rfl)
@@ -146,16 +153,17 @@ theorem columnAntisymmetrizer_eq_subgroupCharSum (t : YoungTableau μ) :
   rw [columnAntisymmetrizer_def, subgroupCharSum_def]
   simp
 
-/-- The antipode `σ ↦ σ⁻¹` of the group algebra fixes the row symmetrizer, since the row group is
-closed under inversion. -/
+/-- The antipode $`\sigma \mapsto \sigma^{-1}` of the group algebra fixes the row symmetrizer, since
+the row group is closed under inversion. -/
 @[simp]
 theorem antipode_rowSymmetrizer (t : YoungTableau μ) :
     HopfAlgebra.antipode R (rowSymmetrizer (R := R) t) = rowSymmetrizer t := by
   rw [rowSymmetrizer_eq_subgroupCharSum]
   exact antipode_subgroupCharSum _ _ fun _ _ => by simp
 
-/-- The antipode `σ ↦ σ⁻¹` of the group algebra fixes the column antisymmetrizer, since the
-column group is closed under inversion and `sgn(σ⁻¹) = sgn(σ)`. -/
+/-- The antipode $`\sigma \mapsto \sigma^{-1}` of the group algebra fixes the column
+antisymmetrizer, since the column group is closed under inversion and
+$`\operatorname{sgn}(\sigma^{-1}) = \operatorname{sgn}(\sigma)`. -/
 @[simp]
 theorem antipode_columnAntisymmetrizer (t : YoungTableau μ) :
     HopfAlgebra.antipode R (columnAntisymmetrizer (R := R) t) = columnAntisymmetrizer t := by
@@ -164,7 +172,7 @@ theorem antipode_columnAntisymmetrizer (t : YoungTableau μ) :
     simp only [MonoidHom.coe_comp, Function.comp_apply, Units.coeHom_apply,
       coe_signLinearCharacter_apply, Equiv.Perm.sign_inv]
 
-/-- **The antipode reverses the Young symmetrizer**: `S(a_t b_t) = b_t a_t`. -/
+/-- *The antipode reverses the Young symmetrizer*: $`S(a_t b_t) = b_t a_t`. -/
 @[simp]
 theorem antipode_youngSymmetrizer (t : YoungTableau μ) :
     HopfAlgebra.antipode R (youngSymmetrizer (R := R) t) =
@@ -285,7 +293,7 @@ theorem youngSymmetrizer_coeff_one (t : YoungTableau μ) :
   · simp
 
 /-- The coefficient of a row-group permutation in a Young symmetrizer is one: the row group
-translates `c_t` to itself, so all of its coefficients on the row group agree with the
+translates $`c_t` to itself, so all of its coefficients on the row group agree with the
 coefficient at the identity. -/
 theorem youngSymmetrizer_coeff_eq_one_of_mem_rowSubgroup (t : YoungTableau μ)
     {p : Equiv.Perm (Fin μ.card)} (hp : p ∈ rowSubgroup t) :
@@ -305,13 +313,13 @@ theorem youngSymmetrizer_ne_zero [Nontrivial R] (t : YoungTableau μ) :
 
 /-! ### The symmetrizers of an extreme shape -/
 
-/-- A trivial row group leaves the row symmetrizer as the empty symmetrization, `1`. -/
+/-- A trivial row group leaves the row symmetrizer as the empty symmetrization, $`1`. -/
 theorem rowSymmetrizer_eq_one (t : YoungTableau μ) (h : rowSubgroup t = ⊥) :
     rowSymmetrizer (R := R) t = 1 := by
   rw [rowSymmetrizer_eq_subgroupCharSum, subgroupCharSum_eq_one _ _ h]
 
 /-- A trivial column group leaves the column antisymmetrizer as the empty antisymmetrization,
-`1`. -/
+$`1`. -/
 theorem columnAntisymmetrizer_eq_one (t : YoungTableau μ) (h : colSubgroup t = ⊥) :
     columnAntisymmetrizer (R := R) t = 1 := by
   rw [columnAntisymmetrizer_eq_subgroupCharSum, subgroupCharSum_eq_one _ _ h]
@@ -343,8 +351,8 @@ theorem single_mul_youngSymmetrizer_of_colSubgroup_eq_top (t : YoungTableau μ)
 
 /-! ### The column antisymmetrizer as an operator -/
 
-/-- The column antisymmetrizer of `t` acts on any representation as the signed sum of the
-permutations in the column group of `t`. -/
+/-- The column antisymmetrizer of {lean}`t` acts on any representation as the signed sum of the
+permutations in the column group of {lean}`t`. -/
 theorem asAlgebraHom_columnAntisymmetrizer_apply {V : Type*} [AddCommGroup V] [Module R V]
     (ρ : Representation R (Equiv.Perm (Fin μ.card)) V) (t : YoungTableau μ) (v : V) :
     ρ.asAlgebraHom (columnAntisymmetrizer (R := R) t) v =
@@ -357,12 +365,13 @@ section Transport
 
 variable (k : Type*) [Semiring k] [Algebra ℚ k]
 
-/-- The Young symmetrizer `c_t` with the coefficients of its rational form transported into a
-`ℚ`-algebra `k`, so that it can act on a `k`-module. The algebra `k` need not be commutative.
+/-- The Young symmetrizer $`c_t` with the coefficients of its rational form transported into a
+$`\mathbb{Q}`-algebra {lean}`k`, so that it can act on a {lean}`k`-module. The algebra {lean}`k`
+need not be commutative.
 
 This transport uses the rational specialization as its source. The direct
-`youngSymmetrizer` construction is available over every commutative ring without an
-`ℚ`-algebra hypothesis. -/
+{name}`youngSymmetrizer` construction is available over every commutative ring without an
+$`\mathbb{Q}`-algebra hypothesis. -/
 def youngSymmetrizerOver (t : YoungTableau μ) :
     MonoidAlgebra k (Equiv.Perm (Fin μ.card)) :=
   MonoidAlgebra.mapAlgHom _ (Algebra.ofId ℚ k) (youngSymmetrizer t)
@@ -381,8 +390,8 @@ theorem youngSymmetrizerOver_coeff (t : YoungTableau μ) (σ : Equiv.Perm (Fin �
     (youngSymmetrizerOver k t).coeff σ = algebraMap ℚ k ((youngSymmetrizer t).coeff σ) := by
   rw [youngSymmetrizerOver_def, MonoidAlgebra.coeff_mapAlgHom, Algebra.ofId_apply]
 
-/-- **The column group acts on the transported Young symmetrizer through its sign character.**
-The sign acts as a rational scalar, using the `ℚ`-algebra structure of `k`. -/
+/-- *The column group acts on the transported Young symmetrizer through its sign character.*
+The sign acts as a rational scalar, using the $`\mathbb{Q}`-algebra structure of {lean}`k`. -/
 @[simp]
 theorem mul_youngSymmetrizerOver_right (t : YoungTableau μ) (q : colSubgroup t) :
     youngSymmetrizerOver k t * MonoidAlgebra.single (q : Equiv.Perm (Fin μ.card)) 1 =
@@ -392,8 +401,8 @@ theorem mul_youngSymmetrizerOver_right (t : YoungTableau μ) (q : colSubgroup t)
   rw [map_mul, MonoidAlgebra.mapAlgHom_single, map_one, map_smul] at h
   rwa [youngSymmetrizerOver_def]
 
-/-- **The Young symmetrizer of a shape with at most one row is the full symmetrization**
-`∑_σ σ`: the row group is everything and the column group is trivial. -/
+/-- *The Young symmetrizer of a shape with at most one row is the full symmetrization*
+$`\sum_{\sigma} \sigma`: the row group is everything and the column group is trivial. -/
 theorem youngSymmetrizerOver_eq_sum_of_rowSubgroup_eq_top (t : YoungTableau μ)
     (h : rowSubgroup t = ⊤) :
     youngSymmetrizerOver k t =
@@ -412,8 +421,9 @@ section TransportRing
 -- The signed sum below uses the target ring's `ℤ`-action.
 variable (k : Type*) [Ring k] [Algebra ℚ k]
 
-/-- **The Young symmetrizer of a shape with at most one column is the full antisymmetrization**
-`∑_σ sgn(σ) σ`: the column group is everything and the row group is trivial. -/
+/-- *The Young symmetrizer of a shape with at most one column is the full antisymmetrization*
+$`\sum_{\sigma} \operatorname{sgn}(\sigma) \sigma`: the column group is everything and the row group
+is trivial. -/
 theorem youngSymmetrizerOver_eq_sum_of_colSubgroup_eq_top (t : YoungTableau μ)
     (h : colSubgroup t = ⊤) :
     youngSymmetrizerOver k t =
@@ -438,7 +448,7 @@ end YoungTableau
 
 The signed sum over the permutations supported in a finite set is the character sum of the sign
 character over the pointwise fixing subgroup of the complement.  Nothing below refers to a
-tableau, only to `TauCeti.signLinearCharacter`. -/
+tableau, only to {name}`TauCeti.signLinearCharacter`. -/
 
 section AntisymmetrizerOn
 
@@ -450,19 +460,19 @@ noncomputable local instance decidablePredMemFixingSubgroupCompl (X : Finset α)
     DecidablePred (· ∈ fixingSubgroup (Equiv.Perm α) ((X : Set α)ᶜ)) :=
   Classical.decPred _
 
-/-- The **antisymmetrizer** of a finite set `X` of points: the signed sum `∑ sgn(σ) σ`, in the
-group algebra of `Equiv.Perm α` over a commutative ring `R`, over the permutations `σ` fixing every
-point outside `X`.
+/-- The *antisymmetrizer* of a finite set {lean}`X` of points: the signed sum
+$`\sum \operatorname{sgn}(\sigma) \sigma`, in the group algebra of {lean}`Equiv.Perm α` over a
+commutative ring {lean}`R`, over the permutations $`\sigma` fixing every point outside {lean}`X`.
 
-For `X` the labels lying in one column of a Young tableau this is the factor of that tableau's
+For {lean}`X` the labels lying in one column of a Young tableau this is the factor of that tableau's
 column antisymmetrizer belonging to that column; the relations it satisfies on the polytabloids of
 a tableau are the Garnir relations. -/
 noncomputable def antisymmetrizerOn (X : Finset α) : MonoidAlgebra R (Equiv.Perm α) :=
   subgroupCharSum ((Units.coeHom R).comp (signLinearCharacter R α))
     (fixingSubgroup (Equiv.Perm α) ((X : Set α)ᶜ))
 
-/-- Unfolding `TauCeti.antisymmetrizerOn X`: the signed sum over the subgroup of permutations
-fixing every point outside `X`. -/
+/-- Unfolding {name}`TauCeti.antisymmetrizerOn` of {lean}`X`: the signed sum over the subgroup of
+permutations fixing every point outside {lean}`X`. -/
 theorem antisymmetrizerOn_def (X : Finset α) :
     antisymmetrizerOn R X =
       subgroupCharSum ((Units.coeHom R).comp (signLinearCharacter R α))
@@ -472,14 +482,14 @@ theorem antisymmetrizerOn_def (X : Finset α) :
 variable {R}
 
 omit [DecidableEq α] [Fintype α] in
-/-- A permutation fixing every point outside `X` belongs to the subgroup the antisymmetrizer of
-`X` is summed over. -/
+/-- A permutation fixing every point outside {lean}`X` belongs to the subgroup the antisymmetrizer
+of {lean}`X` is summed over. -/
 private theorem mem_fixingSubgroup_compl_of_forall_notMem {X : Finset α} {σ : Equiv.Perm α}
     (hσ : ∀ k ∉ X, σ k = k) : σ ∈ fixingSubgroup (Equiv.Perm α) ((X : Set α)ᶜ) :=
   (mem_fixingSubgroup_iff _).mpr fun k hk => hσ k (by simpa using hk)
 
-/-- The coefficient of a permutation in `TauCeti.antisymmetrizerOn X` is its sign if it is
-supported in `X`, and zero otherwise. -/
+/-- The coefficient of a permutation in {name}`TauCeti.antisymmetrizerOn` of {lean}`X` is its sign
+if it is supported in {lean}`X`, and zero otherwise. -/
 @[simp]
 theorem antisymmetrizerOn_coeff (X : Finset α) (σ : Equiv.Perm α) :
     (antisymmetrizerOn R X).coeff σ =
@@ -488,8 +498,8 @@ theorem antisymmetrizerOn_coeff (X : Finset α) (σ : Equiv.Perm α) :
   rw [antisymmetrizerOn_def, subgroupCharSum_coeff]
   simp [mem_fixingSubgroup_iff]
 
-/-- A permutation lies in the `Finset` of those fixing every point outside `X` iff it lies in the
-subgroup that `TauCeti.antisymmetrizerOn X` is summed over. -/
+/-- A permutation lies in the {name}`Finset` of those fixing every point outside {lean}`X` iff it
+lies in the subgroup that {name}`TauCeti.antisymmetrizerOn` of {lean}`X` is summed over. -/
 private theorem mem_filter_forall_notMem_iff (X : Finset α)
     [DecidablePred fun σ : Equiv.Perm α => ∀ k ∉ X, σ k = k] (σ : Equiv.Perm α) :
     σ ∈ ({σ : Equiv.Perm α | ∀ k ∉ X, σ k = k} : Finset (Equiv.Perm α)) ↔
@@ -512,8 +522,8 @@ theorem asAlgebraHom_antisymmetrizerOn_apply {M : Type*} [AddCommGroup M] [Modul
       (fun σ => ((Units.coeHom R).comp (signLinearCharacter R α)) σ • V σ v)]
   simp
 
-/-- **Right multiplication by a permutation supported in `X` scales the antisymmetrizer of `X` by
-its sign**, since the antisymmetrizer absorbs it up to that sign. -/
+/-- *Right multiplication by a permutation supported in {lean}`X` scales the antisymmetrizer of
+{lean}`X` by its sign*, since the antisymmetrizer absorbs it up to that sign. -/
 @[simp]
 theorem antisymmetrizerOn_mul_single {X : Finset α} {p : Equiv.Perm α} (hp : ∀ k ∉ X, p k = k) :
     antisymmetrizerOn R X * MonoidAlgebra.single p (1 : R) =
@@ -523,10 +533,10 @@ theorem antisymmetrizerOn_mul_single {X : Finset α} {p : Equiv.Perm α} (hp : �
   simp only [MonoidHom.coe_comp, Function.comp_apply, Units.coeHom_apply,
     coe_signLinearCharacter_apply, Equiv.Perm.sign_inv]
 
-/-- **A signed sum annihilates whatever an odd permutation in it fixes.**  If an odd permutation
-supported in `X` fixes `v`, then the antisymmetrizer of `X` kills `v`: absorbing that permutation
-negates the sum while leaving `v` alone, so twice the result vanishes, and doubling is assumed
-injective on `M` (automatic over a `ℚ`-module). -/
+/-- *A signed sum annihilates whatever an odd permutation in it fixes.* If an odd permutation
+supported in {lean}`X` fixes {lean}`v`, then the antisymmetrizer of {lean}`X` kills {lean}`v`:
+absorbing that permutation negates the sum while leaving {lean}`v` alone, so twice the result
+vanishes, and doubling is assumed injective on {lean}`M` (automatic over a $`\mathbb{Q}`-module). -/
 theorem asAlgebraHom_antisymmetrizerOn_apply_eq_zero {M : Type*} [AddCommGroup M] [Module R M]
     (h2 : Function.Injective fun w : M => (2 : ℕ) • w)
     (V : Representation R (Equiv.Perm α) M) {X : Finset α} {p : Equiv.Perm α}
@@ -549,11 +559,11 @@ open TauCeti
 
 variable {d : ℕ} (μ : d.Partition) (k : Type*) [CommSemiring k] [Algebra ℚ k]
 
-/-- **The Young symmetrizer of a partition** `μ` of `d`, as an element of `k[S_d]`: the Young
-symmetrizer `c_t = a_t b_t` of the row-superstandard tableau `t` of the diagram of `μ`, transported
-to `k` and with the labels of the diagram identified with `Fin d` along
-`YoungDiagram.card_ofPartition`. This is the identification along which `TauCeti.spechtModule μ`
-is a representation of `S_d`. -/
+/-- *The Young symmetrizer of a partition* {lean}`μ` of {lean}`d`, as an element of $`k[S_d]`: the
+Young symmetrizer $`c_t = a_t b_t` of the row-superstandard tableau $`t` of the diagram of
+{lean}`μ`, transported to {lean}`k` and with the labels of the diagram identified with {lean}`Fin d`
+along {name}`YoungDiagram.card_ofPartition`. This is the identification along which
+the Specht module of {lean}`μ` is a representation of $`S_d`. -/
 noncomputable def youngSymmetrizer : MonoidAlgebra k (Equiv.Perm (Fin d)) :=
   MonoidAlgebra.domCongr k k (finCongr (YoungDiagram.card_ofPartition μ)).permCongrHom
     (YoungTableau.youngSymmetrizerOver k
@@ -568,7 +578,7 @@ theorem youngSymmetrizer_def :
           (StandardYoungTableau.rowSuperstandard (YoungDiagram.ofPartition μ)).toTableau) :=
   (rfl)
 
-/-- The coefficient of the identity in the Young symmetrizer is `1`. -/
+/-- The coefficient of the identity in the Young symmetrizer is $`1`. -/
 @[simp]
 theorem youngSymmetrizer_coeff_one : (μ.youngSymmetrizer k).coeff 1 = 1 := by
   rw [youngSymmetrizer_def, MonoidAlgebra.coeff_domCongr, map_one,

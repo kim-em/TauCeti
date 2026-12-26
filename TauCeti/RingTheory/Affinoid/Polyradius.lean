@@ -8,25 +8,29 @@ module
 public import TauCeti.RingTheory.Affinoid.Integral.Basic
 public import TauCeti.RingTheory.Affinoid.SpectralRadius
 public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Expand
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strict affinoidness at positive polyradii
 
 A finite-variable restricted-series algebra at positive polyradii is strictly affinoid over
-`K` if and only if each radius has a positive integral power in the value group of `K`.
+$`K` if and only if each radius has a positive integral power in the value group of $`K`.
 Thus the radii need not themselves be norms of scalars. In the strict case the supremum
 norm is the weighted Gauss norm.
 
 The finite monomial extension
-`TauCeti.MvPowerSeries.exists_injective_finite_algHom_of_norm_mul_pow_eq_one` supplies a finite
-map from the unit-radius Tate algebra. Closure of affinoid algebras under finite extensions
-then gives a surjective unit-radius Tate presentation, as required by `IsAffinoidAlgebra`.
-Conversely, the affinoid value-group theorem applied to the variables detects every radius:
-their supremum norms are their Gauss norms, since the latter are multiplicative.
+{name}`TauCeti.MvPowerSeries.exists_injective_finite_algHom_of_norm_mul_pow_eq_one` supplies a
+finite map from the unit-radius Tate algebra. Closure of affinoid algebras under finite extensions
+then gives a surjective unit-radius Tate presentation, as required by
+{forward_lean (ns := TauCeti)}`IsAffinoidAlgebra`. Conversely, the affinoid value-group theorem
+applied to the variables detects every radius: their supremum norms are their Gauss norms, since the
+latter are multiplicative.
 
 ## References
 
-* [Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*][bosch-guntzer-remmert], §6.1.5.
+* {cite "bosch-guntzer-remmert"}[Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_], §6.1.5.
 -/
 
 public section
@@ -73,8 +77,8 @@ theorem exists_pow_eq_norm_of_isAffinoidAlgebra_isRestricted {r : σ → ℝ} [�
   have hc0 : c ≠ 0 := norm_pos_iff.mp (hc ▸ pow_pos (Fact.out : 0 < r i) n)
   exact ⟨Units.mk0 c hc0, hc⟩
 
-/-- **Strict-polyradius criterion.** Restricted series at positive polyradii are strictly
-`K`-affinoid exactly when every radius belongs to the divisible hull of `|Kˣ|`. -/
+/-- *Strict-polyradius criterion.* Restricted series at positive polyradii are strictly
+{lean}`K`-affinoid exactly when every radius belongs to the divisible hull of $`|K^x|`. -/
 theorem isAffinoidAlgebra_isRestricted_iff_pow_eq_norm [Finite σ] {r : σ → ℝ}
     [∀ i, Fact (0 < r i)] :
     IsAffinoidAlgebra K (IsRestricted.subring (R := K) r) ↔

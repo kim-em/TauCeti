@@ -12,14 +12,18 @@ import TauCeti.RingTheory.AdicCompletion.LocalRing
 import TauCeti.RingTheory.Affinoid.FiniteQuotient
 import TauCeti.RingTheory.Affinoid.Subdomain.Completion
 import TauCeti.RingTheory.RegularLocalRing.RingEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regularity at classical points under affinoid restriction
 
-`TauCeti.IsAffinoidSubdomainMap.isRegularLocalRing_iff` compares the localizations at corresponding
-maximal ideals of an affinoid algebra and an affinoid subdomain. It combines
-`TauCeti.IsAffinoidSubdomainMap.completionMaximalAlgEquiv` with `RingEquiv.isRegularLocalRing_iff`
-and `TauCeti.AdicCompletion.isRegularLocalRing_iff_of_isMaximal`. Thus a classical point is
+{forward}`TauCeti.IsAffinoidSubdomainMap.isRegularLocalRing_iff` compares the localizations at
+corresponding maximal ideals of an affinoid algebra and an affinoid subdomain. It combines
+{name}`TauCeti.IsAffinoidSubdomainMap.completionMaximalAlgEquiv` with
+{name}`RingEquiv.isRegularLocalRing_iff` and
+{name}`TauCeti.AdicCompletion.isRegularLocalRing_iff_of_isMaximal`. Thus a classical point is
 singular in the ambient affinoid exactly when it is singular in the subdomain.
 -/
 
@@ -34,7 +38,7 @@ variable {K : Type*} [NormedField K] [IsUltrametricDist K] [CompleteSpace K]
   {φ : A →ₐ[K] B} {U : Set (MaximalSpectrum A)}
 
 /-- The localizations of an affinoid algebra and a subdomain at corresponding maximal ideals
-are regular simultaneously. See Conrad, *Irreducible components of rigid spaces*, §1.2. -/
+are regular simultaneously. See Conrad, _Irreducible components of rigid spaces_, §1.2. -/
 theorem isRegularLocalRing_iff (h : IsAffinoidSubdomainMap φ U) (hA : IsAffinoidAlgebra K A)
     {y : MaximalSpectrum B} :
     IsRegularLocalRing (Localization.AtPrime y.asIdeal) ↔

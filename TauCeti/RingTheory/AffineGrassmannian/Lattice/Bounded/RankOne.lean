@@ -8,21 +8,23 @@ module
 public import TauCeti.RingTheory.AffineGrassmannian.Lattice.Bounded
 public import TauCeti.RingTheory.AffineGrassmannian.Lattice.Cartan
 
+set_option doc.verso true
+
 /-!
 # Bounded lattices in rank one over a field
 
 Over a field the lattices in a one-dimensional Laurent-series space are exactly the coordinate
-lattices of integral exponents. The pole-order bound `N` restricts the exponent to `[-N,N]`.
+lattices of integral exponents. The pole-order bound $`N` restricts the exponent to $`[-N,N]`.
 The equivalence here uses the existing diagonal lattices and Cartan decomposition. For a
 diagonal lattice in any finite rank, the bound is the coordinatewise absolute-value bound,
 over every nonzero commutative coefficient ring. Since every lattice is bounded, every lattice in
-`F⸨X⸩` is `X^a F⟦X⟧` for exactly one integer `a`.
+$`F(\!(X)\!)` is $`X^a F[\![X]\!]` for exactly one integer $`a`.
 
 Laurent series carry Mathlib's localization algebra structure over power series.
 
 ## References
 
-* X. Zhu, *An introduction to affine Grassmannians and the geometric Satake equivalence*, §1.1.
+* X. Zhu, _An introduction to affine Grassmannians and the geometric Satake equivalence_, §1.1.
 -/
 
 public section
@@ -54,8 +56,8 @@ theorem isBounded_diagonal_iff (a : ι → ℤ) :
 
 variable (F : Type*) [Field F] (N : ℕ)
 
-/-- The bounded rank-one lattices over a field are parametrized by the integers `a` with
-`|a| ≤ N`. The inverse sends `a` to the existing diagonal lattice of exponent `a`. -/
+/-- The bounded rank-one lattices over a field are parametrized by the integers $`a` with
+$`|a| \le N`. The inverse sends $`a` to the existing diagonal lattice of exponent $`a`. -/
 noncomputable def boundedRankOneEquiv :
     {Λ : ProjectiveLattice F⟦X⟧ F⸨X⸩ (Fin 1 → F⸨X⸩) // Λ.IsBounded N} ≃
       {a : ℤ // |a| ≤ (N : ℤ)} := by
@@ -78,7 +80,7 @@ noncomputable def boundedRankOneEquiv :
       (isBounded_diagonal_iff (fun _ : Fin 1 ↦ a 0)).mp (hg ▸ Λ.property) 0
     exact ⟨⟨a 0, hb⟩, Subtype.ext hg⟩
 
-/-- The exponent parametrization recovers the diagonal lattice `X^a F⟦X⟧`. -/
+/-- The exponent parametrization recovers the diagonal lattice $`X^a F[\![X]\!]`. -/
 @[simp]
 theorem boundedRankOneEquiv_symm_apply (a : {a : ℤ // |a| ≤ (N : ℤ)}) :
     ((boundedRankOneEquiv F N).symm a).val =
@@ -86,8 +88,8 @@ theorem boundedRankOneEquiv_symm_apply (a : {a : ℤ // |a| ≤ (N : ℤ)}) :
         (IsLocalization.Away.algebraMap_isUnit (PowerSeries.X : F⟦X⟧)) :=
   (rfl)
 
-/-- Over a field `F`, every lattice in the one-dimensional space `F⸨X⸩` is `X^a F⟦X⟧` for exactly
-one integer `a`. -/
+/-- Over a field {lean}`F`, every lattice in the one-dimensional space {lean}`F⸨X⸩` is
+$`X^a F[\![X]\!]` for exactly one integer $`a`. -/
 theorem existsUnique_diagonal_eq_powerSeries (Λ : ProjectiveLattice F⟦X⟧ F⸨X⸩ (Fin 1 → F⸨X⸩)) :
     ∃! a : ℤ, diagonal (fun _ : Fin 1 ↦ a)
       (IsLocalization.Away.algebraMap_isUnit (PowerSeries.X : F⟦X⟧) (S := F⸨X⸩)) = Λ := by

@@ -9,17 +9,19 @@ public import TauCeti.RingTheory.AdicRing.CompletedTensorProduct
 public import TauCeti.RingTheory.AdicCompletion.CofinalLimit
 public import TauCeti.RingTheory.TensorProduct.Quotient
 
+set_option doc.verso true
+
 /-!
 # The completed tensor product as a limit of simultaneous thickenings
 
-For ideals of definition `I_B` and `I_C`, the completed tensor product is the inverse limit of
-`(B / I_B ^ (n + 1)) ⊗[A] (C / I_C ^ (n + 1))`. The transition maps are the tensor products
+For ideals of definition $`I_B` and $`I_C`, the completed tensor product is the inverse limit of
+$`(B / I_B^{n + 1}) \otimes_{A} (C / I_C^{n + 1})`. The transition maps are the tensor products
 of the quotient maps. The cone constructed here has apex the existing completed tensor
 product, and its projections send a represented tensor to the tensor of its residue classes.
 This describes the coordinate rings of simultaneous infinitesimal fibre products.
 
-The proof compares the powers of `J = I_B ⊗ 1 + 1 ⊗ I_C` with the sums of the separately
-extended powers, and then uses the cofinal quotient limit of an adic completion.
+The proof compares the powers of $`J = I_B \otimes 1 + 1 \otimes I_C` with the sums of the
+separately extended powers, and then uses the cofinal quotient limit of an adic completion.
 
 Reference: Grothendieck–Dieudonné, EGA I, Ch. 0, 7.7.1, and Ch. I, 10.7.
 -/
@@ -36,7 +38,7 @@ variable (A : Type*) (B C : Type u) [CommRing A]
   [CommRing B] [TopologicalSpace B] [IsTopologicalRing B] [IsAdicRing B] [Algebra A B]
   [CommRing C] [TopologicalSpace C] [IsTopologicalRing C] [IsAdicRing C] [Algebra A C]
 
-/-- The sum of the extensions of the `(n + 1)`-st powers of the factor ideals of definition. -/
+/-- The sum of the extensions of the $`(n + 1)`-st powers of the factor ideals of definition. -/
 noncomputable abbrev truncationIdeal (n : ℕ) : Ideal (B ⊗[A] C) :=
   (IsAdicRing.ideal B ^ (n + 1)).map (Algebra.TensorProduct.includeLeft : B →ₐ[A] B ⊗[A] C) ⊔
     (IsAdicRing.ideal C ^ (n + 1)).map (Algebra.TensorProduct.includeRight : C →ₐ[A] B ⊗[A] C)
@@ -85,7 +87,7 @@ noncomputable def thickeningDiagramIso : thickeningDiagram A B C ≅
         RingEquiv.toCommRingCatIso, CommRingCat.hom_comp, CommRingCat.hom_ofHom]
       ext b <;> simp)
 
-/-- The projection to the tensor product of the two `(n + 1)`-st reductions. -/
+/-- The projection to the tensor product of the two $`(n + 1)`-st reductions. -/
 noncomputable def thickeningProjection (n : ℕ) : CompletedTensorProduct A B C →+*
     (B ⧸ IsAdicRing.ideal B ^ (n + 1)) ⊗[A] (C ⧸ IsAdicRing.ideal C ^ (n + 1)) :=
   ((Algebra.TensorProduct.quotientTensorQuotientEquiv (A := A)

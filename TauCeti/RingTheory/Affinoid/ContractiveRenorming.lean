@@ -7,41 +7,47 @@ module
 
 public import TauCeti.RingTheory.Affinoid.Restricted
 public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.ClosedIdeal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Contractive renorming of affinoid homomorphisms
 
-Let `φ : A → B` be a homomorphism of affinoid algebras over a complete nonarchimedean field `K`.
-This file shows that every residue norm on `A` can be matched by a residue norm on `B` for which
-`φ` is contractive.
+Let $`\varphi : A \to B` be a homomorphism of affinoid algebras over a complete nonarchimedean field
+$`K`. This file shows that every residue norm on $`A` can be matched by a residue norm on $`B` for
+which $`\varphi` is contractive.
 
-The construction extends a presentation of `A` to one of `B`. If `A` carries a complete
-ultrametric algebra norm, then `φ` factors as `A → A⟨X₁, …, Xₘ⟩ → B` with the second map
-surjective: send the variables to the images in `B` of the variables of a Tate presentation
-`K⟨X₁, …, Xₘ⟩ → B`. These images are power-bounded for the residue norm of that presentation,
-and the resulting map `A⟨X⟩ → B` restricts on `K⟨X⟩` to the presentation itself, by the
-uniqueness part of the universal property of restricted series. In Huber's language `φ` is
-topologically of finite type (`TauCeti.Huber.IsTopologicallyFiniteType.of_comp`); the statement
-here is an algebraic surjection from the Gauss-normed algebra `A⟨X⟩`, the carrier on which the
-residue norms below are defined.
+The construction extends a presentation of $`A` to one of $`B`. If $`A` carries a complete
+ultrametric algebra norm, then $`\varphi` factors as $`A \to A\langle X_1, \ldots, X_m\rangle \to B`
+with the second map surjective: send the variables to the images in $`B` of the variables of a Tate
+presentation $`K\langle X_1, \ldots, X_m\rangle \to B`. These images are power-bounded for the
+residue norm of that presentation, and the resulting map $`A\langle X\rangle \to B` restricts on
+$`K\langle X\rangle` to the presentation itself, by the uniqueness part of the universal property of
+restricted series. In Huber's language $`\varphi` is topologically of finite type
+({name (scope := "TauCeti.RingTheory.Huber.TopologicallyFiniteType.Cancel")}`TauCeti.Huber.IsTopologicallyFiniteType.of_comp`);
+the statement here is an algebraic surjection from the Gauss-normed algebra $`A\langle X\rangle`,
+the carrier on which the residue norms below are defined.
 
-For a residue norm on `A = K⟨Y⟩ ⧸ I` this produces a presentation
-`K⟨X, Y⟩ ≅ K⟨Y⟩⟨X⟩ → B` which restricts to `φ` on `K⟨Y⟩`. The inclusion
-`K⟨Y⟩ → K⟨Y⟩⟨X⟩` and the iteration isomorphism preserve Gauss norms, so `φ` does not increase
-the residue norms.
+For a residue norm on $`A = K\langle Y\rangle / I` this produces a presentation
+$`K\langle X, Y\rangle \cong K\langle Y\rangle\langle X\rangle \to B` which restricts to $`\varphi`
+on $`K\langle Y\rangle`. The inclusion $`K\langle Y\rangle \to K\langle Y\rangle\langle X\rangle`
+and the iteration isomorphism preserve Gauss norms, so $`\varphi` does not increase the residue
+norms.
 
 ## Main results
 
-* `TauCeti.IsAffinoidAlgebra.exists_surjective_algHom_isRestricted_subring`: a `K`-algebra map
-  `φ : A → B` from an affinoid algebra with a complete ultrametric algebra norm to an affinoid
-  algebra extends to a surjection `A⟨X₁, …, Xₘ⟩ → B`.
-* `TauCeti.IsAffinoidAlgebra.exists_surjective_norm_quotientKerAlgEquivOfSurjective_symm_le`:
-  **contractive renorming**. For `φ : K⟨Y⟩ ⧸ I → B` into an affinoid algebra there is a Tate
-  presentation `β : K⟨X, Y⟩ → B` whose residue norm on `B` satisfies `‖φ x‖ ≤ ‖x‖`.
+* {forward}`TauCeti.IsAffinoidAlgebra.exists_surjective_algHom_isRestricted_subring`: a $`K`-algebra
+  map $`\varphi : A \to B` from an affinoid algebra with a complete ultrametric algebra norm to an
+  affinoid algebra extends to a surjection $`A\langle X_1, \ldots, X_m\rangle \to B`.
+* {forward}`TauCeti.IsAffinoidAlgebra.exists_surjective_norm_quotientKerAlgEquivOfSurjective_symm_le`:
+  *contractive renorming*. For $`\varphi : K\langle Y\rangle / I \to B` into an affinoid algebra
+  there is a Tate presentation $`\beta : K\langle X, Y\rangle \to B` whose residue norm on $`B`
+  satisfies $`\|\varphi x\| \le \|x\|`.
 
 ## References
 
-* [Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*][bosch-guntzer-remmert], §6.1.3.
+* {cite "bosch-guntzer-remmert"}[Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_], §6.1.3.
 -/
 
 public section
@@ -53,10 +59,10 @@ open _root_.MvPowerSeries TauCeti.MvPowerSeries
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
   {B : Type*} [CommRing B] [Algebra K B]
 
-/-- **Affinoid homomorphisms extend to presentations by restricted series.** Let `A` be an
-affinoid algebra with a complete ultrametric algebra norm and let `B` be an affinoid algebra.
-Every `K`-algebra map `φ : A → B` extends to a surjective `K`-algebra map
-`A⟨X₁, …, Xₘ⟩ → B`. No norm on `B` is involved. -/
+/-- *Affinoid homomorphisms extend to presentations by restricted series.* Let {lean}`A` be an
+affinoid algebra with a complete ultrametric algebra norm and let {lean}`B` be an affinoid algebra.
+Every {lean}`K`-algebra map $`\varphi : A \to B` extends to a surjective {lean}`K`-algebra map
+$`A\langle X_1, \ldots, X_m\rangle \to B`. No norm on {lean}`B` is involved. -/
 theorem exists_surjective_algHom_isRestricted_subring {A : Type*} [NormedCommRing A]
     [NormedAlgebra K A] [IsUltrametricDist A] [CompleteSpace A] (hA : IsAffinoidAlgebra K A)
     (hB : IsAffinoidAlgebra K B) (φ : A →ₐ[K] B) :
@@ -93,10 +99,12 @@ theorem exists_surjective_algHom_isRestricted_subring {A : Type*} [NormedCommRin
     exact ⟨j f, congr($hj f)⟩
   · simp [β]
 
-/-- **Contractive renorming.** Let `φ : K⟨Y₁, …, Yₙ⟩ ⧸ I → B` be a `K`-algebra map into an
-affinoid algebra, where the source carries its residue Gauss norm. Then `B` has a Tate
-presentation `β : K⟨X₁, …, Xₘ, Y₁, …, Yₙ⟩ → B` whose residue norm makes `φ` contractive: reading
-`B` as `K⟨X, Y⟩ ⧸ ker β`, the image of every `x` has norm at most `‖x‖`. -/
+/-- *Contractive renorming.* Let $`\varphi : K\langle Y_1, \ldots, Y_n\rangle / I \to B` be a
+{lean}`K`-algebra map into an affinoid algebra, where the source carries its residue Gauss norm.
+Then {lean}`B` has a Tate presentation
+$`\beta : K\langle X_1, \ldots, X_m, Y_1, \ldots, Y_n\rangle \to B` whose residue norm makes
+{lean}`φ` contractive: reading {lean}`B` as $`K\langle X, Y\rangle / \ker \beta`, the image of every
+$`x` has norm at most $`\|x\|`. -/
 theorem exists_surjective_norm_quotientKerAlgEquivOfSurjective_symm_le {σ : Type*} [Finite σ]
     (hB : IsAffinoidAlgebra K B) (I : Ideal (IsRestricted.subring (R := K) (fun _ : σ ↦ 1)))
     (φ : IsRestricted.subring (R := K) (fun _ : σ ↦ 1) ⧸ I →ₐ[K] B) :

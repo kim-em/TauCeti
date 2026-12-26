@@ -31,138 +31,156 @@ import Mathlib.RingTheory.LocalProperties.Reduced
 import Mathlib.RingTheory.Localization.Finiteness
 import Mathlib.RingTheory.Localization.Module
 import Mathlib.Topology.Maps.Strict.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Canonical reduction maps of affinoid algebras and the Grauert–Remmert finiteness theorem
 
-Every algebra homomorphism of affinoid algebras induces a `𝓀[K]`-algebra homomorphism on their
-canonical reductions `A° / A°°`. Its kernel consists of the classes of power-bounded elements
-whose images have supremum seminorm less than one. These maps preserve identities and
-composition. No continuity or contractivity for the chosen complete algebra norms is assumed;
-as affinoid homomorphisms are continuous anyway, the reduction map is the map of canonical
-reductions `TauCeti.Huber.CanonicalReduction.map` of the underlying continuous ring homomorphism
-(`AlgHom.toRingHom_reductionMap`).
+Every algebra homomorphism of affinoid algebras induces a $`\mathcal{k}[K]`-algebra homomorphism on
+their canonical reductions $`A^\circ / A^{\circ\circ}`. Its kernel consists of the classes of
+power-bounded elements whose images have supremum seminorm less than one. These maps preserve
+identities and composition. No continuity or contractivity for the chosen complete algebra norms is
+assumed; as affinoid homomorphisms are continuous anyway, the reduction map is the map of canonical
+reductions {name}`TauCeti.Huber.CanonicalReduction.map` of the underlying continuous ring
+homomorphism ({forward}`AlgHom.toRingHom_reductionMap`).
 
-Injectivity on canonical reductions is equivalent to preservation of the supremum seminorm.
-The forward implication uses the value-group exponent to rescale a power of an element to
-supremum seminorm one. This criterion does not require reducedness of either algebra; it is
-not a claim of injectivity on the original algebras. Conversely, injectivity on canonical
-reductions forces every element of the kernel to be nilpotent, since the supremum seminorm
-vanishes only on nilpotents. When `f` is surjective with nilpotent kernel — for instance the
-quotient map onto the reduced quotient `A ⧸ nilradical A` — the induced map on canonical
-reductions is an isomorphism of `𝓀[K]`-algebras.
+Injectivity on canonical reductions is equivalent to preservation of the supremum seminorm. The
+forward implication uses the value-group exponent to rescale a power of an element to supremum
+seminorm one. This criterion does not require reducedness of either algebra; it is not a claim of
+injectivity on the original algebras. Conversely, injectivity on canonical reductions forces every
+element of the kernel to be nilpotent, since the supremum seminorm vanishes only on nilpotents. When
+$`f` is surjective with nilpotent kernel — for instance the quotient map onto the reduced quotient
+$`A / \operatorname{nilradical}(A)` — the induced map on canonical reductions is an isomorphism of
+$`\mathcal{k}[K]`-algebras.
 
-For a strict homomorphism (`Topology.IsStrictMap`, for instance any finite homomorphism by
-`TauCeti.IsAffinoidAlgebra.isStrictMap_of_finite`) the kernel of the reduction map is determined
-by the kernel of `f`: it is the radical of the reduction of `ker f ∩ A°`. If `f a` is topologically
-nilpotent, strictness puts some `f (a ^ n)` into the image of the unit ball of `A`, so `a ^ n` is
-a topologically nilpotent element plus an element of `ker f`. Hence a strict homomorphism is
-injective on canonical reductions exactly when its kernel is nilpotent, and a strict
-homomorphism out of a reduced affinoid algebra is injective exactly when it is injective on
-canonical reductions.
+For a strict homomorphism ({name}`Topology.IsStrictMap`, for instance any finite homomorphism by
+{name (scope := "TauCeti.RingTheory.Affinoid.FiniteMap")}`TauCeti.IsAffinoidAlgebra.isStrictMap_of_finite`)
+the kernel of the reduction map is determined by the kernel of $`f`: it is the radical of the
+reduction of $`\ker f \cap A^\circ`. If $`f(a)` is topologically nilpotent, strictness puts some
+$`f (a^n)` into the image of the unit ball of $`A`, so $`a^n` is a topologically nilpotent element
+plus an element of $`\ker f`. Hence a strict homomorphism is injective on canonical reductions
+exactly when its kernel is nilpotent, and a strict homomorphism out of a reduced affinoid algebra is
+injective exactly when it is injective on canonical reductions.
 
 Conversely, a homomorphism out of a reduced affinoid algebra which is injective on canonical
-reductions is strict, and even a closed embedding. Such a homomorphism preserves supremum
-seminorms, and reduced affinoid algebras are Banach function algebras
-(`TauCeti.IsAffinoidAlgebra.exists_norm_le_mul_supSeminorm`), so
-`‖a‖ ≤ C |a|sup = C |f a|sup ≤ C ‖f a‖` for some `C > 0`. For reduced `A`, being a topological
-embedding (injective and strict), preserving supremum seminorms and being injective on canonical
-reductions are therefore equivalent.
+reductions is strict, and even a closed embedding. Such a homomorphism preserves supremum seminorms,
+and reduced affinoid algebras are Banach function algebras
+({name}`TauCeti.IsAffinoidAlgebra.exists_norm_le_mul_supSeminorm`), so
+$`\|a\| \le C |a|\sup = C |f a|\sup \le C \|f a\|` for some $`C > 0`. For reduced $`A`, being a
+topological embedding (injective and strict), preserving supremum seminorms and being injective on
+canonical reductions are therefore equivalent.
 
-An integral homomorphism induces an integral map on canonical reductions. A power-bounded `f`
-satisfies an integral equation whose coefficients have supremum seminorm at most `|f|sup ^ k`
-(`TauCeti.IsAffinoidAlgebra.exists_monic_aeval_eq_zero_supSeminorm_coeff_le`), so at most one,
-and the reduction of that equation is an integral equation for the residue class of `f`.
+An integral homomorphism induces an integral map on canonical reductions. A power-bounded $`f`
+satisfies an integral equation whose coefficients have supremum seminorm at most $`|f|\sup^k`
+({name}`TauCeti.IsAffinoidAlgebra.exists_monic_aeval_eq_zero_supSeminorm_coeff_le`), so at most one,
+and the reduction of that equation is an integral equation for the residue class of $`f`.
 
-For a nonzero affinoid algebra `A`, the canonical reduction `A° / A°°` is a domain exactly when
-the supremum seminorm of `A` is multiplicative; this restates
-`TauCeti.IsAffinoidAlgebra.supSeminorm_mul_iff_isPrime` for the reduction carrier. For an affinoid
-Tate algebra `K⟨X₁, …, Xₙ⟩` over a complete field this recovers that its canonical reduction is a
-domain from multiplicativity of the Gauss norm (`TauCeti.MvPowerSeries.isDomain_canonicalReduction`
-establishes this in general without completeness of `K` or finiteness of the variable set).
+For a nonzero affinoid algebra $`A`, the canonical reduction $`A^\circ / A^{\circ\circ}` is a domain
+exactly when the supremum seminorm of $`A` is multiplicative; this restates
+{name}`TauCeti.IsAffinoidAlgebra.supSeminorm_mul_iff_isPrime` for the reduction carrier. For an
+affinoid Tate algebra $`K\langle X_1, \ldots, X_n\rangle` over a complete field this recovers that
+its canonical reduction is a domain from multiplicativity of the Gauss norm
+({name}`TauCeti.MvPowerSeries.isDomain_canonicalReduction` establishes this in general without
+completeness of $`K` or finiteness of the variable set).
 
-Finally, we prove the **Grauert–Remmert finiteness theorem**: the canonical reduction of any
-affinoid `K`-algebra is a finite-type `𝓀[K]`-algebra (hence Noetherian and Nagata), and every
+Finally, we prove the *Grauert–Remmert finiteness theorem*: the canonical reduction of any affinoid
+$`K`-algebra is a finite-type $`\mathcal{k}[K]`-algebra (hence Noetherian and Nagata), and every
 integral (in particular, every finite) homomorphism of affinoid algebras induces a finite map on
 canonical reductions:
-* Over an integrally closed affinoid domain `A` whose canonical reduction is a domain, if `B` is
-  integral and `A`-torsion-free then `CanonicalReduction B` is `CanonicalReduction A`-torsion-free
-  (`AlgHom.isTorsionFree_reductionMap`), by multiplicativity of the supremum seminorm under `A`
-  scalars (`TauCeti.IsAffinoidAlgebra.supSeminorm_smul_of_isTorsionFree`). Over any reduced
-  affinoid algebra `A`, linear independence over `CanonicalReduction A` lifts to linear
-  independence over `A` (`AlgHom.linearIndependent_of_reductionMap`) by rescaling a nontrivial
-  `A`-relation using `TauCeti.IsAffinoidAlgebra.exists_supSeminorm_smul_pow_eq_one`.
-* For an affinoid domain `B` and a finite injective Noether normalisation `T → B` from a Tate
-  algebra `T = K⟨X₁, …, X_d⟩` with canonical reduction `R₀ = CanonicalReduction T`, localising
-  `B₀ = CanonicalReduction B` at `R₀⁰` gives a reduced algebra `E₀` over `Frac(R₀)` of dimension at
-  most `finrank_{Frac(T)} Frac(B)`. Since `R₀ ≃ 𝓀[K][X₁, …, X_d]` is Nagata
-  (`TauCeti.Ring.IsUniversallyJapanese.isNagata_of_finiteType`), the integral closure of `R₀` in
-  `E₀` is module-finite over `R₀` (`TauCeti.Ring.IsNagata.finite_integralClosure`); no assumption
-  on the residue characteristic or perfection of `𝓀[K]` is needed. Because `R₀` is Noetherian and
-  `B₀` embeds `R₀`-linearly into that integral closure, `B₀` is finite over `R₀`, hence of finite
-  type over `𝓀[K]`.
-* For an arbitrary affinoid algebra `A` (possibly with nilpotents and multiple irreducible
-  components), `A` is Noetherian so `minimalPrimes A` is finite, and each `A ⧸ 𝔭` is a completely
-  normed affinoid domain. The product of the reduction maps
-  `CanonicalReduction A → ∏ 𝔭, CanonicalReduction (A ⧸ 𝔭)` is injective (by
-  `TauCeti.IsAffinoidAlgebra.exists_mem_minimalPrimes_supSeminorm_eq`) and integral into a
-  finite-type `𝓀[K]`-algebra, so the Artin–Tate lemma (`fg_of_fg_of_fg`) gives
-  `Algebra.FiniteType 𝓀[K] (CanonicalReduction A)`
-  (`TauCeti.IsAffinoidAlgebra.finiteType_canonicalReduction`).
-* Every affinoid homomorphism `f : A →ₐ[K] B` induces a finite-type `𝓀[K]`-algebra homomorphism
-  `CanonicalReduction A →ₐ[𝓀[K]] CanonicalReduction B` on canonical reductions
-  (`AlgHom.finiteType_reductionMap`), and when `f` is integral (in particular, finite) its
-  reduction map is also integral and hence finite (`AlgHom.finite_reductionMap`).
+* Over an integrally closed affinoid domain $`A` whose canonical reduction is a domain, if $`B` is
+  integral and $`A`-torsion-free then $`\operatorname{CanonicalReduction}(B)` is
+  $`\operatorname{CanonicalReduction}(A)`-torsion-free
+  ({forward}`AlgHom.isTorsionFree_reductionMap`), by multiplicativity of the supremum seminorm under
+  $`A` scalars ({name}`TauCeti.IsAffinoidAlgebra.supSeminorm_smul_of_isTorsionFree`). Over any
+  reduced affinoid algebra $`A`, linear independence over $`\operatorname{CanonicalReduction}(A)`
+  lifts to linear independence over $`A` ({forward}`AlgHom.linearIndependent_of_reductionMap`) by
+  rescaling a nontrivial $`A`-relation using
+  {name}`TauCeti.IsAffinoidAlgebra.exists_supSeminorm_smul_pow_eq_one`.
+* For an affinoid domain $`B` and a finite injective Noether normalisation $`T \to B` from a Tate
+  algebra $`T = K\langle X_1, \ldots, X_d\rangle` with canonical reduction
+  $`R_0 = \operatorname{CanonicalReduction}(T)`, localising
+  $`B_0 = \operatorname{CanonicalReduction}(B)` at $`R_0^0` gives a reduced algebra $`E_0` over
+  $`\operatorname{Frac}(R_0)` of dimension at most
+  $`\operatorname{finrank}_{\operatorname{Frac}(T)} \operatorname{Frac}(B)`. Since
+  $`R_0 \simeq \mathcal{k}[K][X_1, \ldots, X_d]` is Nagata
+  ({name}`TauCeti.Ring.IsUniversallyJapanese.isNagata_of_finiteType`), the integral closure of
+  $`R_0` in $`E_0` is module-finite over $`R_0`
+  ({name}`TauCeti.Ring.IsNagata.finite_integralClosure`); no assumption on the residue
+  characteristic or perfection of $`\mathcal{k}[K]` is needed. Because $`R_0` is Noetherian and
+  $`B_0` embeds $`R_0`-linearly into that integral closure, $`B_0` is finite over $`R_0`, hence of
+  finite type over $`\mathcal{k}[K]`.
+* For an arbitrary affinoid algebra $`A` (possibly with nilpotents and multiple irreducible
+  components), $`A` is Noetherian so $`\operatorname{minimalPrimes}(A)` is finite, and each
+  $`A / \mathfrak{p}` is a completely normed affinoid domain. The product of the reduction maps
+  $`\operatorname{CanonicalReduction}(A) \to \prod_{\mathfrak{p}} \operatorname{CanonicalReduction}(A / \mathfrak{p})`
+  is injective (by {name}`TauCeti.IsAffinoidAlgebra.exists_mem_minimalPrimes_supSeminorm_eq`) and
+  integral into a finite-type $`\mathcal{k}[K]`-algebra, so the Artin–Tate lemma
+  ({name}`fg_of_fg_of_fg`) gives that $`\operatorname{CanonicalReduction}(A)` is a finite-type
+  $`\mathcal{k}[K]`-algebra ({name}`Algebra.FiniteType`)
+  ({forward}`TauCeti.IsAffinoidAlgebra.finiteType_canonicalReduction`).
+* Every affinoid homomorphism $`f : A \to B` of $`K`-algebras induces a finite-type
+  $`\mathcal{k}[K]`-algebra homomorphism from $`\operatorname{CanonicalReduction}(A)` to
+  $`\operatorname{CanonicalReduction}(B)` on canonical reductions
+  ({forward}`AlgHom.finiteType_reductionMap`), and when $`f` is integral (in particular, finite) its
+  reduction map is also integral and hence finite ({forward}`AlgHom.finite_reductionMap`).
 
 ## Main results
 
-* `AlgHom.reductionMap`: the `𝓀[K]`-algebra homomorphism `A° / A°° →ₐ[𝓀[K]] B° / B°°` induced by
-  `A →ₐ[K] B`.
-* `AlgHom.injective_reductionMap_iff_supSeminorm_eq`: it is injective exactly when the
+* {forward}`AlgHom.reductionMap`: the $`\mathcal{k}[K]`-algebra homomorphism from
+  $`A^\circ / A^{\circ\circ}` to $`B^\circ / B^{\circ\circ}` induced by a $`K`-algebra homomorphism
+  from $`A` to $`B`.
+* {forward}`AlgHom.injective_reductionMap_iff_supSeminorm_eq`: it is injective exactly when the
   homomorphism preserves supremum seminorms.
-* `AlgHom.bijective_reductionMap_of_surjective_of_ker_le_nilradical`,
-  `AlgHom.reductionAlgEquivOfKerLeNilradical`: a surjective homomorphism with nilpotent kernel
-  induces a `𝓀[K]`-algebra isomorphism on canonical reductions.
-* `AlgHom.ker_le_nilradical_of_injective_reductionMap`: injectivity on canonical reductions
+* {forward}`AlgHom.bijective_reductionMap_of_surjective_of_ker_le_nilradical`,
+  {forward}`AlgHom.reductionAlgEquivOfKerLeNilradical`: a surjective homomorphism with nilpotent
+  kernel induces a $`\mathcal{k}[K]`-algebra isomorphism on canonical reductions.
+* {forward}`AlgHom.ker_le_nilradical_of_injective_reductionMap`: injectivity on canonical reductions
   forces a nilpotent kernel.
-* `AlgHom.comap_ker_reductionMap_eq_radical`, `AlgHom.ker_reductionMap_eq_radical_map`: for a
-  strict homomorphism, the kernel of the reduction map is the radical generated by `A°°` and
-  `ker f ∩ A°`.
-* `AlgHom.injective_reductionMap_iff_ker_le_nilradical`: a strict homomorphism is injective on
-  canonical reductions exactly when its kernel is nilpotent.
-* `AlgHom.injective_reductionMap_iff_injective`: for reduced `A`, a strict homomorphism is
+* {forward}`AlgHom.comap_ker_reductionMap_eq_radical`,
+  {forward}`AlgHom.ker_reductionMap_eq_radical_map`: for a strict homomorphism, the kernel of the
+  reduction map is the radical generated by $`A^{\circ\circ}` and $`\ker f \cap A^\circ`.
+* {forward}`AlgHom.injective_reductionMap_iff_ker_le_nilradical`: a strict homomorphism is injective
+  on canonical reductions exactly when its kernel is nilpotent.
+* {forward}`AlgHom.injective_reductionMap_iff_injective`: for reduced $`A`, a strict homomorphism is
   injective on canonical reductions exactly when it is injective.
-* `AlgHom.isClosedEmbedding_of_injective_reductionMap`,
-  `AlgHom.injective_reductionMap_iff_isEmbedding`: for reduced `A`, a homomorphism is injective on
-  canonical reductions exactly when it is a topological embedding, and it is then a closed
-  embedding.
-* `AlgHom.isIntegral_powerBoundedMap`, `AlgHom.isIntegral_reductionMap`: an integral
-  homomorphism is integral on power-bounded subrings and on canonical reductions.
-* `AlgHom.reductionMap_mul_eq_zero_iff`, `AlgHom.isTorsionFree_reductionMap`,
-  `AlgHom.linearIndependent_of_reductionMap`: torsion-freeness and lifting of linear independence
-  on canonical reductions of affinoid algebras.
-* `TauCeti.IsAffinoidAlgebra.finiteType_canonicalReduction`,
-  `TauCeti.IsAffinoidAlgebra.isNoetherianRing_canonicalReduction`,
-  `TauCeti.IsAffinoidAlgebra.isNagata_canonicalReduction`: the canonical reduction of any
-  affinoid `K`-algebra is a finite-type `𝓀[K]`-algebra, hence Noetherian and Nagata.
-* `AlgHom.finiteType_reductionMap`, `AlgHom.finite_reductionMap`: **Grauert–Remmert finiteness
-  theorem** — every homomorphism of affinoid algebras induces a finite-type map on canonical
-  reductions, and every integral (in particular, every finite) homomorphism induces a finite map
-  on canonical reductions.
-* `TauCeti.IsAffinoidAlgebra.isDomain_canonicalReduction_iff`: for nonzero `A`, the canonical
-  reduction is a domain exactly when `|f g|sup = |f|sup |g|sup` for all `f` and `g`.
+* {forward}`AlgHom.isClosedEmbedding_of_injective_reductionMap`,
+  {forward}`AlgHom.injective_reductionMap_iff_isEmbedding`: for reduced $`A`, a homomorphism is
+  injective on canonical reductions exactly when it is a topological embedding, and it is then a
+  closed embedding.
+* {forward}`AlgHom.isIntegral_powerBoundedMap`, {forward}`AlgHom.isIntegral_reductionMap`: an
+  integral homomorphism is integral on power-bounded subrings and on canonical reductions.
+* {forward}`AlgHom.reductionMap_mul_eq_zero_iff`, {forward}`AlgHom.isTorsionFree_reductionMap`,
+  {forward}`AlgHom.linearIndependent_of_reductionMap`: torsion-freeness and lifting of linear
+  independence on canonical reductions of affinoid algebras.
+* {forward}`TauCeti.IsAffinoidAlgebra.finiteType_canonicalReduction`,
+  {forward}`TauCeti.IsAffinoidAlgebra.isNoetherianRing_canonicalReduction`,
+  {forward}`TauCeti.IsAffinoidAlgebra.isNagata_canonicalReduction`: the canonical reduction of any
+  affinoid $`K`-algebra is a finite-type $`\mathcal{k}[K]`-algebra, hence Noetherian and Nagata.
+* {forward}`AlgHom.finiteType_reductionMap`, {forward}`AlgHom.finite_reductionMap`: *Grauert–Remmert
+  finiteness theorem* — every homomorphism of affinoid algebras induces a finite-type map on
+  canonical reductions, and every integral (in particular, every finite) homomorphism induces a
+  finite map on canonical reductions.
+* {forward}`TauCeti.IsAffinoidAlgebra.isDomain_canonicalReduction_iff`: for nonzero $`A`, the
+  canonical reduction is a domain exactly when $`|fg|_{\sup} = |f|_{\sup} |g|_{\sup}` for all $`f`
+  and $`g`.
 
 ## References
 
-* [Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*][bosch-guntzer-remmert], §§6.2, 6.3.1,
+* {cite "bosch-guntzer-remmert"}[Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_], §§6.2, 6.3.1,
   6.3.4 and 6.3.5.
 
-The statements and proofs for strict homomorphisms adapt William Coram's
-`comap_ker_reductionMap_eq_radical_of_isStrictMap`,
-`ker_reductionMap_eq_radical_map_of_isStrictMap` and
-`injective_reductionMap_of_isStrictMap_of_ker_le_nilradical` in
-`PhD/TauCeti/Code/RigidAnalyticGeometry/Affinoid/ReductionFunctor.lean` at commit
-`eefb3d91f34b27d0bc7822140fa85fecae029884` of <https://github.com/WilliamCoram/PhD>.
+The statements and proofs for strict homomorphisms adapt William Coram's lemma describing the
+preimage of the reduction-map kernel as a radical for strict maps, lemma describing the
+reduction-map kernel as the radical of a mapped ideal for strict maps and injectivity lemma for
+reduction maps of strict maps with nilpotent kernel in
+[PhD/TauCeti/Code/RigidAnalyticGeometry/Affinoid/ReductionFunctor.lean][ReductionFunctor] at commit
+[eefb3d91f34b27d0bc7822140fa85fecae029884][PhD-eefb3d9] of
+{url}`https://github.com/WilliamCoram/PhD`.
+
+[ReductionFunctor]: https://github.com/WilliamCoram/PhD/blob/eefb3d91f34b27d0bc7822140fa85fecae029884/PhD/TauCeti/Code/RigidAnalyticGeometry/Affinoid/ReductionFunctor.lean
+[PhD-eefb3d9]: https://github.com/WilliamCoram/PhD/tree/eefb3d91f34b27d0bc7822140fa85fecae029884
 -/
 
 public section
@@ -207,8 +225,8 @@ theorem powerBoundedMap_comp (g : B →ₐ[K] C) (f : A →ₐ[K] B)
   ext a
   simp
 
-/-- The `𝓀[K]`-algebra homomorphism on canonical reductions induced by an affinoid algebra
-homomorphism. -/
+/-- The $`\mathcal{k}[K]`-algebra homomorphism on canonical reductions induced by an affinoid
+algebra homomorphism. -/
 noncomputable def reductionMap (f : A →ₐ[K] B) (hA : IsAffinoidAlgebra K A)
     (hB : IsAffinoidAlgebra K B) : CanonicalReduction A →ₐ[𝓀[K]] CanonicalReduction B :=
   { Ideal.quotientMap _ (f.powerBoundedMap hA hB) fun a ha ↦ by
@@ -252,7 +270,7 @@ theorem reductionMap_comp (g : B →ₐ[K] C) (f : A →ₐ[K] B)
 
 /-- The reduction map of an affinoid algebra homomorphism is the map of canonical reductions
 induced by the homomorphism as a continuous ring homomorphism (every homomorphism of affinoid
-algebras is continuous, `TauCeti.IsAffinoidAlgebra.continuous_algHom`). -/
+algebras is continuous, {name}`TauCeti.IsAffinoidAlgebra.continuous_algHom`). -/
 theorem toRingHom_reductionMap (f : A →ₐ[K] B) (hA : IsAffinoidAlgebra K A)
     (hB : IsAffinoidAlgebra K B) :
     (f.reductionMap hA hB).toRingHom =
@@ -323,7 +341,7 @@ theorem injective_reductionMap_iff_supSeminorm_eq (f : A →ₐ[K] B)
     rwa [h] at ha
 
 /-- An integral homomorphism of affinoid algebras restricts to an integral map of power-bounded
-subrings: every power-bounded element of `B` is integral over the image of `A°`. -/
+subrings: every power-bounded element of {lean}`B` is integral over the image of $`A^\circ`. -/
 theorem isIntegral_powerBoundedMap (f : A →ₐ[K] B) (hA : IsAffinoidAlgebra K A)
     (hB : IsAffinoidAlgebra K B) (hf : f.toRingHom.IsIntegral) :
     (f.powerBoundedMap hA hB).IsIntegral := by
@@ -348,8 +366,9 @@ theorem isIntegral_powerBoundedMap (f : A →ₐ[K] B) (hA : IsAffinoidAlgebra K
   rw [hcomp, ← Polynomial.eval₂_map, hqp] at h
   exact h.trans hpb
 
-/-- **Integral homomorphisms are integral on canonical reductions.** An integral homomorphism of
-affinoid algebras induces an integral map from the canonical reduction of `A` to that of `B`. -/
+/-- *Integral homomorphisms are integral on canonical reductions.* An integral homomorphism of
+affinoid algebras induces an integral map from the canonical reduction of {lean}`A` to that of
+{lean}`B`. -/
 theorem isIntegral_reductionMap (f : A →ₐ[K] B) (hA : IsAffinoidAlgebra K A)
     (hB : IsAffinoidAlgebra K B) (hf : f.toRingHom.IsIntegral) :
     (f.reductionMap hA hB).toRingHom.IsIntegral := by
@@ -362,8 +381,9 @@ theorem isIntegral_reductionMap (f : A →ₐ[K] B) (hA : IsAffinoidAlgebra K A)
   rw [← hcomp] at h
   exact RingHom.IsIntegral.tower_top _ _ h
 
-/-- **Injectivity on canonical reductions forces a nilpotent kernel** [BGR, 6.3.1/3]: if `f` is
-injective on canonical reductions, every element of the kernel of `f` is nilpotent. -/
+/-- *Injectivity on canonical reductions forces a nilpotent kernel* \[BGR, 6.3.1/3\]: if
+{lean}`f` is injective on canonical reductions, every element of the kernel of {lean}`f` is
+nilpotent. -/
 theorem ker_le_nilradical_of_injective_reductionMap (f : A →ₐ[K] B)
     (hA : IsAffinoidAlgebra K A) (hB : IsAffinoidAlgebra K B)
     (h : Function.Injective (f.reductionMap hA hB)) : RingHom.ker (f : A →+* B) ≤ nilradical A := by
@@ -373,10 +393,10 @@ theorem ker_le_nilradical_of_injective_reductionMap (f : A →ₐ[K] B)
     show f a = 0 from RingHom.mem_ker.mp ha,
     supSeminorm_zero]
 
-/-- **The kernel on canonical reductions of a strict homomorphism** [BGR, 6.3.1/4]. If `f` is
-strict, a power-bounded element of `A` has reduction in the kernel of the reduction map of `f`
-exactly when one of its powers is a topologically nilpotent element plus an element of the kernel
-of `f`. -/
+/-- *The kernel on canonical reductions of a strict homomorphism* \[BGR, 6.3.1/4\]. If {lean}`f` is
+strict, a power-bounded element of {lean}`A` has reduction in the kernel of the reduction map of
+{lean}`f` exactly when one of its powers is a topologically nilpotent element plus an element of the
+kernel of {lean}`f`. -/
 theorem comap_ker_reductionMap_eq_radical (f : A →ₐ[K] B) (hA : IsAffinoidAlgebra K A)
     (hB : IsAffinoidAlgebra K B) (hf : IsStrictMap f) :
     (RingHom.ker (RingHomClass.toRingHom (f.reductionMap hA hB))).comap (Ideal.Quotient.mk _) =
@@ -417,9 +437,9 @@ theorem comap_ker_reductionMap_eq_radical (f : A →ₐ[K] B) (hA : IsAffinoidAl
     · rw [Ideal.mem_comap, RingHom.mem_ker, RingHom.coe_coe, reductionMap_mk, RingHom.mem_ker.mp ha,
         map_zero]
 
-/-- **The kernel of the reduction map of a strict homomorphism** [BGR, 6.3.1/4]: if `f` is
-strict, the kernel of the reduction map of `f` is the radical of the reduction of the
-power-bounded part of the kernel of `f`. -/
+/-- *The kernel of the reduction map of a strict homomorphism* \[BGR, 6.3.1/4\]: if {lean}`f` is
+strict, the kernel of the reduction map of {lean}`f` is the radical of the reduction of the
+power-bounded part of the kernel of {lean}`f`. -/
 theorem ker_reductionMap_eq_radical_map (f : A →ₐ[K] B) (hA : IsAffinoidAlgebra K A)
     (hB : IsAffinoidAlgebra K B) (hf : IsStrictMap f) :
     RingHom.ker (RingHomClass.toRingHom (f.reductionMap hA hB)) =
@@ -431,7 +451,7 @@ theorem ker_reductionMap_eq_radical_map (f : A →ₐ[K] B) (hA : IsAffinoidAlge
     Ideal.map_radical_of_surjective hmk (by rw [Ideal.mk_ker]; exact le_sup_left),
     Ideal.map_sup, Ideal.map_quotient_self, bot_sup_eq]
 
-/-- **Injectivity on canonical reductions of a strict homomorphism** [BGR, 6.3.1/3 and 6.3.1/5]:
+/-- *Injectivity on canonical reductions of a strict homomorphism* \[BGR, 6.3.1/3 and 6.3.1/5\]:
 a strict homomorphism is injective on canonical reductions exactly when its kernel consists of
 nilpotent elements. -/
 theorem injective_reductionMap_iff_ker_le_nilradical (f : A →ₐ[K] B)
@@ -457,7 +477,7 @@ theorem injective_reductionMap_iff_ker_le_nilradical (f : A →ₐ[K] B)
   exact Ideal.Quotient.eq_zero_iff_mem.mpr ha
 
 /-- A homomorphism out of a reduced affinoid algebra which is injective on canonical reductions is
-injective [BGR, 6.3.1/6]. -/
+injective \[BGR, 6.3.1/6\]. -/
 theorem injective_of_injective_reductionMap [IsReduced A] (f : A →ₐ[K] B)
     (hA : IsAffinoidAlgebra K A) (hB : IsAffinoidAlgebra K B)
     (h : Function.Injective (f.reductionMap hA hB)) : Function.Injective f := by
@@ -465,10 +485,10 @@ theorem injective_of_injective_reductionMap [IsReduced A] (f : A →ₐ[K] B)
   intro a ha
   exact IsReduced.eq_zero a <| f.ker_le_nilradical_of_injective_reductionMap hA hB h ha
 
-/-- **Strict homomorphisms out of reduced affinoid algebras** [BGR, 6.3.1/6]: a strict
+/-- *Strict homomorphisms out of reduced affinoid algebras* \[BGR, 6.3.1/6\]: a strict
 homomorphism out of a reduced affinoid algebra is injective exactly when it is injective on
 canonical reductions, that is, exactly when it preserves supremum seminorms
-(`AlgHom.injective_reductionMap_iff_supSeminorm_eq`). -/
+({name}`AlgHom.injective_reductionMap_iff_supSeminorm_eq`). -/
 theorem injective_reductionMap_iff_injective [IsReduced A] (f : A →ₐ[K] B)
     (hA : IsAffinoidAlgebra K A) (hB : IsAffinoidAlgebra K B) (hf : IsStrictMap f) :
     Function.Injective (f.reductionMap hA hB) ↔ Function.Injective f := by
@@ -477,9 +497,10 @@ theorem injective_reductionMap_iff_injective [IsReduced A] (f : A →ₐ[K] B)
     (RingHom.injective_iff_ker_eq_bot (f : A →+* B)).mp hinj]
   exact bot_le
 
-/-- **Injectivity on canonical reductions bounds the norm from below** [BGR, 6.3.1/6]: if `A` is
-reduced and `f` is injective on canonical reductions, there is `C > 0` with `‖a‖ ≤ C ‖f a‖` for
-every `a : A`. The chosen complete algebra norms of `A` and `B` are arbitrary. -/
+/-- *Injectivity on canonical reductions bounds the norm from below* \[BGR, 6.3.1/6\]: if
+{lean}`A` is reduced and {lean}`f` is injective on canonical reductions, there is $`C > 0` with
+$`\|a\| \le C \|f(a)\|` for every $`a \in A`. The chosen complete algebra norms of {lean}`A`
+and {lean}`B` are arbitrary. -/
 theorem exists_norm_le_mul_norm_of_injective_reductionMap [IsReduced A] (f : A →ₐ[K] B)
     (hA : IsAffinoidAlgebra K A) (hB : IsAffinoidAlgebra K B)
     (h : Function.Injective (f.reductionMap hA hB)) :
@@ -489,9 +510,9 @@ theorem exists_norm_le_mul_norm_of_injective_reductionMap [IsReduced A] (f : A �
   rw [← (f.injective_reductionMap_iff_supSeminorm_eq hA hB).mp h a]
   exact mul_le_mul_of_nonneg_left (hB.supSeminorm_le_norm (f a)) hC.le
 
-/-- **Homomorphisms injective on canonical reductions are closed embeddings** [BGR, 6.3.1/6]:
+/-- *Homomorphisms injective on canonical reductions are closed embeddings* \[BGR, 6.3.1/6\]:
 a homomorphism out of a reduced affinoid algebra which is injective on canonical reductions is a
-closed topological embedding, in particular strict and injective. No continuity of `f` is
+closed topological embedding, in particular strict and injective. No continuity of {lean}`f` is
 assumed. -/
 theorem isClosedEmbedding_of_injective_reductionMap [IsReduced A] (f : A →ₐ[K] B)
     (hA : IsAffinoidAlgebra K A) (hB : IsAffinoidAlgebra K B)
@@ -504,10 +525,11 @@ theorem isClosedEmbedding_of_injective_reductionMap [IsReduced A] (f : A →ₐ[
   exact hanti.isClosedEmbedding (uniformContinuous_addMonoidHom_of_continuous
     (f := (f : A →+ B)) (hB.continuous_algHom f))
 
-/-- **Strict homomorphisms out of reduced affinoid algebras** [BGR, 6.3.1/6]: a homomorphism out
+/-- *Strict homomorphisms out of reduced affinoid algebras* \[BGR, 6.3.1/6\]: a homomorphism out
 of a reduced affinoid algebra is injective on canonical reductions exactly when it is a
-topological embedding, that is, injective and strict (`isEmbedding_iff_isStrictMap_injective`).
-By `AlgHom.injective_reductionMap_iff_supSeminorm_eq`, both conditions also say that `f`
+topological embedding, that is, injective and strict
+({name}`isEmbedding_iff_isStrictMap_injective`).
+By {name}`AlgHom.injective_reductionMap_iff_supSeminorm_eq`, both conditions also say that {lean}`f`
 preserves supremum seminorms. -/
 theorem injective_reductionMap_iff_isEmbedding [IsReduced A] (f : A →ₐ[K] B)
     (hA : IsAffinoidAlgebra K A) (hB : IsAffinoidAlgebra K B) :
@@ -517,10 +539,10 @@ theorem injective_reductionMap_iff_isEmbedding [IsReduced A] (f : A →ₐ[K] B)
   obtain ⟨hstrict, hinj⟩ := isEmbedding_iff_isStrictMap_injective.mp hf
   exact (f.injective_reductionMap_iff_injective hA hB hstrict).mpr hinj
 
-/-- **Surjections with nilpotent kernel induce bijections on canonical reductions** [BGR, 6.3.1/2]:
-every surjective affinoid homomorphism whose kernel is contained in the nilradical induces a
-bijection on canonical reductions. In particular `A` and `A ⧸ nilradical A` have isomorphic
-canonical reductions. -/
+/-- *Surjections with nilpotent kernel induce bijections on canonical reductions*
+\[BGR, 6.3.1/2\]: every surjective affinoid homomorphism whose kernel is contained in the
+nilradical induces a bijection on canonical reductions. In particular {lean}`A` and
+{lean}`A ⧸ nilradical A` have isomorphic canonical reductions. -/
 theorem bijective_reductionMap_of_surjective_of_ker_le_nilradical (f : A →ₐ[K] B)
     (hA : IsAffinoidAlgebra K A) (hB : IsAffinoidAlgebra K B) (hf : Function.Surjective f)
     (hker : RingHom.ker (f : A →+* B) ≤ nilradical A) :
@@ -537,8 +559,8 @@ theorem bijective_reductionMap_of_surjective_of_ker_le_nilradical (f : A →ₐ[
   rw [reductionMap_mk]
   exact congrArg (Ideal.Quotient.mk _) (Subtype.ext ha)
 
-/-- A surjective affinoid homomorphism with nilpotent kernel induces a `𝓀[K]`-algebra isomorphism
-on canonical reductions [BGR, 6.3.1/2]. -/
+/-- A surjective affinoid homomorphism with nilpotent kernel induces a $`\mathcal{k}[K]`-algebra
+isomorphism on canonical reductions \[BGR, 6.3.1/2\]. -/
 noncomputable def reductionAlgEquivOfKerLeNilradical (f : A →ₐ[K] B)
     (hA : IsAffinoidAlgebra K A) (hB : IsAffinoidAlgebra K B) (hf : Function.Surjective f)
     (hker : RingHom.ker (f : A →+* B) ≤ nilradical A) :
@@ -601,8 +623,8 @@ namespace IsAffinoidAlgebra
 variable {A : Type*} [NormedCommRing A] [NormedAlgebra K A] [IsUltrametricDist A]
     [CompleteSpace A]
 
-/-- **The canonical reduction of a nonzero affinoid algebra is a domain exactly when its
-supremum seminorm is multiplicative.** -/
+/-- *The canonical reduction of a nonzero affinoid algebra is a domain exactly when its
+supremum seminorm is multiplicative.* -/
 theorem isDomain_canonicalReduction_iff [Nontrivial A] (hA : IsAffinoidAlgebra K A) :
     IsDomain (CanonicalReduction A) ↔
       ∀ f g : A, supSeminorm K (f * g) = supSeminorm K f * supSeminorm K g := by
@@ -626,10 +648,10 @@ variable {A B : Type*}
     [NormedCommRing A] [NormedAlgebra K A] [IsUltrametricDist A] [CompleteSpace A]
     [NormedCommRing B] [NormedAlgebra K B] [IsUltrametricDist B] [CompleteSpace B]
 
-/-- **Torsion-freeness passes to canonical reductions.** Let `A` be an integrally closed affinoid
-domain whose canonical reduction is a domain. If `g : A →ₐ[K] B` is integral into an affinoid
-algebra `B` and every nonzero element of `A` acts without torsion on `B`, then
-`CanonicalReduction A` acts without zero-divisors on `CanonicalReduction B`. -/
+/-- *Torsion-freeness passes to canonical reductions.* Let {lean}`A` be an integrally closed
+affinoid domain whose canonical reduction is a domain. If {lean}`g : A →ₐ[K] B` is integral into an
+affinoid algebra {lean}`B` and every nonzero element of {lean}`A` acts without torsion on {lean}`B`,
+then {lean}`CanonicalReduction A` acts without zero-divisors on {lean}`CanonicalReduction B`. -/
 theorem reductionMap_mul_eq_zero_iff [IsDomain A] [IsIntegrallyClosed A]
     [IsDomain (CanonicalReduction A)] (g : A →ₐ[K] B) (hA : IsAffinoidAlgebra K A)
     (hB : IsAffinoidAlgebra K B) (hg_int : g.toRingHom.IsIntegral)
@@ -669,10 +691,10 @@ theorem reductionMap_mul_eq_zero_iff [IsDomain A] [IsIntegrallyClosed A]
       (hB.isTopologicallyNilpotent_iff_supSeminorm_lt_one.mpr hlt)
   · rintro (rfl | rfl) <;> simp
 
-/-- Module-theoretic form of `AlgHom.reductionMap_mul_eq_zero_iff`: under the algebra structures
-induced by `g : A →ₐ[K] B` and its reduction map, `CanonicalReduction B` is
-`CanonicalReduction A`-torsion-free whenever `A` is an integrally closed affinoid domain with
-domain canonical reduction and `B` is integral and `A`-torsion-free. -/
+/-- Module-theoretic form of {name}`AlgHom.reductionMap_mul_eq_zero_iff`: under the algebra
+structures induced by {lean}`g : A →ₐ[K] B` and its reduction map, {lean}`CanonicalReduction B` is
+{lean}`CanonicalReduction A`-torsion-free whenever {lean}`A` is an integrally closed affinoid domain
+with domain canonical reduction and {lean}`B` is integral and {lean}`A`-torsion-free. -/
 theorem isTorsionFree_reductionMap [IsDomain A] [IsIntegrallyClosed A]
     [IsDomain (CanonicalReduction A)] (g : A →ₐ[K] B) (hA : IsAffinoidAlgebra K A)
     (hB : IsAffinoidAlgebra K B) (hg_int : g.toRingHom.IsIntegral)
@@ -684,11 +706,11 @@ theorem isTorsionFree_reductionMap [IsDomain A] [IsIntegrallyClosed A]
   rw [RingHom.smul_toAlgebra, AlgHom.toRingHom_eq_coe, RingHom.coe_coe] at hrm
   exact (g.reductionMap_mul_eq_zero_iff hA hB hg_int hg_reg r m).mp hrm
 
-/-- **Linear independence over `CanonicalReduction A` lifts to `A`.**
-For any reduced affinoid algebra `A`, homomorphism `g : A →ₐ[K] B` into an affinoid algebra `B`,
-and family `v : ι → powerBoundedSubring B`, linear independence of the reductions of `v` in
-`CanonicalReduction B` over `CanonicalReduction A` implies linear independence of `v` in `B`
-over `A`. -/
+/-- *Linear independence over {lean}`CanonicalReduction A` lifts to {lean}`A`.* For any reduced
+affinoid algebra {lean}`A`, homomorphism {lean}`g : A →ₐ[K] B` into an affinoid algebra {lean}`B`,
+and family {lean}`v : ι → powerBoundedSubring B`, linear independence of the reductions of {lean}`v`
+in {lean}`CanonicalReduction B` over {lean}`CanonicalReduction A` implies linear independence of
+{lean}`v` in {lean}`B` over {lean}`A`. -/
 theorem linearIndependent_of_reductionMap [IsReduced A] {ι : Type*} (g : A →ₐ[K] B)
     (hA : IsAffinoidAlgebra K A) (hB : IsAffinoidAlgebra K B) (v : ι → powerBoundedSubring B)
     (hli : @LinearIndependent ι (CanonicalReduction A) (CanonicalReduction B)
@@ -753,8 +775,10 @@ section TateDomain
 variable {σ : Type*} [_root_.Finite σ] {B : Type*} [NormedCommRing B] [NormedAlgebra K B]
     [IsUltrametricDist B] [CompleteSpace B]
 
-/-- Localising `CanonicalReduction B` at `(CanonicalReduction (Tate σ))⁰` yields a
-finite-dimensional algebra over `FractionRing (CanonicalReduction (Tate σ))`. -/
+/-- Localising {lean}`CanonicalReduction B` at
+$`\operatorname{CanonicalReduction}(\operatorname{Tate}(\sigma))^0` yields a finite-dimensional
+algebra over
+$`\operatorname{FractionRing}(\operatorname{CanonicalReduction}(\operatorname{Tate}(\sigma)))`. -/
 private theorem finiteDimensional_localization_canonicalReduction
     (g : Tate σ →ₐ[K] B) (hB : IsAffinoidAlgebra K B) (hg_fin : g.Finite) :
     letI : Algebra (CanonicalReduction (Tate σ)) (CanonicalReduction B) :=
@@ -790,10 +814,10 @@ private theorem finiteDimensional_localization_canonicalReduction
   simp only [Fintype.card_fin] at hcard
   omega
 
-/-- **Finiteness on canonical reductions of a Noether normalisation of an affinoid domain.**
-If `B` is an affinoid domain and `g : K⟨X⟩ →ₐ[K] B` is finite and injective, then
-`g.reductionMap` is finite. No perfection or characteristic assumption on `K` or `𝓀[K]` is
-made. -/
+/-- *Finiteness on canonical reductions of a Noether normalisation of an affinoid domain.* If
+{lean}`B` is an affinoid domain and $`g : K\langle X\rangle \to B`, a $`K`-algebra homomorphism, is
+finite and injective, then {lean}`g.reductionMap` is finite. No perfection or characteristic
+assumption on {lean}`K` or $`\mathcal{k}[K]` is made. -/
 private theorem finite_reductionMap_of_tate_of_isDomain [IsDomain B] (g : Tate σ →ₐ[K] B)
     (hB : IsAffinoidAlgebra K B) (hg_inj : Function.Injective g) (hg_fin : g.Finite) :
     (g.reductionMap isAffinoidAlgebra_tate hB).Finite := by
@@ -840,7 +864,8 @@ namespace TauCeti.IsAffinoidAlgebra
 
 variable {A : Type*} [NormedCommRing A] [NormedAlgebra K A] [IsUltrametricDist A] [CompleteSpace A]
 
-/-- For an affinoid domain `A`, `CanonicalReduction A` is a finite-type `𝓀[K]`-algebra. -/
+/-- For an affinoid domain {lean}`A`, {lean}`CanonicalReduction A` is a finite-type
+$`\mathcal{k}[K]`-algebra. -/
 private theorem finiteType_canonicalReduction_of_isDomain [IsDomain A]
     (hA : IsAffinoidAlgebra K A) : Algebra.FiniteType 𝓀[K] (CanonicalReduction A) := by
   obtain ⟨d, g, hg_inj, hg_fin⟩ := hA.exists_finite_injective
@@ -856,9 +881,9 @@ private theorem finiteType_canonicalReduction_of_isDomain [IsDomain A]
   exact Algebra.FiniteType.trans (R := 𝓀[K]) (S := R0) (A := CanonicalReduction A)
     inferInstance inferInstance
 
-/-- **Canonical reductions of affinoid algebras are of finite type over `𝓀[K]`**
-[BGR, §6.3.5]. Every affinoid `K`-algebra `A` (without reducedness or domain hypotheses) has a
-finitely generated canonical reduction over the residue field `𝓀[K]`. -/
+/-- *Canonical reductions of affinoid algebras are of finite type over $`\mathcal{k}[K]`* \[BGR,
+§6.3.5\]. Every affinoid {lean}`K`-algebra {lean}`A` (without reducedness or domain hypotheses) has
+a finitely generated canonical reduction over the residue field $`\mathcal{k}[K]`. -/
 theorem finiteType_canonicalReduction (hA : IsAffinoidAlgebra K A) :
     Algebra.FiniteType 𝓀[K] (CanonicalReduction A) := by
   rcases subsingleton_or_nontrivial A with _ | _
@@ -901,7 +926,7 @@ theorem finiteType_canonicalReduction (hA : IsAffinoidAlgebra K A) :
   exact ⟨fg_of_fg_of_fg 𝓀[K] (CanonicalReduction A) P Algebra.FiniteType.out
     Module.Finite.fg_top hinj⟩
 
-/-- The canonical reduction of an affinoid algebra is a Noetherian ring [BGR, §6.3.5]. -/
+/-- The canonical reduction of an affinoid algebra is a Noetherian ring \[BGR, §6.3.5\]. -/
 theorem isNoetherianRing_canonicalReduction (hA : IsAffinoidAlgebra K A) :
     IsNoetherianRing (CanonicalReduction A) := by
   have := hA.finiteType_canonicalReduction
@@ -921,8 +946,8 @@ variable {A B : Type*}
     [NormedCommRing A] [NormedAlgebra K A] [IsUltrametricDist A] [CompleteSpace A]
     [NormedCommRing B] [NormedAlgebra K B] [IsUltrametricDist B] [CompleteSpace B]
 
-/-- Every homomorphism of affinoid `K`-algebras induces a finite-type `𝓀[K]`-algebra homomorphism on
-canonical reductions [BGR, §6.3.5]. -/
+/-- Every homomorphism of affinoid {lean}`K`-algebras induces a finite-type
+$`\mathcal{k}[K]`-algebra homomorphism on canonical reductions \[BGR, §6.3.5\]. -/
 theorem finiteType_reductionMap (f : A →ₐ[K] B) (hA : IsAffinoidAlgebra K A)
     (hB : IsAffinoidAlgebra K B) :
     (f.reductionMap hA hB).FiniteType :=
@@ -931,7 +956,7 @@ theorem finiteType_reductionMap (f : A →ₐ[K] B) (hA : IsAffinoidAlgebra K A)
       RingHom.finiteType_algebraMap]
     exact hB.finiteType_canonicalReduction
 
-/-- **Grauert–Remmert finiteness theorem** [BGR, 6.3.5/1]: every integral (in particular, every
+/-- *Grauert–Remmert finiteness theorem* \[BGR, 6.3.5/1\]: every integral (in particular, every
 finite) homomorphism of affinoid algebras induces a finite homomorphism on their canonical
 reductions. -/
 theorem finite_reductionMap (f : A →ₐ[K] B) (hA : IsAffinoidAlgebra K A)

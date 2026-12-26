@@ -10,33 +10,36 @@ public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 public import Mathlib.RingTheory.Localization.Defs
 import Mathlib.RingTheory.Artinian.Ring
 import Mathlib.RingTheory.HopkinsLevitzki
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finiteness of Artinian quotients of local algebras
 
-Let `A` be a local `O`-algebra whose residue field is finite over `O`. An Artinian ring `R` which
-is a quotient of `A` is local, with residue field a quotient of that of `A`. Its Jacobson radical
-is nilpotent and its quotient by the Jacobson radical is finite over `O`, so `R` is finite over
-`O` by the Hopkins–Levitzki argument `IsSemiprimaryRing.finite_of_isNoetherian`.
+Let $`A` be a local $`O`-algebra whose residue field is finite over $`O`. An Artinian ring $`R`
+which is a quotient of $`A` is local, with residue field a quotient of that of $`A`. Its Jacobson
+radical is nilpotent and its quotient by the Jacobson radical is finite over $`O`, so $`R` is finite
+over $`O` by the Hopkins–Levitzki argument {name}`IsSemiprimaryRing.finite_of_isNoetherian`.
 
 A localization of an Artinian ring is also a quotient of it
-(`IsArtinianRing.localization_surjective`), so the localizations of an Artinian `O`-algebra that
-is finite over `O`, for instance at its finitely many primes, are finite over `O`.
+({name}`IsArtinianRing.localization_surjective`), so the localizations of an Artinian $`O`-algebra
+that is finite over $`O`, for instance at its finitely many primes, are finite over $`O`.
 
 ## Main results
 
-* `Module.Finite.of_isArtinianRing_of_surjective`: an Artinian quotient of a local `O`-algebra with
-  residue field finite over `O` is finite over `O`.
-* `Module.Finite.of_isArtinianRing_of_isLocalization`: a localization of an Artinian `O`-algebra
-  that is finite over `O` is finite over `O`.
+* {forward}`Module.Finite.of_isArtinianRing_of_surjective`: an Artinian quotient of a local
+  $`O`-algebra with residue field finite over $`O` is finite over $`O`.
+* {forward}`Module.Finite.of_isArtinianRing_of_isLocalization`: a localization of an Artinian
+  $`O`-algebra that is finite over $`O` is finite over $`O`.
 -/
 
 public section
 
 open IsLocalRing
 
-/-- A localization `L` of an Artinian `O`-algebra `R` that is finite over `O` is finite over `O`:
-the localization map `R → L` is surjective. -/
+/-- A localization {lean}`L` of an Artinian {lean}`O`-algebra {lean}`R` that is finite over
+{lean}`O` is finite over {lean}`O`: the localization map $`R \to L` is surjective. -/
 theorem Module.Finite.of_isArtinianRing_of_isLocalization {O R : Type*} [CommSemiring O]
     [CommRing R] [IsArtinianRing R] [Algebra O R] [Module.Finite O R] (S : Submonoid R)
     (L : Type*) [CommSemiring L] [Algebra R L] [IsLocalization S L] [Algebra O L]
@@ -47,8 +50,8 @@ theorem Module.Finite.of_isArtinianRing_of_isLocalization {O R : Type*} [CommSem
 variable {O A R : Type*} [CommRing O] [CommRing A] [IsLocalRing A] [Algebra O A]
   [Module.Finite O (ResidueField A)] [CommRing R] [IsArtinianRing R] [Algebra O R]
 
-/-- An Artinian ring `R` which is a quotient of a local `O`-algebra `A` with residue field finite
-over `O` is finite over `O`. -/
+/-- An Artinian ring {lean}`R` which is a quotient of a local {lean}`O`-algebra {lean}`A` with
+residue field finite over {lean}`O` is finite over {lean}`O`. -/
 theorem Module.Finite.of_isArtinianRing_of_surjective (e : A →ₐ[O] R)
     (he : Function.Surjective e) : Module.Finite O R := by
   nontriviality R

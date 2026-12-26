@@ -14,67 +14,85 @@ public import Mathlib.CategoryTheory.Adjunction.Restrict
 public import Mathlib.CategoryTheory.Localization.HasLocalization
 public import Mathlib.CategoryTheory.ObjectProperty.Extensions
 public import TauCeti.RingTheory.Almost.SerreClass
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Firm modules over a basic setup
 
-Let `(V, m)` be a basic setup and `m~ = m ⊗[V] m`. Every `V`-module `M` carries the action map
-`m~ ⊗[V] M → M`, `(x ⊗ y) ⊗ z ↦ (x * y) • z`, and `M` is *firm* if this map is bijective. Bhatt
-uses firm modules as a model, with small Hom-types, of the category of almost `V`-modules
-(Construction 4.1.5). This file carries out that construction: the functor `j^* : M ↦ m~ ⊗[V] M`
-lands in firm modules, is right adjoint to the inclusion `j_!` of firm modules and left adjoint to
-the fully faithful functor `j_* : N ↦ Hom_V(m~, N)`, and kills exactly the almost zero modules.
-Firm modules are closed under kernels, cokernels and extensions, so they form an abelian category,
-and `j^*` is an exact functor between abelian categories. Hence `j^*` is a localization functor for
-the almost isomorphisms, which fixes the category of firm modules as the localized category of
-`ModuleCat V` at `S.almostZero.isoModSerre`, with Hom-types in the universe of the `V`-modules.
+Let $`(V, m)` be a basic setup and $`\tilde{m} = m \otimes_V m`. Every $`V`-module $`M` carries the
+action map $`\tilde{m} \otimes_V M \to M`, $`(x \otimes y) \otimes z \mapsto (x \cdot y) \cdot z`,
+and $`M` is _firm_ if this map is bijective. Bhatt uses firm modules as a model, with small
+Hom-types, of the category of almost $`V`-modules (Construction 4.1.5). This file carries out that
+construction: the functor $`j^* \colon M \mapsto \tilde{m} \otimes_V M` lands in firm modules, is
+right adjoint to the inclusion $`j_!` of firm modules and left adjoint to the fully faithful functor
+$`j_* \colon N \mapsto \operatorname{Hom}_V(\tilde{m}, N)`, and kills exactly the almost zero
+modules. Firm modules are closed under kernels, cokernels and extensions, so they form an abelian
+category, and $`j^*` is an exact functor between abelian categories. Hence $`j^*` is a localization
+functor for the almost isomorphisms, which fixes the category of firm modules as the localized
+category of {name}`ModuleCat` $`V` at {name}`CategoryTheory.ObjectProperty.isoModSerre` of
+{name}`TauCeti.Almost.BasicSetup.almostZero` $`S`, with Hom-types in the universe of the
+$`V`-modules.
 
-The basic input is that `m~` is an idempotent `V`-module
-(`TauCeti.Almost.BasicSetup.tildeTensorIdealEquiv`), so `m~` is itself firm. The flatness of `m~`
-is used for the closure of firm modules under kernels and extensions.
+The basic input is that $`\tilde{m}` is an idempotent $`V`-module
+({name}`TauCeti.Almost.BasicSetup.tildeTensorIdealEquiv`), so $`\tilde{m}` is itself firm. The
+flatness of $`\tilde{m}` is used for the closure of firm modules under kernels and extensions.
 
 ## Main definitions
 
-* `TauCeti.Almost.BasicSetup.tildeAct`: the action map `m~ ⊗[V] M → M`.
-* `TauCeti.Almost.BasicSetup.IsFirm`: a module whose action map is bijective, and the
-  corresponding object property `TauCeti.Almost.BasicSetup.isFirm` of `ModuleCat V`.
-* `TauCeti.Almost.BasicSetup.Firm`: the full subcategory of firm `V`-modules.
-* `TauCeti.Almost.BasicSetup.firm`: the functor `ModuleCat V ⥤ S.Firm`, `M ↦ m~ ⊗[V] M`.
-* `TauCeti.Almost.BasicSetup.closure`: the functor `S.Firm ⥤ ModuleCat V`, `N ↦ Hom_V(m~, N)`.
+* {forward}`TauCeti.Almost.BasicSetup.tildeAct`: the action map $`\tilde{m} \otimes_V M \to M`.
+* {forward}`TauCeti.Almost.BasicSetup.IsFirm`: a module whose action map is bijective, and the
+  corresponding object property {forward}`TauCeti.Almost.BasicSetup.isFirm` of {name}`ModuleCat`
+  $`V`.
+* {forward}`TauCeti.Almost.BasicSetup.Firm`: the full subcategory of firm $`V`-modules.
+* {forward}`TauCeti.Almost.BasicSetup.firm`: the functor {name}`ModuleCat` $`V` ⥤
+  {forward}`TauCeti.Almost.BasicSetup.Firm` of $`S`, $`M \mapsto \tilde{m} \otimes_V M`.
+* {forward}`TauCeti.Almost.BasicSetup.closure`: the functor
+  {forward}`TauCeti.Almost.BasicSetup.Firm` of $`S` ⥤ {name}`ModuleCat` $`V`,
+  $`N \mapsto \operatorname{Hom}_V(\tilde{m}, N)`.
 
 ## Main results
 
-* `TauCeti.Almost.BasicSetup.isFirm_tilde` and `TauCeti.Almost.BasicSetup.isFirm_tilde_tensor`:
-  `m~` and every module `m~ ⊗[V] M` are firm.
-* `TauCeti.Almost.BasicSetup.IsFirm.tensorProduct`: a tensor product with a firm module is firm.
-* `TauCeti.Almost.BasicSetup.isFirm_classical`, `TauCeti.Almost.BasicSetup.isFirm_zero_iff` and
-  `TauCeti.Almost.BasicSetup.isFirm_self_iff`: every module is firm for the classical setup, only
-  the zero module is firm for the zero setup, and `V` is firm only if `m = V`.
-* `TauCeti.Almost.BasicSetup.IsFirm.subsingleton_of_isAlmostZero`: a firm almost zero module is
-  zero.
-* `TauCeti.Almost.BasicSetup.IsFirm.ker`, `TauCeti.Almost.BasicSetup.IsFirm.quotient_range` and
-  `TauCeti.Almost.BasicSetup.IsFirm.of_exact`: firm modules are closed under kernels, cokernels
-  and extensions.
-* `TauCeti.Almost.BasicSetup.IsAlmostIso.bijective_of_isFirm`: an almost isomorphism between firm
-  modules is bijective.
-* `TauCeti.Almost.BasicSetup.isAlmostIso_tildeAct`: the action map is an almost isomorphism.
-* `TauCeti.Almost.BasicSetup.linearMap_eq_zero_of_ideal_smul`: a linear map from a module with
-  surjective action map vanishes if every scalar in the setup ideal kills it.
-* `TauCeti.Almost.BasicSetup.firmInclusionAdj`: the inclusion of firm modules is left adjoint to
-  `firm`.
-* `TauCeti.Almost.BasicSetup.firmAdj`: `firm` is left adjoint to `closure`, and `closure` is fully
-  faithful (`TauCeti.Almost.BasicSetup.fullyFaithfulClosure`).
-* `TauCeti.Almost.BasicSetup.kernel_firm`: the modules sent to zero by `firm` are exactly the
-  almost zero modules.
-* `TauCeti.Almost.BasicSetup.isLocalization_firm` and `TauCeti.Almost.BasicSetup.hasLocalization`:
-  `firm` is a localization functor for the almost isomorphisms, and the resulting choice of
-  localized category, with Hom-types in the universe of the `V`-modules.
+* {forward}`TauCeti.Almost.BasicSetup.isFirm_tilde` and
+  {forward}`TauCeti.Almost.BasicSetup.isFirm_tilde_tensor`: $`\tilde{m}` and every module
+  $`\tilde{m} \otimes_V M` are firm.
+* {forward}`TauCeti.Almost.BasicSetup.IsFirm.tensorProduct`: a tensor product with a firm module is
+  firm.
+* {forward}`TauCeti.Almost.BasicSetup.isFirm_classical`,
+  {forward}`TauCeti.Almost.BasicSetup.isFirm_zero_iff` and
+  {forward}`TauCeti.Almost.BasicSetup.isFirm_self_iff`: every module is firm for the classical
+  setup, only the zero module is firm for the zero setup, and $`V` is firm only if $`m = V`.
+* {forward}`TauCeti.Almost.BasicSetup.IsFirm.subsingleton_of_isAlmostZero`: a firm almost zero
+  module is zero.
+* {forward}`TauCeti.Almost.BasicSetup.IsFirm.ker`,
+  {forward}`TauCeti.Almost.BasicSetup.IsFirm.quotient_range` and
+  {forward}`TauCeti.Almost.BasicSetup.IsFirm.of_exact`: firm modules are closed under kernels,
+  cokernels and extensions.
+* {forward}`TauCeti.Almost.BasicSetup.IsAlmostIso.bijective_of_isFirm`: an almost isomorphism
+  between firm modules is bijective.
+* {forward}`TauCeti.Almost.BasicSetup.isAlmostIso_tildeAct`: the action map is an almost
+  isomorphism.
+* {forward}`TauCeti.Almost.BasicSetup.linearMap_eq_zero_of_ideal_smul`: a linear map from a module
+  with surjective action map vanishes if every scalar in the setup ideal kills it.
+* {forward}`TauCeti.Almost.BasicSetup.firmInclusionAdj`: the inclusion of firm modules is left
+  adjoint to {forward (full := TauCeti.Almost.BasicSetup.firm)}`firm`.
+* {forward}`TauCeti.Almost.BasicSetup.firmAdj`:
+  {forward (full := TauCeti.Almost.BasicSetup.firm)}`firm` is left adjoint to {name}`closure`, and
+  {name}`closure` is fully faithful ({forward}`TauCeti.Almost.BasicSetup.fullyFaithfulClosure`).
+* {forward}`TauCeti.Almost.BasicSetup.kernel_firm`: the modules sent to zero by
+  {forward (full := TauCeti.Almost.BasicSetup.firm)}`firm` are exactly the almost zero modules.
+* {forward}`TauCeti.Almost.BasicSetup.isLocalization_firm` and
+  {forward}`TauCeti.Almost.BasicSetup.hasLocalization`:
+  {forward (full := TauCeti.Almost.BasicSetup.firm)}`firm` is a localization functor for the almost
+  isomorphisms, and the resulting choice of localized category, with Hom-types in the universe of
+  the $`V`-modules.
 
 ## References
 
-* B. Bhatt, *Lecture notes for a class on perfectoid spaces*, §4.1, Construction 4.1.5,
+* B. Bhatt, _Lecture notes for a class on perfectoid spaces_, §4.1, Construction 4.1.5,
   Warning 4.1.6 and Proposition 4.1.7.
-* O. Gabber, L. Ramero, *Almost ring theory*, Lecture Notes in Mathematics 1800, §2.2,
+* O. Gabber, L. Ramero, _Almost ring theory_, Lecture Notes in Mathematics 1800, §2.2,
   Proposition 2.2.21.
 -/
 public section
@@ -87,13 +105,14 @@ universe u
 
 variable {V : Type u} [CommRing V] (S : BasicSetup V)
 
-/-! ### The action map `m~ ⊗[V] M → M` -/
+/-! ### The action map $`\tilde{m} \otimes_V M \to M` -/
 
 section tildeAct
 
 variable (M : Type*) [AddCommGroup M] [Module V M] {N : Type*} [AddCommGroup N] [Module V N]
 
-/-- The action map `m~ ⊗[V] M → M`, `(x ⊗ y) ⊗ z ↦ (x * y) • z`. -/
+/-- The action map $`\tilde{m} \otimes_V M \to M`,
+$`(x \otimes y) \otimes z \mapsto (x \cdot y) \cdot z`. -/
 noncomputable def tildeAct : S.tilde ⊗[V] M →ₗ[V] M :=
   TensorProduct.lid V M ∘ₗ S.tildeMul.rTensor M
 
@@ -107,13 +126,13 @@ theorem tildeAct_comp_lTensor (f : M →ₗ[V] N) :
     S.tildeAct N ∘ₗ f.lTensor S.tilde = f ∘ₗ S.tildeAct M :=
   TensorProduct.ext' fun t x ↦ by simp
 
-/-- The image of the action map is `m • M`. -/
+/-- The image of the action map is $`m \cdot M`. -/
 theorem range_tildeAct : LinearMap.range (S.tildeAct M) = S.ideal • ⊤ := by
   rw [tildeAct, LinearMap.range_comp, LinearMap.rTensor_range, range_tildeMul]
   exact Submodule.map_range_rTensor_subtype_lid
 
-/-- Letting `m~` act on the first factor of `m~ ⊗[V] M` or through `M` gives the same map
-`m~ ⊗[V] (m~ ⊗[V] M) → m~ ⊗[V] M`. -/
+/-- Letting $`\tilde{m}` act on the first factor of $`\tilde{m} \otimes_V M` or through {lean}`M`
+gives the same map $`\tilde{m} \otimes_V (\tilde{m} \otimes_V M) \to \tilde{m} \otimes_V M`. -/
 theorem lTensor_tildeAct :
     (S.tildeAct M).lTensor S.tilde = S.tildeAct (S.tilde ⊗[V] M) := by
   refine TensorProduct.ext' fun t u ↦ ?_
@@ -131,8 +150,9 @@ section IsFirm
 
 variable (M : Type*) [AddCommGroup M] [Module V M] {N : Type*} [AddCommGroup N] [Module V N]
 
-/-- A `V`-module `M` is *firm* for the basic setup `S` if the action map `m~ ⊗[V] M → M`,
-`(x ⊗ y) ⊗ z ↦ (x * y) • z`, is bijective (Bhatt, Construction 4.1.5). -/
+/-- A {lean}`V`-module {lean}`M` is _firm_ for the basic setup {lean}`S` if the action map
+$`\tilde{m} \otimes_V M \to M`, $`(x \otimes y) \otimes z \mapsto (x \cdot y) \cdot z`, is bijective
+(Bhatt, Construction 4.1.5). -/
 def IsFirm : Prop :=
   Function.Bijective (S.tildeAct M)
 
@@ -151,7 +171,8 @@ theorem _root_.LinearEquiv.isFirm_iff {M : Type*} [AddCommGroup M] [Module V M]
     Function.Bijective.of_comp_iff _ (LinearEquiv.bijective _),
     Function.Bijective.of_comp_iff' e.bijective]
 
-/-- The module `m~` is firm: the action `m~ ⊗[V] m~ → m~` is bijective. -/
+/-- The module $`\tilde{m}` is firm: the action $`\tilde{m} \otimes_V \tilde{m} \to \tilde{m}` is
+bijective. -/
 theorem isFirm_tilde : S.IsFirm S.tilde := by
   let e : S.tilde ⊗[V] S.tilde ≃ₗ[V] S.tilde :=
     (TensorProduct.assoc V S.tilde S.ideal S.ideal).symm ≪≫ₗ
@@ -166,7 +187,7 @@ theorem isFirm_tilde : S.IsFirm S.tilde := by
   rw [isFirm_iff_bijective, he]
   exact e.bijective
 
-/-- For every module `M`, the module `m~ ⊗[V] M` is firm. -/
+/-- For every module {lean}`M`, the module $`\tilde{m} \otimes_V M` is firm. -/
 theorem isFirm_tilde_tensor : S.IsFirm (S.tilde ⊗[V] M) := by
   have h : S.tildeAct (S.tilde ⊗[V] M) =
       (S.tildeAct S.tilde).rTensor M ∘ₗ (TensorProduct.assoc V S.tilde S.tilde M).symm := by
@@ -180,8 +201,9 @@ theorem isFirm_tilde_tensor : S.IsFirm (S.tilde ⊗[V] M) := by
     (LinearEquiv.bijective _)
 
 variable {S M} in
-/-- A tensor product with a firm module is firm: `P ⊗[V] M ≅ P ⊗[V] (m~ ⊗[V] M)` is of the form
-`m~ ⊗[V] (P ⊗[V] M)`. -/
+/-- A tensor product with a firm module is firm:
+$`P \otimes_V M \cong P \otimes_V (\tilde{m} \otimes_V M)` is of the form
+$`\tilde{m} \otimes_V (P \otimes_V M)`. -/
 theorem IsFirm.tensorProduct (P : Type*) [AddCommGroup P] [Module V P] (hM : S.IsFirm M) :
     S.IsFirm (P ⊗[V] M) :=
   (LinearEquiv.isFirm_iff S ((LinearEquiv.ofBijective _ hM).symm.lTensor P ≪≫ₗ
@@ -189,7 +211,7 @@ theorem IsFirm.tensorProduct (P : Type*) [AddCommGroup P] [Module V P] (hM : S.I
 
 variable {S M} in
 /-- A firm module that is almost zero is zero: its action map is a surjection from
-`m~ ⊗[V] M = 0`. -/
+$`\tilde{m} \otimes_V M = 0`. -/
 theorem IsFirm.subsingleton_of_isAlmostZero (hM : S.IsFirm M) (h : S.IsAlmostZero M) :
     Subsingleton M :=
   have := (S.isAlmostZero_iff_subsingleton_tilde_tensor M).mp h
@@ -210,13 +232,13 @@ theorem linearMap_eq_zero_of_ideal_smul (hM : Function.Surjective (S.tildeAct M)
     have ht : S.tildeMul t ∈ S.ideal := S.range_tildeMul.le ⟨t, rfl⟩
     exact LinearMap.congr_fun (hf _ ht) y
 
-/-- For the classical setup `(V, V)` every module is firm. -/
+/-- For the classical setup $`(V, V)` every module is firm. -/
 theorem isFirm_classical : (classical V).IsFirm M := by
   rw [isFirm_iff_bijective, tildeAct, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap]
   exact (TensorProduct.lid V M).bijective.comp
     ((LinearEquiv.ofBijective _ classical_tildeMul_bijective).rTensor M).bijective
 
-/-- For the zero setup `(V, 0)` only the zero module is firm. -/
+/-- For the zero setup $`(V, 0)` only the zero module is firm. -/
 @[simp]
 theorem isFirm_zero_iff : (zero V).IsFirm M ↔ Subsingleton M := by
   have : Subsingleton ((zero V).tilde ⊗[V] M) :=
@@ -224,7 +246,7 @@ theorem isFirm_zero_iff : (zero V).IsFirm M ↔ Subsingleton M := by
   refine ⟨fun h ↦ h.surjective.subsingleton, fun _ ↦ ⟨fun _ _ _ ↦ Subsingleton.elim _ _,
     fun x ↦ ⟨0, Subsingleton.elim _ _⟩⟩⟩
 
-/-- The ring `V` is firm only for the classical setup: the image of its action map is `m`. -/
+/-- The ring {lean}`V` is firm only for the classical setup: the image of its action map is $`m`. -/
 theorem isFirm_self_iff : S.IsFirm V ↔ S.ideal = ⊤ := by
   refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
   · have := S.range_tildeAct V
@@ -245,7 +267,8 @@ variable {S} {M N P : Type*} [AddCommGroup M] [Module V M] [AddCommGroup N] [Mod
 -- In the applications of the five lemma below, the tensor products are named explicitly: their
 -- additive structure must be found as `AddCommGroup` instances, not unified from `→ₗ[V]`.
 
-/-- The kernel of a linear map between firm modules is firm. This uses the flatness of `m~`. -/
+/-- The kernel of a linear map between firm modules is firm. This uses the flatness of $`\tilde{m}`.
+-/
 theorem IsFirm.ker {f : M →ₗ[V] N} (hM : S.IsFirm M) (hN : S.IsFirm N) :
     S.IsFirm (LinearMap.ker f) :=
   isFirm_iff_bijective.mpr <| LinearMap.bijective_of_bijective_of_injective_of_left_exact
@@ -270,8 +293,8 @@ theorem IsFirm.quotient_range {f : M →ₗ[V] N} (hM : S.IsFirm M) (hN : S.IsFi
     f.exact_map_mkQ_range hM.surjective (isFirm_iff_bijective.mp hN)
     (LinearMap.lTensor_surjective _ (Submodule.mkQ_surjective _)) (Submodule.mkQ_surjective _)
 
-/-- Firm modules are closed under extensions: in a short exact sequence `0 → M → N → P → 0` with
-`M` and `P` firm, `N` is firm. This uses the flatness of `m~`. -/
+/-- Firm modules are closed under extensions: in a short exact sequence $`0 \to M \to N \to P \to 0`
+with {lean}`M` and {lean}`P` firm, {lean}`N` is firm. This uses the flatness of $`\tilde{m}`. -/
 theorem IsFirm.of_exact {f : M →ₗ[V] N} {g : N →ₗ[V] P} (hfg : Function.Exact f g)
     (hf : Function.Injective f) (hg : Function.Surjective g) (hM : S.IsFirm M)
     (hP : S.IsFirm P) : S.IsFirm N :=
@@ -314,7 +337,7 @@ end IsAlmostIso
 
 section Category
 
-/-- The firm `V`-modules, as an object property of `ModuleCat V`. -/
+/-- The firm {lean}`V`-modules, as an object property of {lean}`ModuleCat V`. -/
 def isFirm : ObjectProperty (ModuleCat.{u} V) := fun M ↦ S.IsFirm M
 
 @[simp]
@@ -324,12 +347,13 @@ theorem isFirm_iff (M : ModuleCat.{u} V) : S.isFirm M ↔ S.IsFirm M :=
 instance : S.isFirm.IsClosedUnderIsomorphisms :=
   ⟨fun e h ↦ (e.toLinearEquiv.isFirm_iff S).mp h⟩
 
-/-- The category of firm `V`-modules, a full subcategory of `ModuleCat V`. Its inclusion
-`S.isFirm.ι` is the functor `j_!` of Bhatt, Construction 4.1.5. -/
+/-- The category of firm {lean}`V`-modules, a full subcategory of {lean}`ModuleCat V`. Its inclusion
+{lean}`S.isFirm.ι` is the functor $`j_!` of Bhatt, Construction 4.1.5. -/
 abbrev Firm : Type (u + 1) :=
   S.isFirm.FullSubcategory
 
-/-- The functor `j^* : ModuleCat V ⥤ S.Firm`, `M ↦ m~ ⊗[V] M`, of Bhatt, Construction 4.1.5. -/
+/-- The functor $`j^*` : {lean}`ModuleCat V ⥤ S.Firm`, $`M \mapsto \tilde{m} \otimes_V M`, of Bhatt,
+Construction 4.1.5. -/
 @[expose] noncomputable def firm : ModuleCat.{u} V ⥤ S.Firm :=
   S.isFirm.lift (MonoidalCategory.tensorLeft (ModuleCat.of V S.tilde)) fun M ↦
     (S.isFirm_iff _).mpr (S.isFirm_tilde_tensor M)
@@ -366,9 +390,9 @@ private theorem tildeActInv_naturality {N N' : S.Firm} (f : N ⟶ N') (x : N.obj
   rw [tildeAct_tildeActInv, ← LinearMap.comp_apply, S.tildeAct_comp_lTensor, LinearMap.comp_apply,
     tildeAct_tildeActInv]
 
-/-- The inclusion of firm modules is left adjoint to `firm` (Bhatt, Construction 4.1.5). The
-counit is the action map `m~ ⊗[V] M → M`, and the unit is the inverse of the action map of a firm
-module. -/
+/-- The inclusion of firm modules is left adjoint to {name}`firm` (Bhatt, Construction 4.1.5). The
+counit is the action map $`\tilde{m} \otimes_V M \to M`, and the unit is the inverse of the action
+map of a firm module. -/
 noncomputable def firmInclusionAdj : S.isFirm.ι ⊣ S.firm where
   -- In the proofs below, `firm` acts on morphisms by `LinearMap.lTensor`, while `homMk` and
   -- `ModuleCat.ofHom` only wrap linear maps, so each component is the stated linear map.
@@ -392,18 +416,20 @@ noncomputable def firmInclusionAdj : S.isFirm.ι ⊣ S.firm where
       exact tildeAct_tildeActInv S (S.firm.obj M) t
     exact h
 
-/-- The counit of `firmInclusionAdj` is the action map `m~ ⊗[V] M → M`. -/
+/-- The counit of {name}`firmInclusionAdj` is the action map $`\tilde{m} \otimes_V M \to M`. -/
 @[simp]
 theorem firmInclusionAdj_counit_app_hom (M : ModuleCat.{u} V) :
     (S.firmInclusionAdj.counit.app M).hom = S.tildeAct M :=
   (rfl)
 
-/-- The unit of `firmInclusionAdj` at a firm module `N` is the inverse of the action map of `N`. -/
+/-- The unit of {name}`firmInclusionAdj` at a firm module {lean}`N` is the inverse of the action map
+of {lean}`N`. -/
 theorem tildeAct_firmInclusionAdj_unit_app (N : S.Firm) (x : N.obj) :
     S.tildeAct N.obj ((S.firmInclusionAdj.unit.app N).hom.hom x) = x :=
   tildeAct_tildeActInv S N x
 
-/-- The functor `firm` sends `M` to zero iff `M` is almost zero: `m~ ⊗[V] M = 0` iff `m • M = 0`.
+/-- The functor {name}`firm` sends {lean}`M` to zero iff {lean}`M` is almost zero:
+$`\tilde{m} \otimes_V M = 0` iff $`m \cdot M = 0`.
 -/
 theorem isZero_firm_obj_iff (M : ModuleCat.{u} V) :
     Limits.IsZero (S.firm.obj M) ↔ S.IsAlmostZero M := by
@@ -412,14 +438,15 @@ theorem isZero_firm_obj_iff (M : ModuleCat.{u} V) :
   exact ⟨fun h ↦ S.isFirm.ι.map_isZero h,
     fun h ↦ Limits.IsZero.of_full_of_faithful_of_isZero S.isFirm.ι _ h⟩
 
-/-- The modules sent to zero by `firm` are exactly the almost zero modules. -/
+/-- The modules sent to zero by {name}`firm` are exactly the almost zero modules. -/
 theorem kernel_firm : S.firm.kernel = S.almostZero := by
   ext M
   rw [Functor.kernel, ObjectProperty.prop_inverseImage_iff, almostZero_iff]
   exact S.isZero_firm_obj_iff M
 
-/-- For every `V`-module `N`, the evaluation map `m~ ⊗[V] Hom_V(m~, N) → N`, `t ⊗ g ↦ g t`, the
-counit of the tensor-hom adjunction for `m~`, is an almost isomorphism. -/
+/-- For every {lean}`V`-module {lean}`N`, the evaluation map
+$`\tilde{m} \otimes_V \operatorname{Hom}_V(\tilde{m}, N) \to N`, $`t \otimes g \mapsto g t`, the
+counit of the tensor-hom adjunction for $`\tilde{m}`, is an almost isomorphism. -/
 theorem isAlmostIso_ihom_ev_app (N : ModuleCat.{u} V) :
     S.IsAlmostIso ((ihom.ev (ModuleCat.of V S.tilde)).app N).hom := by
   -- We argue with any map `ev : m~ ⊗[V] Hom(m~, N) → N` sending `t ⊗ g` to `g t`; naming the
@@ -455,7 +482,8 @@ theorem isAlmostIso_ihom_ev_app (N : ModuleCat.{u} V) :
     rw [← Submodule.Quotient.mk_smul, Submodule.Quotient.mk_eq_zero]
     exact ⟨s ⊗ₜ ψ n, (hev _ _).trans (hψ _ _)⟩
 
-/-- The functor `j_* : S.Firm ⥤ ModuleCat V`, `N ↦ Hom_V(m~, N)`, of Bhatt, Construction 4.1.5. -/
+/-- The functor $`j_*` : {lean}`S.Firm ⥤ ModuleCat V`,
+$`N \mapsto \operatorname{Hom}_V(\tilde{m}, N)`, of Bhatt, Construction 4.1.5. -/
 @[expose] noncomputable def closure : S.Firm ⥤ ModuleCat.{u} V :=
   S.isFirm.ι ⋙ ihom (ModuleCat.of V S.tilde)
 
@@ -469,23 +497,25 @@ theorem closure_map {N N' : S.Firm} (f : N ⟶ N') :
     S.closure.map f = (ihom (ModuleCat.of V S.tilde)).map f.hom :=
   (rfl)
 
-/-- The functor `N ↦ Hom_V(m~, N)` on firm modules is additive. -/
+/-- The functor $`N \mapsto \operatorname{Hom}_V(\tilde{m}, N)` on firm modules is additive. -/
 instance : S.closure.Additive :=
   inferInstanceAs (Functor.Additive (S.isFirm.ι ⋙
     (linearCoyoneda V (ModuleCat.{u} V)).obj (Opposite.op (ModuleCat.of V S.tilde))))
 
-/-- The functor `N ↦ Hom_V(m~, N)` on firm modules is `V`-linear. -/
+/-- The functor $`N \mapsto \operatorname{Hom}_V(\tilde{m}, N)` on firm modules is {lean}`V`-linear.
+-/
 instance : S.closure.Linear V :=
   inferInstanceAs (Functor.Linear V (S.isFirm.ι ⋙
     (linearCoyoneda V (ModuleCat.{u} V)).obj (Opposite.op (ModuleCat.of V S.tilde))))
 
-/-- The functor `firm` is left adjoint to `closure` (Bhatt, Construction 4.1.5): this is the
-tensor-hom adjunction for `m~`, restricted to firm modules. -/
+/-- The functor {name}`firm` is left adjoint to {name}`closure` (Bhatt, Construction 4.1.5): this is
+the tensor-hom adjunction for $`\tilde{m}`, restricted to firm modules. -/
 noncomputable def firmAdj : S.firm ⊣ S.closure :=
   (ihom.adjunction (ModuleCat.of V S.tilde)).restrictFullyFaithful (Functor.FullyFaithful.id _)
     S.isFirm.fullyFaithfulι (Iso.refl _) (Iso.refl _)
 
-/-- The counit of `firmAdj` is the evaluation map `m~ ⊗[V] Hom_V(m~, N) → N`. -/
+/-- The counit of {name}`firmAdj` is the evaluation map
+$`\tilde{m} \otimes_V \operatorname{Hom}_V(\tilde{m}, N) \to N`. -/
 @[simp]
 theorem firmAdj_counit_app_hom (N : S.Firm) :
     (S.firmAdj.counit.app N).hom = (ihom.ev (ModuleCat.of V S.tilde)).app N.obj := by
@@ -499,7 +529,8 @@ theorem firmAdj_counit_app_hom (N : S.Firm) :
   -- The remaining identity is `𝟙 (m~ ⊗ S.closure.obj N)`, written through `firm_obj_obj`.
   exact this.trans (Category.id_comp _)
 
-/-- The unit of `firmAdj` is the coevaluation map `M → Hom_V(m~, m~ ⊗[V] M)`. -/
+/-- The unit of {name}`firmAdj` is the coevaluation map
+$`M \to \operatorname{Hom}_V(\tilde{m}, \tilde{m} \otimes_V M)`. -/
 @[simp]
 theorem firmAdj_unit_app (M : ModuleCat.{u} V) :
     S.firmAdj.unit.app M = (ihom.coev (ModuleCat.of V S.tilde)).app M := by
@@ -512,8 +543,8 @@ theorem firmAdj_unit_app (M : ModuleCat.{u} V) :
   -- The remaining identity is `𝟙 (m~ ⊗ M)`, written through `firm_obj_obj`.
   exact this.trans ((congrArg _ ((ihom _).map_id _)).trans (Category.comp_id _))
 
-/-- The counit `m~ ⊗[V] Hom_V(m~, N) → N` of `firmAdj` is an isomorphism for every firm module
-`N`: it is an almost isomorphism between firm modules. -/
+/-- The counit $`\tilde{m} \otimes_V \operatorname{Hom}_V(\tilde{m}, N) \to N` of {name}`firmAdj` is
+an isomorphism for every firm module $`N`: it is an almost isomorphism between firm modules. -/
 instance isIso_firmAdj_counit : IsIso S.firmAdj.counit := by
   have (N : S.Firm) : IsIso (S.firmAdj.counit.app N) := by
     have hbij : Function.Bijective (S.firmAdj.counit.app N).hom.hom := by
@@ -525,7 +556,7 @@ instance isIso_firmAdj_counit : IsIso S.firmAdj.counit := by
     exact isIso_of_fully_faithful S.isFirm.ι _
   exact NatIso.isIso_of_isIso_app _
 
-/-- The functor `closure` is fully faithful (Bhatt, Construction 4.1.5). -/
+/-- The functor {name}`closure` is fully faithful (Bhatt, Construction 4.1.5). -/
 noncomputable def fullyFaithfulClosure : S.closure.FullyFaithful :=
   S.firmAdj.fullyFaithfulROfIsIsoCounit
 
@@ -566,17 +597,17 @@ instance : S.isFirm.IsClosedUnderBinaryProducts :=
     (S.isFirm.prop_biprod (hF _) (hF _))
 
 /-- Firm modules are closed under finite products. With closure under kernels and cokernels, this
-makes `S.Firm` an abelian category, with kernels and cokernels computed in `ModuleCat V`, by
-Mathlib's instance for full subcategories. -/
+makes {lean}`S.Firm` an abelian category, with kernels and cokernels computed in
+{lean}`ModuleCat V`, by Mathlib's instance for full subcategories. -/
 instance : S.isFirm.IsClosedUnderFiniteProducts :=
   .mk'
 
-/-- The functor `firm` is left exact, being right adjoint to the inclusion of firm modules. -/
+/-- The functor {name}`firm` is left exact, being right adjoint to the inclusion of firm modules. -/
 instance : PreservesFiniteLimits S.firm :=
   have : PreservesLimitsOfSize.{0, 0} S.firm := S.firmInclusionAdj.rightAdjoint_preservesLimits
   inferInstance
 
-/-- The functor `firm` is right exact, being left adjoint to `closure`. -/
+/-- The functor {name}`firm` is right exact, being left adjoint to {name}`closure`. -/
 instance : PreservesFiniteColimits S.firm :=
   have : PreservesColimitsOfSize.{0, 0} S.firm := S.firmAdj.leftAdjoint_preservesColimits
   inferInstance
@@ -584,7 +615,7 @@ instance : PreservesFiniteColimits S.firm :=
 instance : S.firm.Additive :=
   Functor.additive_of_preserves_binary_products _
 
-/-- The functor `firm : ModuleCat V ⥤ S.Firm` is a localization functor for the almost
+/-- The functor {lean}`(S.firm : ModuleCat V ⥤ S.Firm)` is a localization functor for the almost
 isomorphisms (Bhatt, Proposition 4.1.7(2); Gabber–Ramero, Proposition 2.2.21): it is exact with a
 fully faithful right adjoint, and it kills exactly the almost zero modules. -/
 instance isLocalization_firm : S.firm.IsLocalization S.almostZero.isoModSerre := by
@@ -592,16 +623,16 @@ instance isLocalization_firm : S.firm.IsLocalization S.almostZero.isoModSerre :=
   convert this using 2
   exact S.kernel_firm.symm
 
-/-- The almost isomorphisms of `ModuleCat V` have a localization whose Hom-types live in the
-universe of the `V`-modules: the category of firm modules, with `firm` as localization functor.
-With this instance, the category of almost `V`-modules is the localized category
-`S.almostZero.isoModSerre.Localization'`. -/
+/-- The almost isomorphisms of {lean}`ModuleCat V` have a localization whose Hom-types live in the
+universe of the {lean}`V`-modules: the category of firm modules, with {name}`firm` as localization
+functor. With this instance, the category of almost {lean}`V`-modules is the localized category
+{lean}`S.almostZero.isoModSerre.Localization'`. -/
 noncomputable instance hasLocalization :
     MorphismProperty.HasLocalization.{u}
       (S.almostZero : ObjectProperty (ModuleCat.{u} V)).isoModSerre where
   L := S.firm
 
-/-- The action map `m~ ⊗ M → M` is an almost isomorphism. -/
+/-- The action map $`\tilde{m} \otimes M \to M` is an almost isomorphism. -/
 theorem isAlmostIso_tildeAct (M : Type*) [AddCommGroup M] [Module V M] :
     S.IsAlmostIso (M := S.tilde ⊗[V] M) (S.tildeAct M) := by
   apply S.isAlmostIso_iff_lTensor_bijective.mpr

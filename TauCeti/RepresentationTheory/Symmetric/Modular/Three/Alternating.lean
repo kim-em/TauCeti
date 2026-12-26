@@ -9,6 +9,8 @@ public import TauCeti.RepresentationTheory.Symmetric.Standard
 public import Mathlib.GroupTheory.SpecificGroups.Alternating
 public import Mathlib.Algebra.Field.ZMod
 
+set_option doc.verso true
+
 /-!
 # The two-dimensional simple representation of A₃ over 𝔽₂
 
@@ -20,7 +22,7 @@ the same restriction splits into two lines, so the coefficient field matters.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, Part III, §14.
+* J.-P. Serre, _Linear Representations of Finite Groups_, Part III, §14.
 -/
 
 public section

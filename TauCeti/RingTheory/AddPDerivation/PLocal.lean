@@ -7,41 +7,47 @@ module
 
 public import TauCeti.RingTheory.AddPDerivation.Torsion
 import Mathlib.RingTheory.Jacobson.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Additive `p`-derivations on `p`-local rings
+# Additive $`p`-derivations on $`p`-local rings
 
-A commutative ring `R` is `p`-local when every prime other than `p` is invertible in `R`; we
-state this as the hypothesis `∀ q : ℕ, q.Prime → q ≠ p → IsUnit (q : R)`. In any commutative
-ring with an additive `p`-derivation, `p`-power torsion is nilpotent
-(`TauCeti.AddPDerivation.pow_eq_zero_of_natCast_pow_mul_eq_zero`).
+A commutative ring $`R` is $`p`-local when every prime other than $`p` is invertible in $`R`; we
+state this as the hypothesis
+$`\forall q \in \mathbb{N},\ q \text{ prime} \to q \ne p \to \operatorname{IsUnit}((q : R))`. In any
+commutative ring with an additive $`p`-derivation, $`p`-power torsion is nilpotent
+({name}`TauCeti.AddPDerivation.pow_eq_zero_of_natCast_pow_mul_eq_zero`).
 
-If `R` is `p`-local, every element of finite additive order is killed by a power of `p` (by
-`TauCeti.exists_natCast_pow_mul_eq_zero_of_mem_scalarTorsionIdeal`), hence is nilpotent. So a
-nonzero `p`-local ring with an additive `p`-derivation has characteristic zero, and its rational
-elements form a copy of `ℤ[S⁻¹]`; and the map to the torsion-free quotient detects units.
+If $`R` is $`p`-local, every element of finite additive order is killed by a power of $`p` (by
+{name}`TauCeti.exists_natCast_pow_mul_eq_zero_of_mem_scalarTorsionIdeal`), hence is nilpotent. So a
+nonzero $`p`-local ring with an additive $`p`-derivation has characteristic zero, and its rational
+elements form a copy of $`\mathbb{Z}[S^{-1}]`; and the map to the torsion-free quotient detects
+units.
 
-When moreover `p` is not invertible, a rational element `t` of `R` is a unit exactly when
-`t ≠ 0` and `v_p(t) = 0` (`TauCeti.isUnit_unitDenSubringHom_iff`). Since `δ` acts on rational
-elements by `t ↦ (t - t ^ p) / p`, which lowers positive valuations by one, iterating `δ` on a
-nonzero rational element eventually produces a rational unit. This descent is the algebraic
-input to the criterion of Carmeli, Schlank and Yanovski that bootstraps `1`-semiadditivity of a
-stable `p`-local symmetric monoidal `∞`-category to higher semiadditivity.
+When moreover $`p` is not invertible, a rational element $`t` of $`R` is a unit exactly when
+$`t \ne 0` and $`v_p(t) = 0` ({name}`TauCeti.isUnit_unitDenSubringHom_iff`). Since $`\delta` acts on
+rational elements by $`t \mapsto (t - t^p) / p`, which lowers positive valuations by one, iterating
+$`\delta` on a nonzero rational element eventually produces a rational unit. This descent is the
+algebraic input to the criterion of Carmeli, Schlank and Yanovski that bootstraps
+$`1`-semiadditivity of a stable $`p`-local symmetric monoidal $`\infty`-category to higher
+semiadditivity.
 
 ## Main results
 
-* `TauCeti.AddPDerivation.isNilpotent_of_mem_scalarTorsionIdeal`: in a `p`-local ring, torsion
-  elements are nilpotent.
-* `TauCeti.AddPDerivation.charZero`: a nonzero `p`-local ring with an additive `p`-derivation
-  has characteristic zero.
-* `TauCeti.AddPDerivation.isUnit_mk_scalarTorsionIdeal_iff`: the map to the torsion-free quotient
-  detects units.
-* `TauCeti.AddPDerivation.exists_isUnit_iterate`: some iterate of `δ` sends a nonzero rational
-  element to a rational unit.
+* {forward}`TauCeti.AddPDerivation.isNilpotent_of_mem_scalarTorsionIdeal`: in a $`p`-local ring,
+  torsion elements are nilpotent.
+* {forward}`TauCeti.AddPDerivation.charZero`: a nonzero $`p`-local ring with an additive
+  $`p`-derivation has characteristic zero.
+* {forward}`TauCeti.AddPDerivation.isUnit_mk_scalarTorsionIdeal_iff`: the map to the torsion-free
+  quotient detects units.
+* {forward}`TauCeti.AddPDerivation.exists_isUnit_iterate`: some iterate of $`\delta` sends a nonzero
+  rational element to a rational unit.
 
 ## References
 
-* S. Carmeli, T. M. Schlank and L. Yanovski, *Ambidexterity in chromatic homotopy theory*,
+* S. Carmeli, T. M. Schlank and L. Yanovski, _Ambidexterity in chromatic homotopy theory_,
   Invent. Math. 228 (2022), §4.1: Propositions 4.1.10, 4.1.11, 4.1.13 and 4.1.16; the proof of
   Proposition 4.3.7.
 -/
@@ -62,16 +68,16 @@ section PLocal
 variable (hR : ∀ q : ℕ, q.Prime → q ≠ p → IsUnit (q : R))
 include hR
 
-/-- In a `p`-local ring with an additive `p`-derivation, every element of finite additive order is
-nilpotent (Carmeli, Schlank and Yanovski, Proposition 4.1.10). -/
+/-- In a {lean}`p`-local ring with an additive {lean}`p`-derivation, every element of finite
+additive order is nilpotent (Carmeli, Schlank and Yanovski, Proposition 4.1.10). -/
 theorem isNilpotent_of_mem_scalarTorsionIdeal {x : R} (hx : x ∈ scalarTorsionIdeal ℤ R) :
     IsNilpotent x := by
   obtain ⟨d, hd⟩ := exists_natCast_pow_mul_eq_zero_of_mem_scalarTorsionIdeal hR hx
   exact ⟨_, δ.pow_eq_zero_of_natCast_pow_mul_eq_zero hd⟩
 
-/-- A nonzero `p`-local ring with an additive `p`-derivation has characteristic zero, so
-`ℤ[S⁻¹]` embeds into it (`TauCeti.unitDenSubringHom_injective`; Carmeli, Schlank and Yanovski,
-Proposition 4.1.11). -/
+/-- A nonzero {lean}`p`-local ring with an additive {lean}`p`-derivation has characteristic zero, so
+$`\mathbb{Z}[S^{-1}]` embeds into it ({name}`TauCeti.unitDenSubringHom_injective`; Carmeli, Schlank
+and Yanovski, Proposition 4.1.11). -/
 theorem charZero [Nontrivial R] : CharZero R := by
   refine charZero_of_inj_zero fun n hn ↦ ?_
   by_contra hn0
@@ -81,9 +87,9 @@ theorem charZero [Nontrivial R] : CharZero R := by
       (isOfFinAddOrder_iff_nsmul_eq_zero.mpr ⟨n, Nat.pos_of_ne_zero hn0, by simpa using hn⟩)
   exact not_isNilpotent_one (δ.isNilpotent_of_mem_scalarTorsionIdeal hR h1)
 
-/-- In a `p`-local ring with an additive `p`-derivation, the map to the torsion-free quotient
-`R ⧸ scalarTorsionIdeal ℤ R` detects units, since its kernel consists of nilpotent elements
-(Carmeli, Schlank and Yanovski, Proposition 4.1.16). -/
+/-- In a {lean}`p`-local ring with an additive {lean}`p`-derivation, the map to the torsion-free
+quotient {lean}`R ⧸ scalarTorsionIdeal ℤ R` detects units, since its kernel consists of nilpotent
+elements (Carmeli, Schlank and Yanovski, Proposition 4.1.16). -/
 theorem isUnit_mk_scalarTorsionIdeal_iff {x : R} :
     IsUnit (Ideal.Quotient.mk (scalarTorsionIdeal ℤ R) x) ↔ IsUnit x := by
   -- The torsion ideal consists of nilpotent elements, so it lies in the Jacobson radical.
@@ -93,11 +99,12 @@ theorem isUnit_mk_scalarTorsionIdeal_iff {x : R} :
         (δ.isNilpotent_of_mem_scalarTorsionIdeal hR hy)).isUnit_add_one
   exact isUnit_map_iff _ x
 
-/-- **Descent to a rational unit** (Carmeli, Schlank and Yanovski, proof of Proposition 4.3.7): in
-a `p`-local ring with an additive `p`-derivation `δ`, some iterate of `δ` sends a nonzero rational
-element to a rational unit. If `p` is invertible every nonzero rational element is a unit;
-otherwise `δ` acts on rational elements by `t ↦ (t - t ^ p) / p`, which lowers the `p`-adic
-valuation by one until it reaches zero. -/
+/-- *Descent to a rational unit* (Carmeli, Schlank and Yanovski, proof of Proposition 4.3.7): in a
+{lean}`p`-local ring with an additive {lean}`p`-derivation {lean}`δ`, some iterate of {lean}`δ`
+sends a nonzero rational element to a rational unit. If {lean}`p` is invertible every nonzero
+rational element is a unit; otherwise {lean}`δ` acts on rational elements by
+$`t \mapsto (t - t^p) / p`, which lowers the {lean}`p`-adic valuation by one until it reaches zero.
+-/
 theorem exists_isUnit_iterate {x : R} (hx : x ∈ rationalSubring R) (hx0 : x ≠ 0) :
     ∃ k : ℕ, δ^[k] x ∈ rationalSubring R ∧ IsUnit (δ^[k] x) := by
   have : Nontrivial R := nontrivial_of_ne x 0 hx0

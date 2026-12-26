@@ -9,33 +9,38 @@ public import Mathlib.Algebra.Module.Torsion.Basic
 public import TauCeti.RingTheory.AdicCompletion.DerivedComplete.Module
 import Mathlib.Topology.Baire.CompleteMetrizable
 import Mathlib.Topology.MetricSpace.PiNat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Torsion derived complete modules are bounded
 
-Let `f` be an element of an ideal `I` of a commutative ring `R`, and `M` a derived `I`-complete
-module in which every element is killed by some power of `f`. Then a single power of `f` kills
-all of `M` (`TauCeti.IsDerivedComplete.exists_isTorsionBy_pow`). This is the principal case of
+Let $`f` be an element of an ideal $`I` of a commutative ring $`R`, and $`M` a derived $`I`-complete
+module in which every element is killed by some power of $`f`. Then a single power of $`f` kills all
+of $`M` ({forward}`TauCeti.IsDerivedComplete.exists_isTorsionBy_pow`). This is the principal case of
 Bhatt's theorem that torsion derived complete modules are bounded. Without derived completeness it
-fails: `⊕ₙ ℤ/pⁿℤ` is `p`-power torsion and is not killed by any power of `p`.
+fails: $`\bigoplus_n \mathbb{Z}/p^n\mathbb{Z}` is $`p`-power torsion and is not killed by any power
+of $`p`.
 
-The proof is a Baire category argument on the space of sequences `ℕ → M`, with `M` discrete. The
-telescope map `(xₙ) ↦ (xₙ - f • xₙ₊₁)` is bijective, and its inverse followed by the evaluation at
-`0` sums the series `∑ₙ fⁿ • cₙ`. Let `D = ⋂ₙ fⁿ M`. For each `k`, the sequences whose sum is sent
-into `D` by `fᵏ` form a closed set, since changing a sequence from the index `n` on changes its
-sum by an element of `fⁿ M`; and these sets cover all sequences, since every sum is torsion. By
-Baire's theorem one of them contains a cylinder, which gives `fᴷ M ⊆ D` for some `K`. Then
-`D = fᴷ M = f D`, and Nakayama's lemma for derived complete modules
-(`TauCeti.IsDerivedComplete.eq_bot_of_le_pointwise_smul`) gives `D = 0`.
+The proof is a Baire category argument on the space of sequences $`\mathbb{N} \to M`, with $`M`
+discrete. The telescope map $`(x_n) \mapsto (x_n - f \cdot x_{n+1})` is bijective, and its inverse
+followed by the evaluation at $`0` sums the series $`\sum_n f^n \cdot c_n`. Let
+$`D = \bigcap_n f^n M`. For each $`k`, the sequences whose sum is sent into $`D` by $`f^k` form a
+closed set, since changing a sequence from the index $`n` on changes its sum by an element of
+$`f^n M`; and these sets cover all sequences, since every sum is torsion. By Baire's theorem one of
+them contains a cylinder, which gives $`f^K M \subseteq D` for some $`K`. Then $`D = f^K M = f D`,
+and Nakayama's lemma for derived complete modules
+({name}`TauCeti.IsDerivedComplete.eq_bot_of_le_pointwise_smul`) gives $`D = 0`.
 
 ## Main results
 
-* `TauCeti.IsDerivedComplete.exists_isTorsionBy_pow`: a derived `I`-complete module that is
-  `f`-power torsion for some `f ∈ I` is killed by a power of `f`.
+* {forward}`TauCeti.IsDerivedComplete.exists_isTorsionBy_pow`: a derived $`I`-complete module that
+  is $`f`-power torsion for some $`f \in I` is killed by a power of $`f`.
 
 ## References
 
-* B. Bhatt, *Torsion completions are bounded*, J. Pure Appl. Algebra 223 (2019), 1940–1945.
+* B. Bhatt, _Torsion completions are bounded_, J. Pure Appl. Algebra 223 (2019), 1940–1945.
 * [Stacks Project, Section 15.93, Tag 091N](https://stacks.math.columbia.edu/tag/091N).
 -/
 
@@ -48,8 +53,9 @@ namespace TauCeti
 
 variable {R : Type*} [CommRing R] {I : Ideal R} {M : Type*} [AddCommGroup M] [Module R M]
 
-/-- Let `e` be a linear equivalence whose underlying map is the telescope map of `f`. The sums
-`(e.symm c) 0` of two sequences which agree below the index `n` differ by an element of `fⁿ M`. -/
+/-- Let {lean}`e` be a linear equivalence whose underlying map is the telescope map of {lean}`f`.
+The sums {lean}`(e.symm c) 0` of two sequences which agree below the index {lean}`n` differ by an
+element of $`f^n M`. -/
 private lemma sub_mem_pow_smul_top_of_eq {f : R} {e : (ℕ → M) ≃ₗ[R] (ℕ → M)}
     (he : ⇑e = telescope M f) {c c' : ℕ → M} {n : ℕ} (h : ∀ j < n, c j = c' j) :
     e.symm c 0 - e.symm c' 0 ∈ (f ^ n • ⊤ : Submodule R M) := by
@@ -58,9 +64,9 @@ private lemma sub_mem_pow_smul_top_of_eq {f : R} {e : (ℕ → M) ≃ₗ[R] (ℕ
     sum_eq_zero fun j hj ↦ by simp [h j (mem_range.1 hj)], zero_add]
   exact Submodule.smul_mem_pointwise_smul _ _ _ Submodule.mem_top
 
-/-- Let `e` be a linear equivalence whose underlying map is the telescope map of `f`. The sum
-`(e.symm c) 0` of the sequence `c` with the single nonzero term `m` at the index `n` is
-`fⁿ • m`. -/
+/-- Let {lean}`e` be a linear equivalence whose underlying map is the telescope map of {lean}`f`.
+The sum {lean}`e.symm` applied to $`c` and evaluated at $`0` of the sequence $`c` with the single
+nonzero term {lean}`m` at the index {lean}`n` is $`f^n \cdot m`. -/
 private lemma symm_single_zero {f : R} {e : (ℕ → M) ≃ₗ[R] (ℕ → M)}
     (he : ⇑e = telescope M f) (n : ℕ) (m : M) : e.symm (Pi.single n m) 0 = f ^ n • m := by
   set z := e.symm (Pi.single n m)
@@ -79,9 +85,9 @@ private lemma symm_single_zero {f : R} {e : (ℕ → M) ≃ₗ[R] (ℕ → M)}
 
 namespace IsDerivedComplete
 
-/-- **Torsion derived complete modules are bounded.** If `M` is derived `I`-complete and every
-element of `M` is killed by a power of some `f ∈ I`, then a single power of `f` kills `M`. This is
-the principal case of Bhatt's theorem. -/
+/-- *Torsion derived complete modules are bounded.* If {lean}`M` is derived {lean}`I`-complete and
+every element of {lean}`M` is killed by a power of some $`f \in I`, then a single power of {lean}`f`
+kills {lean}`M`. This is the principal case of Bhatt's theorem. -/
 theorem exists_isTorsionBy_pow (hM : IsDerivedComplete I M) {f : R} (hf : f ∈ I)
     (htors : Module.IsTorsion' M (Submonoid.powers f)) :
     ∃ n, Module.IsTorsionBy R M (f ^ n) := by

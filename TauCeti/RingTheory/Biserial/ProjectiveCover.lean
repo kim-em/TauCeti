@@ -8,13 +8,15 @@ module
 public import TauCeti.Algebra.Module.ProjectiveCover.LabelledCovers
 public import TauCeti.RingTheory.Biserial.Basic
 
+set_option doc.verso true
+
 /-!
 # Testing left biseriality on projective covers
 
-By `TauCeti.LabelledCovers.existsUnique_nonempty_iso_projective_iff`, the sources of the
+By {name}`TauCeti.LabelledCovers.existsUnique_nonempty_iso_projective_iff`, the sources of the
 labelled covers represent all finitely generated indecomposable projectives exactly once.
 Checking their radicals suffices for left biseriality. The test is finite by
-`TauCeti.LabelledCovers.finite` and allows a choice of simple representatives in any
+{name}`TauCeti.LabelledCovers.finite` and allows a choice of simple representatives in any
 universe in which the ring is small.
 -/
 

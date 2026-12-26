@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RingTheory.AdjoinRoot
 
+set_option doc.verso true
+
 /-!
 # Images of the adjoined root
 -/
@@ -19,9 +21,9 @@ namespace AdjoinRoot
 
 variable {E K : Type*} [CommRing E] [CommRing K] [IsDomain K] {P : E[X]}
 
-/-- The image of the root of `P` under a ring homomorphism `φ : E[X]/(P) → K` is a root of the
-image of `P` under the restriction of `φ` to `E`, for any integral domain `K`, provided that
-image polynomial is nonzero. -/
+/-- The image of the root of {lean}`P` under a ring homomorphism $`\varphi : E[X]/(P) \to K` is a
+root of the image of {lean}`P` under the restriction of {lean}`φ` to {lean}`E`, for any integral
+domain {lean}`K`, provided that image polynomial is nonzero. -/
 theorem apply_root_mem_roots_map (φ : AdjoinRoot P →+* K) (hP : P.map (φ.comp (of P)) ≠ 0) :
     φ (root P) ∈ (P.map (φ.comp (of P))).roots := by
   rw [mem_roots hP, IsRoot, eval_map,

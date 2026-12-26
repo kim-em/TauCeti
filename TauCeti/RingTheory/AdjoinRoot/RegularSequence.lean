@@ -11,19 +11,21 @@ public import TauCeti.RingTheory.Regular.RegularSequence
 import Mathlib.Algebra.Polynomial.Basis
 import Mathlib.RingTheory.Regular.Flat
 
+set_option doc.verso true
+
 /-!
 # Regular sequences in a linear-relation quotient
 
-The tail of a weakly regular sequence `a, b, tl` stays weakly regular in
-`(R[X] ⧸ (a X - b)) ⧸ (a)`, by coefficient reduction and flatness of a polynomial ring.
+The tail of a weakly regular sequence $`a, b, \mathrm{tl}` stays weakly regular in
+$`(R[X] / (a X - b)) / (a)`, by coefficient reduction and flatness of a polynomial ring.
 -/
 
 public section
 
 namespace RingTheory.Sequence.IsWeaklyRegular
 
-/-- If `a, b, tl` is weakly regular, the tail remains weakly regular after adjoining a root of
-`a X - b` and reducing modulo `a`. -/
+/-- If $`a, b, \mathrm{tl}` is weakly regular, the tail remains weakly regular after adjoining a
+root of $`a X - b` and reducing modulo {lean}`a`. -/
 theorem isWeaklyRegular_adjoinRoot_quot_of_cons_cons {R : Type*} [CommRing R]
     {a b : R} {tl : List R} (h : IsWeaklyRegular R (a :: b :: tl)) :
     let p₀ := Polynomial.C a * Polynomial.X - Polynomial.C b

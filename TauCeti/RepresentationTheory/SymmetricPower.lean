@@ -7,6 +7,9 @@ module
 
 public import Mathlib.RepresentationTheory.Intertwining
 public import TauCeti.LinearAlgebra.SymmetricPower.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symmetric powers of representations
@@ -14,18 +17,19 @@ public import TauCeti.LinearAlgebra.SymmetricPower.Basic
 This file equips each symmetric power of a representation with the induced diagonal action.
 Intertwining maps and equivalences pass functorially to symmetric powers. A pure symmetric tensor
 of eigenvectors is an eigenvector, for the product of their eigenvalues
-(`Representation.symmetricPower_apply_tprod_of_apply_eq_smul`).
+({forward}`Representation.symmetricPower_apply_tprod_of_apply_eq_smul`).
 
 ## Main definitions
 
-* `Representation.symmetricPower` is the induced action on `Sym[R]^d M`.
-* `IntertwiningMap.symmetricPower` is the induced map between symmetric-power representations.
-* `Representation.Equiv.symmetricPower` is the induced equivalence.
+* {forward}`Representation.symmetricPower` is the induced action on $`\operatorname{Sym}[R]^d M`.
+* {forward (full := Representation.IntertwiningMap.symmetricPower)}`IntertwiningMap.symmetricPower`
+  is the induced map between symmetric-power representations.
+* {forward}`Representation.Equiv.symmetricPower` is the induced equivalence.
 
 ## References
 
 * The representation and equivariance constructions are adapted from the formal template in
-  `TauCeti.RepresentationTheory.ExteriorPower`.
+  {module -checked}`TauCeti.RepresentationTheory.ExteriorPower`.
 -/
 
 public section
@@ -43,7 +47,7 @@ section CommSemiring
 variable [CommSemiring R] [Monoid G]
 variable [AddCommMonoid M] [Module R M]
 
-/-- The action induced by a representation on its `d`th symmetric power. -/
+/-- The action induced by a representation on its {lean}`d`th symmetric power. -/
 noncomputable def symmetricPower (ρ : Representation R G M) (d : ℕ) :
     Representation R G (Sym[R]^d M) where
   toFun g := SymmetricPower.map (ι := Fin d) (ρ g)
@@ -68,8 +72,8 @@ theorem symmetricPower_comp {H : Type*} [Monoid H] (ρ : Representation R G M) (
 
 /-- The symmetric-power action applies the original action to every factor of a pure tensor.
 
-This is intentionally not a simp lemma: `symmetricPower_apply` followed by
-`SymmetricPower.map_tprod` already performs this simplification. -/
+This is intentionally not a simp lemma: {name}`symmetricPower_apply` followed by
+{name}`SymmetricPower.map_tprod` already performs this simplification. -/
 theorem symmetricPower_apply_tprod (ρ : Representation R G M) (d : ℕ) (g : G) (m : Fin d → M) :
     ρ.symmetricPower d g (⨂ₛ[R] i, m i) = ⨂ₛ[R] i, ρ g (m i) := by
   rw [symmetricPower_apply, SymmetricPower.map_tprod]
@@ -80,8 +84,8 @@ theorem symmetricPower_zero (ρ : Representation R G M) : ρ.symmetricPower 0 = 
   ext g v
   simp [Subsingleton.elim (fun i ↦ ρ g (v i)) v]
 
-/-- A pure symmetric tensor of eigenvectors of `ρ g` is an eigenvector of the symmetric-power
-action of `g`, whose eigenvalue is the product of the eigenvalues of its factors. -/
+/-- A pure symmetric tensor of eigenvectors of {lean}`ρ g` is an eigenvector of the symmetric-power
+action of {lean}`g`, whose eigenvalue is the product of the eigenvalues of its factors. -/
 theorem symmetricPower_apply_tprod_of_apply_eq_smul (ρ : Representation R G M) {d : ℕ} {g : G}
     {c : Fin d → R} {m : Fin d → M} (hm : ∀ i, ρ g (m i) = c i • m i) :
     ρ.symmetricPower d g (⨂ₛ[R] i, m i) = (∏ i, c i) • ⨂ₛ[R] i, m i := by

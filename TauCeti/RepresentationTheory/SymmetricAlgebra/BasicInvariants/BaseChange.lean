@@ -9,16 +9,20 @@ public import TauCeti.RepresentationTheory.SymmetricAlgebra.BaseChange
 public import TauCeti.RepresentationTheory.SymmetricAlgebra.BasicInvariants.Basic
 import TauCeti.Algebra.TensorProduct.BaseChange
 import TauCeti.RingTheory.TensorProduct.MvPolynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar extension of basic invariants
 
-`Representation.IsBasicInvariants.baseChange_of_bijective` transports a system of basic
+{forward}`Representation.IsBasicInvariants.baseChange_of_bijective` transports a system of basic
 invariants and its degrees along a bijective invariant-algebra comparison.
-`Representation.IsBasicInvariants.baseChange_of_free` applies when the coefficient algebra
-is free over the base commutative semiring, and `Representation.IsBasicInvariants.baseChange`
-applies to flat extensions of commutative rings for a finitely generated acting monoid. The
-polynomial presentation is transported using `MvPolynomial.algebraTensorAlgEquiv`.
+{forward}`Representation.IsBasicInvariants.baseChange_of_free` applies when the coefficient algebra
+is free over the base commutative semiring, and
+{forward}`Representation.IsBasicInvariants.baseChange` applies to flat extensions of commutative
+rings for a finitely generated acting monoid. The polynomial presentation is transported using
+{name}`MvPolynomial.algebraTensorAlgEquiv`.
 -/
 
 public section
@@ -59,8 +63,8 @@ theorem IsBasicInvariants.baseChange_of_bijective
     simpa only [AlgHom.coe_comp, AlgEquiv.coe_toAlgHom] using
       hbij.comp (ht.comp (MvPolynomial.algebraTensorAlgEquiv (σ := ι) R S).symm.bijective)
 
-/-- If `S` is free as an `R`-module, the scalar extensions of basic invariants for any monoid
-are basic invariants of the same degrees. -/
+/-- If {lean}`S` is free as an {lean}`R`-module, the scalar extensions of basic invariants for any
+monoid are basic invariants of the same degrees. -/
 theorem IsBasicInvariants.baseChange_of_free [Module.Free R S]
     {f : ι → ρ.symmetricAlgebraInvariants} {d : ι → ℕ} (h : ρ.IsBasicInvariants f d) :
     (ρ.baseChange S).IsBasicInvariants

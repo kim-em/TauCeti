@@ -10,27 +10,30 @@ public import Mathlib.LinearAlgebra.TensorProduct.Basis
 public import Mathlib.LinearAlgebra.TensorProduct.Tower
 public import Mathlib.RingTheory.TensorProduct.Basic
 
+set_option doc.verso true
+
 /-!
 # Scalar extension of the integral binomial algebra
 
-The integral span of the binomial coefficients of an element is an algebra over `ℤ`.
-Extending this algebra to a commutative ring `A` retains its integral multiplication
+The integral span of the binomial coefficients of an element is an algebra over $`\mathbb{Z}`.
+Extending this algebra to a commutative ring $`A` retains its integral multiplication
 coefficients. If the binomial coefficients are integrally independent, their scalar extensions
-form an `A`-basis. In particular this applies to the binomial polynomials in `ℚ[X]`.
+form an $`A`-basis. In particular this applies to the binomial polynomials in $`\mathbb{Q}[X]`.
 
 This constructs the one-variable toral factor of an integral enveloping algebra over arbitrary
 coefficients. The specialized symbols are tensors of integral elements, not factorial quotients
-in `A`. No binomial-ring structure on `A` is asserted: in positive characteristic the specialized
-algebra need not embed in a polynomial algebra over `A`.
+in $`A`. No binomial-ring structure on $`A` is asserted: in positive characteristic the specialized
+algebra need not embed in a polynomial algebra over $`A`.
 
 The basis of binomial polynomials is supplied by
-`TauCeti.RingTheory.Polynomial.Binomial.Basis`. The multiplication law is
-`ringChoose_mul_ringChoose`; scalar extension uses `Module.Basis.baseChange`.
+{module -checked}`TauCeti.RingTheory.Polynomial.Binomial.Basis`. The multiplication law is
+{name (full := TauCeti.ringChoose_mul_ringChoose)}`ringChoose_mul_ringChoose`; scalar extension uses
+{name}`Module.Basis.baseChange`.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §26.2.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §26.2.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section
@@ -43,7 +46,7 @@ open scoped TensorProduct
 
 variable {R : Type*} [Ring R] [BinomialRing R]
 
-/-- The integral algebra spanned by the binomial coefficients of `r`. -/
+/-- The integral algebra spanned by the binomial coefficients of {lean}`r`. -/
 def ringChooseIntegralAlgebra (r : R) : Subalgebra ℤ R :=
   (ringChooseSpan r).toIntSubmodule.toSubalgebra
     (one_mem_ringChooseSpan r) (fun _ _ => mul_mem_ringChooseSpan r)
@@ -71,7 +74,7 @@ theorem ringChooseIntegralAlgebra_eq_adjoin (r : R) :
     exact hle hx
   · exact Algebra.adjoin_le (Set.range_subset_iff.mpr (ringChoose_mem_ringChooseSpan r))
 
-/-- The `n`th binomial coefficient, as an element of its integral algebra. -/
+/-- The {lean}`n`th binomial coefficient, as an element of its integral algebra. -/
 def ringChooseIntegral (r : R) (n : ℕ) : ringChooseIntegralAlgebra r :=
   ⟨Ring.choose r n, ringChoose_mem_ringChooseSpan r n⟩
 
@@ -119,14 +122,15 @@ theorem ringChooseIntegralBasis_apply {r : R}
   -- Both subtype transports preserve the underlying element of the ambient ring.
   exact Module.Basis.coe_span_apply h n
 
-/-- Scalar extension of the integral binomial algebra to `A`. No binomial-ring structure on
-`A` is required. -/
+/-- Scalar extension of the integral binomial algebra to {lean}`A`. No binomial-ring structure on
+{lean}`A` is required. -/
 abbrev RingChooseSpecialization (A : Type*) [CommRing A] (r : R) :=
   A ⊗[ℤ] ringChooseIntegralAlgebra r
 
 variable (A : Type*) [CommRing A]
 
-/-- The specialized `n`th binomial symbol, defined by scalar extension, not division in `A`. -/
+/-- The specialized {lean}`n`th binomial symbol, defined by scalar extension, not division in
+{lean}`A`. -/
 def ringChooseSpecialization (r : R) (n : ℕ) : RingChooseSpecialization A r :=
   1 ⊗ₜ[ℤ] ringChooseIntegral r n
 

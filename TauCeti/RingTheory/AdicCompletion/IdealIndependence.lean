@@ -7,6 +7,8 @@ module
 
 public import TauCeti.RingTheory.AdicCompletion.UniformCompletion
 
+set_option doc.verso true
+
 /-!
 # Independence of the ideal defining an adic completion
 
@@ -15,12 +17,12 @@ completions. The comparison fixes the original ring, is bicontinuous for the ext
 topologies, and satisfies identity and composition laws. This allows completed localisations
 to be used without retaining a choice of ideal of definition.
 
-The construction uses `IsAdic.completionEquivAdicCompletion`: both algebraic completions are
+The construction uses {name}`IsAdic.completionEquivAdicCompletion`: both algebraic completions are
 the Hausdorff uniform completion of the same topological ring.
 
 ## References
 
-* A. Grothendieck and J. Dieudonné, *Éléments de géométrie algébrique I*, Ch. 0,
+* A. Grothendieck and J. Dieudonné, _Éléments de géométrie algébrique I_, Ch. 0,
   §§7.1.8–7.1.9 and 7.2.2.
 -/
 

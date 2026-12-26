@@ -25,77 +25,85 @@ public import TauCeti.RingTheory.Ideal.Quotient.Operations
 public import TauCeti.RingTheory.Localization.Away.MayerVietoris
 public import TauCeti.RingTheory.Localization.Away.Presentation
 public import TauCeti.RingTheory.Polynomial.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derived completeness with respect to an ideal
 
-Let `A` be a commutative ring and `I` an ideal of `A`. An object `M` of the derived category
-`D(A)` of `A`-modules is *derived `I`-complete* (`TauCeti.derivedComplete`) if
-`Hom_{D(A)}(A[1/f], M[n]) = 0` for every `f ∈ I` and every `n : ℤ`, that is, if
-`RHom_A(A[1/f], M) = 0` for every `f ∈ I` (Stacks, Tag 091S). This is a homotopical condition and
-not a separatedness condition: for instance it holds for every `A`-module annihilated by a power
-of `I`, placed in any degree (`TauCeti.derivedComplete_singleFunctor_of_pow_le_annihilator`). The
-derived `I`-complete objects form a triangulated subcategory, the right orthogonal of the shifts
-of the localizations `A[1/f]`, `f ∈ I`.
+Let $`A` be a commutative ring and $`I` an ideal of $`A`. An object $`M` of the derived category
+$`D(A)` of $`A`-modules is _derived $`I`-complete_ ({forward}`TauCeti.derivedComplete`) if
+$`\operatorname{Hom}_{D(A)}(A[1/f], M[n]) = 0` for every $`f \in I` and every $`n : \mathbb{Z}`,
+that is, if $`\operatorname{RHom}_A(A[1/f], M) = 0` for every $`f \in I` (Stacks, Tag 091S). This is
+a homotopical condition and not a separatedness condition: for instance it holds for every
+$`A`-module annihilated by a power of $`I`, placed in any degree
+({forward}`TauCeti.derivedComplete_singleFunctor_of_pow_le_annihilator`). The derived $`I`-complete
+objects form a triangulated subcategory, the right orthogonal of the shifts of the localizations
+$`A[1/f]`, $`f \in I`.
 
-The elements `f` with `RHom_A(A[1/f], M) = 0` form a radical ideal of `A`
-(`TauCeti.derivedCompleteIdeal`, Stacks, Tag 091Q), and `M` is derived `I`-complete exactly when
-`I` is contained in it (`TauCeti.derivedComplete_iff_le`). Consequently derived `I`-completeness
-can be tested on any set of generators of `I` (`TauCeti.derivedComplete_span_iff`) and depends
-only on the radical of `I` (`TauCeti.derivedComplete_radical_iff`); in particular no finiteness of
-`I` is needed for these statements.
+The elements $`f` with $`\operatorname{RHom}_A(A[1/f], M) = 0` form a radical ideal of $`A`
+({forward}`TauCeti.derivedCompleteIdeal`, Stacks, Tag 091Q), and $`M` is derived $`I`-complete
+exactly when $`I` is contained in it ({forward}`TauCeti.derivedComplete_iff_le`). Consequently
+derived $`I`-completeness can be tested on any set of generators of $`I`
+({forward}`TauCeti.derivedComplete_span_iff`) and depends only on the radical of $`I`
+({forward}`TauCeti.derivedComplete_radical_iff`); in particular no finiteness of $`I` is needed for
+these statements.
 
-For an `A`-module `N` placed in a single degree, derived `I`-completeness in `D(A)` is the
-telescope criterion `TauCeti.IsDerivedComplete I N` for modules
-(`TauCeti.derivedComplete_singleFunctor_iff`, Stacks, Tag 091P). Indeed `A[1/f]` has the free
-resolution `0 → A[X] → A[X] → A[1/f] → 0` (`TauCeti.awayPresentation`), with first map
-multiplication by `f X - 1`, so all `Extⁿ_A(A[1/f], N)` vanish exactly when the telescope map
-`(xₙ) ↦ (xₙ - f • xₙ₊₁)` on `ℕ → N` is bijective
-(`TauCeti.forall_subsingleton_ext_localizationAway_iff`). In particular every
-`I`-adically complete module, placed in any degree, is derived `I`-complete
-(`TauCeti.derivedComplete_singleFunctor_of_isAdicComplete`).
+For an $`A`-module $`N` placed in a single degree, derived $`I`-completeness in $`D(A)` is the
+telescope criterion $`\operatorname{IsDerivedComplete}(I, N)` for modules
+({forward}`TauCeti.derivedComplete_singleFunctor_iff`, Stacks, Tag 091P). Indeed $`A[1/f]` has the
+free resolution $`0 \to A[X] \to A[X] \to A[1/f] \to 0` ({name}`TauCeti.awayPresentation`), with
+first map multiplication by $`fX - 1`, so all $`\operatorname{Ext}^n_A(A[1/f], N)` vanish exactly
+when the telescope map $`(x_n) \mapsto (x_n - f \cdot x_{n+1})` on $`\mathbb{N} \to N` is bijective
+({forward}`TauCeti.forall_subsingleton_ext_localizationAway_iff`). In particular every $`I`-adically
+complete module, placed in any degree, is derived $`I`-complete
+({forward}`TauCeti.derivedComplete_singleFunctor_of_isAdicComplete`).
 
-The same resolution shows that an arbitrary object `M` of `D(A)`, with no boundedness assumption,
-is derived `I`-complete if and only if every cohomology module `Hⁿ(M)` is a derived `I`-complete
-module (`TauCeti.derivedComplete_iff_isDerivedComplete_homology`, Stacks, Tag 091T): maps from
-`A[X]` placed in degree zero to `M⟦n⟧` are maps `A[X] → Hⁿ(M)`, since `A[X]` is projective
-(`DerivedCategory.homologyFunctor_map_bijective_of_projective`), so `RHom_A(A[1/f], M) = 0`
-exactly when the telescope map of `f` is bijective on every `Hⁿ(M)`
-(`TauCeti.mem_derivedCompleteIdeal_iff_bijective_telescope`). The derived `I`-complete objects are
-closed under all limits that exist in `D(A)`, in particular products, and under shifts and cones.
+The same resolution shows that an arbitrary object $`M` of $`D(A)`, with no boundedness assumption,
+is derived $`I`-complete if and only if every cohomology module $`H^n(M)` is a derived $`I`-complete
+module ({forward}`TauCeti.derivedComplete_iff_isDerivedComplete_homology`, Stacks, Tag 091T): maps
+from $`A[X]` placed in degree zero to $`M[n]` are maps $`A[X] \to H^n(M)`, since $`A[X]` is
+projective ({name}`DerivedCategory.homologyFunctor_map_bijective_of_projective`), so
+$`\operatorname{RHom}_A(A[1/f], M) = 0` exactly when the telescope map of $`f` is bijective on every
+$`H^n(M)` ({forward}`TauCeti.mem_derivedCompleteIdeal_iff_bijective_telescope`). The derived
+$`I`-complete objects are closed under all limits that exist in $`D(A)`, in particular products, and
+under shifts and cones.
 
 ## Main definitions and results
 
-* `TauCeti.derivedComplete I`: the derived `I`-complete objects of `D(A)`, a triangulated
-  subcategory.
-* `TauCeti.derivedCompleteIdeal M`: the radical ideal of `f` with `RHom_A(A[1/f], M) = 0`.
-* `TauCeti.derivedComplete_iff_le`: `M` is derived `I`-complete iff `I ≤ derivedCompleteIdeal M`.
-* `TauCeti.derivedComplete_span_iff`: derived completeness can be tested on generators.
-* `TauCeti.derivedComplete_radical_iff`: derived completeness depends only on the radical.
-* `TauCeti.derivedComplete_singleFunctor_iff`: a module placed in one degree is derived
-  `I`-complete iff it is a derived `I`-complete module.
-* `TauCeti.derivedComplete_iff_isDerivedComplete_homology`: `M` is derived `I`-complete iff every
-  `Hⁿ(M)` is a derived `I`-complete module.
-* `TauCeti.derivedComplete_piObj`, `TauCeti.derivedComplete_shift_iff`,
-  `TauCeti.derivedComplete_of_distTriang₃`: closure under products, shifts and cones.
+* {forward}`TauCeti.derivedComplete` $`I`: the derived $`I`-complete objects of $`D(A)`, a
+  triangulated subcategory.
+* {forward}`TauCeti.derivedCompleteIdeal` $`M`: the radical ideal of $`f` with
+  $`\operatorname{RHom}_A(A[1/f], M) = 0`.
+* {forward}`TauCeti.derivedComplete_iff_le`: $`M` is derived $`I`-complete iff
+  $`I \le \operatorname{derivedCompleteIdeal}(M)`.
+* {forward}`TauCeti.derivedComplete_span_iff`: derived completeness can be tested on generators.
+* {forward}`TauCeti.derivedComplete_radical_iff`: derived completeness depends only on the radical.
+* {forward}`TauCeti.derivedComplete_singleFunctor_iff`: a module placed in one degree is derived
+  $`I`-complete iff it is a derived $`I`-complete module.
+* {forward}`TauCeti.derivedComplete_iff_isDerivedComplete_homology`: $`M` is derived $`I`-complete
+  iff every $`H^n(M)` is a derived $`I`-complete module.
+* {forward}`TauCeti.derivedComplete_piObj`, {forward}`TauCeti.derivedComplete_shift_iff`,
+  {forward}`TauCeti.derivedComplete_of_distTriang₃`: closure under products, shifts and cones.
 
 ## Implementation notes
 
-The proof that these elements form an ideal uses two short exact sequences of `A`-modules:
+The proof that these elements form an ideal uses two short exact sequences of $`A`-modules:
 
-* for `c, f ∈ A`, with `S = A[1/f]` and `c` also denoting its image in `S`,
-  `0 → S[X] → S[X] → A[1/(fc)] → 0`, where the first map is multiplication by `cX - 1`; the
-  polynomial ring `S[X]` is a direct sum of copies of `S`, which is handled by the passage of
-  orthogonality to coproducts (`DerivedCategory.singleFunctor_hom_eq_zero_of_isColimit`), and
-  this shows that `f` in the ideal implies `cf` in the ideal;
-* for `f, g ∈ A`, with `h = f + g` and `B = A[1/h]`, the Mayer–Vietoris sequence
-  `0 → B → B[1/f] × B[1/g] → B[1/(fg)] → 0` (`IsLocalization.Away.mayerVietoris_exact`), exact
-  since `f` and `g` generate the unit ideal of `B`, which shows that `f` and `g` in the ideal
-  imply `f + g` in the ideal.
+* for $`c, f \in A`, with $`S = A[1/f]` and $`c` also denoting its image in $`S`,
+  $`0 \to S[X] \to S[X] \to A[1/(fc)] \to 0`, where the first map is multiplication by $`cX - 1`;
+  the polynomial ring $`S[X]` is a direct sum of copies of $`S`, which is handled by the passage of
+  orthogonality to coproducts ({name}`DerivedCategory.singleFunctor_hom_eq_zero_of_isColimit`), and
+  this shows that $`f` in the ideal implies $`cf` in the ideal;
+* for $`f, g \in A`, with $`h = f + g` and $`B = A[1/h]`, the Mayer–Vietoris sequence
+  $`0 \to B \to B[1/f] \times B[1/g] \to B[1/(fg)] \to 0`
+  ({name}`IsLocalization.Away.mayerVietoris_exact`), exact since $`f` and $`g` generate the unit
+  ideal of $`B`, which shows that $`f` and $`g` in the ideal imply $`f + g` in the ideal.
 
 ## References
 
-* [Stacks Project, Section 15.93, *Derived completion*](https://stacks.math.columbia.edu/tag/091N),
+* [Stacks Project, Section 15.93, _Derived completion_](https://stacks.math.columbia.edu/tag/091N),
   Lemma 15.93.1 (Tag 091P), Lemma 15.93.2 (Tag 091Q), Definition 15.93.4 (Tag 091S) and
   Proposition 15.93.5 (Tag 091T).
 -/
@@ -112,10 +120,11 @@ namespace TauCeti
 
 variable {A : Type u} [CommRing A] [HasDerivedCategory.{w} (ModuleCat.{u} A)]
 
-/-- An object `M` of the derived category of `A`-modules is **derived `I`-complete** if every map
-from `A[1/f]` placed in degree zero to every shift `M⟦n⟧` vanishes, for every `f ∈ I`, that is,
-`RHom_A(A[1/f], M) = 0` for every `f ∈ I` (Stacks, Tag 091S). It is defined as the right
-orthogonal of the shifts of these localizations, a triangulated subcategory. -/
+/-- An object $`M` of the derived category of {lean}`A`-modules is *derived {lean}`I`-complete* if
+every map from $`A[1/f]` placed in degree zero to every shift $`M[n]` vanishes, for every
+$`f \in I`, that is, $`\operatorname{RHom}_A(A[1/f], M) = 0` for every $`f \in I` (Stacks, Tag
+091S). It is defined as the right orthogonal of the shifts of these localizations, a triangulated
+subcategory. -/
 def derivedComplete (I : Ideal A) : ObjectProperty (DerivedCategory (ModuleCat.{u} A)) :=
   ((ObjectProperty.ofObj fun f : I ↦
     (singleFunctor (ModuleCat.{u} A) 0).obj (.of A (Localization.Away (f : A)))).shiftClosure
@@ -134,20 +143,20 @@ instance (I : Ideal A) (J : Type*) [Category* J] :
   dsimp only [derivedComplete]
   infer_instance
 
-/-- A product of derived `I`-complete objects is derived `I`-complete. -/
+/-- A product of derived {lean}`I`-complete objects is derived {lean}`I`-complete. -/
 theorem derivedComplete_piObj {I : Ideal A} {ι : Type*} (X : ι → DerivedCategory (ModuleCat.{u} A))
     [HasProduct X] (hX : ∀ i, derivedComplete I (X i)) : derivedComplete I (∏ᶜ X) :=
   (derivedComplete I).prop_limit _ fun i ↦ hX i.as
 
-/-- A shift of an object is derived `I`-complete if and only if the object is. -/
+/-- A shift of an object is derived {lean}`I`-complete if and only if the object is. -/
 @[simp]
 theorem derivedComplete_shift_iff {I : Ideal A} (M : DerivedCategory (ModuleCat.{u} A)) (n : ℤ) :
     derivedComplete I (M⟦n⟧) ↔ derivedComplete I M :=
   ObjectProperty.prop_shift_iff_of_isStableUnderShift _ M n
 
-/-- The cone of a morphism between derived `I`-complete objects is derived `I`-complete: in a
-distinguished triangle `X₁ ⟶ X₂ ⟶ X₃ ⟶ X₁⟦1⟧`, if `X₁` and `X₂` are derived `I`-complete then so
-is `X₃`. -/
+/-- The cone of a morphism between derived {lean}`I`-complete objects is derived {lean}`I`-complete:
+in a distinguished triangle $`X_1 \to X_2 \to X_3 \to X_1[1]`, if $`X_1` and $`X_2` are derived
+{lean}`I`-complete then so is $`X_3`. -/
 theorem derivedComplete_of_distTriang₃ {I : Ideal A}
     (T : Pretriangulated.Triangle (DerivedCategory (ModuleCat.{u} A)))
     (hT : T ∈ distTriang _) (h₁ : derivedComplete I T.obj₁) (h₂ : derivedComplete I T.obj₂) :
@@ -156,13 +165,13 @@ theorem derivedComplete_of_distTriang₃ {I : Ideal A}
 
 /-! ### The ideal of elements with vanishing derived Hom -/
 
-/-- The objects with no nonzero map to any shift of `M`. -/
+/-- The objects with no nonzero map to any shift of {lean}`M`. -/
 private abbrev Orth (M : DerivedCategory (ModuleCat.{u} A)) :
     ObjectProperty (DerivedCategory (ModuleCat.{u} A)) :=
   ((ObjectProperty.singleton M).shiftClosure ℤ).leftOrthogonal
 
 variable (A) in
-/-- The `A`-module `X` placed in degree zero. -/
+/-- The {lean}`A`-module {name}`X` placed in degree zero. -/
 private abbrev deg0 (X : Type u) [AddCommGroup X] [Module A X] :
     DerivedCategory (ModuleCat.{u} A) :=
   (singleFunctor (ModuleCat.{u} A) 0).obj (.of A X)
@@ -218,9 +227,9 @@ private lemma Orth.finsupp {X ι : Type u} [AddCommGroup X] [Module A X]
   exact (ObjectProperty.leftOrthogonal_shiftClosure_singleton_iff _ M).2 fun n ↦
     singleFunctor_hom_eq_zero_of_isColimit (ModuleCat.finsuppCoconeIsColimit A X ι) fun _ ↦ h' n
 
-/-- If `RHom(A[1/f], M) = 0` then `RHom(A[1/(cf)], M) = 0`, through the short exact sequence
-`0 → S[X] → S[X] → A[1/(fc)] → 0`, with `S = A[1/f]` and first map multiplication by
-`cX - 1`. -/
+/-- If $`\operatorname{RHom}(A[1/f], M) = 0` then $`\operatorname{RHom}(A[1/(cf)], M) = 0`, through
+the short exact sequence $`0 \to S[X] \to S[X] \to A[1/(fc)] \to 0`, with $`S = A[1/f]` and first
+map multiplication by $`cX - 1`. -/
 private lemma Orth.away_mul {f : A} (c : A) (hf : Orth M (deg0 A (Localization.Away f))) :
     Orth M (deg0 A (Localization.Away (c * f))) := by
   let S := Localization.Away f
@@ -240,8 +249,9 @@ private lemma Orth.away_mul {f : A} (c : A) (hf : Orth M (deg0 A (Localization.A
     (IsLocalization.algEquiv (Submonoid.powers (f * c)) (AdjoinRoot q)
       (Localization.Away (f * c))).toLinearEquiv
 
-/-- If `RHom(A[1/f], M) = 0` and `RHom(A[1/g], M) = 0`, then `RHom(A[1/(f + g)], M) = 0`, through
-the Mayer–Vietoris sequence of `B = A[1/(f + g)]`, in which `f` and `g` are coprime. -/
+/-- If $`\operatorname{RHom}(A[1/f], M) = 0` and $`\operatorname{RHom}(A[1/g], M) = 0`, then
+$`\operatorname{RHom}(A[1/(f + g)], M) = 0`, through the Mayer–Vietoris sequence of
+$`B = A[1/(f + g)]`, in which {lean}`f` and {lean}`g` are coprime. -/
 private lemma Orth.away_add {f g : A} (hf : Orth M (deg0 A (Localization.Away f)))
     (hg : Orth M (deg0 A (Localization.Away g))) : Orth M (deg0 A (Localization.Away (f + g))) := by
   let B := Localization.Away (f + g)
@@ -291,10 +301,11 @@ private lemma Orth.away_add {f g : A} (hf : Orth M (deg0 A (Localization.Away f)
       ((Orth.away_mul (f + g) hg).of_linearEquiv (e g)))
     (hfg.of_linearEquiv (e (f * g)))
 
-/-- The elements `f` of `A` such that every map from `A[1/f]`, placed in degree zero, to every
-shift of `M` vanishes, that is, such that `RHom_A(A[1/f], M) = 0`. They form a radical ideal
-(`TauCeti.isRadical_derivedCompleteIdeal`; Stacks, Tag 091Q), and `M` is derived `I`-complete
-exactly when `I` is contained in it (`TauCeti.derivedComplete_iff_le`). -/
+/-- The elements $`f` of {lean}`A` such that every map from $`A[1/f]`, placed in degree zero, to
+every shift of {lean}`M` vanishes, that is, such that $`\operatorname{RHom}_A(A[1/f], M) = 0`. They
+form a radical ideal ({forward}`TauCeti.isRadical_derivedCompleteIdeal`; Stacks, Tag 091Q), and
+{lean}`M` is derived $`I`-complete exactly when $`I` is contained in it
+({forward}`TauCeti.derivedComplete_iff_le`). -/
 def derivedCompleteIdeal (M : DerivedCategory (ModuleCat.{u} A)) : Ideal A where
   carrier := {f | ∀ (n : ℤ)
     (φ : (singleFunctor (ModuleCat.{u} A) 0).obj (.of A (Localization.Away f)) ⟶ M⟦n⟧), φ = 0}
@@ -310,15 +321,15 @@ def derivedCompleteIdeal (M : DerivedCategory (ModuleCat.{u} A)) : Ideal A where
   smul_mem' c f hf := (ObjectProperty.leftOrthogonal_shiftClosure_singleton_iff _ M).1
     (Orth.away_mul c ((ObjectProperty.leftOrthogonal_shiftClosure_singleton_iff _ M).2 hf))
 
-/-- `f` lies in `derivedCompleteIdeal M` if and only if every map from `A[1/f]`, placed in degree
-zero, to every shift of `M` vanishes. -/
+/-- {lean}`f` lies in {lean}`derivedCompleteIdeal M` if and only if every map from $`A[1/f]`, placed
+in degree zero, to every shift of {lean}`M` vanishes. -/
 theorem mem_derivedCompleteIdeal {f : A} :
     f ∈ derivedCompleteIdeal M ↔ ∀ (n : ℤ)
       (φ : (singleFunctor (ModuleCat.{u} A) 0).obj (.of A (Localization.Away f)) ⟶ M⟦n⟧), φ = 0 :=
   Iff.rfl
 
-/-- The ideal of `f` with `RHom_A(A[1/f], M) = 0` is radical (Stacks, Tag 091Q): `A[1/gⁿ]` is
-`A[1/g]` for `n > 0`. -/
+/-- The ideal of $`f` with $`\operatorname{RHom}_A(A[1/f], M) = 0` is radical (Stacks, Tag 091Q):
+$`A[1/g^n]` is $`A[1/g]` for $`n > 0`. -/
 theorem isRadical_derivedCompleteIdeal (M : DerivedCategory (ModuleCat.{u} A)) :
     (derivedCompleteIdeal M).IsRadical := by
   rintro g ⟨n, hn⟩
@@ -337,8 +348,8 @@ theorem isRadical_derivedCompleteIdeal (M : DerivedCategory (ModuleCat.{u} A)) :
         (Localization.Away (g ^ (n + 1))) (Localization.Away g)).toLinearEquiv
         ((ObjectProperty.leftOrthogonal_shiftClosure_singleton_iff _ M).2 hn))
 
-/-- `M` is derived `I`-complete if and only if `I` is contained in the ideal of `f` with
-`RHom_A(A[1/f], M) = 0`. -/
+/-- {lean}`M` is derived {lean}`I`-complete if and only if {lean}`I` is contained in the ideal of
+$`f` with $`\operatorname{RHom}_A(A[1/f], M) = 0`. -/
 theorem derivedComplete_iff_le {I : Ideal A} :
     derivedComplete I M ↔ I ≤ derivedCompleteIdeal M := by
   rw [derivedComplete, ObjectProperty.rightOrthogonal_shiftClosure_iff]
@@ -349,16 +360,16 @@ theorem derivedComplete_iff_le {I : Ideal A} :
   · rintro h _ ⟨⟨f, hf⟩⟩
     exact h hf
 
-/-- `M` is derived `I`-complete if and only if every map from `A[1/f]`, placed in degree zero, to
-every shift of `M` vanishes, for every `f ∈ I`. -/
+/-- {lean}`M` is derived {lean}`I`-complete if and only if every map from $`A[1/f]`, placed in
+degree zero, to every shift of {lean}`M` vanishes, for every $`f \in I`. -/
 theorem derivedComplete_iff {I : Ideal A} :
     derivedComplete I M ↔ ∀ f ∈ I, ∀ (n : ℤ)
       (φ : (singleFunctor (ModuleCat.{u} A) 0).obj (.of A (Localization.Away f)) ⟶ M⟦n⟧), φ = 0 :=
   derivedComplete_iff_le
 
-/-- Derived completeness can be tested on generators (Stacks, Lemma 15.93.1): `M` is derived
-complete with respect to the ideal generated by `s` if and only if `RHom_A(A[1/f], M) = 0` for every
-`f ∈ s`. -/
+/-- Derived completeness can be tested on generators (Stacks, Lemma 15.93.1): {lean}`M` is derived
+complete with respect to the ideal generated by {lean}`s` if and only if
+$`\operatorname{RHom}_A(A[1/f], M) = 0` for every $`f \in s`. -/
 theorem derivedComplete_span_iff (s : Set A) :
     derivedComplete (Ideal.span s) M ↔ ∀ f ∈ s, ∀ (n : ℤ)
       (φ : (singleFunctor (ModuleCat.{u} A) 0).obj (.of A (Localization.Away f)) ⟶ M⟦n⟧),
@@ -397,8 +408,9 @@ open Abelian
 variable (f : A)
 
 omit [HasDerivedCategory.{w} (ModuleCat.{u} A)] in
-/-- Under `Hom_A(A[X], N) ≃ (ℕ → N)`, `φ ↦ (φ(Xⁿ))ₙ`, restriction along multiplication by
-`f X - 1` is minus the telescope map. -/
+/-- Under $`\operatorname{Hom}_A(A[X], N) \simeq (\mathbb{N} \to N)`,
+$`\varphi \mapsto (\varphi(X^n))_n`, restriction along multiplication by $`fX - 1` is minus the
+telescope map. -/
 private lemma bijective_mulLeft_comp_iff (N : ModuleCat.{u} A) :
     Function.Bijective (fun φ : ModuleCat.of A A[X] ⟶ N ↦
       ModuleCat.ofHom (LinearMap.mulLeft A (C f * X - 1 : A[X])) ≫ φ) ↔
@@ -425,8 +437,8 @@ private lemma bijective_mulLeft_comp_iff (N : ModuleCat.{u} A) :
     Function.Bijective.of_comp_iff' hΦ]
 
 omit [HasDerivedCategory.{w} (ModuleCat.{u} A)] in
-/-- Precomposition with the first map of `TauCeti.awayPresentation f` is bijective on morphisms
-to `N` if and only if the telescope map of `f` is bijective on `N`. -/
+/-- Precomposition with the first map of {lean}`TauCeti.awayPresentation f` is bijective on
+morphisms to {lean}`N` if and only if the telescope map of {lean}`f` is bijective on {lean}`N`. -/
 private lemma bijective_awayPresentation_f_comp_iff (N : ModuleCat.{u} A) :
     Function.Bijective (fun g : (awayPresentation f).X₂ ⟶ N ↦ (awayPresentation f).f ≫ g) ↔
       Function.Bijective (telescope N f) := by
@@ -439,8 +451,9 @@ private lemma bijective_awayPresentation_f_comp_iff (N : ModuleCat.{u} A) :
   simp
 
 omit [HasDerivedCategory.{w} (ModuleCat.{u} A)] in
-/-- For `f : A` and an `A`-module `N`, every `Extⁿ_A(A[1/f], N)` vanishes exactly when the
-telescope map `(xₙ) ↦ (xₙ - f • xₙ₊₁)` on `ℕ → N` is bijective (Stacks, Tag 091P). -/
+/-- For $`f : A` and an {lean}`A`-module {lean}`N`, every $`\operatorname{Ext}^n_A(A[1/f], N)`
+vanishes exactly when the telescope map $`(x_n) \mapsto (x_n - f \cdot x_{n+1})` on
+$`\mathbb{N} \to N` is bijective (Stacks, Tag 091P). -/
 theorem forall_subsingleton_ext_localizationAway_iff [HasExt.{w'} (ModuleCat.{u} A)]
     (N : ModuleCat.{u} A) :
     (∀ n, Subsingleton (Ext.{w'} (ModuleCat.of A (Localization.Away f)) N n)) ↔
@@ -451,9 +464,10 @@ theorem forall_subsingleton_ext_localizationAway_iff [HasExt.{w'} (ModuleCat.{u}
 
 end Module
 
-/-- An `A`-module `N`, placed in any degree, is derived `I`-complete in `D(A)` if and only if it
-is a derived `I`-complete module, that is, if and only if for every `f ∈ I` the telescope map
-`(xₙ) ↦ (xₙ - f • xₙ₊₁)` on `ℕ → N` is bijective (Stacks, Lemma 15.93.1, Tag 091P). -/
+/-- An {lean}`A`-module {lean}`N`, placed in any degree, is derived {lean}`I`-complete in $`D(A)` if
+and only if it is a derived {lean}`I`-complete module, that is, if and only if for every $`f \in I`
+the telescope map $`(x_n) \mapsto (x_n - f \cdot x_{n+1})` on $`\mathbb{N} \to N` is bijective
+(Stacks, Lemma 15.93.1, Tag 091P). -/
 theorem derivedComplete_singleFunctor_iff {I : Ideal A} {N : ModuleCat.{u} A} {m : ℤ} :
     derivedComplete I ((singleFunctor (ModuleCat.{u} A) m).obj N) ↔ IsDerivedComplete I N := by
   have := hasExt_of_hasDerivedCategory (C := ModuleCat.{u} A)
@@ -475,9 +489,9 @@ theorem derivedComplete_singleFunctor_iff {I : Ideal A} {N : ModuleCat.{u} A} {m
 
 /-! ### Cohomology modules -/
 
-/-- For every object `M` of `D(A)`, with no boundedness assumption, `RHom_A(A[1/f], M) = 0` if and
-only if the telescope map `(xₖ) ↦ (xₖ - f • xₖ₊₁)` is bijective on every cohomology module
-`Hⁿ(M)`. -/
+/-- For every object {lean}`M` of $`D(A)`, with no boundedness assumption,
+$`\operatorname{RHom}_A(A[1/f], M) = 0` if and only if the telescope map
+$`(x_k) \mapsto (x_k - f \cdot x_{k+1})` is bijective on every cohomology module $`H^n(M)`. -/
 theorem mem_derivedCompleteIdeal_iff_bijective_telescope {f : A} :
     f ∈ derivedCompleteIdeal M ↔ ∀ n : ℤ,
       Function.Bijective (telescope ((homologyFunctor (ModuleCat.{u} A) n).obj M) f) := by
@@ -488,9 +502,9 @@ theorem mem_derivedCompleteIdeal_iff_bijective_telescope {f : A} :
   rw [mem_derivedCompleteIdeal, h]
   exact forall_congr' fun n ↦ bijective_awayPresentation_f_comp_iff f _
 
-/-- **Derived completeness is detected on cohomology** (Stacks, Proposition 15.93.5, Tag 091T).
-An object `M` of `D(A)`, with no boundedness assumption, is derived `I`-complete if and only if
-every cohomology module `Hⁿ(M)` is a derived `I`-complete module. -/
+/-- *Derived completeness is detected on cohomology* (Stacks, Proposition 15.93.5, Tag 091T). An
+object {lean}`M` of $`D(A)`, with no boundedness assumption, is derived {lean}`I`-complete if and
+only if every cohomology module $`H^n(M)` is a derived {lean}`I`-complete module. -/
 theorem derivedComplete_iff_isDerivedComplete_homology {I : Ideal A} :
     derivedComplete I M ↔
       ∀ n : ℤ, IsDerivedComplete I ((homologyFunctor (ModuleCat.{u} A) n).obj M) := by
@@ -498,12 +512,14 @@ theorem derivedComplete_iff_isDerivedComplete_homology {I : Ideal A} :
   exact ⟨fun h n f hf ↦ mem_derivedCompleteIdeal_iff_bijective_telescope.1 (h hf) n,
     fun h f hf ↦ mem_derivedCompleteIdeal_iff_bijective_telescope.2 fun n ↦ h n f hf⟩
 
-/-- An `I`-adically complete `A`-module, placed in any degree, is derived `I`-complete. -/
+/-- An {lean}`I`-adically complete {lean}`A`-module, placed in any degree, is derived
+{lean}`I`-complete. -/
 theorem derivedComplete_singleFunctor_of_isAdicComplete {I : Ideal A} {N : ModuleCat.{u} A}
     [IsAdicComplete I N] {m : ℤ} : derivedComplete I ((singleFunctor (ModuleCat.{u} A) m).obj N) :=
   derivedComplete_singleFunctor_iff.2 IsDerivedComplete.of_isAdicComplete
 
-/-- An `A`-module annihilated by a power of `I`, placed in any degree, is derived `I`-complete. -/
+/-- An {lean}`A`-module annihilated by a power of {lean}`I`, placed in any degree, is derived
+{lean}`I`-complete. -/
 theorem derivedComplete_singleFunctor_of_pow_le_annihilator {I : Ideal A} {N : ModuleCat.{u} A}
     {k : ℕ} (hN : I ^ k ≤ Module.annihilator A N) (m : ℤ) :
     derivedComplete I ((singleFunctor (ModuleCat.{u} A) m).obj N) :=

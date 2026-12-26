@@ -8,50 +8,61 @@ module
 public import TauCeti.Combinatorics.Young.Dominance
 public import TauCeti.RepresentationTheory.Symmetric.PermutationModule.Basic
 public import TauCeti.RepresentationTheory.Symmetric.Symmetrizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dominance between the shape of a tableau and the shape of a tabloid
 
-A `μ`-tabloid is a coset of the Young subgroup `youngSubgroup μ`, so it records a partition of the
-labels into rows and nothing more.  This file compares such a tabloid with a tableau `t` of a
-Young diagram `lam`, and proves **James's dominance lemma**: if the column antisymmetrizer `b_t`
-does not annihilate the `μ`-tabloid `q` inside the Young permutation module `M^μ`, then the shape
-of `t` dominates `μ` (`TauCeti.dominates_of_asAlgebraHom_columnAntisymmetrizer_single_ne_zero`).
+A $`\mu`-tabloid is a coset of the Young subgroup
+{forward_lean (ns := TauCeti.YoungTableau)}`youngSubgroup μ`, so it records a partition of the
+labels into rows and nothing more. This file compares such a tabloid with a tableau $`t` of a Young
+diagram $`\mathrm{lam}`, and proves *James's dominance lemma*: if the column antisymmetrizer $`b_t`
+does not annihilate the $`\mu`-tabloid $`q` inside the Young permutation module $`M^{\mu}`, then the
+shape of $`t` dominates $`\mu`
+({forward}`TauCeti.dominates_of_asAlgebraHom_columnAntisymmetrizer_single_ne_zero`).
 
-The argument runs in three steps.  The tabloid `q = gH` has rows the fibers of
-`youngBlock μ ∘ g⁻¹`, and its stabilizer is exactly the group of permutations preserving those
-fibers (`TauCeti.stabilizer_quotientGroup_mk_youngSubgroup`); counting the labels in the first `k`
-of those rows recovers the partial sums of `μ` (`TauCeti.card_filter_youngBlock_lt`), which is
-what feeds the counting core `YoungDiagram.card_filter_le_sum_take_rowLens` of
-`TauCeti/Combinatorics/Young/Diagram.lean` and yields dominance from the row/column condition.
-If a nonidentity column permutation `p` fixes `q`, a label `x` moved by `p` and its image `p x`
-share a column of `t` and a row of `q`.  Swapping two such labels fixes `q`, and right
-multiplication by the swap pairs the terms of `b_t · q` with opposite signs.  The pairs cancel
-even in characteristic two (`TauCeti.asAlgebraHom_subgroupCharSum_apply_eq_zero_of_orderOf_eq_two`).
+The argument runs in three steps. The tabloid $`q = gH` has rows the fibers of
+$`\operatorname{youngBlock}(\mu) \circ g^{-1}`, and its stabilizer is exactly the group of
+permutations preserving those fibers ({name}`TauCeti.stabilizer_quotientGroup_mk_youngSubgroup`);
+counting the labels in the first $`k` of those rows recovers the partial sums of $`\mu`
+({name}`TauCeti.card_filter_youngBlock_lt`), which is what feeds the counting core
+{name}`YoungDiagram.card_filter_le_sum_take_rowLens` of
+{module}`TauCeti.Combinatorics.Young.Diagram` and yields dominance from the row/column condition. If
+a nonidentity column permutation $`p` fixes $`q`, a label $`x` moved by $`p` and its image $`p(x)`
+share a column of $`t` and a row of $`q`. Swapping two such labels fixes $`q`, and right
+multiplication by the swap pairs the terms of $`b_t \cdot q` with opposite signs. The pairs cancel
+even in characteristic two
+({name}`TauCeti.asAlgebraHom_subgroupCharSum_apply_eq_zero_of_orderOf_eq_two`).
 
-Over `ℚ`, composing a Specht isomorphism `S^{lam} ≅ S^μ` with the inclusion `S^μ ↪ M^μ` gives
-an injective intertwining map `f : S^{lam} → M^μ` (`Specht/Distinctness.lean`).  Projection
-along an invariant complement extends `f` to `M^{lam}`.  In fact, `Specht/Dominance.lean` only
-needs the projection `e` of the tabloid `{t}` onto `S^{lam}`: it satisfies `b_t · e = e_t`,
-the polytabloid of `t`.  Thus `b_t · f e = f e_t ≠ 0`, so `lam` dominates `μ`.  Applying the
-same argument to the inverse isomorphism gives equality of the shapes.
+Over $`\mathbb{Q}`, composing a Specht isomorphism $`S^{\mathrm{lam}} \cong S^{\mu}` with the
+inclusion $`S^{\mu} \hookrightarrow M^{\mu}` gives an injective intertwining map
+$`f : S^{\mathrm{lam}} \to M^{\mu}`
+({module -checked}`TauCeti.RepresentationTheory.Symmetric.Specht.Distinctness`). Projection along an
+invariant complement extends $`f` to $`M^{\mathrm{lam}}`. In fact,
+{module -checked}`TauCeti.RepresentationTheory.Symmetric.Specht.Dominance` only needs the projection
+$`e` of the tabloid $`\{t\}` onto $`S^{\mathrm{lam}}`: it satisfies $`b_t \cdot e = e_t`, the
+polytabloid of $`t`. Thus $`b_t \cdot f e = f e_t \ne 0`, so $`\mathrm{lam}` dominates $`\mu`.
+Applying the same argument to the inverse isomorphism gives equality of the shapes.
 
 ## Main results
 
-* `TauCeti.dominates_of_youngBlock_colIndex_injective`: dominance from the row/column condition.
-* `TauCeti.dominates_of_forall_swap_smul_ne`: dominance from the absence of a column
+* {forward}`TauCeti.dominates_of_youngBlock_colIndex_injective`: dominance from the row/column
+  condition.
+* {forward}`TauCeti.dominates_of_forall_swap_smul_ne`: dominance from the absence of a column
   transposition fixing the tabloid.
-* `TauCeti.asAlgebraHom_columnAntisymmetrizer_single_eq_zero` and
-  `TauCeti.dominates_of_asAlgebraHom_columnAntisymmetrizer_single_ne_zero`: sign cancellation
-  and James's dominance lemma for a tabloid.
-* `TauCeti.YoungTableau.asAlgebraHom_columnAntisymmetrizer_eq_zero_of_not_dominates`: the zero
-  operator on `M^μ` when the shape of `t` fails to dominate `μ`.
-* `TauCeti.YoungTableau.dominates_of_asAlgebraHom_columnAntisymmetrizer_apply_ne_zero`:
-  James's dominance lemma for an arbitrary vector of `M^μ`.
+* {forward}`TauCeti.asAlgebraHom_columnAntisymmetrizer_single_eq_zero` and
+  {forward}`TauCeti.dominates_of_asAlgebraHom_columnAntisymmetrizer_single_ne_zero`: sign
+  cancellation and James's dominance lemma for a tabloid.
+* {forward}`TauCeti.YoungTableau.asAlgebraHom_columnAntisymmetrizer_eq_zero_of_not_dominates`: the
+  zero operator on $`M^{\mu}` when the shape of $`t` fails to dominate $`\mu`.
+* {forward}`TauCeti.YoungTableau.dominates_of_asAlgebraHom_columnAntisymmetrizer_apply_ne_zero`:
+  James's dominance lemma for an arbitrary vector of $`M^{\mu}`.
 
 ## References
 
-* [G. D. James, *The Representation Theory of the Symmetric Groups*][james1978], Lemma 3.15.
+* {cite "james1978"}[G. D. James, _The Representation Theory of the Symmetric Groups_], Lemma 3.15.
 -/
 
 public section
@@ -60,9 +71,9 @@ namespace TauCeti
 
 open YoungTableau
 
-/-- **The dominance lemma for a tableau and a tabloid.** If the labels of each row of the
-`μ`-tabloid `gH` occupy pairwise distinct columns of the `lam`-tableau `t`, then the shape of `t`
-dominates `μ`. -/
+/-- *The dominance lemma for a tableau and a tabloid.* If the labels of each row of the
+{lean}`μ`-tabloid $`gH` occupy pairwise distinct columns of the {lean}`lam`-tableau {lean}`t`, then
+the shape of {lean}`t` dominates {lean}`μ`. -/
 theorem dominates_of_youngBlock_colIndex_injective {lam : YoungDiagram} (t : YoungTableau lam)
     (μ : lam.card.Partition) (g : Equiv.Perm (Fin lam.card))
     (h : ∀ x y, youngBlock μ (g⁻¹ x) = youngBlock μ (g⁻¹ y) → colIndex t x = colIndex t y →
@@ -82,12 +93,13 @@ theorem dominates_of_youngBlock_colIndex_injective {lam : YoungDiagram} (t : You
     (fun x y hxy => t.symm.injective (Subtype.ext hxy)) (fun x y hr hc => ?_) k
   exact h x y (Fin.ext hr) (by simpa only [colIndex_def] using hc)
 
-/-- **The dominance lemma in its group-theoretic form.** If no transposition of two labels lying
-in a common column of the `lam`-tableau `t` fixes the `μ`-tabloid `q`, then the shape of `t`
-dominates `μ`.
+/-- *The dominance lemma in its group-theoretic form.* If no transposition of two labels lying in a
+common column of the {lean}`lam`-tableau {lean}`t` fixes the {lean}`μ`-tabloid {lean}`q`, then the
+shape of {lean}`t` dominates {lean}`μ`.
 
-If a column transposition fixes `q`, cancellation gives `b_t · q = 0`.  Thus `b_t · q ≠ 0`
-rules out every such transposition, and this criterion gives dominance for the tabloid. -/
+If a column transposition fixes {lean}`q`, cancellation gives $`b_t \cdot q = 0`. Thus
+$`b_t \cdot q \ne 0` rules out every such transposition, and this criterion gives dominance for the
+tabloid. -/
 theorem dominates_of_forall_swap_smul_ne {lam : YoungDiagram} (t : YoungTableau lam)
     (μ : lam.card.Partition) (q : Equiv.Perm (Fin lam.card) ⧸ youngSubgroup μ)
     (h : ∀ x y : Fin lam.card, x ≠ y → colIndex t x = colIndex t y → Equiv.swap x y • q ≠ q) :
@@ -130,11 +142,11 @@ theorem asAlgebraHom_columnAntisymmetrizer_single_eq_zero {lam : YoungDiagram}
     (Equiv.Perm.IsSwap.orderOf ⟨p x, x, hx, rfl⟩) (by simp [signLinearCharacter_swap hx]) ?_
   rw [Representation.ofMulAction_single, hswap]
 
-/-- **James's dominance lemma.**  If the column antisymmetrizer of a `lam`-tableau `t` does not
-annihilate the `μ`-tabloid `q`, then the shape of `t` dominates `μ`.
+/-- *James's dominance lemma.* If the column antisymmetrizer of a {lean}`lam`-tableau {lean}`t` does
+not annihilate the {lean}`μ`-tabloid {lean}`q`, then the shape of {lean}`t` dominates {lean}`μ`.
 
-This is the basis case of dominance for an arbitrary vector of `M^μ`: if dominance fails,
-`b_t` kills every tabloid and hence the whole module.  See the module overview for the
+This is the basis case of dominance for an arbitrary vector of $`M^{\mu}`: if dominance fails,
+$`b_t` kills every tabloid and hence the whole module.  See the module overview for the
 application to Specht modules. -/
 theorem dominates_of_asAlgebraHom_columnAntisymmetrizer_single_ne_zero {lam : YoungDiagram}
     (t : YoungTableau lam) (μ : lam.card.Partition)
@@ -148,8 +160,8 @@ theorem dominates_of_asAlgebraHom_columnAntisymmetrizer_single_ne_zero {lam : Yo
 
 namespace YoungTableau
 
-/-- If the shape of `t` fails to dominate `μ`, its column antisymmetrizer acts as the zero
-endomorphism of `M^μ` over every commutative ring. -/
+/-- If the shape of {lean}`t` fails to dominate {lean}`μ`, its column antisymmetrizer acts as the
+zero endomorphism of $`M^{\mu}` over every commutative ring. -/
 @[simp]
 theorem asAlgebraHom_columnAntisymmetrizer_eq_zero_of_not_dominates {lam : YoungDiagram}
     (t : YoungTableau lam) (μ : lam.card.Partition) (h : ¬(shapePartition lam).Dominates μ) :
@@ -159,8 +171,9 @@ theorem asAlgebraHom_columnAntisymmetrizer_eq_zero_of_not_dominates {lam : Young
   by_contra hne
   exact h (dominates_of_asAlgebraHom_columnAntisymmetrizer_single_ne_zero t μ q hne)
 
-/-- **James's dominance lemma for an arbitrary vector.**  If the column antisymmetrizer of a
-`lam`-tableau does not annihilate some vector of `M^μ`, then the shape of `lam` dominates `μ`. -/
+/-- *James's dominance lemma for an arbitrary vector.* If the column antisymmetrizer of a
+{lean}`lam`-tableau does not annihilate some vector of $`M^{\mu}`, then the shape of {lean}`lam`
+dominates {lean}`μ`. -/
 theorem dominates_of_asAlgebraHom_columnAntisymmetrizer_apply_ne_zero {lam : YoungDiagram}
     (t : YoungTableau lam) (μ : lam.card.Partition) {x : (permutationModule (R := R) μ).V}
     (hx : (permutationModule (R := R) μ).ρ.asAlgebraHom (columnAntisymmetrizer (R := R) t) x ≠ 0) :

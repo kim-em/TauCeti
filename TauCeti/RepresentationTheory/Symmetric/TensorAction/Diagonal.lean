@@ -12,17 +12,19 @@ public import TauCeti.RepresentationTheory.Tensor.Pi.Basic
 public import TauCeti.LinearAlgebra.PiTensorProduct.TensorProduct
 public import Mathlib.LinearAlgebra.TensorPower.Basic
 
+set_option doc.verso true
+
 /-!
 # Symmetric powers of external tensor products
 
-The symmetric power of `V ⊗ W` is identified by symmetrization with the tensors in
-`V^{⊗d} ⊗ W^{⊗d}` fixed by simultaneous permutation of the two sets of tensor factors.
-The identification is equivariant for the independent actions on `V` and `W`. This is the
+The symmetric power of $`V \otimes W` is identified by symmetrization with the tensors in
+$`V^{\otimes d} \otimes W^{\otimes d}` fixed by simultaneous permutation of the two sets of tensor
+factors. The identification is equivariant for the independent actions on $`V` and $`W`. This is the
 fixed-space model used to apply Schur–Weyl duality to the two tensor powers separately.
 
-The construction uses `SymmetricPower.toTensorPower` and `PiTensorProduct.tensorDistribEquiv`.
-For the polynomial duality using this model, see R. Howe, *Perspectives on invariant theory*,
-Israel Math. Conf. Proc. 8 (1995), §2.1.
+The construction uses {name}`SymmetricPower.toTensorPower` and
+{name}`PiTensorProduct.tensorDistribEquiv`. For the polynomial duality using this model, see R.
+Howe, _Perspectives on invariant theory_, Israel Math. Conf. Proc. 8 (1995), §2.1.
 -/
 
 public section
@@ -71,8 +73,8 @@ section Diagonal
 variable {R G H V W : Type*} [CommRing R] [Monoid G] [Monoid H]
   [AddCommGroup V] [Module R V] [AddCommGroup W] [Module R W]
 
-/-- The separate tensor-power actions of `G` and `H` preserve the tensors fixed by diagonal
-permutation of the `d` factors. -/
+/-- The separate tensor-power actions of {lean}`G` and {lean}`H` preserve the tensors fixed by
+diagonal permutation of the {lean}`d` factors. -/
 noncomputable def diagonalTensorInvariants (ρ : Representation R G V) (σ : Representation R H W)
     (d : ℕ) : Representation R (G × H)
       (((reindexRepresentation R V (Fin d)).tprod
@@ -88,7 +90,7 @@ noncomputable def diagonalTensorInvariants (ρ : Representation R G V) (σ : Rep
       rw [← LinearMap.comp_apply, ← TensorProduct.map_comp, hV, hW,
         TensorProduct.map_comp, LinearMap.comp_apply, hfix]
 
-/-- On the underlying tensor, the action on the diagonal invariants applies `ρ` and `σ`
+/-- On the underlying tensor, the action on the diagonal invariants applies {lean}`ρ` and {lean}`σ`
 in their respective tensor powers. -/
 @[simp]
 theorem coe_diagonalTensorInvariants_apply (ρ : Representation R G V) (σ : Representation R H W)
@@ -148,7 +150,7 @@ theorem coe_symmetricPowerExternalTensorEquiv_tprod (ρ : Representation R G V)
     SymmetricPower.toTensorPower_tprod]
 
 /-- The inverse comparison recombines the two tensor powers and applies the quotient map
-divided by `d!`. -/
+divided by $`d!`. -/
 theorem symmetricPowerExternalTensorEquiv_symm_apply (ρ : Representation R G V)
     (σ : Representation R H W) {d : ℕ} (h : IsUnit (d ! : R))
     (z : ((reindexRepresentation R V (Fin d)).tprod

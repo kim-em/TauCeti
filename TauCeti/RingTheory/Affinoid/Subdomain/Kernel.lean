@@ -10,34 +10,39 @@ public import TauCeti.RingTheory.Affinoid.Subdomain.Basic
 import Mathlib.RingTheory.Filtration
 import TauCeti.RingTheory.Affinoid.FiniteQuotient
 import TauCeti.RingTheory.Ideal.KrullIntersection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The kernel of restriction to an affinoid subdomain
 
-Let `φ : A → B` represent a set `U` of classical points of an affinoid algebra `A` as an affinoid
-subdomain. An element of `A` restricts to zero on the subdomain exactly when it lies in every power
-of the maximal ideal of every point of `U`:
+Let $`\varphi : A \to B` represent a set $`U` of classical points of an affinoid algebra $`A` as an
+affinoid subdomain. An element of $`A` restricts to zero on the subdomain exactly when it lies in
+every power of the maximal ideal of every point of $`U`:
 
-`ker φ = ⋂_{x ∈ U} ⋂_n 𝔪ₓⁿ`.
+$`\ker \varphi = \bigcap_{x \in U} \bigcap_n \mathfrak{m}_x^n`.
 
-One inclusion holds because `φ` induces isomorphisms `A ⧸ 𝔪ₓⁿ ≃ B ⧸ 𝔪ₓⁿ B` for `x ∈ U`. For the
-other, every maximal ideal of `B` is an extension `𝔪ₓ B` with `x ∈ U`, and the powers of all
-maximal ideals of the noetherian ring `B` have zero intersection.
+One inclusion holds because $`\varphi` induces isomorphisms
+$`A / \mathfrak{m}_x^n \simeq B / \mathfrak{m}_x^n B` for $`x \in U`. For the other, every maximal
+ideal of $`B` is an extension $`\mathfrak{m}_x B` with $`x \in U`, and the powers of all maximal
+ideals of the noetherian ring $`B` have zero intersection.
 
-If `A` is a domain, Krull's intersection theorem gives `⋂_n 𝔪ₓⁿ = 0` for a single point `x`, so
-restriction to a nonempty affinoid subdomain is injective. Without the domain hypothesis this
-fails: in `K × K` the subdomain consisting of one of the two points is represented by a projection
-`K × K → K`, which is not injective.
+If $`A` is a domain, Krull's intersection theorem gives $`\bigcap_n \mathfrak{m}_x^n = 0` for a
+single point $`x`, so restriction to a nonempty affinoid subdomain is injective. Without the domain
+hypothesis this fails: in $`K \times K` the subdomain consisting of one of the two points is
+represented by a projection $`K \times K \to K`, which is not injective.
 
 ## Main results
 
-* `TauCeti.IsAffinoidSubdomainMap.ker_eq_iInf_pow`: `ker φ = ⋂_{x ∈ U} ⋂_n 𝔪ₓⁿ`.
-* `TauCeti.IsAffinoidSubdomainMap.injective`: for an affinoid domain `A` and nonempty `U`, the
-  representing map `φ` is injective.
+* {forward}`TauCeti.IsAffinoidSubdomainMap.ker_eq_iInf_pow`:
+  $`\ker \varphi = \bigcap_{x \in U} \bigcap_n \mathfrak{m}_x^n`.
+* {forward}`TauCeti.IsAffinoidSubdomainMap.injective`: for an affinoid domain $`A` and nonempty
+  $`U`, the representing map $`\varphi` is injective.
 
 ## References
 
-* [Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*][bosch-guntzer-remmert], §7.2.2.
+* {cite "bosch-guntzer-remmert"}[Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_], §7.2.2.
 -/
 
 public section
@@ -50,9 +55,9 @@ variable {K : Type*} [NormedField K] [IsUltrametricDist K] [CompleteSpace K]
   {A B : Type u} [CommRing A] [Algebra K A] [CommRing B] [Algebra K B]
   {φ : A →ₐ[K] B} {U : Set (MaximalSpectrum A)}
 
-/-- **The kernel of restriction to an affinoid subdomain.** If `φ : A → B` represents `U`, then an
-element of `A` maps to zero in `B` exactly when it lies in every power of the maximal ideal of every
-point of `U`. -/
+/-- *The kernel of restriction to an affinoid subdomain.* If $`\varphi : A \to B` represents
+{lean}`U`, then an element of {lean}`A` maps to zero in {lean}`B` exactly when it lies in every
+power of the maximal ideal of every point of {lean}`U`. -/
 theorem ker_eq_iInf_pow (h : IsAffinoidSubdomainMap φ U) (hA : IsAffinoidAlgebra K A) :
     RingHom.ker (φ : A →+* B) = ⨅ x ∈ U, ⨅ n : ℕ, x.asIdeal ^ n := by
   ext a
@@ -72,8 +77,9 @@ theorem ker_eq_iInf_pow (h : IsAffinoidSubdomainMap φ U) (hA : IsAffinoidAlgebr
     rw [← h.map_maximalSpectrumComap_asIdeal hA y, ← Ideal.map_pow]
     exact Ideal.mem_map_of_mem _ (ha _ (h.range_maximalSpectrumComap_subset ⟨y, rfl⟩) n)
 
-/-- **Restriction to an affinoid subdomain of an affinoid domain is injective.** If `A` is a domain
-and `φ : A → B` represents a nonempty set `U` of classical points, then `φ` is injective. -/
+/-- *Restriction to an affinoid subdomain of an affinoid domain is injective.* If {lean}`A` is a
+domain and $`\varphi : A \to B` represents a nonempty set {lean}`U` of classical points, then
+{lean}`φ` is injective. -/
 theorem injective [IsDomain A] (h : IsAffinoidSubdomainMap φ U) (hA : IsAffinoidAlgebra K A)
     (hU : U.Nonempty) : Function.Injective φ := by
   obtain ⟨x, hx⟩ := hU

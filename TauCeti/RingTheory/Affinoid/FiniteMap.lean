@@ -12,12 +12,14 @@ public import Mathlib.Topology.Maps.Strict.Basic
 import TauCeti.RingTheory.Huber.Normed
 import TauCeti.RingTheory.Huber.StrictMorphism
 
+set_option doc.verso true
+
 /-!
 # Finite maps into affinoid algebras
 
 A finite algebra homomorphism from a noetherian ultrametric Banach algebra into an affinoid
 algebra with a complete compatible ultrametric algebra norm is strict
-(`Topology.IsStrictMap`): it is a quotient map onto its image. Surjective homomorphisms are
+({name}`Topology.IsStrictMap`): it is a quotient map onto its image. Surjective homomorphisms are
 finite, hence strict. A finite injective homomorphism is moreover a closed topological embedding.
 In particular this applies when the source is affinoid. Continuity follows from the algebraic
 hypotheses, and the chosen complete algebra norms need not agree on the image.
@@ -28,7 +30,7 @@ inclusions to be used as closed inclusions with any compatible complete algebra 
 
 ## References
 
-* [Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*][bosch-guntzer-remmert],
+* {cite "bosch-guntzer-remmert"}[Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_],
   §§3.7.2 and 6.1.3.
 -/
 

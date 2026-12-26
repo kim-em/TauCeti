@@ -8,18 +8,20 @@ module
 public import Mathlib.RingTheory.AdicCompletion.Algebra
 public import TauCeti.Topology.Algebra.Nonarchimedean.AdicTopology.Basic
 
+set_option doc.verso true
+
 /-!
 # When the canonical map to an adic completion is a homeomorphism
 
-The canonical map from a topological ring `R` to `AdicCompletion I R`, equipped with the
-adic topology of the extended ideal, is a homeomorphism exactly when `R` is `I`-adic and
-`I`-adically separated and complete. No finite generation hypothesis is needed for this
-characterisation. It permits a canonical completion comparison to recover both the topology
-and algebraic completeness of the original ring.
+The canonical map from a topological ring $`R` to {name}`AdicCompletion` $`I` $`R`, equipped with
+the adic topology of the extended ideal, is a homeomorphism exactly when $`R` is $`I`-adic and
+$`I`-adically separated and complete. No finite generation hypothesis is needed for this
+characterisation. It permits a canonical completion comparison to recover both the topology and
+algebraic completeness of the original ring.
 
 ## References
 
-* A. Grothendieck and J. Dieudonné, *Éléments de géométrie algébrique I*, Ch. 0, §7.2.
+* A. Grothendieck and J. Dieudonné, _Éléments de géométrie algébrique I_, Ch. 0, §7.2.
 -/
 
 public section
@@ -30,7 +32,7 @@ variable {R : Type*} [CommRing R] [TopologicalSpace R] (I : Ideal R)
 
 /-- The canonical map to the adic completion, with the adic topology of the extended ideal,
 is a homeomorphism precisely when the source has the adic topology and is adically complete.
-The topology of the completion is specified explicitly, without choosing a uniformity on `R`.
+The topology of the completion is specified explicitly, without choosing a uniformity on {lean}`R`.
 -/
 theorem isHomeomorph_algebraMap_iff :
     @IsHomeomorph R (AdicCompletion I R) _

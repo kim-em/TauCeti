@@ -12,56 +12,64 @@ public import Mathlib.RingTheory.AdicCompletion.Completeness
 public import Mathlib.RingTheory.AdicCompletion.Functoriality
 import TauCeti.RingTheory.AdicCompletion.Basic
 import TauCeti.RingTheory.AdicCompletion.Exactness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps that are bijective on adic completions
 
-Let `I` be an ideal of a commutative ring `R`. An `R`-linear map `f : M →ₗ[R] N` induces a
-bijection `AdicCompletion.map I f` of `I`-adic completions exactly when it is onto modulo `I` and
-`f x ∈ Iⁿ N` forces `x ∈ Iⁿ M` for every `n` (`AdicCompletion.map_bijective_iff`). For `I = (p)`
-these are the conditions that `f` be onto modulo `p` and that `pⁿ ∣ f x` imply `pⁿ ∣ x`. Both
-conditions are tested on `M` and `N` themselves, without completing.
+Let $`I` be an ideal of a commutative ring $`R`. An $`R`-linear map $`f` from $`M` to $`N` induces a
+bijection {name}`AdicCompletion.map` applied to $`I` and $`f` of $`I`-adic completions exactly when
+it is onto modulo $`I` and $`f x \in I^n N` forces $`x \in I^n M` for every $`n`
+({forward}`AdicCompletion.map_bijective_iff`). For $`I = (p)` these are the conditions that $`f` be
+onto modulo $`p` and that $`p^n \mid f x` imply $`p^n \mid x`. Both conditions are tested on $`M`
+and $`N` themselves, without completing.
 
-Maps that are bijective on completions are invisible to complete targets: along such an `f`,
-every linear map to an `I`-adically complete module extends uniquely
-(`AdicCompletion.bijective_comp_of_map_bijective`), and along such an algebra map, every algebra
-map to an `I`-adically complete algebra extends uniquely
-(`AdicCompletion.bijective_algHom_comp_of_map_bijective`). Uniqueness needs only surjectivity on
-completions and a Hausdorff target (`AdicCompletion.injective_comp_of_map_surjective`,
-`AdicCompletion.injective_algHom_comp_of_map_surjective`). The extension of an algebra map is the
-extension of its underlying linear map, which is multiplicative by uniqueness of linear extensions,
-applied once in each variable. For `I` finitely generated, the canonical map `M → AdicCompletion I
-M` is bijective on completions (`AdicCompletion.bijective_map_of`).
+Maps that are bijective on completions are invisible to complete targets: along such an $`f`, every
+linear map to an $`I`-adically complete module extends uniquely
+({forward}`AdicCompletion.bijective_comp_of_map_bijective`), and along such an algebra map, every
+algebra map to an $`I`-adically complete algebra extends uniquely
+({forward}`AdicCompletion.bijective_algHom_comp_of_map_bijective`). Uniqueness needs only
+surjectivity on completions and a Hausdorff target
+({forward}`AdicCompletion.injective_comp_of_map_surjective`,
+{forward}`AdicCompletion.injective_algHom_comp_of_map_surjective`). The extension of an algebra map
+is the extension of its underlying linear map, which is multiplicative by uniqueness of linear
+extensions, applied once in each variable. For $`I` finitely generated, the canonical map
+$`M \to \operatorname{AdicCompletion}(I, M)` is bijective on completions
+({forward}`AdicCompletion.bijective_map_of`).
 
-When every reduction `N ⧸ Iⁿ N` is projective over `R ⧸ Iⁿ`, the second condition only needs
-to be checked for `n = 1` (`AdicCompletion.map_bijective_of_projective`): a section of the
-reduction of `f` modulo `Iⁿ` splits off its kernel `K`, and injectivity modulo `I` gives
-`K = I • K`, which vanishes because `Iⁿ` kills `K`. This is the lifted-basis property of
+When every reduction $`N / I^n N` is projective over $`R / I^n`, the second condition only needs
+to be checked for $`n = 1` ({forward}`AdicCompletion.map_bijective_of_projective`): a section of the
+reduction of $`f` modulo $`I^n` splits off its kernel $`K`, and injectivity modulo $`I` gives
+$`K = I \cdot K`, which vanishes because $`I^n` kills $`K`. This is the lifted-basis property of
 orthonormalizable modules.
 
-This is the form in which `p`-adic completions are compared with each other: a map of
-`p`-torsion-free algebras that is an isomorphism modulo `p`, or the inclusion of an algebra into
-its completion, does not change the maps into `p`-adically complete algebras.
+This is the form in which $`p`-adic completions are compared with each other: a map of
+$`p`-torsion-free algebras that is an isomorphism modulo $`p`, or the inclusion of an algebra into
+its completion, does not change the maps into $`p`-adically complete algebras.
 
 ## Main results
 
-* `AdicCompletion.map_bijective_iff`: `map I f` is bijective if and only if `f` is onto modulo `I`
-  and `f⁻¹ (Iⁿ N) ≤ Iⁿ M` for every `n`.
-* `AdicCompletion.injective_comp_of_map_surjective`,
-  `AdicCompletion.injective_algHom_comp_of_map_surjective`: if `map I f` is surjective, then
-  linear (or algebra) maps into an `I`-adically Hausdorff target are determined by their composite
-  with `f`.
-* `AdicCompletion.bijective_comp_of_map_bijective`: if `map I f` is bijective, then
-  `g ↦ g ∘ₗ f` is a bijection from linear maps `N →ₗ[R] P` to linear maps `M →ₗ[R] P`, for every
-  `I`-adically complete `P`.
-* `AdicCompletion.bijective_algHom_comp_of_map_bijective`: the same for algebra maps along an
-  algebra map `κ : A →ₐ[R] B`, into an `I`-adically complete `R`-algebra.
-* `AdicCompletion.comap_pow_smul_top_le_of_projective`,
-  `AdicCompletion.map_bijective_of_projective`: if `f` is bijective modulo `I` and the reductions
-  `N ⧸ Iⁿ N` are projective over `R ⧸ Iⁿ`, then `f x ∈ Iⁿ N` forces `x ∈ Iⁿ M`, and `map I f` is
-  bijective.
-* `AdicCompletion.bijective_map_of`: for `I` finitely generated, `M → AdicCompletion I M` induces a
-  bijection of completions.
+* {forward}`AdicCompletion.map_bijective_iff`: {name (full := AdicCompletion.map)}`map` applied to
+  $`I` and $`f` is bijective if and only if $`f` is onto modulo $`I` and $`f^{-1}(I^n N) \le I^n M`
+  for every $`n`.
+* {forward}`AdicCompletion.injective_comp_of_map_surjective`,
+  {forward}`AdicCompletion.injective_algHom_comp_of_map_surjective`: if
+  {name (full := AdicCompletion.map)}`map` applied to $`I` and $`f` is surjective, then linear (or
+  algebra) maps into an $`I`-adically Hausdorff target are determined by their composite with $`f`.
+* {forward}`AdicCompletion.bijective_comp_of_map_bijective`: if
+  {name (full := AdicCompletion.map)}`map` applied to $`I` and $`f` is bijective, then
+  $`g \mapsto g \circ f` is a bijection from linear maps from $`N` to $`P` to linear maps from
+  $`M` to $`P`, for every $`I`-adically complete $`P`.
+* {forward}`AdicCompletion.bijective_algHom_comp_of_map_bijective`: the same for algebra maps along
+  an algebra map $`\kappa` from $`A` to $`B`, into an $`I`-adically complete $`R`-algebra.
+* {forward}`AdicCompletion.comap_pow_smul_top_le_of_projective`,
+  {forward}`AdicCompletion.map_bijective_of_projective`: if $`f` is bijective modulo $`I` and the
+  reductions $`N / I^n N` are projective over $`R / I^n`, then $`f x \in I^n N` forces
+  $`x \in I^n M`, and $`\operatorname{map}(I, f)` is bijective.
+* {forward}`AdicCompletion.bijective_map_of`: for $`I` finitely generated,
+  $`M \to \operatorname{AdicCompletion}(I, M)` induces a bijection of completions.
 
 ## References
 
@@ -77,8 +85,9 @@ variable {R : Type*} [CommRing R] {I : Ideal R}
 variable {M N P : Type*} [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
   [AddCommGroup P] [Module R P] {f : M →ₗ[R] N}
 
-/-- If `map I f` is onto, then every element of `Iⁿ N` is the image under `map I f` of an element
-of `Iⁿ` times the completion of `M`, up to the canonical map `N → AdicCompletion I N`. -/
+/-- If {lean}`map I f` is onto, then every element of $`I^n N` is the image under {lean}`map I f` of
+an element of $`I^n` times the completion of {lean}`M`, up to the canonical map
+{lean}`N → AdicCompletion I N`. -/
 private theorem exists_mem_pow_smul_top_map_eq_of (hf : Function.Surjective (map I f)) {n : ℕ}
     {y : N} (hy : y ∈ (I ^ n • ⊤ : Submodule R N)) :
     ∃ w ∈ (I ^ n • ⊤ : Submodule R (AdicCompletion I M)), map I f w = of I N y := by
@@ -92,10 +101,10 @@ private theorem exists_mem_pow_smul_top_map_eq_of (hf : Function.Surjective (map
     obtain ⟨w₂, hw₂, h₂⟩ := ih₂
     exact ⟨w₁ + w₂, add_mem hw₁ hw₂, by rw [map_add, map_add, h₁, h₂]⟩
 
-/-- **Bijectivity on completions, tested before completing.** The map of `I`-adic completions
-induced by `f : M →ₗ[R] N` is bijective if and only if `f` is onto modulo `I` and `f x ∈ Iⁿ N`
-implies `x ∈ Iⁿ M` for every `n`. For `I = (p)`: `f` is onto modulo `p`, and `pⁿ ∣ f x` implies
-`pⁿ ∣ x`. -/
+/-- *Bijectivity on completions, tested before completing.* The map of {lean}`I`-adic completions
+induced by {lean}`f : M →ₗ[R] N` is bijective if and only if {lean}`f` is onto modulo {lean}`I` and
+$`f x \in I^n N` implies $`x \in I^n M` for every $`n`. For $`I = (p)`: {lean}`f` is onto modulo
+$`p`, and $`p^n \mid f x` implies $`p^n \mid x`. -/
 theorem map_bijective_iff :
     Function.Bijective (map I f) ↔ Function.Surjective ((I • ⊤ : Submodule R N).mkQ ∘ₗ f) ∧
       ∀ n, (I ^ n • ⊤ : Submodule R N).comap f ≤ I ^ n • ⊤ := by
@@ -116,9 +125,10 @@ theorem map_bijective_iff :
     obtain rfl := hf.1 hwx
     exact of_mem_pow_smul_top_iff.mp hw
 
-/-- **Linear maps into a separated module are determined along a map surjective on
-completions.** If `f : M →ₗ[R] N` induces a surjection of `I`-adic completions and `P` is
-`I`-adically Hausdorff, then `g ↦ g ∘ₗ f` is injective on linear maps `N →ₗ[R] P`. -/
+/-- *Linear maps into a separated module are determined along a map surjective on completions.* If
+{lean}`f : M →ₗ[R] N` induces a surjection of {lean}`I`-adic completions and {lean}`P` is
+{lean}`I`-adically Hausdorff, then $`g \mapsto g \circ f` is injective on linear maps
+{lean}`N →ₗ[R] P`. -/
 theorem injective_comp_of_map_surjective (hf : Function.Surjective (map I f)) [IsHausdorff I P] :
     Function.Injective fun g : N →ₗ[R] P ↦ g ∘ₗ f := by
   intro g g' h
@@ -129,9 +139,10 @@ theorem injective_comp_of_map_surjective (hf : Function.Surjective (map I f)) [I
     exact congr($(congrArg (map I) h) w)
   exact LinearMap.ext fun y ↦ of_injective I P (by rw [← map_of, hmap, map_of])
 
-/-- **Linear maps into a complete module extend uniquely along a map bijective on completions.**
-If `f : M →ₗ[R] N` induces a bijection of `I`-adic completions and `P` is `I`-adically complete,
-then `g ↦ g ∘ₗ f` is a bijection from linear maps `N →ₗ[R] P` to linear maps `M →ₗ[R] P`. -/
+/-- *Linear maps into a complete module extend uniquely along a map bijective on completions.* If
+{lean}`f : M →ₗ[R] N` induces a bijection of {lean}`I`-adic completions and {lean}`P` is
+{lean}`I`-adically complete, then $`g \mapsto g \circ f` is a bijection from linear maps
+{lean}`N →ₗ[R] P` to linear maps {lean}`M →ₗ[R] P`. -/
 theorem bijective_comp_of_map_bijective (hf : Function.Bijective (map I f)) [IsAdicComplete I P] :
     Function.Bijective fun g : N →ₗ[R] P ↦ g ∘ₗ f := by
   refine ⟨injective_comp_of_map_surjective hf.2, fun h ↦ ?_⟩
@@ -143,10 +154,10 @@ theorem bijective_comp_of_map_bijective (hf : Function.Bijective (map I f)) [IsA
     e.symm_apply_eq.mpr (map_of I f x).symm
   simp [hx, map_of]
 
-/-- **Algebra maps into a separated algebra are determined along a map surjective on
-completions.** Let `κ : A →ₐ[R] B` be an algebra map whose underlying linear map induces a
-surjection of `I`-adic completions, and let `C` be an `I`-adically Hausdorff `R`-algebra. Then
-`g ↦ g.comp κ` is injective on algebra maps `B →ₐ[R] C`. -/
+/-- *Algebra maps into a separated algebra are determined along a map surjective on completions.*
+Let {lean}`κ : A →ₐ[R] B` be an algebra map whose underlying linear map induces a surjection of
+{lean}`I`-adic completions, and let {lean}`C` be an {lean}`I`-adically Hausdorff {lean}`R`-algebra.
+Then {lean}`fun g : B →ₐ[R] C ↦ g.comp κ` is injective on algebra maps {lean}`B →ₐ[R] C`. -/
 theorem injective_algHom_comp_of_map_surjective {A B C : Type*} [Ring A] [Ring B] [Ring C]
     [Algebra R A] [Algebra R B] [Algebra R C] {κ : A →ₐ[R] B}
     (hκ : Function.Surjective (map I κ.toLinearMap)) [IsHausdorff I C] :
@@ -154,10 +165,11 @@ theorem injective_algHom_comp_of_map_surjective {A B C : Type*} [Ring A] [Ring B
   AlgHom.toLinearMap_injective <| injective_comp_of_map_surjective (P := C) hκ <| by
     simpa only [AlgHom.comp_toLinearMap] using congrArg AlgHom.toLinearMap h
 
-/-- **Algebra maps into a complete algebra extend uniquely along a map bijective on
-completions.** Let `κ : A →ₐ[R] B` be an algebra map whose underlying linear map induces a
-bijection of `I`-adic completions, and let `C` be an `I`-adically complete `R`-algebra. Then
-`g ↦ g.comp κ` is a bijection from algebra maps `B →ₐ[R] C` to algebra maps `A →ₐ[R] C`. -/
+/-- *Algebra maps into a complete algebra extend uniquely along a map bijective on completions.* Let
+{lean}`κ : A →ₐ[R] B` be an algebra map whose underlying linear map induces a bijection of
+{lean}`I`-adic completions, and let {lean}`C` be an {lean}`I`-adically complete {lean}`R`-algebra.
+Then {lean}`fun g : B →ₐ[R] C ↦ g.comp κ` is a bijection from algebra maps {lean}`B →ₐ[R] C` to
+algebra maps {lean}`A →ₐ[R] C`. -/
 theorem bijective_algHom_comp_of_map_bijective {A B C : Type*} [Ring A] [Ring B] [Ring C]
     [Algebra R A] [Algebra R B] [Algebra R C] {κ : A →ₐ[R] B}
     (hκ : Function.Bijective (map I κ.toLinearMap)) [IsAdicComplete I C] :
@@ -179,10 +191,10 @@ theorem bijective_algHom_comp_of_map_bijective {A B C : Type*} [Ring A] [Ring B]
   exact ⟨AlgHom.ofLinearMap g (by rw [← map_one κ, hgκ, map_one]) hmul,
     AlgHom.ext fun a ↦ hgκ a⟩
 
-/-- **A module and its completion have the same completion.** For a finitely generated ideal `I`,
-the canonical map `M → AdicCompletion I M` induces a bijection of `I`-adic completions. Hence, by
-`AdicCompletion.bijective_comp_of_map_bijective`, linear maps from `M` to `I`-adically complete
-modules extend uniquely to its completion. -/
+/-- *A module and its completion have the same completion.* For a finitely generated ideal
+{lean}`I`, the canonical map {lean}`M → AdicCompletion I M` induces a bijection of {lean}`I`-adic
+completions. Hence, by {name}`AdicCompletion.bijective_comp_of_map_bijective`, linear maps from
+{lean}`M` to {lean}`I`-adically complete modules extend uniquely to its completion. -/
 theorem bijective_map_of (hI : I.FG) : Function.Bijective (map I (of I M)) := by
   refine map_bijective_iff.mpr ⟨fun z ↦ ?_, fun n x hx ↦ ?_⟩
   · obtain ⟨z, rfl⟩ := Submodule.mkQ_surjective _ z
@@ -195,7 +207,7 @@ theorem bijective_map_of (hI : I.FG) : Function.Bijective (map I (of I M)) := by
     simpa only [LinearMap.comp_apply, Submodule.mkQ_apply, Submodule.Quotient.eq] using hmem
   · exact of_mem_pow_smul_top_iff.mp hx
 
-/-- If `f` is onto modulo `I`, then it is onto modulo every power of `I`. -/
+/-- If {lean}`f` is onto modulo {lean}`I`, then it is onto modulo every power of {lean}`I`. -/
 theorem reduceModIdeal_surjective_of_mkQ_comp_surjective
     (hf : Function.Surjective ((I • ⊤ : Submodule R N).mkQ ∘ₗ f)) (n : ℕ) :
     Function.Surjective (f.reduceModIdeal (I ^ n)) := by
@@ -204,9 +216,9 @@ theorem reduceModIdeal_surjective_of_mkQ_comp_surjective
   obtain ⟨x, rfl⟩ := map_surjective_of_mkQ_comp_surjective hf z
   exact ⟨x.val n, (map_val_apply I f x).symm⟩
 
-/-- **Injectivity modulo `I` propagates through projective reductions.** Let `f` be onto modulo
-`I`, let `f x ∈ I N` force `x ∈ I M`, and let `N ⧸ Iⁿ N` be projective over `R ⧸ Iⁿ`. Then
-`f x ∈ Iⁿ N` forces `x ∈ Iⁿ M`. -/
+/-- *Injectivity modulo {lean}`I` propagates through projective reductions.* Let {lean}`f` be onto
+modulo {lean}`I`, let $`f x \in I N` force $`x \in I M`, and let $`N / I^n N` be projective over
+$`R / I^n`. Then $`f x \in I^n N` forces $`x \in I^n M`. -/
 theorem comap_pow_smul_top_le_of_projective (n : ℕ)
     [Module.Projective (R ⧸ I ^ n) (N ⧸ (I ^ n • ⊤ : Submodule R N))]
     (hsurj : Function.Surjective ((I • ⊤ : Submodule R N).mkQ ∘ₗ f))
@@ -252,9 +264,9 @@ theorem comap_pow_smul_top_le_of_projective (n : ℕ)
   have := (le_pow_smul hKI n).trans (smul_mono_right _ le_top) ((hK x).mpr hx)
   rwa [h0, Submodule.mem_bot, Submodule.Quotient.mk_eq_zero] at this
 
-/-- **Bijectivity on completions from bijectivity modulo `I`.** If every reduction `N ⧸ Iⁿ N` is
-projective over `R ⧸ Iⁿ`, then `map I f` is bijective as soon as `f` is onto modulo `I` and
-`f x ∈ I N` forces `x ∈ I M`. -/
+/-- *Bijectivity on completions from bijectivity modulo {lean}`I`.* If every reduction $`N / I^n N`
+is projective over $`R / I^n`, then {lean}`map I f` is bijective as soon as {lean}`f` is onto modulo
+{lean}`I` and $`f x \in I N` forces $`x \in I M`. -/
 theorem map_bijective_of_projective
     [∀ n, Module.Projective (R ⧸ I ^ n) (N ⧸ (I ^ n • ⊤ : Submodule R N))]
     (hsurj : Function.Surjective ((I • ⊤ : Submodule R N).mkQ ∘ₗ f))

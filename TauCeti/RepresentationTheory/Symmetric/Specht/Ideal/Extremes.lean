@@ -9,66 +9,78 @@ public import TauCeti.RepresentationTheory.Symmetric.Specht.Ideal.Dimension
 -- Non-public: the count of standard Young tableaux of an extreme shape is used inside a proof,
 -- never in the type of an exported declaration.
 import TauCeti.Combinatorics.Young.StandardTableau.Reading
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Specht ideals of the one-row and the one-column shape
 
-The two extreme shapes of a partition of `n` are the single row `(n)` and the single column
-`(1ⁿ)`, and their Specht modules are the two representations of `Sₙ` that are visible without any
-representation theory: the trivial one and the sign one.  This file proves that for the left-ideal
-presentation `ℚ[Sₙ] c_t` of the Specht module.  Both are lines, so both are irreducible, but that
-is a special case of `TauCeti.YoungTableau.isIrreducible_spechtIdealRep` in
-`TauCeti.RepresentationTheory.Symmetric.Specht.Ideal.Irreducible`, which holds for every shape, and
-is not restated here.
+The two extreme shapes of a partition of $`n` are the single row $`(n)` and the single column
+$`(1^n)`, and their Specht modules are the two representations of $`S_n` that are visible without
+any representation theory: the trivial one and the sign one. This file proves that for the
+left-ideal presentation $`\mathbb{Q}[S_n] c_t` of the Specht module. Both are lines, so both are
+irreducible, but that is a special case of
+{name (scope := "TauCeti.RepresentationTheory.Symmetric.Specht.Ideal.Irreducible")}`TauCeti.YoungTableau.isIrreducible_spechtIdealRep`
+in {module}`TauCeti.RepresentationTheory.Symmetric.Specht.Ideal.Irreducible`, which holds for every
+shape, and is not restated here.
 
 The shape hypotheses are stated on the row and column groups rather than on the diagram, because
-that is the form the symmetrizer identities consume: `rowSubgroup t = ⊤` says that all the labels
-share a row, and `colSubgroup t = ⊤` says that all of them share a column.  Each is supplied by a
-diagram-level criterion, `YoungTableau.rowSubgroup_eq_top_iff` and
-`YoungTableau.colSubgroup_eq_top_iff` in
-`TauCeti.RepresentationTheory.Symmetric.RowColumnSubgroup`, which say that the two hypotheses hold
-exactly for the shapes intended: a diagram has at most one row exactly when its zeroth column has
-length at most one, and dually.  The two hypotheses are compatible rather than exclusive -- the
-empty diagram satisfies both, and there `Sₙ` is trivial and so are the sign and the trivial
-representation.
+that is the form the symmetrizer identities consume:
+{forward_lean (ns := TauCeti.YoungTableau)}`rowSubgroup t = ⊤` says that all the labels share a row,
+and {forward_lean (ns := TauCeti.YoungTableau)}`colSubgroup t = ⊤` says that all of them share a
+column. Each is supplied by a diagram-level criterion,
+{name (full := TauCeti.YoungTableau.rowSubgroup_eq_top_iff)}`YoungTableau.rowSubgroup_eq_top_iff`
+and
+{name (full := TauCeti.YoungTableau.colSubgroup_eq_top_iff)}`YoungTableau.colSubgroup_eq_top_iff` in
+{module}`TauCeti.RepresentationTheory.Symmetric.RowColumnSubgroup`, which say that the two
+hypotheses hold exactly for the shapes intended: a diagram has at most one row exactly when its
+zeroth column has length at most one, and dually. The two hypotheses are compatible rather than
+exclusive -- the empty diagram satisfies both, and there $`S_n` is trivial and so are the sign and
+the trivial representation.
 
-The two eigenvector identities `YoungTableau.single_mul_youngSymmetrizer_of_rowSubgroup_eq_top`
-and `..._of_colSubgroup_eq_top` are in
-`TauCeti.RepresentationTheory.Symmetric.Symmetrizer`: for a shape with at most one row the column
-antisymmetrizer is `1`, so `c_t` is the sum of the whole group and every group element fixes it;
-for a shape with at most one column the row symmetrizer is `1`, so `c_t` is the signed sum of the
-whole group and every group element scales it by its sign.  What is left for this file is that
-either way `c_t` spans a `ℚ`-line inside `ℚ[Sₙ]`, which is therefore the whole left ideal it
-generates, that the action on that line is the character in question, and that no other shape
-gives a line.
+The two eigenvector identities
+{name (full := TauCeti.YoungTableau.single_mul_youngSymmetrizer_of_rowSubgroup_eq_top)}`YoungTableau.single_mul_youngSymmetrizer_of_rowSubgroup_eq_top`
+and {name}`TauCeti.YoungTableau` are in
+{module}`TauCeti.RepresentationTheory.Symmetric.Symmetrizer`: for a shape with at most one row the
+column antisymmetrizer is $`1`, so $`c_t` is the sum of the whole group and every group element
+fixes it; for a shape with at most one column the row symmetrizer is $`1`, so $`c_t` is the signed
+sum of the whole group and every group element scales it by its sign. What is left for this file is
+that either way $`c_t` spans a $`\mathbb{Q}`-line inside $`\mathbb{Q}[S_n]`, which is therefore the
+whole left ideal it generates, that the action on that line is the character in question, and that
+no other shape gives a line.
 
-The results below are about the ideal presentation `ℚ[Sₙ] c_t` of the Specht module, which is the
-presentation the symmetrizer identities live in.  The other presentation, the span of the
-polytabloids inside the Young permutation module, enters only through the converse: the dimension
-of the ideal is the number `f^μ` of standard Young tableaux
-(`TauCeti.YoungTableau.finrank_spechtIdeal` in
-`TauCeti.RepresentationTheory.Symmetric.Specht.Ideal.Dimension`, which compares the two
-presentations), and `f^μ = 1` exactly on the two extreme shapes.  The corresponding statements one
-level down, that the permutation module `M^{(n)}` is the trivial representation and `M^{(1ⁿ)}` the
-regular one, are in `TauCeti.RepresentationTheory.Symmetric.PermutationModule.Extremes`.
+The results below are about the ideal presentation $`\mathbb{Q}[S_n] c_t` of the Specht module,
+which is the presentation the symmetrizer identities live in. The other presentation, the span of
+the polytabloids inside the Young permutation module, enters only through the converse: the
+dimension of the ideal is the number $`f^{\mu}` of standard Young tableaux
+({name}`TauCeti.YoungTableau.finrank_spechtIdeal` in
+{module}`TauCeti.RepresentationTheory.Symmetric.Specht.Ideal.Dimension`, which compares the two
+presentations), and $`f^{\mu} = 1` exactly on the two extreme shapes. The corresponding statements
+one level down, that the permutation module $`M^{(n)}` is the trivial representation and
+$`M^{(1^n)}` the regular one, are in
+{module -checked}`TauCeti.RepresentationTheory.Symmetric.PermutationModule.Extremes`.
 
 ## Main results
 
-* `YoungTableau.spechtIdealRep_ρ_eq_trivial`: the one-row Specht ideal is the trivial
-  representation.
-* `YoungTableau.spechtIdealRep_ρ_apply_of_colSubgroup_eq_top`: the one-column Specht ideal is the
-  sign representation.
-* `YoungTableau.finrank_spechtIdeal_of_rowSubgroup_eq_top` and
-  `YoungTableau.finrank_spechtIdeal_of_colSubgroup_eq_top`: both are lines.
-* `YoungTableau.finrank_spechtIdeal_eq_one_iff`: and no other shape is, so the Specht ideal is a
-  line exactly on the two extreme shapes.
-* `YoungTableau.youngSymmetrizer_sq_of_rowSubgroup_eq_top` and
-  `YoungTableau.youngSymmetrizer_sq_of_colSubgroup_eq_top`: because both are lines, the scalar in
-  the essential idempotence of `c_t` is the full `n!`.
+* {forward (full := TauCeti.YoungTableau.spechtIdealRep_ρ_eq_trivial)}`YoungTableau.spechtIdealRep_ρ_eq_trivial`:
+  the one-row Specht ideal is the trivial representation.
+* {forward (full := TauCeti.YoungTableau.spechtIdealRep_ρ_apply_of_colSubgroup_eq_top)}`YoungTableau.spechtIdealRep_ρ_apply_of_colSubgroup_eq_top`:
+  the one-column Specht ideal is the sign representation.
+* {forward (full := TauCeti.YoungTableau.finrank_spechtIdeal_of_rowSubgroup_eq_top)}`YoungTableau.finrank_spechtIdeal_of_rowSubgroup_eq_top`
+  and
+  {forward (full := TauCeti.YoungTableau.finrank_spechtIdeal_of_colSubgroup_eq_top)}`YoungTableau.finrank_spechtIdeal_of_colSubgroup_eq_top`:
+  both are lines.
+* {forward (full := TauCeti.YoungTableau.finrank_spechtIdeal_eq_one_iff)}`YoungTableau.finrank_spechtIdeal_eq_one_iff`:
+  and no other shape is, so the Specht ideal is a line exactly on the two extreme shapes.
+* {forward (full := TauCeti.YoungTableau.youngSymmetrizer_sq_of_rowSubgroup_eq_top)}`YoungTableau.youngSymmetrizer_sq_of_rowSubgroup_eq_top`
+  and
+  {forward (full := TauCeti.YoungTableau.youngSymmetrizer_sq_of_colSubgroup_eq_top)}`YoungTableau.youngSymmetrizer_sq_of_colSubgroup_eq_top`:
+  because both are lines, the scalar in the essential idempotence of $`c_t` is the full $`n!`.
 
 ## References
 
-* [W. Fulton, *Young Tableaux*][fulton1997], Section 7.2.
+* {cite "fulton1997"}[W. Fulton, _Young Tableaux_], Section 7.2.
 -/
 
 public section
@@ -84,7 +96,8 @@ variable {μ : YoungDiagram}
 variable {χ : Equiv.Perm (Fin μ.card) → ℚ}
 
 /-- If every group element multiplies the Young symmetrizer by a scalar, then the left ideal it
-generates is already the `ℚ`-line through it: the whole group algebra acts through the scalars. -/
+generates is already the $`\mathbb{Q}`-line through it: the whole group algebra acts through the
+scalars. -/
 private theorem restrictScalars_spechtIdeal_eq_span (t : YoungTableau μ)
     (h : ∀ g, MonoidAlgebra.single g (1 : ℚ) * youngSymmetrizer (R := ℚ) t = χ g •
       youngSymmetrizer (R := ℚ) t) :
@@ -152,10 +165,10 @@ theorem spechtIdealRep_ρ_apply_of_rowSubgroup_eq_top (t : YoungTableau μ)
   rw [one_smul]
   exact single_mul_youngSymmetrizer_of_rowSubgroup_eq_top t h g
 
-/-- **`S^{(n)}` is the trivial representation**: on a shape with at most one row the Specht ideal
-`ℚ[Sₙ] c_t` carries the trivial action of `Sₙ`.  Together with
-`YoungTableau.finrank_spechtIdeal_of_rowSubgroup_eq_top` this identifies it as the one-dimensional
-trivial representation. -/
+/-- *$`S^{(n)}` is the trivial representation*: on a shape with at most one row the Specht ideal
+$`\mathbb{Q}[S_n] c_t` carries the trivial action of $`S_n`. Together with
+{name}`YoungTableau.finrank_spechtIdeal_of_rowSubgroup_eq_top` this identifies it as the
+one-dimensional trivial representation. -/
 theorem spechtIdealRep_ρ_eq_trivial (t : YoungTableau μ) (h : rowSubgroup t = ⊤) :
     (spechtIdealRep t).ρ =
       Representation.trivial ℚ (Equiv.Perm (Fin μ.card)) (spechtIdeal t) := by
@@ -170,9 +183,9 @@ theorem finrank_spechtIdeal_of_colSubgroup_eq_top (t : YoungTableau μ)
   finrank_spechtIdeal_eq_one (χ := fun g => ((Equiv.Perm.sign g : ℤ) : ℚ)) t
     (single_mul_youngSymmetrizer_of_colSubgroup_eq_top t h)
 
-/-- **`S^{(1ⁿ)}` is the sign representation**: on a shape with at most one column the symmetric
-group acts on the Specht ideal `ℚ[Sₙ] c_t` through the sign character.  Together with
-`YoungTableau.finrank_spechtIdeal_of_colSubgroup_eq_top` this identifies it as the
+/-- *$`S^{(1^n)}` is the sign representation*: on a shape with at most one column the symmetric
+group acts on the Specht ideal $`\mathbb{Q}[S_n] c_t` through the sign character.  Together with
+{name}`YoungTableau.finrank_spechtIdeal_of_colSubgroup_eq_top` this identifies it as the
 one-dimensional sign representation. -/
 theorem spechtIdealRep_ρ_apply_of_colSubgroup_eq_top (t : YoungTableau μ)
     (h : colSubgroup t = ⊤) (g : Equiv.Perm (Fin μ.card)) (x : spechtIdeal t) :
@@ -183,10 +196,10 @@ theorem spechtIdealRep_ρ_apply_of_colSubgroup_eq_top (t : YoungTableau μ)
 /-! ### The essential idempotence on the extreme shapes
 
 On both extreme shapes the left ideal is a line, so the scalar in
-`TauCeti.YoungTableau.youngSymmetrizer_sq` is the full `n!`. These are the two cases in which it
-can be read off directly, and they check the normalisation. -/
+{name}`TauCeti.YoungTableau.youngSymmetrizer_sq` is the full $`n!`. These are the two cases in which
+it can be read off directly, and they check the normalisation. -/
 
-/-- On a shape with at most one row the square of the Young symmetrizer is `n!` times itself. -/
+/-- On a shape with at most one row the square of the Young symmetrizer is $`n!` times itself. -/
 theorem youngSymmetrizer_sq_of_rowSubgroup_eq_top (t : YoungTableau μ)
     (h : rowSubgroup t = ⊤) :
     youngSymmetrizer (R := ℚ) t * youngSymmetrizer (R := ℚ) t = (μ.card.factorial : ℚ) •
@@ -194,7 +207,7 @@ theorem youngSymmetrizer_sq_of_rowSubgroup_eq_top (t : YoungTableau μ)
   rw [youngSymmetrizer_sq t, finrank_spechtIdeal_of_rowSubgroup_eq_top t h,
     Nat.cast_one, div_one]
 
-/-- On a shape with at most one column the square of the Young symmetrizer is `n!` times
+/-- On a shape with at most one column the square of the Young symmetrizer is $`n!` times
 itself. -/
 theorem youngSymmetrizer_sq_of_colSubgroup_eq_top (t : YoungTableau μ)
     (h : colSubgroup t = ⊤) :
@@ -205,13 +218,13 @@ theorem youngSymmetrizer_sq_of_colSubgroup_eq_top (t : YoungTableau μ)
 
 /-! ### The extreme shapes are the only lines -/
 
-/-- **The Young-symmetrizer ideal is a line exactly on the extreme shapes**: the shapes with at
-most one column (`μ.rowLen 0 ≤ 1`) and those with at most one row (`μ.colLen 0 ≤ 1`), and no
-others.  The two implications for the shapes themselves are
-`TauCeti.YoungTableau.finrank_spechtIdeal_of_rowSubgroup_eq_top` and
-`TauCeti.YoungTableau.finrank_spechtIdeal_of_colSubgroup_eq_top` above, stated through the row and
-column groups of `t`; what is added here is the converse, which reads the dimension of the ideal as
-the number of standard Young tableaux of the shape. -/
+/-- *The Young-symmetrizer ideal is a line exactly on the extreme shapes*: the shapes with at most
+one column ({lean}`μ.rowLen 0 ≤ 1`) and those with at most one row ({lean}`μ.colLen 0 ≤ 1`), and no
+others. The two implications for the shapes themselves are
+{name}`TauCeti.YoungTableau.finrank_spechtIdeal_of_rowSubgroup_eq_top` and
+{name}`TauCeti.YoungTableau.finrank_spechtIdeal_of_colSubgroup_eq_top` above, stated through the row
+and column groups of {lean}`t`; what is added here is the converse, which reads the dimension of the
+ideal as the number of standard Young tableaux of the shape. -/
 theorem finrank_spechtIdeal_eq_one_iff (t : YoungTableau μ) :
     Module.finrank ℚ (spechtIdeal t) = 1 ↔ μ.rowLen 0 ≤ 1 ∨ μ.colLen 0 ≤ 1 := by
   rw [finrank_spechtIdeal, standardCount_eq_one_iff]

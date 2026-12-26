@@ -7,28 +7,38 @@ module
 
 public import Mathlib.LinearAlgebra.TensorProduct.Basic
 public import TauCeti.RingTheory.AdicCompletion.TopologicalBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Passing `A`-spans to the limit along an `I`-adic topological basis
+# Passing $`A`-spans to the limit along an $`I`-adic topological basis
 
-Let `A` be a commutative `R`-algebra with an `I`-adic topological basis
-`c : TauCeti.AdicBasis ι I A`. This file establishes the abstract passage-to-the-limit principle
-for `A`-spans of decreasing preimages of `R`-submodules:
+Let $`A` be a commutative $`R`-algebra with an $`I`-adic topological basis $`c` of type
+{name}`TauCeti.AdicBasis` (indexed by $`\iota`, for $`I` and $`A`). This file establishes the
+abstract passage-to-the-limit principle for $`A`-spans of decreasing preimages of $`R`-submodules:
 
-* `TauCeti.AdicBasis.sum_coord_smul_eq_of_injective_liftBaseChange`: under injective base change
-  `A ⊗_R D' → P`, two finite `A`-linear combinations in `D'` with the same sum in `P` have
-  equal `c.coord s`-weighted `R`-linear combinations.
-* `TauCeti.AdicBasis.mem_span_of_forall_mem_span_preimage`: passage to the limit for `A`-spans of
-  decreasing preimages `Q' k ⁻¹' D' k` along `c`.
-* `TauCeti.AdicBasis.mem_span_of_forall_mem_span_preimage_span_singleton`: specialization to a
-  principal ideal `I = Ideal.span {r}` under `r`-saturation (`r • v ∈ D → v ∈ D`).
+* {forward}`TauCeti.AdicBasis.sum_coord_smul_eq_of_injective_liftBaseChange`: under injective base
+  change $`A \otimes_R D' \to P`, two finite $`A`-linear combinations in $`D'` with the same sum in
+  $`P` have equal {name}`TauCeti.AdicBasis.coord` (of $`c` at $`s`)-weighted $`R`-linear
+  combinations.
+* {forward}`TauCeti.AdicBasis.mem_span_of_forall_mem_span_preimage`: passage to the limit for
+  $`A`-spans of decreasing preimages $`Q'(k)^{-1}(D'(k))` along $`c`.
+* {forward}`TauCeti.AdicBasis.mem_span_of_forall_mem_span_preimage_span_singleton`: specialization
+  to a principal ideal $`I` = {name}`Ideal.span` $`\{r\}` under $`r`-saturation
+  ($`r \cdot v \in D \to v \in D`).
 
 ## Provenance
 
-Adapted and generalized from `New.Period.mem_span_of_forall_mem_span_preimage` in
-`src/Lib/PadicHodge/Limit/CrystallineLimit.lean` of `grh-lean`
-(https://github.com/lsernau/grh-lean, commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC).
+Adapted and generalized from the source's lemma of the same name as
+{forward}`TauCeti.AdicBasis.mem_span_of_forall_mem_span_preimage` in
+[src/Lib/PadicHodge/Limit/CrystallineLimit.lean][CrystallineLimit] of [grh-lean](https://github.com/lsernau/grh-lean)
+(commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC).
+
+[CrystallineLimit]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Limit/CrystallineLimit.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -41,9 +51,9 @@ section SpanLimit
 
 variable {ι R A : Type*} [CommRing R] [CommRing A] [Algebra R A] {I : Ideal R}
 
-/-- If the base-change map `A ⊗_R D' → P` is injective, then two finite `A`-linear combinations
-of elements of `D'` with the same sum in `P` have the same `c.coord s`-weighted `R`-linear
-combination in `P`. -/
+/-- If the base-change map $`A \otimes_R D' \to P` is injective, then two finite {lean}`A`-linear
+combinations of elements of {lean}`D'` with the same sum in {lean}`P` have the same
+{lean}`c.coord s`-weighted {lean}`R`-linear combination in {lean}`P`. -/
 theorem sum_coord_smul_eq_of_injective_liftBaseChange {P : Type*} [AddCommGroup P]
     [Module A P] [Module R P] [IsScalarTower R A P] {D' : Submodule R P}
     (c : AdicBasis ι I A) (hinj : Function.Injective (D'.subtype.liftBaseChange A))
@@ -74,13 +84,15 @@ variable {M N : Type*} {N' : ℕ → Type*}
   [∀ k : ℕ, AddCommGroup (N' k)] [∀ k : ℕ, Module A (N' k)]
   [∀ k : ℕ, Module R (N' k)] [∀ k : ℕ, IsScalarTower R A (N' k)]
 
-/-- Passage to the limit for `A`-spans along an `I`-adic topological basis `c : AdicBasis ι I A`.
-Let `Q : M →ₗ[A] N` and `Q' k : M →ₗ[A] N' k` be `A`-linear maps such that `Q` sends `ker (Q' k)`
-into `I ^ k • N`, and let `D ⊆ N` and `D' k ⊆ N' k` be `R`-submodules such that
-`A ⊗_R D' k → N' k` is injective, the preimages `Q' k ⁻¹' D' k` decrease, `D` contains all
-`I`-adic limits of sequences in `Q (Q' k ⁻¹' D' k)`, and `D` is `I`-adically pure in `N`. If `N`
-is `I`-adically complete and `A ⊗_R D` is `I`-adically precomplete, then any `x : M` in the
-`A`-span of `Q' k ⁻¹' D' k` for every `k` satisfies `Q x ∈ Submodule.span A (D : Set N)`. -/
+/-- Passage to the limit for {lean}`A`-spans along an {lean}`I`-adic topological basis
+{lean}`c : AdicBasis ι I A`. Let {lean}`Q : M →ₗ[A] N` and $`Q'(k)`, an $`A`-linear map from $`M` to
+$`N'(k)`, be {lean}`A`-linear maps such that {lean}`Q` sends $`\ker(Q'(k))` into $`I^k \cdot N`, and
+let $`D \subseteq N` and $`D' k \subseteq N' k` be {lean}`R`-submodules such that
+$`A \otimes_R D'(k) \to N'(k)` is injective, the preimages $`Q'(k)^{-1}(D'(k))` decrease, {lean}`D`
+contains all {lean}`I`-adic limits of sequences in $`Q(Q'(k)^{-1}(D'(k)))`, and {lean}`D` is
+{lean}`I`-adically pure in {lean}`N`. If {lean}`N` is {lean}`I`-adically complete and
+$`A \otimes_R D` is {lean}`I`-adically precomplete, then any $`x : M` in the {lean}`A`-span of
+$`Q'(k)^{-1}(D'(k))` for every $`k` satisfies {lean}`Q x ∈ Submodule.span A (D : Set N)`. -/
 theorem mem_span_of_forall_mem_span_preimage (c : AdicBasis ι I A) [IsAdicComplete I N]
     {Q : M →ₗ[A] N} {Q' : ∀ k : ℕ, M →ₗ[A] N' k}
     {D : Submodule R N} [IsPrecomplete I (A ⊗[R] D)]
@@ -140,9 +152,9 @@ theorem mem_span_of_forall_mem_span_preimage (c : AdicBasis ι I A) [IsAdicCompl
       LinearMap.liftBaseChange_tmul, Submodule.coe_subtype]; abel
   exact h_eq ▸ add_mem (add_mem hb_close hz_close) hω_close
 
-/-- Specialization of `mem_span_of_forall_mem_span_preimage` to a principal ideal
-`I = Ideal.span {r}`: `I`-adic purity of `D` in `N` follows from `r`-saturation
-(`r • v ∈ D → v ∈ D`). -/
+/-- Specialization of {name}`mem_span_of_forall_mem_span_preimage` to a principal ideal $`I` =
+{name}`Ideal.span` $`\{r\}`: $`I`-adic purity of {lean}`D` in {lean}`N` follows from
+{lean}`r`-saturation ($`r \cdot v \in D \to v \in D`). -/
 theorem mem_span_of_forall_mem_span_preimage_span_singleton {r : R}
     (c : AdicBasis ι (Ideal.span {r}) A) [IsAdicComplete (Ideal.span {r}) N]
     {Q : M →ₗ[A] N} {Q' : ∀ k : ℕ, M →ₗ[A] N' k}

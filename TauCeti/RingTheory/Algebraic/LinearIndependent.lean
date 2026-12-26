@@ -18,36 +18,40 @@ import Mathlib.RingTheory.PowerBasis
 import Mathlib.RingTheory.FiniteType
 -- Proof-only: integral multiples of algebraic elements and finiteness of `R[x]` for integral `x`.
 import Mathlib.RingTheory.Algebraic.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear independence of powers and transcendence
 
 The powers of a transcendental element of an algebra are linearly independent over the base ring.
-Consequently, the first `n` powers span a submodule of rank `n` over a nontrivial commutative ring,
-and in a tower `R → K → A` with `K` a field, the products `x ^ i y ^ j` of the powers of `x ∈ K`
-transcendental over `R` with the powers `y ^ j`, `j < (minpoly K y).natDegree`, of `y ∈ A` are
-linearly independent over `R`.
+Consequently, the first $`n` powers span a submodule of rank $`n` over a nontrivial commutative
+ring, and in a tower $`R \to K \to A` with $`K` a field, the products $`x^i y^j` of the powers of
+$`x \in K` transcendental over $`R` with the powers $`y^j`,
+$`j < \operatorname{natDegree}(\operatorname{minpoly}(K, y))`, of $`y \in A` are linearly
+independent over $`R`.
 
 Conversely, the powers of an element algebraic over a domain admit only boundedly many linearly
-independent members, so every sufficiently large finite family of its powers satisfies a
-nontrivial linear relation over the base ring. In an algebra without zero divisors, a nontrivial
-linear relation among the powers `f ^ q ^ j`, `j ≤ m`, of a nonzero `f` with `2 ≤ q` makes `f` a
-root of a nonzero polynomial of degree at most `q ^ m - 1`.
+independent members, so every sufficiently large finite family of its powers satisfies a nontrivial
+linear relation over the base ring. In an algebra without zero divisors, a nontrivial linear
+relation among the powers $`f^{q^j}`, $`j \le m`, of a nonzero $`f` with $`2 \le q` makes $`f` a
+root of a nonzero polynomial of degree at most $`q^m - 1`.
 
 ## Main results
 
-* `Transcendental.linearIndependent_pow`: the powers of a transcendental element are
+* {forward}`Transcendental.linearIndependent_pow`: the powers of a transcendental element are
   linearly independent over the base ring.
-* `Transcendental.finrank_span_range_pow`: over a nontrivial commutative ring, the span of the
-  first `n` powers of a transcendental element has rank `n`.
-* `Transcendental.linearIndepOn_pow_mul_pow`: in a tower `R → K → A`, the products `x ^ i y ^ j`
-  with `x ∈ K` transcendental over `R` and `j < (minpoly K y).natDegree` are linearly independent
-  over `R`.
-* `IsAlgebraic.exists_card_le_of_linearIndependent_pow`: a linearly independent family of powers
-  of an element algebraic over a domain has boundedly many members.
-* `TauCeti.exists_natDegree_le_aeval_eq_zero_of_sum_smul_pow_pow_eq_zero`: a nontrivial linear
-  relation among the powers `f ^ q ^ j`, `j ≤ m`, makes `f ≠ 0` a root of a nonzero polynomial of
-  degree at most `q ^ m - 1`.
+* {forward}`Transcendental.finrank_span_range_pow`: over a nontrivial commutative ring, the span of
+  the first $`n` powers of a transcendental element has rank $`n`.
+* {forward}`Transcendental.linearIndepOn_pow_mul_pow`: in a tower $`R \to K \to A`, the products
+  $`x^i y^j` with $`x \in K` transcendental over $`R` and
+  $`j < \operatorname{natDegree}(\operatorname{minpoly}(K, y))` are linearly independent over $`R`.
+* {forward}`IsAlgebraic.exists_card_le_of_linearIndependent_pow`: a linearly independent family of
+  powers of an element algebraic over a domain has boundedly many members.
+* {forward}`TauCeti.exists_natDegree_le_aeval_eq_zero_of_sum_smul_pow_pow_eq_zero`: a nontrivial
+  linear relation among the powers $`f^{q^j}`, $`j \le m`, makes $`f \ne 0` a root of a nonzero
+  polynomial of degree at most $`q^m - 1`.
 -/
 
 public section
@@ -64,7 +68,7 @@ theorem _root_.Transcendental.linearIndependent_pow {x : A} (hx : Transcendental
   simpa [Function.comp_def] using (Polynomial.basisMonomials R).linearIndependent.map_injOn
     (Polynomial.aeval x).toLinearMap (transcendental_iff_injective.mp hx).injOn
 
-/-- The first `n` powers of a transcendental element span a submodule of rank `n` over a
+/-- The first {lean}`n` powers of a transcendental element span a submodule of rank {lean}`n` over a
 nontrivial commutative ring. -/
 theorem _root_.Transcendental.finrank_span_range_pow [Nontrivial R] {x : A}
     (hx : Transcendental R x) (n : ℕ) :
@@ -72,10 +76,11 @@ theorem _root_.Transcendental.finrank_span_range_pow [Nontrivial R] {x : A}
   (finrank_span_eq_card (hx.linearIndependent_pow.comp _ Fin.val_injective)).trans
     (Fintype.card_fin n)
 
-/-- **The products `x ^ i y ^ j` are linearly independent**: in a tower `R → K → A` with `K` a
-field, if `x ∈ K` is transcendental over `R` and `y ∈ A`, then the products `x ^ i y ^ j` with
-`j < (minpoly K y).natDegree` are linearly independent over `R`. The bound is the degree of `y`
-over `K` when `y` is integral over `K`; otherwise `minpoly K y = 0` and the statement is vacuous. -/
+/-- *The products $`x^i y^j` are linearly independent*: in a tower $`R \to K \to A` with {lean}`K` a
+field, if $`x \in K` is transcendental over {lean}`R` and $`y \in A`, then the products $`x^i y^j`
+with $`j < \operatorname{natDegree}(\operatorname{minpoly}(K, y))` are linearly independent over
+{lean}`R`. The bound is the degree of {lean}`y` over {lean}`K` when {lean}`y` is integral over
+{lean}`K`; otherwise {lean}`minpoly K y = 0` and the statement is vacuous. -/
 theorem _root_.Transcendental.linearIndepOn_pow_mul_pow {K : Type*} [Field K] [Algebra R K]
     [Algebra K A] [IsScalarTower R K A] {x : K} (hx : Transcendental R x) (y : A) :
     LinearIndepOn R (fun p : ℕ × ℕ ↦ algebraMap K A x ^ p.1 * y ^ p.2)
@@ -91,9 +96,9 @@ theorem _root_.Transcendental.linearIndepOn_pow_mul_pow {K : Type*} [Field K] [A
   ext p
   simp [Algebra.smul_def]
 
-/-- **Linearly independent powers of an algebraic element are boundedly many**: if `x` is algebraic
-over a domain `R`, there is a bound `d` such that every finite family of powers `x ^ e i` that is
-linearly independent over `R` has at most `d` members. -/
+/-- *Linearly independent powers of an algebraic element are boundedly many*: if {lean}`x` is
+algebraic over a domain {lean}`R`, there is a bound $`d` such that every finite family of powers
+$`x^e i` that is linearly independent over {lean}`R` has at most $`d` members. -/
 theorem _root_.IsAlgebraic.exists_card_le_of_linearIndependent_pow [IsDomain R] {x : A}
     (hx : IsAlgebraic R x) :
     ∃ d : ℕ, ∀ {ι : Type*} [Fintype ι] (e : ι → ℕ),
@@ -119,8 +124,9 @@ section Semiring
 
 variable {R A : Type*} [CommSemiring R] [Semiring A] [Algebra R A]
 
-/-- A nontrivial relation `∑_{j ≤ m} cⱼ f ^ q ^ j = 0` with `2 ≤ q` and `f ≠ 0` makes `f` a root of
-the nonzero polynomial `∑_{j ≤ m} cⱼ T ^ (q ^ j - 1)`, of degree at most `q ^ m - 1`. -/
+/-- A nontrivial relation $`\sum_{j \le m} c_j f^{q^j} = 0` with $`2 \le q` and $`f \ne 0` makes
+{lean}`f` a root of the nonzero polynomial $`\sum_{j \le m} c_j T^{q^j - 1}`, of degree at most
+$`q^m - 1`. -/
 theorem exists_natDegree_le_aeval_eq_zero_of_sum_smul_pow_pow_eq_zero [NoZeroDivisors A]
     {q m : ℕ} (hq : 2 ≤ q) {c : Fin (m + 1) → R} {i : Fin (m + 1)}
     (hi : c i ≠ 0) {f : A} (hf : f ≠ 0) (hc : ∑ j, c j • f ^ q ^ (j : ℕ) = 0) :

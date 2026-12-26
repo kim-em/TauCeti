@@ -8,6 +8,8 @@ module
 public import TauCeti.RepresentationTheory.Tensor.Induction.Basic
 public import TauCeti.GroupTheory.Perm.WreathProduct.ChangeTransversal
 
+set_option doc.verso true
+
 /-!
 # Tensor induction is independent of the transversal
 
@@ -24,7 +26,7 @@ formula supplies the comparison of continuous tensor-induced actions for open su
 
 ## References
 
-* L. Evens, *A generalization of the transfer map in the cohomology of groups*,
+* L. Evens, _A generalization of the transfer map in the cohomology of groups_,
   Transactions of the American Mathematical Society 108 (1963), §§2–3.
 -/
 
@@ -114,8 +116,8 @@ theorem tensorInducedChangeTransversalLinearEquiv_trans (v : U.LeftTransversal) 
     (tensorInducedChangeTransversalLinearEquiv_trans U s t ρ s) z
   simpa using h.symm
 
-/-- If the action of `U` preserves the degrees of a grading of `M`, then changing the transversal
-preserves and detects the total degree of the tensor power. -/
+/-- If the action of {lean}`U` preserves the degrees of a grading of {lean}`M`, then changing the
+transversal preserves and detects the total degree of the tensor power. -/
 theorem tensorInducedChangeTransversalLinearEquiv_mem_totalDegreePiece_iff [Fintype (G ⧸ U)]
     {A : Type*} [AddCommMonoid A] {ℳ : A → Submodule R M}
     (hρ : ∀ u, LinearMap.IsHomogeneous (ρ u) ℳ ℳ 0) (n : A) (z : ⨂[R] _ : G ⧸ U, M) :

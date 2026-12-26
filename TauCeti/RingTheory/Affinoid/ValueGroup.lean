@@ -14,13 +14,15 @@ import TauCeti.RingTheory.Affinoid.MinimalPolynomial
 import TauCeti.RingTheory.Affinoid.NoetherNormalization
 import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.UniqueFactorization
 
+set_option doc.verso true
+
 /-!
 # The value group of the supremum seminorm
 
-For an affinoid algebra `A` over a complete nonarchimedean field `K`, a single positive
-integer `m`, depending only on `A`, makes every `supSeminorm K f ^ m` the norm of a scalar
-in `K`. Consequently the same exponent permits normalizing every element of positive
-supremum seminorm: some unit scalar multiple of `f ^ m` has supremum seminorm one.
+For an affinoid algebra $`A` over a complete nonarchimedean field $`K`, a single positive integer
+$`m`, depending only on $`A`, makes every $`\operatorname{supSeminorm}(K, f)^m` the norm of a scalar
+in $`K`. Consequently the same exponent permits normalizing every element of positive supremum
+seminorm: some unit scalar multiple of $`f^m` has supremum seminorm one.
 
 For a domain, finite Noether normalization bounds the degrees of all minimal polynomials
 by the number of module generators. The minimal-polynomial formula for the supremum
@@ -30,7 +32,7 @@ the exponents of its finitely many minimal-prime quotients works simultaneously.
 
 ## References
 
-* [Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*][bosch-guntzer-remmert], §6.2.1.
+* {cite "bosch-guntzer-remmert"}[Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_], §6.2.1.
 -/
 
 public section

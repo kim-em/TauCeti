@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Module.Injective.SelfInjective
 public import Mathlib.RingTheory.Artinian.Module
 
+set_option doc.verso true
+
 /-!
 # Noetherian self-injective commutative rings are artinian
 
@@ -16,16 +18,17 @@ annihilator. Consequently, when the ring is noetherian, annihilation reverses an
 the order on all ideals. The ascending chain condition therefore gives the descending
 chain condition.
 
-Combined with `TauCeti.IsLocalRing.finite_of_isArtinianRing` in
-`TauCeti.RingTheory.Artinian.Cardinality`, this shows that a noetherian self-injective
-commutative local ring with finite residue field is finite.
+Combined with
+{name (scope := "TauCeti.RingTheory.Artinian.Cardinality")}`TauCeti.IsLocalRing.finite_of_isArtinianRing`
+in {module -checked}`TauCeti.RingTheory.Artinian.Cardinality`, this shows that a noetherian
+self-injective commutative local ring with finite residue field is finite.
 
-The double-annihilator theorem in `TauCeti.Algebra.Module.Injective.SelfInjective` uses the
+The double-annihilator theorem in {module}`TauCeti.Algebra.Module.Injective.SelfInjective` uses the
 Ikeda--Nakayama annihilator criterion for self-injective rings.
 
 ## References
 
-* T. Y. Lam, *Lectures on Modules and Rings*, Graduate Texts in Mathematics 189,
+* T. Y. Lam, _Lectures on Modules and Rings_, Graduate Texts in Mathematics 189,
   Springer (1999), §15, especially Theorem 15.1, for the quasi-Frobenius theorem and
   its double-annihilator argument.
 -/

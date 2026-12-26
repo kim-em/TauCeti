@@ -9,52 +9,57 @@ public import Mathlib.RepresentationTheory.Rep.Res
 public import TauCeti.GroupTheory.Perm.WreathProduct.Monomial
 public import TauCeti.LinearAlgebra.PiTensorProduct.SlotSum
 public import TauCeti.RepresentationTheory.Symmetric.TensorAction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor induction of representations
 
-Let a group `D` act linearly on an `R`-module `M`, and let `ι` be an index type. The permutation
-wreath product `(ι → D) ⋊ Equiv.Perm ι` acts on the indexed tensor power `⨂[R] i : ι, M`: its
-base coordinate at `i` acts on the `i`-th tensor factor, and its top permutation reindexes the
-factors. On pure tensors the action is
+Let a group $`D` act linearly on an $`R`-module $`M`, and let $`\iota` be an index type. The
+permutation wreath product $`(\iota \to D) \rtimes \operatorname{Perm}(\iota)` acts on the indexed
+tensor power $`\bigotimes[R] i : \iota, M`: its base coordinate at $`i` acts on the $`i`-th tensor
+factor, and its top permutation reindexes the factors. On pure tensors the action is
 
-```text
+```
 (a, σ) • (⨂ₜ i, m i) = ⨂ₜ i, a i • m (σ⁻¹ i).
 ```
 
-This construction is functorial in the `D`-representation. Composing it with the monomial
-homomorphism attached to a transversal of `U ≤ G` gives tensor induction from `U` to `G`.
-The underlying representations and intertwining maps work over every commutative semiring. The
-bundled `Rep` functors use a commutative ring, because the empty indexed tensor product need not be
-an additive group over a semiring. Characteristic two is needed only later, when tensor induction
-is applied to the sign-free Evens norm.
+This construction is functorial in the $`D`-representation. Composing it with the monomial
+homomorphism attached to a transversal of $`U \le G` gives tensor induction from $`U` to $`G`. The
+underlying representations and intertwining maps work over every commutative semiring. The bundled
+{name}`Rep` functors use a commutative ring, because the empty indexed tensor product need not be an
+additive group over a semiring. Characteristic two is needed only later, when tensor induction is
+applied to the sign-free Evens norm.
 
-An endomorphism of `M` commuting with `D`, applied in one tensor factor at a time and summed (the
-slot sum of `TauCeti.PiTensorProduct.slotSum`), commutes with the wreath-product action, because
-the slot sum does not depend on how the factors are indexed. Likewise a grading of `M` preserved
-by `D` gives a total-degree grading of the tensor power preserved by the wreath product. These are
-the differential and the grading of the tensor induction of a complex.
+An endomorphism of $`M` commuting with $`D`, applied in one tensor factor at a time and summed (the
+slot sum of {name}`TauCeti.PiTensorProduct.slotSum`), commutes with the wreath-product action,
+because the slot sum does not depend on how the factors are indexed. Likewise a grading of $`M`
+preserved by $`D` gives a total-degree grading of the tensor power preserved by the wreath product.
+These are the differential and the grading of the tensor induction of a complex.
 
 ## Main definitions
 
-* `Representation.wreathTensor`: the wreath-product representation on an indexed tensor power.
-* `Rep.wreathTensorFunctor`: its functorial form on representation categories.
-* `Subgroup.tensorInducedRepresentation`: tensor induction along a chosen transversal.
-* `Subgroup.tensorInductionFunctor`: tensor induction along a subgroup with a chosen transversal.
-* `Representation.IntertwiningMap.tensorInducedSlotSum`: the slot sum of an intertwining
+* {forward}`Representation.wreathTensor`: the wreath-product representation on an indexed tensor
+  power.
+* {forward}`Rep.wreathTensorFunctor`: its functorial form on representation categories.
+* {forward}`Subgroup.tensorInducedRepresentation`: tensor induction along a chosen transversal.
+* {forward}`Subgroup.tensorInductionFunctor`: tensor induction along a subgroup with a chosen
+  transversal.
+* {forward}`Representation.IntertwiningMap.tensorInducedSlotSum`: the slot sum of an intertwining
   endomorphism, as an intertwining endomorphism of tensor induction.
 
 ## Main results
 
-* `Representation.slotSum_comp_wreathTensor`: the slot sum of an endomorphism commuting with the
-  action commutes with the wreath-product action.
-* `Representation.isHomogeneous_wreathTensor`: the wreath-product action preserves the total
-  degree of a tensor power of a graded module whose grading the action preserves.
+* {forward}`Representation.slotSum_comp_wreathTensor`: the slot sum of an endomorphism commuting
+  with the action commutes with the wreath-product action.
+* {forward}`Representation.isHomogeneous_wreathTensor`: the wreath-product action preserves the
+  total degree of a tensor power of a graded module whose grading the action preserves.
 
 ## References
 
 * L. Evens, "A generalization of the transfer map in the cohomology of groups",
-  *Transactions of the American Mathematical Society* 108 (1963), §§2–5.
+  _Transactions of the American Mathematical Society_ 108 (1963), §§2–5.
 -/
 
 public section
@@ -96,7 +101,7 @@ theorem wreathTensor_apply_tprod (ρ : Representation R D M) (ι : Type x)
 /-- The base subgroup of the wreath product acts independently in each tensor factor.
 
 This derived normal form is an explicit rewrite lemma rather than a simp lemma, since
-`wreathTensor_apply_tprod` already simplifies its left-hand side. -/
+{name}`wreathTensor_apply_tprod` already simplifies its left-hand side. -/
 theorem wreathTensor_inl_apply_tprod (ρ : Representation R D M) (ι : Type x)
     (a : ι → D) (m : ι → M) :
     ρ.wreathTensor ι (SemidirectProduct.inl a) (PiTensorProduct.tprod R m) =
@@ -107,7 +112,7 @@ theorem wreathTensor_inl_apply_tprod (ρ : Representation R D M) (ι : Type x)
 /-- The top symmetric subgroup of the wreath product acts by reindexing tensor factors.
 
 This derived normal form is an explicit rewrite lemma rather than a simp lemma, since
-`wreathTensor_apply_tprod` already proves it by simplification. -/
+{name}`wreathTensor_apply_tprod` already proves it by simplification. -/
 theorem wreathTensor_inr_apply_tprod (ρ : Representation R D M) (ι : Type x)
     (σ : Equiv.Perm ι) (m : ι → M) :
     ρ.wreathTensor ι (SemidirectProduct.inr σ) (PiTensorProduct.tprod R m) =
@@ -122,7 +127,7 @@ theorem wreathTensor_apply (ρ : Representation R D M) (ι : Type x)
       (PiTensorProduct.reindex R (fun _ : ι ↦ M) a.right).toLinearMap :=
   (rfl)
 
-/-- The slot sum of an endomorphism commuting with the action of `D` commutes with the
+/-- The slot sum of an endomorphism commuting with the action of {lean}`D` commutes with the
 wreath-product action: it commutes with the base coordinates factor by factor, and the slot sum
 does not depend on how the tensor factors are indexed. -/
 theorem slotSum_comp_wreathTensor {ι : Type x} [Fintype ι] [DecidableEq ι]
@@ -135,8 +140,8 @@ theorem slotSum_comp_wreathTensor {ι : Type x} [Fintype ι] [DecidableEq ι]
     TauCeti.PiTensorProduct.slotSum_comp_reindex (fun _ : ι ↦ f) a.right,
     LinearMap.comp_assoc]
 
-/-- If every element of `D` acts by a map preserving the degrees of a grading of `M`, then the
-wreath-product action preserves the total degree of the tensor power. -/
+/-- If every element of {lean}`D` acts by a map preserving the degrees of a grading of {lean}`M`,
+then the wreath-product action preserves the total degree of the tensor power. -/
 theorem isHomogeneous_wreathTensor {ι : Type x} [Fintype ι] {A : Type*} [AddCommMonoid A]
     {ℳ : A → Submodule R M} (ρ : Representation R D M)
     (hρ : ∀ g, LinearMap.IsHomogeneous (ρ g) ℳ ℳ 0) (a : TauCeti.WreathProduct D ι) :
@@ -275,8 +280,8 @@ theorem tensorInducedRepresentation_apply (U : Subgroup G) (s : U.LeftTransversa
     U.tensorInducedRepresentation s ρ g z =
       ρ.wreathTensor (G ⧸ U) (U.monomialHom s g) z := (rfl)
 
-/-- The action of tensor induction on a pure tensor. The factor at the coset `x` is acted on by
-the transversal word at `x`, while the tensor coordinates are translated by `g⁻¹`. -/
+/-- The action of tensor induction on a pure tensor. The factor at the coset $`x` is acted on by
+the transversal word at $`x`, while the tensor coordinates are translated by $`g^{-1}`. -/
 @[simp]
 theorem tensorInducedRepresentation_apply_tprod (U : Subgroup G) (s : U.LeftTransversal)
     {M : Type w} [AddCommMonoid M] [Module R M] (ρ : Representation R U M)
@@ -291,8 +296,8 @@ theorem tensorInducedRepresentation_apply_tprod (U : Subgroup G) (s : U.LeftTran
   rw [← Equiv.Perm.coe_inv, Subgroup.monomialHom_right_inv]
 
 /-- Tensor induction preserves equivariant pairings: the factorwise pairing
-`PiTensorProduct.map₂` of a `U`-equivariant bilinear map is equivariant for the tensor-induced
-actions of `G`. -/
+{name}`PiTensorProduct.map₂` of a {lean}`U`-equivariant bilinear map is equivariant for the
+tensor-induced actions of {lean}`G`. -/
 theorem map₂_tensorInducedRepresentation (U : Subgroup G) (s : U.LeftTransversal)
     {M : Type w} {N : Type x} {P : Type y} [AddCommMonoid M] [Module R M] [AddCommMonoid N]
     [Module R N] [AddCommMonoid P] [Module R P] {ρ : Representation R U M}
@@ -315,7 +320,7 @@ end
 
 variable [CommRing R] [Group G]
 
-/-- **Tensor induction from a subgroup**: tensor the representation over the left cosets and
+/-- *Tensor induction from a subgroup*: tensor the representation over the left cosets and
 restrict the resulting wreath-product representation along the monomial homomorphism associated
 to a chosen transversal. -/
 @[expose] noncomputable def tensorInductionFunctor (U : Subgroup G) (s : U.LeftTransversal) :

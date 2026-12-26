@@ -14,38 +14,47 @@ public import TauCeti.RepresentationTheory.Semisimple.TraceForm
 import Mathlib.Algebra.Polynomial.Eval.Coeff
 import TauCeti.RepresentationTheory.AsAlgebraHom
 import TauCeti.RepresentationTheory.GroupAlgebra.Ultrametric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relations and annihilating polynomials at uniform limits of traces
 
-Let `O` be a commutative semiring mapping into the closed unit ball of an ultrametric normed
-commutative ring `K`, and let `G` be a monoid. Uniform convergence on `G` of linear combinations of
-traces of matrix representations `ρ η i` to a scalar multiple of the trace of `r` extends uniformly
-to `MonoidAlgebra O G` (`eventually_trace_sub_sum_mem_closedBall`).
+Let $`O` be a commutative semiring mapping into the closed unit ball of an ultrametric normed
+commutative ring $`K`, and let $`G` be a monoid. Uniform convergence on $`G` of linear combinations
+of traces of matrix representations $`\rho \eta i` to a scalar multiple of the trace of $`r` extends
+uniformly to {name}`MonoidAlgebra` $`O` $`G`
+({forward (full := TauCeti.RepresentationTheory.eventually_trace_sub_sum_mem_closedBall)}`eventually_trace_sub_sum_mem_closedBall`).
 
-When `r` has nondegenerate trace pairing on `Submodule.span K (Set.range r)` (in particular for any
-semisimple matrix representation over a characteristic-zero field via
-`TauCeti.RepresentationTheory.Semisimple.TraceForm` and
-`Matrix.eq_zero_of_mem_span_of_forall_trace_mul_eq_zero`), `K`-linear relations among the images of
-elements of `MonoidAlgebra O G` in each `ρ θ i`, with coefficients whose weighted traces converge
-uniformly and whose limit combination yields a `θ`-independent matrix `M` in `r`, force `M = 0`
-(`matrix_eq_zero_of_trace_limit_relation`). Directly from pointwise trace convergence (with no
-coefficient ring, norm, or ultrametric assumption), annihilating polynomials of bounded degree pass
-to pointwise trace limits (`aeval_eq_zero_of_trace_limit`,
-`aeval_eq_zero_of_trace_limit_semisimple`).
+When $`r` has nondegenerate trace pairing on {name}`Submodule.span` $`K` ({name}`Set.range` $`r`)
+(in particular for any semisimple matrix representation over a characteristic-zero field via
+{module}`TauCeti.RepresentationTheory.Semisimple.TraceForm` and
+{name}`Matrix.eq_zero_of_mem_span_of_forall_trace_mul_eq_zero`), $`K`-linear relations among the
+images of elements of {name}`MonoidAlgebra` $`O` $`G` in each $`\rho \theta i`, with coefficients
+whose weighted traces converge uniformly and whose limit combination yields a $`\theta`-independent
+matrix $`M` in $`r`, force $`M = 0`
+({forward (full := TauCeti.RepresentationTheory.matrix_eq_zero_of_trace_limit_relation)}`matrix_eq_zero_of_trace_limit_relation`).
+Directly from pointwise trace convergence (with no coefficient ring, norm, or ultrametric
+assumption), annihilating polynomials of bounded degree pass to pointwise trace limits
+({forward (full := TauCeti.RepresentationTheory.aeval_eq_zero_of_trace_limit)}`aeval_eq_zero_of_trace_limit`,
+{forward (full := TauCeti.RepresentationTheory.aeval_eq_zero_of_trace_limit_semisimple)}`aeval_eq_zero_of_trace_limit_semisimple`).
 
 ## References
 
-* L. Berger, *Limites de représentations cristallines*, Compositio Math. 140 (2004), 1473–1498;
-  T. Liu, *Torsion p-adic Galois representations and a conjecture of Fontaine*, Ann. Sci. ENS 40
-  (2007), 633–674; P. Wake and C. Wang-Erickson, *Deformation conditions for pseudorepresentations*,
+* L. Berger, _Limites de représentations cristallines_, Compositio Math. 140 (2004), 1473–1498;
+  T. Liu, _Torsion p-adic Galois representations and a conjecture of Fontaine_, Ann. Sci. ENS 40
+  (2007), 633–674; P. Wake and C. Wang-Erickson, _Deformation conditions for pseudorepresentations_,
   Forum Math. Sigma 7 (2019).
-* Adapted and generalized from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-  `72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC),
-  `src/Lib/PadicHodge/Limit/TraceLimit.lean`
-  (`New.GaloisRep.eventually_trace_sub_sum_mem_closedBall`,
-  `New.GaloisRep.matrix_eq_zero_of_relation_of_limit`,
-  `New.GaloisRep.IsTraceLimit.eq_zero_of_relation`).
+* Adapted and generalized from grh-lean (https://github.com/lsernau/grh-lean at commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+  PBC), [src/Lib/PadicHodge/Limit/TraceLimit.lean][TraceLimit] (the source's version of
+  {forward}`TauCeti.RepresentationTheory.eventually_trace_sub_sum_mem_closedBall`, the source's
+  version of {forward}`TauCeti.RepresentationTheory.matrix_eq_zero_of_trace_limit_relation`, the
+  source's vanishing lemma for relations among trace limits).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[TraceLimit]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Limit/TraceLimit.lean
 -/
 
 public section
@@ -59,8 +68,9 @@ variable {O K G I m : Type*} [CommSemiring O] [NormedCommRing K] [IsUltrametricD
   {F : Filter I} {r : G →* Matrix m m K}
   {ρ : (η : I) → (i : ι η) → G →* Matrix (n η i) (n η i) K} {a : (η : I) → ι η → K}
 
-/-- Uniform convergence of linear combinations of traces on `G` extends uniformly to
-`MonoidAlgebra O G`, provided `algebraMap O K` lands in the closed unit ball of `K`. -/
+/-- Uniform convergence of linear combinations of traces on {lean}`G` extends uniformly to
+{lean}`MonoidAlgebra O G`, provided {lean}`algebraMap O K` lands in the closed unit ball of
+{lean}`K`. -/
 theorem eventually_trace_sub_sum_mem_closedBall
     (hO : ∀ c : O, ‖algebraMap O K c‖ ≤ 1) {b : K}
     (h_conv : TendstoUniformly (fun η g ↦ ∑ i : ι η, a η i * (ρ η i g).trace)
@@ -89,10 +99,12 @@ theorem eventually_trace_sub_sum_mem_closedBall
         (hη g).le)
   simpa [D, hact] using hbound
 
-/-- If `∑ l ∈ S, c l θ i • ρ θ i (y θ l) = 0` in every approximating representation, the
-`a · c`-weighted traces `∑ i, a θ i * c l θ i * tr (ρ θ i ·)` converge uniformly to `b l • tr r`,
-and `∑ l ∈ S, b l • r (y θ l) = M` is independent of `θ`, then `M = 0`, provided `r` has
-nondegenerate trace pairing on the `K`-span of its image. -/
+/-- If $`\sum_{l \in S} c(l, \theta, i) \cdot \rho(\theta, i)(y(\theta, l)) = 0` in every
+approximating representation, the $`a \cdot c`-weighted traces
+$`\sum_i a(\theta, i) \cdot c(l, \theta, i) \cdot \operatorname{tr}(\rho(\theta, i)(\cdot))`
+converge uniformly to $`b l \cdot tr r`, and $`\sum_{l \in S} b(l) \cdot r(y(\theta, l)) = M` is
+independent of $`\theta`, then $`M = 0`, provided {lean}`r` has nondegenerate trace pairing on the
+{lean}`K`-span of its image. -/
 theorem matrix_eq_zero_of_trace_limit_relation {α : Type*}
     (hO : ∀ c : O, ‖algebraMap O K c‖ ≤ 1) [F.NeBot]
     (hr_nondeg : ∀ M ∈ Submodule.span K (Set.range r), (∀ g : G, (M * r g).trace = 0) → M = 0)
@@ -130,11 +142,12 @@ theorem matrix_eq_zero_of_trace_limit_relation {α : Type*}
 
 end UltrametricTraceLimit
 
-/-- Annihilating polynomials of bounded degree pass to pointwise trace limits: if `Q θ i`
-annihilates `ρ θ i s` for all `θ` and `i`, all degrees are strictly below `N`, and for each `l < N`
-and `g : G` the traces weighted by `a η i * (Q η i).coeff l` converge to `P.coeff l * (r g).trace`,
-then `P` annihilates `r s`, provided `r` has nondegenerate trace pairing on the `K`-span of its
-image. -/
+/-- Annihilating polynomials of bounded degree pass to pointwise trace limits: if $`Q \theta i`
+annihilates $`\rho \theta i s` for all $`\theta` and $`i`, all degrees are strictly below {lean}`N`,
+and for each $`l < N` and $`g : G` the traces weighted by
+{lean}`fun η i l ↦ a η i * (Q η i).coeff l` converge to {lean}`fun l g ↦ P.coeff l * (r g).trace`,
+then {lean}`P` annihilates {lean}`r s`, provided {lean}`r` has nondegenerate trace pairing on the
+{lean}`K`-span of its image. -/
 theorem aeval_eq_zero_of_trace_limit {K G I m : Type*} [CommRing K] [TopologicalSpace K]
     [ContinuousAdd K] [T2Space K] [Monoid G] [Fintype m] [DecidableEq m]
     {ι : I → Type*} [∀ η, Fintype (ι η)]
@@ -178,10 +191,11 @@ theorem aeval_eq_zero_of_trace_limit {K G I m : Type*} [CommRing K] [Topological
     rw [h_rhs] at h_lim
     exact (tendsto_const_nhds_iff.mp (h_lim.congr h_lhs)).symm
 
-/-- Over a characteristic-zero topological field `K`, annihilating polynomials of bounded degree
-pass to pointwise trace limits for any semisimple matrix representation `r`: if `Q θ i` annihilates
-`ρ θ i s` with `deg (Q θ i) < N`, `deg P < N`, and for each `l < N` and `g : G` the traces weighted
-by `a η i * (Q η i).coeff l` converge to `P.coeff l * (r g).trace`, then `P` annihilates `r s`. -/
+/-- Over a characteristic-zero topological field {lean}`K`, annihilating polynomials of bounded
+degree pass to pointwise trace limits for any semisimple matrix representation {lean}`r`: if
+$`Q \theta i` annihilates $`\rho \theta i s` with $`\deg(Q(\theta, i)) < N`, $`\deg P < N`, and for
+each $`l < N` and $`g : G` the traces weighted by {lean}`fun η i l ↦ a η i * (Q η i).coeff l`
+converge to {lean}`fun l g ↦ P.coeff l * (r g).trace`, then {lean}`P` annihilates {lean}`r s`. -/
 theorem aeval_eq_zero_of_trace_limit_semisimple {K G I m : Type*} [Field K] [CharZero K]
     [TopologicalSpace K] [ContinuousAdd K] [T2Space K] [Monoid G] [Fintype m] [DecidableEq m]
     {ι : I → Type*} [∀ η, Fintype (ι η)]

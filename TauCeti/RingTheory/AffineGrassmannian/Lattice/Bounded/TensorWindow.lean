@@ -8,34 +8,38 @@ module
 public import TauCeti.RingTheory.AffineGrassmannian.Lattice.Bounded.BaseChange
 public import TauCeti.RingTheory.LaurentSeries.Module.CoefficientWindow
 public import TauCeti.RingTheory.Grassmannian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded lattices as stable kernels in a scalar-extended coefficient window
 
-Let `R` be a commutative ring, `A` a commutative `R`-algebra and `ι` a finite type. The
-Grassmannians of the loop Grassmannian charts are built over `R` from the native coefficient
-window `latticeQuotient R (ι → R) a b` of `R`-valued Laurent coefficients in degrees `[a,b)`,
-with its truncated multiplication by `X`. Their `A`-points are submodules of the scalar
-extension `A ⊗[R] latticeQuotient R (ι → R) a b`. The bounded lattices over `A` are described
-instead by submodules of the Laurent window `X ^ a A⟦X⟧^ι / X ^ b A⟦X⟧^ι`
-(`TauCeti.ProjectiveLattice.boundedEquiv`).
+Let $`R` be a commutative ring, $`A` a commutative $`R`-algebra and $`\iota` a finite type. The
+Grassmannians of the loop Grassmannian charts are built over $`R` from the native coefficient window
+$`\operatorname{latticeQuotient}(R, \iota \to R, a, b)` of $`R`-valued Laurent coefficients in
+degrees $`[a,b)`, with its truncated multiplication by $`X`. Their $`A`-points are submodules of the
+scalar extension $`A \otimes_{R} \operatorname{latticeQuotient}(R, \iota \to R, a, b)`. The bounded
+lattices over $`A` are described instead by submodules of the Laurent window
+$`X^{a} A[[X]]^{\iota} / X^{b} A[[X]]^{\iota}` ({name}`TauCeti.ProjectiveLattice.boundedEquiv`).
 
-This file compares the two. `TauCeti.LaurentSeries.piLatticeQuotientTensorEquiv` identifies the
-two windows by their coefficients. It turns the scalar extension of the truncated shift into
-multiplication by `X`, and scalar extension along `A → B` into the coefficientwise map of
-Laurent windows. Composing with `TauCeti.ProjectiveLattice.boundedEquiv`,
-`TauCeti.ProjectiveLattice.boundedTensorEquiv` identifies the lattices over `A` bounded by `N`
-with the submodules of `A ⊗[R] latticeQuotient R (ι → R) (-N) N` that the shift preserves and
-whose quotient is finite projective over `A`. This identification commutes with arbitrary base
-change of `A` (`TauCeti.ProjectiveLattice.boundedTensorEquiv_baseChange`). Raising the bound from
-`N` to `N + 1` takes the inverse image under the upper projection followed by the image under
-the lower inclusion of windows (`TauCeti.ProjectiveLattice.boundedTensorEquiv_succ`).
+This file compares the two. {forward}`TauCeti.LaurentSeries.piLatticeQuotientTensorEquiv` identifies
+the two windows by their coefficients. It turns the scalar extension of the truncated shift into
+multiplication by $`X`, and scalar extension along $`A \to B` into the coefficientwise map of
+Laurent windows. Composing with {name}`TauCeti.ProjectiveLattice.boundedEquiv`,
+{forward}`TauCeti.ProjectiveLattice.boundedTensorEquiv` identifies the lattices over $`A` bounded by
+$`N` with the submodules of $`A \otimes_{R} \operatorname{latticeQuotient}(R, \iota \to R, -N, N)`
+that the shift preserves and whose quotient is finite projective over $`A`. This identification
+commutes with arbitrary base change of $`A`
+({forward}`TauCeti.ProjectiveLattice.boundedTensorEquiv_baseChange`). Raising the bound from $`N` to
+$`N + 1` takes the inverse image under the upper projection followed by the image under the lower
+inclusion of windows ({forward}`TauCeti.ProjectiveLattice.boundedTensorEquiv_succ`).
 
 No flatness or reducedness is assumed; the test algebras may have nilpotents.
 
 ## References
 
-* X. Zhu, *An introduction to affine Grassmannians and the geometric Satake equivalence*, §1.1.
+* X. Zhu, _An introduction to affine Grassmannians and the geometric Satake equivalence_, §1.1.
 -/
 
 public section
@@ -53,10 +57,10 @@ variable {R : Type*} [CommRing R] {A : Type*} [CommRing A] [Algebra R A]
   {ι : Type*} [Finite ι] {a b : ℤ}
 
 variable (R A ι a b) in
-/-- The scalar extension of the native coefficient window of `ι → R` in degrees `[a,b)` is the
-Laurent window `X ^ a A⟦X⟧^ι / X ^ b A⟦X⟧^ι`: after extending the coefficients of the window
-(`TauCeti.HahnModule.latticeQuotientBaseChange`), both are identified with the coefficients in
-`[a,b)` of the coordinates. -/
+/-- The scalar extension of the native coefficient window of $`\iota \to R` in degrees $`[a,b)` is
+the Laurent window $`X^{a} A[[X]]^{\iota} / X^{b} A[[X]]^{\iota}`: after extending the coefficients
+of the window ({name}`TauCeti.HahnModule.latticeQuotientBaseChange`), both are identified with the
+coefficients in $`[a,b)` of the coordinates. -/
 def piLatticeQuotientTensorEquiv :
     A ⊗[R] HahnModule.latticeQuotient R (ι → R) a b ≃ₗ[A]
       (piLattice A ι a ⧸ (piLattice A ι b).comap (piLattice A ι a).subtype) :=
@@ -91,7 +95,7 @@ theorem piLatticeQuotientEquiv_piLatticeQuotientTensorEquiv_tmul (x : A)
     HahnModule.latticeQuotientEquiv_baseChange_tmul, TensorProduct.piScalarRightHom_tmul]
 
 /-- The comparison carries the scalar extension of the truncated shift to multiplication
-by `X`. -/
+by $`X`. -/
 @[simp]
 theorem piLatticeQuotientTensorEquiv_shift
     (y : A ⊗[R] HahnModule.latticeQuotient R (ι → R) a b) :
@@ -164,7 +168,7 @@ theorem piLatticeQuotientTensorEquiv_projection_symm_mk {b' : ℤ} (h : b ≤ b'
 
 variable {B : Type*} [CommRing B] [Algebra R B] [Algebra A B] [IsScalarTower R A B]
 
-/-- Scalar extension along `A → B` corresponds to the coefficientwise map of Laurent windows. -/
+/-- Scalar extension along $`A \to B` corresponds to the coefficientwise map of Laurent windows. -/
 @[simp]
 theorem piLatticeQuotientTensorEquiv_rTensor
     (y : A ⊗[R] HahnModule.latticeQuotient R (ι → R) a b) :
@@ -187,7 +191,7 @@ open TauCeti.LaurentSeries
 variable {R : Type*} [CommRing R] (A : Type u) [CommRing A] [Algebra R A]
   {ι : Type*} [Finite ι] {N : ℕ}
 
-/-- Transport of the `X`-stable submodules with finite projective quotient of the Laurent window
+/-- Transport of the $`X`-stable submodules with finite projective quotient of the Laurent window
 to the shift-stable submodules of the scalar-extended native window. -/
 private def stableTensorSubmoduleEquiv :
     {W : Submodule A (boundedLatticeQuotient A ι N) //
@@ -222,11 +226,12 @@ private def stableTensorSubmoduleEquiv :
   right_inv K := Subtype.ext (Submodule.comap_map_eq_of_injective (LinearEquiv.injective _) _)
 
 variable (R ι N) in
-/-- **Bounded lattices as stable kernels of a scalar-extended window.** The lattices over `A`
-bounded by `N` correspond to the submodules `K` of `A ⊗[R] latticeQuotient R (ι → R) (-N) N`
-that the scalar extension of the truncated shift preserves and whose quotient is finite
-projective over `A`. The kernel of `Λ` consists of the tensors whose Laurent jet lies in `Λ`
-(`TauCeti.ProjectiveLattice.mem_boundedTensorEquiv_apply_iff`). -/
+/-- *Bounded lattices as stable kernels of a scalar-extended window.* The lattices over {lean}`A`
+bounded by {lean}`N` correspond to the submodules $`K` of
+{lean}`A ⊗[R] latticeQuotient R (ι → R) (-N) N` that the scalar extension of the truncated shift
+preserves and whose quotient is finite projective over {lean}`A`. The kernel of $`\Lambda` consists
+of the tensors whose Laurent jet lies in $`\Lambda`
+({forward}`TauCeti.ProjectiveLattice.mem_boundedTensorEquiv_apply_iff`). -/
 def boundedTensorEquiv :
     {Λ : ProjectiveLattice A⟦X⟧ A⸨X⸩ (ι → A⸨X⸩) // Λ.IsBounded N} ≃
       {K : Submodule A (A ⊗[R] HahnModule.latticeQuotient R (ι → R) (-(N : ℤ)) N) //
@@ -245,8 +250,8 @@ theorem coe_boundedTensorEquiv_apply
         (piLatticeQuotientTensorEquiv R A ι (-(N : ℤ)) N).toLinearMap :=
   (rfl)
 
-/-- A tensor lies in the kernel of a bounded lattice `Λ` exactly when its Laurent jet lies in the
-image of `Λ`. -/
+/-- A tensor lies in the kernel of a bounded lattice {lean}`Λ` exactly when its Laurent jet lies in
+the image of {lean}`Λ`. -/
 @[simp]
 theorem mem_boundedTensorEquiv_apply_iff
     (Λ : {Λ : ProjectiveLattice A⟦X⟧ A⸨X⸩ (ι → A⸨X⸩) // Λ.IsBounded N})
@@ -257,7 +262,8 @@ theorem mem_boundedTensorEquiv_apply_iff
   rw [coe_boundedTensorEquiv_apply, Submodule.mem_comap, coe_boundedEquiv_apply,
     Submodule.restrictScalars_mem, LinearEquiv.coe_toLinearMap]
 
-/-- The class of a tensor representing `v` lies in the kernel of `Λ` exactly when `v ∈ Λ`. -/
+/-- The class of a tensor representing {lean}`v` lies in the kernel of {lean}`Λ` exactly when
+$`v \in \Lambda`. -/
 theorem symm_mk_mem_boundedTensorEquiv_apply_iff
     (Λ : {Λ : ProjectiveLattice A⟦X⟧ A⸨X⸩ (ι → A⸨X⸩) // Λ.IsBounded N})
     (v : piLattice A ι (-(N : ℤ))) :
@@ -266,8 +272,8 @@ theorem symm_mk_mem_boundedTensorEquiv_apply_iff
   rw [mem_boundedTensorEquiv_apply_iff, LinearEquiv.apply_symm_apply,
     mk_mem_jetSubmodule_iff (isBounded_iff.mp Λ.property).1, mem_toSubmodule]
 
-/-- The lattice of a stable kernel `K` consists of the vectors of `X ^ (-N) A⟦X⟧^ι` whose class
-corresponds to a tensor of `K`. -/
+/-- The lattice of a stable kernel {lean}`K` consists of the vectors of $`X^{-N} A[[X]]^{\iota}`
+whose class corresponds to a tensor of {lean}`K`. -/
 theorem mem_boundedTensorEquiv_symm_apply_iff
     (K : {K : Submodule A (A ⊗[R] HahnModule.latticeQuotient R (ι → R) (-(N : ℤ)) N) //
       Module.Finite A ((A ⊗[R] HahnModule.latticeQuotient R (ι → R) (-(N : ℤ)) N) ⧸ K) ∧
@@ -289,9 +295,9 @@ theorem mem_boundedTensorEquiv_symm_apply_iff
     exact (symm_mk_mem_boundedTensorEquiv_apply_iff A Λ ⟨v, hv⟩).mp h
 
 
-/-- **Raising the pole bound.** For a lattice bounded by `N`, its kernel at the bound `N + 1` is
-obtained from its kernel at `N` by taking the inverse image under the upper projection
-`[-N,N+1) → [-N,N)` and then the image under the lower inclusion `[-N,N+1) → [-N-1,N+1)`. -/
+/-- *Raising the pole bound.* For a lattice bounded by {lean}`N`, its kernel at the bound $`N + 1`
+is obtained from its kernel at {lean}`N` by taking the inverse image under the upper projection
+$`[-N,N+1) \to [-N,N)` and then the image under the lower inclusion $`[-N,N+1) \to [-N-1,N+1)`. -/
 theorem boundedTensorEquiv_succ
     (Λ : {Λ : ProjectiveLattice A⟦X⟧ A⸨X⸩ (ι → A⸨X⸩) // Λ.IsBounded N}) :
     (boundedTensorEquiv R A ι (N + 1) ⟨Λ.val, Λ.property.mono N.le_succ⟩).val =
@@ -342,8 +348,8 @@ attribute [local instance] instAlgebraPowerSeries instAlgebraLaurentSeries
   instIsScalarTowerPowerSeriesLaurentSeries
   instIsLocalizationPowerSeriesAlgebraMapSubmonoidPowersXLaurentSeries
 
-/-- **Naturality of the stable kernels.** The kernel of the base change of a bounded lattice
-along `A → B` is the kernel of the scalar extension of the quotient of its kernel over `A`. -/
+/-- *Naturality of the stable kernels.* The kernel of the base change of a bounded lattice along
+$`A \to B` is the kernel of the scalar extension of the quotient of its kernel over {lean}`A`. -/
 theorem boundedTensorEquiv_baseChange
     (Λ : {Λ : ProjectiveLattice A⟦X⟧ A⸨X⸩ (ι → A⸨X⸩) // Λ.IsBounded N}) :
     (boundedTensorEquiv R B ι N
@@ -369,8 +375,8 @@ theorem boundedTensorEquiv_baseChange
   rw [himage]
 
 /-- Raising the pole bound commutes with base change: the scalar extension of the kernel of a
-lattice at the bound `N + 1` is obtained from the scalar extension of its kernel at `N` by the
-inverse image under the upper projection and the image under the lower inclusion of windows. -/
+lattice at the bound $`N + 1` is obtained from the scalar extension of its kernel at {lean}`N` by
+the inverse image under the upper projection and the image under the lower inclusion of windows. -/
 theorem ker_baseChangeMkQ_boundedTensorEquiv_succ
     (Λ : {Λ : ProjectiveLattice A⟦X⟧ A⸨X⸩ (ι → A⸨X⸩) // Λ.IsBounded N}) :
     (Module.Grassmannian.baseChangeMkQ B

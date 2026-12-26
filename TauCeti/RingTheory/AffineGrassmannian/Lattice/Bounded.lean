@@ -11,60 +11,70 @@ public import TauCeti.RingTheory.AffineGrassmannian.Lattice.Cartan
 public import TauCeti.RingTheory.LaurentSeries.Basic
 public import TauCeti.RingTheory.LaurentSeries.Lattice
 public import TauCeti.RingTheory.PowerSeries.TorsionQuotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lattices of bounded pole order
 
-Let `R` be a commutative ring and `ι` a finite type. The `R`-points of the loop Grassmannian of
-`GL_ι` are the finite projective lattices `Λ ⊆ R⸨X⸩^ι` over `R⟦X⟧`
-(`TauCeti.ProjectiveLattice R⟦X⟧ R⸨X⸩ (ι → R⸨X⸩)`). Such a lattice is *bounded by* `N`
-(`TauCeti.ProjectiveLattice.IsBounded`) when
+Let $`R` be a commutative ring and $`\iota` a finite type. The $`R`-points of the loop Grassmannian
+of $`\operatorname{GL}_{\iota}` are the finite projective lattices
+$`\Lambda \subseteq R(\!(X)\!)^{\iota}` over $`R[\![X]\!]`
+($`\operatorname{ProjectiveLattice}(R[\![X]\!], R(\!(X)\!), \iota \to R(\!(X)\!))`). Such a lattice
+is _bounded by_ $`N` ({forward}`TauCeti.ProjectiveLattice.IsBounded`) when
 
-`X ^ N R⟦X⟧^ι ⊆ Λ ⊆ X ^ (-N) R⟦X⟧^ι`,
+$`X^{N} R[\![X]\!]^{\iota} \subseteq \Lambda \subseteq X^{-N} R[\![X]\!]^{\iota}`,
 
-where `X ^ a R⟦X⟧^ι` (`TauCeti.LaurentSeries.piLattice`) is the lattice `TauCeti.diagonalLattice`
-of the constant cocharacter `a`.
-The bounded lattices are the points of the chart of pole order `N` of the loop Grassmannian.
-This file identifies them with linear-algebra data on the finite free `R`-module
+where $`X^{a} R[\![X]\!]^{\iota}` ({forward}`TauCeti.LaurentSeries.piLattice`) is the lattice
+{name}`TauCeti.diagonalLattice` of the constant cocharacter $`a`. The bounded lattices are the
+points of the chart of pole order $`N` of the loop Grassmannian. This file identifies them with
+linear-algebra data on the finite free $`R`-module
 
-`M_N = X ^ (-N) R⟦X⟧^ι / X ^ N R⟦X⟧^ι` (`TauCeti.LaurentSeries.boundedLatticeQuotient`),
+$`M_N = X^{-N} R[\![X]\!]^{\iota} / X^{N} R[\![X]\!]^{\iota}`
+({forward}`TauCeti.LaurentSeries.boundedLatticeQuotient`),
 
-whose coordinates are the Laurent coefficients at the exponents `-N ≤ n < N`
-(`TauCeti.LaurentSeries.piLatticeQuotientEquiv`, built from
-`TauCeti.LaurentSeries.latticeQuotientEquiv`), so that it is free of rank `2 N · #ι`.
+whose coordinates are the Laurent coefficients at the exponents $`-N \le n < N`
+({forward}`TauCeti.LaurentSeries.piLatticeQuotientEquiv`, built from
+{name}`TauCeti.LaurentSeries.latticeQuotientEquiv`), so that it is free of rank $`2N \cdot \#\iota`.
 
-`TauCeti.ProjectiveLattice.boundedEquiv` is a bijection between the lattices bounded by `N` and
-the `R`-submodules `W ⊆ M_N` that multiplication by `X` preserves and whose quotient `M_N ⧸ W` is
-finite projective over `R`: it sends `Λ` to its image `Λ / X ^ N R⟦X⟧^ι`. The coefficient ring is
-arbitrary; nonreduced rings are allowed. The content is that the finite projectivity of `Λ` over
-`R⟦X⟧` corresponds exactly to the finite projectivity of `M_N ⧸ W ≅ X ^ (-N) R⟦X⟧^ι / Λ` over `R`,
-which is `TauCeti.PowerSeries.projective_of_projective_quotient` and
-`TauCeti.PowerSeries.flat_quotient_of_flat`.
+{forward}`TauCeti.ProjectiveLattice.boundedEquiv` is a bijection between the lattices bounded by
+$`N` and the $`R`-submodules $`W \subseteq M_N` that multiplication by $`X` preserves and whose
+quotient $`M_N / W` is finite projective over $`R`: it sends $`\Lambda` to its image
+$`\Lambda / X^{N} R[\![X]\!]^{\iota}`. The coefficient ring is arbitrary; nonreduced rings are
+allowed. The content is that the finite projectivity of $`\Lambda` over $`R[\![X]\!]` corresponds
+exactly to the finite projectivity of $`M_N / W \cong X^{-N} R[\![X]\!]^{\iota} / \Lambda` over
+$`R`, which is {name}`TauCeti.PowerSeries.projective_of_projective_quotient` and
+{name}`TauCeti.PowerSeries.flat_quotient_of_flat`.
 
-Every lattice is bounded by some `N` (`TauCeti.ProjectiveLattice.exists_isBounded`), and the
-standard lattice is the only lattice bounded by `0`
-(`TauCeti.ProjectiveLattice.isBounded_zero_iff`).
+Every lattice is bounded by some $`N` ({forward}`TauCeti.ProjectiveLattice.exists_isBounded`), and
+the standard lattice is the only lattice bounded by $`0`
+({forward}`TauCeti.ProjectiveLattice.isBounded_zero_iff`).
 
-This file uses the `R⟦X⟧`-algebra structure of `R⸨X⸩` from Mathlib, the one making `R⸨X⸩` the
-localization of `R⟦X⟧` at the powers of `X`, and the coefficientwise action of `R` on `R⸨X⸩`, which
-form a scalar tower `R → R⟦X⟧ → R⸨X⸩` by an instance of `TauCeti.RingTheory.LaurentSeries.Basic`.
+This file uses the $`R[\![X]\!]`-algebra structure of $`R(\!(X)\!)` from Mathlib, the one making
+$`R(\!(X)\!)` the localization of $`R[\![X]\!]` at the powers of $`X`, and the coefficientwise
+action of $`R` on $`R(\!(X)\!)`, which form a scalar tower $`R \to R[\![X]\!] \to R(\!(X)\!)` by an
+instance of {module}`TauCeti.RingTheory.LaurentSeries.Basic`.
 
 ## Main declarations
 
-* `TauCeti.LaurentSeries.piLattice R ι a`: the lattice `X ^ a R⟦X⟧^ι`.
-* `TauCeti.ProjectiveLattice.IsBounded N Λ`: `X ^ N R⟦X⟧^ι ⊆ Λ ⊆ X ^ (-N) R⟦X⟧^ι`.
-* `TauCeti.LaurentSeries.boundedLatticeQuotient R ι N`: the `R⟦X⟧`-module `M_N`.
-* `TauCeti.LaurentSeries.piLatticeQuotientEquiv`: coefficients of coordinate jets on `[a,b)`.
-* `TauCeti.ProjectiveLattice.boundedEquiv`: lattices bounded by `N` correspond to the
-  `X`-stable `R`-submodules of `M_N` with finite projective quotient.
-* `TauCeti.LaurentSeries.fg_and_projective_iff_projective_quotient`: a submodule
-  between `X ^ N R⟦X⟧^ι` and `X ^ (-N) R⟦X⟧^ι` is finite projective over `R⟦X⟧` exactly when its
-  cokernel in `M_N` is projective over `R` (its finiteness is automatic).
-* `TauCeti.ProjectiveLattice.exists_isBounded`: every lattice is bounded by some `N`.
+* {forward}`TauCeti.LaurentSeries.piLattice` R ι a: the lattice $`X^{a} R[\![X]\!]^{\iota}`.
+* {forward}`TauCeti.ProjectiveLattice.IsBounded` N Λ:
+  $`X^{N} R[\![X]\!]^{\iota} \subseteq \Lambda \subseteq X^{-N} R[\![X]\!]^{\iota}`.
+* {forward}`TauCeti.LaurentSeries.boundedLatticeQuotient` R ι N: the $`R[\![X]\!]`-module $`M_N`.
+* {forward}`TauCeti.LaurentSeries.piLatticeQuotientEquiv`: coefficients of coordinate jets on
+  $`[a,b)`.
+* {forward}`TauCeti.ProjectiveLattice.boundedEquiv`: lattices bounded by $`N` correspond to the
+  $`X`-stable $`R`-submodules of $`M_N` with finite projective quotient.
+* {forward}`TauCeti.LaurentSeries.fg_and_projective_iff_projective_quotient`: a submodule between
+  $`X^{N} R[\![X]\!]^{\iota}` and $`X^{-N} R[\![X]\!]^{\iota}` is finite projective over
+  $`R[\![X]\!]` exactly when its cokernel in $`M_N` is projective over $`R` (its finiteness is
+  automatic).
+* {forward}`TauCeti.ProjectiveLattice.exists_isBounded`: every lattice is bounded by some $`N`.
 
 ## References
 
-* X. Zhu, *An introduction to affine Grassmannians and the geometric Satake equivalence*,
+* X. Zhu, _An introduction to affine Grassmannians and the geometric Satake equivalence_,
   §1.1.
 -/
 
@@ -80,16 +90,16 @@ variable {R : Type*} [CommRing R]
 variable (ι : Type*)
 
 variable (R) in
-/-- The lattice `X ^ a R⟦X⟧^ι ⊆ R⸨X⸩^ι` of the vectors whose coordinates have vanishing
-coefficients below `a`: the lattice `TauCeti.diagonalLattice` of the constant cocharacter `a`,
-evaluated at the unit `X`. -/
+/-- The lattice $`X^{a} R[\![X]\!]^{\iota} \subseteq R(\!(X)\!)^{\iota}` of the vectors whose
+coordinates have vanishing coefficients below {lean}`a`: the lattice {name}`TauCeti.diagonalLattice`
+of the constant cocharacter {lean}`a`, evaluated at the unit $`X`. -/
 noncomputable abbrev piLattice (a : ℤ) : Submodule R⟦X⟧ (ι → R⸨X⸩) :=
   diagonalLattice (fun _ : ι ↦ a) (IsLocalization.Away.algebraMap_isUnit (PowerSeries.X : R⟦X⟧))
 
 variable {ι}
 
-/-- Membership in `X ^ a R⟦X⟧^ι`, the lattice of the constant cocharacter `a`: every coordinate has
-vanishing coefficients below `a`. -/
+/-- Membership in $`X^{a} R[\![X]\!]^{\iota}`, the lattice of the constant cocharacter {lean}`a`:
+every coordinate has vanishing coefficients below {lean}`a`. -/
 theorem mem_piLattice_iff {a : ℤ} {v : ι → R⸨X⸩} :
     v ∈ piLattice R ι a ↔
       ∀ i, v i ∈ TauCeti.LaurentSeries.lattice R R a := by
@@ -103,23 +113,24 @@ namespace TauCeti.LaurentSeries
 
 variable {R : Type*} [CommRing R] {ι : Type*}
 
-/-- The lattices `X ^ a R⟦X⟧^ι` decrease in `a`. -/
+/-- The lattices $`X^{a} R[\![X]\!]^{\iota}` decrease in {lean}`a`. -/
 theorem piLattice_antitone :
     Antitone fun a : ℤ ↦ piLattice R ι a :=
   fun _ _ hab _ hv ↦ mem_piLattice_iff.mpr fun i ↦
     lattice_antitone hab (mem_piLattice_iff.mp hv i)
 
 variable (R ι) in
-/-- The finite-jet module `M_N = X ^ (-N) R⟦X⟧^ι / X ^ N R⟦X⟧^ι` over `R⟦X⟧`. As an `R`-module its
-coordinates are the Laurent coefficients at the exponents `-N ≤ n < N`
-(`TauCeti.LaurentSeries.piLatticeQuotientEquiv`); for finite `ι` it is free of rank
-`2 N · #ι`. -/
+/-- The finite-jet module $`M_N = X^{-N} R[\![X]\!]^{\iota} / X^{N} R[\![X]\!]^{\iota}` over
+{lean}`R⟦X⟧`. As an {lean}`R`-module its coordinates are the Laurent coefficients at the exponents
+$`-N \le n < N` ({forward}`TauCeti.LaurentSeries.piLatticeQuotientEquiv`); for finite {lean}`ι` it
+is free of rank $`2N \cdot \#\iota`. -/
 abbrev boundedLatticeQuotient (N : ℕ) :=
   piLattice R ι (-N : ℤ) ⧸
     (piLattice R ι (N : ℤ)).comap
       (piLattice R ι (-N : ℤ)).subtype
 
-/-- A coordinate of a vector of `X ^ a R⟦X⟧^ι`, as an element of `X ^ a R⟦X⟧`. -/
+/-- A coordinate of a vector of $`X^{a} R[\![X]\!]^{\iota}`, as an element of $`X^{a} R[\![X]\!]`.
+-/
 private noncomputable def latticeCoord (a : ℤ) (i : ι) :
     piLattice R ι a →ₗ[R] lattice R R a :=
   (LinearMap.proj i ∘ₗ
@@ -131,7 +142,8 @@ private theorem coe_latticeCoord (a : ℤ) (i : ι)
     (latticeCoord a i v : R⸨X⸩) = (v : ι → R⸨X⸩) i :=
   rfl
 
-/-- The coefficients at `a ≤ n < b` of the coordinates of a vector of `X ^ a R⟦X⟧^ι`. -/
+/-- The coefficients at $`a \le n < b` of the coordinates of a vector of
+$`X^{a} R[\![X]\!]^{\iota}`. -/
 private noncomputable def latticeCoeff (a b : ℤ) :
     piLattice R ι a →ₗ[R]
       (ι → Finset.Ico a b → R) :=
@@ -166,8 +178,8 @@ private theorem latticeCoeff_surjective (a b : ℤ) :
   simpa [latticeCoeff_apply, latticeQuotientEquiv_mk] using hi
 
 variable (R ι) in
-/-- For arbitrary coordinate types, the coefficients of a jet on `[a,b)` are its coordinates
-at those exponents, through `TauCeti.LaurentSeries.latticeQuotientEquiv`. -/
+/-- For arbitrary coordinate types, the coefficients of a jet on $`[a,b)` are its coordinates
+at those exponents, through {name}`TauCeti.LaurentSeries.latticeQuotientEquiv`. -/
 noncomputable def piLatticeQuotientEquiv (a b : ℤ) :
     (piLattice R ι a ⧸ (piLattice R ι b).comap (piLattice R ι a).subtype) ≃ₗ[R]
       (ι → Finset.Ico a b → R) :=
@@ -175,7 +187,8 @@ noncomputable def piLatticeQuotientEquiv (a b : ℤ) :
     (Submodule.quotEquivOfEq _ _ (ker_latticeCoeff a b).symm).trans <|
       (latticeCoeff a b).quotKerEquivOfSurjective (latticeCoeff_surjective a b)
 
-/-- The coordinates of the class of `v` are the coefficients of the coordinates of `v`. -/
+/-- The coordinates of the class of {lean}`v` are the coefficients of the coordinates of {lean}`v`.
+-/
 @[simp]
 theorem piLatticeQuotientEquiv_mk (a b : ℤ)
     (v : piLattice R ι a) (i : ι)
@@ -185,15 +198,15 @@ theorem piLatticeQuotientEquiv_mk (a b : ℤ)
   simp [piLatticeQuotientEquiv, Submodule.Quotient.restrictScalarsEquiv_symm_mk,
     latticeCoeff_apply]
 
-/-- `M_N` is free over `R`, with the basis of its coefficients. -/
+/-- $`M_N` is free over {lean}`R`, with the basis of its coefficients. -/
 instance [Finite ι] (N : ℕ) : Module.Free R (boundedLatticeQuotient R ι N) :=
   .of_equiv (piLatticeQuotientEquiv R ι (-N : ℤ) N).symm
 
-/-- `M_N` is finite over `R`. -/
+/-- $`M_N` is finite over {lean}`R`. -/
 instance [Finite ι] (N : ℕ) : Module.Finite R (boundedLatticeQuotient R ι N) :=
   .equiv (piLatticeQuotientEquiv R ι (-N : ℤ) N).symm
 
-/-- `M_N` is free of rank `2 N · #ι`. -/
+/-- $`M_N` is free of rank $`2N \cdot \#\iota`. -/
 theorem finrank_boundedLatticeQuotient [Fintype ι] [StrongRankCondition R] (N : ℕ) :
     Module.finrank R (boundedLatticeQuotient R ι N) = 2 * N * Fintype.card ι := by
   rw [(piLatticeQuotientEquiv R ι (-N : ℤ) N).finrank_eq, ← (LinearEquiv.curry R R ι _).finrank_eq,
@@ -202,14 +215,14 @@ theorem finrank_boundedLatticeQuotient [Fintype ι] [StrongRankCondition R] (N :
   congr 1
   omega
 
-/-- Multiplication by `X ^ m` shifts the coordinate lattice at `a` to that at `a + m`. -/
+/-- Multiplication by $`X^m` shifts the coordinate lattice at {lean}`a` to that at $`a + m`. -/
 theorem X_pow_smul_mem_piLattice (a : ℤ) (m : ℕ) {v : ι → R⸨X⸩}
     (hv : v ∈ piLattice R ι a) :
     (PowerSeries.X ^ m : R⟦X⟧) • v ∈ piLattice R ι (a + m) := by
   rw [piLattice, pow_smul_mem_diagonalLattice_iff]
   simpa using hv
 
-/-- A coordinate jet on `[a,b)` is killed by `X ^ m` whenever `b ≤ a + m`. -/
+/-- A coordinate jet on $`[a,b)` is killed by $`X^m` whenever $`b \le a + m`. -/
 theorem X_pow_smul_piLatticeQuotient_eq_zero (a b : ℤ) (m : ℕ) (h : b ≤ a + m)
     (q : piLattice R ι a ⧸ (piLattice R ι b).comap (piLattice R ι a).subtype) :
     (PowerSeries.X ^ m : R⟦X⟧) • q = 0 := by
@@ -219,7 +232,7 @@ theorem X_pow_smul_piLatticeQuotient_eq_zero (a b : ℤ) (m : ℕ) (h : b ≤ a 
       Submodule.subtype_apply, Submodule.coe_smul]
     exact piLattice_antitone h (X_pow_smul_mem_piLattice a m v.property)
 
-/-- Multiplication by `X` shifts the coordinates of a Laurent jet up by one degree. -/
+/-- Multiplication by $`X` shifts the coordinates of a Laurent jet up by one degree. -/
 @[simp]
 theorem piLatticeQuotientEquiv_X_smul {a b : ℤ}
     (q : piLattice R ι a ⧸ (piLattice R ι b).comap (piLattice R ι a).subtype)
@@ -243,12 +256,12 @@ theorem piLatticeQuotientEquiv_X_smul {a b : ℤ}
     · rfl
     · exact (mem_lattice_iff.mp (mem_piLattice_iff.mp v.property i)) _ (by omega)
 
-/-- `M_N` is killed by `X ^ (2 N)`. -/
+/-- $`M_N` is killed by $`X^{2 N}`. -/
 theorem X_pow_smul_boundedLatticeQuotient_eq_zero (N : ℕ) (q : boundedLatticeQuotient R ι N) :
     (PowerSeries.X ^ (2 * N) : R⟦X⟧) • q = 0 :=
   X_pow_smul_piLatticeQuotient_eq_zero (-N : ℤ) N (2 * N) (by omega) q
 
-/-- Every element of a bounded jet is killed by a power of `X`. -/
+/-- Every element of a bounded jet is killed by a power of $`X`. -/
 theorem boundedLatticeQuotient_exists_X_pow_smul_eq_zero (N : ℕ)
     (w : boundedLatticeQuotient R ι N) :
     ∃ k : ℕ, (PowerSeries.X ^ k : R⟦X⟧) • w = 0 :=
@@ -263,9 +276,10 @@ private noncomputable def jetOrderIso :
         ((piLattice R ι (N : ℤ)).comap (piLattice R ι (-N : ℤ)).subtype)) :=
   (Submodule.comapMkQRelIso _).trans ((Submodule.mapIic _).Ici _)
 
-/-- The image of `Λ ∩ X ^ (-N) R⟦X⟧^ι` in `M_N`, for a submodule `Λ ⊆ R⸨X⸩^ι`.
-If `X ^ N R⟦X⟧^ι ⊆ Λ ⊆ X ^ (-N) R⟦X⟧^ι`, this is the bounded-lattice quotient
-`Λ / X ^ N R⟦X⟧^ι`. -/
+/-- The image of $`\Lambda \cap X^{-N} R[\![X]\!]^{\iota}` in $`M_N`, for a submodule
+$`\Lambda \subseteq R(\!(X)\!)^{\iota}`. If
+$`X^{N} R[\![X]\!]^{\iota} \subseteq \Lambda \subseteq X^{-N} R[\![X]\!]^{\iota}`, this is the
+bounded-lattice quotient $`\Lambda / X^{N} R[\![X]\!]^{\iota}`. -/
 noncomputable def jetSubmodule (Λ : Submodule R⟦X⟧ (ι → R⸨X⸩)) :
     Submodule R⟦X⟧ (boundedLatticeQuotient R ι N) :=
   (Λ.comap (piLattice R ι (-N : ℤ)).subtype).map
@@ -283,7 +297,8 @@ private theorem jetOrderIso_symm_apply
     (jetOrderIso N).symm Λ = jetSubmodule N Λ.val.val :=
   (rfl)
 
-/-- The preimage in `X ^ (-N) R⟦X⟧^ι ⊆ R⸨X⸩^ι` of a submodule of `M_N`. -/
+/-- The preimage in $`X^{-N} R[\![X]\!]^{\iota} \subseteq R(\!(X)\!)^{\iota}` of a submodule of
+$`M_N`. -/
 noncomputable def jetPreimage (W : Submodule R⟦X⟧ (boundedLatticeQuotient R ι N)) :
     Submodule R⟦X⟧ (ι → R⸨X⸩) :=
   (jetOrderIso N W).val.val
@@ -295,7 +310,8 @@ theorem jetPreimage_eq (W : Submodule R⟦X⟧ (boundedLatticeQuotient R ι N)) 
 
 variable {N}
 
-/-- For `X ^ N R⟦X⟧^ι ⊆ Λ`, the class of `v` lies in the image of `Λ` exactly when `v ∈ Λ`. -/
+/-- For $`X^{N} R[\![X]\!]^{\iota} \subseteq \Lambda`, the class of {lean}`v` lies in the image of
+{lean}`Λ` exactly when $`v \in \Lambda`. -/
 @[simp]
 theorem mk_mem_jetSubmodule_iff {Λ : Submodule R⟦X⟧ (ι → R⸨X⸩)}
     (hΛ : piLattice R ι (N : ℤ) ≤ Λ)
@@ -305,7 +321,8 @@ theorem mk_mem_jetSubmodule_iff {Λ : Submodule R⟦X⟧ (ι → R⸨X⸩)}
   rw [jetSubmodule_eq, ← Submodule.mkQ_apply, ← Submodule.mem_comap, Submodule.comap_map_mkQ,
     sup_eq_right.mpr fun w hw ↦ hΛ hw, Submodule.mem_comap, Submodule.subtype_apply]
 
-/-- A vector lies in the preimage of `W` when it lies in `X ^ (-N) R⟦X⟧^ι` with class in `W`. -/
+/-- A vector lies in the preimage of {lean}`W` when it lies in $`X^{-N} R[\![X]\!]^{\iota}` with
+class in {lean}`W`. -/
 @[simp]
 theorem mem_jetPreimage_iff {W : Submodule R⟦X⟧ (boundedLatticeQuotient R ι N)}
     {v : ι → R⸨X⸩} :
@@ -315,12 +332,12 @@ theorem mem_jetPreimage_iff {W : Submodule R⟦X⟧ (boundedLatticeQuotient R ι
   rw [jetPreimage_eq]
   simp
 
-/-- The preimage of a submodule of `M_N` lies in `X ^ (-N) R⟦X⟧^ι`. -/
+/-- The preimage of a submodule of $`M_N` lies in $`X^{-N} R[\![X]\!]^{\iota}`. -/
 theorem jetPreimage_le (W : Submodule R⟦X⟧ (boundedLatticeQuotient R ι N)) :
     jetPreimage N W ≤ piLattice R ι (-N : ℤ) :=
   (jetOrderIso N W).val.property
 
-/-- The preimage of a submodule of `M_N` contains `X ^ N R⟦X⟧^ι`. -/
+/-- The preimage of a submodule of $`M_N` contains $`X^{N} R[\![X]\!]^{\iota}`. -/
 theorem le_jetPreimage (W : Submodule R⟦X⟧ (boundedLatticeQuotient R ι N)) :
     piLattice R ι (N : ℤ) ≤ jetPreimage N W := by
   have h : ((piLattice R ι (-N : ℤ)).mapIic
@@ -329,13 +346,14 @@ theorem le_jetPreimage (W : Submodule R⟦X⟧ (boundedLatticeQuotient R ι N)) 
   simpa only [Submodule.coe_mapIic_apply, Submodule.map_comap_subtype,
     inf_eq_right.mpr (piLattice_antitone (by omega : (-N : ℤ) ≤ N))] using h
 
-/-- The image of the preimage of a submodule of `M_N` is that submodule. -/
+/-- The image of the preimage of a submodule of $`M_N` is that submodule. -/
 @[simp]
 theorem jetSubmodule_jetPreimage (W : Submodule R⟦X⟧ (boundedLatticeQuotient R ι N)) :
     jetSubmodule N (jetPreimage N W) = W := by
   simpa only [jetOrderIso_symm_apply, jetPreimage] using (jetOrderIso N).symm_apply_apply W
 
-/-- A submodule between `X ^ N R⟦X⟧^ι` and `X ^ (-N) R⟦X⟧^ι` is the preimage of its image. -/
+/-- A submodule between $`X^{N} R[\![X]\!]^{\iota}` and $`X^{-N} R[\![X]\!]^{\iota}` is the preimage
+of its image. -/
 theorem jetPreimage_jetSubmodule {Λ : Submodule R⟦X⟧ (ι → R⸨X⸩)}
     (h₀ : piLattice R ι (N : ℤ) ≤ Λ)
     (h₁ : Λ ≤ piLattice R ι (-N : ℤ)) :
@@ -351,9 +369,10 @@ section Projectivity
 
 variable [Finite ι] {Λ : Submodule R⟦X⟧ (ι → R⸨X⸩)}
 
-/-- For `X ^ N R⟦X⟧^ι ⊆ Λ`, the quotient of `M_N` by `jetSubmodule N Λ` is
-`X ^ (-N) R⟦X⟧^ι / (Λ ∩ X ^ (-N) R⟦X⟧^ι)`. If also `Λ ⊆ X ^ (-N) R⟦X⟧^ι`,
-this is the bounded-lattice quotient `X ^ (-N) R⟦X⟧^ι / Λ`. -/
+/-- For $`X^{N} R[\![X]\!]^{\iota} \subseteq \Lambda`, the quotient of $`M_N` by
+{lean}`jetSubmodule N Λ` is $`X^{-N} R[\![X]\!]^{\iota} / (\Lambda \cap X^{-N} R[\![X]\!]^{\iota})`.
+If also $`\Lambda \subseteq X^{-N} R[\![X]\!]^{\iota}`, this is the bounded-lattice quotient
+$`X^{-N} R[\![X]\!]^{\iota} / \Lambda`. -/
 private noncomputable def quotientJetEquiv
     (h₀ : piLattice R ι (N : ℤ) ≤ Λ) :
     (boundedLatticeQuotient R ι N ⧸ (jetSubmodule N Λ).restrictScalars R) ≃ₗ[R]
@@ -366,10 +385,11 @@ private noncomputable def quotientJetEquiv
       (Λ.comap (piLattice R ι (-N : ℤ)).subtype)
       fun _ hw ↦ h₀ hw).restrictScalars R)
 
-/-- **Finite projectivity of a bounded lattice.** Let `X ^ N R⟦X⟧^ι ⊆ Λ ⊆ X ^ (-N) R⟦X⟧^ι`. Then
-`Λ` is finitely generated and projective over `R⟦X⟧` exactly when the quotient of `M_N` by the
-image of `Λ`, that is `X ^ (-N) R⟦X⟧^ι / Λ`, is projective over `R`.
-Its finiteness follows from that of `M_N`. -/
+/-- *Finite projectivity of a bounded lattice.* Let
+$`X^{N} R[\![X]\!]^{\iota} \subseteq \Lambda \subseteq X^{-N} R[\![X]\!]^{\iota}`. Then {lean}`Λ` is
+finitely generated and projective over {lean}`R⟦X⟧` exactly when the quotient of $`M_N` by the image
+of {lean}`Λ`, that is $`X^{-N} R[\![X]\!]^{\iota} / \Lambda`, is projective over {lean}`R`. Its
+finiteness follows from that of $`M_N`. -/
 theorem fg_and_projective_iff_projective_quotient
     (h₀ : piLattice R ι (N : ℤ) ≤ Λ)
     (h₁ : Λ ≤ piLattice R ι (-N : ℤ)) :
@@ -432,12 +452,14 @@ open TauCeti.LaurentSeries
 
 variable {R : Type*} [CommRing R] {ι : Type*}
 
-/-- A lattice `Λ ⊆ R⸨X⸩^ι` is *bounded by* `N` when `X ^ N R⟦X⟧^ι ⊆ Λ ⊆ X ^ (-N) R⟦X⟧^ι`. -/
+/-- A lattice $`\Lambda \subseteq R(\!(X)\!)^{\iota}` is _bounded by_ {lean}`N` when
+$`X^{N} R[\![X]\!]^{\iota} \subseteq \Lambda \subseteq X^{-N} R[\![X]\!]^{\iota}`. -/
 def IsBounded (N : ℕ) (Λ : ProjectiveLattice R⟦X⟧ R⸨X⸩ (ι → R⸨X⸩)) : Prop :=
   piLattice R ι (N : ℤ) ≤ Λ.toSubmodule ∧
     Λ.toSubmodule ≤ piLattice R ι (-N : ℤ)
 
-/-- A lattice is bounded by `N` exactly when `X ^ N R⟦X⟧^ι ⊆ Λ ⊆ X ^ (-N) R⟦X⟧^ι`. -/
+/-- A lattice is bounded by {lean}`N` exactly when
+$`X^{N} R[\![X]\!]^{\iota} \subseteq \Lambda \subseteq X^{-N} R[\![X]\!]^{\iota}`. -/
 theorem isBounded_iff {N : ℕ} {Λ : ProjectiveLattice R⟦X⟧ R⸨X⸩ (ι → R⸨X⸩)} :
     Λ.IsBounded N ↔
       piLattice R ι (N : ℤ) ≤ Λ.toSubmodule ∧ Λ.toSubmodule ≤ piLattice R ι (-N : ℤ) :=
@@ -451,7 +473,7 @@ theorem IsBounded.mono {N M : ℕ} {Λ : ProjectiveLattice R⟦X⟧ R⸨X⸩ (ι
 
 variable [Finite ι] {N : ℕ}
 
-/-- The power-series submodule attached to an `X`-stable bounded jet. -/
+/-- The power-series submodule attached to an $`X`-stable bounded jet. -/
 private noncomputable def jetPowerSeriesSubmodule {N : ℕ}
     (W : {W : Submodule R (boundedLatticeQuotient R ι N) //
       (∀ w ∈ W, (PowerSeries.X : R⟦X⟧) • w ∈ W) ∧
@@ -460,8 +482,8 @@ private noncomputable def jetPowerSeriesSubmodule {N : ℕ}
   PowerSeries.submoduleOfXSMulMem
     (fun w _ ↦ boundedLatticeQuotient_exists_X_pow_smul_eq_zero N w) W.property.1
 
-/-- The lattice `jetPreimage N W` of an `X`-stable `R`-submodule `W ⊆ M_N` with finite projective
-quotient. -/
+/-- The lattice $`\operatorname{jetPreimage}(N, W)` of an $`X`-stable {lean}`R`-submodule
+$`W \subseteq M_N` with finite projective quotient. -/
 private noncomputable def ofJet
     (W : {W : Submodule R (boundedLatticeQuotient R ι N) //
       (∀ w ∈ W, (PowerSeries.X : R⟦X⟧) • w ∈ W) ∧
@@ -481,11 +503,13 @@ private noncomputable def ofJet
       (Submodule.span_mono (le_jetPreimage _)) }
 
 variable (R ι N) in
-/-- **Lattices of bounded pole order are subspaces of finite jets.** The lattices `Λ ⊆ R⸨X⸩^ι`
-with `X ^ N R⟦X⟧^ι ⊆ Λ ⊆ X ^ (-N) R⟦X⟧^ι` correspond to the `R`-submodules `W` of
-`M_N = X ^ (-N) R⟦X⟧^ι / X ^ N R⟦X⟧^ι` that multiplication by `X` preserves and whose quotient
-is finite projective over `R`. A lattice goes to its image in `M_N`
-(`TauCeti.ProjectiveLattice.mk_mem_boundedEquiv_apply_iff`), and a submodule to its preimage. -/
+/-- *Lattices of bounded pole order are subspaces of finite jets.* The lattices
+$`\Lambda \subseteq R(\!(X)\!)^{\iota}` with
+$`X^{N} R[\![X]\!]^{\iota} \subseteq \Lambda \subseteq X^{-N} R[\![X]\!]^{\iota}` correspond to the
+{lean}`R`-submodules $`W` of $`M_N = X^{-N} R[\![X]\!]^{\iota} / X^{N} R[\![X]\!]^{\iota}` that
+multiplication by $`X` preserves and whose quotient is finite projective over {lean}`R`. A lattice
+goes to its image in $`M_N` ({forward}`TauCeti.ProjectiveLattice.mk_mem_boundedEquiv_apply_iff`),
+and a submodule to its preimage. -/
 noncomputable def boundedEquiv :
     {Λ : ProjectiveLattice R⟦X⟧ R⸨X⸩ (ι → R⸨X⸩) // Λ.IsBounded N} ≃
       {W : Submodule R (boundedLatticeQuotient R ι N) //
@@ -507,14 +531,15 @@ noncomputable def boundedEquiv :
     simp only [ofJet, jetSubmodule_jetPreimage, jetPowerSeriesSubmodule,
       PowerSeries.restrictScalars_submoduleOfXSMulMem]
 
-/-- The submodule of `M_N` of a bounded lattice is its image. -/
+/-- The submodule of $`M_N` of a bounded lattice is its image. -/
 @[simp]
 theorem coe_boundedEquiv_apply (Λ : {Λ : ProjectiveLattice R⟦X⟧ R⸨X⸩ (ι → R⸨X⸩) // Λ.IsBounded N}) :
     (boundedEquiv R ι N Λ : Submodule R (boundedLatticeQuotient R ι N)) =
       (jetSubmodule N Λ.val.toSubmodule).restrictScalars R :=
   (rfl)
 
-/-- The submodule of `M_N` of a lattice `Λ` bounded by `N` is its image `Λ / X ^ N R⟦X⟧^ι`. -/
+/-- The submodule of $`M_N` of a lattice {lean}`Λ` bounded by {lean}`N` is its image
+$`\Lambda / X^{N} R[\![X]\!]^{\iota}`. -/
 @[simp↓]
 theorem mk_mem_boundedEquiv_apply_iff
     (Λ : {Λ : ProjectiveLattice R⟦X⟧ R⸨X⸩ (ι → R⸨X⸩) // Λ.IsBounded N})
@@ -523,7 +548,7 @@ theorem mk_mem_boundedEquiv_apply_iff
       (v : ι → R⸨X⸩) ∈ Λ.val :=
   mk_mem_jetSubmodule_iff Λ.property.1 v
 
-/-- The lattice of an `X`-stable submodule of `M_N` is its preimage. -/
+/-- The lattice of an $`X`-stable submodule of $`M_N` is its preimage. -/
 theorem toSubmodule_boundedEquiv_symm_apply
     (W : {W : Submodule R (boundedLatticeQuotient R ι N) //
       (∀ w ∈ W, (PowerSeries.X : R⟦X⟧) • w ∈ W) ∧
@@ -534,7 +559,9 @@ theorem toSubmodule_boundedEquiv_symm_apply
         W.property.1) :=
   (rfl)
 
-/-- The lattice of an `X`-stable submodule `W ⊆ M_N` is its preimage in `X ^ (-N) R⟦X⟧^ι`. -/
+/-- The lattice of an $`X`-stable submodule $`W \subseteq M_N` is its preimage in
+$`X^{-N} R[\![X]\!]^{\iota}`.
+-/
 @[simp]
 theorem mem_boundedEquiv_symm_apply_iff
     (W : {W : Submodule R (boundedLatticeQuotient R ι N) //
@@ -546,8 +573,8 @@ theorem mem_boundedEquiv_symm_apply_iff
   rw [← mem_toSubmodule, toSubmodule_boundedEquiv_symm_apply, mem_jetPreimage_iff]
   simp only [PowerSeries.mem_submoduleOfXSMulMem]
 
-/-- The standard lattice is `X ^ 0 R⟦X⟧^ι`, the lattice `TauCeti.ProjectiveLattice.diagonal` of the
-zero cocharacter. -/
+/-- The standard lattice is $`X^{0} R[\![X]\!]^{\iota}`, the lattice
+{name}`TauCeti.ProjectiveLattice.diagonal` of the zero cocharacter. -/
 private theorem toSubmodule_standard_eq_piLattice_zero :
     (standard R⟦X⟧ R⸨X⸩ ι).toSubmodule = piLattice R ι 0 := by
   classical
@@ -555,14 +582,14 @@ private theorem toSubmodule_standard_eq_piLattice_zero :
   rw [← diagonal_zero (IsLocalization.Away.algebraMap_isUnit (PowerSeries.X : R⟦X⟧)),
     toSubmodule_diagonal, Pi.zero_def]
 
-/-- The lattices bounded by `0` are the standard lattice only. -/
+/-- The lattices bounded by $`0` are the standard lattice only. -/
 theorem isBounded_zero_iff {Λ : ProjectiveLattice R⟦X⟧ R⸨X⸩ (ι → R⸨X⸩)} :
     Λ.IsBounded 0 ↔ Λ = standard R⟦X⟧ R⸨X⸩ ι := by
   rw [isBounded_iff, ← toSubmodule_inj, toSubmodule_standard_eq_piLattice_zero, Nat.cast_zero,
     neg_zero, le_antisymm_iff, and_comm]
 
-/-- **Every lattice has bounded pole order.** A finite projective lattice in `R⸨X⸩^ι` is bounded by
-some `N`: it is commensurable with the standard lattice. -/
+/-- *Every lattice has bounded pole order.* A finite projective lattice in $`R(\!(X)\!)^{\iota}` is
+bounded by some $`N`: it is commensurable with the standard lattice. -/
 theorem exists_isBounded (Λ : ProjectiveLattice R⟦X⟧ R⸨X⸩ (ι → R⸨X⸩)) : ∃ N, Λ.IsBounded N := by
   have hX := IsLocalization.Away.algebraMap_isUnit (PowerSeries.X : R⟦X⟧) (S := R⸨X⸩)
   have hstd := toSubmodule_standard_eq_piLattice_zero (R := R) (ι := ι)

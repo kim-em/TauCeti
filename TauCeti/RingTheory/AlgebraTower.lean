@@ -7,12 +7,14 @@ module
 
 public import Mathlib.RingTheory.AlgebraTower
 
+set_option doc.verso true
+
 /-!
 # Recovering linear independence in a scalar tower
 
-If a family spans the intermediate scalar ring over the smaller ring, linear independence of
-its products with a second family implies independence of the second family over the intermediate
-ring. Together with its converse `linearIndependent_smul`, this detects independence using a basis
+If a family spans the intermediate scalar ring over the smaller ring, linear independence of its
+products with a second family implies independence of the second family over the intermediate ring.
+Together with its converse {name}`linearIndependent_smul`, this detects independence using a basis
 of scalars.
 -/
 
@@ -24,7 +26,7 @@ variable {R S M : Type*} [Semiring R] [Semiring S] [AddCommMonoid M]
 variable [Module R S] [Module S M] [Module R M] [IsScalarTower R S M]
 
 /-- Independence of all products with a spanning family of scalars implies independence over
-the larger scalar ring. This is a converse to `linearIndependent_smul`. -/
+the larger scalar ring. This is a converse to {name}`linearIndependent_smul`. -/
 theorem of_smul_of_span_eq_top {ι κ : Type*} {b : ι → S} {c : κ → M}
     (h : LinearIndependent R fun p : ι × κ ↦ b p.1 • c p.2)
     (hb : Submodule.span R (Set.range b) = ⊤) : LinearIndependent S c := by

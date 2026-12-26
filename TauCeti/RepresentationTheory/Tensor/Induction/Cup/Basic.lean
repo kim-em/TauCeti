@@ -9,6 +9,8 @@ public import TauCeti.RepresentationTheory.Tensor.Induction.Basic
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Graded.Resolution
 public import TauCeti.LinearAlgebra.PiTensorProduct.Pairing
 
+set_option doc.verso true
+
 /-!
 # The cup pairing on tensor-induced resolutions
 
@@ -24,15 +26,16 @@ classes. It uses the underlying tensor modules and their tensor-induced actions:
 and compactness are not needed for the algebraic identities. For smooth discrete coefficients,
 the slot sums here are precisely the differentials of the smooth tensor-induced resolutions.
 
-For example, with two cosets and trivial `𝔽₂` coefficients, let `e` be the augmentation of `1`
-in the total resolution. Since `1 · 1 = 1`, the pairing sends `(e ⊗ e, e ⊗ e)` to `e ⊗ e`.
-Each factor has degree zero and differential zero, so the result does too.
+For example, with two cosets and trivial $`\mathbb{F}_2` coefficients, let $`e` be the augmentation
+of $`1` in the total resolution. Since $`1 \cdot 1 = 1`, the pairing sends
+$`(e \otimes e, e \otimes e)` to $`e \otimes e`. Each factor has degree zero and differential zero,
+so the result does too.
 
 ## References
 
-* L. Evens, *A generalization of the transfer map in the cohomology of groups*,
-  Trans. Amer. Math. Soc. **108** (1963), §§2–6.
-* K. S. Brown, *Cohomology of Groups*, Chapter V, §3, for the Alexander–Whitney pairing.
+* L. Evens, _A generalization of the transfer map in the cohomology of groups_,
+  Trans. Amer. Math. Soc. *108* (1963), §§2–6.
+* K. S. Brown, _Cohomology of Groups_, Chapter V, §3, for the Alexander–Whitney pairing.
 -/
 
 public section
@@ -57,7 +60,7 @@ noncomputable def tensorInducedGradedResolutionCupPairing :
         ⨂[R] _ : G ⧸ U, Z.gradedResolutionModule :=
   PiTensorProduct.map₂ fun _ ↦ P.gradedResolutionCupPairing
 
-/-- The induced cup is the factorwise pairing `PiTensorProduct.map₂` of the total cup. -/
+/-- The induced cup is the factorwise pairing {name}`PiTensorProduct.map₂` of the total cup. -/
 theorem tensorInducedGradedResolutionCupPairing_def :
     P.tensorInducedGradedResolutionCupPairing (G := G) (U := U) =
       PiTensorProduct.map₂ fun _ ↦ P.gradedResolutionCupPairing :=

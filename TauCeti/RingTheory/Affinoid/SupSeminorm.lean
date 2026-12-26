@@ -12,71 +12,77 @@ public import Mathlib.RingTheory.Ideal.MinimalPrime.Noetherian
 public import TauCeti.Analysis.Normed.Unbundled.RootBound
 public import TauCeti.Analysis.Normed.Unbundled.SpectralNorm.Basic
 import Mathlib.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Point norms and the supremum seminorm of an affinoid algebra
 
-Let `A` be a `K`-algebra over a complete nonarchimedean field `K`. For a maximal ideal `x` of `A`
-and `f : A`, the value `|f(x)|` is the spectral norm over `K` of the residue of `f` in `A ⧸ x`.
-When `A` is affinoid this residue field is finite over `K`, and the spectral norm is the unique
-extension of the norm of `K` to it; no embedding into a chosen algebraic closure enters. The
-supremum seminorm `|f|sup` is the supremum of `|f(x)|` over all classical points `x`, with value
+Let $`A` be a $`K`-algebra over a complete nonarchimedean field $`K`. For a maximal ideal $`x` of
+$`A` and $`f : A`, the value $`|f(x)|` is the spectral norm over $`K` of the residue of $`f` in
+$`A / x`. When $`A` is affinoid this residue field is finite over $`K`, and the spectral norm is the
+unique extension of the norm of $`K` to it; no embedding into a chosen algebraic closure enters. The
+supremum seminorm $`|f|\sup` is the supremum of $`|f(x)|` over all classical points $`x`, with value
 zero for the zero algebra.
 
-For an affinoid algebra the point norms are multiplicative, ultrametric and compatible with
-scalars, and they are bounded by every complete ultrametric algebra norm on `A`. In particular
-`|f|sup` is a finite, power-multiplicative ring seminorm, its kernel is the nilradical, algebra
-homomorphisms of affinoid algebras do not increase it, and integral injective ones preserve it.
-It is unchanged by passing to the reduction `A ⧸ nilradical A`, it is the maximum of its values on
-the quotients by the finitely many minimal primes of `A`, and a monic equation
-`f ^ d + ∑_{i < d} aᵢ f ^ i = 0` bounds it by `max_{i < d} |aᵢ|sup ^ (1 / (d - i))`.
+For an affinoid algebra the point norms are multiplicative, ultrametric and compatible with scalars,
+and they are bounded by every complete ultrametric algebra norm on $`A`. In particular $`|f|\sup` is
+a finite, power-multiplicative ring seminorm, its kernel is the nilradical, algebra homomorphisms of
+affinoid algebras do not increase it, and integral injective ones preserve it. It is unchanged by
+passing to the reduction $`A / \operatorname{nilradical}(A)`, it is the maximum of its values on the
+quotients by the finitely many minimal primes of $`A`, and a monic equation
+$`f^d + \sum_{i < d} a_i f^i = 0` bounds it by $`\max_{i < d} |a_i|\sup^{1 / (d - i)}`.
 
 The bound by a complete algebra norm uses automatic continuity,
-`TauCeti.IsAffinoidAlgebra.continuous_algHom`, of the residue map into `A ⧸ x` with its spectral
-norm, followed by the power-multiplicativity of the spectral norm. The kernel computation uses
-that affinoid algebras are Jacobson rings.
+{name}`TauCeti.IsAffinoidAlgebra.continuous_algHom`, of the residue map into $`A / x` with its
+spectral norm, followed by the power-multiplicativity of the spectral norm. The kernel computation
+uses that affinoid algebras are Jacobson rings.
 
 ## Main definitions
 
-* `TauCeti.pointNorm`: the absolute value `|f(x)|` of `f : A` at a maximal ideal `x`.
-* `TauCeti.supSeminorm`: the supremum seminorm `|f|sup`.
-* `TauCeti.IsAffinoidAlgebra.supRingSeminorm`: `|·|sup` bundled as a ring seminorm.
+* {forward}`TauCeti.pointNorm`: the absolute value $`|f(x)|` of $`f : A` at a maximal ideal $`x`.
+* {forward}`TauCeti.supSeminorm`: the supremum seminorm $`|f|\sup`.
+* {forward}`TauCeti.IsAffinoidAlgebra.supRingSeminorm`: $`|\cdot|\sup` bundled as a ring seminorm.
 
 ## Main results
 
-* `TauCeti.IsAffinoidAlgebra.pointNorm_le_norm`: `|f(x)| ≤ ‖f‖` for every complete ultrametric
-  algebra norm on an affinoid algebra.
-* `TauCeti.IsAffinoidAlgebra.isUnit_iff_forall_pointNorm_ne_zero`: `f` is a unit if and only if
-  `|f(x)| ≠ 0` at every classical point `x`.
-* `MaximalSpectrum.pointNorm_inverse`: `|u⁻¹(x)| = |u(x)|⁻¹` for a unit `u`.
-* `MaximalSpectrum.pointNorm_mul`, `MaximalSpectrum.pointNorm_eq_zero_iff`,
-  `MaximalSpectrum.pointNorm_mul_inverse_le_one_iff` and
-  `TauCeti.isUnit_iff_forall_pointNorm_ne_zero`: at classical points with residue field algebraic
-  over `K`, the absolute value is multiplicative and vanishes exactly on the point, and for a unit
-  `c`, `|(b c⁻¹)(x)| ≤ 1` iff `|b(x)| ≤ |c(x)|`; so if all residue fields are algebraic, the units
-  are the functions without zeros. These give the affinoid and dagger forms.
-* `TauCeti.IsAffinoidAlgebra.bddAbove_range_pointNorm`: the point norms of `f` are bounded.
-* `TauCeti.isUnit_one_sub_of_supSeminorm_lt_one`: if the point norms of `a` are bounded and
-  `|a|sup < 1`, then `1 - a` is a unit.
-* `TauCeti.isPowMul_supSeminorm`: `|f ^ n|sup = |f|sup ^ n` for `n ≥ 1`.
-* `TauCeti.IsAffinoidAlgebra.supSeminorm_aeval_le`: a polynomial over the unit ball of `K`
-  without constant term, evaluated at elements with `|xᵢ|sup ≤ ε ≤ 1`, has `|·|sup ≤ ε`.
-* `TauCeti.IsAffinoidAlgebra.supSeminorm_eq_zero_iff`: `|f|sup = 0` if and only if `f` is
-  nilpotent.
-* `TauCeti.IsAffinoidAlgebra.isReduced_iff_supSeminorm_eq_zero`: `|·|sup` separates points
-  exactly when `A` is reduced.
-* `TauCeti.IsAffinoidAlgebra.supSeminorm_map_le`: algebra homomorphisms contract `|·|sup`.
-* `TauCeti.IsAffinoidAlgebra.supSeminorm_map_of_isIntegral`: integral injective algebra
-  homomorphisms preserve `|·|sup`.
-* `TauCeti.supSeminorm_mk_nilradical`: `|·|sup` is unchanged by reduction.
-* `TauCeti.IsAffinoidAlgebra.supSeminorm_eq_iSup_minimalPrimes`: `|f|sup` is the supremum of the
-  supremum seminorms of the residues of `f` modulo the minimal primes of `A`.
-* `TauCeti.IsAffinoidAlgebra.supSeminorm_le_iSup_coeff_rpow_of_eval_eq_zero`: the bound of
-  `|f|sup` by the coefficients of a monic polynomial vanishing at `f`.
+* {forward}`TauCeti.IsAffinoidAlgebra.pointNorm_le_norm`: $`|f(x)| \le \|f\|` for every complete
+  ultrametric algebra norm on an affinoid algebra.
+* {forward}`TauCeti.IsAffinoidAlgebra.isUnit_iff_forall_pointNorm_ne_zero`: $`f` is a unit if and
+  only if $`|f(x)| \ne 0` at every classical point $`x`.
+* {forward}`MaximalSpectrum.pointNorm_inverse`: $`|u^{-1}(x)| = |u(x)|^{-1}` for a unit $`u`.
+* {forward}`MaximalSpectrum.pointNorm_mul`, {forward}`MaximalSpectrum.pointNorm_eq_zero_iff`,
+  {forward}`MaximalSpectrum.pointNorm_mul_inverse_le_one_iff` and
+  {forward}`TauCeti.isUnit_iff_forall_pointNorm_ne_zero`: at classical points with residue field
+  algebraic over $`K`, the absolute value is multiplicative and vanishes exactly on the point, and
+  for a unit $`c`, $`|(b c^{-1})(x)| \le 1` iff $`|b(x)| \le |c(x)|`; so if all residue fields are
+  algebraic, the units are the functions without zeros. These give the affinoid and dagger forms.
+* {forward}`TauCeti.IsAffinoidAlgebra.bddAbove_range_pointNorm`: the point norms of $`f` are
+  bounded.
+* {forward}`TauCeti.isUnit_one_sub_of_supSeminorm_lt_one`: if the point norms of $`a` are bounded
+  and $`|a|\sup < 1`, then $`1 - a` is a unit.
+* {forward}`TauCeti.isPowMul_supSeminorm`: $`|f^n|\sup = |f|\sup^n` for $`n \ge 1`.
+* {forward}`TauCeti.IsAffinoidAlgebra.supSeminorm_aeval_le`: a polynomial over the unit ball of $`K`
+  without constant term, evaluated at elements with $`|x_i|\sup \le \varepsilon \le 1`, has
+  $`|\cdot|\sup \le \varepsilon`.
+* {forward}`TauCeti.IsAffinoidAlgebra.supSeminorm_eq_zero_iff`: $`|f|\sup = 0` if and only if $`f`
+  is nilpotent.
+* {forward}`TauCeti.IsAffinoidAlgebra.isReduced_iff_supSeminorm_eq_zero`: $`|\cdot|\sup` separates
+  points exactly when $`A` is reduced.
+* {forward}`TauCeti.IsAffinoidAlgebra.supSeminorm_map_le`: algebra homomorphisms contract
+  $`|\cdot|\sup`.
+* {forward}`TauCeti.IsAffinoidAlgebra.supSeminorm_map_of_isIntegral`: integral injective algebra
+  homomorphisms preserve $`|\cdot|\sup`.
+* {forward}`TauCeti.supSeminorm_mk_nilradical`: $`|\cdot|\sup` is unchanged by reduction.
+* {forward}`TauCeti.IsAffinoidAlgebra.supSeminorm_eq_iSup_minimalPrimes`: $`|f|\sup` is the supremum
+  of the supremum seminorms of the residues of $`f` modulo the minimal primes of $`A`.
+* {forward}`TauCeti.IsAffinoidAlgebra.supSeminorm_le_iSup_coeff_rpow_of_eval_eq_zero`: the bound of
+  $`|f|\sup` by the coefficients of a monic polynomial vanishing at $`f`.
 
 ## References
 
-* [Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*][bosch-guntzer-remmert], §§3.8 and
+* {cite "bosch-guntzer-remmert"}[Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_], §§3.8 and
   6.2.1.
 -/
 
@@ -90,16 +96,18 @@ variable {K : Type*} [NontriviallyNormedField K]
   {A : Type*} [CommRing A] [Algebra K A] {B : Type*} [CommRing B] [Algebra K B]
 
 variable (K) in
-/-- The absolute value `|f(x)|` of `f : A` at a maximal ideal `x`: the spectral norm over `K` of
-the residue of `f` in the field `A ⧸ x`. For an affinoid algebra this residue field is finite
-over `K`, and the spectral norm is the unique extension of the norm of `K` to it. -/
+/-- The absolute value $`|f(x)|` of $`f : A` at a maximal ideal {lean}`x`: the spectral norm over
+{lean}`K` of the residue of {lean}`f` in the field $`A / x`. For an affinoid algebra this residue
+field is finite over {lean}`K`, and the spectral norm is the unique extension of the norm of
+{lean}`K` to it. -/
 noncomputable def pointNorm (x : MaximalSpectrum A) (f : A) : ℝ :=
   letI := Ideal.Quotient.field x.asIdeal
   spectralNorm K (A ⧸ x.asIdeal) (Ideal.Quotient.mk x.asIdeal f)
 
 variable (K) in
-/-- The supremum seminorm `|f|sup` of `f : A`: the supremum of its absolute values `|f(x)|` at
-the maximal ideals `x` of `A`. It is zero on the zero algebra, which has no maximal ideals. -/
+/-- The supremum seminorm $`|f|\sup` of $`f : A`: the supremum of its absolute values $`|f(x)|` at
+the maximal ideals $`x` of {lean}`A`. It is zero on the zero algebra, which has no maximal ideals.
+-/
 noncomputable def supSeminorm (f : A) : ℝ :=
   ⨆ x : MaximalSpectrum A, pointNorm K x f
 
@@ -123,9 +131,9 @@ theorem pointNorm_zero {x : MaximalSpectrum A} : pointNorm K x 0 = 0 := by
 theorem pointNorm_one {x : MaximalSpectrum A} : pointNorm K x 1 = 1 := by
   simpa using pointNorm_algebraMap (x := x) (1 : K)
 
-/-- The absolute value at a classical point can be computed in any field `L` over `K` that
-receives the residue field: if a `K`-algebra map `ψ : A → L` vanishes on `x`, then `|f(x)|` is
-the spectral norm of `ψ f`. -/
+/-- The absolute value at a classical point can be computed in any field {lean}`L` over {lean}`K`
+that receives the residue field: if a {lean}`K`-algebra map $`\psi : A \to L` vanishes on {lean}`x`,
+then $`|f(x)|` is the spectral norm of {lean}`ψ f`. -/
 theorem pointNorm_eq_spectralNorm {L : Type*} [Field L] [Algebra K L] {x : MaximalSpectrum A}
     {ψ : A →ₐ[K] L} (hψ : x.asIdeal ≤ RingHom.ker (ψ : A →+* L)) (f : A) :
     pointNorm K x f = spectralNorm K L (ψ f) := by
@@ -172,8 +180,8 @@ theorem _root_.MaximalSpectrum.pointNorm_neg [IsUltrametricDist K] (x : MaximalS
   · rw [spectralNorm_eq_zero_of_not_isAlgebraic hf,
       spectralNorm_eq_zero_of_not_isAlgebraic fun h ↦ hf (by simpa using h.neg)]
 
-/-- The absolute value at a classical point is homogeneous for scalars of `K`:
-`|(c • f)(x)| = ‖c‖ * |f(x)|`. -/
+/-- The absolute value at a classical point is homogeneous for scalars of {lean}`K`:
+$`|(c \cdot f)(x)| = \|c\| \cdot |f(x)|`. -/
 theorem _root_.MaximalSpectrum.pointNorm_smul [IsUltrametricDist K] (x : MaximalSpectrum A) (c : K)
     (f : A) :
     pointNorm K x (c • f) = ‖c‖ * pointNorm K x f := by
@@ -191,7 +199,7 @@ theorem _root_.MaximalSpectrum.pointNorm_smul [IsUltrametricDist K] (x : Maximal
         mul_zero]
 
 open Polynomial IntermediateField in
-/-- `|(f ^ n)(x)| = |f(x)| ^ n` at every classical point `x`. -/
+/-- $`|(f^n)(x)| = |f(x)|^n` at every classical point {lean}`x`. -/
 theorem _root_.MaximalSpectrum.pointNorm_pow [IsUltrametricDist K] (x : MaximalSpectrum A) (f : A)
     (n : ℕ) :
     pointNorm K x (f ^ n) = pointNorm K x f ^ n := by
@@ -214,11 +222,11 @@ section IsAlgebraic
 
 /-! ### Classical points with algebraic residue field
 
-The following facts hold at every classical point whose residue field is algebraic over `K`, as
+The following facts hold at every classical point whose residue field is algebraic over $`K`, as
 it is for affinoid and dagger algebras. -/
 
-/-- At a classical point with residue field algebraic over `K`, the absolute value `|f(x)|`
-vanishes exactly when `f` lies in the maximal ideal `x`. -/
+/-- At a classical point with residue field algebraic over {lean}`K`, the absolute value $`|f(x)|`
+vanishes exactly when {lean}`f` lies in the maximal ideal {lean}`x`. -/
 theorem _root_.MaximalSpectrum.pointNorm_eq_zero_iff (x : MaximalSpectrum A)
     [Algebra.IsAlgebraic K (A ⧸ x.asIdeal)] {f : A} :
     pointNorm K x f = 0 ↔ f ∈ x.asIdeal := by
@@ -228,8 +236,9 @@ theorem _root_.MaximalSpectrum.pointNorm_eq_zero_iff (x : MaximalSpectrum A)
     fun h ↦ ?_⟩
   rw [pointNorm, h, spectralNorm_zero]
 
-/-- **The units are the functions without zeros**: if every residue field of `A` is algebraic
-over `K`, then `f` is a unit if and only if `|f(x)| ≠ 0` at every classical point `x`. -/
+/-- *The units are the functions without zeros*: if every residue field of {lean}`A` is algebraic
+over {lean}`K`, then {lean}`f` is a unit if and only if $`|f(x)| \ne 0` at every classical point
+$`x`. -/
 theorem isUnit_iff_forall_pointNorm_ne_zero
     [∀ x : MaximalSpectrum A, Algebra.IsAlgebraic K (A ⧸ x.asIdeal)] {f : A} :
     IsUnit f ↔ ∀ x : MaximalSpectrum A, pointNorm K x f ≠ 0 := by
@@ -241,8 +250,8 @@ theorem isUnit_iff_forall_pointNorm_ne_zero
 
 variable [IsUltrametricDist K] [CompleteSpace K]
 
-/-- At a classical point with residue field algebraic over `K`, the absolute value is
-multiplicative: `|(f * g)(x)| = |f(x)| * |g(x)|`. -/
+/-- At a classical point with residue field algebraic over {lean}`K`, the absolute value is
+multiplicative: $`|(f \cdot g)(x)| = |f(x)| \cdot |g(x)|`. -/
 theorem _root_.MaximalSpectrum.pointNorm_mul (x : MaximalSpectrum A)
     [Algebra.IsAlgebraic K (A ⧸ x.asIdeal)] (f g : A) :
     pointNorm K x (f * g) = pointNorm K x f * pointNorm K x g := by
@@ -251,9 +260,9 @@ theorem _root_.MaximalSpectrum.pointNorm_mul (x : MaximalSpectrum A)
   simp only [pointNorm, map_mul, ← spectralMulAlgNorm_def]
 
 open IntermediateField in
-/-- The absolute value of the inverse of a unit at a classical point is the inverse absolute
-value: `|u⁻¹(x)| = |u(x)|⁻¹`. No algebraicity is needed: if `u(x)` is transcendental over `K`, so
-is `u⁻¹(x)`, and both sides vanish. -/
+/-- The absolute value of the inverse of a unit at a classical point is the inverse absolute value:
+$`|u^{-1}(x)| = |u(x)|^{-1}`. No algebraicity is needed: if $`u(x)` is transcendental over
+{lean}`K`, so is $`u^{-1}(x)`, and both sides vanish. -/
 theorem _root_.MaximalSpectrum.pointNorm_inverse (x : MaximalSpectrum A) {u : A}
     (hu : IsUnit u) : pointNorm K x (Ring.inverse u) = (pointNorm K x u)⁻¹ := by
   let := Ideal.Quotient.field x.asIdeal
@@ -269,8 +278,8 @@ theorem _root_.MaximalSpectrum.pointNorm_inverse (x : MaximalSpectrum A) {u : A}
   · rw [spectralNorm_eq_zero_of_not_isAlgebraic hy,
       spectralNorm_eq_zero_of_not_isAlgebraic fun h ↦ hy (by simpa using h.inv), inv_zero]
 
-/-- At a classical point with residue field algebraic over `K`, for a unit `c`,
-`|(b c⁻¹)(x)| ≤ 1` if and only if `|b(x)| ≤ |c(x)|`. -/
+/-- At a classical point with residue field algebraic over {lean}`K`, for a unit {lean}`c`,
+$`|(b c^{-1})(x)| \le 1` if and only if $`|b(x)| \le |c(x)|`. -/
 theorem _root_.MaximalSpectrum.pointNorm_mul_inverse_le_one_iff (x : MaximalSpectrum A)
     [Algebra.IsAlgebraic K (A ⧸ x.asIdeal)] {b c : A} (hc : IsUnit c) :
     pointNorm K x (b * Ring.inverse c) ≤ 1 ↔ pointNorm K x b ≤ pointNorm K x c := by
@@ -285,20 +294,21 @@ namespace IsAffinoidAlgebra
 
 variable [IsUltrametricDist K] [CompleteSpace K]
 
-/-- The residue field at a classical point of an affinoid algebra is algebraic over `K`. -/
+/-- The residue field at a classical point of an affinoid algebra is algebraic over {lean}`K`. -/
 private theorem isAlgebraic_quotient (hA : IsAffinoidAlgebra K A) (x : MaximalSpectrum A) :
     Algebra.IsAlgebraic K (A ⧸ x.asIdeal) := by
   have := hA.finite_quotient_of_isMaximal x.asIdeal
   infer_instance
 
-/-- The absolute value `|f(x)|` vanishes exactly when `f` lies in the maximal ideal `x`. -/
+/-- The absolute value $`|f(x)|` vanishes exactly when {lean}`f` lies in the maximal ideal
+{lean}`x`. -/
 theorem pointNorm_eq_zero_iff (hA : IsAffinoidAlgebra K A) {x : MaximalSpectrum A} {f : A} :
     pointNorm K x f = 0 ↔ f ∈ x.asIdeal :=
   have := hA.isAlgebraic_quotient x
   x.pointNorm_eq_zero_iff
 
 /-- The absolute value at a classical point is multiplicative:
-`|(f * g)(x)| = |f(x)| * |g(x)|`. -/
+$`|(f \cdot g)(x)| = |f(x)| \cdot |g(x)|`. -/
 theorem pointNorm_mul (hA : IsAffinoidAlgebra K A) (x : MaximalSpectrum A) (f g : A) :
     pointNorm K x (f * g) = pointNorm K x f * pointNorm K x g :=
   have := hA.isAlgebraic_quotient x
@@ -312,17 +322,17 @@ theorem pointNorm_add_le (hA : IsAffinoidAlgebra K A) (x : MaximalSpectrum A) (f
   simp only [pointNorm, map_add]
   exact isNonarchimedean_spectralNorm _ _
 
-/-- **The units of an affinoid algebra are the functions without zeros**: `f` is a unit if and
-only if `|f(x)| ≠ 0` at every classical point `x`. -/
+/-- *The units of an affinoid algebra are the functions without zeros*: {lean}`f` is a unit if and
+only if $`|f(x)| \ne 0` at every classical point $`x`. -/
 theorem isUnit_iff_forall_pointNorm_ne_zero (hA : IsAffinoidAlgebra K A) {f : A} :
     IsUnit f ↔ ∀ x : MaximalSpectrum A, pointNorm K x f ≠ 0 :=
   have := hA.isAlgebraic_quotient
   TauCeti.isUnit_iff_forall_pointNorm_ne_zero
 
-/-- A surjective algebra map from a completely normed affinoid algebra onto a finite field
-extension of `K` does not increase norms, for the spectral norm of the extension. It is stated
-for an abstract field `L`, since the residue field `A ⧸ x` already carries the quotient norm of
-`A`, which differs from the spectral norm used here. -/
+/-- A surjective algebra map from a completely normed affinoid algebra onto a finite field extension
+of {lean}`K` does not increase norms, for the spectral norm of the extension. It is stated for an
+abstract field {lean}`L`, since the residue field $`A / x` already carries the quotient norm of
+{lean}`A`, which differs from the spectral norm used here. -/
 private theorem spectralNorm_le_norm {A : Type*} [NormedCommRing A] [NormedAlgebra K A]
     [IsUltrametricDist A] [CompleteSpace A] (hA : IsAffinoidAlgebra K A) {L : Type*} [Field L]
     [Algebra K L] [FiniteDimensional K L] (φ : A →ₐ[K] L) (hφ : Function.Surjective φ) (f : A) :
@@ -341,8 +351,8 @@ private theorem spectralNorm_le_norm {A : Type*} [NormedCommRing A] [NormedAlgeb
       (q.le_opNorm a).trans (mul_le_mul_of_nonneg_right (le_max_left _ _) (norm_nonneg a))⟩
   exact contraction_of_isPowMul (β := L) isPowMul_spectralNorm hq f
 
-/-- **Point norms are bounded by complete algebra norms.** On an affinoid algebra with a complete
-ultrametric algebra norm, `|f(x)| ≤ ‖f‖` at every classical point `x`. -/
+/-- *Point norms are bounded by complete algebra norms.* On an affinoid algebra with a complete
+ultrametric algebra norm, $`|f(x)| \le \|f\|` at every classical point {lean}`x`. -/
 theorem pointNorm_le_norm {A : Type*} [NormedCommRing A] [NormedAlgebra K A]
     [IsUltrametricDist A] [CompleteSpace A] (hA : IsAffinoidAlgebra K A) (x : MaximalSpectrum A)
     (f : A) : pointNorm K x f ≤ ‖f‖ := by
@@ -370,16 +380,16 @@ theorem supSeminorm_le {f : A} {r : ℝ} (hr : 0 ≤ r) (h : ∀ x, pointNorm K 
     supSeminorm K f ≤ r :=
   Real.iSup_le h hr
 
-/-- If the absolute values of `f` at the classical points are bounded, then each of them is at
-most the supremum seminorm: `|f(x)| ≤ |f|sup`. -/
+/-- If the absolute values of {lean}`f` at the classical points are bounded, then each of them is at
+most the supremum seminorm: $`|f(x)| \le |f|\sup`. -/
 theorem pointNorm_le_supSeminorm_of_bddAbove {f : A}
     (hb : BddAbove (Set.range fun x : MaximalSpectrum A ↦ pointNorm K x f))
     (x : MaximalSpectrum A) : pointNorm K x f ≤ supSeminorm K f := by
   rw [supSeminorm_eq_iSup]
   exact le_ciSup hb x
 
-/-- If the absolute values of `f` at the classical points are bounded, then for `r ≥ 0`,
-`|f|sup ≤ r` if and only if `|f(x)| ≤ r` at every classical point `x`. -/
+/-- If the absolute values of {lean}`f` at the classical points are bounded, then for $`r \ge 0`,
+$`|f|\sup \le r` if and only if $`|f(x)| \le r` at every classical point $`x`. -/
 theorem supSeminorm_le_iff_of_bddAbove {f : A} {r : ℝ}
     (hb : BddAbove (Set.range fun x : MaximalSpectrum A ↦ pointNorm K x f)) (hr : 0 ≤ r) :
     supSeminorm K f ≤ r ↔ ∀ x, pointNorm K x f ≤ r :=
@@ -403,8 +413,9 @@ theorem supSeminorm_algebraMap [Nontrivial A] (c : K) :
 theorem supSeminorm_one [Nontrivial A] : supSeminorm K (1 : A) = 1 := by
   simp [supSeminorm]
 
-/-- **Perturbations of `1` by elements of supremum seminorm `< 1` are units.** If the absolute
-values of `a` at the classical points are bounded and `|a|sup < 1`, then `1 - a` is a unit. -/
+/-- *Perturbations of $`1` by elements of supremum seminorm $`< 1` are units.* If the absolute
+values of {lean}`a` at the classical points are bounded and $`|a|\sup < 1`, then $`1 - a` is a unit.
+-/
 theorem isUnit_one_sub_of_supSeminorm_lt_one {a : A}
     (hb : BddAbove (Set.range fun x : MaximalSpectrum A ↦ pointNorm K x a))
     (ha : supSeminorm K a < 1) : IsUnit (1 - a) := by
@@ -422,19 +433,20 @@ theorem isUnit_one_sub_of_supSeminorm_lt_one {a : A}
 theorem supSeminorm_neg [IsUltrametricDist K] (f : A) : supSeminorm K (-f) = supSeminorm K f := by
   simp only [supSeminorm, MaximalSpectrum.pointNorm_neg]
 
-/-- The supremum seminorm is homogeneous for scalars of `K`: `|c • f|sup = ‖c‖ * |f|sup`. -/
+/-- The supremum seminorm is homogeneous for scalars of {lean}`K`:
+$`|c \cdot f|\sup = \|c\| \cdot |f|\sup`. -/
 theorem supSeminorm_smul [IsUltrametricDist K] (c : K) (f : A) :
     supSeminorm K (c • f) = ‖c‖ * supSeminorm K f := by
   simp only [supSeminorm, MaximalSpectrum.pointNorm_smul, Real.mul_iSup_of_nonneg (norm_nonneg c)]
 
-/-- `|f ^ n|sup = |f|sup ^ n` for `n ≠ 0`, including on the zero algebra. For `n = 0` the
+/-- $`|f^n|\sup = |f|\sup^n` for $`n \ne 0`, including on the zero algebra. For $`n = 0` the
 statement fails on the zero algebra. -/
 theorem supSeminorm_pow [IsUltrametricDist K] (f : A) {n : ℕ} (hn : n ≠ 0) :
     supSeminorm K (f ^ n) = supSeminorm K f ^ n := by
   simp only [supSeminorm, MaximalSpectrum.pointNorm_pow,
     Real.iSup_pow_of_ne_zero (fun _ ↦ pointNorm_nonneg f) hn]
 
-/-- The supremum seminorm is power-multiplicative: `|f ^ n|sup = |f|sup ^ n` for `n ≥ 1`. -/
+/-- The supremum seminorm is power-multiplicative: $`|f^n|\sup = |f|\sup^n` for $`n \ge 1`. -/
 theorem isPowMul_supSeminorm [IsUltrametricDist K] : IsPowMul (supSeminorm K : A → ℝ) :=
   fun f _ hn ↦ supSeminorm_pow f (Nat.one_le_iff_ne_zero.mp hn)
 
@@ -461,15 +473,15 @@ theorem supSeminorm_map_of_ker_le_nilradical {φ : A →ₐ[K] B} (hφ : Functio
   exact iSup_congr fun y ↦ (pointNorm_comap φ y
     (Ideal.comap_isMaximal_of_surjective (φ : A →+* B) hφ) a).symm
 
-/-- A `K`-algebra isomorphism preserves the supremum seminorm. -/
+/-- A {lean}`K`-algebra isomorphism preserves the supremum seminorm. -/
 @[simp]
 theorem _root_.AlgEquiv.supSeminorm_eq (e : A ≃ₐ[K] B) (a : A) :
     supSeminorm K (e a) = supSeminorm K a :=
   supSeminorm_map_of_ker_le_nilradical (φ := e.toAlgHom) e.surjective
     ((RingHom.injective_iff_ker_eq_bot (e : A →+* B)).mp e.injective ▸ bot_le) a
 
-/-- **The supremum seminorm is unchanged by reduction**: `|f|sup` is the same in `A` and in its
-reduction `A ⧸ nilradical A`. -/
+/-- *The supremum seminorm is unchanged by reduction*: $`|f|\sup` is the same in {lean}`A` and in
+its reduction {lean}`A ⧸ nilradical A`. -/
 theorem supSeminorm_mk_nilradical (f : A) :
     supSeminorm K (Ideal.Quotient.mk (nilradical A) f) = supSeminorm K f :=
   supSeminorm_map_of_ker_le_nilradical (φ := Ideal.Quotient.mkₐ K (nilradical A))
@@ -479,7 +491,7 @@ namespace IsAffinoidAlgebra
 
 variable [IsUltrametricDist K] [CompleteSpace K]
 
-/-- **Boundedness of point norms.** The absolute values of an element of an affinoid algebra at
+/-- *Boundedness of point norms.* The absolute values of an element of an affinoid algebra at
 its classical points are bounded. -/
 theorem bddAbove_range_pointNorm (hA : IsAffinoidAlgebra K A) (f : A) :
     BddAbove (Set.range fun x : MaximalSpectrum A ↦ pointNorm K x f) := by
@@ -492,7 +504,7 @@ theorem bddAbove_range_pointNorm (hA : IsAffinoidAlgebra K A) (f : A) :
   rw [← hA.pointNorm_maximalSpectrumComap π x t]
   exact (isAffinoidAlgebra_tate (K := K) (σ := Fin n)).pointNorm_le_norm _ t
 
-/-- Each absolute value `|f(x)|` is bounded by the supremum seminorm `|f|sup`. -/
+/-- Each absolute value $`|f(x)|` is bounded by the supremum seminorm $`|f|\sup`. -/
 theorem pointNorm_le_supSeminorm (hA : IsAffinoidAlgebra K A) (x : MaximalSpectrum A) (f : A) :
     pointNorm K x f ≤ supSeminorm K f :=
   pointNorm_le_supSeminorm_of_bddAbove (hA.bddAbove_range_pointNorm f) x
@@ -507,7 +519,7 @@ theorem supSeminorm_le_norm {A : Type*} [NormedCommRing A] [NormedAlgebra K A]
     supSeminorm K f ≤ ‖f‖ :=
   supSeminorm_le (norm_nonneg f) fun x ↦ hA.pointNorm_le_norm x f
 
-/-- The supremum seminorm is submultiplicative: `|f * g|sup ≤ |f|sup * |g|sup`. -/
+/-- The supremum seminorm is submultiplicative: $`|f \cdot g|\sup \le |f|\sup \cdot |g|\sup`. -/
 theorem supSeminorm_mul_le (hA : IsAffinoidAlgebra K A) (f g : A) :
     supSeminorm K (f * g) ≤ supSeminorm K f * supSeminorm K g :=
   supSeminorm_le (mul_nonneg (supSeminorm_nonneg f) (supSeminorm_nonneg g)) fun x ↦ by
@@ -527,8 +539,9 @@ theorem isNonarchimedean_supSeminorm (hA : IsAffinoidAlgebra K A) :
     IsNonarchimedean (supSeminorm K : A → ℝ) :=
   hA.supSeminorm_add_le
 
-/-- A polynomial with coefficients in the unit ball of `K` and no constant term, evaluated at
-elements of supremum seminorm at most `ε ≤ 1`, has supremum seminorm at most `ε`. -/
+/-- A polynomial with coefficients in the unit ball of {lean}`K` and no constant term, evaluated at
+elements of supremum seminorm at most $`\varepsilon \le 1`, has supremum seminorm at most {lean}`ε`.
+-/
 theorem supSeminorm_aeval_le {σ : Type*} (hA : IsAffinoidAlgebra K A) {x : σ → A}
     {ε : ℝ} (hε0 : 0 ≤ ε) (hε1 : ε ≤ 1) (hx : ∀ i, supSeminorm K (x i) ≤ ε)
     {q : MvPolynomial σ K} (hq0 : q.coeff 0 = 0) (hq : ∀ t, ‖q.coeff t‖ ≤ 1) :
@@ -573,7 +586,7 @@ theorem supSeminorm_eq_zero_iff_forall_mem (hA : IsAffinoidAlgebra K A) {f : A} 
   · intro h
     exact le_antisymm (supSeminorm_le le_rfl fun x ↦ (h x).le) (supSeminorm_nonneg f)
 
-/-- **The kernel of the supremum seminorm is the nilradical.** An element of an affinoid algebra
+/-- *The kernel of the supremum seminorm is the nilradical.* An element of an affinoid algebra
 has supremum seminorm zero exactly when it is nilpotent, since an affinoid algebra is a Jacobson
 ring. -/
 theorem supSeminorm_eq_zero_iff (hA : IsAffinoidAlgebra K A) {f : A} :
@@ -590,7 +603,7 @@ theorem supSeminorm_eq_zero_iff (hA : IsAffinoidAlgebra K A) {f : A} :
   obtain ⟨n, hn⟩ := hf
   exact ⟨n, Ideal.mem_bot.mp hn⟩
 
-/-- **The supremum seminorm is a norm exactly on reduced affinoid algebras.** -/
+/-- *The supremum seminorm is a norm exactly on reduced affinoid algebras.* -/
 theorem isReduced_iff_supSeminorm_eq_zero (hA : IsAffinoidAlgebra K A) :
     IsReduced A ↔ ∀ f : A, supSeminorm K f = 0 → f = 0 := by
   simp_rw [hA.supSeminorm_eq_zero_iff, isReduced_iff]
@@ -610,9 +623,9 @@ theorem supSeminorm_map_of_isIntegral (hB : IsAffinoidAlgebra K B) (φ : A →�
   simp only [supSeminorm, ← hB.pointNorm_maximalSpectrumComap φ]
   exact (hB.maximalSpectrumComap_surjective φ hφ hφi).iSup_comp (pointNorm K · a)
 
-/-- At a classical point `x` of `A` containing the kernel of a surjective algebra map
-`φ : A → B` onto an affinoid algebra, `|a(x)| ≤ |φ a|sup`: the point `x` comes from a classical
-point of `B`. -/
+/-- At a classical point {lean}`x` of {lean}`A` containing the kernel of a surjective algebra map
+$`\varphi : A \to B` onto an affinoid algebra, $`|a(x)| \le |\varphi a|\sup`: the point {lean}`x`
+comes from a classical point of {lean}`B`. -/
 theorem pointNorm_le_supSeminorm_map (hB : IsAffinoidAlgebra K B) {φ : A →ₐ[K] B}
     (hφ : Function.Surjective φ) {x : MaximalSpectrum A}
     (hx : RingHom.ker (φ : A →+* B) ≤ x.asIdeal)
@@ -630,9 +643,9 @@ theorem pointNorm_le_supSeminorm_map (hB : IsAffinoidAlgebra K B) {φ : A →ₐ
   rw [← hxy, hB.pointNorm_maximalSpectrumComap]
   exact hB.pointNorm_le_supSeminorm _ _
 
-/-- **The supremum seminorm is computed on minimal-prime quotients.** On an affinoid algebra,
-`|f|sup` is the supremum, over the finitely many minimal primes `𝔭` of `A`, of the supremum
-seminorm of the residue of `f` in the affinoid domain `A ⧸ 𝔭`. -/
+/-- *The supremum seminorm is computed on minimal-prime quotients.* On an affinoid algebra,
+$`|f|\sup` is the supremum, over the finitely many minimal primes $`\mathfrak{p}` of {lean}`A`, of
+the supremum seminorm of the residue of {lean}`f` in the affinoid domain $`A / \mathfrak{p}`. -/
 theorem supSeminorm_eq_iSup_minimalPrimes (hA : IsAffinoidAlgebra K A) (f : A) :
     supSeminorm K f = ⨆ 𝔭 : minimalPrimes A, supSeminorm K (Ideal.Quotient.mk 𝔭.val f) := by
   have := hA.isNoetherianRing
@@ -647,7 +660,7 @@ theorem supSeminorm_eq_iSup_minimalPrimes (hA : IsAffinoidAlgebra K A) (f : A) :
   exact le_ciSup (f := fun 𝔮 : minimalPrimes A ↦ supSeminorm K (Ideal.Quotient.mk 𝔮.val f))
     (Set.finite_range _).bddAbove ⟨𝔭, h𝔭⟩
 
-/-- On a nonzero affinoid algebra the supremum seminorm `|f|sup` is attained on the quotient by
+/-- On a nonzero affinoid algebra the supremum seminorm $`|f|\sup` is attained on the quotient by
 one of its minimal primes. -/
 theorem exists_mem_minimalPrimes_supSeminorm_eq [Nontrivial A] (hA : IsAffinoidAlgebra K A)
     (f : A) : ∃ 𝔭 ∈ minimalPrimes A, supSeminorm K (Ideal.Quotient.mk 𝔭 f) = supSeminorm K f := by
@@ -672,9 +685,9 @@ theorem coe_supRingSeminorm (hA : IsAffinoidAlgebra K A) :
     ⇑hA.supRingSeminorm = supSeminorm K :=
   (rfl)
 
-/-- **Integral equations bound the supremum seminorm.** If `f` is a root of a monic polynomial
-`p = X ^ d + ∑_{i < d} aᵢ X ^ i` over an affinoid algebra, then
-`|f|sup ≤ max_{i < d} |aᵢ|sup ^ (1 / (d - i))`. -/
+/-- *Integral equations bound the supremum seminorm.* If {lean}`f` is a root of a monic polynomial
+$`p = X^d + \sum_{i < d} a_i X^i` over an affinoid algebra, then
+$`|f|\sup \le \max_{i < d} |a_i|\sup^{1 / (d - i)}`. -/
 theorem supSeminorm_le_iSup_coeff_rpow_of_eval_eq_zero (hA : IsAffinoidAlgebra K A)
     {p : A[X]} (hp : p.Monic) {f : A} (hf : p.eval f = 0) :
     supSeminorm K f ≤

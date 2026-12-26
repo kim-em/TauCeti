@@ -8,48 +8,55 @@ module
 public import TauCeti.RingTheory.AdicRing.CompletedTensorProduct
 public import TauCeti.RingTheory.Huber.Restricted.Adic
 public import TauCeti.RingTheory.Huber.WeightedEval.Completion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of restricted power series along a completed tensor product
 
-Let `A` and `C` be adic rings of finite ideal type and `A → C` a continuous ring homomorphism.
+Let $`A` and $`C` be adic rings of finite ideal type and $`A \to C` a continuous ring homomorphism.
 Completing the tensor product with a restricted power-series algebra changes its coefficients:
-`A⟨X₁, …, Xₘ⟩ ⊗̂_A C ≅ C⟨X₁, …, Xₘ⟩`, the isomorphism sending `f ⊗ c` to `c` times the series
-obtained by mapping the coefficients of `f` into `C`. In formal geometry this says that the
-formal affine space over `Spf A` base changes along `Spf C → Spf A` to the formal affine space
-over `Spf C`.
+$`A\langle X_1, \ldots, X_m\rangle \hat{\otimes}_A C \cong C\langle X_1, \ldots, X_m\rangle`, the
+isomorphism sending $`f \otimes c` to $`c` times the series obtained by mapping the coefficients of
+$`f` into $`C`. In formal geometry this says that the formal affine space over
+$`\operatorname{Spf} A` base changes along $`\operatorname{Spf} C \to \operatorname{Spf} A` to the
+formal affine space over $`\operatorname{Spf} C`.
 
-Both directions are induced by universal properties: the map out of `A⟨X⟩ ⊗̂_A C` by that of
-the completed tensor product (`TauCeti.AdicRing.CompletedTensorProduct.lift`), the map out of
-`C⟨X⟩` by that of restricted power series into a linearly topologised ring
-(`TauCeti.Huber.weightedEvalHomCompletion`), and both composites are identities because a
+Both directions are induced by universal properties: the map out of
+$`A\langle X\rangle \hat{\otimes}_A C` by that of the completed tensor product
+({name}`TauCeti.AdicRing.CompletedTensorProduct.lift`), the map out of $`C\langle X\rangle` by that
+of restricted power series into a linearly topologised ring
+({name}`TauCeti.Huber.weightedEvalHomCompletion`), and both composites are identities because a
 continuous homomorphism out of either ring is determined by its values on generators.
 
 This is the same argument as for Huber's completed tensor product in
-`TauCeti.Huber.CompletedTensor.weightedRestrictedEquiv`. That result concerns a different ring,
-the uniform completion of the tensor topology, and needs `A → C` to be adic; here the ring is
-the adic completion `TauCeti.AdicRing.CompletedTensorProduct` used in formal geometry, and
-`A → C` need only be continuous.
+{name (scope := "TauCeti.RingTheory.Huber.TensorProduct.Restricted.Basic")}`TauCeti.Huber.CompletedTensor.weightedRestrictedEquiv`.
+That result concerns a different ring, the uniform completion of the tensor topology, and needs
+$`A \to C` to be adic; here the ring is the adic completion
+{name}`TauCeti.AdicRing.CompletedTensorProduct` used in formal geometry, and $`A \to C` need only be
+continuous.
 
 ## Main definitions
 
-* `TauCeti.AdicRing.CompletedTensorProduct.restrictedEquiv`: the ring isomorphism
-  `A⟨X₁, …, Xₘ⟩ ⊗̂_A C ≃+* C⟨X₁, …, Xₘ⟩`.
+* {forward}`TauCeti.AdicRing.CompletedTensorProduct.restrictedEquiv`: the ring isomorphism
+  $`A\langle X_1, \ldots, X_m\rangle \hat{\otimes}_A C \simeq_{+*} C\langle X_1, \ldots, X_m\rangle`.
 
 ## Main results
 
-* `TauCeti.AdicRing.CompletedTensorProduct.restrictedEquiv_inl`: on `A⟨X⟩` it maps the
-  coefficients into `C`, so it sends each variable to the same variable.
-* `TauCeti.AdicRing.CompletedTensorProduct.restrictedEquiv_inr`: on `C` it is the constant
+* {forward}`TauCeti.AdicRing.CompletedTensorProduct.restrictedEquiv_inl`: on $`A\langle X\rangle` it
+  maps the coefficients into $`C`, so it sends each variable to the same variable.
+* {forward}`TauCeti.AdicRing.CompletedTensorProduct.restrictedEquiv_inr`: on $`C` it is the constant
   series.
-* `TauCeti.AdicRing.CompletedTensorProduct.restrictedEquiv_symm_weightedC` and
-  `restrictedEquiv_symm_weightedX`: the inverse sends a constant `c` to `1 ⊗ c` and each
-  variable `X` to `X ⊗ 1`.
-* `TauCeti.AdicRing.CompletedTensorProduct.isHomeomorph_restrictedEquiv`: it is a homeomorphism.
+* {forward}`TauCeti.AdicRing.CompletedTensorProduct.restrictedEquiv_symm_weightedC` and
+  {forward (full := TauCeti.AdicRing.CompletedTensorProduct.restrictedEquiv_symm_weightedX)}`restrictedEquiv_symm_weightedX`:
+  the inverse sends a constant $`c` to $`1 \otimes c` and each variable $`X` to $`X \otimes 1`.
+* {forward}`TauCeti.AdicRing.CompletedTensorProduct.isHomeomorph_restrictedEquiv`: it is a
+  homeomorphism.
 
 ## References
 
-* A. Grothendieck and J. Dieudonné, *Éléments de géométrie algébrique I*, Ch. 0, 7.5.3 and
+* A. Grothendieck and J. Dieudonné, _Éléments de géométrie algébrique I_, Ch. 0, 7.5.3 and
   7.7.6, and Ch. I, 10.7.
 -/
 
@@ -63,8 +70,10 @@ variable (m : ℕ) (A C : Type*) [CommRing A] [TopologicalSpace A] [IsTopologica
   [IsAdicRing A] [CommRing C] [TopologicalSpace C] [IsTopologicalRing C] [IsAdicRing C]
   [Algebra A C]
 
-/-- The homomorphism `C⟨X₁, …, Xₘ⟩ → A⟨X₁, …, Xₘ⟩ ⊗̂_A C` restricting to `inr` on `C` and sending
-each variable to the image of the variable under `inl`. -/
+/-- The homomorphism
+$`C\langle X_1, \ldots, X_m\rangle \to A\langle X_1, \ldots, X_m\rangle \hat{\otimes}_A C`
+restricting to {name}`inr` on {lean}`C` and sending each variable to the image of the variable under
+{name}`inl`. -/
 private noncomputable def ofRestricted :
     restrictedMvPowerSeriesCompletion m C →+*
       CompletedTensorProduct A (restrictedMvPowerSeriesCompletion m A) C :=
@@ -93,13 +102,14 @@ private theorem ofRestricted_weightedX (i : Fin m) :
           restrictedMvPowerSeriesCompletion m A) := by
   rw [ofRestricted, weightedEvalHomCompletion_coe, weightedEvalHom_weightedX]
 
-/-- The `A`-algebra structure on `C⟨X₁, …, Xₘ⟩` through `C`. -/
+/-- The {lean}`A`-algebra structure on $`C\langle X_1, \ldots, X_m\rangle` through {lean}`C`. -/
 private noncomputable abbrev restrictedAlgebra :
     Algebra A (restrictedMvPowerSeriesCompletion m C) :=
   ((algebraMap C (restrictedMvPowerSeriesCompletion m C)).comp (algebraMap A C)).toAlgebra
 
 omit [TopologicalSpace A] [IsTopologicalRing A] [IsAdicRing A] in
-/-- `A → C → C⟨X₁, …, Xₘ⟩` is a scalar tower for `restrictedAlgebra`. -/
+/-- $`A \to C \to C\langle X_1, \ldots, X_m\rangle` is a scalar tower for {name}`restrictedAlgebra`.
+-/
 private theorem isScalarTower_restricted :
     letI := restrictedAlgebra m A C
     IsScalarTower A C (restrictedMvPowerSeriesCompletion m C) :=
@@ -108,7 +118,8 @@ private theorem isScalarTower_restricted :
 
 variable [ContinuousSMul A C]
 
-/-- The coefficient map `A⟨X₁, …, Xₘ⟩ → C⟨X₁, …, Xₘ⟩`, as an `A`-algebra homomorphism. -/
+/-- The coefficient map $`A\langle X_1, \ldots, X_m\rangle \to C\langle X_1, \ldots, X_m\rangle`, as
+an {lean}`A`-algebra homomorphism. -/
 private noncomputable def restrictedMap :
     letI := restrictedAlgebra m A C
     restrictedMvPowerSeriesCompletion m A →ₐ[A] restrictedMvPowerSeriesCompletion m C :=
@@ -118,8 +129,9 @@ private noncomputable def restrictedMap :
     commutes' a := by
       simp [RingHom.algebraMap_toAlgebra] }
 
-/-- The homomorphism `A⟨X₁, …, Xₘ⟩ ⊗̂_A C → C⟨X₁, …, Xₘ⟩` induced by the coefficient map and the
-constant series. -/
+/-- The homomorphism
+$`A\langle X_1, \ldots, X_m\rangle \hat{\otimes}_A C \to C\langle X_1, \ldots, X_m\rangle` induced
+by the coefficient map and the constant series. -/
 private noncomputable def toRestricted :
     CompletedTensorProduct A (restrictedMvPowerSeriesCompletion m A) C →+*
       restrictedMvPowerSeriesCompletion m C :=
@@ -178,15 +190,17 @@ private theorem ofRestricted_comp_toRestricted :
     simp only [RingHom.comp_apply, RingHom.id_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe,
       toRestricted_inr, ofRestricted_algebraMap]
 
-/-- **Base change of restricted power series**: the completed tensor product
-`A⟨X₁, …, Xₘ⟩ ⊗̂_A C` is the restricted power-series ring `C⟨X₁, …, Xₘ⟩`. -/
+/-- *Base change of restricted power series*: the completed tensor product
+$`A\langle X_1, \ldots, X_m\rangle \hat{\otimes}_A C` is the restricted power-series ring
+$`C\langle X_1, \ldots, X_m\rangle`. -/
 noncomputable def restrictedEquiv :
     CompletedTensorProduct A (restrictedMvPowerSeriesCompletion m A) C ≃+*
       restrictedMvPowerSeriesCompletion m C :=
   RingEquiv.ofRingHom (toRestricted m A C) (ofRestricted m A C)
     (toRestricted_comp_ofRestricted m A C) (ofRestricted_comp_toRestricted m A C)
 
-/-- On `A⟨X₁, …, Xₘ⟩`, `restrictedEquiv` maps the coefficients of a series into `C`. -/
+/-- On $`A\langle X_1, \ldots, X_m\rangle`, {name}`restrictedEquiv` maps the coefficients of a
+series into {lean}`C`. -/
 @[simp]
 theorem restrictedEquiv_inl (x : restrictedMvPowerSeriesCompletion m A) :
     restrictedEquiv m A C (inl A _ C x) =
@@ -194,14 +208,14 @@ theorem restrictedEquiv_inl (x : restrictedMvPowerSeriesCompletion m A) :
         isWeightFamily_one_weight (fun _ ↦ by simp) x :=
   toRestricted_inl m A C x
 
-/-- On `C`, `restrictedEquiv` is the constant series. -/
+/-- On {lean}`C`, {name}`restrictedEquiv` is the constant series. -/
 @[simp]
 theorem restrictedEquiv_inr (c : C) :
     restrictedEquiv m A C (inr A (restrictedMvPowerSeriesCompletion m A) C c) =
       algebraMap C (restrictedMvPowerSeriesCompletion m C) c :=
   toRestricted_inr m A C c
 
-/-- The inverse of `restrictedEquiv` sends a constant series `c` to `1 ⊗ c`. -/
+/-- The inverse of {name}`restrictedEquiv` sends a constant series {lean}`c` to $`1 \otimes c`. -/
 @[simp]
 theorem restrictedEquiv_symm_weightedC (c : C) :
     (restrictedEquiv m A C).symm ((weightedC _ isWeightFamily_one_weight c :
@@ -211,8 +225,9 @@ theorem restrictedEquiv_symm_weightedC (c : C) :
   rw [← algebraMap_completion_weightedRestrictedSubring_apply]
   exact ofRestricted_algebraMap m A C c
 
-/-- The inverse of `restrictedEquiv` sends each variable of `C⟨X₁, …, Xₘ⟩` to `X ⊗ 1` for the same
-variable `X` of `A⟨X₁, …, Xₘ⟩`. -/
+/-- The inverse of {name}`restrictedEquiv` sends each variable of
+$`C\langle X_1, \ldots, X_m\rangle` to $`X \otimes 1` for the same variable $`X` of
+$`A\langle X_1, \ldots, X_m\rangle`. -/
 @[simp]
 theorem restrictedEquiv_symm_weightedX (i : Fin m) :
     (restrictedEquiv m A C).symm ((weightedX _ isWeightFamily_one_weight i :
@@ -223,7 +238,7 @@ theorem restrictedEquiv_symm_weightedX (i : Fin m) :
           restrictedMvPowerSeriesCompletion m A) :=
   ofRestricted_weightedX m A C i
 
-/-- `restrictedEquiv` is a homeomorphism: it is an isomorphism of topological rings. -/
+/-- {name}`restrictedEquiv` is a homeomorphism: it is an isomorphism of topological rings. -/
 theorem isHomeomorph_restrictedEquiv : IsHomeomorph (restrictedEquiv m A C) :=
   (restrictedEquiv m A C).toEquiv.isHomeomorph_iff.mpr
     ⟨continuous_toRestricted m A C, continuous_ofRestricted m A C⟩

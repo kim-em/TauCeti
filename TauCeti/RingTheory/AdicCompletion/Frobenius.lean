@@ -10,47 +10,55 @@ public import TauCeti.RingTheory.AdicCompletion.Algebra
 public import TauCeti.RingTheory.AdicCompletion.Pi
 public import TauCeti.RingTheory.Ideal.Quotient.Frobenius
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Surjectivity of Frobenius in a `π`-adically complete ring
+# Surjectivity of Frobenius in a $`\pi`-adically complete ring
 
-Let `p` be a prime and `A` a commutative ring that is `π`-adically complete and separated for an
-element `π` with `π ^ p ∣ p`. Then the following are equivalent (Bhatt–Morrow–Scholze, *Integral
-p-adic Hodge theory*, Lemma 3.9):
+Let $`p` be a prime and $`A` a commutative ring that is $`\pi`-adically complete and separated for
+an element $`\pi` with $`\pi^p \mid p`. Then the following are equivalent (Bhatt–Morrow–Scholze,
+*Integral p-adic Hodge theory*, Lemma 3.9):
 
-1. the relative Frobenius `A ⧸ π → A ⧸ π ^ p`, `[x] ↦ [x ^ p]`, is surjective, that is, every
-   element of `A` is a `p`-th power modulo `π ^ p`;
-2. Frobenius on `A ⧸ p` is surjective;
-3. every element of `A ⧸ π p` is a `p`-th power.
+1. the relative Frobenius $`A / \pi \to A / \pi^p`, $`[x] \mapsto [x^p]`, is surjective, that is,
+   every element of $`A` is a $`p`-th power modulo $`\pi^p`;
+2. Frobenius on $`A / p` is surjective;
+3. every element of $`A / \pi p` is a $`p`-th power.
 
-The implications `3 → 2 → 1` only use `π ^ p ∣ p`. The implication `1 → 3` is a successive
-approximation which does not use this divisibility: writing `x = y₀ ^ p + π ^ p z₁`,
-`z₁ = y₁ ^ p + π ^ p z₂`, and so on, the partial sums `sₙ = y₀ + π y₁ + ⋯ + π ^ (n - 1) yₙ₋₁`
-satisfy `x = sₙ ^ p + p bₙ + π ^ (p n) zₙ`, where `p bₙ` collects the cross terms of the binomial
-expansions. These cross terms are divisible by `p π`, so `π ∣ bₙ`, and both `sₙ` and `bₙ`
-converge `π`-adically. In the limit `x = s ^ p + p b` with `π ∣ b`.
+The implications $`3 \to 2 \to 1` only use $`\pi^p \mid p`. The implication $`1 \to 3` is a
+successive approximation which does not use this divisibility: writing $`x = y_0^p + \pi^p z_1`,
+$`z_1 = y_1^p + \pi^p z_2`, and so on, the partial sums
+$`s_n = y_0 + \pi y_1 + \cdots + \pi^{n - 1} y_{n-1}` satisfy $`x = s_n^p + p b_n + \pi^{p n} z_n`,
+where $`p b_n` collects the cross terms of the binomial expansions. These cross terms are divisible
+by $`p \pi`, so $`\pi \mid b_n`, and both $`s_n` and $`b_n` converge $`\pi`-adically. In the limit
+$`x = s^p + p b` with $`\pi \mid b`.
 
-For a perfectoid Tate ring `R` this applies to `A = R°` and a pseudouniformiser `ϖ ∈ R°` with
-`ϖ ^ p ∣ p`, where `R°` is `ϖ`-adically complete; it shows that the perfectoid condition can be
-tested modulo `p` and that it does not depend on the choice of `ϖ`. Condition 2 is the hypothesis
-of Mathlib's `WittVector.surjective_fontaineTheta`, in the form of
-`TauCeti.surjective_frobenius_modP_iff` (in `TauCeti.RingTheory.Ideal.Quotient.Frobenius`).
+For a perfectoid Tate ring $`R` this applies to $`A = R^\circ` and a pseudouniformiser
+$`\varpi \in R^\circ` with $`\varpi^p \mid p`, where $`R^\circ` is $`\varpi`-adically complete; it
+shows that the perfectoid condition can be tested modulo $`p` and that it does not depend on the
+choice of $`\varpi`. Condition 2 is the hypothesis of Mathlib's
+{name (scope := "Mathlib.RingTheory.Perfectoid.FontaineTheta")}`WittVector.surjective_fontaineTheta`,
+in the form of {name}`TauCeti.surjective_frobenius_modP_iff` (in
+{module}`TauCeti.RingTheory.Ideal.Quotient.Frobenius`).
 
 ## Main results
 
-* `TauCeti.exists_mul_dvd_sub_pow`: in a `π`-adically complete ring in which every element is a
-  `p`-th power modulo `π ^ p`, every element is a `p`-th power modulo `π p`.
-* `TauCeti.tfae_forall_exists_dvd_sub_pow`: the equivalence of the three conditions above.
-* `TauCeti.surjective_pow_modP_of_frobeniusModPow_surjective`,
-  `TauCeti.surjective_frobenius_modP_of_frobeniusModPow_surjective`: surjective relative Frobenius
-  `A ⧸ (π) → A ⧸ (π ^ p)` implies surjectivity of the `p`-th power map (Frobenius) on `ModP A p`.
-* `TauCeti.frobeniusModPow_adicCompletion_bijective_iff`: the relative Frobenius of the
-  `π`-adic completion of `A`, which need not be complete, is bijective exactly when that of `A` is.
+* {forward}`TauCeti.exists_mul_dvd_sub_pow`: in a $`\pi`-adically complete ring in which every
+  element is a $`p`-th power modulo $`\pi^p`, every element is a $`p`-th power modulo $`\pi p`.
+* {forward}`TauCeti.tfae_forall_exists_dvd_sub_pow`: the equivalence of the three conditions above.
+* {forward}`TauCeti.surjective_pow_modP_of_frobeniusModPow_surjective`,
+  {forward}`TauCeti.surjective_frobenius_modP_of_frobeniusModPow_surjective`: surjective relative
+  Frobenius $`A / (\pi) \to A / (\pi^p)` implies surjectivity of the $`p`-th power map (Frobenius)
+  on {name}`ModP` of $`A` and $`p`.
+* {forward}`TauCeti.frobeniusModPow_adicCompletion_bijective_iff`: the relative Frobenius of the
+  $`\pi`-adic completion of $`A`, which need not be complete, is bijective exactly when that of $`A`
+  is.
 
 ## References
 
-* B. Bhatt, M. Morrow, P. Scholze, *Integral p-adic Hodge theory*, Lemma 3.9.
-* P. Scholze, *Étale cohomology of diamonds*, Remark 3.2.
+* B. Bhatt, M. Morrow, P. Scholze, _Integral p-adic Hodge theory_, Lemma 3.9.
+* P. Scholze, _Étale cohomology of diamonds_, Remark 3.2.
 -/
 
 public section
@@ -59,9 +67,10 @@ namespace TauCeti
 
 variable {A : Type*} [CommRing A] {π : A} {p : ℕ} [Fact p.Prime]
 
-/-- **Successive approximation of `p`-th roots.** If every element is a `p`-th power modulo
-`π ^ p`, then every `x` is `s n ^ p + p * b n` modulo `π ^ (p n)`, where consecutive terms of `s`
-and of `b` are congruent modulo `π ^ n` and every `b n` is divisible by `π`. -/
+/-- *Successive approximation of {lean}`p`-th roots.* If every element is a {lean}`p`-th power
+modulo $`\pi^p`, then every {lean}`x` is $`s(n)^p + p \cdot b(n)` modulo $`\pi^{p n}`, where
+consecutive terms of $`s` and of $`b` are congruent modulo $`\pi^n` and every $`b(n)` is divisible
+by {lean}`π`. -/
 private theorem exists_seq_pow_add_mul (h : ∀ x : A, ∃ y, π ^ p ∣ x - y ^ p) (x : A) :
     ∃ s b : ℕ → A, (∀ n, π ^ n ∣ s (n + 1) - s n) ∧ (∀ n, π ^ n ∣ b (n + 1) - b n) ∧
       (∀ n, π ∣ b n) ∧ ∀ n, (π ^ p) ^ n ∣ x - s n ^ p - p * b n := by
@@ -100,9 +109,10 @@ private theorem exists_seq_pow_add_mul (h : ∀ x : A, ∃ y, π ^ p ∣ x - y ^
     · exact ((dvd_pow_self π k.succ_ne_zero).mul_right _ |>.mul_left _).mul_right _
   · linear_combination hrem n
 
-/-- **Roots modulo `π ^ p` give roots modulo `π p`.** In a `π`-adically complete and separated
-ring in which every element is a `p`-th power modulo `π ^ p`, every element is a `p`-th power
-modulo `π p` (Bhatt–Morrow–Scholze, *Integral p-adic Hodge theory*, Lemma 3.9). -/
+/-- *Roots modulo $`\pi^p` give roots modulo $`\pi p`.* In a {lean}`π`-adically complete and
+separated ring in which every element is a {lean}`p`-th power modulo $`\pi^p`, every element is a
+{lean}`p`-th power modulo $`\pi p` (Bhatt–Morrow–Scholze, _Integral p-adic Hodge theory_, Lemma
+3.9). -/
 theorem exists_mul_dvd_sub_pow [IsHausdorff (Ideal.span {π}) A]
     [IsPrecomplete (Ideal.span {π}) A] (h : ∀ x : A, ∃ y, π ^ p ∣ x - y ^ p) (x : A) :
     ∃ y, π * p ∣ x - y ^ p := by
@@ -135,10 +145,10 @@ theorem exists_mul_dvd_sub_pow [IsHausdorff (Ideal.span {π}) A]
   exact ⟨L 0, d, by linear_combination hlim + (p : A) * hd⟩
 
 variable (π) in
-/-- **The Frobenius surjectivity criterion** (Bhatt–Morrow–Scholze, *Integral p-adic Hodge
-theory*, Lemma 3.9). In a `π`-adically complete and separated ring `A` with `π ^ p ∣ p`, the
-following are equivalent: every element of `A` is a `p`-th power modulo `π ^ p`, modulo `p`, and
-modulo `π p`. -/
+/-- *The Frobenius surjectivity criterion* (Bhatt–Morrow–Scholze, *Integral p-adic Hodge theory*,
+Lemma 3.9). In a {lean}`π`-adically complete and separated ring {lean}`A` with $`\pi^p \mid p`, the
+following are equivalent: every element of {lean}`A` is a {lean}`p`-th power modulo $`\pi^p`, modulo
+{lean}`p`, and modulo $`\pi p`. -/
 theorem tfae_forall_exists_dvd_sub_pow [IsHausdorff (Ideal.span {π}) A]
     [IsPrecomplete (Ideal.span {π}) A] (h : π ^ p ∣ (p : A)) :
     [∀ x : A, ∃ y, π ^ p ∣ x - y ^ p, ∀ x : A, ∃ y, (p : A) ∣ x - y ^ p,
@@ -148,9 +158,10 @@ theorem tfae_forall_exists_dvd_sub_pow [IsHausdorff (Ideal.span {π}) A]
   tfae_have 2 → 1 := fun h2 x ↦ (h2 x).imp fun _ ↦ h.trans
   tfae_finish
 
-/-- **Surjective relative Frobenius implies surjective `p`-th power map on `ModP A p`.** If `A` is
-`π`-adically complete and separated with `π ^ p ∣ p` and `frobeniusModPow p h` is surjective, then
-`x ↦ x ^ p` on `ModP A p = A ⧸ p` is surjective, with no nonunit assumption on `p`. -/
+/-- *Surjective relative Frobenius implies surjective {lean}`p`-th power map on {lean}`ModP A p`.*
+If {lean}`A` is {lean}`π`-adically complete and separated with $`\pi^p \mid p` and
+{lean}`frobeniusModPow p h` is surjective, then $`x \mapsto x^p` on {lean}`ModP A p` $`= A / p` is
+surjective, with no nonunit assumption on {lean}`p`. -/
 theorem surjective_pow_modP_of_frobeniusModPow_surjective [IsHausdorff (Ideal.span {π}) A]
     [IsPrecomplete (Ideal.span {π}) A] {h : π ^ p ∣ (p : A)}
     (hs : Function.Surjective (frobeniusModPow p h)) :
@@ -159,7 +170,7 @@ theorem surjective_pow_modP_of_frobeniusModPow_surjective [IsHausdorff (Ideal.sp
   exact (surjective_pow_modP_iff A).mpr fun a ↦
     (hs_mul a).imp fun _ ↦ (dvd_mul_left (p : A) π).trans
 
-/-- **Surjective relative Frobenius implies surjective Frobenius on `ModP A p`.** -/
+/-- *Surjective relative Frobenius implies surjective Frobenius on {lean}`ModP A p`.* -/
 theorem surjective_frobenius_modP_of_frobeniusModPow_surjective [IsHausdorff (Ideal.span {π}) A]
     [IsPrecomplete (Ideal.span {π}) A] [ExpChar (ModP A p) p] {h : π ^ p ∣ (p : A)}
     (hs : Function.Surjective (frobeniusModPow p h)) :
@@ -167,11 +178,12 @@ theorem surjective_frobenius_modP_of_frobeniusModPow_surjective [IsHausdorff (Id
   simpa only [← frobenius_def] using surjective_pow_modP_of_frobeniusModPow_surjective hs
 
 open Ideal in
-/-- **Relative Frobenius of a principal-adic completion.** Let `Â` be the `π`-adic completion of
-`A` and `π'` the image of `π` in `Â`. Reduction identifies `A ⧸ π ^ n` with `Â ⧸ π' ^ n`
-(`AdicCompletion.quotientMap_algebraMap_bijective`), compatibly with `[x] ↦ [x ^ p]`
-(`frobeniusModPow_comp_quotientMap`), so the relative Frobenius `Â ⧸ π' → Â ⧸ π' ^ p` is bijective
-exactly when `A ⧸ π → A ⧸ π ^ p` is. -/
+/-- *Relative Frobenius of a principal-adic completion.* Let {forward_lean}`Â` be the {lean}`π`-adic
+completion of {lean}`A` and $`\pi'` the image of {lean}`π` in {forward_lean}`Â`. Reduction
+identifies $`A / \pi^n` with $`\hat{A} / \pi'^n`
+({name}`AdicCompletion.quotientMap_algebraMap_bijective`), compatibly with $`[x] \mapsto [x^p]`
+({name}`frobeniusModPow_comp_quotientMap`), so the relative Frobenius
+$`\hat{A} / \pi' \to \hat{A} / \pi'^p` is bijective exactly when $`A / \pi \to A / \pi^p` is. -/
 theorem frobeniusModPow_adicCompletion_bijective_iff (h : π ^ p ∣ (p : A))
     (h' : algebraMap A (AdicCompletion (span {π}) A) π ^ p ∣ (p : AdicCompletion (span {π}) A)) :
     Function.Bijective (frobeniusModPow p h') ↔ Function.Bijective (frobeniusModPow p h) := by

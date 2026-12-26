@@ -11,30 +11,35 @@ import Mathlib.RingTheory.Finiteness.Ideal
 import TauCeti.Algebra.Group.Submonoid.Telescoping
 import TauCeti.RingTheory.AdicCompletion.DerivedComplete.Quotient
 import TauCeti.RingTheory.Ideal.Quotient.Regular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complete filtrations of a derived complete ring
 
-Let `R` be derived `J`-complete for a finitely generated ideal `J` containing an element `g`.
-This file gives a criterion for a decreasing filtration `F` of `R` by finitely generated ideals,
-finer than the `J`-adic topology (`F r ⊆ J ^ r`), to be complete and separated
-(`TauCeti.IsCompleteFiltration`). The topology of `F` need not be the `J`-adic one: `g` need not
-be topologically nilpotent for it. Suppose that `J` lies in the radical of each `F r + (g)`, that
-`g` is a nonzerodivisor on each `R ⧸ F r` and that `⋂_r (F r + (g)) = (g)`.
+Let $`R` be derived $`J`-complete for a finitely generated ideal $`J` containing an element $`g`.
+This file gives a criterion for a decreasing filtration $`F` of $`R` by finitely generated ideals,
+finer than the $`J`-adic topology ($`F r \subseteq J^r`), to be complete and separated
+({name}`TauCeti.IsCompleteFiltration`). The topology of $`F` need not be the $`J`-adic one: $`g`
+need not be topologically nilpotent for it. Suppose that $`J` lies in the radical of each
+$`F r + (g)`, that $`g` is a nonzerodivisor on each $`R / F r` and that
+$`\bigcap_r (F r + (g)) = (g)`.
 
-* Separatedness: the intersection `K = ⋂_r F r` lies in `(g)`, and `g c ∈ F r` implies `c ∈ F r`, so
-  `K = g K`. Hence `K = 0` by derived Nakayama
-  (`TauCeti.IsDerivedComplete.eq_bot_of_le_pointwise_smul`).
-* Completeness: a sequence that is Cauchy for `F` is `J`-adically Cauchy, so it has a `J`-adic
-  limit. This is a limit for `F`, because a power of `J` lies in each `F r + (g ^ n)` and each `F r`
-  is `g`-adically closed (`TauCeti.IsDerivedComplete.mem_of_forall_mem_sup_span_pow`).
+* Separatedness: the intersection $`K = \bigcap_r F r` lies in $`(g)`, and $`g c \in F r` implies
+  $`c \in F r`, so $`K = g K`. Hence $`K = 0` by derived Nakayama
+  ({name}`TauCeti.IsDerivedComplete.eq_bot_of_le_pointwise_smul`).
+* Completeness: a sequence that is Cauchy for $`F` is $`J`-adically Cauchy, so it has a $`J`-adic
+  limit. This is a limit for $`F`, because a power of $`J` lies in each $`F r + (g^n)` and each
+  $`F r` is $`g`-adically closed ({name}`TauCeti.IsDerivedComplete.mem_of_forall_mem_sup_span_pow`).
 
-This applies to the filtrations `r ↦ I_r` and `r ↦ φ(I_r) A` of a transversal prism `(A, I)`, with
-`J = (p) + I` and `g = p` (Bhatt and Lurie, *Absolute prismatic cohomology*, §2.2).
+This applies to the filtrations $`r \mapsto I_r` and $`r \mapsto \varphi(I_r) A` of a transversal
+prism $`(A, I)`, with $`J = (p) + I` and $`g = p` (Bhatt and Lurie, _Absolute prismatic cohomology_,
+§2.2).
 
 ## Main results
 
-* `TauCeti.IsDerivedComplete.isCompleteFiltration_of_le_pow`: the criterion.
+* {forward}`TauCeti.IsDerivedComplete.isCompleteFiltration_of_le_pow`: the criterion.
 -/
 
 public section
@@ -46,10 +51,11 @@ open scoped Pointwise
 
 variable {R : Type*} [CommRing R] {J : Ideal R} {g : R}
 
-/-- Let `R` be derived `J`-complete for a finitely generated ideal `J` containing an element `g`,
-and let `F` be a decreasing filtration of `R` by finitely generated ideals with `F r ⊆ J ^ r`. If
-`J` lies in the radical of each `F r + (g)`, `g` is a nonzerodivisor on each `R ⧸ F r` and
-`⋂_r (F r + (g)) = (g)`, then `F` is complete and separated. -/
+/-- Let {lean}`R` be derived {lean}`J`-complete for a finitely generated ideal {lean}`J` containing
+an element {lean}`g`, and let {lean}`F` be a decreasing filtration of {lean}`R` by finitely
+generated ideals with $`F r \subseteq J^r`. If {lean}`J` lies in the radical of each $`F r + (g)`,
+{lean}`g` is a nonzerodivisor on each $`R / F r` and $`\bigcap_r (F r + (g)) = (g)`, then {lean}`F`
+is complete and separated. -/
 theorem isCompleteFiltration_of_le_pow (hR : IsDerivedComplete J R) (hJ : J.FG) (hgJ : g ∈ J)
     {F : ℕ → Ideal R} (hanti : Antitone F) (hfg : ∀ r, (F r).FG)
     (hle : ∀ r, F r ≤ J ^ r) (hrad : ∀ r, J ≤ (F r ⊔ span {g}).radical)

@@ -8,41 +8,47 @@ module
 public import TauCeti.RepresentationTheory.SubgroupCharSum
 public import TauCeti.RepresentationTheory.Symmetric.SignCharacter
 public import TauCeti.RepresentationTheory.Symmetric.TensorAction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # How faithfully the symmetric group acts on a tensor power
 
-The symmetric group `S_d` acts on `(Rⁿ)^{⊗d}` by permuting tensor factors, and that action
-extends to an algebra map `R[S_d] → End((Rⁿ)^{⊗d})`.  Over a nontrivial commutative ring, this
-file measures how much of `R[S_d]` survives: the algebra map is injective **exactly** when `d ≤ n`.
+The symmetric group $`S_d` acts on $`(R^n)^{\otimes d}` by permuting tensor factors, and that action
+extends to an algebra map $`R[S_d] \to \operatorname{End}((R^n)^{\otimes d})`. Over a nontrivial
+commutative ring, this file measures how much of $`R[S_d]` survives: the algebra map is injective
+*exactly* when $`d \le n`.
 
-Above the threshold the tensor power is too small to separate permutations linearly.  For `n < d`
-every monomial basis vector of `(Rⁿ)^{⊗d}` repeats one of its factors, so the full antisymmetrizer
-`∑_σ sgn(σ) σ` acts as `0` over every commutative ring, and is nonzero when the ring is nontrivial.
-This is why Schur--Weyl duality is stated for the *image* of `R[S_d]` in
-`End((Rⁿ)^{⊗d})` rather than for `R[S_d]` itself.  More generally, the signed sum over any
-subgroup containing all transpositions of more than `n` tensor places acts as `0`, which puts the
-signed Murphy elements whose first row is longer than `n` in the kernel.
+Above the threshold the tensor power is too small to separate permutations linearly. For $`n < d`
+every monomial basis vector of $`(R^n)^{\otimes d}` repeats one of its factors, so the full
+antisymmetrizer $`\sum_{\sigma} \operatorname{sgn}(\sigma) \sigma` acts as $`0` over every
+commutative ring, and is nonzero when the ring is nontrivial. This is why Schur--Weyl duality is
+stated for the _image_ of $`R[S_d]` in $`\operatorname{End}((R^n)^{\otimes d})` rather than for
+$`R[S_d]` itself. More generally, the signed sum over any subgroup containing all transpositions of
+more than $`n` tensor places acts as $`0`, which puts the signed Murphy elements whose first row is
+longer than $`n` in the kernel.
 
 Over a nontrivial commutative semiring, the group-level question has a different, coarser answer,
-recorded here as well: the permutation representation itself is faithful as soon as `Rⁿ` has two
+recorded here as well: the permutation representation itself is faithful as soon as $`R^n` has two
 independent coordinate directions with which to tell tensor slots apart, that is, exactly when
-`2 ≤ n` or `d ≤ 1`.
+$`2 \le n` or $`d \le 1`.
 
-Both answers are read off the monomial basis `tensorPowerBasis` of `(Rⁿ)^{⊗d}`, indexed by the
-functions `Fin d → Fin n`, on which a permutation acts by precomposition with its inverse.
+Both answers are read off the monomial basis {forward_lean (ns := TauCeti)}`tensorPowerBasis` of
+$`(R^n)^{\otimes d}`, indexed by the functions {forward_lean}`Fin d → Fin n`, on which a permutation
+acts by precomposition with its inverse.
 
 ## Main results
 
-* `TauCeti.permTensorAction_tensorPowerBasis`: a permutation acts on the monomial basis by
+* {name}`TauCeti.permTensorAction_tensorPowerBasis`: a permutation acts on the monomial basis by
   precomposition with its inverse.
-* `TauCeti.permTensorActionAlgHom_subgroupCharSum_sign_eq_zero`: the signed sum over a subgroup
-  containing every transposition of more than `n` tensor places acts by zero, over every
+* {forward}`TauCeti.permTensorActionAlgHom_subgroupCharSum_sign_eq_zero`: the signed sum over a
+  subgroup containing every transposition of more than $`n` tensor places acts by zero, over every
   commutative ring.
-* `TauCeti.permTensorActionAlgHom_injective_iff`: the algebra map `R[S_d] → End((Rⁿ)^{⊗d})` is
-  injective if and only if `d ≤ n`.
-* `TauCeti.permTensorAction_injective_iff`: the permutation representation itself is faithful if
-  and only if `2 ≤ n` or `d ≤ 1`.
+* {forward}`TauCeti.permTensorActionAlgHom_injective_iff`: the algebra map
+  $`R[S_d] \to \operatorname{End}((R^n)^{\otimes d})` is injective if and only if $`d \le n`.
+* {forward}`TauCeti.permTensorAction_injective_iff`: the permutation representation itself is
+  faithful if and only if $`2 \le n` or $`d \le 1`.
 -/
 
 public section
@@ -90,8 +96,8 @@ theorem repr_permTensorActionAlgHom_apply_tensorPowerBasis
   · rw [ite_eq_left hρ]
   · rw [ite_eq_right hρ, Finsupp.notMem_support_iff.mp hρ]
 
-/-- **Faithfulness of the symmetric-group image.**  If the tensor degree does not exceed the
-dimension, the algebra map `R[S_d] → End((Rⁿ)^{⊗d})` is injective. -/
+/-- *Faithfulness of the symmetric-group image.*  If the tensor degree does not exceed the
+dimension, the algebra map $`R[S_d] \to \operatorname{End}((R^n)^{\otimes d})` is injective. -/
 theorem permTensorActionAlgHom_injective_of_le (h : d ≤ n) :
     Function.Injective (permTensorActionAlgHom R n d) := by
   intro a b hab
@@ -108,9 +114,10 @@ variable (R : Type u) (n d : ℕ) [CommRing R]
 
 variable {R n d}
 
-/-- **Signed sums over many transpositions die below the threshold.**  Let `H` be a subgroup of
-`S_d` containing every transposition of a set `X` of more than `n` tensor places.  Then the signed
-sum `∑_{σ ∈ H} sgn(σ) σ` annihilates `(Rⁿ)^{⊗d}` over every commutative ring. -/
+/-- *Signed sums over many transpositions die below the threshold.* Let {lean}`H` be a subgroup of
+$`S_d` containing every transposition of a set {lean}`X` of more than {lean}`n` tensor places. Then
+the signed sum $`\sum_{\sigma \in H} \operatorname{sgn}(\sigma) \sigma` annihilates
+$`(R^n)^{\otimes d}` over every commutative ring. -/
 theorem permTensorActionAlgHom_subgroupCharSum_sign_eq_zero {H : Subgroup (Equiv.Perm (Fin d))}
     [Fintype H] {X : Finset (Fin d)} (hX : n < X.card)
     (hH : ∀ i ∈ X, ∀ j ∈ X, Equiv.swap i j ∈ H) :
@@ -126,9 +133,10 @@ theorem permTensorActionAlgHom_subgroupCharSum_sign_eq_zero {H : Subgroup (Equiv
   rw [permTensorAction_tensorPowerBasis, Equiv.symm_swap]
   exact congrArg _ (funext (Equiv.apply_swap_eq_self hfij))
 
-/-- **The antisymmetrizer dies below the threshold.**  If the dimension is smaller than the tensor
-degree, then every monomial basis vector of `(Rⁿ)^{⊗d}` repeats a factor, and the full
-antisymmetrizer `∑_σ sgn(σ) σ` annihilates the whole tensor power. -/
+/-- *The antisymmetrizer dies below the threshold.* If the dimension is smaller than the tensor
+degree, then every monomial basis vector of $`(R^n)^{\otimes d}` repeats a factor, and the full
+antisymmetrizer $`\sum_{\sigma} \operatorname{sgn}(\sigma) \sigma` annihilates the whole tensor
+power. -/
 theorem permTensorActionAlgHom_sum_sign_eq_zero (h : n < d) :
     permTensorActionAlgHom R n d
         (∑ σ : Equiv.Perm (Fin d), MonoidAlgebra.single σ ((Equiv.Perm.sign σ : ℤ) : R)) = 0 := by
@@ -142,9 +150,9 @@ theorem permTensorActionAlgHom_sum_sign_eq_zero (h : n < d) :
   exact permTensorActionAlgHom_subgroupCharSum_sign_eq_zero (X := Finset.univ) (by simpa using h)
     fun _ _ _ _ => Subgroup.mem_top _
 
-/-- **Non-faithfulness above the threshold.**  If the dimension is smaller than the tensor degree,
-the algebra map `R[S_d] → End((Rⁿ)^{⊗d})` has a nonzero kernel, so the symmetric-group image is a
-proper quotient of the group algebra. -/
+/-- *Non-faithfulness above the threshold.* If the dimension is smaller than the tensor degree, the
+algebra map $`R[S_d] \to \operatorname{End}((R^n)^{\otimes d})` has a nonzero kernel, so the
+symmetric-group image is a proper quotient of the group algebra. -/
 theorem permTensorActionAlgHom_not_injective_of_lt [Nontrivial R] (h : n < d) :
     ¬Function.Injective (permTensorActionAlgHom R n d) := by
   classical
@@ -156,8 +164,9 @@ theorem permTensorActionAlgHom_not_injective_of_lt [Nontrivial R] (h : n < d) :
   have hone := congrArg (fun x : MonoidAlgebra R (Equiv.Perm (Fin d)) => x.coeff 1) hzero
   simp [MonoidAlgebra.coeff_sum, sum_apply, Finsupp.single_apply] at hone
 
-/-- **The faithfulness threshold.**  The algebra map `R[S_d] → End((Rⁿ)^{⊗d})` is injective
-exactly when the tensor degree does not exceed the dimension. -/
+/-- *The faithfulness threshold.* The algebra map
+$`R[S_d] \to \operatorname{End}((R^n)^{\otimes d})` is injective exactly when the tensor degree does
+not exceed the dimension. -/
 theorem permTensorActionAlgHom_injective_iff [Nontrivial R] :
     Function.Injective (permTensorActionAlgHom R n d) ↔ d ≤ n :=
   ⟨fun hinj => not_lt.mp fun h => permTensorActionAlgHom_not_injective_of_lt h hinj,
@@ -172,7 +181,7 @@ variable (R : Type u) (n d : ℕ) [CommSemiring R]
 variable {R n d}
 
 /-- With at most one coordinate direction the tensor slots cannot be told apart, and the
-permutation action on `(Rⁿ)^{⊗d}` is trivial. -/
+permutation action on $`(R^n)^{\otimes d}` is trivial. -/
 theorem permTensorAction_eq_one_of_le_one (h : n ≤ 1) (σ : Equiv.Perm (Fin d)) :
     permTensorAction R n d σ = 1 := by
   have : Subsingleton (Fin n) := Fin.subsingleton_iff_le_one.mpr h
@@ -180,8 +189,8 @@ theorem permTensorAction_eq_one_of_le_one (h : n ≤ 1) (σ : Equiv.Perm (Fin d)
   rw [permTensorAction_tensorPowerBasis, one_apply_eq_self]
   exact congrArg _ (funext fun i => Subsingleton.elim _ _)
 
-/-- With at least two coordinate directions the permutation action on `(Rⁿ)^{⊗d}` is faithful:
-the monomial basis vector marking a single tensor slot already detects the permutation. -/
+/-- With at least two coordinate directions the permutation action on $`(R^n)^{\otimes d}` is
+faithful: the monomial basis vector marking a single tensor slot already detects the permutation. -/
 theorem permTensorAction_injective_of_two_le [Nontrivial R] (h : 2 ≤ n) :
     Function.Injective (permTensorAction R n d) := by
   classical
@@ -203,9 +212,10 @@ theorem permTensorAction_injective_of_two_le [Nontrivial R] (h : 2 ≤ n) :
     exact hab hfun
   simpa using congrArg Equiv.symm hsymm
 
-/-- **When the permutation representation itself is faithful.**  Unlike the group-algebra image,
-the representation of `S_d` on `(Rⁿ)^{⊗d}` is faithful for every tensor degree once `2 ≤ n`; it
-fails only when the dimension collapses the action while there is more than one slot to permute. -/
+/-- *When the permutation representation itself is faithful.* Unlike the group-algebra image, the
+representation of $`S_d` on $`(R^n)^{\otimes d}` is faithful for every tensor degree once
+$`2 \le n`; it fails only when the dimension collapses the action while there is more than one slot
+to permute. -/
 theorem permTensorAction_injective_iff [Nontrivial R] :
     Function.Injective (permTensorAction R n d) ↔ 2 ≤ n ∨ d ≤ 1 := by
   refine ⟨fun hinj => ?_, ?_⟩

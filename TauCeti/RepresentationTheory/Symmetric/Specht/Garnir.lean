@@ -8,96 +8,104 @@ module
 public import TauCeti.RepresentationTheory.Symmetric.Specht.Module
 import TauCeti.Algebra.MonoidAlgebra.Basic
 import TauCeti.GroupTheory.Coset.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Garnir relations
 
-The polytabloids `e_t` of the `μ`-tableaux span the Specht module `S^μ`, and the standard basis
-theorem says that the polytabloids of the *standard* tableaux already do.  The relations that the
-straightening algorithm rewrites an arbitrary polytabloid with are the **Garnir relations**, and
+The polytabloids $`e_t` of the $`\mu`-tableaux span the Specht module $`S^{\mu}`, and the standard
+basis theorem says that the polytabloids of the _standard_ tableaux already do. The relations that
+the straightening algorithm rewrites an arbitrary polytabloid with are the *Garnir relations*, and
 this file proves them.
 
-Write `A_X` for the signed sum `∑ sgn(σ) σ` over the permutations `σ` fixing every label outside a
-finite set `X` (`TauCeti.antisymmetrizerOn`, defined with the other signed sums in
-`TauCeti/RepresentationTheory/Symmetric/Symmetrizer.lean`).  Over any commutative ring, the Garnir
-relation is
+Write $`A_X` for the signed sum $`\sum \operatorname{sgn}(\sigma)\, \sigma` over the permutations
+$`\sigma` fixing every label outside a finite set $`X` ({name}`TauCeti.antisymmetrizerOn`, defined
+with the other signed sums in {module}`TauCeti.RepresentationTheory.Symmetric.Symmetrizer`). Over
+any commutative ring, the Garnir relation is
 
-`A_X · e_t = 0`
+$`A_X \cdot e_t = 0`
 
-whenever `X` is too large to be spread over the rows available to it: all the labels of `X` lie in
-columns of `μ` of length at most `r`, and `X` has more than `r` elements
-(`TauCeti.YoungTableau.asAlgebraHom_antisymmetrizerOn_polytabloid_eq_zero`).  Applied to the
-polytabloid it reads as the vanishing of a signed sum of the polytabloids `e_{σt}`
-(`TauCeti.YoungTableau.sum_sign_smul_polytabloid_relabel_eq_zero`).
+whenever $`X` is too large to be spread over the rows available to it: all the labels of $`X` lie in
+columns of $`\mu` of length at most $`r`, and $`X` has more than $`r` elements
+({forward}`TauCeti.YoungTableau.asAlgebraHom_antisymmetrizerOn_polytabloid_eq_zero`). Applied to the
+polytabloid it reads as the vanishing of a signed sum of the polytabloids $`e_{\sigma t}`
+({forward}`TauCeti.YoungTableau.sum_sign_smul_polytabloid_relabel_eq_zero`).
 
 Two facts drive the proof.
 
-* **A signed sum kills whatever a transposition in it fixes.**  Right multiplication by the
-  transposition pairs the summands of `A_X` without fixed points.  On a vector fixed by the
+* *A signed sum kills whatever a transposition in it fixes.*  Right multiplication by the
+  transposition pairs the summands of $`A_X` without fixed points.  On a vector fixed by the
   transposition, the paired terms are negatives of each other and cancel even in characteristic
-  two (`TauCeti.asAlgebraHom_subgroupCharSum_apply_eq_zero_of_orderOf_eq_two`).
-* **Pigeonhole in the columns.**  A column permutation `q` of `t` moves a label only within its own
-  column, so in the tabloid `q · {t}` the labels of `X` still lie in columns of length at most `r`,
-  that is, in `r` rows.  As `X` has more than `r` elements, two of them share a row of `q · {t}`,
-  and the transposition swapping those two fixes that tabloid.  Every tabloid occurring in `e_t` is
-  of this form, so `A_X` kills them all.
+  two ({name}`TauCeti.asAlgebraHom_subgroupCharSum_apply_eq_zero_of_orderOf_eq_two`).
+* *Pigeonhole in the columns.* A column permutation $`q` of $`t` moves a label only within its own
+  column, so in the tabloid $`q \cdot \{t\}` the labels of $`X` still lie in columns of length at
+  most $`r`, that is, in $`r` rows. As $`X` has more than $`r` elements, two of them share a row of
+  $`q \cdot \{t\}`, and the transposition swapping those two fixes that tabloid. Every tabloid
+  occurring in $`e_t` is of this form, so $`A_X` kills them all.
 
-The sets `X` the relation is applied to are the **Garnir sets** `TauCeti.YoungTableau.garnirSet t i
-j`: the labels of `t` in column `j` from row `i` downwards together with those in column `j + 1`
-from row `i` upwards.  As soon as `(i, j + 1)` is a cell of `μ` there are `μ.colLen j + 1` of them
-(`TauCeti.YoungTableau.card_garnirSet`) while they occupy only the `μ.colLen j` rows of column `j`,
-so the relation applies
-(`TauCeti.YoungTableau.asAlgebraHom_antisymmetrizerOn_garnirSet_polytabloid_eq_zero`).
-The relation holds at every such cell. Once the columns increase, straightening uses it where
-the label at `(i, j)` exceeds the one at `(i, j + 1)`. The two halves are described here as well:
-`TauCeti.YoungTableau.garnirSetLeft` names the column-`j` half, and a permutation supported in the
-set preserves the columns of `t` exactly when it maps that half onto itself
-(`TauCeti.YoungTableau.mem_colSubgroup_iff_image_garnirSetLeft_eq`), which is the classical
+The sets $`X` the relation is applied to are the *Garnir sets*
+{forward_lean}`TauCeti.YoungTableau.garnirSet t i j`: the labels of $`t` in column $`j` from row
+$`i` downwards together with those in column $`j + 1` from row $`i` upwards. As soon as
+$`(i, j + 1)` is a cell of $`\mu` there are $`\operatorname{colLen}_\mu(j) + 1` of them
+({forward}`TauCeti.YoungTableau.card_garnirSet`) while they occupy only the
+$`\operatorname{colLen}_\mu(j)` rows of column $`j` ({name}`YoungDiagram.colLen`), so the relation
+applies
+({forward}`TauCeti.YoungTableau.asAlgebraHom_antisymmetrizerOn_garnirSet_polytabloid_eq_zero`). The
+relation holds at every such cell. Once the columns increase, straightening uses it where the label
+at $`(i, j)` exceeds the one at $`(i, j + 1)`. The two halves are described here as well:
+{forward}`TauCeti.YoungTableau.garnirSetLeft` names the column-$`j` half, and a permutation
+supported in the set preserves the columns of $`t` exactly when it maps that half onto itself
+({forward}`TauCeti.YoungTableau.mem_colSubgroup_iff_image_garnirSetLeft_eq`), which is the classical
 description of the permutations internal to the halves as a product of two symmetric groups.
 
-The **unscaled shuffle relation** counts each left coset `gH` just once, where `H` is the column
-group restricted to permutations supported in `X`. The signed term is independent of the
-representative: for `h ∈ H`, the sign of `h` in `sgn(gh)` cancels its sign on `e_t`.
-The full sum is therefore `|H|` times the shuffle sum. Over `ℤ`, the tabloid module is free
-and `|H|` is positive, so the shuffle sum vanishes. Mapping the integer tabloid coefficients
-into any commutative ring preserves this unscaled relation, even when `|H|` becomes zero.
-The identity coset contributes exactly `e_t`, so the relation writes `e_t` as the negative sum
-over the other shuffles, with no division.
+The *unscaled shuffle relation* counts each left coset $`gH` just once, where $`H` is the column
+group restricted to permutations supported in $`X`. The signed term is independent of the
+representative: for $`h \in H`, the sign of $`h` in $`\operatorname{sgn}(gh)` cancels its sign on
+$`e_t`. The full sum is therefore $`|H|` times the shuffle sum. Over $`\mathbb{Z}`, the tabloid
+module is free and $`|H|` is positive, so the shuffle sum vanishes. Mapping the integer tabloid
+coefficients into any commutative ring preserves this unscaled relation, even when $`|H|` becomes
+zero. The identity coset contributes exactly $`e_t`, so the relation writes $`e_t` as the negative
+sum over the other shuffles, with no division.
 
 ## Main definitions
 
-* `TauCeti.YoungTableau.garnirSet`: the Garnir set of a tableau at a row and a column.
-* `TauCeti.YoungTableau.garnirSetLeft`: its column-`j` half.
-* `TauCeti.YoungTableau.GarnirShuffle`: the left cosets indexing the signed shuffle terms.
+* {forward}`TauCeti.YoungTableau.garnirSet`: the Garnir set of a tableau at a row and a column.
+* {forward}`TauCeti.YoungTableau.garnirSetLeft`: its column-$`j` half.
+* {forward}`TauCeti.YoungTableau.GarnirShuffle`: the left cosets indexing the signed shuffle terms.
 
 ## Main results
 
-* `TauCeti.YoungTableau.exists_ne_rowIndex_relabel_eq`: the pigeonhole step, two labels of an
-  oversized set share a row after any column permutation.
-* `TauCeti.YoungTableau.asAlgebraHom_antisymmetrizerOn_polytabloid_eq_zero`: **the Garnir
-  relation**.
-* `TauCeti.YoungTableau.sum_sign_smul_polytabloid_relabel_eq_zero`: the relation as the
+* {forward}`TauCeti.YoungTableau.exists_ne_rowIndex_relabel_eq`: the pigeonhole step, two labels of
+  an oversized set share a row after any column permutation.
+* {forward}`TauCeti.YoungTableau.asAlgebraHom_antisymmetrizerOn_polytabloid_eq_zero`: *the Garnir
+  relation*.
+* {forward}`TauCeti.YoungTableau.sum_sign_smul_polytabloid_relabel_eq_zero`: the relation as the
   vanishing of a signed sum of polytabloids.
-* `TauCeti.YoungTableau.card_garnirSet`: a Garnir set has one more element than the column it
-  straddles has cells.
-* `TauCeti.YoungTableau.asAlgebraHom_antisymmetrizerOn_garnirSet_polytabloid_eq_zero`: the Garnir
-  relation at a Garnir set.
-* `TauCeti.YoungTableau.mem_colSubgroup_iff_image_garnirSetLeft_eq`: the permutations of a Garnir
-  set internal to its halves are those preserving its left half.
-* `TauCeti.YoungTableau.sum_garnirShuffleTerm_eq_zero`: the integral unscaled Garnir relation.
-* `TauCeti.YoungTableau.polytabloid_eq_neg_sum_garnirShuffleTerm`: the unscaled relation with
-  the identity coset isolated.
-* `TauCeti.YoungTableau.polytabloid_mem_span_polytabloid_relabel`: if `X` has more than `r`
-  labels, each in a column of length at most `r`, then `e_t` lies in the span of the `e_{σt}`
-  for permutations `σ` supported in `X` that do not preserve the columns of `t`.
-* `TauCeti.YoungTableau.polytabloid_mem_span_polytabloid_relabel_garnirSet`: when `(i, j + 1) ∈ μ`,
-  the same span statement holds for `garnirSet t i j`, using permutations that exchange labels
-  between its two halves.
+* {forward}`TauCeti.YoungTableau.card_garnirSet`: a Garnir set has one more element than the column
+  it straddles has cells.
+* {forward}`TauCeti.YoungTableau.asAlgebraHom_antisymmetrizerOn_garnirSet_polytabloid_eq_zero`: the
+  Garnir relation at a Garnir set.
+* {forward}`TauCeti.YoungTableau.mem_colSubgroup_iff_image_garnirSetLeft_eq`: the permutations of a
+  Garnir set internal to its halves are those preserving its left half.
+* {forward}`TauCeti.YoungTableau.sum_garnirShuffleTerm_eq_zero`: the integral unscaled Garnir
+  relation.
+* {forward}`TauCeti.YoungTableau.polytabloid_eq_neg_sum_garnirShuffleTerm`: the unscaled relation
+  with the identity coset isolated.
+* {forward}`TauCeti.YoungTableau.polytabloid_mem_span_polytabloid_relabel`: if $`X` has more than
+  $`r` labels, each in a column of length at most $`r`, then $`e_t` lies in the span of the
+  $`e_{\sigma t}` for permutations $`\sigma` supported in $`X` that do not preserve the columns of
+  $`t`.
+* {forward}`TauCeti.YoungTableau.polytabloid_mem_span_polytabloid_relabel_garnirSet`: when
+  $`(i, j + 1) \in \mu`, the same span statement holds for
+  {forward_lean (ns := TauCeti.YoungTableau)}`garnirSet t i j`, using permutations that exchange
+  labels between its two halves.
 
 ## References
 
-* [G. D. James, *The Representation Theory of the Symmetric Groups*][james1978], Section 7.
-* [B. E. Sagan, *The Symmetric Group*][sagan2001], Section 2.6.
+* {cite "james1978"}[G. D. James, _The Representation Theory of the Symmetric Groups_], Section 7.
+* {cite "sagan2001"}[B. E. Sagan, _The Symmetric Group_], Section 2.6.
 -/
 
 public section
@@ -112,10 +120,10 @@ variable {R : Type*} [CommRing R] {μ : YoungDiagram}
 
 /-! ## The Garnir relation -/
 
-/-- **Pigeonhole in the columns.**  Suppose every label of `X` lies in a column of `μ` with at most
-`r` cells, and `X` has more than `r` elements.  Then a column permutation `q` of `t` leaves two
-distinct labels of `X` in a common row of `qt`: it moves each of them only inside its own column,
-so all of them still lie in the top `r` rows. -/
+/-- *Pigeonhole in the columns.* Suppose every label of {lean}`X` lies in a column of {lean}`μ` with
+at most {lean}`r` cells, and {lean}`X` has more than {lean}`r` elements. Then a column permutation
+{lean}`q` of {lean}`t` leaves two distinct labels of {lean}`X` in a common row of $`qt`: it moves
+each of them only inside its own column, so all of them still lie in the top {lean}`r` rows. -/
 theorem exists_ne_rowIndex_relabel_eq (t : YoungTableau μ) {X : Finset (Fin μ.card)} {r : ℕ}
     (hX : ∀ k ∈ X, μ.colLen (colIndex t k) ≤ r) (hcard : r < X.card)
     {q : Equiv.Perm (Fin μ.card)} (hq : q ∈ colSubgroup t) :
@@ -132,8 +140,8 @@ theorem exists_ne_rowIndex_relabel_eq (t : YoungTableau μ) {X : Finset (Fin μ.
       _ ≤ r := hX k hk
   exact Finset.exists_ne_map_eq_of_card_lt_of_maps_to (by simpa using hcard) hmaps
 
-/-- The antisymmetrizer of `X` annihilates every tabloid reachable from `{t}` by a column
-permutation of `t`, because two labels of `X` share a row of that tabloid. -/
+/-- The antisymmetrizer of {lean}`X` annihilates every tabloid reachable from $`\{t\}` by a column
+permutation of {lean}`t`, because two labels of {lean}`X` share a row of that tabloid. -/
 private theorem asAlgebraHom_antisymmetrizerOn_single_smul_tabloid_eq_zero (t : YoungTableau μ)
     {X : Finset (Fin μ.card)} {r : ℕ} (hX : ∀ k ∈ X, μ.colLen (colIndex t k) ≤ r)
     (hcard : r < X.card) {q : Equiv.Perm (Fin μ.card)} (hq : q ∈ colSubgroup t) :
@@ -150,12 +158,12 @@ private theorem asAlgebraHom_antisymmetrizerOn_single_smul_tabloid_eq_zero (t : 
     exact congrArg (MonoidAlgebra.single · (1 : R))
       (smul_tabloid_eq_self_iff.mpr (swap_mem_rowSubgroup hrow))
 
-/-- **The Garnir relation over any commutative ring.**  If every label of the finite set `X` lies
-in a column of `μ` with at most `r` cells and `X` has more than `r` elements, then the
-antisymmetrizer of `X` annihilates the polytabloid of `t`.
+/-- *The Garnir relation over any commutative ring.* If every label of the finite set {lean}`X` lies
+in a column of {lean}`μ` with at most {lean}`r` cells and {lean}`X` has more than {lean}`r`
+elements, then the antisymmetrizer of {lean}`X` annihilates the polytabloid of {lean}`t`.
 
-The labels of `X` cannot be spread over the rows of those columns, so every tabloid occurring in
-`e_t` has two of them in a common row and is killed by the signed sum. -/
+The labels of {lean}`X` cannot be spread over the rows of those columns, so every tabloid occurring
+in $`e_t` has two of them in a common row and is killed by the signed sum. -/
 theorem asAlgebraHom_antisymmetrizerOn_polytabloid_eq_zero (t : YoungTableau μ)
     {X : Finset (Fin μ.card)} {r : ℕ} (hX : ∀ k ∈ X, μ.colLen (colIndex t k) ≤ r)
     (hcard : r < X.card) :
@@ -166,9 +174,10 @@ theorem asAlgebraHom_antisymmetrizerOn_polytabloid_eq_zero (t : YoungTableau μ)
   rw [map_smul, asAlgebraHom_antisymmetrizerOn_single_smul_tabloid_eq_zero t hX hcard q.property,
     smul_zero]
 
-/-- **The Garnir relation, as a signed sum of polytabloids.**  Under the hypotheses of
-`TauCeti.YoungTableau.asAlgebraHom_antisymmetrizerOn_polytabloid_eq_zero`, the signed sum of the
-polytabloids of the relabelings `σt`, over the permutations `σ` supported in `X`, vanishes. -/
+/-- *The Garnir relation, as a signed sum of polytabloids.* Under the hypotheses of
+{name}`TauCeti.YoungTableau.asAlgebraHom_antisymmetrizerOn_polytabloid_eq_zero`, the signed sum of
+the polytabloids of the relabelings $`\sigma t`, over the permutations $`\sigma` supported in
+{lean}`X`, vanishes. -/
 theorem sum_sign_smul_polytabloid_relabel_eq_zero (t : YoungTableau μ)
     {X : Finset (Fin μ.card)} {r : ℕ} (hX : ∀ k ∈ X, μ.colLen (colIndex t k) ≤ r)
     (hcard : r < X.card)
@@ -181,13 +190,13 @@ theorem sum_sign_smul_polytabloid_relabel_eq_zero (t : YoungTableau μ)
 
 /-! ## Garnir sets -/
 
-/-- The **Garnir set** of a tableau `t` at row `i` and column `j`: the labels of `t` lying in
-column `j` from row `i` downwards, together with those lying in column `j + 1` from row `i`
-upwards.
+/-- The *Garnir set* of a tableau {lean}`t` at row {lean}`i` and column {lean}`j`: the labels of
+{lean}`t` lying in column {lean}`j` from row {lean}`i` downwards, together with those lying in
+column $`j + 1` from row {lean}`i` upwards.
 
-When `(i, j + 1)` is a cell of `μ` this set has one element more than column `j` has cells, while
-its labels stay in column `j` or `j + 1` under a column permutation of `t`; that is what makes the
-Garnir relation apply to it. -/
+When $`(i, j + 1)` is a cell of {lean}`μ` this set has one element more than column {lean}`j` has
+cells, while its labels stay in column {lean}`j` or $`j + 1` under a column permutation of
+{lean}`t`; that is what makes the Garnir relation apply to it. -/
 def garnirSet (t : YoungTableau μ) (i j : ℕ) : Finset (Fin μ.card) :=
   {k | (colIndex t k = j ∧ i ≤ rowIndex t k) ∨ (colIndex t k = j + 1 ∧ rowIndex t k ≤ i)}
 
@@ -197,8 +206,8 @@ theorem mem_garnirSet {t : YoungTableau μ} {i j : ℕ} {k : Fin μ.card} :
       (colIndex t k = j ∧ i ≤ rowIndex t k) ∨ (colIndex t k = j + 1 ∧ rowIndex t k ≤ i) := by
   simp [garnirSet]
 
-/-- Every label of a Garnir set at column `j` lies in a column with at most as many cells as column
-`j` has, since columns of a Young diagram shorten to the right. -/
+/-- Every label of a Garnir set at column {lean}`j` lies in a column with at most as many cells as
+column {lean}`j` has, since columns of a Young diagram shorten to the right. -/
 theorem colLen_colIndex_le_colLen_of_mem_garnirSet {t : YoungTableau μ} {i j : ℕ}
     {k : Fin μ.card} (hk : k ∈ garnirSet t i j) : μ.colLen (colIndex t k) ≤ μ.colLen j := by
   rcases mem_garnirSet.mp hk with ⟨hcol, -⟩ | ⟨hcol, -⟩
@@ -206,8 +215,8 @@ theorem colLen_colIndex_le_colLen_of_mem_garnirSet {t : YoungTableau μ} {i j : 
   · rw [hcol]
     exact μ.colLen_anti j (j + 1) (Nat.le_succ j)
 
-/-- The cells occupied by a Garnir set: those of column `j` from row `i` down, and those of column
-`j + 1` from row `i` up. -/
+/-- The cells occupied by a Garnir set: those of column {lean}`j` from row {lean}`i` down, and those
+of column $`j + 1` from row {lean}`i` up. -/
 private theorem image_rowIndex_colIndex_garnirSet (t : YoungTableau μ) (i j : ℕ) :
     (garnirSet t i j).image (fun k => (rowIndex t k, colIndex t k)) =
       {c ∈ μ.cells | (c.2 = j ∧ i ≤ c.1) ∨ (c.2 = j + 1 ∧ c.1 ≤ i)} := by
@@ -219,8 +228,8 @@ private theorem image_rowIndex_colIndex_garnirSet (t : YoungTableau μ) (i j : �
   · rintro ⟨hmem, hc⟩
     refine ⟨t ⟨c, hmem⟩, ?_, ?_⟩ <;> simp [hc]
 
-/-- The cells of column `j` from row `i` down are those of the whole column that the first `i`
-rows leave over. -/
+/-- The cells of column {lean}`j` from row {lean}`i` down are those of the whole column that the
+first {lean}`i` rows leave over. -/
 private theorem card_filter_cells_col (i j : ℕ) :
     {c ∈ μ.cells | c.2 = j ∧ i ≤ c.1}.card = μ.colLen j - i := by
   have htop : {c ∈ μ.col j | c.1 < i} = {c ∈ {c ∈ μ.cells | c.1 < i} | c.2 = j} := by
@@ -232,8 +241,8 @@ private theorem card_filter_cells_col (i j : ℕ) :
   rw [htop, hbot, YoungDiagram.card_filter_fst_lt_filter_snd_eq, ← μ.colLen_eq_card] at hsplit
   omega
 
-/-- The cells of column `j + 1` from row `i` up are those of that column in the first `i + 1`
-rows, and `(i, j + 1) ∈ μ` says the column reaches that far. -/
+/-- The cells of column $`j + 1` from row {lean}`i` up are those of that column in the first
+$`i + 1` rows, and $`(i, j + 1) \in \mu` says the column reaches that far. -/
 private theorem card_filter_cells_col_succ {i j : ℕ} (h : (i, j + 1) ∈ μ) :
     {c ∈ μ.cells | c.2 = j + 1 ∧ c.1 ≤ i}.card = i + 1 := by
   have hlt : i < μ.colLen (j + 1) := YoungDiagram.mem_iff_lt_colLen.mp h
@@ -246,9 +255,9 @@ private theorem card_filter_cells_col_succ {i j : ℕ} (h : (i, j + 1) ∈ μ) :
   rw [hflat] at hcard
   omega
 
-/-- **A Garnir set is one bigger than the column it straddles.**  Column `j` contributes its cells
-from row `i` down and column `j + 1` its cells from row `i` up, and `(i, j + 1) ∈ μ` makes both
-counts available. -/
+/-- *A Garnir set is one bigger than the column it straddles.* Column {lean}`j` contributes its
+cells from row {lean}`i` down and column $`j + 1` its cells from row {lean}`i` up, and
+$`(i, j + 1) \in \mu` makes both counts available. -/
 theorem card_garnirSet (t : YoungTableau μ) {i j : ℕ} (h : (i, j + 1) ∈ μ) :
     (garnirSet t i j).card = μ.colLen j + 1 := by
   classical
@@ -268,8 +277,9 @@ theorem card_garnirSet (t : YoungTableau μ) {i j : ℕ} (h : (i, j + 1) ∈ μ)
     card_filter_cells_col_succ h]
   omega
 
-/-- **The Garnir relation at a Garnir set.**  If `(i, j + 1)` is a cell of `μ`, the antisymmetrizer
-of the Garnir set of `t` at `(i, j)` annihilates the polytabloid of `t`. -/
+/-- *The Garnir relation at a Garnir set.* If $`(i, j + 1)` is a cell of {lean}`μ`, the
+antisymmetrizer of the Garnir set of {lean}`t` at $`(i, j)` annihilates the polytabloid of
+{lean}`t`. -/
 theorem asAlgebraHom_antisymmetrizerOn_garnirSet_polytabloid_eq_zero (t : YoungTableau μ) {i j : ℕ}
     (h : (i, j + 1) ∈ μ) :
     (permutationModule (R := R) (shapePartition μ)).ρ.asAlgebraHom
@@ -280,8 +290,8 @@ theorem asAlgebraHom_antisymmetrizerOn_garnirSet_polytabloid_eq_zero (t : YoungT
 
 /-! ## The left half of a Garnir set -/
 
-/-- A permutation fixing everything outside `X` maps `X` to itself: were `σ k` outside `X` for
-some `k` of `X`, it would be fixed, forcing `σ k = k`. -/
+/-- A permutation fixing everything outside {lean}`X` maps {lean}`X` to itself: were {lean}`σ k`
+outside {lean}`X` for some {lean}`k` of {lean}`X`, it would be fixed, forcing {lean}`σ k = k`. -/
 private theorem apply_mem_of_forall_notMem {α : Type*} {X : Finset α} {σ : Equiv.Perm α}
     (hσ : ∀ k ∉ X, σ k = k) {k : α} (hk : k ∈ X) : σ k ∈ X := by
   by_contra h
@@ -289,11 +299,11 @@ private theorem apply_mem_of_forall_notMem {α : Type*} {X : Finset α} {σ : Eq
   rw [h'] at h
   exact h hk
 
-/-- The **left half of a Garnir set**: the labels of `t` lying in column `j` from row `i`
-downwards.  The Garnir set of `t` at `(i, j)` is this set together with the labels in column
-`j + 1` from row `i` upwards, and the permutations of the Garnir set that preserve the columns of
-`t` are exactly those preserving this half
-(`TauCeti.YoungTableau.mem_colSubgroup_iff_image_garnirSetLeft_eq`). -/
+/-- The *left half of a Garnir set*: the labels of {lean}`t` lying in column {lean}`j` from row
+{lean}`i` downwards. The Garnir set of {lean}`t` at $`(i, j)` is this set together with the labels
+in column $`j + 1` from row {lean}`i` upwards, and the permutations of the Garnir set that preserve
+the columns of {lean}`t` are exactly those preserving this half
+({forward}`TauCeti.YoungTableau.mem_colSubgroup_iff_image_garnirSetLeft_eq`). -/
 def garnirSetLeft (t : YoungTableau μ) (i j : ℕ) : Finset (Fin μ.card) :=
   {k | colIndex t k = j ∧ i ≤ rowIndex t k}
 
@@ -308,7 +318,7 @@ theorem garnirSetLeft_subset_garnirSet (t : YoungTableau μ) (i j : ℕ) :
     garnirSetLeft t i j ⊆ garnirSet t i j := fun _ hk =>
   mem_garnirSet.mpr (Or.inl (mem_garnirSetLeft.mp hk))
 
-/-- A label of a Garnir set outside its left half lies in column `j + 1`, the two halves being the
+/-- A label of a Garnir set outside its left half lies in column $`j + 1`, the two halves being the
 two cases of the definition of the Garnir set. -/
 theorem colIndex_eq_of_mem_garnirSet_of_notMem_garnirSetLeft {t : YoungTableau μ} {i j : ℕ}
     {k : Fin μ.card} (hk : k ∈ garnirSet t i j) (hk' : k ∉ garnirSetLeft t i j) :
@@ -317,10 +327,10 @@ theorem colIndex_eq_of_mem_garnirSet_of_notMem_garnirSetLeft {t : YoungTableau �
   · exact absurd (mem_garnirSetLeft.mpr h) hk'
   · exact h.1
 
-/-- **The internal permutations of a Garnir set are those preserving its left half.**  A
-permutation supported in the Garnir set of `t` at `(i, j)` preserves the columns of `t` exactly
-when it maps the column-`j` half of that set onto itself; it then automatically preserves the
-column-`(j + 1)` half as well, so the internal permutations are the product of the two symmetric
+/-- *The internal permutations of a Garnir set are those preserving its left half.* A permutation
+supported in the Garnir set of {lean}`t` at $`(i, j)` preserves the columns of {lean}`t` exactly
+when it maps the column-{lean}`j` half of that set onto itself; it then automatically preserves the
+column-$`(j + 1)` half as well, so the internal permutations are the product of the two symmetric
 groups on the halves. -/
 theorem mem_colSubgroup_iff_image_garnirSetLeft_eq {t : YoungTableau μ} {i j : ℕ}
     {σ : Equiv.Perm (Fin μ.card)} (hσ : ∀ k ∉ garnirSet t i j, σ k = k) :
@@ -358,20 +368,20 @@ theorem mem_colSubgroup_iff_image_garnirSetLeft_eq {t : YoungTableau μ} {i j : 
 
 /-! ## The integral shuffle relation -/
 
-/-- The Garnir shuffles on `X`: left cosets `gH` in the group of permutations supported on `X`,
-where `H` consists of the supported permutations preserving the columns of `t`. -/
+/-- The Garnir shuffles on {lean}`X`: left cosets $`gH` in the group of permutations supported on
+{lean}`X`, where $`H` consists of the supported permutations preserving the columns of {lean}`t`. -/
 abbrev GarnirShuffle (t : YoungTableau μ) (X : Finset (Fin μ.card)) : Type :=
   let G := fixingSubgroup (Equiv.Perm (Fin μ.card)) (X : Set (Fin μ.card))ᶜ
   G ⧸ (colSubgroup t).subgroupOf G
 
-/-- The signed polytabloid of a shuffle. `garnirShuffleTerm_mk` computes it using any
+/-- The signed polytabloid of a shuffle. {forward}`garnirShuffleTerm_mk` computes it using any
 representative of the coset. -/
 noncomputable def garnirShuffleTerm (t : YoungTableau μ) (X : Finset (Fin μ.card))
     (q : GarnirShuffle t X) : (permutationModule (R := R) (shapePartition μ)).V :=
   ((Equiv.Perm.sign q.out.val : ℤ) : R) • polytabloid (R := R) (relabel q.out.val t)
 
-/-- Every representative `g` of a shuffle contributes `sgn(g) e_{gt}`. In particular, the
-identity coset contributes `e_t`, regardless of its chosen representative. -/
+/-- Every representative {lean}`g` of a shuffle contributes $`\operatorname{sgn}(g) e_{gt}`. In
+particular, the identity coset contributes $`e_t`, regardless of its chosen representative. -/
 @[simp]
 theorem garnirShuffleTerm_mk (t : YoungTableau μ) (X : Finset (Fin μ.card))
     (g : fixingSubgroup (Equiv.Perm (Fin μ.card)) (X : Set (Fin μ.card))ᶜ) :
@@ -410,9 +420,9 @@ theorem asAlgebraHom_antisymmetrizerOn_polytabloid_eq_card_nsmul_sum_garnirShuff
         fun g => ?_
       rw [QuotientGroup.quotientBot_symm_apply, Subgroup.quotientMapOfLE_apply_mk]
 
-/-- **The unscaled Garnir relation.** If `X` has more labels than the rows available to them,
+/-- *The unscaled Garnir relation.* If {lean}`X` has more labels than the rows available to them,
 the signed sum over the shuffles vanishes over any commutative ring. The subgroup order is
-cancelled only in the integral tabloid module, before mapping its coefficients into `R`. -/
+cancelled only in the integral tabloid module, before mapping its coefficients into {lean}`R`. -/
 theorem sum_garnirShuffleTerm_eq_zero (t : YoungTableau μ) {X : Finset (Fin μ.card)} {r : ℕ}
     (hX : ∀ k ∈ X, μ.colLen (colIndex t k) ≤ r) (hcard : r < X.card)
     [Fintype (GarnirShuffle t X)] :
@@ -430,8 +440,8 @@ theorem sum_garnirShuffleTerm_eq_zero (t : YoungTableau μ) {X : Finset (Fin μ.
         monoidAlgebraScalarMap_polytabloid]
   simpa only [map_sum, hmap, map_zero] using congrArg (monoidAlgebraScalarMap ℤ R _) hℤ
 
-/-- If `X` has more labels than the rows available to them, the identity coset contributes
-`e_t` once, so `e_t` is the negative sum of the remaining signed shuffle terms. -/
+/-- If {lean}`X` has more labels than the rows available to them, the identity coset contributes
+$`e_t` once, so $`e_t` is the negative sum of the remaining signed shuffle terms. -/
 theorem polytabloid_eq_neg_sum_garnirShuffleTerm (t : YoungTableau μ) {X : Finset (Fin μ.card)}
     {r : ℕ} (hX : ∀ k ∈ X, μ.colLen (colIndex t k) ≤ r) (hcard : r < X.card)
     [Fintype (GarnirShuffle t X)] [DecidableEq (GarnirShuffle t X)] :
@@ -446,9 +456,10 @@ theorem polytabloid_eq_neg_sum_garnirShuffleTerm (t : YoungTableau μ) {X : Fins
 
 /-! ## The straightening step -/
 
-/-- **The straightening step, in the abstract.**  Under the hypotheses of the Garnir relation, the
-polytabloid of `t` lies in the span of the polytabloids of the relabelings `σt` for the
-permutations `σ` that are supported in `X` and do **not** preserve the columns of `t`. -/
+/-- *The straightening step, in the abstract.* Under the hypotheses of the Garnir relation, the
+polytabloid of {lean}`t` lies in the span of the polytabloids of the relabelings $`\sigma t` for the
+permutations $`\sigma` that are supported in {lean}`X` and do *not* preserve the columns of
+{lean}`t`. -/
 theorem polytabloid_mem_span_polytabloid_relabel (t : YoungTableau μ) {X : Finset (Fin μ.card)}
     {r : ℕ} (hX : ∀ k ∈ X, μ.colLen (colIndex t k) ≤ r) (hcard : r < X.card) :
     polytabloid (R := R) t ∈ Submodule.span R
@@ -467,14 +478,14 @@ theorem polytabloid_mem_span_polytabloid_relabel (t : YoungTableau μ) {X : Fins
   rw [garnirShuffleTerm_mk]
   exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨g.val, ⟨hfix, hcol⟩, rfl⟩)
 
-/-- **The straightening step.**  As soon as `(i, j + 1)` is a cell of `μ`, the polytabloid of `t`
-lies in the span of the polytabloids of the relabelings `σt` by the permutations `σ` that
-are supported in the Garnir set of `t` at `(i, j)` and do not preserve the columns of `t`.
-By `TauCeti.YoungTableau.mem_colSubgroup_iff_image_garnirSetLeft_eq`, these are exactly the
-supported permutations that move a label between the two halves of the set.
+/-- *The straightening step.* As soon as $`(i, j + 1)` is a cell of {lean}`μ`, the polytabloid of
+{lean}`t` lies in the span of the polytabloids of the relabelings $`\sigma t` by the permutations
+$`\sigma` that are supported in the Garnir set of {lean}`t` at $`(i, j)` and do not preserve the
+columns of {lean}`t`. By {name}`TauCeti.YoungTableau.mem_colSubgroup_iff_image_garnirSetLeft_eq`,
+these are exactly the supported permutations that move a label between the two halves of the set.
 
 The relation needs no ordering hypothesis. Straightening uses it once the columns increase,
-at an adjacent row descent from `(i, j)` to `(i, j + 1)`. Then every such exchange strictly
+at an adjacent row descent from $`(i, j)` to $`(i, j + 1)`. Then every such exchange strictly
 decreases the word of column indices read in increasing order of labels. -/
 theorem polytabloid_mem_span_polytabloid_relabel_garnirSet (t : YoungTableau μ) {i j : ℕ}
     (h : (i, j + 1) ∈ μ) :

@@ -11,38 +11,46 @@ public import Mathlib.Analysis.Calculus.ContDiff.Defs
 import Mathlib.Analysis.Calculus.Deriv.CompMul
 import TauCeti.Analysis.MellinTransform.Deriv
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The signed Mellin realization of the triangular group
 
-The representations `T_χ`, `χ = (σ, ω)`, of the triangular group act on functions on the line by
-`(T_χ(g) f)(x) = e^{ωτ + σ(dx + b)} f(e^τ x + a)` (`TauCeti.triangularAction`).
-The **signed Mellin transforms** `F_±(λ) = ∫_0^∞ x^{λ-1} f(±x) dx` (`TauCeti.signedMellin`,
-the sign `ε = ±1` a unit of `ℤ`) diagonalize the dilations and the centre:
-`T_χ(dilation τ)` multiplies `F_ε(λ)` by `e^{(ω - λ)τ}` and `T_χ(centralElement b)` by `e^{σb}`
-(`TauCeti.signedMellin_dilation_centre`). The infinitesimal operators (see
-`TauCeti.hasDerivAt_triangularAction`) become shifts of the Mellin variable: for `C¹` functions
-with compact support away from `0`, `(f')_ε(λ) = -ε(λ - 1) F_ε(λ - 1)`, and always
-`(x f)_ε(λ) = ε F_ε(λ + 1)` (`TauCeti.signedMellin_infinitesimal`).
+The representations $`T_{\chi}`, $`\chi = (\sigma, \omega)`, of the triangular group act on
+functions on the line by $`(T_{\chi}(g) f)(x) = e^{\omega\tau + \sigma(dx + b)} f(e^{\tau} x + a)`
+({name}`TauCeti.triangularAction`). The *signed Mellin transforms*
+$`F_{\pm}(\lambda) = \int_0^\infty x^{\lambda-1} f(\pm x)\, dx` ({forward}`TauCeti.signedMellin`,
+the sign $`\varepsilon = \pm1` a unit of $`\mathbb{Z}`) diagonalize the dilations and the centre:
+$`T_{\chi}(\operatorname{dilation}(\tau))` multiplies $`F_{\varepsilon}(\lambda)` by
+$`e^{(\omega - \lambda)\tau}` and $`T_{\chi}(\operatorname{centralElement}(b))` by $`e^{\sigma b}`
+({forward}`TauCeti.signedMellin_dilation_centre`). The infinitesimal operators (see
+{name (scope := "TauCeti.RepresentationTheory.TriangularGroup.Infinitesimal")}`TauCeti.hasDerivAt_triangularAction`)
+become shifts of the Mellin variable: for $`C^1` functions with compact support away from $`0`,
+$`(f')_{\varepsilon}(\lambda) = -\varepsilon(\lambda - 1) F_{\varepsilon}(\lambda - 1)`, and always
+$`(x f)_{\varepsilon}(\lambda) = \varepsilon F_{\varepsilon}(\lambda + 1)`
+({forward}`TauCeti.signedMellin_infinitesimal`).
 
 ## Main definitions
 
-* `TauCeti.signedMellin f ε λ`: the Mellin transform of `x ↦ f(εx)` at `λ`.
+* {forward}`TauCeti.signedMellin` $`f`, $`ε`, $`λ`: the Mellin transform of
+  $`x \mapsto f(\varepsilon x)` at $`\lambda`.
 
 ## Main results
 
-* `TauCeti.signedMellin_dilation_centre`: dilations and central elements in the signed Mellin
-  realization.
-* `TauCeti.signedMellin_infinitesimal`: the infinitesimal operators in the signed Mellin
+* {forward}`TauCeti.signedMellin_dilation_centre`: dilations and central elements in the signed
+  Mellin realization.
+* {forward}`TauCeti.signedMellin_infinitesimal`: the infinitesimal operators in the signed Mellin
   realization.
 
 ## References
 
-* N. Ja. Vilenkin and A. U. Klimyk, *Representation of Lie Groups and Special Functions*,
+* N. Ja. Vilenkin and A. U. Klimyk, _Representation of Lie Groups and Special Functions_,
   Vol. 1, Kluwer, 1991, §5.1.3 (6)–(8), pp. 210–211.
 
-Adapted from B. Braams, `lean-SFVK`, `SFVK/AffineHeisenberg/Triangular.lean`
-(<https://github.com/bjbraams/lean-SFVK>).
+Adapted from B. Braams, [bjbraams/lean-SFVK](https://github.com/bjbraams/lean-SFVK),
+SFVK/AffineHeisenberg/Triangular.lean ({url}`https://github.com/bjbraams/lean-SFVK`).
 -/
 
 public section
@@ -57,17 +65,20 @@ open TriangularGroup
 
 /-! ### The signed Mellin transforms -/
 
-/-- The **signed Mellin transform** `F_ε(λ) = ∫_0^∞ x^{λ-1} f(εx) dx` for a sign `ε ∈ ℤˣ`. -/
+/-- The *signed Mellin transform*
+$`F_{\varepsilon}(\lambda) = \int_0^\infty x^{\lambda-1} f(\varepsilon x)\, dx` for a sign
+$`\varepsilon \in \mathbb{Z}^x`. -/
 def signedMellin (f : ℝ → ℂ) (ε : ℤˣ) (lam : ℂ) : ℂ :=
   mellin (fun x => f (((ε : ℤ) : ℝ) * x)) lam
 
-/-- The signed Mellin transform is the Mellin transform of `x ↦ f(εx)`. -/
+/-- The signed Mellin transform is the Mellin transform of $`x \mapsto f(\varepsilon x)`. -/
 theorem signedMellin_def (f : ℝ → ℂ) (ε : ℤˣ) (lam : ℂ) :
     signedMellin f ε lam = mellin (fun x => f (((ε : ℤ) : ℝ) * x)) lam :=
   (rfl)
 
-/-- **Diagonal and central elements.** In the signed Mellin realization, `T_χ(dilation τ)` acts
-by `e^{(ω - λ)τ}` and `T_χ(centralElement b)` by `e^{σb}`. -/
+/-- *Diagonal and central elements.* In the signed Mellin realization,
+$`T_{\chi}(\operatorname{dilation}(\tau))` acts by $`e^{(\omega - \lambda)\tau}` and
+$`T_{\chi}(\operatorname{centralElement}(b))` by $`e^{\sigma b}`. -/
 theorem signedMellin_dilation_centre (σ ω : ℂ) (f : ℝ → ℂ) (ε : ℤˣ) (lam : ℂ) (τ b : ℝ) :
     signedMellin (triangularAction σ ω (dilation τ) f) ε lam =
       exp ((ω - lam) * τ) * signedMellin f ε lam ∧
@@ -95,9 +106,10 @@ theorem signedMellin_dilation_centre (σ ω : ℂ) (f : ℝ → ℂ) (ε : ℤˣ
         zero_mul, zero_add, mul_zero, Real.exp_zero, one_mul, add_zero, smul_eq_mul]
     rw [signedMellin_def, hF, mellin_const_smul, smul_eq_mul, signedMellin_def]
 
-/-- **Infinitesimal operators** in the signed Mellin realization. For a `C¹` function `f` with
-compact support not containing `0`, `(f')_ε(λ) = -ε(λ - 1) F_ε(λ - 1)`; for every `f`,
-`(x f)_ε(λ) = ε F_ε(λ + 1)`. -/
+/-- *Infinitesimal operators* in the signed Mellin realization. For a $`C^1` function {lean}`f` with
+compact support not containing $`0`,
+$`(f')_{\varepsilon}(\lambda) = -\varepsilon(\lambda - 1) F_{\varepsilon}(\lambda - 1)`; for every
+{lean}`f`, $`(x f)_{\varepsilon}(\lambda) = \varepsilon F_{\varepsilon}(\lambda + 1)`. -/
 theorem signedMellin_infinitesimal (f : ℝ → ℂ) (ε : ℤˣ) (lam : ℂ) :
     (ContDiff ℝ 1 f → HasCompactSupport f → (0 : ℝ) ∉ tsupport f →
       signedMellin (deriv f) ε lam = -(((ε : ℤ) : ℂ) * (lam - 1)) * signedMellin f ε (lam - 1)) ∧

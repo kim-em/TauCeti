@@ -8,29 +8,31 @@ module
 public import Mathlib.RingTheory.AdicCompletion.LocalRing
 public import TauCeti.RingTheory.AdicCompletion.Topology
 public import TauCeti.RingTheory.Huber.Adic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complete adic rings of finite ideal type
 
-An adic ring of finite ideal type is a commutative topological ring whose topology is defined
-by a finitely generated ideal and which is separated and complete for that ideal. The
-topology is part of the data. Completeness holds for every ideal of definition, and the ring
-is Huber with the whole ring as a ring of definition.
-`IsAdic.isAdicRing_of_isNoetherianRing` constructs an adic ring from any ideal defining the
-topology of a noetherian ring and for which the ring is adically complete.
-`TauCeti.IsAdicRing.of_isAdicComplete_maximalIdeal` specializes this to the maximal ideal.
-`TauCeti.IsAdicRing.adicCompletion` gives an adic ring of finite ideal type by completing along a
-finitely generated ideal and equipping the completion with the topology of the extended ideal.
-In particular, this gives the completion a Huber ring structure.
+An adic ring of finite ideal type is a commutative topological ring whose topology is defined by a
+finitely generated ideal and which is separated and complete for that ideal. The topology is part of
+the data. Completeness holds for every ideal of definition, and the ring is Huber with the whole
+ring as a ring of definition. {forward}`IsAdic.isAdicRing_of_isNoetherianRing` constructs an adic
+ring from any ideal defining the topology of a noetherian ring and for which the ring is adically
+complete. {forward}`TauCeti.IsAdicRing.of_isAdicComplete_maximalIdeal` specializes this to the
+maximal ideal. {forward}`TauCeti.IsAdicRing.adicCompletion` gives an adic ring of finite ideal type
+by completing along a finitely generated ideal and equipping the completion with the topology of the
+extended ideal. In particular, this gives the completion a Huber ring structure.
 
 The general continuity criteria in
-`TauCeti.Topology.Algebra.Nonarchimedean.AdicTopology.Basic` apply using the chosen finitely
-generated ideal from `TauCeti.IsAdicRing.ideal_spec`. They test arbitrary ideals of definition
-and do not require completeness.
+{module}`TauCeti.Topology.Algebra.Nonarchimedean.AdicTopology.Basic` apply using the chosen finitely
+generated ideal from {forward}`TauCeti.IsAdicRing.ideal_spec`. They test arbitrary ideals of
+definition and do not require completeness.
 
 ## References
 
-* A. Grothendieck and J. Dieudonné, *Éléments de géométrie algébrique I*, Ch. 0,
+* A. Grothendieck and J. Dieudonné, _Éléments de géométrie algébrique I_, Ch. 0,
   §§7.1.4, 7.1.7, 7.1.9.
 -/
 
@@ -69,21 +71,21 @@ instance (priority := 100) of_discreteTopology [DiscreteTopology A] : IsAdicRing
 
 variable {A}
 
-/-- A noetherian ring is an `IsAdicRing` if its topology is `IsAdic` for an ideal
-with respect to which the ring is `IsAdicComplete`. -/
+/-- A noetherian ring is an {name}`IsAdicRing` if its topology is {name}`IsAdic` for an ideal
+with respect to which the ring is {name}`IsAdicComplete`. -/
 theorem _root_.IsAdic.isAdicRing_of_isNoetherianRing [IsNoetherianRing A] {I : Ideal A}
     (h : IsAdic I) [IsAdicComplete I A] : IsAdicRing A :=
   ⟨I, I.fg_of_isNoetherianRing, h, inferInstance⟩
 
-/-- A noetherian local ring is an `IsAdicRing` if its topology is `IsAdic` and it is
-`IsAdicComplete` for its maximal ideal, which serves as the ideal of definition. -/
+/-- A noetherian local ring is an {name}`IsAdicRing` if its topology is {name}`IsAdic` and it is
+{name}`IsAdicComplete` for its maximal ideal, which serves as the ideal of definition. -/
 theorem of_isAdicComplete_maximalIdeal [IsNoetherianRing A] [IsLocalRing A]
     (h : IsAdic (IsLocalRing.maximalIdeal A)) [IsAdicComplete (IsLocalRing.maximalIdeal A) A] :
     IsAdicRing A :=
   h.isAdicRing_of_isNoetherianRing
 
-/-- The completion at a finitely generated ideal `I`, with the adic topology of the extended
-ideal, is an `IsAdicRing`. See EGA I, Ch. 0, §§7.2.12 and 7.3.1. -/
+/-- The completion at a finitely generated ideal {lean}`I`, with the adic topology of the extended
+ideal, is an {name}`IsAdicRing`. See EGA I, Ch. 0, §§7.2.12 and 7.3.1. -/
 theorem adicCompletion {R : Type*} [CommRing R] {I : Ideal R} (hI : I.FG) :
     @IsAdicRing (AdicCompletion I R) _
       (I.map (algebraMap R (AdicCompletion I R))).adicTopology
@@ -95,9 +97,9 @@ theorem adicCompletion {R : Type*} [CommRing R] {I : Ideal R} (hI : I.FG) :
     (I.map (algebraMap R (AdicCompletion I R))).adicTopology
   exact ⟨_, hI.map _, rfl, hComplete⟩
 
-/-- An adic ring is Hausdorff. Priority `50` keeps this below Mathlib's `priority := 100` metric
-and separation `T2Space` instances so metric adic rings such as `ℤ_[p]` retain compact `T2Space`
-proof terms. -/
+/-- An adic ring is Hausdorff. Priority $`50` keeps this below Mathlib's priority $`100` metric
+and separation {name}`T2Space` instances so metric adic rings such as $`\mathbb{Z}_p` retain compact
+{name}`T2Space` proof terms. -/
 instance (priority := 50) t2Space [IsAdicRing A] : T2Space A := by
   have := (ideal_spec A).2.2
   exact (ideal_spec A).2.1.isHausdorff_iff.mp inferInstance

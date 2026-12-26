@@ -11,38 +11,43 @@ public import TauCeti.Topology.Algebra.Nonarchimedean.AdicTopology.Basic
 public import TauCeti.Topology.Algebra.Nonarchimedean.AdicTopology.Module
 
 import TauCeti.Topology.Discrete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adic topology on completions as an initial topology of discrete quotients
 
-When `I` is a finitely generated ideal of a commutative ring `R`, the kernel of the evaluation map
-`AdicCompletion I R → R ⧸ I ^ n` is the `n`-th power of the extended ideal
-`I · AdicCompletion I R` (`AdicCompletion.ker_evalₐ_eq_map_pow`). Combining this with
-`Ideal.adicTopology_eq_iInf_induced` and `Ideal.adicTopology_eq_iInf_induced_pow` shows that the
-adic topology of the extended ideal on `AdicCompletion I R` coincides with the inverse-limit
-topology induced by the evaluations into the discrete quotients `R ⧸ I ^ (n + 1)` (or `R ⧸ I ^ n`).
-This identifies the topology on basic open sections of the formal spectrum with the adic topology
-of completed localisations.
+When $`I` is a finitely generated ideal of a commutative ring $`R`, the kernel of the evaluation map
+$`\operatorname{AdicCompletion}(I, R) \to R / I^n` is the $`n`-th power of the extended ideal
+$`I \cdot \operatorname{AdicCompletion}(I, R)` ({name}`AdicCompletion.ker_evalₐ_eq_map_pow`).
+Combining this with {name}`Ideal.adicTopology_eq_iInf_induced` and
+{name}`Ideal.adicTopology_eq_iInf_induced_pow` shows that the adic topology of the extended ideal on
+$`\operatorname{AdicCompletion}(I, R)` coincides with the inverse-limit topology induced by the
+evaluations into the discrete quotients $`R / I^{n + 1}` (or $`R / I^n`). This identifies the
+topology on basic open sections of the formal spectrum with the adic topology of completed
+localisations.
 
-For any `R`-module `M`, the same argument uses `AdicCompletion.pow_smul_top_eq_ker_eval`
-to identify the kernels of the evaluations on `AdicCompletion I M` with the submodules
-`I ^ n • ⊤` of the completion.
+For any $`R`-module $`M`, the same argument uses {name}`AdicCompletion.pow_smul_top_eq_ker_eval` to
+identify the kernels of the evaluations on $`\operatorname{AdicCompletion}(I, M)` with the
+submodules $`I^n \cdot \top` of the completion.
 
 ## Main results
 
-* `AdicCompletion.adicTopology_map_eq_iInf_induced`,
-  `AdicCompletion.adicTopology_map_eq_iInf_induced_pow`: for finitely generated `I`, the adic
-  topology of `I · AdicCompletion I R` is the initial topology of the evaluation maps
-  `AdicCompletion I R → R ⧸ I ^ (n + 1)` (respectively `R ⧸ I ^ n`).
+* {forward}`AdicCompletion.adicTopology_map_eq_iInf_induced`,
+  {forward}`AdicCompletion.adicTopology_map_eq_iInf_induced_pow`: for finitely generated $`I`, the
+  adic topology of $`I \cdot \operatorname{AdicCompletion}(I, R)` is the initial topology of the
+  evaluation maps $`\operatorname{AdicCompletion}(I, R) \to R / I^{n + 1}` (respectively
+  $`R / I^n`).
 
-* `AdicCompletion.adicModuleTopology_eq_iInf_induced_eval`: for finitely generated `I` and any
-  `R`-module `M`, the adic module topology on `AdicCompletion I M` is the initial topology of
-  the evaluations into the discrete quotients `M ⧸ I ^ n • ⊤`.
+* {forward}`AdicCompletion.adicModuleTopology_eq_iInf_induced_eval`: for finitely generated $`I` and
+  any $`R`-module $`M`, the adic module topology on $`\operatorname{AdicCompletion}(I, M)` is the
+  initial topology of the evaluations into the discrete quotients $`M / I^n \cdot \top`.
 
 ## References
 
-* N. Bourbaki, *Commutative Algebra*, Chapter III, §2, no. 12.
-* A. Grothendieck and J. Dieudonné, *Éléments de géométrie algébrique I*, Ch. 0, §7.2 (7.2.1–7.2.2).
+* N. Bourbaki, _Commutative Algebra_, Chapter III, §2, no. 12.
+* A. Grothendieck and J. Dieudonné, _Éléments de géométrie algébrique I_, Ch. 0, §7.2 (7.2.1–7.2.2).
 -/
 
 public section
@@ -64,18 +69,18 @@ private theorem induced_mk_map_pow_eq_induced_evalₐ (fg : I.FG) (n : ℕ) :
     TauCeti.induced_bot_of_injective
       ((quotientMapPowAlgEquiv fg n).injective.comp (Ideal.quotEquivOfEq _).injective)]
 
-/-- For a finitely generated ideal `I`, the adic topology of the extended ideal
-`I · AdicCompletion I R` is the initial topology induced by the evaluation maps
-`AdicCompletion I R → R ⧸ I ^ (n + 1)` into the discrete quotients. -/
+/-- For a finitely generated ideal {lean}`I`, the adic topology of the extended ideal
+$`I \cdot \operatorname{AdicCompletion}(I, R)` is the initial topology induced by the evaluation
+maps $`\operatorname{AdicCompletion}(I, R) \to R / I^{n + 1}` into the discrete quotients. -/
 theorem adicTopology_map_eq_iInf_induced (fg : I.FG) :
     (I.map (algebraMap R (AdicCompletion I R))).adicTopology =
       ⨅ n : ℕ, TopologicalSpace.induced (evalₐ I (n + 1)) ⊥ := by
   rw [Ideal.adicTopology_eq_iInf_induced]
   exact iInf_congr fun n ↦ induced_mk_map_pow_eq_induced_evalₐ fg (n + 1)
 
-/-- For a finitely generated ideal `I`, the adic topology of the extended ideal
-`I · AdicCompletion I R` is the initial topology induced by all evaluation maps
-`AdicCompletion I R → R ⧸ I ^ n` into the discrete quotients. -/
+/-- For a finitely generated ideal {lean}`I`, the adic topology of the extended ideal
+$`I \cdot \operatorname{AdicCompletion}(I, R)` is the initial topology induced by all evaluation
+maps $`\operatorname{AdicCompletion}(I, R) \to R / I^n` into the discrete quotients. -/
 theorem adicTopology_map_eq_iInf_induced_pow (fg : I.FG) :
     (I.map (algebraMap R (AdicCompletion I R))).adicTopology =
       ⨅ n : ℕ, TopologicalSpace.induced (evalₐ I n) ⊥ := by

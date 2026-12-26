@@ -11,40 +11,46 @@ public import Mathlib.RepresentationTheory.Intertwining
 public import TauCeti.Algebra.Group.Action.End
 public import TauCeti.LinearAlgebra.Matrix.Kronecker.Power
 import TauCeti.LinearAlgebra.PiTensorProduct.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Permuting tensor factors
 
 This file defines the symmetric-group action on a power of a module by permuting its tensor
-factors. Mathlib's `Representation.asAlgebraHom` then extends the action linearly to the group
+factors. Mathlib's {name}`Representation.asAlgebraHom` then extends the action linearly to the group
 algebra, which is the action used by Young symmetrizers.
 
-The construction reuses `PiTensorProduct.reindex`; the convention is
-`σ • (⨂ₜ i, m i) = ⨂ₜ i, m (σ⁻¹ i)`.
+The construction reuses {name}`PiTensorProduct.reindex`; the convention is
+$`\sigma \cdot \left(\bigotimes_i m(i)\right) = \bigotimes_i m(\sigma^{-1}(i))`.
 
 ## Main definitions
 
-* `PiTensorProduct.reindexRepresentation` is the permutation action for an arbitrary index type
-  and module.
-* `permTensorAction` specializes it to `(Fin n → R)^{⊗d}`.
-* `permTensorActionAlgHom` is its `Representation.asAlgebraHom` extension to `R[S_d]`.
-* `TauCeti.wordPermutationEquivTensorPower` identifies the permutation module on basis words
-  with the tensor power for any basis and finite factor index. Open the scope `TauCeti.TensorWord`
-  for the inverse-precomposition action on words.
-* `TauCeti.tensorPowerBasis` is the monomial basis of `(Rⁿ)^{⊗d}`, on which the action is a
-  reindexing.
+* {forward}`PiTensorProduct.reindexRepresentation` is the permutation action for an arbitrary index
+  type and module.
+* {forward (full := TauCeti.permTensorAction)}`permTensorAction` specializes it to
+  $`(\operatorname{Fin}(n) \to R)^{\otimes d}`.
+* {forward (full := TauCeti.permTensorActionAlgHom)}`permTensorActionAlgHom` is its
+  {name}`Representation.asAlgebraHom` extension to $`R[S_d]`.
+* {forward}`TauCeti.wordPermutationEquivTensorPower` identifies the permutation module on basis
+  words with the tensor power for any basis and finite factor index. Open the scope
+  TauCeti.TensorWord for the inverse-precomposition action on words.
+* {forward}`TauCeti.tensorPowerBasis` is the monomial basis of $`(R^n)^{\otimes d}`, on which the
+  action is a reindexing.
 
 ## Main results
 
-* `TauCeti.finrank_tensorPower` is the dimension count `dim (Rⁿ)^{⊗d} = nᵈ` that the monomial
-  basis supplies.
-* `Matrix.piTensorProductMap_tensorPowerBasis` and
-  `Matrix.toMatrix_piTensorProductMap_tensorPowerBasis`: in the monomial basis, a matrix `A` acting
-  in every tensor factor has the Kronecker power `Matrix.kroneckerPower (Fin d) A` as its matrix.
-* `TauCeti.toMatrix_permTensorAction`: in the monomial basis, a permutation of the tensor factors
-  has a factor-permutation matrix `Matrix.permMatrixHom` as its matrix.
-* `PiTensorProduct.map_reindex_range_reindexRepresentation_asAlgebraHom` transports the image of
-  a group-algebra element along any equivalence of tensor-factor index types.
+* {forward}`TauCeti.finrank_tensorPower` is the dimension count $`\dim (R^n)^{\otimes d} = n^d` that
+  the monomial basis supplies.
+* {forward}`Matrix.piTensorProductMap_tensorPowerBasis` and
+  {forward}`Matrix.toMatrix_piTensorProductMap_tensorPowerBasis`: in the monomial basis, a matrix
+  $`A` acting in every tensor factor has the Kronecker power {name}`Matrix.kroneckerPower` of $`A`
+  over $`\operatorname{Fin}(d)` as its matrix.
+* {forward}`TauCeti.toMatrix_permTensorAction`: in the monomial basis, a permutation of the tensor
+  factors has a factor-permutation matrix {name}`Matrix.permMatrixHom` as its matrix.
+* {forward}`PiTensorProduct.map_reindex_range_reindexRepresentation_asAlgebraHom` transports the
+  image of a group-algebra element along any equivalence of tensor-factor index types.
 -/
 
 public section
@@ -58,7 +64,7 @@ namespace PiTensorProduct
 variable (R : Type u) (M : Type v) (ι : Type w)
 variable [CommSemiring R] [AddCommMonoid M] [Module R M]
 
-/-- The representation of the permutation group of `ι` on the `ι`-indexed tensor power,
+/-- The representation of the permutation group of {lean}`ι` on the {lean}`ι`-indexed tensor power,
 acting by reindexing the tensor factors. -/
 noncomputable def reindexRepresentation :
     Representation R (Equiv.Perm ι) (⨂[R] _ : ι, M) where
@@ -70,7 +76,7 @@ noncomputable def reindexRepresentation :
         (reindex_refl (R := R) (s := fun _ : ι => M))
   map_mul' σ τ := (reindex_perm_comp R M σ τ).symm
 
-/-- The permutation representation acts by `PiTensorProduct.reindex`. -/
+/-- The permutation representation acts by {name}`PiTensorProduct.reindex`. -/
 @[simp]
 theorem reindexRepresentation_apply (σ : Equiv.Perm ι) :
     reindexRepresentation R M ι σ = (reindex R (fun _ : ι => M) σ).toLinearMap :=
@@ -137,51 +143,53 @@ namespace TauCeti
 variable (R : Type u) (n d : ℕ)
 variable [CommSemiring R]
 
-/-- The symmetric-group action on `(Fin n → R)^{⊗d}` by permutation of tensor factors. -/
+/-- The symmetric-group action on $`(\operatorname{Fin}(n) \to R)^{\otimes d}` by permutation of
+tensor factors. -/
 noncomputable def permTensorAction :
     Representation R (Equiv.Perm (Fin d)) (⨂[R] _ : Fin d, Fin n → R) :=
   PiTensorProduct.reindexRepresentation R (Fin n → R) (Fin d)
 
-/-- The symmetric-group action on `(Fin n → R)^{⊗d}` is the reindexing representation for the
-index type `Fin d`. -/
+/-- The symmetric-group action on $`(\operatorname{Fin}(n) \to R)^{\otimes d}` is the reindexing
+representation for the index type {lean}`Fin d`. -/
 theorem permTensorAction_def :
     permTensorAction R n d = PiTensorProduct.reindexRepresentation R (Fin n → R) (Fin d) :=
   (rfl)
 
-/-- A permutation acts on `(Fin n → R)^{⊗d}` by `PiTensorProduct.reindex`. -/
+/-- A permutation acts on $`(\operatorname{Fin}(n) \to R)^{\otimes d}` by
+{name}`PiTensorProduct.reindex`. -/
 @[simp]
 theorem permTensorAction_apply (σ : Equiv.Perm (Fin d)) :
     permTensorAction R n d σ =
       (PiTensorProduct.reindex R (fun _ : Fin d => Fin n → R) σ).toLinearMap :=
   (rfl)
 
-/-- The group-algebra action of `R[S_d]` on `(Fin n → R)^{⊗d}` induced by factor
-permutations. -/
+/-- The group-algebra action of $`R[S_d]` on $`(\operatorname{Fin}(n) \to R)^{\otimes d}` induced by
+factor permutations. -/
 noncomputable def permTensorActionAlgHom :
     MonoidAlgebra R (Equiv.Perm (Fin d)) →ₐ[R]
       Module.End R (⨂[R] _ : Fin d, Fin n → R) :=
   (permTensorAction R n d).asAlgebraHom
 
-/-- The group-algebra action of `R[S_d]` is the linear extension of `permTensorAction`. -/
+/-- The group-algebra action of $`R[S_d]` is the linear extension of {name}`permTensorAction`. -/
 theorem permTensorActionAlgHom_def :
     permTensorActionAlgHom R n d = (permTensorAction R n d).asAlgebraHom :=
   (rfl)
 
-/-- A single permutation, viewed in the group algebra, acts by `permTensorAction`. -/
+/-- A single permutation, viewed in the group algebra, acts by {name}`permTensorAction`. -/
 theorem permTensorActionAlgHom_of (σ : Equiv.Perm (Fin d)) :
     permTensorActionAlgHom R n d (MonoidAlgebra.of R (Equiv.Perm (Fin d)) σ) =
       permTensorAction R n d σ := by
   rw [permTensorActionAlgHom_def, Representation.asAlgebraHom_of]
 
-/-- The group-algebra action of `a ∈ R[S_d]` is the coefficient-weighted sum of the permutation
+/-- The group-algebra action of $`a \in R[S_d]` is the coefficient-weighted sum of the permutation
 actions. -/
 theorem permTensorActionAlgHom_eq_sum (a : MonoidAlgebra R (Equiv.Perm (Fin d))) :
     permTensorActionAlgHom R n d a = ∑ σ, a.coeff σ • permTensorAction R n d σ := by
   simp [permTensorActionAlgHom_def, Representation.asAlgebraHom_def, MonoidAlgebra.lift_apply,
     Finsupp.sum_fintype]
 
-/-- The group-algebra action on a pure tensor of `(Fin n → R)^{⊗d}` is the corresponding finite
-linear combination of reindexed pure tensors. -/
+/-- The group-algebra action on a pure tensor of $`(\operatorname{Fin}(n) \to R)^{\otimes d}` is the
+corresponding finite linear combination of reindexed pure tensors. -/
 @[simp]
 theorem permTensorActionAlgHom_apply_tprod (a : MonoidAlgebra R (Equiv.Perm (Fin d)))
     (m : Fin d → (Fin n → R)) :
@@ -190,8 +198,8 @@ theorem permTensorActionAlgHom_apply_tprod (a : MonoidAlgebra R (Equiv.Perm (Fin
   rw [permTensorActionAlgHom_def, permTensorAction_def]
   exact PiTensorProduct.reindexRepresentation_asAlgebraHom_apply_tprod R (Fin n → R) (Fin d) a m
 
-/-- Relabeling the tensor factors along `finCongr h`, for `h : m = d`, transports the image of
-`a ∈ R[S_m]` onto the image of its transport to `R[S_d]`. -/
+/-- Relabeling the tensor factors along {lean}`finCongr h`, for $`h : m = d`, transports the image
+of $`a \in R[S_m]` onto the image of its transport to $`R[S_d]`. -/
 theorem map_reindex_range_permTensorAction_asAlgebraHom {m : ℕ} (h : m = d)
     (a : MonoidAlgebra R (Equiv.Perm (Fin m))) :
     (LinearMap.range ((permTensorAction R n m).asAlgebraHom a)).map
@@ -203,14 +211,15 @@ theorem map_reindex_range_permTensorAction_asAlgebraHom {m : ℕ} (h : m = d)
     PiTensorProduct.map_reindex_range_reindexRepresentation_asAlgebraHom R (Fin n → R) (Fin m)
       (finCongr h) a
 
-/-- The monomial basis of `(Rⁿ)^{⊗d}`: the basis vector at `f : Fin d → Fin n` is the pure tensor
-whose `i`-th factor is the `f i`-th standard basis vector of `Rⁿ`. -/
+/-- The monomial basis of $`(R^n)^{\otimes d}`: the basis vector at $`f` of type
+{lean}`Fin d → Fin n` is the pure tensor whose $`i`-th factor is the $`f(i)`-th standard basis
+vector of $`R^n`. -/
 noncomputable def tensorPowerBasis :
     Module.Basis (Fin d → Fin n) R (⨂[R] _ : Fin d, Fin n → R) :=
   Basis.piTensorProduct fun _ => Pi.basisFun R (Fin n)
 
 /-- The monomial basis is the tensor product of the standard bases.  The definition is not
-exposed, so this is its defining equation, used to compare it with the `Basis.piTensorProduct`
+exposed, so this is its defining equation, used to compare it with the {name}`Basis.piTensorProduct`
 spelling of the weight theory. -/
 theorem tensorPowerBasis_def :
     tensorPowerBasis R n d = Basis.piTensorProduct fun _ : Fin d => Pi.basisFun R (Fin n) :=
@@ -239,16 +248,17 @@ theorem exists_map_tensorPowerBasis_eq {w : Fin d → Fin n} (hw : Function.Inje
   refine ⟨f, ?_⟩
   simp only [tensorPowerBasis_apply, PiTensorProduct.map_tprod, hf]
 
-/-- **The dimension of `(Rⁿ)^{⊗d}` is `nᵈ`**, read off the monomial basis
-`TauCeti.tensorPowerBasis`, whose index type is `Fin d → Fin n`. -/
+/-- *The dimension of $`(R^n)^{\otimes d}` is $`n^d`*, read off the monomial basis
+{name}`TauCeti.tensorPowerBasis`, whose index type is {lean}`Fin d → Fin n`. -/
 theorem finrank_tensorPower [StrongRankCondition R] :
     Module.finrank R (⨂[R] _ : Fin d, Fin n → R) = n ^ d := by
   rw [Module.finrank_eq_card_basis (tensorPowerBasis R n d), Fintype.card_fun]
   simp
 
-/-- **A matrix acting diagonally on the monomial basis of `(Rⁿ)^{⊗d}`.** Applying `A` in every
-tensor factor sends the basis tensor `e_u` to `∑ v, (∏ i, A (v i) (u i)) • e_v`, so its matrix in
-the monomial basis is the Kronecker power of `A`. -/
+/-- *A matrix acting diagonally on the monomial basis of $`(R^n)^{\otimes d}`.* Applying {lean}`A`
+in every tensor factor sends the basis tensor $`e_u` to
+$`\sum_v \left(\prod_i A(v(i), u(i))\right) \cdot e_v`, so its matrix in the monomial basis is the
+Kronecker power of {lean}`A`. -/
 theorem _root_.Matrix.piTensorProductMap_tensorPowerBasis {R : Type u} [CommSemiring R] {n d : ℕ}
     (A : Matrix (Fin n) (Fin n) R) (u : Fin d → Fin n) :
     PiTensorProduct.map (fun _ : Fin d => A.mulVecLin) (tensorPowerBasis R n d u) =
@@ -262,9 +272,9 @@ theorem _root_.Matrix.piTensorProductMap_tensorPowerBasis {R : Type u} [CommSemi
     MultilinearMap.map_sum_finset, MultilinearMap.map_smul_univ]
   simp
 
-/-- **The matrix of `A^{⊗d}` in the monomial basis is the Kronecker power of `A`.** The matrix of
-`A` acting in every tensor factor of `(Rⁿ)^{⊗d}`, in the basis `TauCeti.tensorPowerBasis`, is
-`Matrix.kroneckerPower (Fin d) A`. -/
+/-- *The matrix of $`A^{\otimes d}` in the monomial basis is the Kronecker power of {lean}`A`.* The
+matrix of {lean}`A` acting in every tensor factor of $`(R^n)^{\otimes d}`, in the basis
+{name}`TauCeti.tensorPowerBasis`, is {lean}`Matrix.kroneckerPower (Fin d) A`. -/
 theorem _root_.Matrix.toMatrix_piTensorProductMap_tensorPowerBasis {R : Type u} [CommSemiring R]
     {n d : ℕ} (A : Matrix (Fin n) (Fin n) R) :
     LinearMap.toMatrix (tensorPowerBasis R n d) (tensorPowerBasis R n d)
@@ -275,17 +285,18 @@ theorem _root_.Matrix.toMatrix_piTensorProductMap_tensorPowerBasis {R : Type u} 
 
 -- These two derived normal forms remain explicit rewrite lemmas: `simpNF` detects each as already
 -- provable from the underlying tensor-action rules, so adding them to the simp set is redundant.
-/-- A permutation acts on the monomial basis of `(Rⁿ)^{⊗d}` by precomposing the index function
-with its inverse. -/
+/-- A permutation acts on the monomial basis of $`(R^n)^{\otimes d}` by precomposing the index
+function with its inverse. -/
 theorem permTensorAction_tensorPowerBasis (σ : Equiv.Perm (Fin d)) (f : Fin d → Fin n) :
     permTensorAction R n d σ (tensorPowerBasis R n d f) =
       tensorPowerBasis R n d fun i => f (σ.symm i) := by
   simp
 
-/-- **The matrix of a factor permutation in the monomial basis.** In the basis
-`TauCeti.tensorPowerBasis`, the permutation `σ` of the tensor factors of `(Rⁿ)^{⊗d}` has the
-factor-permutation matrix `Matrix.permMatrixHom (Equiv.piCongrLeft' _ σ)` as its matrix: the entry
-at `(i, j)` is `1` exactly when `i = j ∘ σ⁻¹`. -/
+/-- *The matrix of a factor permutation in the monomial basis.* In the basis
+{name}`TauCeti.tensorPowerBasis`, the permutation {lean}`σ` of the tensor factors of
+$`(R^n)^{\otimes d}` has the factor-permutation matrix
+{lean}`(Matrix.permMatrixHom (Equiv.piCongrLeft' (fun _ ↦ Fin n) σ) : Matrix (Fin d → Fin n) (Fin d → Fin n) R)`
+as its matrix: the entry at $`(i, j)` is $`1` exactly when $`i = j \circ \sigma^{-1}`. -/
 theorem toMatrix_permTensorAction (σ : Equiv.Perm (Fin d)) :
     LinearMap.toMatrix (tensorPowerBasis R n d) (tensorPowerBasis R n d)
         (permTensorAction R n d σ) =
@@ -342,8 +353,10 @@ private noncomputable def wordLinearEquiv :
     MonoidAlgebra R (ι → κ) ≃ₗ[R] (⨂[R] _ : ι, M) :=
   (MonoidAlgebra.coeffLinearEquiv R).trans (Basis.piTensorProduct fun _ : ι => b).repr.symm
 
-/-- A tensor power with a chosen basis is the permutation representation on basis words.
-Specialize to `ι := Fin d` and `b := Pi.basisFun R (Fin n)` for `permTensorAction R n d`. -/
+/-- A tensor power with a chosen basis is the permutation representation on basis words. Specialize
+to $`\iota := \operatorname{Fin}(d)` and $`b` := {name}`Pi.basisFun` for $`R` and
+$`\operatorname{Fin}(n)` to get {name}`permTensorAction` at $`R`, $`n`, $`d`.
+-/
 noncomputable def wordPermutationEquivTensorPower :
     (Representation.ofMulAction R (Equiv.Perm ι) (ι → κ)).Equiv
       (PiTensorProduct.reindexRepresentation R M ι) :=

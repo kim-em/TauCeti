@@ -15,6 +15,9 @@ import TauCeti.LinearAlgebra.PiTensorProduct.Dual
 import TauCeti.LinearAlgebra.PiTensorProduct.Hom
 import TauCeti.RepresentationTheory.AsAlgebraHom
 import TauCeti.RepresentationTheory.Irreducible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # External tensor products over finite families
@@ -26,15 +29,15 @@ uses Burnside density on the factors and the canonical comparison of the tensor 
 endomorphism spaces with the endomorphism space of the tensor product.
 
 Factorwise equivariant equivalences induce an equivalence of external tensor products
-(`Representation.Equiv.piExternalTensor`). For a finite family of finite free modules,
+({forward}`Representation.Equiv.piExternalTensor`). For a finite family of finite free modules,
 the external tensor product of the contragredients is equivalent to the contragredient
-of the external tensor product (`Representation.piExternalTensorDualEquiv`).
+of the external tensor product ({forward}`Representation.piExternalTensorDualEquiv`).
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, Springer GTM 129 (1991),
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, Springer GTM 129 (1991),
   Exercise 2.36 for the two-factor case.
-* P. Etingof et al., *Introduction to Representation Theory*, AMS (2011),
+* P. Etingof et al., _Introduction to Representation Theory_, AMS (2011),
   Theorem 3.10.2(i) for the density argument.
 -/
 

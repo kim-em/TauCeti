@@ -15,43 +15,47 @@ import TauCeti.RingTheory.Algebraic.Basic
 import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.MaximumModulus
 import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Polynomial
 import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.UniqueFactorization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The maximum modulus principle for affinoid algebras
 
-Let `A` be a nonzero affinoid algebra over a complete nonarchimedean field `K`. For every `f : A`
-the supremum `|f|sup` of the absolute values `|f(x)|` over the classical points `x` of `A` is
-attained: there is a maximal ideal `x` of `A` with `|f(x)| = |f|sup`. For the Tate algebra
-`Tₙ = K⟨X₁, …, Xₙ⟩` the supremum seminorm is moreover the Gauss norm.
+Let $`A` be a nonzero affinoid algebra over a complete nonarchimedean field $`K`. For every $`f : A`
+the supremum $`|f|\sup` of the absolute values $`|f(x)|` over the classical points $`x` of $`A` is
+attained: there is a maximal ideal $`x` of $`A` with $`|f(x)| = |f|\sup`. For the Tate algebra
+$`T_n = K\langle X_1, \ldots, X_n\rangle` the supremum seminorm is moreover the Gauss norm.
 
-For `Tₙ`, a series `f` attains its Gauss norm at a point over a finite normed field extension `E`
-of `K` (`MvPowerSeries.exists_finiteDimensional_norm_restrictedEval₂_eq_norm`). The norm of `E` is
-its spectral norm, so the kernel of evaluation at that point is a classical point `x` of `Tₙ`, at
-which `|f(x)|` is the norm of the value in `E`.
+For $`T_n`, a series $`f` attains its Gauss norm at a point over a finite normed field extension
+$`E` of $`K` ({name}`MvPowerSeries.exists_finiteDimensional_norm_restrictedEval₂_eq_norm`). The norm
+of $`E` is its spectral norm, so the kernel of evaluation at that point is a classical point $`x` of
+$`T_n`, at which $`|f(x)|` is the norm of the value in $`E`.
 
-For a general affinoid algebra, `|f|sup` is attained on the quotient by a minimal prime, so it
-suffices to treat an affinoid domain `B`. Choose a finite injective map `Tₙ → B`, and let
-`X ^ d + ∑_{i < d} aᵢ X ^ i` be the minimal polynomial of `f` over the integrally closed domain
-`Tₙ`. Then `|f|sup = max_{i < d} |aᵢ|sup ^ (1 / (d - i))`; take an index `i` realising the
-maximum, and a classical point `x` of `Tₙ` with `|aᵢ(x)| = |aᵢ|sup`. A root of largest absolute
-value of the reduction of the minimal polynomial at `x` is the value of `f` at a classical point
-`y` of `B`, and `|f|sup ≤ |aᵢ(x)| ^ (1 / (d - i)) ≤ |f(y)|`.
+For a general affinoid algebra, $`|f|\sup` is attained on the quotient by a minimal prime, so it
+suffices to treat an affinoid domain $`B`. Choose a finite injective map $`T_n \to B`, and let
+$`X^d + \sum_{i < d} a_i X^i` be the minimal polynomial of $`f` over the integrally closed domain
+$`T_n`. Then $`|f|\sup = \max_{i < d} |a_i|\sup^{1 / (d - i)}`; take an index $`i` realising the
+maximum, and a classical point $`x` of $`T_n` with $`|a_i(x)| = |a_i|\sup`. A root of largest
+absolute value of the reduction of the minimal polynomial at $`x` is the value of $`f` at a
+classical point $`y` of $`B`, and $`|f|\sup \le |a_i(x)|^{1 / (d - i)} \le |f(y)|`.
 
 ## Main results
 
-* `TauCeti.MvPowerSeries.exists_pointNorm_eq_norm`: a Tate series attains its Gauss norm at a
-  classical point.
-* `TauCeti.MvPowerSeries.supSeminorm_eq_norm`: on a Tate algebra the supremum seminorm is the
-  Gauss norm.
-* `TauCeti.IsAffinoidAlgebra.exists_pointNorm_eq_supSeminorm`: **the maximum modulus principle**,
-  the supremum seminorm of a nonzero affinoid algebra is attained at a classical point.
-* `TauCeti.IsAffinoidAlgebra.supSeminorm_map_sub_algebraMap_constantCoeff_le`: a Tate series of
-  Gauss norm at most one, mapped by a homomorphism sending the variables to elements with
-  `|·|sup ≤ ε ≤ 1`, differs from its constant coefficient by an element with `|·|sup ≤ ε`.
+* {forward}`TauCeti.MvPowerSeries.exists_pointNorm_eq_norm`: a Tate series attains its Gauss norm at
+  a classical point.
+* {forward}`TauCeti.MvPowerSeries.supSeminorm_eq_norm`: on a Tate algebra the supremum seminorm is
+  the Gauss norm.
+* {forward}`TauCeti.IsAffinoidAlgebra.exists_pointNorm_eq_supSeminorm`: *the maximum modulus
+  principle*, the supremum seminorm of a nonzero affinoid algebra is attained at a classical point.
+* {forward}`TauCeti.IsAffinoidAlgebra.supSeminorm_map_sub_algebraMap_constantCoeff_le`: a Tate
+  series of Gauss norm at most one, mapped by a homomorphism sending the variables to elements with
+  $`|\cdot|\sup \le \varepsilon \le 1`, differs from its constant coefficient by an element with
+  $`|\cdot|\sup \le \varepsilon`.
 
 ## References
 
-* [Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*][bosch-guntzer-remmert], §5.1.4 and
+* {cite "bosch-guntzer-remmert"}[Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_], §5.1.4 and
   §6.2.1, Proposition 4.
 -/
 
@@ -69,8 +73,9 @@ variable {n : ℕ}
 
 local notation "T" => IsRestricted.subring (R := K) (fun _ : Fin n ↦ 1)
 
-/-- **Maximum modulus principle for Tate algebras.** Every series `f ∈ K⟨X₁, …, Xₙ⟩` attains its
-Gauss norm at a classical point: `|f(x)| = ‖f‖` for some maximal ideal `x`. -/
+/-- *Maximum modulus principle for Tate algebras.* Every series
+$`f \in K\langle X_1, \ldots, X_n\rangle` attains its Gauss norm at a classical point:
+$`|f(x)| = \|f\|` for some maximal ideal $`x`. -/
 theorem exists_pointNorm_eq_norm (f : T) : ∃ x : MaximalSpectrum T, pointNorm K x f = ‖f‖ := by
   -- `f` attains its Gauss norm at a point over a finite extension `L`, whose norm is the spectral
   -- norm; the kernel of evaluation at that point is a classical point at which `|f|` is `‖f‖`.
@@ -82,7 +87,7 @@ theorem exists_pointNorm_eq_norm (f : T) : ∃ x : MaximalSpectrum T, pointNorm 
   rw [pointNorm_eq_spectralNorm (ψ := ψ) le_rfl, ← NormedAlgebra.norm_eq_spectralNorm K]
   exact hfx
 
-/-- On a Tate algebra the supremum seminorm is the Gauss norm: `|f|sup = ‖f‖`. -/
+/-- On a Tate algebra the supremum seminorm is the Gauss norm: $`|f|\sup = \|f\|`. -/
 @[simp]
 theorem supSeminorm_eq_norm (f : T) : supSeminorm K f = ‖f‖ := by
   obtain ⟨x, hx⟩ := exists_pointNorm_eq_norm f
@@ -93,8 +98,8 @@ end MvPowerSeries
 
 namespace IsAffinoidAlgebra
 
-/-- The maximum modulus principle for an affinoid domain `B`: `|f|sup` is bounded by `|f(y)|` at
-some classical point `y`. -/
+/-- The maximum modulus principle for an affinoid domain {lean}`B`: $`|f|\sup` is bounded by
+$`|f(y)|` at some classical point $`y`. -/
 private theorem exists_supSeminorm_le_pointNorm_of_isDomain {B : Type*} [CommRing B] [IsDomain B]
     [Algebra K B] (hB : IsAffinoidAlgebra K B) (f : B) :
     ∃ y : MaximalSpectrum B, supSeminorm K f ≤ pointNorm K y f := by
@@ -123,9 +128,9 @@ private theorem exists_supSeminorm_le_pointNorm_of_isDomain {B : Type*} [CommRin
   exact (Real.rpow_one_div_natCast_sub_le_iff (pointNorm_nonneg _) (pointNorm_nonneg f) i.isLt).mpr
     (hy i)
 
-/-- **The maximum modulus principle.** On a nonzero affinoid algebra the supremum seminorm is
-attained at a classical point: for every `f : A` there is a maximal ideal `x` of `A` with
-`|f(x)| = |f|sup`. -/
+/-- *The maximum modulus principle.* On a nonzero affinoid algebra the supremum seminorm is
+attained at a classical point: for every $`f : A` there is a maximal ideal $`x` of {lean}`A` with
+$`|f(x)| = |f|\sup`. -/
 theorem exists_pointNorm_eq_supSeminorm {A : Type*} [CommRing A] [Algebra K A] [Nontrivial A]
     (hA : IsAffinoidAlgebra K A) (f : A) :
     ∃ x : MaximalSpectrum A, pointNorm K x f = supSeminorm K f := by
@@ -152,9 +157,9 @@ theorem supSeminorm_lt_iff {A : Type*} [CommRing A] [Algebra K A] (hA : IsAffino
 
 
 open TauCeti.MvPowerSeries in
-/-- A Tate series of Gauss norm at most one, mapped to an affinoid algebra `B` by a homomorphism
-sending the variables to elements of supremum seminorm at most `ε ≤ 1`, differs from its constant
-coefficient by an element of supremum seminorm at most `ε`. -/
+/-- A Tate series of Gauss norm at most one, mapped to an affinoid algebra {lean}`B` by a
+homomorphism sending the variables to elements of supremum seminorm at most $`\varepsilon \le 1`,
+differs from its constant coefficient by an element of supremum seminorm at most {lean}`ε`. -/
 theorem supSeminorm_map_sub_algebraMap_constantCoeff_le {B : Type*} [CommRing B] [Algebra K B]
     {n : ℕ} (hB : IsAffinoidAlgebra K B)
     (ψ : IsRestricted.subring (R := K) (fun _ : Fin n ↦ 1) →ₐ[K] B) {ε : ℝ} (hε0 : 0 < ε)

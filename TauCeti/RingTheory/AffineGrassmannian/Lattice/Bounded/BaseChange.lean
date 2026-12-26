@@ -8,6 +8,8 @@ module
 public import TauCeti.RingTheory.AffineGrassmannian.Lattice.Bounded
 public import TauCeti.RingTheory.HahnSeries.Map
 
+set_option doc.verso true
+
 /-!
 # Base change of bounded Laurent lattices
 
@@ -22,7 +24,7 @@ power series and Laurent series.
 
 ## References
 
-* X. Zhu, *An introduction to affine Grassmannians and the geometric Satake equivalence*, §1.1.
+* X. Zhu, _An introduction to affine Grassmannians and the geometric Satake equivalence_, §1.1.
 -/
 
 public section
@@ -147,7 +149,7 @@ theorem piLatticeQuotientMap_smul (a b : ℤ) (p : R⟦X⟧)
       HahnSeries.mapRingHom_apply, HahnSeries.map_ofPowerSeries, map_mul]
 
 /-- Extending a power-series submodule of a coefficient window over the coefficient ring
-preserves stability under multiplication by `X`. -/
+preserves stability under multiplication by $`X`. -/
 theorem X_smul_mem_span_image_piLatticeQuotientMap (a b : ℤ)
     (W : Submodule R⟦X⟧
       (piLattice R ι a ⧸ (piLattice R ι b).comap (piLattice R ι a).subtype))

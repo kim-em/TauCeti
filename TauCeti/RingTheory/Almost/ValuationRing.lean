@@ -9,44 +9,48 @@ public import TauCeti.RingTheory.Almost.BasicSetup
 public import TauCeti.RingTheory.Valuation.IdempotentMaximalIdeal
 
 import TauCeti.RingTheory.Flat.TorsionFree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The basic setup of a valuation ring
 
-Let `V` be a valuation domain whose maximal ideal `m` is not finitely generated, for instance
-the ring of integers of a perfectoid field or of `ℂ_p`. Then `(V, m)` is a basic setup for almost
-mathematics, the setup `(K°, K°°)` of Scholze's *Perfectoid spaces*, §4: `m` is idempotent, and
-`m` is torsion-free, hence flat over the Bézout domain `V`, so `m ⊗[V] m` is flat and
-multiplication identifies it with `m`. No completeness and no rank-one hypothesis is needed.
+Let $`V` be a valuation domain whose maximal ideal $`m` is not finitely generated, for instance the
+ring of integers of a perfectoid field or of $`\mathbb{C}_p`. Then $`(V, m)` is a basic setup for
+almost mathematics, the setup $`(K^\circ, K^{\circ\circ})` of Scholze's _Perfectoid spaces_, §4:
+$`m` is idempotent, and $`m` is torsion-free, hence flat over the Bézout domain $`V`, so
+$`m \otimes_{V} m` is flat and multiplication identifies it with $`m`. No completeness and no
+rank-one hypothesis is needed.
 
-Any two elements of a valuation ring are comparable for divisibility, so every basic setup over
-it, this one included, satisfies condition (A).
-Since `m` is not principal, a quotient `V ⧸ (x)` is almost zero only when `x` is a unit; for
-example, for `V = 𝓞_ℂ_[p]` the residue field is almost zero while `V ⧸ (p)` is not.
+Any two elements of a valuation ring are comparable for divisibility, so every basic setup over it,
+this one included, satisfies condition (A). Since $`m` is not principal, a quotient $`V / (x)` is
+almost zero only when $`x` is a unit; for example, for $`V = {\mathcal{O}_{\mathbb{C}}}_p` the
+residue field is almost zero while $`V / (p)` is not.
 
 ## Main definitions
 
-* `TauCeti.Almost.BasicSetup.ofValuationRing`: the basic setup `(V, m)` of a valuation domain
-  whose maximal ideal is not finitely generated.
+* {forward}`TauCeti.Almost.BasicSetup.ofValuationRing`: the basic setup $`(V, m)` of a valuation
+  domain whose maximal ideal is not finitely generated.
 
 ## Main results
 
-* `TauCeti.Almost.BasicSetup.flat_ofValuationRing_ideal`: the maximal ideal is a flat
-  `V`-module.
-* `TauCeti.Almost.BasicSetup.ofValuationRing_tildeToIdeal_bijective`: multiplication
-  `m ⊗[V] m → m` is bijective.
-* `TauCeti.Almost.BasicSetup.isFilteredPrincipal_of_preValuationRing`: every basic setup over a
-  valuation ring satisfies condition (A).
-* `TauCeti.Almost.BasicSetup.ofValuationRing_isAlmostZero_quotient_span_singleton_iff`:
-  `V ⧸ (x)` is almost zero iff `x` is a unit.
-* `TauCeti.Almost.BasicSetup.ofValuationRing_isAlmostZero_residueField`: the residue field is
-  almost zero.
+* {forward}`TauCeti.Almost.BasicSetup.flat_ofValuationRing_ideal`: the maximal ideal is a flat
+  $`V`-module.
+* {forward}`TauCeti.Almost.BasicSetup.ofValuationRing_tildeToIdeal_bijective`: multiplication
+  $`m \otimes_{V} m \to m` is bijective.
+* {forward}`TauCeti.Almost.BasicSetup.isFilteredPrincipal_of_preValuationRing`: every basic setup
+  over a valuation ring satisfies condition (A).
+* {forward}`TauCeti.Almost.BasicSetup.ofValuationRing_isAlmostZero_quotient_span_singleton_iff`:
+  $`V / (x)` is almost zero iff $`x` is a unit.
+* {forward}`TauCeti.Almost.BasicSetup.ofValuationRing_isAlmostZero_residueField`: the residue field
+  is almost zero.
 
 ## References
 
-* O. Gabber, L. Ramero, *Almost ring theory*, Lecture Notes in Mathematics 1800, §2.1,
+* O. Gabber, L. Ramero, _Almost ring theory_, Lecture Notes in Mathematics 1800, §2.1,
   Example 2.1.2(i).
-* P. Scholze, *Perfectoid spaces*, Publ. Math. IHÉS 116 (2012), §4, Lemma 4.2 and its proof.
+* P. Scholze, _Perfectoid spaces_, Publ. Math. IHÉS 116 (2012), §4, Lemma 4.2 and its proof.
 -/
 
 public section
@@ -56,7 +60,7 @@ open IsLocalRing
 namespace TauCeti.Almost.BasicSetup
 
 /-- Every basic setup over a ring whose elements are totally ordered by divisibility, such as a
-valuation ring, satisfies condition (A): of two elements of `m`, one divides the other. -/
+valuation ring, satisfies condition (A): of two elements of $`m`, one divides the other. -/
 @[simp]
 theorem isFilteredPrincipal_of_preValuationRing {V : Type*} [CommRing V] [PreValuationRing V]
     (S : BasicSetup V) : S.IsFilteredPrincipal := by
@@ -68,10 +72,10 @@ theorem isFilteredPrincipal_of_preValuationRing {V : Type*} [CommRing V] [PreVal
 variable {V : Type*} [CommRing V] [IsDomain V] [ValuationRing V]
   (h : ¬ (maximalIdeal V).FG)
 
-/-- The basic setup `(V, m)` of a valuation domain `V` whose maximal ideal `m` is not finitely
-generated (Gabber–Ramero Example 2.1.2(i), Scholze, *Perfectoid spaces*, §4): `m` is
-idempotent, and `m ⊗[V] m` is flat because `m` is torsion-free, hence flat over the Bézout
-domain `V`. -/
+/-- The basic setup $`(V, m)` of a valuation domain {lean}`V` whose maximal ideal $`m` is not
+finitely generated (Gabber–Ramero Example 2.1.2(i), Scholze, _Perfectoid spaces_, §4): $`m` is
+idempotent, and $`m \otimes_{V} m` is flat because $`m` is torsion-free, hence flat over the Bézout
+domain {lean}`V`. -/
 def ofValuationRing : BasicSetup V where
   ideal := maximalIdeal V
   isIdempotentElem := ValuationRing.isIdempotentElem_maximalIdeal_of_not_fg h
@@ -86,14 +90,15 @@ torsion-free modules over a Bézout domain are flat. -/
 instance flat_ofValuationRing_ideal : Module.Flat V (ofValuationRing h).ideal :=
   inferInstance
 
-/-- For the basic setup of a valuation domain, multiplication `m ⊗[V] m → m` is bijective, since
-`m` is flat. -/
+/-- For the basic setup of a valuation domain, multiplication $`m \otimes_{V} m \to m` is bijective,
+since $`m` is flat. -/
 theorem ofValuationRing_tildeToIdeal_bijective :
     Function.Bijective (ofValuationRing h).tildeToIdeal :=
   tildeToIdeal_bijective_of_flat _
 
-/-- For the basic setup of a valuation domain, `V ⧸ (x)` is almost zero exactly when `x` is a unit:
-for a nonunit `x`, the inclusions `m ⊆ (x) ⊆ m` would make `m` principal. -/
+/-- For the basic setup of a valuation domain, $`V / (x)` is almost zero exactly when {lean}`x` is a
+unit: for a nonunit {lean}`x`, the inclusions $`m \subseteq (x) \subseteq m` would make $`m`
+principal. -/
 @[simp]
 theorem ofValuationRing_isAlmostZero_quotient_span_singleton_iff {x : V} :
     (ofValuationRing h).IsAlmostZero (V ⧸ Ideal.span {x}) ↔ IsUnit x := by

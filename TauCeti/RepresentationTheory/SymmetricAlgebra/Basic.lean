@@ -10,92 +10,101 @@ public import Mathlib.RepresentationTheory.Subrepresentation
 public import Mathlib.RingTheory.Invariant.Basic
 public import TauCeti.LinearAlgebra.SymmetricAlgebra.GradedMap
 public import TauCeti.LinearAlgebra.SymmetricAlgebra.Semilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The induced action on a symmetric algebra and its invariant subalgebra
 
-A representation `ρ` of a monoid `G` on a module `M` extends multiplicatively to the symmetric
-algebra `Sym M`: each `ρ g` induces the algebra endomorphism `SymmetricAlgebra.map (ρ g)`. Taking
-`M = V*` with the contragredient representation `Representation.dual` gives the action of `G` on
-polynomial functions on `V`, the starting point of the invariant theory of finite linear groups.
+A representation $`\rho` of a monoid $`G` on a module $`M` extends multiplicatively to the symmetric
+algebra $`\operatorname{Sym} M`: each $`\rho g` induces the algebra endomorphism
+{name}`SymmetricAlgebra.map` of $`\rho g`. Taking $`M = V^*` with the contragredient representation
+{name}`Representation.dual` gives the action of $`G` on polynomial functions on $`V`, the starting
+point of the invariant theory of finite linear groups.
 
-The induced action preserves the grading of `Sym M` by homogeneous degree. Its fixed points form a
-subalgebra, the *invariant subalgebra* `Sym(M)^G`, which is homogeneous: every homogeneous
-component of an invariant is again invariant. Restricting the action to a homogeneous
-component `Symⁿ M` gives a representation whose invariants are the degree-`n` part of
-`Sym(M)^G`; these are the pieces whose dimensions form the Hilbert series of the invariant
-subalgebra. In degree one the invariants are exactly the invariant vectors of `M`. For a finite
-group `G`, `Sym M` is integral over its invariants: an element `p` is a root of the monic
-polynomial `∏ g, (X - g • p)`, whose coefficients are invariant
-(`Algebra.IsInvariant.isIntegral`).
+The induced action preserves the grading of $`\operatorname{Sym} M` by homogeneous degree. Its fixed
+points form a subalgebra, the _invariant subalgebra_ $`\operatorname{Sym}(M)^G`, which is
+homogeneous: every homogeneous component of an invariant is again invariant. Restricting the action
+to a homogeneous component $`\operatorname{Sym}^n M` gives a representation whose invariants are the
+degree-$`n` part of $`\operatorname{Sym}(M)^G`; these are the pieces whose dimensions form the
+Hilbert series of the invariant subalgebra. In degree one the invariants are exactly the invariant
+vectors of $`M`. For a finite group $`G`, $`\operatorname{Sym} M` is integral over its invariants:
+an element $`p` is a root of the monic polynomial $`\prod_{g} (X - g \cdot p)`, whose coefficients
+are invariant ({name}`Algebra.IsInvariant.isIntegral`).
 
-Each `ρ g` fixes the invariant subalgebra pointwise, so it is linear over it; this gives the
-representation `Representation.symmetricAlgebraOverInvariants` of `G` on `Sym M` as a module over
-`Sym(M)^G`, whose invariants are `Sym(M)^G` itself.
+Each $`\rho g` fixes the invariant subalgebra pointwise, so it is linear over it; this gives the
+representation {forward}`Representation.symmetricAlgebraOverInvariants` of $`G` on
+$`\operatorname{Sym} M` as a module over $`\operatorname{Sym}(M)^G`, whose invariants are
+$`\operatorname{Sym}(M)^G` itself.
 
-Since the representation `ρ` is data that instance search cannot infer, the induced action is
-bundled as `Representation.symmetricAlgebraMulSemiringAction` for local use, rather than
-registered as an instance; this gives access to the `MulSemiringAction` API, in particular to
-Mathlib's invariant extensions `Algebra.IsInvariant`.
+Since the representation $`\rho` is data that instance search cannot infer, the induced action is
+bundled as {forward}`Representation.symmetricAlgebraMulSemiringAction` for local use, rather than
+registered as an instance; this gives access to the {name}`MulSemiringAction` API, in particular to
+Mathlib's invariant extensions {name}`Algebra.IsInvariant`.
 
 ## Main definitions
 
-* `Representation.symmetricAlgebra`: the representation of `G` on `Sym M` induced by `ρ`.
-* `Representation.symmetricAlgebraMulSemiringAction`: the same action, bundled as an action by
-  semiring endomorphisms.
-* `Representation.symmetricAlgebraAut`: for a group `G`, the same action as a monoid homomorphism
-  from `G` to the algebra automorphisms of `Sym M`.
-* `Representation.symmetricAlgebraInvariants`: the subalgebra of `Sym M` fixed by every `ρ g`.
-* `Representation.symmetricAlgebraOverInvariants`: the induced action on `Sym M`, as a
-  representation by linear maps over the invariant subalgebra.
-* `Representation.symmetricAlgebraHomogeneous`: the representation of `G` on the degree-`n`
-  homogeneous component `Symⁿ M`.
-* `Representation.invariantsSymmetricAlgebraHomogeneousOneEquiv`: the linear equivalence between
-  the invariants of `Sym¹ M` and `M^G`.
+* {forward}`Representation.symmetricAlgebra`: the representation of $`G` on $`\operatorname{Sym} M`
+  induced by $`\rho`.
+* {forward}`Representation.symmetricAlgebraMulSemiringAction`: the same action, bundled as an action
+  by semiring endomorphisms.
+* {forward}`Representation.symmetricAlgebraAut`: for a group $`G`, the same action as a monoid
+  homomorphism from $`G` to the algebra automorphisms of $`\operatorname{Sym} M`.
+* {forward}`Representation.symmetricAlgebraInvariants`: the subalgebra of $`\operatorname{Sym} M`
+  fixed by every $`\rho g`.
+* {forward}`Representation.symmetricAlgebraOverInvariants`: the induced action on
+  $`\operatorname{Sym} M`, as a representation by linear maps over the invariant subalgebra.
+* {forward}`Representation.symmetricAlgebraHomogeneous`: the representation of $`G` on the
+  degree-$`n` homogeneous component $`\operatorname{Sym}^n M`.
+* {forward}`Representation.invariantsSymmetricAlgebraHomogeneousOneEquiv`: the linear equivalence
+  between the invariants of $`\operatorname{Sym}^1 M` and $`M^G`.
 
 ## Main results
 
-* `Representation.symmetricAlgebra_mem_homogeneousSubmodule` and
-  `Representation.decompose_symmetricAlgebra`: the induced action preserves degrees and commutes
-  with taking homogeneous components.
-* `Representation.isHomogeneous_symmetricAlgebraInvariants`: the invariant subalgebra is a
+* {forward}`Representation.symmetricAlgebra_mem_homogeneousSubmodule` and
+  {forward}`Representation.decompose_symmetricAlgebra`: the induced action preserves degrees and
+  commutes with taking homogeneous components.
+* {forward}`Representation.isHomogeneous_symmetricAlgebraInvariants`: the invariant subalgebra is a
   homogeneous subalgebra.
-* `Representation.toSubmodule_symmetricAlgebraInvariants`: as a submodule, it is the module of
-  invariants of the induced representation.
-* `Representation.ι_mem_symmetricAlgebraInvariants_iff`,
-  `Representation.finrank_invariants_symmetricAlgebraHomogeneous_one`, and
-  `Representation.finrank_symmetricAlgebraInvariants_inf_homogeneousSubmodule_one`: its degree-one
-  part is `M^G` and has rank `finrank R ρ.invariants`.
-* `Representation.map_symmetricAlgebraInvariants_of_leftInverse`: an intertwining map with an
-  intertwining right inverse carries the invariant subalgebra onto the invariant subalgebra.
-* `Representation.mem_invariants_symmetricAlgebraOverInvariants_iff`: the invariants of the
+* {forward}`Representation.toSubmodule_symmetricAlgebraInvariants`: as a submodule, it is the module
+  of invariants of the induced representation.
+* {forward}`Representation.ι_mem_symmetricAlgebraInvariants_iff`,
+  {forward}`Representation.finrank_invariants_symmetricAlgebraHomogeneous_one`, and
+  {forward}`Representation.finrank_symmetricAlgebraInvariants_inf_homogeneousSubmodule_one`: its
+  degree-one part is $`M^G` and has rank $`\operatorname{finrank}_R(M^G)`.
+* {forward}`Representation.map_symmetricAlgebraInvariants_of_leftInverse`: an intertwining map with
+  an intertwining right inverse carries the invariant subalgebra onto the invariant subalgebra.
+* {forward}`Representation.mem_invariants_symmetricAlgebraOverInvariants_iff`: the invariants of the
   action over the invariant subalgebra are the invariant subalgebra.
-* `Representation.symmetricAlgebraHomogeneous_apply`: on `Symⁿ M`, `g` acts by the map
-  `homogeneousSubmoduleMapₛₗ (ρ g) n` induced on degree `n`.
-* `Representation.map_subtype_invariants_symmetricAlgebraHomogeneous` and
-  `Representation.finrank_invariants_symmetricAlgebraHomogeneous`: the invariants of `Symⁿ M` are
-  the degree-`n` part of the invariant subalgebra.
-* `Representation.faithfulSMul_symmetricAlgebraMulSemiringAction_iff`: the bundled action is
-  faithful exactly when `ρ` is.
-* `Representation.symmetricAlgebraInvariants_eq_fixedPoints` and
-  `Representation.isInvariant_symmetricAlgebraInvariants`: it is the fixed subalgebra of the
-  bundled action, and `Sym M` is an invariant extension of it in the sense of
-  `Algebra.IsInvariant`.
-* `Representation.symmetricAlgebraInvariants_comp_subtype`: the invariants of the restriction to
-  a subgroup `H` are the fixed points of `H` under the bundled action of `G`.
-* `Representation.symmetricAlgebraInvariants_le_comp` and
-  `Representation.symmetricAlgebraInvariants_dual_le_comp_subtype`: pulling a representation back
-  along a monoid homomorphism or restricting to a subgroup enlarges the invariant subalgebra.
-* `Representation.isIntegral_symmetricAlgebraInvariants`: for a finite group, `Sym M` is integral
-  over the invariant subalgebra.
+* {forward}`Representation.symmetricAlgebraHomogeneous_apply`: on $`\operatorname{Sym}^n M`, $`g`
+  acts by the map $`\operatorname{homogeneousSubmoduleMap}(\rho(g), n)` induced on degree $`n`.
+* {forward}`Representation.map_subtype_invariants_symmetricAlgebraHomogeneous` and
+  {forward}`Representation.finrank_invariants_symmetricAlgebraHomogeneous`: the invariants of
+  $`\operatorname{Sym}^n M` are the degree-$`n` part of the invariant subalgebra.
+* {forward}`Representation.faithfulSMul_symmetricAlgebraMulSemiringAction_iff`: the bundled action
+  is faithful exactly when $`\rho` is.
+* {forward}`Representation.symmetricAlgebraInvariants_eq_fixedPoints` and
+  {forward}`Representation.isInvariant_symmetricAlgebraInvariants`: it is the fixed subalgebra of
+  the bundled action, and $`\operatorname{Sym} M` is an invariant extension of it in the sense of
+  {name}`Algebra.IsInvariant`.
+* {forward}`Representation.symmetricAlgebraInvariants_comp_subtype`: the invariants of the
+  restriction to a subgroup $`H` are the fixed points of $`H` under the bundled action of $`G`.
+* {forward}`Representation.symmetricAlgebraInvariants_le_comp` and
+  {forward}`Representation.symmetricAlgebraInvariants_dual_le_comp_subtype`: pulling a
+  representation back along a monoid homomorphism or restricting to a subgroup enlarges the
+  invariant subalgebra.
+* {forward}`Representation.isIntegral_symmetricAlgebraInvariants`: for a finite group,
+  $`\operatorname{Sym} M` is integral over the invariant subalgebra.
 
 ## References
 
-* L. Smith, *Polynomial Invariants of Finite Groups*, A K Peters (1995), Chapters 1 and 2.
-* R. P. Stanley, *Invariants of finite groups and their applications to combinatorics*,
-  Bull. Amer. Math. Soc. (N.S.) **1** (1979), 475–511.
-* The construction of `Representation.symmetricAlgebra` follows the template of
-  `Representation.symmetricPower` in `TauCeti.RepresentationTheory.SymmetricPower`.
+* L. Smith, _Polynomial Invariants of Finite Groups_, A K Peters (1995), Chapters 1 and 2.
+* R. P. Stanley, _Invariants of finite groups and their applications to combinatorics_,
+  Bull. Amer. Math. Soc. (N.S.) *1* (1979), 475–511.
+* The construction of {forward}`Representation.symmetricAlgebra` follows the template of
+  {name (scope := "TauCeti.RepresentationTheory.SymmetricPower")}`Representation.symmetricPower` in
+  {module -checked}`TauCeti.RepresentationTheory.SymmetricPower`.
 -/
 
 public section
@@ -111,10 +120,12 @@ section CommSemiring
 variable [CommSemiring R] [Monoid G] [AddCommMonoid M] [Module R M]
 variable (ρ : Representation R G M)
 
-/-- The representation of `G` on the symmetric algebra `Sym M` induced by a representation `ρ`
-on `M`: the element `g` acts by the algebra endomorphism extending `ρ g` multiplicatively.
+/-- The representation of {lean}`G` on the symmetric algebra {lean}`Sym M` induced by a
+representation {lean}`ρ` on {lean}`M`: the element $`g` acts by the algebra endomorphism extending
+$`\rho g` multiplicatively.
 
-For the contragredient representation `ρ.dual`, this is the action on polynomial functions. -/
+For the contragredient representation {name}`Representation.dual` of {lean}`ρ`, this is
+the action on polynomial functions. -/
 noncomputable def symmetricAlgebra : Representation R G (SymmetricAlgebra R M) where
   toFun g := (SymmetricAlgebra.map R (ρ g)).toLinearMap
   map_one' := by
@@ -124,22 +135,22 @@ noncomputable def symmetricAlgebra : Representation R G (SymmetricAlgebra R M) w
     rw [ρ.map_mul, Module.End.mul_eq_comp, ← SymmetricAlgebra.map_comp_map, AlgHom.comp_toLinearMap,
       Module.End.mul_eq_comp]
 
-/-- The induced action of `g` is the symmetric-algebra map induced by `ρ g`. -/
+/-- The induced action of {lean}`g` is the symmetric-algebra map induced by {lean}`ρ g`. -/
 @[simp]
 theorem symmetricAlgebra_apply (g : G) (p : SymmetricAlgebra R M) :
     ρ.symmetricAlgebra g p = SymmetricAlgebra.map R (ρ g) p :=
   (rfl)
 
-/-- The action induced by a representation pulled back along `f : G' →* G` is the induced action
-of `f g`. -/
+/-- The action induced by a representation pulled back along {lean}`f : G' →* G` is the induced
+action of {lean}`f g`. -/
 theorem symmetricAlgebra_comp_apply {G' : Type*} [Monoid G'] (f : G' →* G) (g : G') :
     Representation.symmetricAlgebra (ρ.comp f) g = ρ.symmetricAlgebra (f g) :=
   LinearMap.ext fun p ↦ by simp
 
-/-- The induced action applies `ρ` to a canonical generator.
+/-- The induced action applies {lean}`ρ` to a canonical generator.
 
-This is intentionally not a simp lemma: `symmetricAlgebra_apply` followed by
-`SymmetricAlgebra.map_apply_ι` already performs this simplification. -/
+This is intentionally not a simp lemma: {name}`symmetricAlgebra_apply` followed by
+{name}`SymmetricAlgebra.map_apply_ι` already performs this simplification. -/
 theorem symmetricAlgebra_ι (g : G) (m : M) :
     ρ.symmetricAlgebra g (SymmetricAlgebra.ι R M m) = SymmetricAlgebra.ι R M (ρ g m) := by
   rw [symmetricAlgebra_apply, SymmetricAlgebra.map_apply_ι]
@@ -150,22 +161,24 @@ theorem symmetricAlgebra_mem_homogeneousSubmodule (g : G) {n : ℕ} {p : Symmetr
     ρ.symmetricAlgebra g p ∈ homogeneousSubmodule R M n :=
   map_mem_homogeneousSubmodule (ρ g) hp
 
-/-- The representation of `G` on the degree-`n` homogeneous component `Symⁿ M` of the symmetric
-algebra: the restriction of `Representation.symmetricAlgebra` to this subrepresentation. -/
+/-- The representation of {lean}`G` on the degree-{lean}`n` homogeneous component
+$`\operatorname{Sym}^n M` of the symmetric algebra: the restriction of
+{name}`Representation.symmetricAlgebra` to this subrepresentation. -/
 noncomputable def symmetricAlgebraHomogeneous (n : ℕ) :
     Representation R G (homogeneousSubmodule R M n) :=
   Subrepresentation.toRepresentation
     ⟨homogeneousSubmodule R M n, fun g _ ↦ ρ.symmetricAlgebra_mem_homogeneousSubmodule g⟩
 
-/-- The action on `Symⁿ M` is computed in the symmetric algebra by the induced action. -/
+/-- The action on $`\operatorname{Sym}^n M` is computed in the symmetric algebra by the induced
+action. -/
 @[simp]
 theorem coe_symmetricAlgebraHomogeneous_apply (n : ℕ) (g : G)
     (p : homogeneousSubmodule R M n) :
     (ρ.symmetricAlgebraHomogeneous n g p : SymmetricAlgebra R M) = ρ.symmetricAlgebra g p :=
   (rfl)
 
-/-- The action of `g` on `Symⁿ M` is the map `homogeneousSubmoduleMapₛₗ (ρ g) n` induced by
-`ρ g` on degree `n`. -/
+/-- The action of {lean}`g` on $`\operatorname{Sym}^n M` is the map
+{lean}`homogeneousSubmoduleMapₛₗ (ρ g) n` induced by {lean}`ρ g` on degree {lean}`n`. -/
 theorem symmetricAlgebraHomogeneous_apply (n : ℕ) (g : G) :
     ρ.symmetricAlgebraHomogeneous n g = homogeneousSubmoduleMapₛₗ (ρ g) n :=
   LinearMap.ext fun p ↦ Subtype.ext <| by
@@ -180,9 +193,9 @@ theorem decompose_symmetricAlgebra (g : G) (p : SymmetricAlgebra R M) (n : ℕ) 
   simpa only [SymmetricAlgebra.gradedMap_apply, symmetricAlgebra_apply] using
     ((SymmetricAlgebra.gradedMap R (ρ g)).map_directSumDecompose (x := p) (i := n)).symm
 
-/-- The action of `G` on `Sym M` induced by `ρ`, bundled as an action by semiring
-endomorphisms, for use with the API of `MulSemiringAction` (fixed points, orbit polynomials).
-It is not an instance, since `ρ` cannot be inferred. -/
+/-- The action of {lean}`G` on {lean}`Sym M` induced by {lean}`ρ`, bundled as an action by semiring
+endomorphisms, for use with the API of {name}`MulSemiringAction` (fixed points, orbit polynomials).
+It is not an instance, since {lean}`ρ` cannot be inferred. -/
 noncomputable abbrev symmetricAlgebraMulSemiringAction :
     MulSemiringAction G (SymmetricAlgebra R M) where
   smul g p := ρ.symmetricAlgebra g p
@@ -200,15 +213,15 @@ theorem symmetricAlgebraMulSemiringAction_smul (g : G) (p : SymmetricAlgebra R M
     g • p = ρ.symmetricAlgebra g p :=
   (rfl)
 
-/-- The bundled action commutes with scalar multiplication by `R`. -/
+/-- The bundled action commutes with scalar multiplication by {lean}`R`. -/
 theorem smulCommClass_symmetricAlgebraMulSemiringAction :
     letI := ρ.symmetricAlgebraMulSemiringAction
     SMulCommClass G R (SymmetricAlgebra R M) :=
   letI := ρ.symmetricAlgebraMulSemiringAction
   ⟨fun g r p ↦ map_smul (ρ.symmetricAlgebra g) r p⟩
 
-/-- The action of `G` on `Sym M` induced by `ρ` is faithful exactly when `ρ` is: an element of `G`
-is determined by its action on the degree-one elements `ι m`. -/
+/-- The action of {lean}`G` on {lean}`Sym M` induced by {lean}`ρ` is faithful exactly when {lean}`ρ`
+is: an element of {lean}`G` is determined by its action on the degree-one elements $`\iota m`. -/
 theorem faithfulSMul_symmetricAlgebraMulSemiringAction_iff :
     letI := ρ.symmetricAlgebraMulSemiringAction
     FaithfulSMul G (SymmetricAlgebra R M) ↔ Function.Injective ρ := by
@@ -233,22 +246,22 @@ theorem IsIntertwiningMap.symmetricAlgebraMap {N : Type*} [AddCommMonoid N] [Mod
   simpa only [symmetricAlgebra_apply, AlgHom.toLinearMap_apply, AlgHom.comp_apply] using
     DFunLike.congr_fun h p
 
-/-- The invariant subalgebra `Sym(M)^G`: the elements of `Sym M` fixed by the induced action of
-every element of `G`, that is, the fixed subalgebra `FixedPoints.subalgebra` of the bundled
-action. -/
+/-- The invariant subalgebra $`\operatorname{Sym}(M)^G`: the elements of {lean}`Sym M` fixed by the
+induced action of every element of {lean}`G`, that is, the fixed subalgebra
+{name}`FixedPoints.subalgebra` of the bundled action. -/
 noncomputable def symmetricAlgebraInvariants : Subalgebra R (SymmetricAlgebra R M) :=
   letI := ρ.symmetricAlgebraMulSemiringAction
   haveI := ρ.smulCommClass_symmetricAlgebraMulSemiringAction
   FixedPoints.subalgebra R (SymmetricAlgebra R M) G
 
-/-- An element of `Sym M` is invariant when every `g` fixes it. -/
+/-- An element of {lean}`Sym M` is invariant when every $`g` fixes it. -/
 @[simp]
 theorem mem_symmetricAlgebraInvariants (p : SymmetricAlgebra R M) :
     p ∈ ρ.symmetricAlgebraInvariants ↔ ∀ g : G, ρ.symmetricAlgebra g p = p :=
   Iff.rfl
 
-/-- The invariant subalgebra is the fixed subalgebra `FixedPoints.subalgebra` of the bundled
-action `Representation.symmetricAlgebraMulSemiringAction`; this holds by definition. -/
+/-- The invariant subalgebra is the fixed subalgebra {name}`FixedPoints.subalgebra` of the bundled
+action {name}`Representation.symmetricAlgebraMulSemiringAction`; this holds by definition. -/
 theorem symmetricAlgebraInvariants_eq_fixedPoints :
     letI := ρ.symmetricAlgebraMulSemiringAction
     haveI := ρ.smulCommClass_symmetricAlgebraMulSemiringAction
@@ -263,7 +276,8 @@ theorem isHomogeneous_symmetricAlgebraInvariants :
   refine (ρ.mem_symmetricAlgebraInvariants _).2 fun g ↦ ?_
   rw [← decompose_symmetricAlgebra, (ρ.mem_symmetricAlgebraInvariants p).1 hp g]
 
-/-- A degree-one element `ι m` is invariant exactly when `m` is a fixed vector of `ρ`. -/
+/-- A degree-one element $`\iota m` is invariant exactly when {lean}`m` is a fixed vector of
+{lean}`ρ`. -/
 theorem ι_mem_symmetricAlgebraInvariants_iff (m : M) :
     SymmetricAlgebra.ι R M m ∈ ρ.symmetricAlgebraInvariants ↔ ∀ g : G, ρ g m = m := by
   simp only [mem_symmetricAlgebraInvariants, symmetricAlgebra_ι,
@@ -281,10 +295,10 @@ theorem map_mem_symmetricAlgebraInvariants {f : M →ₗ[R] N} (hf : IsIntertwin
   rw [← AlgHom.toLinearMap_apply, ← hf.symmetricAlgebraMap.isIntertwining,
     (ρ.mem_symmetricAlgebraInvariants p).1 hp g, AlgHom.toLinearMap_apply]
 
-/-- **Invariants of an equivariant retract.** If `f : M → N` intertwines `ρ` with `ρ'` and has
-an intertwining right inverse, the induced map carries the invariant subalgebra of `ρ` onto that
-of `ρ'`. For instance, when `N` is an invariant direct summand of `M`, every invariant of `Sym N`
-is the image of an invariant of `Sym M`. -/
+/-- *Invariants of an equivariant retract.* If $`f : M \to N` intertwines {lean}`ρ` with {lean}`ρ'`
+and has an intertwining right inverse, the induced map carries the invariant subalgebra of {lean}`ρ`
+onto that of {lean}`ρ'`. For instance, when {lean}`N` is an invariant direct summand of {lean}`M`,
+every invariant of {lean}`Sym N` is the image of an invariant of {lean}`Sym M`. -/
 theorem map_symmetricAlgebraInvariants_of_leftInverse {f : M →ₗ[R] N} {s : N →ₗ[R] M}
     (hf : IsIntertwiningMap ρ ρ' f) (hs : IsIntertwiningMap ρ' ρ s)
     (hfs : Function.LeftInverse f s) :
@@ -314,9 +328,10 @@ theorem symmetricAlgebraInvariants_comp_of_surjective {H : Type*} [Monoid H]
         (mem_symmetricAlgebraInvariants (ρ.comp f) p).1 hp h)
     (ρ.symmetricAlgebraInvariants_le_comp f)
 
-/-- The action of `G` on `Sym M` induced by `ρ`, as a representation by linear maps over the
-invariant subalgebra `Sym(M)^G`: each `ρ g` fixes the invariants, so it is linear over them. Its
-underlying maps are those of `Representation.symmetricAlgebra`. -/
+/-- The action of {lean}`G` on {lean}`Sym M` induced by {lean}`ρ`, as a representation by linear
+maps over the invariant subalgebra $`\operatorname{Sym}(M)^G`: each $`\rho g` fixes the invariants,
+so it is linear over them. Its underlying maps are those of {name}`Representation.symmetricAlgebra`.
+-/
 noncomputable def symmetricAlgebraOverInvariants :
     Representation ρ.symmetricAlgebraInvariants G (SymmetricAlgebra R M) where
   toFun g :=
@@ -330,7 +345,8 @@ noncomputable def symmetricAlgebraOverInvariants :
   map_one' := LinearMap.ext fun p ↦ by simp
   map_mul' g h := LinearMap.ext fun p ↦ by simp
 
-/-- Over the invariant subalgebra, `g` acts on `Sym M` by `Representation.symmetricAlgebra`. -/
+/-- Over the invariant subalgebra, {lean}`g` acts on {lean}`Sym M` by
+{name}`Representation.symmetricAlgebra`. -/
 @[simp]
 theorem symmetricAlgebraOverInvariants_apply (g : G) (p : SymmetricAlgebra R M) :
     ρ.symmetricAlgebraOverInvariants g p = ρ.symmetricAlgebra g p :=
@@ -361,42 +377,47 @@ theorem symmetricAlgebra_apply_of_mem_ker {g : G} (hg : g ∈ ρ.ker)
   have hg' : g ∈ ρ.symmetricAlgebra.ker := by rwa [ker_symmetricAlgebra]
   exact LinearMap.congr_fun (MonoidHom.mem_ker.mp hg') p
 
-/-- The action of `G` on the symmetric algebra `Sym(M)` by algebra automorphisms extending `ρ`:
-the bundled action `symmetricAlgebraMulSemiringAction`, packaged by Mathlib's
-`MulSemiringAction.toAlgAut`. The element `g` acts by the algebra map induced by `ρ g`. -/
+/-- The action of {lean}`G` on the symmetric algebra $`\operatorname{Sym}(M)` by algebra
+automorphisms extending {lean}`ρ`: the bundled action {name}`symmetricAlgebraMulSemiringAction`,
+packaged by Mathlib's {name}`MulSemiringAction.toAlgAut`. The element $`g` acts by the algebra map
+induced by $`\rho g`. -/
 noncomputable def symmetricAlgebraAut :
     G →* (SymmetricAlgebra R M ≃ₐ[R] SymmetricAlgebra R M) :=
   letI := ρ.symmetricAlgebraMulSemiringAction
   haveI := ρ.smulCommClass_symmetricAlgebraMulSemiringAction
   MulSemiringAction.toAlgAut G R (SymmetricAlgebra R M)
 
-/-- The automorphism of `Sym(M)` attached to `g` is the algebra map induced by `ρ g`. -/
+/-- The automorphism of $`\operatorname{Sym}(M)` attached to {lean}`g` is the algebra map induced by
+{lean}`ρ g`. -/
 @[simp]
 theorem symmetricAlgebraAut_apply (g : G) (p : SymmetricAlgebra R M) :
     ρ.symmetricAlgebraAut g p = SymmetricAlgebra.map R (ρ g) p :=
   (rfl)
 
-/-- As a linear map, the automorphism of `Sym(M)` attached to `g` is the action of `g` in the
-induced representation `Representation.symmetricAlgebra`. -/
+/-- As a linear map, the automorphism of $`\operatorname{Sym}(M)` attached to {lean}`g` is the
+action of {lean}`g` in the induced representation {name}`Representation.symmetricAlgebra`. -/
 @[simp]
 theorem toLinearMap_symmetricAlgebraAut (g : G) :
     (ρ.symmetricAlgebraAut g).toLinearMap = ρ.symmetricAlgebra g :=
   LinearMap.ext fun p ↦ by simp
 
-/-- On degree one, the automorphism of `Sym(M)` attached to `g` is `ρ g`. -/
+/-- On degree one, the automorphism of $`\operatorname{Sym}(M)` attached to {lean}`g` is
+{lean}`ρ g`. -/
 theorem symmetricAlgebraAut_ι (g : G) (m : M) :
     ρ.symmetricAlgebraAut g (SymmetricAlgebra.ι R M m) = SymmetricAlgebra.ι R M (ρ g m) := by
   simp
 
-/-- The inverse of the automorphism of `Sym(M)` attached to `g` is the one attached to `g⁻¹`. -/
+/-- The inverse of the automorphism of $`\operatorname{Sym}(M)` attached to {lean}`g` is the one
+attached to $`g^{-1}`. -/
 @[simp]
 theorem symm_symmetricAlgebraAut (g : G) :
     (ρ.symmetricAlgebraAut g).symm = ρ.symmetricAlgebraAut g⁻¹ := by
   rw [map_inv, AlgEquiv.aut_inv]
 
-/-- For a group, `Sym M` is an invariant extension of the invariant subalgebra under the bundled
-action, so Mathlib's `Algebra.IsInvariant` API applies to it. This is Mathlib's instance for
-`FixedPoints.subalgebra`, transported along `symmetricAlgebraInvariants_eq_fixedPoints`. -/
+/-- For a group, {lean}`Sym M` is an invariant extension of the invariant subalgebra under the
+bundled action, so Mathlib's {name}`Algebra.IsInvariant` API applies to it. This is Mathlib's
+instance for {name}`FixedPoints.subalgebra`, transported along
+{name}`symmetricAlgebraInvariants_eq_fixedPoints`. -/
 theorem isInvariant_symmetricAlgebraInvariants :
     letI := ρ.symmetricAlgebraMulSemiringAction
     Algebra.IsInvariant ρ.symmetricAlgebraInvariants (SymmetricAlgebra R M) G :=
@@ -404,8 +425,9 @@ theorem isInvariant_symmetricAlgebraInvariants :
   haveI := ρ.smulCommClass_symmetricAlgebraMulSemiringAction
   ρ.symmetricAlgebraInvariants_eq_fixedPoints ▸ inferInstance
 
-/-- The invariants of the restriction of `ρ` to a subgroup `H` are the fixed points of `H` under
-the bundled action of `G`, so Mathlib's `FixedPoints.subalgebra` API applies to them. -/
+/-- The invariants of the restriction of {lean}`ρ` to a subgroup {lean}`H` are the fixed points of
+{lean}`H` under the bundled action of {lean}`G`, so Mathlib's {name}`FixedPoints.subalgebra` API
+applies to them. -/
 theorem symmetricAlgebraInvariants_comp_subtype (H : Subgroup G) :
     letI := ρ.symmetricAlgebraMulSemiringAction
     haveI := ρ.smulCommClass_symmetricAlgebraMulSemiringAction
@@ -417,8 +439,8 @@ theorem symmetricAlgebraInvariants_comp_subtype (H : Subgroup G) :
   simp [FixedPoints.mem_subalgebra, Subgroup.smul_def, symmetricAlgebraMulSemiringAction_smul,
     symmetricAlgebra_comp_apply]
 
-/-- Contragredient symmetric-algebra invariants of `G` on `Sym(M*)` lie in the invariants of the
-restriction to any subgroup `H ≤ G`. -/
+/-- Contragredient symmetric-algebra invariants of {lean}`G` on $`\operatorname{Sym}(M^*)` lie in
+the invariants of the restriction to any subgroup $`H \le G`. -/
 theorem symmetricAlgebraInvariants_dual_le_comp_subtype (H : Subgroup G) :
     ρ.dual.symmetricAlgebraInvariants ≤ (dual (ρ.comp H.subtype)).symmetricAlgebraInvariants := by
   have h : dual (ρ.comp H.subtype) = ρ.dual.comp H.subtype := by ext; simp
@@ -433,15 +455,15 @@ variable [CommRing R] [Group G] [AddCommMonoid M] [Module R M]
 variable (ρ : Representation R G M)
 
 /-- As a submodule, the invariant subalgebra is the module of invariants of the induced
-representation on `Sym M`. -/
+representation on {lean}`Sym M`. -/
 @[simp]
 theorem toSubmodule_symmetricAlgebraInvariants :
     Subalgebra.toSubmodule ρ.symmetricAlgebraInvariants = ρ.symmetricAlgebra.invariants :=
   Submodule.ext fun p ↦
     (ρ.mem_symmetricAlgebraInvariants p).trans (ρ.symmetricAlgebra.mem_invariants p).symm
 
-/-- An element of `Symⁿ M` is an invariant of the degree-`n` representation exactly when it lies
-in the invariant subalgebra. -/
+/-- An element of $`\operatorname{Sym}^n M` is an invariant of the degree-{lean}`n` representation
+exactly when it lies in the invariant subalgebra. -/
 theorem mem_invariants_symmetricAlgebraHomogeneous_iff {n : ℕ} (p : homogeneousSubmodule R M n) :
     p ∈ (ρ.symmetricAlgebraHomogeneous n).invariants ↔
       (p : SymmetricAlgebra R M) ∈ ρ.symmetricAlgebraInvariants := by
@@ -453,8 +475,8 @@ theorem mem_invariants_symmetricAlgebraOverInvariants_iff (p : SymmetricAlgebra 
     p ∈ ρ.symmetricAlgebraOverInvariants.invariants ↔ p ∈ ρ.symmetricAlgebraInvariants := by
   simp [mem_invariants]
 
-/-- The invariants of the degree-`n` representation are the degree-`n` part of the invariant
-subalgebra. -/
+/-- The invariants of the degree-{lean}`n` representation are the degree-{lean}`n` part of the
+invariant subalgebra. -/
 theorem map_subtype_invariants_symmetricAlgebraHomogeneous (n : ℕ) :
     (ρ.symmetricAlgebraHomogeneous n).invariants.map (homogeneousSubmodule R M n).subtype =
       Subalgebra.toSubmodule ρ.symmetricAlgebraInvariants ⊓ homogeneousSubmodule R M n := by
@@ -467,17 +489,17 @@ theorem map_subtype_invariants_symmetricAlgebraHomogeneous (n : ℕ) :
   · rintro ⟨hp, hpn⟩
     exact ⟨⟨p, hpn⟩, (ρ.mem_invariants_symmetricAlgebraHomogeneous_iff ⟨p, hpn⟩).2 hp, rfl⟩
 
-/-- The invariants of the degree-`n` representation have the dimension of the degree-`n` part of
-the invariant subalgebra. -/
+/-- The invariants of the degree-{lean}`n` representation have the dimension of the degree-{lean}`n`
+part of the invariant subalgebra. -/
 theorem finrank_invariants_symmetricAlgebraHomogeneous (n : ℕ) :
     Module.finrank R (ρ.symmetricAlgebraHomogeneous n).invariants =
       Module.finrank R
         ↥(Subalgebra.toSubmodule ρ.symmetricAlgebraInvariants ⊓ homogeneousSubmodule R M n) := by
   rw [← map_subtype_invariants_symmetricAlgebraHomogeneous, Submodule.finrank_map_subtype_eq]
 
-/-- **Integrality over the invariants.** For a finite group, the symmetric algebra is integral
-over the invariant subalgebra: each `p` is a root of the monic orbit polynomial
-`∏ g, (X - g • p)`, whose coefficients are invariant. -/
+/-- *Integrality over the invariants.* For a finite group, the symmetric algebra is integral
+over the invariant subalgebra: each $`p` is a root of the monic orbit polynomial
+$`\prod_{g} (X - g \cdot p)`, whose coefficients are invariant. -/
 instance isIntegral_symmetricAlgebraInvariants [Finite G] :
     Algebra.IsIntegral ρ.symmetricAlgebraInvariants (SymmetricAlgebra R M) :=
   letI := ρ.symmetricAlgebraMulSemiringAction
@@ -490,8 +512,8 @@ section AddCommGroup
 
 variable [CommRing R] [Group G] [AddCommGroup M] [Module R M] (ρ : Representation R G M)
 
-/-- The invariants of the degree-one homogeneous component `Sym¹ M` identify linearly with `M^G`
-via `homogeneousSubmoduleOneEquiv`. -/
+/-- The invariants of the degree-one homogeneous component $`\operatorname{Sym}^1 M` identify
+linearly with $`M^G` via {name}`homogeneousSubmoduleOneEquiv`. -/
 noncomputable def invariantsSymmetricAlgebraHomogeneousOneEquiv :
     (ρ.symmetricAlgebraHomogeneous 1).invariants ≃ₗ[R] ρ.invariants where
   toFun p := ⟨homogeneousSubmoduleOneEquiv R M p.val, by
@@ -507,8 +529,8 @@ noncomputable def invariantsSymmetricAlgebraHomogeneousOneEquiv :
   left_inv p := Subtype.ext ((homogeneousSubmoduleOneEquiv R M).symm_apply_apply p.val)
   right_inv m := Subtype.ext ((homogeneousSubmoduleOneEquiv R M).apply_symm_apply m.val)
 
-/-- Applying `invariantsSymmetricAlgebraHomogeneousOneEquiv` applies
-`homogeneousSubmoduleOneEquiv` to the underlying homogeneous element. -/
+/-- Applying {name}`invariantsSymmetricAlgebraHomogeneousOneEquiv` applies
+{name}`homogeneousSubmoduleOneEquiv` to the underlying homogeneous element. -/
 @[simp]
 theorem coe_invariantsSymmetricAlgebraHomogeneousOneEquiv_apply
     (p : (ρ.symmetricAlgebraHomogeneous 1).invariants) :
@@ -516,8 +538,8 @@ theorem coe_invariantsSymmetricAlgebraHomogeneousOneEquiv_apply
       homogeneousSubmoduleOneEquiv R M p.val :=
   (rfl)
 
-/-- Applying `invariantsSymmetricAlgebraHomogeneousOneEquiv.symm` applies
-`(homogeneousSubmoduleOneEquiv R M).symm` to the underlying invariant vector. -/
+/-- Applying {lean}`ρ.invariantsSymmetricAlgebraHomogeneousOneEquiv.symm` applies
+{lean}`(homogeneousSubmoduleOneEquiv R M).symm` to the underlying invariant vector. -/
 @[simp]
 theorem coe_invariantsSymmetricAlgebraHomogeneousOneEquiv_symm_apply
     (m : ρ.invariants) :
@@ -525,14 +547,15 @@ theorem coe_invariantsSymmetricAlgebraHomogeneousOneEquiv_symm_apply
       (homogeneousSubmoduleOneEquiv R M).symm m.val :=
   (rfl)
 
-/-- The invariants of `Sym¹ M` have the same rank as the linear invariants `M^G`. -/
+/-- The invariants of $`\operatorname{Sym}^1 M` have the same rank as the linear invariants $`M^G`.
+-/
 @[simp]
 theorem finrank_invariants_symmetricAlgebraHomogeneous_one :
     Module.finrank R (ρ.symmetricAlgebraHomogeneous 1).invariants =
       Module.finrank R ρ.invariants :=
   ρ.invariantsSymmetricAlgebraHomogeneousOneEquiv.finrank_eq
 
-/-- The degree-one part of the invariant subalgebra has the same rank as `M^G`. -/
+/-- The degree-one part of the invariant subalgebra has the same rank as $`M^G`. -/
 theorem finrank_symmetricAlgebraInvariants_inf_homogeneousSubmodule_one :
     Module.finrank R
         ↥(Subalgebra.toSubmodule ρ.symmetricAlgebraInvariants ⊓ homogeneousSubmodule R M 1) =

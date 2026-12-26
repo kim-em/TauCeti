@@ -9,50 +9,59 @@ public import Mathlib.LinearAlgebra.SymmetricAlgebra.Basis
 public import Mathlib.RingTheory.TensorProduct.MvPolynomial
 public import TauCeti.LinearAlgebra.SymmetricAlgebra.Prod
 public import TauCeti.RepresentationTheory.SymmetricAlgebra.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomial invariants in the presence of fixed directions
 
-Let `ρ` be a representation of a group `G` on an `R`-module `M`, and let `N` be an `R`-module on
-which `G` acts trivially. The group then acts on `N × M` by `(trivial R G N).prod ρ`. Under the
-canonical equivalence `Sym (N × M) ≃ Sym N ⊗[R] Sym M` (`SymmetricAlgebra.prodEquiv`), this action
-becomes the identity on the first factor and the induced action on the second, that is, the
-scalar extension of the induced representation on `Sym M` to the `R`-algebra `Sym N`.
+Let $`\rho` be a representation of a group $`G` on an $`R`-module $`M`, and let $`N` be an
+$`R`-module on which $`G` acts trivially. The group then acts on $`N \times M` by
+$`\operatorname{trivial}(R, G, N) \times \rho`. Under the canonical equivalence
+$`\operatorname{Sym} (N \times M) \simeq \operatorname{Sym} N \otimes_{R} \operatorname{Sym} M`
+({name}`SymmetricAlgebra.prodEquiv`), this action becomes the identity on the first factor and the
+induced action on the second, that is, the scalar extension of the induced representation on
+$`\operatorname{Sym} M` to the $`R`-algebra $`\operatorname{Sym} N`.
 
-For a finite group, and when `Sym N` is flat over `R` (for instance when `N` is free, or over a
-field), taking invariants commutes with this scalar extension
-(`Representation.exists_lTensor_val_eq_of_mem_invariants_baseChange`). Hence the invariant algebra
-of `N × M` is
+For a finite group, and when $`\operatorname{Sym} N` is flat over $`R` (for instance when $`N` is
+free, or over a field), taking invariants commutes with this scalar extension
+({name}`Representation.exists_lTensor_val_eq_of_mem_invariants_baseChange`). Hence the invariant
+algebra of $`N \times M` is
 
-`Sym (N × M)^G ≃ Sym N ⊗[R] Sym(M)^G`.
+$`\operatorname{Sym} (N \times M)^G \simeq \operatorname{Sym} N \otimes_{R} \operatorname{Sym}(M)^G`.
 
-In particular, if `Sym(M)^G` is a polynomial algebra on invariants `fᵢ`, and `N` has a basis
-`bⱼ`, then `Sym (N × M)^G` is a polynomial algebra on the degree-one invariants `bⱼ` together with
-the `fᵢ`, read in `Sym (N × M)` through the inclusion `M → N × M`. So fixed directions contribute
-exactly one basic invariant of degree one each, and leave the other basic invariants and their
-degrees unchanged. This applies to polynomial functions on a space `V = V^W ⊕ E` with a group `W`
-acting trivially on `V^W`, taking `M = E*` and `N = (V^W)*`: the fixed space `V^W` contributes
-degree-one generators, and only the complement `E` carries the nontrivial invariants.
+In particular, if $`\operatorname{Sym}(M)^G` is a polynomial algebra on invariants $`f_i`, and $`N`
+has a basis $`b_j`, then $`\operatorname{Sym} (N \times M)^G` is a polynomial algebra on the
+degree-one invariants $`b_j` together with the $`f_i`, read in $`\operatorname{Sym} (N \times M)`
+through the inclusion $`M \to N \times M`. So fixed directions contribute exactly one basic
+invariant of degree one each, and leave the other basic invariants and their degrees unchanged. This
+applies to polynomial functions on a space $`V = V^W \oplus E` with a group $`W` acting trivially on
+$`V^W`, taking $`M = E^*` and $`N = (V^W)^*`: the fixed space $`V^W` contributes degree-one
+generators, and only the complement $`E` carries the nontrivial invariants.
 
 ## Main definitions
 
-* `Representation.symmetricAlgebraInvariantsTrivialProdEquiv`: the algebra equivalence
-  `Sym (N × M)^G ≃ Sym N ⊗[R] Sym(M)^G`.
+* {forward}`Representation.symmetricAlgebraInvariantsTrivialProdEquiv`: the algebra equivalence
+  $`\operatorname{Sym} (N \times M)^G \simeq \operatorname{Sym} N \otimes_{R} \operatorname{Sym}(M)^G`.
 
 ## Main results
 
-* `Representation.prodEquiv_symmetricAlgebra_trivial_prod`: the equivalence
-  `Sym (N × M) ≃ Sym N ⊗[R] Sym M` carries the induced action of `(trivial R G N).prod ρ` to the
-  scalar extension of the induced action of `ρ`.
-* `Representation.coe_symmetricAlgebraInvariantsTrivialProdEquiv_symm`: the inverse equivalence
-  is the inverse of `SymmetricAlgebra.prodEquiv` on `Sym N ⊗[R] Sym(M)^G`.
-* `Representation.bijective_aeval_symmetricAlgebraInvariants_trivial_prod`: polynomial generators
-  of `Sym(M)^G`, together with a basis of `N`, are polynomial generators of `Sym (N × M)^G`.
+* {forward}`Representation.prodEquiv_symmetricAlgebra_trivial_prod`: the equivalence
+  $`\operatorname{Sym} (N \times M) \simeq \operatorname{Sym} N \otimes_{R} \operatorname{Sym} M`
+  carries the induced action of $`\operatorname{trivial}(R, G, N) \times \rho` to the scalar
+  extension of the induced action of $`\rho`.
+* {forward}`Representation.coe_symmetricAlgebraInvariantsTrivialProdEquiv_symm`: the inverse
+  equivalence is the inverse of {name}`SymmetricAlgebra.prodEquiv` on
+  $`\operatorname{Sym} N \otimes_{R} \operatorname{Sym}(M)^G`.
+* {forward}`Representation.bijective_aeval_symmetricAlgebraInvariants_trivial_prod`: polynomial
+  generators of $`\operatorname{Sym}(M)^G`, together with a basis of $`N`, are polynomial generators
+  of $`\operatorname{Sym} (N \times M)^G`.
 
 ## References
 
-* R. Kane, *Reflection Groups and Invariant Theory*, CMS Books in Mathematics, Springer (2001).
-* L. Smith, *Polynomial Invariants of Finite Groups*, A K Peters (1995).
+* R. Kane, _Reflection Groups and Invariant Theory_, CMS Books in Mathematics, Springer (2001).
+* L. Smith, _Polynomial Invariants of Finite Groups_, A K Peters (1995).
 -/
 
 public section
@@ -68,9 +77,11 @@ section CommSemiring
 variable [CommSemiring R] [Monoid G] [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Module R N]
 variable (ρ : Representation R G M)
 
-/-- The equivalence `Sym (N × M) ≃ Sym N ⊗[R] Sym M` carries the action induced by
-`(trivial R G N).prod ρ` to the identity on `Sym N` tensored with the action induced by `ρ`, that
-is, to the scalar extension of `ρ.symmetricAlgebra` to the `R`-algebra `Sym N`. -/
+/-- The equivalence
+$`\operatorname{Sym} (N \times M) \simeq \operatorname{Sym} N \otimes_{R} \operatorname{Sym} M`
+carries the action induced by {lean}`(trivial R G N).prod ρ` to the identity on {lean}`Sym N`
+tensored with the action induced by {lean}`ρ`, that is, to the scalar extension of
+{lean}`ρ.symmetricAlgebra` to the {lean}`R`-algebra {lean}`Sym N`. -/
 theorem prodEquiv_symmetricAlgebra_trivial_prod (g : G) (p : SymmetricAlgebra R (N × M)) :
     SymmetricAlgebra.prodEquiv R N M (((trivial R G N).prod ρ).symmetricAlgebra g p) =
       ρ.symmetricAlgebra.baseChange (SymmetricAlgebra R N) g
@@ -88,8 +99,8 @@ section Invariants
 variable [CommRing R] [Group G] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
 variable (ρ : Representation R G M)
 
-/-- The scalar extension of the inclusion of the invariants, read in `Sym (N × M)`, lands in the
-invariants of `(trivial R G N).prod ρ`. -/
+/-- The scalar extension of the inclusion of the invariants, read in {lean}`Sym (N × M)`, lands in
+the invariants of {lean}`(trivial R G N).prod ρ`. -/
 private theorem prodEquiv_symm_lTensor_val_mem_symmetricAlgebraInvariants
     (x : SymmetricAlgebra R N ⊗[R] ρ.symmetricAlgebraInvariants) :
     (SymmetricAlgebra.prodEquiv R N M).symm
@@ -105,8 +116,9 @@ private theorem prodEquiv_symm_lTensor_val_mem_symmetricAlgebraInvariants
 
 variable [Finite G] [Module.Flat R (SymmetricAlgebra R N)]
 
-/-- Every invariant of `(trivial R G N).prod ρ` comes from `Sym N ⊗[R] Sym(M)^G`, when `Sym N` is
-flat over `R`. -/
+/-- Every invariant of {lean}`(trivial R G N).prod ρ` comes from
+$`\operatorname{Sym} N \otimes_{R} \operatorname{Sym}(M)^G`, when {lean}`Sym N` is flat over
+{lean}`R`. -/
 private theorem exists_prodEquiv_symm_lTensor_val_eq {p : SymmetricAlgebra R (N × M)}
     (hp : p ∈ ((trivial R G N).prod ρ).symmetricAlgebraInvariants) :
     ∃ x : SymmetricAlgebra R N ⊗[R] ρ.symmetricAlgebraInvariants,
@@ -121,10 +133,12 @@ private theorem exists_prodEquiv_symm_lTensor_val_eq {p : SymmetricAlgebra R (N 
         (((trivial R G N).prod ρ).mem_symmetricAlgebraInvariants p).1 hp g]
   exact ⟨x, by rw [hx, AlgEquiv.symm_apply_apply]⟩
 
-/-- **Fixed directions split off the polynomial invariants.** Let a finite group act on `N × M`
-by `ρ` on `M` and trivially on `N`, with `Sym N` flat over `R`. Then the invariant subalgebra of
-`Sym (N × M)` is `Sym N ⊗[R] Sym(M)^G`: the inverse equivalence is the inclusion of the
-invariants of `M`, tensored with `Sym N`, followed by `Sym N ⊗[R] Sym M ≃ Sym (N × M)`. -/
+/-- *Fixed directions split off the polynomial invariants.* Let a finite group act on $`N \times M`
+by {lean}`ρ` on {lean}`M` and trivially on {lean}`N`, with {lean}`Sym N` flat over {lean}`R`. Then
+the invariant subalgebra of {lean}`Sym (N × M)` is
+$`\operatorname{Sym} N \otimes_{R} \operatorname{Sym}(M)^G`: the inverse equivalence is the
+inclusion of the invariants of {lean}`M`, tensored with {lean}`Sym N`, followed by
+$`\operatorname{Sym} N \otimes_{R} \operatorname{Sym} M \simeq \operatorname{Sym} (N \times M)`. -/
 noncomputable def symmetricAlgebraInvariantsTrivialProdEquiv :
     ((trivial R G N).prod ρ).symmetricAlgebraInvariants ≃ₐ[R]
       SymmetricAlgebra R N ⊗[R] ρ.symmetricAlgebraInvariants :=
@@ -139,9 +153,9 @@ noncomputable def symmetricAlgebraInvariantsTrivialProdEquiv :
       (fun _ ⟨x, hx⟩ ↦ hx ▸ ρ.prodEquiv_symm_lTensor_val_mem_symmetricAlgebraInvariants x)
       fun _ hp ↦ ρ.exists_prodEquiv_symm_lTensor_val_eq hp).symm
 
-/-- The inverse of `Representation.symmetricAlgebraInvariantsTrivialProdEquiv` is the inclusion
-of the invariants of `M`, tensored with `Sym N`, followed by the inverse of
-`SymmetricAlgebra.prodEquiv`. -/
+/-- The inverse of {name}`Representation.symmetricAlgebraInvariantsTrivialProdEquiv` is the
+inclusion of the invariants of {lean}`M`, tensored with {lean}`Sym N`, followed by the inverse of
+{name}`SymmetricAlgebra.prodEquiv`. -/
 @[simp]
 theorem coe_symmetricAlgebraInvariantsTrivialProdEquiv_symm
     (x : SymmetricAlgebra R N ⊗[R] ρ.symmetricAlgebraInvariants) :
@@ -152,9 +166,9 @@ theorem coe_symmetricAlgebraInvariantsTrivialProdEquiv_symm
           ρ.symmetricAlgebraInvariants.val x) :=
   (rfl)
 
-/-- The equivalence `Representation.symmetricAlgebraInvariantsTrivialProdEquiv`, followed by the
-inclusion of the invariants of `M` tensored with `Sym N`, is the restriction of
-`SymmetricAlgebra.prodEquiv` to the invariants of `N × M`. -/
+/-- The equivalence {name}`Representation.symmetricAlgebraInvariantsTrivialProdEquiv`, followed by
+the inclusion of the invariants of {lean}`M` tensored with {lean}`Sym N`, is the restriction of
+{name}`SymmetricAlgebra.prodEquiv` to the invariants of $`N \times M`. -/
 @[simp]
 theorem lTensor_val_symmetricAlgebraInvariantsTrivialProdEquiv
     (p : ((trivial R G N).prod ρ).symmetricAlgebraInvariants) :
@@ -166,11 +180,11 @@ theorem lTensor_val_symmetricAlgebraInvariantsTrivialProdEquiv
     AlgEquiv.symm_apply_apply]
 
 omit [Module.Flat R (SymmetricAlgebra R N)] in
-/-- **Fixed directions contribute degree-one basic invariants.** Let a finite group act on
-`N × M` by `ρ` on `M` and trivially on `N`. If invariants `fᵢ` are polynomial generators of
-`Sym(M)^G`, and `bⱼ` is a basis of `N`, then the degree-one invariants `bⱼ` together with the
-`fᵢ`, read in `Sym (N × M)` through the inclusion `M → N × M`, are polynomial generators of
-`Sym (N × M)^G`. -/
+/-- *Fixed directions contribute degree-one basic invariants.* Let a finite group act on
+$`N \times M` by {lean}`ρ` on {lean}`M` and trivially on {lean}`N`. If invariants $`f_i` are
+polynomial generators of $`\operatorname{Sym}(M)^G`, and $`b_j` is a basis of {lean}`N`, then the
+degree-one invariants $`b_j` together with the $`f_i`, read in {lean}`Sym (N × M)` through the
+inclusion $`M \to N \times M`, are polynomial generators of $`\operatorname{Sym} (N \times M)^G`. -/
 theorem bijective_aeval_symmetricAlgebraInvariants_trivial_prod {κ ι : Type*}
     (b : Module.Basis κ R N) {f : ι → ρ.symmetricAlgebraInvariants}
     (hf : Function.Bijective (MvPolynomial.aeval (R := R) f))

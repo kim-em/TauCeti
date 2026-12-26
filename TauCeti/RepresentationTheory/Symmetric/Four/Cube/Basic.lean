@@ -12,87 +12,97 @@ import TauCeti.RepresentationTheory.CharacterTable.Dixon.ClassData.Character
 import TauCeti.RepresentationTheory.FDRep.Basic
 import TauCeti.RepresentationTheory.Induction.Permutation
 import TauCeti.RingTheory.Semisimple.Multiplicity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The permutation representations of `S₄` on the vertices and edges of the cube
+# The permutation representations of $`S_4` on the vertices and edges of the cube
 
-The rotation group of the cube is `S₄`, through its permutation of the four body diagonals
-(`TauCeti.cubeRotationEquiv`). Transporting the actions of the rotation group on the eight vertices
-`X = {-1, 1}³` and on the twelve edges `Y` through the inverse of this isomorphism makes `k[X]` and
-`k[Y]` representations of `S₄ = Equiv.Perm (Fin 4)`.
+The rotation group of the cube is $`S_4`, through its permutation of the four body diagonals
+({name}`TauCeti.cubeRotationEquiv`). Transporting the actions of the rotation group on the eight
+vertices $`X = \{-1, 1\}^3` and on the twelve edges $`Y` through the inverse of this isomorphism
+makes $`k[X]` and $`k[Y]` representations of {forward_lean}`S₄ = Equiv.Perm (Fin 4)`.
 
-Over any commutative ring `k`, their characters are the fixed-point counts of the corresponding
-rotations, cast into `k`. At the representatives `1, (01), (01)(23), (012), (0123)` of
-`TauCeti.symmetricGroupFourClassData` the vertex and edge counts are `(8, 0, 0, 2, 0)` and
-`(12, 2, 0, 0, 0)`. A transposition is a half-turn through two opposite edge midpoints, fixing
+Over any commutative ring $`k`, their characters are the fixed-point counts of the corresponding
+rotations, cast into $`k`. At the representatives $`1, (01), (01)(23), (012), (0123)` of
+{name}`TauCeti.symmetricGroupFourClassData` the vertex and edge counts are $`(8, 0, 0, 2, 0)` and
+$`(12, 2, 0, 0, 0)`. A transposition is a half-turn through two opposite edge midpoints, fixing
 those two edges and no vertex. A double transposition is a half-turn about a face axis, fixing
-neither vertices nor edges. A `3`-cycle is a third-turn about a body diagonal, fixing its two
-endpoints; a `4`-cycle is a quarter-turn about a face axis. Comparing with the rows of the
-character table of `S₄` gives
+neither vertices nor edges. A $`3`-cycle is a third-turn about a body diagonal, fixing its two
+endpoints; a $`4`-cycle is a quarter-turn about a face axis. Comparing with the rows of the
+character table of $`S_4` gives
 
-`χ_{k[X]} = 1 + sgn + χ_{V₄} + χ_{sgn ⊗ V₄}` and `χ_{k[Y]} = 1 + χ_E + 2 χ_{V₄} + χ_{sgn ⊗ V₄}`,
+$`\chi_{k[X]} = 1 + \operatorname{sgn} + \chi_{V_4} + \chi_{\operatorname{sgn} \otimes V_4}` and
+$`\chi_{k[Y]} = 1 + \chi_E + 2 \chi_{V_4} + \chi_{\operatorname{sgn} \otimes V_4}`,
 
-where `V₄` is the standard representation on the sum-zero vectors of `k[Fin 4]` and `E` is the
-standard representation of `S₃` pulled back along the action on the three perfect matchings
-(`TauCeti.symmetricGroupFourTwoDimensionalRepresentation`). These trace identities hold even over
-the zero ring and do not require `2` or `3` to be units. In characteristic `2`, for example, both
-characters vanish. The explicit decomposition
-`k[Y] ≃ 1 ⊕ E ⊕ V₄ ⊕ V₄ ⊕ (sgn ⊗ V₄)`, over any commutative ring in which `2` and `3` are units, is
-`TauCeti.cubeEdgeRepresentationEquiv` in
-`TauCeti.RepresentationTheory.Symmetric.Four.Cube.EdgeIsotypic`.
+where $`V_4` is the standard representation on the sum-zero vectors of $`k[\operatorname{Fin} 4]`
+and $`E` is the standard representation of $`S_3` pulled back along the action on the three perfect
+matchings ({name}`TauCeti.symmetricGroupFourTwoDimensionalRepresentation`). These trace identities
+hold even over the zero ring and do not require $`2` or $`3` to be units. In characteristic $`2`,
+for example, both characters vanish. The explicit decomposition
+$`k[Y] \simeq 1 \oplus E \oplus V_4 \oplus V_4 \oplus (\operatorname{sgn} \otimes V_4)`, over any
+commutative ring in which $`2` and $`3` are units, is
+{name (scope := "TauCeti.RepresentationTheory.Symmetric.Four.Cube.EdgeIsotypic")}`TauCeti.cubeEdgeRepresentationEquiv`
+in {module -checked}`TauCeti.RepresentationTheory.Symmetric.Four.Cube.EdgeIsotypic`.
 
-The vertex representation decomposes explicitly, over any commutative ring in which `2` is a unit.
-Each vertex lies on exactly one body diagonal, and the product of its coordinates is `1` on one of
-the two tetrahedra inscribed in the cube and `-1` on the other. A rotation inducing an odd
+The vertex representation decomposes explicitly, over any commutative ring in which $`2` is a unit.
+Each vertex lies on exactly one body diagonal, and the product of its coordinates is $`1` on one of
+the two tetrahedra inscribed in the cube and $`-1` on the other. A rotation inducing an odd
 permutation of the diagonals exchanges the two tetrahedra, so splitting a function on the vertices
 into its parts even and odd under the antipodal map gives
-`k[X] ≃ k[Fin 4] ⊕ (sgn ⊗ k[Fin 4])`, the permutation representation of `S₄` on the diagonals and
-its sign twist. Splitting the line of the sum of the diagonals off both summands gives
-`k[X] ≃ 1 ⊕ sgn ⊕ V₄ ⊕ (sgn ⊗ V₄)`, with explicit components and inverse.
+$`k[X] \simeq k[\operatorname{Fin} 4] \oplus (\operatorname{sgn} \otimes k[\operatorname{Fin} 4])`,
+the permutation representation of $`S_4` on the diagonals and its sign twist. Splitting the line of
+the sum of the diagonals off both summands gives
+$`k[X] \simeq 1 \oplus \operatorname{sgn} \oplus V_4 \oplus (\operatorname{sgn} \otimes V_4)`, with
+explicit components and inverse.
 
 Over a field of characteristic zero, the five representations labelling the rows are irreducible.
 Pairing the cube characters with the rows of the table gives the multiplicities, as dimensions of
-spaces of intertwiners: `1, 1, 0, 1, 1` in `k[X]` and `1, 0, 1, 2, 1` in `k[Y]`, in the row
-order trivial, sign, `E`, `V₄`, `sgn ⊗ V₄`. The pairings fix the multiplicities, not the copies:
-the two copies of `V₄` in `k[Y]` are only determined by a basis of the two-dimensional space of
-intertwiners `V₄ → k[Y]`. The `V₄`-isotypic component of `k[Y]` is six-dimensional, and over an
-algebraically closed field such a basis splits it as `V₄ ⊕ V₄` through
-`Module.Basis.isotypicComponentEquiv`.
+spaces of intertwiners: $`1, 1, 0, 1, 1` in $`k[X]` and $`1, 0, 1, 2, 1` in $`k[Y]`, in the row
+order trivial, sign, $`E`, $`V_4`, $`\operatorname{sgn} \otimes V_4`. The pairings fix the
+multiplicities, not the copies: the two copies of $`V_4` in $`k[Y]` are only determined by a basis
+of the two-dimensional space of intertwiners $`V_4 \to k[Y]`. The $`V_4`-isotypic component of
+$`k[Y]` is six-dimensional, and over an algebraically closed field such a basis splits it as
+$`V_4 \oplus V_4` through
+{name (scope := "TauCeti.RingTheory.Semisimple.IsotypicTensor")}`Module.Basis.isotypicComponentEquiv`.
 
 ## Main definitions
 
-* `TauCeti.cubeVertexRepresentation`: the permutation representation `k[X]` of `S₄`.
-* `TauCeti.cubeEdgeRepresentation`: the permutation representation `k[Y]` of `S₄`.
-* `TauCeti.cubeVertexRepresentationDiagonalEquiv`: the splitting
-  `k[X] ≃ k[Fin 4] ⊕ (sgn ⊗ k[Fin 4])` into even and odd parts, when `2` is a unit.
-* `TauCeti.cubeVertexRepresentationEquiv`: the decomposition
-  `k[X] ≃ 1 ⊕ sgn ⊕ V₄ ⊕ (sgn ⊗ V₄)`, when `2` is a unit.
+* {forward}`TauCeti.cubeVertexRepresentation`: the permutation representation $`k[X]` of $`S_4`.
+* {forward}`TauCeti.cubeEdgeRepresentation`: the permutation representation $`k[Y]` of $`S_4`.
+* {forward}`TauCeti.cubeVertexRepresentationDiagonalEquiv`: the splitting
+  $`k[X] \simeq k[\operatorname{Fin} 4] \oplus (\operatorname{sgn} \otimes k[\operatorname{Fin} 4])`
+  into even and odd parts, when $`2` is a unit.
+* {forward}`TauCeti.cubeVertexRepresentationEquiv`: the decomposition
+  $`k[X] \simeq 1 \oplus \operatorname{sgn} \oplus V_4 \oplus (\operatorname{sgn} \otimes V_4)`,
+  when $`2` is a unit.
 
 ## Main results
 
-* `TauCeti.char_cubeVertexRepresentation_symmetricGroupFourClassData_rep`,
-  `TauCeti.char_cubeEdgeRepresentation_symmetricGroupFourClassData_rep`: the two characters at the
-  class representatives.
-* `TauCeti.char_cubeVertexRepresentation`, `TauCeti.char_cubeEdgeRepresentation`: the two
-  characters as sums of the characters of `1`, `sgn`, `E`, `V₄` and `sgn ⊗ V₄` over any
-  commutative ring.
-* `TauCeti.cubeVertexRepresentationEquiv_single_fst` and its three companions: the four
-  components of a vertex under `TauCeti.cubeVertexRepresentationEquiv`, and
-  `TauCeti.cubeVertexRepresentationEquiv_symm_apply`: its inverse.
-* `TauCeti.finrank_intertwiningMap_cubeVertexRepresentation`,
-  `TauCeti.finrank_intertwiningMap_cubeEdgeRepresentation`: the multiplicities of the five
-  irreducible representations of `S₄` in `k[X]` and `k[Y]`.
-* `TauCeti.finrank_intertwiningMap_standardRepresentation_cubeEdgeRepresentation`,
-  `TauCeti.finrank_linearMap_standardRepresentation_cubeEdgeRepresentation`: the multiplicity
-  space of `V₄` in `k[Y]` is two-dimensional.
-* `TauCeti.finrank_isotypicComponent_cubeEdgeRepresentation_standardRepresentation`: the
-  `V₄`-isotypic component of `k[Y]` is six-dimensional.
+* {forward}`TauCeti.char_cubeVertexRepresentation_symmetricGroupFourClassData_rep`,
+  {forward}`TauCeti.char_cubeEdgeRepresentation_symmetricGroupFourClassData_rep`: the two characters
+  at the class representatives.
+* {forward}`TauCeti.char_cubeVertexRepresentation`, {forward}`TauCeti.char_cubeEdgeRepresentation`:
+  the two characters as sums of the characters of $`1`, $`\operatorname{sgn}`, $`E`, $`V_4` and
+  $`\operatorname{sgn} \otimes V_4` over any commutative ring.
+* {forward}`TauCeti.cubeVertexRepresentationEquiv_single_fst` and its three companions: the four
+  components of a vertex under {forward}`TauCeti.cubeVertexRepresentationEquiv`, and
+  {forward}`TauCeti.cubeVertexRepresentationEquiv_symm_apply`: its inverse.
+* {forward}`TauCeti.finrank_intertwiningMap_cubeVertexRepresentation`,
+  {forward}`TauCeti.finrank_intertwiningMap_cubeEdgeRepresentation`: the multiplicities of the five
+  irreducible representations of $`S_4` in $`k[X]` and $`k[Y]`.
+* {forward}`TauCeti.finrank_intertwiningMap_standardRepresentation_cubeEdgeRepresentation`,
+  {forward}`TauCeti.finrank_linearMap_standardRepresentation_cubeEdgeRepresentation`: the
+  multiplicity space of $`V_4` in $`k[Y]` is two-dimensional.
+* {forward}`TauCeti.finrank_isotypicComponent_cubeEdgeRepresentation_standardRepresentation`: the
+  $`V_4`-isotypic component of $`k[Y]` is six-dimensional.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, Springer GTM 129 (1991),
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, Springer GTM 129 (1991),
   §2.3.
-* G. James and M. Liebeck, *Representations and Characters of Groups*, Chapter 18.
+* G. James and M. Liebeck, _Representations and Characters of Groups_, Chapter 18.
 -/
 
 public section
@@ -107,28 +117,29 @@ section CommSemiring
 
 variable [CommSemiring k]
 
-/-- **The permutation representation of `S₄` on the vertices of the cube**: `k[X]` for
-`X = {-1, 1}³`, with `σ` acting as the rotation `TauCeti.cubeRotationEquiv.symm σ` that permutes
-the body diagonals by `σ`. -/
+/-- *The permutation representation of $`S_4` on the vertices of the cube*: $`k[X]` for
+$`X = \{-1, 1\}^3`, with $`\sigma` acting as the rotation
+{forward_lean}`TauCeti.cubeRotationEquiv.symm σ` that permutes the body diagonals by $`\sigma`. -/
 noncomputable def cubeVertexRepresentation :
     Representation k (Perm (Fin 4)) (MonoidAlgebra k (Fin 3 → ℤˣ)) :=
   (Representation.ofMulAction k cubeRotationGroup (Fin 3 → ℤˣ)).comp
     cubeRotationEquiv.symm.toMonoidHom
 
-/-- **The permutation representation of `S₄` on the edges of the cube**: `k[Y]` for the twelve
-edges `Y`, with `σ` acting as the rotation `TauCeti.cubeRotationEquiv.symm σ`. -/
+/-- *The permutation representation of $`S_4` on the edges of the cube*: $`k[Y]` for the twelve
+edges $`Y`, with $`\sigma` acting as the rotation {forward_lean}`TauCeti.cubeRotationEquiv.symm σ`.
+-/
 noncomputable def cubeEdgeRepresentation :
     Representation k (Perm (Fin 4)) (MonoidAlgebra k cubeEdgeSet) :=
   (Representation.ofMulAction k cubeRotationGroup cubeEdgeSet).comp
     cubeRotationEquiv.symm.toMonoidHom
 
-/-- `σ` acts on `k[X]` as the rotation permuting the body diagonals by `σ`. -/
+/-- {lean}`σ` acts on $`k[X]` as the rotation permuting the body diagonals by {lean}`σ`. -/
 theorem cubeVertexRepresentation_apply (σ : Perm (Fin 4)) :
     cubeVertexRepresentation k σ =
       Representation.ofMulAction k cubeRotationGroup (Fin 3 → ℤˣ) (cubeRotationEquiv.symm σ) :=
   (rfl)
 
-/-- `σ` acts on `k[Y]` as the rotation permuting the body diagonals by `σ`. -/
+/-- {lean}`σ` acts on $`k[Y]` as the rotation permuting the body diagonals by {lean}`σ`. -/
 theorem cubeEdgeRepresentation_apply (σ : Perm (Fin 4)) :
     cubeEdgeRepresentation k σ =
       Representation.ofMulAction k cubeRotationGroup cubeEdgeSet (cubeRotationEquiv.symm σ) :=
@@ -140,20 +151,22 @@ section Character
 
 variable [CommRing k]
 
-/-- The character of `k[X]` at `σ` is the number of vertices fixed by the rotation inducing `σ`. -/
+/-- The character of $`k[X]` at {lean}`σ` is the number of vertices fixed by the rotation inducing
+{lean}`σ`. -/
 theorem char_cubeVertexRepresentation_apply (σ : Perm (Fin 4)) :
     (cubeVertexRepresentation k).character σ =
       Nat.card {v : Fin 3 → ℤˣ // cubeRotationEquiv.symm σ • v = v} :=
   char_ofMulAction k (Fin 3 → ℤˣ) (cubeRotationEquiv.symm σ)
 
-/-- The character of `k[Y]` at `σ` is the number of edges fixed by the rotation inducing `σ`. -/
+/-- The character of $`k[Y]` at {lean}`σ` is the number of edges fixed by the rotation inducing
+{lean}`σ`. -/
 theorem char_cubeEdgeRepresentation_apply (σ : Perm (Fin 4)) :
     (cubeEdgeRepresentation k).character σ =
       Nat.card {e : cubeEdgeSet // cubeRotationEquiv.symm σ • e = e} :=
   char_ofMulAction k cubeEdgeSet (cubeRotationEquiv.symm σ)
 
-/-- **The vertex character**, `(8, 0, 0, 2, 0)` at the class representatives
-`1, (01), (01)(23), (012), (0123)`. -/
+/-- *The vertex character*, $`(8, 0, 0, 2, 0)` at the class representatives
+$`1, (01), (01)(23), (012), (0123)`. -/
 theorem char_cubeVertexRepresentation_symmetricGroupFourClassData_rep
     (j : SymmetricGroupFourClassIndex) :
     (cubeVertexRepresentation k).character (symmetricGroupFourClassData.rep j) =
@@ -170,8 +183,8 @@ theorem char_cubeVertexRepresentation_symmetricGroupFourClassData_rep
       natCard_fixed_cubeVertex_cubeFaceQuarterTurn, Nat.card_subtype_true] <;>
     norm_num
 
-/-- **The edge character**, `(12, 2, 0, 0, 0)` at the class representatives
-`1, (01), (01)(23), (012), (0123)`. -/
+/-- *The edge character*, $`(12, 2, 0, 0, 0)` at the class representatives
+$`1, (01), (01)(23), (012), (0123)`. -/
 theorem char_cubeEdgeRepresentation_symmetricGroupFourClassData_rep
     (j : SymmetricGroupFourClassIndex) :
     (cubeEdgeRepresentation k).character (symmetricGroupFourClassData.rep j) =
@@ -189,7 +202,9 @@ theorem char_cubeEdgeRepresentation_symmetricGroupFourClassData_rep
       natCard_fixed_cubeEdgeSet_cubeFaceQuarterTurn, Nat.card_subtype_true, natCard_cubeEdgeSet] <;>
     norm_num
 
-/-- **The vertex character** is `1 + sgn + χ_{V₄} + χ_{sgn ⊗ V₄}` over any commutative ring. -/
+/-- *The vertex character* is
+$`1 + \operatorname{sgn} + \chi_{V_4} + \chi_{\operatorname{sgn} \otimes V_4}` over any commutative
+ring. -/
 theorem char_cubeVertexRepresentation :
     (cubeVertexRepresentation k).character =
       ((Representation.trivial k (Perm (Fin 4)) k).prod
@@ -206,7 +221,8 @@ theorem char_cubeVertexRepresentation :
   generalize j.cast numClasses_symmetricGroupFourClassData = j
   fin_cases j <;> norm_num
 
-/-- **The edge character** is `1 + χ_E + 2 χ_{V₄} + χ_{sgn ⊗ V₄}` over any commutative ring. -/
+/-- *The edge character* is $`1 + \chi_E + 2 \chi_{V_4} + \chi_{\operatorname{sgn} \otimes V_4}`
+over any commutative ring. -/
 theorem char_cubeEdgeRepresentation :
     (cubeEdgeRepresentation k).character =
       ((Representation.trivial k (Perm (Fin 4)) k).prod
@@ -234,8 +250,8 @@ open MonoidAlgebra
 
 variable {k} [CommRing k]
 
-/-- Sends the vertex `v` to `(e_j, ε e_j)`, where `j` labels the body diagonal through `v` and
-`ε = ±1` is the product of the coordinates of `v`. -/
+/-- Sends the vertex $`v` to $`(e_j, \varepsilon e_j)`, where $`j` labels the body diagonal through
+$`v` and $`\varepsilon = \pm1` is the product of the coordinates of $`v`. -/
 private noncomputable def cubeVertexSplit :
     MonoidAlgebra k (Fin 3 → ℤˣ) →ₗ[k] MonoidAlgebra k (Fin 4) × MonoidAlgebra k (Fin 4) :=
   (MonoidAlgebra.basis _ k).constr k fun v ↦
@@ -250,8 +266,9 @@ private theorem cubeVertexSplit_single (v : Fin 3 → ℤˣ) (c : k) :
     Module.Basis.constr_basis]
   simp [smul_single, mul_comm]
 
-/-- Sends `(e_j, 0)` to `u (e_v + e_{-v})` and `(0, e_j)` to `u (e_v - e_{-v})`, for `v` the
-endpoint `TauCeti.cubeBodyDiagonal j`; for `u = 1 / 2` it inverts `cubeVertexSplit`. -/
+/-- Sends $`(e_j, 0)` to $`u (e_v + e_{-v})` and $`(0, e_j)` to $`u (e_v - e_{-v})`, for $`v` the
+endpoint {forward_lean}`TauCeti.cubeBodyDiagonal j`; for $`u = 1 / 2` it inverts
+{name}`cubeVertexSplit`. -/
 private noncomputable def cubeVertexJoin (u : k) :
     MonoidAlgebra k (Fin 4) × MonoidAlgebra k (Fin 4) →ₗ[k] MonoidAlgebra k (Fin 3 → ℤˣ) :=
   ((MonoidAlgebra.basis _ k).constr k fun i ↦
@@ -268,7 +285,7 @@ private theorem cubeVertexJoin_single_single (u : k) (i : Fin 4) (c c' : k) :
     hs (cubeBodyDiagonal i) (c + c'), hs (-cubeBodyDiagonal i) (c - c')]
   module
 
-/-- The coordinate product of the antipode of a diagonal endpoint is `-1`. -/
+/-- The coordinate product of the antipode of a diagonal endpoint is $`-1`. -/
 private theorem cast_prod_neg_cubeBodyDiagonal (j : Fin 4) :
     ((((∏ i, (-cubeBodyDiagonal j) i : ℤˣ) : ℤ) : k)) = -1 := by
   simp [Finset.prod_neg]
@@ -317,13 +334,14 @@ private theorem cubeVertexSplit_comp_cubeVertexRepresentation (g : Perm (Fin 4))
     smul_single, smul_eq_mul, prod_cubeRotationGroup_smul, hg, Perm.smul_def,
     ← cubeBodyDiagonalHom_apply_cubeBodyDiagonalIndex, Units.val_mul, Int.cast_mul, mul_one]
 
-/-- **The vertex representation splits into an even and an odd part** whenever `2` is a unit:
-`k[X] ≃ k[Fin 4] ⊕ (sgn ⊗ k[Fin 4])`, the permutation representation of `S₄` on the four body
-diagonals and its twist by the sign character. The vertex `v` goes to `(e_j, ε e_j)`, where `j`
-labels the body diagonal through `v` and `ε = ±1` is the product of the coordinates of `v`, which
-is `1` on one inscribed tetrahedron and `-1` on the other. A rotation inducing an odd permutation
-of the diagonals exchanges the two tetrahedra (`TauCeti.prod_cubeRotationGroup_smul`), which is
-where the sign twist comes from. -/
+/-- *The vertex representation splits into an even and an odd part* whenever $`2` is a unit:
+$`k[X] \simeq k[\operatorname{Fin} 4] \oplus (\operatorname{sgn} \otimes k[\operatorname{Fin} 4])`,
+the permutation representation of $`S_4` on the four body diagonals and its twist by the sign
+character. The vertex $`v` goes to $`(e_j, \varepsilon e_j)`, where $`j` labels the body diagonal
+through $`v` and $`\varepsilon = \pm1` is the product of the coordinates of $`v`, which is $`1` on
+one inscribed tetrahedron and $`-1` on the other. A rotation inducing an odd permutation of the
+diagonals exchanges the two tetrahedra ({name}`TauCeti.prod_cubeRotationGroup_smul`), which is where
+the sign twist comes from. -/
 noncomputable def cubeVertexRepresentationDiagonalEquiv (h : IsUnit (2 : k)) :
     (cubeVertexRepresentation k).Equiv
       ((Representation.ofMulAction k (Perm (Fin 4)) (Fin 4)).prod
@@ -334,8 +352,9 @@ noncomputable def cubeVertexRepresentationDiagonalEquiv (h : IsUnit (2 : k)) :
       (cubeVertexJoin_comp_cubeVertexSplit (Ring.inverse_mul_cancel _ h)))
     cubeVertexSplit_comp_cubeVertexRepresentation
 
-/-- The splitting sends the vertex `v` to `(e_j, ε e_j)`, where `j` labels the body diagonal
-through `v` and `ε` is the product of the coordinates of `v`. -/
+/-- The splitting sends the vertex {lean}`v` to $`(e_j, \varepsilon e_j)`, where $`j` labels the
+body diagonal through {lean}`v` and $`\varepsilon` is the product of the coordinates of {lean}`v`.
+-/
 @[simp]
 theorem cubeVertexRepresentationDiagonalEquiv_single (h : IsUnit (2 : k)) (v : Fin 3 → ℤˣ)
     (c : k) :
@@ -344,8 +363,9 @@ theorem cubeVertexRepresentationDiagonalEquiv_single (h : IsUnit (2 : k)) (v : F
         single (cubeBodyDiagonalIndex v) ((((∏ i, v i : ℤˣ) : ℤ) : k) * c)) :=
   cubeVertexSplit_single v c
 
-/-- The inverse splitting sends `(c e_j, c' e_j)` to `½ ((c + c') e_v + (c - c') e_{-v})`, for `v`
-the endpoint `TauCeti.cubeBodyDiagonal j` of the body diagonal `j`. -/
+/-- The inverse splitting sends $`(c e_j, c' e_j)` to
+$`\frac{1}{2} ((c + c') e_v + (c - c') e_{-v})`, for $`v` the endpoint
+{lean}`TauCeti.cubeBodyDiagonal j` of the body diagonal {lean}`j`. -/
 @[simp]
 theorem cubeVertexRepresentationDiagonalEquiv_symm_single_single (h : IsUnit (2 : k))
     (j : Fin 4) (c c' : k) :
@@ -354,8 +374,9 @@ theorem cubeVertexRepresentationDiagonalEquiv_symm_single_single (h : IsUnit (2 
         (single (cubeBodyDiagonal j) (c + c') + single (-cubeBodyDiagonal j) (c - c')) :=
   cubeVertexJoin_single_single _ j c c'
 
-/-- The inverse splitting sends the even basis vector `(c e_j, 0)` to `½ (c e_v + c e_{-v})`,
-for `v` the endpoint `TauCeti.cubeBodyDiagonal j` of the body diagonal `j`. -/
+/-- The inverse splitting sends the even basis vector $`(c e_j, 0)` to
+$`\frac{1}{2} (c e_v + c e_{-v})`, for $`v` the endpoint {lean}`TauCeti.cubeBodyDiagonal j` of the
+body diagonal {lean}`j`. -/
 @[simp]
 theorem cubeVertexRepresentationDiagonalEquiv_symm_single_zero (h : IsUnit (2 : k))
     (j : Fin 4) (c : k) :
@@ -363,8 +384,9 @@ theorem cubeVertexRepresentationDiagonalEquiv_symm_single_zero (h : IsUnit (2 : 
       Ring.inverse (2 : k) • (single (cubeBodyDiagonal j) c + single (-cubeBodyDiagonal j) c) := by
   simpa using cubeVertexRepresentationDiagonalEquiv_symm_single_single h j c 0
 
-/-- The inverse splitting sends the odd basis vector `(0, c e_j)` to `½ (c e_v - c e_{-v})`, for `v`
-the endpoint `TauCeti.cubeBodyDiagonal j` of the body diagonal `j`. -/
+/-- The inverse splitting sends the odd basis vector $`(0, c e_j)` to
+$`\frac{1}{2} (c e_v - c e_{-v})`, for $`v` the endpoint {lean}`TauCeti.cubeBodyDiagonal j` of the
+body diagonal {lean}`j`. -/
 @[simp]
 theorem cubeVertexRepresentationDiagonalEquiv_symm_zero_single (h : IsUnit (2 : k))
     (j : Fin 4) (c : k) :
@@ -377,12 +399,13 @@ private theorem isUnit_card_fin_four (h : IsUnit (2 : k)) : IsUnit (Fintype.card
   rw [Fintype.card_fin, show ((4 : ℕ) : k) = 2 * 2 by norm_num]
   exact h.mul h
 
-/-- **`k[X] ≃ 1 ⊕ sgn ⊕ V₄ ⊕ (sgn ⊗ V₄)`** whenever `2` is a unit, explicitly: the even part
-`k[Fin 4]` of `TauCeti.cubeVertexRepresentationDiagonalEquiv` splits as the trivial line of the
-sum of the diagonals plus the standard representation on the sum-zero vectors, and the odd part
-`sgn ⊗ k[Fin 4]` as the sign line plus the sign-twisted standard representation, both through
-`TauCeti.ofMulActionEquivProdAugmentation`. Over a field of characteristic zero these four summands
-are irreducible and pairwise inequivalent. -/
+/-- *$`k[X] \simeq 1 \oplus \operatorname{sgn} \oplus V_4 \oplus (\operatorname{sgn} \otimes V_4)`*
+whenever $`2` is a unit, explicitly: the even part $`k[\operatorname{Fin} 4]` of
+{name}`TauCeti.cubeVertexRepresentationDiagonalEquiv` splits as the trivial line of the sum of the
+diagonals plus the standard representation on the sum-zero vectors, and the odd part
+$`\operatorname{sgn} \otimes k[\operatorname{Fin} 4]` as the sign line plus the sign-twisted
+standard representation, both through {name}`TauCeti.ofMulActionEquivProdAugmentation`. Over a field
+of characteristic zero these four summands are irreducible and pairwise inequivalent. -/
 noncomputable def cubeVertexRepresentationEquiv (h : IsUnit (2 : k)) :
     (cubeVertexRepresentation k).Equiv
       ((Representation.trivial k (Perm (Fin 4)) k).prod
@@ -405,13 +428,14 @@ noncomputable def cubeVertexRepresentationEquiv (h : IsUnit (2 : k)) :
       simp only [Representation.Equiv.coe_toIntertwiningMap] at hD hA
       simp [hD, hA]
 
-/-- The trivial component of `c e_v` is `c / 4`. -/
+/-- The trivial component of $`c e_v` is $`c / 4`. -/
 @[simp]
 theorem cubeVertexRepresentationEquiv_single_fst (h : IsUnit (2 : k)) (v : Fin 3 → ℤˣ) (c : k) :
     (cubeVertexRepresentationEquiv h (single v c)).1 = c * Ring.inverse 4 := by
   simp [cubeVertexRepresentationEquiv]
 
-/-- The sign component of `c e_v` is `ε c / 4`, for `ε` the product of the coordinates of `v`. -/
+/-- The sign component of $`c e_v` is $`\varepsilon c / 4`, for $`\varepsilon` the product of the
+coordinates of {lean}`v`. -/
 @[simp]
 theorem cubeVertexRepresentationEquiv_single_snd_fst (h : IsUnit (2 : k)) (v : Fin 3 → ℤˣ)
     (c : k) :
@@ -419,8 +443,8 @@ theorem cubeVertexRepresentationEquiv_single_snd_fst (h : IsUnit (2 : k)) (v : F
       (((∏ i, v i : ℤˣ) : ℤ) : k) * c * Ring.inverse 4 := by
   simp [cubeVertexRepresentationEquiv]
 
-/-- The standard component of `c e_v` is `c (e_j - ¼ ∑ᵢ eᵢ)`, for `j` the body diagonal
-through `v`. -/
+/-- The standard component of $`c e_v` is $`c (e_j - \frac{1}{4} \sum_i e_i)`, for $`j` the body
+diagonal through {lean}`v`. -/
 @[simp]
 theorem coe_cubeVertexRepresentationEquiv_single_snd_snd_fst (h : IsUnit (2 : k))
     (v : Fin 3 → ℤˣ) (c : k) :
@@ -428,8 +452,9 @@ theorem coe_cubeVertexRepresentationEquiv_single_snd_snd_fst (h : IsUnit (2 : k)
       single (cubeBodyDiagonalIndex v) c - (c * Ring.inverse 4) • permutationSum k (Fin 4) := by
   simp [cubeVertexRepresentationEquiv]
 
-/-- The sign-twisted standard component of `c e_v` is `ε c (e_j - ¼ ∑ᵢ eᵢ)`, for `j` the body
-diagonal through `v` and `ε` the product of the coordinates of `v`. -/
+/-- The sign-twisted standard component of $`c e_v` is
+$`\varepsilon c (e_j - \frac{1}{4} \sum_i e_i)`, for $`j` the body diagonal through {lean}`v` and
+$`\varepsilon` the product of the coordinates of {lean}`v`. -/
 @[simp]
 theorem coe_cubeVertexRepresentationEquiv_single_snd_snd_snd (h : IsUnit (2 : k))
     (v : Fin 3 → ℤˣ) (c : k) :
@@ -456,10 +481,12 @@ section Multiplicity
 
 variable {k} [Field k] [CharZero k]
 
-/-- **The multiplicities in the vertex representation** `k[X] ≃ 1 ⊕ sgn ⊕ V₄ ⊕ (sgn ⊗ V₄)`: a
-representation whose character is the row `i` of `TauCeti.symmetricGroupFourCharacterTable`
-(trivial, sign, `E`, `V₄`, `sgn ⊗ V₄`) has a space of intertwiners into `k[X]` of dimension
-`1, 1, 0, 1, 1`. -/
+/-- *The multiplicities in the vertex representation*
+$`k[X] \simeq 1 \oplus \operatorname{sgn} \oplus V_4 \oplus (\operatorname{sgn} \otimes V_4)`: a
+representation whose character is the row {lean}`i` of
+{name}`TauCeti.symmetricGroupFourCharacterTable` (trivial, sign, $`E`, $`V_4`,
+$`\operatorname{sgn} \otimes V_4`) has a space of intertwiners into $`k[X]` of dimension
+$`1, 1, 0, 1, 1`. -/
 theorem finrank_intertwiningMap_cubeVertexRepresentation {V : Type*} [AddCommGroup V]
     [Module k V] [FiniteDimensional k V] {ρ : Representation k (Perm (Fin 4)) V} (i : Fin 5)
     (hρ : ∀ j, ρ.character (symmetricGroupFourClassData.rep j) =
@@ -476,10 +503,12 @@ theorem finrank_intertwiningMap_cubeVertexRepresentation {V : Type*} [AddCommGro
   · simp only [symmetricGroupFourCharacterTable_apply, Fintype.card_perm, Fintype.card_fin]
     fin_cases i <;> decide
 
-/-- **The multiplicities in the edge representation** `k[Y] ≃ 1 ⊕ E ⊕ V₄ ⊕ V₄ ⊕ (sgn ⊗ V₄)`: a
-representation whose character is the row `i` of `TauCeti.symmetricGroupFourCharacterTable`
-(trivial, sign, `E`, `V₄`, `sgn ⊗ V₄`) has a space of intertwiners into `k[Y]` of dimension
-`1, 0, 1, 2, 1`. -/
+/-- *The multiplicities in the edge representation*
+$`k[Y] \simeq 1 \oplus E \oplus V_4 \oplus V_4 \oplus (\operatorname{sgn} \otimes V_4)`: a
+representation whose character is the row {lean}`i` of
+{name}`TauCeti.symmetricGroupFourCharacterTable` (trivial, sign, $`E`, $`V_4`,
+$`\operatorname{sgn} \otimes V_4`) has a space of intertwiners into $`k[Y]` of dimension
+$`1, 0, 1, 2, 1`. -/
 theorem finrank_intertwiningMap_cubeEdgeRepresentation {V : Type*} [AddCommGroup V]
     [Module k V] [FiniteDimensional k V] {ρ : Representation k (Perm (Fin 4)) V} (i : Fin 5)
     (hρ : ∀ j, ρ.character (symmetricGroupFourClassData.rep j) =
@@ -497,13 +526,14 @@ theorem finrank_intertwiningMap_cubeEdgeRepresentation {V : Type*} [AddCommGroup
     fin_cases i <;> decide
 
 variable (k) in
-/-- **The standard representation occurs twice in the edge representation**: the space of
-intertwiners `V₄ → k[Y]` is two-dimensional. Character pairings give this dimension, not two
-particular copies of `V₄`. Over an algebraically closed field a basis of this space does:
-transported along `Representation.IntertwiningMap.equivLinearMapAsModule` to the `k[S₄]`-linear
-maps of
-`TauCeti.finrank_linearMap_standardRepresentation_cubeEdgeRepresentation`, it splits the
-`V₄`-isotypic component through `Module.Basis.isotypicComponentEquiv`. -/
+/-- *The standard representation occurs twice in the edge representation*: the space of intertwiners
+$`V_4 \to k[Y]` is two-dimensional. Character pairings give this dimension, not two particular
+copies of $`V_4`. Over an algebraically closed field a basis of this space does: transported along
+{name}`Representation.IntertwiningMap.equivLinearMapAsModule` to the $`k[S_4]`-linear maps of
+{forward}`TauCeti.finrank_linearMap_standardRepresentation_cubeEdgeRepresentation`, it splits the
+$`V_4`-isotypic component through
+{name (scope := "TauCeti.RingTheory.Semisimple.IsotypicTensor")}`Module.Basis.isotypicComponentEquiv`.
+-/
 theorem finrank_intertwiningMap_standardRepresentation_cubeEdgeRepresentation :
     Module.finrank k
       ((standardRepresentation k (Fin 4)).IntertwiningMap (cubeEdgeRepresentation k)) = 2 :=
@@ -519,19 +549,21 @@ open scoped MonoidAlgebra
 
 variable [Field k] [CharZero k]
 
-/-- **The multiplicity space of `V₄` in `k[Y]` is two-dimensional**, as a space of
-`k[S₄]`-linear maps between the group-algebra modules. Over an algebraically closed field a basis
-`b` of it, such as `Module.finBasisOfFinrankEq`, splits the `V₄`-isotypic component of `k[Y]` as
-`V₄ ⊕ V₄`, `(v₀, v₁) ↦ b 0 v₀ + b 1 v₁`, through `Module.Basis.isotypicComponentEquiv`. -/
+/-- *The multiplicity space of $`V_4` in $`k[Y]` is two-dimensional*, as a space of $`k[S_4]`-linear
+maps between the group-algebra modules. Over an algebraically closed field a basis $`b` of it, such
+as {name}`Module.finBasisOfFinrankEq`, splits the $`V_4`-isotypic component of $`k[Y]` as
+$`V_4 \oplus V_4`, $`(v_0, v_1) \mapsto b 0 v_0 + b 1 v_1`, through
+{name (scope := "TauCeti.RingTheory.Semisimple.IsotypicTensor")}`Module.Basis.isotypicComponentEquiv`.
+-/
 theorem finrank_linearMap_standardRepresentation_cubeEdgeRepresentation :
     Module.finrank k ((standardRepresentation k (Fin 4)).asModule →ₗ[k[Perm (Fin 4)]]
       (cubeEdgeRepresentation k).asModule) = 2 := by
   rw [← (Representation.IntertwiningMap.equivLinearMapAsModule _ _).finrank_eq]
   exact finrank_intertwiningMap_standardRepresentation_cubeEdgeRepresentation k
 
-/-- **The `V₄`-isotypic component of `k[Y]` is six-dimensional**: it is the sum of the two copies
+/-- *The $`V_4`-isotypic component of $`k[Y]` is six-dimensional*: it is the sum of the two copies
 of the standard representation in the edge representation, over any field of characteristic zero.
-There `V₄` is absolutely irreducible, its intertwiners being the scalars. -/
+There $`V_4` is absolutely irreducible, its intertwiners being the scalars. -/
 theorem finrank_isotypicComponent_cubeEdgeRepresentation_standardRepresentation :
     Module.finrank k (isotypicComponent k[Perm (Fin 4)] (cubeEdgeRepresentation k).asModule
       (standardRepresentation k (Fin 4)).asModule) = 6 := by

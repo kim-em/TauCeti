@@ -7,69 +7,79 @@ module
 
 public import TauCeti.Algebra.Algebra.Unitization
 public import TauCeti.RingTheory.Almost.Algebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The unitisation `B_!!` of an almost algebra
+# The unitisation $`B_{!!}` of an almost algebra
 
-Let `S = (V, m)` be a basic setup and `m~ = m ⊗[V] m`. For a commutative `V`-algebra `R`, the
-`V`-module `R_! = m~ ⊗[V] R` is a commutative non-unital `V`-algebra, with product
-`(s ⊗ a) * (t ⊗ b) = (s * t) ⊗ (a * b)`, where `s * t` is the action of the image of `s` in `m`
-on `t`. It has no unit in general: `V_! = m~`, and `m~ → V` is not an isomorphism unless
-`m = V`. Its unitisation is
-`R_!! = (V ⊕ R_!) ⧸ I`,
-where `I` is spanned by the elements `(x * y, -(x ⊗ y) ⊗ 1)` for `x, y ∈ m` (Gabber–Ramero
-§2.2). The span is already an ideal, and it is the image of the
-`V`-linear map `m~ → V ⊕ R_!`, `t ↦ (t, -t ⊗ 1)`. The algebra `R` is called *exact* if this map
-is injective, so that `0 → m~ → V ⊕ R_! → R_!! → 0` is exact; this holds for every `R`
-when `m~ → m` is injective (Gabber–Ramero, Definition 2.2.25 and Remark 2.2.26).
+Let $`S = (V, m)` be a basic setup and $`\tilde{m} = m \otimes_V m`. For a commutative $`V`-algebra
+$`R`, the $`V`-module $`R_{!} = \tilde{m} \otimes_V R` is a commutative non-unital $`V`-algebra,
+with product $`(s \otimes a) \cdot (t \otimes b) = (s \cdot t) \otimes (a \cdot b)`, where
+$`s \cdot t` is the action of the image of $`s` in $`m` on $`t`. It has no unit in general:
+$`V_{!} = \tilde{m}`, and $`\tilde{m} \to V` is not an isomorphism unless $`m = V`. Its unitisation
+is $`R_{!!} = (V \oplus R_{!}) / I`, where $`I` is spanned by the elements
+$`(x \cdot y, -(x \otimes y) \otimes 1)` for $`x, y \in m` (Gabber–Ramero §2.2). The span is already
+an ideal, and it is the image of the $`V`-linear map $`\tilde{m} \to V \oplus R_{!}`,
+$`t \mapsto (t, -t \otimes 1)`. The algebra $`R` is called _exact_ if this map is injective, so that
+$`0 \to \tilde{m} \to V \oplus R_{!} \to R_{!!} \to 0` is exact; this holds for every $`R` when
+$`\tilde{m} \to m` is injective (Gabber–Ramero, Definition 2.2.25 and Remark 2.2.26).
 
-The unitisation receives the natural `V`-algebra map `R_!! → R`, `(v, t ⊗ r) ↦ v + t • r`,
-and this map is an almost isomorphism. For an almost algebra `B`, applying the construction to the
-algebra `B_*` of almost elements gives the functor `B ↦ B_!!` from almost `V`-algebras to
-commutative `V`-algebras, together with the natural map `B_!! → B_*` and the isomorphism
-`B ≅ (B_!!)^a`. The adjunction `shriekShriekAdj` exhibits this functor as the left adjoint
-of almostification. Its unit is this isomorphism. Its counit is induced by the ordinary
-unitisation map because an almost isomorphism induces an isomorphism on unitisations.
+The unitisation receives the natural $`V`-algebra map $`R_{!!} \to R`,
+$`(v, t \otimes r) \mapsto v + t \cdot r`, and this map is an almost isomorphism. For an almost
+algebra $`B`, applying the construction to the algebra $`B_*` of almost elements gives the functor
+$`B \mapsto B_{!!}` from almost $`V`-algebras to commutative $`V`-algebras, together with the
+natural map $`B_{!!} \to B_*` and the isomorphism $`B \cong (B_{!!})^a`. The adjunction
+{forward (full := TauCeti.Almost.Algebra.shriekShriekAdj)}`shriekShriekAdj` exhibits this functor as
+the left adjoint of almostification. Its unit is this isomorphism. Its counit is induced by the
+ordinary unitisation map because an almost isomorphism induces an isomorphism on unitisations.
 
 ## Main definitions
 
-* `TauCeti.Almost.BasicSetup.Shriek`: the commutative non-unital `V`-algebra `R_! = m~ ⊗[V] R`,
-  with the action map `TauCeti.Almost.BasicSetup.Shriek.act : R_! → R`.
-* `TauCeti.Almost.BasicSetup.ShriekShriek`: the commutative `V`-algebra `R_!! = (V ⊕ R_!) ⧸ I`,
-  a quotient of Mathlib's `Unitization V R_!`, with its universal property
-  `TauCeti.Almost.BasicSetup.ShriekShriek.lift`.
-* `TauCeti.Almost.BasicSetup.shriekShriekRel`: the map `m~ → V ⊕ R_!`, `t ↦ (t, -t ⊗ 1)`,
-  whose image is the ideal `I`.
-* `TauCeti.Almost.BasicSetup.IsShriekShriekExact`: exactness of `R`, injectivity of
-  `shriekShriekRel`.
-* `TauCeti.Almost.Algebra.IsExact`: exactness of an almost algebra `B`, exactness of `B_*`.
-* `TauCeti.Almost.BasicSetup.shriekShriekCounit`: the `V`-algebra map `R_!! → R`.
-* `TauCeti.Almost.BasicSetup.shriekShriekMap`: the map `R_!! → R'_!!` induced by `R → R'`.
-* `TauCeti.Almost.Algebra.shriekShriek`: the functor `B ↦ B_!!` from almost `V`-algebras to
-  commutative `V`-algebras, with `TauCeti.Almost.Algebra.shriekShriekToElements : B_!! → B_*`.
-* `TauCeti.Almost.Algebra.shriekShriekUnitIso`: the natural isomorphism `B ≅ (B_!!)^a`.
+* {forward}`TauCeti.Almost.BasicSetup.Shriek`: the commutative non-unital $`V`-algebra
+  $`R_{!} = \tilde{m} \otimes_V R`, with the action map
+  {forward}`TauCeti.Almost.BasicSetup.Shriek.act` : $`R_{!} \to R`.
+* {forward}`TauCeti.Almost.BasicSetup.ShriekShriek`: the commutative $`V`-algebra
+  $`R_{!!} = (V \oplus R_{!}) / I`, a quotient of Mathlib's {name}`Unitization` of $`V` and
+  $`R_{!}`, with its universal property {forward}`TauCeti.Almost.BasicSetup.ShriekShriek.lift`.
+* {forward}`TauCeti.Almost.BasicSetup.shriekShriekRel`: the map $`\tilde{m} \to V \oplus R_{!}`,
+  $`t \mapsto (t, -t \otimes 1)`, whose image is the ideal $`I`.
+* {forward}`TauCeti.Almost.BasicSetup.IsShriekShriekExact`: exactness of $`R`, injectivity of
+  {forward (full := TauCeti.Almost.BasicSetup.shriekShriekRel)}`shriekShriekRel`.
+* {forward}`TauCeti.Almost.Algebra.IsExact`: exactness of an almost algebra $`B`, exactness of
+  $`B_*`.
+* {forward}`TauCeti.Almost.BasicSetup.shriekShriekCounit`: the $`V`-algebra map $`R_{!!} \to R`.
+* {forward}`TauCeti.Almost.BasicSetup.shriekShriekMap`: the map $`R_{!!} \to R'_{!!}` induced by
+  $`R \to R'`.
+* {forward}`TauCeti.Almost.Algebra.shriekShriek`: the functor $`B \mapsto B_{!!}` from almost
+  $`V`-algebras to commutative $`V`-algebras, with
+  {forward}`TauCeti.Almost.Algebra.shriekShriekToElements` : $`B_{!!} \to B_*`.
+* {forward}`TauCeti.Almost.Algebra.shriekShriekUnitIso`: the natural isomorphism
+  $`B \cong (B_{!!})^a`.
 
 ## Main results
 
-* `TauCeti.Almost.BasicSetup.restrictScalars_shriekShriekIdeal` and
-  `TauCeti.Almost.BasicSetup.exact_shriekShriekRel`: the ideal `I` is the image of `m~`, so
-  `m~ → V ⊕ R_! → R_!!` is exact.
-* `TauCeti.Almost.BasicSetup.isAlmostIso_shriekShriekCounit`: `R_!! → R` is an almost
+* {forward}`TauCeti.Almost.BasicSetup.restrictScalars_shriekShriekIdeal` and
+  {forward}`TauCeti.Almost.BasicSetup.exact_shriekShriekRel`: the ideal $`I` is the image of
+  $`\tilde{m}`, so $`\tilde{m} \to V \oplus R_{!} \to R_{!!}` is exact.
+* {forward}`TauCeti.Almost.BasicSetup.isAlmostIso_shriekShriekCounit`: $`R_{!!} \to R` is an almost
   isomorphism.
-* `TauCeti.Almost.BasicSetup.shriekShriekMap_bijective_of_isAlmostIso`: an almost isomorphism
-  `R → R'` induces an isomorphism `R_!! ≅ R'_!!`, so `R_!!` only depends on `R^a`.
-* `TauCeti.Almost.BasicSetup.isShriekShriekExact_of_tildeMul_injective`: if `m~ → V` is
-  injective, every algebra is exact, and so is every almost algebra
-  (`TauCeti.Almost.Algebra.isExact_of_tildeMul_injective`);
-  `TauCeti.Almost.BasicSetup.isShriekShriekExact_of_lTensor_injective`: so is every algebra `R`
-  for which `t ↦ t ⊗ 1` is injective on `m~`.
-* `TauCeti.Almost.BasicSetup.shriekShriekCounit_self_bijective`: `V_!! ≅ V`.
+* {forward}`TauCeti.Almost.BasicSetup.shriekShriekMap_bijective_of_isAlmostIso`: an almost
+  isomorphism $`R \to R'` induces an isomorphism $`R_{!!} \cong R'_{!!}`, so $`R_{!!}` only depends
+  on $`R^a`.
+* {forward}`TauCeti.Almost.BasicSetup.isShriekShriekExact_of_tildeMul_injective`: if
+  $`\tilde{m} \to V` is injective, every algebra is exact, and so is every almost algebra
+  ({forward}`TauCeti.Almost.Algebra.isExact_of_tildeMul_injective`);
+  {forward}`TauCeti.Almost.BasicSetup.isShriekShriekExact_of_lTensor_injective`: so is every algebra
+  $`R` for which $`t \mapsto t \otimes 1` is injective on $`\tilde{m}`.
+* {forward}`TauCeti.Almost.BasicSetup.shriekShriekCounit_self_bijective`: $`V_{!!} \cong V`.
 
 ## References
 
-* O. Gabber, L. Ramero, *Almost ring theory*, Lecture Notes in Mathematics 1800, §2.2,
+* O. Gabber, L. Ramero, _Almost ring theory_, Lecture Notes in Mathematics 1800, §2.2,
   Definition 2.2.25, Remark 2.2.26 and Proposition 2.2.27.
-* B. Bhatt, *Lecture notes for a class on perfectoid spaces*, §4.2, Remark 4.2.8.
+* B. Bhatt, _Lecture notes for a class on perfectoid spaces_, §4.2, Remark 4.2.8.
 -/
 
 public section
@@ -82,16 +92,17 @@ namespace TauCeti.Almost.BasicSetup
 
 variable {V : Type u} [CommRing V] (S : BasicSetup V)
 
-/-! ### The non-unital algebra `R_! = m~ ⊗[V] R` -/
+/-! ### The non-unital algebra $`R_{!} = \tilde{m} \otimes_V R` -/
 
 section Shriek
 
 variable (R : Type v) [CommRing R] [_root_.Algebra V R]
 
-/-- The commutative non-unital `V`-algebra `R_! = m~ ⊗[V] R` of a commutative `V`-algebra `R`
-(Gabber–Ramero §2.2). It is a type synonym for `m~ ⊗[V] R`, carrying the product
-`(s ⊗ a) * (t ⊗ b) = (s * t) ⊗ (a * b)` described by `Shriek.tmul_mul_tmul`; `Shriek.equiv`
-identifies `R_!` with `m~ ⊗[V] R`. -/
+/-- The commutative non-unital {lean}`V`-algebra $`R_{!} = \tilde{m} \otimes_V R` of a commutative
+{lean}`V`-algebra {lean}`R` (Gabber–Ramero §2.2). It is a type synonym for $`\tilde{m} \otimes_V R`,
+carrying the product $`(s \otimes a) \cdot (t \otimes b) = (s \cdot t) \otimes (a \cdot b)`
+described by {forward}`Shriek.tmul_mul_tmul`; {forward}`Shriek.equiv` identifies $`R_{!}` with
+$`\tilde{m} \otimes_V R`. -/
 def Shriek : Type (max u v) :=
   S.tilde ⊗[V] R
 
@@ -103,13 +114,15 @@ noncomputable instance : _root_.Module V (S.Shriek R) :=
 
 namespace Shriek
 
-/-- The identification of the underlying `V`-module of `R_!` with `m~ ⊗[V] R`. -/
+/-- The identification of the underlying {lean}`V`-module of $`R_{!}` with $`\tilde{m} \otimes_V R`.
+-/
 noncomputable def equiv : S.tilde ⊗[V] R ≃ₗ[V] S.Shriek R :=
   LinearEquiv.refl V _
 
-/-- The product of `R_!` as a bilinear map, `(s ⊗ a) (t ⊗ b) ↦ (s * t) ⊗ (a * b)`, where
-`s * t = tildeMul s • t` is the product of `m~`, the action of the image of `s` in `V`
-(`mulBilin_tmul`). -/
+/-- The product of $`R_{!}` as a bilinear map,
+$`(s \otimes a)(t \otimes b) \mapsto (s \cdot t) \otimes (a \cdot b)`, where
+$`s \cdot t = \operatorname{tildeMul}(s) \cdot t` is the product of $`\tilde{m}`, the action of the
+image of $`s` in {lean}`V` ({forward}`mulBilin_tmul`). -/
 noncomputable def mulBilin : S.Shriek R →ₗ[V] S.Shriek R →ₗ[V] S.Shriek R :=
   TensorProduct.map₂ (LinearMap.lsmul V S.tilde ∘ₗ S.tildeMul) (LinearMap.mul V R)
 
@@ -127,7 +140,7 @@ noncomputable instance : Mul (S.Shriek R) where
 theorem mul_def (x y : S.Shriek R) : x * y = mulBilin S R x y :=
   (rfl)
 
-/-- Induction principle for `R_!`: a property closed under addition and holding on pure
+/-- Induction principle for $`R_{!}`: a property closed under addition and holding on pure
 tensors holds everywhere. -/
 @[elab_as_elim]
 theorem induction_on {p : S.Shriek R → Prop} (x : S.Shriek R)
@@ -179,7 +192,8 @@ instance : IsScalarTower V (S.Shriek R) (S.Shriek R) :=
 instance : SMulCommClass V (S.Shriek R) (S.Shriek R) :=
   ⟨fun v x y ↦ (map_smul (mulBilin S R x) v y).symm⟩
 
-/-- Right multiplication by `t ⊗ 1` on `R_!` is the action of `t ∈ m~` through `m~ → V`. -/
+/-- Right multiplication by $`t \otimes 1` on $`R_{!}` is the action of $`t \in \tilde{m}` through
+$`\tilde{m} \to V`. -/
 theorem mul_tmul_one (z : S.Shriek R) (t : S.tilde) :
     z * equiv S R (t ⊗ₜ 1) = S.tildeMul t • z := by
   induction z using induction_on with
@@ -187,7 +201,7 @@ theorem mul_tmul_one (z : S.Shriek R) (t : S.tilde) :
   | tmul s a =>
     rw [tmul_mul_tmul, mul_one, tildeMul_smul_comm, ← map_smul, smul_tmul']
 
-/-- A linear map from `R_!` to a non-unital algebra is multiplicative as soon as it is
+/-- A linear map from $`R_{!}` to a non-unital algebra is multiplicative as soon as it is
 multiplicative on pure tensors. -/
 private theorem map_mul_of_tmul {A : Type*} [NonUnitalNonAssocSemiring A] [_root_.Module V A]
     (g : S.Shriek R →ₗ[V] A)
@@ -203,8 +217,8 @@ private theorem map_mul_of_tmul {A : Type*} [NonUnitalNonAssocSemiring A] [_root
 
 variable {R} {R' : Type w} [CommRing R'] [_root_.Algebra V R']
 
-/-- A `V`-algebra map `f : R → R'` induces the non-unital algebra map `R_! → R'_!`,
-`t ⊗ r ↦ t ⊗ f r`. -/
+/-- A {lean}`V`-algebra map $`f : R \to R'` induces the non-unital algebra map $`R_{!} \to R'_{!}`,
+$`t \otimes r \mapsto t \otimes f r`. -/
 noncomputable def map (f : R →ₐ[V] R') : S.Shriek R →ₙₐ[V] S.Shriek R' where
   __ := (equiv S R').toLinearMap ∘ₗ f.toLinearMap.lTensor S.tilde ∘ₗ (equiv S R).symm.toLinearMap
   map_zero' := map_zero _
@@ -224,7 +238,8 @@ theorem map_tmul (f : R →ₐ[V] R') (t : S.tilde) (r : R) :
   simp [LinearMap.lTensor_tmul]
 
 variable (R) in
-/-- The action map `R_! = m~ ⊗[V] R → R`, `t ⊗ r ↦ t • r`, as a non-unital algebra map. -/
+/-- The action map $`R_{!} = \tilde{m} \otimes_V R \to R`, $`t \otimes r \mapsto t \cdot r`, as a
+non-unital algebra map. -/
 noncomputable def act : S.Shriek R →ₙₐ[V] R where
   __ := S.tildeAct R ∘ₗ (equiv S R).symm.toLinearMap
   map_zero' := map_zero _
@@ -253,7 +268,7 @@ end Shriek
 
 end Shriek
 
-/-! ### The unitisation `R_!! = (V ⊕ R_!) ⧸ I` -/
+/-! ### The unitisation $`R_{!!} = (V \oplus R_{!}) / I` -/
 
 section ShriekShriek
 
@@ -261,9 +276,9 @@ variable (R : Type v) [CommRing R] [_root_.Algebra V R]
 
 open Shriek
 
-/-- The `V`-linear map `m~ → V ⊕ R_!`, `t ↦ (t, -t ⊗ 1)`, where `t` acts on `V` through the
-multiplication `m~ → V`. Its image is the ideal of relations of `R_!!`
-(`restrictScalars_shriekShriekIdeal`). -/
+/-- The {lean}`V`-linear map $`\tilde{m} \to V \oplus R_{!}`, $`t \mapsto (t, -t \otimes 1)`, where
+$`t` acts on {lean}`V` through the multiplication $`\tilde{m} \to V`. Its image is the ideal of
+relations of $`R_{!!}` ({forward}`restrictScalars_shriekShriekIdeal`). -/
 noncomputable def shriekShriekRel : S.tilde →ₗ[V] Unitization V (S.Shriek R) where
   toFun t := Unitization.inl (S.tildeMul t) - (equiv S R (t ⊗ₜ 1) : Unitization V (S.Shriek R))
   map_add' s t := by
@@ -286,15 +301,17 @@ theorem snd_shriekShriekRel (t : S.tilde) :
     (S.shriekShriekRel R t).snd = -equiv S R (t ⊗ₜ 1) := by
   simp [shriekShriekRel_apply, sub_eq_add_neg, ← Unitization.inr_neg]
 
-/-- The relations `x * (t, -t ⊗ 1) = (x₀ t, -(x₀ t) ⊗ 1)` for `x = (x₀, z)`: multiplying a relation
-by an element of `V ⊕ R_!` only rescales it by the scalar part (Gabber–Ramero §2.2). -/
+/-- The relations $`x \cdot (t, -t \otimes 1) = (x_0(t), -(x_0(t)) \otimes 1)` for $`x = (x_0, z)`:
+multiplying a relation by an element of $`V \oplus R_{!}` only rescales it by the scalar part
+(Gabber–Ramero §2.2). -/
 theorem mul_shriekShriekRel (x : Unitization V (S.Shriek R)) (t : S.tilde) :
     x * S.shriekShriekRel R t = S.shriekShriekRel R (x.fst • t) := by
   ext
   · simp
   · simp [mul_tmul_one]
 
-/-- The ideal `I` of relations of `R_!!`, spanned by the elements `(t, -t ⊗ 1)` for `t ∈ m~`. -/
+/-- The ideal $`I` of relations of $`R_{!!}`, spanned by the elements $`(t, -t \otimes 1)` for
+$`t \in \tilde{m}`. -/
 noncomputable def shriekShriekIdeal : Ideal (Unitization V (S.Shriek R)) :=
   Ideal.span (Set.range (S.shriekShriekRel R))
 
@@ -302,8 +319,8 @@ theorem shriekShriekRel_mem_shriekShriekIdeal (t : S.tilde) :
     S.shriekShriekRel R t ∈ S.shriekShriekIdeal R :=
   Ideal.subset_span ⟨t, rfl⟩
 
-/-- **The ideal of relations of `R_!!` is the image of `m~`**: the `V`-span of the elements
-`(t, -t ⊗ 1)` is already an ideal of `V ⊕ R_!` (Gabber–Ramero §2.2). -/
+/-- *The ideal of relations of $`R_{!!}` is the image of $`\tilde{m}`*: the {lean}`V`-span of the
+elements $`(t, -t \otimes 1)` is already an ideal of $`V \oplus R_{!}` (Gabber–Ramero §2.2). -/
 theorem restrictScalars_shriekShriekIdeal :
     (S.shriekShriekIdeal R).restrictScalars V = LinearMap.range (S.shriekShriekRel R) := by
   refine le_antisymm (fun x hx ↦ ?_) ?_
@@ -322,9 +339,11 @@ theorem mem_shriekShriekIdeal_iff {x : Unitization V (S.Shriek R)} :
     x ∈ S.shriekShriekIdeal R ↔ ∃ t, S.shriekShriekRel R t = x := by
   rw [← Submodule.restrictScalars_mem V, restrictScalars_shriekShriekIdeal, LinearMap.mem_range]
 
-/-- The **unitisation `R_!! = (V ⊕ R_!) ⧸ I`** of the non-unital algebra `R_! = m~ ⊗[V] R`, where
-`I` is spanned by the elements `(x * y, -(x ⊗ y) ⊗ 1)` for `x, y ∈ m` (Gabber–Ramero §2.2). It is a
-commutative `V`-algebra with an almost isomorphism `R_!! → R` (`isAlmostIso_shriekShriekCounit`). -/
+/-- The *unitisation $`R_{!!} = (V \oplus R_{!}) / I`* of the non-unital algebra
+$`R_{!} = \tilde{m} \otimes_V R`, where $`I` is spanned by the elements
+$`(x \cdot y, -(x \otimes y) \otimes 1)` for $`x, y \in m` (Gabber–Ramero §2.2). It is a commutative
+{lean}`V`-algebra with an almost isomorphism $`R_{!!} \to R`
+({forward}`isAlmostIso_shriekShriekCounit`). -/
 def ShriekShriek : Type (max u v) :=
   Unitization V (S.Shriek R) ⧸ S.shriekShriekIdeal R
 
@@ -336,7 +355,7 @@ noncomputable instance : _root_.Algebra V (S.ShriekShriek R) :=
 
 namespace ShriekShriek
 
-/-- The quotient map `V ⊕ R_! → R_!!`. -/
+/-- The quotient map $`V \oplus R_{!} \to R_{!!}`. -/
 noncomputable def mk : Unitization V (S.Shriek R) →ₐ[V] S.ShriekShriek R :=
   Ideal.Quotient.mkₐ V (S.shriekShriekIdeal R)
 
@@ -347,7 +366,7 @@ theorem mk_eq_zero_iff {x : Unitization V (S.Shriek R)} :
     mk S R x = 0 ↔ x ∈ S.shriekShriekIdeal R :=
   Ideal.Quotient.eq_zero_iff_mem
 
-/-- The non-unital algebra map `R_! → R_!!`, `z ↦ (0, z)`. -/
+/-- The non-unital algebra map $`R_{!} \to R_{!!}`, $`z \mapsto (0, z)`. -/
 noncomputable def inr : S.Shriek R →ₙₐ[V] S.ShriekShriek R :=
   (mk S R).toNonUnitalAlgHom.comp (Unitization.inrNonUnitalAlgHom V (S.Shriek R))
 
@@ -358,7 +377,8 @@ theorem inr_apply (z : S.Shriek R) : inr S R z = mk S R (z : Unitization V (S.Sh
 theorem mk_inl (v : V) : mk S R (Unitization.inl v) = algebraMap V (S.ShriekShriek R) v := by
   rw [← Unitization.algebraMap_eq_inl, AlgHom.commutes]
 
-/-- In `R_!!`, the element `t ⊗ 1` of `R_!` is identified with the scalar `t ∈ m~ → V`. -/
+/-- In $`R_{!!}`, the element $`t \otimes 1` of $`R_{!}` is identified with the scalar
+$`t \in \tilde{m} \to V`. -/
 @[simp]
 theorem inr_tmul_one (t : S.tilde) :
     inr S R (equiv S R (t ⊗ₜ 1)) = algebraMap V (S.ShriekShriek R) (S.tildeMul t) := by
@@ -367,7 +387,7 @@ theorem inr_tmul_one (t : S.tilde) :
   rw [shriekShriekRel_apply, map_sub, mk_inl, sub_eq_zero] at this
   exact this.symm
 
-/-- Every element of `R_!!` is the sum of a scalar and an element of `R_!`. -/
+/-- Every element of $`R_{!!}` is the sum of a scalar and an element of $`R_{!}`. -/
 theorem exists_eq_algebraMap_add_inr (x : S.ShriekShriek R) :
     ∃ v z, algebraMap V (S.ShriekShriek R) v + inr S R z = x := by
   obtain ⟨x, rfl⟩ := mk_surjective S R x
@@ -375,10 +395,11 @@ theorem exists_eq_algebraMap_add_inr (x : S.ShriekShriek R) :
 
 end ShriekShriek
 
-/-- **The sequence `m~ → V ⊕ R_! → R_!!` is exact**: the kernel of the quotient map is the image of
-`m~`. Together with injectivity on the left (`IsShriekShriekExact`) and the surjectivity of the
-quotient map, this gives the exact sequence `0 → m~ → V ⊕ R_! → R_!! → 0` of Gabber–Ramero,
-Definition 2.2.25. -/
+/-- *The sequence $`\tilde{m} \to V \oplus R_{!} \to R_{!!}` is exact*: the kernel of the quotient
+map is the image of $`\tilde{m}`. Together with injectivity on the left
+({forward}`IsShriekShriekExact`) and the surjectivity of the quotient map, this gives the exact
+sequence $`0 \to \tilde{m} \to V \oplus R_{!} \to R_{!!} \to 0` of Gabber–Ramero, Definition 2.2.25.
+-/
 theorem exact_shriekShriekRel : Function.Exact (S.shriekShriekRel R) (ShriekShriek.mk S R) := by
   intro x
   rw [ShriekShriek.mk_eq_zero_iff, mem_shriekShriekIdeal_iff, Set.mem_range]
@@ -387,7 +408,8 @@ namespace ShriekShriek
 
 variable {S R}
 
-/-- Two `V`-algebra maps out of `R_!!` agree if they agree on the elements `t ⊗ r` of `R_!`. -/
+/-- Two {lean}`V`-algebra maps out of $`R_{!!}` agree if they agree on the elements $`t \otimes r`
+of $`R_{!}`. -/
 @[ext]
 theorem algHom_ext {A : Type*} [Semiring A] [_root_.Algebra V A]
     {φ ψ : S.ShriekShriek R →ₐ[V] A}
@@ -405,7 +427,8 @@ section lift
 
 variable {A : Type*} [Semiring A] [_root_.Algebra V A] (f : S.Shriek R →ₙₐ[V] A)
 
-/-- The extension `V ⊕ R_! → A`, `(v, z) ↦ v + f z`, of `f` kills the ideal of relations `I`. -/
+/-- The extension $`V \oplus R_{!} \to A`, $`(v, z) \mapsto v + f z`, of {lean}`f` kills the ideal
+of relations $`I`. -/
 private theorem unitization_lift_eq_zero
     (hf : ∀ t, f (equiv S R (t ⊗ₜ 1)) = algebraMap V A (S.tildeMul t))
     (x : Unitization V (S.Shriek R)) (hx : x ∈ S.shriekShriekIdeal R) :
@@ -415,9 +438,9 @@ private theorem unitization_lift_eq_zero
     rw [← map_add, add_neg_cancel, map_zero]
   simpa [hf] using this
 
-/-- The **universal property of `R_!!`**: a non-unital `V`-algebra map `f : R_! → A` that sends
-each `t ⊗ 1` to the scalar `t ∈ m~ → V` extends uniquely (`algHom_ext`) to a `V`-algebra map
-`R_!! → A`, `(v, z) ↦ v + f z`. -/
+/-- The *universal property of $`R_{!!}`*: a non-unital {lean}`V`-algebra map $`f : R_{!} \to A`
+that sends each $`t \otimes 1` to the scalar $`t \in \tilde{m} \to V` extends uniquely
+({name}`algHom_ext`) to a {lean}`V`-algebra map $`R_{!!} \to A`, $`(v, z) \mapsto v + f z`. -/
 noncomputable def lift (hf : ∀ t, f (equiv S R (t ⊗ₜ 1)) = algebraMap V A (S.tildeMul t)) :
     S.ShriekShriek R →ₐ[V] A :=
   Ideal.Quotient.liftₐ (S.shriekShriekIdeal R) (Unitization.lift f)
@@ -443,10 +466,11 @@ end ShriekShriek
 
 /-! ### Exactness -/
 
-/-- A `V`-algebra `R` is **exact** if `m~ → V ⊕ R_!`, `t ↦ (t, -t ⊗ 1)`, is injective, so that
-`0 → m~ → V ⊕ R_! → R_!! → 0` is exact (`exact_shriekShriekRel`; Gabber–Ramero, Definition
-2.2.25). An almost algebra `B` is exact when its algebra `B_*` of almost elements is
-(`TauCeti.Almost.Algebra.IsExact`). -/
+/-- A {lean}`V`-algebra {lean}`R` is *exact* if $`\tilde{m} \to V \oplus R_{!}`,
+$`t \mapsto (t, -t \otimes 1)`, is injective, so that
+$`0 \to \tilde{m} \to V \oplus R_{!} \to R_{!!} \to 0` is exact ({name}`exact_shriekShriekRel`;
+Gabber–Ramero, Definition 2.2.25). An almost algebra $`B` is exact when its algebra $`B_*` of almost
+elements is ({forward}`TauCeti.Almost.Algebra.IsExact`). -/
 def IsShriekShriekExact : Prop :=
   Function.Injective (S.shriekShriekRel R)
 
@@ -454,14 +478,14 @@ theorem isShriekShriekExact_iff :
     S.IsShriekShriekExact R ↔ Function.Injective (S.shriekShriekRel R) :=
   Iff.rfl
 
-/-- If `m~ → V` is injective (for instance if `m` is flat), every `V`-algebra is exact
-(Gabber–Ramero, Remark 2.2.26). -/
+/-- If $`\tilde{m} \to V` is injective (for instance if $`m` is flat), every {lean}`V`-algebra is
+exact (Gabber–Ramero, Remark 2.2.26). -/
 theorem isShriekShriekExact_of_tildeMul_injective (h : Function.Injective S.tildeMul) :
     S.IsShriekShriekExact R := by
   refine (S.isShriekShriekExact_iff R).mpr <| (injective_iff_map_eq_zero _).mpr fun t ht ↦ h ?_
   simpa using congrArg (·.fst) ht
 
-/-- If `t ↦ t ⊗ 1` is injective on `m~`, then `R` is exact. -/
+/-- If $`t \mapsto t \otimes 1` is injective on $`\tilde{m}`, then {lean}`R` is exact. -/
 theorem isShriekShriekExact_of_lTensor_injective
     (h : Function.Injective ((Algebra.linearMap V R).lTensor S.tilde)) :
     S.IsShriekShriekExact R := by
@@ -472,10 +496,10 @@ theorem isShriekShriekExact_of_lTensor_injective
   refine (TensorProduct.rid V S.tilde).symm.injective (h ?_)
   simpa using h₂
 
-/-! ### The counit `R_!! → R` -/
+/-! ### The counit $`R_{!!} \to R` -/
 
-/-- The **natural `V`-algebra map `R_!! → R`**, `(v, t ⊗ r) ↦ v + t • r`, an almost isomorphism
-(`isAlmostIso_shriekShriekCounit`). -/
+/-- The *natural {lean}`V`-algebra map $`R_{!!} \to R`*, $`(v, t \otimes r) \mapsto v + t \cdot r`,
+an almost isomorphism ({forward}`isAlmostIso_shriekShriekCounit`). -/
 noncomputable def shriekShriekCounit : S.ShriekShriek R →ₐ[V] R :=
   ShriekShriek.lift (Shriek.act S R) fun t ↦ by rw [act_tmul, Algebra.algebraMap_eq_smul_one]
 
@@ -494,14 +518,14 @@ theorem shriekShriekCounit_tmul (t : S.tilde) (r : R) :
     S.shriekShriekCounit R (ShriekShriek.inr S R (equiv S R (t ⊗ₜ r))) = S.tildeMul t • r := by
   simp
 
-/-- In `R_!!`, a tensor with an algebra scalar in its second factor is scalar. -/
+/-- In $`R_{!!}`, a tensor with an algebra scalar in its second factor is scalar. -/
 theorem ShriekShriek.inr_tmul_algebraMap (t : S.tilde) (v : V) :
     inr S R (equiv S R (t ⊗ₜ algebraMap V R v)) =
       S.tildeMul t • algebraMap V (S.ShriekShriek R) v := by
   simp only [Algebra.algebraMap_eq_smul_one, tmul_smul, map_smul, inr_tmul_one]
   module
 
-/-- The kernel of the action map `R_! → R` is almost zero. -/
+/-- The kernel of the action map $`R_{!} \to R` is almost zero. -/
 private theorem smul_eq_zero_of_act_eq_zero {ε : V} (hε : ε ∈ S.ideal) {z : S.Shriek R}
     (hz : Shriek.act S R z = 0) : ε • z = 0 := by
   -- Instance search does not find the `AddCommGroup` structure on the kernel of a map out of a
@@ -513,7 +537,8 @@ private theorem smul_eq_zero_of_act_eq_zero {ε : V} (hε : ε ∈ S.ideal) {z :
   rw [Subtype.ext_iff, Submodule.coe_smul, Submodule.coe_zero] at h
   exact (equiv S R).symm.map_eq_zero_iff.mp ((map_smul _ ε z).trans h)
 
-/-- The kernel of `R_!! → R` is almost zero: for `ε, δ ∈ m`, the product `δ ε` kills it. -/
+/-- The kernel of $`R_{!!} \to R` is almost zero: for $`\varepsilon, \delta \in m`, the product
+$`\delta \varepsilon` kills it. -/
 private theorem smul_eq_zero_of_shriekShriekCounit_eq_zero {ε : V} (hε : ε ∈ S.ideal)
     {x : S.ShriekShriek R} (hx : S.shriekShriekCounit R x = 0) : ε • x = 0 := by
   obtain ⟨v, z, rfl⟩ := ShriekShriek.exists_eq_algebraMap_add_inr S R x
@@ -532,7 +557,7 @@ private theorem smul_eq_zero_of_shriekShriekCounit_eq_zero {ε : V} (hε : ε �
     linear_combination algebraMap V R (S.tildeMul t) * hx
   rw [mul_smul, hw, ← map_smul, smul_eq_zero_of_act_eq_zero S R hδ hw₀, map_zero]
 
-/-- **The natural map `R_!! → R` is an almost isomorphism** (Gabber–Ramero §2.2; Bhatt, Remark
+/-- *The natural map $`R_{!!} \to R` is an almost isomorphism* (Gabber–Ramero §2.2; Bhatt, Remark
 4.2.8). -/
 theorem isAlmostIso_shriekShriekCounit :
     S.IsAlmostIso (S.shriekShriekCounit R).toLinearMap := by
@@ -547,8 +572,8 @@ theorem isAlmostIso_shriekShriekCounit :
     exact LinearMap.mem_range.mpr
       ⟨ShriekShriek.inr S R (equiv S R (t ⊗ₜ x)), by simp⟩
 
-/-- For `R = V`, the natural map `V_!! → V` is bijective: `V_! = m~` and
-`(V ⊕ m~) ⧸ I ≅ V`, `(v, t) ↦ v + t` (Gabber–Ramero §2.2). -/
+/-- For $`R = V`, the natural map $`V_{!!} \to V` is bijective: $`V_{!} = \tilde{m}` and
+$`(V \oplus \tilde{m}) / I \cong V`, $`(v, t) \mapsto v + t` (Gabber–Ramero §2.2). -/
 theorem shriekShriekCounit_self_bijective : Function.Bijective (S.shriekShriekCounit V) := by
   -- Over `V`, every element of `V_!` is identified in `V_!!` with a scalar.
   have hz (z : S.Shriek V) : ShriekShriek.inr S V z =
@@ -575,8 +600,8 @@ variable {R : Type v} [CommRing R] [_root_.Algebra V R] {R' : Type w} [CommRing 
 
 open Shriek
 
-/-- A `V`-algebra map `f : R → R'` induces the `V`-algebra map `R_!! → R'_!!`,
-`(v, t ⊗ r) ↦ (v, t ⊗ f r)`. -/
+/-- A {lean}`V`-algebra map $`f : R \to R'` induces the {lean}`V`-algebra map $`R_{!!} \to R'_{!!}`,
+$`(v, t \otimes r) \mapsto (v, t \otimes f r)`. -/
 noncomputable def shriekShriekMap (f : R →ₐ[V] R') : S.ShriekShriek R →ₐ[V] S.ShriekShriek R' :=
   ShriekShriek.lift ((ShriekShriek.inr S R').comp (Shriek.map S f)) fun t ↦ by
     rw [NonUnitalAlgHom.comp_apply, Shriek.map_tmul, map_one, ShriekShriek.inr_tmul_one]
@@ -603,14 +628,14 @@ theorem shriekShriekMap_comp (g : R' →ₐ[V] R'') (f : R →ₐ[V] R') :
     S.shriekShriekMap (g.comp f) = (S.shriekShriekMap g).comp (S.shriekShriekMap f) := by
   ext; simp
 
-/-- The natural map `R_!! → R` is natural in `R`. -/
+/-- The natural map $`R_{!!} \to R` is natural in {lean}`R`. -/
 theorem shriekShriekCounit_comp_shriekShriekMap (f : R →ₐ[V] R') :
     (S.shriekShriekCounit R').comp (S.shriekShriekMap f) = f.comp (S.shriekShriekCounit R) := by
   ext; simp
 
-/-- Applying unitisation to the canonical map `R_!! → R` gives the canonical map
-`(R_!!)_!! → R_!!`. This compatibility uses the relation identifying `t ⊗ 1`
-with the scalar image of `t` (Gabber–Ramero, Proposition 2.2.27). -/
+/-- Applying unitisation to the canonical map $`R_{!!} \to R` gives the canonical map
+$`(R_{!!})_{!!} \to R_{!!}`. This compatibility uses the relation identifying $`t \otimes 1`
+with the scalar image of $`t` (Gabber–Ramero, Proposition 2.2.27). -/
 theorem shriekShriekMap_shriekShriekCounit :
     S.shriekShriekMap (S.shriekShriekCounit R) = S.shriekShriekCounit (S.ShriekShriek R) := by
   apply ShriekShriek.algHom_ext
@@ -622,8 +647,8 @@ theorem shriekShriekMap_shriekShriekCounit :
   simp only [map_add, AlgHom.commutes, shriekShriekCounit_inr, tmul_add,
     ShriekShriek.inr_tmul_algebraMap, ht, map_smul, LinearEquiv.apply_symm_apply, smul_add]
 
-/-- **`R_!!` only depends on `R^a`**: if `f : R → R'` is an almost isomorphism, then
-`R_!! → R'_!!` is bijective, as `m~ ⊗[V] f` is. -/
+/-- *$`R_{!!}` only depends on $`R^a`*: if $`f : R \to R'` is an almost isomorphism, then
+$`R_{!!} \to R'_{!!}` is bijective, as $`\tilde{m} \otimes_V f` is. -/
 theorem shriekShriekMap_bijective_of_isAlmostIso {f : R →ₐ[V] R'}
     (hf : S.IsAlmostIso f.toLinearMap) : Function.Bijective (S.shriekShriekMap f) := by
   have hb : Function.Bijective (Shriek.map S f) := by
@@ -647,7 +672,8 @@ theorem shriekShriekMap_bijective_of_isAlmostIso {f : R →ₐ[V] R'}
 
 end Functoriality
 
-/-- For the zero setup, the scalar map `V → R_!!` is bijective for every `V`-algebra `R`. -/
+/-- For the zero setup, the scalar map $`V \to R_{!!}` is bijective for every {lean}`V`-algebra
+{lean}`R`. -/
 theorem algebraMap_shriekShriek_zero_bijective (R : Type v) [CommRing R] [_root_.Algebra V R] :
     Function.Bijective (algebraMap V ((zero V).ShriekShriek R)) := by
   have hV := ((zero V).shriekShriekCounit_self_bijective.of_comp_iff'
@@ -659,8 +685,8 @@ theorem algebraMap_shriekShriek_zero_bijective (R : Type v) [CommRing R] [_root_
     (f := _root_.Algebra.ofId V R) (isAlmostIso_zero _)
   simpa only [Function.comp_def, AlgHom.commutes] using h.comp hV
 
-/-- The unitisation functor `R ↦ R_!!` on ordinary commutative `V`-algebras, using
-`shriekShriekMap` on morphisms. It sends almost isomorphisms to isomorphisms. -/
+/-- The unitisation functor $`R \mapsto R_{!!}` on ordinary commutative {lean}`V`-algebras, using
+{name}`shriekShriekMap` on morphisms. It sends almost isomorphisms to isomorphisms. -/
 noncomputable abbrev shriekShriekFunctor : CommAlgCat.{max u v} V ⥤ CommAlgCat.{max u v} V where
   obj R := CommAlgCat.of V (S.ShriekShriek R)
   map f := CommAlgCat.ofHom (S.shriekShriekMap f.hom)
@@ -669,7 +695,7 @@ noncomputable abbrev shriekShriekFunctor : CommAlgCat.{max u v} V ⥤ CommAlgCat
     ext1
     simp only [CommAlgCat.hom_ofHom, CommAlgCat.hom_comp, shriekShriekMap_comp]
 
-/-- The ordinary unitisation functor acts on morphisms by `shriekShriekMap`. -/
+/-- The ordinary unitisation functor acts on morphisms by {name}`shriekShriekMap`. -/
 theorem shriekShriekFunctor_map {R R' : CommAlgCat.{max u v} V} (f : R ⟶ R') :
     S.shriekShriekFunctor.map f = CommAlgCat.ofHom (S.shriekShriekMap f.hom) := rfl
 
@@ -700,18 +726,21 @@ open BasicSetup
 
 variable {V : Type u} [CommRing V] (S : BasicSetup V)
 
-/-- The functor **`B ↦ B_!!`** from almost `V`-algebras to commutative `V`-algebras: the
-unitisation `(B_*)_!! = (V ⊕ m~ ⊗[V] B_*) ⧸ I` of the non-unital algebra `B_! = m~ ⊗[V] B_*`
-(Gabber–Ramero §2.2). The algebra `B` is recovered as `(B_!!)^a` (`shriekShriekUnitIso`). -/
+/-- The functor *$`B \mapsto B_{!!}`* from almost {lean}`V`-algebras to commutative
+{lean}`V`-algebras: the unitisation $`(B_*)_{!!} = (V \oplus \tilde{m} \otimes_V B_*) / I` of the
+non-unital algebra $`B_{!} = \tilde{m} \otimes_V B_*` (Gabber–Ramero §2.2). The algebra $`B` is
+recovered as $`(B_{!!})^a` ({forward}`shriekShriekUnitIso`).
+-/
 noncomputable abbrev shriekShriek : Algebra S ⥤ CommAlgCat.{u} V :=
   elements S ⋙ S.shriekShriekFunctor
 
-/-- The natural map `B_!! → B_*`, `(v, t ⊗ b) ↦ v + t • b`, an almost isomorphism
-(`isIso_toAlmost_map_shriekShriekToElements_app`). -/
+/-- The natural map $`B_{!!} \to B_*`, $`(v, t \otimes b) \mapsto v + t \cdot b`, an almost
+isomorphism ({forward}`isIso_toAlmost_map_shriekShriekToElements_app`). -/
 noncomputable def shriekShriekToElements : shriekShriek S ⟶ elements S :=
   Functor.whiskerLeft (elements S) S.shriekShriekToId ≫ (Functor.rightUnitor (elements S)).hom
 
-/-- The comparison at `B` is the ordinary comparison at its algebra `B_*` of almost elements. -/
+/-- The comparison at {lean}`B` is the ordinary comparison at its algebra $`B_*` of almost elements.
+-/
 theorem shriekShriekToElements_app (B : Algebra S) :
     (shriekShriekToElements S).app B = S.shriekShriekToId.app ((elements S).obj B) := by
   rw [shriekShriekToElements, NatTrans.comp_app, Functor.whiskerLeft_app,
@@ -732,7 +761,7 @@ theorem shriekShriekToElements_app_hom (B : Algebra S) :
     ((shriekShriekToElements S).app B).hom = S.shriekShriekCounit ((elements S).obj B) := by
   rw [shriekShriekToElements_app, shriekShriekToId_app, CommAlgCat.hom_ofHom]
 
-/-- The natural map `B_!! → B_*` becomes an isomorphism after almostification. -/
+/-- The natural map $`B_{!!} \to B_*` becomes an isomorphism after almostification. -/
 instance isIso_toAlmost_map_shriekShriekToElements_app (B : Algebra S) :
     IsIso ((toAlmost S).map ((shriekShriekToElements S).app B)) :=
   (isIso_toAlmost_map_iff S _).mpr <| by
@@ -745,22 +774,23 @@ instance : IsIso (Functor.whiskerRight (shriekShriekToElements S) (toAlmost S)) 
     rw [Functor.whiskerRight_app]; infer_instance
   NatIso.isIso_of_isIso_app _
 
-/-- **Every almost algebra is the almostification of its unitisation**: the natural isomorphism
-`B ≅ (B_!!)^a`, composed of the counit isomorphism `B ≅ (B_*)^a` and the inverse of the
-almostification of `B_!! → B_*` (Gabber–Ramero §2.2, Proposition 2.2.27). -/
+/-- *Every almost algebra is the almostification of its unitisation*: the natural isomorphism
+$`B \cong (B_{!!})^a`, composed of the counit isomorphism $`B \cong (B_*)^a` and the inverse of the
+almostification of $`B_{!!} \to B_*` (Gabber–Ramero §2.2, Proposition 2.2.27). -/
 noncomputable def shriekShriekUnitIso : 𝟭 (Algebra S) ≅ shriekShriek S ⋙ toAlmost S :=
   (counitIso S).symm ≪≫ (asIso (Functor.whiskerRight (shriekShriekToElements S) (toAlmost S))).symm
 
 variable {S} in
-/-- An almost `V`-algebra `B` is **exact** if its algebra `B_*` of almost elements is
-(`IsShriekShriekExact`; Gabber–Ramero, Definition 2.2.25). -/
+/-- An almost {lean}`V`-algebra {lean}`B` is *exact* if its algebra $`B_*` of almost elements is
+({name}`IsShriekShriekExact`; Gabber–Ramero, Definition 2.2.25). -/
 def IsExact (B : Algebra S) : Prop :=
   S.IsShriekShriekExact ((elements S).obj B)
 
 theorem isExact_iff (B : Algebra S) : B.IsExact ↔ S.IsShriekShriekExact ((elements S).obj B) :=
   Iff.rfl
 
-/-- If `m~ → V` is injective, every almost `V`-algebra is exact (Gabber–Ramero, Remark 2.2.26). -/
+/-- If $`\tilde{m} \to V` is injective, every almost {lean}`V`-algebra is exact (Gabber–Ramero,
+Remark 2.2.26). -/
 theorem isExact_of_tildeMul_injective (h : Function.Injective S.tildeMul) (B : Algebra S) :
     B.IsExact :=
   S.isShriekShriekExact_of_tildeMul_injective _ h
@@ -777,7 +807,7 @@ theorem shriekShriekUnitIso_hom_app (B : Algebra S) :
       (counitIso S).inv.app B ≫ inv ((toAlmost S).map ((shriekShriekToElements S).app B)) := by
   simp [shriekShriekUnitIso]
 
-/-- The unitisation of `R → (R^a)_*` is an isomorphism because the map is an almost
+/-- The unitisation of $`R \to (R^a)_*` is an isomorphism because the map is an almost
 isomorphism. -/
 instance isIso_shriekShriekFunctor_map_adj_unit_app (R : CommAlgCat.{u} V) :
     IsIso ((S.shriekShriekFunctor).map ((adj S).unit.app R)) :=
@@ -791,8 +821,8 @@ private instance isIso_whiskerRight_adj_unit :
     infer_instance
   NatIso.isIso_of_isIso_app _
 
-/-- The counit of the unitisation adjunction is the map `R_!! → R`, transported
-along the isomorphism `R_!! ≅ ((R^a)_*)_!!`. -/
+/-- The counit of the unitisation adjunction is the map $`R_{!!} \to R`, transported
+along the isomorphism $`R_{!!} \cong ((R^a)_*)_{!!}`. -/
 @[simps! app]
 private noncomputable def shriekShriekAdjCounit :
     toAlmost S ⋙ shriekShriek S ⟶ 𝟭 (CommAlgCat.{u} V) :=
@@ -800,14 +830,14 @@ private noncomputable def shriekShriekAdjCounit :
     inv (Functor.whiskerRight (adj S).unit (S.shriekShriekFunctor)) ≫
     (Functor.leftUnitor (S.shriekShriekFunctor)).hom ≫ S.shriekShriekToId
 
-/-- Precomposing the adjunction counit with the unitised map `R → (R^a)_*` gives the
-canonical map `R_!! → R`. -/
+/-- Precomposing the adjunction counit with the unitised map $`R \to (R^a)_*` gives the
+canonical map $`R_{!!} \to R`. -/
 private theorem unitisation_map_adj_unit_app_comp_counit (R : CommAlgCat.{u} V) :
     (S.shriekShriekFunctor).map ((adj S).unit.app R) ≫ (shriekShriekAdjCounit S).app R =
       (S.shriekShriekToId).app R := by
   rw [shriekShriekAdjCounit_app, IsIso.hom_inv_id_assoc, shriekShriekToId_app]
 
-/-- Gabber–Ramero's unitisation `B ↦ B_!!` is left adjoint to almostification of
+/-- Gabber–Ramero's unitisation $`B \mapsto B_{!!}` is left adjoint to almostification of
 commutative algebras (Gabber–Ramero, Proposition 2.2.27). -/
 noncomputable def shriekShriekAdj : shriekShriek S ⊣ toAlmost S where
   unit := (shriekShriekUnitIso S).hom
@@ -854,19 +884,19 @@ noncomputable def shriekShriekAdj : shriekShriek S ⊣ toAlmost S where
     simpa only [(cancel_epi _).mp he, Functor.id_obj] using
       (shriekShriekUnitIso S).hom_inv_id_app ((toAlmost S).obj R)
 
-/-- The unit of the adjunction is the comparison `B ≅ (B_!!)^a`. -/
+/-- The unit of the adjunction is the comparison $`B \cong (B_{!!})^a`. -/
 @[simp]
 theorem shriekShriekAdj_unit : (shriekShriekAdj S).unit = (shriekShriekUnitIso S).hom := (rfl)
 
-/-- Precomposing the adjunction counit at `R` with the unitisation of `R → (R^a)_*`
-gives the canonical map `R_!! → R`. -/
+/-- Precomposing the adjunction counit at {lean}`R` with the unitisation of $`R \to (R^a)_*`
+gives the canonical map $`R_{!!} \to R`. -/
 @[reassoc (attr := simp)]
 theorem map_adj_unit_comp_shriekShriekAdj_counit_app (S : BasicSetup V) (R : CommAlgCat.{u} V) :
     S.shriekShriekFunctor.map ((adj S).unit.app R) ≫
         (shriekShriekAdj S).counit.app R = S.shriekShriekToId.app R :=
   unitisation_map_adj_unit_app_comp_counit S R
 
-/-- The adjunction counit at `R` is invertible exactly when `R_!! → R` is bijective. -/
+/-- The adjunction counit at {lean}`R` is invertible exactly when $`R_{!!} \to R` is bijective. -/
 theorem isIso_shriekShriekAdj_counit_app_iff (R : CommAlgCat.{u} V) :
     IsIso ((shriekShriekAdj S).counit.app R) ↔ Function.Bijective (S.shriekShriekCounit R) := by
   rw [← isIso_comp_left_iff (S.shriekShriekFunctor.map ((adj S).unit.app R)),

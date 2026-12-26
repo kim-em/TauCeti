@@ -8,70 +8,79 @@ module
 public import TauCeti.RepresentationTheory.CharacterTable.Specification
 public import TauCeti.RepresentationTheory.Symmetric.ClassSize
 public import TauCeti.RepresentationTheory.Symmetric.Specht.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The character table of `Sₙ` is a character table, and its orthogonality relations
+# The character table of $`S_n` is a character table, and its orthogonality relations
 
-This file identifies the integer matrix `TauCeti.symmetricCharacterTable n`, whose `(μ, ν)` entry
-is the value `χ^μ(ν)` of the character of the Specht module `S^μ` on the class of cycle type `ν`,
-with the library's complex character table `TauCeti.characterTable ℂ (Equiv.Perm (Fin n))`. It then
-proves the specification `TauCeti.IsCharacterTableSpec` and the row and column orthogonality
-relations for the table.
+This file identifies the integer matrix {forward_lean}`TauCeti.symmetricCharacterTable n`, whose
+$`(\mu, \nu)` entry is the value $`\chi^{\mu}(\nu)` of the character of the Specht module $`S^{\mu}`
+on the class of cycle type $`\nu`, with the library's complex character table
+{forward_lean}`TauCeti.characterTable ℂ (Equiv.Perm (Fin n))`. It then proves the specification
+{name}`TauCeti.IsCharacterTableSpec` and the row and column orthogonality relations for the table.
 
-The bridge is that the complex Specht modules are exactly the irreducible complex representations
-of `Sₙ` (`TauCeti.existsUnique_character_eq_spechtChar`), so each `χ^μ`, read in `ℂ`, is one of the
-enumerated irreducible characters, and `μ ↦ (its index)` is a bijection onto the row index of the
-complex character table. Both index sets have as many elements as `Sₙ` has conjugacy classes, so
-injectivity — which is the distinctness of the complex Specht modules — already gives the
-bijection. Reindexing the rows by that bijection and the columns by
-`TauCeti.partitionEquivConjClasses` turns the integer table into `characterTable ℂ Sₙ` on the nose,
-whence the specification and, entry by entry, the two orthogonality relations.
+The bridge is that the complex Specht modules are exactly the irreducible complex representations of
+$`S_n` ({name}`TauCeti.existsUnique_character_eq_spechtChar`), so each $`\chi^{\mu}`, read in
+$`\mathbb{C}`, is one of the enumerated irreducible characters, and
+$`\mu \mapsto (\text{its index})` is a bijection onto the row index of the complex character table.
+Both index sets have as many elements as $`S_n` has conjugacy classes, so injectivity — which is the
+distinctness of the complex Specht modules — already gives the bijection. Reindexing the rows by
+that bijection and the columns by {name}`TauCeti.partitionEquivConjClasses` turns the integer table
+into $`\operatorname{characterTable}(\mathbb{C}, S_n)` on the nose, whence the specification and,
+entry by entry, the two orthogonality relations.
 
-The orthogonality relations are stated over `ℤ`, where the values live: division by class sizes is
-avoided by weighting with the class size `n ! / z_ν` itself, which is exact by
-`TauCeti.zPart_dvd_factorial`. The rational form with the classical weights `1 / z_ν`,
-`TauCeti.sum_symmetricCharacterTable_mul_div_zPart`, is the shape the Hall inner product of
-symmetric-function theory uses, and follows by dividing by `n !`. Complex conjugation, which is
-what the general relations over `ℂ` carry, disappears here: the entries are integers, so a row and
-its conjugate coincide.
+The orthogonality relations are stated over $`\mathbb{Z}`, where the values live: division by class
+sizes is avoided by weighting with the class size $`n! / z_{\nu}` itself, which is exact by
+{name}`TauCeti.zPart_dvd_factorial`. The rational form with the classical weights $`1 / z_{\nu}`,
+{forward}`TauCeti.sum_symmetricCharacterTable_mul_div_zPart`, is the shape the Hall inner product of
+symmetric-function theory uses, and follows by dividing by $`n!`. Complex conjugation, which is what
+the general relations over $`\mathbb{C}` carry, disappears here: the entries are integers, so a row
+and its conjugate coincide.
 
 ## Main definitions
 
-* `TauCeti.partitionEquivIrreducibleIndex`: the bijection sending `μ` to the row of the complex
-  character table of `Sₙ` carrying `χ^μ`.
-* `TauCeti.symmetricCharacterTableℂ`: the integer character table of `Sₙ` read in `ℂ` and
-  reindexed on both sides into the shape `TauCeti.IsCharacterTableSpec` asks for.
+* {forward}`TauCeti.partitionEquivIrreducibleIndex`: the bijection sending $`\mu` to the row of the
+  complex character table of $`S_n` carrying $`\chi^{\mu}`.
+* {forward}`TauCeti.symmetricCharacterTableℂ`: the integer character table of $`S_n` read in
+  $`\mathbb{C}` and reindexed on both sides into the shape {name}`TauCeti.IsCharacterTableSpec` asks
+  for.
 
 ## Main results
 
-* `TauCeti.characterTable_partitionEquivIrreducibleIndex`: the entries of the complex character
-  table of `Sₙ` are the entries of `TauCeti.symmetricCharacterTable`.
-* `TauCeti.symmetricCharacterTableℂ_eq_characterTable` and
-  `TauCeti.isCharacterTableSpec_symmetricCharacterTableℂ`: **the character table of `Sₙ` is the
-  complex character table of `Sₙ`, and satisfies the character-table specification.**
-* `TauCeti.symmetricCharacterTable_column_orthogonality`: **second (column) orthogonality**,
-  `∑_μ χ^μ(ν) χ^μ(ν') = z_ν` when `ν = ν'` and `0` otherwise.
-* `TauCeti.symmetricCharacterTable_row_orthogonality`: **first (row) orthogonality**,
-  `∑_ν (n !/z_ν) χ^μ(ν) χ^μ'(ν) = n !` when `μ = μ'` and `0` otherwise, with
-  `TauCeti.sum_symmetricCharacterTable_mul_div_zPart` its rational form `∑_ν χ^μ(ν) χ^μ'(ν)/z_ν`.
-* `TauCeti.sum_perm_spechtChar_mul_spechtChar`: row orthogonality summed over the permutations,
-  `∑_σ χ^μ(σ) χ^ν(σ) = n !` when `μ = ν` and `0` otherwise.
-* `TauCeti.sum_spechtChar_mul_spechtChar`: column orthogonality read at two permutations.
-* `TauCeti.eq_sum_spechtChar`: **every rational class function of `Sₙ` is
-  `∑_μ ⟨f, χ^μ⟩ χ^μ`**, so the Specht characters span the class functions.
-* `TauCeti.sum_finrank_spechtModule_mul_spechtChar`: **`∑_{μ ⊢ n} f^μ χ^μ(σ)` is `n !` at the
-  identity and `0` elsewhere**, column orthogonality against the identity class: the character of
-  the regular representation is `∑_μ f^μ χ^μ`.
-* `TauCeti.sum_finrank_spechtModule_sq`: **`∑_{μ ⊢ n} (f^μ)² = n !`**, column orthogonality at the
-  identity class.
+* {forward}`TauCeti.characterTable_partitionEquivIrreducibleIndex`: the entries of the complex
+  character table of $`S_n` are the entries of {name}`TauCeti.symmetricCharacterTable`.
+* {forward}`TauCeti.symmetricCharacterTableℂ_eq_characterTable` and
+  {forward}`TauCeti.isCharacterTableSpec_symmetricCharacterTableℂ`: *the character table of $`S_n`
+  is the complex character table of $`S_n`, and satisfies the character-table specification.*
+* {forward}`TauCeti.symmetricCharacterTable_column_orthogonality`: *second (column) orthogonality*,
+  $`\sum_{\mu} \chi^{\mu}(\nu) \chi^{\mu}(\nu') = z_{\nu}` when $`\nu = \nu'` and $`0` otherwise.
+* {forward}`TauCeti.symmetricCharacterTable_row_orthogonality`: *first (row) orthogonality*,
+  $`\sum_{\nu} (n!/z_{\nu}) \chi^{\mu}(\nu) \chi^{\mu'}(\nu) = n!` when $`\mu = \mu'` and $`0`
+  otherwise, with {forward}`TauCeti.sum_symmetricCharacterTable_mul_div_zPart` its rational form
+  $`\sum_{\nu} \chi^{\mu}(\nu) \chi^{\mu'}(\nu)/z_{\nu}`.
+* {forward}`TauCeti.sum_perm_spechtChar_mul_spechtChar`: row orthogonality summed over the
+  permutations, $`\sum_{\sigma} \chi^{\mu}(\sigma) \chi^{\nu}(\sigma) = n!` when $`\mu = \nu` and
+  $`0` otherwise.
+* {forward}`TauCeti.sum_spechtChar_mul_spechtChar`: column orthogonality read at two permutations.
+* {forward}`TauCeti.eq_sum_spechtChar`: *every rational class function of $`S_n` is
+  $`\sum_{\mu} \langle f, \chi^{\mu}\rangle \chi^{\mu}`*, so the Specht characters span the class
+  functions.
+* {forward}`TauCeti.sum_finrank_spechtModule_mul_spechtChar`:
+  *$`\sum_{\mu \vdash n} f^{\mu} \chi^{\mu}(\sigma)` is $`n!` at the identity and $`0` elsewhere*,
+  column orthogonality against the identity class: the character of the regular representation is
+  $`\sum_{\mu} f^{\mu} \chi^{\mu}`.
+* {forward}`TauCeti.sum_finrank_spechtModule_sq`: *$`\sum_{\mu \vdash n} (f^{\mu})^2 = n!`*, column
+  orthogonality at the identity class.
 
-In the last two identities `f^μ` is the rank of `S^μ` over any nontrivial commutative ring.
-The characters `χ^μ` remain the ordinary integer characters.
+In the last two identities $`f^{\mu}` is the rank of $`S^{\mu}` over any nontrivial commutative
+ring. The characters $`\chi^{\mu}` remain the ordinary integer characters.
 
 ## References
 
-* [G. D. James, *The Representation Theory of the Symmetric Groups*][james1978], Chapter 6.
-* B. E. Sagan, *The Symmetric Group*, 2nd ed. (2001), Sections 1.9 and 4.7.
+* {cite "james1978"}[G. D. James, _The Representation Theory of the Symmetric Groups_], Chapter 6.
+* B. E. Sagan, _The Symmetric Group_, 2nd ed. (2001), Sections 1.9 and 4.7.
 -/
 
 public section
@@ -86,8 +95,9 @@ variable {n : ℕ}
 
 /-! ### The Specht character as an enumerated irreducible character -/
 
-/-- **The integer character `χ^μ`, read in `ℂ`, is an irreducible character of `Sₙ`.** The complex
-Specht module is simple (`TauCeti.instSimpleSpechtModuleℂ`) and its character is `χ^μ`. -/
+/-- *The integer character $`\chi^{\mu}`, read in $`\mathbb{C}`, is an irreducible character of
+$`S_n`.* The complex Specht module is simple ({name}`TauCeti.instSimpleSpechtModuleℂ`) and its
+character is $`\chi^{\mu}`. -/
 theorem spechtChar_mem_irreducibleCharacters (μ : n.Partition) :
     (fun σ ↦ ((spechtChar μ σ : ℤ) : ℂ)) ∈ irreducibleCharacters ℂ (Equiv.Perm (Fin n)) := by
   have := FDRep.isIrreducible_of_simple (spechtModuleℂ μ)
@@ -98,21 +108,21 @@ theorem spechtChar_mem_irreducibleCharacters (μ : n.Partition) :
   rw [hcharacter] at h
   exact h
 
-/-- The row of the complex character table of `Sₙ` carrying `χ^μ`. The enumeration
-`TauCeti.irreducibleCharacter` of the irreducible characters is an arbitrary one, so this index is
-found rather than computed; only the bijection it defines,
-`TauCeti.partitionEquivIrreducibleIndex`, is part of the API. -/
+/-- The row of the complex character table of $`S_n` carrying $`\chi^{\mu}`. The enumeration
+{name}`TauCeti.irreducibleCharacter` of the irreducible characters is an arbitrary one, so this
+index is found rather than computed; only the bijection it defines,
+{forward}`TauCeti.partitionEquivIrreducibleIndex`, is part of the API. -/
 private noncomputable def spechtCharIndex (μ : n.Partition) :
     Fin (Nat.card (ConjClasses (Equiv.Perm (Fin n)))) :=
   (exists_irreducibleCharacter_eq ℂ (spechtChar_mem_irreducibleCharacters μ)).choose
 
-/-- The character enumerated at `spechtCharIndex μ` is `χ^μ`. -/
+/-- The character enumerated at {lean}`spechtCharIndex μ` is $`\chi^{\mu}`. -/
 private theorem irreducibleCharacter_spechtCharIndex (μ : n.Partition)
     (σ : Equiv.Perm (Fin n)) :
     irreducibleCharacter ℂ (spechtCharIndex μ) σ = (spechtChar μ σ : ℂ) :=
   congrFun (exists_irreducibleCharacter_eq ℂ (spechtChar_mem_irreducibleCharacters μ)).choose_spec σ
 
-/-- **Distinct partitions occupy distinct rows**: a complex Specht module is determined by its
+/-- *Distinct partitions occupy distinct rows*: a complex Specht module is determined by its
 character. -/
 private theorem spechtCharIndex_injective : Function.Injective (spechtCharIndex (n := n)) := by
   intro μ ν h
@@ -122,23 +132,23 @@ private theorem spechtCharIndex_injective : Function.Injective (spechtCharIndex 
       (h ▸ irreducibleCharacter_spechtCharIndex ν σ)
   exact spechtModuleℂ_character_injective hchar
 
-/-- **Every row is occupied**: there are as many partitions of `n` as conjugacy classes of `Sₙ`,
-so the injection `spechtCharIndex_injective` is a bijection. -/
+/-- *Every row is occupied*: there are as many partitions of {lean}`n` as conjugacy classes of
+$`S_n`, so the injection {name}`spechtCharIndex_injective` is a bijection. -/
 private theorem spechtCharIndex_bijective : Function.Bijective (spechtCharIndex (n := n)) := by
   refine (Fintype.bijective_iff_injective_and_card _).2 ⟨spechtCharIndex_injective, ?_⟩
   rw [Fintype.card_fin, Fintype.card_eq_nat_card]
   exact Nat.card_congr (partitionEquivConjClasses n)
 
-/-- **The partitions of `n` index the rows of the complex character table of `Sₙ`**, by
-`μ ↦ χ^μ`: the row `partitionEquivIrreducibleIndex n μ` carries the character `χ^μ`
-(`TauCeti.irreducibleCharacter_partitionEquivIrreducibleIndex`), and every row is of this form
-exactly once. -/
+/-- *The partitions of {lean}`n` index the rows of the complex character table of $`S_n`*, by
+$`\mu \mapsto \chi^{\mu}`: the row {forward_lean}`partitionEquivIrreducibleIndex n μ` carries the
+character $`\chi^{\mu}` ({forward}`TauCeti.irreducibleCharacter_partitionEquivIrreducibleIndex`),
+and every row is of this form exactly once. -/
 noncomputable def partitionEquivIrreducibleIndex (n : ℕ) :
     n.Partition ≃ Fin (Nat.card (ConjClasses (Equiv.Perm (Fin n)))) :=
   Equiv.ofBijective _ spechtCharIndex_bijective
 
-/-- **The character enumerated at the row `TauCeti.partitionEquivIrreducibleIndex n μ` is
-`χ^μ`**, the character of the complex Specht module `S^μ`. -/
+/-- *The character enumerated at the row {lean}`TauCeti.partitionEquivIrreducibleIndex n μ` is
+$`\chi^{\mu}`*, the character of the complex Specht module $`S^{\mu}`. -/
 @[simp]
 theorem irreducibleCharacter_partitionEquivIrreducibleIndex (μ : n.Partition)
     (σ : Equiv.Perm (Fin n)) :
@@ -147,11 +157,12 @@ theorem irreducibleCharacter_partitionEquivIrreducibleIndex (μ : n.Partition)
 
 /-! ### The integer table is the complex character table -/
 
-/-- **The complex character table of `Sₙ` has the entries of `TauCeti.symmetricCharacterTable`**,
-once its rows are indexed by `TauCeti.partitionEquivIrreducibleIndex` and its columns by
-`TauCeti.partitionEquivConjClasses`. The entry at a representative `σ` of the class,
-`χ^μ(σ)`, is `TauCeti.characterTable_apply` followed by
-`TauCeti.irreducibleCharacter_partitionEquivIrreducibleIndex`. -/
+/-- *The complex character table of $`S_n` has the entries of
+{name}`TauCeti.symmetricCharacterTable`*, once its rows are indexed by
+{name}`TauCeti.partitionEquivIrreducibleIndex` and its columns by
+{name}`TauCeti.partitionEquivConjClasses`. The entry at a representative $`\sigma` of the class,
+$`\chi^{\mu}(\sigma)`, is {name}`TauCeti.characterTable_apply` followed by
+{name}`TauCeti.irreducibleCharacter_partitionEquivIrreducibleIndex`. -/
 @[simp]
 theorem characterTable_partitionEquivIrreducibleIndex (μ ν : n.Partition) :
     characterTable ℂ (Equiv.Perm (Fin n)) (partitionEquivIrreducibleIndex n μ)
@@ -161,11 +172,11 @@ theorem characterTable_partitionEquivIrreducibleIndex (μ ν : n.Partition) :
   rw [← hσ, characterTable_apply, irreducibleCharacter_partitionEquivIrreducibleIndex,
     symmetricCharacterTable_apply, spechtCharValue_eq_spechtChar μ ν hσ]
 
-/-- **The character table of `Sₙ` in the shape the specification asks for**: the integer entries
-of `TauCeti.symmetricCharacterTable` read in `ℂ`, with the rows indexed by
-`Fin (Nat.card (ConjClasses (Equiv.Perm (Fin n))))` and the columns by the conjugacy classes
+/-- *The character table of $`S_n` in the shape the specification asks for*: the integer entries
+of {name}`TauCeti.symmetricCharacterTable` read in $`\mathbb{C}`, with the rows indexed by
+{lean}`Fin (Nat.card (ConjClasses (Equiv.Perm (Fin n))))` and the columns by the conjugacy classes
 themselves. It is the complex character table
-(`TauCeti.symmetricCharacterTableℂ_eq_characterTable`). -/
+({forward}`TauCeti.symmetricCharacterTableℂ_eq_characterTable`). -/
 noncomputable def symmetricCharacterTableℂ (n : ℕ) :
     Matrix (Fin (Nat.card (ConjClasses (Equiv.Perm (Fin n)))))
       (ConjClasses (Equiv.Perm (Fin n))) ℂ :=
@@ -173,7 +184,7 @@ noncomputable def symmetricCharacterTableℂ (n : ℕ) :
     ((partitionEquivConjClasses n).symm C) : ℂ)
 
 /-- The entries of the reindexed complex character table are the integer Specht character values
-read in `ℂ`. -/
+read in $`\mathbb{C}`. -/
 @[simp]
 theorem symmetricCharacterTableℂ_apply (n : ℕ)
     (i : Fin (Nat.card (ConjClasses (Equiv.Perm (Fin n)))))
@@ -183,18 +194,18 @@ theorem symmetricCharacterTableℂ_apply (n : ℕ)
         ((partitionEquivConjClasses n).symm C) : ℂ) := by
   simp [symmetricCharacterTableℂ]
 
-/-- **The reindexed integer character table of `Sₙ` is the complex character table of `Sₙ`.** -/
+/-- *The reindexed integer character table of $`S_n` is the complex character table of $`S_n`.* -/
 theorem symmetricCharacterTableℂ_eq_characterTable (n : ℕ) :
     symmetricCharacterTableℂ n = characterTable ℂ (Equiv.Perm (Fin n)) := by
   ext i C
   rw [symmetricCharacterTableℂ_apply, ← characterTable_partitionEquivIrreducibleIndex,
     Equiv.apply_symm_apply, Equiv.apply_symm_apply]
 
-/-- **The character table of `Sₙ` satisfies the character-table specification**: its identity
-column consists of positive divisors of `n !` whose squares sum to `n !`, its rows are orthonormal
-for the class-size weighted Hermitian pairing, and its normalized rows are common left eigenrows of
-the class-multiplication matrices. By `TauCeti.characterTable_unique_rows` this pins the table down
-up to a permutation of its rows. -/
+/-- *The character table of $`S_n` satisfies the character-table specification*: its identity column
+consists of positive divisors of {lean}`n !` whose squares sum to {lean}`n !`, its rows are
+orthonormal for the class-size weighted Hermitian pairing, and its normalized rows are common left
+eigenrows of the class-multiplication matrices. By {name}`TauCeti.characterTable_unique_rows` this
+pins the table down up to a permutation of its rows. -/
 theorem isCharacterTableSpec_symmetricCharacterTableℂ (n : ℕ) :
     IsCharacterTableSpec (Equiv.Perm (Fin n)) (symmetricCharacterTableℂ n) := by
   rw [symmetricCharacterTableℂ_eq_characterTable]
@@ -202,8 +213,9 @@ theorem isCharacterTableSpec_symmetricCharacterTableℂ (n : ℕ) :
 
 /-! ### The orthogonality relations -/
 
-/-- A column pairing of `TauCeti.symmetricCharacterTable`, read in `ℂ` as the corresponding
-pairing of the complex character table. Conjugation is invisible: the entries are integers. -/
+/-- A column pairing of {name}`TauCeti.symmetricCharacterTable`, read in $`\mathbb{C}` as the
+corresponding pairing of the complex character table. Conjugation is invisible: the entries are
+integers. -/
 private theorem intCast_sum_symmetricCharacterTable (ν ν' : n.Partition) :
     ((∑ μ : n.Partition, symmetricCharacterTable n μ ν *
         symmetricCharacterTable n μ ν' : ℤ) : ℂ)
@@ -216,10 +228,11 @@ private theorem intCast_sum_symmetricCharacterTable (ν ν' : n.Partition) :
     rw [characterTable_partitionEquivIrreducibleIndex,
       characterTable_partitionEquivIrreducibleIndex, map_intCast]
 
-/-- **Second (column) orthogonality for `Sₙ`**: two columns of the character table pair to the
-weight `z_ν` of their common cycle type, and to `0` when the cycle types differ. The weight is the
-order of the centralizer of a permutation of that cycle type
-(`TauCeti.nat_card_centralizer_eq_zPart`), which is `n !` divided by the size of the class. -/
+/-- *Second (column) orthogonality for $`S_n`*: two columns of the character table pair to the
+weight $`z_{\nu}` of their common cycle type, and to $`0` when the cycle types differ. The weight is
+the order of the centralizer of a permutation of that cycle type
+({name}`TauCeti.nat_card_centralizer_eq_zPart`), which is {lean}`n !` divided by the size of the
+class. -/
 theorem symmetricCharacterTable_column_orthogonality (ν ν' : n.Partition) :
     ∑ μ : n.Partition, symmetricCharacterTable n μ ν * symmetricCharacterTable n μ ν'
       = if ν = ν' then (zPart ν : ℤ) else 0 := by
@@ -238,9 +251,9 @@ theorem symmetricCharacterTable_column_orthogonality (ν ν' : n.Partition) :
     rw [intCast_sum_symmetricCharacterTable, sum_characterTable_mul_conj,
       ite_eq_right fun h ↦ hne ((partitionEquivConjClasses n).injective h), Int.cast_zero]
 
-/-- **First (row) orthogonality for `Sₙ`**, in a form free of division: two rows of the character
-table, paired with the class sizes `n !/z_ν` as weights, give `n !` on the diagonal and `0` off
-it. -/
+/-- *First (row) orthogonality for $`S_n`*, in a form free of division: two rows of the character
+table, paired with the class sizes $`n!/z_{\nu}` as weights, give {lean}`n !` on the diagonal and
+$`0` off it. -/
 theorem symmetricCharacterTable_row_orthogonality (μ μ' : n.Partition) :
     ∑ ν : n.Partition, ((n ! / zPart ν : ℕ) : ℤ) * symmetricCharacterTable n μ ν *
         symmetricCharacterTable n μ' ν = if μ = μ' then (n ! : ℤ) else 0 := by
@@ -263,10 +276,10 @@ theorem symmetricCharacterTable_row_orthogonality (μ μ' : n.Partition) :
     push_cast
     exact key
 
-/-- **First (row) orthogonality for `Sₙ` in its classical rational form**: the characters are
-orthonormal for the pairing `⟨f, g⟩ = ∑_ν f(ν) g(ν) / z_ν`. This is
-`TauCeti.symmetricCharacterTable_row_orthogonality` divided by `n !`, the divisions being exact by
-`TauCeti.zPart_dvd_factorial`. -/
+/-- *First (row) orthogonality for $`S_n` in its classical rational form*: the characters are
+orthonormal for the pairing $`\langle f, g\rangle = \sum_{\nu} f(\nu) g(\nu) / z_{\nu}`. This is
+{name}`TauCeti.symmetricCharacterTable_row_orthogonality` divided by {lean}`n !`, the divisions
+being exact by {name}`TauCeti.zPart_dvd_factorial`. -/
 theorem sum_symmetricCharacterTable_mul_div_zPart (μ μ' : n.Partition) :
     ∑ ν : n.Partition,
         (symmetricCharacterTable n μ ν * symmetricCharacterTable n μ' ν : ℚ) / zPart ν
@@ -289,8 +302,9 @@ theorem sum_symmetricCharacterTable_mul_div_zPart (μ μ' : n.Partition) :
 
 /-! ### Column orthogonality at permutations, and the expansion of class functions -/
 
-/-- **Second (column) orthogonality for `Sₙ`, read at two permutations**: `∑_μ χ^μ(σ) χ^μ(τ)` is
-the centralizer order `z_{ρ(σ)}` when `σ` and `τ` are conjugate, and `0` otherwise. -/
+/-- *Second (column) orthogonality for $`S_n`, read at two permutations*:
+$`\sum_{\mu} \chi^{\mu}(\sigma) \chi^{\mu}(\tau)` is the centralizer order $`z_{\rho(\sigma)}` when
+{lean}`σ` and {lean}`τ` are conjugate, and $`0` otherwise. -/
 theorem sum_spechtChar_mul_spechtChar (σ τ : Equiv.Perm (Fin n)) :
     ∑ μ : n.Partition, spechtChar μ σ * spechtChar μ τ =
       if IsConj σ τ then (zPart σ.partition : ℤ) else 0 := by
@@ -304,9 +318,10 @@ theorem sum_spechtChar_mul_spechtChar (σ τ : Equiv.Perm (Fin n)) :
     rw [spechtChar_eq_value, spechtChar_eq_value, symmetricCharacterTable_apply,
       symmetricCharacterTable_apply]
 
-/-- **First (row) orthogonality for `Sₙ`, summed over the permutations**: `∑_σ χ^μ(σ) χ^ν(σ)` is
-`n !` when `μ = ν` and `0` otherwise. No complex conjugation or inverse appears, because the
-values are integers and `σ⁻¹` is conjugate to `σ`. -/
+/-- *First (row) orthogonality for $`S_n`, summed over the permutations*:
+$`\sum_{\sigma} \chi^{\mu}(\sigma) \chi^{\nu}(\sigma)` is {lean}`n !` when $`\mu = \nu` and $`0`
+otherwise. No complex conjugation or inverse appears, because the values are integers and
+$`\sigma^{-1}` is conjugate to $`\sigma`. -/
 theorem sum_perm_spechtChar_mul_spechtChar (μ ν : n.Partition) :
     ∑ σ : Equiv.Perm (Fin n), spechtChar μ σ * spechtChar ν σ =
       if μ = ν then (n ! : ℤ) else 0 := by
@@ -321,9 +336,9 @@ theorem sum_perm_spechtChar_mul_spechtChar (μ ν : n.Partition) :
   rw [h]
   split_ifs <;> simp
 
-/-- **The Specht characters span the rational class functions of `Sₙ`**: a class function `f` is
-`∑_μ ⟨f, χ^μ⟩ χ^μ`, the coefficient of `χ^μ` being the character pairing
-`⟨f, χ^μ⟩ = (1 / n!) ∑_π f(π) χ^μ(π)`. -/
+/-- *The Specht characters span the rational class functions of $`S_n`*: a class function {lean}`f`
+is $`\sum_{\mu} \langle f, \chi^{\mu}\rangle \chi^{\mu}`, the coefficient of $`\chi^{\mu}` being the
+character pairing $`\langle f, \chi^{\mu}\rangle = (1 / n!) \sum_{\pi} f(\pi) \chi^{\mu}(\pi)`. -/
 theorem eq_sum_spechtChar (f : ClassFunction ℚ (Equiv.Perm (Fin n))) (σ : Equiv.Perm (Fin n)) :
     (f : Equiv.Perm (Fin n) → ℚ) σ = ∑ μ : n.Partition,
       ((n ! : ℚ)⁻¹ * ∑ π, (f : Equiv.Perm (Fin n) → ℚ) π * spechtChar μ π) * spechtChar μ σ := by
@@ -360,17 +375,17 @@ theorem eq_sum_spechtChar (f : ClassFunction ℚ (Equiv.Perm (Fin n))) (σ : Equ
 
 variable {R : Type*} [CommRing R] [Nontrivial R]
 
-/-- **The regular character of `Sₙ`**: `∑_{μ ⊢ n} f^μ χ^μ(σ)` is `n !` when `σ = 1` and `0`
-otherwise. The rank `f^μ` of `S^μ` over `R` equals the ordinary degree `χ^μ(1)` by
-`TauCeti.spechtChar_one_eq_finrank`. -/
+/-- *The regular character of $`S_n`*: $`\sum_{\mu \vdash n} f^{\mu} \chi^{\mu}(\sigma)` is
+{lean}`n !` when $`\sigma = 1` and $`0` otherwise. The rank $`f^{\mu}` of $`S^{\mu}` over {lean}`R`
+equals the ordinary degree $`\chi^{\mu}(1)` by {name}`TauCeti.spechtChar_one_eq_finrank`. -/
 theorem sum_finrank_spechtModule_mul_spechtChar (σ : Equiv.Perm (Fin n)) :
     ∑ μ : n.Partition, (finrank R (spechtModule (R := R) μ) : ℤ) * spechtChar μ σ =
       if σ = 1 then (n ! : ℤ) else 0 := by
   simpa only [spechtChar_one_eq_finrank R, isConj_one_right, zPart_partition_one,
     Fintype.card_fin] using sum_spechtChar_mul_spechtChar 1 σ
 
-/-- **The squares of the Specht ranks over a nontrivial commutative ring sum to `n !`.**
-This is `TauCeti.sum_finrank_spechtModule_mul_spechtChar` at the identity. -/
+/-- *The squares of the Specht ranks over a nontrivial commutative ring sum to {lean}`n !`.*
+This is {name}`TauCeti.sum_finrank_spechtModule_mul_spechtChar` at the identity. -/
 theorem sum_finrank_spechtModule_sq (n : ℕ) :
     ∑ μ : n.Partition, finrank R (spechtModule (R := R) μ) ^ 2 = n ! := by
   have h := sum_finrank_spechtModule_mul_spechtChar (R := R) (n := n) 1

@@ -12,49 +12,54 @@ import Mathlib.RingTheory.Finiteness.Ideal
 import TauCeti.Algebra.Module.Projective.Schanuel
 import TauCeti.RingTheory.Ideal.Idempotent.FG
 import TauCeti.RingTheory.Ideal.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Almost finite presentation: Schanuel's lemma, invariance and exact sequences
 
-Let `(V, m)` be a basic setup. This file develops almost finitely presented modules
-(`TauCeti.Almost.BasicSetup.AlmostFP`) along the lines of the classical theory of finitely
+Let $`(V, m)` be a basic setup. This file develops almost finitely presented modules
+({name}`TauCeti.Almost.BasicSetup.AlmostFP`) along the lines of the classical theory of finitely
 presented modules.
 
-The basic tool is an almost form of Schanuel's lemma: if `N` is almost finitely presented and
-`φ : Vⁿ → N` is any map whose cokernel is killed by a finitely generated ideal `J`, then for every
-finitely generated `K ≤ m` the kernel of `φ` is finitely generated up to multiplication by
-`J * K ^ 2`. Classically (`J = K = V`) this says that a surjection from a finite free module onto a
-finitely presented module has finitely generated kernel.
+The basic tool is an almost form of Schanuel's lemma: if $`N` is almost finitely presented and
+$`\varphi : V^n \to N` is any map whose cokernel is killed by a finitely generated ideal $`J`, then
+for every finitely generated $`K \le m` the kernel of $`\varphi` is finitely generated up to
+multiplication by $`J \cdot K^2`. Classically ($`J = K = V`) this says that a surjection from a
+finite free module onto a finitely presented module has finitely generated kernel.
 
 From it we deduce:
 
 * almost finite presentation is invariant under almost isomorphisms, so it is a property of the
-  almost module `N^a`;
-* for a surjection `M → N` with `N` almost finitely presented and `M` almost finitely generated,
-  the kernel is almost finitely generated; if `M` is almost finitely presented, `N` is almost
-  finitely presented if and only if the kernel is almost finitely generated;
+  almost module $`N^a`;
+* for a surjection $`M \to N` with $`N` almost finitely presented and $`M` almost finitely
+  generated, the kernel is almost finitely generated; if $`M` is almost finitely presented, $`N` is
+  almost finitely presented if and only if the kernel is almost finitely generated;
 * in a short exact sequence, almost finitely presented end terms make the middle term almost
   finitely presented (the almost finitely generated case is
-  `TauCeti.Almost.BasicSetup.AlmostFG.extension`).
+  {name}`TauCeti.Almost.BasicSetup.AlmostFG.extension`).
 
-These are the almost analogues of `Module.FinitePresentation.fg_ker`,
-`Module.FinitePresentation.fg_ker_iff` and `Module.finitePresentation_of_ker`.
+These are the almost analogues of {name}`Module.FinitePresentation.fg_ker`,
+{name}`Module.FinitePresentation.fg_ker_iff` and {name}`Module.finitePresentation_of_ker`.
 
 ## Main results
 
-* `TauCeti.Almost.BasicSetup.almostFP_iff_exists_fg_ker`: almost finite presentation in terms of a
-  finitely generated submodule of relations.
-* `TauCeti.Almost.BasicSetup.AlmostFP.exists_fg_smul_ker_le`: the almost Schanuel lemma.
-* `TauCeti.Almost.BasicSetup.IsAlmostIso.almostFP_iff`: invariance under almost isomorphisms.
-* `TauCeti.Almost.BasicSetup.AlmostFP.almostFG_ker`,
-  `TauCeti.Almost.BasicSetup.AlmostFP.of_surjective`,
-  `TauCeti.Almost.BasicSetup.AlmostFP.almostFG_ker_iff`: kernels and quotients
+* {forward}`TauCeti.Almost.BasicSetup.almostFP_iff_exists_fg_ker`: almost finite presentation in
+  terms of a finitely generated submodule of relations.
+* {forward}`TauCeti.Almost.BasicSetup.AlmostFP.exists_fg_smul_ker_le`: the almost Schanuel lemma.
+* {forward}`TauCeti.Almost.BasicSetup.IsAlmostIso.almostFP_iff`: invariance under almost
+  isomorphisms.
+* {forward}`TauCeti.Almost.BasicSetup.AlmostFP.almostFG_ker`,
+  {forward}`TauCeti.Almost.BasicSetup.AlmostFP.of_surjective`,
+  {forward}`TauCeti.Almost.BasicSetup.AlmostFP.almostFG_ker_iff`: kernels and quotients
   (Gabber–Ramero Lemma 2.3.17(ii)).
-* `TauCeti.Almost.BasicSetup.AlmostFP.extension`: extensions (Gabber–Ramero Lemma 2.3.17(i)).
+* {forward}`TauCeti.Almost.BasicSetup.AlmostFP.extension`: extensions (Gabber–Ramero Lemma
+  2.3.17(i)).
 
 ## References
 
-* O. Gabber, L. Ramero, *Almost ring theory*, Lecture Notes in Mathematics 1800, §2.3:
+* O. Gabber, L. Ramero, _Almost ring theory_, Lecture Notes in Mathematics 1800, §2.3:
   Proposition 2.3.10 and Lemma 2.3.17.
 -/
 
@@ -73,7 +78,8 @@ variable {V : Type u} [CommRing V] {S : BasicSetup V}
 
 /-! ### Auxiliary kernel estimate -/
 
-/-- If `f` has almost zero kernel and `K ≤ m`, then `K` multiplies `ker (f ∘ φ)` into `ker φ`. -/
+/-- If {lean}`f` has almost zero kernel and $`K \le m`, then {lean}`K` multiplies
+$`\ker (f \circ \varphi)` into {lean}`ker φ`. -/
 private theorem smul_ker_comp_le_ker {f : M →ₗ[V] N} (hf : S.IsAlmostZero (ker f))
     {K : Ideal V} (hK : K ≤ S.ideal) (φ : P →ₗ[V] M) : K • ker (f ∘ₗ φ) ≤ ker φ := by
   refine smul_le.mpr fun k hk x hx ↦ ?_
@@ -85,8 +91,9 @@ private theorem smul_ker_comp_le_ker {f : M →ₗ[V] N} (hf : S.IsAlmostZero (k
 /-! ### The almost Schanuel lemma -/
 
 /-- Almost finite presentation in terms of a finitely generated module of relations: for every
-finitely generated `m₀ ≤ m` there are a map `φ : Vⁿ → N` whose cokernel is killed by `m₀` and a
-finitely generated submodule of `ker φ` containing `m₀ • ker φ`. -/
+finitely generated $`m_0 \le m` there are a map $`\varphi : V^n \to N` whose cokernel is killed by
+$`m_0` and a finitely generated submodule of $`\ker \varphi` containing $`m_0 \cdot \ker \varphi`.
+-/
 theorem almostFP_iff_exists_fg_ker : S.AlmostFP N ↔ ∀ m₀ : Ideal V, m₀ ≤ S.ideal → m₀.FG →
     ∃ (n : ℕ) (φ : (Fin n → V) →ₗ[V] N), m₀ • (⊤ : Submodule V N) ≤ range φ ∧
       ∃ L ≤ ker φ, L.FG ∧ m₀ • ker φ ≤ L := by
@@ -97,11 +104,12 @@ theorem almostFP_iff_exists_fg_ker : S.AlmostFP N ↔ ∀ m₀ : Ideal V, m₀ �
   obtain ⟨r, ψ, rfl⟩ := (fg_iff_exists_fin_linearMap _ _).mp hLfg
   exact ⟨r, n, ψ, φ, range_le_ker_iff.mp hL, hφ, h⟩
 
-/-- **Almost Schanuel lemma.** Let `N` be almost finitely presented and let `φ : Vⁿ → N` have
-cokernel killed by a finitely generated ideal `J`. Then for every finitely generated `K ≤ m`, some
-finitely generated submodule of `ker φ` contains `(J * K ^ 2) • ker φ`.
+/-- *Almost Schanuel lemma.* Let {lean}`N` be almost finitely presented and let
+$`\varphi : V^n \to N` have cokernel killed by a finitely generated ideal {lean}`J`. Then for every
+finitely generated $`K \le m`, some finitely generated submodule of {lean}`ker φ` contains
+{lean}`(J * K ^ 2) • ker φ`.
 
-For the classical setup and `J = K = V` this says that a surjection from a finite free module onto
+For the classical setup and $`J = K = V` this says that a surjection from a finite free module onto
 a finitely presented module has finitely generated kernel. -/
 theorem AlmostFP.exists_fg_smul_ker_le (hN : S.AlmostFP N) {J K : Ideal V} (hJ : J.FG)
     (hK : K ≤ S.ideal) (hKfg : K.FG) {n : ℕ} (φ : (Fin n → V) →ₗ[V] N)
@@ -205,7 +213,7 @@ end Invariance
 
 /-- The kernel of a surjection from an almost finitely generated module onto an almost finitely
 presented module is almost finitely generated (Gabber–Ramero Lemma 2.3.17(ii)). This is the almost
-analogue of `Module.FinitePresentation.fg_ker`. -/
+analogue of {name}`Module.FinitePresentation.fg_ker`. -/
 theorem AlmostFP.almostFG_ker (hN : S.AlmostFP N) (hM : S.AlmostFG M) (l : M →ₗ[V] N)
     (hl : Function.Surjective l) : S.AlmostFG (ker l) := by
   rw [almostFG_iff_exists_fg]
@@ -233,7 +241,7 @@ theorem AlmostFP.almostFG_ker (hN : S.AlmostFP N) (hM : S.AlmostFG M) (l : M →
 
 /-- A quotient of an almost finitely presented module by an almost finitely generated submodule is
 almost finitely presented (Gabber–Ramero Lemma 2.3.17(ii)). This is the almost analogue of
-`Module.finitePresentation_of_surjective`. -/
+{name}`Module.finitePresentation_of_surjective`. -/
 theorem AlmostFP.of_surjective (hM : S.AlmostFP M) (l : M →ₗ[V] N) (hl : Function.Surjective l)
     (hker : S.AlmostFG (ker l)) : S.AlmostFP N := by
   rw [almostFP_iff_exists_fg_ker] at hM ⊢
@@ -278,7 +286,7 @@ theorem AlmostFP.of_surjective (hM : S.AlmostFP M) (l : M →ₗ[V] N) (hl : Fun
 
 /-- For a surjection from an almost finitely presented module, the target is almost finitely
 presented if and only if the kernel is almost finitely generated (Gabber–Ramero
-Lemma 2.3.17(ii)). This is the almost analogue of `Module.FinitePresentation.fg_ker_iff`. -/
+Lemma 2.3.17(ii)). This is the almost analogue of {name}`Module.FinitePresentation.fg_ker_iff`. -/
 theorem AlmostFP.almostFG_ker_iff (hM : S.AlmostFP M) (l : M →ₗ[V] N)
     (hl : Function.Surjective l) : S.AlmostFG (ker l) ↔ S.AlmostFP N :=
   ⟨hM.of_surjective l hl, fun hN ↦ hN.almostFG_ker hM.almostFG l hl⟩
@@ -289,9 +297,9 @@ section Extension
 
 variable {f : M →ₗ[V] N} {g : N →ₗ[V] P}
 
-/-- If `0 → M → N → P → 0` is exact with `M` and `P` almost finitely presented, then `N` is almost
-finitely presented (Gabber–Ramero Lemma 2.3.17(i)). This is the almost analogue of
-`Module.finitePresentation_of_ker`. -/
+/-- If $`0 \to M \to N \to P \to 0` is exact with {lean}`M` and {lean}`P` almost finitely presented,
+then {lean}`N` is almost finitely presented (Gabber–Ramero Lemma 2.3.17(i)). This is the almost
+analogue of {name}`Module.finitePresentation_of_ker`. -/
 theorem AlmostFP.extension (h₁ : S.AlmostFP M) (h₃ : S.AlmostFP P) (hf : Function.Injective f)
     (hfg : Function.Exact f g) (hg : Function.Surjective g) : S.AlmostFP N := by
   have hN : S.AlmostFG N := h₁.almostFG.extension h₃.almostFG hfg hg

@@ -15,83 +15,99 @@ import TauCeti.RingTheory.Huber.OpenIdeal
 import TauCeti.RingTheory.Valuation.Continuous.TopologicallyNilpotent
 import TauCeti.RingTheory.Valuation.ExtendToLocalization
 import TauCeti.Topology.Algebra.Ring.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rational fractions of affinoid algebras
 
-Let `A` be a normed algebra, `g ∈ A` and `f = (f₁, …, fₘ)` a family in `A`. The rational fraction
-algebra is
+Let $`A` be a normed algebra, $`g \in A` and $`f = (f_1, \ldots, f_m)` a family in $`A`. The
+rational fraction algebra is
 
-`A⟨f/g⟩ = A⟨X₁, …, Xₘ⟩ ⧸ (g Xᵢ - fᵢ)`,
+$`A\langle f/g\rangle = A\langle X_1, \ldots, X_m\rangle / (g X_i - f_i)`,
 
 the quotient of the Gauss-normed algebra of unit-radius restricted series by the ideal
-`TauCeti.rationalIdeal g f`. The class of `Xᵢ` is the ratio `fᵢ/g`. When `g, f₁, …, fₘ` generate
-the unit ideal, `A⟨f/g⟩` is the coordinate ring of the rational domain
-`{x ∈ Sp A : |fᵢ(x)| ≤ |g(x)|}`; this file develops the algebra only.
+{name}`TauCeti.rationalIdeal` of $`g` and $`f`. The class of $`X_i` is the ratio $`f_i/g`. When
+$`g, f_1, \ldots, f_m` generate the unit ideal, $`A\langle f/g\rangle` is the coordinate ring of the
+rational domain $`\{x \in \operatorname{Sp} A : |f_i(x)| \le |g(x)|\}`; this file develops the
+algebra only.
 
-When `A` is affinoid, so is `A⟨f/g⟩`. If `g, f₁, …, fₘ` generate the unit ideal of `A`, then `g`
-becomes a unit in `A⟨f/g⟩`, each ratio `fᵢ/g` is power-bounded for the quotient topology, and
-`A⟨f/g⟩` has the universal property of the rational localisation among completely normed
-affinoid algebras: `K`-algebra maps `A⟨f/g⟩ → B` correspond to `K`-algebra maps `φ : A → B` for
-which `φ g` is a unit and every `φ fᵢ / φ g` is power-bounded. No continuity is assumed, since
-algebra maps between affinoid algebras are automatically continuous; the extension is continuous
-for the quotient topology of `A⟨f/g⟩`.
+When $`A` is affinoid, so is $`A\langle f/g\rangle`. If $`g, f_1, \ldots, f_m` generate the unit
+ideal of $`A`, then $`g` becomes a unit in $`A\langle f/g\rangle`, each ratio $`f_i/g` is
+power-bounded for the quotient topology, and $`A\langle f/g\rangle` has the universal property of
+the rational localisation among completely normed affinoid algebras: $`K`-algebra maps
+$`A\langle f/g\rangle \to B` correspond to $`K`-algebra maps $`\varphi : A \to B` for which
+$`\varphi g` is a unit and every $`\varphi f_i / \varphi g` is power-bounded. No continuity is
+assumed, since algebra maps between affinoid algebras are automatically continuous; the extension is
+continuous for the quotient topology of $`A\langle f/g\rangle`.
 
-Under the same hypothesis `A⟨f/g⟩` is the Huber rational localisation `A⟨T/g⟩` for the numerators
-`T = {g, f₁, …, fₘ}`, the completion of `A[1/g]` for its Huber topology: the two are isomorphic as
-topological rings, compatibly with the structure maps from `A` and the ratios `fᵢ/g`. In
-particular the image of `A[1/g]` is dense in `A⟨f/g⟩`. This is the comparison through which
-results on adic rational localisations apply to rational fraction algebras.
+Under the same hypothesis $`A\langle f/g\rangle` is the Huber rational localisation
+$`A\langle T/g\rangle` for the numerators $`T = \{g, f_1, \ldots, f_m\}`, the completion of
+$`A[1/g]` for its Huber topology: the two are isomorphic as topological rings, compatibly with the
+structure maps from $`A` and the ratios $`f_i/g`. In particular the image of $`A[1/g]` is dense in
+$`A\langle f/g\rangle`. This is the comparison through which results on adic rational localisations
+apply to rational fraction algebras.
 
-Without the unit-ideal hypothesis the denominator need not become invertible: for `g = 0` and
-`f = 0` the ideal is zero, and `A⟨0/0⟩ = A⟨X⟩`
-(`TauCeti.RationalFraction.not_isUnit_algebraMap_zero`).
-Weierstrass fractions `A⟨f⟩` are the case `g = 1`.
+Without the unit-ideal hypothesis the denominator need not become invertible: for $`g = 0` and
+$`f = 0` the ideal is zero, and $`A\langle0/0\rangle = A\langle X\rangle`
+({forward}`TauCeti.RationalFraction.not_isUnit_algebraMap_zero`).
+Weierstrass fractions $`A\langle f\rangle` are the case $`g = 1`.
 
-A continuous valuation `v` on `A` with `v(g) ≠ 0` and `v(fᵢ) ≤ v(g)` for every `i` makes `A⟨f/g⟩`
-nonzero, with no unit-ideal hypothesis. The proof is by contradiction. If `A⟨f/g⟩ = 0`, then
-`1 = ∑ᵢ hᵢ (g Xᵢ - fᵢ)` for restricted series `hᵢ`. Approximating the `hᵢ` by polynomials `pᵢ` in
-the Gauss norm gives a polynomial `P = 1 - ∑ᵢ pᵢ (g Xᵢ - fᵢ)` all of whose coefficients have norm
-less than one. Extend `v` to the localization `A[1/g]` and evaluate `P` at `Xᵢ = fᵢ/g`. The
-relations vanish there, so `P` evaluates to `1`. But each coefficient of `P` is topologically
-nilpotent, so has value less than one under the continuous valuation `v`, while each `fᵢ/g` has
-value at most one. The ultrametric inequality then bounds the value of `P(f/g)` strictly below
-one.
+A continuous valuation $`v` on $`A` with $`v(g) \ne 0` and $`v(f_i) \le v(g)` for every $`i` makes
+$`A\langle f/g\rangle` nonzero, with no unit-ideal hypothesis. The proof is by contradiction. If
+$`A\langle f/g\rangle = 0`, then $`1 = \sum_i h_i (g X_i - f_i)` for restricted series $`h_i`.
+Approximating the $`h_i` by polynomials $`p_i` in the Gauss norm gives a polynomial
+$`P = 1 - \sum_i p_i (g X_i - f_i)` all of whose coefficients have norm less than one. Extend $`v`
+to the localization $`A[1/g]` and evaluate $`P` at $`X_i = f_i/g`. The relations vanish there, so
+$`P` evaluates to $`1`. But each coefficient of $`P` is topologically nilpotent, so has value less
+than one under the continuous valuation $`v`, while each $`f_i/g` has value at most one. The
+ultrametric inequality then bounds the value of $`P(f/g)` strictly below one.
 
 ## Main definitions
 
-* `TauCeti.rationalIdeal g f`: the ideal of `A⟨X₁, …, Xₘ⟩` generated by the `g Xᵢ - fᵢ`.
-* `TauCeti.RationalFraction g f`: the rational fraction algebra `A⟨f/g⟩`.
-* `TauCeti.RationalFraction.ratio g f i`: the class of `Xᵢ`, written `fᵢ/g`.
-* `TauCeti.RationalFraction.lift`: the `K`-algebra map `A⟨f/g⟩ → B` extending `φ : A → B` and
-  sending `fᵢ/g` to a power-bounded `bᵢ` with `φ g * bᵢ = φ fᵢ`.
-* `TauCeti.RationalFraction.completionLocEquiv`: the isomorphism `A⟨f/g⟩ ≃ A⟨T/g⟩` with the Huber
-  rational localisation.
+* {name}`TauCeti.rationalIdeal` of $`g` and $`f`: the ideal of $`A\langle X_1, \ldots, X_m\rangle`
+  generated by the $`g X_i - f_i`.
+* {name}`TauCeti.RationalFraction` of $`g` and $`f`: the rational fraction algebra
+  $`A\langle f/g\rangle`.
+* {name}`TauCeti.RationalFraction.ratio` of $`g`, $`f` and $`i`: the class of $`X_i`, written
+  $`f_i/g`.
+* {forward}`TauCeti.RationalFraction.lift`: the $`K`-algebra map $`A\langle f/g\rangle \to B`
+  extending $`\varphi : A \to B` and sending $`f_i/g` to a power-bounded $`b_i` with
+  $`\varphi(g) \cdot b_i = \varphi(f_i)`.
+* {forward}`TauCeti.RationalFraction.completionLocEquiv`: the isomorphism
+  $`A\langle f/g\rangle \simeq A\langle T/g\rangle` with the Huber rational localisation.
 
 ## Main results
 
-* `TauCeti.RationalFraction.isAffinoidAlgebra`: `A⟨f/g⟩` is affinoid when `A` is.
-* `TauCeti.RationalFraction.algebraMap_mul_ratio`: `g · (fᵢ/g) = fᵢ` in `A⟨f/g⟩`.
-* `TauCeti.RationalFraction.isUnit_algebraMap`: `g` is a unit of `A⟨f/g⟩` when
-  `(g, f₁, …, fₘ) = A`.
-* `TauCeti.RationalFraction.isPowerBounded_ratio`: each `fᵢ/g` is power-bounded.
-* `TauCeti.RationalFraction.awayLift_divBy`: the map `A[1/g] → A⟨f/g⟩` sends `fᵢ/g` to `fᵢ/g`.
-* `TauCeti.RationalFraction.continuous_lift`: the extension is continuous.
-* `TauCeti.RationalFraction.algHom_ext`: maps out of `A⟨f/g⟩` are determined on `A`.
-* `TauCeti.RationalFraction.existsUnique_algHom`: the universal property.
-* `TauCeti.RationalFraction.continuous_completionLocEquiv` and
-  `TauCeti.RationalFraction.continuous_completionLocEquiv_symm`: the comparison with the Huber
-  rational localisation is a homeomorphism.
-* `TauCeti.RationalFraction.denseRange_awayLift`: `A[1/g]` is dense in `A⟨f/g⟩`.
-* `TauCeti.RationalFraction.nontrivial_of_isContinuous`: a continuous valuation with
-  `v(fᵢ) ≤ v(g) ≠ 0` makes `A⟨f/g⟩` nonzero.
+* {forward}`TauCeti.RationalFraction.isAffinoidAlgebra`: $`A\langle f/g\rangle` is affinoid when
+  $`A` is.
+* {forward}`TauCeti.RationalFraction.algebraMap_mul_ratio`: $`g \cdot (f_i/g) = f_i` in
+  $`A\langle f/g\rangle`.
+* {forward}`TauCeti.RationalFraction.isUnit_algebraMap`: $`g` is a unit of $`A\langle f/g\rangle`
+  when $`(g, f_1, \ldots, f_m) = A`.
+* {forward}`TauCeti.RationalFraction.isPowerBounded_ratio`: each $`f_i/g` is power-bounded.
+* {forward}`TauCeti.RationalFraction.awayLift_divBy`: the map $`A[1/g] \to A\langle f/g\rangle`
+  sends $`f_i/g` to $`f_i/g`.
+* {forward}`TauCeti.RationalFraction.continuous_lift`: the extension is continuous.
+* {forward}`TauCeti.RationalFraction.algHom_ext`: maps out of $`A\langle f/g\rangle` are determined
+  on $`A`.
+* {forward}`TauCeti.RationalFraction.existsUnique_algHom`: the universal property.
+* {forward}`TauCeti.RationalFraction.continuous_completionLocEquiv` and
+  {forward}`TauCeti.RationalFraction.continuous_completionLocEquiv_symm`: the comparison with the
+  Huber rational localisation is a homeomorphism.
+* {forward}`TauCeti.RationalFraction.denseRange_awayLift`: $`A[1/g]` is dense in
+  $`A\langle f/g\rangle`.
+* {forward}`TauCeti.RationalFraction.nontrivial_of_isContinuous`: a continuous valuation with
+  $`v(f_i) \le v(g) \ne 0` makes $`A\langle f/g\rangle` nonzero.
 
 ## References
 
-* [Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*][bosch-guntzer-remmert], §§6.1.4 and
+* {cite "bosch-guntzer-remmert"}[Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_], §§6.1.4 and
   7.2.2.
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic], Proposition and Definition 5.51 and Example 6.38.
-* R. Huber, *Continuous valuations*, Math. Z. 212 (1993), §4.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_], Proposition and Definition 5.51 and Example
+  6.38.
+* R. Huber, _Continuous valuations_, Math. Z. 212 (1993), §4.
 -/
 
 public section
@@ -103,16 +119,16 @@ open _root_.MvPowerSeries TauCeti.MvPowerSeries TauCeti.Huber TauCeti.Huber.Pair
 
 variable {A : Type*} [NormedCommRing A] [IsUltrametricDist A] {m : ℕ}
 
-/-- The ideal of `A⟨X₁, …, Xₘ⟩` generated by the elements `g Xᵢ - fᵢ`, whose quotient is the
-rational fraction algebra `A⟨f/g⟩`. It is the Huber relation ideal
-`TauCeti.Huber.rationalRelationIdeal f g` carried to the Gauss-normed algebra by
-`TauCeti.Huber.restrictedMvPowerSeriesGaussEquiv`. -/
+/-- The ideal of $`A\langle X_1, \ldots, X_m\rangle` generated by the elements $`g X_i - f_i`, whose
+quotient is the rational fraction algebra $`A\langle f/g\rangle`. It is the Huber relation ideal
+{lean}`TauCeti.Huber.rationalRelationIdeal f g` carried to the Gauss-normed algebra by
+{name}`TauCeti.Huber.restrictedMvPowerSeriesGaussEquiv`. -/
 noncomputable def rationalIdeal (g : A) (f : Fin m → A) :
     Ideal (IsRestricted.subring (R := A) (fun _ : Fin m ↦ 1)) :=
   (rationalRelationIdeal f g).map
     (restrictedMvPowerSeriesGaussEquiv (n := m) (R := A) : _ →+* _)
 
-/-- `rationalIdeal g f` is the ideal spanned by the `g Xᵢ - fᵢ`. -/
+/-- {lean}`rationalIdeal g f` is the ideal spanned by the $`g X_i - f_i`. -/
 theorem rationalIdeal_eq_span (g : A) (f : Fin m → A) :
     rationalIdeal g f = Ideal.span (Set.range fun i ↦
       algebraMap A _ g * ⟨X i, isRestricted_X _ i⟩ - algebraMap A _ (f i)) := by
@@ -121,26 +137,27 @@ theorem rationalIdeal_eq_span (g : A) (f : Fin m → A) :
   refine le_antisymm (Ideal.span_le.2 ?_) (Ideal.span_le.2 ?_) <;> rintro _ ⟨i, rfl⟩ <;>
     rw [SetLike.mem_coe, ← Ideal.neg_mem_iff] <;> refine Ideal.subset_span ⟨i, ?_⟩ <;> simp
 
-/-- **The rational fraction algebra** `A⟨f/g⟩ = A⟨X₁, …, Xₘ⟩ ⧸ (g Xᵢ - fᵢ)`. It carries the
-quotient ring, algebra and topology structures of `Ideal.Quotient`. -/
+/-- *The rational fraction algebra*
+$`A\langle f/g\rangle = A\langle X_1, \ldots, X_m\rangle / (g X_i - f_i)`. It carries the quotient
+ring, algebra and topology structures of the ideal quotient. -/
 noncomputable abbrev RationalFraction (g : A) (f : Fin m → A) :=
   IsRestricted.subring (R := A) (fun _ : Fin m ↦ 1) ⧸ rationalIdeal g f
 
 namespace RationalFraction
 
-/-- The ratio `fᵢ/g` in `A⟨f/g⟩`: the class of the variable `Xᵢ`. -/
+/-- The ratio $`f_i/g` in $`A\langle f/g\rangle`: the class of the variable $`X_i`. -/
 noncomputable def ratio (g : A) (f : Fin m → A) (i : Fin m) : RationalFraction g f :=
   Ideal.Quotient.mk _ ⟨X i, isRestricted_X _ i⟩
 
 variable {g : A} {f : Fin m → A}
 
-/-- The ratio `fᵢ/g` is the class of `Xᵢ`. -/
+/-- The ratio $`f_i/g` is the class of $`X_i`. -/
 @[simp]
 theorem mk_X (i : Fin m) :
     Ideal.Quotient.mk (rationalIdeal g f) ⟨X i, isRestricted_X _ i⟩ = ratio g f i := (rfl)
 
-/-- The Huber presentation `A⟨X₁, …, Xₘ⟩ ⧸ (fᵢ - g Xᵢ)` of `A⟨f/g⟩`, induced by the Gauss
-comparison. -/
+/-- The Huber presentation $`A\langle X_1, \ldots, X_m\rangle / (f_i - g X_i)` of
+$`A\langle f/g\rangle`, induced by the Gauss comparison. -/
 private noncomputable def huberEquiv (g : A) (f : Fin m → A) :
     _ ⧸ rationalRelationIdeal f g ≃+* RationalFraction g f :=
   Ideal.quotientEquiv _ _ restrictedMvPowerSeriesGaussEquiv rfl
@@ -167,22 +184,22 @@ private theorem continuous_huberEquiv_symm : Continuous (huberEquiv g f).symm :=
   continuous_coinduced_dom.mpr <|
     continuous_quot_mk.comp continuous_restrictedMvPowerSeriesGaussEquiv_symm
 
-/-- **`g · (fᵢ/g) = fᵢ`** in the rational fraction algebra. -/
+/-- *$`g \cdot (f_i/g) = f_i`* in the rational fraction algebra. -/
 @[simp]
 theorem algebraMap_mul_ratio (i : Fin m) :
     algebraMap A (RationalFraction g f) g * ratio g f i = algebraMap A _ (f i) := by
   rw [← huberEquiv_weightedC, ← huberEquiv_weightedC, ← huberEquiv_weightedX, ← map_mul,
     rationalRelationIdeal_quotientMk_weightedC_mul_weightedX]
 
-/-- **The denominator becomes a unit.** If `g, f₁, …, fₘ` generate the unit ideal of `A`, then `g`
-is a unit of `A⟨f/g⟩`. -/
+/-- *The denominator becomes a unit.* If $`g, f_1, \ldots, f_m` generate the unit ideal of
+{lean}`A`, then {lean}`g` is a unit of $`A\langle f/g\rangle`. -/
 theorem isUnit_algebraMap (h : Ideal.span (insert g (Set.range f)) = ⊤) :
     IsUnit (algebraMap A (RationalFraction g f) g) :=
   huberEquiv_weightedC (f := f) g ▸
     (isUnit_rationalRelationIdeal_quotientMk_weightedC h).map (huberEquiv g f)
 
-/-- If `g, f₁, …, fₘ` generate the unit ideal of `A`, then `fᵢ/g` is `fᵢ` times the inverse of
-`g` in `A⟨f/g⟩`. -/
+/-- If $`g, f_1, \ldots, f_m` generate the unit ideal of {lean}`A`, then $`f_i/g` is $`f_i` times
+the inverse of {lean}`g` in $`A\langle f/g\rangle`. -/
 theorem ratio_eq_algebraMap_mul_inverse (h : Ideal.span (insert g (Set.range f)) = ⊤)
     (i : Fin m) :
     ratio g f i = algebraMap A _ (f i) * Ring.inverse (algebraMap A (RationalFraction g f) g) := by
@@ -190,8 +207,9 @@ theorem ratio_eq_algebraMap_mul_inverse (h : Ideal.span (insert g (Set.range f))
     Ring.inverse_mul_cancel (algebraMap A (RationalFraction g f) g) (isUnit_algebraMap h),
     one_mul]
 
-/-- If `g, f₁, …, fₘ` generate the unit ideal of `A`, the map `A[1/g] → A⟨f/g⟩` induced by the unit
-`g` sends the fraction `fᵢ/g` to the ratio `fᵢ/g`. -/
+/-- If $`g, f_1, \ldots, f_m` generate the unit ideal of {lean}`A`, the map
+$`A[1/g] \to A\langle f/g\rangle` induced by the unit {lean}`g` sends the fraction $`f_i/g` to the
+ratio $`f_i/g`. -/
 @[simp]
 theorem awayLift_divBy (S : Type*) [CommRing S] [Algebra A S] [IsLocalization.Away g S]
     (h : Ideal.span (insert g (Set.range f)) = ⊤) (i : Fin m) :
@@ -200,9 +218,9 @@ theorem awayLift_divBy (S : Type*) [CommRing S] [Algebra A S] [IsLocalization.Aw
     rw [algebraMap_mul_ratio, ← IsLocalization.Away.lift_eq g (isUnit_algebraMap h) (S := S),
       ← map_mul, algebraMap_mul_divBy, IsLocalization.Away.lift_eq]
 
-/-- Without the unit-ideal hypothesis the denominator need not become a unit: for `g = 0` and
-`f = 0` the ideal `rationalIdeal 0 0` is zero, and `0` is not a unit of the nonzero algebra
-`A⟨0/0⟩ = A⟨X₁, …, Xₘ⟩`. -/
+/-- Without the unit-ideal hypothesis the denominator need not become a unit: for $`g = 0` and
+$`f = 0` the ideal {lean}`rationalIdeal (0 : A) (0 : Fin m → A)` is zero, and $`0` is not a unit of
+the nonzero algebra $`A\langle0/0\rangle = A\langle X_1, \ldots, X_m\rangle`. -/
 theorem not_isUnit_algebraMap_zero [Nontrivial A] :
     ¬IsUnit (algebraMap A (RationalFraction (0 : A) (0 : Fin m → A)) 0) := by
   have h : rationalIdeal (0 : A) (0 : Fin m → A) = ⊥ := by
@@ -211,7 +229,7 @@ theorem not_isUnit_algebraMap_zero [Nontrivial A] :
     Ideal.Quotient.nontrivial_iff.mpr (h ▸ bot_ne_top)
   simp
 
-/-- Each ratio `fᵢ/g` is power-bounded for the quotient topology of `A⟨f/g⟩`. -/
+/-- Each ratio $`f_i/g` is power-bounded for the quotient topology of $`A\langle f/g\rangle`. -/
 theorem isPowerBounded_ratio (i : Fin m) : IsPowerBounded (ratio g f i) := by
   -- Each ratio is the quotient image of a power-bounded variable.
   have hX := isPowerBounded_X (R := A) i
@@ -223,8 +241,8 @@ variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [Complete
   [NormedAlgebra K A] [CompleteSpace A] (hA : IsAffinoidAlgebra K A)
 
 include hA in
-/-- **Rational fractions of an affinoid algebra are affinoid**, being quotients of the affinoid
-algebra `A⟨X₁, …, Xₘ⟩`. -/
+/-- *Rational fractions of an affinoid algebra are affinoid*, being quotients of the affinoid
+algebra $`A\langle X_1, \ldots, X_m\rangle`. -/
 theorem isAffinoidAlgebra (g : A) (f : Fin m → A) :
     IsAffinoidAlgebra K (RationalFraction g f) :=
   (hA.isRestricted_subring (τ := Fin m)).quotient _
@@ -232,9 +250,9 @@ theorem isAffinoidAlgebra (g : A) (f : Fin m → A) :
 variable {B : Type*} [NormedCommRing B] [NormedAlgebra K B] [IsUltrametricDist B]
   [CompleteSpace B] (hB : IsAffinoidAlgebra K B)
 
-/-- **The extension of `φ : A → B` to `A⟨f/g⟩` sending `fᵢ/g` to `bᵢ`**, for affinoid algebras
-`A` and `B` with complete ultrametric algebra norms and power-bounded `b₁, …, bₘ ∈ B` satisfying
-`φ g * bᵢ = φ fᵢ`. -/
+/-- *The extension of $`\varphi : A \to B` to $`A\langle f/g\rangle` sending $`f_i/g` to $`b_i`*,
+for affinoid algebras {lean}`A` and {lean}`B` with complete ultrametric algebra norms and
+power-bounded $`b_1, \ldots, b_m \in B` satisfying $`\varphi(g) \cdot b_i = \varphi(f_i)`. -/
 noncomputable def lift (φ : A →ₐ[K] B) {b : Fin m → B} (hb : ∀ i, IsPowerBounded (b i))
     (hφ : ∀ i, φ g * b i = φ (f i)) : RationalFraction g f →ₐ[K] B :=
   -- Descend restrictedLift to the quotient: it kills every relation g Xᵢ - fᵢ.
@@ -244,26 +262,27 @@ noncomputable def lift (φ : A →ₐ[K] B) {b : Fin m → B} (hb : ∀ i, IsPow
 variable (φ : A →ₐ[K] B) {b : Fin m → B} (hb : ∀ i, IsPowerBounded (b i))
   (hφ : ∀ i, φ g * b i = φ (f i))
 
-/-- `lift` extends `φ` on `A`. -/
+/-- {name}`lift` extends {lean}`φ` on {lean}`A`. -/
 @[simp]
 theorem lift_algebraMap (a : A) :
     lift hA hB φ hb hφ (algebraMap A (RationalFraction g f) a) = φ a := by
   rw [← Ideal.Quotient.mk_algebraMap]
   exact IsAffinoidAlgebra.restrictedLift_algebraMap hA hB φ hb a
 
-/-- `lift` sends each ratio `fᵢ/g` to `bᵢ`. -/
+/-- {name}`lift` sends each ratio $`f_i/g` to $`b_i`. -/
 @[simp]
 theorem lift_ratio (i : Fin m) : lift hA hB φ hb hφ (ratio g f i) = b i :=
   IsAffinoidAlgebra.restrictedLift_X hA hB φ hb i
 
-/-- `lift` is continuous for the quotient topology of `A⟨f/g⟩`. -/
+/-- {name}`lift` is continuous for the quotient topology of $`A\langle f/g\rangle`. -/
 theorem continuous_lift : Continuous (lift hA hB φ hb hφ) :=
   have := (hA.isRestricted_subring (τ := Fin m)).isNoetherianRing
   Ideal.Quotient.continuous_lift _ (hB.continuous_algHom (hA.restrictedLift hB φ hb)) _
 
 include hA hB in
-/-- **`K`-algebra maps out of `A⟨f/g⟩` are determined on `A`** when `g, f₁, …, fₘ` generate the
-unit ideal: the image of `fᵢ/g` is then forced to be `φ fᵢ · (φ g)⁻¹`. No continuity is assumed. -/
+/-- *{lean}`K`-algebra maps out of $`A\langle f/g\rangle` are determined on {lean}`A`* when
+$`g, f_1, \ldots, f_m` generate the unit ideal: the image of $`f_i/g` is then forced to be
+$`\varphi f_i \cdot (\varphi g)^{-1}`. No continuity is assumed. -/
 theorem algHom_ext (h : Ideal.span (insert g (Set.range f)) = ⊤)
     {ψ₁ ψ₂ : RationalFraction g f →ₐ[K] B}
     (hC : ∀ a, ψ₁ (algebraMap A _ a) = ψ₂ (algebraMap A _ a)) : ψ₁ = ψ₂ := by
@@ -278,8 +297,8 @@ theorem algHom_ext (h : Ideal.span (insert g (Set.range f)) = ⊤)
     exact hu.mul_left_cancel ((hC g).symm ▸ h₁)
 
 include hA hB in
-/-- The image of a ratio `fᵢ/g` under any `K`-algebra map `A⟨f/g⟩ → B` into a completely normed
-affinoid algebra is power-bounded. No continuity is assumed. -/
+/-- The image of a ratio $`f_i/g` under any {lean}`K`-algebra map $`A\langle f/g\rangle \to B` into
+a completely normed affinoid algebra is power-bounded. No continuity is assumed. -/
 theorem isPowerBounded_map_ratio (ψ : RationalFraction g f →ₐ[K] B) (i : Fin m) :
     IsPowerBounded (ψ (ratio g f i)) := by
   have := (hA.isRestricted_subring (τ := Fin m)).isNoetherianRing
@@ -291,10 +310,11 @@ theorem isPowerBounded_map_ratio (ψ : RationalFraction g f →ₐ[K] B) (i : Fi
   exact IsPowerBounded.map_of_isTateRing (f := (ψ' : _ →+* B)) hX hψ'
 
 include hA hB in
-/-- **The universal property of the rational fraction algebra.** Let `A` and `B` be affinoid
-algebras with complete ultrametric algebra norms, and let `g, f₁, …, fₘ` generate the unit ideal of
-`A`. A `K`-algebra map `φ : A → B` extends to a `K`-algebra map `A⟨f/g⟩ → B` if and only if `φ g`
-is a unit and every `φ fᵢ · (φ g)⁻¹` is power-bounded, and the extension is then unique. -/
+/-- *The universal property of the rational fraction algebra.* Let {lean}`A` and {lean}`B` be
+affinoid algebras with complete ultrametric algebra norms, and let $`g, f_1, \ldots, f_m` generate
+the unit ideal of {lean}`A`. A {lean}`K`-algebra map $`\varphi : A \to B` extends to a
+{lean}`K`-algebra map $`A\langle f/g\rangle \to B` if and only if {lean}`φ g` is a unit and every
+$`\varphi f_i \cdot (\varphi g)^{-1}` is power-bounded, and the extension is then unique. -/
 theorem existsUnique_algHom (h : Ideal.span (insert g (Set.range f)) = ⊤) (φ : A →ₐ[K] B) :
     (∃! ψ : RationalFraction g f →ₐ[K] B, ∀ a, ψ (algebraMap A _ a) = φ a) ↔
       IsUnit (φ g) ∧ ∀ i, IsPowerBounded (φ (f i) * Ring.inverse (φ g)) := by
@@ -328,18 +348,21 @@ private theorem isClosed_rationalRelationIdeal :
   (rationalRelationIdeal f g).isClosed_weightedRestrictedSubring_one_weight
 
 include hA h in
-/-- **`A⟨f/g⟩` is the Huber rational localisation `A⟨T/g⟩`** for the numerators
-`T = {g, f₁, …, fₘ}` ([Wedhorn, *Adic Spaces*][wedhorn_adic], Example 6.38): when `g, f₁, …, fₘ`
-generate the unit ideal of the affinoid algebra `A`, the rational fraction algebra is isomorphic to
-the completion of the localisation `S = A[1/g]` for its Huber topology. The isomorphism is the
-structure map on `A` (`completionLocEquiv_algebraMap`), sends `fᵢ/g` to the fraction `fᵢ/g` of `S`
-(`completionLocEquiv_ratio`; the inverse forms are `completionLocEquiv_symm_toCompletionLoc`,
-`completionLocEquiv_symm_coe_divBy` and `completionLocEquiv_symm_coe`), and is a homeomorphism
-(`continuous_completionLocEquiv` and `continuous_completionLocEquiv_symm`).
+/-- *$`A\langle f/g\rangle` is the Huber rational localisation $`A\langle T/g\rangle`* for the
+numerators $`T = \{g, f_1, \ldots, f_m\}` ({cite "wedhorn_adic"}[Wedhorn, _Adic Spaces_], Example
+6.38): when $`g, f_1, \ldots, f_m` generate the unit ideal of the affinoid algebra {lean}`A`, the
+rational fraction algebra is isomorphic to the completion of the localisation $`S = A[1/g]` for its
+Huber topology. The isomorphism is the structure map on {lean}`A`
+({forward}`completionLocEquiv_algebraMap`), sends $`f_i/g` to the fraction $`f_i/g` of {lean}`S`
+({forward}`completionLocEquiv_ratio`; the inverse forms are
+{forward}`completionLocEquiv_symm_toCompletionLoc`, {forward}`completionLocEquiv_symm_coe_divBy` and
+{forward}`completionLocEquiv_symm_coe`), and is a homeomorphism
+({forward}`continuous_completionLocEquiv` and {forward}`continuous_completionLocEquiv_symm`).
 
-The standing hypothesis `hden` of the Huber construction always holds here, by
-`TauCeti.Huber.PairOfDefinition.hasDenominatorPower_of_isOpen_span`, because the numerators span
-the unit ideal; it is an argument because the topology of `A[1/g]` is stated in terms of it. -/
+The standing hypothesis {lean}`hden` of the Huber construction always holds here, by
+{name}`TauCeti.Huber.PairOfDefinition.hasDenominatorPower_of_isOpen_span`, because the numerators
+span the unit ideal; it is an argument because the topology of $`A[1/g]` is stated in terms of it.
+-/
 noncomputable def completionLocEquiv :
     letI := locUniformSpace P (insert g (Set.range f)) g S hden
     letI := isUniformAddGroup_locUniformSpace P (insert g (Set.range f)) g S hden
@@ -353,7 +376,7 @@ noncomputable def completionLocEquiv :
     (fun i ↦ Set.mem_insert_of_mem _ ⟨i, rfl⟩) (fun _ ↦ Set.mem_insert_iff.mp)
     (by rwa [Set.insert_idem]) (isClosed_rationalRelationIdeal hA)
 
-/-- `completionLocEquiv` is the structure map on `A`. -/
+/-- {name}`completionLocEquiv` is the structure map on {lean}`A`. -/
 @[simp]
 theorem completionLocEquiv_algebraMap (a : A) :
     letI := locUniformSpace P (insert g (Set.range f)) g S hden
@@ -365,7 +388,8 @@ theorem completionLocEquiv_algebraMap (a : A) :
   rw [completionLocEquiv, RingEquiv.trans_apply, ← huberEquiv_weightedC,
     RingEquiv.symm_apply_apply, rationalQuotientRingEquiv_quotientMk_weightedC]
 
-/-- `completionLocEquiv` sends the ratio `fᵢ/g` of `A⟨f/g⟩` to the fraction `fᵢ/g` of `A[1/g]`. -/
+/-- {name}`completionLocEquiv` sends the ratio $`f_i/g` of $`A\langle f/g\rangle` to the fraction
+$`f_i/g` of $`A[1/g]`. -/
 @[simp]
 theorem completionLocEquiv_ratio (i : Fin m) :
     letI := locUniformSpace P (insert g (Set.range f)) g S hden
@@ -377,7 +401,7 @@ theorem completionLocEquiv_ratio (i : Fin m) :
   rw [completionLocEquiv, RingEquiv.trans_apply, ← huberEquiv_weightedX,
     RingEquiv.symm_apply_apply, rationalQuotientRingEquiv_quotientMk_weightedX]
 
-/-- `completionLocEquiv` is continuous. -/
+/-- {name}`completionLocEquiv` is continuous. -/
 theorem continuous_completionLocEquiv :
     letI := locUniformSpace P (insert g (Set.range f)) g S hden
     letI := isUniformAddGroup_locUniformSpace P (insert g (Set.range f)) g S hden
@@ -386,7 +410,7 @@ theorem continuous_completionLocEquiv :
   have := IsTateRing.of_normedAlgebra K A
   (continuous_rationalQuotientRingEquiv ..).comp continuous_huberEquiv_symm
 
-/-- The inverse of `completionLocEquiv` is continuous. -/
+/-- The inverse of {name}`completionLocEquiv` is continuous. -/
 theorem continuous_completionLocEquiv_symm :
     letI := locUniformSpace P (insert g (Set.range f)) g S hden
     letI := isUniformAddGroup_locUniformSpace P (insert g (Set.range f)) g S hden
@@ -395,8 +419,9 @@ theorem continuous_completionLocEquiv_symm :
   have := IsTateRing.of_normedAlgebra K A
   continuous_huberEquiv.comp (continuous_rationalQuotientRingEquiv_symm ..)
 
-/-- On `A[1/g]`, `completionLocEquiv` inverts the map `A[1/g] → A⟨f/g⟩` induced by the unit `g`:
-it sends the image of `x` to the image of `x` in the completion. -/
+/-- On $`A[1/g]`, {name}`completionLocEquiv` inverts the map $`A[1/g] \to A\langle f/g\rangle`
+induced by the unit {lean}`g`: it sends the image of {lean}`x` to the image of {lean}`x` in the
+completion. -/
 @[simp]
 theorem completionLocEquiv_awayLift (x : S) :
     letI := locUniformSpace P (insert g (Set.range f)) g S hden
@@ -414,9 +439,10 @@ theorem completionLocEquiv_awayLift (x : S) :
     IsLocalization.ringHom_ext (Submonoid.powers g) <| RingHom.ext fun a ↦ by simp
   exact DFunLike.congr_fun hext x
 
-/-- The inverse of `completionLocEquiv` sends the image of `a` in `A⟨T/g⟩` to the image of `a` in
-`A⟨f/g⟩`. Use it with `rw`: `simp` first rewrites `toCompletionLoc` by `toCompletionLoc_apply`, so
-the left-hand side is not in simp normal form. -/
+/-- The inverse of {name}`completionLocEquiv` sends the image of {lean}`a` in $`A\langle T/g\rangle`
+to the image of {lean}`a` in $`A\langle f/g\rangle`. Use it with {tactic}`rw`: {tactic}`simp` first
+rewrites {name}`toCompletionLoc` by {name}`toCompletionLoc_apply`, so the left-hand side is not in
+simp normal form. -/
 theorem completionLocEquiv_symm_toCompletionLoc (a : A) :
     letI := locUniformSpace P (insert g (Set.range f)) g S hden
     letI := isUniformAddGroup_locUniformSpace P (insert g (Set.range f)) g S hden
@@ -425,9 +451,9 @@ theorem completionLocEquiv_symm_toCompletionLoc (a : A) :
         (toCompletionLoc P (insert g (Set.range f)) g S hden a) = algebraMap A _ a :=
   (RingEquiv.symm_apply_eq _).2 (completionLocEquiv_algebraMap hA P S hden h a).symm
 
-/-- The inverse of `completionLocEquiv` sends the fraction `fᵢ/g` of `A[1/g]` to the ratio `fᵢ/g`
-of `A⟨f/g⟩`. Use it with `rw`: `simp` reaches the ratio through `completionLocEquiv_symm_coe` and
-`awayLift_divBy`. -/
+/-- The inverse of {name}`completionLocEquiv` sends the fraction $`f_i/g` of $`A[1/g]` to the ratio
+$`f_i/g` of $`A\langle f/g\rangle`. Use it with {tactic}`rw`: {tactic}`simp` reaches the ratio
+through {forward}`completionLocEquiv_symm_coe` and {name}`awayLift_divBy`. -/
 theorem completionLocEquiv_symm_coe_divBy (i : Fin m) :
     letI := locUniformSpace P (insert g (Set.range f)) g S hden
     letI := isUniformAddGroup_locUniformSpace P (insert g (Set.range f)) g S hden
@@ -436,8 +462,8 @@ theorem completionLocEquiv_symm_coe_divBy (i : Fin m) :
       ratio g f i :=
   (RingEquiv.symm_apply_eq _).2 (completionLocEquiv_ratio hA P S hden h i).symm
 
-/-- On `A[1/g]`, the inverse of `completionLocEquiv` is the map `A[1/g] → A⟨f/g⟩` induced by the
-unit `g`. -/
+/-- On $`A[1/g]`, the inverse of {name}`completionLocEquiv` is the map
+$`A[1/g] \to A\langle f/g\rangle` induced by the unit {lean}`g`. -/
 @[simp]
 theorem completionLocEquiv_symm_coe (x : S) :
     letI := locUniformSpace P (insert g (Set.range f)) g S hden
@@ -450,9 +476,9 @@ theorem completionLocEquiv_symm_coe (x : S) :
 end HuberLocalization
 
 include hA in
-/-- **`A[1/g]` is dense in `A⟨f/g⟩`.** When `g, f₁, …, fₘ` generate the unit ideal of the affinoid
-algebra `A`, the map from a localisation `S = A[1/g]` to `A⟨f/g⟩` induced by the unit `g` has dense
-range. -/
+/-- *$`A[1/g]` is dense in $`A\langle f/g\rangle`.* When $`g, f_1, \ldots, f_m` generate the unit
+ideal of the affinoid algebra {lean}`A`, the map from a localisation $`S = A[1/g]` to
+$`A\langle f/g\rangle` induced by the unit {lean}`g` has dense range. -/
 theorem denseRange_awayLift (S : Type*) [CommRing S] [Algebra A S] [IsLocalization.Away g S]
     (h : Ideal.span (insert g (Set.range f)) = ⊤) :
     DenseRange (IsLocalization.Away.lift g (isUnit_algebraMap h) : S → RationalFraction g f) := by
@@ -476,9 +502,9 @@ end Affinoid
 
 section Valuation
 
-/-- If `1` lies in the ideal of relations `(g Xᵢ - fᵢ)`, polynomials `pᵢ` make every coefficient of
-`1 - ∑ᵢ pᵢ (g Xᵢ - fᵢ)` have norm less than one: approximate the coefficients of a relation
-`1 = ∑ᵢ hᵢ (g Xᵢ - fᵢ)` by polynomials in the Gauss norm. -/
+/-- If $`1` lies in the ideal of relations $`(g X_i - f_i)`, polynomials $`p_i` make every
+coefficient of $`1 - \sum_i p_i (g X_i - f_i)` have norm less than one: approximate the coefficients
+of a relation $`1 = \sum_i h_i (g X_i - f_i)` by polynomials in the Gauss norm. -/
 private theorem exists_norm_coeff_lt_one (h : (1 : IsRestricted.subring (R := A)
       (fun _ : Fin m ↦ 1)) ∈ rationalIdeal g f) :
     ∃ p : Fin m → MvPolynomial (Fin m) A, ∀ t, ‖(1 - ∑ i,
@@ -504,9 +530,9 @@ private theorem exists_norm_coeff_lt_one (h : (1 : IsRestricted.subring (R := A)
   refine (norm_coeff_le_norm _ t).trans_lt ?_
   simpa [hmap] using hp
 
-/-- **A continuous valuation on the rational subset makes `A⟨f/g⟩` nonzero.** If a continuous
-valuation `v` on `A` satisfies `v(g) ≠ 0` and `v(fᵢ) ≤ v(g)` for every `i`, then the rational
-fraction algebra `A⟨f/g⟩` is nontrivial. -/
+/-- *A continuous valuation on the rational subset makes $`A\langle f/g\rangle` nonzero.* If a
+continuous valuation {lean}`v` on {lean}`A` satisfies $`v(g) \ne 0` and $`v(f_i) \le v(g)` for every
+$`i`, then the rational fraction algebra $`A\langle f/g\rangle` is nontrivial. -/
 theorem nontrivial_of_isContinuous {Γ₀ : Type*} [LinearOrderedCommGroupWithZero Γ₀]
     {v : Valuation A Γ₀} (hv : v.IsContinuous) (hg : v g ≠ 0) (hf : ∀ i, v (f i) ≤ v g) :
     Nontrivial (RationalFraction g f) := by

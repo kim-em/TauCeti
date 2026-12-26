@@ -8,72 +8,81 @@ module
 public import TauCeti.RepresentationTheory.Augmentation.Basic
 public import TauCeti.RepresentationTheory.Irreducible
 import TauCeti.RepresentationTheory.Induction.Permutation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The standard representation of the symmetric group
 
-The symmetric group on a finite type `α` acts on `k[α]` by permuting the standard basis. Its
-**standard representation** is the subrepresentation on which the coefficients sum to zero.
-For nonempty `α` over a commutative ring `k`, the quotient is the trivial representation on `k`,
-so the standard character is the permutation character minus `1`. When `|α|` is a unit in `k`,
-the sum of the basis spans a complementary invariant line.
+The symmetric group on a finite type $`\alpha` acts on $`k[\alpha]` by permuting the standard basis.
+Its *standard representation* is the subrepresentation on which the coefficients sum to zero. For
+nonempty $`\alpha` over a commutative ring $`k`, the quotient is the trivial representation on $`k`,
+so the standard character is the permutation character minus $`1`. When $`|\alpha|` is a unit in
+$`k`, the sum of the basis spans a complementary invariant line.
 
-Over a field, the standard representation has dimension `|α| - 1`. This file proves that it is
-irreducible whenever `|α| ≥ 2` and either `|α| = 2` or `|α|` is invertible in `k`.
+Over a field, the standard representation has dimension $`|\alpha| - 1`. This file proves that it is
+irreducible whenever $`|\alpha| \ge 2` and either $`|\alpha| = 2` or $`|\alpha|` is invertible in
+$`k`.
 
-The hypothesis `2 ≤ |α|` is needed: for `|α| ≤ 1` the standard representation is zero, and the zero
-representation is not irreducible.  Given `2 ≤ |α|`, the disjunction is sharp.  Invertibility of
-`|α|` cannot simply be dropped: as soon as `3 ≤ |α|` and `|α| = 0` in `k`, the sum of the standard
-basis itself has vanishing coefficient sum, so the invariant line lies *inside* the standard
-subrepresentation, and it is a proper subrepresentation because the standard one has dimension
-`|α| - 1 ≥ 2`, so the latter is reducible -- this is the first place the modular theory departs
-from the ordinary one, and it is excluded here rather than developed.  The remaining case is the
-first disjunct: for `|α| = 2` the standard subrepresentation is a line -- in characteristic `2` it
-*is* the invariant line -- and hence irreducible whatever the characteristic.
+The hypothesis $`2 \le |\alpha|` is needed: for $`|\alpha| \le 1` the standard representation is
+zero, and the zero representation is not irreducible. Given $`2 \le |\alpha|`, the disjunction is
+sharp. Invertibility of $`|\alpha|` cannot simply be dropped: as soon as $`3 \le |\alpha|` and
+$`|\alpha| = 0` in $`k`, the sum of the standard basis itself has vanishing coefficient sum, so the
+invariant line lies _inside_ the standard subrepresentation, and it is a proper subrepresentation
+because the standard one has dimension $`|\alpha| - 1 \ge 2`, so the latter is reducible -- this is
+the first place the modular theory departs from the ordinary one, and it is excluded here rather
+than developed. The remaining case is the first disjunct: for $`|\alpha| = 2` the standard
+subrepresentation is a line -- in characteristic $`2` it _is_ the invariant line -- and hence
+irreducible whatever the characteristic.
 
-The argument is elementary and uses only transpositions.  If `v` has vanishing coefficient sum and
-is nonzero and `|α| ≠ 0` in `k`, two of its coefficients differ, say at `x` and `y`; subtracting
-the transposition `(x y)` applied to `v` from `v` leaves exactly `(v x - v y) • (x - y)`. Thus any
-nonzero invariant subspace contains one difference `x - y` of basis vectors. Transposing `y` with an
-arbitrary `z` produces all the others, and those differences span.
+The argument is elementary and uses only transpositions. If $`v` has vanishing coefficient sum and
+is nonzero and $`|\alpha| \ne 0` in $`k`, two of its coefficients differ, say at $`x` and $`y`;
+subtracting the transposition $`(x\ y)` applied to $`v` from $`v` leaves exactly
+$`(v x - v y) \cdot (x - y)`. Thus any nonzero invariant subspace contains one difference $`x - y`
+of basis vectors. Transposing $`y` with an arbitrary $`z` produces all the others, and those
+differences span.
 
 ## Main definitions
 
-* `TauCeti.standardRepresentation`: the standard representation of `Equiv.Perm α` on the
-  augmentation subrepresentation of `k[α]`, with
-  `TauCeti.toRepresentation_augmentationSubrepresentation` naming it as the action that
-  subrepresentation carries, which is the form a splitting of `k[α]` produces.
+* {forward}`TauCeti.standardRepresentation`: the standard representation of
+  {forward_lean}`Equiv.Perm α` on the augmentation subrepresentation of $`k[\alpha]`, with
+  {forward}`TauCeti.toRepresentation_augmentationSubrepresentation` naming it as the action that
+  subrepresentation carries, which is the form a splitting of $`k[\alpha]` produces.
 
 ## Main results
 
-* `TauCeti.sub_ofMulAction_swap`: applying a transposition to `v` and subtracting leaves a multiple
-  of a difference of two standard basis vectors.  This is the whole computational content.
-* `TauCeti.isAtom_augmentationSubrepresentation`: the standard subrepresentation is an atom of the
-  lattice of subrepresentations of `k[α]` over any division ring.
-* `TauCeti.isIrreducible_standardRepresentation`: over a field, the standard representation is
-  irreducible under the cardinality and characteristic hypotheses above.
-* `TauCeti.char_standardRepresentation`: for nonempty `α` over any commutative ring, its character
-  is the character of `k[α]` less `1`.
-* `TauCeti.char_standardRepresentation_fin_three`: for `α = Fin 3` the character is `2` at the
-  identity, `0` at the transpositions and `-1` at the three-cycles, over every commutative ring.
-* `TauCeti.not_nonempty_equiv_trivial_standardRepresentation`: over a nontrivial commutative ring,
-  the standard representation is not equivalent to the trivial line unless `|α| = 2`.
-* `TauCeti.standardRepresentation_injective`: over a nontrivial ring, the standard representation
-  is faithful when `|α| ≥ 3`.
+* {forward}`TauCeti.sub_ofMulAction_swap`: applying a transposition to $`v` and subtracting leaves a
+  multiple of a difference of two standard basis vectors. This is the whole computational content.
+* {forward}`TauCeti.isAtom_augmentationSubrepresentation`: the standard subrepresentation is an atom
+  of the lattice of subrepresentations of $`k[\alpha]` over any division ring.
+* {forward}`TauCeti.isIrreducible_standardRepresentation`: over a field, the standard representation
+  is irreducible under the cardinality and characteristic hypotheses above.
+* {forward}`TauCeti.char_standardRepresentation`: for nonempty $`\alpha` over any commutative ring,
+  its character is the character of $`k[\alpha]` less $`1`.
+* {forward}`TauCeti.char_standardRepresentation_fin_three`: for {forward_lean}`α = Fin 3` the
+  character is $`2` at the identity, $`0` at the transpositions and $`-1` at the three-cycles, over
+  every commutative ring.
+* {forward}`TauCeti.not_nonempty_equiv_trivial_standardRepresentation`: over a nontrivial
+  commutative ring, the standard representation is not equivalent to the trivial line unless
+  $`|\alpha| = 2`.
+* {forward}`TauCeti.standardRepresentation_injective`: over a nontrivial ring, the standard
+  representation is faithful when $`|\alpha| \ge 3`.
 
 Two general results on permutation representations come from
-`TauCeti.RepresentationTheory.Augmentation.Basic`. Over a nontrivial commutative ring the standard
-representation has rank `|α| - 1` (`TauCeti.finrank_augmentationSubrepresentation`). The invariant
-line complements it exactly when `α` is empty or `|α|` is a unit in `k`
-(`TauCeti.isCompl_invariantLine_augmentationSubrepresentation_iff`).
+{module}`TauCeti.RepresentationTheory.Augmentation.Basic`. Over a nontrivial commutative ring the
+standard representation has rank $`|\alpha| - 1`
+({name}`TauCeti.finrank_augmentationSubrepresentation`). The invariant line complements it exactly
+when $`\alpha` is empty or $`|\alpha|` is a unit in $`k`
+({name}`TauCeti.isCompl_invariantLine_augmentationSubrepresentation_iff`).
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, §2.1, where the standard
-  representation of `Sₙ` is introduced as the complement of the trivial summand in the permutation
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, §2.1, where the standard
+  representation of $`S_n` is introduced as the complement of the trivial summand in the permutation
   representation.
-* G. D. James, *The Representation Theory of the Symmetric Groups*, §4, for the same
-  representation as the Specht module of the shape `(n-1, 1)`.
+* G. D. James, _The Representation Theory of the Symmetric Groups_, §4, for the same
+  representation as the Specht module of the shape $`(n-1, 1)`.
 -/
 
 public section
@@ -89,10 +98,10 @@ section Swap
 
 variable {k : Type*} [Ring k] {α : Type*} [DecidableEq α]
 
-/-- Subtracting from `v` the effect of the transposition `(x y)` leaves the difference of the two
-coefficients times the difference of the two standard basis vectors: a transposition changes only
-the two coefficients it swaps.  This is the step that produces a difference of basis vectors from
-an arbitrary vector, and it needs no hypothesis relating `x` and `y`. -/
+/-- Subtracting from {lean}`v` the effect of the transposition $`(x\ y)` leaves the difference of
+the two coefficients times the difference of the two standard basis vectors: a transposition changes
+only the two coefficients it swaps. This is the step that produces a difference of basis vectors
+from an arbitrary vector, and it needs no hypothesis relating {lean}`x` and {lean}`y`. -/
 theorem sub_ofMulAction_swap (x y : α) (v : MonoidAlgebra k α) :
     v - Representation.ofMulAction k (Equiv.Perm α) α (Equiv.swap x y) v =
       (v.coeff x - v.coeff y) • (single x 1 - single y 1 : MonoidAlgebra k α) := by
@@ -108,24 +117,26 @@ section Defn
 
 variable (k : Type*) [Semiring k] (α : Type*)
 
-/-- The **standard representation** of the symmetric group on `α`: the action of `Equiv.Perm α` on
-the vectors of `k[α]` whose coefficients sum to zero, for any semiring `k` and type `α`.
-When `k` is a ring, `α` is finite, and `(Fintype.card α : k)` is a unit, it is a complement of
-the invariant line in the permutation representation `k[α]`, by
-`isCompl_invariantLine_augmentationSubrepresentation`, whereas when `(Fintype.card α : k) = 0` the
-invariant line lies inside it instead.  Over any commutative ring `k`, on the labels
-`α = Fin μ.card` of a Young diagram `μ` whose second row is a single cell and which has no third
-row -- a shape `(m, 1)` -- it is the Specht module `S^μ`, by
-`TauCeti.standardRepresentationEquivSpechtSubrepresentation` of
-`TauCeti.RepresentationTheory.Symmetric.Specht.SingletonSecondRow`; for the partition `(n+1, 1)`
-of `n+2` that reads, on `α = Fin (n+2)`, as `S^{(n+1,1)} = standard`. -/
+/-- The *standard representation* of the symmetric group on {lean}`α`: the action of
+{lean}`Equiv.Perm α` on the vectors of $`k[\alpha]` whose coefficients sum to zero, for any semiring
+{lean}`k` and type {lean}`α`. When {lean}`k` is a ring, {lean}`α` is finite, and $`|\alpha|` (as an
+element of $`k`) is a unit, it is a complement of the invariant line in the permutation
+representation $`k[\alpha]`, by {name}`isCompl_invariantLine_augmentationSubrepresentation`, whereas
+when $`|\alpha| = 0` in $`k` the invariant line lies inside it instead. Over any commutative ring
+{lean}`k`, on the labels $`\alpha = \operatorname{Fin}(|\mu|)` of a Young diagram $`\mu` whose
+second row is a single cell and which has no third row -- a shape $`(m, 1)` -- it is the Specht
+module $`S^{\mu}`, by
+{name (scope := "TauCeti.RepresentationTheory.Symmetric.Specht.SingletonSecondRow")}`TauCeti.standardRepresentationEquivSpechtSubrepresentation`
+of {module -checked}`TauCeti.RepresentationTheory.Symmetric.Specht.SingletonSecondRow`; for the
+partition $`(n+1, 1)` of $`n+2` that reads, on {forward_lean}`α = Fin (n+2)`, as
+$`S^{(n+1,1)} = \operatorname{standard}`. -/
 noncomputable def standardRepresentation :
     Representation k (Equiv.Perm α)
       (augmentationSubrepresentation k (Equiv.Perm α) α).toSubmodule :=
   (augmentationSubrepresentation k (Equiv.Perm α) α).toRepresentation
 
 /-- The standard representation is the action carried by the augmentation subrepresentation, which
-is how a splitting of `k[α]` into subrepresentations names it. -/
+is how a splitting of $`k[\alpha]` into subrepresentations names it. -/
 @[simp]
 theorem toRepresentation_augmentationSubrepresentation :
     (augmentationSubrepresentation k (Equiv.Perm α) α).toRepresentation =
@@ -137,7 +148,7 @@ theorem toRepresentation_augmentationSubrepresentation :
 variable {k α}
 
 /-- The standard representation acts by permuting the standard basis: on underlying elements of
-`k[α]` it is the permutation representation. -/
+$`k[\alpha]` it is the permutation representation. -/
 @[simp]
 theorem coe_standardRepresentation_apply (g : Equiv.Perm α)
     (v : (augmentationSubrepresentation k (Equiv.Perm α) α).toSubmodule) :
@@ -153,18 +164,19 @@ section Character
 
 variable {k : Type*} [CommRing k]
 
-/-- **The character of the standard representation** is the character of the permutation
-representation `k[α]` less `1`. For nonempty `α` the coefficient sum maps `k[α]` onto the
-trivial representation on `k`, whose character is `1`. Additivity of trace gives the formula
-even when `|α|` is not a unit in `k` and the invariant line does not complement the kernel. -/
+/-- *The character of the standard representation* is the character of the permutation
+representation $`k[\alpha]` less $`1`. For nonempty {lean}`α` the coefficient sum maps $`k[\alpha]`
+onto the trivial representation on {lean}`k`, whose character is $`1`. Additivity of trace gives the
+formula even when $`|\alpha|` is not a unit in {lean}`k` and the invariant line does not complement
+the kernel. -/
 @[simp]
 theorem char_standardRepresentation {α : Type*} [Finite α] [Nonempty α] (g : Equiv.Perm α) :
     (standardRepresentation k α).character g =
       (Representation.ofMulAction k (Equiv.Perm α) α).character g - 1 :=
   character_augmentationSubrepresentation g
 
-/-- **The character of the standard representation of `S₃`** over any commutative ring is `2` at
-the identity, `0` at the transpositions (the odd permutations) and `-1` at the three-cycles. -/
+/-- *The character of the standard representation of $`S_3`* over any commutative ring is $`2` at
+the identity, $`0` at the transpositions (the odd permutations) and $`-1` at the three-cycles. -/
 theorem char_standardRepresentation_fin_three (σ : Equiv.Perm (Fin 3)) :
     (standardRepresentation k (Fin 3)).character σ =
       if σ = 1 then 2 else if Equiv.Perm.sign σ = -1 then 0 else -1 := by
@@ -183,7 +195,7 @@ section Ring
 variable {k : Type*} [Ring k] {α : Type*}
 
 /-- A subrepresentation containing one difference of standard basis vectors contains every
-difference with the same base point `x`. -/
+difference with the same base point {lean}`x`. -/
 private theorem single_sub_single_mem_of_ne_of_single_sub_single_mem
     {τ : Subrepresentation (Representation.ofMulAction k (Equiv.Perm α) α)} {x y : α}
     (hxy : x ≠ y) (hmem : (single x 1 - single y 1 : MonoidAlgebra k α) ∈ τ.toSubmodule) (z : α) :
@@ -207,8 +219,8 @@ section Standard
 
 variable {k : Type*} [DivisionRing k] {α : Type*} [Fintype α]
 
-/-- The standard subrepresentation is an atom when `Fintype.card α = 2`, with no hypothesis on the
-characteristic of `k`. -/
+/-- The standard subrepresentation is an atom when {lean}`Fintype.card α = 2`, with no hypothesis on
+the characteristic of {lean}`k`. -/
 private theorem isAtom_augmentationSubrepresentation_of_card_eq_two (hcard : Fintype.card α = 2) :
     IsAtom (augmentationSubrepresentation k (Equiv.Perm α) α) := by
   -- For two elements the subrepresentation is a line, and a line is an atom of the lattice of
@@ -222,8 +234,8 @@ private theorem isAtom_augmentationSubrepresentation_of_card_eq_two (hcard : Fin
   exact lt_of_le_of_ne hτ.le fun hc => hτ.ne (Subrepresentation.toSubmodule_injective hc)
 
 omit [Fintype α] in
-/-- A subrepresentation containing a vector whose `x`- and `y`-coefficients differ contains the
-difference `single x 1 - single y 1`.
+/-- A subrepresentation containing a vector whose {lean}`x`- and {lean}`y`-coefficients differ
+contains the difference {lean}`(single x 1 - single y 1 : MonoidAlgebra k α)`.
 
 The two indices need not be distinct as a hypothesis — differing coefficients already force it. -/
 private theorem single_sub_single_mem_of_mem_of_coeff_ne
@@ -240,11 +252,11 @@ private theorem single_sub_single_mem_of_mem_of_coeff_ne
   have hsmul := τ.toSubmodule.smul_mem (v.coeff x - v.coeff y)⁻¹ hsub
   rwa [smul_smul, inv_mul_cancel₀ (sub_ne_zero.mpr hcoeff), one_smul] at hsmul
 
-/-- **The standard subrepresentation is minimal.**  A nonzero subrepresentation of the permutation
+/-- *The standard subrepresentation is minimal.* A nonzero subrepresentation of the permutation
 representation contained in the standard one is the whole of it: from a nonzero vector with
 vanishing coefficient sum one produces, by transpositions, every difference of standard basis
-vectors, and those span.  For a two-element `α` the standard subrepresentation is a line, so it is
-minimal whatever the characteristic. The scalars may be any division ring. -/
+vectors, and those span. For a two-element {lean}`α` the standard subrepresentation is a line, so it
+is minimal whatever the characteristic. The scalars may be any division ring. -/
 theorem isAtom_augmentationSubrepresentation (h2 : 2 ≤ Fintype.card α)
     (hchar : Fintype.card α = 2 ∨ (Fintype.card α : k) ≠ 0) :
     IsAtom (augmentationSubrepresentation k (Equiv.Perm α) α) := by
@@ -291,10 +303,10 @@ section Irreducible
 
 variable {k : Type*} [Field k] {α : Type*} [Fintype α]
 
-/-- **The standard representation is irreducible.**  Given `2 ≤ |α|`, the hypothesis is sharp: for
-`|α| = 2` the standard representation is a line, hence irreducible whatever the characteristic,
-and for `3 ≤ |α|` with `|α| = 0` in `k` the invariant line is a proper nonzero subrepresentation
-of it. -/
+/-- *The standard representation is irreducible.* Given $`2 \le |\alpha|`, the hypothesis is sharp:
+for $`|\alpha| = 2` the standard representation is a line, hence irreducible whatever the
+characteristic, and for $`3 \le |\alpha|` with $`|\alpha| = 0` in {lean}`k` the invariant line is a
+proper nonzero subrepresentation of it. -/
 theorem isIrreducible_standardRepresentation (h2 : 2 ≤ Fintype.card α)
     (hchar : Fintype.card α = 2 ∨ (Fintype.card α : k) ≠ 0) :
     (standardRepresentation k α).IsIrreducible :=
@@ -304,13 +316,13 @@ theorem isIrreducible_standardRepresentation (h2 : 2 ≤ Fintype.card α)
 end Irreducible
 
 /-- The two-dimensional standard representation of S₃ is irreducible over a field in which
-`3` is nonzero. -/
+$`3` is nonzero. -/
 theorem isIrreducible_standardRepresentation_fin_three {k : Type*} [Field k]
     (h : (3 : k) ≠ 0) : (standardRepresentation k (Fin 3)).IsIrreducible :=
   isIrreducible_standardRepresentation (by decide) (Or.inr (by simpa using h))
 
-/-- **The trivial line and the standard representation are not equivalent unless `|α| = 2`**:
-over any nontrivial commutative ring they have ranks `1` and `|α| - 1`. -/
+/-- *The trivial line and the standard representation are not equivalent unless $`|\alpha| = 2`*:
+over any nontrivial commutative ring they have ranks $`1` and $`|\alpha| - 1`. -/
 theorem not_nonempty_equiv_trivial_standardRepresentation {k : Type*} [CommRing k]
     [Nontrivial k] {α : Type*} [Fintype α] (h : Fintype.card α ≠ 2) :
     ¬ Nonempty
@@ -324,9 +336,9 @@ section Faithful
 
 variable {k : Type*} [Ring k] [Nontrivial k] {α : Type*} [Fintype α]
 
-/-- **The standard representation is faithful** as soon as `α` has three elements, over any
-nontrivial ring. For `|α| = 2` the hypothesis is needed: the transposition acts on the standard
-line by `-1`, which is the identity in characteristic `2`. -/
+/-- *The standard representation is faithful* as soon as {lean}`α` has three elements, over any
+nontrivial ring. For $`|\alpha| = 2` the hypothesis is needed: the transposition acts on the
+standard line by $`-1`, which is the identity in characteristic $`2`. -/
 theorem standardRepresentation_injective (h3 : 3 ≤ Fintype.card α) :
     Function.Injective (standardRepresentation k α) := by
   classical

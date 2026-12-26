@@ -8,27 +8,31 @@ module
 public import Mathlib.Algebra.Group.Units.Opposite
 public import Mathlib.Algebra.Ring.Units
 public import Mathlib.RingTheory.RingInvo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Antistructures on a ring
 
-An antistructure on a ring `R` in the sense of Wall, also called an `ε`-involution, is a ring
-isomorphism `σ` from `R` to `Rᵐᵒᵖ` together with a unit `ε` such that `σ (σ r) = ε r ε⁻¹` and
-`σ ε = ε⁻¹`. The isomorphism need not square to the identity; a ring involution is the case
-`ε = 1`.
+An antistructure on a ring $`R` in the sense of Wall, also called an $`\varepsilon`-involution, is a
+ring isomorphism $`\sigma` from $`R` to $`R^{mop}` together with a unit $`\varepsilon` such that
+$`\sigma(\sigma(r)) = \varepsilon r \varepsilon^{-1}` and $`\sigma \varepsilon = \varepsilon^{-1}`.
+The isomorphism need not square to the identity; a ring involution is the case $`\varepsilon = 1`.
 
 ## Main definitions
 
-* `TauCeti.Antistructure R`: an antistructure on `R`.
-* `TauCeti.Antistructure.conj`: its conjugation `σ`, as a function `R → R`.
-* `TauCeti.Antistructure.ofRingInvo`: the antistructure with unit `1` of a ring involution.
-* `TauCeti.Antistructure.op`: the opposite antistructure on `Rᵐᵒᵖ`, with the same conjugation and
-  the unit `ε⁻¹`.
-* The negation `-A`, with the same conjugation and the unit `-ε`; `-(-A) = A`.
+* {forward}`TauCeti.Antistructure` $`R`: an antistructure on $`R`.
+* {forward}`TauCeti.Antistructure.conj`: its conjugation $`\sigma`, as a function $`R \to R`.
+* {forward}`TauCeti.Antistructure.ofRingInvo`: the antistructure with unit $`1` of a ring
+  involution.
+* {forward}`TauCeti.Antistructure.op`: the opposite antistructure on $`R^{mop}`, with the same
+  conjugation and the unit $`\varepsilon^{-1}`.
+* The negation $`-A`, with the same conjugation and the unit $`-\varepsilon`; $`-(-A) = A`.
 
 ## References
 
-* C. T. C. Wall, *On the axiomatic foundations of the theory of Hermitian forms*, Proc. Cambridge
+* C. T. C. Wall, _On the axiomatic foundations of the theory of Hermitian forms_, Proc. Cambridge
   Philos. Soc. 67 (1970), 243–250.
 -/
 
@@ -38,13 +42,14 @@ open MulOpposite
 
 namespace TauCeti
 
-/-- An antistructure on a ring `R` (Wall), also called an `ε`-involution: a ring isomorphism
-`σ` from `R` to `Rᵐᵒᵖ` together with a unit `ε` such that `σ (σ r) = ε r ε⁻¹` and `σ ε = ε⁻¹`.
+/-- An antistructure on a ring {lean}`R` (Wall), also called an $`\varepsilon`-involution: a ring
+isomorphism $`\sigma` from {lean}`R` to $`R^{mop}` together with a unit $`\varepsilon` such that
+$`\sigma(\sigma(r)) = \varepsilon r \varepsilon^{-1}` and $`\sigma \varepsilon = \varepsilon^{-1}`.
 The isomorphism need not square to the identity. -/
 structure Antistructure (R : Type*) [Semiring R] where
-  /-- The conjugation, as a ring isomorphism from `R` to `Rᵐᵒᵖ`. -/
+  /-- The conjugation, as a ring isomorphism from {lean}`R` to $`R^{mop}`. -/
   toRingEquiv : R ≃+* Rᵐᵒᵖ
-  /-- The unit `ε` of the antistructure. -/
+  /-- The unit $`\varepsilon` of the antistructure. -/
   unit : Rˣ
   conj_conj' (r : R) : (toRingEquiv (toRingEquiv r).unop).unop = unit * r * ↑unit⁻¹
   conj_unit' : (toRingEquiv unit).unop = ↑unit⁻¹
@@ -55,7 +60,7 @@ section Semiring
 
 variable {R : Type*} [Semiring R] (A : Antistructure R)
 
-/-- The conjugation `σ` of an antistructure, as a function `R → R`. -/
+/-- The conjugation $`\sigma` of an antistructure, as a function $`R \to R`. -/
 def conj (r : R) : R :=
   (A.toRingEquiv r).unop
 
@@ -102,7 +107,7 @@ theorem conj_unit_inv : A.conj ↑A.unit⁻¹ = A.unit := by
     rw [← conj_mul, Units.mul_inv, conj_one]
   rwa [conj_unit, Units.mul_inv_eq_one] at h
 
-/-- A ring involution is an antistructure with unit `1`. -/
+/-- A ring involution is an antistructure with unit $`1`. -/
 def ofRingInvo (σ : RingInvo R) : Antistructure R where
   toRingEquiv := σ
   unit := 1
@@ -119,9 +124,11 @@ theorem ofRingInvo_conj (σ : RingInvo R) (r : R) : (ofRingInvo σ).conj r = (σ
 theorem ofRingInvo_unit (σ : RingInvo R) : (ofRingInvo σ).unit = 1 :=
   (rfl)
 
-/-- The opposite antistructure on `Rᵐᵒᵖ`: the conjugation `op r ↦ op (σ r)` with the unit
-`op ε⁻¹`. The unit is inverted because in `Rᵐᵒᵖ` the identity `σ (σ r) = ε r ε⁻¹` reads
-`σ (σ r) = ε⁻¹ r ε`. -/
+/-- The opposite antistructure on $`R^{mop}`: the conjugation
+$`\operatorname{op}(r) \mapsto \operatorname{op}(\sigma(r))` with the unit $`op \varepsilon^{-1}`.
+The unit is inverted because in $`R^{mop}` the identity
+$`\sigma(\sigma(r)) = \varepsilon r \varepsilon^{-1}` reads
+$`\sigma(\sigma(r)) = \varepsilon^{-1} r \varepsilon`. -/
 protected def op : Antistructure Rᵐᵒᵖ where
   toRingEquiv := RingEquiv.op A.toRingEquiv
   unit := Units.opEquiv.symm (op A.unit⁻¹)
@@ -154,7 +161,7 @@ theorem conj_neg (r : R) : A.conj (-r) = -A.conj r := by
 theorem conj_sub (r s : R) : A.conj (r - s) = A.conj r - A.conj s := by
   simp only [conj, map_sub, unop_sub]
 
-/-- The antistructure with the same conjugation and the unit `-ε`. -/
+/-- The antistructure with the same conjugation and the unit $`-\varepsilon`. -/
 instance : Neg (Antistructure R) where
   neg A :=
     { toRingEquiv := A.toRingEquiv
@@ -174,7 +181,7 @@ instance : InvolutiveNeg (Antistructure R) where
   neg_neg A := by ext <;> simp
 
 /-- The opposite of the negated antistructure is the negated opposite: both have the unit
-`op (-ε⁻¹)`. -/
+$`op (-\varepsilon^{-1})`. -/
 @[simp]
 theorem op_neg : (-A).op = -A.op := by
   ext <;> simp

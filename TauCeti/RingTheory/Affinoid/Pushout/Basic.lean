@@ -10,67 +10,87 @@ public import Mathlib.RingTheory.TensorProduct.Maps
 
 import TauCeti.RingTheory.Affinoid.QuotientNorm
 import TauCeti.Topology.Algebra.Ring.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The affinoid pushout `A⟨X, Y⟩ ⧸ (I, J)`
+# The affinoid pushout $`A\langle X, Y\rangle / (I, J)`
 
-Let `A` be an affinoid algebra over a complete nonarchimedean field `K`, carrying a complete
-ultrametric algebra norm, and let `B = A⟨X₁, …, Xₘ⟩ ⧸ I` and `C = A⟨Y₁, …, Yₙ⟩ ⧸ J` be affinoid
-`A`-algebras presented by restricted series. This file constructs the affinoid algebra
+Let $`A` be an affinoid algebra over a complete nonarchimedean field $`K`, carrying a complete
+ultrametric algebra norm, and let $`B = A\langle X_1, \ldots, X_m\rangle / I` and
+$`C = A\langle Y_1, \ldots, Y_n\rangle / J` be affinoid $`A`-algebras presented by restricted
+series. This file constructs the affinoid algebra
 
-`A⟨X, Y⟩ ⧸ (I, J) = A⟨X₁, …, Xₘ, Y₁, …, Yₙ⟩ ⧸ (I, J)`,
+$`A\langle X, Y\rangle / (I, J) = A\langle X_1, \ldots, X_m, Y_1, \ldots, Y_n\rangle / (I, J)`,
 
-where `I` and `J` are carried along the inclusions of the variables, as
-`TauCeti.AffinoidPushout I J`, with its `A`-algebra maps from `B` and from `C`. It proves two
-universal properties of this pushout of `B` and `C` over `A`.
+where $`I` and $`J` are carried along the inclusions of the variables, as
+{forward}`TauCeti.AffinoidPushout` of $`I` and $`J`, with its $`A`-algebra maps from $`B` and from
+$`C`. It proves two universal properties of this pushout of $`B` and $`C` over $`A`.
 
-* For continuous maps: two continuous ring homomorphisms `B → S` and `C → S` into a complete
-  Hausdorff nonarchimedean ring `S` which agree on `A` and send the variables to power-bounded
-  elements factor through exactly one continuous ring homomorphism `A⟨X, Y⟩ ⧸ (I, J) → S`,
-  `TauCeti.AffinoidPushout.liftRingHom`. It is built from the universal property of restricted
-  series, `TauCeti.MvPowerSeries.restrictedLift`.
-* For maps into affinoid algebras: two `K`-algebra maps `B → E` and `C → E` into an affinoid
-  algebra `E`, with no chosen norm, which agree on `A` factor through exactly one `K`-algebra
-  map `A⟨X, Y⟩ ⧸ (I, J) → E`. No continuity is assumed on the given maps. When `E` carries a
-  complete ultrametric algebra norm, `K`-algebra maps into `E` out of quotients of `A⟨X⟩` are
-  automatically continuous and send the variables to power-bounded elements, so the factoring
-  map is `TauCeti.AffinoidPushout.lift`, the `K`-algebra map underlying `liftRingHom`, and it
-  is continuous for the quotient topology. A target with no chosen norm is given its residue
-  norm, `TauCeti.IsAffinoidAlgebra.residueNormedCommRing`.
+* For continuous maps: two continuous ring homomorphisms $`B \to S` and $`C \to S` into a complete
+  Hausdorff nonarchimedean ring $`S` which agree on $`A` and send the variables to power-bounded
+  elements factor through exactly one continuous ring homomorphism
+  $`A\langle X, Y\rangle / (I, J) \to S`, {forward}`TauCeti.AffinoidPushout.liftRingHom`. It is
+  built from the universal property of restricted series,
+  {name}`TauCeti.MvPowerSeries.restrictedLift`.
+* For maps into affinoid algebras: two $`K`-algebra maps $`B \to E` and $`C \to E` into an affinoid
+  algebra $`E`, with no chosen norm, which agree on $`A` factor through exactly one $`K`-algebra map
+  $`A\langle X, Y\rangle / (I, J) \to E`. No continuity is assumed on the given maps. When $`E`
+  carries a complete ultrametric algebra norm, $`K`-algebra maps into $`E` out of quotients of
+  $`A\langle X\rangle` are automatically continuous and send the variables to power-bounded
+  elements, so the factoring map is {forward}`TauCeti.AffinoidPushout.lift`, the $`K`-algebra map
+  underlying {forward (full := TauCeti.AffinoidPushout.liftRingHom)}`liftRingHom`, and it is
+  continuous for the quotient topology. A target with no chosen norm is given its residue norm,
+  {name}`TauCeti.IsAffinoidAlgebra.residueNormedCommRing`.
 
-The algebraic tensor product `B ⊗[A] C` maps to `A⟨X, Y⟩ ⧸ (I, J)` with dense image.
+The algebraic tensor product $`B \otimes_{A} C` maps to $`A\langle X, Y\rangle / (I, J)` with dense
+image.
 
 ## Main definitions
 
-* `TauCeti.pushoutIdeal I J`: the ideal `(I, J)` of `A⟨X₁, …, Xₘ, Y₁, …, Yₙ⟩`.
-* `TauCeti.AffinoidPushout I J`: the quotient `A⟨X, Y⟩ ⧸ (I, J)`.
-* `TauCeti.AffinoidPushout.inl`, `TauCeti.AffinoidPushout.inr`: the `A`-algebra maps from
-  `A⟨X⟩ ⧸ I` and from `A⟨Y⟩ ⧸ J`.
-* `TauCeti.AffinoidPushout.liftRingHom`: the continuous ring homomorphism induced by a compatible
-  pair of continuous maps into a complete Hausdorff nonarchimedean ring which send the variables
-  to power-bounded elements.
-* `TauCeti.AffinoidPushout.lift`: the `K`-algebra map induced by a compatible pair of maps.
+* {forward}`TauCeti.pushoutIdeal` of $`I` and $`J`: the ideal $`(I, J)` of
+  $`A\langle X_1, \ldots, X_m, Y_1, \ldots, Y_n\rangle`.
+* {forward}`TauCeti.AffinoidPushout` of $`I` and $`J`: the quotient
+  $`A\langle X, Y\rangle / (I, J)`.
+* {forward}`TauCeti.AffinoidPushout.inl`, {forward}`TauCeti.AffinoidPushout.inr`: the $`A`-algebra
+  maps from $`A\langle X\rangle / I` and from $`A\langle Y\rangle / J`.
+* {forward}`TauCeti.AffinoidPushout.liftRingHom`: the continuous ring homomorphism induced by a
+  compatible pair of continuous maps into a complete Hausdorff nonarchimedean ring which send the
+  variables to power-bounded elements.
+* {forward}`TauCeti.AffinoidPushout.lift`: the $`K`-algebra map induced by a compatible pair of
+  maps.
 
 ## Main results
 
-* `TauCeti.AffinoidPushout.isAffinoidAlgebra`: `A⟨X, Y⟩ ⧸ (I, J)` is affinoid.
-* `TauCeti.AffinoidPushout.continuous_inl`, `TauCeti.AffinoidPushout.continuous_inr`: the maps
-  `inl` and `inr` are continuous for the quotient topologies.
-* `TauCeti.AffinoidPushout.ringHom_ext_of_continuous`: continuous ring homomorphisms out of the
-  pushout are determined by their compositions with `inl` and `inr`.
-* `TauCeti.AffinoidPushout.liftRingHom_unique`: `liftRingHom` is the unique such continuous map.
-* `TauCeti.AffinoidPushout.algHom_ext`: maps out of the pushout are determined by their
-  compositions with `inl` and `inr`.
-* `TauCeti.AffinoidPushout.existsUnique_algHom`: the universal property of the pushout.
-* `TauCeti.AffinoidPushout.surjective_of_mem_range`: a map from an affinoid algebra whose range
-  contains the images of `inl` and `inr` is surjective.
-* `TauCeti.AffinoidPushout.exists_surjective_algHom_of_surjective`: the pushout is presented by
-  any presentations of its two factors.
-* `TauCeti.AffinoidPushout.denseRange_productMap`: the image of `B ⊗[A] C` is dense.
+* {forward}`TauCeti.AffinoidPushout.isAffinoidAlgebra`: $`A\langle X, Y\rangle / (I, J)` is
+  affinoid.
+* {forward}`TauCeti.AffinoidPushout.continuous_inl`,
+  {forward}`TauCeti.AffinoidPushout.continuous_inr`: the maps
+  {forward (full := TauCeti.AffinoidPushout.inl)}`inl` and
+  {forward (full := TauCeti.AffinoidPushout.inr)}`inr` are continuous for the quotient topologies.
+* {forward}`TauCeti.AffinoidPushout.ringHom_ext_of_continuous`: continuous ring homomorphisms out of
+  the pushout are determined by their compositions with
+  {forward (full := TauCeti.AffinoidPushout.inl)}`inl` and
+  {forward (full := TauCeti.AffinoidPushout.inr)}`inr`.
+* {forward}`TauCeti.AffinoidPushout.liftRingHom_unique`:
+  {forward (full := TauCeti.AffinoidPushout.liftRingHom)}`liftRingHom` is the unique such continuous
+  map.
+* {forward}`TauCeti.AffinoidPushout.algHom_ext`: maps out of the pushout are determined by their
+  compositions with {forward (full := TauCeti.AffinoidPushout.inl)}`inl` and
+  {forward (full := TauCeti.AffinoidPushout.inr)}`inr`.
+* {forward}`TauCeti.AffinoidPushout.existsUnique_algHom`: the universal property of the pushout.
+* {forward}`TauCeti.AffinoidPushout.surjective_of_mem_range`: a map from an affinoid algebra whose
+  range contains the images of {forward (full := TauCeti.AffinoidPushout.inl)}`inl` and
+  {forward (full := TauCeti.AffinoidPushout.inr)}`inr` is surjective.
+* {forward}`TauCeti.AffinoidPushout.exists_surjective_algHom_of_surjective`: the pushout is
+  presented by any presentations of its two factors.
+* {forward}`TauCeti.AffinoidPushout.denseRange_productMap`: the image of $`B \otimes_{A} C` is
+  dense.
 
 ## References
 
-* [Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*][bosch-guntzer-remmert], §6.1.1.
+* {cite "bosch-guntzer-remmert"}[Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_], §6.1.1.
 -/
 
 public section
@@ -83,16 +103,17 @@ variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [Complete
   {A : Type*} [NormedCommRing A] [NormedAlgebra K A] [IsUltrametricDist A] [CompleteSpace A]
   {m n : ℕ}
 
-/-- The ideal `(I, J)` of `A⟨X₁, …, Xₘ, Y₁, …, Yₙ⟩` generated by an ideal `I` of `A⟨X₁, …, Xₘ⟩`
-and an ideal `J` of `A⟨Y₁, …, Yₙ⟩`. The variable `Xᵢ` is the variable of index `i` and `Yⱼ` is
-the variable of index `m + j`. -/
+/-- The ideal $`(I, J)` of $`A\langle X_1, \ldots, X_m, Y_1, \ldots, Y_n\rangle` generated by an
+ideal {lean}`I` of $`A\langle X_1, \ldots, X_m\rangle` and an ideal {lean}`J` of
+$`A\langle Y_1, \ldots, Y_n\rangle`. The variable $`X_i` is the variable of index $`i` and $`Y_j` is
+the variable of index $`m + j`. -/
 noncomputable def pushoutIdeal (I : Ideal (IsRestricted.subring (R := A) (fun _ : Fin m ↦ 1)))
     (J : Ideal (IsRestricted.subring (R := A) (fun _ : Fin n ↦ 1))) :
     Ideal (IsRestricted.subring (R := A) (fun _ : Fin (m + n) ↦ 1)) :=
   I.map (RingHomClass.toRingHom (restrictedRename (R := A) (Fin.castAdd n))) ⊔
     J.map (RingHomClass.toRingHom (restrictedRename (R := A) (Fin.natAdd m)))
 
-/-- `pushoutIdeal I J` is generated by the images of `I` and of `J`. -/
+/-- {lean}`pushoutIdeal I J` is generated by the images of {lean}`I` and of {lean}`J`. -/
 theorem pushoutIdeal_def (I : Ideal (IsRestricted.subring (R := A) (fun _ : Fin m ↦ 1)))
     (J : Ideal (IsRestricted.subring (R := A) (fun _ : Fin n ↦ 1))) :
     pushoutIdeal I J =
@@ -108,8 +129,9 @@ theorem pushoutIdeal_mono
   simp only [pushoutIdeal_def]
   exact sup_le_sup (Ideal.map_mono hI) (Ideal.map_mono hJ)
 
-/-- **The affinoid pushout** `A⟨X, Y⟩ ⧸ (I, J)` of `A⟨X₁, …, Xₘ⟩ ⧸ I` and `A⟨Y₁, …, Yₙ⟩ ⧸ J`
-over `A`. It carries the quotient ring, `K`-algebra and `A`-algebra structures, and the quotient
+/-- *The affinoid pushout* $`A\langle X, Y\rangle / (I, J)` of
+$`A\langle X_1, \ldots, X_m\rangle / I` and $`A\langle Y_1, \ldots, Y_n\rangle / J` over {lean}`A`.
+It carries the quotient ring, $`K`-algebra and {lean}`A`-algebra structures, and the quotient
 topology. -/
 abbrev AffinoidPushout (I : Ideal (IsRestricted.subring (R := A) (fun _ : Fin m ↦ 1)))
     (J : Ideal (IsRestricted.subring (R := A) (fun _ : Fin n ↦ 1))) :=
@@ -120,43 +142,43 @@ namespace AffinoidPushout
 variable (I : Ideal (IsRestricted.subring (R := A) (fun _ : Fin m ↦ 1)))
   (J : Ideal (IsRestricted.subring (R := A) (fun _ : Fin n ↦ 1)))
 
-/-- The `A`-algebra map `A⟨X⟩ ⧸ I → A⟨X, Y⟩ ⧸ (I, J)` induced by the inclusion of the variables
-`X₁, …, Xₘ`. -/
+/-- The {lean}`A`-algebra map $`A\langle X\rangle / I \to A\langle X, Y\rangle / (I, J)` induced by
+the inclusion of the variables $`X_1, \ldots, X_m`. -/
 noncomputable def inl :
     IsRestricted.subring (R := A) (fun _ : Fin m ↦ 1) ⧸ I →ₐ[A] AffinoidPushout I J :=
   Ideal.quotientMapₐ _ (restrictedRename (Fin.castAdd n))
     (Ideal.map_le_iff_le_comap.mp le_sup_left)
 
-/-- The `A`-algebra map `A⟨Y⟩ ⧸ J → A⟨X, Y⟩ ⧸ (I, J)` induced by the inclusion of the variables
-`Y₁, …, Yₙ`. -/
+/-- The {lean}`A`-algebra map $`A\langle Y\rangle / J \to A\langle X, Y\rangle / (I, J)` induced by
+the inclusion of the variables $`Y_1, \ldots, Y_n`. -/
 noncomputable def inr :
     IsRestricted.subring (R := A) (fun _ : Fin n ↦ 1) ⧸ J →ₐ[A] AffinoidPushout I J :=
   Ideal.quotientMapₐ _ (restrictedRename (Fin.natAdd m))
     (Ideal.map_le_iff_le_comap.mp le_sup_right)
 
-/-- `inl` is induced by the inclusion of the variables `X₁, …, Xₘ`. -/
+/-- {name}`inl` is induced by the inclusion of the variables $`X_1, \ldots, X_m`. -/
 @[simp]
 theorem inl_mk (f : IsRestricted.subring (R := A) (fun _ : Fin m ↦ 1)) :
     inl I J (Ideal.Quotient.mk I f) =
       Ideal.Quotient.mk (pushoutIdeal I J) (restrictedRename (Fin.castAdd n) f) := by
   simp [inl]
 
-/-- `inr` is induced by the inclusion of the variables `Y₁, …, Yₙ`. -/
+/-- {name}`inr` is induced by the inclusion of the variables $`Y_1, \ldots, Y_n`. -/
 @[simp]
 theorem inr_mk (f : IsRestricted.subring (R := A) (fun _ : Fin n ↦ 1)) :
     inr I J (Ideal.Quotient.mk J f) =
       Ideal.Quotient.mk (pushoutIdeal I J) (restrictedRename (Fin.natAdd m) f) := by
   simp [inr]
 
-/-- `inl` is continuous for the quotient topologies. -/
+/-- {name}`inl` is continuous for the quotient topologies. -/
 theorem continuous_inl : Continuous (inl I J) :=
   continuous_coinduced_dom.mpr (continuous_quot_mk.comp (continuous_restrictedRename _))
 
-/-- `inr` is continuous for the quotient topologies. -/
+/-- {name}`inr` is continuous for the quotient topologies. -/
 theorem continuous_inr : Continuous (inr I J) :=
   continuous_coinduced_dom.mpr (continuous_quot_mk.comp (continuous_restrictedRename _))
 
-/-- **The affinoid pushout is affinoid.** -/
+/-- *The affinoid pushout is affinoid.* -/
 theorem isAffinoidAlgebra (hA : IsAffinoidAlgebra K A) :
     IsAffinoidAlgebra K (AffinoidPushout I J) :=
   (hA.isRestricted_subring (τ := Fin (m + n))).quotient _
@@ -164,9 +186,10 @@ theorem isAffinoidAlgebra (hA : IsAffinoidAlgebra K A) :
 /-! ### Continuous maps out of the affinoid pushout -/
 
 variable {I J} in
-/-- **Continuous ring homomorphisms out of the affinoid pushout are determined by `inl` and
-`inr`.** Two continuous ring homomorphisms `A⟨X, Y⟩ ⧸ (I, J) → T` into a Hausdorff ring which
-agree on the images of `A⟨X⟩ ⧸ I` and of `A⟨Y⟩ ⧸ J` are equal. -/
+/-- *Continuous ring homomorphisms out of the affinoid pushout are determined by {name}`inl` and
+{name}`inr`.* Two continuous ring homomorphisms $`A\langle X, Y\rangle / (I, J) \to T` into a
+Hausdorff ring which agree on the images of $`A\langle X\rangle / I` and of $`A\langle Y\rangle / J`
+are equal. -/
 theorem ringHom_ext_of_continuous {T : Type*} [Semiring T] [TopologicalSpace T] [T2Space T]
     {δ₁ δ₂ : AffinoidPushout I J →+* T} (h₁ : Continuous δ₁) (h₂ : Continuous δ₂)
     (hl : ∀ x, δ₁ (inl I J x) = δ₂ (inl I J x)) (hr : ∀ y, δ₁ (inr I J y) = δ₂ (inr I J y)) :
@@ -185,7 +208,8 @@ variable {I J} {S : Type*} [CommRing S] [UniformSpace S] [IsUniformAddGroup S]
   (β : IsRestricted.subring (R := A) (fun _ : Fin m ↦ 1) ⧸ I →+* S)
   (γ : IsRestricted.subring (R := A) (fun _ : Fin n ↦ 1) ⧸ J →+* S)
 
-/-- The images in `S` of the variables `X₁, …, Xₘ, Y₁, …, Yₙ` under `β` and `γ`. -/
+/-- The images in {lean}`S` of the variables $`X_1, \ldots, X_m, Y_1, \ldots, Y_n` under {lean}`β`
+and {lean}`γ`. -/
 private noncomputable def liftVars : Fin (m + n) → S :=
   Fin.append (fun i ↦ β (Ideal.Quotient.mk I ⟨X i, isRestricted_X _ i⟩))
     (fun j ↦ γ (Ideal.Quotient.mk J ⟨X j, isRestricted_X _ j⟩))
@@ -203,8 +227,8 @@ private theorem isPowerBounded_liftVars (k : Fin (m + n)) :
   · simpa [liftVars] using hβX i
   · simpa [liftVars] using hγX j
 
-/-- The continuous map `A⟨X, Y⟩ → S` extending `β` on `A` and sending the variables to the
-images of the variables under `β` and `γ`. -/
+/-- The continuous map $`A\langle X, Y\rangle \to S` extending {lean}`β` on {lean}`A` and sending
+the variables to the images of the variables under {lean}`β` and {lean}`γ`. -/
 private noncomputable def liftRestricted :
     IsRestricted.subring (R := A) (fun _ : Fin (m + n) ↦ 1) →+* S :=
   restrictedLift (φ := β.comp (algebraMap A _))
@@ -249,10 +273,12 @@ private theorem pushoutIdeal_le_ker_liftRestricted
     simpa [Ideal.Quotient.eq_zero_iff_mem.mpr hf] using
       congr($(liftRestricted_comp_rename_natAdd hβ hγ hβX hγX h) f)
 
-/-- **The continuous map out of the affinoid pushout** `A⟨X, Y⟩ ⧸ (I, J) → S` induced by
-continuous ring homomorphisms `β : A⟨X⟩ ⧸ I → S` and `γ : A⟨Y⟩ ⧸ J → S` into a complete Hausdorff
-nonarchimedean ring which agree on `A` and send the variables to power-bounded elements. It
-satisfies `liftRingHom ∘ inl = β` and `liftRingHom ∘ inr = γ`. -/
+/-- *The continuous map out of the affinoid pushout* $`A\langle X, Y\rangle / (I, J) \to S` induced
+by continuous ring homomorphisms $`\beta : A\langle X\rangle / I \to S` and
+$`\gamma : A\langle Y\rangle / J \to S` into a complete Hausdorff nonarchimedean ring which agree on
+{lean}`A` and send the variables to power-bounded elements. It satisfies
+$`\operatorname{liftRingHom} \circ \operatorname{inl} = \beta` and
+$`\operatorname{liftRingHom} \circ \operatorname{inr} = \gamma`. -/
 noncomputable def liftRingHom (h : β.comp (algebraMap A _) = γ.comp (algebraMap A _)) :
     AffinoidPushout I J →+* S :=
   Ideal.Quotient.lift _ (liftRestricted hβ hβX hγX) fun _ hx ↦
@@ -260,11 +286,12 @@ noncomputable def liftRingHom (h : β.comp (algebraMap A _) = γ.comp (algebraMa
 
 variable (h : β.comp (algebraMap A _) = γ.comp (algebraMap A _))
 
-/-- `liftRingHom` is continuous for the quotient topology on `A⟨X, Y⟩ ⧸ (I, J)`. -/
+/-- {name}`liftRingHom` is continuous for the quotient topology on $`A\langle X, Y\rangle / (I, J)`.
+-/
 theorem continuous_liftRingHom : Continuous (liftRingHom hβ hγ hβX hγX h) :=
   Ideal.Quotient.continuous_lift _ (continuous_liftRestricted hβ hβX hγX) _
 
-/-- `liftRingHom` restricts to `β` along `inl`. -/
+/-- {name}`liftRingHom` restricts to {lean}`β` along {name}`inl`. -/
 @[simp]
 theorem liftRingHom_inl (x : IsRestricted.subring (R := A) (fun _ : Fin m ↦ 1) ⧸ I) :
     liftRingHom hβ hγ hβX hγX h (inl I J x) = β x := by
@@ -272,7 +299,7 @@ theorem liftRingHom_inl (x : IsRestricted.subring (R := A) (fun _ : Fin m ↦ 1)
   rw [inl_mk]
   exact congr($(liftRestricted_comp_rename_castAdd hβ hβX hγX) f)
 
-/-- `liftRingHom` restricts to `γ` along `inr`. -/
+/-- {name}`liftRingHom` restricts to {lean}`γ` along {name}`inr`. -/
 @[simp]
 theorem liftRingHom_inr (y : IsRestricted.subring (R := A) (fun _ : Fin n ↦ 1) ⧸ J) :
     liftRingHom hβ hγ hβX hγX h (inr I J y) = γ y := by
@@ -280,8 +307,8 @@ theorem liftRingHom_inr (y : IsRestricted.subring (R := A) (fun _ : Fin n ↦ 1)
   rw [inr_mk]
   exact congr($(liftRestricted_comp_rename_natAdd hβ hγ hβX hγX h) f)
 
-/-- `liftRingHom` is the unique continuous ring homomorphism out of the affinoid pushout which
-restricts to `β` along `inl` and to `γ` along `inr`. -/
+/-- {name}`liftRingHom` is the unique continuous ring homomorphism out of the affinoid pushout which
+restricts to {lean}`β` along {name}`inl` and to {lean}`γ` along {name}`inr`. -/
 theorem liftRingHom_unique {δ : AffinoidPushout I J →+* S} (hδ : Continuous δ)
     (hl : ∀ x, δ (inl I J x) = β x) (hr : ∀ y, δ (inr I J y) = γ y) :
     δ = liftRingHom hβ hγ hβX hγX h :=
@@ -299,10 +326,13 @@ variable (hA : IsAffinoidAlgebra K A) {E : Type*} [NormedCommRing E] [NormedAlge
   (β : IsRestricted.subring (R := A) (fun _ : Fin m ↦ 1) ⧸ I →ₐ[K] E)
   (γ : IsRestricted.subring (R := A) (fun _ : Fin n ↦ 1) ⧸ J →ₐ[K] E)
 
-/-- **The map out of the affinoid pushout** `A⟨X, Y⟩ ⧸ (I, J) → E` induced by `K`-algebra maps
-`β : A⟨X⟩ ⧸ I → E` and `γ : A⟨Y⟩ ⧸ J → E` into a completely normed affinoid algebra which agree
-on `A`. It is the unique such map with `lift ∘ inl = β` and `lift ∘ inr = γ`; its underlying ring
-homomorphism is `liftRingHom`, since `β` and `γ` are automatically continuous. -/
+/-- *The map out of the affinoid pushout* $`A\langle X, Y\rangle / (I, J) \to E` induced by
+{lean}`K`-algebra maps $`\beta : A\langle X\rangle / I \to E` and
+$`\gamma : A\langle Y\rangle / J \to E` into a completely normed affinoid algebra which agree on
+{lean}`A`. It is the unique such map with {forward}`TauCeti.AffinoidPushout.lift` $`\circ`
+{name}`inl` $`=` {lean}`β` and {forward}`TauCeti.AffinoidPushout.lift` $`\circ` {name}`inr` $`=`
+{lean}`γ`; its underlying ring homomorphism is {name}`liftRingHom`, since {lean}`β` and {lean}`γ`
+are automatically continuous. -/
 noncomputable def lift (h : ∀ a, β (algebraMap A _ a) = γ (algebraMap A _ a)) :
     AffinoidPushout I J →ₐ[K] E :=
   { liftRingHom (β := (β : _ →+* E)) (γ := (γ : _ →+* E))
@@ -316,7 +346,7 @@ noncomputable def lift (h : ∀ a, β (algebraMap A _ a) = γ (algebraMap A _ a)
 
 variable (h : ∀ a, β (algebraMap A _ a) = γ (algebraMap A _ a))
 
-/-- `lift` restricts to `β` along `inl`. -/
+/-- {name}`lift` restricts to {lean}`β` along {name}`inl`. -/
 @[simp]
 theorem lift_inl (x : IsRestricted.subring (R := A) (fun _ : Fin m ↦ 1) ⧸ I) :
     lift hA hE β γ h (inl I J x) = β x :=
@@ -326,7 +356,7 @@ theorem lift_inl (x : IsRestricted.subring (R := A) (fun _ : Fin m ↦ 1) ⧸ I)
     (IsAffinoidAlgebra.isPowerBounded_map_quotient_X hA hE β)
     (IsAffinoidAlgebra.isPowerBounded_map_quotient_X hA hE γ) (RingHom.ext h) x
 
-/-- `lift` restricts to `γ` along `inr`. -/
+/-- {name}`lift` restricts to {lean}`γ` along {name}`inr`. -/
 @[simp]
 theorem lift_inr (y : IsRestricted.subring (R := A) (fun _ : Fin n ↦ 1) ⧸ J) :
     lift hA hE β γ h (inr I J y) = γ y :=
@@ -336,7 +366,7 @@ theorem lift_inr (y : IsRestricted.subring (R := A) (fun _ : Fin n ↦ 1) ⧸ J)
     (IsAffinoidAlgebra.isPowerBounded_map_quotient_X hA hE β)
     (IsAffinoidAlgebra.isPowerBounded_map_quotient_X hA hE γ) (RingHom.ext h) y
 
-/-- `lift` is continuous for the quotient topology on `A⟨X, Y⟩ ⧸ (I, J)`. -/
+/-- {name}`lift` is continuous for the quotient topology on $`A\langle X, Y\rangle / (I, J)`. -/
 theorem continuous_lift : Continuous (lift hA hE β γ h) :=
   continuous_liftRingHom
     (IsAffinoidAlgebra.continuous_algHom_quotient hA hE β)
@@ -345,9 +375,10 @@ theorem continuous_lift : Continuous (lift hA hE β γ h) :=
     (IsAffinoidAlgebra.isPowerBounded_map_quotient_X hA hE γ) (RingHom.ext h)
 
 include hA hE in
-/-- **`K`-algebra maps out of the affinoid pushout are determined by `inl` and `inr`.** Two
-`K`-algebra maps `A⟨X, Y⟩ ⧸ (I, J) → E` into a completely normed affinoid algebra which agree on
-the images of `A⟨X⟩ ⧸ I` and of `A⟨Y⟩ ⧸ J` are equal. No continuity is assumed. -/
+/-- *{lean}`K`-algebra maps out of the affinoid pushout are determined by {name}`inl` and
+{name}`inr`.* Two {lean}`K`-algebra maps $`A\langle X, Y\rangle / (I, J) \to E` into a completely
+normed affinoid algebra which agree on the images of $`A\langle X\rangle / I` and of
+$`A\langle Y\rangle / J` are equal. No continuity is assumed. -/
 theorem algHom_ext {δ₁ δ₂ : AffinoidPushout I J →ₐ[K] E}
     (hl : ∀ x, δ₁ (inl I J x) = δ₂ (inl I J x)) (hr : ∀ y, δ₁ (inr I J y) = δ₂ (inr I J y)) :
     δ₁ = δ₂ :=
@@ -356,11 +387,12 @@ theorem algHom_ext {δ₁ δ₂ : AffinoidPushout I J →ₐ[K] E}
     (IsAffinoidAlgebra.continuous_algHom_quotient hA hE δ₂) hl hr
 
 include hA in
-/-- **The universal property of the affinoid pushout.** Let `A` be an affinoid algebra with a
-complete ultrametric algebra norm and let `F` be an affinoid algebra, with no chosen norm. Two
-`K`-algebra maps `β : A⟨X⟩ ⧸ I → F` and `γ : A⟨Y⟩ ⧸ J → F` which agree on `A` factor through
-exactly one `K`-algebra map `A⟨X, Y⟩ ⧸ (I, J) → F`. When `F` carries a complete ultrametric
-algebra norm, this map is `TauCeti.AffinoidPushout.lift`. -/
+/-- *The universal property of the affinoid pushout.* Let {lean}`A` be an affinoid algebra with a
+complete ultrametric algebra norm and let {lean}`F` be an affinoid algebra, with no chosen norm. Two
+{lean}`K`-algebra maps $`\beta : A\langle X\rangle / I \to F` and
+$`\gamma : A\langle Y\rangle / J \to F` which agree on {lean}`A` factor through exactly one
+{lean}`K`-algebra map $`A\langle X, Y\rangle / (I, J) \to F`. When {lean}`F` carries a complete
+ultrametric algebra norm, this map is {name}`TauCeti.AffinoidPushout.lift`. -/
 theorem existsUnique_algHom {F : Type*} [CommRing F] [Algebra K F] (hF : IsAffinoidAlgebra K F)
     (β : IsRestricted.subring (R := A) (fun _ : Fin m ↦ 1) ⧸ I →ₐ[K] F)
     (γ : IsRestricted.subring (R := A) (fun _ : Fin n ↦ 1) ⧸ J →ₐ[K] F)
@@ -375,9 +407,9 @@ theorem existsUnique_algHom {F : Type*} [CommRing F] [Algebra K F] (hF : IsAffin
     algHom_ext hA hF (fun x ↦ by rw [hl, lift_inl]) (fun y ↦ by rw [hr, lift_inr])⟩
 
 include hA in
-/-- **Maps from affinoid algebras onto the affinoid pushout.** A `K`-algebra map
-`Θ : D → A⟨X, Y⟩ ⧸ (I, J)` from an affinoid algebra `D` whose range contains the images of `inl`
-and `inr` is surjective. -/
+/-- *Maps from affinoid algebras onto the affinoid pushout.* A {lean}`K`-algebra map
+$`\Theta : D \to A\langle X, Y\rangle / (I, J)` from an affinoid algebra {lean}`D` whose range
+contains the images of {name}`inl` and {name}`inr` is surjective. -/
 theorem surjective_of_mem_range {D : Type*} [CommRing D] [Algebra K D] (hD : IsAffinoidAlgebra K D)
     (Θ : D →ₐ[K] AffinoidPushout I J) (hl : ∀ x, inl I J x ∈ Θ.range)
     (hr : ∀ y, inr I J y ∈ Θ.range) : Function.Surjective Θ := by
@@ -401,11 +433,14 @@ theorem surjective_of_mem_range {D : Type*} [CommRing D] [Algebra K D] (hD : IsA
   exact ⟨d, hd.trans congr($hσ p)⟩
 
 include hA in
-/-- **The affinoid pushout is presented by any presentations of its factors.** Let
-`ψ : A⟨X'₁, …, X'ₖ⟩ → A⟨X⟩ ⧸ I` and `χ : A⟨Y'₁, …, Y'ₗ⟩ → A⟨Y⟩ ⧸ J` be surjective `K`-algebra
-maps compatible with `A`. Then the `K`-algebra map `A⟨X', Y'⟩ → A⟨X, Y⟩ ⧸ (I, J)` compatible with
-`A` and sending `X'ᵢ` to `inl (ψ X'ᵢ)` and `Y'ⱼ` to `inr (χ Y'ⱼ)` is surjective. The variable
-`X'ᵢ` is the variable of index `i` and `Y'ⱼ` is the variable of index `k + j`. -/
+/-- *The affinoid pushout is presented by any presentations of its factors.* Let
+$`\psi : A\langle X'_1, \ldots, X'_k\rangle \to A\langle X\rangle / I` and
+$`\chi : A\langle Y'_1, \ldots, Y'_l\rangle \to A\langle Y\rangle / J` be surjective
+{lean}`K`-algebra maps compatible with {lean}`A`. Then the {lean}`K`-algebra map
+$`A\langle X', Y'\rangle \to A\langle X, Y\rangle / (I, J)` compatible with {lean}`A` and sending
+$`X'_i` to $`\operatorname{inl}(\psi(X'_i))` and $`Y'_j` to $`\operatorname{inr}(\chi(Y'_j))` is
+surjective. The variable $`X'_i` is the variable of index $`i` and $`Y'_j` is the variable of index
+$`k + j`. -/
 theorem exists_surjective_algHom_of_surjective {k l : ℕ}
     {ψ : IsRestricted.subring (R := A) (fun _ : Fin k ↦ 1) →ₐ[K]
       IsRestricted.subring (R := A) (fun _ : Fin m ↦ 1) ⧸ I}
@@ -450,9 +485,9 @@ theorem exists_surjective_algHom_of_surjective {k l : ℕ}
     simp [eχ]
 
 variable (I J) in
-/-- **The algebraic tensor product is dense in the affinoid pushout.** The `A`-algebra map
-`(A⟨X⟩ ⧸ I) ⊗[A] (A⟨Y⟩ ⧸ J) → A⟨X, Y⟩ ⧸ (I, J)` induced by `inl` and `inr` has dense image for
-the quotient topology. -/
+/-- *The algebraic tensor product is dense in the affinoid pushout.* The {lean}`A`-algebra map
+$`(A\langle X\rangle / I) \otimes_{A} (A\langle Y\rangle / J) \to A\langle X, Y\rangle / (I, J)`
+induced by {name}`inl` and {name}`inr` has dense image for the quotient topology. -/
 theorem denseRange_productMap :
     DenseRange (Algebra.TensorProduct.productMap (inl I J) (inr I J)) := by
   let S := (Algebra.TensorProduct.productMap (inl I J) (inr I J)).range

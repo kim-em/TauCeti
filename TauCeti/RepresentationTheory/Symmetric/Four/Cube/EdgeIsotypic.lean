@@ -9,88 +9,98 @@ public import TauCeti.RepresentationTheory.Symmetric.Four.Cube.Basic
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import TauCeti.RepresentationTheory.AsModule
 import TauCeti.RingTheory.SimpleModule.Isotypic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The isotypic decomposition of the cube edge representation
 
-The permutation representation `k[Y]` of `S₄` on the twelve edges of the cube has character
-`1 + χ_E + 2 χ_{V₄} + χ_{sgn ⊗ V₄}` (`TauCeti.char_cubeEdgeRepresentation`), where `V₄` is the
-standard representation of `S₄` on the sum-zero vectors of `k[Fin 4]` and `E` the pullback of the
-standard representation of `S₃`. This trace identity holds over any commutative ring. Over
-a field of characteristic zero, character pairings give the multiplicities, but not the copies.
-This file writes down an intertwiner into `k[Y]` from each constituent, two for `V₄`, and proves
-that together they decompose `k[Y]` when `2` and `3` are units.
+The permutation representation $`k[Y]` of $`S_4` on the twelve edges of the cube has character
+$`1 + \chi_E + 2 \chi_{V_4} + \chi_{\operatorname{sgn} \otimes V_4}`
+({name}`TauCeti.char_cubeEdgeRepresentation`), where $`V_4` is the standard representation of $`S_4`
+on the sum-zero vectors of $`k[\operatorname{Fin}(4)]` and $`E` the pullback of the standard
+representation of $`S_3`. This trace identity holds over any commutative ring. Over a field of
+characteristic zero, character pairings give the multiplicities, but not the copies. This file
+writes down an intertwiner into $`k[Y]` from each constituent, two for $`V_4`, and proves that
+together they decompose $`k[Y]` when $`2` and $`3` are units.
 
 Every intertwiner sends a vector to a function on the edges built from the four body diagonals of
-the cube, labelled as in `TauCeti.cubeBodyDiagonal`. Write `i` and `j` for the diagonals through
-the endpoints `v` and `w` of an edge.
+the cube, labelled as in {name}`TauCeti.cubeBodyDiagonal`. Write $`i` and $`j` for the diagonals
+through the endpoints $`v` and $`w` of an edge.
 
-* The **trivial copy** `TauCeti.cubeEdgeTrivial` sends `c` to the constant function `c`.
-* The **copy of `E`** `TauCeti.cubeEdgeTwoDimensional` gives the edge `{v, w}` the coefficient
-  `u_m`, for `m` the perfect matching of the diagonals that pairs `i` with `j`.
-* The **incidence copy** of `V₄`, `TauCeti.cubeEdgeIncidence`, gives it the coefficient
-  `u_i + u_j`.
-* The **oriented copy** of `V₄`, `TauCeti.cubeEdgeOriented`, gives it the coefficient
-  `∑ₗ o(e, l) u_l` for the integer `o(e, l) = det(v, w, d) · ⟨v - w, d⟩`
-  (`TauCeti.cubeEdgeOrientation`, defined beside the rotation group in
-  `TauCeti.GroupTheory.Perm.FinFour.Cube`), where `d` is an endpoint of the diagonal `l`. It
-  vanishes for the two diagonals through `v` and `w` and is `±8` for the other two, with opposite
-  signs. The determinant is what keeps it invariant: a rotation has determinant one, while a
-  reflection of the cube reverses the sign of `o`.
-* The **copy of `sgn ⊗ V₄`** `TauCeti.cubeEdgeSignStandard` gives it the coefficient
-  `ε_v u_i + ε_w u_j`, for `ε_v = ±1` the product of the coordinates of `v`. The two values of
-  this product split the vertices into the two tetrahedra inscribed in the cube, each edge joins
-  them, and a rotation exchanging them induces an odd permutation of the diagonals.
+* The *trivial copy* {forward}`TauCeti.cubeEdgeTrivial` sends $`c` to the constant function $`c`.
+* The *copy of $`E`* {forward}`TauCeti.cubeEdgeTwoDimensional` gives the edge $`\{v, w\}` the
+  coefficient $`u_m`, for $`m` the perfect matching of the diagonals that pairs $`i` with $`j`.
+* The *incidence copy* of $`V_4`, {forward}`TauCeti.cubeEdgeIncidence`, gives it the coefficient
+  $`u_i + u_j`.
+* The *oriented copy* of $`V_4`, {forward}`TauCeti.cubeEdgeOriented`, gives it the coefficient
+  $`\sum_l o(e, l) u_l` for the integer $`o(e, l) = \det(v, w, d) \cdot \langle v - w, d\rangle`
+  ({name}`TauCeti.cubeEdgeOrientation`, defined beside the rotation group in
+  {module}`TauCeti.GroupTheory.Perm.FinFour.Cube`), where $`d` is an endpoint of the diagonal $`l`.
+  It vanishes for the two diagonals through $`v` and $`w` and is $`\pm8` for the other two, with
+  opposite signs. The determinant is what keeps it invariant: a rotation has determinant one, while
+  a reflection of the cube reverses the sign of $`o`.
+* The *copy of $`\operatorname{sgn} \otimes V_4`* {forward}`TauCeti.cubeEdgeSignStandard` gives it
+  the coefficient $`\varepsilon_v u_i + \varepsilon_w u_j`, for $`\varepsilon_v = \pm1` the product
+  of the coordinates of $`v`. The two values of this product split the vertices into the two
+  tetrahedra inscribed in the cube, each edge joins them, and a rotation exchanging them induces an
+  odd permutation of the diagonals.
 
-The two diagonals through an edge `{v, w}` form a pair `{i, j}`, and the two antipodal edges
-`{v, w}` and `{-v, -w}` are the edges with this pair. The first three copies take the same value
-on them, while the oriented and sign-twisted copies change sign. Reading the coefficients on these
-pairs of edges shows that `(a, b) ↦ incidence a + oriented b` is injective once `2` is not a zero
-divisor (`TauCeti.cubeEdgeStandardEval_injective`), and that the sum of all five copies,
-`TauCeti.cubeEdgeDecompositionEval`, is injective once `2` and `3` are not zero divisors
-(`TauCeti.cubeEdgeDecompositionEval_injective`). When `2` and `3` are units, an explicit preimage
-of one edge, moved around by the rotations, which act transitively on the edges, shows that it is
-also surjective: this gives the decomposition `k[Y] ≃ 1 ⊕ E ⊕ V₄ ⊕ V₄ ⊕ (sgn ⊗ V₄)`
-(`TauCeti.cubeEdgeRepresentationEquiv`). In characteristic `3` the copies of `1` and `E` meet,
-since the constant vector of `k[Fin 3]` has sum zero there.
+The two diagonals through an edge $`\{v, w\}` form a pair $`\{i, j\}`, and the two antipodal edges
+$`\{v, w\}` and $`\{-v, -w\}` are the edges with this pair. The first three copies take the same
+value on them, while the oriented and sign-twisted copies change sign. Reading the coefficients on
+these pairs of edges shows that
+$`(a, b) \mapsto \operatorname{incidence}(a) + \operatorname{oriented}(b)` is injective once $`2` is
+not a zero divisor ({forward}`TauCeti.cubeEdgeStandardEval_injective`), and that the sum of all five
+copies, {forward}`TauCeti.cubeEdgeDecompositionEval`, is injective once $`2` and $`3` are not zero
+divisors ({forward}`TauCeti.cubeEdgeDecompositionEval_injective`). When $`2` and $`3` are units, an
+explicit preimage of one edge, moved around by the rotations, which act transitively on the edges,
+shows that it is also surjective: this gives the decomposition
+$`k[Y] \simeq 1 \oplus E \oplus V_4 \oplus V_4 \oplus (\operatorname{sgn} \otimes V_4)`
+({forward}`TauCeti.cubeEdgeRepresentationEquiv`). In characteristic $`3` the copies of $`1` and $`E`
+meet, since the constant vector of $`k[\operatorname{Fin}(3)]` has sum zero there.
 
-In characteristic zero, where the space of intertwiners `V₄ → k[Y]` is two-dimensional, the two
-copies of `V₄` are a basis of it (`TauCeti.cubeEdgeStandardBasis`) and their images span the
-`V₄`-isotypic component, which is six-dimensional
-(`TauCeti.asSubmodule_range_cubeEdgeStandardEval`).
+In characteristic zero, where the space of intertwiners $`V_4 \to k[Y]` is two-dimensional, the two
+copies of $`V_4` are a basis of it ({forward}`TauCeti.cubeEdgeStandardBasis`) and their images span
+the $`V_4`-isotypic component, which is six-dimensional
+({forward}`TauCeti.asSubmodule_range_cubeEdgeStandardEval`).
 
 ## Main definitions
 
-* `TauCeti.cubeEdgeTrivial`, `TauCeti.cubeEdgeTwoDimensional`, `TauCeti.cubeEdgeIncidence`,
-  `TauCeti.cubeEdgeOriented`, `TauCeti.cubeEdgeSignStandard`: the five intertwiners into `k[Y]`.
-* `TauCeti.cubeEdgeStandardEval`: the sum of the two copies of `V₄`, an intertwiner
-  `V₄ ⊕ V₄ → k[Y]`.
-* `TauCeti.cubeEdgeStandardBasis`: in characteristic zero, the basis of the intertwiners
-  `V₄ → k[Y]` formed by the two copies.
-* `TauCeti.cubeEdgeDecompositionEval`: the sum of the five copies, an intertwiner
-  `1 ⊕ E ⊕ V₄ ⊕ V₄ ⊕ (sgn ⊗ V₄) → k[Y]`.
-* `TauCeti.cubeEdgeRepresentationEquiv`: the decomposition
-  `k[Y] ≃ 1 ⊕ E ⊕ V₄ ⊕ V₄ ⊕ (sgn ⊗ V₄)`, when `2` and `3` are units.
+* {forward}`TauCeti.cubeEdgeTrivial`, {forward}`TauCeti.cubeEdgeTwoDimensional`,
+  {forward}`TauCeti.cubeEdgeIncidence`, {forward}`TauCeti.cubeEdgeOriented`,
+  {forward}`TauCeti.cubeEdgeSignStandard`: the five intertwiners into $`k[Y]`.
+* {forward}`TauCeti.cubeEdgeStandardEval`: the sum of the two copies of $`V_4`, an intertwiner
+  $`V_4 \oplus V_4 \to k[Y]`.
+* {forward}`TauCeti.cubeEdgeStandardBasis`: in characteristic zero, the basis of the intertwiners
+  $`V_4 \to k[Y]` formed by the two copies.
+* {forward}`TauCeti.cubeEdgeDecompositionEval`: the sum of the five copies, an intertwiner
+  $`1 \oplus E \oplus V_4 \oplus V_4 \oplus (\operatorname{sgn} \otimes V_4) \to k[Y]`.
+* {forward}`TauCeti.cubeEdgeRepresentationEquiv`: the decomposition
+  $`k[Y] \simeq 1 \oplus E \oplus V_4 \oplus V_4 \oplus (\operatorname{sgn} \otimes V_4)`, when $`2`
+  and $`3` are units.
 
 ## Main results
 
-* `TauCeti.coeff_cubeEdgeIncidence_neg`, `TauCeti.coeff_cubeEdgeTwoDimensional_neg`,
-  `TauCeti.coeff_cubeEdgeSignStandard_neg`: the behaviour of the copies on antipodal edges.
-* `TauCeti.cubeEdgeStandardEval_injective`: the two copies of `V₄` are independent once `2` is not
-  a zero divisor.
-* `TauCeti.asSubmodule_range_cubeEdgeStandardEval`: in characteristic zero, the image of
-  `V₄ ⊕ V₄` is the `V₄`-isotypic component of `k[Y]`.
-* `TauCeti.cubeEdgeDecompositionEval_injective`, `TauCeti.cubeEdgeDecompositionEval_surjective`:
-  the five copies are independent once `2` and `3` are not zero divisors, and span `k[Y]` once
-  they are units.
-* `TauCeti.cubeEdgeRepresentationEquiv_symm_apply`: the inverse of the decomposition is the sum
-  of the five copies.
+* {forward}`TauCeti.coeff_cubeEdgeIncidence_neg`,
+  {forward}`TauCeti.coeff_cubeEdgeTwoDimensional_neg`,
+  {forward}`TauCeti.coeff_cubeEdgeSignStandard_neg`: the behaviour of the copies on antipodal edges.
+* {forward}`TauCeti.cubeEdgeStandardEval_injective`: the two copies of $`V_4` are independent once
+  $`2` is not a zero divisor.
+* {forward}`TauCeti.asSubmodule_range_cubeEdgeStandardEval`: in characteristic zero, the image of
+  $`V_4 \oplus V_4` is the $`V_4`-isotypic component of $`k[Y]`.
+* {forward}`TauCeti.cubeEdgeDecompositionEval_injective`,
+  {forward}`TauCeti.cubeEdgeDecompositionEval_surjective`: the five copies are independent once $`2`
+  and $`3` are not zero divisors, and span $`k[Y]` once they are units.
+* {forward}`TauCeti.cubeEdgeRepresentationEquiv_symm_apply`: the inverse of the decomposition is the
+  sum of the five copies.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, Springer GTM 129 (1991),
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, Springer GTM 129 (1991),
   §2.3.
-* G. James and M. Liebeck, *Representations and Characters of Groups*, Chapter 18.
+* G. James and M. Liebeck, _Representations and Characters of Groups_, Chapter 18.
 -/
 
 public section
@@ -107,7 +117,7 @@ section CommSemiring
 
 variable (k : Type*) [CommSemiring k]
 
-/-- The linear map `k[X] → k[Y]` whose coefficient at the edge `e` is `∑ₓ K e x f_x`. -/
+/-- The linear map $`k[X] \to k[Y]` whose coefficient at the edge $`e` is $`\sum_x K(e, x) f_x`. -/
 private noncomputable def edgeKernelMap {X : Type*} [Fintype X] [DecidableEq X]
     (K : cubeEdgeSet → X → k) : MonoidAlgebra k X →ₗ[k] MonoidAlgebra k cubeEdgeSet :=
   Matrix.toLin (MonoidAlgebra.basis X k) (MonoidAlgebra.basis cubeEdgeSet k) (Matrix.of K)
@@ -119,9 +129,9 @@ private theorem coeff_edgeKernelMap {X : Type*} [Fintype X] [DecidableEq X]
     congrFun (Matrix.repr_toLin (MonoidAlgebra.basis X k)
       (MonoidAlgebra.basis cubeEdgeSet k) (Matrix.of K) f) e
 
-/-- A kernel transforming under the rotations by the scalars `χ`, along an action `π` of `S₄` on
-`X`, gives an intertwiner from the twist by `χ` of the permutation representation `k[X]` to
-`k[Y]`. -/
+/-- A kernel transforming under the rotations by the scalars {lean}`χ`, along an action {lean}`π` of
+$`S_4` on {lean}`X`, gives an intertwiner from the twist by {lean}`χ` of the permutation
+representation $`k[X]` to $`k[Y]`. -/
 private theorem edgeKernelMap_ofMulAction {X : Type*} [Fintype X] [DecidableEq X]
     (π : Perm (Fin 4) →* Perm X) (χ : Perm (Fin 4) → k) (K : cubeEdgeSet → X → k)
     (hK : ∀ A e x, χ (cubeBodyDiagonalHom A) * K (A • e) (π (cubeBodyDiagonalHom A) x) = K e x)
@@ -171,15 +181,15 @@ private theorem incidenceKernel_smul (A : cubeRotationGroup) (e : cubeEdgeSet) (
     simp only [incidenceKernel, coe_cubeRotationGroup_smul_cubeEdgeSet, Sym2.map_mk, Sym2.lift_mk,
       ← cubeBodyDiagonalHom_apply_cubeBodyDiagonalIndex, EmbeddingLike.apply_eq_iff_eq]
 
-/-- **The incidence copy of the standard representation in the edge representation**: the
-intertwiner `V₄ → k[Y]` giving the edge `{v, w}` the coefficient `u_i + u_j`, where `i` and `j`
-are the body diagonals through `v` and `w` (`TauCeti.coeff_cubeEdgeIncidence_mk`). -/
+/-- *The incidence copy of the standard representation in the edge representation*: the intertwiner
+$`V_4 \to k[Y]` giving the edge $`\{v, w\}` the coefficient $`u_i + u_j`, where $`i` and $`j` are
+the body diagonals through $`v` and $`w` ({forward}`TauCeti.coeff_cubeEdgeIncidence_mk`). -/
 noncomputable def cubeEdgeIncidence :
     (standardRepresentation k (Fin 4)).IntertwiningMap (cubeEdgeRepresentation k) :=
   standardKernelMap k (incidenceKernel k) (incidenceKernel_smul k)
 
-/-- The incidence copy gives the edge `{v, w}` the coefficient `u_i + u_j`, where `i` and `j` are
-the body diagonals through `v` and `w`. -/
+/-- The incidence copy gives the edge $`\{v, w\}` the coefficient $`u_i + u_j`, where $`i` and $`j`
+are the body diagonals through {lean}`v` and {lean}`w`. -/
 @[simp]
 theorem coeff_cubeEdgeIncidence_mk
     (u : (augmentationSubrepresentation k (Perm (Fin 4)) (Fin 4)).toSubmodule)
@@ -203,16 +213,16 @@ end CommSemiring
 
 variable (k : Type*) [CommRing k]
 
-/-- **The oriented copy of the standard representation in the edge representation**: the
-intertwiner `V₄ → k[Y]` giving the edge `e` the coefficient `∑ₗ o(e, l) u_l`, where `o` is the
-orientation `TauCeti.cubeEdgeOrientation` (`TauCeti.coeff_cubeEdgeOriented`). -/
+/-- *The oriented copy of the standard representation in the edge representation*: the intertwiner
+$`V_4 \to k[Y]` giving the edge $`e` the coefficient $`\sum_l o(e, l) u_l`, where $`o` is the
+orientation {name}`TauCeti.cubeEdgeOrientation` ({forward}`TauCeti.coeff_cubeEdgeOriented`). -/
 noncomputable def cubeEdgeOriented :
     (standardRepresentation k (Fin 4)).IntertwiningMap (cubeEdgeRepresentation k) :=
   standardKernelMap k (fun e j ↦ (cubeEdgeOrientation e j : k)) fun A e j ↦ by
     rw [cubeEdgeOrientation_smul]
 
-/-- The oriented copy gives the edge `e` the coefficient `∑ₗ o(e, l) u_l`, where `o` is the
-orientation `TauCeti.cubeEdgeOrientation`. -/
+/-- The oriented copy gives the edge {lean}`e` the coefficient $`\sum_l o(e, l) u_l`, where $`o` is
+the orientation {name}`TauCeti.cubeEdgeOrientation`. -/
 @[simp]
 theorem coeff_cubeEdgeOriented
     (u : (augmentationSubrepresentation k (Perm (Fin 4)) (Fin 4)).toSubmodule) (e : cubeEdgeSet) :
@@ -226,8 +236,9 @@ theorem coeff_cubeEdgeOriented_neg
     (cubeEdgeOriented k u).coeff (-e) = -(cubeEdgeOriented k u).coeff e := by
   simp [← Finset.sum_neg_distrib]
 
-/-- **The two copies of the standard representation together**: the intertwiner
-`V₄ ⊕ V₄ → k[Y]`, `(a, b) ↦ TauCeti.cubeEdgeIncidence a + TauCeti.cubeEdgeOriented b`. -/
+/-- *The two copies of the standard representation together*: the intertwiner
+$`V_4 \oplus V_4 \to k[Y]`,
+{lean}`fun (a, b) ↦ TauCeti.cubeEdgeIncidence k a + TauCeti.cubeEdgeOriented k b`. -/
 noncomputable def cubeEdgeStandardEval :
     ((standardRepresentation k (Fin 4)).prod (standardRepresentation k (Fin 4))).IntertwiningMap
       (cubeEdgeRepresentation k) :=
@@ -235,7 +246,9 @@ noncomputable def cubeEdgeStandardEval :
     |>.intertwiningMap_of_isIntertwiningMap _ _ fun σ p ↦ by
       simp [Representation.IntertwiningMap.isIntertwining]
 
-/-- The evaluation of the two copies at `(a, b)` is `cubeEdgeIncidence a + cubeEdgeOriented b`. -/
+/-- The evaluation of the two copies at $`(a, b)` is
+{name (full := TauCeti.cubeEdgeIncidence)}`cubeEdgeIncidence` $`a` +
+{name (full := TauCeti.cubeEdgeOriented)}`cubeEdgeOriented` $`b`. -/
 @[simp]
 theorem cubeEdgeStandardEval_apply
     (p : (augmentationSubrepresentation k (Perm (Fin 4)) (Fin 4)).toSubmodule ×
@@ -261,9 +274,10 @@ private theorem eq_zero_of_coeff_eq_zero
   ext j
   fin_cases j <;> simpa
 
-/-- Reading `cubeEdgeIncidence a + cubeEdgeOriented b = 0` on an edge `{v, w}` and on its
-antipodal edge `{-v, -w}`: the incidence copy takes the same value on both and the oriented copy
-opposite values, so both values vanish. -/
+/-- Reading {name (full := TauCeti.cubeEdgeIncidence)}`cubeEdgeIncidence` $`a` +
+{name (full := TauCeti.cubeEdgeOriented)}`cubeEdgeOriented` $`b = 0` on an edge $`\{v, w\}` and on
+its antipodal edge $`\{-v, -w\}`: the incidence copy takes the same value on both and the oriented
+copy opposite values, so both values vanish. -/
 private theorem coeff_eq_zero_of_cubeEdgeStandardEval_eq_zero (h2 : IsLeftRegular (2 : k))
     {p : (augmentationSubrepresentation k (Perm (Fin 4)) (Fin 4)).toSubmodule ×
       (augmentationSubrepresentation k (Perm (Fin 4)) (Fin 4)).toSubmodule}
@@ -281,8 +295,8 @@ private theorem coeff_eq_zero_of_cubeEdgeStandardEval_eq_zero (h2 : IsLeftRegula
   exact ⟨h2.mul_left_eq_zero_iff.mp (by linear_combination he + he'),
     h2.mul_left_eq_zero_iff.mp (by linear_combination he - he')⟩
 
-/-- **The two copies of `V₄` in `k[Y]` are independent** when `2` is not a zero divisor:
-`(a, b) ↦ TauCeti.cubeEdgeIncidence a + TauCeti.cubeEdgeOriented b` is injective. -/
+/-- *The two copies of $`V_4` in $`k[Y]` are independent* when $`2` is not a zero divisor:
+{lean}`fun (a, b) ↦ TauCeti.cubeEdgeIncidence k a + TauCeti.cubeEdgeOriented k b` is injective. -/
 theorem cubeEdgeStandardEval_injective (h2 : IsLeftRegular (2 : k)) :
     Function.Injective (cubeEdgeStandardEval k) := by
   -- If `(a, b)` is in the kernel, its coefficients on the edges whose diagonals are `{0, 1}`,
@@ -329,7 +343,7 @@ theorem cubeEdgeStandardEval_injective (h2 : IsLeftRegular (2 : k)) :
     (h8.mul_left_eq_zero_iff.mp (by linear_combination -hb₁₃ + 8 * hb₃))
     (h8.mul_left_eq_zero_iff.mp (by linear_combination hb₂₃ + 8 * hb₃)) hb₃)
 
-/-- **The two copies of `V₄` in `k[Y]` are linearly independent intertwiners** when `2` is not a
+/-- *The two copies of $`V_4` in $`k[Y]` are linearly independent intertwiners* when $`2` is not a
 zero divisor. -/
 theorem linearIndependent_cubeEdgeIncidence_cubeEdgeOriented (h2 : IsLeftRegular (2 : k)) :
     LinearIndependent k ![cubeEdgeIncidence k, cubeEdgeOriented k] := by
@@ -360,8 +374,8 @@ open scoped MonoidAlgebra
 
 variable (k : Type*) [Field k] [CharZero k]
 
-/-- **A basis of the multiplicity space of `V₄` in `k[Y]`** in characteristic zero: the incidence
-and oriented copies `TauCeti.cubeEdgeIncidence` and `TauCeti.cubeEdgeOriented`. -/
+/-- *A basis of the multiplicity space of $`V_4` in $`k[Y]`* in characteristic zero: the incidence
+and oriented copies {name}`TauCeti.cubeEdgeIncidence` and {name}`TauCeti.cubeEdgeOriented`. -/
 noncomputable def cubeEdgeStandardBasis :
     Module.Basis (Fin 2) k
       ((standardRepresentation k (Fin 4)).IntertwiningMap (cubeEdgeRepresentation k)) :=
@@ -370,16 +384,17 @@ noncomputable def cubeEdgeStandardBasis :
     (by rw [finrank_intertwiningMap_standardRepresentation_cubeEdgeRepresentation,
       Fintype.card_fin])
 
-/-- The two members of `TauCeti.cubeEdgeStandardBasis` are the incidence and oriented copies. -/
+/-- The two members of {name}`TauCeti.cubeEdgeStandardBasis` are the incidence and oriented copies.
+-/
 @[simp]
 theorem coe_cubeEdgeStandardBasis :
     ⇑(cubeEdgeStandardBasis k) = ![cubeEdgeIncidence k, cubeEdgeOriented k] :=
   coe_basisOfLinearIndependentOfCardEqFinrank _ _
 
-/-- **The two copies of `V₄` span its isotypic component in `k[Y]`**: in characteristic zero the
-image of `(a, b) ↦ TauCeti.cubeEdgeIncidence a + TauCeti.cubeEdgeOriented b` is the
-`V₄`-isotypic component of the edge representation, and by
-`TauCeti.cubeEdgeStandardEval_injective` the map is an isomorphism onto it. -/
+/-- *The two copies of $`V_4` span its isotypic component in $`k[Y]`*: in characteristic zero the
+image of {lean}`fun (a, b) ↦ TauCeti.cubeEdgeIncidence k a + TauCeti.cubeEdgeOriented k b` is the
+$`V_4`-isotypic component of the edge representation, and by
+{name}`TauCeti.cubeEdgeStandardEval_injective` the map is an isomorphism onto it. -/
 theorem asSubmodule_range_cubeEdgeStandardEval :
     (cubeEdgeStandardEval k).range.asSubmodule =
       isotypicComponent k[Perm (Fin 4)] (cubeEdgeRepresentation k).asModule
@@ -435,8 +450,8 @@ section CommSemiring
 variable (k : Type*) [CommSemiring k]
 
 open scoped Classical in
-/-- **The trivial constituent of the edge representation**: the intertwiner `1 → k[Y]` sending
-the scalar `c` to the constant function `c` on the edges, the identification of the trivial
+/-- *The trivial constituent of the edge representation*: the intertwiner $`1 \to k[Y]` sending
+the scalar $`c` to the constant function $`c` on the edges, the identification of the trivial
 representation with the invariant line followed by its inclusion. -/
 noncomputable def cubeEdgeTrivial :
     (Representation.trivial k (Perm (Fin 4)) k).IntertwiningMap (cubeEdgeRepresentation k) :=
@@ -447,7 +462,7 @@ noncomputable def cubeEdgeTrivial :
     |>.intertwiningMap_of_isIntertwiningMap _ _ fun σ c ↦ by
       simp [cubeEdgeRepresentation_apply]
 
-/-- The trivial constituent is the constant function `c` on the edges. -/
+/-- The trivial constituent is the constant function {lean}`c` on the edges. -/
 @[simp]
 theorem coeff_cubeEdgeTrivial (c : k) (e : cubeEdgeSet) : (cubeEdgeTrivial k c).coeff e = c := by
   classical
@@ -457,8 +472,8 @@ end CommSemiring
 
 variable (k : Type*) [CommRing k]
 
-/-- `1` when the matching `m` of `Fin 4` pairs the body diagonals through the two endpoints of an
-edge, and `0` otherwise. -/
+/-- $`1` when the matching {lean}`m` of {lean}`Fin 4` pairs the body diagonals through the two
+endpoints of an edge, and $`0` otherwise. -/
 private noncomputable def matchingKernel (e : cubeEdgeSet) (m : Fin 3) : k :=
   Sym2.lift (α := Fin 3 → ℤˣ) (β := k)
     ⟨fun v w ↦ if symmetricGroupFourMatching m (cubeBodyDiagonalIndex v) =
@@ -478,11 +493,11 @@ private theorem matchingKernel_smul (A : cubeRotationGroup) (e : cubeEdgeSet) (m
       symmetricGroupFourMatching_symmetricGroupFourMatchingHom_apply, Perm.coe_mul,
       Function.comp_apply, Perm.inv_def, symm_apply_apply, EmbeddingLike.apply_eq_iff_eq]
 
-/-- **The copy of the two-dimensional representation `E` in the edge representation**: the
-intertwiner `E → k[Y]` giving an edge the coefficient `u_m`, for `m` the perfect matching of the
-body diagonals pairing the two diagonals through its endpoints
-(`TauCeti.coeff_cubeEdgeTwoDimensional_mk`). The edges with a given matching are the four edges
-parallel to one coordinate axis. -/
+/-- *The copy of the two-dimensional representation $`E` in the edge representation*: the
+intertwiner $`E \to k[Y]` giving an edge the coefficient $`u_m`, for $`m` the perfect matching of
+the body diagonals pairing the two diagonals through its endpoints
+({forward}`TauCeti.coeff_cubeEdgeTwoDimensional_mk`). The edges with a given matching are the four
+edges parallel to one coordinate axis. -/
 noncomputable def cubeEdgeTwoDimensional :
     (symmetricGroupFourTwoDimensionalRepresentation k).IntertwiningMap (cubeEdgeRepresentation k) :=
   (edgeKernelMap k (matchingKernel k) ∘ₗ
@@ -493,8 +508,8 @@ noncomputable def cubeEdgeTwoDimensional :
       simpa using edgeKernelMap_ofMulAction k symmetricGroupFourMatchingHom (fun _ ↦ 1)
         (matchingKernel k) (fun A e m ↦ by rw [one_mul, matchingKernel_smul]) σ u
 
-/-- The copy of `E` gives the edge `{v, w}` the coefficient `u_m`, for the matching `m` pairing
-the body diagonals through `v` and `w`. -/
+/-- The copy of $`E` gives the edge $`\{v, w\}` the coefficient $`u_m`, for the matching $`m`
+pairing the body diagonals through {lean}`v` and {lean}`w`. -/
 @[simp]
 theorem coeff_cubeEdgeTwoDimensional_mk
     (u : (augmentationSubrepresentation k (Perm (Fin 3)) (Fin 3)).toSubmodule)
@@ -504,7 +519,7 @@ theorem coeff_cubeEdgeTwoDimensional_mk
         then (u : MonoidAlgebra k (Fin 3)).coeff m else 0 := by
   simp [cubeEdgeTwoDimensional, coeff_edgeKernelMap, matchingKernel]
 
-/-- The copy of `E` takes the same value on antipodal edges. -/
+/-- The copy of $`E` takes the same value on antipodal edges. -/
 @[simp]
 theorem coeff_cubeEdgeTwoDimensional_neg
     (u : (augmentationSubrepresentation k (Perm (Fin 3)) (Fin 3)).toSubmodule) (e : cubeEdgeSet) :
@@ -513,8 +528,8 @@ theorem coeff_cubeEdgeTwoDimensional_neg
   induction e using Sym2.ind with
   | _ v w => simp [neg_mk_cubeEdgeSet]
 
-/-- `ε` at the body diagonal through an endpoint of an edge whose coordinates have product `ε`,
-summed over the two endpoints. -/
+/-- $`\varepsilon` at the body diagonal through an endpoint of an edge whose coordinates have
+product $`\varepsilon`, summed over the two endpoints. -/
 private noncomputable def tetrahedronKernel (e : cubeEdgeSet) (j : Fin 4) : k :=
   Sym2.lift (α := Fin 3 → ℤˣ) (β := k)
     ⟨fun v w ↦ (if cubeBodyDiagonalIndex v = j then (((∏ i, v i : ℤˣ) : ℤ) : k) else 0) +
@@ -536,14 +551,15 @@ private theorem tetrahedronKernel_smul (A : cubeRotationGroup) (e : cubeEdgeSet)
       EmbeddingLike.apply_eq_iff_eq, prod_cubeRotationGroup_smul, Units.val_mul, Int.cast_mul,
       mul_add, mul_ite, ← mul_assoc, hs, one_mul, mul_zero]
 
-/-- **The copy of the sign-twisted standard representation `sgn ⊗ V₄` in the edge
-representation**: the intertwiner `sgn ⊗ V₄ → k[Y]` giving the edge `{v, w}` the coefficient
-`ε_v d_i + ε_w d_j`, where `i` and `j` are the body diagonals through `v` and `w` and `ε_v = ±1`
-is the product of the coordinates of `v` (`TauCeti.coeff_cubeEdgeSignStandard_mk`). Every edge
-joins a vertex of the tetrahedron inscribed in the cube on which this product is `1` to a vertex
-of the other one, so the coefficient is `d_i - d_j` for `v` on the first tetrahedron. A rotation
-inducing an odd permutation of the diagonals exchanges the two tetrahedra, which is where the
-sign twist comes from. -/
+/-- *The copy of the sign-twisted standard representation $`\operatorname{sgn} \otimes V_4` in the
+edge representation*: the intertwiner $`\operatorname{sgn} \otimes V_4 \to k[Y]` giving the edge
+$`\{v, w\}` the coefficient $`\varepsilon_v d_i + \varepsilon_w d_j`, where $`i` and $`j` are the
+body diagonals through $`v` and $`w` and $`\varepsilon_v = \pm1` is the product of the coordinates
+of $`v` ({forward}`TauCeti.coeff_cubeEdgeSignStandard_mk`). Every edge joins a vertex of the
+tetrahedron inscribed in the cube on which this product is $`1` to a vertex of the other one, so the
+coefficient is $`d_i - d_j` for $`v` on the first tetrahedron. A rotation inducing an odd
+permutation of the diagonals exchanges the two tetrahedra, which is where the sign twist comes from.
+-/
 noncomputable def cubeEdgeSignStandard :
     (Representation.charTwist (signLinearCharacter k (Fin 4))
       (standardRepresentation k (Fin 4))).IntertwiningMap (cubeEdgeRepresentation k) :=
@@ -556,9 +572,9 @@ noncomputable def cubeEdgeSignStandard :
       exact edgeKernelMap_ofMulAction k (MonoidHom.id _) (fun σ ↦ ((Perm.sign σ : ℤ) : k))
         (tetrahedronKernel k) (tetrahedronKernel_smul k) σ u
 
-/-- The copy of `sgn ⊗ V₄` gives the edge `{v, w}` the coefficient `ε_v d_i + ε_w d_j`, where `i`
-and `j` are the body diagonals through `v` and `w` and `ε_v` is the product of the coordinates of
-`v`. -/
+/-- The copy of $`\operatorname{sgn} \otimes V_4` gives the edge $`\{v, w\}` the coefficient
+$`\varepsilon_v d_i + \varepsilon_w d_j`, where $`i` and $`j` are the body diagonals through
+{lean}`v` and {lean}`w` and $`\varepsilon_v` is the product of the coordinates of {lean}`v`. -/
 @[simp]
 theorem coeff_cubeEdgeSignStandard_mk
     (d : (augmentationSubrepresentation k (Perm (Fin 4)) (Fin 4)).toSubmodule)
@@ -570,7 +586,7 @@ theorem coeff_cubeEdgeSignStandard_mk
   simp [cubeEdgeSignStandard, coeff_edgeKernelMap, tetrahedronKernel, add_mul,
     Finset.sum_add_distrib]
 
-/-- The copy of `sgn ⊗ V₄` takes opposite values on antipodal edges. -/
+/-- The copy of $`\operatorname{sgn} \otimes V_4` takes opposite values on antipodal edges. -/
 @[simp]
 theorem coeff_cubeEdgeSignStandard_neg
     (d : (augmentationSubrepresentation k (Perm (Fin 4)) (Fin 4)).toSubmodule) (e : cubeEdgeSet) :
@@ -589,11 +605,11 @@ section Decomposition
 
 variable (k : Type*) [CommRing k]
 
-/-- **The five constituents of the edge representation together**: the intertwiner
-`1 ⊕ E ⊕ V₄ ⊕ V₄ ⊕ (sgn ⊗ V₄) → k[Y]` adding the trivial, two-dimensional, incidence, oriented
-and sign-twisted standard copies. It is injective when `2` and `3` are not zero divisors
-(`TauCeti.cubeEdgeDecompositionEval_injective`) and bijective when they are units
-(`TauCeti.cubeEdgeRepresentationEquiv`). -/
+/-- *The five constituents of the edge representation together*: the intertwiner
+$`1 \oplus E \oplus V_4 \oplus V_4 \oplus (\operatorname{sgn} \otimes V_4) \to k[Y]` adding the
+trivial, two-dimensional, incidence, oriented and sign-twisted standard copies. It is injective when
+$`2` and $`3` are not zero divisors ({forward}`TauCeti.cubeEdgeDecompositionEval_injective`) and
+bijective when they are units ({forward}`TauCeti.cubeEdgeRepresentationEquiv`). -/
 noncomputable def cubeEdgeDecompositionEval :
     ((Representation.trivial k (Perm (Fin 4)) k).prod
       ((symmetricGroupFourTwoDimensionalRepresentation k).prod
@@ -610,9 +626,9 @@ noncomputable def cubeEdgeDecompositionEval :
         Representation.IntertwiningMap.coe_toLinearMap,
         Representation.IntertwiningMap.isIntertwining, map_add]
 
-/-- The evaluation of the five constituents at `(c, u, a, b, d)` adds the trivial copy of `c`, the
-copy of `E` of `u`, the incidence copy of `a`, the oriented copy of `b` and the copy of
-`sgn ⊗ V₄` of `d`. -/
+/-- The evaluation of the five constituents at $`(c, u, a, b, d)` adds the trivial copy of $`c`, the
+copy of $`E` of $`u`, the incidence copy of $`a`, the oriented copy of $`b` and the copy of
+$`\operatorname{sgn} \otimes V_4` of $`d`. -/
 @[simp]
 theorem cubeEdgeDecompositionEval_apply
     (x : k × (augmentationSubrepresentation k (Perm (Fin 3)) (Fin 3)).toSubmodule ×
@@ -627,7 +643,7 @@ theorem cubeEdgeDecompositionEval_apply
 variable {k}
 
 /-- The trivial, two-dimensional and incidence copies at the edge
-`{cubeBodyDiagonal i, -cubeBodyDiagonal j}`. -/
+{lean}`({cubeBodyDiagonal i, -cubeBodyDiagonal j} : Set (Fin 3 → ℤˣ))`. -/
 private theorem coeff_cubeEdgeTwoDimensional_add_mk_cubeBodyDiagonal_neg (c : k)
     (u : (augmentationSubrepresentation k (Perm (Fin 3)) (Fin 3)).toSubmodule)
     (a : (augmentationSubrepresentation k (Perm (Fin 4)) (Fin 4)).toSubmodule)
@@ -638,7 +654,8 @@ private theorem coeff_cubeEdgeTwoDimensional_add_mk_cubeBodyDiagonal_neg (c : k)
         ((a : MonoidAlgebra k (Fin 4)).coeff i + (a : MonoidAlgebra k (Fin 4)).coeff j) := by
   simp
 
-/-- The oriented and sign-twisted copies at the edge `{cubeBodyDiagonal i, -cubeBodyDiagonal j}`. -/
+/-- The oriented and sign-twisted copies at the edge
+{lean}`({cubeBodyDiagonal i, -cubeBodyDiagonal j} : Set (Fin 3 → ℤˣ))`. -/
 private theorem coeff_cubeEdgeOriented_add_mk_cubeBodyDiagonal_neg
     (b d : (augmentationSubrepresentation k (Perm (Fin 4)) (Fin 4)).toSubmodule)
     {i j : Fin 4} (h : s(cubeBodyDiagonal i, -cubeBodyDiagonal j) ∈ cubeEdgeSet) :
@@ -647,8 +664,9 @@ private theorem coeff_cubeEdgeOriented_add_mk_cubeBodyDiagonal_neg
         ((d : MonoidAlgebra k (Fin 4)).coeff i - (d : MonoidAlgebra k (Fin 4)).coeff j) := by
   simp [Finset.prod_neg, sub_eq_add_neg]
 
-/-- If the trivial, two-dimensional and incidence copies of `c`, `u` and `a` add up to zero on
-every edge, then `c`, `u` and `a` vanish, once `2` and `3` are not zero divisors. -/
+/-- If the trivial, two-dimensional and incidence copies of {lean}`c`, {lean}`u` and {lean}`a` add
+up to zero on every edge, then {lean}`c`, {lean}`u` and {lean}`a` vanish, once $`2` and $`3` are not
+zero divisors. -/
 private theorem eq_zero_of_add_cubeEdgeTwoDimensional_add_eq_zero (h2 : IsLeftRegular (2 : k))
     (h3 : IsLeftRegular (3 : k)) {c : k}
     {u : (augmentationSubrepresentation k (Perm (Fin 3)) (Fin 3)).toSubmodule}
@@ -692,8 +710,8 @@ private theorem eq_zero_of_add_cubeEdgeTwoDimensional_add_eq_zero (h2 : IsLeftRe
   ext j
   fin_cases j <;> simpa
 
-/-- If the oriented and sign-twisted copies of `b` and `d` add up to zero on every edge, then `b`
-and `d` vanish, once `2` is not a zero divisor. -/
+/-- If the oriented and sign-twisted copies of {lean}`b` and {lean}`d` add up to zero on every edge,
+then {lean}`b` and {lean}`d` vanish, once $`2` is not a zero divisor. -/
 private theorem eq_zero_of_cubeEdgeOriented_add_eq_zero (h2 : IsLeftRegular (2 : k))
     {b d : (augmentationSubrepresentation k (Perm (Fin 4)) (Fin 4)).toSubmodule}
     (h : ∀ e, (cubeEdgeOriented k b).coeff e + (cubeEdgeSignStandard k d).coeff e = 0) :
@@ -737,8 +755,8 @@ private theorem eq_zero_of_cubeEdgeOriented_add_eq_zero (h2 : IsLeftRegular (2 :
     linear_combination e12 - hd1 + hd2 + 8 * hb3)
   exact ⟨eq_zero_of_coeff_eq_zero hb0 hb1 hb2 hb3, eq_zero_of_coeff_eq_zero hd0 hd1 hd2 hd3⟩
 
-/-- **The five constituents of the edge representation are independent** when `2` and `3` are not
-zero divisors: `TauCeti.cubeEdgeDecompositionEval` is injective. -/
+/-- *The five constituents of the edge representation are independent* when $`2` and $`3` are not
+zero divisors: {name}`TauCeti.cubeEdgeDecompositionEval` is injective. -/
 theorem cubeEdgeDecompositionEval_injective (h2 : IsLeftRegular (2 : k))
     (h3 : IsLeftRegular (3 : k)) : Function.Injective (cubeEdgeDecompositionEval k) := by
   rw [← Representation.IntertwiningMap.coe_toLinearMap, ← LinearMap.ker_eq_bot,
@@ -760,8 +778,9 @@ theorem cubeEdgeDecompositionEval_injective (h2 : IsLeftRegular (2 : k))
     h2.mul_left_eq_zero_iff.mp (by linear_combination hcoeff e - hneg e)
   rfl
 
-/-- An explicit preimage of `1536` times the edge `{cubeBodyDiagonal 0, -cubeBodyDiagonal 1}`
-under `TauCeti.cubeEdgeDecompositionEval`, with integer components. -/
+/-- An explicit preimage of $`1536` times the edge
+{lean}`({cubeBodyDiagonal 0, -cubeBodyDiagonal 1} : Set (Fin 3 → ℤˣ))` under
+{name}`TauCeti.cubeEdgeDecompositionEval`, with integer components. -/
 private theorem exists_cubeEdgeDecompositionEval_eq_smul_single :
     ∃ y, cubeEdgeDecompositionEval k y = (1536 : k) •
       MonoidAlgebra.single ⟨_, mk_cubeBodyDiagonal_neg_mem_cubeEdgeSet zero_ne_one⟩ 1 := by
@@ -786,8 +805,8 @@ private theorem exists_cubeEdgeDecompositionEval_eq_smul_single :
     | norm_num [Fin.sum_univ_three, Fin.sum_univ_four, cubeEdgeOrientation_mk,
         cubeBodyDiagonal_def, det_fin_three, dotProduct, Perm.mul_apply, swap_apply_of_ne_of_ne]
 
-/-- **The five constituents span the edge representation** when `2` and `3` are units:
-`TauCeti.cubeEdgeDecompositionEval` is surjective. -/
+/-- *The five constituents span the edge representation* when $`2` and $`3` are units:
+{name}`TauCeti.cubeEdgeDecompositionEval` is surjective. -/
 theorem cubeEdgeDecompositionEval_surjective (h2 : IsUnit (2 : k)) (h3 : IsUnit (3 : k)) :
     Function.Surjective (cubeEdgeDecompositionEval k) := by
   -- The range contains one edge, so every edge, since it is stable under the rotations and they
@@ -814,12 +833,13 @@ theorem cubeEdgeDecompositionEval_surjective (h2 : IsUnit (2 : k)) (h3 : IsUnit 
   rw [SetLike.mem_coe, MonoidAlgebra.basis_apply]
   exact hmem e
 
-/-- **The decomposition of the cube edge representation**
-`k[Y] ≃ 1 ⊕ E ⊕ V₄ ⊕ V₄ ⊕ (sgn ⊗ V₄)`, whenever `2` and `3` are units. Its inverse adds the
-explicit copies `TauCeti.cubeEdgeTrivial`, `TauCeti.cubeEdgeTwoDimensional`,
-`TauCeti.cubeEdgeIncidence`, `TauCeti.cubeEdgeOriented` and `TauCeti.cubeEdgeSignStandard`
-(`TauCeti.cubeEdgeRepresentationEquiv_symm_apply`). In characteristic zero the summands are
-irreducible, and the two copies of `V₄` are the basis `TauCeti.cubeEdgeStandardBasis` of its
+/-- *The decomposition of the cube edge representation*
+$`k[Y] \simeq 1 \oplus E \oplus V_4 \oplus V_4 \oplus (\operatorname{sgn} \otimes V_4)`, whenever
+$`2` and $`3` are units. Its inverse adds the explicit copies {name}`TauCeti.cubeEdgeTrivial`,
+{name}`TauCeti.cubeEdgeTwoDimensional`, {name}`TauCeti.cubeEdgeIncidence`,
+{name}`TauCeti.cubeEdgeOriented` and {name}`TauCeti.cubeEdgeSignStandard`
+({forward}`TauCeti.cubeEdgeRepresentationEquiv_symm_apply`). In characteristic zero the summands are
+irreducible, and the two copies of $`V_4` are the basis {name}`TauCeti.cubeEdgeStandardBasis` of its
 multiplicity space. -/
 noncomputable def cubeEdgeRepresentationEquiv (h2 : IsUnit (2 : k)) (h3 : IsUnit (3 : k)) :
     (cubeEdgeRepresentation k).Equiv
@@ -833,7 +853,7 @@ noncomputable def cubeEdgeRepresentationEquiv (h2 : IsUnit (2 : k)) (h3 : IsUnit
     ⟨cubeEdgeDecompositionEval_injective h2.isRegular.left h3.isRegular.left,
       cubeEdgeDecompositionEval_surjective h2 h3⟩).symm
 
-/-- The inverse of `TauCeti.cubeEdgeRepresentationEquiv` is the sum of the five explicit
+/-- The inverse of {name}`TauCeti.cubeEdgeRepresentationEquiv` is the sum of the five explicit
 copies. -/
 @[simp]
 theorem cubeEdgeRepresentationEquiv_symm_apply (h2 : IsUnit (2 : k)) (h3 : IsUnit (3 : k))

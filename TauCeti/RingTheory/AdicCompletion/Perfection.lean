@@ -10,58 +10,75 @@ public import Mathlib.RingTheory.Perfectoid.Untilt
 public import TauCeti.RingTheory.AdicCompletion.Principal
 public import TauCeti.RingTheory.Perfection
 import TauCeti.RingTheory.Ideal.Quotient.Frobenius
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adic completeness and change-of-ideal isomorphisms of ring perfections and tilts
 
-Let `R` be a commutative ring of prime characteristic `p` and `w : Perfection R p` an element whose
-zeroth coordinate `coeff R p 0 w` vanishes. For every coordinate index `m` and every exponent
-`j ≥ p ^ m`, the `m`-th coordinate of `w ^ j` vanishes, because `(coeff R p m w) ^ (p ^ m)` is
-`coeff R p 0 w = 0`. Consequently every formal series `∑ w ^ j * c j` in `Perfection R p` is
-coordinatewise finite, and `Perfection R p` is `(w)`-adically complete and separated without any
-completeness assumption on `R`.
+Let $`R` be a commutative ring of prime characteristic $`p` and
+$`w \in \operatorname{Perfection}(R, p)` an element whose zeroth coordinate
+$`\operatorname{coeff}(R, p, 0, w)` vanishes. For every coordinate index $`m` and every exponent
+$`j \ge p^m`, the $`m`-th coordinate of $`w^j` vanishes, because
+$`\operatorname{coeff}(R, p, m, w)^{p^m}` is $`\operatorname{coeff}(R, p, 0, w) = 0`. Consequently
+every formal series $`\sum_j w^j \cdot c(j)` in $`\operatorname{Perfection}(R, p)` is coordinatewise
+finite, and $`\operatorname{Perfection}(R, p)` is $`(w)`-adically complete and separated without any
+completeness assumption on $`R`.
 
-When `A` is complete for two ideals `I ≤ J` whose quotients have characteristic `p`, reducing modulo
-`J` induces a ring isomorphism `Perfection (A ⧸ I) p ≃+* Perfection (A ⧸ J) p`: multiplicatively,
-both sides are isomorphic to `Perfection A p` through `Perfection.quotientMulEquiv`. Specialising to
-`I = (p)` and `J = (ϖ)` for an element `ϖ♭ : PreTilt A p` whose untilt `ϖ = ϖ♭.untilt` divides `p`
-(or has a positive power dividing `p`) and makes `A` `ϖ`-adically complete shows that `PreTilt A p`
-is `ϖ♭`-adically complete. In the opposite direction, if `p` divides a power `ϖ ^ n`, then the
-zeroth coordinate of `ϖ♭ ^ n` vanishes and `PreTilt A p` is again `ϖ♭`-adically complete, with no
-completeness assumption on `A` beyond the `p`-adic one.
+When $`A` is complete for two ideals $`I \le J` whose quotients have characteristic $`p`, reducing
+modulo $`J` induces a ring isomorphism
+$`\operatorname{Perfection}(A / I, p) \simeq_{+*} \operatorname{Perfection}(A / J, p)`:
+multiplicatively, both sides are isomorphic to $`\operatorname{Perfection}(A, p)` through
+{name}`Perfection.quotientMulEquiv`. Specialising to $`I = (p)` and $`J = (\varpi)` for an element
+$`\varpi^\flat \in \operatorname{PreTilt}(A, p)` whose untilt
+$`\varpi = \operatorname{untilt}(\varpi^\flat)` divides $`p` (or has a positive power dividing $`p`)
+and makes $`A` $`\varpi`-adically complete shows that $`\operatorname{PreTilt}(A, p)` is
+$`\varpi^\flat`-adically complete. In the opposite direction, if $`p` divides a power $`\varpi^n`,
+then the zeroth coordinate of $`(\varpi^\flat)^n` vanishes and $`\operatorname{PreTilt}(A, p)` is
+again $`\varpi^\flat`-adically complete, with no completeness assumption on $`A` beyond the
+$`p`-adic one.
 
-The same change of ideal works for monoid maps out of a commutative monoid `M` on which `x ↦ x ^ p`
-is bijective, and it allows a larger ideal that is not a defining ideal. If `A` is `I`-adically
-complete with `p ∈ I`, monoid maps `M →* A` correspond to monoid maps `M →* A ⧸ I` through
-`Perfection.liftMonoidHom` and `Perfection.quotientMulEquiv`; and if `I ≤ J` with `x ^ p ∈ I` for
-every `x ∈ J`, monoid maps `M →* A ⧸ I` correspond to monoid maps `M →* A ⧸ J`, since Frobenius
-factors through `A ⧸ J → A ⧸ I` (`Ideal.bijective_factor_comp_monoidHom`). Here `p ∈ J` suffices
-in place of `p ∈ I`: then `p ^ p ∈ I`, and `A` is also complete along `I ⊔ (p)`
-(`IsAdicComplete.sup_span_singleton_of_pow_mem`). The main example
-of such a `J` is the ideal of elements with divided powers of a `p`-adically complete ring.
+The same change of ideal works for monoid maps out of a commutative monoid $`M` on which
+$`x \mapsto x^p` is bijective, and it allows a larger ideal that is not a defining ideal. If $`A` is
+$`I`-adically complete with $`p \in I`, monoid maps from $`M` to $`A` correspond to monoid maps from
+$`M` to $`A / I` through {name}`Perfection.liftMonoidHom` and {name}`Perfection.quotientMulEquiv`;
+and if $`I \le J` with $`x^p \in I` for every $`x \in J`, monoid maps from $`M` to $`A / I`
+correspond to monoid maps from $`M` to $`A / J`, since Frobenius factors through $`A / J \to A / I`
+({name}`Ideal.bijective_factor_comp_monoidHom`). Here $`p \in J` suffices in place of $`p \in I`:
+then $`p^p \in I`, and $`A` is also complete along $`I \sqcup (p)`
+({name}`IsAdicComplete.sup_span_singleton_of_pow_mem`). The main example of such a $`J` is the ideal
+of elements with divided powers of a $`p`-adically complete ring.
 
 ## Main definitions
 
-* `Perfection.quotientRingEquiv`: `Perfection (A ⧸ I) p ≃+* Perfection (A ⧸ J) p` for `I ≤ J` when
-  `A` is both `I`- and `J`-adically complete and both quotients have characteristic `p`.
+* {forward}`Perfection.quotientRingEquiv`:
+  $`\operatorname{Perfection}(A / I, p) \simeq_{+*} \operatorname{Perfection}(A / J, p)` for
+  $`I \le J` when $`A` is both $`I`- and $`J`-adically complete and both quotients have
+  characteristic $`p`.
 
 ## Main results
 
-* `Perfection.isAdicComplete_span_singleton_of_coeff_zero_eq_zero`: `Perfection R p` is
-  `(w)`-adically complete whenever `coeff R p 0 w = 0`.
-* `PreTilt.isAdicComplete_span_singleton`,
-  `PreTilt.isAdicComplete_span_singleton_of_pow_dvd`: `PreTilt A p` is `(ϖ♭)`-adically complete when
-  `ϖ♭.untilt ∣ p` (or `ϖ♭.untilt ^ k ∣ p` for `k ≠ 0`) and `A` is `(ϖ♭.untilt)`-adically complete.
-* `IsAdicComplete.bijective_mk_comp_monoidHom`: for `A` complete along `I` and `J ⊇ I` with
-  `p ∈ J` and `x ^ p ∈ I` for `x ∈ J`, every monoid map `M →* A ⧸ J` from a monoid on which
-  `x ↦ x ^ p` is bijective lifts uniquely to a monoid map `M →* A`.
-* `PreTilt.isAdicComplete_span_singleton_of_dvd_untilt_pow`: `PreTilt A p` is `(ϖ♭)`-adically
-  complete when `p` divides a power of `ϖ♭.untilt`.
+* {forward}`Perfection.isAdicComplete_span_singleton_of_coeff_zero_eq_zero`:
+  $`\operatorname{Perfection}(R, p)` is $`(w)`-adically complete whenever
+  $`\operatorname{coeff}(R, p, 0, w) = 0`.
+* {forward}`PreTilt.isAdicComplete_span_singleton`,
+  {forward}`PreTilt.isAdicComplete_span_singleton_of_pow_dvd`: $`\operatorname{PreTilt}(A, p)` is
+  $`(\varpi^\flat)`-adically complete when $`\operatorname{untilt}(\varpi^\flat) \mid p` (or
+  $`\operatorname{untilt}(\varpi^\flat)^k \mid p` for $`k \ne 0`) and $`A` is
+  $`(\operatorname{untilt}(\varpi^\flat))`-adically complete.
+* {forward}`IsAdicComplete.bijective_mk_comp_monoidHom`: for $`A` complete along $`I` and
+  $`J \supseteq I` with $`p \in J` and $`x^p \in I` for $`x \in J`, every monoid map $`M \to A / J`
+  from a monoid on which $`x \mapsto x^p` is bijective lifts uniquely to a monoid map from $`M` to
+  $`A`.
+* {forward}`PreTilt.isAdicComplete_span_singleton_of_dvd_untilt_pow`:
+  $`\operatorname{PreTilt}(A, p)` is $`(\varpi^\flat)`-adically complete when $`p` divides a power
+  of $`\operatorname{untilt}(\varpi^\flat)`.
 
 ## References
 
-* B. Bhatt, M. Morrow, P. Scholze, *Integral `p`-adic Hodge theory*, Lemma 3.2(i) and Lemma 3.10.
-* P. Scholze, *Étale cohomology of diamonds*, Lemma 3.4.
+* B. Bhatt, M. Morrow, P. Scholze, _Integral $`p`-adic Hodge theory_, Lemma 3.2(i) and Lemma 3.10.
+* P. Scholze, _Étale cohomology of diamonds_, Lemma 3.4.
 -/
 
 public section
@@ -74,8 +91,8 @@ section AdicComplete
 
 variable {R : Type*} [CommRing R] {p : ℕ} [hp : Fact p.Prime] [CharP R p]
 
-/-- If the zeroth coordinate of `w : Perfection R p` vanishes, then the `m`-th coordinate of `w ^ j`
-vanishes for every `j ≥ p ^ m`. -/
+/-- If the zeroth coordinate of {lean}`w : Perfection R p` vanishes, then the {lean}`m`-th
+coordinate of $`w^j` vanishes for every $`j \ge p^m`. -/
 theorem coeff_pow_eq_zero_of_coeff_zero_eq_zero {w : Perfection R p} (hw : coeff R p 0 w = 0)
     {m j : ℕ} (hj : p ^ m ≤ j) : coeff R p m (w ^ j) = 0 := by
   have hpm : coeff R p m (w ^ p ^ m) = 0 := by
@@ -85,7 +102,7 @@ theorem coeff_pow_eq_zero_of_coeff_zero_eq_zero {w : Perfection R p} (hw : coeff
   obtain ⟨r, rfl⟩ := Nat.exists_eq_add_of_le hj
   rw [pow_add, map_mul, hpm, zero_mul]
 
-/-- If `coeff R p 0 w = 0`, then `Perfection R p` is `(w)`-adically separated. -/
+/-- If {lean}`coeff R p 0 w = 0`, then {lean}`Perfection R p` is $`(w)`-adically separated. -/
 theorem isHausdorff_span_singleton_of_coeff_zero_eq_zero {w : Perfection R p}
     (hw : coeff R p 0 w = 0) : IsHausdorff (span {w}) (Perfection R p) where
   haus' f hf := Perfection.ext fun m ↦ by
@@ -94,8 +111,9 @@ theorem isHausdorff_span_singleton_of_coeff_zero_eq_zero {w : Perfection R p}
     obtain ⟨g, rfl⟩ := hm
     rw [map_mul, coeff_pow_eq_zero_of_coeff_zero_eq_zero hw le_rfl, zero_mul, map_zero]
 
-/-- Coordinatewise finite sum of the formal series `∑ w ^ j * c j` in `Perfection R p` when
-`coeff R p 0 w = 0`: at coordinate `m`, all terms with `j ≥ p ^ m` vanish. -/
+/-- Coordinatewise finite sum of the formal series $`\sum_j w^j \cdot c(j)` in
+{lean}`Perfection R p` when {lean}`coeff R p 0 w = 0`: at coordinate $`m`, all terms with
+$`j \ge p^m` vanish. -/
 private def tsumPowMul {w : Perfection R p} (hw : coeff R p 0 w = 0)
     (c : ℕ → Perfection R p) : Perfection R p :=
   ⟨fun m ↦ ∑ j ∈ range (p ^ m), coeff R p m (w ^ j * c j), fun m ↦ by
@@ -128,7 +146,7 @@ private theorem tsumPowMul_eq_sum_add {w : Perfection R p} (hw : coeff R p 0 w =
   refine sum_congr rfl fun k _ ↦ ?_
   rw [pow_add, mul_assoc, map_mul]
 
-/-- If `coeff R p 0 w = 0`, then `Perfection R p` is `(w)`-adically precomplete. -/
+/-- If {lean}`coeff R p 0 w = 0`, then {lean}`Perfection R p` is $`(w)`-adically precomplete. -/
 theorem isPrecomplete_span_singleton_of_coeff_zero_eq_zero {w : Perfection R p}
     (hw : coeff R p 0 w = 0) : IsPrecomplete (span {w}) (Perfection R p) where
   prec' f hf := by
@@ -146,9 +164,9 @@ theorem isPrecomplete_span_singleton_of_coeff_zero_eq_zero {w : Perfection R p}
       tsumPowMul_eq_sum_add hw c n, htel n]
     exact ⟨-tsumPowMul hw (fun k ↦ c (n + k)), by ring⟩
 
-/-- **Adic completeness of a perfection.** Over any commutative ring `R` of characteristic `p`,
-`Perfection R p` is complete and separated for the principal ideal generated by any `w` with
-`coeff R p 0 w = 0`. -/
+/-- *Adic completeness of a perfection.* Over any commutative ring {lean}`R` of characteristic
+{lean}`p`, {lean}`Perfection R p` is complete and separated for the principal ideal generated by any
+{lean}`w` with {lean}`coeff R p 0 w = 0`. -/
 theorem isAdicComplete_span_singleton_of_coeff_zero_eq_zero {w : Perfection R p}
     (hw : coeff R p 0 w = 0) : IsAdicComplete (span {w}) (Perfection R p) where
   toIsHausdorff := isHausdorff_span_singleton_of_coeff_zero_eq_zero hw
@@ -161,10 +179,10 @@ section QuotientRingEquiv
 variable (p : ℕ) [Fact p.Prime] {A : Type*} [CommRing A] {I J : Ideal A}
   [CharP (A ⧸ I) p] [CharP (A ⧸ J) p] [IsAdicComplete I A] [IsAdicComplete J A]
 
-/-- **Change of ideal in the perfection of a quotient.** If `A` is complete for two ideals `I ≤ J`
-whose quotients have characteristic `p`, reducing every coordinate from `A ⧸ I` to `A ⧸ J` is a
-ring isomorphism `Perfection (A ⧸ I) p ≃+* Perfection (A ⧸ J) p` (compare Bhatt–Morrow–Scholze,
-*Integral `p`-adic Hodge theory*, Lemma 3.2(i)). -/
+/-- *Change of ideal in the perfection of a quotient.* If {lean}`A` is complete for two ideals
+$`I \le J` whose quotients have characteristic {lean}`p`, reducing every coordinate from $`A / I` to
+$`A / J` is a ring isomorphism {lean}`Perfection (A ⧸ I) p ≃+* Perfection (A ⧸ J) p` (compare
+Bhatt–Morrow–Scholze, _Integral {lean}`p`-adic Hodge theory_, Lemma 3.2(i)). -/
 noncomputable def quotientRingEquiv (hIJ : I ≤ J) :
     Perfection (A ⧸ I) p ≃+* Perfection (A ⧸ J) p :=
   RingEquiv.ofBijective (map p (Ideal.Quotient.factor hIJ)) <| by
@@ -178,14 +196,15 @@ noncomputable def quotientRingEquiv (hIJ : I ≤ J) :
     rw [heq]
     exact e.bijective
 
-/-- `Perfection.quotientRingEquiv` applies `Ideal.Quotient.factor` at every coordinate. -/
+/-- {name}`Perfection.quotientRingEquiv` applies {name}`Ideal.Quotient.factor` at every coordinate.
+-/
 @[simp]
 theorem coeff_quotientRingEquiv (hIJ : I ≤ J) (x : Perfection (A ⧸ I) p) (n : ℕ) :
     coeff (A ⧸ J) p n (quotientRingEquiv p hIJ x) =
       Ideal.Quotient.factor hIJ (coeff (A ⧸ I) p n x) := by
   simp [quotientRingEquiv]
 
-/-- `Perfection.teichmuller₀` is invariant under `Perfection.quotientRingEquiv`. -/
+/-- {name}`Perfection.teichmuller₀` is invariant under {name}`Perfection.quotientRingEquiv`. -/
 @[simp]
 theorem teichmuller₀_quotientRingEquiv (hIJ : I ≤ J) (x : Perfection (A ⧸ I) p) :
     teichmuller₀ p J (quotientRingEquiv p hIJ x) = teichmuller₀ p I x := by
@@ -202,9 +221,9 @@ end Perfection
 
 namespace PerfectionMap
 
-/-- Reduction of an adically complete perfect ring to a characteristic-`p` quotient is a
-perfection map. Every Frobenius-compatible sequence in `R ⧸ I` is the reduction of the iterated
-`p`-power roots of a unique element of `R`. -/
+/-- Reduction of an adically complete perfect ring to a characteristic-{lean}`p` quotient is a
+perfection map. Every Frobenius-compatible sequence in $`R / I` is the reduction of the iterated
+{lean}`p`-power roots of a unique element of {lean}`R`. -/
 theorem of_isAdicComplete {R : Type*} [CommRing R] (p : ℕ) [Fact p.Prime] [CharP R p]
     [PerfectRing R p] (I : Ideal R) [CharP (R ⧸ I) p] [IsAdicComplete I R] :
     PerfectionMap p (Ideal.Quotient.mk I) := by
@@ -225,9 +244,9 @@ namespace PreTilt
 variable {A : Type*} [CommRing A] {p : ℕ} [hp : Fact p.Prime] [hpu : Fact ¬IsUnit (p : A)]
   [IsAdicComplete (span {(p : A)}) A]
 
-/-- **`PreTilt A p` is `(ϖ)`-adically complete.** If `ϖ : PreTilt A p` has `ϖ.untilt ∣ p` and
-`A` is `(ϖ.untilt)`-adically complete, then `PreTilt A p` is `(ϖ)`-adically complete and
-separated. -/
+/-- *{lean}`PreTilt A p` is $`(\varpi)`-adically complete.* If {lean}`ϖ : PreTilt A p` has
+{lean}`ϖ.untilt ∣ p` and {lean}`A` is {lean}`(ϖ.untilt)`-adically complete, then {lean}`PreTilt A p`
+is $`(\varpi)`-adically complete and separated. -/
 theorem isAdicComplete_span_singleton {ϖ : PreTilt A p} (hdvd : ϖ.untilt ∣ (p : A))
     [IsAdicComplete (span {ϖ.untilt}) A] : IsAdicComplete (span {ϖ}) (PreTilt A p) := by
   have : Nontrivial A := ⟨⟨p, 1, fun h ↦ hpu.out (h ▸ isUnit_one)⟩⟩
@@ -252,16 +271,18 @@ theorem isAdicComplete_span_singleton {ϖ : PreTilt A p} (hdvd : ϖ.untilt ∣ (
     rw [Ideal.map_span, Set.image_singleton, RingHom.coe_coe]
   exact (IsAdicComplete.congr_ringEquiv (span {ϖ}) e).mp (hmap.symm ▸ hc)
 
-/-- **`PreTilt A p` is `(ϖ)`-adically complete when a positive power of `ϖ.untilt` divides `p`.** -/
+/-- *{lean}`PreTilt A p` is $`(\varpi)`-adically complete when a positive power of {lean}`ϖ.untilt`
+divides {lean}`p`.* -/
 theorem isAdicComplete_span_singleton_of_pow_dvd {ϖ : PreTilt A p} {k : ℕ} [NeZero k]
     (hdvd : ϖ.untilt ^ k ∣ (p : A)) [IsAdicComplete (span {ϖ.untilt}) A] :
     IsAdicComplete (span {ϖ}) (PreTilt A p) :=
   isAdicComplete_span_singleton ((dvd_pow_self _ (NeZero.ne k)).trans hdvd)
 
-/-- **`PreTilt A p` is `(ϖ)`-adically complete when `p` divides a power of `ϖ.untilt`.** Then the
-zeroth coordinate of some power `ϖ ^ n` vanishes, so the tilt is `(ϖ ^ n)`-adically complete, and
-the `(ϖ)`-adic and `(ϖ ^ n)`-adic filtrations are cofinal. Unlike
-`PreTilt.isAdicComplete_span_singleton`, no completeness of `A` beyond the `p`-adic one is used. -/
+/-- *{lean}`PreTilt A p` is $`(\varpi)`-adically complete when {lean}`p` divides a power of
+{lean}`ϖ.untilt`.* Then the zeroth coordinate of some power $`\varpi^n` vanishes, so the tilt is
+$`(\varpi^n)`-adically complete, and the $`(\varpi)`-adic and $`(\varpi^n)`-adic filtrations are
+cofinal. Unlike {name}`PreTilt.isAdicComplete_span_singleton`, no completeness of {lean}`A` beyond
+the {lean}`p`-adic one is used. -/
 theorem isAdicComplete_span_singleton_of_dvd_untilt_pow {ϖ : PreTilt A p} {n : ℕ}
     (hdvd : (p : A) ∣ ϖ.untilt ^ n) : IsAdicComplete (span {ϖ}) (PreTilt A p) := by
   -- `n = 0` would make `p` a unit.
@@ -282,8 +303,8 @@ namespace IsAdicComplete
 variable {p : ℕ} [hp : Fact p.Prime] {S : Type*} [CommRing S] {I J : Ideal S} [IsAdicComplete I S]
   {M : Type*} [CommMonoid M] [PerfectRing M p]
 
-/-- The case `J = I` of `IsAdicComplete.bijective_mk_comp_monoidHom`: through
-`Perfection.liftMonoidHom`, it is Mathlib's `Perfection.quotientMulEquiv`. -/
+/-- The case $`J = I` of {forward}`IsAdicComplete.bijective_mk_comp_monoidHom`: through
+{name}`Perfection.liftMonoidHom`, it is Mathlib's {name}`Perfection.quotientMulEquiv`. -/
 private theorem bijective_mk_comp_monoidHom_self (hpI : (p : S) ∈ I) :
     Function.Bijective fun f : M →* S ↦ (Ideal.Quotient.mk I : S →* S ⧸ I).comp f := by
   rcases subsingleton_or_nontrivial S with hS | hS
@@ -304,12 +325,13 @@ private theorem bijective_mk_comp_monoidHom_self (hpI : (p : S) ∈ I) :
   ext x
   simp [e]
 
-/-- **Monoid maps out of a perfect monoid into a complete ring.** Let `S` be `I`-adically complete,
-and let `J ⊇ I` be an ideal containing `p` with `x ^ p ∈ I` for every `x ∈ J`. For a commutative
-monoid `M` on which `x ↦ x ^ p` is bijective, composition with `S → S ⧸ J` is a bijection from
-monoid maps `M →* S` to monoid maps `M →* S ⧸ J`: every monoid map `M →* S ⧸ J` has exactly one
-multiplicative lift to `S`. For `J = I` the lift takes values in Teichmüller representatives
-(`Perfection.teichmuller₀`). -/
+/-- *Monoid maps out of a perfect monoid into a complete ring.* Let {lean}`S` be {lean}`I`-adically
+complete, and let $`J \supseteq I` be an ideal containing {lean}`p` with $`x^p \in I` for every
+$`x \in J`. For a commutative monoid {lean}`M` on which $`x \mapsto x^p` is bijective, composition
+with $`S \to S / J` is a bijection from monoid maps {lean}`M →* S` to monoid maps
+{lean}`M →* S ⧸ J`: every monoid map {lean}`M →* S ⧸ J` has exactly one multiplicative lift to
+{lean}`S`. For $`J = I` the lift takes values in Teichmüller representatives
+({name}`Perfection.teichmuller₀`). -/
 theorem bijective_mk_comp_monoidHom (hpJ : (p : S) ∈ J) (hIJ : I ≤ J)
     (hJ : ∀ x ∈ J, x ^ p ∈ I) :
     Function.Bijective fun f : M →* S ↦ (Ideal.Quotient.mk J : S →* S ⧸ J).comp f := by

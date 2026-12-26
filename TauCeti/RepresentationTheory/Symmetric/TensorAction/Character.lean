@@ -10,51 +10,59 @@ public import TauCeti.GroupTheory.Perm.Partition
 public import TauCeti.RepresentationTheory.Symmetric.TensorAction.Sign
 import Mathlib.LinearAlgebra.PiTensorProduct.Finite
 import TauCeti.LinearAlgebra.PiTensorProduct.Trace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The character of a permutation of tensor factors
 
-A permutation `σ` of a finite type `ι` acts on the tensor power `M^{⊗ι} = ⨂[k] _ : ι, M` of a
-free module over a commutative ring `k` by permuting the tensor factors,
-`PiTensorProduct.reindexRepresentation`. By `PiTensorProduct.trace_reindex`, its character is
+A permutation $`\sigma` of a finite type $`\iota` acts on the tensor power
+$`M^{\otimes\iota} = \bigotimes_{k,\, \_ : \iota} M` of a free module over a commutative ring $`k`
+by permuting the tensor factors, {name}`PiTensorProduct.reindexRepresentation`. By
+{name}`PiTensorProduct.trace_reindex`, its character is
 
-`χ(σ) = N ^ c(σ)`,
+$`\chi(\sigma) = N^c(\sigma)`,
 
-where `N = finrank k M` and `c(σ) = Multiset.card σ.fullCycleType` counts all cycles of `σ`,
-fixed points included. In infinite rank the character is zero for nonempty `ι`. For empty `ι`
-it is `1`, even when `M` is zero.
+where $`N = \operatorname{finrank}(k, M)` and $`c(\sigma)`, the cardinality ({name}`Multiset.card`)
+of the full cycle type ({name}`Equiv.Perm.fullCycleType`) of $`\sigma`, counts all cycles of
+$`\sigma`, fixed points included. In infinite rank the character is zero for nonempty $`\iota`. For
+empty $`\iota` it is $`1`, even when $`M` is zero.
 
-Twisting by a linear character `χ`, such as the sign character
-(`PiTensorProduct.signReindexRepresentation`) or one of its powers, multiplies the character by
-`χ(σ)` by `Representation.char_charTwist`.
+Twisting by a linear character $`\chi`, such as the sign character
+({name}`PiTensorProduct.signReindexRepresentation`) or one of its powers, multiplies the character
+by $`\chi(\sigma)` by {name}`Representation.char_charTwist`.
 
-For the character averages, let `k` be a field in which `(#ι)!` is nonzero and `M` and `W`
-finite-dimensional, with `W` a representation of the symmetric group. Mathlib's identification of
+For the character averages, let $`k` be a field in which $`(\#\iota)!` is nonzero and $`M` and $`W`
+finite-dimensional, with $`W` a representation of the symmetric group. Mathlib's identification of
 the character average with the dimension of the invariants gives a formula for the invariants of
-`W ⊗ M^{⊗ι} ⊗ χ` and for the dimension of the space of `S_ι`-equivariant maps from `M^{⊗ι} ⊗ χ`
-to `W`:
+$`W \otimes M^{\otimes\iota} \otimes \chi` and for the dimension of the space of
+$`S_{\iota}`-equivariant maps from $`M^{\otimes\iota} \otimes \chi` to $`W`:
 
-`dim (W ⊗ M^{⊗ι} ⊗ χ)^{S_ι} = (1 / (#ι)!) ∑_σ χ_W(σ) · χ(σ) · N ^ c(σ)`.
+$`\dim (W \otimes M^{\otimes\iota} \otimes \chi)^{S_{\iota}} = \frac{1}{(\#\iota)!} \sum_{\sigma} \chi_W(\sigma) \cdot \chi(\sigma) \cdot N^{c(\sigma)}`.
 
 These are the character averages through which Browning and Sawin express the multiplicities of
-`M^{⊗m} ⊗ sgn^ε` in the cohomology of the ordered configuration spaces of the plane, before
-comparing them with the coefficients of a product of Euler factors ([BS], proof of Lemma 7.4).
+$`M^{\otimes m} \otimes \operatorname{sgn}^{\varepsilon}` in the cohomology of the ordered
+configuration spaces of the plane, before comparing them with the coefficients of a product of Euler
+factors (\[BS\], proof of Lemma 7.4).
 
 ## Main results
 
-* `PiTensorProduct.char_reindexRepresentation` and
-  `PiTensorProduct.char_signReindexRepresentation`: the characters of the permutation action and of
-  its sign twist.
-* `PiTensorProduct.finrank_invariants_tprod_charTwist_reindexRepresentation`: **the dimension of
-  the invariants of `W ⊗ M^{⊗ι} ⊗ χ`**, for a linear character `χ`, as a character average.
-* `PiTensorProduct.finrank_intertwiningMap_charTwist_reindexRepresentation`: the dimension of the
-  space of `S_ι`-equivariant maps from `M^{⊗ι} ⊗ χ` to `W`, as a character average.
+* {forward}`PiTensorProduct.char_reindexRepresentation` and
+  {forward}`PiTensorProduct.char_signReindexRepresentation`: the characters of the permutation
+  action and of its sign twist.
+* {forward}`PiTensorProduct.finrank_invariants_tprod_charTwist_reindexRepresentation`: *the
+  dimension of the invariants of $`W \otimes M^{\otimes\iota} \otimes \chi`*, for a linear character
+  $`\chi`, as a character average.
+* {forward}`PiTensorProduct.finrank_intertwiningMap_charTwist_reindexRepresentation`: the dimension
+  of the space of $`S_{\iota}`-equivariant maps from $`M^{\otimes\iota} \otimes \chi` to $`W`, as a
+  character average.
 
 ## References
 
-* [BS] T. Browning and W. Sawin, *A geometric version of the circle method*, Ann. of Math. 191
+* \[BS\] T. Browning and W. Sawin, _A geometric version of the circle method_, Ann. of Math. 191
   (2020), 893–948, proof of Lemma 7.4.
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, Lecture 2.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, Lecture 2.
 -/
 
 public section
@@ -69,17 +77,19 @@ section CommRing
 variable {k M ι : Type*} [CommRing k] [AddCommGroup M] [Module k M] [Module.Free k M]
   [Fintype ι] [DecidableEq ι]
 
-/-- **The character of the permutation action on a tensor power**: a permutation `σ` of the
-factors of the tensor power of a free module `M` has character `N ^ c(σ)`, where `N = finrank k M`
-and `c(σ)` is the number of cycles of `σ`, fixed points included. -/
+/-- *The character of the permutation action on a tensor power*: a permutation {lean}`σ` of the
+factors of the tensor power of a free module {lean}`M` has character $`N^c(\sigma)`, where
+$`N = \operatorname{finrank}(k, M)` and $`c(\sigma)` is the number of cycles of {lean}`σ`, fixed
+points included. -/
 @[simp]
 theorem char_reindexRepresentation (σ : Equiv.Perm ι) :
     (reindexRepresentation k M ι).character σ =
       (finrank k M : k) ^ Multiset.card σ.fullCycleType := by
   rw [Representation.character, reindexRepresentation_apply, trace_reindex]
 
-/-- **The character of the sign-twisted permutation action on a tensor power** is the sign times
-`N ^ c(σ)`, where `N = finrank k M` and `c(σ)` counts all cycles of `σ`, including fixed points. -/
+/-- *The character of the sign-twisted permutation action on a tensor power* is the sign times
+$`N^c(\sigma)`, where $`N = \operatorname{finrank}(k, M)` and $`c(\sigma)` counts all cycles of
+{lean}`σ`, including fixed points. -/
 @[simp]
 theorem char_signReindexRepresentation (σ : Equiv.Perm ι) :
     (signReindexRepresentation k M ι).character σ =
@@ -95,12 +105,13 @@ variable {k M ι : Type*} [Field k] [AddCommGroup M] [Module k M] [FiniteDimensi
   [Fintype ι] [DecidableEq ι]
 variable {W : Type*} [AddCommGroup W] [Module k W] [FiniteDimensional k W]
 
-/-- **The invariants of `W ⊗ M^{⊗ι} ⊗ χ`.** Let `W` be a finite-dimensional representation of the
-symmetric group of `ι` over a field in which `(#ι)!` is nonzero, `M` a space of dimension `N`, and
-`χ` a linear character, such as a power of the sign character. Then the invariants of
-`W ⊗ M^{⊗ι} ⊗ χ` have dimension the character average
-`(1 / (#ι)!) ∑_σ χ_W(σ) · χ(σ) · N ^ c(σ)`, where `c(σ)` is the number of cycles of `σ`, fixed
-points included. -/
+/-- *The invariants of $`W \otimes M^{\otimes\iota} \otimes \chi`.* Let {lean}`W` be a
+finite-dimensional representation of the symmetric group of {lean}`ι` over a field in which
+$`(\#\iota)!` is nonzero, {lean}`M` a space of dimension $`N`, and {lean}`χ` a linear character,
+such as a power of the sign character. Then the invariants of
+$`W \otimes M^{\otimes\iota} \otimes \chi` have dimension the character average
+$`\frac{1}{(\#\iota)!} \sum_{\sigma} \chi_W(\sigma) \cdot \chi(\sigma) \cdot N^{c(\sigma)}`, where
+$`c(\sigma)` is the number of cycles of $`\sigma`, fixed points included. -/
 theorem finrank_invariants_tprod_charTwist_reindexRepresentation
     (h : ((Fintype.card ι)! : k) ≠ 0) (ρ : Representation k (Equiv.Perm ι) W)
     (χ : Equiv.Perm ι →* kˣ) :
@@ -114,13 +125,16 @@ theorem finrank_invariants_tprod_charTwist_reindexRepresentation
   simp only [Representation.char_tensor, Pi.mul_apply, Representation.char_charTwist,
     char_reindexRepresentation]
 
-/-- **The equivariant maps from `M^{⊗ι} ⊗ χ` to a representation `W`.** Let `W` be a
-finite-dimensional representation of the symmetric group of `ι` over a field in which `(#ι)!` is
-nonzero, `M` a space of dimension `N`, and `χ` a linear character. Then the equivariant maps from
-`M^{⊗ι} ⊗ χ` to `W` form a space of dimension `(1 / (#ι)!) ∑_σ χ_W(σ) · χ(σ⁻¹) · N ^ c(σ)`, where
-`c(σ)` is the number of cycles of `σ`, fixed points included; `σ` and `σ⁻¹` have the same cycles.
-For a power of the sign character, `χ(σ⁻¹) = χ(σ)`, and the average agrees with that of
-`PiTensorProduct.finrank_invariants_tprod_charTwist_reindexRepresentation`. -/
+/-- *The equivariant maps from $`M^{\otimes\iota} \otimes \chi` to a representation {lean}`W`.* Let
+{lean}`W` be a finite-dimensional representation of the symmetric group of {lean}`ι` over a field in
+which $`(\#\iota)!` is nonzero, {lean}`M` a space of dimension $`N`, and {lean}`χ` a linear
+character. Then the equivariant maps from $`M^{\otimes\iota} \otimes \chi` to {lean}`W` form a space
+of dimension
+$`\frac{1}{(\#\iota)!} \sum_{\sigma} \chi_W(\sigma) \cdot \chi(\sigma^{-1}) \cdot N^{c(\sigma)}`,
+where $`c(\sigma)` is the number of cycles of $`\sigma`, fixed points included; $`\sigma` and
+$`\sigma^{-1}` have the same cycles. For a power of the sign character,
+$`\chi(\sigma^{-1}) = \chi(\sigma)`, and the average agrees with that of
+{name}`PiTensorProduct.finrank_invariants_tprod_charTwist_reindexRepresentation`. -/
 theorem finrank_intertwiningMap_charTwist_reindexRepresentation
     (h : ((Fintype.card ι)! : k) ≠ 0) (ρ : Representation k (Equiv.Perm ι) W)
     (χ : Equiv.Perm ι →* kˣ) :

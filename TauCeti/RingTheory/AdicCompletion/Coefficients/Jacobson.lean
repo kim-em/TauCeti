@@ -9,11 +9,13 @@ public import Mathlib.RingTheory.Jacobson.Ring
 public import TauCeti.RingTheory.AdicCompletion.Coefficients.Basic
 import TauCeti.RingTheory.Regular.RegularSequence
 
+set_option doc.verso true
+
 /-!
 # Adic coefficients over Jacobson rings
 
 Only the zero ideal can define a coefficient pair over a Jacobson ring. In particular,
-a Jacobson ring of characteristic zero such as `ℤ` admits no coefficient pair.
+a Jacobson ring of characteristic zero such as $`\mathbb{Z}` admits no coefficient pair.
 -/
 
 public section

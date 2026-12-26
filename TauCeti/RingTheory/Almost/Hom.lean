@@ -6,27 +6,31 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.Almost.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear representatives of almost morphisms
 
-For a basic setup `(V, m)`, morphisms `Mᵃ → Nᵃ` are naturally identified with linear maps
-`(m ⊗[V] m) ⊗[V] M →ₗ[V] N`. The comparison uses the equivalence with firm modules and the
-adjunction between their inclusion and firmification. It is linear and natural in both modules.
+For a basic setup $`(V, m)`, morphisms $`M^a \to N^a` are naturally identified with linear maps from
+$`(m \otimes_V m) \otimes_V M` to $`N` over $`V`. The comparison uses the equivalence with firm
+modules and the adjunction between their inclusion and firmification. It is linear and natural in
+both modules.
 
 ## Main definitions and results
 
-* `TauCeti.Almost.Module.homLinearEquiv`: the linear comparison, characterized by
-  `TauCeti.Almost.Module.toAlmost_map_homLinearEquiv`, with inverse formula
-  `TauCeti.Almost.Module.homLinearEquiv_symm_apply` and naturality
-  `TauCeti.Almost.Module.homLinearEquiv_natural`.
-* `TauCeti.Almost.Module.hom_eq_zero_of_ideal_smul`: almost Hom-modules have no nonzero
+* {forward}`TauCeti.Almost.Module.homLinearEquiv`: the linear comparison, characterized by
+  {forward}`TauCeti.Almost.Module.toAlmost_map_homLinearEquiv`, with inverse formula
+  {forward}`TauCeti.Almost.Module.homLinearEquiv_symm_apply` and naturality
+  {forward}`TauCeti.Almost.Module.homLinearEquiv_natural`.
+* {forward}`TauCeti.Almost.Module.hom_eq_zero_of_ideal_smul`: almost Hom-modules have no nonzero
   almost zero elements.
 
 ## References
 
-* O. Gabber, L. Ramero, *Almost ring theory*, §2.2, (2.2.4).
-* B. Bhatt, *Lecture notes for a class on perfectoid spaces*, §4.1, Proposition 4.1.7.
+* O. Gabber, L. Ramero, _Almost ring theory_, §2.2, (2.2.4).
+* B. Bhatt, _Lecture notes for a class on perfectoid spaces_, §4.1, Proposition 4.1.7.
 -/
 
 public section
@@ -66,7 +70,7 @@ private noncomputable def homEquivLinear (M N : ModuleCat.{u} V) :
     rw [homEquiv_apply S M N (r • f), homEquiv_apply S M N f]
     simp only [Functor.map_smul, Linear.smul_comp, Linear.comp_smul]
 
-/-- A morphism of almostifications has a unique linear representative on `m~ ⊗ M`.
+/-- A morphism of almostifications has a unique linear representative on $`\tilde{m} \otimes M`.
 This is Gabber–Ramero's almost-Hom formula (2.2.4). -/
 noncomputable def homLinearEquiv (M N : ModuleCat.{u} V) :
     ((toAlmost S).obj M ⟶ (toAlmost S).obj N) ≃ₗ[V] (S.tilde ⊗[V] M →ₗ[V] N) :=
@@ -97,8 +101,9 @@ private theorem firm_map_homEquiv (M N : ModuleCat.{u} V)
   simpa only [← Category.assoc, S.firmInclusionAdj.right_triangle_components,
     Functor.id_obj, Category.id_comp] using h
 
-/-- Almostifying the linear representative of `f` is precomposition of `f` with the action
-map `m~ ⊗ M → M`. This equation fixes the comparison without unfolding its construction. -/
+/-- Almostifying the linear representative of {lean}`f` is precomposition of {lean}`f` with the
+action map $`\tilde{m} \otimes M \to M`. This equation fixes the comparison without unfolding its
+construction. -/
 theorem toAlmost_map_homLinearEquiv (M N : ModuleCat.{u} V)
     (f : (toAlmost S).obj M ⟶ (toAlmost S).obj N) :
     (toAlmost S).map (ModuleCat.ofHom (homLinearEquiv S M N f) :

@@ -10,52 +10,59 @@ public import TauCeti.RepresentationTheory.BaseChange
 import TauCeti.RepresentationTheory.BaseChange.Invariants
 public import TauCeti.RepresentationTheory.SymmetricAlgebra.Reynolds
 import TauCeti.Algebra.TensorProduct.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar extension of polynomial invariants
 
-Let `ρ` be a representation of a monoid `G` on an `R`-module `M`, and let `S` be a commutative
-`R`-algebra. The canonical equivalence `S ⊗[R] Sym M ≃ Sym (S ⊗[R] M)`
-(`SymmetricAlgebra.scalarTensorBialgEquiv`) is equivariant: it intertwines the scalar
-extension of the induced action of `G` on `Sym M` with the action induced by the scalar-extended
-representation `ρ.baseChange S`. This file draws the consequences for invariants.
+Let $`\rho` be a representation of a monoid $`G` on an $`R`-module $`M`, and let $`S` be a
+commutative $`R`-algebra. The canonical equivalence
+$`S \otimes_{R} \operatorname{Sym} M \simeq \operatorname{Sym} (S \otimes_{R} M)`
+({name}`SymmetricAlgebra.scalarTensorBialgEquiv`) is equivariant: it intertwines the scalar
+extension of the induced action of $`G` on $`\operatorname{Sym} M` with the action induced by the
+scalar-extended representation the base change of $`\rho` to $`S`. This file draws the consequences
+for invariants.
 
-* For a finitely generated acting monoid and a flat extension of commutative rings `R → S`,
-  the invariant subalgebra commutes with scalar extension:
-  `S ⊗[R] Sym(M)^G ≃ Sym(S ⊗[R] M)^G` as `S`-algebras.
-  The proof transports
-  `Representation.mem_range_lTensor_subtype_iff_fixed_baseChange_of_fg` along the equivariant
+* For a finitely generated acting monoid and a flat extension of commutative rings $`R \to S`, the
+  invariant subalgebra commutes with scalar extension:
+  $`S \otimes_{R} \operatorname{Sym}(M)^G \simeq \operatorname{Sym}(S \otimes_{R} M)^G` as
+  $`S`-algebras. The proof transports
+  {name}`Representation.mem_range_lTensor_subtype_iff_fixed_baseChange_of_fg` along the equivariant
   equivalence. The comparison extends the inclusion of invariants and is an algebra map.
-* For a finite group with invertible `#G`, the Reynolds operator commutes with scalar extension
-  without flatness: averaging over `G` is a finite sum, so it commutes with `S ⊗[R] -`
-  (`Representation.averageMap_baseChange`).
+* For a finite group with invertible $`\# G`, the Reynolds operator commutes with scalar extension
+  without flatness: averaging over $`G` is a finite sum, so it commutes with $`S \otimes_{R} -`
+  ({name}`Representation.averageMap_baseChange`).
 * For any monoid, the finrank of each homogeneous component of the invariant subalgebra over
-  a field `K` is unchanged under extension to a nontrivial commutative `K`-algebra.
+  a field $`K` is unchanged under extension to a nontrivial commutative $`K`-algebra.
 
 ## Main declarations
 
-* `Representation.symmetricAlgebraBaseChangeEquiv`: the scalar extension of the induced
-  representation on `Sym M` is equivalent to the representation induced by `ρ.baseChange S`.
-* `Representation.symmetricAlgebraInvariantsBaseChangeMap`: the canonical algebra comparison
-  for any monoid action.
-* `Representation.symmetricAlgebraInvariantsBaseChangeMap_bijective_of_free`: the comparison is
-  bijective for any monoid action over commutative semirings when `S` is free as an `R`-module.
-* `Representation.symmetricAlgebraInvariantsBaseChangeMap_bijective`: the comparison is
+* {forward}`Representation.symmetricAlgebraBaseChangeEquiv`: the scalar extension of the induced
+  representation on $`\operatorname{Sym} M` is equivalent to the representation induced by
+  {name}`Representation.baseChange` of $`\rho` to $`S`.
+* {forward}`Representation.symmetricAlgebraInvariantsBaseChangeMap`: the canonical algebra
+  comparison for any monoid action.
+* {forward}`Representation.symmetricAlgebraInvariantsBaseChangeMap_bijective_of_free`: the
+  comparison is bijective for any monoid action over commutative semirings when $`S` is free as an
+  $`R`-module.
+* {forward}`Representation.symmetricAlgebraInvariantsBaseChangeMap_bijective`: the comparison is
   bijective for a finitely generated monoid and flat scalar extension of commutative rings.
-* `Representation.symmetricAlgebraInvariantsBaseChangeEquiv`: the comparison as an algebra
+* {forward}`Representation.symmetricAlgebraInvariantsBaseChangeEquiv`: the comparison as an algebra
   equivalence for a finitely generated acting monoid and flat scalar extension of commutative
   rings.
-* `Representation.coe_symmetricAlgebraReynolds_scalarTensorBialgEquiv_tmul`: the Reynolds operator
-  commutes with scalar extension.
-* `Representation.symmetricAlgebraReynolds_scalarTensorBialgEquiv`: for flat `S`, the same
+* {forward}`Representation.coe_symmetricAlgebraReynolds_scalarTensorBialgEquiv_tmul`: the Reynolds
+  operator commutes with scalar extension.
+* {forward}`Representation.symmetricAlgebraReynolds_scalarTensorBialgEquiv`: for flat $`S`, the same
   compatibility stated through the invariant-subalgebra equivalence.
-* `Representation.finrank_symmetricAlgebraInvariants_baseChange_inf_homogeneousSubmodule`: the
-  graded finranks for any monoid are preserved by scalar extension from a field to a
-  nontrivial commutative algebra, using `Representation.mem_baseChange_iff_fixed_of_free`.
+* {forward}`Representation.finrank_symmetricAlgebraInvariants_baseChange_inf_homogeneousSubmodule`:
+  the graded finranks for any monoid are preserved by scalar extension from a field to a nontrivial
+  commutative algebra, using {name}`Representation.mem_baseChange_iff_fixed_of_free`.
 
 ## References
 
-* L. Smith, *Polynomial Invariants of Finite Groups*, A K Peters (1995), Chapter 2.
+* L. Smith, _Polynomial Invariants of Finite Groups_, A K Peters (1995), Chapter 2.
 -/
 
 public section
@@ -72,10 +79,10 @@ variable [CommSemiring R] [CommSemiring S] [Algebra R S] [Monoid G] [AddCommMono
   [Module R M]
 variable (ρ : Representation R G M)
 
-/-- The scalar extension of the representation induced by `ρ` on `Sym M` is equivalent to the
-representation induced by the scalar-extended representation `ρ.baseChange S` on
-`Sym (S ⊗[R] M)`. The underlying linear equivalence is the canonical equivalence
-`S ⊗[R] Sym M ≃ Sym (S ⊗[R] M)`. -/
+/-- The scalar extension of the representation induced by {lean}`ρ` on {lean}`Sym M` is equivalent
+to the representation induced by the scalar-extended representation {lean}`ρ.baseChange S` on
+{lean}`Sym (S ⊗[R] M)`. The underlying linear equivalence is the canonical equivalence
+$`S \otimes_{R} \operatorname{Sym} M \simeq \operatorname{Sym} (S \otimes_{R} M)`. -/
 noncomputable def symmetricAlgebraBaseChangeEquiv (S : Type*) [CommSemiring S] [Algebra R S] :
     (ρ.symmetricAlgebra.baseChange S).Equiv (ρ.baseChange S).symmetricAlgebra :=
   .mk (scalarTensorBialgEquiv (k := R) (K := S) (M := M)).toAlgEquiv.toLinearEquiv fun g ↦ by
@@ -83,14 +90,14 @@ noncomputable def symmetricAlgebraBaseChangeEquiv (S : Type*) [CommSemiring S] [
     have h := congr($(LinearMap.scalarTensorBialgEquiv_comp_map (S := S) (ρ g)) (s ⊗ₜ[R] p))
     simpa using h
 
-/-- The equivalence `Representation.symmetricAlgebraBaseChangeEquiv` is the canonical
+/-- The equivalence {name}`Representation.symmetricAlgebraBaseChangeEquiv` is the canonical
 scalar-extension equivalence of symmetric algebras. -/
 @[simp]
 theorem symmetricAlgebraBaseChangeEquiv_apply (x : S ⊗[R] SymmetricAlgebra R M) :
     ρ.symmetricAlgebraBaseChangeEquiv S x = scalarTensorBialgEquiv (k := R) (K := S) x :=
   (rfl)
 
-/-- The inverse of `Representation.symmetricAlgebraBaseChangeEquiv` is the inverse of the
+/-- The inverse of {name}`Representation.symmetricAlgebraBaseChangeEquiv` is the inverse of the
 canonical scalar-extension equivalence of symmetric algebras. -/
 @[simp]
 theorem symmetricAlgebraBaseChangeEquiv_symm_apply (y : SymmetricAlgebra S (S ⊗[R] M)) :
@@ -98,8 +105,9 @@ theorem symmetricAlgebraBaseChangeEquiv_symm_apply (y : SymmetricAlgebra S (S �
       (scalarTensorBialgEquiv (k := R) (K := S) (M := M)).symm y :=
   (rfl)
 
-/-- The degree-`n` part of `Representation.symmetricAlgebraBaseChangeEquiv`: the scalar extension
-of the representation on `Symⁿ M` is the representation on `Symⁿ (S ⊗[R] M)`. -/
+/-- The degree-{lean}`n` part of {name}`Representation.symmetricAlgebraBaseChangeEquiv`: the scalar
+extension of the representation on $`\operatorname{Sym}^n M` is the representation on
+$`\operatorname{Sym}^n (S \otimes_{R} M)`. -/
 private noncomputable def symmetricAlgebraHomogeneousBaseChangeEquiv (n : ℕ) :
     ((ρ.symmetricAlgebraHomogeneous n).baseChange S).Equiv
       ((ρ.baseChange S).symmetricAlgebraHomogeneous n) :=
@@ -112,7 +120,8 @@ private noncomputable def symmetricAlgebraHomogeneousBaseChangeEquiv (n : ℕ) :
     simpa using h
 
 /-- The scalar extension of an invariant is invariant: the canonical algebra map
-`S ⊗[R] Sym(M)^G → Sym (S ⊗[R] M)` lands in the invariant subalgebra of `ρ.baseChange S`. -/
+$`S \otimes_{R} \operatorname{Sym}(M)^G \to \operatorname{Sym} (S \otimes_{R} M)` lands in the
+invariant subalgebra of {lean}`ρ.baseChange S`. -/
 theorem scalarTensorBialgEquiv_lTensor_val_mem_symmetricAlgebraInvariants
     (x : S ⊗[R] ρ.symmetricAlgebraInvariants) :
     scalarTensorBialgEquiv (k := R) (K := S)
@@ -131,7 +140,7 @@ theorem scalarTensorBialgEquiv_lTensor_val_mem_symmetricAlgebraInvariants
   | tmul s a =>
       simp [(ρ.mem_symmetricAlgebraInvariants a).1 a.property g]
 
-/-- The canonical comparison from the scalar extension of the invariant algebra of `ρ` to the
+/-- The canonical comparison from the scalar extension of the invariant algebra of {lean}`ρ` to the
 invariant algebra of the scalar-extended representation. -/
 noncomputable def symmetricAlgebraInvariantsBaseChangeMap :
     S ⊗[R] ρ.symmetricAlgebraInvariants →ₐ[S] (ρ.baseChange S).symmetricAlgebraInvariants :=
@@ -179,8 +188,8 @@ private theorem symmetricAlgebraInvariantsBaseChangeMap_surjective
     hx, ← ρ.symmetricAlgebraBaseChangeEquiv_apply]
   exact e.apply_symm_apply y
 
-/-- If `S` is free as an `R`-module, the invariant algebra comparison is bijective for any
-monoid action. -/
+/-- If {lean}`S` is free as an {lean}`R`-module, the invariant algebra comparison is bijective for
+any monoid action. -/
 theorem symmetricAlgebraInvariantsBaseChangeMap_bijective_of_free [Module.Free R S] :
     Function.Bijective (ρ.symmetricAlgebraInvariantsBaseChangeMap (S := S)) :=
   ⟨ρ.symmetricAlgebraInvariantsBaseChangeMap_injective,
@@ -205,15 +214,15 @@ theorem symmetricAlgebraInvariantsBaseChangeMap_bijective :
       (fun {x} hx ↦ (ρ.symmetricAlgebra.mem_range_lTensor_subtype_iff_fixed_baseChange_of_fg
         ρ.symmetricAlgebraInvariants.toSubmodule ρ.mem_symmetricAlgebraInvariants (x := x)).2 hx)⟩
 
-/-- For a finitely generated monoid `G` and a flat extension of commutative rings `R → S`,
-the canonical comparison identifies `S ⊗[R] Sym(M)^G` with the invariant algebra of the
-scalar-extended representation. -/
+/-- For a finitely generated monoid {lean}`G` and a flat extension of commutative rings $`R \to S`,
+the canonical comparison identifies $`S \otimes_{R} \operatorname{Sym}(M)^G` with the invariant
+algebra of the scalar-extended representation. -/
 noncomputable def symmetricAlgebraInvariantsBaseChangeEquiv :
     S ⊗[R] ρ.symmetricAlgebraInvariants ≃ₐ[S] (ρ.baseChange S).symmetricAlgebraInvariants :=
   AlgEquiv.ofBijective _ ρ.symmetricAlgebraInvariantsBaseChangeMap_bijective
 
 /-- For a finitely generated acting monoid and flat scalar extension, the equivalence has
-underlying algebra homomorphism `Representation.symmetricAlgebraInvariantsBaseChangeMap`. -/
+underlying algebra homomorphism {name}`Representation.symmetricAlgebraInvariantsBaseChangeMap`. -/
 @[simp]
 theorem symmetricAlgebraInvariantsBaseChangeEquiv_toAlgHom :
     (ρ.symmetricAlgebraInvariantsBaseChangeEquiv (S := S)).toAlgHom =
@@ -245,7 +254,8 @@ theorem symmetricAlgebraInvariantsBaseChangeMap_apply_equiv_symm
   rw [← symmetricAlgebraInvariantsBaseChangeEquiv_apply, AlgEquiv.apply_symm_apply]
 
 /-- The inverse of the flat base change of the invariant subalgebra agrees, after inclusion, with
-the inverse of the canonical equivalence `S ⊗[R] Sym M ≃ Sym (S ⊗[R] M)`. -/
+the inverse of the canonical equivalence
+$`S \otimes_{R} \operatorname{Sym} M \simeq \operatorname{Sym} (S \otimes_{R} M)`. -/
 @[simp]
 theorem lTensor_val_symmetricAlgebraInvariantsBaseChangeEquiv_symm
     (y : (ρ.baseChange S).symmetricAlgebraInvariants) :
@@ -258,7 +268,7 @@ theorem lTensor_val_symmetricAlgebraInvariantsBaseChangeEquiv_symm
     ← symmetricAlgebraInvariantsBaseChangeEquiv_apply, AlgEquiv.apply_symm_apply]
 
 /-- For a finitely generated monoid and a flat extension of commutative rings, every fixed vector
-of the scalar-extended action on `Sym M` comes from the scalar extension of the invariant
+of the scalar-extended action on {lean}`Sym M` comes from the scalar extension of the invariant
 subalgebra. -/
 theorem exists_lTensor_val_eq_of_mem_invariants_baseChange {y : S ⊗[R] SymmetricAlgebra R M}
     (hy : ∀ g, (ρ.symmetricAlgebra.baseChange S) g y = y) :
@@ -276,9 +286,10 @@ variable [CommRing R] [CommRing S] [Algebra R S] [Group G] [AddCommGroup M] [Mod
 variable (ρ : Representation R G M) [Fintype G] [Invertible (Fintype.card G : R)]
   [Invertible (Fintype.card G : S)]
 
-/-- **The Reynolds operator commutes with scalar extension.** Under the canonical equivalence
-`S ⊗[R] Sym M ≃ Sym (S ⊗[R] M)`, the Reynolds operator of the scalar-extended representation is
-the scalar extension of the Reynolds operator of `ρ`. No flatness of `S` is needed. -/
+/-- *The Reynolds operator commutes with scalar extension.* Under the canonical equivalence
+$`S \otimes_{R} \operatorname{Sym} M \simeq \operatorname{Sym} (S \otimes_{R} M)`, the Reynolds
+operator of the scalar-extended representation is the scalar extension of the Reynolds operator of
+{lean}`ρ`. No flatness of {lean}`S` is needed. -/
 theorem coe_symmetricAlgebraReynolds_scalarTensorBialgEquiv_tmul (s : S)
     (p : SymmetricAlgebra R M) :
     ((ρ.baseChange S).symmetricAlgebraReynolds
@@ -290,9 +301,9 @@ theorem coe_symmetricAlgebraReynolds_scalarTensorBialgEquiv_tmul (s : S)
   simpa only [coe_symmetricAlgebraReynolds, Equiv.coe_toIntertwiningMap,
     symmetricAlgebraBaseChangeEquiv_apply] using h.symm
 
-/-- For a flat `R`-algebra `S`, the Reynolds operator of the scalar-extended representation
-corresponds, under `Representation.symmetricAlgebraInvariantsBaseChangeEquiv`, to the scalar
-extension of the Reynolds operator of `ρ`. -/
+/-- For a flat {lean}`R`-algebra {lean}`S`, the Reynolds operator of the scalar-extended
+representation corresponds, under {name}`Representation.symmetricAlgebraInvariantsBaseChangeEquiv`,
+to the scalar extension of the Reynolds operator of {lean}`ρ`. -/
 theorem symmetricAlgebraReynolds_scalarTensorBialgEquiv [Module.Flat R S]
     (x : S ⊗[R] SymmetricAlgebra R M) :
     (ρ.baseChange S).symmetricAlgebraReynolds (scalarTensorBialgEquiv (k := R) (K := S) x) =
@@ -316,9 +327,10 @@ variable {K L : Type*} [Field K] [CommSemiring L] [Nontrivial L] [Algebra K L] [
   [AddCommMonoid M] [Module K M]
 variable (ρ : Representation K G M)
 
-/-- For a monoid acting on a vector space `M` over a field `K` and a nontrivial commutative
-`K`-algebra `L`, the degree-`n` invariants of `Sym (L ⊗[K] M)` have the same finrank over `L`
-as the degree-`n` invariants of `Sym M` have over `K`. -/
+/-- For a monoid acting on a vector space {lean}`M` over a field {lean}`K` and a nontrivial
+commutative {lean}`K`-algebra {lean}`L`, the degree-{lean}`n` invariants of {lean}`Sym (L ⊗[K] M)`
+have the same finrank over {lean}`L` as the degree-{lean}`n` invariants of {lean}`Sym M` have over
+{lean}`K`. -/
 theorem finrank_symmetricAlgebraInvariants_baseChange_inf_homogeneousSubmodule (n : ℕ) :
     Module.finrank L ↥(Subalgebra.toSubmodule (ρ.baseChange L).symmetricAlgebraInvariants ⊓
         homogeneousSubmodule L (L ⊗[K] M) n) =

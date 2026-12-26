@@ -10,34 +10,39 @@ public import Mathlib.LinearAlgebra.Prod
 public import Mathlib.RepresentationTheory.Invariants
 import Mathlib.LinearAlgebra.GeneralLinearGroup.Basic
 import Mathlib.LinearAlgebra.Transvection.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Representations by transvections
 
-An additive homomorphism `a` from a monoid `G` to a `k`-module `H`, written as
-`a : G →* Multiplicative H`, gives the transvection representation
-`MonoidHom.transvectionRepresentation k a` of `G` on `H × k`,
-`σ (v, t) = (v + t • (a σ).toAdd, t)`. It is unipotent, it is an extension of the trivial
-representation `k` by the trivial representation `H`, and it splits exactly when `a = 0`. For a
-nonzero `a` and an `H` without `k`-torsion (`Module.IsTorsionFree k H` over a domain `k`) its
-invariant space is `H × 0`; for `H = k` this is the one-dimensional invariant line used by tame
-monodromy.
+An additive homomorphism $`a` from a monoid $`G` to a $`k`-module $`H`, written as a monoid
+homomorphism $`a` from $`G` to {name}`Multiplicative` $`H`, gives the transvection representation
+{forward}`MonoidHom.transvectionRepresentation` applied to $`k` and $`a` of $`G` on $`H \times k`,
+$`\sigma(v, t) = (v + t \cdot \operatorname{toAdd}(a(\sigma)), t)`. It is unipotent, it is an
+extension of the trivial representation $`k` by the trivial representation $`H`, and it splits
+exactly when $`a = 0`. For a nonzero $`a` and an $`H` without $`k`-torsion
+({name}`Module.IsTorsionFree` for $`k` and $`H` over a domain $`k`) its invariant space is
+$`H \times 0`; for $`H = k` this is the one-dimensional invariant line used by tame monodromy.
 
-For a group `G`, `MonoidHom.transvectionLinearEquiv k a` is the same representation valued in
-linear automorphisms. When `a ≠ 0` and `H` is `ℤ`-torsion-free it has infinite image. If an
-automorphism `α` of `G` is matched by a linear automorphism `β` of `H` with `a ∘ α = β ∘ a`,
-conjugation by `β × 1` carries `transvectionLinearEquiv k a` to
-`transvectionLinearEquiv k a ∘ α`.
+For a group $`G`, {forward}`MonoidHom.transvectionLinearEquiv` applied to $`k` and $`a` is the same
+representation valued in linear automorphisms. When $`a \ne 0` and $`H` is
+$`\mathbb{Z}`-torsion-free it has infinite image. If an automorphism $`\alpha` of $`G` is matched by
+a linear automorphism $`\beta` of $`H` with $`a \circ \alpha = \beta \circ a`, conjugation by
+$`\beta \times 1` carries $`\operatorname{transvectionLinearEquiv}(k, a)` to
+$`\operatorname{transvectionLinearEquiv}(k, a) \circ \alpha`.
 
 ## Main results
 
-* `MonoidHom.invariants_transvectionRepresentation`: for nonzero `a` the invariants are `H × 0`.
-* `MonoidHom.transvectionLinearEquiv_comp_eq_conj`: matched automorphisms act on
-  `transvectionLinearEquiv k a` by conjugation.
-* `MonoidHom.exists_transvectionLinearEquiv_fixed_iff`: an invariant complement to `H` exists only
-  for `a = 0`.
-* `MonoidHom.infinite_range_transvectionLinearEquiv`: infinite image when `a ≠ 0` and `H` is
-  `ℤ`-torsion-free.
+* {forward}`MonoidHom.invariants_transvectionRepresentation`: for nonzero $`a` the invariants are
+  $`H \times 0`.
+* {forward}`MonoidHom.transvectionLinearEquiv_comp_eq_conj`: matched automorphisms act on
+  {forward}`MonoidHom.transvectionLinearEquiv` applied to $`k` and $`a` by conjugation.
+* {forward}`MonoidHom.exists_transvectionLinearEquiv_fixed_iff`: an invariant complement to $`H`
+  exists only for $`a = 0`.
+* {forward}`MonoidHom.infinite_range_transvectionLinearEquiv`: infinite image when $`a \ne 0` and
+  $`H` is $`\mathbb{Z}`-torsion-free.
 -/
 
 public section
@@ -53,9 +58,10 @@ section CommSemiring
 variable [CommSemiring k] [AddCommMonoid H] [Module k H] [Monoid G] (a : G →* Multiplicative H)
 
 variable (k) in
-/-- **The transvection representation** `σ (v, t) = (v + t • (a σ).toAdd, t)` of `G` on `H × k`
-attached to an additive homomorphism `a` from `G` to `H`: the transvection of `H × k` for the
-second coordinate and the vector `((a σ).toAdd, 0)`. -/
+/-- *The transvection representation*
+$`\sigma(v, t) = (v + t \cdot \operatorname{toAdd}(a(\sigma)), t)` of {lean}`G` on $`H \times k`
+attached to an additive homomorphism {lean}`a` from {lean}`G` to {lean}`H`: the transvection of
+$`H \times k` for the second coordinate and the vector {lean}`fun σ => ((a σ).toAdd, (0 : k))`. -/
 def transvectionRepresentation : Representation k G (H × k) where
   toFun σ := LinearMap.transvection (LinearMap.snd k H k) ((a σ).toAdd, 0)
   map_one' := by
@@ -74,7 +80,7 @@ theorem transvectionRepresentation_apply (σ : G) (v : H × k) :
   rcases v with ⟨x, y⟩
   simp [transvectionRepresentation, LinearMap.transvection.apply]
 
-/-- The transvection representation is trivial exactly when `a` is trivial. -/
+/-- The transvection representation is trivial exactly when {lean}`a` is trivial. -/
 @[simp]
 theorem transvectionRepresentation_eq_one_iff : transvectionRepresentation k a = 1 ↔ a = 1 := by
   constructor
@@ -95,7 +101,7 @@ section CommRing
 
 variable [CommRing k] [AddCommGroup H] [Module k H]
 
-/-- The transvection representation is unipotent: each `transvectionRepresentation k a σ - 1`
+/-- The transvection representation is unipotent: each {lean}`transvectionRepresentation k a σ - 1`
 squares to zero. -/
 theorem transvectionRepresentation_sub_one_sq_eq_zero [Monoid G] (a : G →* Multiplicative H)
     (σ : G) :
@@ -104,7 +110,7 @@ theorem transvectionRepresentation_sub_one_sq_eq_zero [Monoid G] (a : G →* Mul
 
 variable [Group G] (a : G →* Multiplicative H) [IsDomain k] [Module.IsTorsionFree k H]
 
-/-- For nonzero `a`, fixed vectors have vanishing second coordinate. -/
+/-- For nonzero {lean}`a`, fixed vectors have vanishing second coordinate. -/
 theorem mem_invariants_transvectionRepresentation_iff (ha : a ≠ 1) (v : H × k) :
     v ∈ (transvectionRepresentation k a).invariants ↔ v.2 = 0 := by
   constructor
@@ -117,7 +123,7 @@ theorem mem_invariants_transvectionRepresentation_iff (ha : a ≠ 1) (v : H × k
   · intro hv σ
     apply Prod.ext <;> simp [hv]
 
-/-- The invariant space for nonzero `a` is the first coordinate summand `H × 0`. -/
+/-- The invariant space for nonzero {lean}`a` is the first coordinate summand $`H \times 0`. -/
 @[simp]
 theorem invariants_transvectionRepresentation (ha : a ≠ 1) :
     (transvectionRepresentation k a).invariants = LinearMap.ker (LinearMap.snd k H k) := by
@@ -130,7 +136,7 @@ section Field
 
 variable [Field k] [AddCommGroup H] [Module k H] [Group G] (a : G →* Multiplicative H)
 
-/-- For nonzero `a`, the invariant space has the dimension of `H`. -/
+/-- For nonzero {lean}`a`, the invariant space has the dimension of {lean}`H`. -/
 theorem finrank_invariants_transvectionRepresentation (ha : a ≠ 1) :
     Module.finrank k (transvectionRepresentation k a).invariants = Module.finrank k H := by
   rw [invariants_transvectionRepresentation a ha, LinearMap.ker_snd, ← LinearMap.range_inl,
@@ -143,15 +149,16 @@ section TransvectionLinearEquiv
 variable [CommRing k] [AddCommGroup H] [Module k H] [Group G] (a : G →* Multiplicative H)
 
 variable (k) in
-/-- **The transvection representation** `γ ↦ ((v, t) ↦ (v + t • a γ, t))` of a group `G` on
-`H × k`, valued in linear automorphisms: `MonoidHom.transvectionRepresentation k a` viewed as a
-homomorphism into the general linear group. -/
+/-- *The transvection representation* $`\gamma \mapsto ((v, t) \mapsto (v + t \cdot a \gamma, t))`
+of a group {lean}`G` on $`H \times k`, valued in linear automorphisms:
+{lean}`MonoidHom.transvectionRepresentation k a` viewed as a homomorphism into the general linear
+group. -/
 def transvectionLinearEquiv : G →* ((H × k) ≃ₗ[k] (H × k)) :=
   (LinearMap.GeneralLinearGroup.generalLinearEquiv k (H × k)).toMonoidHom.comp
     (transvectionRepresentation k a).asGroupHom
 
-/-- The underlying endomorphisms of `transvectionLinearEquiv k a` are those of
-`MonoidHom.transvectionRepresentation k a`. -/
+/-- The underlying endomorphisms of {lean}`transvectionLinearEquiv k a` are those of
+{lean}`MonoidHom.transvectionRepresentation k a`. -/
 @[simp]
 theorem coe_transvectionLinearEquiv (γ : G) :
     (transvectionLinearEquiv k a γ : Module.End k (H × k)) =
@@ -170,8 +177,9 @@ theorem transvectionLinearEquiv_symm_apply (γ : G) (p : H × k) :
   rw [LinearEquiv.symm_apply_eq]
   ext <;> simp
 
-/-- If `β` matches the automorphism `α` of `G` on `H`, conjugation by `β × 1` carries
-`transvectionLinearEquiv k a` to `transvectionLinearEquiv k a ∘ α`. -/
+/-- If {lean}`β` matches the automorphism {lean}`α` of {lean}`G` on {lean}`H`, conjugation by
+$`\beta \times 1` carries {lean}`transvectionLinearEquiv k a` to
+{lean}`transvectionLinearEquiv k a ∘ α`. -/
 theorem transvectionLinearEquiv_comp_eq_conj (α : MulAut G) (β : H ≃ₗ[k] H)
     (hβ : ∀ γ, Multiplicative.toAdd (a (α γ)) = β (Multiplicative.toAdd (a γ))) :
     (transvectionLinearEquiv k a).comp α.toMonoidHom =
@@ -182,8 +190,8 @@ theorem transvectionLinearEquiv_comp_eq_conj (α : MulAut G) (β : H ≃ₗ[k] H
   rw [eq_mul_inv_iff_mul_eq]
   ext p <;> simp [LinearEquiv.mul_eq_trans, hβ]
 
-/-- **The transvection representation splits only when `a = 0`**: a vector `(v₀, 1)` spanning an
-invariant complement to `H` exists exactly when `a` vanishes. -/
+/-- *The transvection representation splits only when $`a = 0`*: a vector $`(v_0, 1)` spanning an
+invariant complement to {lean}`H` exists exactly when {lean}`a` vanishes. -/
 theorem exists_transvectionLinearEquiv_fixed_iff :
     (∃ v₀ : H, ∀ γ, transvectionLinearEquiv k a γ (v₀, 1) = (v₀, 1)) ↔ a = 1 := by
   constructor
@@ -193,8 +201,8 @@ theorem exists_transvectionLinearEquiv_fixed_iff :
   · rintro rfl
     exact ⟨0, fun γ ↦ by simp⟩
 
-/-- For a `ℤ`-torsion-free `H`, the transvection representation of a nonzero `a` has infinite
-image. -/
+/-- For a $`\mathbb{Z}`-torsion-free {lean}`H`, the transvection representation of a nonzero
+{lean}`a` has infinite image. -/
 theorem infinite_range_transvectionLinearEquiv [Module.IsTorsionFree ℤ H] (ha : a ≠ 1) :
     (Set.range (transvectionLinearEquiv k a)).Infinite := by
   obtain ⟨γ, hγ⟩ : ∃ γ, a γ ≠ 1 := not_forall.mp fun h ↦ ha (MonoidHom.ext h)

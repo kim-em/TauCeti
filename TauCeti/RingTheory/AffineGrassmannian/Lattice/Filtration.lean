@@ -9,56 +9,69 @@ public import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 public import TauCeti.LinearAlgebra.Pi
 import TauCeti.Algebra.Algebra.IsUnit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The filtration of the special fibre defined by a lattice
 
-Let `B` be a commutative ring, `ξ ∈ B`, and `K` a `B`-algebra in which `ξ` becomes invertible;
-the motivating case is `B = B⁺_dR`, `K = B_dR` and `ξ` a generator of the kernel of `θ`, so that
-`B ⧸ ξ` is the residue field. For a `B`-submodule `Λ ⊆ Kⁿ` and `m ∈ ℤ` this file defines
-`Fil^m Λ ⊆ (B ⧸ ξ)ⁿ` (`Submodule.latticeFiltration`) as the reduction modulo `ξ` of
-`Bⁿ ∩ ξ^{-m} Λ`, that is, of the vectors `x ∈ Bⁿ` with `ξ^m x ∈ Λ`. When `B → K` is injective
-this image is the quotient `(Bⁿ ∩ ξ^{-m} Λ) / (ξ Bⁿ ∩ ξ^{-m} Λ)` in which Caraiani–Scholze write
-the filtration describing the Bialynicki-Birula map from the affine Grassmannian of `GLₙ` to a
-flag variety. It increases with `m` and with `Λ`, and it is equivariant for `GLₙ(B)`.
+Let $`B` be a commutative ring, $`\xi \in B`, and $`K` a $`B`-algebra in which $`\xi` becomes
+invertible; the motivating case is $`B = B^+_{\mathrm{dR}}`, $`K = B_{\mathrm{dR}}` and $`\xi` a
+generator of the kernel of $`\theta`, so that $`B / \xi` is the residue field. For a $`B`-submodule
+$`\Lambda \subseteq K^n` and $`m \in \mathbb{Z}` this file defines
+$`\operatorname{Fil}^m \Lambda \subseteq (B / \xi)^n` ({forward}`Submodule.latticeFiltration`) as
+the reduction modulo $`\xi` of $`B^n \cap \xi^{-m} \Lambda`, that is, of the vectors $`x \in B^n`
+with $`\xi^m x \in \Lambda`. When $`B \to K` is injective this image is the quotient
+$`(B^n \cap \xi^{-m} \Lambda) / (\xi B^n \cap \xi^{-m} \Lambda)` in which Caraiani–Scholze write the
+filtration describing the Bialynicki-Birula map from the affine Grassmannian of
+$`\operatorname{GL}_n` to a flag variety. It increases with $`m` and with $`\Lambda`, and it is
+equivariant for $`\operatorname{GL}_n(B)`.
 
-For a cocharacter `μ = (k_i)` of the diagonal torus, `TauCeti.diagonalLattice k` is the lattice
-`μ(ξ) Bⁿ = ⊕ ξ^{k_i} B`. If `B → K` is injective and `g ∈ GLₙ(B)`, the filtration of the
-translated lattice `g μ(ξ) Bⁿ` is the image under the reduction of `g` modulo `ξ` of the
-coordinate subspace spanned by the `e_i` with `k_i ≤ m`. Hence it is a direct summand of
-`(B ⧸ ξ)ⁿ`, free of rank `#{i | k_i ≤ m}` when `ξ` is not a unit, and its formation commutes with
-base change along any ring map `B → B'` for which `B'` also embeds in its coefficient algebra.
+For a cocharacter $`\mu = (k_i)` of the diagonal torus, {forward}`TauCeti.diagonalLattice` k is the
+lattice $`\mu(\xi) B^n = \oplus \xi^{k_i} B`. If $`B \to K` is injective and
+$`g \in \operatorname{GL}_n(B)`, the filtration of the translated lattice $`g \mu(\xi) B^n` is the
+image under the reduction of $`g` modulo $`\xi` of the coordinate subspace spanned by the $`e_i`
+with $`k_i \le m`. Hence it is a direct summand of $`(B / \xi)^n`, free of rank
+$`\#\{i \mid k_i \le m\}` when $`\xi` is not a unit, and its formation commutes with base change
+along any ring map $`B \to B'` for which $`B'` also embeds in its coefficient algebra.
 
 ## Main definitions
 
-* `Submodule.latticeFiltration Λ hξ m`: the filtration `Fil^m Λ ⊆ (B ⧸ ξ)ⁿ`.
-* `TauCeti.diagonalLattice k hξ`: the lattice `μ(ξ) Bⁿ ⊆ Kⁿ` of the cocharacter `μ = (k_i)`.
+* {forward}`Submodule.latticeFiltration` Λ hξ m: the filtration
+  $`\operatorname{Fil}^m \Lambda \subseteq (B / \xi)^n`.
+* {forward}`TauCeti.diagonalLattice` k hξ: the lattice $`\mu(\xi) B^n \subseteq K^n` of the
+  cocharacter $`\mu = (k_i)`.
 
 ## Main results
 
-* `TauCeti.pow_smul_mem_diagonalLattice_iff`: `ξ ^ m v ∈ μ(ξ) Bⁿ` exactly when `v` lies in the
-  lattice of the cocharacter `μ - m`.
-* `TauCeti.fg_diagonalLattice`, `TauCeti.span_diagonalLattice`: the lattice of a cocharacter is
-  finitely generated and spans `Kⁿ`.
-* `Submodule.monotone_latticeFiltration`: `Fil^m Λ ⊆ Fil^{m'} Λ` for `m ≤ m'`.
-* `Submodule.latticeFiltration_map_mulVecLin`: `Fil^m (g Λ) = (g mod ξ) Fil^m Λ` for
-  `g ∈ GLₙ(B)`.
-* `Submodule.latticeFiltration_diagonalLattice`: `Fil^m (μ(ξ) Bⁿ)` consists of the vectors
-  vanishing at every `i` with `m < k_i`.
-* `Submodule.latticeFiltration_map_diagonalLattice_eq`: `Fil^m (g μ(ξ) Bⁿ)` is the image under
-  `g mod ξ` of the coordinate subspace spanned by the `e_i` with `k_i ≤ m`.
-* `Submodule.finrank_latticeFiltration_map_diagonalLattice`: `Fil^m (g μ(ξ) Bⁿ)` has rank
-  `#{i | k_i ≤ m}`.
-* `Submodule.exists_isCompl_latticeFiltration_map_diagonalLattice`: `Fil^m (g μ(ξ) Bⁿ)` is a
-  direct summand of `(B ⧸ ξ)ⁿ`.
-* `Submodule.latticeFiltration_map_diagonalLattice_eq_span_image`: for a ring map `φ : B → B'`,
-  the filtration of `φ(g) μ(φ ξ) B'ⁿ` is spanned by the image of that of `g μ(ξ) Bⁿ`.
+* {forward}`TauCeti.pow_smul_mem_diagonalLattice_iff`: $`\xi^m v \in \mu(\xi) B^n` exactly when $`v`
+  lies in the lattice of the cocharacter $`\mu - m`.
+* {forward}`TauCeti.fg_diagonalLattice`, {forward}`TauCeti.span_diagonalLattice`: the lattice of a
+  cocharacter is finitely generated and spans $`K^n`.
+* {forward}`Submodule.monotone_latticeFiltration`:
+  $`\operatorname{Fil}^m \Lambda \subseteq \operatorname{Fil}^{m'} \Lambda` for $`m \le m'`.
+* {forward}`Submodule.latticeFiltration_map_mulVecLin`:
+  $`\operatorname{Fil}^m (g \Lambda) = (g \bmod \xi) \operatorname{Fil}^m \Lambda` for
+  $`g \in \operatorname{GL}_n(B)`.
+* {forward}`Submodule.latticeFiltration_diagonalLattice`: $`\operatorname{Fil}^m (\mu(\xi) B^n)`
+  consists of the vectors vanishing at every $`i` with $`m < k_i`.
+* {forward}`Submodule.latticeFiltration_map_diagonalLattice_eq`:
+  $`\operatorname{Fil}^m (g \mu(\xi) B^n)` is the image under $`g \bmod \xi` of the coordinate
+  subspace spanned by the $`e_i` with $`k_i \le m`.
+* {forward}`Submodule.finrank_latticeFiltration_map_diagonalLattice`:
+  $`\operatorname{Fil}^m (g \mu(\xi) B^n)` has rank $`\#\{i \mid k_i \le m\}`.
+* {forward}`Submodule.exists_isCompl_latticeFiltration_map_diagonalLattice`:
+  $`\operatorname{Fil}^m (g \mu(\xi) B^n)` is a direct summand of $`(B / \xi)^n`.
+* {forward}`Submodule.latticeFiltration_map_diagonalLattice_eq_span_image`: for a ring map
+  $`\varphi : B \to B'`, the filtration of $`\varphi(g) \mu(\varphi \xi) B'^n` is spanned by the
+  image of that of $`g \mu(\xi) B^n`.
 
 ## References
 
 * A. Caraiani, P. Scholze, *On the generic part of the cohomology of compact unitary Shimura
   varieties*, Ann. of Math. 186 (2017), Proposition 3.4.3 and its proof.
-* L. Fargues, P. Scholze, *Geometrization of the local Langlands correspondence*, §VI.2.
+* L. Fargues, P. Scholze, _Geometrization of the local Langlands correspondence_, §VI.2.
 -/
 
 public section
@@ -67,9 +80,10 @@ variable {B K : Type*} [CommRing B] [CommRing K] [Algebra B K] {n : Type*} {ξ :
 
 namespace Submodule
 
-/-- **The filtration of the special fibre defined by a lattice.** For a `B`-submodule
-`Λ ⊆ Kⁿ`, an element `ξ ∈ B` that is invertible in `K`, and `m ∈ ℤ`, `Fil^m Λ` is the image in
-`(B ⧸ ξ)ⁿ` of the vectors `x ∈ Bⁿ` with `ξ^m x ∈ Λ`, i.e. of `Bⁿ ∩ ξ^{-m} Λ`. -/
+/-- *The filtration of the special fibre defined by a lattice.* For a {lean}`B`-submodule
+$`\Lambda \subseteq K^n`, an element $`\xi \in B` that is invertible in {lean}`K`, and
+$`m \in \mathbb{Z}`, $`\operatorname{Fil}^m \Lambda` is the image in $`(B / \xi)^n` of the vectors
+$`x \in B^n` with $`\xi^m x \in \Lambda`, i.e. of $`B^n \cap \xi^{-m} \Lambda`. -/
 def latticeFiltration (Λ : Submodule B (n → K)) (hξ : IsUnit (algebraMap B K ξ)) (m : ℤ) :
     Submodule (B ⧸ Ideal.span {ξ}) (n → B ⧸ Ideal.span {ξ}) where
   carrier := {y | ∃ x : n → B, (hξ.unit ^ m) • (fun i ↦ algebraMap B K (x i)) ∈ Λ ∧
@@ -105,7 +119,8 @@ theorem latticeFiltration_mono {Λ Λ' : Submodule B (n → K)} (h : Λ ≤ Λ')
   rintro _ ⟨x, hx, rfl⟩
   exact ⟨x, h hx, rfl⟩
 
-/-- **The filtration is increasing**: `Fil^m Λ ⊆ Fil^{m'} Λ` for `m ≤ m'`. -/
+/-- *The filtration is increasing*:
+$`\operatorname{Fil}^m \Lambda \subseteq \operatorname{Fil}^{m'} \Lambda` for $`m \le m'`. -/
 theorem monotone_latticeFiltration (Λ : Submodule B (n → K)) (hξ : IsUnit (algebraMap B K ξ)) :
     Monotone (Λ.latticeFiltration hξ) := by
   rintro m m' h _ ⟨x, hx, rfl⟩
@@ -116,8 +131,9 @@ theorem monotone_latticeFiltration (Λ : Submodule B (n → K)) (hξ : IsUnit (a
 
 open Matrix
 
-/-- **Equivariance of the filtration.** For `g ∈ GLₙ(B)`, the filtration of the translated
-lattice `g Λ` is the image of the filtration of `Λ` under the reduction of `g` modulo `ξ`. -/
+/-- *Equivariance of the filtration.* For $`g \in \operatorname{GL}_n(B)`, the filtration of the
+translated lattice $`g \Lambda` is the image of the filtration of {lean}`Λ` under the reduction of
+{lean}`g` modulo {lean}`ξ`. -/
 theorem latticeFiltration_map_mulVecLin [Fintype n] [DecidableEq n] (g : GL n B)
     (Λ : Submodule B (n → K)) (hξ : IsUnit (algebraMap B K ξ)) (m : ℤ) :
     (Λ.map (((g : Matrix n n B).map (algebraMap B K)).mulVecLin.restrictScalars B)
@@ -146,9 +162,9 @@ end Submodule
 
 namespace TauCeti
 
-/-- **The lattice of a diagonal cocharacter.** For `k : n → ℤ`, the `B`-lattice
-`μ(ξ) Bⁿ = {v ∈ Kⁿ | v i ∈ ξ^{k i} B for all i}` of the cocharacter `μ = (k_i)` of the diagonal
-torus, evaluated at `ξ`. -/
+/-- *The lattice of a diagonal cocharacter.* For $`k : n \to \mathbb{Z}`, the {lean}`B`-lattice
+$`\mu(\xi) B^n = \{v \in K^n \mid v(i) \in \xi^{k(i)} B \text{ for all } i\}` of the cocharacter
+$`\mu = (k_i)` of the diagonal torus, evaluated at {lean}`ξ`. -/
 noncomputable def diagonalLattice (k : n → ℤ) (hξ : IsUnit (algebraMap B K ξ)) :
     Submodule B (n → K) :=
   Submodule.pi Set.univ fun i ↦ Submodule.span B {((hξ.unit ^ k i : Kˣ) : K)}
@@ -166,7 +182,7 @@ variable [Fintype n]
 
 open Matrix
 
-/-- A matrix divisible entrywise by `ξ ^ m` raises the constant diagonal bound by `m`. -/
+/-- A matrix divisible entrywise by $`\xi^m` raises the constant diagonal bound by {lean}`m`. -/
 theorem mulVec_mem_diagonalLattice_const_add (hξ : IsUnit (algebraMap B K ξ)) (a : ℤ) (m : ℕ)
     {A : Matrix n n B} (hA : ∀ i j, ξ ^ m ∣ A i j) {v : n → K}
     (hv : v ∈ diagonalLattice (fun _ : n ↦ a) hξ) :
@@ -180,8 +196,8 @@ theorem mulVec_mem_diagonalLattice_const_add (hξ : IsUnit (algebraMap B K ξ)) 
   simp only [mulVec, dotProduct, Matrix.map_apply, hC, hw, map_mul, map_sum, Finset.mul_sum, hp]
   exact Finset.sum_congr rfl fun j _ ↦ by ring
 
-/-- A matrix congruent to the identity modulo `ξ ^ m` displaces vectors of `ξ ^ a Bⁿ` into
-`ξ ^ (a + m) Bⁿ`. Invertibility is not required for this estimate. -/
+/-- A matrix congruent to the identity modulo $`\xi^m` displaces vectors of $`\xi^a B^n` into
+$`\xi^{a + m} B^n`. Invertibility is not required for this estimate. -/
 theorem mulVec_sub_mem_diagonalLattice_const_add [DecidableEq n]
     (hξ : IsUnit (algebraMap B K ξ)) (a : ℤ) (m : ℕ)
     {A : Matrix n n B} (hA : ∀ i j, ξ ^ m ∣ (A - 1) i j)
@@ -193,7 +209,7 @@ theorem mulVec_sub_mem_diagonalLattice_const_add [DecidableEq n]
 
 end Displacement
 
-/-- Multiplying by `ξ ^ m` shifts the lattice of a cocharacter by `m`. -/
+/-- Multiplying by $`\xi^m` shifts the lattice of a cocharacter by {lean}`m`. -/
 theorem pow_smul_mem_diagonalLattice_iff (hξ : IsUnit (algebraMap B K ξ))
     (k : n → ℤ) (m : ℕ) {v : n → K} :
     ξ ^ m • v ∈ diagonalLattice k hξ ↔ v ∈ diagonalLattice (fun i ↦ k i - m) hξ := by
@@ -210,8 +226,8 @@ theorem fg_diagonalLattice [Finite n] (k : n → ℤ) (hξ : IsUnit (algebraMap 
     (diagonalLattice k hξ).FG :=
   Submodule.fg_pi fun _ ↦ Submodule.fg_span_singleton _
 
-/-- The lattice of a cocharacter spans `Kⁿ`: it contains `ξ ^ k_i e_i`, a unit multiple of the
-coordinate vector `e_i`. -/
+/-- The lattice of a cocharacter spans $`K^n`: it contains $`\xi^k_i e_i`, a unit multiple of the
+coordinate vector $`e_i`. -/
 theorem span_diagonalLattice [Finite n] (k : n → ℤ) (hξ : IsUnit (algebraMap B K ξ)) :
     Submodule.span K (diagonalLattice k hξ : Set (n → K)) = ⊤ := by
   classical
@@ -234,9 +250,9 @@ namespace Submodule
 
 open Matrix TauCeti
 
-/-- **The filtration of a diagonal lattice.** If `B → K` is injective, `Fil^m (μ(ξ) Bⁿ)`
-consists of the vectors of `(B ⧸ ξ)ⁿ` vanishing at every `i` with `m < k i`; it is the coordinate
-subspace spanned by the `e_i` with `k i ≤ m`. -/
+/-- *The filtration of a diagonal lattice.* If $`B \to K` is injective,
+$`\operatorname{Fil}^m (\mu(\xi) B^n)` consists of the vectors of $`(B / \xi)^n` vanishing at every
+$`i` with $`m < k(i)`; it is the coordinate subspace spanned by the $`e_i` with $`k i \le m`. -/
 theorem latticeFiltration_diagonalLattice (hinj : Function.Injective (algebraMap B K))
     (hξ : IsUnit (algebraMap B K ξ)) (k : n → ℤ) (m : ℤ) :
     (diagonalLattice k hξ).latticeFiltration hξ m = pi {i | m < k i} fun _ ↦ ⊥ := by
@@ -273,10 +289,10 @@ theorem latticeFiltration_diagonalLattice (hinj : Function.Injective (algebraMap
 
 variable [Fintype n] [DecidableEq n]
 
-/-- **The filtration of a translated diagonal lattice.** If `B → K` is injective, the filtration
-of `g μ(ξ) Bⁿ` is the image of the coordinate subspace of the `e_i` with `k i ≤ m` under the
-reduction of `g` modulo `ξ`, written as `mulVecLin` of the reduced matrix as in
-`latticeFiltration_map_mulVecLin`. -/
+/-- *The filtration of a translated diagonal lattice.* If $`B \to K` is injective, the filtration of
+$`g \mu(\xi) B^n` is the image of the coordinate subspace of the $`e_i` with $`k i \le m` under the
+reduction of {lean}`g` modulo {lean}`ξ`, written as {name}`mulVecLin` of the reduced matrix as in
+{name}`latticeFiltration_map_mulVecLin`. -/
 theorem latticeFiltration_map_diagonalLattice_eq
     (hinj : Function.Injective (algebraMap B K)) (hξ : IsUnit (algebraMap B K ξ)) (g : GL n B)
     (k : n → ℤ) (m : ℤ) :
@@ -286,9 +302,9 @@ theorem latticeFiltration_map_diagonalLattice_eq
           ((g : Matrix n n B).map (Ideal.Quotient.mk (Ideal.span {ξ}))).mulVecLin := by
   rw [latticeFiltration_map_mulVecLin, latticeFiltration_diagonalLattice hinj]
 
-/-- `latticeFiltration_map_diagonalLattice_eq` with the reduced matrix written as the linear
-equivalence `GeneralLinearGroup.toLin` of the reduction of `g`, for the rank and complement
-theorems. -/
+/-- {name}`latticeFiltration_map_diagonalLattice_eq` with the reduced matrix written as the linear
+equivalence {name}`GeneralLinearGroup.toLin` of the reduction of {lean}`g`, for the rank and
+complement theorems. -/
 private theorem latticeFiltration_map_diagonalLattice_eq_map_linearEquiv
     (hinj : Function.Injective (algebraMap B K)) (hξ : IsUnit (algebraMap B K ξ)) (g : GL n B)
     (k : n → ℤ) (m : ℤ) :
@@ -301,8 +317,9 @@ private theorem latticeFiltration_map_diagonalLattice_eq_map_linearEquiv
   rw [latticeFiltration_map_diagonalLattice_eq hinj, ← GeneralLinearGroup.val_map_apply,
     ← GeneralLinearGroup.coe_toLin, ← LinearMap.GeneralLinearGroup.generalLinearEquiv_to_linearMap]
 
-/-- **Rank of the filtration of a translated diagonal lattice.** If `B → K` is injective and `ξ`
-is not a unit of `B`, the filtration `Fil^m (g μ(ξ) Bⁿ)` has rank `#{i | k i ≤ m}` over `B ⧸ ξ`. -/
+/-- *Rank of the filtration of a translated diagonal lattice.* If $`B \to K` is injective and
+{lean}`ξ` is not a unit of {lean}`B`, the filtration $`\operatorname{Fil}^m (g \mu(\xi) B^n)` has
+rank {lean}`Fintype.card {i // k i ≤ m}` over $`B / \xi`. -/
 theorem finrank_latticeFiltration_map_diagonalLattice [Nontrivial (B ⧸ Ideal.span {ξ})]
     (hinj : Function.Injective (algebraMap B K)) (hξ : IsUnit (algebraMap B K ξ)) (g : GL n B)
     (k : n → ℤ) (m : ℤ) :
@@ -323,9 +340,10 @@ theorem finrank_latticeFiltration_map_diagonalLattice [Nontrivial (B ⧸ Ideal.s
     hu).finrank_eq, Module.finrank_fintype_fun_eq_card]
   exact Fintype.card_congr (Equiv.subtypeEquivRight fun _ ↦ Iff.rfl)
 
-/-- **The filtration of a translated diagonal lattice is a direct summand.** If `B → K` is
-injective, `Fil^m (g μ(ξ) Bⁿ)` has a complement in `(B ⧸ ξ)ⁿ`, namely the image under the
-reduction of `g` modulo `ξ` of the coordinate subspace spanned by the `e_i` with `m < k i`. -/
+/-- *The filtration of a translated diagonal lattice is a direct summand.* If $`B \to K` is
+injective, $`\operatorname{Fil}^m (g \mu(\xi) B^n)` has a complement in $`(B / \xi)^n`, namely the
+image under the reduction of {lean}`g` modulo {lean}`ξ` of the coordinate subspace spanned by the
+$`e_i` with $`m < k(i)`. -/
 theorem exists_isCompl_latticeFiltration_map_diagonalLattice
     (hinj : Function.Injective (algebraMap B K)) (hξ : IsUnit (algebraMap B K ξ)) (g : GL n B)
     (k : n → ℤ) (m : ℤ) :
@@ -336,9 +354,10 @@ theorem exists_isCompl_latticeFiltration_map_diagonalLattice
   rw [latticeFiltration_map_diagonalLattice_eq_map_linearEquiv hinj]
   exact ⟨_, isCompl_map _ (isCompl_pi_bot_compl _)⟩
 
-/-- **Base change of the filtration.** For a ring map `φ : B → B'` and `g ∈ GLₙ(B)`, the
-filtration of the base-changed lattice `φ(g) μ(φ ξ) B'ⁿ` is the `B' ⧸ φ ξ`-span of the image of
-the filtration of `g μ(ξ) Bⁿ` under reduction of `φ`, provided `B → K` and `B' → K'` are
+/-- *Base change of the filtration.* For a ring map $`\varphi : B \to B'` and
+$`g \in \operatorname{GL}_n(B)`, the filtration of the base-changed lattice
+$`\varphi(g) \mu(\varphi \xi) B'^n` is the $`B' / \varphi \xi`-span of the image of the filtration
+of $`g \mu(\xi) B^n` under reduction of {lean}`φ`, provided $`B \to K` and $`B' \to K'` are
 injective. -/
 theorem latticeFiltration_map_diagonalLattice_eq_span_image {B' K' : Type*} [CommRing B']
     [CommRing K'] [Algebra B' K'] (φ : B →+* B') (hinj : Function.Injective (algebraMap B K))

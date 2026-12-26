@@ -6,34 +6,37 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.Symmetric.Specht.Dominance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Absolute irreducibility of rational Specht modules
 
 Every endomorphism of a rational Specht module that commutes with the symmetric-group action is
-scalar.  Equivalently, the endomorphism algebra of `S^mu` is `ℚ`.  This is the Schur-index-one
-statement needed to pass from the rational Specht classification to irreducible complex
-representations.
+scalar. Equivalently, the endomorphism algebra of $`S^{\mu}` is $`\mathbb{Q}`. This is the
+Schur-index-one statement needed to pass from the rational Specht classification to irreducible
+complex representations.
 
 The proof uses the same column-antisymmetrizer calculation as James's submodule theorem.  For a
-tableau `t`, the antisymmetrizer `b_t` maps the whole permutation module onto the line spanned by
-the polytabloid `e_t`.  Moreover, `e_t = b_t v` for some `v` already in the Specht module.  An
-equivariant endomorphism therefore maps `e_t` to a scalar multiple of itself.  Since the orbit of
-`e_t` spans the Specht module, the endomorphism is that scalar everywhere.
+tableau $`t`, the antisymmetrizer $`b_t` maps the whole permutation module onto the line spanned by
+the polytabloid $`e_t`.  Moreover, $`e_t = b_t v` for some $`v` already in the Specht module.  An
+equivariant endomorphism therefore maps $`e_t` to a scalar multiple of itself.  Since the orbit of
+$`e_t` spans the Specht module, the endomorphism is that scalar everywhere.
 
 ## Main results
 
-* `TauCeti.algebraMap_intertwiningMap_spechtSubrepresentation_bijective`: the scalar map onto the
-  equivariant endomorphisms of the diagram-indexed Specht representation is bijective.
-* `TauCeti.algebraMap_intertwiningMap_spechtModule_bijective`: the partition-indexed version for
-  `spechtModule`.
-* `TauCeti.spechtModuleEndAlgEquiv`: the `ℚ[S_n]`-linear endomorphism algebra of `S^mu` is
-  isomorphic to `ℚ`.
+* {forward}`TauCeti.algebraMap_intertwiningMap_spechtSubrepresentation_bijective`: the scalar map
+  onto the equivariant endomorphisms of the diagram-indexed Specht representation is bijective.
+* {forward}`TauCeti.algebraMap_intertwiningMap_spechtModule_bijective`: the partition-indexed
+  version for {name}`TauCeti.spechtModule`.
+* {forward}`TauCeti.spechtModuleEndAlgEquiv`: the $`\mathbb{Q}[S_n]`-linear endomorphism algebra of
+  $`S^{\mu}` is isomorphic to $`\mathbb{Q}`.
 
 ## References
 
-* [G. D. James, *The Representation Theory of the Symmetric Groups*][james1978], Chapter 4.
-* B. E. Sagan, *The Symmetric Group*, 2nd ed. (2001), Section 2.4.
+* {cite "james1978"}[G. D. James, _The Representation Theory of the Symmetric Groups_], Chapter 4.
+* B. E. Sagan, _The Symmetric Group_, 2nd ed. (2001), Section 2.4.
 -/
 
 public section
@@ -99,7 +102,7 @@ private theorem algebraMap_intertwiningMap_spechtSubrepresentation_injective
 
 /-- Every equivariant endomorphism of the diagram-indexed rational Specht representation is a
 scalar.  In the canonical algebra structure on intertwining endomorphisms, this says that the
-algebra map from `ℚ` is bijective. -/
+algebra map from $`\mathbb{Q}` is bijective. -/
 theorem algebraMap_intertwiningMap_spechtSubrepresentation_bijective (mu : YoungDiagram) :
     Function.Bijective
       (algebraMap ℚ (Representation.IntertwiningMap
@@ -193,13 +196,14 @@ private noncomputable def spechtModuleScalarAlgEquiv {n : ℕ} (mu : n.Partition
   rw [hfun]
   exact algebraMap_intertwiningMap_spechtModule_bijective mu
 
-/-- The algebra of intertwining endomorphisms of a rational Specht module is `ℚ`. -/
+/-- The algebra of intertwining endomorphisms of a rational Specht module is $`\mathbb{Q}`. -/
 noncomputable def spechtModuleIntertwiningEndAlgEquiv {n : ℕ} (mu : n.Partition) :
     Representation.IntertwiningMap (spechtModule (R := ℚ) mu).ρ (spechtModule (R := ℚ) mu).ρ
       ≃ₐ[ℚ] ℚ :=
   (spechtModuleScalarAlgEquiv mu).symm
 
-/-- The algebra of `ℚ[S_n]`-linear endomorphisms of a rational Specht module is `ℚ`. -/
+/-- The algebra of $`\mathbb{Q}[S_n]`-linear endomorphisms of a rational Specht module is
+$`\mathbb{Q}`. -/
 noncomputable def spechtModuleEndAlgEquiv {n : ℕ} (mu : n.Partition) :
     Module.End (MonoidAlgebra ℚ (Equiv.Perm (Fin n)))
       (_root_.Representation.asModule (spechtModule (R := ℚ) mu).ρ) ≃ₐ[ℚ] ℚ :=

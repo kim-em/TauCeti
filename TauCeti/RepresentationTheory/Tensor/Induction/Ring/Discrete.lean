@@ -7,54 +7,60 @@ module
 
 public import TauCeti.RepresentationTheory.Tensor.Induction.Ring.Basic
 public import TauCeti.RepresentationTheory.Tensor.Induction.ChangeTransversal.Discrete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor induction of discrete continuous rings and its equivariant multiplication
 
-For an open finite-index subgroup `U ≤ G` of a topological group and a discrete `U`-algebra `A`
-with continuous `U`-action, the tensor power `⨂[R] _ : G ⧸ U, A` endowed with the discrete
-topology has continuous `G`-action under `Subgroup.tensorInducedMulSemiringAction`. When `A` is a
-discrete commutative `G`-algebra with continuous `G`-action, Evens's twisted multiplication
-`Subgroup.tensorInducedMulAlgHom` lifts to a morphism of discrete continuous `G`-representations
-`TauCeti.DiscreteRep.tensorInducedMulHom` and to a morphism of smooth discrete `G`-representations
-`TauCeti.smoothTensorInducedMulHom`.
+For an open finite-index subgroup $`U \le G` of a topological group and a discrete $`U`-algebra $`A`
+with continuous $`U`-action, the tensor power $`\bigotimes_{R,\ G / U} A` endowed with the discrete
+topology has continuous $`G`-action under {name}`Subgroup.tensorInducedMulSemiringAction`. When $`A`
+is a discrete commutative $`G`-algebra with continuous $`G`-action, Evens's twisted multiplication
+{name}`Subgroup.tensorInducedMulAlgHom` lifts to a morphism of discrete continuous
+$`G`-representations {forward}`TauCeti.DiscreteRep.tensorInducedMulHom` and to a morphism of smooth
+discrete $`G`-representations {forward}`TauCeti.smoothTensorInducedMulHom`.
 
 These morphisms commute with the change-of-transversal comparisons
-`TauCeti.DiscreteRep.tensorInducedChangeTransversalIso` and
-`TauCeti.smoothTensorInducedChangeTransversalIso`. Moreover, for continuous `U`- and
-`G`-equivariant bilinear pairings `PU` and `PG` on `A` whose underlying maps are ring
-multiplication (`∀ a b, PU.bil a b = a * b` and `∀ a b, PG.bil a b = a * b`, covering `R`-algebra
-multiplication, `PG.res U.subtype`, and `TauCeti.ofDiscreteModulePairing AddMonoidHom.mul` over
-`ℤ`),
-`TauCeti.smoothTensorInducedMulHom` intertwines the tensor-induced pairing
-`PU.smoothTensorInduced` with `PG`, providing the exact coefficient compatibility hypothesis
-consumed by `TauCeti.TopPairing.cup_coeffMap`.
+{name}`TauCeti.DiscreteRep.tensorInducedChangeTransversalIso` and
+{name}`TauCeti.smoothTensorInducedChangeTransversalIso`. Moreover, for continuous $`U`- and
+$`G`-equivariant bilinear pairings $`PU` and $`PG` on $`A` whose underlying maps are ring
+multiplication ($`\forall a, b,\ \operatorname{bil}_{PU}(a, b) = a \cdot b` and
+$`\forall a, b,\ \operatorname{bil}_{PG}(a, b) = a \cdot b`, covering $`R`-algebra multiplication,
+{name}`TauCeti.TopPairing.res` of $`PG` along {name}`Subgroup.subtype` of $`U`, and
+{name}`TauCeti.ofDiscreteModulePairing` applied to {name}`AddMonoidHom.mul` over $`\mathbb{Z}`),
+{forward}`TauCeti.smoothTensorInducedMulHom` intertwines the tensor-induced pairing
+{name}`TauCeti.TopPairing.smoothTensorInduced` of $`PU` with $`PG`, providing the exact coefficient
+compatibility hypothesis consumed by
+{name (scope := "TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Functoriality")}`TauCeti.TopPairing.cup_coeffMap`.
 
 ## Main definitions
 
-* `TauCeti.DiscreteRep.tensorInducedMulHom`: Evens's twisted multiplication as a morphism in
-  `TauCeti.DiscreteRep R G`.
-* `TauCeti.smoothTensorInducedMulHom`: Evens's twisted multiplication as a morphism in
-  `TauCeti.SmoothDiscreteTopRep R G`.
+* {forward}`TauCeti.DiscreteRep.tensorInducedMulHom`: Evens's twisted multiplication as a morphism
+  in {name}`TauCeti.DiscreteRep` over $`R` and $`G`.
+* {forward}`TauCeti.smoothTensorInducedMulHom`: Evens's twisted multiplication as a morphism in
+  {name}`TauCeti.SmoothDiscreteTopRep` over $`R` and $`G`.
 
 ## Main results
 
-* `TauCeti.WreathProduct.continuous_tensorAlgAut_apply`,
-  `TauCeti.WreathProduct.instContinuousSMulPiTensorProduct`,
-  `Subgroup.continuous_tensorInducedAlgAut_apply`, `Subgroup.tensorInducedContinuousSMul`:
-  continuity of the wreath-product and tensor-induced algebra actions on discrete tensor powers.
-* `TauCeti.DiscreteRep.tensorInducedChangeTransversalIso_hom_tensorInducedMulHom`,
-  `TauCeti.smoothTensorInducedChangeTransversalIso_hom_smoothTensorInducedMulHom`:
+* {forward}`TauCeti.WreathProduct.continuous_tensorAlgAut_apply`,
+  {forward}`TauCeti.WreathProduct.instContinuousSMulPiTensorProduct`,
+  {forward}`Subgroup.continuous_tensorInducedAlgAut_apply`,
+  {forward}`Subgroup.tensorInducedContinuousSMul`: continuity of the wreath-product and
+  tensor-induced algebra actions on discrete tensor powers.
+* {forward}`TauCeti.DiscreteRep.tensorInducedChangeTransversalIso_hom_tensorInducedMulHom`,
+  {forward}`TauCeti.smoothTensorInducedChangeTransversalIso_hom_smoothTensorInducedMulHom`:
   transversal independence of the discrete and smooth-discrete twisted multiplication morphisms.
-* `TauCeti.TopPairing.smoothTensorInduced_bil_eq_mul`,
-  `TauCeti.smoothTensorInducedMulHom_bil_of_eq_mul`: compatibility of the smooth tensor-induced
-  multiplication pairing with factorwise tensor-power multiplication and Evens's twisted
-  multiplication morphism.
+* {forward}`TauCeti.TopPairing.smoothTensorInduced_bil_eq_mul`,
+  {forward}`TauCeti.smoothTensorInducedMulHom_bil_of_eq_mul`: compatibility of the smooth
+  tensor-induced multiplication pairing with factorwise tensor-power multiplication and Evens's
+  twisted multiplication morphism.
 
 ## References
 
-* L. Evens, *A generalization of the transfer map in the cohomology of groups*,
-  Trans. Amer. Math. Soc. **108** (1963), §§2, 5–6.
+* L. Evens, _A generalization of the transfer map in the cohomology of groups_,
+  Trans. Amer. Math. Soc. *108* (1963), §§2, 5–6.
 -/
 
 public section
@@ -75,9 +81,9 @@ variable {R : Type u} [CommSemiring R]
   {ι : Type x} [Finite ι] [TopologicalSpace ι] [DiscreteTopology ι]
   [TopologicalSpace (⨂[R] _ : ι, A)] [DiscreteTopology (⨂[R] _ : ι, A)]
 
-/-- For a discrete `D`-algebra `A` with continuous `D`-action and a finite discrete index type `ι`,
-orbit maps of `TauCeti.WreathProduct.tensorAlgAut` on the discrete tensor power `⨂[R] _ : ι, A` are
-continuous. -/
+/-- For a discrete {lean}`D`-algebra {lean}`A` with continuous {lean}`D`-action and a finite
+discrete index type {lean}`ι`, orbit maps of {name}`TauCeti.WreathProduct.tensorAlgAut` on the
+discrete tensor power {lean}`⨂[R] _ : ι, A` are continuous. -/
 theorem continuous_tensorAlgAut_apply (z : ⨂[R] _ : ι, A) :
     Continuous fun w : WreathProduct D ι ↦ tensorAlgAut R D A ι w z := by
   have hρ : Continuous fun p : D × A ↦ Representation.ofDistribMulAction R D A p.1 p.2 := by
@@ -86,8 +92,9 @@ theorem continuous_tensorAlgAut_apply (z : ⨂[R] _ : ι, A) :
   simpa only [← tensorAlgAut_toLinearMap, AlgEquiv.toLinearMap_apply] using
     Representation.continuous_wreathTensor_apply (Representation.ofDistribMulAction R D A) hρ z
 
-/-- For a discrete `D`-algebra `A` with continuous `D`-action and a finite discrete index type `ι`,
-the wreath-product action on the discrete tensor power `⨂[R] _ : ι, A` is continuous. -/
+/-- For a discrete {lean}`D`-algebra {lean}`A` with continuous {lean}`D`-action and a finite
+discrete index type {lean}`ι`, the wreath-product action on the discrete tensor power
+{lean}`⨂[R] _ : ι, A` is continuous. -/
 instance instContinuousSMulPiTensorProduct :
     ContinuousSMul (WreathProduct D ι) (⨂[R] _ : ι, A) :=
   ⟨continuous_prod_of_discrete_right.mpr fun z ↦
@@ -103,9 +110,9 @@ variable {G : Type v} [Group G] [TopologicalSpace G] [SeparatelyContinuousMul G]
   (A : Type w) [Semiring A] [Algebra R A] [TopologicalSpace A] [DiscreteTopology A]
   [MulSemiringAction U A] [SMulCommClass U R A] [ContinuousSMul U A]
 
-/-- For an open finite-index subgroup `U ≤ G` and a discrete `U`-algebra `A` with continuous
-`U`-action, orbit maps of `Subgroup.tensorInducedAlgAut` on the discrete tensor power
-`⨂[R] _ : G ⧸ U, A` are continuous. -/
+/-- For an open finite-index subgroup $`U \le G` and a discrete {lean}`U`-algebra {lean}`A` with
+continuous {lean}`U`-action, orbit maps of {name}`Subgroup.tensorInducedAlgAut` on the discrete
+tensor power {lean}`⨂[R] _ : G ⧸ U, A` are continuous. -/
 theorem continuous_tensorInducedAlgAut_apply (hU : IsOpen (U : Set G)) (s : U.LeftTransversal)
     [TopologicalSpace (⨂[R] _ : G ⧸ U, A)] [DiscreteTopology (⨂[R] _ : G ⧸ U, A)]
     (z : ⨂[R] _ : G ⧸ U, A) :
@@ -115,9 +122,9 @@ theorem continuous_tensorInducedAlgAut_apply (hU : IsOpen (U : Set G)) (s : U.Le
     (U.continuous_monomialHom hU s)).congr fun g ↦
       (AlgEquiv.congr_fun (U.tensorInducedAlgAut_apply R A s g) z).symm
 
-/-- On the discrete tensor power `⨂[R] _ : G ⧸ U, A`, the `G`-action
-`Subgroup.tensorInducedMulSemiringAction` along an open finite-index subgroup `U ≤ G` is
-continuous whenever `U` acts continuously on the discrete `U`-algebra `A`. -/
+/-- On the discrete tensor power {lean}`⨂[R] _ : G ⧸ U, A`, the {lean}`G`-action
+{name}`Subgroup.tensorInducedMulSemiringAction` along an open finite-index subgroup $`U \le G` is
+continuous whenever {lean}`U` acts continuously on the discrete {lean}`U`-algebra {lean}`A`. -/
 theorem tensorInducedContinuousSMul (hU : IsOpen (U : Set G)) (s : U.LeftTransversal)
     [TopologicalSpace (⨂[R] _ : G ⧸ U, A)] [DiscreteTopology (⨂[R] _ : G ⧸ U, A)] :
     @ContinuousSMul G (⨂[R] _ : G ⧸ U, A) (U.tensorInducedMulSemiringAction R A s).toSMul _ _ := by
@@ -142,8 +149,9 @@ variable {R : Type u} [CommRing R] [TopologicalSpace R] [DiscreteTopology R]
   (A : Type w) [Ring A] [Algebra R A] [TopologicalSpace A] [DiscreteTopology A]
   [MulSemiringAction U A] [SMulCommClass U R A] [ContinuousSMul R A] [ContinuousSMul U A]
 
-/-- On the discrete `U`-representation `{ V := A }` of a discrete `U`-algebra `A`,
-`TauCeti.DiscreteRep.tensorInduced` acts via `Subgroup.tensorInducedAlgAut`. -/
+/-- On the discrete {lean}`U`-representation {lean}`({ V := A } : DiscreteRep R U)` of a discrete
+{lean}`U`-algebra {lean}`A`, {name}`TauCeti.DiscreteRep.tensorInduced` acts via
+{name}`Subgroup.tensorInducedAlgAut`. -/
 theorem tensorInduced_ρ_eq_tensorInducedAlgAut (s : U.LeftTransversal) (g : G)
     (z : ⨂[R] _ : G ⧸ U, A) :
     (tensorInduced U hU s ({ V := A } : DiscreteRep.{u, v, w} R U)).ρ g z =
@@ -162,16 +170,17 @@ variable {R : Type u} [CommRing R] [TopologicalSpace R] [DiscreteTopology R]
   [TopologicalSpace A] [DiscreteTopology A]
   [MulSemiringAction G A] [SMulCommClass G R A] [ContinuousSMul R A] [ContinuousSMul G A]
 
-/-- Evens's twisted multiplication as a morphism in `TauCeti.DiscreteRep R G` from the
-tensor-induced discrete representation of a discrete commutative `G`-algebra `A` to `A`. -/
+/-- Evens's twisted multiplication as a morphism in {lean}`TauCeti.DiscreteRep R G` from the
+tensor-induced discrete representation of a discrete commutative {lean}`G`-algebra {lean}`A` to
+{lean}`A`. -/
 noncomputable def tensorInducedMulHom (s : U.LeftTransversal) :
     tensorInduced U hU s ({ V := A } : DiscreteRep.{u, v, max u v w} R U) ⟶
       ({ V := A } : DiscreteRep.{u, v, max u v w} R G) :=
   letI : Fintype (G ⧸ U) := U.fintypeQuotientOfFiniteIndex
   U.tensorInducedMulIntertwiningMap R A s
 
-/-- With any `Fintype (G ⧸ U)` instance in scope, the underlying linear map of
-`TauCeti.DiscreteRep.tensorInducedMulHom` is `Subgroup.tensorInducedMulAlgHom`. -/
+/-- With any {lean}`Fintype (G ⧸ U)` instance in scope, the underlying linear map of
+{name}`TauCeti.DiscreteRep.tensorInducedMulHom` is {name}`Subgroup.tensorInducedMulAlgHom`. -/
 @[simp]
 theorem tensorInducedMulHom_toLinearMap (s : U.LeftTransversal) [Fintype (G ⧸ U)] :
     (tensorInducedMulHom (R := R) U hU A s).toLinearMap =
@@ -181,16 +190,16 @@ theorem tensorInducedMulHom_toLinearMap (s : U.LeftTransversal) [Fintype (G ⧸ 
     (congrArg AlgHom.toLinearMap
       (U.tensorInducedMulAlgHom_congr_fintype R A s U.fintypeQuotientOfFiniteIndex inferInstance))
 
-/-- Evaluating `TauCeti.DiscreteRep.tensorInducedMulHom` on a tensor gives
-`Subgroup.tensorInducedMulAlgHom`. -/
+/-- Evaluating {name}`TauCeti.DiscreteRep.tensorInducedMulHom` on a tensor gives
+{name}`Subgroup.tensorInducedMulAlgHom`. -/
 theorem tensorInducedMulHom_apply (s : U.LeftTransversal) [Fintype (G ⧸ U)]
     (z : ⨂[R] _ : G ⧸ U, A) :
     (tensorInducedMulHom (R := R) U hU A s).toLinearMap z =
       U.tensorInducedMulAlgHom R A s z :=
   LinearMap.congr_fun (tensorInducedMulHom_toLinearMap (R := R) U hU A s) z
 
-/-- On a pure tensor, `TauCeti.DiscreteRep.tensorInducedMulHom` multiplies the factors twisted by
-the chosen coset representatives. -/
+/-- On a pure tensor, {name}`TauCeti.DiscreteRep.tensorInducedMulHom` multiplies the factors twisted
+by the chosen coset representatives. -/
 theorem tensorInducedMulHom_apply_tprod (s : U.LeftTransversal) [Fintype (G ⧸ U)]
     (a : G ⧸ U → A) :
     (tensorInducedMulHom (R := R) U hU A s).toLinearMap (PiTensorProduct.tprod R a) =
@@ -198,8 +207,8 @@ theorem tensorInducedMulHom_apply_tprod (s : U.LeftTransversal) [Fintype (G ⧸ 
   (tensorInducedMulHom_apply (R := R) U hU A s (PiTensorProduct.tprod R a)).trans
     (U.tensorInducedMulAlgHom_tprod R A s a)
 
-/-- `TauCeti.DiscreteRep.tensorInducedMulHom` commutes with
-`TauCeti.DiscreteRep.tensorInducedChangeTransversalIso`. -/
+/-- {name}`TauCeti.DiscreteRep.tensorInducedMulHom` commutes with
+{name}`TauCeti.DiscreteRep.tensorInducedChangeTransversalIso`. -/
 @[reassoc (attr := simp)]
 theorem tensorInducedChangeTransversalIso_hom_tensorInducedMulHom (s t : U.LeftTransversal) :
     (tensorInducedChangeTransversalIso U hU s t
@@ -250,10 +259,10 @@ variable {R : Type u} [CommRing R] [TopologicalSpace R] [DiscreteTopology R]
   [TopologicalSpace A] [DiscreteTopology A]
   [DistribMulAction U A] [SMulCommClass U R A] [ContinuousSMul R A] [ContinuousSMul U A]
 
-/-- If `P` is a continuous `U`-equivariant bilinear pairing on `ofDiscreteModule R U A` whose
-underlying map is multiplication in `A`, then the tensor-induced pairing `P.smoothTensorInduced`
-has underlying bilinear map equal to multiplication in the tensor-power algebra
-`⨂[R] _ : G ⧸ U, A`. -/
+/-- If {lean}`P` is a continuous {lean}`U`-equivariant bilinear pairing on
+{lean}`ofDiscreteModule R U A` whose underlying map is multiplication in {lean}`A`, then the
+tensor-induced pairing {name}`TauCeti.TopPairing.smoothTensorInduced` of {lean}`P` has underlying
+bilinear map equal to multiplication in the tensor-power algebra {lean}`⨂[R] _ : G ⧸ U, A`. -/
 theorem TopPairing.smoothTensorInduced_bil_eq_mul
     (P : TopPairing (ofDiscreteModule R U A) (ofDiscreteModule R U A) (ofDiscreteModule R U A))
     (hP : ∀ a b : A, P.bil a b = a * b) (s : U.LeftTransversal)
@@ -303,13 +312,16 @@ variable {R : Type u} [CommRing R] [TopologicalSpace R] [DiscreteTopology R]
   [TopologicalSpace A] [DiscreteTopology A]
   [MulSemiringAction G A] [SMulCommClass G R A] [ContinuousSMul R A] [ContinuousSMul G A]
 
-/-- Evens's twisted multiplication as a morphism in `TauCeti.SmoothDiscreteTopRep R G` from the
-smooth tensor induction of `⟨ofDiscreteModule R U A, ofDiscreteModule_isSmoothDiscrete R U A⟩`
-(definitionally `smoothDiscreteResTopRep U ⟨ofDiscreteModule R G A, ...⟩`) to
-`⟨ofDiscreteModule R G A, ofDiscreteModule_isSmoothDiscrete R G A⟩`.
+/-- Evens's twisted multiplication as a morphism in {lean}`TauCeti.SmoothDiscreteTopRep R G` from
+the smooth tensor induction of
+{lean}`(⟨ofDiscreteModule R U A, ofDiscreteModule_isSmoothDiscrete R U A⟩ : SmoothDiscreteTopRep R U)`
+(definitionally
+{lean}`smoothDiscreteResTopRep U ⟨ofDiscreteModule R G A, ofDiscreteModule_isSmoothDiscrete R G A⟩`)
+to
+{lean}`(⟨ofDiscreteModule R G A, ofDiscreteModule_isSmoothDiscrete R G A⟩ : SmoothDiscreteTopRep R G)`.
 
 The source is written in the simp-normal form produced by
-`TauCeti.smoothTensorInductionFunctor_obj` so that evaluation and change-of-transversal lemmas
+{name}`TauCeti.smoothTensorInductionFunctor_obj` so that evaluation and change-of-transversal lemmas
 apply directly. -/
 noncomputable def smoothTensorInducedMulHom (s : U.LeftTransversal) :
     (toSmoothDiscrete R G).obj
@@ -319,8 +331,8 @@ noncomputable def smoothTensorInducedMulHom (s : U.LeftTransversal) :
       ⟨ofDiscreteModule R G A, ofDiscreteModule_isSmoothDiscrete R G A⟩ :=
   (toSmoothDiscrete R G).map (DiscreteRep.tensorInducedMulHom (R := R) U hU A s)
 
-/-- Evaluating `TauCeti.smoothTensorInducedMulHom` on any tensor gives
-`Subgroup.tensorInducedMulAlgHom`. -/
+/-- Evaluating {name}`TauCeti.smoothTensorInducedMulHom` on any tensor gives
+{name}`Subgroup.tensorInducedMulAlgHom`. -/
 @[simp]
 theorem smoothTensorInducedMulHom_hom_hom_apply (s : U.LeftTransversal) [Fintype (G ⧸ U)]
     (z : ⨂[R] _ : G ⧸ U, A) :
@@ -328,16 +340,16 @@ theorem smoothTensorInducedMulHom_hom_hom_apply (s : U.LeftTransversal) [Fintype
       U.tensorInducedMulAlgHom R A s z :=
   DiscreteRep.tensorInducedMulHom_apply (R := R) U hU A s z
 
-/-- On a pure tensor, `TauCeti.smoothTensorInducedMulHom` multiplies the factors after acting on
-each factor by its chosen coset representative. -/
+/-- On a pure tensor, {name}`TauCeti.smoothTensorInducedMulHom` multiplies the factors after acting
+on each factor by its chosen coset representative. -/
 theorem smoothTensorInducedMulHom_hom_hom_apply_tprod (s : U.LeftTransversal) [Fintype (G ⧸ U)]
     (a : G ⧸ U → A) :
     (smoothTensorInducedMulHom (R := R) U hU A s).hom.hom (PiTensorProduct.tprod R a) =
       ∏ x, U.leftTransversalRep s x • a x :=
   DiscreteRep.tensorInducedMulHom_apply_tprod (R := R) U hU A s a
 
-/-- `TauCeti.smoothTensorInducedMulHom` commutes with
-`TauCeti.smoothTensorInducedChangeTransversalIso`. -/
+/-- {name}`TauCeti.smoothTensorInducedMulHom` commutes with
+{name}`TauCeti.smoothTensorInducedChangeTransversalIso`. -/
 @[reassoc (attr := simp)]
 theorem smoothTensorInducedChangeTransversalIso_hom_smoothTensorInducedMulHom
     (s t : U.LeftTransversal) :
@@ -372,8 +384,9 @@ section Pairing
 
 variable {A}
 
-/-- `TauCeti.smoothTensorInducedMulHom` intertwines the tensor-induced pairing
-`PU.smoothTensorInduced` with `PG` whenever `PU.bil` and `PG.bil` are multiplication in `A`. -/
+/-- {name}`TauCeti.smoothTensorInducedMulHom` intertwines the tensor-induced pairing
+{name}`TauCeti.TopPairing.smoothTensorInduced` of $`PU` with {lean}`PG` whenever {lean}`PU.bil` and
+{lean}`PG.bil` are multiplication in {lean}`A`. -/
 theorem smoothTensorInducedMulHom_bil_of_eq_mul
     (PU : TopPairing (ofDiscreteModule R U A) (ofDiscreteModule R U A) (ofDiscreteModule R U A))
     (hPU : ∀ a b : A, PU.bil a b = a * b)

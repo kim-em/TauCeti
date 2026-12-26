@@ -13,35 +13,39 @@ import TauCeti.Analysis.Normed.Algebra.ScaleRoots
 import TauCeti.RingTheory.AdjoinRoot.Finite
 import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Iterate
 import TauCeti.RingTheory.PowerSeries.Weierstrass.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite algebras over affinoid algebras
 
 Adjoining a root of a monic polynomial to an affinoid algebra gives an affinoid algebra, and
 consequently every finite algebra over an affinoid algebra is affinoid. Together with
-`TauCeti.IsAffinoidAlgebra.quotient`, this closes the class of affinoid algebras under the
+{name}`TauCeti.IsAffinoidAlgebra.quotient`, this closes the class of affinoid algebras under the
 two basic algebraic operations used to build finite morphisms of affinoid spaces.
 
-For a monic `p` over `A = K⟨X₁, …, Xₙ⟩ ⧸ I`, lift `p` to a monic polynomial `P` over the Tate
-algebra and rescale its roots by a small nonzero scalar, so that all coefficients have Gauss norm
-at most one. The rescaled polynomial is distinguished, so Weierstrass division identifies its
-polynomial quotient with the quotient of `K⟨X₁, …, Xₙ, Y⟩` by it. This quotient maps onto
-`A[Y] ⧸ (p)`, sending `Y` to the rescaled root. A finite algebra is reached from `A` by adjoining
-finitely many integral generators one at a time.
+For a monic $`p` over $`A = K\langle X_1, \ldots, X_n\rangle / I`, lift $`p` to a monic polynomial
+$`P` over the Tate algebra and rescale its roots by a small nonzero scalar, so that all coefficients
+have Gauss norm at most one. The rescaled polynomial is distinguished, so Weierstrass division
+identifies its polynomial quotient with the quotient of $`K\langle X_1, \ldots, X_n, Y\rangle` by
+it. This quotient maps onto $`A[Y] / (p)`, sending $`Y` to the rescaled root. A finite algebra is
+reached from $`A` by adjoining finitely many integral generators one at a time.
 
 The coefficient field must be nontrivially normed, to rescale the roots. No reducedness,
 characteristic, or nontriviality assumption is placed on the algebras.
 
 ## Main results
 
-* `TauCeti.IsAffinoidAlgebra.adjoinRoot`: `A[X] ⧸ (p)` is affinoid for monic `p`.
-* `TauCeti.IsAffinoidAlgebra.of_finite`: a finite algebra over an affinoid algebra is affinoid.
-* `TauCeti.IsAffinoidAlgebra.of_algHom_finite`: the target of a finite algebra homomorphism
+* {forward}`TauCeti.IsAffinoidAlgebra.adjoinRoot`: $`A[X] / (p)` is affinoid for monic $`p`.
+* {forward}`TauCeti.IsAffinoidAlgebra.of_finite`: a finite algebra over an affinoid algebra is
+  affinoid.
+* {forward}`TauCeti.IsAffinoidAlgebra.of_algHom_finite`: the target of a finite algebra homomorphism
   from an affinoid algebra is affinoid.
 
 ## References
 
-* [Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*][bosch-guntzer-remmert], §6.1.1.
+* {cite "bosch-guntzer-remmert"}[Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_], §6.1.1.
 -/
 
 public section

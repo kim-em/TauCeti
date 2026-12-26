@@ -11,55 +11,63 @@ public import TauCeti.GroupTheory.Index.Basic
 public import TauCeti.RepresentationTheory.FiniteIndex
 public import TauCeti.RepresentationTheory.WeilDeligne.Induction.Basic
 public import TauCeti.RepresentationTheory.WeilDeligne.Special
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Induction of Weil–Deligne parameters in the tensor model
 
-`TauCeti.WeilDeligneParameter.ind` induces a raw Weil–Deligne parameter `(V', r', N')` for `W'`
-along `ι : W' →* W` on the function model, Mathlib's coinduced representation. This file puts the
-monodromy on the tensor model, Mathlib's induced representation `Representation.ind ι r'` on
-`IndV ι r' = (E[W] ⊗ V')_{W'}`, and compares the two.
+{name}`TauCeti.WeilDeligneParameter.ind` induces a raw Weil–Deligne parameter $`(V', r', N')` for
+$`W'` along a monoid homomorphism $`\iota` from $`W'` to $`W` on the function model, Mathlib's
+coinduced representation. This file puts the monodromy on the tensor model, Mathlib's induced
+representation {name}`Representation.ind` of $`\iota` and $`r'` on
+$`\operatorname{IndV}(\iota, r') = (E[W] \otimes V')_{W'}`, and compares the two.
 
-In left-coset notation the tensor model is spanned by `g ⊗ v` with `w (g ⊗ v) = (w g) ⊗ v`, and
-the induced monodromy is `N_Ind (g ⊗ v) = q ^ (-deg g) • g ⊗ N' v`. Mathlib writes the induced
-representation with right translations: `h` acts on the class `⟦w ⊗ v⟧` by `⟦w h⁻¹ ⊗ v⟧`, so
-`⟦w ⊗ v⟧` is `g ⊗ v` for `g = w⁻¹` (index inversion), and the monodromy becomes
-`N ⟦w ⊗ v⟧ = q ^ deg w • ⟦w ⊗ N' v⟧` (`TauCeti.WeilDeligneParameter.indVN_mk`). On `E[W] ⊗ V'`
-it is the twist `MonoidAlgebra.charTwist` of `E[W]` by the character
-`ω(w) = q ^ deg w` (`TauCeti.WeilDeligneParameter.omega`) tensored with `N'`. It is well defined
-on the coinvariants because `N' (r' g v) = (q ^ f) ^ (-deg' g) • r' g (N' v)` and
-`deg (ι g) = f · deg' g`. It is nilpotent and satisfies the conjugation relation for `q` with
-respect to `Representation.ind ι r'`.
+In left-coset notation the tensor model is spanned by $`g \otimes v` with
+$`w (g \otimes v) = (w g) \otimes v`, and the induced monodromy is
+$`N_{\mathrm{Ind}}(g \otimes v) = q^{-\deg g} \cdot g \otimes N' v`. Mathlib writes the induced
+representation with right translations: $`h` acts on the class $`[w \otimes v]` by
+$`[w h^{-1} \otimes v]`, so $`[w \otimes v]` is $`g \otimes v` for $`g = w^{-1}` (index inversion),
+and the monodromy becomes $`N [w \otimes v] = q^{\deg w} \cdot [w \otimes N' v]`
+({forward}`TauCeti.WeilDeligneParameter.indVN_mk`). On $`E[W] \otimes V'` it is the twist
+{name}`MonoidAlgebra.charTwist` of $`E[W]` by the character $`\omega(w) = q^{\deg w}`
+({name}`TauCeti.WeilDeligneParameter.omega`) tensored with $`N'`. It is well defined on the
+coinvariants because $`N' (r' g v) = (q^f)^{-\deg' g} \cdot r' g (N' v)` and
+$`\deg(\iota(g)) = f \cdot \deg' g`. It is nilpotent and satisfies the conjugation relation for $`q`
+with respect to {name}`Representation.ind` of $`\iota` and $`r'`.
 
-For a subgroup `S ≤ W`, Mathlib's map `Rep.indToCoind` from the tensor model to the function model
-intertwines this monodromy with the function-model monodromy
-`TauCeti.WeilDeligneParameter.indN` (`TauCeti.WeilDeligneParameter.indToCoind_indVN`). When `S`
-has finite index, `Rep.indToCoind` is an isomorphism (`Representation.indCoindEquiv`). If moreover
-the inclusion of `S` is open, the tensor model with `indVN` is a raw parameter
-(`TauCeti.WeilDeligneParameter.indTensor`), its kernel being that of the function model, and
-`Rep.indToCoind` is an isomorphism of parameters onto the function-model induction
-`TauCeti.WeilDeligneParameter.ind` (`TauCeti.WeilDeligneParameter.indTensorIsoInd`).
+For a subgroup $`S \le W`, Mathlib's map {name}`Rep.indToCoind` from the tensor model to the
+function model intertwines this monodromy with the function-model monodromy
+{name}`TauCeti.WeilDeligneParameter.indN`
+({forward}`TauCeti.WeilDeligneParameter.indToCoind_indVN`). When $`S` has finite index,
+{name}`Rep.indToCoind` is an isomorphism ({name}`Representation.indCoindEquiv`). If moreover the
+inclusion of $`S` is open, the tensor model with
+{forward (full := TauCeti.WeilDeligneParameter.indVN)}`indVN` is a raw parameter
+({forward}`TauCeti.WeilDeligneParameter.indTensor`), its kernel being that of the function model,
+and {name}`Rep.indToCoind` is an isomorphism of parameters onto the function-model induction
+{name}`TauCeti.WeilDeligneParameter.ind` ({forward}`TauCeti.WeilDeligneParameter.indTensorIsoInd`).
 
 ## Main definitions
 
-* `TauCeti.WeilDeligneParameter.indVN`: the monodromy `⟦w ⊗ v⟧ ↦ q ^ deg w • ⟦w ⊗ N' v⟧` on the
-  tensor model.
-* `TauCeti.WeilDeligneParameter.indTensor`: the induced parameter on the tensor model, for a
-  subgroup of finite index with open inclusion.
-* `TauCeti.WeilDeligneParameter.indTensorIsoInd`: the isomorphism from the tensor model to the
-  function model.
+* {forward}`TauCeti.WeilDeligneParameter.indVN`: the monodromy
+  $`[w \otimes v] \mapsto q^{\deg w} \cdot [w \otimes N' v]` on the tensor model.
+* {forward}`TauCeti.WeilDeligneParameter.indTensor`: the induced parameter on the tensor model, for
+  a subgroup of finite index with open inclusion.
+* {forward}`TauCeti.WeilDeligneParameter.indTensorIsoInd`: the isomorphism from the tensor model to
+  the function model.
 
 ## Main results
 
-* `TauCeti.WeilDeligneParameter.isNilpotent_indVN` and
-  `TauCeti.WeilDeligneParameter.ind_mul_indVN_mul_ind_inv`: it is nilpotent and satisfies the
-  conjugation relation for `q`.
-* `TauCeti.WeilDeligneParameter.indToCoind_indVN`: Mathlib's comparison map from the tensor
+* {forward}`TauCeti.WeilDeligneParameter.isNilpotent_indVN` and
+  {forward}`TauCeti.WeilDeligneParameter.ind_mul_indVN_mul_ind_inv`: it is nilpotent and satisfies
+  the conjugation relation for $`q`.
+* {forward}`TauCeti.WeilDeligneParameter.indToCoind_indVN`: Mathlib's comparison map from the tensor
   model to the function model intertwines the two monodromies.
 
 ## References
 
-* P. Deligne, *Les constantes des équations fonctionnelles des fonctions L*, in *Modular functions
+* P. Deligne, _Les constantes des équations fonctionnelles des fonctions L_, in *Modular functions
   of one variable II*, Lecture Notes in Math. 349 (1973), §8.4.1, p. 568.
 -/
 
@@ -83,8 +91,9 @@ variable (ι : W' →* W) (f : ℕ) (hf : ∀ w, (deg (ι w)).toAdd = f * (deg' 
   (hq : (q : E) ≠ 0)
 
 include hf in
-/-- The map `w ⊗ v ↦ q ^ deg w • w ⊗ N' v`, the twist of `E[W]` by `ω` tensored with `N'`,
-commutes with the action of `W'` whose coinvariants form the tensor model. -/
+/-- The map $`w \otimes v \mapsto q^{\deg w} \cdot w \otimes N' v`, the twist of $`E[W]` by
+$`\omega` tensored with $`N'`, commutes with the action of {lean}`W'` whose coinvariants form the
+tensor model. -/
 theorem map_charTwist_comp_tprod (D' : WeilDeligneParameter E W' V' deg' (q ^ f)) (g : W') :
     TensorProduct.map (MonoidAlgebra.charTwist (omega deg hq)).toLinearMap D'.N ∘ₗ
         tprod ((leftRegular E W).comp ι) D'.r g =
@@ -97,9 +106,9 @@ theorem map_charTwist_comp_tprod (D' : WeilDeligneParameter E W' V' deg' (q ^ f)
   simp [N_apply_r_apply, TensorProduct.smul_tmul', hdeg,
     inv_mul_cancel_left₀ (zpow_ne_zero _ (pow_ne_zero _ hq))]
 
-/-- **The monodromy of the tensor model** `IndV ι r' = (E[W] ⊗ V')_{W'}`:
-`⟦w ⊗ v⟧ ↦ q ^ deg w • ⟦w ⊗ N' v⟧`, the left-coset formula `g ⊗ v ↦ q ^ (-deg g) • g ⊗ N' v`
-under `g = w⁻¹`. -/
+/-- *The monodromy of the tensor model* $`\operatorname{IndV}(\iota, r') = (E[W] \otimes V')_{W'}`:
+$`[w \otimes v] \mapsto q^{\deg w} \cdot [w \otimes N' v]`, the left-coset formula
+$`g \otimes v \mapsto q^{-\deg g} \cdot g \otimes N' v` under $`g = w^{-1}`. -/
 def indVN (D' : WeilDeligneParameter E W' V' deg' (q ^ f)) : Module.End E (IndV ι D'.r) :=
   Coinvariants.map _ _
     ⟨TensorProduct.map (MonoidAlgebra.charTwist (omega deg hq)).toLinearMap D'.N,
@@ -107,7 +116,8 @@ def indVN (D' : WeilDeligneParameter E W' V' deg' (q ^ f)) : Module.End E (IndV 
 
 variable {ι f hf hq}
 
-/-- The monodromy of the tensor model on a generator: `N ⟦w ⊗ v⟧ = q ^ deg w • ⟦w ⊗ N' v⟧`. -/
+/-- The monodromy of the tensor model on a generator:
+$`N [w \otimes v] = q^{\deg w} \cdot [w \otimes N' v]`. -/
 -- Not `@[simp]`, like Mathlib's `Representation.ind_mk`: `IndV.mk` is reducible, so `simp` unfolds
 -- the left-hand side to `Coinvariants.mk` of a pure tensor (`simpNF`).
 theorem indVN_mk (D' : WeilDeligneParameter E W' V' deg' (q ^ f)) (w : W) (v : V') :
@@ -115,13 +125,14 @@ theorem indVN_mk (D' : WeilDeligneParameter E W' V' deg' (q ^ f)) (w : W) (v : V
       (q : E) ^ (deg w).toAdd • IndV.mk ι D'.r w (D'.N v) := by
   simp [indVN, Coinvariants.map_mk, ← map_smul, TensorProduct.smul_tmul']
 
-/-- `indVN_mk` as an identity of linear maps out of `V'`. -/
+/-- {name}`indVN_mk` as an identity of linear maps out of {lean}`V'`. -/
 theorem indVN_comp_mk (D' : WeilDeligneParameter E W' V' deg' (q ^ f)) (w : W) :
     indVN ι f hf hq D' ∘ₗ IndV.mk ι D'.r w =
       (q : E) ^ (deg w).toAdd • (IndV.mk ι D'.r w ∘ₗ D'.N) :=
   LinearMap.ext fun v ↦ indVN_mk (hf := hf) (hq := hq) D' w v
 
-/-- Powers of the tensor-model monodromy: `N ^ k ⟦w ⊗ v⟧ = (q ^ deg w) ^ k • ⟦w ⊗ N' ^ k v⟧`. -/
+/-- Powers of the tensor-model monodromy:
+$`N^k [w \otimes v] = (q^{\deg w})^k \cdot [w \otimes N'^k v]`. -/
 theorem indVN_pow_mk (D' : WeilDeligneParameter E W' V' deg' (q ^ f)) (k : ℕ) (w : W) (v : V') :
     (indVN ι f hf hq D' ^ k) (IndV.mk ι D'.r w v) =
       ((q : E) ^ (deg w).toAdd) ^ k • IndV.mk ι D'.r w ((D'.N ^ k) v) := by
@@ -131,7 +142,7 @@ theorem indVN_pow_mk (D' : WeilDeligneParameter E W' V' deg' (q ^ f)) (k : ℕ) 
     rw [pow_succ, mul_apply_eq_comp, indVN_mk, map_smul, ih]
     simp [smul_smul, pow_succ, mul_apply_eq_comp, mul_comm]
 
-/-- `indVN_pow_mk` as an identity of linear maps out of `V'`. -/
+/-- {name}`indVN_pow_mk` as an identity of linear maps out of {lean}`V'`. -/
 theorem indVN_pow_comp_mk (D' : WeilDeligneParameter E W' V' deg' (q ^ f)) (k : ℕ) (w : W) :
     (indVN ι f hf hq D' ^ k) ∘ₗ IndV.mk ι D'.r w =
       ((q : E) ^ (deg w).toAdd) ^ k • (IndV.mk ι D'.r w ∘ₗ D'.N ^ k) :=
@@ -145,8 +156,8 @@ theorem isNilpotent_indVN (D' : WeilDeligneParameter E W' V' deg' (q ^ f)) :
   rw [indVN_pow_comp_mk, hk]
   simp
 
-/-- The tensor-model monodromy satisfies the conjugation relation for `q` with respect to
-Mathlib's induced representation `Representation.ind ι r'`. -/
+/-- The tensor-model monodromy satisfies the conjugation relation for {lean}`q` with respect to
+Mathlib's induced representation {lean}`Representation.ind ι D'.r`. -/
 theorem ind_mul_indVN_mul_ind_inv (D' : WeilDeligneParameter E W' V' deg' (q ^ f)) (x : W) :
     Representation.ind ι D'.r x * indVN ι f hf hq D' * Representation.ind ι D'.r x⁻¹ =
       (q : E) ^ (deg x).toAdd • indVN ι f hf hq D' := by
@@ -166,10 +177,10 @@ section FiniteIndex
 variable {S : Subgroup W} [TopologicalSpace S] [DecidableRel (QuotientGroup.rightRel S)]
   {degS : S →* Multiplicative ℤ} {hf : ∀ w : S, (deg (S.subtype w)).toAdd = f * (degS w).toAdd}
 
-/-- **The comparison map intertwines the monodromies.** For a subgroup `S ≤ W`, Mathlib's map
-`Rep.indToCoind` from the tensor model to the function model, an isomorphism when `S` has finite
-index (`Rep.indCoindIso`), carries the tensor-model monodromy `indVN` to the function-model
-monodromy `indN`. -/
+/-- *The comparison map intertwines the monodromies.* For a subgroup $`S \le W`, Mathlib's map
+{name}`Rep.indToCoind` from the tensor model to the function model, an isomorphism when {lean}`S`
+has finite index ({name}`Rep.indCoindIso`), carries the tensor-model monodromy {name}`indVN` to the
+function-model monodromy {name}`indN`. -/
 theorem indToCoind_indVN (D' : WeilDeligneParameter E S V' degS (q ^ f))
     (x : IndV S.subtype D'.r) :
     (Rep.of D'.r).indToCoind (indVN S.subtype f hf hq D' x) =
@@ -197,9 +208,9 @@ variable [TopologicalSpace W] [SeparatelyContinuousMul W] [S.FiniteIndex]
 
 -- `indCoindEquiv` needs decidable cosets only in the proof of `isOpen_ker`, supplied classically.
 omit [DecidableRel (QuotientGroup.rightRel S)] in
-/-- **The induced parameter on the tensor model.** For a subgroup `S ≤ W` of finite index whose
+/-- *The induced parameter on the tensor model.* For a subgroup $`S \le W` of finite index whose
 inclusion is open, the raw Weil–Deligne parameter on Mathlib's induced representation
-`Representation.ind S.subtype r'`, with monodromy `indVN`. -/
+{name}`Representation.ind` of {lean}`S.subtype` and $`r'`, with monodromy {name}`indVN`. -/
 def indTensor (f : ℕ) (hf : ∀ w : S, (deg (S.subtype w)).toAdd = f * (degS w).toAdd)
     (hq : (q : E) ≠ 0) (hι : IsOpenMap S.subtype)
     (D' : WeilDeligneParameter E S V' degS (q ^ f)) :
@@ -228,9 +239,9 @@ theorem indTensor_N (D' : WeilDeligneParameter E S V' degS (q ^ f)) :
     (indTensor f hf hq hι D').N = indVN S.subtype f hf hq D' :=
   (rfl)
 
-/-- **The two models of the induced parameter agree.** For a subgroup of finite index, Mathlib's
-comparison `Rep.indToCoind` (`Representation.indCoindEquiv`) is an isomorphism from the
-tensor-model parameter `indTensor` to the function-model parameter `ind`. -/
+/-- *The two models of the induced parameter agree.* For a subgroup of finite index, Mathlib's
+comparison {name}`Rep.indToCoind` ({name}`Representation.indCoindEquiv`) is an isomorphism from the
+tensor-model parameter {name}`indTensor` to the function-model parameter {name}`ind`. -/
 def indTensorIsoInd (D' : WeilDeligneParameter E S V' degS (q ^ f)) :
     Iso (indTensor f hf hq hι D') (ind S.subtype f hf hq hι D') where
   toRepresentationEquiv := .mk (indCoindEquiv D'.r).toLinearEquiv fun g ↦ by

@@ -11,38 +11,51 @@ public import TauCeti.LinearAlgebra.Submodule.Quotient
 public import TauCeti.RingTheory.AdicCompletion.AlgHom
 
 import TauCeti.RingTheory.AdicCompletion.Exactness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Module adic completion vs. completion along an extended ideal
 
-Let `S` be a commutative `R`-algebra, `I` an ideal of `R`, and `M` an `S`-module with
-`[IsScalarTower R S M]`. Since `I ^ n • (⊤ : Submodule R M)` and
-`(I.map (algebraMap R S)) ^ n • (⊤ : Submodule S M)` agree as `R`-submodules
-(`Submodule.restrictScalars_map_smul_eq`), `AdicCompletion I M` and
-`AdicCompletion (I.map (algebraMap R S)) M` are canonically `R`-linearly isomorphic without
-Noetherian or finite-generation hypotheses. This bridges module-level exactness with
-`AdicCompletion.mapₐ`, yielding Artin–Rees injectivity `AdicCompletion.mapₐ_ofId_injective`.
+Let $`S` be a commutative $`R`-algebra, $`I` an ideal of $`R`, and $`M` an $`S`-module with an
+instance of {name}`IsScalarTower` for $`R`, $`S` and $`M`. Since $`I^n \cdot \top` (in the
+$`R`-submodules of $`M`) and $`(I S)^n \cdot \top` (in the $`S`-submodules of $`M`) agree as
+$`R`-submodules ({name}`Submodule.restrictScalars_map_smul_eq`),
+$`\operatorname{AdicCompletion}(I, M)` and $`\operatorname{AdicCompletion}(I S, M)` are
+canonically $`R`-linearly isomorphic without Noetherian or finite-generation hypotheses. This
+bridges module-level exactness with {name}`AdicCompletion.mapₐ`, yielding Artin–Rees injectivity
+{forward}`AdicCompletion.mapₐ_ofId_injective`.
 
 ## Main definitions and results
 
-* `AdicCompletion.mapAlgebraMapLinearEquiv`: `AdicCompletion I M ≃ₗ[R] AdicCompletion (I S) M`,
-  characterized on arbitrary coordinates by `val_mapAlgebraMapLinearEquiv` and
-  `val_mapAlgebraMapLinearEquiv_symm`, on Cauchy sequences by `val_mapAlgebraMapLinearEquiv_mk`
-  and `val_mapAlgebraMapLinearEquiv_symm_mk`, and on `AdicCompletion.of` by
-  `mapAlgebraMapLinearEquiv_of` and `mapAlgebraMapLinearEquiv_symm_of`.
-* `AdicCompletion.mapAlgebraMapLinearEquiv_map_restrictScalars`,
-  `AdicCompletion.mapAlgebraMapLinearEquiv_map_algebraLinearMap`, and
-  `AdicCompletion.mapAlgebraMapLinearEquiv_map_algHom`: naturality for `S`-linear maps,
-  `Algebra.linearMap R S`, and `R`-algebra homomorphisms.
-* `AdicCompletion.mapₐ_ofId_injective`: injectivity of `AdicCompletion.mapₐ (Algebra.ofId R S)` for
-  a module-finite faithful extension `S` of a Noetherian ring `R`.
-* `AdicCompletion.mapₐ_surjective`: surjectivity of `AdicCompletion.mapₐ f hf` when `f` is
-  surjective modulo `I'` and `I' ≤ I.map f`.
+* {forward}`AdicCompletion.mapAlgebraMapLinearEquiv`: an $`R`-linear equivalence from
+  $`\operatorname{AdicCompletion}(I, M)` to $`\operatorname{AdicCompletion}(I S, M)`, characterized
+  on arbitrary coordinates by
+  {forward (full := AdicCompletion.val_mapAlgebraMapLinearEquiv)}`val_mapAlgebraMapLinearEquiv` and
+  {forward (full := AdicCompletion.val_mapAlgebraMapLinearEquiv_symm)}`val_mapAlgebraMapLinearEquiv_symm`,
+  on Cauchy sequences by
+  {forward (full := AdicCompletion.val_mapAlgebraMapLinearEquiv_mk)}`val_mapAlgebraMapLinearEquiv_mk`
+  and
+  {forward (full := AdicCompletion.val_mapAlgebraMapLinearEquiv_symm_mk)}`val_mapAlgebraMapLinearEquiv_symm_mk`,
+  and on {name}`AdicCompletion.of` by
+  {forward (full := AdicCompletion.mapAlgebraMapLinearEquiv_of)}`mapAlgebraMapLinearEquiv_of` and
+  {forward (full := AdicCompletion.mapAlgebraMapLinearEquiv_symm_of)}`mapAlgebraMapLinearEquiv_symm_of`.
+* {forward}`AdicCompletion.mapAlgebraMapLinearEquiv_map_restrictScalars`,
+  {forward}`AdicCompletion.mapAlgebraMapLinearEquiv_map_algebraLinearMap`, and
+  {forward}`AdicCompletion.mapAlgebraMapLinearEquiv_map_algHom`: naturality for $`S`-linear maps,
+  the map {name}`Algebra.linearMap` from $`R` to $`S`, and $`R`-algebra homomorphisms.
+* {forward}`AdicCompletion.mapₐ_ofId_injective`: injectivity of
+  {name}`AdicCompletion.mapₐ` applied to {name}`Algebra.ofId` for a module-finite faithful extension
+  $`S` of a Noetherian ring $`R`.
+* {forward}`AdicCompletion.mapₐ_surjective`: surjectivity of {name}`AdicCompletion.mapₐ` applied to
+  $`f` and $`hf` when $`f` is surjective modulo $`I'`
+  and $`I' \le f(I)`, the image ideal ({name}`Ideal.map`).
 
 ## References
 
-* N. Bourbaki, *Commutative Algebra*, Chapter III, §2, no. 6.
-* H. Matsumura, *Commutative Ring Theory*, §8.
+* N. Bourbaki, _Commutative Algebra_, Chapter III, §2, no. 6.
+* H. Matsumura, _Commutative Ring Theory_, §8.
 -/
 
 public section
@@ -54,8 +67,9 @@ section Module
 variable {R : Type*} [CommRing R] (I : Ideal R) (S M : Type*) [CommRing S] [Algebra R S]
   [AddCommGroup M] [Module R M] [Module S M] [IsScalarTower R S M]
 
-/-- Completing an `S`-module `M` as an `R`-module along `I` is canonically `R`-linearly isomorphic
-to completing `M` as an `S`-module along the extended ideal `I.map (algebraMap R S)`. -/
+/-- Completing an {lean}`S`-module {lean}`M` as an {lean}`R`-module along {lean}`I` is canonically
+{lean}`R`-linearly isomorphic to completing {lean}`M` as an {lean}`S`-module along the extended
+ideal {lean}`I.map (algebraMap R S)`. -/
 noncomputable def mapAlgebraMapLinearEquiv :
     AdicCompletion I M ≃ₗ[R] AdicCompletion (I.map (algebraMap R S)) M :=
   let e (n : ℕ) :=
@@ -79,8 +93,8 @@ noncomputable def mapAlgebraMapLinearEquiv :
     left_inv := fun x ↦ ext fun n ↦ (e n).symm_apply_apply (x.val n)
     right_inv := fun y ↦ ext fun n ↦ (e n).apply_symm_apply (y.val n) }
 
-/-- The `n`-th coordinate of `mapAlgebraMapLinearEquiv I S M x` transports `x.val n` along
-`Submodule.quotEquivOfEqRestrictScalars`. -/
+/-- The {lean}`n`-th coordinate of {lean}`mapAlgebraMapLinearEquiv I S M x` transports
+{lean}`x.val n` along {name}`Submodule.quotEquivOfEqRestrictScalars`. -/
 @[simp] theorem val_mapAlgebraMapLinearEquiv (x : AdicCompletion I M) (n : ℕ) :
     (mapAlgebraMapLinearEquiv I S M x).val n =
       Submodule.quotEquivOfEqRestrictScalars (I ^ n • ⊤ : Submodule R M)
@@ -89,8 +103,8 @@ noncomputable def mapAlgebraMapLinearEquiv :
           Submodule.restrictScalars_top]) (x.val n) :=
   (rfl)
 
-/-- The `n`-th coordinate of `(mapAlgebraMapLinearEquiv I S M).symm y` transports `y.val n`
-backward along `Submodule.quotEquivOfEqRestrictScalars`. -/
+/-- The {lean}`n`-th coordinate of {lean}`(mapAlgebraMapLinearEquiv I S M).symm y` transports
+{lean}`y.val n` backward along {name}`Submodule.quotEquivOfEqRestrictScalars`. -/
 @[simp] theorem val_mapAlgebraMapLinearEquiv_symm
     (y : AdicCompletion (I.map (algebraMap R S)) M) (n : ℕ) :
     ((mapAlgebraMapLinearEquiv I S M).symm y).val n =
@@ -100,14 +114,16 @@ backward along `Submodule.quotEquivOfEqRestrictScalars`. -/
           Submodule.restrictScalars_top])).symm (y.val n) :=
   (rfl)
 
-/-- On a Cauchy sequence `c`, the `n`-th coordinate of `mapAlgebraMapLinearEquiv I S M (mk I M c)`
-is the class of `c n` modulo `(I.map (algebraMap R S)) ^ n • ⊤`. -/
+/-- On a Cauchy sequence {lean}`c`, the {lean}`n`-th coordinate of
+{lean}`mapAlgebraMapLinearEquiv I S M (mk I M c)` is the class of {lean}`c n` modulo
+{lean}`(I.map (algebraMap R S)) ^ n • (⊤ : Submodule S M)`. -/
 theorem val_mapAlgebraMapLinearEquiv_mk (c : AdicCauchySequence I M) (n : ℕ) :
     (mapAlgebraMapLinearEquiv I S M (mk I M c)).val n = Submodule.Quotient.mk (c n) := by
   simp
 
-/-- On a Cauchy sequence `c`, the `n`-th coordinate of
-`(mapAlgebraMapLinearEquiv I S M).symm (mk (I.map (algebraMap R S)) M c)` is `c n` mod `I ^ n • ⊤`.
+/-- On a Cauchy sequence {lean}`c`, the {lean}`n`-th coordinate of
+{lean}`(mapAlgebraMapLinearEquiv I S M).symm (mk (I.map (algebraMap R S)) M c)` is {lean}`c n` mod
+$`I^n \cdot \top`.
 -/
 theorem val_mapAlgebraMapLinearEquiv_symm_mk
     (c : AdicCauchySequence (I.map (algebraMap R S)) M) (n : ℕ) :
@@ -115,17 +131,17 @@ theorem val_mapAlgebraMapLinearEquiv_symm_mk
       Submodule.Quotient.mk (c n) := by
   simp
 
-/-- `mapAlgebraMapLinearEquiv` commutes with `AdicCompletion.of`. -/
+/-- {name}`mapAlgebraMapLinearEquiv` commutes with {name}`AdicCompletion.of`. -/
 @[simp] theorem mapAlgebraMapLinearEquiv_of (m : M) :
     mapAlgebraMapLinearEquiv I S M (of I M m) = of (I.map (algebraMap R S)) M m :=
   ext fun _ ↦ by simp
 
-/-- The inverse of `mapAlgebraMapLinearEquiv` commutes with `AdicCompletion.of`. -/
+/-- The inverse of {name}`mapAlgebraMapLinearEquiv` commutes with {name}`AdicCompletion.of`. -/
 @[simp] theorem mapAlgebraMapLinearEquiv_symm_of (m : M) :
     (mapAlgebraMapLinearEquiv I S M).symm (of (I.map (algebraMap R S)) M m) = of I M m :=
   ext fun _ ↦ by simp
 
-/-- `mapAlgebraMapLinearEquiv` commutes with completions of `S`-linear maps. -/
+/-- {name}`mapAlgebraMapLinearEquiv` commutes with completions of {lean}`S`-linear maps. -/
 theorem mapAlgebraMapLinearEquiv_map_restrictScalars {N : Type*} [AddCommGroup N] [Module R N]
     [Module S N] [IsScalarTower R S N] (f : M →ₗ[S] N) (x : AdicCompletion I M) :
     mapAlgebraMapLinearEquiv I S N (map I (f.restrictScalars R) x) =
@@ -141,8 +157,8 @@ section Algebra
 variable {R S S' : Type*} [CommRing R] [CommRing S] [CommRing S'] [Algebra R S] [Algebra R S']
   (I : Ideal R)
 
-/-- On an `R`-algebra `S`, `mapAlgebraMapLinearEquiv` intertwines the module-level completion of
-`Algebra.linearMap R S` with `AdicCompletion.mapₐ (Algebra.ofId R S)`. -/
+/-- On an {lean}`R`-algebra {lean}`S`, {name}`mapAlgebraMapLinearEquiv` intertwines the module-level
+completion of {lean}`Algebra.linearMap R S` with {lean}`AdicCompletion.mapₐ (Algebra.ofId R S)`. -/
 @[simp] theorem mapAlgebraMapLinearEquiv_map_algebraLinearMap (x : AdicCompletion I R) :
     mapAlgebraMapLinearEquiv I S S (map I (Algebra.linearMap R S) x) =
       mapₐ (Algebra.ofId R S)
@@ -156,9 +172,9 @@ variable {R S S' : Type*} [CommRing R] [CommRing S] [CommRing S'] [Algebra R S] 
     ← Submodule.mkQ_apply, Submodule.factor_mk, ← Submodule.mkQ_apply, Submodule.factor_mk]
   simp
 
-/-- An `R`-algebra homomorphism `f : S →ₐ[R] S'` maps `I.map (algebraMap R S)` into
-`I.map (algebraMap R S')`, and `mapAlgebraMapLinearEquiv` intertwines `map I f.toLinearMap` with
-`mapₐ f`. -/
+/-- An {lean}`R`-algebra homomorphism {lean}`f : S →ₐ[R] S'` maps {lean}`I.map (algebraMap R S)`
+into {lean}`I.map (algebraMap R S')`, and {name}`mapAlgebraMapLinearEquiv` intertwines
+{lean}`map I f.toLinearMap` with {lean}`mapₐ f`. -/
 theorem mapAlgebraMapLinearEquiv_map_algHom (f : S →ₐ[R] S')
     (hf : I.map (algebraMap R S) ≤ (I.map (algebraMap R S')).comap f :=
       Ideal.map_le_iff_le_comap.mpr fun r hr ↦ Ideal.mem_comap.mpr
@@ -176,8 +192,9 @@ theorem mapAlgebraMapLinearEquiv_map_algHom (f : S →ₐ[R] S')
     Submodule.quotEquivOfEqRestrictScalars_mk]
   simp [Ideal.Quotient.factor_mk]
 
-/-- For a module-finite faithful extension `S` of a Noetherian ring `R` and any ideal `I` of `R`,
-`AdicCompletion I R →ₐ[R] AdicCompletion (I.map (algebraMap R S)) S` is injective. -/
+/-- For a module-finite faithful extension {lean}`S` of a Noetherian ring {lean}`R` and any ideal
+{lean}`I` of {lean}`R`, {lean}`AdicCompletion I R →ₐ[R] AdicCompletion (I.map (algebraMap R S)) S`
+is injective. -/
 theorem mapₐ_ofId_injective [FaithfulSMul R S] [IsNoetherianRing R] [Module.Finite R S]
     (hle : I ≤ (I.map (algebraMap R S)).comap (Algebra.ofId R S) :=
       fun _ hx ↦ Ideal.mem_comap.mpr (Ideal.mem_map_of_mem (algebraMap R S) hx)) :
@@ -189,8 +206,8 @@ theorem mapₐ_ofId_injective [FaithfulSMul R S] [IsNoetherianRing R] [Module.Fi
     funext fun x ↦ (mapAlgebraMapLinearEquiv_map_algebraLinearMap I x).symm
   exact hcomp ▸ (mapAlgebraMapLinearEquiv I S S).injective.comp hmap
 
-/-- The map of completions `mapₐ f hf` is surjective when `f` is surjective modulo `I'` and
-`I' ≤ I.map f`. -/
+/-- The map of completions {lean}`mapₐ f hf` is surjective when {lean}`f` is surjective modulo
+{lean}`I'` and {lean}`I' ≤ I.map f`. -/
 theorem mapₐ_surjective {I : Ideal S} {I' : Ideal S'} (f : S →ₐ[R] S') (hf : I ≤ I'.comap f)
     (hsurj : Function.Surjective (Ideal.Quotient.mk I' ∘ f)) (hI' : I' ≤ I.map f) :
     Function.Surjective (mapₐ f hf) := by

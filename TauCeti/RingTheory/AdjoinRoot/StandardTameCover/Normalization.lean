@@ -17,40 +17,46 @@ import TauCeti.RingTheory.RegularLocalRing.Basic
 import TauCeti.RingTheory.RegularLocalRing.Normal
 import TauCeti.RingTheory.RegularLocalRing.OfQuotient
 import TauCeti.RingTheory.RegularLocalRing.ProjectiveDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalization of standard tame covers
 
 This file proves two normalization results for standard tamely ramified covers along a divisor
-`f`:
+$`f`:
 
-1. **Products of standard tame covers in their localization away from `f`.** If `f` is a
-   nonzerodivisor and `A/(f)` is reduced, a finite product of standard tame covers is the integral
-   closure of `A` in its localization at `f`. Thus normalization does not change the standard local
-   models. Their finiteness and freeness over the base are proved in
-   `TauCeti.RingTheory.AdjoinRoot.StandardTameCover.Basic`, as
-   `IsFiniteProductOfStandardTameCovers.finite` and `IsFiniteProductOfStandardTameCovers.free`.
+1. *Products of standard tame covers in their localization away from $`f`.* If $`f` is a
+   nonzerodivisor and $`A/(f)` is reduced, a finite product of standard tame covers is the integral
+   closure of $`A` in its localization at $`f`. Thus normalization does not change the standard
+   local models. Their finiteness and freeness over the base are proved in
+   {module}`TauCeti.RingTheory.AdjoinRoot.StandardTameCover.Basic`, as
+   {name (full := TauCeti.IsFiniteProductOfStandardTameCovers.finite)}`IsFiniteProductOfStandardTameCovers.finite`
+   and
+   {name (full := TauCeti.IsFiniteProductOfStandardTameCovers.free)}`IsFiniteProductOfStandardTameCovers.free`.
    This normalization assertion does not require the base to be normal, regular, or Noetherian; it
-   uses the reduced inverse image of `(f)`, whose ideal has a nonzerodivisor generator even when
+   uses the reduced inverse image of $`(f)`, whose ideal has a nonzerodivisor generator even when
    the exponents differ among the factors.
 
-2. **Single-component normalization over a regular-divisor local base.** When `A` is a Noetherian
-   local ring and `f ∈ 𝔪_A` is a nonzerodivisor with `A ⧸ (f)` regular, both `A` and every
-   positive-degree cover `A[x]/(x^n − f)` are regular local rings (Stacks 00NU), hence integrally
-   closed domains (Stacks 0567), and `(f)` is prime. By Eisenstein's criterion at `(f)`,
-   `X^n − f` is the minimal polynomial over `A` of any `n`-th root `γ` of `f` generating a field
-   extension `L = K(γ)` of a fraction field `K` of `A`, identifying `A[x]/(x^n − f)` with
-   `A[γ] = integralClosure A L`.
+2. *Single-component normalization over a regular-divisor local base.* When $`A` is a Noetherian
+   local ring and $`f \in \mathfrak{m}_A` is a nonzerodivisor with $`A / (f)` regular, both $`A` and
+   every positive-degree cover $`A[x]/(x^n - f)` are regular local rings (Stacks 00NU), hence
+   integrally closed domains (Stacks 0567), and $`(f)` is prime. By Eisenstein's criterion at
+   $`(f)`, $`X^n - f` is the minimal polynomial over $`A` of any $`n`-th root $`\gamma` of $`f`
+   generating a field extension $`L = K(\gamma)` of a fraction field $`K` of $`A`, identifying
+   $`A[x]/(x^n - f)` with $`A[\gamma] = \operatorname{integralClosure}(A, L)`.
 
 ## Main results
 
-* `TauCeti.IsFiniteProductOfStandardTameCovers.isIntegralClosure`: a finite product of standard
-  tame covers along a nonzerodivisor with reduced quotient is the integral closure of `A` in its
-  localization away from `f`.
-* `TauCeti.standardTameCoverIntegralClosureAlgEquiv`: canonical `A`-algebra equivalence
-  `A[x]/(x^n − f) ≃ₐ[A] integralClosure A L` sending the root `x` to `γ`, together with its
-  evaluation lemmas `TauCeti.coe_standardTameCoverIntegralClosureAlgEquiv_root` and
-  `TauCeti.standardTameCoverIntegralClosureAlgEquiv_symm_mk`.
+* {forward}`TauCeti.IsFiniteProductOfStandardTameCovers.isIntegralClosure`: a finite product of
+  standard tame covers along a nonzerodivisor with reduced quotient is the integral closure of $`A`
+  in its localization away from $`f`.
+* {forward}`TauCeti.standardTameCoverIntegralClosureAlgEquiv`: canonical $`A`-algebra equivalence
+  $`A[x]/(x^n - f) \simeq_{A\text{-alg}} \operatorname{integralClosure}(A, L)` sending the root $`x`
+  to $`\gamma`, together with its evaluation lemmas
+  {forward}`TauCeti.coe_standardTameCoverIntegralClosureAlgEquiv_root` and
+  {forward}`TauCeti.standardTameCoverIntegralClosureAlgEquiv_symm_mk`.
 
 ## References
 
@@ -89,10 +95,10 @@ variable [IsNoetherianRing A] [IsLocalRing A] [IsRegularRing (A ⧸ Ideal.span {
   {K L : Type*} [Field K] [Algebra A K] [IsFractionRing A K]
   [Field L] [Algebra A L] [Algebra K L] [IsScalarTower A K L]
 
-/-- **Single-component normalization along a regular divisor.** If `L = K(γ)` is generated over a
-fraction field `K` of `A` by an `n`-th root `γ` of `f ∈ 𝔪_A`, then the standard cover
-`A[x]/(x^n − f)` is canonically `A`-isomorphic to `integralClosure A L`, sending the root `x` to
-`γ`. -/
+/-- *Single-component normalization along a regular divisor.* If $`L = K(\gamma)` is generated over
+a fraction field {lean}`K` of {lean}`A` by an {lean}`n`-th root {lean}`γ` of
+$`f \in \mathfrak{m}_A`, then the standard cover $`A[x]/(x^n - f)` is canonically
+{lean}`A`-isomorphic to {lean}`integralClosure A L`, sending the root $`x` to {lean}`γ`. -/
 noncomputable def standardTameCoverIntegralClosureAlgEquiv (hf : f ∈ maximalIdeal A)
     (hf₀ : f ∈ nonZeroDivisors A) {n : ℕ} {γ : L} (hγ : γ ^ n = algebraMap A L f)
     (hgen : K⟮γ⟯ = ⊤) :
@@ -133,7 +139,7 @@ noncomputable def standardTameCoverIntegralClosureAlgEquiv (hf : f ∈ maximalId
   exact ((AdjoinRoot.algEquivOfEq A _ _ hmin).trans (minpoly.equivAdjoin hγ_int)).trans
     (IsIntegralClosure.equiv A (Algebra.adjoin A ({γ} : Set L)) L (integralClosure A L))
 
-/-- `standardTameCoverIntegralClosureAlgEquiv` sends the root of `X^n − f` to `γ`. -/
+/-- {name}`standardTameCoverIntegralClosureAlgEquiv` sends the root of $`X^n - f` to {lean}`γ`. -/
 @[simp]
 theorem coe_standardTameCoverIntegralClosureAlgEquiv_root (hf : f ∈ maximalIdeal A)
     (hf₀ : f ∈ nonZeroDivisors A) {n : ℕ} {γ : L} (hγ : γ ^ n = algebraMap A L f)
@@ -148,8 +154,8 @@ theorem coe_standardTameCoverIntegralClosureAlgEquiv_root (hf : f ∈ maximalIde
     AdjoinRoot.algEquivOfEq_root]
   simp
 
-/-- The inverse of `standardTameCoverIntegralClosureAlgEquiv` sends `⟨γ, hγ_mem⟩` to the root of
-`X^n − f`. -/
+/-- The inverse of {name}`standardTameCoverIntegralClosureAlgEquiv` sends
+{lean}`(⟨γ, hγ_mem⟩ : integralClosure A L)` to the root of $`X^n - f`. -/
 @[simp]
 theorem standardTameCoverIntegralClosureAlgEquiv_symm_mk (hf : f ∈ maximalIdeal A)
     (hf₀ : f ∈ nonZeroDivisors A) {n : ℕ} {γ : L} (hγ : γ ^ n = algebraMap A L f)

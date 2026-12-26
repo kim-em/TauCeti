@@ -9,19 +9,23 @@ public import Mathlib.RepresentationTheory.Basic
 public import TauCeti.LinearAlgebra.End.Basic
 import Mathlib.RingTheory.Nilpotent.Lemmas
 import TauCeti.LinearAlgebra.Quotient.Nilpotent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unipotent operators on quotient representations
 
-Let `p` be a subrepresentation of a representation `rho`. The operator `rho.quotient p hp g - 1`
-on the quotient is induced by `rho g - 1` (`Representation.quotient_sub_one_eq_mapQ`).
+Let $`p` be a subrepresentation of a representation $`\operatorname{rho}`. The operator
+$`\operatorname{quotient}(\operatorname{rho}, p, hp)(g) - 1` on the quotient is induced by
+$`\operatorname{rho}(g) - 1` ({forward}`Representation.quotient_sub_one_eq_mapQ`).
 
 ## Main declarations
 
-* `Representation.isNilpotent_quotient_sub_one`: unipotent operators stay unipotent on the
+* {forward}`Representation.isNilpotent_quotient_sub_one`: unipotent operators stay unipotent on the
   quotient by an invariant submodule.
-* `Representation.isNilpotent_sub_one_of_quotient`: an operator that is unipotent on the quotient
-  by an invariant submodule fixed pointwise by that operator is unipotent.
+* {forward}`Representation.isNilpotent_sub_one_of_quotient`: an operator that is unipotent on the
+  quotient by an invariant submodule fixed pointwise by that operator is unipotent.
 -/
 
 public section
@@ -30,8 +34,8 @@ namespace TauCeti
 
 variable {R G V : Type*} [Ring R] [Monoid G] [AddCommGroup V] [Module R V]
 
-/-- On the quotient by an invariant submodule `p`, the operator `rho.quotient p hp g - 1` is
-induced by `rho g - 1` via `Submodule.mapQ`. -/
+/-- On the quotient by an invariant submodule {lean}`p`, the operator
+{lean}`rho.quotient p hp g - 1` is induced by {lean}`rho g - 1` via {name}`Submodule.mapQ`. -/
 theorem _root_.Representation.quotient_sub_one_eq_mapQ (rho : Representation R G V)
     (p : Submodule R V) (hp : ∀ g, p ≤ p.comap (rho g)) (g : G) :
     rho.quotient p hp g - 1 = p.mapQ p (rho g - 1) ((Module.End.mem_invtSubmodule _).1
@@ -40,8 +44,8 @@ theorem _root_.Representation.quotient_sub_one_eq_mapQ (rho : Representation R G
   ext x
   simp [Representation.quotient_apply, Submodule.mapQ_apply]
 
-/-- If `rho g - 1` is nilpotent, then so is the operator `rho.quotient p hp g - 1` induced on the
-quotient of the representation `rho` by an invariant submodule `p`. -/
+/-- If {lean}`rho g - 1` is nilpotent, then so is the operator {lean}`rho.quotient p hp g - 1`
+induced on the quotient of the representation {lean}`rho` by an invariant submodule {lean}`p`. -/
 theorem _root_.Representation.isNilpotent_quotient_sub_one (rho : Representation R G V)
     (p : Submodule R V) (hp : ∀ g, p ≤ p.comap (rho g)) {g : G}
     (hg : IsNilpotent (rho g - 1)) : IsNilpotent (rho.quotient p hp g - 1) := by

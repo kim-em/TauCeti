@@ -10,58 +10,65 @@ public import TauCeti.Algebra.Polynomial.Identities
 public import TauCeti.LinearAlgebra.Matrix.Divisibility
 public import TauCeti.LinearAlgebra.Matrix.Nonsingular.Basic
 public import TauCeti.RingTheory.AdicCompletion.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Newton's method over an adically complete ring
 
-Let `R` be a commutative ring and `π ∈ R` an element for which `R` is `π`-adically complete
-(`IsAdicComplete (Ideal.span {π}) R`). Let `A : (ι → R) → (ι → R)` be a map on a finite free
-module, `M` a square matrix over `R` whose determinant is a unit, and `u₀` a point with
-`A u₀ ≡ 0 mod π`. Suppose `M` is a *uniform linearisation* of `A` on the residue class of `u₀`:
-for every `k ≥ 1` and all `u, u'` in that class with `u' ≡ u mod π^k`,
+Let $`R` be a commutative ring and $`\pi \in R` an element for which $`R` is $`\pi`-adically
+complete ({name}`IsAdicComplete` for the ideal $`(\pi)`). Let $`A : (\iota \to R) \to (\iota \to R)`
+be a map on a finite free module, $`M` a square matrix over $`R` whose determinant is a unit, and
+$`u_0` a point with $`A(u_0) \equiv 0 \bmod \pi`. Suppose $`M` is a _uniform linearisation_ of $`A`
+on the residue class of $`u_0`: for every $`k \ge 1` and all $`u, u'` in that class with
+$`u' \equiv u \bmod \pi^k`,
 
-  `A u' ≡ A u + M (u' - u)  mod π^(k+1)`.
+  $`A(u') \equiv A(u) + M(u' - u) \bmod \pi^{k+1}`.
 
-Then `A` has exactly one zero in the residue class of `u₀`
-(`TauCeti.IsAdicComplete.existsUnique_eq_zero_of_isUnit_det`).
+Then $`A` has exactly one zero in the residue class of $`u_0`
+({forward}`TauCeti.IsAdicComplete.existsUnique_eq_zero_of_isUnit_det`).
 
 This is a multivariable form of Hensel's lemma with an integral linearisation. No polynomiality of
-`A` is assumed: the linearisation hypothesis plays the role of the derivative, and the unit
-determinant of `M` that of the nonvanishing of the Jacobian modulo `π`. Mathlib's
-`Mathlib.NumberTheory.Padics.Hensel` is the one-variable polynomial case over `ℤ_p`. The theorem
-supplies the canonical character of a Demushkin group: its values on the generators are the zero of
-the map recording the values of the crossed homomorphisms on the relator.
+$`A` is assumed: the linearisation hypothesis plays the role of the derivative, and the unit
+determinant of $`M` that of the nonvanishing of the Jacobian modulo $`\pi`. Mathlib's
+{module -checked}`Mathlib.NumberTheory.Padics.Hensel` is the one-variable polynomial case over
+$`\mathbb{Z}_p`. The theorem supplies the canonical character of a Demushkin group: its values on
+the generators are the zero of the map recording the values of the crossed homomorphisms on the
+relator.
 
-The quantitative form allows a Jacobian that is only invertible up to `π ^ k`. Suppose `π` is a
-non-zero-divisor, `J` is a linearisation of `A` on the class `t + π ^ (k + 1) R^ι` that gains
-`k + 1` powers of `π` (`A x' ≡ A x + J (x' - x) mod π^(n + k + 1)` when `x' ≡ x mod π^n`,
-`n ≥ k + 1`), and some integral matrix `M` satisfies `M * J = π ^ k • 1`. If
-`A t ≡ 0 mod π ^ (2k + 1)`, then `A` has exactly one zero `u ≡ t mod π ^ (k + 1)`, and
-`A t ≡ 0 mod π ^ e` forces `u ≡ t mod π ^ (e - k)`. For a polynomial in one
-variable this is the classical form `|f(t)| < |f'(t)|²` of Hensel's lemma. Unlike the case
-`k = 0`, the quantitative form needs `π` to be a non-zero-divisor: over `ℤ/8ℤ`, with `π = 2`,
-the map `x ↦ 2x` has `J = 2`, `M = 1`, `k = 1` and the two zeros `0` and `4` congruent modulo
-`4`.
+The quantitative form allows a Jacobian that is only invertible up to $`\pi^k`. Suppose $`\pi` is a
+non-zero-divisor, $`J` is a linearisation of $`A` on the class $`t + \pi^{k + 1} R^{\iota}` that
+gains $`k + 1` powers of $`\pi` ($`A(x') \equiv A(x) + J(x' - x) \bmod \pi^{n + k + 1}` when
+$`x' \equiv x \bmod \pi^n`, $`n \ge k + 1`), and some integral matrix $`M` satisfies
+$`M \cdot J = \pi^k \cdot 1`. If $`A(t) \equiv 0 \bmod \pi^{2k + 1}`, then $`A` has exactly one zero
+$`u \equiv t \bmod \pi^{k + 1}`, and $`A(t) \equiv 0 \bmod \pi^e` forces
+$`u \equiv t \bmod \pi^{e - k}`. For a polynomial in one variable this is the classical form
+$`|f(t)| < |f'(t)|^2` of Hensel's lemma. Unlike the case $`k = 0`, the quantitative form needs
+$`\pi` to be a non-zero-divisor: over $`\mathbb{Z}/8\mathbb{Z}`, with $`\pi = 2`, the map
+$`x \mapsto 2x` has $`J = 2`, $`M = 1`, $`k = 1` and the two zeros $`0` and $`4` congruent modulo
+$`4`.
 
 ## Main results
 
-* `TauCeti.IsAdicComplete.existsUnique_eq_zero_of_isUnit_det`: Newton's method, the existence and
-  uniqueness of the zero.
-* `TauCeti.IsAdicComplete.existsUnique_eq_zero_of_mul_eq_pow_smul`: the quantitative form, with a
-  Jacobian invertible up to `π ^ k`.
-* `TauCeti.pow_dvd_sub_of_eq_zero_of_mul_eq_pow_smul`: the error bound `u ≡ t mod π ^ (e - k)`.
-* `TauCeti.IsAdicComplete.existsUnique_eval_eq_zero_of_dvd_pow` and
-  `TauCeti.pow_dvd_sub_of_eval_eq_zero_of_dvd_pow`: Hensel's lemma for a polynomial `f` with
-  `f(t) ≡ 0 mod π ^ (2k + 1)` and `f'(t) ∣ π ^ k`, and its error bound.
-* `TauCeti.IsAdicComplete.existsUnique_eval_eq_zero_of_mul_add_mul_eq_C`: the same conclusion
-  when a Bézout identity `f a + f' b = r` with `r ∣ π ^ k` bounds the derivative, for instance
-  with `r` the resultant of `f` and `f'`; this makes `f'(t) ∣ π ^ k` automatic.
+* {forward}`TauCeti.IsAdicComplete.existsUnique_eq_zero_of_isUnit_det`: Newton's method, the
+  existence and uniqueness of the zero.
+* {forward}`TauCeti.IsAdicComplete.existsUnique_eq_zero_of_mul_eq_pow_smul`: the quantitative form,
+  with a Jacobian invertible up to $`\pi^k`.
+* {forward}`TauCeti.pow_dvd_sub_of_eq_zero_of_mul_eq_pow_smul`: the error bound
+  $`u \equiv t \bmod \pi^{e - k}`.
+* {forward}`TauCeti.IsAdicComplete.existsUnique_eval_eq_zero_of_dvd_pow` and
+  {forward}`TauCeti.pow_dvd_sub_of_eval_eq_zero_of_dvd_pow`: Hensel's lemma for a polynomial $`f`
+  with $`f(t) \equiv 0 \bmod \pi^{2k + 1}` and $`f'(t) \mid \pi^k`, and its error bound.
+* {forward}`TauCeti.IsAdicComplete.existsUnique_eval_eq_zero_of_mul_add_mul_eq_C`: the same
+  conclusion when a Bézout identity $`f a + f' b = r` with $`r \mid \pi^k` bounds the derivative,
+  for instance with $`r` the resultant of $`f` and $`f'`; this makes $`f'(t) \mid \pi^k` automatic.
 
 ## References
 
-* [R. Huber, *Étale cohomology of rigid analytic varieties and adic spaces*], proof of
+* \[R. Huber, _Étale cohomology of rigid analytic varieties and adic spaces_\], proof of
   Proposition 1.7.1.
-* [O. Gabber and L. Ramero, *Almost ring theory*], Lemma 5.4.8.
+* \[O. Gabber and L. Ramero, _Almost ring theory_\], Lemma 5.4.8.
 -/
 
 public section
@@ -72,9 +79,9 @@ open Matrix
 
 variable {R : Type*} {ι : Type*} [CommRing R] (π : R) [Fintype ι] [DecidableEq ι]
 
-/-- The Newton iterates for `A` starting at `u₀` stay in the residue class of `u₀`, `A` vanishes on
-the `k`-th iterate modulo `π ^ (k + 1)`, and consecutive iterates are congruent modulo
-`π ^ (k + 1)`. -/
+/-- The Newton iterates for {lean}`A` starting at {lean}`u₀` stay in the residue class of
+{lean}`u₀`, {lean}`A` vanishes on the $`k`-th iterate modulo $`\pi^{k + 1}`, and consecutive
+iterates are congruent modulo $`\pi^{k + 1}`. -/
 private theorem exists_newton_iterates (A : (ι → R) → (ι → R))
     {M : Matrix ι ι R} (hM : IsUnit M.det) (u₀ : ι → R) (h₀ : ∀ i, π ∣ A u₀ i)
     (hA : ∀ u u' : ι → R, (∀ i, π ∣ u i - u₀ i) → (∀ i, π ∣ u' i - u₀ i) →
@@ -118,8 +125,8 @@ section Complete
 variable [IsAdicComplete (Ideal.span {π}) R]
 
 omit [DecidableEq ι] in
-/-- A sequence of Newton iterates (see `exists_newton_iterates`) converges to a zero of `A` in the
-residue class of `u₀`. -/
+/-- A sequence of Newton iterates (see {name}`exists_newton_iterates`) converges to a zero of
+{lean}`A` in the residue class of {lean}`u₀`. -/
 private theorem exists_eq_zero_of_newton_iterates (A : (ι → R) → (ι → R))
     {M : Matrix ι ι R} (u₀ : ι → R)
     (hA : ∀ u u' : ι → R, (∀ i, π ∣ u i - u₀ i) → (∀ i, π ∣ u' i - u₀ i) →
@@ -144,7 +151,7 @@ private theorem exists_eq_zero_of_newton_iterates (A : (ι → R) → (ι → R)
     simpa only [sub_add_cancel] using dvd_add (dvd_add h4 h3) h2
   exact ⟨L, hLclass, hAL⟩
 
-/-- Two zeros of `A` in the residue class of `u₀` coincide. -/
+/-- Two zeros of {lean}`A` in the residue class of {lean}`u₀` coincide. -/
 private theorem eq_of_eq_zero_of_isUnit_det (A : (ι → R) → (ι → R))
     {M : Matrix ι ι R} (hM : IsUnit M.det) (u₀ : ι → R)
     (hA : ∀ u u' : ι → R, (∀ i, π ∣ u i - u₀ i) → (∀ i, π ∣ u' i - u₀ i) →
@@ -167,11 +174,12 @@ private theorem eq_of_eq_zero_of_isUnit_det (A : (ι → R) → (ι → R))
       rwa [Matrix.mulVec_mulVec, Matrix.nonsing_inv_mul _ hM, Matrix.one_mulVec] at h2
   exact sub_eq_zero.mp (eq_zero_of_forall_pow_dvd π hdiff)
 
-/-- **Newton's method over a `π`-adically complete ring.** Let `A : (ι → R) → (ι → R)`, let `M` be
-a matrix with unit determinant, and let `u₀` satisfy `A u₀ ≡ 0 mod π`. If `M` linearises `A`
-uniformly on the residue class of `u₀`, in the sense that `A u' ≡ A u + M (u' - u) mod π^(k+1)`
-whenever `u, u'` lie in that class and `u' ≡ u mod π^k` with `k ≥ 1`, then `A` has exactly one zero
-in the residue class of `u₀`. -/
+/-- *Newton's method over a {lean}`π`-adically complete ring.* Let
+$`A : (\iota \to R) \to (\iota \to R)`, let {lean}`M` be a matrix with unit determinant, and let
+{lean}`u₀` satisfy $`A(u_0) \equiv 0 \bmod \pi`. If {lean}`M` linearises {lean}`A` uniformly on the
+residue class of {lean}`u₀`, in the sense that $`A(u') \equiv A(u) + M(u' - u) \bmod \pi^{k+1}`
+whenever $`u, u'` lie in that class and $`u' \equiv u \bmod \pi^k` with $`k \ge 1`, then {lean}`A`
+has exactly one zero in the residue class of {lean}`u₀`. -/
 theorem IsAdicComplete.existsUnique_eq_zero_of_isUnit_det (A : (ι → R) → (ι → R))
     {M : Matrix ι ι R} (hM : IsUnit M.det) (u₀ : ι → R) (h₀ : ∀ i, π ∣ A u₀ i)
     (hA : ∀ u u' : ι → R, (∀ i, π ∣ u i - u₀ i) → (∀ i, π ∣ u' i - u₀ i) →
@@ -189,10 +197,10 @@ section Quantitative
 
 variable {π}
 
-/-- The step behind the quantitative Newton method: let `J` linearise `A` on the class
-`t + π ^ (k + 1) R^ι`, gaining `k + 1` powers of `π`, and let `M * J = π ^ k • 1`. If two points of
-the class agree modulo `π ^ n`, `n ≥ k + 1`, and their values agree modulo `π ^ (n + k + 1)`, then
-the points agree modulo `π ^ (n + 1)`. -/
+/-- The step behind the quantitative Newton method: let {lean}`J` linearise {lean}`A` on the class
+$`t + \pi^{k + 1} R^{\iota}`, gaining $`k + 1` powers of {lean}`π`, and let
+$`M \cdot J = \pi^k \cdot 1`. If two points of the class agree modulo $`\pi^n`, $`n \ge k + 1`, and
+their values agree modulo $`\pi^{n + k + 1}`, then the points agree modulo $`\pi^{n + 1}`. -/
 private theorem pow_succ_dvd_sub_of_pow_dvd (hπ : IsLeftRegular π) {A : (ι → R) → (ι → R)}
     {J M : Matrix ι ι R} {k : ℕ} (hMJ : M * J = π ^ k • (1 : Matrix ι ι R)) {t : ι → R}
     (hA : ∀ x x' : ι → R, (∀ i, π ^ (k + 1) ∣ x i - t i) → (∀ i, π ^ (k + 1) ∣ x' i - t i) →
@@ -209,11 +217,11 @@ private theorem pow_succ_dvd_sub_of_pow_dvd (hπ : IsLeftRegular π) {A : (ι �
     smul_eq_mul] at hMJv
   exact (hπ.pow k).dvd_cancel_left.mp (by rwa [← pow_add, show k + (n + 1) = n + k + 1 by omega])
 
-/-- **Error bound for the quantitative Newton method.** Let `π` be a non-zero-divisor, let `J`
-linearise `A` on the class `t + π ^ (k + 1) R^ι`, gaining `k + 1` powers of `π`, and let
-`M * J = π ^ k • 1`. If `A t ≡ 0 mod π ^ e`, then every zero `u` of `A` in the class satisfies
-`u ≡ t mod π ^ (e - k)`. This is only new information when `e ≥ 2k + 2`. No completeness is
-needed. -/
+/-- *Error bound for the quantitative Newton method.* Let {lean}`π` be a non-zero-divisor, let
+{lean}`J` linearise {lean}`A` on the class $`t + \pi^{k + 1} R^{\iota}`, gaining $`k + 1` powers of
+{lean}`π`, and let $`M \cdot J = \pi^k \cdot 1`. If $`A(t) \equiv 0 \bmod \pi^e`, then every zero
+{lean}`u` of {lean}`A` in the class satisfies $`u \equiv t \bmod \pi^{e - k}`. This is only new
+information when $`e \ge 2k + 2`. No completeness is needed. -/
 theorem pow_dvd_sub_of_eq_zero_of_mul_eq_pow_smul (hπ : IsLeftRegular π)
     (A : (ι → R) → (ι → R)) {J M : Matrix ι ι R} {k : ℕ}
     (hMJ : M * J = π ^ k • (1 : Matrix ι ι R)) (t : ι → R)
@@ -234,8 +242,8 @@ theorem pow_dvd_sub_of_eq_zero_of_mul_eq_pow_smul (hπ : IsLeftRegular π)
       fun j ↦ ?_
     simpa [hAu] using (pow_dvd_pow π (by omega : n + k + 1 ≤ e)).trans (ht j)
 
-/-- Over a `π`-adically Hausdorff ring, `A` has at most one zero in the class
-`t + π ^ (k + 1) R^ι`, under the hypotheses of the quantitative Newton method. -/
+/-- Over a {lean}`π`-adically Hausdorff ring, {lean}`A` has at most one zero in the class
+$`t + \pi^{k + 1} R^{\iota}`, under the hypotheses of the quantitative Newton method. -/
 private theorem eq_of_eq_zero_of_mul_eq_pow_smul [IsHausdorff (Ideal.span {π}) R]
     (hπ : IsLeftRegular π) {A : (ι → R) → (ι → R)} {J M : Matrix ι ι R} {k : ℕ}
     (hMJ : M * J = π ^ k • (1 : Matrix ι ι R)) {t : ι → R}
@@ -252,11 +260,13 @@ private theorem eq_of_eq_zero_of_mul_eq_pow_smul [IsHausdorff (Ideal.span {π}) 
   refine sub_eq_zero.mp (eq_zero_of_forall_pow_dvd π fun n i ↦ ?_)
   exact (pow_dvd_pow π (le_max_left n (k + 1))).trans (key _ (le_max_right n (k + 1)) i)
 
-/-- **Newton's method with a Jacobian invertible up to `π ^ k`.** Let `R` be `π`-adically complete
-with `π` a non-zero-divisor, and let `J` linearise `A` on the class `t + π ^ (k + 1) R^ι`, gaining
-`k + 1` powers of `π`: `A x' ≡ A x + J (x' - x) mod π ^ (n + k + 1)` whenever `x, x'` lie in the
-class and `x' ≡ x mod π ^ n` with `n ≥ k + 1`. If `M * J = π ^ k • 1` for some matrix `M` and
-`A t ≡ 0 mod π ^ (2k + 1)`, then `A` has exactly one zero congruent to `t` modulo `π ^ (k + 1)`. -/
+/-- *Newton's method with a Jacobian invertible up to $`\pi^k`.* Let {lean}`R` be {lean}`π`-adically
+complete with {lean}`π` a non-zero-divisor, and let {lean}`J` linearise {lean}`A` on the class
+$`t + \pi^{k + 1} R^{\iota}`, gaining $`k + 1` powers of {lean}`π`:
+$`A(x') \equiv A(x) + J(x' - x) \bmod \pi^{n + k + 1}` whenever $`x, x'` lie in the class and
+$`x' \equiv x \bmod \pi^n` with $`n \ge k + 1`. If $`M \cdot J = \pi^k \cdot 1` for some matrix
+{lean}`M` and $`A(t) \equiv 0 \bmod \pi^{2k + 1}`, then {lean}`A` has exactly one zero congruent to
+{lean}`t` modulo $`\pi^{k + 1}`. -/
 theorem IsAdicComplete.existsUnique_eq_zero_of_mul_eq_pow_smul
     [IsAdicComplete (Ideal.span {π}) R] (hπ : IsLeftRegular π) (A : (ι → R) → (ι → R))
     {J M : Matrix ι ι R} {k : ℕ} (hMJ : M * J = π ^ k • (1 : Matrix ι ι R)) (t : ι → R)
@@ -319,9 +329,9 @@ open Polynomial
 
 variable {π} {f : R[X]} {k : ℕ} {t : R}
 
-/-- Taylor's estimate for a polynomial, restated for its evaluation map on `Unit`-indexed coordinate
-families and the `1 × 1` Jacobian `f'(t)`: the linearisation hypothesis of the quantitative Newton
-method. -/
+/-- Taylor's estimate for a polynomial, restated for its evaluation map on {name}`Unit`-indexed
+coordinate families and the $`1 \times 1` Jacobian $`f'(t)`: the linearisation hypothesis of the
+quantitative Newton method. -/
 private theorem pow_dvd_evalUnit_sub (x x' : Unit → R) (hx : ∀ i, π ^ (k + 1) ∣ x i - t)
     (n : ℕ) (hn : k + 1 ≤ n) (hxx' : ∀ i, π ^ n ∣ x' i - x i) (i : Unit) :
     π ^ (n + k + 1) ∣ f.eval (x' i) - f.eval (x i) -
@@ -330,16 +340,16 @@ private theorem pow_dvd_evalUnit_sub (x x' : Unit → R) (hx : ∀ i, π ^ (k + 
   rw [← pow_add, show k + 1 + n = n + k + 1 by omega] at h
   simpa [Matrix.mulVec, dotProduct] using h
 
-/-- The scalar matrix of a `Unit`-indexed Jacobian `f'(t)` with a cofactor `m`. -/
+/-- The scalar matrix of a {name}`Unit`-indexed Jacobian $`f'(t)` with a cofactor {lean}`m`. -/
 private theorem of_mul_of_eq_pow_smul {m : R} (hm : π ^ k = f.derivative.eval t * m) :
     (Matrix.of fun _ _ ↦ m : Matrix Unit Unit R) * Matrix.of (fun _ _ ↦ f.derivative.eval t) =
       π ^ k • (1 : Matrix Unit Unit R) := by
   ext
   simp [Matrix.mul_apply, hm, mul_comm]
 
-/-- **Error bound in Hensel's lemma.** Let `π` be a non-zero-divisor and `f'(t) ∣ π ^ k`. If
-`f(t) ≡ 0 mod π ^ e`, then every root `u` of `f` with `u ≡ t mod π ^ (k + 1)` satisfies
-`u ≡ t mod π ^ (e - k)`. -/
+/-- *Error bound in Hensel's lemma.* Let {lean}`π` be a non-zero-divisor and $`f'(t) \mid \pi^k`. If
+$`f(t) \equiv 0 \bmod \pi^e`, then every root {lean}`u` of {lean}`f` with
+$`u \equiv t \bmod \pi^{k + 1}` satisfies $`u \equiv t \bmod \pi^{e - k}`. -/
 theorem pow_dvd_sub_of_eval_eq_zero_of_dvd_pow (hπ : IsLeftRegular π)
     (hd : f.derivative.eval t ∣ π ^ k) {e : ℕ} (ht : π ^ e ∣ f.eval t)
     {u : R} (hu : π ^ (k + 1) ∣ u - t) (hfu : f.eval u = 0) : π ^ (e - k) ∣ u - t := by
@@ -349,9 +359,10 @@ theorem pow_dvd_sub_of_eval_eq_zero_of_dvd_pow (hπ : IsLeftRegular π)
     (fun x x' hx _ n hn hxx' ↦ pow_dvd_evalUnit_sub x x' hx n hn hxx') (fun _ ↦ ht)
     (u := fun _ ↦ u) (fun _ ↦ hu) (funext fun _ ↦ hfu) ()
 
-/-- **Hensel's lemma with a derivative dividing `π ^ k`.** Let `R` be `π`-adically complete with
-`π` a non-zero-divisor, and let `f` be a polynomial with `f'(t) ∣ π ^ k` and
-`f(t) ≡ 0 mod π ^ (2k + 1)`. Then `f` has exactly one root congruent to `t` modulo `π ^ (k + 1)`.
+/-- *Hensel's lemma with a derivative dividing $`\pi^k`.* Let {lean}`R` be {lean}`π`-adically
+complete with {lean}`π` a non-zero-divisor, and let {lean}`f` be a polynomial with
+$`f'(t) \mid \pi^k` and $`f(t) \equiv 0 \bmod \pi^{2k + 1}`. Then {lean}`f` has exactly one root
+congruent to {lean}`t` modulo $`\pi^{k + 1}`.
 -/
 theorem IsAdicComplete.existsUnique_eval_eq_zero_of_dvd_pow [IsAdicComplete (Ideal.span {π}) R]
     (hπ : IsLeftRegular π) (hd : f.derivative.eval t ∣ π ^ k)
@@ -363,12 +374,13 @@ theorem IsAdicComplete.existsUnique_eval_eq_zero_of_dvd_pow [IsAdicComplete (Ide
   exact ⟨u (), ⟨hu (), congrFun hfu ()⟩, fun y ⟨hy, hfy⟩ ↦
     congrFun (huniq (fun _ ↦ y) ⟨fun _ ↦ hy, funext fun _ ↦ hfy⟩) ()⟩
 
-/-- **Hensel's lemma for a polynomial coprime to its derivative.** Let `R` be `π`-adically
-complete with `π` a non-zero-divisor, and let `f * a + f' * b = r` for polynomials `a, b` and a
-constant `r ∣ π ^ k`, for instance the resultant of `f` and `f'`
-(`Polynomial.exists_mul_add_mul_eq_C_resultant`). If `f(t) ≡ 0 mod π ^ (2k + 1)`, then `f` has
-exactly one root congruent to `t` modulo `π ^ (k + 1)`. The Bézout identity forces
-`f'(t) ∣ π ^ k`, so no hypothesis on `f'(t)` is needed. -/
+/-- *Hensel's lemma for a polynomial coprime to its derivative.* Let {lean}`R` be {lean}`π`-adically
+complete with {lean}`π` a non-zero-divisor, and let $`f \cdot a + f' \cdot b = r` for polynomials
+$`a, b` and a constant $`r \mid \pi^k`, for instance the resultant of {lean}`f` and $`f'`
+({name (scope := "Mathlib.RingTheory.Polynomial.Resultant.Basic")}`Polynomial.exists_mul_add_mul_eq_C_resultant`).
+If $`f(t) \equiv 0 \bmod \pi^{2k + 1}`, then {lean}`f` has exactly one root congruent to {lean}`t`
+modulo $`\pi^{k + 1}`. The Bézout identity forces $`f'(t) \mid \pi^k`, so no hypothesis on $`f'(t)`
+is needed. -/
 theorem IsAdicComplete.existsUnique_eval_eq_zero_of_mul_add_mul_eq_C
     [IsAdicComplete (Ideal.span {π}) R] (hπ : IsLeftRegular π) {a b : R[X]} {r : R}
     (hab : f * a + derivative f * b = C r) (hr : r ∣ π ^ k)

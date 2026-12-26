@@ -9,14 +9,16 @@ public import TauCeti.Combinatorics.Enumerative.Partition.Conjugate
 public import TauCeti.GroupTheory.Perm.Parabolic.Intersection
 public import TauCeti.RepresentationTheory.Symmetric.YoungSubgroup.Parabolic
 
+set_option doc.verso true
+
 /-!
 # Dominance and simple-generator collisions
 
 A distinguished row-column double-coset representative is increasing on each source row,
 and its inverse is increasing on each target column. If a partial row sum of the source
 shape exceeds that of the target shape, two labels share a source row and a target column.
-The distinguished conditions turn this collision into adjacent transpositions `s_i`, `s_j`
-with `d s_i = s_j d`.
+The distinguished conditions turn this collision into adjacent transpositions $`s_i`, $`s_j`
+with $`d s_i = s_j d`.
 
 This is the combinatorial input to integral row-symmetrizer/column-antisymmetrizer
 annihilation in the Hecke algebra. The simple generators, rather than just a nontrivial
@@ -24,9 +26,9 @@ intersection element, permit cancellation even when the two Hecke eigenvalues co
 
 ## References
 
-* R. Dipper and G. James, *Representations of Hecke algebras of general linear groups*,
+* R. Dipper and G. James, _Representations of Hecke algebras of general linear groups_,
   Proc. London Math. Soc. (3) 52 (1986), 20–52, Section 3.
-* A. Mathas, *Iwahori–Hecke algebras and Schur algebras of the symmetric group*,
+* A. Mathas, _Iwahori–Hecke algebras and Schur algebras of the symmetric group_,
   University Lecture Series 15, AMS (1999), Chapter 3.
 -/
 
@@ -36,8 +38,9 @@ namespace TauCeti
 
 open BraidGroup
 
-/-- A collision-free matching between the blocks of `μ` and `ν` forces `ν.conjugate` to
-dominate `μ`. The blocks of `ν` are the columns of the conjugate shape. -/
+/-- A collision-free matching between the blocks of {lean}`μ` and {lean}`ν` forces
+{lean}`ν.conjugate` to dominate {lean}`μ`. The blocks of {lean}`ν` are the columns of the conjugate
+shape. -/
 theorem conjugate_dominates_of_youngBlock_injective {n : ℕ} {μ ν : n.Partition}
     {d : Equiv.Perm (Fin n)}
     (h : Function.Injective fun x => (youngBlock μ x, youngBlock ν (d x))) :
@@ -70,8 +73,8 @@ theorem conjugate_dominates_of_youngBlock_injective {n : ℕ} {μ ν : n.Partiti
     simpa only [e, Equiv.apply_symm_apply] using youngBlock_youngBlocksEquiv ν (e.symm (d z))
   simpa only [he] using Fin.ext hcol
 
-/-- If `ν` does not dominate `μ`, a distinguished double-coset representative from the
-`μ`-row parabolic to the `ν`-column parabolic intertwines simple generators from both.
+/-- If {lean}`ν` does not dominate {lean}`μ`, a distinguished double-coset representative from the
+{lean}`μ`-row parabolic to the {lean}`ν`-column parabolic intertwines simple generators from both.
 This supplies the adjacent-generator collision needed for integral Hecke annihilation. -/
 theorem exists_mul_transposition_eq_transposition_mul_of_not_dominates
     {n : ℕ} {μ ν : n.Partition} {d : Equiv.Perm (Fin n)}

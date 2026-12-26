@@ -8,38 +8,45 @@ module
 public import TauCeti.RepresentationTheory.Rep.OfMulAction
 public import TauCeti.RepresentationTheory.Symmetric.PermutationModule.Basic
 import TauCeti.RepresentationTheory.OfMulAction.Trace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The two extreme Young permutation modules
 
-Over a commutative ring `R`, the Young permutation module `M^μ` of a partition `μ` of `n`
+Over a commutative ring $`R`, the Young permutation module $`M^{\mu}` of a partition $`\mu` of $`n`
 interpolates between two extremes.
-For the coarsest partition `(n)` there is a single `μ`-tabloid and `M^{(n)}` is the trivial
-representation; for the all-ones partition `(1ⁿ)` the tabloids are the permutations themselves
-and `M^{(1ⁿ)}` is the left regular representation `R[Sₙ]`. This is the ambient permutation
+For the coarsest partition $`(n)` there is a single $`\mu`-tabloid and $`M^{(n)}` is the trivial
+representation; for the all-ones partition $`(1^n)` the tabloids are the permutations themselves
+and $`M^{(1^n)}` is the left regular representation $`R[S_n]`. This is the ambient permutation
 module, not its Specht submodule, which carries the sign action.
 
-The proofs go through the Young subgroups: `youngSubgroup (n) = ⊤` and `youngSubgroup (1ⁿ) = ⊥`,
-so the two modules are the permutation representations of `Sₙ` on the cosets of the whole group
-and of the trivial subgroup respectively.
+The proofs go through the Young subgroups: {forward_lean (ns := TauCeti)}`youngSubgroup (n) = ⊤` and
+$`\operatorname{youngSubgroup}(1^n) = \bot`, so the two modules are the permutation representations
+of $`S_n` on the cosets of the whole group and of the trivial subgroup respectively.
 
 ## Main definitions
 
-* `TauCeti.permutationModuleIndiscreteIsoTrivial`: `M^{(n)} ≅ R` with the trivial action.
-* `TauCeti.permutationModuleOnesIsoLeftRegular`: `M^{(1ⁿ)} ≅ R[Sₙ]` with the left regular action.
+* {forward}`TauCeti.permutationModuleIndiscreteIsoTrivial`: $`M^{(n)} \cong R` with the trivial
+  action.
+* {forward}`TauCeti.permutationModuleOnesIsoLeftRegular`: $`M^{(1^n)} \cong R[S_n]` with the left
+  regular action.
 
 Both isomorphisms come with the lemmas reading them, and their inverses, on the tabloid basis.
 
 ## Main statements
 
-* `TauCeti.finrank_permutationModule_indiscrete` and
-  `TauCeti.finrank_permutationModule_ones`: the ranks are `1` and, for nontrivial `R`, `n !`.
-* `TauCeti.char_permutationModule_indiscrete` and `TauCeti.char_permutationModule_ones`: the two
-  characters, the constant `1` and the regular character, which vanishes off the identity.
+* {forward}`TauCeti.finrank_permutationModule_indiscrete` and
+  {forward}`TauCeti.finrank_permutationModule_ones`: the ranks are $`1` and, for nontrivial $`R`,
+  $`n!`.
+* {forward}`TauCeti.char_permutationModule_indiscrete` and
+  {forward}`TauCeti.char_permutationModule_ones`: the two characters, the constant $`1` and the
+  regular character, which vanishes off the identity.
 
 ## References
 
-* G. D. James, *The Representation Theory of the Symmetric Groups*, §4.
+* G. D. James, _The Representation Theory of the Symmetric Groups_, §4.
 -/
 
 public section
@@ -50,15 +57,16 @@ namespace TauCeti
 
 variable {R : Type*} [CommRing R]
 
-/-! ## The coarsest partition `(n)`
+/-! ## The coarsest partition $`(n)`
 
-Mathlib's `Nat.Partition.indiscrete n` is the partition with the single part `n` when `n ≠ 0`,
-and the empty partition of `0` when `n = 0`; either way its Young subgroup is all of `Sₙ`. -/
+Mathlib's {forward_lean}`Nat.Partition.indiscrete n` is the partition with the single part $`n` when
+$`n \ne 0`, and the empty partition of $`0` when $`n = 0`; either way its Young subgroup is all of
+$`S_n`. -/
 
 -- `quotientTopIsoTrivial` requires the group and the ring to share a universe. The unbundled
 -- equivalence allows `R` to be larger: both carriers here still live in the universe of `R`.
-/-- The Young permutation module of the coarsest partition `(n)` is the trivial representation:
-there is only one `(n)`-tabloid. -/
+/-- The Young permutation module of the coarsest partition $`(n)` is the trivial representation:
+there is only one $`(n)`-tabloid. -/
 noncomputable def permutationModuleIndiscreteIsoTrivial (n : ℕ) :
     permutationModule (R := R) (Nat.Partition.indiscrete n) ≅
       Rep.trivial R (Equiv.Perm (Fin n)) R :=
@@ -67,7 +75,7 @@ noncomputable def permutationModuleIndiscreteIsoTrivial (n : ℕ) :
   quotientIsoCongr R (youngSubgroup_indiscrete n) ≪≫
     Rep.mkIso (Representation.ofMulActionSubsingletonEquivTrivial R G (G ⧸ (⊤ : Subgroup G)))
 
-/-- The inverse sends `r` to `r` times the unique `(n)`-tabloid. -/
+/-- The inverse sends {lean}`r` to {lean}`r` times the unique $`(n)`-tabloid. -/
 @[simp]
 theorem permutationModuleIndiscreteIsoTrivial_inv_hom_apply (n : ℕ) (r : R) :
     (permutationModuleIndiscreteIsoTrivial (R := R) n).inv.hom r =
@@ -76,7 +84,7 @@ theorem permutationModuleIndiscreteIsoTrivial_inv_hom_apply (n : ℕ) (r : R) :
           Equiv.Perm (Fin n) ⧸ youngSubgroup (Nat.Partition.indiscrete n)) r :=
   quotientIsoCongr_inv_hom_single_mk R (youngSubgroup_indiscrete n) 1 r
 
-/-- The isomorphism reads off the coefficient of the unique `(n)`-tabloid. -/
+/-- The isomorphism reads off the coefficient of the unique $`(n)`-tabloid. -/
 @[simp]
 theorem permutationModuleIndiscreteIsoTrivial_hom_hom_single (n : ℕ)
     (t : Equiv.Perm (Fin n) ⧸ youngSubgroup (Nat.Partition.indiscrete n)) (r : R) :
@@ -87,7 +95,7 @@ theorem permutationModuleIndiscreteIsoTrivial_hom_hom_single (n : ℕ)
   rw [Subsingleton.elim t (1 : Equiv.Perm (Fin n)),
     ← permutationModuleIndiscreteIsoTrivial_inv_hom_apply, Rep.hom_inv_apply]
 
-/-- The Young permutation module of the coarsest partition `(n)` has rank one. -/
+/-- The Young permutation module of the coarsest partition $`(n)` has rank one. -/
 @[simp]
 theorem finrank_permutationModule_indiscrete (n : ℕ) :
     Module.finrank R (permutationModule (R := R) (Nat.Partition.indiscrete n)).V = 1 := by
@@ -95,10 +103,10 @@ theorem finrank_permutationModule_indiscrete (n : ℕ) :
       (permutationModuleIndiscreteIsoTrivial (R := R) n)).toLinearEquiv.finrank_eq,
     CommSemiring.finrank_self]
 
-/-- The character of the Young permutation module of `(n)` is constantly `1`.
+/-- The character of the Young permutation module of $`(n)` is constantly $`1`.
 
-Not a `simp` lemma: over a field, `char_ofMulAction` already rewrites the left-hand side to the
-fixed-tabloid count. -/
+Not a {tactic}`simp` lemma: over a field, {name}`char_ofMulAction` already rewrites the left-hand
+side to the fixed-tabloid count. -/
 theorem char_permutationModule_indiscrete (n : ℕ) (σ : Equiv.Perm (Fin n)) :
     (permutationModule (R := R) (Nat.Partition.indiscrete n)).ρ.character σ = 1 := by
   rw [Representation.char_iso
@@ -106,15 +114,15 @@ theorem char_permutationModule_indiscrete (n : ℕ) (σ : Equiv.Perm (Fin n)) :
     Representation.character, Rep.trivial_ρ, LinearMap.trace_id, CommSemiring.finrank_self,
     Nat.cast_one]
 
-/-! ## The all-ones partition `(1ⁿ)` -/
+/-! ## The all-ones partition $`(1^n)` -/
 
-/-- The Young permutation module of the all-ones partition `(1ⁿ)` is the regular representation
-`R[Sₙ]`: the `(1ⁿ)`-tabloids are the permutations themselves. -/
+/-- The Young permutation module of the all-ones partition $`(1^n)` is the regular representation
+$`R[S_n]`: the $`(1^n)`-tabloids are the permutations themselves. -/
 noncomputable def permutationModuleOnesIsoLeftRegular (n : ℕ) :
     permutationModule (R := R) (Nat.Partition.ones n) ≅ Rep.leftRegular R (Equiv.Perm (Fin n)) :=
   quotientIsoCongr R (youngSubgroup_ones n) ≪≫ quotientBotIsoLeftRegular R
 
-/-- A `(1ⁿ)`-tabloid is sent to the permutation it names. -/
+/-- A $`(1^n)`-tabloid is sent to the permutation it names. -/
 @[simp]
 theorem permutationModuleOnesIsoLeftRegular_hom_hom_single (n : ℕ)
     (t : Equiv.Perm (Fin n) ⧸ youngSubgroup (Nat.Partition.ones n)) (r : R) :
@@ -125,7 +133,7 @@ theorem permutationModuleOnesIsoLeftRegular_hom_hom_single (n : ℕ)
     Representation.IntertwiningMap.comp_apply]
   rw [quotientIsoCongr_hom_hom_single, quotientBotIsoLeftRegular_hom_hom_single]
 
-/-- The `(1ⁿ)`-tabloid of a permutation is sent to that permutation. -/
+/-- The $`(1^n)`-tabloid of a permutation is sent to that permutation. -/
 @[simp]
 theorem permutationModuleOnesIsoLeftRegular_hom_hom_single_mk (n : ℕ)
     (σ : Equiv.Perm (Fin n)) (r : R) :
@@ -135,7 +143,7 @@ theorem permutationModuleOnesIsoLeftRegular_hom_hom_single_mk (n : ℕ)
       MonoidAlgebra.single σ r :=
   permutationModuleOnesIsoLeftRegular_hom_hom_single n _ r
 
-/-- The inverse sends a permutation back to its `(1ⁿ)`-tabloid. -/
+/-- The inverse sends a permutation back to its $`(1^n)`-tabloid. -/
 @[simp]
 theorem permutationModuleOnesIsoLeftRegular_inv_hom_single (n : ℕ)
     (σ : Equiv.Perm (Fin n)) (r : R) :
@@ -146,18 +154,19 @@ theorem permutationModuleOnesIsoLeftRegular_inv_hom_single (n : ℕ)
     Representation.IntertwiningMap.comp_apply]
   rw [quotientBotIsoLeftRegular_inv_hom_single, quotientIsoCongr_inv_hom_single_mk]
 
-/-- Over a nontrivial ring the Young permutation module of `(1ⁿ)` has rank `n !`. -/
+/-- Over a nontrivial ring the Young permutation module of $`(1^n)` has rank {lean}`n.factorial`. -/
 @[simp]
 theorem finrank_permutationModule_ones [Nontrivial R] (n : ℕ) :
     Module.finrank R (permutationModule (R := R) (Nat.Partition.ones n)).V = n.factorial := by
   rw [finrank_permutationModule_eq_index, youngSubgroup_ones, Subgroup.index_bot, Nat.card_perm,
     Nat.card_fin]
 
-/-- The character of the Young permutation module of `(1ⁿ)` is the regular character: it vanishes
-off the identity. Its value at the identity is `n !` cast into `R`, which can itself be zero.
+/-- The character of the Young permutation module of $`(1^n)` is the regular character: it vanishes
+off the identity. Its value at the identity is {lean}`n.factorial` cast into {lean}`R`, which can
+itself be zero.
 
-Not a `simp` lemma: over a field, `char_ofMulAction` already rewrites the left-hand side to the
-fixed-tabloid count. -/
+Not a {tactic}`simp` lemma: over a field, {name}`char_ofMulAction` already rewrites the left-hand
+side to the fixed-tabloid count. -/
 theorem char_permutationModule_ones (n : ℕ) (σ : Equiv.Perm (Fin n)) :
     (permutationModule (R := R) (Nat.Partition.ones n)).ρ.character σ =
       if σ = 1 then (n.factorial : R) else 0 := by

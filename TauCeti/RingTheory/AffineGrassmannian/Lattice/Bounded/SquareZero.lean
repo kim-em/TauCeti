@@ -9,22 +9,24 @@ public import TauCeti.RingTheory.AffineGrassmannian.Lattice.Bounded
 public import TauCeti.RingTheory.HahnSeries.Map
 public import Mathlib.Algebra.DualNumber
 
+set_option doc.verso true
+
 /-!
 # Square-zero deformations of the standard Laurent lattice
 
-For a square-zero element `a` of any commutative ring, multiplication by `1 + a X⁻¹` carries
-the standard lattice to a lattice bounded by `1`. In positive rank, this lattice is different from
-the standard one when `a ≠ 0`. In every rank, it becomes standard under every coefficient map
-killing `a`. In particular, in positive rank this gives a nonconstant infinitesimal lattice over
+For a square-zero element $`a` of any commutative ring, multiplication by $`1 + a X^{-1}` carries
+the standard lattice to a lattice bounded by $`1`. In positive rank, this lattice is different from
+the standard one when $`a \ne 0`. In every rank, it becomes standard under every coefficient map
+killing $`a`. In particular, in positive rank this gives a nonconstant infinitesimal lattice over
 the dual numbers of any nonzero commutative ring.
 
 The Laurent-series algebra over power series is Mathlib's localization algebra structure.
 Reduction is expressed by the span of the coefficientwise image, the underlying submodule
-in `TauCeti.ProjectiveLattice.baseChange`.
+in {name}`TauCeti.ProjectiveLattice.baseChange`.
 
 ## References
 
-* X. Zhu, *An introduction to affine Grassmannians and the geometric Satake equivalence*, §1.1.
+* X. Zhu, _An introduction to affine Grassmannians and the geometric Satake equivalence_, §1.1.
 -/
 
 public section
@@ -43,12 +45,12 @@ private noncomputable def squareZeroLoopUnit (a : R) (ha : a * a = 0) : R⸨X⸩
     rw [← mul_self_sub_mul_self, mul_one, single_mul_single, ha, single_eq_zero, sub_zero])
 
 variable (ι) in
-/-- The image of the standard lattice under multiplication by `1 + a X⁻¹`, for `a² = 0`. -/
+/-- The image of the standard lattice under multiplication by $`1 + a X^{-1}`, for $`a^2 = 0`. -/
 noncomputable def squareZeroLattice (a : R) (ha : a * a = 0) :
     ProjectiveLattice R⟦X⟧ R⸨X⸩ (ι → R⸨X⸩) :=
   (standard R⟦X⟧ R⸨X⸩ ι).map (LinearEquiv.smulOfUnit (squareZeroLoopUnit a ha))
 
-/-- The square-zero deformation is spanned by `(1 + a X⁻¹)eᵢ`. -/
+/-- The square-zero deformation is spanned by $`(1 + a X^{-1})e_i`. -/
 theorem toSubmodule_squareZeroLattice [DecidableEq ι] (a : R) (ha : a * a = 0) :
     (squareZeroLattice ι a ha).toSubmodule =
       Submodule.span R⟦X⟧ (Set.range fun i : ι ↦ Pi.single i (1 + single (-1) a : R⸨X⸩)) := by
@@ -59,7 +61,7 @@ theorem toSubmodule_squareZeroLattice [DecidableEq ι] (a : R) (ha : a * a = 0) 
   simp [LinearEquiv.smulOfUnit, Units.smul_def, ← Pi.single_smul,
     squareZeroLoopUnit, Units.mkOfMulEqOne]
 
-/-- The square-zero deformation lies between `X R⟦X⟧ⁿ` and `X⁻¹ R⟦X⟧ⁿ`. -/
+/-- The square-zero deformation lies between $`X R[[X]]^n` and $`X^{-1} R[[X]]^n`. -/
 theorem isBounded_squareZeroLattice (a : R) (ha : a * a = 0) :
     (squareZeroLattice ι a ha).IsBounded 1 := by
   classical

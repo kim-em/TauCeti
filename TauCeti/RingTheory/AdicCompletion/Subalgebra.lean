@@ -7,6 +7,8 @@ module
 
 public import TauCeti.RingTheory.AdicCompletion.Finite
 
+set_option doc.verso true
+
 /-!
 # Adic separatedness of subalgebras
 

@@ -12,21 +12,24 @@ public import TauCeti.RingTheory.Ideal.Quotient.Radical
 import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Groebner
 import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Nullstellensatz
 
+set_option doc.verso true
+
 /-!
 # Finite infinitesimal quotients of affinoid algebras
 
-An affinoid algebra over a complete nonarchimedean field is noetherian. Its quotient by any
-ideal with maximal radical is finite over the coefficient field; in particular, this applies
-to every positive power of a maximal ideal. Combined with
-`Ideal.iInf_isMaximal_pow_eq_bot`, these finite quotients separate elements of the algebra.
-These are the algebraic inputs to the closed-graph argument for automatic continuity.
+An affinoid algebra over a complete nonarchimedean field is noetherian. Its quotient by any ideal
+with maximal radical is finite over the coefficient field; in particular, this applies to every
+positive power of a maximal ideal. Combined with
+{name (scope := "TauCeti.RingTheory.Ideal.KrullIntersection")}`Ideal.iInf_isMaximal_pow_eq_bot`,
+these finite quotients separate elements of the algebra. These are the algebraic inputs to the
+closed-graph argument for automatic continuity.
 
 No norm or topology on the affinoid algebra is selected. The results include nonreduced and
 zero algebras, and the zeroth-power quotient is included in the finite-power statement.
 
 ## References
 
-* [Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*][bosch-guntzer-remmert],
+* {cite "bosch-guntzer-remmert"}[Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_],
   §§3.7.5 and 6.1.3.
 -/
 

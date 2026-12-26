@@ -9,56 +9,73 @@ public import Mathlib.RingTheory.AdicCompletion.Algebra
 public import Mathlib.RingTheory.AdicCompletion.RingHom
 
 import TauCeti.RingTheory.Ideal.Quotient.QuotientMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adic completions along algebra homomorphisms
 
-Mathlib's `AdicCompletion.map` is functorial in the module for a fixed ring and ideal. This file
-makes the completion of a ring functorial in the pair `(S, I)`: an `R`-algebra homomorphism
-`f : S →ₐ[R] S'` with `I ≤ f⁻¹ I'` induces an `R`-algebra homomorphism of completions
-`AdicCompletion I S →ₐ[R] AdicCompletion I' S'`, and an `R`-algebra isomorphism carrying `I`
-onto `I'` induces an isomorphism of completions. This is what is needed to compare the
-completions of isomorphic local rings, for instance of two models of the localization of a ring
-at a prime.
+Mathlib's {name (scope := "Mathlib.RingTheory.AdicCompletion.Functoriality")}`AdicCompletion.map` is
+functorial in the module for a fixed ring and ideal. This file makes the completion of a ring
+functorial in the pair $`(S, I)`: an $`R`-algebra homomorphism $`f \colon S \to S'` with
+$`I \le f^{-1} I'` induces an $`R`-algebra homomorphism of completions from
+$`\operatorname{AdicCompletion}(I, S)` to $`\operatorname{AdicCompletion}(I', S')`, and an
+$`R`-algebra isomorphism carrying $`I` onto $`I'` induces an isomorphism of completions. This is
+what is needed to compare the completions of isomorphic local rings, for instance of two models of
+the localization of a ring at a prime.
 
 ## Main definitions and results
 
-* `AdicCompletion.factor_evalₐ`: the projections `evalₐ I n` are compatible with the transition
-  maps `S ⧸ I ^ n → S ⧸ I ^ m`; in terms of representatives, `AdicCompletion.evalₐ_eq_mk_of_le`.
-* `AdicCompletion.toQuotient`: the projection to a quotient by an ideal containing a power
-  of the completion ideal, computed using `AdicCompletion.factor_evalₐ`.
-* `AdicCompletion.mapₐ`: the map of completions induced by an algebra homomorphism, with
-  `AdicCompletion.evalₐ_mapₐ`, `AdicCompletion.mapₐ_of`, `AdicCompletion.mapₐ_congr`, the
-  functoriality laws `AdicCompletion.mapₐ_id`, `AdicCompletion.mapₐ_comp`, and
-  `AdicCompletion.mapₐ_comm`.
-* `AdicCompletion.mapₐ_injective` and `AdicCompletion.mapₐ_bijective`: the map of completions is
-  injective, resp. bijective, when all the maps `S ⧸ I ^ n → S' ⧸ I' ^ n` are. For instance a
-  ring whose quotients by the powers of `I` agree with those of an `I'`-adically complete ring
-  `S'` has completion `S'`.
-* `AdicCompletion.mapEquivOfBijective`: the resulting isomorphism of completions when all the
-  maps `S ⧸ I ^ n → S' ⧸ I' ^ n` are bijective.
-* `AdicCompletion.evalOneₐ_eq_mk_of_evalₐ_one`: passes a representative from `evalₐ I 1` to
-  `evalOneₐ I`.
-* `AdicCompletion.mapEquivOfSpanSingleton`: canonical algebra isomorphism
-  `AdicCompletion I S ≃ₐ[R] AdicCompletion (Ideal.span {f ξ}) S'` when `I = Ideal.span {ξ}`, `f`
-  is surjective modulo `f ξ`, and `ξ ^ n`-divisibility descends along `f`, with
-  `mapEquivOfSpanSingleton_apply`, `evalₐ_mapEquivOfSpanSingleton`, `mapEquivOfSpanSingleton_of`,
-  `mapEquivOfSpanSingleton_symm_of`, and `mapEquivOfSpanSingleton_mapₐ`.
+* {forward}`AdicCompletion.factor_evalₐ`: the projections {forward}`AdicCompletion.evalₐ` at the
+  ideal $`I` and level $`n` are compatible with the transition maps $`S / I^n \to S / I^m`; in terms
+  of representatives, {forward}`AdicCompletion.evalₐ_eq_mk_of_le`.
+* {forward}`AdicCompletion.toQuotient`: the projection to a quotient by an ideal containing a power
+  of the completion ideal, computed using {forward}`AdicCompletion.factor_evalₐ`.
+* {forward}`AdicCompletion.mapₐ`: the map of completions induced by an algebra homomorphism, with
+  {forward}`AdicCompletion.evalₐ_mapₐ`, {forward}`AdicCompletion.mapₐ_of`,
+  {forward}`AdicCompletion.mapₐ_congr`, the functoriality laws {forward}`AdicCompletion.mapₐ_id`,
+  {forward}`AdicCompletion.mapₐ_comp`, and {forward}`AdicCompletion.mapₐ_comm`.
+* {forward}`AdicCompletion.mapₐ_injective` and {forward}`AdicCompletion.mapₐ_bijective`: the map of
+  completions is injective, resp. bijective, when all the maps $`S / I^n \to S' / I'^n` are. For
+  instance a ring whose quotients by the powers of $`I` agree with those of an $`I'`-adically
+  complete ring $`S'` has completion $`S'`.
+* {forward}`AdicCompletion.mapEquivOfBijective`: the resulting isomorphism of completions when all
+  the maps $`S / I^n \to S' / I'^n` are bijective.
+* {forward}`AdicCompletion.evalOneₐ_eq_mk_of_evalₐ_one`: passes a representative from
+  {forward}`AdicCompletion.evalₐ` at the ideal $`I` and level $`1` to
+  {name}`AdicCompletion.evalOneₐ` at the ideal $`I`.
+* {forward}`AdicCompletion.mapEquivOfSpanSingleton`: canonical $`R`-algebra
+  isomorphism from the {name}`AdicCompletion` of $`S` at $`I` to that of $`S'` at the ideal
+  $`(f \xi)` when $`I = (\xi)`, $`f` is surjective modulo $`f \xi`, and $`\xi^n`-divisibility
+  descends along $`f`, with
+  {forward (full := AdicCompletion.mapEquivOfSpanSingleton_apply)}`mapEquivOfSpanSingleton_apply`,
+  {forward (full := AdicCompletion.evalₐ_mapEquivOfSpanSingleton)}`evalₐ_mapEquivOfSpanSingleton`,
+  {forward (full := AdicCompletion.mapEquivOfSpanSingleton_of)}`mapEquivOfSpanSingleton_of`,
+  {forward (full := AdicCompletion.mapEquivOfSpanSingleton_symm_of)}`mapEquivOfSpanSingleton_symm_of`,
+  and {forward (full := AdicCompletion.mapEquivOfSpanSingleton_mapₐ)}`mapEquivOfSpanSingleton_mapₐ`.
 
 ## Provenance
 
-`AdicCompletion.mapEquivOfSpanSingleton` and its API are adapted and generalized from
-`New.Period.BdRPlus` in `src/Lib/PadicHodge/PeriodRings/CrystallineRings.lean` of `grh-lean`
-(https://github.com/lsernau/grh-lean at commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC).
-* `AdicCompletion.congrₐ`: the isomorphism of completions induced by an algebra isomorphism,
-  with `AdicCompletion.toAlgHom_congrₐ` (it is `mapₐ` of the underlying homomorphism),
-  `AdicCompletion.evalₐ_congrₐ`, `AdicCompletion.congrₐ_of`, and the laws
-  `AdicCompletion.congrₐ_refl`, `AdicCompletion.congrₐ_symm` and `AdicCompletion.congrₐ_trans`.
-* `IsAdicComplete.liftAlgHomSucc`: the algebra map to an `I`-adically complete ring assembled from
-  compatible algebra maps to the quotients `S ⧸ I ^ (n + 1)`, a reindexing of Mathlib's
-  `IsAdicComplete.liftAlgHom` convenient when level `0` should be `S ⧸ I` rather than the zero
-  ring, with `IsAdicComplete.mk_liftAlgHomSucc`.
+{forward}`AdicCompletion.mapEquivOfSpanSingleton` and its API are adapted and generalized from the
+source's construction New.Period.BdRPlus in
+[src/Lib/PadicHodge/PeriodRings/CrystallineRings.lean][CrystallineRings] of grh-lean
+(https://github.com/lsernau/grh-lean at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC).
+* {forward}`AdicCompletion.congrₐ`: the isomorphism of completions induced by an algebra
+  isomorphism, with {forward}`AdicCompletion.toAlgHom_congrₐ` (it is
+  {forward (full := AdicCompletion.mapₐ)}`mapₐ` of the underlying homomorphism),
+  {forward}`AdicCompletion.evalₐ_congrₐ`, {forward}`AdicCompletion.congrₐ_of`, and the laws
+  {forward}`AdicCompletion.congrₐ_refl`, {forward}`AdicCompletion.congrₐ_symm` and
+  {forward}`AdicCompletion.congrₐ_trans`.
+* {forward}`IsAdicComplete.liftAlgHomSucc`: the algebra map to an $`I`-adically complete ring
+  assembled from compatible algebra maps to the quotients $`S / I^{n + 1}`, a reindexing of
+  Mathlib's {name}`IsAdicComplete.liftAlgHom` convenient when level $`0` should be $`S / I` rather
+  than the zero ring, with {forward}`IsAdicComplete.mk_liftAlgHomSucc`.
+
+[CrystallineRings]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/PeriodRings/CrystallineRings.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -69,16 +86,16 @@ section Evaluation
 
 variable {S : Type*} [CommRing S] {I : Ideal S}
 
-/-- The projections of the adic completion to `S ⧸ I ^ n` are compatible with the transition maps
-`S ⧸ I ^ n → S ⧸ I ^ m` for `m ≤ n`. -/
+/-- The projections of the adic completion to $`S / I^n` are compatible with the transition maps
+$`S / I^n \to S / I^m` for $`m \le n`. -/
 @[simp]
 theorem factor_evalₐ {m n : ℕ} (hle : m ≤ n) (x : AdicCompletion I S) :
     Ideal.Quotient.factor (Ideal.pow_le_pow_right hle) (evalₐ I n x) = evalₐ I m x := by
   obtain ⟨c, rfl⟩ := mk_surjective I S x
   simp [AdicCompletion.Ideal.mk_eq_mk I hle]
 
-/-- If the projection of `x` to `S ⧸ I ^ n` is the class of `a`, then so is its projection to
-`S ⧸ I ^ m` for every `m ≤ n`. -/
+/-- If the projection of {lean}`x` to $`S / I^n` is the class of {lean}`a`, then so is its
+projection to $`S / I^m` for every $`m \le n`. -/
 theorem evalₐ_eq_mk_of_le {m n : ℕ} (hle : m ≤ n) {x : AdicCompletion I S} {a : S}
     (h : evalₐ I n x = Ideal.Quotient.mk _ a) : evalₐ I m x = Ideal.Quotient.mk _ a := by
   rw [← factor_evalₐ hle x, h, Ideal.Quotient.factor_mk]
@@ -89,8 +106,8 @@ section Quotient
 
 variable {R : Type*} [CommRing R] (I : Ideal R)
 
-/-- Projection of the `I`-adic completion onto a quotient by an ideal containing a power of `I`.
-The map does not depend on the power used to construct it. -/
+/-- Projection of the {lean}`I`-adic completion onto a quotient by an ideal containing a power of
+{lean}`I`. The map does not depend on the power used to construct it. -/
 noncomputable def toQuotient {K : Ideal R} (hK : ∃ n : ℕ, I ^ n ≤ K) :
     AdicCompletion I R →+* R ⧸ K :=
   (Ideal.Quotient.factor hK.choose_spec).comp (evalₐ I hK.choose).toRingHom
@@ -144,33 +161,33 @@ private theorem mapₐ_aux (f : S →ₐ[R] S') (hf : I ≤ I'.comap f) {m n : �
   obtain ⟨y, hy⟩ := Ideal.Quotient.mk_surjective (evalₐ I n x)
   simp [← hy]
 
-/-- An `R`-algebra homomorphism `f : S →ₐ[R] S'` with `I ≤ f⁻¹ I'` induces an `R`-algebra
-homomorphism `AdicCompletion I S →ₐ[R] AdicCompletion I' S'`, reducing modulo `I' ^ n` to the map
-`S ⧸ I ^ n → S' ⧸ I' ^ n` induced by `f`. -/
+/-- An {lean}`R`-algebra homomorphism {lean}`f : S →ₐ[R] S'` with $`I \le f^{-1} I'` induces an
+{lean}`R`-algebra homomorphism {lean}`AdicCompletion I S →ₐ[R] AdicCompletion I' S'`, reducing
+modulo $`I'^n` to the map $`S / I^n \to S' / I'^n` induced by {lean}`f`. -/
 noncomputable def mapₐ (f : S →ₐ[R] S') (hf : I ≤ I'.comap f) :
     AdicCompletion I S →ₐ[R] AdicCompletion I' S' :=
   liftAlgHom I' (fun n ↦ (Ideal.quotientMapₐ (I' ^ n) f
       ((Ideal.pow_right_mono hf n).trans (Ideal.le_comap_pow _ n))).comp
       ((evalₐ I n).restrictScalars R)) (mapₐ_aux f hf)
 
-/-- Modulo `I' ^ n`, the map of completions `mapₐ f hf` is the map `S ⧸ I ^ n → S' ⧸ I' ^ n`
-induced by `f`. -/
+/-- Modulo $`I'^n`, the map of completions {lean}`mapₐ f hf` is the map $`S / I^n \to S' / I'^n`
+induced by {lean}`f`. -/
 @[simp]
 theorem evalₐ_mapₐ (f : S →ₐ[R] S') (hf : I ≤ I'.comap f) (n : ℕ) (x : AdicCompletion I S) :
     evalₐ I' n (mapₐ f hf x) = Ideal.quotientMap (I' ^ n) f.toRingHom
       ((Ideal.pow_right_mono hf n).trans (Ideal.le_comap_pow _ n)) (evalₐ I n x) :=
   evalₐ_liftAlgHom _ _ (mapₐ_aux f hf) _ _
 
-/-- The map of completions extends `f` along the canonical maps `S → AdicCompletion I S` and
-`S' → AdicCompletion I' S'`. -/
+/-- The map of completions extends {lean}`f` along the canonical maps {lean}`S → AdicCompletion I S`
+and {lean}`S' → AdicCompletion I' S'`. -/
 @[simp]
 theorem mapₐ_of (f : S →ₐ[R] S') (hf : I ≤ I'.comap f) (x : S) :
     mapₐ f hf (of I S x) = of I' S' (f x) :=
   ext_evalₐ fun n ↦ by simp
 
 omit [CommRing R] [Algebra R S] [Algebra R S'] in
-/-- Pointwise-equal algebra homomorphisms (possibly over distinct base rings `R₁` and `R₂`) induce
-the same map on adic completions. -/
+/-- Pointwise-equal algebra homomorphisms (possibly over distinct base rings {lean}`R₁` and
+{lean}`R₂`) induce the same map on adic completions. -/
 theorem mapₐ_congr {R₁ R₂ : Type*} [CommRing R₁] [CommRing R₂] [Algebra R₁ S] [Algebra R₁ S']
     [Algebra R₂ S] [Algebra R₂ S'] {f₁ : S →ₐ[R₁] S'} {f₂ : S →ₐ[R₂] S'}
     {hf₁ : I ≤ I'.comap f₁} {hf₂ : I ≤ I'.comap f₂} (h : ∀ s, f₁ s = f₂ s)
@@ -180,16 +197,16 @@ theorem mapₐ_congr {R₁ R₂ : Type*} [CommRing R₁] [CommRing R₂] [Algebr
     obtain ⟨s, hs⟩ := Ideal.Quotient.mk_surjective (evalₐ I n x)
     simp [← hs, h s]
 
-/-- The map of completions is injective if every map `S ⧸ I ^ n → S' ⧸ I' ^ n` induced by `f` is
-injective. -/
+/-- The map of completions is injective if every map $`S / I^n \to S' / I'^n` induced by {lean}`f`
+is injective. -/
 theorem mapₐ_injective (f : S →ₐ[R] S') (hf : I ≤ I'.comap f)
     (h : ∀ n, Function.Injective (Ideal.quotientMap (I' ^ n) f.toRingHom
       ((Ideal.pow_right_mono hf n).trans (Ideal.le_comap_pow _ n)))) :
     Function.Injective (mapₐ f hf) := fun x y hxy ↦
   ext_evalₐ fun n ↦ h n (by simpa using congrArg (evalₐ I' n) hxy)
 
-/-- **Completions agree when all the quotients do.** The map of completions is bijective if every
-map `S ⧸ I ^ n → S' ⧸ I' ^ n` induced by `f` is bijective. -/
+/-- *Completions agree when all the quotients do.* The map of completions is bijective if every
+map $`S / I^n \to S' / I'^n` induced by {lean}`f` is bijective. -/
 theorem mapₐ_bijective (f : S →ₐ[R] S') (hf : I ≤ I'.comap f)
     (h : ∀ n, Function.Bijective (Ideal.quotientMap (I' ^ n) f.toRingHom
       ((Ideal.pow_right_mono hf n).trans (Ideal.le_comap_pow _ n)))) :
@@ -214,8 +231,8 @@ theorem mapₐ_bijective (f : S →ₐ[R] S') (hf : I ≤ I'.comap f)
   rw [evalₐ_mapₐ, evalₐ_liftRingHom]
   exact (e n).apply_symm_apply _
 
-/-- The isomorphism of completions induced by an algebra homomorphism `f` such that every map
-`S ⧸ I ^ n → S' ⧸ I' ^ n` induced by `f` is bijective. -/
+/-- The isomorphism of completions induced by an algebra homomorphism {lean}`f` such that every map
+$`S / I^n \to S' / I'^n` induced by {lean}`f` is bijective. -/
 noncomputable def mapEquivOfBijective (f : S →ₐ[R] S') (hf : I ≤ I'.comap f)
     (h : ∀ n, Function.Bijective (Ideal.quotientMap (I' ^ n) f.toRingHom
       ((Ideal.pow_right_mono hf n).trans (Ideal.le_comap_pow _ n)))) :
@@ -230,7 +247,7 @@ theorem mapEquivOfBijective_apply (f : S →ₐ[R] S') (hf : I ≤ I'.comap f)
     mapEquivOfBijective f hf h x = mapₐ f hf x :=
   (rfl)
 
-/-- The identity of `S` induces the identity of `AdicCompletion I S`. -/
+/-- The identity of {lean}`S` induces the identity of {lean}`AdicCompletion I S`. -/
 @[simp]
 theorem mapₐ_id (hf : I ≤ I.comap (AlgHom.id R S)) :
     mapₐ (AlgHom.id R S) hf = AlgHom.id R (AdicCompletion I S) :=
@@ -246,14 +263,14 @@ theorem mapₐ_comp (g : S' →ₐ[R] S'') (hg : I' ≤ I''.comap g) (f : S →�
     obtain ⟨y, hy⟩ := Ideal.Quotient.mk_surjective (evalₐ I n x)
     simp [← hy]
 
-/-- Pointwise form of `AdicCompletion.mapₐ_comp`. -/
+/-- Pointwise form of {name}`AdicCompletion.mapₐ_comp`. -/
 @[simp]
 theorem mapₐ_mapₐ (g : S' →ₐ[R] S'') (hg : I' ≤ I''.comap g) (f : S →ₐ[R] S')
     (hf : I ≤ I'.comap f) (x : AdicCompletion I S) :
     mapₐ g hg (mapₐ f hf x) = mapₐ (g.comp f) (hf.trans (Ideal.comap_mono hg)) x :=
   DFunLike.congr_fun (mapₐ_comp g hg f hf) x
 
-/-- `AdicCompletion.mapₐ` respects a general commuting square of algebra homomorphisms. -/
+/-- {name}`AdicCompletion.mapₐ` respects a general commuting square of algebra homomorphisms. -/
 theorem mapₐ_comm {T T' : Type*} [CommRing T] [CommRing T'] [Algebra R T] [Algebra R T']
     {J : Ideal T} {J' : Ideal T'} (g : S →ₐ[R] S') (hg : I ≤ I'.comap g)
     (g' : T →ₐ[R] T') (hg' : J ≤ J'.comap g') (σ : S →ₐ[R] T) (hσ : I ≤ J.comap σ)
@@ -263,8 +280,8 @@ theorem mapₐ_comm {T T' : Type*} [CommRing T] [CommRing T'] [Algebra R T] [Alg
   (mapₐ_mapₐ g' hg' σ hσ z).trans
     ((mapₐ_congr (fun x ↦ (h x).symm) z).trans (mapₐ_mapₐ τ hτ g hg z).symm)
 
-/-- An `R`-algebra isomorphism `e : S ≃ₐ[R] S'` carrying `I` onto `I'` induces an `R`-algebra
-isomorphism `AdicCompletion I S ≃ₐ[R] AdicCompletion I' S'`. -/
+/-- An {lean}`R`-algebra isomorphism {lean}`e : S ≃ₐ[R] S'` carrying {lean}`I` onto {lean}`I'`
+induces an {lean}`R`-algebra isomorphism {lean}`AdicCompletion I S ≃ₐ[R] AdicCompletion I' S'`. -/
 noncomputable def congrₐ (e : S ≃ₐ[R] S') (he : I.map e = I') :
     AdicCompletion I S ≃ₐ[R] AdicCompletion I' S' :=
   AlgEquiv.ofAlgHom (mapₐ (e : S →ₐ[R] S') (he ▸ Ideal.le_comap_map))
@@ -276,20 +293,23 @@ noncomputable def congrₐ (e : S ≃ₐ[R] S') (he : I.map e = I') :
       obtain ⟨y, hy⟩ := Ideal.Quotient.mk_surjective (evalₐ I n x)
       simp [← hy])
 
-/-- As an algebra homomorphism, `congrₐ e he` is the map of completions induced by `e`. -/
+/-- As an algebra homomorphism, {lean}`congrₐ e he` is the map of completions induced by {lean}`e`.
+-/
 @[simp]
 theorem toAlgHom_congrₐ (e : S ≃ₐ[R] S') (he : I.map e = I') :
     (congrₐ e he : AdicCompletion I S →ₐ[R] AdicCompletion I' S') =
       mapₐ (e : S →ₐ[R] S') (he ▸ Ideal.le_comap_map) :=
   AlgHom.ext fun _ ↦ rfl
 
-/-- The identity isomorphism of `S` induces the identity isomorphism of `AdicCompletion I S`. -/
+/-- The identity isomorphism of {lean}`S` induces the identity isomorphism of
+{lean}`AdicCompletion I S`. -/
 @[simp]
 theorem congrₐ_refl (he : I.map (AlgEquiv.refl : S ≃ₐ[R] S) = I) :
     congrₐ AlgEquiv.refl he = AlgEquiv.refl :=
   AlgEquiv.coe_toAlgHom_injective (mapₐ_id fun _ h ↦ h)
 
-/-- The inverse of `congrₐ e he` is the isomorphism of completions induced by `e.symm`. -/
+/-- The inverse of {lean}`congrₐ e he` is the isomorphism of completions induced by {lean}`e.symm`.
+-/
 @[simp]
 theorem congrₐ_symm (e : S ≃ₐ[R] S') (he : I.map e = I') :
     (congrₐ e he).symm = congrₐ e.symm (he ▸ Ideal.map_of_equiv (e : S ≃+* S')) :=
@@ -307,7 +327,7 @@ theorem congrₐ_trans (e : S ≃ₐ[R] S') (he : I.map e = I') (e' : S' ≃ₐ[
     (mapₐ_comp (e' : S' →ₐ[R] S'') (he' ▸ Ideal.le_comap_map) (e : S →ₐ[R] S')
       (he ▸ Ideal.le_comap_map))
 
-/-- Pointwise form of `AdicCompletion.congrₐ_trans`. -/
+/-- Pointwise form of {name}`AdicCompletion.congrₐ_trans`. -/
 @[simp]
 theorem congrₐ_congrₐ (e : S ≃ₐ[R] S') (he : I.map e = I') (e' : S' ≃ₐ[R] S'')
     (he' : I'.map e' = I'') (x : AdicCompletion I S) :
@@ -316,14 +336,15 @@ theorem congrₐ_congrₐ (e : S ≃ₐ[R] S') (he : I.map e = I') (e' : S' ≃�
         subst he he'; exact (Ideal.map_map (e : S →+* S') (e' : S' →+* S'')).symm) x :=
   DFunLike.congr_fun (congrₐ_trans e he e' he') x
 
-/-- The isomorphism of completions extends `e` along the canonical maps into the completions. -/
+/-- The isomorphism of completions extends {lean}`e` along the canonical maps into the completions.
+-/
 @[simp]
 theorem congrₐ_of (e : S ≃ₐ[R] S') (he : I.map e = I') (x : S) :
     congrₐ e he (of I S x) = of I' S' (e x) :=
   mapₐ_of (e : S →ₐ[R] S') (he ▸ Ideal.le_comap_map) x
 
-/-- Modulo `I' ^ n`, the isomorphism of completions `congrₐ e he` is the map
-`S ⧸ I ^ n → S' ⧸ I' ^ n` induced by `e`. -/
+/-- Modulo $`I'^n`, the isomorphism of completions {lean}`congrₐ e he` is the map
+$`S / I^n \to S' / I'^n` induced by {lean}`e`. -/
 @[simp]
 theorem evalₐ_congrₐ (e : S ≃ₐ[R] S') (he : I.map e = I') (n : ℕ) (x : AdicCompletion I S) :
     evalₐ I' n (congrₐ e he x) = Ideal.quotientMap (I' ^ n) (e : S →+* S')
@@ -331,8 +352,8 @@ theorem evalₐ_congrₐ (e : S ≃ₐ[R] S') (he : I.map e = I') (n : ℕ) (x :
       (evalₐ I n x) :=
   evalₐ_mapₐ (e : S →ₐ[R] S') (he ▸ Ideal.le_comap_map) n x
 
-/-- Modulo `I ^ n`, the inverse of `congrₐ e he` is the map `S' ⧸ I' ^ n → S ⧸ I ^ n` induced
-by `e.symm`. -/
+/-- Modulo $`I^n`, the inverse of {lean}`congrₐ e he` is the map $`S' / I'^n \to S / I^n` induced
+by {lean}`e.symm`. -/
 theorem evalₐ_congrₐ_symm (e : S ≃ₐ[R] S') (he : I.map e = I') (n : ℕ)
     (x : AdicCompletion I' S') :
     evalₐ I n ((congrₐ e he).symm x) = Ideal.quotientMap (I ^ n) (e.symm : S' →+* S)
@@ -341,13 +362,14 @@ theorem evalₐ_congrₐ_symm (e : S ≃ₐ[R] S') (he : I.map e = I') (n : ℕ)
       (evalₐ I' n x) :=
   evalₐ_mapₐ (e.symm : S' →ₐ[R] S) (he ▸ (Ideal.comap_symm (e : S ≃+* S')).ge) n x
 
-/-- The inverse of `congrₐ e he` extends `e.symm` along the canonical maps into the
+/-- The inverse of {lean}`congrₐ e he` extends {lean}`e.symm` along the canonical maps into the
 completions. -/
 theorem congrₐ_symm_of (e : S ≃ₐ[R] S') (he : I.map e = I') (x : S') :
     (congrₐ e he).symm (of I' S' x) = of I S (e.symm x) :=
   mapₐ_of (e.symm : S' →ₐ[R] S) (he ▸ (Ideal.comap_symm (e : S ≃+* S')).ge) x
 
-/-- If `evalₐ I 1 z = Ideal.Quotient.mk (I ^ 1) x`, then `evalOneₐ I z = Ideal.Quotient.mk I x`. -/
+/-- If {lean}`evalₐ I 1 z = Ideal.Quotient.mk (I ^ 1) x`, then
+{lean}`evalOneₐ I z = Ideal.Quotient.mk I x`. -/
 theorem evalOneₐ_eq_mk_of_evalₐ_one {z : AdicCompletion I S} {x : S}
     (hx : evalₐ I 1 z = Ideal.Quotient.mk (I ^ 1) x) :
     evalOneₐ I z = Ideal.Quotient.mk I x := by
@@ -361,9 +383,10 @@ variable {I : Ideal S} (f : S →ₐ[R] S') {ξ : S} (hI : I = Ideal.span {ξ})
   (hdvd : ∀ (n : ℕ) (x : S), f ξ ^ n ∣ f x → ξ ^ n ∣ x)
 
 include hI hsurj hdvd in
-/-- If `I = Ideal.span {ξ}`, `f : S →ₐ[R] S'` is surjective modulo `f ξ`, and `ξ ^ n`-divisibility
-descends along `f` for every `n`, then `AdicCompletion.mapₐ f` is an `R`-algebra isomorphism
-`AdicCompletion I S ≃ₐ[R] AdicCompletion (Ideal.span {f ξ}) S'`. -/
+/-- If {lean}`I = Ideal.span {ξ}`, {lean}`f : S →ₐ[R] S'` is surjective modulo {lean}`f ξ`, and
+$`\xi^n`-divisibility descends along {lean}`f` for every $`n`, then {lean}`AdicCompletion.mapₐ f` is
+an {lean}`R`-algebra isomorphism
+{lean}`AdicCompletion I S ≃ₐ[R] AdicCompletion (Ideal.span {f ξ}) S'`. -/
 noncomputable def mapEquivOfSpanSingleton :
     AdicCompletion I S ≃ₐ[R] AdicCompletion (Ideal.span {f ξ}) S' :=
   AlgEquiv.ofBijective
@@ -371,13 +394,14 @@ noncomputable def mapEquivOfSpanSingleton :
     (mapₐ_bijective f _ fun n ↦
       Ideal.quotientMap_pow_bijective f.toRingHom hI hsurj n (hdvd n))
 
-/-- `mapEquivOfSpanSingleton` agrees pointwise with `AdicCompletion.mapₐ f`. -/
+/-- {name}`mapEquivOfSpanSingleton` agrees pointwise with {lean}`AdicCompletion.mapₐ f`. -/
 theorem mapEquivOfSpanSingleton_apply (z : AdicCompletion I S) :
     mapEquivOfSpanSingleton f hI hsurj hdvd z =
       mapₐ f (hI ▸ (Ideal.span_singleton_le_iff_mem _).mpr (Ideal.subset_span rfl)) z :=
   AlgEquiv.ofBijective_apply _ _ z
 
-/-- `mapEquivOfSpanSingleton` intertwines `AdicCompletion.evalₐ` with `Ideal.quotientMap`. -/
+/-- {name}`mapEquivOfSpanSingleton` intertwines {name}`AdicCompletion.evalₐ` with
+{name}`Ideal.quotientMap`. -/
 @[simp]
 theorem evalₐ_mapEquivOfSpanSingleton (n : ℕ) (z : AdicCompletion I S) :
     evalₐ (Ideal.span {f ξ}) n (mapEquivOfSpanSingleton f hI hsurj hdvd z) =
@@ -388,19 +412,22 @@ theorem evalₐ_mapEquivOfSpanSingleton (n : ℕ) (z : AdicCompletion I S) :
         (evalₐ I n z) :=
   evalₐ_mapₐ f (hI ▸ (Ideal.span_singleton_le_iff_mem _).mpr (Ideal.subset_span rfl)) n z
 
-/-- `mapEquivOfSpanSingleton` intertwines the canonical maps `AdicCompletion.of` along `f`. -/
+/-- {name}`mapEquivOfSpanSingleton` intertwines the canonical maps {name}`AdicCompletion.of` along
+{lean}`f`. -/
 @[simp]
 theorem mapEquivOfSpanSingleton_of (x : S) :
     mapEquivOfSpanSingleton f hI hsurj hdvd (of I S x) = of (Ideal.span {f ξ}) S' (f x) :=
   mapₐ_of f (hI ▸ (Ideal.span_singleton_le_iff_mem _).mpr (Ideal.subset_span rfl)) x
 
-/-- The inverse of `mapEquivOfSpanSingleton` sends `of _ S' (f x)` back to `of I S x`. -/
+/-- The inverse of {name}`mapEquivOfSpanSingleton` sends
+{lean}`of (Ideal.span {f ξ}) S' (f x)` back to {lean}`of I S x`. -/
 @[simp]
 theorem mapEquivOfSpanSingleton_symm_of (x : S) :
     (mapEquivOfSpanSingleton f hI hsurj hdvd).symm (of (Ideal.span {f ξ}) S' (f x)) = of I S x :=
   (mapEquivOfSpanSingleton f hI hsurj hdvd).injective (by simp)
 
-/-- Compatibility of `mapEquivOfSpanSingleton` with commuting endomorphisms via `mapₐ_comm`. -/
+/-- Compatibility of {name}`mapEquivOfSpanSingleton` with commuting endomorphisms via
+{name}`mapₐ_comm`. -/
 theorem mapEquivOfSpanSingleton_mapₐ (σ : S →ₐ[R] S) (σ' : S' →ₐ[R] S')
     (hcomm : ∀ x, σ' (f x) = f (σ x)) (hσ : I ≤ I.comap σ)
     (hσ' : Ideal.span {f ξ} ≤ (Ideal.span {f ξ}).comap σ') (z : AdicCompletion I S) :
@@ -423,8 +450,8 @@ variable {R S A : Type*} [CommRing R] [CommRing S] [Algebra R S] (I : Ideal S) [
       f m)
 
 include hf in
-/-- A family of algebra maps to the quotients `S ⧸ I ^ (n + 1)`, compatible with the transitions,
-gives a family to the quotients `S ⧸ I ^ n`, compatible as in `IsAdicComplete.liftAlgHom`. -/
+/-- A family of algebra maps to the quotients $`S / I^{n + 1}`, compatible with the transitions,
+gives a family to the quotients $`S / I^n`, compatible as in {name}`IsAdicComplete.liftAlgHom`. -/
 private theorem factorₐ_comp_factorₐ_comp {m n : ℕ} (h : m ≤ n) :
     (Ideal.Quotient.factorₐ R (Ideal.pow_le_pow_right (I := I) h)).comp
         ((Ideal.Quotient.factorₐ R (Ideal.pow_le_pow_right n.le_succ)).comp (f n)) =
@@ -434,14 +461,14 @@ private theorem factorₐ_comp_factorₐ_comp {m n : ℕ} (h : m ≤ n) :
 
 variable [IsAdicComplete I S]
 
-/-- The algebra map to an `I`-adically complete ring assembled from compatible algebra maps to its
-quotients `S ⧸ I ^ (n + 1)`. This is Mathlib's `IsAdicComplete.liftAlgHom`, reindexed so that the
-family starts at `S ⧸ I`. -/
+/-- The algebra map to an {lean}`I`-adically complete ring assembled from compatible algebra maps to
+its quotients $`S / I^{n + 1}`. This is Mathlib's {name}`IsAdicComplete.liftAlgHom`, reindexed so
+that the family starts at $`S / I`. -/
 noncomputable def liftAlgHomSucc : A →ₐ[R] S :=
   liftAlgHom I (fun n ↦ (Ideal.Quotient.factorₐ R (Ideal.pow_le_pow_right n.le_succ)).comp (f n))
     (factorₐ_comp_factorₐ_comp I f hf)
 
-/-- Modulo `I ^ (n + 1)`, the map `liftAlgHomSucc I f hf` is `f n`. -/
+/-- Modulo $`I^{n + 1}`, the map {lean}`liftAlgHomSucc I f hf` is {lean}`f n`. -/
 @[simp]
 theorem mk_liftAlgHomSucc (n : ℕ) (x : A) :
     Ideal.Quotient.mk (I ^ (n + 1)) (liftAlgHomSucc I f hf x) = f n x := by

@@ -10,50 +10,55 @@ public import TauCeti.RingTheory.Almost.Finiteness.Basic
 
 import Mathlib.RingTheory.Finiteness.Projective
 import TauCeti.LinearAlgebra.Contraction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Almost finite projective modules
 
-Let `(V, m)` be a basic setup. A `V`-module `N` is *almost finite projective* if for every
-`ε ∈ m` multiplication by `ε` on `N` factors through a finite free module: there are linear maps
-`u : N → Vⁿ` and `v : Vⁿ → N` with `v ∘ u = ε • id`, where `n` may depend on `ε`. This is the
-honest-module form of Gabber–Ramero's `ε`-factorisation criterion for almost projective, almost
-finitely generated almost modules (Lemma 2.4.15). Classically, for
-`ε = 1`, it says that `N` is a direct summand of some `Vⁿ`, that is, finite projective.
+Let $`(V, m)` be a basic setup. A $`V`-module $`N` is _almost finite projective_ if for every
+$`\varepsilon \in m` multiplication by $`\varepsilon` on $`N` factors through a finite free module:
+there are linear maps $`u : N \to V^n` and $`v : V^n \to N` with
+$`v \circ u = \varepsilon \cdot id`, where $`n` may depend on $`\varepsilon`. This is the
+honest-module form of Gabber–Ramero's $`\varepsilon`-factorisation criterion for almost projective,
+almost finitely generated almost modules (Lemma 2.4.15). Classically, for $`\varepsilon = 1`, it
+says that $`N` is a direct summand of some $`V^n`, that is, finite projective.
 
-Since the maps `N → N` that factor through a finite free module are exactly the range of
-`dualTensorHom` (`mem_range_dualTensorHom_iff`), the scalars `ε` for which `ε • id` factors form
-an ideal of `V`, and the condition is checked on products. Together with the almost inverses of
-almost isomorphisms (`TauCeti.Almost.BasicSetup.IsAlmostIso.exists_comp_eq_smul_id`), this shows
-that the condition only depends on the almost module `N^a`: it is invariant under almost
-isomorphisms. In particular the ideal `m` itself is almost finite projective in every setup,
-though it need not be finitely generated.
+Since the maps $`N \to N` that factor through a finite free module are exactly the range of
+{name}`dualTensorHom` ({name}`mem_range_dualTensorHom_iff`), the scalars $`\varepsilon` for which
+$`\varepsilon \cdot id` factors form an ideal of $`V`, and the condition is checked on products.
+Together with the almost inverses of almost isomorphisms
+({name}`TauCeti.Almost.BasicSetup.IsAlmostIso.exists_comp_eq_smul_id`), this shows that the
+condition only depends on the almost module $`N^a`: it is invariant under almost isomorphisms. In
+particular the ideal $`m` itself is almost finite projective in every setup, though it need not be
+finitely generated.
 
 ## Main definitions
 
-* `TauCeti.Almost.BasicSetup.IsAlmostFiniteProjective`: for every `ε ∈ m`, `ε • id` factors
-  through a finite free module.
+* {forward}`TauCeti.Almost.BasicSetup.IsAlmostFiniteProjective`: for every $`\varepsilon \in m`,
+  $`\varepsilon \cdot id` factors through a finite free module.
 
 ## Main results
 
-* `TauCeti.Almost.BasicSetup.isAlmostFiniteProjective_iff_smul_id_mem_range`: the definition in
-  terms of the range of `dualTensorHom`.
-* `TauCeti.Almost.BasicSetup.IsAlmostFiniteProjective.almostFG`: almost finite projective modules
-  are almost finitely generated.
-* `TauCeti.Almost.BasicSetup.isAlmostFiniteProjective_of_finite_of_projective`: finite projective
-  modules are almost finite projective for every setup;
-  `TauCeti.Almost.BasicSetup.isAlmostFiniteProjective_classical_iff`: for the classical setup the
-  converse holds.
-* `TauCeti.Almost.BasicSetup.IsAlmostZero.isAlmostFiniteProjective`: almost zero modules are almost
-  finite projective.
-* `TauCeti.Almost.BasicSetup.IsAlmostIso.isAlmostFiniteProjective_iff`: almost finite projectivity
-  is invariant under almost isomorphisms.
+* {forward}`TauCeti.Almost.BasicSetup.isAlmostFiniteProjective_iff_smul_id_mem_range`: the
+  definition in terms of the range of {name}`dualTensorHom`.
+* {forward}`TauCeti.Almost.BasicSetup.IsAlmostFiniteProjective.almostFG`: almost finite projective
+  modules are almost finitely generated.
+* {forward}`TauCeti.Almost.BasicSetup.isAlmostFiniteProjective_of_finite_of_projective`: finite
+  projective modules are almost finite projective for every setup;
+  {forward}`TauCeti.Almost.BasicSetup.isAlmostFiniteProjective_classical_iff`: for the classical
+  setup the converse holds.
+* {forward}`TauCeti.Almost.BasicSetup.IsAlmostZero.isAlmostFiniteProjective`: almost zero modules
+  are almost finite projective.
+* {forward}`TauCeti.Almost.BasicSetup.IsAlmostIso.isAlmostFiniteProjective_iff`: almost finite
+  projectivity is invariant under almost isomorphisms.
 
 ## References
 
-* O. Gabber, L. Ramero, *Almost ring theory*, Lecture Notes in Mathematics 1800, §2.4:
+* O. Gabber, L. Ramero, _Almost ring theory_, Lecture Notes in Mathematics 1800, §2.4:
   Definition 2.4.4 and Lemma 2.4.15.
-* P. Scholze, *Perfectoid spaces*, Publ. Math. IHÉS 116 (2012), §4, Definition/Proposition 4.7.
+* P. Scholze, _Perfectoid spaces_, Publ. Math. IHÉS 116 (2012), §4, Definition/Proposition 4.7.
 -/
 
 public section
@@ -66,10 +71,11 @@ universe u
 
 variable {V : Type u} [CommRing V] (S : BasicSetup V)
 
-/-- A `V`-module `N` is *almost finite projective* for the basic setup `(V, m)` if for every
-`ε ∈ m` there are linear maps `u : N → Vⁿ` and `v : Vⁿ → N` with `v ∘ u = ε • id`; the integer `n`
-may depend on `ε`. This is the honest-module form of Gabber–Ramero's `ε`-factorisation criterion
-for almost projective, almost finitely generated almost modules (Lemma 2.4.15). -/
+/-- A {lean}`V`-module {lean}`N` is _almost finite projective_ for the basic setup $`(V, m)` if for
+every $`\varepsilon \in m` there are linear maps $`u : N \to V^n` and $`v : V^n \to N` with
+$`v \circ u = \varepsilon \cdot id`; the integer $`n` may depend on $`\varepsilon`. This is the
+honest-module form of Gabber–Ramero's $`\varepsilon`-factorisation criterion for almost projective,
+almost finitely generated almost modules (Lemma 2.4.15). -/
 def IsAlmostFiniteProjective (N : Type*) [AddCommGroup N] [Module V N] : Prop :=
   ∀ ε ∈ S.ideal, ∃ (n : ℕ) (u : N →ₗ[V] Fin n → V) (v : (Fin n → V) →ₗ[V] N),
     v ∘ₗ u = ε • LinearMap.id
@@ -81,8 +87,9 @@ theorem isAlmostFiniteProjective_iff : S.IsAlmostFiniteProjective N ↔
       v ∘ₗ u = ε • LinearMap.id :=
   Iff.rfl
 
-/-- Almost finite projectivity in terms of `dualTensorHom`: for every `ε ∈ m`, the map `ε • id`
-lies in the image of `Dual V N ⊗[V] N → (N →ₗ[V] N)`. -/
+/-- Almost finite projectivity in terms of {name}`dualTensorHom`: for every $`\varepsilon \in m`,
+the map $`\varepsilon \cdot id` lies in the image of
+{lean}`TensorProduct V (Module.Dual V N) N → (N →ₗ[V] N)`. -/
 theorem isAlmostFiniteProjective_iff_smul_id_mem_range : S.IsAlmostFiniteProjective N ↔
     ∀ ε ∈ S.ideal, ε • LinearMap.id ∈ range (dualTensorHom V N N) :=
   forall₂_congr fun _ _ ↦ mem_range_dualTensorHom_iff.symm
@@ -112,7 +119,7 @@ theorem IsAlmostFiniteProjective.almostFG (h : S.IsAlmostFiniteProjective N) : S
 
 variable (S) in
 /-- A finite projective module is almost finite projective for every setup: it is a direct summand
-of some `Vⁿ`. -/
+of some $`V^n`. -/
 theorem isAlmostFiniteProjective_of_finite_of_projective [Module.Finite V N]
     [Module.Projective V N] : S.IsAlmostFiniteProjective N := fun ε _ ↦
   let ⟨n, f, g, _, _, hfg⟩ := Module.Finite.exists_comp_eq_id_of_projective V N
@@ -129,7 +136,8 @@ theorem isAlmostFiniteProjective_classical_iff :
 
 /-! ### Almost zero modules -/
 
-/-- An almost zero module is almost finite projective: every `ε • id` with `ε ∈ m` is zero. -/
+/-- An almost zero module is almost finite projective: every $`\varepsilon \cdot id` with
+$`\varepsilon \in m` is zero. -/
 theorem IsAlmostZero.isAlmostFiniteProjective (h : S.IsAlmostZero N) :
     S.IsAlmostFiniteProjective N := fun ε hε ↦
   ⟨0, 0, 0, LinearMap.ext fun x ↦ by simp [h.smul_eq_zero hε x]⟩
@@ -141,8 +149,8 @@ theorem isAlmostFiniteProjective_zero : (zero V).IsAlmostFiniteProjective N :=
 
 /-! ### Invariance under almost isomorphisms -/
 
-/-- Almost finite projectivity passes from `M` to `N` as soon as, for every `δ ∈ m`, the map
-`δ • id` on `N` factors through `M`. -/
+/-- Almost finite projectivity passes from {lean}`M` to {lean}`N` as soon as, for every
+$`\delta \in m`, the map $`\delta \cdot id` on {lean}`N` factors through {lean}`M`. -/
 theorem IsAlmostFiniteProjective.of_forall_exists_comp_eq_smul_id
     (h : S.IsAlmostFiniteProjective M)
     (hfg : ∀ δ ∈ S.ideal, ∃ (f : M →ₗ[V] N) (g : N →ₗ[V] M), f ∘ₗ g = δ • LinearMap.id) :
@@ -160,7 +168,7 @@ theorem IsAlmostFiniteProjective.of_forall_exists_comp_eq_smul_id
     exact add_mem hx hy
 
 /-- Almost finite projectivity is invariant under almost isomorphisms, so it is a property of the
-almost module `N^a`. -/
+almost module $`N^a`. -/
 theorem IsAlmostIso.isAlmostFiniteProjective_iff {f : M →ₗ[V] N} (hf : S.IsAlmostIso f) :
     S.IsAlmostFiniteProjective M ↔ S.IsAlmostFiniteProjective N :=
   ⟨fun h ↦ h.of_forall_exists_comp_eq_smul_id fun _ hδ ↦

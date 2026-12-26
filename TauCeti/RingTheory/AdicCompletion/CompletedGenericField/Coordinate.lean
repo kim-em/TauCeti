@@ -16,29 +16,33 @@ import TauCeti.RingTheory.Derivation.FormallyEtale
 import TauCeti.RingTheory.Kaehler.FormallyEtale
 import TauCeti.RingTheory.LocalRing.Module
 import TauCeti.RingTheory.TensorProduct.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinate derivations of the completed generic field
 
-Let `S = A_(π)` be the generic local ring of an affine lift and let `E` be its
-completed generic field. Suppose the coefficient ring and the generic local ring of a smooth
-lift have the same uniformizer. If the differential of a coordinate generates the residue
-differentials, the coordinate is formally étale on the generic local ring. The criterion
-`formallyEtale_genericLocalRing_aeval_of_residue` lifts the basis using Nakayama's lemma. Its
-residue hypotheses hold for a separating element of the residue function field.
+Let $`S = A_{\pi}` be the generic local ring of an affine lift and let $`E` be its completed generic
+field. Suppose the coefficient ring and the generic local ring of a smooth lift have the same
+uniformizer. If the differential of a coordinate generates the residue differentials, the coordinate
+is formally étale on the generic local ring. The criterion
+{forward (full := TauCeti.AdicCompletion.formallyEtale_genericLocalRing_aeval_of_residue)}`formallyEtale_genericLocalRing_aeval_of_residue`
+lifts the basis using Nakayama's lemma. Its residue hypotheses hold for a separating element of the
+residue function field.
 
-Polynomial differentiation extends through a formally étale coordinate `x` to `S`, then to the
-ring of integers and to `E`. We construct the resulting operator `d/dx`, show that it is
-the unique continuous derivation sending `x` to one when the uniformizer comes from the coefficient
+Polynomial differentiation extends through a formally étale coordinate $`x` to $`S`, then to the
+ring of integers and to $`E`. We construct the resulting operator $`d/dx`, show that it is
+the unique continuous derivation sending $`x` to one when the uniformizer comes from the coefficient
 ring, and give the change-of-coordinate formula. These derivations are used in generic
 differential equations and their Taylor expansions.
 
-`completedGenericFieldCoordinateDerivation_algebraMap_genericLocalRing` computes the completed
-derivation on the image of the generic local ring.
+{forward (full := TauCeti.AdicCompletion.completedGenericFieldCoordinateDerivation_algebraMap_genericLocalRing)}`completedGenericFieldCoordinateDerivation_algebraMap_genericLocalRing`
+computes the completed derivation on the image of the generic local ring.
 
 ## References
 
-* [N. Tsuzuki, *Minimal slope conjecture of F-isocrystals*](https://arxiv.org/abs/1910.03871v3),
+* [N. Tsuzuki, _Minimal slope conjecture of F-isocrystals_](https://arxiv.org/abs/1910.03871v3),
   §§3.1 and 3.3.
 -/
 
@@ -132,7 +136,7 @@ private noncomputable def coordinateDerivationWithValue (x : L)
   rw [← hX, Derivation.extendOfFormallyEtale_algebraMap, mkDerivation_X]
 
 /-- The extension of polynomial differentiation to the generic local ring for the coordinate
-`x`. -/
+{lean}`x`. -/
 noncomputable def genericLocalRingCoordinateDerivation (x : L)
     (hx : (aeval (R := R) x).toRingHom.FormallyEtale) : Derivation R L L :=
   (coordinateDerivationWithValue π x hx).val
@@ -149,8 +153,8 @@ variable [IsNoetherianRing A] (hπ : π ∈ nonZeroDivisors A)
 local notation "E" => completedGenericField π hπ
 local notation "C" => completedGenericIntegers π
 
-/-- The coordinate derivation `d/dx` of the completed generic field. The local coordinate
-`x` makes the generic local ring formally étale over `R[X]` via `X ↦ x`. -/
+/-- The coordinate derivation $`d/dx` of the completed generic field. The local coordinate
+{lean}`x` makes the generic local ring formally étale over $`R[X]` via $`X \mapsto x`. -/
 noncomputable def completedGenericFieldCoordinateDerivation (x : L)
     (hx : (aeval (R := R) x).toRingHom.FormallyEtale) : Derivation R E E :=
   completedGenericFieldDerivation π hπ (genericLocalRingCoordinateDerivation π x hx)
@@ -196,8 +200,8 @@ theorem continuous_completedGenericFieldCoordinateDerivation (x : L)
     (completedGenericField_derivation_uniformizer_eq_zero π hπ ϖ hϖ _)
     (fun _ ↦ valuation_completedGenericFieldCoordinateDerivation_le_one π hπ x hx)
 
-/-- Two derivations preserving the valuation ring agree if they agree at a coordinate `x` for
-which the generic local ring is formally unramified over `R[X]` via `X ↦ x`. -/
+/-- Two derivations preserving the valuation ring agree if they agree at a coordinate {lean}`x` for
+which the generic local ring is formally unramified over $`R[X]` via $`X \mapsto x`. -/
 theorem completedGenericField_derivation_ext_of_coordinate (x : L)
     (hx : (aeval (R := R) x).toRingHom.FormallyUnramified) {D₁ D₂ : Derivation R E E}
     (hD₁ : ∀ a, Valued.v a ≤ 1 → Valued.v (D₁ a) ≤ 1)
@@ -219,9 +223,9 @@ theorem completedGenericField_derivation_ext_of_coordinate (x : L)
   simpa only [Derivation.compAlgebraMap_apply, ← IsScalarTower.algebraMap_apply] using
     DFunLike.congr_fun hloc (algebraMap A L a)
 
-/-- In an étale coordinate `x`, every derivation preserving the valuation ring equals its value
-on `x` times `d/dx`. In particular, applying this to `d/dy` gives the chain rule between
-two coordinates. -/
+/-- In an étale coordinate {lean}`x`, every derivation preserving the valuation ring equals its
+value on {lean}`x` times $`d/dx`. In particular, applying this to $`d/dy` gives the chain rule
+between two coordinates. -/
 theorem completedGenericField_derivation_eq_smul_coordinateDerivation (x : L)
     (hx : (aeval (R := R) x).toRingHom.FormallyEtale) (D : Derivation R E E)
     (hD : ∀ a, Valued.v a ≤ 1 → Valued.v (D a) ≤ 1) :
@@ -249,8 +253,8 @@ theorem eq_completedGenericFieldCoordinateDerivation (x : L)
 
 open scoped WithZero in
 /-- If the uniformizer comes from the coefficient ring, every continuous derivation is determined
-by its value on the coordinate. In particular `d/dx` is the unique continuous derivation with
-value one at `x`. -/
+by its value on the coordinate. In particular $`d/dx` is the unique continuous derivation with
+value one at {lean}`x`. -/
 theorem completedGenericField_derivation_eq_smul_coordinateDerivation_of_continuous (x : L)
     (hx : (aeval (R := R) x).toRingHom.FormallyEtale) (ϖ : R)
     (hϖ : algebraMap R A ϖ = π) (D : Derivation R E E) (hD : Continuous D) :
@@ -281,8 +285,8 @@ theorem completedGenericField_derivation_eq_smul_coordinateDerivation_of_continu
   simp only [smul_apply, smul_eq_mul, ← smul_smul] at hscaled
   exact smul_right_injective _ htn hscaled
 
-/-- The derivation in coordinate `x` is the derivation in coordinate `y` multiplied by
-the inverse of `dx/dy`. -/
+/-- The derivation in coordinate {lean}`x` is the derivation in coordinate {lean}`y` multiplied by
+the inverse of $`dx/dy`. -/
 theorem completedGenericFieldCoordinateDerivation_eq_inv_smul (x y : L)
     (hx : (aeval (R := R) x).toRingHom.FormallyEtale)
     (hy : (aeval (R := R) y).toRingHom.FormallyEtale) :

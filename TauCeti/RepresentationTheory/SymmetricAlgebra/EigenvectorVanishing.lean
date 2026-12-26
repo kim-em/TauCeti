@@ -7,31 +7,34 @@ module
 
 public import TauCeti.RepresentationTheory.SymmetricAlgebra.OrbitSeparation
 import TauCeti.LinearAlgebra.End.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homogeneous invariants vanish at scaled eigenvectors
 
-Let a group `G` act linearly on a module `V` over a commutative ring `K` through a representation
-`ρ`, and so on the polynomial functions `Sym(V*)` through the contragredient representation
-`ρ.dual`. A homogeneous polynomial function `p` of degree `d` that is fixed by an element `g`
-vanishes at every eigenvector `v` of `g` with eigenvalue `a` such that `a ^ d - 1` is not a zero
-divisor. The reason is that the value of `p` at `g v = a v` equals its value at `v`, and it is also
-`a ^ d` times its value at `v`.
+Let a group $`G` act linearly on a module $`V` over a commutative ring $`K` through a representation
+$`\rho`, and so on the polynomial functions $`\operatorname{Sym}(V^*)` through the contragredient
+representation the dual of $`\rho`. A homogeneous polynomial function $`p` of degree $`d` that is
+fixed by an element $`g` vanishes at every eigenvector $`v` of $`g` with eigenvalue $`a` such that
+$`a^d - 1` is not a zero divisor. The reason is that the value of $`p` at $`g(v) = a v` equals its
+value at $`v`, and it is also $`a^d` times its value at $`v`.
 
-If only a power `g ^ n` fixes `p`, the same holds when `a ^ (n * d) - 1` is not a zero divisor,
-since `v` is an eigenvector of `g ^ n` with eigenvalue `a ^ n`.
+If only a power $`g^n` fixes $`p`, the same holds when $`a^{n \cdot d} - 1` is not a zero divisor,
+since $`v` is an eigenvector of $`g^n` with eigenvalue $`a^n`.
 
 ## Main results
 
-* `Representation.lift_eval_eq_zero_of_apply_eq_smul`: a homogeneous polynomial function of degree
-  `d` fixed by `g` vanishes at an eigenvector of `g` with eigenvalue `a` when `a ^ d - 1` is not a
-  zero divisor.
-* `Representation.lift_eval_eq_zero_of_pow_fixed`: the same when only `g ^ n` fixes the polynomial
-  function and `a ^ (n * d) - 1` is not a zero divisor.
+* {forward}`Representation.lift_eval_eq_zero_of_apply_eq_smul`: a homogeneous polynomial function of
+  degree $`d` fixed by $`g` vanishes at an eigenvector of $`g` with eigenvalue $`a` when $`a^d - 1`
+  is not a zero divisor.
+* {forward}`Representation.lift_eval_eq_zero_of_pow_fixed`: the same when only $`g^n` fixes the
+  polynomial function and $`a^{n \cdot d} - 1` is not a zero divisor.
 
 ## References
 
-* L. Fargues and P. Scholze, *Geometrization of the local Langlands correspondence*,
+* L. Fargues and P. Scholze, _Geometrization of the local Langlands correspondence_,
   arXiv:2102.13459 (2021), proof of Proposition VIII.2.11.
 -/
 
@@ -44,10 +47,11 @@ namespace Representation
 variable {K G V : Type*} [CommRing K] [Group G] [AddCommMonoid V] [Module K V]
 variable (ρ : Representation K G V)
 
-/-- **Homogeneous invariants vanish at a scaled eigenvector.** Let `p` be a homogeneous
-polynomial function of degree `d` on `V` that is fixed by `g`. If `g` sends `v` to `a • v` with
-`a ^ d - 1` not a zero divisor, then `p` vanishes at `v`. The eigenvector equation is needed: for
-`g = 1` on `V = ℚ`, the coordinate function is fixed and does not vanish at `1`, also if `a = 2`. -/
+/-- *Homogeneous invariants vanish at a scaled eigenvector.* Let {lean}`p` be a homogeneous
+polynomial function of degree {lean}`d` on {lean}`V` that is fixed by {lean}`g`. If {lean}`g` sends
+{lean}`v` to $`a \cdot v` with $`a^d - 1` not a zero divisor, then {lean}`p` vanishes at {lean}`v`.
+The eigenvector equation is needed: for $`g = 1` on $`V = \mathbb{Q}`, the coordinate function is
+fixed and does not vanish at $`1`, also if $`a = 2`. -/
 theorem lift_eval_eq_zero_of_apply_eq_smul {p : SymmetricAlgebra K (Module.Dual K V)} {g : G}
     (hg : ρ.dual.symmetricAlgebra g p = p) {v : V} {a : K} (hv : ρ g v = a • v) {d : ℕ}
     (hp : p ∈ homogeneousSubmodule K (Module.Dual K V) d)
@@ -60,9 +64,10 @@ theorem lift_eval_eq_zero_of_apply_eq_smul {p : SymmetricAlgebra K (Module.Dual 
     linear_combination h
   exact (mul_left_mem_nonZeroDivisors_eq_zero_iff ha).1 h'
 
-/-- **Homogeneous invariants vanish at an eigenvector of a root of a fixing element.** Let `p` be a
-homogeneous polynomial function of degree `d` on `V` that is fixed by `g ^ n`. If `g` sends `v` to
-`a • v` with `a ^ (n * d) - 1` not a zero divisor, then `p` vanishes at `v`. -/
+/-- *Homogeneous invariants vanish at an eigenvector of a root of a fixing element.* Let {lean}`p`
+be a homogeneous polynomial function of degree {lean}`d` on {lean}`V` that is fixed by $`g^n`. If
+{lean}`g` sends {lean}`v` to $`a \cdot v` with $`a^{n \cdot d} - 1` not a zero divisor, then
+{lean}`p` vanishes at {lean}`v`. -/
 theorem lift_eval_eq_zero_of_pow_fixed {p : SymmetricAlgebra K (Module.Dual K V)} {g : G} {n : ℕ}
     (hg : ρ.dual.symmetricAlgebra (g ^ n) p = p) {v : V} {a : K} (hv : ρ g v = a • v) {d : ℕ}
     (hp : p ∈ homogeneousSubmodule K (Module.Dual K V) d)

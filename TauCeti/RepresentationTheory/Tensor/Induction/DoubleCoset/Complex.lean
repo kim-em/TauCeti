@@ -8,6 +8,9 @@ module
 public import TauCeti.RepresentationTheory.Tensor.Induction.DoubleCoset.Discrete
 public import TauCeti.RepresentationTheory.Tensor.Induction.DoubleCoset.Differential
 public import TauCeti.RepresentationTheory.Tensor.Induction.Resolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Mackey decomposition of the tensor-induced resolution
@@ -18,22 +21,23 @@ factors and its comparison with the restricted tensor-induced total coinduced re
 The grading sums degrees first within each orbit and then over the double cosets. Its
 differential is the corresponding iterated slot sum.
 
-The orbit factors are restrictions along `mackeyToH` of the original coinduced resolution,
-not the coinduced resolutions of the conjugated coefficient modules. This comparison feeds the
-double-coset formula for the Evens norm. Its augmentation applies the original augmentation in
-every factor, as recorded by `smoothTensorInducedMackeyIso_resolutionAugmentation`.
-For a `U`-invariant degree-`n` cocycle, the tensor of its orbitwise diagonals has degree
-`[G : U] * n`, is `V`-invariant, and has zero differential. The three computation rules are
-`Subgroup.tprod_diagonal_mem_smoothTensorInducedMackeyResolutionPiece`,
-`Subgroup.smoothTensorInducedMackeyModule_ρ_tprod_diagonal`, and
-`Subgroup.smoothTensorInducedMackeyResolutionDifferential_tprod_diagonal_eq_zero`.
-They use algebraic regrouping and the ambient degree rule, the invariant diagonal, and
-the iterated slot-sum formula, respectively.
+The orbit factors are restrictions along {name (full := TauCeti.mackeyToH)}`mackeyToH` of the
+original coinduced resolution, not the coinduced resolutions of the conjugated coefficient modules.
+This comparison feeds the double-coset formula for the Evens norm. Its augmentation applies the
+original augmentation in every factor, as recorded by
+{forward (full := TauCeti.smoothTensorInducedMackeyIso_resolutionAugmentation)}`smoothTensorInducedMackeyIso_resolutionAugmentation`.
+For a $`U`-invariant degree-$`n` cocycle, the tensor of its orbitwise diagonals has degree
+$`[G : U] \cdot n`, is $`V`-invariant, and has zero differential. The three computation rules are
+{forward}`Subgroup.tprod_diagonal_mem_smoothTensorInducedMackeyResolutionPiece`,
+{name}`Subgroup.smoothTensorInducedMackeyModule_ρ_tprod_diagonal`, and
+{forward}`Subgroup.smoothTensorInducedMackeyResolutionDifferential_tprod_diagonal_eq_zero`. They use
+algebraic regrouping and the ambient degree rule, the invariant diagonal, and the iterated slot-sum
+formula, respectively.
 
 ## References
 
-* L. Evens, *A generalization of the transfer map in the cohomology of groups*, Trans. Amer.
-  Math. Soc. **108** (1963), §6, Proposition 2.
+* L. Evens, _A generalization of the transfer map in the cohomology of groups_, Trans. Amer.
+  Math. Soc. *108* (1963), §6, Proposition 2.
 -/
 
 public section
@@ -122,8 +126,8 @@ variable [Fintype (G ⧸ U)]
 Mackey isomorphism, then identify it with the iterated slot sum by the algebraic chain identity.
 This avoids constructing a second equivariance proof for the same slot operator. -/
 
-/-- The differential on the orbitwise tensor product, transported along the Mackey comparison.
-Its iterated slot-sum formula is `smoothTensorInducedMackeyResolutionDifferential_apply`. -/
+/-- The differential on the orbitwise tensor product, transported along the Mackey comparison. Its
+iterated slot-sum formula is {forward}`smoothTensorInducedMackeyResolutionDifferential_apply`. -/
 noncomputable def smoothTensorInducedMackeyResolutionDifferential :
     smoothTensorInducedMackeyResolutionModule U V hU r t A ⟶
       smoothTensorInducedMackeyResolutionModule U V hU r t A :=
@@ -306,7 +310,7 @@ theorem isHomogeneous_smoothTensorInducedMackeyResolutionDifferential :
 /-- The cochain complex on the orbitwise tensor product of restrictions of the original total
 resolution. Its grading and differential are the iterated total grading and iterated slot sum.
 The body is exposed so that each degree has its native subtype carrier, as for
-`TopRep.gradedCochainComplex`. -/
+{name}`TopRep.gradedCochainComplex`. -/
 @[expose] noncomputable def smoothTensorInducedMackeyResolution (hA : ∀ a : A.obj.V, a + a = 0) :
     CochainComplex (TopRep.{max u v w} R V) ℕ :=
   (smoothTensorInducedMackeyResolutionModule U V hU r t A).obj.gradedCochainComplex
@@ -423,8 +427,8 @@ variable [Fintype (DoubleCoset.Quotient (V : Set G) (U : Set G))]
   [∀ D, Fintype (V ⧸ (mackeySubgroup (r D) U V).subgroupOf V)] [Fintype (G ⧸ U)]
 
 include hr in
-/-- The tensor over all double cosets of the orbitwise diagonals of a degree-`n` vector has
-total degree `[G : U] * n`. -/
+/-- The tensor over all double cosets of the orbitwise diagonals of a degree-{lean}`n` vector has
+total degree $`[G : U] \cdot n`. -/
 theorem _root_.Subgroup.tprod_diagonal_mem_smoothTensorInducedMackeyResolutionPiece {n : ℕ}
     {z : A.obj.gradedResolutionModule} (hz : z ∈ A.obj.gradedResolutionPiece n) :
     (PiTensorProduct.tprod R (fun D ↦ PiTensorProduct.tprod R

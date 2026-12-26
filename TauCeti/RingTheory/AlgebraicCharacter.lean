@@ -13,67 +13,73 @@ public import Mathlib.Algebra.Group.Hom.Instances
 public import TauCeti.RingTheory.Norm.Units
 import TauCeti.Algebra.BigOperators.ZPow
 import TauCeti.RingTheory.Norm.Embeddings
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Algebraic characters of the units of an algebra
 
-Let `K` and `E` be algebras over a commutative semiring `F`, with finitely many `F`-algebra maps
-`σ : K → E`; typically `K` is a finite extension of `F = ℚ_p` and `E` is a coefficient field
-containing the images of all embeddings of `K`. Each embedding `σ` restricts to a character
-`x_σ : Kˣ → Eˣ`, and an integer exponent `k_σ` for every embedding gives the **algebraic
-character**
+Let $`K` and $`E` be algebras over a commutative semiring $`F`, with finitely many $`F`-algebra maps
+$`\sigma : K \to E`; typically $`K` is a finite extension of $`F = \mathbb{Q}_p` and $`E` is a
+coefficient field containing the images of all embeddings of $`K`. Each embedding $`\sigma`
+restricts to a character $`x_{\sigma} : K^x \to E^x`, and an integer exponent $`k_{\sigma}` for
+every embedding gives the *algebraic character*
 
-```text
+```
 x ↦ ∏_σ σ(x) ^ k_σ        (`TauCeti.algebraicCharacter F K E k`).
 ```
 
-These are the characters of `Kˣ` coming from algebraic characters of the torus `Res_{K/F} 𝔾_m`
-over `E`. They are the exceptional characters of the cohomology of rank-one `(φ, Γ)`-modules, and
-the genericity and regularity conditions on parameters of trianguline representations are
-stated by excluding ratios of this form.
+These are the characters of $`K^x` coming from algebraic characters of the torus
+$`\operatorname{Res}_{K/F} \mathbb{G}_m` over $`E`. They are the exceptional characters of the
+cohomology of rank-one $`(\varphi, \Gamma)`-modules, and the genericity and regularity conditions on
+parameters of trianguline representations are stated by excluding ratios of this form.
 
-The assignment `k ↦ ∏_σ x_σ ^ k_σ` turns sums of exponents into products of characters, so the
-algebraic characters form a subgroup `TauCeti.algebraicCharacters F K E` of the group of
-homomorphisms `Kˣ →* Eˣ`. When `K = F` the only embedding is the structure map, and the algebraic
-characters are its integer powers (`TauCeti.mem_algebraicCharacters_self_iff`).
+The assignment $`k \mapsto \prod_{\sigma} x_{\sigma}^{k_{\sigma}}` turns sums of exponents into
+products of characters, so the algebraic characters form a subgroup
+{forward}`TauCeti.algebraicCharacters` of $`F`, $`K`, $`E` of the group of homomorphisms
+$`K^\times \to E^\times`. When $`K = F` the only embedding is the structure map, and the
+algebraic characters are its integer powers ({forward}`TauCeti.mem_algebraicCharacters_self_iff`).
 
-For a number field `K`, the case `F = ℚ`, `E = ℂ` gives the characters built from the complex
-embeddings of `K`, `TauCeti.GlobalNumberFields.AlgebraicInfinityType.embeddingCharacter`.
+For a number field $`K`, the case $`F = \mathbb{Q}`, $`E = \mathbb{C}` gives the characters built
+from the complex embeddings of $`K`,
+{name (scope := "TauCeti.NumberTheory.NumberField.Global.InfinityType.Basic")}`TauCeti.GlobalNumberFields.AlgebraicInfinityType.embeddingCharacter`.
 
 ## Main definitions
 
-* `TauCeti.algebraicCharacter F K E k`: the character `x ↦ ∏_σ σ(x) ^ k_σ` of `Kˣ`.
-* `TauCeti.algebraicCharacters F K E`: the subgroup of algebraic characters.
+* {forward}`TauCeti.algebraicCharacter` of $`F`, $`K`, $`E` and $`k`: the character
+  $`x \mapsto \prod_{\sigma} \sigma(x)^k_{\sigma}` of $`K^x`.
+* {forward}`TauCeti.algebraicCharacters` of $`F`, $`K`, $`E`: the subgroup of algebraic characters.
 
 ## Main results
 
-* `TauCeti.algebraicCharacter_eq_prod`: the algebraic character is the product of the characters
-  `x_σ ^ k_σ`.
-* `TauCeti.algebraicCharacter_add`, `TauCeti.algebraicCharacter_neg`: exponents add under
-  products of characters and negate under inverses.
-* `TauCeti.algebraicCharacter_single`: the exponent supported at `σ` with value `m` gives
-  `x_σ ^ m`.
-* `TauCeti.coe_algebraicCharacter_apply`: with values in a semifield the character is the monomial
-  `∏_σ σ(x) ^ k_σ`.
-* `TauCeti.coe_algebraicCharacter_apply_of_coe_eq_algebraMap`: at a unit coming from `F` it is the
-  power `a ↦ a ^ ∑_σ k_σ`.
-* `TauCeti.algebraicCharacter_self`, `TauCeti.mem_algebraicCharacters_self_iff`: the algebraic
-  characters of `Fˣ` are the integer powers of the structure map.
-* `TauCeti.algebraicCharacter_one`: when `E` receives `[K : F]` embeddings of a finite extension
-  `K / F`, the exponent `1` at every embedding gives the norm `N_{K/F}`.
+* {forward}`TauCeti.algebraicCharacter_eq_prod`: the algebraic character is the product of the
+  characters $`x_{\sigma}^{k_{\sigma}}`.
+* {forward}`TauCeti.algebraicCharacter_add`, {forward}`TauCeti.algebraicCharacter_neg`: exponents
+  add under products of characters and negate under inverses.
+* {forward}`TauCeti.algebraicCharacter_single`: the exponent supported at $`\sigma` with value $`m`
+  gives $`x_{\sigma}^m`.
+* {forward}`TauCeti.coe_algebraicCharacter_apply`: with values in a semifield the character is the
+  monomial $`\prod_{\sigma} \sigma(x)^k_{\sigma}`.
+* {forward}`TauCeti.coe_algebraicCharacter_apply_of_coe_eq_algebraMap`: at a unit coming from $`F`
+  it is the power $`a \mapsto a^{\sum_{\sigma} k_{\sigma}}`.
+* {forward}`TauCeti.algebraicCharacter_self`, {forward}`TauCeti.mem_algebraicCharacters_self_iff`:
+  the algebraic characters of $`F^x` are the integer powers of the structure map.
+* {forward}`TauCeti.algebraicCharacter_one`: when $`E` receives $`[K : F]` embeddings of a finite
+  extension $`K / F`, the exponent $`1` at every embedding gives the norm $`N_{K/F}`.
 
 ## Implementation notes
 
-Division of characters `Kˣ →* Eˣ` elaborates through the pointwise division `MonoidHom.instDiv`,
-which does not unify at instance transparency with the division of the group structure
-`MonoidHom.instCommGroup`. So `rw` and `simp` cannot use generic group lemmas about `/`, such as
-`div_eq_mul_inv`, on these characters; such lemmas are applied explicitly, with their arguments,
-instead.
+Division of characters $`K^\times \to E^\times` elaborates through the pointwise division
+{name}`MonoidHom.instDiv`, which does not unify at instance transparency with the division of the
+group structure {name}`MonoidHom.instCommGroup`. So {tactic}`rw` and {tactic}`simp` cannot use
+generic group lemmas about {kw (of := «term_/_»)}`/`, such as {name}`div_eq_mul_inv`, on these
+characters; such lemmas are applied explicitly, with their arguments, instead.
 
 ## References
 
 * K. S. Kedlaya, J. Pottharst and L. Xiao, *Cohomology of arithmetic families of
-  `(φ, Γ)`-modules*, J. Amer. Math. Soc. 27 (2014), Notation 6.2.7.
+  $`(\varphi, \Gamma)`-modules*, J. Amer. Math. Soc. 27 (2014), Notation 6.2.7.
 * C. Breuil, E. Hellmann and B. Schraen, *A local model for the trianguline variety and
   applications*, Publ. Math. IHÉS 130 (2019), Notation, p. 308.
 -/
@@ -89,19 +95,22 @@ section Semiring
 variable (F K E : Type*) [CommSemiring F] [Semiring K] [CommSemiring E] [Algebra F K] [Algebra F E]
   [Fintype (K →ₐ[F] E)]
 
-/-- The **algebraic character** `x ↦ ∏_σ σ(x) ^ k_σ` of `Kˣ` with integer exponents `k_σ`, one
-for each `F`-algebra map `σ : K → E`. -/
+/-- The *algebraic character* $`x \mapsto \prod_{\sigma} \sigma(x)^k_{\sigma}` of $`K^x` with
+integer exponents $`k_{\sigma}`, one for each {lean}`F`-algebra map $`\sigma : K \to E`. -/
 def algebraicCharacter (k : (K →ₐ[F] E) → ℤ) : Kˣ →* Eˣ :=
   ∏ σ : K →ₐ[F] E, Units.map (σ : K →* E) ^ k σ
 
 variable {F K E}
 
-/-- The algebraic character with exponents `k` is the product of the characters `x_σ ^ k_σ`. -/
+/-- The algebraic character with exponents {lean}`k` is the product of the characters
+$`x_{\sigma}^{k_{\sigma}}`.
+-/
 theorem algebraicCharacter_eq_prod (k : (K →ₐ[F] E) → ℤ) :
     algebraicCharacter F K E k = ∏ σ : K →ₐ[F] E, Units.map (σ : K →* E) ^ k σ := by
   rw [algebraicCharacter]
 
-/-- The algebraic character with exponents `k` sends `x` to `∏_σ σ(x) ^ k_σ`, computed in `Eˣ`. -/
+/-- The algebraic character with exponents {lean}`k` sends {lean}`x` to
+$`\prod_{\sigma} \sigma(x)^k_{\sigma}`, computed in $`E^x`. -/
 theorem algebraicCharacter_apply (k : (K →ₐ[F] E) → ℤ) (x : Kˣ) :
     algebraicCharacter F K E k x = ∏ σ : K →ₐ[F] E, Units.map (σ : K →* E) x ^ k σ := by
   simp only [algebraicCharacter, MonoidHom.finsetProd_apply, MonoidHom.zpow_apply]
@@ -127,8 +136,8 @@ theorem algebraicCharacter_neg (k : (K →ₐ[F] E) → ℤ) :
   ext x
   simp [algebraicCharacter_apply, zpow_neg, Finset.prod_inv_distrib]
 
-/-- An automorphism `σ` of `E` carries the algebraic character with exponents `k` to the one with
-exponents `τ ↦ k (σ⁻¹ ∘ τ)`. -/
+/-- An automorphism {lean}`σ` of {lean}`E` carries the algebraic character with exponents {lean}`k`
+to the one with exponents $`\tau \mapsto k (\sigma^{-1} \circ \tau)`. -/
 @[simp]
 theorem unitsMap_comp_algebraicCharacter (k : (K →ₐ[F] E) → ℤ) (σ : E ≃ₐ[F] E) :
     (Units.map (σ : E →* E)).comp (algebraicCharacter F K E k) =
@@ -151,7 +160,7 @@ theorem algebraicCharacter_sub (k l : (K →ₐ[F] E) → ℤ) :
   -- `rw [div_eq_mul_inv]` does not fire on `Kˣ →* Eˣ`; see the implementation notes.
   exact (div_eq_mul_inv (algebraicCharacter F K E k) (algebraicCharacter F K E l)).symm
 
-/-- The exponent `m` at the single embedding `σ` gives the character `x_σ ^ m`. -/
+/-- The exponent {lean}`m` at the single embedding {lean}`σ` gives the character $`x_{\sigma}^m`. -/
 @[simp]
 theorem algebraicCharacter_single [DecidableEq (K →ₐ[F] E)] (σ : K →ₐ[F] E) (m : ℤ) :
     algebraicCharacter F K E (Pi.single σ m) = Units.map (σ : K →* E) ^ m := by
@@ -160,9 +169,9 @@ theorem algebraicCharacter_single [DecidableEq (K →ₐ[F] E)] (σ : K →ₐ[F
     rw [Pi.single_eq_of_ne hτ, zpow_zero]) (by simp), Pi.single_eq_same, MonoidHom.zpow_apply]
 
 variable (F K E) in
-/-- The **algebraic characters** of `Kˣ` with values in `Eˣ`: the characters
-`x ↦ ∏_σ σ(x) ^ k_σ` for integer exponents `k_σ`, as a subgroup of all homomorphisms
-`Kˣ →* Eˣ`. -/
+/-- The *algebraic characters* of $`K^x` with values in $`E^x`: the characters
+$`x \mapsto \prod_{\sigma} \sigma(x)^k_{\sigma}` for integer exponents $`k_{\sigma}`, as a subgroup
+of all homomorphisms {lean}`Kˣ →* Eˣ`. -/
 def algebraicCharacters : Subgroup (Kˣ →* Eˣ) where
   carrier := Set.range (algebraicCharacter F K E)
   mul_mem' := by
@@ -173,19 +182,19 @@ def algebraicCharacters : Subgroup (Kˣ →* Eˣ) where
     rintro _ ⟨k, rfl⟩
     exact ⟨-k, algebraicCharacter_neg k⟩
 
-/-- A homomorphism is an algebraic character exactly when it is `x ↦ ∏_σ σ(x) ^ k_σ` for some
-integer exponents `k`. -/
+/-- A homomorphism is an algebraic character exactly when it is
+$`x \mapsto \prod_{\sigma} \sigma(x)^k_{\sigma}` for some integer exponents $`k`. -/
 theorem mem_algebraicCharacters {δ : Kˣ →* Eˣ} :
     δ ∈ algebraicCharacters F K E ↔ ∃ k, algebraicCharacter F K E k = δ :=
   Iff.rfl
 
-/-- Every `x ↦ ∏_σ σ(x) ^ k_σ` is an algebraic character. -/
+/-- Every $`x \mapsto \prod_{\sigma} \sigma(x)^k_{\sigma}` is an algebraic character. -/
 @[simp]
 theorem algebraicCharacter_mem_algebraicCharacters (k : (K →ₐ[F] E) → ℤ) :
     algebraicCharacter F K E k ∈ algebraicCharacters F K E :=
   ⟨k, rfl⟩
 
-/-- Each embedding `x_σ : Kˣ → Eˣ` is an algebraic character. -/
+/-- Each embedding $`x_{\sigma} : K^x \to E^x` is an algebraic character. -/
 theorem unitsMap_mem_algebraicCharacters (σ : K →ₐ[F] E) :
     Units.map (σ : K →* E) ∈ algebraicCharacters F K E := by
   classical
@@ -200,15 +209,15 @@ section Semifield
 variable {F K E : Type*} [CommSemiring F] [Semiring K] [Semifield E] [Algebra F K] [Algebra F E]
   [Fintype (K →ₐ[F] E)]
 
-/-- With values in a semifield, the algebraic character with exponents `k` is the monomial
-`x ↦ ∏_σ σ(x) ^ k_σ`. -/
+/-- With values in a semifield, the algebraic character with exponents {lean}`k` is the monomial
+$`x \mapsto \prod_{\sigma} \sigma(x)^k_{\sigma}`. -/
 @[simp]
 theorem coe_algebraicCharacter_apply (k : (K →ₐ[F] E) → ℤ) (x : Kˣ) :
     (algebraicCharacter F K E k x : E) = ∏ σ : K →ₐ[F] E, σ (x : K) ^ k σ := by
   simp [algebraicCharacter_apply, Units.val_zpow_eq_zpow_val]
 
-/-- Every embedding fixes `F`, so at a unit of `K` coming from `a ∈ F` the algebraic character
-with exponents `k` takes the value `a ^ ∑_σ k_σ`. -/
+/-- Every embedding fixes {lean}`F`, so at a unit of {lean}`K` coming from $`a \in F` the algebraic
+character with exponents {lean}`k` takes the value $`a^{\sum_{\sigma} k_{\sigma}}`. -/
 theorem coe_algebraicCharacter_apply_of_coe_eq_algebraMap (k : (K →ₐ[F] E) → ℤ) {u : Kˣ} {a : F}
     (hu : (u : K) = algebraMap F K a) :
     (algebraicCharacter F K E k u : E) = algebraMap F E a ^ ∑ σ, k σ := by
@@ -225,8 +234,9 @@ section Self
 
 variable {F E : Type*} [CommSemiring F] [CommSemiring E] [Algebra F E] [Fintype (F →ₐ[F] E)]
 
-/-- The only `F`-algebra map `F → E` is the structure map, so the algebraic character of `Fˣ`
-with exponents `k` is the `k`-th power of the structure map, at the structure map. -/
+/-- The only {lean}`F`-algebra map $`F \to E` is the structure map, so the algebraic character of
+$`F^x` with exponents {lean}`k` is the {lean}`k`-th power of the structure map, at the structure
+map. -/
 theorem algebraicCharacter_self (k : (F →ₐ[F] E) → ℤ) :
     algebraicCharacter F F E k =
       Units.map (algebraMap F E : F →* E) ^ k (Algebra.ofId F E) := by
@@ -234,7 +244,7 @@ theorem algebraicCharacter_self (k : (F →ₐ[F] E) → ℤ) :
   -- The structure map, read as an `F`-algebra map, is `algebraMap F E`.
   exact congrArg (Units.map · ^ _) (MonoidHom.ext fun x ↦ Algebra.ofId_apply E x)
 
-/-- **Algebraic characters of `Fˣ`.** The algebraic characters of `Fˣ` are the integer powers of
+/-- *Algebraic characters of $`F^x`.* The algebraic characters of $`F^x` are the integer powers of
 the structure map. -/
 theorem mem_algebraicCharacters_self_iff {δ : Fˣ →* Eˣ} :
     δ ∈ algebraicCharacters F F E ↔
@@ -249,9 +259,9 @@ section Field
 variable {F K E : Type*} [Field F] [Field K] [Field E] [Algebra F K] [Algebra F E]
   [FiniteDimensional F K] [Fintype (K →ₐ[F] E)]
 
-/-- **The norm is an algebraic character.** If `E` receives `[K : F]` embeddings of a finite
-extension `K / F`, the algebraic character with exponent `1` at every embedding is the norm
-`N_{K/F}`, read in `E`. -/
+/-- *The norm is an algebraic character.* If {lean}`E` receives $`[K : F]` embeddings of a finite
+extension $`K / F`, the algebraic character with exponent $`1` at every embedding is the norm
+$`N_{K/F}`, read in {lean}`E`. -/
 theorem algebraicCharacter_one (hE : Fintype.card (K →ₐ[F] E) = Module.finrank F K) :
     algebraicCharacter F K E 1 =
       (Units.map (algebraMap F E : F →* E)).comp (Algebra.normUnits F) := by

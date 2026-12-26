@@ -8,26 +8,30 @@ module
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.TrivialF2
 import TauCeti.RingTheory.PiTensorProduct.Surjective
 public import TauCeti.RepresentationTheory.Tensor.Induction.Smooth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth tensor induction of trivial F₂ coefficients
 
-Smooth tensor induction (`TauCeti.smoothTensorInductionFunctor`) of the canonical trivial `𝔽₂`
-coefficient object is again the canonical trivial coefficient object of the ambient group.
+Smooth tensor induction ({name}`TauCeti.smoothTensorInductionFunctor`) of the canonical trivial
+$`\mathbb{F}_2` coefficient object is again the canonical trivial coefficient object of the ambient
+group.
 
 The isomorphism multiplies the tensor factors. It is the coefficient identification needed before
-the cochain-level Evens norm can be read as a class in `TauCeti.cohomF2 G` rather than in the
-cohomology of an abstract tensor-induced coefficient object.
+the cochain-level Evens norm can be read as a class in {name}`TauCeti.cohomF2` applied to $`G`
+rather than in the cohomology of an abstract tensor-induced coefficient object.
 
 ## Main definitions
 
-* `TauCeti.smoothTensorInducedTrivialF2Iso`: tensor induction of trivial `𝔽₂` coefficients
-  is the canonical trivial `𝔽₂` coefficient object.
+* {forward}`TauCeti.smoothTensorInducedTrivialF2Iso`: tensor induction of trivial $`\mathbb{F}_2`
+  coefficients is the canonical trivial $`\mathbb{F}_2` coefficient object.
 
 ## References
 
 * L. Evens, "A generalization of the transfer map in the cohomology of groups",
-  *Transactions of the American Mathematical Society* 108 (1963), §§2–5.
+  _Transactions of the American Mathematical Society_ 108 (1963), §§2–5.
 -/
 
 public section
@@ -47,10 +51,10 @@ variable (G : Type v) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 noncomputable local instance quotientFintype : Fintype (G ⧸ U) :=
   U.fintypeQuotientOfFiniteIndex
 
-/-- The pure tensor in the smooth tensor induction of trivial `𝔽₂` coefficients.
+/-- The pure tensor in the smooth tensor induction of trivial $`\mathbb{F}_2` coefficients.
 
-Its characteristic equation `smoothTensorInducedTrivialF2Tprod_eq` lets morphisms use their
-`PiTensorProduct.tprod` computation rules without exposing this definition. -/
+Its characteristic equation {forward}`smoothTensorInducedTrivialF2Tprod_eq` lets morphisms use their
+{name}`PiTensorProduct.tprod` computation rules without exposing this definition. -/
 noncomputable def smoothTensorInducedTrivialF2Tprod
     (x : G ⧸ U → (DiscreteRep.trivialF2 U).V) :
     (DiscreteRep.tensorInduced U hU s
@@ -68,9 +72,9 @@ theorem smoothTensorInducedTrivialF2Tprod_eq
     smoothTensorInducedTrivialF2Tprod G U hU s x = PiTensorProduct.tprod ℤ x := by
   rfl
 
-/-- The coefficient calculation on the tensor power: read every tensor factor in `ZMod 2` and
-multiply the factors. The factors carry the `ℤ`-module structure of the `DiscreteRep`, which is the
-one the tensor induction is formed with. -/
+/-- The coefficient calculation on the tensor power: read every tensor factor in {lean}`ZMod 2` and
+multiply the factors. The factors carry the $`\mathbb{Z}`-module structure of the
+{name}`DiscreteRep`, which is the one the tensor induction is formed with. -/
 private noncomputable def tensorInducedTrivialF2LinearEquiv :=
   @PiTensorProduct.congr (G ⧸ U) ℤ _ ℤ (fun _ ↦ (DiscreteRep.trivialF2 U).V) _
       (fun _ ↦ (DiscreteRep.trivialF2 U).module) _ (RingHom.id ℤ) (RingHom.id ℤ) _ _
@@ -113,7 +117,7 @@ private theorem tensorInducedTrivialF2LinearEquiv_ρ (g : G)
   | add z z' hz hz' => rw [map_add, LinearEquiv.map_add, hz, hz', LinearEquiv.map_add]
 
 /-- The carrier map of the coefficient identification, landing in the carrier of
-`trivialF2 G`. -/
+{lean}`trivialF2 G`. -/
 private noncomputable def tensorInducedTrivialF2AddEquiv :
     (DiscreteRep.tensorInduced U hU s (DiscreteRep.trivialF2 U)).V ≃+
       (DiscreteRep.trivialF2 G).V :=
@@ -144,8 +148,8 @@ private noncomputable def tensorInducedTrivialF2DiscreteIso :
       hom_inv_id := Representation.IntertwiningMap.ext (LinearMap.ext fe.symm_apply_apply)
       inv_hom_id := Representation.IntertwiningMap.ext (LinearMap.ext fe.apply_symm_apply) }
 
-/-- Smooth tensor induction of the canonical trivial `𝔽₂` coefficient object is
-isomorphic to the canonical trivial `𝔽₂` coefficient object of the ambient group.
+/-- Smooth tensor induction of the canonical trivial $`\mathbb{F}_2` coefficient object is
+isomorphic to the canonical trivial $`\mathbb{F}_2` coefficient object of the ambient group.
 
 On carriers the forward map multiplies the tensor factors. -/
 noncomputable def smoothTensorInducedTrivialF2Iso :
@@ -154,8 +158,8 @@ noncomputable def smoothTensorInducedTrivialF2Iso :
       ⟨trivialF2 G, isSmoothDiscrete_trivialF2 G⟩ :=
   (toSmoothDiscrete ℤ G).mapIso (tensorInducedTrivialF2DiscreteIso G U hU s)
 
-/-- On a pure tensor, the smooth trivial-`𝔽₂` tensor-induction isomorphism multiplies
-the underlying `ZMod 2` values. -/
+/-- On a pure tensor, the smooth trivial-$`\mathbb{F}_2` tensor-induction isomorphism multiplies
+the underlying {lean}`ZMod 2` values. -/
 theorem smoothTensorInducedTrivialF2Iso_hom_apply_tprod
     (x : G ⧸ U → (DiscreteRep.trivialF2 U).V) :
     trivialF2Equiv G ((smoothTensorInducedTrivialF2Iso G U hU s).hom.hom.hom
@@ -165,10 +169,11 @@ theorem smoothTensorInducedTrivialF2Iso_hom_apply_tprod
   exact ((trivialF2Equiv G).apply_symm_apply _).trans
     (tensorInducedTrivialF2LinearEquiv_tprod G U hU s x)
 
-/-- `smoothTensorInducedTrivialF2Iso_hom_apply_tprod`, stated for the raw pure tensor
-`PiTensorProduct.tprod ℤ x` formed with the `ℤ`-module structure of the `DiscreteRep`. Rewriting
-cannot fold such a tensor back into `smoothTensorInducedTrivialF2Tprod` across that instance, so
-the computation rule is transported along `smoothTensorInducedTrivialF2Tprod_eq` here once. -/
+/-- {name}`smoothTensorInducedTrivialF2Iso_hom_apply_tprod`, stated for the raw pure tensor
+{lean}`PiTensorProduct.tprod ℤ x` formed with the $`\mathbb{Z}`-module structure of the
+{name}`DiscreteRep`. Rewriting cannot fold such a tensor back into
+{name}`smoothTensorInducedTrivialF2Tprod` across that instance, so the computation rule is
+transported along {name}`smoothTensorInducedTrivialF2Tprod_eq` here once. -/
 theorem smoothTensorInducedTrivialF2Iso_hom_apply_piTensorProduct_tprod
     (x : G ⧸ U → (DiscreteRep.trivialF2 U).V) :
     letI : Module ℤ (DiscreteRep.trivialF2 U).V := (DiscreteRep.trivialF2 U).module

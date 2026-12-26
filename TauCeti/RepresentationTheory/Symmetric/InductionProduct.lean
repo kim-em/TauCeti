@@ -11,46 +11,54 @@ public import TauCeti.RepresentationTheory.Symmetric.FrobeniusCharacteristic
 public import TauCeti.RepresentationTheory.Tensor.External
 import TauCeti.RepresentationTheory.Induction.Character
 import TauCeti.RepresentationTheory.Induction.FrobeniusReciprocity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The induction product of class functions of symmetric groups
 
-The block embedding `Equiv.Perm.finSumPermHom m n : Sₘ × Sₙ →* S_(m+n)` lets `Sₘ` permute the first
-`m` points of `Fin (m + n)` and `Sₙ` the last `n`. For class functions `f` of `Sₘ` and `g` of `Sₙ`,
-the **induction product** `f ∘ g` is the class function of `S_(m+n)` induced from the block
-subgroup by the external product `(σ, τ) ↦ f(σ) g(τ)`. On characters it is the character of the
-representation induced from the external tensor product.
+The block embedding {name}`Equiv.Perm.finSumPermHom`, a monoid hom
+$`S_m \times S_n \to S_{m+n}`, lets $`S_m` permute the first $`m` points of
+{forward_lean}`Fin (m + n)` and $`S_n` the last $`n`. For class functions $`f`
+of $`S_m` and $`g` of $`S_n`, the *induction product* $`f \circ g` is the class function of
+$`S_{m+n}` induced from the block subgroup by the external product
+$`(\sigma, \tau) \mapsto f(\sigma) g(\tau)`. On characters it is the character of the representation
+induced from the external tensor product.
 
 The main theorem says that the Frobenius characteristic turns the induction product into the
 product of symmetric polynomials:
 
-`ch(f ∘ g) = ch(f) · ch(g)`,
+$`ch(f \circ g) = ch(f) \cdot ch(g)`,
 
-in every alphabet of at least `m + n` letters. The proof goes through the cycle-type formula
-`ch(f) = (1 / n!) ∑_π f(π) p_{ρ(π)}`. Frobenius reciprocity, applied coefficientwise to the
-power-sum products, replaces the average of the induced class function over `S_(m+n)` by the
+in every alphabet of at least $`m + n` letters. The proof goes through the cycle-type formula
+$`ch(f) = (1 / n!) \sum_{\pi} f(\pi) p_{\rho(\pi)}`. Frobenius reciprocity, applied coefficientwise
+to the power-sum products, replaces the average of the induced class function over $`S_{m+n}` by the
 average of the inducing class function over the block subgroup. On that subgroup the power-sum
-product of `σ ⊕ τ` is `p_{ρ(σ)} p_{ρ(τ)}`, because the cycle type of a block permutation is the
-union of the cycle types of its blocks, and the average splits as a product.
+product of $`\sigma \oplus \tau` is $`p_{\rho(\sigma)} p_{\rho(\tau)}`, because the cycle type of a
+block permutation is the union of the cycle types of its blocks, and the average splits as a
+product.
 
 ## Main definitions
 
-* `TauCeti.ClassFunction.inductionProduct f g`: the induction product of class functions of `Sₘ`
-  and `Sₙ`, a class function of `S_(m+n)`.
+* {forward}`TauCeti.ClassFunction.inductionProduct` $`f` $`g`: the induction product of class
+  functions of $`S_m` and $`S_n`, a class function of $`S_{m+n}`.
 
 ## Main results
 
-* `TauCeti.ofCharacter_ind_finSumPermHom_externalTensor`: the character of the representation
-  induced from `ρ ⊠ σ` along the block embedding is the induction product `χ_ρ ∘ χ_σ`.
-* `TauCeti.frobeniusCharacteristic_indClassFunction`: for a subgroup `S` of `Sₙ`, the Frobenius
-  characteristic of a class function induced from `S` is the average over `S` of the power-sum
-  products, `ch(Ind_S^(Sₙ) F) = (1 / |S|) ∑_(s ∈ S) F(s) p_(ρ(s))`.
-* `TauCeti.frobeniusCharacteristic_inductionProduct`: **the Frobenius characteristic is
-  multiplicative**, `ch(f ∘ g) = ch(f) · ch(g)`.
+* {forward}`TauCeti.ofCharacter_ind_finSumPermHom_externalTensor`: the character of the
+  representation induced from $`\rho \boxtimes \sigma` along the block embedding is the induction
+  product $`\chi_{\rho} \circ \chi_{\sigma}`.
+* {forward}`TauCeti.frobeniusCharacteristic_indClassFunction`: for a subgroup $`S` of $`S_n`, the
+  Frobenius characteristic of a class function induced from $`S` is the average over $`S` of the
+  power-sum products,
+  $`ch(\operatorname{Ind}_S^{S_n} F) = (1 / |S|) \sum_{s \in S} F(s) p_{\rho(s)}`.
+* {forward}`TauCeti.frobeniusCharacteristic_inductionProduct`: *the Frobenius characteristic is
+  multiplicative*, $`ch(f \circ g) = ch(f) \cdot ch(g)`.
 
 ## References
 
-* I. G. Macdonald, *Symmetric Functions and Hall Polynomials*, 2nd ed., Chapter I, Section 7,
+* I. G. Macdonald, _Symmetric Functions and Hall Polynomials_, 2nd ed., Chapter I, Section 7,
   formula (7.3) and the proof of (7.4), where the characteristic map is shown to be a ring
   homomorphism for the induction product.
 -/
@@ -65,16 +73,16 @@ namespace ClassFunction
 
 variable {k : Type*} [Semiring k] {m n : ℕ}
 
-/-- The **induction product** of a class function `f` of `Sₘ` and a class function `g` of `Sₙ`: the
-class function of `S_(m+n)` induced from the block subgroup `Sₘ × Sₙ` by the external product
-`(σ, τ) ↦ f(σ) g(τ)`. -/
+/-- The *induction product* of a class function {lean}`f` of $`S_m` and a class function {lean}`g`
+of $`S_n`: the class function of $`S_{m+n}` induced from the block subgroup $`S_m \times S_n` by the
+external product $`(\sigma, \tau) \mapsto f(\sigma) g(\tau)`. -/
 noncomputable def inductionProduct (f : ClassFunction k (Perm (Fin m)))
     (g : ClassFunction k (Perm (Fin n))) : ClassFunction k (Perm (Fin (m + n))) :=
   Subgroup.indClassFunction (Perm.finSumPermHom m n).range
     (comap (Perm.finSumPermEquivRange m n).symm.toMonoidHom (externalProduct f g))
 
 /-- The induction product is induced from the external product, transported to the block
-subgroup along `Equiv.Perm.finSumPermEquivRange`. -/
+subgroup along {name}`Equiv.Perm.finSumPermEquivRange`. -/
 theorem inductionProduct_def (f : ClassFunction k (Perm (Fin m)))
     (g : ClassFunction k (Perm (Fin n))) :
     inductionProduct f g =
@@ -133,9 +141,9 @@ universe u
 variable {k : Type u} [Field k] {m n : ℕ} {V W : Type u} [AddCommGroup V] [Module k V]
   [FiniteDimensional k V] [AddCommGroup W] [Module k W] [FiniteDimensional k W]
 
-/-- **The character of a block-induced representation is the induction product of the
-characters**: inducing the external tensor product `ρ ⊠ σ` along the block embedding
-`Equiv.Perm.finSumPermHom m n` gives the class function `χ_ρ ∘ χ_σ`. -/
+/-- *The character of a block-induced representation is the induction product of the
+characters*: inducing the external tensor product $`\rho \boxtimes \sigma` along the block embedding
+{lean}`Equiv.Perm.finSumPermHom m n` gives the class function $`\chi_{\rho} \circ \chi_{\sigma}`. -/
 @[simp]
 theorem ofCharacter_ind_finSumPermHom_externalTensor (ρ : Representation k (Perm (Fin m)) V)
     (σ : Representation k (Perm (Fin n)) W) :
@@ -162,17 +170,17 @@ end Character
 variable {σ : Type*} [Fintype σ]
 
 /-- The coefficient of a monomial in the power-sum product of the cycle type, as a class function
-of `Sₙ`. -/
+of $`S_n`. -/
 private noncomputable def coeffPsumPartClassFunction (n : ℕ) (d : σ →₀ ℕ) :
     ClassFunction ℂ (Perm (Fin n)) :=
   ⟨fun π => (psumPart σ ℂ π.partition).coeff d, ClassFunction.mem_iff.2 fun π c => by
     simp only [psumPart, Perm.parts_partition_conj]⟩
 
 open scoped Classical in
-/-- **The Frobenius characteristic of an induced class function** is the average over the
+/-- *The Frobenius characteristic of an induced class function* is the average over the
 subgroup of the inducing class function weighted by the power-sum products of the cycle types:
-for a subgroup `S` of `Sₙ` and a class function `F` of `S`,
-`ch(Ind_S^(Sₙ) F) = (1 / |S|) ∑_(s ∈ S) F(s) p_(ρ(s))`. -/
+for a subgroup {lean}`S` of $`S_n` and a class function {lean}`F` of {lean}`S`,
+$`ch(\operatorname{Ind}_S^{S_n} F) = (1 / |S|) \sum_{s \in S} F(s) p_{\rho(s)}`. -/
 theorem frobeniusCharacteristic_indClassFunction {n : ℕ} (h : n ≤ Fintype.card σ)
     (S : Subgroup (Perm (Fin n))) (F : ClassFunction ℂ S) :
     (frobeniusCharacteristic σ n h (Subgroup.indClassFunction S F) : MvPolynomial σ ℂ) =
@@ -193,9 +201,10 @@ theorem frobeniusCharacteristic_indClassFunction {n : ℕ} (h : n ≤ Fintype.ca
 
 variable {m n : ℕ}
 
-/-- **The Frobenius characteristic is multiplicative**: in an alphabet of at least `m + n` letters,
-the Frobenius characteristic of the induction product of class functions `f` of `Sₘ` and `g` of
-`Sₙ` is the product of their Frobenius characteristics, `ch(f ∘ g) = ch(f) · ch(g)`. -/
+/-- *The Frobenius characteristic is multiplicative*: in an alphabet of at least $`m + n` letters,
+the Frobenius characteristic of the induction product of class functions {lean}`f` of $`S_m` and
+{lean}`g` of $`S_n` is the product of their Frobenius characteristics,
+$`ch(f \circ g) = ch(f) \cdot ch(g)`. -/
 @[simp]
 theorem frobeniusCharacteristic_inductionProduct (h : m + n ≤ Fintype.card σ)
     (f : ClassFunction ℂ (Perm (Fin m))) (g : ClassFunction ℂ (Perm (Fin n))) :

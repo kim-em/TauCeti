@@ -10,11 +10,13 @@ public import Mathlib.CategoryTheory.Preadditive.Projective.Internal
 public import TauCeti.RingTheory.Almost.Closed
 public import TauCeti.RingTheory.Almost.Projective.Basic
 
+set_option doc.verso true
+
 /-!
 # Internal projectivity of almost modules
 
 An almost module is almost projective when its internal Hom functor preserves epimorphisms.
-The predicate is Mathlib's `CategoryTheory.isInternallyProjective`, which uses internal Hom
+The predicate is Mathlib's {name}`CategoryTheory.isInternallyProjective`, which uses internal Hom
 rather than ordinary sets of morphisms.
 It amounts to lifting each ideal multiple of a morphism through any epimorphism, and equivalently
 to factoring every ideal multiple of the identity through the almostification of a free module.
@@ -22,7 +24,7 @@ Ordinary projective modules become almost projective after almostification.
 
 ## References
 
-* O. Gabber, L. Ramero, *Almost ring theory*, §2.4, Definition 2.4.4, (2.4.8), and
+* O. Gabber, L. Ramero, _Almost ring theory_, §2.4, Definition 2.4.4, (2.4.8), and
   Lemma 2.4.15.
 -/
 
@@ -36,8 +38,8 @@ namespace TauCeti.Almost.Module
 
 variable {V : Type u} [CommRing V] (S : BasicSetup V)
 
-/-- Internal Hom sends `f : X → Y` to an epimorphism precisely when each ideal multiple of
-every morphism `M → Y` lifts across `f`. -/
+/-- Internal Hom sends $`f : X \to Y` to an epimorphism precisely when each ideal multiple of
+every morphism $`M \to Y` lifts across {lean}`f`. -/
 theorem epi_alHom_map_iff {M X Y : Module S} (f : X ⟶ Y) :
     Epi ((alHom S M).map f) ↔
       ∀ ε ∈ S.ideal, ∀ g : M ⟶ Y, ∃ h : M ⟶ X, h ≫ f = ε • g := by

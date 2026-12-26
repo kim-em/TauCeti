@@ -18,22 +18,24 @@ import TauCeti.RepresentationTheory.Irreducible
 import TauCeti.RepresentationTheory.Unipotent.Semisimple
 import TauCeti.RepresentationTheory.Unipotent.Solvable
 
+set_option doc.verso true
+
 /-!
 # Unipotent actions on a plane
 
 In a suitable basis a two-dimensional unipotent representation is given by a single additive
 character with values in the ground field. This combines
-`Representation.exists_basis_isUpperUnitriangular_of_isUnipotent` with the upper right
-coordinate `TauCeti.UpperUnitriangularGroup.finTwoCoord`.
+{name}`Representation.exists_basis_isUpperUnitriangular_of_isUnipotent` with the upper right
+coordinate {name}`TauCeti.UpperUnitriangularGroup.finTwoCoord`.
 
-In characteristic `p` this describes every two-dimensional representation of a `p`-group.
+In characteristic $`p` this describes every two-dimensional representation of a $`p`-group.
 A faithful such action forces the group to be elementary abelian. For any nontrivial action
 the invariant vectors form the unique stable line, which is therefore preserved by the
 normalizer. Conversely, if a group acts faithfully and preserves a line, its Sylow
-`p`-subgroup is the common kernel of the actions on the line and the quotient, hence normal.
+$`p`-subgroup is the common kernel of the actions on the line and the quotient, hence normal.
 No finiteness assumption on the group is needed.
 
-See J.-P. Serre, *Propriétés galoisiennes des points d'ordre fini des courbes elliptiques*,
+See J.-P. Serre, _Propriétés galoisiennes des points d'ordre fini des courbes elliptiques_,
 §2.3 (1972), p. 280.
 -/
 
@@ -81,7 +83,8 @@ end Monoid
 
 variable [Group G] [AddCommGroup V] [Module k V] {p : ℕ}
 
-/-- A `p`-group acting faithfully on a plane in characteristic `p` is elementary abelian. -/
+/-- A {lean}`p`-group acting faithfully on a plane in characteristic {lean}`p` is elementary
+abelian. -/
 theorem isMulCommutative_and_pow_eq_one_of_isPGroup [Fact p.Prime] [CharP k p]
     (ρ : Representation k G V) (hd : finrank k V = 2) (hinj : Function.Injective ρ)
     (hG : IsPGroup p G) : IsMulCommutative G ∧ ∀ g : G, g ^ p = 1 := by
@@ -97,8 +100,8 @@ theorem isMulCommutative_and_pow_eq_one_of_isPGroup [Fact p.Prime] [CharP k p]
 section FixedLine
 variable [ExpChar k p]
 
-/-- For a nontrivial representation of a `p`-group on a plane in exponential characteristic
-`p`, the invariant vectors form a line. -/
+/-- For a nontrivial representation of a {lean}`p`-group on a plane in exponential characteristic
+{lean}`p`, the invariant vectors form a line. -/
 theorem finrank_invariants_eq_one_of_isPGroup (ρ : Representation k G V)
     (hd : finrank k V = 2) (hG : IsPGroup p G) (hne : ρ ≠ trivial k G V) :
     finrank k ρ.invariants = 1 := by
@@ -116,8 +119,8 @@ theorem finrank_invariants_eq_one_of_isPGroup (ρ : Representation k G V)
   have := Submodule.finrank_lt hlt
   omega
 
-/-- Every stable line of a nontrivial two-dimensional `p`-group action in exponential
-characteristic `p` is the line of fixed vectors. -/
+/-- Every stable line of a nontrivial two-dimensional {lean}`p`-group action in exponential
+characteristic {lean}`p` is the line of fixed vectors. -/
 theorem eq_invariants_of_finrank_eq_one_of_isPGroup (ρ : Representation k G V)
     (hd : finrank k V = 2) (hG : IsPGroup p G) (hne : ρ ≠ trivial k G V)
     {L : Submodule k V} (hL : finrank k L = 1) (hs : ∀ g, L ≤ L.comap (ρ g)) :
@@ -129,8 +132,8 @@ theorem eq_invariants_of_finrank_eq_one_of_isPGroup (ρ : Representation k G V)
       (W.toRepresentation.isIrreducible_of_finrank_eq_one hL)
   · rw [hL, ρ.finrank_invariants_eq_one_of_isPGroup hd hG hne]
 
-/-- If a `p`-subgroup acts nontrivially on a plane in exponential characteristic `p`, its
-normalizer preserves exactly one line. In particular, for a normal subgroup the whole group
+/-- If a {lean}`p`-subgroup acts nontrivially on a plane in exponential characteristic {lean}`p`,
+its normalizer preserves exactly one line. In particular, for a normal subgroup the whole group
 preserves this line. -/
 theorem existsUnique_stable_line_normalizer_of_isPGroup (ρ : Representation k G V)
     (hd : finrank k V = 2) {P : Subgroup G} (hP : IsPGroup p P)
@@ -147,8 +150,8 @@ theorem existsUnique_stable_line_normalizer_of_isPGroup (ρ : Representation k G
 
 end FixedLine
 
-/-- In a faithful action on a plane preserving a line, every Sylow `p`-subgroup is the
-common kernel of the actions on the line and the quotient in characteristic `p`. -/
+/-- In a faithful action on a plane preserving a line, every Sylow {lean}`p`-subgroup is the
+common kernel of the actions on the line and the quotient in characteristic {lean}`p`. -/
 theorem sylow_eq_ker_inf_ker_of_stable_line [Fact p.Prime] [CharP k p]
     (ρ : Representation k G V) (hd : finrank k V = 2) (hinj : Function.Injective ρ)
     {L : Submodule k V} (hL : finrank k L = 1) (hs : ∀ g, L ≤ L.comap (ρ g))
@@ -177,8 +180,8 @@ theorem sylow_eq_ker_inf_ker_of_stable_line [Fact p.Prime] [CharP k p]
   refine ⟨n, Subtype.ext (hinj ?_)⟩
   simpa only [Subgroup.coe_pow, Subgroup.coe_one, map_pow, map_one] using hn
 
-/-- A faithful action on a plane in characteristic `p` preserves a line if and only if a
-given nontrivial Sylow `p`-subgroup is normal. -/
+/-- A faithful action on a plane in characteristic {lean}`p` preserves a line if and only if a
+given nontrivial Sylow {lean}`p`-subgroup is normal. -/
 theorem sylow_normal_iff_exists_stable_line [Fact p.Prime] [CharP k p]
     (ρ : Representation k G V) (hd : finrank k V = 2) (hinj : Function.Injective ρ)
     (P : Sylow p G) (hP : (P : Subgroup G) ≠ ⊥) :

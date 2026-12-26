@@ -7,29 +7,35 @@ module
 
 public import TauCeti.RepresentationTheory.Symmetric.FrobeniusCharacteristic
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.MurnaghanNakayama
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Murnaghan–Nakayama rule for Specht characters
 
-Removing a part `r` from a cycle type computes a Specht character value by removing all
-rim hooks of size `r` from its shape, with sign `(-1)` to the height of each hook. The
+Removing a part $`r` from a cycle type computes a Specht character value by removing all
+rim hooks of size $`r` from its shape, with sign $`(-1)` to the height of each hook. The
 rule is stated over the integers, for the characters of the actual Specht modules.
 
-`spechtCharValue_eq_sum_rimHook` accepts the smaller cycle type through its multiset of
-parts. `spechtCharValue_eq_sum_rimHook_removePart` uses Mathlib's
-`Nat.Partition.partitionWithPartEquiv` to remove a chosen occurrence. These formulas
-reduce the size of the symmetric group at every step and so compute character values
-from the empty partition.
+{forward (full := TauCeti.spechtCharValue_eq_sum_rimHook)}`spechtCharValue_eq_sum_rimHook` accepts
+the smaller cycle type through its multiset of parts.
+{forward (full := TauCeti.spechtCharValue_eq_sum_rimHook_removePart)}`spechtCharValue_eq_sum_rimHook_removePart`
+uses Mathlib's {name}`Nat.Partition.partitionWithPartEquiv` to remove a chosen occurrence. These
+formulas reduce the size of the symmetric group at every step and so compute character values from
+the empty partition.
 
-The Frobenius characteristic identifies Specht characters with Schur polynomials.
-The power-sum identities `psumPart_eq_sum_spechtCharValue_smul_schurPoly` and
-`psum_mul_schurPoly` express this character recursion in symmetric polynomials.
+The Frobenius characteristic identifies Specht characters with Schur polynomials. The power-sum
+identities
+{name (full := TauCeti.psumPart_eq_sum_spechtCharValue_smul_schurPoly)}`psumPart_eq_sum_spechtCharValue_smul_schurPoly`
+and {name (full := TauCeti.psum_mul_schurPoly)}`psum_mul_schurPoly` express this character recursion
+in symmetric polynomials.
 
 ## References
 
-* I. G. Macdonald, *Symmetric Functions and Hall Polynomials*, second edition,
+* I. G. Macdonald, _Symmetric Functions and Hall Polynomials_, second edition,
   Chapter I, Section 7.
-* B. E. Sagan, *The Symmetric Group*, second edition, Chapter 4.
+* B. E. Sagan, _The Symmetric Group_, second edition, Chapter 4.
 -/
 
 public section
@@ -40,9 +46,9 @@ open YoungDiagram (ofPartition)
 open Finset MvPolynomial
 
 open scoped Classical in
-/-- **The Murnaghan–Nakayama character rule.** If the cycle type `ρ` is obtained from
-`ν` by adding a positive part `r`, its value in the Specht module of shape `μ` is the
-signed sum over the shapes obtained by removing a rim hook of size `r` from `μ`. -/
+/-- *The Murnaghan–Nakayama character rule.* If the cycle type {lean}`ρ` is obtained from {lean}`ν`
+by adding a positive part {lean}`r`, its value in the Specht module of shape {lean}`μ` is the signed
+sum over the shapes obtained by removing a rim hook of size {lean}`r` from {lean}`μ`. -/
 theorem spechtCharValue_eq_sum_rimHook {n m r : ℕ} (μ ρ : n.Partition)
     (ν : m.Partition) (hρ : ρ.parts = r ::ₘ ν.parts) :
     spechtCharValue μ ρ =
@@ -92,8 +98,8 @@ theorem spechtCharValue_eq_sum_rimHook_removePart {n r : ℕ} (μ ρ : n.Partiti
   simp only [Nat.Partition.partitionWithPartEquiv_apply_parts, Multiset.cons_erase hρ]
 
 open scoped Classical in
-/-- The Murnaghan–Nakayama rule at actual permutations. The smaller permutation `π'`
-has the cycle type obtained by deleting one part `r` from that of `π`, including fixed
+/-- The Murnaghan–Nakayama rule at actual permutations. The smaller permutation {lean}`π'`
+has the cycle type obtained by deleting one part {lean}`r` from that of {lean}`π`, including fixed
 points as parts of size one. -/
 theorem spechtChar_eq_sum_rimHook {n m r : ℕ} (μ : n.Partition)
     (π : Equiv.Perm (Fin n)) (π' : Equiv.Perm (Fin m))

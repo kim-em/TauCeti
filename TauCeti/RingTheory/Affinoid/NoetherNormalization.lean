@@ -11,6 +11,9 @@ public import TauCeti.Analysis.Normed.Ring.Ultra
 
 import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Distinguished
 import TauCeti.RingTheory.PowerSeries.Weierstrass.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Noether normalisation of affinoid algebras
@@ -19,19 +22,23 @@ Every nonzero affinoid algebra over a complete ultrametric field admits a finite
 algebra map from a Tate algebra. No reducedness, characteristic, or nontrivial valuation
 assumption is needed.
 
-The argument follows Bosch–Güntzer–Remmert, *Non-Archimedean Analysis*, §6.1.2. Its
+The argument follows Bosch–Güntzer–Remmert, _Non-Archimedean Analysis_, §6.1.2. Its
 distinguished-variable induction adapts the central construction in
-`TauCeti.MvPowerSeries.finite_quotient_of_isMaximal`: a nonzero relation becomes distinguished
-after a change of variables, so Weierstrass division makes the algebra finite over the image of
-a Tate algebra with one fewer variable. Applying induction to that image retains nilpotents.
+{name (scope := "TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Nullstellensatz")}`TauCeti.MvPowerSeries.finite_quotient_of_isMaximal`:
+a nonzero relation becomes distinguished after a change of variables, so Weierstrass division makes
+the algebra finite over the image of a Tate algebra with one fewer variable. Applying induction to
+that image retains nilpotents.
 
 The changes of variables are isometries of Gauss norms, so for a presentation
-`π : K⟨X₁, …, Xₙ⟩ → A` the normalisation can be chosen of the form `π ∘ ι` for a Gauss-norm
-preserving map `ι : K⟨Y₁, …, Y_d⟩ → K⟨X₁, …, Xₙ⟩` (`AlgHom.exists_norm_eq_finite_injective_comp`).
-In particular it sends the Gauss unit ball into the image under `π` of the Gauss unit ball
-(`AlgHom.exists_finite_injective_map_unitClosedBall_le`). This compatibility relates the
-supremum seminorm of `A` to integrality over the presentation ring `π(K⟨X₁, …, Xₙ⟩°)`, and lets
-coefficients over `K⟨Y₁, …, Y_d⟩` be lifted along `π` without increasing their Gauss norms.
+$`\pi : K\langle X_1, \ldots, X_n\rangle \to A` the normalisation can be chosen of the form
+$`\pi \circ \iota` for a Gauss-norm preserving map
+$`\iota : K\langle Y_1, \ldots, Y_d\rangle \to K\langle X_1, \ldots, X_n\rangle`
+({forward}`AlgHom.exists_norm_eq_finite_injective_comp`). In particular it sends the Gauss unit ball
+into the image under $`\pi` of the Gauss unit ball
+({forward}`AlgHom.exists_finite_injective_map_unitClosedBall_le`). This compatibility relates the
+supremum seminorm of $`A` to integrality over the presentation ring
+$`\pi(K\langle X_1, \ldots, X_n\rangle^\circ)`, and lets coefficients over
+$`K\langle Y_1, \ldots, Y_d\rangle` be lifted along $`\pi` without increasing their Gauss norms.
 -/
 
 public section
@@ -110,7 +117,7 @@ private theorem exists_finite_injective_of_bijective {σ : Type*} [Finite σ]
     IsRestricted.norm_renameAlgEquiv (Fintype.equivFin σ).symm (fun _ ↦ (1 : ℝ)),
     hπ.1.comp r.injective, AlgHom.Finite.of_surjective _ (hπ.2.comp r.surjective)⟩
 
-/-- Normalisation for an arbitrary finite-variable Tate presentation `π`, through a
+/-- Normalisation for an arbitrary finite-variable Tate presentation {lean}`π`, through a
 norm-preserving map of Tate algebras. -/
 private theorem exists_finite_injective_of_surjective {σ : Type v} [Finite σ]
     {A : Type w} [CommRing A] [Algebra K A] [Nontrivial A]
@@ -157,7 +164,7 @@ private theorem exists_finite_injective_of_surjective {σ : Type v} [Finite σ]
       · rw [hcomp]
         exact hval.comp hgf
 
-/-- **Affinoid Noether normalisation.** Every nonzero affinoid algebra over a complete
+/-- *Affinoid Noether normalisation.* Every nonzero affinoid algebra over a complete
 ultrametric field is finite over an injectively embedded finite-variable Tate algebra.
 Finiteness uses the algebra structure induced by the displayed map. -/
 theorem IsAffinoidAlgebra.exists_finite_injective {A : Type*} [CommRing A] [Algebra K A]
@@ -169,9 +176,10 @@ theorem IsAffinoidAlgebra.exists_finite_injective {A : Type*} [CommRing A] [Alge
 
 end TauCeti
 
-/-- **Affinoid Noether normalisation through a presentation.** For a Tate presentation `π` of a
-nonzero algebra there is a map `ι : K⟨Y₁, …, Y_d⟩ → K⟨X₁, …, Xₙ⟩` of Tate algebras, preserving
-Gauss norms, such that `π ∘ ι` is finite and injective. -/
+/-- *Affinoid Noether normalisation through a presentation.* For a Tate presentation {lean}`π` of a
+nonzero algebra there is a map
+$`\iota : K\langle Y_1, \ldots, Y_d\rangle \to K\langle X_1, \ldots, X_n\rangle` of Tate algebras,
+preserving Gauss norms, such that $`\pi \circ \iota` is finite and injective. -/
 theorem AlgHom.exists_norm_eq_finite_injective_comp {K : Type*} [NormedField K]
     [IsUltrametricDist K] [CompleteSpace K] {σ : Type*} [_root_.Finite σ] {A : Type*} [CommRing A]
     [Algebra K A] [Nontrivial A]
@@ -182,9 +190,9 @@ theorem AlgHom.exists_norm_eq_finite_injective_comp {K : Type*} [NormedField K]
       (∀ x, ‖ι x‖ = ‖x‖) ∧ Function.Injective (π.comp ι) ∧ (π.comp ι).Finite :=
   TauCeti.exists_finite_injective_of_surjective π hπ
 
-/-- **Affinoid Noether normalisation adapted to a presentation.** For a Tate presentation `π` of
-a nonzero algebra, a finite injective map `g` from a Tate algebra can be chosen to send the
-Gauss unit ball into the image under `π` of the Gauss unit ball. -/
+/-- *Affinoid Noether normalisation adapted to a presentation.* For a Tate presentation {lean}`π` of
+a nonzero algebra, a finite injective map $`g` from a Tate algebra can be chosen to send the
+Gauss unit ball into the image under {lean}`π` of the Gauss unit ball. -/
 theorem AlgHom.exists_finite_injective_map_unitClosedBall_le {K : Type*} [NormedField K]
     [IsUltrametricDist K] [CompleteSpace K] {σ : Type*} [_root_.Finite σ] {A : Type*} [CommRing A]
     [Algebra K A] [Nontrivial A]

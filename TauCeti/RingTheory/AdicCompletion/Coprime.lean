@@ -9,27 +9,32 @@ public import TauCeti.RingTheory.AdicCompletion.AlgHom
 
 import Mathlib.RingTheory.Ideal.Quotient.Operations
 import TauCeti.RingTheory.Ideal.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adic completion along pairwise coprime ideals
 
-For a finite pairwise coprime family `I : ι → Ideal R` in a commutative ring `R`,
-`(⨅ i, I i) ^ n = ⨅ i, I i ^ n` (`Ideal.iInf_pow_eq_iInf_of_pairwise_isCoprime`). Applying the
-Chinese remainder theorem (`Ideal.quotientInfRingEquivPiQuotient`) at each level `n` identifies
-`AdicCompletion (⨅ i, I i) R` as an `R`-algebra with `∀ i, AdicCompletion (I i) R` without
-Noetherian or finite-generation hypotheses (including empty index types and unit ideals).
+For a finite pairwise coprime family $`I : \iota \to \operatorname{Ideal}(R)` in a commutative ring
+$`R`, $`(\bigcap_i I_i)^n = \bigcap_i I_i^n` ({name}`Ideal.iInf_pow_eq_iInf_of_pairwise_isCoprime`).
+Applying the Chinese remainder theorem ({name}`Ideal.quotientInfRingEquivPiQuotient`) at each level
+$`n` identifies $`\operatorname{AdicCompletion}(\bigcap_i I_i, R)` as an $`R`-algebra with
+$`\prod_i \operatorname{AdicCompletion}(I_i, R)` without Noetherian or finite-generation hypotheses
+(including empty index types and unit ideals).
 
 ## Main definitions and results
 
-* `AdicCompletion.coprimeEquiv`: `AdicCompletion (⨅ i, I i) R ≃ₐ[R] ∀ i, AdicCompletion (I i) R`,
-  with `AdicCompletion.coprimeEquiv_apply` and `AdicCompletion.coprimeEquiv_of`.
-* `AdicCompletion.pi_mapₐ_id_bijective_of_pairwise_isCoprime`: bijectivity of the product map into
-  `∀ i, AdicCompletion (I i) R`.
+* {forward}`AdicCompletion.coprimeEquiv`:
+  $`\operatorname{AdicCompletion}(\bigcap_i I_i, R) \simeq_{R\text{-alg}} \prod_i \operatorname{AdicCompletion}(I_i, R)`,
+  with {forward}`AdicCompletion.coprimeEquiv_apply` and {forward}`AdicCompletion.coprimeEquiv_of`.
+* {forward}`AdicCompletion.pi_mapₐ_id_bijective_of_pairwise_isCoprime`: bijectivity of the product
+  map into $`\prod_i \operatorname{AdicCompletion}(I_i, R)`.
 
 ## References
 
-* N. Bourbaki, *Commutative Algebra*, Chapter III, §2, no. 13, Proposition 18.
-* H. Matsumura, *Commutative Ring Theory*, Theorem 8.15.
+* N. Bourbaki, _Commutative Algebra_, Chapter III, §2, no. 13, Proposition 18.
+* H. Matsumura, _Commutative Ring Theory_, Theorem 8.15.
 -/
 
 public section
@@ -115,27 +120,28 @@ private theorem coprimeInv_comp_coprimeFwd [Finite ι] (hI : Pairwise (IsCoprime
     simp [evalₐ_coprimeInv, piEvalRingHom_apply, ← hr, coprimeQuotEquiv_mk_apply]
 
 /-- Completing a commutative ring along the intersection of finitely many pairwise coprime ideals
-gives the product of the individual completions as an `R`-algebra. -/
+gives the product of the individual completions as an {lean}`R`-algebra. -/
 noncomputable def coprimeEquiv [Finite ι] (hI : Pairwise (IsCoprime on I)) :
     AdicCompletion (⨅ i, I i) R ≃ₐ[R] ∀ i, AdicCompletion (I i) R :=
   AlgEquiv.ofAlgHom
     (AlgHom.pi fun i ↦ mapₐ (AlgHom.id R R) (fun _ hx ↦ Ideal.mem_comap.mpr (iInf_le I i hx)))
     (coprimeInv I hI) (coprimeFwd_comp_coprimeInv I hI) (coprimeInv_comp_coprimeFwd I hI)
 
-/-- Each coordinate of `coprimeEquiv` is the functorial map induced by `(⨅ j, I j) ≤ I i`. -/
+/-- Each coordinate of {name}`coprimeEquiv` is the functorial map induced by
+{lean}`(⨅ j, I j) ≤ I i`. -/
 @[simp] theorem coprimeEquiv_apply [Finite ι] (hI : Pairwise (IsCoprime on I))
     (x : AdicCompletion (⨅ i, I i) R) (i : ι) :
     coprimeEquiv I hI x i =
       mapₐ (AlgHom.id R R) (fun _ hx ↦ Ideal.mem_comap.mpr (iInf_le I i hx)) x := by
   rw [coprimeEquiv, AlgEquiv.ofAlgHom_apply, AlgHom.pi_apply]
 
-/-- `coprimeEquiv` sends `of _ R r` to the constant tuple `fun i ↦ of (I i) R r`. -/
+/-- {name}`coprimeEquiv` sends $`of_R r` to the constant tuple {lean}`fun i ↦ of (I i) R r`. -/
 theorem coprimeEquiv_of [Finite ι] (hI : Pairwise (IsCoprime on I)) (r : R) (i : ι) :
     coprimeEquiv I hI (of (⨅ j, I j) R r) i = of (I i) R r := by simp
 
 /-- The product of the natural projections
-`AdicCompletion (⨅ j, I j) R →ₐ[A] AdicCompletion (I i) R` is bijective for any scalar ring `A`
-when `I` is a finite pairwise coprime family of ideals. -/
+{lean}`fun (i : ι) ↦ AdicCompletion (⨅ j, I j) R →ₐ[A] AdicCompletion (I i) R` is bijective for any
+scalar ring {lean}`A` when {lean}`I` is a finite pairwise coprime family of ideals. -/
 theorem pi_mapₐ_id_bijective_of_pairwise_isCoprime {A : Type*} [CommRing A] [Algebra A R]
     [Finite ι] (hI : Pairwise (IsCoprime on I))
     (hle : ∀ i, (⨅ j, I j) ≤ (I i).comap (AlgHom.id A R) :=

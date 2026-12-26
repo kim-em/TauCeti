@@ -7,63 +7,69 @@ module
 
 public import TauCeti.RepresentationTheory.Tensor.Pi.Cup
 import TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Splitting off the first factor of a class on a tensor product of contracted resolutions
 
-Let `M i` be finitely many contracted graded smooth discrete representations of a locally compact
-group `G` in characteristic two, with coefficients `X i`. Their tensor product is contracted onto
-`⨂ i, X i` (`TauCeti.smoothPiTensorProductContraction`), and a homogeneous invariant cocycle of it
-has a class in the cohomology of `⨂ i, X i`. This file shows how such classes split into cup
-products one factor at a time, so that the class of a tensor of cocycles over `Fin (k + 1)` is an
-iterated cup product of the classes of the factors.
+Let $`M i` be finitely many contracted graded smooth discrete representations of a locally compact
+group $`G` in characteristic two, with coefficients $`X i`. Their tensor product is contracted onto
+$`\bigotimes i, X i` ({name}`TauCeti.smoothPiTensorProductContraction`), and a homogeneous invariant
+cocycle of it has a class in the cohomology of $`\bigotimes i, X i`. This file shows how such
+classes split into cup products one factor at a time, so that the class of a tensor of cocycles over
+{forward_lean}`Fin (k + 1)` is an iterated cup product of the classes of the factors.
 
 * The class does not depend on how the factors are indexed: reindexing the family along an
-  equivalence `e : I ≃ J`, with any orders on `I` and `J`, carries classes to classes
-  (`TauCeti.coeffMap_piTensorProductReindex_gradedCohomologyClass`).
-* Over a single index `i₀`, the class is the class of the corresponding cocycle of the factor
-  `M i₀`, computed through any contraction of that factor with the same augmentation
-  (`TauCeti.coeffMap_piTensorProductSubsingletonEquiv_gradedCohomologyClass`, and
-  `TauCeti.gradedCohomologyClass_subsingletonEquiv_symm` for a cocycle of the factor).
-* Over `Fin (k + 1)`, the class of the tensor `PiTensorProduct.finConsEquiv` of a cocycle `x` of
-  `M 0` with a cocycle `y` of the remaining factors is the cup product of the class of `x` with the
-  class of `y`, for the prepending pairing `X 0 × ⨂ j, X j.succ → ⨂ i, X i`
-  (`TauCeti.gradedCohomologyClass_smoothPiTensorProductConsPairing`).
+  equivalence $`e : I \simeq J`, with any orders on $`I` and $`J`, carries classes to classes
+  ({forward}`TauCeti.coeffMap_piTensorProductReindex_gradedCohomologyClass`).
+* Over a single index $`i_0`, the class is the class of the corresponding cocycle of the factor
+  $`M i_0`, computed through any contraction of that factor with the same augmentation
+  ({forward}`TauCeti.coeffMap_piTensorProductSubsingletonEquiv_gradedCohomologyClass`, and
+  {forward}`TauCeti.gradedCohomologyClass_subsingletonEquiv_symm` for a cocycle of the factor).
+* Over {forward_lean}`Fin (k + 1)`, the class of the tensor {name}`PiTensorProduct.finConsEquiv` of
+  a cocycle $`x` of $`M 0` with a cocycle $`y` of the remaining factors is the cup product of the
+  class of $`x` with the class of $`y`, for the prepending pairing
+  $`X 0 \times \bigotimes j, X(\operatorname{succ}(j)) \to \bigotimes i, X i`
+  ({forward}`TauCeti.gradedCohomologyClass_smoothPiTensorProductConsPairing`).
 
-The last statement reindexes `Fin (k + 1)` as the lexicographic sum of `{0}` and the remaining
-indices (`OrderIso.finSuccSumLex`, `TauCeti.PiTensorProduct.reindex_finConsEquiv`) and applies the
-splitting over two blocks (`TauCeti.gradedCohomologyClass_smoothPiTensorProductLexPairing`), whose
-first block is a tensor product with a single factor. In the double-coset formula for Evens' norm
-the factors are the tensor-induced resolutions of the Mackey subgroups, one for each double coset,
-and the class of each factor is the norm of a cocycle from that subgroup; splitting off the factors
-one at a time writes the restricted norm as a cup product of these norms.
+The last statement reindexes {forward_lean}`Fin (k + 1)` as the lexicographic sum of $`\{0\}` and
+the remaining indices ({name}`OrderIso.finSuccSumLex`,
+{name}`TauCeti.PiTensorProduct.reindex_finConsEquiv`) and applies the splitting over two blocks
+({name}`TauCeti.gradedCohomologyClass_smoothPiTensorProductLexPairing`), whose first block is a
+tensor product with a single factor. In the double-coset formula for Evens' norm the factors are the
+tensor-induced resolutions of the Mackey subgroups, one for each double coset, and the class of each
+factor is the norm of a cocycle from that subgroup; splitting off the factors one at a time writes
+the restricted norm as a cup product of these norms.
 
 ## Main definitions
 
-* `TauCeti.smoothPiTensorProductConsPairing`: the coefficient pairing
-  `X 0 × ⨂ j, X j.succ → ⨂ i, X i` prepending the first factor.
+* {forward}`TauCeti.smoothPiTensorProductConsPairing`: the coefficient pairing
+  $`X 0 \times \bigotimes j, X(\operatorname{succ}(j)) \to \bigotimes i, X i` prepending the first
+  factor.
 
 ## Main results
 
-* `TauCeti.coeffMap_piTensorProductReindex_gradedCohomologyClass`: classes are invariant under
-  reindexing the factors.
-* `TauCeti.coeffMap_piTensorProductSubsingletonEquiv_gradedCohomologyClass` and
-  `TauCeti.gradedCohomologyClass_subsingletonEquiv_symm`: over a single index, classes in the
-  tensor product are classes in the factor.
-* `TauCeti.smoothPiTensorProductConsPairing_bil_mem_totalDegreePiece` and
-  `TauCeti.smoothPiTensorProductDifferential_consPairing_eq_zero`: degrees add under the
+* {forward}`TauCeti.coeffMap_piTensorProductReindex_gradedCohomologyClass`: classes are invariant
+  under reindexing the factors.
+* {forward}`TauCeti.coeffMap_piTensorProductSubsingletonEquiv_gradedCohomologyClass` and
+  {forward}`TauCeti.gradedCohomologyClass_subsingletonEquiv_symm`: over a single index, classes in
+  the tensor product are classes in the factor.
+* {forward}`TauCeti.smoothPiTensorProductConsPairing_bil_mem_totalDegreePiece` and
+  {forward}`TauCeti.smoothPiTensorProductDifferential_consPairing_eq_zero`: degrees add under the
   prepending pairing, and it pairs cocycles to cocycles.
-* `TauCeti.smoothPiTensorProductDifferential_consPairing`: the Leibniz rule for the prepending
-  pairing.
-* `TauCeti.gradedCohomologyClass_smoothPiTensorProductConsPairing`: the class of the tensor of a
-  cocycle of the first factor with a cocycle of the remaining factors is the cup product of their
-  classes.
+* {forward}`TauCeti.smoothPiTensorProductDifferential_consPairing`: the Leibniz rule for the
+  prepending pairing.
+* {forward}`TauCeti.gradedCohomologyClass_smoothPiTensorProductConsPairing`: the class of the tensor
+  of a cocycle of the first factor with a cocycle of the remaining factors is the cup product of
+  their classes.
 
 ## References
 
-* L. Evens, *A generalization of the transfer map in the cohomology of groups*, Trans. Amer. Math.
-  Soc. **108** (1963), §6, Proposition 2, for products of orbitwise classes.
-* K. S. Brown, *Cohomology of Groups*, GTM 87, Springer (1982), Chapter V, §3, for the cup
+* L. Evens, _A generalization of the transfer map in the cohomology of groups_, Trans. Amer. Math.
+  Soc. *108* (1963), §6, Proposition 2, for products of orbitwise classes.
+* K. S. Brown, _Cohomology of Groups_, GTM 87, Springer (1982), Chapter V, §3, for the cup
   product and its independence of the resolution.
 -/
 
@@ -111,10 +117,10 @@ local notation "cJ" => smoothPiTensorProductContraction (fun j ↦ M (e.symm j))
   (fun j ↦ hπa (e.symm j)) (fun j ↦ hπ (e.symm j)) (fun j ↦ hneg (e.symm j))
   (fun j ↦ hdh (e.symm j))
 
-/-- **Classes do not depend on how the factors are indexed.** Reindexing the factors of a tensor
-product of contracted resolutions along `e : I ≃ J`, with any orders on `I` and on `J`, carries
-the class of a homogeneous invariant cocycle `z` to the class of the reindexed cocycle, read
-through the reindexing of the coefficients. -/
+/-- *Classes do not depend on how the factors are indexed.* Reindexing the factors of a tensor
+product of contracted resolutions along $`e : I \simeq J`, with any orders on {lean}`I` and on
+{lean}`J`, carries the class of a homogeneous invariant cocycle {lean}`z` to the class of the
+reindexed cocycle, read through the reindexing of the coefficients. -/
 theorem coeffMap_piTensorProductReindex_gradedCohomologyClass [LocallyCompactSpace G] {n : ℕ}
     {z : ((toSmoothDiscrete R G).obj (DiscreteRep.piTensorProduct M)).obj.V}
     (hz : z ∈ PiTensorProduct.totalDegreePiece I ℳ n)
@@ -178,7 +184,7 @@ variable {I : Type x} [Fintype I] [Subsingleton I]
   [LinearOrder I] (i₀ : I)
 
 omit [IsTopologicalGroup G] [LinearOrder I] in
-/-- On a tensor product with a single factor `i₀`, the inverse of the identification with that
+/-- On a tensor product with a single factor {lean}`i₀`, the inverse of the identification with that
 factor carries the differential of the factor to the slot differential. -/
 theorem smoothPiTensorProductDifferential_subsingletonEquiv_symm
     (x : ((toSmoothDiscrete R G).obj (M i₀)).obj.V) :
@@ -193,10 +199,11 @@ theorem smoothPiTensorProductDifferential_subsingletonEquiv_symm
       (congrArg _ (LinearEquiv.apply_symm_apply _ x)).trans
         (LinearEquiv.apply_symm_apply _ _).symm
 
-/-- **A tensor product with a single factor.** Over an index type with a single element `i₀`, the
-class of a homogeneous invariant cocycle `z` of the tensor product is, read through the
-identification of `⨂ i, X i` with `X i₀`, the class of the corresponding cocycle of the factor
-`M i₀`, computed through any contraction `c` of that factor whose augmentation is `a i₀`. -/
+/-- *A tensor product with a single factor.* Over an index type with a single element {lean}`i₀`,
+the class of a homogeneous invariant cocycle {lean}`z` of the tensor product is, read through the
+identification of $`\bigotimes i, X i` with {lean}`X i₀`, the class of the corresponding cocycle of
+the factor {lean}`M i₀`, computed through any contraction {lean}`c` of that factor whose
+augmentation is {lean}`a i₀`. -/
 theorem coeffMap_piTensorProductSubsingletonEquiv_gradedCohomologyClass [LocallyCompactSpace G]
     (c : TopRep.ResolutionContraction ((toSmoothDiscrete R G).obj (X i₀)).obj
       (((toSmoothDiscrete R G).obj (M i₀)).obj.gradedCochainComplex (ℳ i₀) (hρ i₀)
@@ -255,11 +262,11 @@ theorem coeffMap_piTensorProductSubsingletonEquiv_gradedCohomologyClass [Locally
   · congr 1
     exact hFz z
 
-/-- **A cocycle of the factor, as a cocycle of a tensor product with a single factor.** Over an
-index type with a single element `i₀`, a homogeneous invariant cocycle `x` of the factor `M i₀`
-is one of the tensor product, and its class there is the class of `x`, computed through any
-contraction `c` of the factor whose augmentation is `a i₀`, read through the identification of
-`X i₀` with `⨂ i, X i`. -/
+/-- *A cocycle of the factor, as a cocycle of a tensor product with a single factor.* Over an index
+type with a single element {lean}`i₀`, a homogeneous invariant cocycle {lean}`x` of the factor
+{lean}`M i₀` is one of the tensor product, and its class there is the class of {lean}`x`, computed
+through any contraction {lean}`c` of the factor whose augmentation is {lean}`a i₀`, read through the
+identification of {lean}`X i₀` with $`\bigotimes i, X i`. -/
 theorem gradedCohomologyClass_subsingletonEquiv_symm [LocallyCompactSpace G]
     (c : TopRep.ResolutionContraction ((toSmoothDiscrete R G).obj (X i₀)).obj
       (((toSmoothDiscrete R G).obj (M i₀)).obj.gradedCochainComplex (ℳ i₀) (hρ i₀)
@@ -307,9 +314,9 @@ section Pairing
 
 variable (X : Fin (k + 1) → DiscreteRep.{u, v, max u v w} R G)
 
-/-- **The prepending pairing.** A vector of the first representation `X 0` and a tensor over the
-remaining representations `X j.succ` give a tensor over the whole family, by
-`PiTensorProduct.finConsEquiv`. This is an equivariant coefficient pairing. -/
+/-- *The prepending pairing.* A vector of the first representation {lean}`X 0` and a tensor over the
+remaining representations {lean}`fun j : Fin k ↦ X j.succ` give a tensor over the whole family, by
+{name}`PiTensorProduct.finConsEquiv`. This is an equivariant coefficient pairing. -/
 noncomputable def smoothPiTensorProductConsPairing :
     TopPairing ((toSmoothDiscrete R G).obj (X 0)).obj
       ((toSmoothDiscrete R G).obj (DiscreteRep.piTensorProduct fun j : Fin k ↦ X j.succ)).obj
@@ -329,7 +336,7 @@ noncomputable def smoothPiTensorProductConsPairing :
     exact (PiTensorProduct.map_finConsEquiv R (fun i ↦ (X i).ρ g) (a ⊗ₜ b)).symm
 
 omit [IsTopologicalGroup G] in
-/-- The prepending pairing is `PiTensorProduct.finConsEquiv`. -/
+/-- The prepending pairing is {name}`PiTensorProduct.finConsEquiv`. -/
 @[simp]
 theorem smoothPiTensorProductConsPairing_bil_apply
     (a : ((toSmoothDiscrete R G).obj (X 0)).obj.V)
@@ -354,8 +361,8 @@ theorem smoothPiTensorProductConsPairing_bil_mem_totalDegreePiece
 end Pairing
 
 omit [IsTopologicalGroup G] in
-/-- Reindexed along `OrderIso.finSuccSumLex`, the prepending pairing is the lexicographic pairing
-with the single-factor tensor product of the first factor. -/
+/-- Reindexed along {name}`OrderIso.finSuccSumLex`, the prepending pairing is the lexicographic
+pairing with the single-factor tensor product of the first factor. -/
 private theorem reindex_smoothPiTensorProductConsPairing_bil
     (X : Fin (k + 1) → DiscreteRep.{u, v, max u v w} R G)
     (b : ((toSmoothDiscrete R G).obj (X 0)).obj.V)
@@ -381,9 +388,9 @@ section Differential
 variable (M : Fin (k + 1) → DiscreteRep.{u, v, max u v w} R G) (d : ∀ i, M i ⟶ M i)
 
 omit [IsTopologicalGroup G] in
-/-- **The Leibniz rule for the prepending pairing.** The slot differential of the tensor of `a`
-with `b` is the tensor of the differential of `a` with `b`, plus the tensor of `a` with the slot
-differential of `b`. In characteristic two no signs appear. -/
+/-- *The Leibniz rule for the prepending pairing.* The slot differential of the tensor of {lean}`a`
+with {lean}`b` is the tensor of the differential of {lean}`a` with {lean}`b`, plus the tensor of
+{lean}`a` with the slot differential of {lean}`b`. In characteristic two no signs appear. -/
 theorem smoothPiTensorProductDifferential_consPairing
     (a : ((toSmoothDiscrete R G).obj (M 0)).obj.V)
     (b : ((toSmoothDiscrete R G).obj
@@ -436,12 +443,12 @@ variable (M : Fin (k + 1) → DiscreteRep.{u, v, max u v w} R G) (d : ∀ i, M i
   (hdh : ∀ i v, (d i).toLinearMap (h i v) + h i ((d i).toLinearMap v) =
     v - (a i).toLinearMap (π i v))
 
-/-- **Splitting off the first factor of a class as a cup product.** Let `x` be a homogeneous
-invariant cocycle of degree `p` of the first factor `M 0`, and `y` one of degree `q` of the tensor
-product of the remaining factors. The class of their tensor, computed through the contraction of
-the tensor product over `Fin (k + 1)`, is the cup product, for the prepending pairing of the
-coefficients, of the class of `x`, computed through any contraction `c` of `M 0` whose augmentation
-is `a 0`, with the class of `y`. -/
+/-- *Splitting off the first factor of a class as a cup product.* Let {lean}`x` be a homogeneous
+invariant cocycle of degree {lean}`p` of the first factor {lean}`M 0`, and {lean}`y` one of degree
+{lean}`q` of the tensor product of the remaining factors. The class of their tensor, computed
+through the contraction of the tensor product over {lean}`Fin (k + 1)`, is the cup product, for the
+prepending pairing of the coefficients, of the class of {lean}`x`, computed through any contraction
+{lean}`c` of {lean}`M 0` whose augmentation is {lean}`a 0`, with the class of {lean}`y`. -/
 theorem gradedCohomologyClass_smoothPiTensorProductConsPairing [LocallyCompactSpace G]
     (c : TopRep.ResolutionContraction ((toSmoothDiscrete R G).obj (X 0)).obj
       (((toSmoothDiscrete R G).obj (M 0)).obj.gradedCochainComplex (ℳ 0) (hρ 0)

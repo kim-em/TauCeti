@@ -7,54 +7,70 @@ module
 
 public import TauCeti.RingTheory.Affinoid.MaximalSpectrum
 public import TauCeti.RingTheory.Spectrum.Maximal.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Affinoid subdomains
 
-Let `A` be an affinoid algebra over a complete nonarchimedean field `K`, with classical spectrum
-`Sp A = MaximalSpectrum A`. A `K`-algebra map `φ : A → B` *represents* a set `U ⊆ Sp A` as an
-affinoid subdomain (`TauCeti.IsAffinoidSubdomainMap φ U`) if `B` is affinoid, the induced map
-`Sp B → Sp A` takes values in `U`, and every `K`-algebra map `ψ : A → C` into an affinoid algebra
-for which `Sp C → Sp A` takes values in `U` factors uniquely through `φ`. The predicate is
-algebraic: no norm on `A`, `B` or the test algebras `C` is chosen. The test algebras range over the
-universe of `A` and `B`.
+Let $`A` be an affinoid algebra over a complete nonarchimedean field $`K`, with classical spectrum
+$`\operatorname{Sp} A = \operatorname{MaximalSpectrum} A`. A $`K`-algebra map $`\varphi : A \to B`
+_represents_ a set $`U \subseteq \operatorname{Sp} A` as an affinoid subdomain
+({name}`TauCeti.IsAffinoidSubdomainMap` φ U) if $`B` is affinoid, the induced map
+$`\operatorname{Sp} B \to \operatorname{Sp} A` takes values in $`U`, and every $`K`-algebra map
+$`\psi : A \to C` into an affinoid algebra for which $`\operatorname{Sp} C \to \operatorname{Sp} A`
+takes values in $`U` factors uniquely through $`\varphi`. The predicate is algebraic: no norm on
+$`A`, $`B` or the test algebras $`C` is chosen. The test algebras range over the universe of $`A`
+and $`B`.
 
-The universal property alone determines the points and the infinitesimal neighbourhoods of `U`.
+The universal property alone determines the points and the infinitesimal neighbourhoods of $`U`.
 
-* If every maximal ideal containing an ideal `I` of `A` lies in `U`, then `A ⧸ I → B ⧸ I B` is an
-  isomorphism. In particular `A ⧸ 𝔪ₓⁿ ≃ B ⧸ 𝔪ₓⁿ B` for every `x ∈ U` and every `n`.
-* The maximal ideals of `B` are exactly the extensions `𝔪ₓ B` for `x ∈ U`, so `Sp B → Sp A` is a
-  bijection onto `U`. In particular the represented set is determined by `φ`.
+* If every maximal ideal containing an ideal $`I` of $`A` lies in $`U`, then $`A / I \to B / I B` is
+  an isomorphism. In particular $`A / \mathfrak{m}_x^n \simeq B / \mathfrak{m}_x^n B` for every
+  $`x \in U` and every $`n`.
+* The maximal ideals of $`B` are exactly the extensions $`\mathfrak{m}_x B` for $`x \in U`, so
+  $`\operatorname{Sp} B \to \operatorname{Sp} A` is a bijection onto $`U`. In particular the
+  represented set is determined by $`\varphi`.
 
-The representing map is unique up to unique isomorphism, the identity represents `Sp A`, the zero
-quotient represents the empty set, for every idempotent `e ∈ A` the quotient `A ⧸ (1 - e)`
-represents the clopen Zariski subset `D(e)`, and representing maps compose: if `φ` represents `U`
-and `φ' : B → C` represents `V ⊆ Sp B`, then `φ' ∘ φ` represents the image of `V` in `Sp A`.
+The representing map is unique up to unique isomorphism, the identity represents
+$`\operatorname{Sp} A`, the zero quotient represents the empty set, for every idempotent $`e \in A`
+the quotient $`A / (1 - e)` represents the clopen Zariski subset $`D(e)`, and representing maps
+compose: if $`\varphi` represents $`U` and $`\varphi' : B \to C` represents
+$`V \subseteq \operatorname{Sp} B`, then $`\varphi' \circ \varphi` represents the image of $`V` in
+$`\operatorname{Sp} A`.
 
 ## Main definitions
 
-* `TauCeti.IsAffinoidSubdomainMap φ U`: `φ : A → B` represents `U` as an affinoid subdomain.
-* `TauCeti.IsAffinoidSubdomainMap.lift`: the factorisation through `φ` of a map whose classical
-  points lie over `U`.
-* `TauCeti.IsAffinoidSubdomainMap.quotientAlgEquiv`: the isomorphism `A ⧸ I ≃ B ⧸ I B`.
-* `TauCeti.IsAffinoidSubdomainMap.maximalSpectrumEquiv`: the bijection `Sp B ≃ U`.
-* `TauCeti.IsAffinoidSubdomainMap.algEquiv`: the isomorphism between two representing algebras.
+* {name}`TauCeti.IsAffinoidSubdomainMap` φ U: $`\varphi : A \to B` represents $`U` as an affinoid
+  subdomain.
+* {forward}`TauCeti.IsAffinoidSubdomainMap.lift`: the factorisation through $`\varphi` of a map
+  whose classical points lie over $`U`.
+* {forward}`TauCeti.IsAffinoidSubdomainMap.quotientAlgEquiv`: the isomorphism
+  $`A / I \simeq B / I B`.
+* {forward}`TauCeti.IsAffinoidSubdomainMap.maximalSpectrumEquiv`: the bijection
+  $`\operatorname{Sp} B \simeq U`.
+* {forward}`TauCeti.IsAffinoidSubdomainMap.algEquiv`: the isomorphism between two representing
+  algebras.
 
 ## Main results
 
-* `TauCeti.IsAffinoidSubdomainMap.algHom_ext`: maps out of `B` are determined on `A`.
-* `TauCeti.IsAffinoidSubdomainMap.isMaximal_map`: `𝔪ₓ B` is maximal for `x ∈ U`.
-* `TauCeti.IsAffinoidSubdomainMap.map_maximalSpectrumComap_asIdeal`: every maximal ideal of `B` is
-  the extension of the point of `U` below it.
-* `TauCeti.IsAffinoidSubdomainMap.range_maximalSpectrumComap`: the image of `Sp B → Sp A` is `U`.
-* `TauCeti.IsAffinoidSubdomainMap.maximalSpectrumComap_injective`: `Sp B → Sp A` is injective.
-* `TauCeti.IsAffinoidSubdomainMap.quotient_one_sub_of_isIdempotentElem`: for an idempotent `e`,
-  `A ⧸ (1 - e)` represents `D(e)`.
-* `TauCeti.IsAffinoidSubdomainMap.comp`: transitivity of affinoid subdomains.
+* {forward}`TauCeti.IsAffinoidSubdomainMap.algHom_ext`: maps out of $`B` are determined on $`A`.
+* {forward}`TauCeti.IsAffinoidSubdomainMap.isMaximal_map`: $`\mathfrak{m}_x B` is maximal for
+  $`x \in U`.
+* {forward}`TauCeti.IsAffinoidSubdomainMap.map_maximalSpectrumComap_asIdeal`: every maximal ideal of
+  $`B` is the extension of the point of $`U` below it.
+* {forward}`TauCeti.IsAffinoidSubdomainMap.range_maximalSpectrumComap`: the image of
+  $`\operatorname{Sp} B \to \operatorname{Sp} A` is $`U`.
+* {forward}`TauCeti.IsAffinoidSubdomainMap.maximalSpectrumComap_injective`:
+  $`\operatorname{Sp} B \to \operatorname{Sp} A` is injective.
+* {forward}`TauCeti.IsAffinoidSubdomainMap.quotient_one_sub_of_isIdempotentElem`: for an idempotent
+  $`e`, $`A / (1 - e)` represents $`D(e)`.
+* {forward}`TauCeti.IsAffinoidSubdomainMap.comp`: transitivity of affinoid subdomains.
 
 ## References
 
-* [Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*][bosch-guntzer-remmert], §7.2.2.
+* {cite "bosch-guntzer-remmert"}[Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_], §7.2.2.
 -/
 
 public section
@@ -66,17 +82,18 @@ universe u
 variable {K : Type*} [NormedField K] [IsUltrametricDist K] [CompleteSpace K]
   {A B : Type u} [CommRing A] [Algebra K A] [CommRing B] [Algebra K B]
 
-/-- **Affinoid subdomains.** The `K`-algebra map `φ : A → B` represents the set `U` of classical
-points of `A` as an affinoid subdomain: `B` is affinoid, every classical point of `B` lies over a
-point of `U`, and every `K`-algebra map `ψ : A → C` into an affinoid algebra whose classical points
-all lie over `U` factors uniquely through `φ`. The test algebras `C` carry no chosen norm and range
-over the universe of `A` and `B`. -/
+/-- *Affinoid subdomains.* The {lean}`K`-algebra map $`\varphi : A \to B` represents the set
+{lean}`U` of classical points of {lean}`A` as an affinoid subdomain: {lean}`B` is affinoid, every
+classical point of {lean}`B` lies over a point of {lean}`U`, and every {lean}`K`-algebra map
+$`\psi : A \to C` into an affinoid algebra whose classical points all lie over {lean}`U` factors
+uniquely through {lean}`φ`. The test algebras $`C` carry no chosen norm and range over the universe
+of {lean}`A` and {lean}`B`. -/
 structure IsAffinoidSubdomainMap (φ : A →ₐ[K] B) (U : Set (MaximalSpectrum A)) : Prop where
   /-- The representing algebra is affinoid. -/
   isAffinoidAlgebra : IsAffinoidAlgebra K B
-  /-- Every classical point of the representing algebra lies over a point of `U`. -/
+  /-- Every classical point of the representing algebra lies over a point of {lean}`U`. -/
   range_maximalSpectrumComap_subset : Set.range (isAffinoidAlgebra.maximalSpectrumComap φ) ⊆ U
-  /-- The universal property: maps whose classical points lie over `U` factor uniquely. -/
+  /-- The universal property: maps whose classical points lie over {lean}`U` factor uniquely. -/
   existsUnique_algHom {C : Type u} [CommRing C] [Algebra K C] (hC : IsAffinoidAlgebra K C)
     (ψ : A →ₐ[K] C) (hψ : Set.range (hC.maximalSpectrumComap ψ) ⊆ U) :
     ∃! χ : B →ₐ[K] C, χ.comp φ = ψ
@@ -89,22 +106,23 @@ variable {φ : A →ₐ[K] B} {U : Set (MaximalSpectrum A)} (h : IsAffinoidSubdo
 section UniversalProperty
 
 include h in
-/-- The classical points of an affinoid algebra receiving a map from `B` lie over `U`. -/
+/-- The classical points of an affinoid algebra receiving a map from {lean}`B` lie over {lean}`U`.
+-/
 theorem range_maximalSpectrumComap_comp_subset (χ : B →ₐ[K] C) :
     Set.range (hC.maximalSpectrumComap (χ.comp φ)) ⊆ U := by
   rw [IsAffinoidAlgebra.maximalSpectrumComap_comp h.isAffinoidAlgebra hC, Set.range_comp]
   exact (Set.image_subset_range _ _).trans h.range_maximalSpectrumComap_subset
 
 include h hC in
-/-- `K`-algebra maps from the representing algebra into an affinoid algebra are determined by their
-restrictions to `A`. -/
+/-- {lean}`K`-algebra maps from the representing algebra into an affinoid algebra are determined by
+their restrictions to {lean}`A`. -/
 theorem algHom_ext {χ₁ χ₂ : B →ₐ[K] C} (hχ : χ₁.comp φ = χ₂.comp φ) : χ₁ = χ₂ :=
   (h.existsUnique_algHom hC _ (h.range_maximalSpectrumComap_comp_subset hC χ₂)).unique hχ rfl
 
 variable (ψ : A →ₐ[K] C) (hψ : Set.range (hC.maximalSpectrumComap ψ) ⊆ U)
 
-/-- The factorisation through the representing algebra of a `K`-algebra map `ψ : A → C` into an
-affinoid algebra whose classical points lie over `U`. -/
+/-- The factorisation through the representing algebra of a {lean}`K`-algebra map $`\psi : A \to C`
+into an affinoid algebra whose classical points lie over {lean}`U`. -/
 noncomputable def lift : B →ₐ[K] C :=
   (h.existsUnique_algHom hC ψ hψ).exists.choose
 
@@ -116,7 +134,7 @@ theorem lift_comp : (h.lift hC ψ hψ).comp φ = ψ :=
 theorem lift_apply (a : A) : h.lift hC ψ hψ (φ a) = ψ a :=
   DFunLike.congr_fun (h.lift_comp hC ψ hψ) a
 
-/-- Every factorisation of `ψ` through `φ` is `IsAffinoidSubdomainMap.lift`. -/
+/-- Every factorisation of {lean}`ψ` through {lean}`φ` is {name}`IsAffinoidSubdomainMap.lift`. -/
 theorem eq_lift {χ : B →ₐ[K] C} (hχ : χ.comp φ = ψ) : χ = h.lift hC ψ hψ :=
   h.algHom_ext hC (hχ.trans (h.lift_comp hC ψ hψ).symm)
 
@@ -126,8 +144,9 @@ section Points
 
 variable (hA : IsAffinoidAlgebra K A)
 
-/-- **Infinitesimal neighbourhoods of an affinoid subdomain.** If every maximal ideal of `A`
-containing the ideal `I` is a point of `U`, then `φ` induces an isomorphism `A ⧸ I ≃ B ⧸ I B`. -/
+/-- *Infinitesimal neighbourhoods of an affinoid subdomain.* If every maximal ideal of {lean}`A`
+containing the ideal {lean}`I` is a point of {lean}`U`, then {lean}`φ` induces an isomorphism
+$`A / I \simeq B / I B`. -/
 noncomputable def quotientAlgEquiv {I : Ideal A}
     (hI : ∀ x : MaximalSpectrum A, I ≤ x.asIdeal → x ∈ U) : (A ⧸ I) ≃ₐ[K] B ⧸ I.map (φ : A →+* B) :=
   have hB := h.isAffinoidAlgebra
@@ -158,8 +177,9 @@ theorem quotientAlgEquiv_mk {I : Ideal A} (hI : ∀ x : MaximalSpectrum A, I ≤
       Ideal.Quotient.mk (I.map (φ : A →+* B)) (φ a) :=
   (rfl)
 
-/-- **Infinitesimal neighbourhoods of a point of an affinoid subdomain.** For `x ∈ U` and every
-`n`, the representing map induces an isomorphism `A ⧸ 𝔪ₓⁿ ≃ B ⧸ 𝔪ₓⁿ B`. -/
+/-- *Infinitesimal neighbourhoods of a point of an affinoid subdomain.* For $`x \in U` and every
+{lean}`n`, the representing map induces an isomorphism
+$`A / \mathfrak{m}_x^n \simeq B / \mathfrak{m}_x^n B`. -/
 noncomputable def quotientPowAlgEquiv {x : MaximalSpectrum A} (hx : x ∈ U) (n : ℕ) :
     (A ⧸ x.asIdeal ^ n) ≃ₐ[K] B ⧸ (x.asIdeal ^ n).map (φ : A →+* B) :=
   -- The only maximal ideal containing a power of `𝔪ₓ` is `𝔪ₓ`; no maximal ideal contains `𝔪ₓ⁰`.
@@ -175,7 +195,8 @@ theorem quotientPowAlgEquiv_mk {x : MaximalSpectrum A} (hx : x ∈ U) (n : ℕ) 
   (rfl)
 
 include h hA in
-/-- The extension `𝔪ₓ B` of the maximal ideal of a point `x ∈ U` is a maximal ideal of `B`. -/
+/-- The extension $`\mathfrak{m}_x B` of the maximal ideal of a point $`x \in U` is a maximal ideal
+of {lean}`B`. -/
 theorem isMaximal_map {x : MaximalSpectrum A} (hx : x ∈ U) :
     (x.asIdeal.map (φ : A →+* B)).IsMaximal := by
   have e := (h.quotientAlgEquiv hA (I := x.asIdeal) fun y hy ↦ by
@@ -185,37 +206,39 @@ theorem isMaximal_map {x : MaximalSpectrum A} (hx : x ∈ U) :
     ((Ideal.Quotient.maximal_ideal_iff_isField_quotient _).mp x.isMaximal) e.toMulEquiv
 
 include h hA in
-/-- The extension `𝔪ₓ B` of the maximal ideal of a point `x ∈ U` contracts to `𝔪ₓ`. -/
+/-- The extension $`\mathfrak{m}_x B` of the maximal ideal of a point $`x \in U` contracts to
+$`\mathfrak{m}_x`. -/
 theorem comap_map_of_mem {x : MaximalSpectrum A} (hx : x ∈ U) :
     (x.asIdeal.map (φ : A →+* B)).comap (φ : A →+* B) = x.asIdeal :=
   (x.isMaximal.eq_of_le (Ideal.comap_ne_top _ (h.isMaximal_map hA hx).ne_top)
     Ideal.le_comap_map).symm
 
 include h hA in
-/-- **Classical points of an affinoid subdomain.** Every maximal ideal of the representing algebra
-`B` is the extension `𝔪ₓ B` of the point `x ∈ U` below it. -/
+/-- *Classical points of an affinoid subdomain.* Every maximal ideal of the representing algebra
+{lean}`B` is the extension $`\mathfrak{m}_x B` of the point $`x \in U` below it. -/
 theorem map_maximalSpectrumComap_asIdeal (y : MaximalSpectrum B) :
     (h.isAffinoidAlgebra.maximalSpectrumComap φ y).asIdeal.map (φ : A →+* B) = y.asIdeal :=
   (h.isMaximal_map hA (h.range_maximalSpectrumComap_subset ⟨y, rfl⟩)).eq_of_le y.isMaximal.ne_top
     (by simpa only [IsAffinoidAlgebra.maximalSpectrumComap_asIdeal] using Ideal.map_comap_le)
 
 include h hA in
-/-- The map `Sp B → Sp A` induced by a representing map is injective. -/
+/-- The map $`\operatorname{Sp} B \to \operatorname{Sp} A` induced by a representing map is
+injective. -/
 theorem maximalSpectrumComap_injective :
     Function.Injective (h.isAffinoidAlgebra.maximalSpectrumComap φ) := fun y₁ y₂ hy ↦
   MaximalSpectrum.ext <| by
     rw [← h.map_maximalSpectrumComap_asIdeal hA y₁, hy, h.map_maximalSpectrumComap_asIdeal hA y₂]
 
 include h hA in
-/-- The image of the map `Sp B → Sp A` induced by a representing map is the represented set. In
-particular a representing map represents only one set. -/
+/-- The image of the map $`\operatorname{Sp} B \to \operatorname{Sp} A` induced by a representing
+map is the represented set. In particular a representing map represents only one set. -/
 theorem range_maximalSpectrumComap : Set.range (h.isAffinoidAlgebra.maximalSpectrumComap φ) = U :=
   subset_antisymm h.range_maximalSpectrumComap_subset fun x hx ↦
     ⟨⟨x.asIdeal.map (φ : A →+* B), h.isMaximal_map hA hx⟩, MaximalSpectrum.ext <|
       (IsAffinoidAlgebra.maximalSpectrumComap_asIdeal _ _ _).trans (h.comap_map_of_mem hA hx)⟩
 
-/-- **The classical points of an affinoid subdomain**: the contraction of maximal ideals along a
-representing map `φ : A → B` is a bijection `Sp B ≃ U`. -/
+/-- *The classical points of an affinoid subdomain*: the contraction of maximal ideals along a
+representing map $`\varphi : A \to B` is a bijection $`\operatorname{Sp} B \simeq U`. -/
 noncomputable def maximalSpectrumEquiv : MaximalSpectrum B ≃ U :=
   (Equiv.ofInjective _ (h.maximalSpectrumComap_injective hA)).trans
     (Set.equivOfEq (h.range_maximalSpectrumComap hA))
@@ -234,8 +257,8 @@ theorem maximalSpectrumEquiv_symm_apply_asIdeal (x : U) :
   rw [Equiv.symm_apply_apply, coe_maximalSpectrumEquiv, h.map_maximalSpectrumComap_asIdeal hA]
 
 include h hA in
-/-- **An affinoid subdomain is nonempty exactly when its representing algebra is nonzero**, since
-`Sp B ≃ U` and a ring has a maximal ideal exactly when it is nontrivial. -/
+/-- *An affinoid subdomain is nonempty exactly when its representing algebra is nonzero*, since
+$`\operatorname{Sp} B \simeq U` and a ring has a maximal ideal exactly when it is nontrivial. -/
 theorem nonempty_iff_nontrivial : U.Nonempty ↔ Nontrivial B := by
   rw [← Set.nonempty_coe_sort, ← (h.maximalSpectrumEquiv hA).nonempty_congr]
   exact ⟨fun ⟨y⟩ ↦ y.toPrimeSpectrum.nontrivial, fun _ ↦ inferInstance⟩
@@ -247,8 +270,8 @@ section Uniqueness
 variable {B' : Type u} [CommRing B'] [Algebra K B'] {φ' : A →ₐ[K] B'}
   (h' : IsAffinoidSubdomainMap φ' U)
 
-/-- **Uniqueness of representing algebras.** Two representing algebras of the same set are
-isomorphic, compatibly with the maps from `A`; by `IsAffinoidSubdomainMap.algHom_ext`, the
+/-- *Uniqueness of representing algebras.* Two representing algebras of the same set are isomorphic,
+compatibly with the maps from {lean}`A`; by {name}`IsAffinoidSubdomainMap.algHom_ext`, the
 isomorphism is unique. -/
 noncomputable def algEquiv : B ≃ₐ[K] B' :=
   AlgEquiv.ofAlgHom (h.lift h'.isAffinoidAlgebra φ' h'.range_maximalSpectrumComap_subset)
@@ -302,8 +325,8 @@ theorem empty (hA : IsAffinoidAlgebra K A) :
       AlgHom.ext fun _ ↦ Subsingleton.elim _ _,
       fun _ _ ↦ AlgHom.ext fun _ ↦ Subsingleton.elim _ _⟩
 
-/-- For an idempotent `e ∈ A`, the quotient map `A →ₐ[K] A ⧸ Ideal.span {1 - e}` represents the
-clopen Zariski subset `MaximalSpectrum.basicOpen e` as an affinoid subdomain. -/
+/-- For an idempotent $`e \in A`, the quotient map {lean}`A →ₐ[K] A ⧸ Ideal.span {1 - e}` represents
+the clopen Zariski subset {lean}`MaximalSpectrum.basicOpen e` as an affinoid subdomain. -/
 theorem quotient_one_sub_of_isIdempotentElem
     (hA : IsAffinoidAlgebra K A) {e : A} (he : IsIdempotentElem e) :
     IsAffinoidSubdomainMap (Ideal.Quotient.mkₐ K (Ideal.span {1 - e}))
@@ -336,8 +359,10 @@ theorem quotient_one_sub_of_isIdempotentElem
     exact ⟨Ideal.Quotient.liftₐ _ ψ hker, Ideal.Quotient.liftₐ_comp _ ψ hker,
       fun χ hχ ↦ Ideal.Quotient.algHom_ext K (hχ.trans (Ideal.Quotient.liftₐ_comp _ ψ hker).symm)⟩
 
-/-- **Transitivity of affinoid subdomains.** If `φ : A → B` represents `U ⊆ Sp A` and
-`φ' : B → C` represents `V ⊆ Sp B`, then `φ' ∘ φ` represents the image of `V` in `Sp A`. -/
+/-- *Transitivity of affinoid subdomains.* If $`\varphi : A \to B` represents
+$`U \subseteq \operatorname{Sp} A` and $`\varphi' : B \to C` represents
+$`V \subseteq \operatorname{Sp} B`, then $`\varphi' \circ \varphi` represents the image of {lean}`V`
+in $`\operatorname{Sp} A`. -/
 theorem comp (hA : IsAffinoidAlgebra K A) {φ' : B →ₐ[K] C} {V : Set (MaximalSpectrum B)}
     (h' : IsAffinoidSubdomainMap φ' V) :
     IsAffinoidSubdomainMap (φ'.comp φ) (h.isAffinoidAlgebra.maximalSpectrumComap φ '' V) where

@@ -9,34 +9,39 @@ public import Mathlib.Algebra.Module.Torsion.PrimaryComponent
 public import Mathlib.RingTheory.Artinian.Module
 public import Mathlib.RingTheory.Jacobson.Ideal
 import Mathlib.RingTheory.Artinian.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Torsion of Artinian modules
 
-Let `R` be a commutative ring and `M` an Artinian `R`-module. For any ideal `I` contained in the
-Jacobson radical of `R`, every element `x ∈ M` gives an `R`-linear embedding of `R ⧸ Ann(x)` into
-`M`, so `R ⧸ Ann(x)` is a commutative Artinian ring whose Jacobson radical is nilpotent. Since
-`I ≤ Ring.jacobson R`, `I` maps into the Jacobson radical of `R ⧸ Ann(x)`, so a power of `I`
-annihilates `x` (`Ideal.primaryComponent_eq_top_of_isArtinian`). No Noetherian, finitely-generated
-ideal, or local hypothesis on `R` is needed.
+Let $`R` be a commutative ring and $`M` an Artinian $`R`-module. For any ideal $`I` contained in the
+Jacobson radical of $`R`, every element $`x \in M` gives an $`R`-linear embedding of
+$`R / \operatorname{Ann}(x)` into $`M`, so $`R / \operatorname{Ann}(x)` is a commutative Artinian
+ring whose Jacobson radical is nilpotent. Since $`I \le J(R)` (with $`J(R)` the Jacobson radical
+{name}`Ring.jacobson` of $`R`), $`I` maps into the Jacobson radical of $`R / \operatorname{Ann}(x)`,
+so a power of $`I` annihilates $`x` ({forward}`Ideal.primaryComponent_eq_top_of_isArtinian`). No
+Noetherian, finitely-generated ideal, or local hypothesis on $`R` is needed.
 
-Over a domain `R` that is not a field, the same embedding shows that an Artinian `R`-module is
-torsion (`Module.isTorsion_of_isArtinian`): an element with zero annihilator would embed `R` itself
-into the module and make `R` an Artinian domain, hence a field. In particular a module of finite
-length over the integers of a `p`-adic field is torsion.
+Over a domain $`R` that is not a field, the same embedding shows that an Artinian $`R`-module is
+torsion ({forward}`Module.isTorsion_of_isArtinian`): an element with zero annihilator would embed
+$`R` itself into the module and make $`R` an Artinian domain, hence a field. In particular a module
+of finite length over the integers of a $`p`-adic field is torsion.
 
 ## Main results
 
-* `Ideal.primaryComponent_eq_top_of_isArtinian`: over any commutative ring, an Artinian module is
-  `I`-power torsion for every ideal `I ≤ Ring.jacobson R`.
-* `Module.isTorsion_of_isArtinian`: over a domain that is not a field, an Artinian module is
-  torsion.
+* {forward}`Ideal.primaryComponent_eq_top_of_isArtinian`: over any commutative ring, an Artinian
+  module is $`I`-power torsion for every ideal $`I \le J(R)` (with $`J(R)` the Jacobson radical
+  {name}`Ring.jacobson` of $`R`).
+* {forward}`Module.isTorsion_of_isArtinian`: over a domain that is not a field, an Artinian module
+  is torsion.
 
 ## References
 
 * [Stacks Project, Section 47.7](https://stacks.math.columbia.edu/tag/08Z1) and
   [Proposition 47.7.8](https://stacks.math.columbia.edu/tag/08Z9).
-* W. Bruns, J. Herzog, *Cohen–Macaulay rings*, Section 3.2.
+* W. Bruns, J. Herzog, _Cohen–Macaulay rings_, Section 3.2.
 -/
 
 public section
@@ -45,9 +50,9 @@ namespace Ideal
 
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
 
-/-- Over any commutative ring, an Artinian module is `I`-power torsion for every ideal `I`
-contained in the Jacobson radical. Neither a Noetherian, finitely-generated ideal, nor local
-hypothesis is needed. -/
+/-- Over any commutative ring, an Artinian module is {lean}`I`-power torsion for every ideal
+{lean}`I` contained in the Jacobson radical. Neither a Noetherian, finitely-generated ideal, nor
+local hypothesis is needed. -/
 theorem primaryComponent_eq_top_of_isArtinian (I : Ideal R) [IsArtinian R M]
     (hJ : I ≤ Ring.jacobson R) :
     I.primaryComponent M = ⊤ := by
@@ -72,7 +77,8 @@ namespace Module
 variable {R M : Type*} [CommRing R] [IsDomain R] [AddCommGroup M] [Module R M]
 
 /-- Over a domain that is not a field, every Artinian module is torsion: an element with zero
-annihilator would embed `R` into the module, making `R` an Artinian domain and hence a field. -/
+annihilator would embed {lean}`R` into the module, making {lean}`R` an Artinian domain and hence a
+field. -/
 theorem isTorsion_of_isArtinian (hR : ¬IsField R) [IsArtinian R M] : IsTorsion R M := by
   intro x
   by_cases hx : Function.Injective (LinearMap.toSpanSingleton R M x)

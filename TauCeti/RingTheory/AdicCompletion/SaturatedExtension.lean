@@ -11,39 +11,49 @@ import Mathlib.Algebra.Module.LocalizedModule.Away
 import TauCeti.Algebra.Module.LocalizedModule.Away.Basic
 import TauCeti.Algebra.Module.Submodule.Saturation
 import TauCeti.RingTheory.AdicCompletion.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Adic and localized extensions from `r`-saturated dense submodules
+# Adic and localized extensions from $`r`-saturated dense submodules
 
-Let `S` be a commutative ring, `r : S`, and `i : A →ₗ[S] M`, `g : A →ₗ[S] C` be `S`-linear maps.
-Suppose `C` is `r`-torsion-free (`IsSMulRegular C r`) and `(r)`-adically complete (or separated),
-the `r`-saturation of `i(A)` is dense in `M` modulo `r` (every `y : M` satisfies
-`i a = r ^ d • (y - r • w)`), and `g` preserves `r`-power divisibility. Then `g` extends uniquely
-along `i` to `G : M →ₗ[S] C` via `Ideal.exists_linearMap_comp_eq_of_comap_le` on the `r`-saturation
-of the graph of `(i, g)`. Localizing `M` and `C` at `Submonoid.powers r` gives the unique
-`S`-linear map `Mᵣ →ₗ[S] Cᵣ` mapping `Set.range lM` into `Set.range lC` and agreeing with `g` on
-`lM ∘ i`. Uniqueness follows from a density vanishing principle for additive maps commuting with
-`r • ·`.
+Let $`S` be a commutative ring, $`r : S`, and $`i \colon A \to M`, $`g \colon A \to C` be
+$`S`-linear maps. Suppose $`C` is $`r`-torsion-free ({name}`IsSMulRegular` $`C` $`r`) and
+$`(r)`-adically complete (or separated), the $`r`-saturation of $`i(A)` is dense in $`M` modulo
+$`r` (every $`y : M` satisfies $`i a = r^d \cdot (y - r \cdot w)`), and $`g` preserves $`r`-power
+divisibility. Then $`g` extends uniquely along $`i` to an $`S`-linear map $`G \colon M \to C` via
+{name}`Ideal.exists_linearMap_comp_eq_of_comap_le` on the $`r`-saturation of the graph of $`(i, g)`.
+Localizing $`M` and $`C` at {name}`Submonoid.powers` $`r` gives the unique $`S`-linear map
+$`M_r \to C_r` mapping {name}`Set.range` $`lM` into {name}`Set.range` $`lC` and agreeing with $`g`
+on $`lM \circ i`. Uniqueness follows from a density vanishing principle for additive maps commuting
+with $`r \cdot \cdot`.
 
 ## Main results
 
-* `TauCeti.eq_zero_of_comp_eq_zero_of_saturated_dense`: additive density vanishing on `M →+ C`.
-* `TauCeti.ext_of_comp_eq_of_saturated_dense`: uniqueness of `S`-linear extensions `M →ₗ[S] C`.
-* `TauCeti.existsUnique_linearMap_comp_eq_of_saturated_dense`: unique extension `M →ₗ[S] C`.
-* `IsLocalizedModule.eq_zero_of_mapsTo_range_of_comp_eq_zero_of_saturated_dense`: localized
+* {forward}`TauCeti.eq_zero_of_comp_eq_zero_of_saturated_dense`: additive density vanishing on
+  additive maps $`M \to C`.
+* {forward}`TauCeti.ext_of_comp_eq_of_saturated_dense`: uniqueness of $`S`-linear extensions
+  $`M \to C`.
+* {forward}`TauCeti.existsUnique_linearMap_comp_eq_of_saturated_dense`: unique extension
+  $`M \to C`.
+* {forward}`IsLocalizedModule.eq_zero_of_mapsTo_range_of_comp_eq_zero_of_saturated_dense`: localized
   density vanishing.
-* `IsLocalizedModule.eq_zero_of_mapsTo_range_of_comp_eq_zero_of_natCast`: localized density
-  vanishing for a natural-number localization scalar `n : ℕ`.
-* `IsLocalizedModule.ext_of_comp_eq_of_saturated_dense`: uniqueness of localized `S`-linear
-  extensions `Mᵣ →ₗ[S] Cᵣ`.
-* `IsLocalizedModule.existsUnique_linearMap_comp_eq_of_saturated_dense`: localized extension.
+* {forward}`IsLocalizedModule.eq_zero_of_mapsTo_range_of_comp_eq_zero_of_natCast`: localized density
+  vanishing for a natural-number localization scalar $`n : \mathbb{N}`.
+* {forward}`IsLocalizedModule.ext_of_comp_eq_of_saturated_dense`: uniqueness of localized
+  $`S`-linear extensions $`M_r \to C_r`.
+* {forward}`IsLocalizedModule.existsUnique_linearMap_comp_eq_of_saturated_dense`: localized
+  extension.
 
 ## Provenance
 
-Adapted and generalized from `grh-lean` (https://github.com/lsernau/grh-lean, Apache 2.0,
-Copyright 2026 Anthropic, PBC), `src/Lib/PadicHodge/Kisin/Bicommutant.lean`
-(`eq_zero_of_p_pow_amaxImage`, `exists_graph_approx_mod_p`, `p_pow_dvd_of_graph_p_pow_dvd`,
-`exists_extendToAmax`, `exists_extendToBPlus`, `eq_zero_of_map_ainfToBPlus_eq_zero`).
+Adapted and generalized from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright
+2026 Anthropic, PBC), the file Bicommutant.lean in its Kisin directory (the source's vanishing lemma
+for $`p`-power multiples on the $`A_{\max}` image, the source's graph approximation lemma modulo
+$`p`, the source's lemma transferring $`p`-power divisibility from the graph, the source's extension
+lemma to $`A_{\max}`, the source's extension lemma to $`B^+`, the source's vanishing lemma along the
+map from $`A_{\inf}` to $`B^+`).
 -/
 
 public section
@@ -55,9 +65,10 @@ namespace TauCeti
 variable {S A M C : Type*} [CommRing S] [AddCommGroup A] [Module S A]
   [AddCommGroup M] [Module S M] [AddCommGroup C] [Module S C]
 
-/-- Density vanishing on `M`: if `C` is `(r)`-adically separated and `r`-torsion-free and the
-`r`-saturation of `i(A)` is dense in `M` modulo `r`, any `G : M →+ C` commuting with `r • ·` and
-vanishing on `i(A)` is zero. -/
+/-- Density vanishing on {lean}`M`: if {lean}`C` is $`(r)`-adically separated and
+{lean}`r`-torsion-free and the {lean}`r`-saturation of $`i(A)` is dense in {lean}`M` modulo
+{lean}`r`, any {lean}`G : M →+ C` commuting with $`r \cdot \cdot` and vanishing on $`i(A)` is zero.
+-/
 theorem eq_zero_of_comp_eq_zero_of_saturated_dense {r : S} [IsHausdorff (Ideal.span {r}) C]
     (hr : IsSMulRegular C r) {i : A →ₗ[S] M}
     (hdense : ∀ y : M, ∃ (d : ℕ) (a : A) (w : M), i a = r ^ d • (y - r • w))
@@ -76,8 +87,8 @@ theorem eq_zero_of_comp_eq_zero_of_saturated_dense {r : S} [IsHausdorff (Ideal.s
   exact AddMonoidHom.ext fun y ↦
     IsHausdorff.haus' (I := Ideal.span {r}) (G y) fun n ↦ SModEq.zero.mpr (hmem n y)
 
-/-- Two `S`-linear maps `M →ₗ[S] C` agreeing on `i(A)` are equal under the hypotheses of
-`TauCeti.eq_zero_of_comp_eq_zero_of_saturated_dense`. -/
+/-- Two {lean}`S`-linear maps {lean}`M →ₗ[S] C` agreeing on $`i(A)` are equal under the hypotheses
+of {name}`TauCeti.eq_zero_of_comp_eq_zero_of_saturated_dense`. -/
 theorem ext_of_comp_eq_of_saturated_dense {r : S} [IsHausdorff (Ideal.span {r}) C]
     (hr : IsSMulRegular C r) {i : A →ₗ[S] M}
     (hdense : ∀ y : M, ∃ (d : ℕ) (a : A) (w : M), i a = r ^ d • (y - r • w))
@@ -94,9 +105,10 @@ theorem ext_of_comp_eq_of_saturated_dense {r : S} [IsHausdorff (Ideal.span {r}) 
   simp only [LinearMap.toAddMonoidHom_coe, LinearMap.sub_apply, AddMonoidHom.zero_apply] at hx
   exact sub_eq_zero.mp hx
 
-/-- If `C` is `(r)`-adically complete and `r`-torsion-free, the `r`-saturation of `i(A)` is dense
-in `M` modulo `r`, and `g : A →ₗ[S] C` preserves `r`-power divisibility, then `g` extends uniquely
-to `G : M →ₗ[S] C` with `G ∘ₗ i = g`. -/
+/-- If {lean}`C` is $`(r)`-adically complete and {lean}`r`-torsion-free, the {lean}`r`-saturation of
+$`i(A)` is dense in {lean}`M` modulo {lean}`r`, and {lean}`g : A →ₗ[S] C` preserves {lean}`r`-power
+divisibility, then {lean}`g` extends uniquely to an $`S`-linear map $`G \colon M \to C` with
+$`G \circ i = g`. -/
 theorem existsUnique_linearMap_comp_eq_of_saturated_dense {r : S}
     [IsAdicComplete (Ideal.span {r}) C] (hr : IsSMulRegular C r) {i : A →ₗ[S] M} {g : A →ₗ[S] C}
     (hdense : ∀ y : M, ∃ (d : ℕ) (a : A) (w : M), i a = r ^ d • (y - r • w))
@@ -152,9 +164,10 @@ variable {S A M C Mᵣ Cᵣ : Type*} [CommRing S] [AddCommGroup A] [Module S A]
   [AddCommGroup M] [Module S M] [AddCommGroup C] [Module S C]
   [AddCommGroup Mᵣ] [Module S Mᵣ] [AddCommGroup Cᵣ] [Module S Cᵣ]
 
-/-- Localized density principle: for `r`-localizations `lM`, `lC` with `C` `(r)`-adically separated
-and `r`-torsion-free, any `H : Mᵣ →+ Cᵣ` commuting with `r • ·` that maps `Set.range lM` into
-`Set.range lC` and vanishes on `lM ∘ i` is zero. -/
+/-- Localized density principle: for {lean}`r`-localizations {lean}`lM`, {lean}`lC` with {lean}`C`
+$`(r)`-adically separated and {lean}`r`-torsion-free, any {lean}`H : Mᵣ →+ Cᵣ` commuting with
+$`r \cdot \cdot` that maps {lean}`Set.range lM` into {lean}`Set.range lC` and vanishes on
+{lean}`lM ∘ i` is zero. -/
 theorem eq_zero_of_mapsTo_range_of_comp_eq_zero_of_saturated_dense {r : S} (lM : M →ₗ[S] Mᵣ)
     (lC : C →ₗ[S] Cᵣ) [IsLocalizedModule (.powers r) lM] [IsLocalizedModule (.powers r) lC]
     [IsHausdorff (Ideal.span {r}) C] (hr : IsSMulRegular C r) {i : A →ₗ[S] M}
@@ -179,11 +192,12 @@ theorem eq_zero_of_mapsTo_range_of_comp_eq_zero_of_saturated_dense {r : S} (lM :
     rw [Submonoid.smul_def, ← hH_pow, hx, ← hH₀_map, hH₀, AddMonoidHom.zero_apply, map_zero]
   exact smul_injective (S := .powers r) lC _ (h0.trans (smul_zero _).symm)
 
-/-- Additive density vanishing for a natural-number localization scalar `n : ℕ`: if `C` is
-`(n)`-adically separated and `n`-torsion-free and the `n`-saturation of `i(A)` is dense in `M`
-modulo `n`, then every additive map `H : Mᵣ →+ Cᵣ` preserving `Set.range lM → Set.range lC` and
-vanishing on `lM ∘ i` is zero; the `n • ·`-commutation hypothesis of
-`eq_zero_of_mapsTo_range_of_comp_eq_zero_of_saturated_dense` holds automatically. -/
+/-- Additive density vanishing for a natural-number localization scalar $`n : \mathbb{N}`: if
+{lean}`C` is $`(n)`-adically separated and {lean}`n`-torsion-free and the {lean}`n`-saturation of
+$`i(A)` is dense in {lean}`M` modulo {lean}`n`, then every additive map {lean}`H : Mᵣ →+ Cᵣ`
+preserving {lean}`Set.range lM → Set.range lC` and vanishing on {lean}`lM ∘ i` is zero; the
+$`n \cdot \cdot`-commutation hypothesis of
+{name}`eq_zero_of_mapsTo_range_of_comp_eq_zero_of_saturated_dense` holds automatically. -/
 theorem eq_zero_of_mapsTo_range_of_comp_eq_zero_of_natCast {n : ℕ} (lM : M →ₗ[S] Mᵣ)
     (lC : C →ₗ[S] Cᵣ) [IsLocalizedModule (.powers (n : S)) lM]
     [IsLocalizedModule (.powers (n : S)) lC] [IsHausdorff (Ideal.span {(n : S)}) C]
@@ -194,9 +208,9 @@ theorem eq_zero_of_mapsTo_range_of_comp_eq_zero_of_natCast {n : ℕ} (lM : M →
   eq_zero_of_mapsTo_range_of_comp_eq_zero_of_saturated_dense lM lC hn hdense
     (fun _ ↦ by rw [Nat.cast_smul_eq_nsmul, Nat.cast_smul_eq_nsmul, map_nsmul]) hmaps hHi
 
-/-- Two `S`-linear maps `Mᵣ →ₗ[S] Cᵣ` that map `Set.range lM` into `Set.range lC` and agree on
-`lM ∘ₗ i` are equal under the hypotheses of
-`IsLocalizedModule.eq_zero_of_mapsTo_range_of_comp_eq_zero_of_saturated_dense`. -/
+/-- Two {lean}`S`-linear maps {lean}`Mᵣ →ₗ[S] Cᵣ` that map {lean}`Set.range lM` into
+{lean}`Set.range lC` and agree on {lean}`lM ∘ₗ i` are equal under the hypotheses of
+{name}`IsLocalizedModule.eq_zero_of_mapsTo_range_of_comp_eq_zero_of_saturated_dense`. -/
 theorem ext_of_comp_eq_of_saturated_dense {r : S} (lM : M →ₗ[S] Mᵣ) (lC : C →ₗ[S] Cᵣ)
     [IsLocalizedModule (.powers r) lM] [IsLocalizedModule (.powers r) lC]
     [IsHausdorff (Ideal.span {r}) C] (hr : IsSMulRegular C r) {i : A →ₗ[S] M}
@@ -221,9 +235,9 @@ theorem ext_of_comp_eq_of_saturated_dense {r : S} (lM : M →ₗ[S] Mᵣ) (lC : 
   simp only [LinearMap.toAddMonoidHom_coe, LinearMap.sub_apply, AddMonoidHom.zero_apply] at hx
   exact sub_eq_zero.mp hx
 
-/-- Under the hypotheses of `TauCeti.existsUnique_linearMap_comp_eq_of_saturated_dense`, `g` extends
-uniquely to `G : Mᵣ →ₗ[S] Cᵣ` mapping `Set.range lM` into `Set.range lC` with
-`G ∘ₗ lM ∘ₗ i = lC ∘ₗ g`. -/
+/-- Under the hypotheses of {name}`TauCeti.existsUnique_linearMap_comp_eq_of_saturated_dense`,
+{lean}`g` extends uniquely to an $`S`-linear map $`G \colon M_r \to C_r` mapping
+{lean}`Set.range lM` into {lean}`Set.range lC` with $`G \circ lM \circ i = lC \circ g`. -/
 theorem existsUnique_linearMap_comp_eq_of_saturated_dense {r : S} (lM : M →ₗ[S] Mᵣ)
     (lC : C →ₗ[S] Cᵣ) [IsLocalizedModule (.powers r) lM] [IsLocalizedModule (.powers r) lC]
     [IsAdicComplete (Ideal.span {r}) C] (hr : IsSMulRegular C r) {i : A →ₗ[S] M} {g : A →ₗ[S] C}

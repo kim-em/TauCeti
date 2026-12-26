@@ -8,31 +8,37 @@ module
 public import Mathlib.RingTheory.AdicCompletion.Basic
 
 import TauCeti.RingTheory.Ideal.Maps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ring homomorphisms into adically separated rings
 
-Let `ι : R →+* B` be a ring homomorphism whose image is dense for the `I`-adic topology of `B`:
-every element of `B` is congruent, modulo every power of `I`, to an element of the image of `ι`.
-Two ring homomorphisms `g h : B →+* T` into a `J`-adically Hausdorff ring which carry `I` into `J`
-are equal as soon as they agree on the image of `ι`
-(`IsHausdorff.ringHom_ext_of_forall_exists_sub_mem_pow`): their values at any element differ by an
-element of every power of `J`.
+Let $`\iota` from $`R` to $`B` be a ring homomorphism whose image is dense for the $`I`-adic
+topology of $`B`: every element of $`B` is congruent, modulo every power of $`I`, to an element of
+the image of $`\iota`. Two ring homomorphisms $`g, h` from $`B` to $`T`, into a $`J`-adically
+Hausdorff ring which carry $`I` into $`J` are equal as soon as they agree on the image of $`\iota`
+({forward}`IsHausdorff.ringHom_ext_of_forall_exists_sub_mem_pow`): their values at any element
+differ by an element of every power of $`J`.
 
-The typical application is to local homomorphisms out of a local ring `B` into a Noetherian local
-ring `T`, with `I` and `J` the maximal ideals: a local homomorphism carries the maximal ideal into
-the maximal ideal (`IsLocalRing.maximalIdeal_comap`), and by Krull's intersection theorem a
-Noetherian local ring is Hausdorff for its maximal ideal. For instance, the germs of holomorphic
-functions at a point of `ℂⁿ` agree with polynomials to every finite order, so a local homomorphism
-out of this ring of germs into a Noetherian local ring is determined by its values on polynomials.
+The typical application is to local homomorphisms out of a local ring $`B` into a Noetherian local
+ring $`T`, with $`I` and $`J` the maximal ideals: a local homomorphism carries the maximal ideal
+into the maximal ideal
+({name (scope := "Mathlib.RingTheory.LocalRing.RingHom.Basic")}`IsLocalRing.maximalIdeal_comap`),
+and by Krull's intersection theorem a Noetherian local ring is Hausdorff for its maximal ideal. For
+instance, the germs of holomorphic functions at a point of $`\mathbb{C}^n` agree with polynomials to
+every finite order, so a local homomorphism out of this ring of germs into a Noetherian local ring
+is determined by its values on polynomials.
 -/
 
 public section
 
-/-- **Ring homomorphisms are determined on an adically dense subring.** Let `ι : R →+* B` have
-`I`-adically dense image, in the sense that every element of `B` is congruent to an element of the
-image of `ι` modulo every power of `I`. Two ring homomorphisms from `B` into a `J`-adically
-Hausdorff ring which carry `I` into `J` and agree on the image of `ι` are equal. -/
+/-- *Ring homomorphisms are determined on an adically dense subring.* Let {lean}`ι : R →+* B` have
+{lean}`I`-adically dense image, in the sense that every element of {lean}`B` is congruent to an
+element of the image of {lean}`ι` modulo every power of {lean}`I`. Two ring homomorphisms from
+{lean}`B` into a {lean}`J`-adically Hausdorff ring which carry {lean}`I` into {lean}`J` and agree on
+the image of {lean}`ι` are equal. -/
 theorem IsHausdorff.ringHom_ext_of_forall_exists_sub_mem_pow {R B T : Type*} [Semiring R]
     [Ring B] [CommRing T] {I : Ideal B} {J : Ideal T} [IsHausdorff J T] {ι : R →+* B}
     (hι : ∀ (n : ℕ) (b : B), ∃ r : R, b - ι r ∈ I ^ n) {g h : B →+* T} (hg : I ≤ J.comap g)

@@ -12,17 +12,20 @@ import Mathlib.Data.Fintype.BigOperators
 import Mathlib.RingTheory.Coprime.Lemmas
 import TauCeti.LinearAlgebra.SymmetricAlgebra.UniqueFactorization
 
+set_option doc.verso true
+
 /-!
 # The reflecting-hyperplane product divides the invariant Jacobian
 
-For a faithful finite linear group, choose a nonzero form `ℓ_H` cutting out each distinct
-reflecting hyperplane `H`. Write `e_H` for the order of its pointwise stabilizer, realized
-as the inertia group of `(ℓ_H)` in `Sym(V*)`. The product `∏_H ℓ_H^(e_H - 1)` divides the
-Jacobian of any system of invariant polynomial functions, provided the group order is
-invertible in the field. The factors for different hyperplanes are relatively prime, so
-the individual divisibilities combine without counting a hyperplane more than once.
+For a faithful finite linear group, choose a nonzero form $`\mathcal{l}_H` cutting out each distinct
+reflecting hyperplane $`H`. Write $`e_H` for the order of its pointwise stabilizer, realized as the
+inertia group of $`(\mathcal{l}_H)` in $`\operatorname{Sym}(V^*)`. The product
+$`\prod_H \mathcal{l}_H^{e_H - 1}` divides the Jacobian of any system of invariant polynomial
+functions, provided the group order is invertible in the field. The factors for different
+hyperplanes are relatively prime, so the individual divisibilities combine without counting a
+hyperplane more than once.
 
-We also count the pseudoreflections as `∑_H (e_H - 1)`. This count needs no restriction on
+We also count the pseudoreflections as $`\sum_H (e_H - 1)`. This count needs no restriction on
 the characteristic: the nonidentity elements of each pointwise stabilizer have exactly
 that fixed hyperplane. The divisor statement uses the primitive determinant character of
 the cyclic stabilizer and is nonmodular. It gives lower bounds on multiplicities;
@@ -30,8 +33,8 @@ it does not exclude further factors.
 
 ## References
 
-* J. E. Humphreys, *Reflection Groups and Coxeter Groups*, Cambridge (1990), Chapter 3.
-* R. Kane, *Reflection Groups and Invariant Theory*, Springer (2001), §18.
+* J. E. Humphreys, _Reflection Groups and Coxeter Groups_, Cambridge (1990), Chapter 3.
+* R. Kane, _Reflection Groups and Invariant Theory_, Springer (2001), §18.
 -/
 
 public section
@@ -130,9 +133,9 @@ theorem sum_card_dual_inertia_sub_one_eq_card_pseudoreflections
   simp only [← Nat.card_eq_fintype_card] at hcard
   exact hcard.symm
 
-/-- For a faithful finite-dimensional representation with group order invertible in `K`,
-the product over distinct reflecting hyperplanes of `ℓ_H^(e_H - 1)`, with `e_H` the order
-of the inertia group of `(ℓ_H)`, divides the Jacobian of any family of invariants. -/
+/-- For a faithful finite-dimensional representation with group order invertible in {lean}`K`, the
+product over distinct reflecting hyperplanes of $`\mathcal{l}_H^{e_H - 1}`, with $`e_H` the order of
+the inertia group of $`(\mathcal{l}_H)`, divides the Jacobian of any family of invariants. -/
 theorem prod_dual_inertia_sub_one_dvd_jacobian [FiniteDimensional K V]
     (hG : (Nat.card G : K) ≠ 0) (hρ : Function.Injective ρ)
     {n : Type*} [Fintype n] [DecidableEq n] (b : Module.Basis n K (Module.Dual K V))

@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Combinatorics.Enumerative.Composition
 public import TauCeti.RepresentationTheory.Symmetric.YoungSubgroup.Parabolic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sorting the blocks of a Young subgroup
@@ -20,11 +23,11 @@ are allowed.
 This supplies the group-theoretic transport from reordered row blocks to partition labels
 in integral Hecke symmetrizer calculations. Two adjacent strands share a block of a composition
 exactly when the second one is not a partial sum of the block sizes
-(`Composition.mem_levelParabolicSet_index_iff`).
+({forward}`Composition.mem_levelParabolicSet_index_iff`).
 
 ## References
 
-* A. Mathas, *Iwahori–Hecke algebras and Schur algebras of the symmetric group*,
+* A. Mathas, _Iwahori–Hecke algebras and Schur algebras of the symmetric group_,
   University Lecture Series 15, AMS (1999), Chapter 3.
 -/
 

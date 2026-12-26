@@ -18,53 +18,59 @@ import TauCeti.RingTheory.Huber.Normed
 import TauCeti.RingTheory.IntegralClosure.Quotient
 import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.UniqueFactorization
 import TauCeti.Topology.Algebra.TopologicallyNilpotent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Power-bounded and topologically nilpotent elements of affinoid algebras
 
-Let `A` be an affinoid algebra over a complete nonarchimedean field `K`, presented by a
-surjection `π : K⟨X₁, …, Xₙ⟩ → A`, and let `A₀ = π(K⟨X₁, …, Xₙ⟩°)` be the image of the Gauss
-unit ball. This file identifies the elements of supremum seminorm at most one with the elements
-integral over `A₀`. Nilpotents are retained throughout: no reducedness is assumed.
+Let $`A` be an affinoid algebra over a complete nonarchimedean field $`K`, presented by a surjection
+$`\pi : K\langle X_1, \ldots, X_n\rangle \to A`, and let
+$`A_0 = \pi(K\langle X_1, \ldots, X_n\rangle^\circ)` be the image of the Gauss unit ball. This file
+identifies the elements of supremum seminorm at most one with the elements integral over $`A_0`.
+Nilpotents are retained throughout: no reducedness is assumed.
 
-For a complete ultrametric algebra norm on `A`, the presentation is continuous and `A₀` is a
-bounded subring. Consequently the power-bounded elements of `A` are exactly the elements with
-`|f|sup ≤ 1`, and the topologically nilpotent ones are exactly those with `|f|sup < 1`, or
-equivalently `|f(x)| < 1` at every classical point `x`. In particular both sets depend only on
-the algebra structure of `A`, not on the chosen norm. An open bounded subring `B` is the whole
-unit ball `{f | |f|sup ≤ 1}` as soon as `B ⧸ ϖB` is reduced for some topologically nilpotent
-element `ϖ ∈ B` regular in `A`, by the general criterion
-`TauCeti.Huber.isPowerBounded_iff_mem_of_isReduced_quotient`.
+For a complete ultrametric algebra norm on $`A`, the presentation is continuous and $`A_0` is a
+bounded subring. Consequently the power-bounded elements of $`A` are exactly the elements with
+$`|f|\sup \le 1`, and the topologically nilpotent ones are exactly those with $`|f|\sup < 1`, or
+equivalently $`|f(x)| < 1` at every classical point $`x`. In particular both sets depend only on the
+algebra structure of $`A`, not on the chosen norm. An open bounded subring $`B` is the whole unit
+ball $`\{f \mid |f|\sup \le 1\}` as soon as $`B / \varpi B` is reduced for some topologically
+nilpotent element $`\varpi \in B` regular in $`A`, by the general criterion
+{name}`TauCeti.Huber.isPowerBounded_iff_mem_of_isReduced_quotient`.
 
-Integrality is detected modulo every minimal prime `𝔭`
-(`TauCeti.isIntegral_of_forall_isMinimalPrime`), so it is enough to argue modulo primes. A
-Noether normalisation of the affinoid domain `A ⧸ 𝔭` adapted to the presentation sends the Gauss
-unit ball into the image of `A₀`. The minimal polynomial of the residue of `f` over this Tate
-algebra has coefficients of Gauss norm at most one, because the supremum seminorm is the spectral
-value of the minimal polynomial; it therefore lifts to a monic polynomial over `A₀`.
+Integrality is detected modulo every minimal prime $`\mathfrak{p}`
+({name}`TauCeti.isIntegral_of_forall_isMinimalPrime`), so it is enough to argue modulo primes. A
+Noether normalisation of the affinoid domain $`A / \mathfrak{p}` adapted to the presentation sends
+the Gauss unit ball into the image of $`A_0`. The minimal polynomial of the residue of $`f` over
+this Tate algebra has coefficients of Gauss norm at most one, because the supremum seminorm is the
+spectral value of the minimal polynomial; it therefore lifts to a monic polynomial over $`A_0`.
 
 ## Main results
 
-* `AlgHom.isIntegral_map_unitClosedBall_iff_supSeminorm_le_one`: for a Tate presentation `π`
-  of `A`, an element is integral over `π(K⟨X⟩°)` if and only if `|f|sup ≤ 1`.
-* `TauCeti.IsAffinoidAlgebra.isPowerBounded_iff_supSeminorm_le_one`: `A° = {f | |f|sup ≤ 1}`,
-  with the pointwise form `TauCeti.IsAffinoidAlgebra.isPowerBounded_iff_forall_pointNorm_le_one`.
-* `TauCeti.IsAffinoidAlgebra.isTopologicallyNilpotent_iff_supSeminorm_lt_one`:
-  `A°° = {f | |f|sup < 1}`, with the pointwise form
-  `TauCeti.IsAffinoidAlgebra.isTopologicallyNilpotent_iff_forall_pointNorm_lt_one`.
-* `TauCeti.IsAffinoidAlgebra.mem_iff_supSeminorm_le_one_of_isReduced_quotient`: an open bounded
-  subring `B` containing a topologically nilpotent regular element `ϖ` of `A` with `B ⧸ ϖB`
-  reduced is `{f | |f|sup ≤ 1}`.
-* `TauCeti.IsAffinoidAlgebra.isPowerBounded_mul_inverse_iff`: for a unit `c`, `b c⁻¹` is
-  power-bounded if and only if `|b(x)| ≤ |c(x)|` at every classical point `x`.
-* `TauCeti.IsAffinoidAlgebra.isUnit_and_isPowerBounded_inverse_iff`: `c` is a unit with
-  power-bounded inverse if and only if `|c(x)| ≥ 1` at every classical point `x`.
+* {forward}`AlgHom.isIntegral_map_unitClosedBall_iff_supSeminorm_le_one`: for a Tate presentation
+  $`\pi` of $`A`, an element is integral over $`\pi(K\langle X\rangle^\circ)` if and only if
+  $`|f|\sup \le 1`.
+* {forward}`TauCeti.IsAffinoidAlgebra.isPowerBounded_iff_supSeminorm_le_one`:
+  $`A^\circ = \{f \mid |f|\sup \le 1\}`, with the pointwise form
+  {forward}`TauCeti.IsAffinoidAlgebra.isPowerBounded_iff_forall_pointNorm_le_one`.
+* {forward}`TauCeti.IsAffinoidAlgebra.isTopologicallyNilpotent_iff_supSeminorm_lt_one`:
+  $`A^{\circ\circ} = \{f \mid |f|\sup < 1\}`, with the pointwise form
+  {forward}`TauCeti.IsAffinoidAlgebra.isTopologicallyNilpotent_iff_forall_pointNorm_lt_one`.
+* {forward}`TauCeti.IsAffinoidAlgebra.mem_iff_supSeminorm_le_one_of_isReduced_quotient`: an open
+  bounded subring $`B` containing a topologically nilpotent regular element $`\varpi` of $`A` with
+  $`B / \varpi B` reduced is $`\{f \mid |f|\sup \le 1\}`.
+* {forward}`TauCeti.IsAffinoidAlgebra.isPowerBounded_mul_inverse_iff`: for a unit $`c`, $`b c^{-1}`
+  is power-bounded if and only if $`|b(x)| \le |c(x)|` at every classical point $`x`.
+* {forward}`TauCeti.IsAffinoidAlgebra.isUnit_and_isPowerBounded_inverse_iff`: $`c` is a unit with
+  power-bounded inverse if and only if $`|c(x)| \ge 1` at every classical point $`x`.
 
 ## References
 
-* [Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*][bosch-guntzer-remmert], §§6.2.3 and
+* {cite "bosch-guntzer-remmert"}[Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_], §§6.2.3 and
   6.3.4.
-* K. Fujiwara, F. Kato, *Foundations of Rigid Geometry I*, Appendix B, Proposition B.1.3(1).
+* K. Fujiwara, F. Kato, _Foundations of Rigid Geometry I_, Appendix B, Proposition B.1.3(1).
 -/
 
 public section
@@ -78,7 +84,7 @@ variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [Complete
 
 local notation "Tate " σ:max => MvPowerSeries.IsRestricted.subring (R := K) (fun _ : σ ↦ 1)
 
-/-- Modulo a prime `𝔭`, an element whose residue has supremum seminorm at most one becomes
+/-- Modulo a prime {lean}`𝔭`, an element whose residue has supremum seminorm at most one becomes
 integral over the image of the Gauss unit ball under a presentation. -/
 private theorem isIntegral_quotient_of_supSeminorm_le_one {π : Tate σ →ₐ[K] A}
     (hπ : Function.Surjective π) (𝔭 : Ideal A) [𝔭.IsPrime] {f : A}
@@ -129,9 +135,9 @@ variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [Complete
 
 local notation "Tate " σ:max => MvPowerSeries.IsRestricted.subring (R := K) (fun _ : σ ↦ 1)
 
-/-- **Elements of supremum seminorm at most one are the integral elements over a presentation
-ring.** For a Tate presentation `π` of an affinoid algebra, an element is integral over the image
-under `π` of the Gauss unit ball if and only if its supremum seminorm is at most one. -/
+/-- *Elements of supremum seminorm at most one are the integral elements over a presentation ring.*
+For a Tate presentation {lean}`π` of an affinoid algebra, an element is integral over the image
+under {lean}`π` of the Gauss unit ball if and only if its supremum seminorm is at most one. -/
 theorem isIntegral_map_unitClosedBall_iff_supSeminorm_le_one (π : Tate σ →ₐ[K] A)
     (hπ : Function.Surjective π) {f : A} :
     IsIntegral ((Subring.unitClosedBall (Tate σ)).map π.toRingHom) f ↔
@@ -163,7 +169,7 @@ open Filter Topology
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
   {A : Type*} [NormedCommRing A] [NormedAlgebra K A] [IsUltrametricDist A] [CompleteSpace A]
 
-/-- **Power-bounded elements of an affinoid algebra.** For every complete ultrametric algebra
+/-- *Power-bounded elements of an affinoid algebra.* For every complete ultrametric algebra
 norm on an affinoid algebra, an element is power-bounded if and only if its supremum seminorm is
 at most one. -/
 theorem isPowerBounded_iff_supSeminorm_le_one (hA : IsAffinoidAlgebra K A) {f : A} :
@@ -191,7 +197,7 @@ theorem isPowerBounded_iff_supSeminorm_le_one (hA : IsAffinoidAlgebra K A) {f : 
     exact Huber.isPowerBounded_of_isIntegral
       ⟨q.map (Subring.inclusion hle), hq.map _, by rwa [eval₂_map]⟩
 
-/-- **Topologically nilpotent elements of an affinoid algebra.** For every complete ultrametric
+/-- *Topologically nilpotent elements of an affinoid algebra.* For every complete ultrametric
 algebra norm on an affinoid algebra, an element is topologically nilpotent if and only if its
 supremum seminorm is less than one. -/
 theorem isTopologicallyNilpotent_iff_supSeminorm_lt_one (hA : IsAffinoidAlgebra K A) {f : A} :
@@ -222,31 +228,32 @@ theorem isTopologicallyNilpotent_iff_supSeminorm_lt_one (hA : IsAffinoidAlgebra 
     rw [hfu]
     exact hu.isTopologicallyNilpotent_mul hcn
 
-/-- **Power-bounded elements, pointwise.** For every complete ultrametric algebra norm on an
+/-- *Power-bounded elements, pointwise.* For every complete ultrametric algebra norm on an
 affinoid algebra, an element is power-bounded if and only if it has absolute value at most one at
 every classical point. -/
 theorem isPowerBounded_iff_forall_pointNorm_le_one (hA : IsAffinoidAlgebra K A) {f : A} :
     Huber.IsPowerBounded f ↔ ∀ x, pointNorm K x f ≤ 1 := by
   rw [hA.isPowerBounded_iff_supSeminorm_le_one, hA.supSeminorm_le_iff zero_le_one]
 
-/-- **Topologically nilpotent elements, pointwise.** For every complete ultrametric algebra norm on
+/-- *Topologically nilpotent elements, pointwise.* For every complete ultrametric algebra norm on
 an affinoid algebra, an element is topologically nilpotent if and only if it has absolute value
 less than one at every classical point. -/
 theorem isTopologicallyNilpotent_iff_forall_pointNorm_lt_one (hA : IsAffinoidAlgebra K A)
     {f : A} : IsTopologicallyNilpotent f ↔ ∀ x, pointNorm K x f < 1 := by
   rw [hA.isTopologicallyNilpotent_iff_supSeminorm_lt_one, hA.supSeminorm_lt_iff one_pos]
 
-/-- A power-bounded element lies in `A°°` exactly when its supremum seminorm is less than one. -/
+/-- A power-bounded element lies in $`A^{\circ\circ}` exactly when its supremum seminorm is less
+than one. -/
 theorem mem_topologicallyNilpotentIdeal_iff_supSeminorm_lt_one (hA : IsAffinoidAlgebra K A)
     {a : Huber.powerBoundedSubring A} :
     a ∈ Huber.topologicallyNilpotentIdeal A ↔ supSeminorm K (a : A) < 1 := by
   rw [Huber.mem_topologicallyNilpotentIdeal, hA.isTopologicallyNilpotent_iff_supSeminorm_lt_one]
 
-/-- **A ring of definition with reduced quotient is the unit ball of the supremum seminorm.** Let
-`B` be an open bounded subring of an affinoid algebra with a complete ultrametric algebra norm,
-and `ϖ ∈ B` an element which is topologically nilpotent and left regular in `A`, for instance a
-topologically nilpotent unit of `A`; it need not be a scalar. If `B ⧸ ϖB` is reduced, then
-`B = A° = {f | |f|sup ≤ 1}`. -/
+/-- *A ring of definition with reduced quotient is the unit ball of the supremum seminorm.* Let
+{lean}`B` be an open bounded subring of an affinoid algebra with a complete ultrametric algebra
+norm, and $`\varpi \in B` an element which is topologically nilpotent and left regular in {lean}`A`,
+for instance a topologically nilpotent unit of {lean}`A`; it need not be a scalar. If
+$`B / \varpi B` is reduced, then $`B = A^\circ = \{f \mid |f|\sup \le 1\}`. -/
 theorem mem_iff_supSeminorm_le_one_of_isReduced_quotient (hA : IsAffinoidAlgebra K A)
     {B : Subring A} (hBo : IsOpen (B : Set A)) (hBb : Huber.IsBounded (B : Set A)) {ϖ : B}
     (hϖ : IsTopologicallyNilpotent (ϖ : A)) (hϖr : IsLeftRegular (ϖ : A))
@@ -255,9 +262,9 @@ theorem mem_iff_supSeminorm_le_one_of_isReduced_quotient (hA : IsAffinoidAlgebra
   rw [← Huber.isPowerBounded_iff_mem_of_isReduced_quotient hBo hBb hϖ hϖr hred,
     hA.isPowerBounded_iff_supSeminorm_le_one]
 
-/-- **Power-bounded ratios.** In an affinoid algebra with a complete ultrametric algebra norm, for
-a unit `c` the ratio `b c⁻¹` is power-bounded if and only if `|b(y)| ≤ |c(y)|` at every classical
-point `y`. -/
+/-- *Power-bounded ratios.* In an affinoid algebra with a complete ultrametric algebra norm, for a
+unit {lean}`c` the ratio $`b c^{-1}` is power-bounded if and only if $`|b(y)| \le |c(y)|` at every
+classical point $`y`. -/
 theorem isPowerBounded_mul_inverse_iff (hA : IsAffinoidAlgebra K A) {b c : A} (hc : IsUnit c) :
     Huber.IsPowerBounded (b * Ring.inverse c) ↔
       ∀ y : MaximalSpectrum A, pointNorm K y b ≤ pointNorm K y c := by
@@ -266,9 +273,9 @@ theorem isPowerBounded_mul_inverse_iff (hA : IsAffinoidAlgebra K A) {b c : A} (h
   have := hA.finite_quotient_of_isMaximal y.asIdeal
   exact y.pointNorm_mul_inverse_le_one_iff hc
 
-/-- **Units with power-bounded inverse.** In an affinoid algebra with a complete ultrametric algebra
-norm, `c` is a unit with power-bounded inverse if and only if `|c(y)| ≥ 1` at every classical
-point `y`. -/
+/-- *Units with power-bounded inverse.* In an affinoid algebra with a complete ultrametric algebra
+norm, {lean}`c` is a unit with power-bounded inverse if and only if $`|c(y)| \ge 1` at every
+classical point $`y`. -/
 theorem isUnit_and_isPowerBounded_inverse_iff (hA : IsAffinoidAlgebra K A) {c : A} :
     IsUnit c ∧ Huber.IsPowerBounded (Ring.inverse c) ↔
       ∀ y : MaximalSpectrum A, 1 ≤ pointNorm K y c := by

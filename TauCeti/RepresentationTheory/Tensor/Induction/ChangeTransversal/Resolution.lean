@@ -8,6 +8,8 @@ module
 public import TauCeti.RepresentationTheory.Tensor.Induction.ChangeTransversal.Discrete
 public import TauCeti.RepresentationTheory.Tensor.Induction.Resolution
 
+set_option doc.verso true
+
 /-!
 # Changing the transversal in the tensor-induced resolution
 
@@ -19,7 +21,7 @@ coefficients.
 
 ## References
 
-* L. Evens, *A generalization of the transfer map in the cohomology of groups*,
+* L. Evens, _A generalization of the transfer map in the cohomology of groups_,
   Transactions of the American Mathematical Society 108 (1963), Sections 2--5.
 -/
 
@@ -211,8 +213,8 @@ private theorem resolutionChange_augmentation [LinearOrder (G ⧸ U)]
     resolutionChange_f_apply, smoothTensorInducedGradedResolutionContraction_ι_apply] using hx
 
 /-- Changing the transversal transports the class of an invariant diagonal cocycle along the
-canonical comparison of tensor-induced coefficients. The comparison has source `t` and target
-`s`, as does `smoothTensorInducedChangeTransversalIso U hU s t A`. -/
+canonical comparison of tensor-induced coefficients. The comparison has source {lean}`t` and target
+{lean}`s`, as does {lean}`smoothTensorInducedChangeTransversalIso U hU s t A`. -/
 theorem coeffMap_smoothTensorInducedDiagonalClass_changeTransversal
     (hA : ∀ a : A.obj.V, a + a = 0) {n : ℕ} (z : A.obj.gradedResolutionModule)
     (hz : z ∈ A.obj.gradedResolutionPiece n)
@@ -244,7 +246,7 @@ theorem coeffMap_smoothTensorInducedDiagonalClass_changeTransversal
   funext i
   exact (smoothGradedResolutionFunctor_obj_obj_ρ_apply A _ z).trans (hinv _)
 
-/-- After identifying tensor-induced trivial `𝔽₂` coefficients with the ambient trivial
+/-- After identifying tensor-induced trivial $`\mathbb{F}_2` coefficients with the ambient trivial
 coefficient object, the class of an invariant diagonal cocycle does not depend on the transversal.
 -/
 theorem smoothTensorInducedDiagonalClass_trivialF2_changeTransversal

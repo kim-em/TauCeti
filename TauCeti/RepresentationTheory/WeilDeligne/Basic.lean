@@ -8,56 +8,67 @@ module
 public import Mathlib.LinearAlgebra.Semisimple
 public import Mathlib.RepresentationTheory.Intertwining
 public import Mathlib.Topology.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Raw Weil–Deligne parameters
 
-Let `E` be a field, `V` an `E`-vector space (finite-dimensional, over a field of characteristic
-zero, in the case of interest), `W` a
-topological group with an *arithmetic degree* `deg : W →* Multiplicative ℤ` (a homomorphism
-`W → ℤ`, read through `(deg w).toAdd`) and `q` a natural number. A
-**raw Weil–Deligne parameter** `(V, r, N)` consists of
+Let $`E` be a field, $`V` an $`E`-vector space (finite-dimensional, over a field of characteristic
+zero, in the case of interest), $`W` a topological group with an _arithmetic degree_
+$`\deg : W \to^{*} \operatorname{Multiplicative} \mathbb{Z}`
+(a homomorphism $`W \to \mathbb{Z}`, read through
+{name}`Multiplicative.toAdd` of $`\deg(w)`) and $`q` a natural number. A *raw Weil–Deligne
+parameter* $`(V, r, N)` consists of
 
-* a linear representation `r : W → GL(V)` whose kernel is open, and
-* a nilpotent endomorphism `N` of `V`, the *monodromy*,
+* a linear representation $`r : W \to \operatorname{GL}(V)` whose kernel is open, and
+* a nilpotent endomorphism {forward (full := TauCeti.WeilDeligneParameter.N)}`N` of $`V`, the
+  _monodromy_,
 
-subject to the relation `r(w) N r(w)⁻¹ = q ^ deg w • N` for every `w : W`. The case of interest is
-the local Weil group `W = W_K` of a nonarchimedean local field `K`, with its degree and `q` the
-cardinality of the residue field; this specialization is `TauCeti.LocalWeilDeligneParameter`.
+subject to the relation $`r(w) N r(w)^{-1} = q^{\deg w} \cdot N` for every $`w : W`. The case of
+interest is the local Weil group $`W = W_K` of a nonarchimedean local field $`K`, with its degree
+and $`q` the cardinality of the residue field; this specialization is
+{name (scope := "TauCeti.RepresentationTheory.WeilDeligne.Local.Basic")}`TauCeti.LocalWeilDeligneParameter`.
 
-Frobenius semisimplicity is a separate predicate on the same fields: every `r(w)` with
-`deg w ≠ 0` is semisimple. Morphisms of parameters are linear maps intertwining both `r` and `N`,
-and isomorphisms are invertible morphisms. A parameter can be transported along a linear
-equivalence `e : V ≃ₗ[E] V'`, which conjugates both `r` and `N` by `e`; every isomorphism of
-parameters is such a transport (`WeilDeligneParameter.Iso.eq_transport`). Unramified parameters
-are in `TauCeti.RepresentationTheory.WeilDeligne.Unramified`.
+Frobenius semisimplicity is a separate predicate on the same fields: every $`r(w)` with
+$`\deg w \ne 0` is semisimple. Morphisms of parameters are linear maps intertwining both
+{forward (full := TauCeti.WeilDeligneParameter.r)}`r` and
+{forward (full := TauCeti.WeilDeligneParameter.N)}`N`, and isomorphisms are invertible morphisms. A
+parameter can be transported along a linear equivalence $`e` from $`V` to $`V'`, $`E`-linear, which
+conjugates both {forward (full := TauCeti.WeilDeligneParameter.r)}`r` and
+{forward (full := TauCeti.WeilDeligneParameter.N)}`N` by $`e`; every isomorphism of parameters is
+such a transport
+({forward (full := TauCeti.WeilDeligneParameter.Iso.eq_transport)}`WeilDeligneParameter.Iso.eq_transport`).
+Unramified parameters are in {module -checked}`TauCeti.RepresentationTheory.WeilDeligne.Unramified`.
 
 ## Main definitions
 
-* `TauCeti.WeilDeligneParameter E W V deg q`: raw Weil–Deligne parameters on `V`.
-* `TauCeti.WeilDeligneParameter.IsFrobeniusSemisimple`: every element of nonzero degree acts
-  semisimply.
-* `TauCeti.WeilDeligneParameter.Hom`, `TauCeti.WeilDeligneParameter.Iso`: morphisms and
-  isomorphisms, extending Mathlib's `Representation.IntertwiningMap` and
-  `Representation.Equiv`.
-* `TauCeti.WeilDeligneParameter.transport`: transport along a linear equivalence.
-* `TauCeti.WeilDeligneParameter.castQ`: transport along an equality `q = q'` of Frobenius
+* {forward}`TauCeti.WeilDeligneParameter` with arguments $`E`, $`W`, $`V`, $`\deg`, $`q`: raw
+  Weil–Deligne parameters on $`V`.
+* {forward}`TauCeti.WeilDeligneParameter.IsFrobeniusSemisimple`: every element of nonzero degree
+  acts semisimply.
+* {forward}`TauCeti.WeilDeligneParameter.Hom`, {forward}`TauCeti.WeilDeligneParameter.Iso`:
+  morphisms and isomorphisms, extending Mathlib's {name}`Representation.IntertwiningMap` and
+  {name}`Representation.Equiv`.
+* {forward}`TauCeti.WeilDeligneParameter.transport`: transport along a linear equivalence.
+* {forward}`TauCeti.WeilDeligneParameter.castQ`: transport along an equality $`q = q'` of Frobenius
   scalings, keeping the action and the monodromy.
 
 ## Main results
 
-* `TauCeti.WeilDeligneParameter.transport_refl`,
-  `TauCeti.WeilDeligneParameter.transport_transport`: transport is functorial.
-* `TauCeti.WeilDeligneParameter.Iso.eq_transport`: an isomorphism `D ≅ D'` exhibits `D'` as the
-  transport of `D` along its underlying linear equivalence.
-* `TauCeti.WeilDeligneParameter.Iso.isFrobeniusSemisimple_iff`: Frobenius semisimplicity is
+* {forward}`TauCeti.WeilDeligneParameter.transport_refl`,
+  {forward}`TauCeti.WeilDeligneParameter.transport_transport`: transport is functorial.
+* {forward}`TauCeti.WeilDeligneParameter.Iso.eq_transport`: an isomorphism $`D \cong D'` exhibits
+  $`D'` as the transport of $`D` along its underlying linear equivalence.
+* {forward}`TauCeti.WeilDeligneParameter.Iso.isFrobeniusSemisimple_iff`: Frobenius semisimplicity is
   invariant under isomorphism.
 
 ## References
 
-* P. Deligne, *Les constantes des équations fonctionnelles des fonctions L*, in *Modular functions
+* P. Deligne, _Les constantes des équations fonctionnelles des fonctions L_, in *Modular functions
   of one variable II*, Lecture Notes in Math. 349 (1973), §8.4.1, p. 568, and §§8.5–8.6, p. 570.
-* J. Tate, *Number theoretic background*, in *Automorphic forms, representations and
+* J. Tate, _Number theoretic background_, in *Automorphic forms, representations and
   L-functions*, Proc. Sympos. Pure Math. 33, Part 2 (1979), §4.1.
 -/
 
@@ -69,11 +80,12 @@ namespace TauCeti
 
 open Module
 
-/-- **A raw Weil–Deligne parameter** `(V, r, N)` for a topological group `W` with arithmetic degree
-`deg : W →* Multiplicative ℤ` and a natural number `q`: a linear representation `r` of `W` on `V`
-with open kernel, and a nilpotent endomorphism `N` of `V` with `r(w) N r(w)⁻¹ = q ^ deg w • N`.
-Frobenius semisimplicity is the separate predicate `WeilDeligneParameter.IsFrobeniusSemisimple`
-(Deligne 1973, §8.4.1, p. 568). -/
+/-- *A raw Weil–Deligne parameter* $`(V, r, N)` for a topological group {lean}`W` with arithmetic
+degree {lean}`deg : W →* Multiplicative ℤ` and a natural number {lean}`q`: a linear representation
+{forward (full := TauCeti.WeilDeligneParameter.r)}`r` of {lean}`W` on {lean}`V` with open kernel,
+and a nilpotent endomorphism {forward (full := TauCeti.WeilDeligneParameter.N)}`N` of {lean}`V` with
+$`r(w) N r(w)^{-1} = q^{\deg w} \cdot N`. Frobenius semisimplicity is the separate predicate
+{forward}`WeilDeligneParameter.IsFrobeniusSemisimple` (Deligne 1973, §8.4.1, p. 568). -/
 @[ext]
 structure WeilDeligneParameter (E W V : Type*) [Field E] [Group W]
     [TopologicalSpace W] [AddCommGroup V] [Module E V] (deg : W →* Multiplicative ℤ) (q : ℕ) where
@@ -85,7 +97,7 @@ structure WeilDeligneParameter (E W V : Type*) [Field E] [Group W]
   N : Module.End E V
   /-- The monodromy is nilpotent. -/
   isNilpotent_N : IsNilpotent N
-  /-- An element of degree `n` scales the monodromy by `q ^ n` under conjugation. -/
+  /-- An element of degree $`n` scales the monodromy by $`q^n` under conjugation. -/
   conj_N (w : W) : r w * N * r w⁻¹ = (q : E) ^ (deg w).toAdd • N
 
 namespace WeilDeligneParameter
@@ -96,31 +108,31 @@ variable {E W V V' V'' V''' : Type*} [Field E] [Group W] [TopologicalSpace W]
   {deg : W →* Multiplicative ℤ} {q : ℕ}
 
 /-- For a continuous degree map, a homomorphism factoring through the degree has open kernel,
-because `Multiplicative ℤ` is discrete. -/
+because {lean}`Multiplicative ℤ` is discrete. -/
 theorem isOpen_ker_comp_deg {G : Type*} [MulOneClass G] (hdeg : Continuous deg)
     (f : Multiplicative ℤ →* G) : IsOpen ((f.comp deg).ker : Set W) := by
   rw [← MonoidHom.comap_ker, Subgroup.coe_comap]
   exact hdeg.isOpen_preimage _ (isOpen_discrete _)
 
-/-- The conjugation relation in the form `r(w) N = q ^ deg w • N r(w)`. -/
+/-- The conjugation relation in the form $`r(w) N = q^{\deg w} \cdot N r(w)`. -/
 theorem r_mul_N (D : WeilDeligneParameter E W V deg q) (w : W) :
     D.r w * D.N = (q : E) ^ (deg w).toAdd • (D.N * D.r w) :=
   calc D.r w * D.N = D.r w * D.N * D.r w⁻¹ * D.r w := by simp [mul_assoc, ← map_mul]
     _ = (q : E) ^ (deg w).toAdd • (D.N * D.r w) := by rw [D.conj_N, smul_mul_assoc]
 
-/-- The conjugation relation evaluated at a vector: `r(w) (N v) = q ^ deg w • N (r(w) v)`. -/
+/-- The conjugation relation evaluated at a vector: $`r(w)(N(v)) = q^{\deg w} \cdot N(r(w)(v))`. -/
 theorem r_apply_N_apply (D : WeilDeligneParameter E W V deg q) (w : W) (v : V) :
     D.r w (D.N v) = (q : E) ^ (deg w).toAdd • D.N (D.r w v) :=
   LinearMap.congr_fun (D.r_mul_N w) v
 
-/-- The conjugation relation in the form `N (r(w) v) = q ^ (-deg w) • r(w) (N v)`. -/
+/-- The conjugation relation in the form $`N (r(w) v) = q^{-\deg w} \cdot r(w) (N v)`. -/
 theorem N_apply_r_apply (D : WeilDeligneParameter E W V deg q) (w : W) (v : V) :
     D.N (D.r w v) = (q : E) ^ (-(deg w).toAdd) • D.r w (D.N v) := by
   have h := D.r_apply_N_apply w⁻¹ (D.r w v)
   rw [Representation.inv_self_apply, map_inv deg w, toAdd_inv] at h
   rw [← Representation.self_inv_apply D.r w (D.N (D.r w v)), h, map_smul]
 
-/-- **Frobenius semisimplicity**: every element of the Weil group of nonzero degree acts
+/-- *Frobenius semisimplicity*: every element of the Weil group of nonzero degree acts
 semisimply (Deligne 1973, §§8.5–8.6, p. 570). -/
 def IsFrobeniusSemisimple (D : WeilDeligneParameter E W V deg q) : Prop :=
   ∀ w, (deg w).toAdd ≠ 0 → Module.End.IsSemisimple (D.r w)
@@ -138,7 +150,7 @@ theorem IsFrobeniusSemisimple.isSemisimple {D : WeilDeligneParameter E W V deg q
 
 /-! ### Morphisms and isomorphisms -/
 
-/-- **A morphism of raw Weil–Deligne parameters**: a linear map intertwining the Weil actions and
+/-- *A morphism of raw Weil–Deligne parameters*: a linear map intertwining the Weil actions and
 the monodromy operators. -/
 structure Hom (D : WeilDeligneParameter E W V deg q) (D' : WeilDeligneParameter E W V' deg q)
     extends Representation.IntertwiningMap D.r D'.r where
@@ -179,11 +191,11 @@ theorem coe_mk (f : Representation.IntertwiningMap D.r D'.r) (h) :
 theorem comp_r (f : Hom D D') (w : W) : f.toLinearMap ∘ₗ D.r w = D'.r w ∘ₗ f.toLinearMap :=
   f.isIntertwining' w
 
-/-- A morphism intertwines the Weil actions: `f (r(w) v) = r'(w) (f v)`. -/
+/-- A morphism intertwines the Weil actions: $`f(r(w)(v)) = r'(w)(f(v))`. -/
 theorem map_r_apply (f : Hom D D') (w : W) (v : V) : f (D.r w v) = D'.r w (f v) :=
   LinearMap.congr_fun (f.comp_r w) v
 
-/-- A morphism intertwines the monodromy operators: `f (N v) = N' (f v)`. -/
+/-- A morphism intertwines the monodromy operators: $`f(N(v)) = N'(f(v))`. -/
 theorem map_N_apply (f : Hom D D') (v : V) : f (D.N v) = D'.N (f v) :=
   LinearMap.congr_fun f.comp_N v
 
@@ -311,8 +323,8 @@ section CastQ
 
 variable {q' : ℕ}
 
-/-- The **transport of a raw Weil–Deligne parameter** along an equality `q = q'` of Frobenius
-scalings: the same action and monodromy, as a parameter for `q'`. -/
+/-- The *transport of a raw Weil–Deligne parameter* along an equality $`q = q'` of Frobenius
+scalings: the same action and monodromy, as a parameter for {lean}`q'`. -/
 -- `@[expose]` is needed: the type of `LocalWeilDeligneParameter.ind` (in
 -- `WeilDeligne/Local/Extension.lean`) and its lemma `ind_r` rely on `(D.castQ h).r` unfolding
 -- definitionally to `D.r` in importing modules, which the lemma `castQ_r` cannot provide inside
@@ -359,7 +371,7 @@ theorem homCastQEquiv_symm_apply_apply (h : q = q') (D : WeilDeligneParameter E 
 
 end CastQ
 
-/-- **An isomorphism of raw Weil–Deligne parameters**: a linear equivalence intertwining the Weil
+/-- *An isomorphism of raw Weil–Deligne parameters*: a linear equivalence intertwining the Weil
 actions and the monodromy operators. -/
 structure Iso (D : WeilDeligneParameter E W V deg q) (D' : WeilDeligneParameter E W V' deg q)
     extends toRepresentationEquiv : Representation.Equiv D.r D'.r where
@@ -407,11 +419,11 @@ theorem comp_r (f : Iso D D') (w : W) :
     f.toLinearEquiv.toLinearMap ∘ₗ D.r w = D'.r w ∘ₗ f.toLinearEquiv.toLinearMap :=
   f.isIntertwining' w
 
-/-- An isomorphism intertwines the Weil actions: `f (r(w) v) = r'(w) (f v)`. -/
+/-- An isomorphism intertwines the Weil actions: $`f(r(w)(v)) = r'(w)(f(v))`. -/
 theorem map_r_apply (f : Iso D D') (w : W) (v : V) : f (D.r w v) = D'.r w (f v) :=
   LinearMap.congr_fun (f.comp_r w) v
 
-/-- An isomorphism intertwines the monodromy operators: `f (N v) = N' (f v)`. -/
+/-- An isomorphism intertwines the monodromy operators: $`f(N(v)) = N'(f(v))`. -/
 theorem map_N_apply (f : Iso D D') (v : V) : f (D.N v) = D'.N (f v) :=
   LinearMap.congr_fun f.comp_N v
 
@@ -589,8 +601,9 @@ end Iso
 
 /-! ### Transport along linear equivalences -/
 
-/-- **Transport of a parameter** along a linear equivalence `e : V ≃ₗ[E] V'`: both the Weil action
-and the monodromy are conjugated by `e` (`transport_r_apply`, `transport_N_apply`). -/
+/-- *Transport of a parameter* along a linear equivalence {lean}`e : V ≃ₗ[E] V'`: both the Weil
+action and the monodromy are conjugated by {lean}`e` ({forward}`transport_r_apply`,
+{forward}`transport_N_apply`). -/
 def transport (D : WeilDeligneParameter E W V deg q) (e : V ≃ₗ[E] V') :
     WeilDeligneParameter E W V' deg q where
   r := (e.conjAlgEquiv E : Module.End E V →* Module.End E V').comp D.r
@@ -638,7 +651,7 @@ theorem transport_transport : (D.transport e).transport e' = D.transport (e.tran
   · ext v
     simp
 
-/-- The isomorphism from a parameter to its transport along `e`, given by `e` itself. -/
+/-- The isomorphism from a parameter to its transport along {lean}`e`, given by {lean}`e` itself. -/
 def transportIso : Iso D (D.transport e) where
   toRepresentationEquiv := .mk e fun w ↦ by ext v; simp
   comp_N := by ext v; simp
@@ -660,8 +673,8 @@ theorem coe_transportIso_symm : ⇑(D.transportIso e).symm = e.symm := by
   rw [← Iso.coe_toLinearEquiv_symm, transportIso_toLinearEquiv]
 
 variable {D} in
-/-- **Isomorphisms are transports**: an isomorphism `f : D ≅ D'` exhibits `D'` as the transport of
-`D` along the underlying linear equivalence of `f`. -/
+/-- *Isomorphisms are transports*: an isomorphism $`f : D \cong D'` exhibits {lean}`D'` as the
+transport of {lean}`D` along the underlying linear equivalence of {lean}`f`. -/
 theorem Iso.eq_transport {D' : WeilDeligneParameter E W V' deg q} (f : Iso D D') :
     D' = D.transport f.toLinearEquiv := by
   ext1
@@ -671,7 +684,7 @@ theorem Iso.eq_transport {D' : WeilDeligneParameter E W V' deg q} (f : Iso D D')
     simp [f.map_N_apply]
 
 variable {D} in
-/-- **Frobenius semisimplicity is invariant under isomorphism.** -/
+/-- *Frobenius semisimplicity is invariant under isomorphism.* -/
 theorem Iso.isFrobeniusSemisimple_iff {D' : WeilDeligneParameter E W V' deg q} (f : Iso D D') :
     D.IsFrobeniusSemisimple ↔ D'.IsFrobeniusSemisimple :=
   forall₂_congr fun w _ ↦ LinearEquiv.isSemisimple_iff _ _ f.toLinearEquiv (f.comp_r w)

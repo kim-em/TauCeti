@@ -10,53 +10,59 @@ public import TauCeti.RepresentationTheory.QuasiIdempotent
 public import TauCeti.RepresentationTheory.Symmetric.Specht.Comparison
 public import TauCeti.RepresentationTheory.Symmetric.Specht.Ideal.Idempotent
 import TauCeti.RepresentationTheory.Character.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Specht character from the coefficients of a Young symmetrizer
 
-Let `t` be a tableau of shape `μ` with `n` cells, `c_t` its Young symmetrizer, `χ^μ` the character
-of the Specht module `S^μ` and `f^μ = dim S^μ`. Averaging the coefficients of `c_t` over a
-conjugacy class of `Sₙ` gives the character value there:
+Let $`t` be a tableau of shape $`\mu` with $`n` cells, $`c_t` its Young symmetrizer, $`\chi^{\mu}`
+the character of the Specht module $`S^{\mu}` and $`f^{\mu} = \dim S^{\mu}`. Averaging the
+coefficients of $`c_t` over a conjugacy class of $`S_n` gives the character value there:
 
-`n! · χ^μ(g) = f^μ · ∑_{σ ∈ Sₙ} c_t(σ g σ⁻¹)`.
+$`n! \cdot \chi^{\mu}(g) = f^{\mu} \cdot \sum_{\sigma \in S_n} c_t(\sigma g \sigma^{-1})`.
 
-Equivalently, pairing `c_t` with a class function `φ` of `Sₙ` is pairing `χ^μ` with it, up to the
-factor `f^μ`:
+Equivalently, pairing $`c_t` with a class function $`\varphi` of $`S_n` is pairing $`\chi^{\mu}`
+with it, up to the factor $`f^{\mu}`:
 
-`∑_g χ^μ(g) φ(g) = f^μ · ∑_g c_t(g) φ(g)`.
+$`\sum_g \chi^{\mu}(g) \varphi(g) = f^{\mu} \cdot \sum_g c_t(g) \varphi(g)`.
 
-The second form is how this enters the character theory of the Weyl modules `c_t · V^{⊗n}`: their
-characters are sums `(f^μ/n!) ∑_g c_t(g) φ(g)` with `φ(g)` the power sum of the cycle type of `g`,
-and the identity turns these into the class-function expansion `(1/n!) ∑_g χ^μ(g) φ(g)` that
-Frobenius's formula identifies with the Schur polynomial `s_μ`.
+The second form is how this enters the character theory of the Weyl modules
+$`c_t \cdot V^{\otimes n}`: their characters are sums $`(f^{\mu}/n!) \sum_g c_t(g) \varphi(g)` with
+$`\varphi(g)` the power sum of the cycle type of $`g`, and the identity turns these into the
+class-function expansion $`(1/n!) \sum_g \chi^{\mu}(g) \varphi(g)` that Frobenius's formula
+identifies with the Schur polynomial $`s_{\mu}`.
 
-The proof reads `S^μ` as the left ideal `ℚ[Sₙ] c_t`
-(`TauCeti.YoungTableau.character_spechtIdeal_eq_spechtSubrepresentation`) and applies the
+The proof reads $`S^{\mu}` as the left ideal $`\mathbb{Q}[S_n] c_t`
+({name}`TauCeti.YoungTableau.character_spechtIdeal_eq_spechtSubrepresentation`) and applies the
 character formula for the left ideal of a quasi-idempotent,
-`Representation.mul_char_ofModule'_span_singleton`, to `c_t * c_t = (n! / f^μ) • c_t`
-(`TauCeti.YoungTableau.youngSymmetrizer_sq`). That formula sums the coefficients over the
-conjugates of `g⁻¹`; in `Sₙ` every element is conjugate to its inverse, which turns them into the
-conjugates of `g`.
+{name}`Representation.mul_char_ofModule'_span_singleton`, to
+$`c_t \cdot c_t = (n! / f^{\mu}) \cdot c_t` ({name}`TauCeti.YoungTableau.youngSymmetrizer_sq`). That
+formula sums the coefficients over the conjugates of $`g^{-1}`; in $`S_n` every element is conjugate
+to its inverse, which turns them into the conjugates of $`g`.
 
 ## Main results
 
-* `TauCeti.YoungTableau.factorial_mul_char_spechtSubrepresentation`: `n! · χ^μ(g)` is `f^μ` times
-  the sum of the coefficients of `c_t` over the conjugates `σ g σ⁻¹`.
-* `TauCeti.YoungTableau.sum_char_spechtSubrepresentation_smul`: pairing `χ^μ` with a class
-  function is `f^μ` times pairing `c_t` with it.
-* `Representation.factorial_mul_finrank_range_asAlgebraHom_youngSymmetrizerOver`: for a
-  finite-dimensional representation `M` of `Sₙ` in characteristic zero,
-  `n! · dim (c_t M) = ∑_σ χ^μ(σ) χ_M(σ)`, since the action of `c_t` is a scaled projection.
-* `Nat.Partition.youngSymmetrizer_mul_self`: the Young symmetrizer `c_μ` of a partition satisfies
-  `c_μ² = (n! / f^μ) c_μ`, and
-  `Nat.Partition.isUnit_algebraMap_factorial_div_finrank_spechtModule`: its scalar `n! / f^μ` is
-  a unit.
-* `Nat.Partition.finrank_span_youngSymmetrizer`: `dim (k[Sₙ] c_μ) = f^μ`.
+* {forward}`TauCeti.YoungTableau.factorial_mul_char_spechtSubrepresentation`:
+  $`n! \cdot \chi^{\mu}(g)` is $`f^{\mu}` times the sum of the coefficients of $`c_t` over the
+  conjugates $`\sigma g \sigma^{-1}`.
+* {forward}`TauCeti.YoungTableau.sum_char_spechtSubrepresentation_smul`: pairing $`\chi^{\mu}` with
+  a class function is $`f^{\mu}` times pairing $`c_t` with it.
+* {forward}`Representation.factorial_mul_finrank_range_asAlgebraHom_youngSymmetrizerOver`: for a
+  finite-dimensional representation $`M` of $`S_n` in characteristic zero,
+  $`n! \cdot \dim(c_t M) = \sum_{\sigma} \chi^{\mu}(\sigma) \chi_M(\sigma)`, since the action of
+  $`c_t` is a scaled projection.
+* {forward}`Nat.Partition.youngSymmetrizer_mul_self`: the Young symmetrizer $`c_{\mu}` of a
+  partition satisfies $`c_{\mu}^2 = (n! / f^{\mu}) c_{\mu}`, and
+  {forward}`Nat.Partition.isUnit_algebraMap_factorial_div_finrank_spechtModule`: its scalar
+  $`n! / f^{\mu}` is a unit.
+* {forward}`Nat.Partition.finrank_span_youngSymmetrizer`: $`\dim (k[S_n] c_{\mu}) = f^{\mu}`.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course* (1991), Lecture 4.
-* I. G. Macdonald, *Symmetric Functions and Hall Polynomials*, 2nd ed., Chapter I, Section 7.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_ (1991), Lecture 4.
+* I. G. Macdonald, _Symmetric Functions and Hall Polynomials_, 2nd ed., Chapter I, Section 7.
 -/
 
 public section
@@ -69,9 +75,10 @@ open Module
 
 variable {μ : YoungDiagram}
 
-/-- **The Specht character from the Young symmetrizer.** For a tableau `t` of shape `μ` with `n`
-cells, `n!` times the character of `S^μ` at `g` is `dim S^μ` times the sum of the coefficients of
-the Young symmetrizer `c_t` over the conjugates `σ g σ⁻¹`. -/
+/-- *The Specht character from the Young symmetrizer.* For a tableau {lean}`t` of shape {lean}`μ`
+with $`n` cells, $`n!` times the character of $`S^{\mu}` at {lean}`g` is $`\dim S^{\mu}` times the
+sum of the coefficients of the Young symmetrizer $`c_t` over the conjugates $`\sigma g \sigma^{-1}`.
+-/
 theorem factorial_mul_char_spechtSubrepresentation (t : YoungTableau μ)
     (g : Equiv.Perm (Fin μ.card)) :
     (μ.card.factorial : ℚ) * (spechtSubrepresentation (R := ℚ) μ).toRepresentation.character g =
@@ -100,9 +107,10 @@ theorem factorial_mul_char_spechtSubrepresentation (t : YoungTableau μ)
     ← finrank_spechtIdeal_eq_spechtSubrepresentation t, ← h]
   field_simp
 
-/-- **Pairing a class function with the Young symmetrizer.** For a tableau `t` of shape `μ` and a
-function `φ` on the permutations that is constant on conjugacy classes, pairing `φ` with the
-character of `S^μ` gives `dim S^μ` times pairing it with the coefficients of `c_t`. -/
+/-- *Pairing a class function with the Young symmetrizer.* For a tableau {lean}`t` of shape
+{lean}`μ` and a function {lean}`φ` on the permutations that is constant on conjugacy classes,
+pairing {lean}`φ` with the character of $`S^{\mu}` gives $`\dim S^{\mu}` times pairing it with the
+coefficients of $`c_t`. -/
 theorem sum_char_spechtSubrepresentation_smul (t : YoungTableau μ) {M : Type*} [AddCommGroup M]
     [Module ℚ M] (φ : Equiv.Perm (Fin μ.card) → M) (hφ : ∀ g σ, φ (σ * g * σ⁻¹) = φ g) :
     ∑ g, (spechtSubrepresentation (R := ℚ) μ).toRepresentation.character g • φ g =
@@ -133,8 +141,8 @@ open Module TauCeti
 
 variable {d : ℕ} (μ : d.Partition) (k : Type*)
 
-/-- **The Young symmetrizer is quasi-idempotent**: `c_μ² = (d! / f^μ) c_μ`, where `f^μ` is the
-dimension of the Specht module `S^μ`. -/
+/-- *The Young symmetrizer is quasi-idempotent*: $`c_{\mu}^2 = (d! / f^{\mu}) c_{\mu}`, where
+$`f^{\mu}` is the dimension of the Specht module $`S^{\mu}`. -/
 theorem youngSymmetrizer_mul_self [CommSemiring k] [Algebra ℚ k] :
     μ.youngSymmetrizer k * μ.youngSymmetrizer k =
       algebraMap ℚ k ((d.factorial : ℚ) / finrank ℚ (spechtModule (R := ℚ) μ)) •
@@ -144,16 +152,16 @@ theorem youngSymmetrizer_mul_self [CommSemiring k] [Algebra ℚ k] :
   rw [youngSymmetrizer_def, ← map_mul, YoungTableau.youngSymmetrizerOver_sq, map_smul,
     YoungTableau.finrank_spechtIdeal_eq_spechtSubrepresentation, hd]
 
-/-- The scalar `d! / f^μ` of `c_μ² = (d! / f^μ) c_μ` (`Nat.Partition.youngSymmetrizer_mul_self`)
-is a unit. -/
+/-- The scalar $`d! / f^{\mu}` of $`c_{\mu}^2 = (d! / f^{\mu}) c_{\mu}`
+({name}`Nat.Partition.youngSymmetrizer_mul_self`) is a unit. -/
 theorem isUnit_algebraMap_factorial_div_finrank_spechtModule [Semiring k] [Algebra ℚ k] :
     IsUnit (algebraMap ℚ k ((d.factorial : ℚ) / finrank ℚ (spechtModule (R := ℚ) μ))) :=
   (isUnit_iff_ne_zero.mpr (div_ne_zero (Nat.cast_ne_zero.mpr d.factorial_ne_zero)
     (Nat.cast_ne_zero.mpr (finrank_spechtModule_pos μ).ne'))).map _
 
-/-- **The left ideal `k[S_d] c_μ` has the dimension `f^μ` of the Specht module.** Its character
-at the identity, multiplied by `d! / f^μ`, is `d!` times the coefficient `1` of the identity in
-`c_μ` (`Representation.mul_char_ofModule'_span_singleton`). -/
+/-- *The left ideal $`k[S_d] c_{\mu}` has the dimension $`f^{\mu}` of the Specht module.* Its
+character at the identity, multiplied by $`d! / f^{\mu}`, is $`d!` times the coefficient $`1` of the
+identity in $`c_{\mu}` ({name}`Representation.mul_char_ofModule'_span_singleton`). -/
 theorem finrank_span_youngSymmetrizer [Field k] [CharZero k] :
     finrank k (Ideal.span {μ.youngSymmetrizer k} : Ideal (MonoidAlgebra k (Equiv.Perm (Fin d)))) =
       finrank ℚ (spechtModule (R := ℚ) μ) := by
@@ -176,9 +184,9 @@ open Module TauCeti
 
 variable {k : Type*} [Field k] [CharZero k] {M : Type*} [AddCommGroup M] [Module k M]
 
-/-- **The dimension of the image of the Young symmetrizer of a tableau**, through the Specht
-character: for a tableau `t` of shape `μ` and a finite-dimensional representation `M` of
-`S_{|μ|}`, `|μ|! · dim (c_t M) = ∑_σ χ^μ(σ) χ_M(σ)`. -/
+/-- *The dimension of the image of the Young symmetrizer of a tableau*, through the Specht
+character: for a tableau {lean}`t` of shape $`\mu` and a finite-dimensional representation {lean}`M`
+of $`S_{|\mu|}`, $`|\mu|! \cdot \dim(c_t M) = \sum_{\sigma} \chi^{\mu}(\sigma) \chi_M(\sigma)`. -/
 theorem factorial_mul_finrank_range_asAlgebraHom_youngSymmetrizerOver
     [FiniteDimensional k M] {D : YoungDiagram} (t : YoungTableau D)
     (ρ : Representation k (Equiv.Perm (Fin D.card)) M) :

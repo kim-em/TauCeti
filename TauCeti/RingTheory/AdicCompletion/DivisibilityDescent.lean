@@ -13,37 +13,49 @@ import Mathlib.RingTheory.Ideal.Span
 import TauCeti.Algebra.Divisibility.PowCancel
 import TauCeti.RingTheory.AdicCompletion.DerivedComplete.Quotient
 import TauCeti.RingTheory.AdicCompletion.Principal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Divisibility descent in adically complete rings
 
-Divisibility-descent criteria from an extension ring `B` (such as `B⁺`) back to an `I`-adically
-complete base ring `R` (such as `A_inf`) via quotient extensions `A →+* R ⧸ (y, p ^ n)`.
+Divisibility-descent criteria from an extension ring $`B` (such as $`B^+`) back to an $`I`-adically
+complete base ring $`R` (such as $`A_{\inf}`) via quotient extensions ring homomorphisms from $`A`
+to $`R / (y, p^n)`.
 
 ## Main results
 
-* `IsAdicComplete.dvd_of_forall_mem_span_pair_pow`: in an `I`-adically complete ring with `p ∈ I`
-  and `y ∣ p * x → y ∣ x`, the principal ideal `(y)` is `p`-adically closed:
-  `⋂ n, (y, p ^ n) = (y)`.
-* `IsAdicComplete.dvd_of_map_dvd`: divisibility descent of `g (f y) ∣ g (f a)` to `y ∣ a` along
-  `R → A → B` when `p ∈ I`, `y ∣ p * x → y ∣ x`, `g` is injective, denominators in `B` are cleared
-  by powers of `g (f p)`, and each quotient map `R → R ⧸ (y, p ^ n)` extends along `f` to `A`.
-* `IsAdicComplete.dvd_of_map_dvd_pow_mul`: the same divisibility descent with an extra factor
-  `E ^ k` when `y ∣ E * x → y ∣ x`.
+* {forward}`IsAdicComplete.dvd_of_forall_mem_span_pair_pow`: in an $`I`-adically complete ring with
+  $`p \in I` and $`y \mid p \cdot x \to y \mid x`, the principal ideal $`(y)` is $`p`-adically
+  closed: $`\bigcap n, (y, p^n) = (y)`.
+* {forward}`IsAdicComplete.dvd_of_map_dvd`: divisibility descent of $`g(f(y)) \mid g(f(a))` to
+  $`y \mid a` along $`R \to A \to B` when $`p \in I`, $`y \mid p \cdot x \to y \mid x`, $`g` is
+  injective, denominators in $`B` are cleared by powers of $`g(f(p))`, and each quotient map
+  $`R \to R / (y, p^n)` extends along $`f` to $`A`.
+* {forward}`IsAdicComplete.dvd_of_map_dvd_pow_mul`: the same divisibility descent with an extra
+  factor $`E^k` when $`y \mid E \cdot x \to y \mid x`.
 
 ## Provenance
 
-Adapted from `grh-lean` (https://github.com/lsernau/grh-lean, commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC):
-`src/Lib/PadicHodge/PeriodRings/CrystallineRings.lean` (`New.Period.dvd_of_algebraMap_BPlus_dvd`)
-and `src/Lib/PadicHodge/Kisin/Bicommutant.lean` (`New.Lift.Chart.dvd_of_dvd_E_pow_mul`).
+Adapted from grh-lean (https://github.com/lsernau/grh-lean, commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC): [src/Lib/PadicHodge/PeriodRings/CrystallineRings.lean][CrystallineRings] (the source's lemma
+that divisibility in $`B^+` descends along the algebra map) and
+[src/Lib/PadicHodge/Kisin/Bicommutant.lean][Bicommutant] (the source's lemma that divisibility of
+$`E^k` times an element descends).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[CrystallineRings]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/PeriodRings/CrystallineRings.lean
+[Bicommutant]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Kisin/Bicommutant.lean
 -/
 
 public section
 
 open scoped Pointwise in
-/-- In an `I`-adically complete ring with `p ∈ I`, if `y ∣ p * x → y ∣ x` for every `x`, then the
-principal ideal `(y)` is closed for the `p`-adic filtration: `⋂ n, (y, p ^ n) = (y)`. -/
+/-- In an {lean}`I`-adically complete ring with $`p \in I`, if $`y \mid p \cdot x \to y \mid x` for
+every $`x`, then the principal ideal $`(y)` is closed for the {lean}`p`-adic filtration:
+$`\bigcap n, (y, p^n) = (y)`. -/
 theorem IsAdicComplete.dvd_of_forall_mem_span_pair_pow {R : Type*} [CommRing R]
     {I : Ideal R} [IsAdicComplete I R] {p y a : R} (hp : p ∈ I)
     (hreg : ∀ x, y ∣ p * x → y ∣ x) (hmem : ∀ n : ℕ, a ∈ Ideal.span {y, p ^ n}) : y ∣ a := by
@@ -74,10 +86,10 @@ theorem IsAdicComplete.dvd_of_forall_mem_span_pair_pow {R : Type*} [CommRing R]
       Submodule.mem_top
   simpa only [Submodule.Quotient.mk_eq_zero, hy_top, Ideal.mem_span_singleton] using hzero
 
-/-- Divisibility descent along `R → A → B`: in an `I`-adically complete ring `R` with `p ∈ I` and
-`y ∣ p * x → y ∣ x`, if `g` is injective, denominators in `B` are cleared by powers of `g (f p)`,
-and each quotient map `R → R ⧸ (y, p ^ n)` extends along `f` to `A`, then `g (f y) ∣ g (f a)`
-descends to `y ∣ a`. -/
+/-- Divisibility descent along $`R \to A \to B`: in an {lean}`I`-adically complete ring {lean}`R`
+with $`p \in I` and $`y \mid p \cdot x \to y \mid x`, if {lean}`g` is injective, denominators in
+{lean}`B` are cleared by powers of {lean}`g (f p)`, and each quotient map $`R \to R / (y, p^n)`
+extends along {lean}`f` to {lean}`A`, then {lean}`g (f y) ∣ g (f a)` descends to $`y \mid a`. -/
 theorem IsAdicComplete.dvd_of_map_dvd {R A B : Type*} [CommRing R] [CommSemiring A] [CommSemiring B]
     {I : Ideal R} [IsAdicComplete I R] {p y a : R} (hp : p ∈ I) (hreg : ∀ x, y ∣ p * x → y ∣ x)
     (f : R →+* A) (g : A →+* B) (hg : Function.Injective g)
@@ -100,10 +112,11 @@ theorem IsAdicComplete.dvd_of_map_dvd {R A B : Type*} [CommRing R] [CommSemiring
   exact TauCeti.dvd_of_dvd_pow_mul hreg
     (IsAdicComplete.dvd_of_forall_mem_span_pair_pow hp hreg hmem)
 
-/-- Divisibility descent with an extra regular power factor `E ^ k`: under the hypotheses of
-`IsAdicComplete.dvd_of_map_dvd` (`p ∈ I`, `y ∣ p * x → y ∣ x`, `g` injective, denominators cleared
-by powers of `g (f p)`, and each quotient map `R → R ⧸ (y, p ^ n)` extending along `f` to `A`)
-together with `y ∣ E * x → y ∣ x`, `g (f y) ∣ g (f (E ^ k * a))` descends to `y ∣ a`. -/
+/-- Divisibility descent with an extra regular power factor $`E^k`: under the hypotheses of
+{name}`IsAdicComplete.dvd_of_map_dvd` ($`p \in I`, $`y \mid p \cdot x \to y \mid x`, {lean}`g`
+injective, denominators cleared by powers of {lean}`g (f p)`, and each quotient map
+$`R \to R / (y, p^n)` extending along {lean}`f` to {lean}`A`) together with
+$`y \mid E \cdot x \to y \mid x`, {lean}`g (f y) ∣ g (f (E ^ k * a))` descends to $`y \mid a`. -/
 theorem IsAdicComplete.dvd_of_map_dvd_pow_mul {R A B : Type*} [CommRing R] [CommSemiring A]
     [CommSemiring B] {I : Ideal R} [IsAdicComplete I R] {p y E a : R} {k : ℕ} (hp : p ∈ I)
     (hreg_p : ∀ x, y ∣ p * x → y ∣ x) (hreg_E : ∀ x, y ∣ E * x → y ∣ x)

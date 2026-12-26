@@ -8,22 +8,24 @@ module
 public import TauCeti.RingTheory.Affinoid.Subdomain.Basic
 public import TauCeti.RingTheory.AdicCompletion.AlgHom
 
+set_option doc.verso true
+
 /-!
 # Adic completions along affinoid subdomains
 
-If `φ : A → B` represents an affinoid subdomain `U` and all classical points of `V(I)`
-lie in `U`, restriction induces an isomorphism between the `I`-adic completion of `A`
-and the `IB`-adic completion of `B`. In particular the completions at corresponding
+If $`\varphi : A \to B` represents an affinoid subdomain $`U` and all classical points of $`V(I)`
+lie in $`U`, restriction induces an isomorphism between the $`I`-adic completion of $`A`
+and the $`IB`-adic completion of $`B`. In particular the completions at corresponding
 maximal ideals agree. These are ideal-adic completions, not Banach completions.
 
-The isomorphism is the map induced by `φ`, and commutes with the projections to all
+The isomorphism is the map induced by $`\varphi`, and commutes with the projections to all
 infinitesimal neighbourhoods. It follows by taking inverse limits of the existing
 quotient isomorphisms. This is the formal-neighbourhood comparison used in the local
 study of affinoid subdomains; no reducedness or chosen algebra norm is required.
 
 ## References
 
-* Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*, §7.2.2.
+* Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_, §7.2.2.
 -/
 
 public section
@@ -40,7 +42,7 @@ variable {K : Type*} [NormedField K] [IsUltrametricDist K] [CompleteSpace K]
     (h : IsAffinoidSubdomainMap φ U) (hA : IsAffinoidAlgebra K A)
 
 /-- Restriction to an affinoid subdomain preserves the completion along any ideal whose
-classical zero locus is contained in the subdomain. The forward map is induced by `φ`. -/
+classical zero locus is contained in the subdomain. The forward map is induced by {lean}`φ`. -/
 noncomputable def completionAlgEquiv {I : Ideal A}
     (hI : ∀ x : MaximalSpectrum A, I ≤ x.asIdeal → x ∈ U) :
     AdicCompletion I A ≃ₐ[K] AdicCompletion (I.map (φ : A →+* B)) B := by
@@ -101,14 +103,14 @@ theorem completionAlgEquiv_of {I : Ideal A}
     h.completionAlgEquiv hA hI (of I A a) = of (I.map (φ : A →+* B)) B (φ a) :=
   mapₐ_of φ Ideal.le_comap_map a
 
-/-- On the image of `A`, the inverse completion comparison is the original completion map. -/
+/-- On the image of {lean}`A`, the inverse completion comparison is the original completion map. -/
 @[simp]
 theorem completionAlgEquiv_symm_of {I : Ideal A}
     (hI : ∀ x : MaximalSpectrum A, I ≤ x.asIdeal → x ∈ U) (a : A) :
     (h.completionAlgEquiv hA hI).symm (of (I.map (φ : A →+* B)) B (φ a)) = of I A a := by
   rw [← h.completionAlgEquiv_of hA hI, AlgEquiv.symm_apply_apply]
 
-/-- Modulo every power, the completion comparison is the quotient map induced by `φ`. -/
+/-- Modulo every power, the completion comparison is the quotient map induced by {lean}`φ`. -/
 @[simp]
 theorem evalₐ_completionAlgEquiv {I : Ideal A}
     (hI : ∀ x : MaximalSpectrum A, I ≤ x.asIdeal → x ∈ U)
@@ -132,7 +134,7 @@ theorem evalₐ_completionAlgEquiv_symm {I : Ideal A}
     AlgHom.comp_apply, AlgEquiv.coe_toAlgHom, AlgHom.restrictScalars_apply]
 
 /-- At a point of an affinoid subdomain, restriction identifies the completions at the
-corresponding maximal ideals. The extended ideal is maximal by `isMaximal_map`. -/
+corresponding maximal ideals. The extended ideal is maximal by {name}`isMaximal_map`. -/
 noncomputable def completionMaximalAlgEquiv {x : MaximalSpectrum A} (hx : x ∈ U) :
     AdicCompletion x.asIdeal A ≃ₐ[K] AdicCompletion (x.asIdeal.map (φ : A →+* B)) B :=
   h.completionAlgEquiv hA fun y hy ↦ by

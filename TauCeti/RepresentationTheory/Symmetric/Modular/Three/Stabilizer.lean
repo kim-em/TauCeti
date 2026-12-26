@@ -9,6 +9,8 @@ public import TauCeti.RepresentationTheory.LinearCharacter.OrderTwo
 public import TauCeti.RepresentationTheory.Symmetric.SignCharacter
 import TauCeti.GroupTheory.Perm.FinThree.Basic
 
+set_option doc.verso true
+
 /-!
 # Simple representations of point stabilizers in S₃
 
@@ -18,7 +20,7 @@ modules for the induction calculations in the exact Grothendieck group of S₃.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, Part III, §14.
+* J.-P. Serre, _Linear Representations of Finite Groups_, Part III, §14.
 -/
 
 public section

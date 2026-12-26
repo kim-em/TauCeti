@@ -12,48 +12,56 @@ public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Sum
 public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.UniversalProperty
 
 import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Groebner
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricted series over an affinoid algebra
 
-Let `A` be an affinoid algebra over a complete nonarchimedean field `K`, carrying a complete
-ultrametric algebra norm, and let `A⟨X₁, …, Xₘ⟩` be the Gauss-normed ring of unit-radius
-restricted series over `A`. This file proves that `A⟨X₁, …, Xₘ⟩` is again affinoid, and that
-`K`-algebra maps from it to a completely normed affinoid algebra `B` correspond to `K`-algebra
-maps `A → B` together with power-bounded images of the variables.
+Let $`A` be an affinoid algebra over a complete nonarchimedean field $`K`, carrying a complete
+ultrametric algebra norm, and let $`A\langle X_1, \ldots, X_m\rangle` be the Gauss-normed ring of
+unit-radius restricted series over $`A`. This file proves that $`A\langle X_1, \ldots, X_m\rangle`
+is again affinoid, and that $`K`-algebra maps from it to a completely normed affinoid algebra $`B`
+correspond to $`K`-algebra maps $`A \to B` together with power-bounded images of the variables.
 
-For a Tate presentation `π : K⟨Y₁, …, Yₙ⟩ → A`, automatic continuity makes `π` bounded and the
-open mapping theorem gives lifts of controlled norm. Applying `π` to coefficients is then a
-surjection `K⟨Y⟩⟨X⟩ → A⟨X⟩` (`TauCeti.MvPowerSeries.restrictedMap_surjective`), and the iteration
-isomorphism `K⟨X, Y⟩ ≅ K⟨Y⟩⟨X⟩` (`TauCeti.MvPowerSeries.restrictedSumAlgEquiv`) presents `A⟨X⟩` as
-a quotient of the Tate algebra in `m + n` variables.
+For a Tate presentation $`\pi : K\langle Y_1, \ldots, Y_n\rangle \to A`, automatic continuity makes
+$`\pi` bounded and the open mapping theorem gives lifts of controlled norm. Applying $`\pi` to
+coefficients is then a surjection $`K\langle Y\rangle\langle X\rangle \to A\langle X\rangle`
+({name}`TauCeti.MvPowerSeries.restrictedMap_surjective`), and the iteration isomorphism
+$`K\langle X, Y\rangle \cong K\langle Y\rangle\langle X\rangle`
+({name}`TauCeti.MvPowerSeries.restrictedSumAlgEquiv`) presents $`A\langle X\rangle` as a quotient of
+the Tate algebra in $`m + n` variables.
 
 The universal property needs no continuity hypothesis: algebra homomorphisms from the noetherian
-Banach algebras `A` and `A⟨X⟩` into a completely normed affinoid algebra are automatically
-continuous, so the continuous universal property
-`TauCeti.MvPowerSeries.existsUnique_continuous_ringHom_isRestricted_subring` applies. The images
-of the variables need only be power-bounded, not of norm at most one.
+Banach algebras $`A` and $`A\langle X\rangle` into a completely normed affinoid algebra are
+automatically continuous, so the continuous universal property
+{name}`TauCeti.MvPowerSeries.existsUnique_continuous_ringHom_isRestricted_subring` applies. The
+images of the variables need only be power-bounded, not of norm at most one.
 
 ## Main definitions
 
-* `TauCeti.IsAffinoidAlgebra.restrictedLift`: the `K`-algebra map `A⟨X₁, …, Xₘ⟩ →ₐ[K] B` extending
-  `φ : A →ₐ[K] B` and sending `Xᵢ` to a power-bounded `bᵢ`.
+* {forward}`TauCeti.IsAffinoidAlgebra.restrictedLift`: the $`K`-algebra map from
+  $`A\langle X_1, \ldots, X_m\rangle` to $`B` extending a $`K`-algebra map $`\varphi` from $`A` to
+  $`B` and sending $`X_i` to a power-bounded $`b_i`.
 
 ## Main results
 
-* `TauCeti.IsAffinoidAlgebra.isRestricted_subring`: `A⟨X₁, …, Xₘ⟩` is affinoid.
-* `TauCeti.IsAffinoidAlgebra.algHom_ext_isRestricted_subring`: `K`-algebra maps
-  `A⟨X₁, …, Xₘ⟩ → B` agreeing on `A` and on the variables are equal.
-* `TauCeti.IsAffinoidAlgebra.continuous_algHom_quotient`,
-  `TauCeti.IsAffinoidAlgebra.isPowerBounded_map_quotient_X`: `K`-algebra maps
-  `A⟨X₁, …, Xₘ⟩ ⧸ L → B` are continuous and send the variables to power-bounded elements.
-* `TauCeti.IsAffinoidAlgebra.existsUnique_algHom_isRestricted_subring`: a `K`-algebra map
-  `φ : A → B` into an affinoid algebra and power-bounded `b₁, …, bₘ ∈ B` extend uniquely to a
-  `K`-algebra map `A⟨X₁, …, Xₘ⟩ → B` sending `Xᵢ` to `bᵢ`.
+* {forward}`TauCeti.IsAffinoidAlgebra.isRestricted_subring`: $`A\langle X_1, \ldots, X_m\rangle` is
+  affinoid.
+* {forward}`TauCeti.IsAffinoidAlgebra.algHom_ext_isRestricted_subring`: $`K`-algebra maps
+  $`A\langle X_1, \ldots, X_m\rangle \to B` agreeing on $`A` and on the variables are equal.
+* {forward}`TauCeti.IsAffinoidAlgebra.continuous_algHom_quotient`,
+  {forward}`TauCeti.IsAffinoidAlgebra.isPowerBounded_map_quotient_X`: $`K`-algebra maps
+  $`A\langle X_1, \ldots, X_m\rangle / L \to B` are continuous and send the variables to
+  power-bounded elements.
+* {forward}`TauCeti.IsAffinoidAlgebra.existsUnique_algHom_isRestricted_subring`: a $`K`-algebra map
+  $`\varphi : A \to B` into an affinoid algebra and power-bounded $`b_1, \ldots, b_m \in B` extend
+  uniquely to a $`K`-algebra map $`A\langle X_1, \ldots, X_m\rangle \to B` sending $`X_i` to $`b_i`.
 
 ## References
 
-* [Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*][bosch-guntzer-remmert], §§1.4, 6.1.1
+* {cite "bosch-guntzer-remmert"}[Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_], §§1.4, 6.1.1
   and 6.1.3.
 -/
 
@@ -66,10 +74,11 @@ open _root_.MvPowerSeries TauCeti.MvPowerSeries
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
     {A : Type*} [NormedCommRing A] [NormedAlgebra K A] [IsUltrametricDist A] [CompleteSpace A]
 
-/-- **Restricted series over an affinoid algebra form an affinoid algebra.** For an affinoid
-algebra `A` with a complete ultrametric algebra norm, the Gauss-normed algebra `A⟨X₁, …, Xₘ⟩` of
-unit-radius restricted series is affinoid: a Tate presentation `K⟨Y₁, …, Yₙ⟩ → A` induces a
-presentation `K⟨X₁, …, Xₘ, Y₁, …, Yₙ⟩ → A⟨X₁, …, Xₘ⟩`. -/
+/-- *Restricted series over an affinoid algebra form an affinoid algebra.* For an affinoid algebra
+{lean}`A` with a complete ultrametric algebra norm, the Gauss-normed algebra
+$`A\langle X_1, \ldots, X_m\rangle` of unit-radius restricted series is affinoid: a Tate
+presentation $`K\langle Y_1, \ldots, Y_n\rangle \to A` induces a presentation
+$`K\langle X_1, \ldots, X_m, Y_1, \ldots, Y_n\rangle \to A\langle X_1, \ldots, X_m\rangle`. -/
 theorem isRestricted_subring {τ : Type*} [Finite τ] (hA : IsAffinoidAlgebra K A) :
     IsAffinoidAlgebra K (IsRestricted.subring (R := A) (fun _ : τ ↦ 1)) := by
   classical
@@ -104,10 +113,11 @@ variable {k : ℕ} (hA : IsAffinoidAlgebra K A) {B : Type*} [NormedCommRing B] [
   [IsUltrametricDist B] [CompleteSpace B] (hB : IsAffinoidAlgebra K B)
 
 include hA hB in
-/-- **`K`-algebra maps out of `A⟨X₁, …, Xₖ⟩` are determined on `A` and the variables.** Let `A`
-and `B` be affinoid algebras with complete ultrametric algebra norms. Two `K`-algebra maps
-`A⟨X₁, …, Xₖ⟩ → B` that agree on `A` and on every `Xᵢ` are equal. No continuity is assumed: it is
-automatic (`TauCeti.IsAffinoidAlgebra.continuous_algHom`). -/
+/-- *{lean}`K`-algebra maps out of $`A\langle X_1, \ldots, X_k\rangle` are determined on {lean}`A`
+and the variables.* Let {lean}`A` and {lean}`B` be affinoid algebras with complete ultrametric
+algebra norms. Two {lean}`K`-algebra maps $`A\langle X_1, \ldots, X_k\rangle \to B` that agree on
+{lean}`A` and on every $`X_i` are equal. No continuity is assumed: it is automatic
+({name}`TauCeti.IsAffinoidAlgebra.continuous_algHom`). -/
 theorem algHom_ext_isRestricted_subring
     {ψ₁ ψ₂ : IsRestricted.subring (R := A) (fun _ : Fin k ↦ 1) →ₐ[K] B}
     (hC : ∀ a, ψ₁ (algebraMap A _ a) = ψ₂ (algebraMap A _ a))
@@ -117,18 +127,20 @@ theorem algHom_ext_isRestricted_subring
     (hB.continuous_algHom ψ₁) (hB.continuous_algHom ψ₂) hC hX
 
 include hA hB in
-/-- **`K`-algebra maps out of a quotient of `A⟨X₁, …, Xₖ⟩` are continuous.** Let `A` and `B` be
-affinoid algebras with complete ultrametric algebra norms. Every `K`-algebra map
-`A⟨X₁, …, Xₖ⟩ ⧸ L → B` is continuous for the quotient topology. -/
+/-- *{lean}`K`-algebra maps out of a quotient of $`A\langle X_1, \ldots, X_k\rangle` are
+continuous.* Let {lean}`A` and {lean}`B` be affinoid algebras with complete ultrametric algebra
+norms. Every {lean}`K`-algebra map $`A\langle X_1, \ldots, X_k\rangle / L \to B` is continuous for
+the quotient topology. -/
 theorem continuous_algHom_quotient {L : Ideal (IsRestricted.subring (R := A) (fun _ : Fin k ↦ 1))}
     (ψ : IsRestricted.subring (R := A) (fun _ : Fin k ↦ 1) ⧸ L →ₐ[K] B) : Continuous ψ :=
   have := (hA.isRestricted_subring (τ := Fin k)).isNoetherianRing
   continuous_coinduced_dom.mpr (hB.continuous_algHom (ψ.comp (Ideal.Quotient.mkₐ K L)))
 
 include hA hB in
-/-- **`K`-algebra maps out of a quotient of `A⟨X₁, …, Xₖ⟩` send the variables to power-bounded
-elements.** Let `A` and `B` be affinoid algebras with complete ultrametric algebra norms. Every
-`K`-algebra map `A⟨X₁, …, Xₖ⟩ ⧸ L → B` sends the image of each `Xᵢ` to a power-bounded element. -/
+/-- *{lean}`K`-algebra maps out of a quotient of $`A\langle X_1, \ldots, X_k\rangle` send the
+variables to power-bounded elements.* Let {lean}`A` and {lean}`B` be affinoid algebras with complete
+ultrametric algebra norms. Every {lean}`K`-algebra map $`A\langle X_1, \ldots, X_k\rangle / L \to B`
+sends the image of each $`X_i` to a power-bounded element. -/
 theorem isPowerBounded_map_quotient_X
     {L : Ideal (IsRestricted.subring (R := A) (fun _ : Fin k ↦ 1))}
     (ψ : IsRestricted.subring (R := A) (fun _ : Fin k ↦ 1) ⧸ L →ₐ[K] B) (i : Fin k) :
@@ -136,10 +148,11 @@ theorem isPowerBounded_map_quotient_X
   have := (hA.isRestricted_subring (τ := Fin k)).isNoetherianRing
   hB.isPowerBounded_map (ψ.comp (Ideal.Quotient.mkₐ K L)) (isPowerBounded_X i)
 
-/-- **The extension of a `K`-algebra map `φ : A → B` to `A⟨X₁, …, Xₖ⟩` sending each `Xᵢ` to
-`bᵢ`**, for affinoid algebras `A` and `B` with complete ultrametric algebra norms and
-power-bounded `b₁, …, bₖ ∈ B`. It is the continuous extension
-`TauCeti.MvPowerSeries.restrictedLift`, which applies because `φ` is automatically continuous. -/
+/-- *The extension of a {lean}`K`-algebra map $`\varphi : A \to B` to
+$`A\langle X_1, \ldots, X_k\rangle` sending each $`X_i` to $`b_i`*, for affinoid algebras {lean}`A`
+and {lean}`B` with complete ultrametric algebra norms and power-bounded $`b_1, \ldots, b_k \in B`.
+It is the continuous extension {name}`TauCeti.MvPowerSeries.restrictedLift`, which applies because
+{lean}`φ` is automatically continuous. -/
 noncomputable def restrictedLift (φ : A →ₐ[K] B) {b : Fin k → B}
     (hb : ∀ i, Huber.IsPowerBounded (b i)) :
     IsRestricted.subring (R := A) (fun _ : Fin k ↦ 1) →ₐ[K] B :=
@@ -151,18 +164,19 @@ noncomputable def restrictedLift (φ : A →ₐ[K] B) {b : Fin k → B}
 
 variable (φ : A →ₐ[K] B) {b : Fin k → B} (hb : ∀ i, Huber.IsPowerBounded (b i))
 
-/-- `restrictedLift` extends `φ` on `A`. -/
+/-- {name}`restrictedLift` extends {lean}`φ` on {lean}`A`. -/
 @[simp]
 theorem restrictedLift_algebraMap (a : A) :
     restrictedLift hA hB φ hb (algebraMap A _ a) = φ a :=
   MvPowerSeries.restrictedLift_algebraMap _ hb a
 
-/-- `restrictedLift` sends each variable `Xᵢ` to `bᵢ`. -/
+/-- {name}`restrictedLift` sends each variable $`X_i` to $`b_i`. -/
 @[simp]
 theorem restrictedLift_X (i : Fin k) : restrictedLift hA hB φ hb ⟨X i, isRestricted_X _ i⟩ = b i :=
   MvPowerSeries.restrictedLift_X _ hb i
 
-/-- On polynomials, `restrictedLift` is evaluation at `b` with coefficients mapped by `φ`. -/
+/-- On polynomials, {name}`restrictedLift` is evaluation at {lean}`b` with coefficients mapped by
+{lean}`φ`. -/
 @[simp]
 theorem restrictedLift_polynomialToRestricted (p : MvPolynomial (Fin k) A) :
     restrictedLift hA hB φ hb (polynomialToRestricted (fun _ : Fin k ↦ 1) p) =
@@ -170,11 +184,12 @@ theorem restrictedLift_polynomialToRestricted (p : MvPolynomial (Fin k) A) :
   MvPowerSeries.restrictedLift_polynomialToRestricted _ hb p
 
 include hA hB hb in
-/-- **The universal property of restricted series over an affinoid algebra.** Let `A` and `B` be
-affinoid algebras with complete ultrametric algebra norms. A `K`-algebra map `φ : A → B` and
-power-bounded `b₁, …, bₖ ∈ B` extend to exactly one `K`-algebra map `A⟨X₁, …, Xₖ⟩ → B` sending
-each `Xᵢ` to `bᵢ`, namely `TauCeti.IsAffinoidAlgebra.restrictedLift`. It is continuous, as is every
-algebra map between such algebras (`TauCeti.IsAffinoidAlgebra.continuous_algHom`). -/
+/-- *The universal property of restricted series over an affinoid algebra.* Let {lean}`A` and
+{lean}`B` be affinoid algebras with complete ultrametric algebra norms. A {lean}`K`-algebra map
+$`\varphi : A \to B` and power-bounded $`b_1, \ldots, b_k \in B` extend to exactly one
+{lean}`K`-algebra map $`A\langle X_1, \ldots, X_k\rangle \to B` sending each $`X_i` to $`b_i`,
+namely {name}`TauCeti.IsAffinoidAlgebra.restrictedLift`. It is continuous, as is every algebra map
+between such algebras ({name}`TauCeti.IsAffinoidAlgebra.continuous_algHom`). -/
 theorem existsUnique_algHom_isRestricted_subring :
     ∃! ψ : IsRestricted.subring (R := A) (fun _ : Fin k ↦ 1) →ₐ[K] B,
       (∀ a, ψ (algebraMap A _ a) = φ a) ∧ ∀ i, ψ ⟨X i, isRestricted_X _ i⟩ = b i :=

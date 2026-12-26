@@ -7,13 +7,16 @@ module
 
 public import TauCeti.RingTheory.Binomial
 public import Mathlib.Data.Finsupp.SMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Binomial-weighted finite sums of finitely supported functions
 
-`TauCeti.Ring.sum_range_succ_choose_smul_single_natCast_smul_eq_sum_range` shifts a finite
+{forward}`TauCeti.Ring.sum_range_succ_choose_smul_single_natCast_smul_eq_sum_range` shifts a finite
 binomial-weighted sum of single-supported functions by one, including its zero endpoint.
-`TauCeti.Ring.sum_range_add_one_mul_choose_add_one_smul_single_add` recombines the
+{forward}`TauCeti.Ring.sum_range_add_one_mul_choose_add_one_smul_single_add` recombines the
 successor-weighted sum with a scalar multiple of the unshifted sum.
 
 Both identities use only a commutative binomial ring and a module with additive monoid

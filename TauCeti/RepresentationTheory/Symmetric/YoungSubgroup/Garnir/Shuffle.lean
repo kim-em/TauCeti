@@ -7,28 +7,30 @@ module
 
 public import TauCeti.RepresentationTheory.Symmetric.YoungSubgroup.Garnir.Basic
 
+set_option doc.verso true
+
 /-!
 # Descent along the parabolic Garnir shuffles
 
 The parabolic Garnir sum uses the permutations in the row-reading belt having no left
 row descent. Their inverses are minimal representatives for the row subgroup. Transporting
-these shuffles to a row-standard tableau `t` by its Young conjugator gives distinct tableaux;
-the identity gives `t`, and every other shuffle strictly decreases the row word at a column
+these shuffles to a row-standard tableau $`t` by its Young conjugator gives distinct tableaux;
+the identity gives $`t`, and every other shuffle strictly decreases the row word at a column
 inversion. Thus tableau straightening can induct on exactly the representatives appearing in
 the algebraic shuffle sum, with no repeated internal belt permutations.
 
 The inverse in the transport is essential: the algebraic sum uses representatives for right
 cosets of the row subgroup, whereas the relabeling action on tableaux uses left cosets.
 
-For every cell `(i, j)`, the Young conjugator of `t` factors as `r₀ y⁻¹` with `y` a minimal row
-shuffle of the row-reading Garnir belt and `r₀` minimal for the belt parabolic subgroup. This is
-the factorization along which the Hecke Garnir relation straightens a Dipper–James vector.
+For every cell $`(i, j)`, the Young conjugator of $`t` factors as $`r_0 y^{-1}` with $`y` a minimal
+row shuffle of the row-reading Garnir belt and $`r_0` minimal for the belt parabolic subgroup. This
+is the factorization along which the Hecke Garnir relation straightens a Dipper–James vector.
 
 ## References
 
-* G. E. Murphy, *The representations of Hecke algebras of type A*, J. Algebra 173 (1995),
+* G. E. Murphy, _The representations of Hecke algebras of type A_, J. Algebra 173 (1995),
   97–121.
-* A. Mathas, *Iwahori–Hecke algebras and Schur algebras of the symmetric group*,
+* A. Mathas, _Iwahori–Hecke algebras and Schur algebras of the symmetric group_,
   University Lecture Series 15, AMS (1999), proof of Lemma 3.12.
 -/
 
@@ -40,9 +42,10 @@ open YoungTableau StandardYoungTableau
 
 variable {μ : YoungDiagram}
 
-/-- The Young conjugator of `t` factors through a minimal row shuffle of any row-reading Garnir
-belt: `d(t) = r₀ y⁻¹`, where `y` is a belt permutation with no left row descent and `r₀ = d(t) y`
-is minimal in its coset of the belt parabolic subgroup. No column inversion is needed. -/
+/-- The Young conjugator of {lean}`t` factors through a minimal row shuffle of any row-reading
+Garnir belt: $`d(t) = r_0 y^{-1}`, where $`y` is a belt permutation with no left row descent and
+$`r_0 = d(t) y` is minimal in its coset of the belt parabolic subgroup. No column inversion is
+needed. -/
 theorem exists_garnir_shuffle_isMinimalCosetRep_mul (t : RowStandardTableau μ) (i j : ℕ) :
     ∃ y ∈ (permCoxeterSystem μ.card).parabolic (rowGarnirParabolicSet μ i j),
       (∀ k ∈ youngParabolicSet (shapePartition μ),

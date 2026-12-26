@@ -16,41 +16,46 @@ public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import Mathlib.RingTheory.TensorProduct.Maps
 public import Mathlib.Topology.Algebra.OpenSubgroup
 import TauCeti.RepresentationTheory.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Operations on raw Weil–Deligne parameters
 
-For raw Weil–Deligne parameters `(V, r, N)` and `(V', r', N')`
-(`TauCeti.WeilDeligneParameter`), this file constructs
+For raw Weil–Deligne parameters $`(V, r, N)` and $`(V', r', N')`
+({name}`TauCeti.WeilDeligneParameter`), this file constructs
 
-* the **direct sum** `(V × V', r ⊕ r', N ⊕ N')` (`TauCeti.WeilDeligneParameter.prod`);
-* the **dual** `(V^∨, r^∨, -Nᵗ)`, where `r^∨(w) = r(w⁻¹)ᵗ`
-  (`TauCeti.WeilDeligneParameter.dual`);
-* the **twist** `(V, χ r, N)` by a character `χ : W →* Eˣ` with open kernel
-  (`TauCeti.WeilDeligneParameter.twist`);
-* the **tensor product** `(V ⊗ V', r ⊗ r', N ⊗ 1 + 1 ⊗ N')`
-  (`TauCeti.WeilDeligneParameter.tensor`).
+* the *direct sum* $`(V \times V', r \oplus r', N \oplus N')`
+  ({forward}`TauCeti.WeilDeligneParameter.prod`);
+* the *dual* $`(V^\vee, r^\vee, -N^t)`, where $`r^\vee(w) = r(w^{-1})^t`
+  ({forward}`TauCeti.WeilDeligneParameter.dual`);
+* the *twist* $`(V, \chi r, N)` by a character $`\chi`, a group homomorphism from $`W` to
+  $`E^\times`, with open kernel ({forward}`TauCeti.WeilDeligneParameter.twist`);
+* the *tensor product* $`(V \otimes V', r \otimes r', N \otimes 1 + 1 \otimes N')`
+  ({forward}`TauCeti.WeilDeligneParameter.tensor`).
 
-The conjugation relation `r(w) N r(w)⁻¹ = q ^ deg w • N` holds for each because conjugation by
-`r(w)` scales `N ⊗ 1` and `1 ⊗ N'` by the same factor, commutes with the transpose up to inverting
-`w`, and is unchanged by a scalar. The kernel of the sum is the intersection of the two kernels,
-and over a field the dual has the same kernel as the parameter. For the twist and the tensor
-product the kernel only contains an open subgroup, so these need multiplication on `W` to be
-separately continuous. Each operation is functorial on morphisms and isomorphisms of parameters
-(the dual contravariantly), compatibly with inverses of isomorphisms, and the sum and the twist
-commute with transport. The direct sum comes with its inclusions, projections, the pairing of
-two morphisms into it and the copairing of two morphisms out of it, and twisting by characters
-is an action of the character group. These statements allow parameters on spaces in different
-universes; `TauCeti.RepresentationTheory.WeilDeligne.Category.Operations` repackages them in the
-category of parameters as a binary biproduct and a twist auto-equivalence.
-For finite-dimensional `V` the double dual is isomorphic to the parameter through the canonical
-evaluation map (`TauCeti.WeilDeligneParameter.dualDualIso`), so double duality recovers `N`.
+The conjugation relation $`r(w) N r(w)^{-1} = q^{\deg w} \cdot N` holds for each because conjugation
+by $`r(w)` scales $`N \otimes 1` and $`1 \otimes N'` by the same factor, commutes with the transpose
+up to inverting $`w`, and is unchanged by a scalar. The kernel of the sum is the intersection of the
+two kernels, and over a field the dual has the same kernel as the parameter. For the twist and the
+tensor product the kernel only contains an open subgroup, so these need multiplication on $`W` to be
+separately continuous. Each operation is functorial on morphisms and isomorphisms of parameters (the
+dual contravariantly), compatibly with inverses of isomorphisms, and the sum and the twist commute
+with transport. The direct sum comes with its inclusions, projections, the pairing of two morphisms
+into it and the copairing of two morphisms out of it, and twisting by characters is an action of the
+character group. These statements allow parameters on spaces in different universes;
+{module -checked}`TauCeti.RepresentationTheory.WeilDeligne.Category.Operations` repackages them in
+the category of parameters as a binary biproduct and a twist auto-equivalence. For
+finite-dimensional $`V` the double dual is isomorphic to the parameter through the canonical
+evaluation map ({forward}`TauCeti.WeilDeligneParameter.dualDualIso`), so double duality recovers
+$`N`.
 
 ## References
 
-* P. Deligne, *Les constantes des équations fonctionnelles des fonctions L*, in *Modular functions
+* P. Deligne, _Les constantes des équations fonctionnelles des fonctions L_, in *Modular functions
   of one variable II*, Lecture Notes in Math. 349 (1973), §8.4.1, p. 568.
-* J. Tate, *Number theoretic background*, in *Automorphic forms, representations and
+* J. Tate, _Number theoretic background_, in *Automorphic forms, representations and
   L-functions*, Proc. Sympos. Pure Math. 33, Part 2 (1979), §4.1.
 -/
 
@@ -71,14 +76,16 @@ variable {E W V V' V₁ V₂ V₁' V₂' V₃ V₃' : Type*} [Field E] [Group W]
   [AddCommGroup V₃] [Module E V₃] [AddCommGroup V₃'] [Module E V₃']
   {deg : W →* Multiplicative ℤ} {q : ℕ}
 
-/-- The conjugation relation evaluated at a vector: `r(w) (N (r(w⁻¹) v)) = q ^ deg w • N v`. -/
+/-- The conjugation relation evaluated at a vector: $`r(w)(N(r(w^{-1}) v)) = q^{\deg w} \cdot N(v)`.
+-/
 theorem r_apply_N_apply_r_inv_apply (D : WeilDeligneParameter E W V deg q) (w : W) (v : V) :
     D.r w (D.N (D.r w⁻¹ v)) = (q : E) ^ (deg w).toAdd • D.N v :=
   LinearMap.congr_fun (D.conj_N w) v
 
 /-! ### Direct sums -/
 
-/-- The **direct sum** `(V × V', r ⊕ r', N ⊕ N')` of two raw Weil–Deligne parameters. -/
+/-- The *direct sum* $`(V \times V', r \oplus r', N \oplus N')` of two raw Weil–Deligne parameters.
+-/
 def prod (D : WeilDeligneParameter E W V deg q) (D' : WeilDeligneParameter E W V' deg q) :
     WeilDeligneParameter E W (V × V') deg q where
   r := D.r.prod D'.r
@@ -278,8 +285,8 @@ theorem prod_transport (e : V ≃ₗ[E] V₁) (e' : V' ≃ₗ[E] V₁') :
 
 /-! ### Duals -/
 
-/-- The **dual** `(V^∨, r^∨, -Nᵗ)` of a raw Weil–Deligne parameter, with
-`r^∨(w) = r(w⁻¹)ᵗ`. -/
+/-- The *dual* $`(V^\vee, r^\vee, -N^t)` of a raw Weil–Deligne parameter, with
+$`r^\vee(w) = r(w^{-1})^t`. -/
 def dual : WeilDeligneParameter E W (Module.Dual E V) deg q where
   r := D.r.dual
   isOpen_ker := by
@@ -296,7 +303,7 @@ def dual : WeilDeligneParameter E W (Module.Dual E V) deg q where
 theorem dual_r : D.dual.r = D.r.dual :=
   (rfl)
 
-/-- Duality changes the monodromy `N` to `-Nᵗ`. -/
+/-- Duality changes the monodromy {name}`N` to $`-N^t`. -/
 @[simp]
 theorem dual_N : D.dual.N = -D.N.dualMap :=
   (rfl)
@@ -352,9 +359,9 @@ theorem Iso.dual_trans (f : Iso D₁ D₂) (g : Iso D₂ D₃) :
 theorem Iso.dual_symm (f : Iso D₁ D₂) : f.dual.symm = f.symm.dual :=
   Iso.ext (LinearEquiv.ext fun φ ↦ f.dual.injective (LinearMap.ext fun v ↦ by simp))
 
-/-- **Double duality.** For finite-dimensional `V`, the canonical evaluation map is an
+/-- *Double duality.* For finite-dimensional {lean}`V`, the canonical evaluation map is an
 isomorphism from a parameter to its double dual; in particular the monodromy of the double dual
-is `N`. -/
+is {name}`N`. -/
 def dualDualIso [FiniteDimensional E V] : Iso D D.dual.dual where
   toLinearEquiv := Module.evalEquiv E V
   isIntertwining' w := by
@@ -373,7 +380,7 @@ theorem dualDualIso_apply [FiniteDimensional E V] (v : V) :
 
 variable [SeparatelyContinuousMul W]
 
-/-- The **twist** `(V, χ r, N)` of a raw Weil–Deligne parameter by a character `χ : W →* Eˣ`
+/-- The *twist* $`(V, \chi r, N)` of a raw Weil–Deligne parameter by a character {lean}`χ : W →* Eˣ`
 with open kernel. -/
 def twist (χ : W →* Eˣ) (hχ : IsOpen (χ.ker : Set W)) : WeilDeligneParameter E W V deg q where
   r := Representation.charTwist χ D.r
@@ -414,14 +421,15 @@ theorem twist_congr {ψ : W →* Eˣ} (h : χ = ψ) (hψ : IsOpen (ψ.ker : Set 
   subst h
   rfl
 
-/-- Twisting by `χ` and then by `χ⁻¹` recovers the parameter. Its priority is high so that simp
-uses it before `twist_twist`, after which `twist_one` cannot fire on `χ⁻¹ * χ`. -/
+/-- Twisting by {lean}`χ` and then by $`\chi^{-1}` recovers the parameter. Its priority is high so
+that simp uses it before {name}`twist_twist`, after which {name}`twist_one` cannot fire on
+$`\chi^{-1} \cdot \chi`. -/
 @[simp high]
 theorem twist_twist_inv (hχ' : IsOpen ((χ⁻¹).ker : Set W)) : (D.twist χ hχ).twist χ⁻¹ hχ' = D := by
   rw [twist_twist, twist_congr (h := inv_mul_cancel χ) (hψ := by simp), twist_one]
 
-/-- Twisting by `χ⁻¹` and then by `χ` recovers the parameter (high priority, as for
-`twist_twist_inv`). -/
+/-- Twisting by $`\chi^{-1}` and then by {lean}`χ` recovers the parameter (high priority, as for
+{name}`twist_twist_inv`). -/
 @[simp high]
 theorem twist_inv_twist (hχ' : IsOpen ((χ⁻¹).ker : Set W)) : (D.twist χ⁻¹ hχ').twist χ hχ = D := by
   rw [twist_twist, twist_congr (h := mul_inv_cancel χ) (hψ := by simp), twist_one]
@@ -480,8 +488,8 @@ theorem twist_transport (e : V ≃ₗ[E] V₁) :
 
 /-! ### Tensor products -/
 
-/-- The **tensor product** `(V ⊗ V', r ⊗ r', N ⊗ 1 + 1 ⊗ N')` of two raw Weil–Deligne
-parameters. -/
+/-- The *tensor product* $`(V \otimes V', r \otimes r', N \otimes 1 + 1 \otimes N')` of two raw
+Weil–Deligne parameters. -/
 def tensor : WeilDeligneParameter E W (V ⊗[E] V') deg q where
   r := D.r.tprod D'.r
   isOpen_ker :=

@@ -19,31 +19,35 @@ import TauCeti.LinearAlgebra.Trace.Basic
 import TauCeti.Logic.Equiv.Fin.Basic
 import TauCeti.RepresentationTheory.Character.Basic
 import TauCeti.RepresentationTheory.FDRep.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Characters of the symmetric powers of the standard representation of `S₃`
+# Characters of the symmetric powers of the standard representation of $`S_3`
 
 Over every commutative ring, the standard module and its symmetric square and cube have characters
-`(2, 0, -1)`, `(3, 1, 0)` and `(4, 0, 1)` in the class order identity, transposition, `3`-cycle.
-The monomial bases built from `e₀ - e₂`, `e₁ - e₂` give the traces without a primitive cube root
-of unity or division by `2` or `3`.
+$`(2, 0, -1)`, $`(3, 1, 0)` and $`(4, 0, 1)` in the class order identity, transposition, $`3`-cycle.
+The monomial bases built from $`e_0 - e_2`, $`e_1 - e_2` give the traces without a primitive cube
+root of unity or division by $`2` or $`3`.
 
 ## Main results
 
-* `TauCeti.char_standardRepresentation_fin_three_one`,
-  `TauCeti.char_standardRepresentation_fin_three_swap` and
-  `TauCeti.char_standardRepresentation_fin_three_finRotate`: the standard character values.
-* `TauCeti.trace_symmetricPower_two_standardRepresentation_fin_three` and
-  `TauCeti.trace_symmetricPower_three_standardRepresentation_fin_three`: the characters are
-  `1 + χ` and `1 + sgn + χ`, where `χ` is the standard character.
-* `TauCeti.dihedralGroupThreeCharacterTable_eq_character`: cast into any commutative ring, the
-  displayed dihedral table gives the trivial, sign and standard characters of `S₃`. The
-  isomorphism sends `r 1` to `finRotate 3` and `sr 0` to `(0 1)`. The column order is identity,
+* {forward}`TauCeti.char_standardRepresentation_fin_three_one`,
+  {forward}`TauCeti.char_standardRepresentation_fin_three_swap` and
+  {forward}`TauCeti.char_standardRepresentation_fin_three_finRotate`: the standard character values.
+* {forward}`TauCeti.trace_symmetricPower_two_standardRepresentation_fin_three` and
+  {forward}`TauCeti.trace_symmetricPower_three_standardRepresentation_fin_three`: the characters are
+  $`1 + \chi` and $`1 + \operatorname{sgn} + \chi`, where $`\chi` is the standard character.
+* {forward}`TauCeti.dihedralGroupThreeCharacterTable_eq_character`: cast into any commutative ring,
+  the displayed dihedral table gives the trivial, sign and standard characters of $`S_3`. The
+  isomorphism sends {lean}`DihedralGroup.r (1 : ZMod 3)` to {lean}`finRotate 3` and
+  $`\operatorname{sr}(0)` to {lean}`Equiv.swap (0 : Fin 3) 1`. The column order is identity,
   rotation, reflection, so the last two classes change places.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, Springer GTM 129 (1991),
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, Springer GTM 129 (1991),
   §1.3 and §2.1.
 -/
 
@@ -55,24 +59,24 @@ namespace TauCeti
 
 /-! ### Characters of the standard module
 
-We specialize `TauCeti.char_standardRepresentation_fin_three` to the class representatives. -/
+We specialize {name}`TauCeti.char_standardRepresentation_fin_three` to the class representatives. -/
 
 section Character
 
 variable (K : Type*) [CommRing K]
 
-/-- **`χ_{V₃}(1) = 2`.** -/
+/-- *$`\chi_{V_3}(1) = 2`.* -/
 theorem char_standardRepresentation_fin_three_one :
     (standardRepresentation K (Fin 3)).character 1 = 2 := by
   rw [char_standardRepresentation_fin_three, ite_eq_left rfl]
 
-/-- **`χ_{V₃}(σ) = 0`** for the transposition `σ = (0 1)`, which fixes one point. -/
+/-- *$`\chi_{V_3}(\sigma) = 0`* for the transposition $`\sigma = (0 1)`, which fixes one point. -/
 theorem char_standardRepresentation_fin_three_swap :
     (standardRepresentation K (Fin 3)).character (Equiv.swap 0 1) = 0 := by
   rw [char_standardRepresentation_fin_three]
   simp +decide
 
-/-- **`χ_{V₃}(τ) = -1`** for the cycle `τ = (0 1 2)`, which fixes no point. -/
+/-- *$`\chi_{V_3}(\tau) = -1`* for the cycle $`\tau = (0 1 2)`, which fixes no point. -/
 theorem char_standardRepresentation_fin_three_finRotate :
     (standardRepresentation K (Fin 3)).character (finRotate 3) = -1 := by
   rw [char_standardRepresentation_fin_three]
@@ -82,21 +86,22 @@ end Character
 
 /-! ### The characters of the symmetric square and cube
 
-The characters of `Sym² V₃` and `Sym³ V₃` are stated as traces, `LinearMap.trace` of the action:
-`Representation.character` asks for an additive group structure on the carrier, and the
-representation `Representation.symmetricPower` is built on the additive monoid structure of the
-symmetric power.
+The characters of $`\operatorname{Sym}^2 V_3` and $`\operatorname{Sym}^3 V_3` are stated as traces,
+{name}`LinearMap.trace` of the action: {name}`Representation.character` asks for an additive group
+structure on the carrier, and the representation {name}`Representation.symmetricPower` is built on
+the additive monoid structure of the symmetric power.
 
-We use `Module.Basis.sumCoordsKerBasis` with the last label omitted to obtain the basis
-`x = e₀ - e₂`, `y = e₁ - e₂` of `V₃` over any ring. There `σ = (0 1)` exchanges `x` and `y`, so
-it permutes the monomials, and `τ = (0 1 2)` acts by `τ x = y - x`, `τ y = -x`, so the diagonal
-coefficients of its action on a monomial are read off by expanding the product. -/
+We use {name}`Module.Basis.sumCoordsKerBasis` with the last label omitted to obtain the basis
+$`x = e_0 - e_2`, $`y = e_1 - e_2` of $`V_3` over any ring. There $`\sigma = (0 1)` exchanges $`x`
+and $`y`, so it permutes the monomials, and $`\tau = (0 1 2)` acts by $`\tau x = y - x`,
+$`\tau y = -x`, so the diagonal coefficients of its action on a monomial are read off by expanding
+the product. -/
 
 section DifferenceBasis
 
 variable {k : Type*} [Ring k]
 
-/-- The basis `x = e₀ - e₂`, `y = e₁ - e₂` of the standard module of `S₃`. -/
+/-- The basis $`x = e_0 - e_2`, $`y = e_1 - e_2` of the standard module of $`S_3`. -/
 private noncomputable def symmetricGroupThreeDiffBasis :
     Basis (Fin 2) k (augmentationSubrepresentation k (Equiv.Perm (Fin 3)) (Fin 3)).toSubmodule :=
   (((MonoidAlgebra.basis (Fin 3) k).sumCoordsKerBasis (Fin.last 2)).map
@@ -112,7 +117,7 @@ private theorem coe_symmetricGroupThreeDiffBasis_apply (i : Fin 2) :
     Basis.coe_sumCoordsKerBasis_apply, MonoidAlgebra.basis_apply, MonoidAlgebra.basis_apply]
   rfl
 
-/-- `σ` exchanges `x` and `y`. -/
+/-- $`\sigma` exchanges $`x` and $`y`. -/
 private theorem standardRepresentation_swap_symmetricGroupThreeDiffBasis (i : Fin 2) :
     standardRepresentation k (Fin 3) (Equiv.swap 0 1) (symmetricGroupThreeDiffBasis i) =
       symmetricGroupThreeDiffBasis (Equiv.swap 0 1 i) := by
@@ -121,7 +126,7 @@ private theorem standardRepresentation_swap_symmetricGroupThreeDiffBasis (i : Fi
     simp [coe_symmetricGroupThreeDiffBasis_apply, Representation.ofMulAction_single,
       Equiv.swap_apply_of_ne_of_ne]
 
-/-- `τ x = y - x` and `τ y = -x`, as the matrix of `τ` in the basis `x, y`. -/
+/-- $`\tau x = y - x` and $`\tau y = -x`, as the matrix of $`\tau` in the basis $`x, y`. -/
 private theorem repr_standardRepresentation_finRotate_symmetricGroupThreeDiffBasis (i j : Fin 2) :
     symmetricGroupThreeDiffBasis.repr
         (standardRepresentation k (Fin 3) (finRotate 3) (symmetricGroupThreeDiffBasis j)) i =
@@ -142,7 +147,8 @@ section Trace
 
 variable {k : Type} [CommRing k]
 
-/-- The trace of `σ` on `Symⁿ V₃` counts the monomials in `x, y` fixed by exchanging `x` and `y`. -/
+/-- The trace of $`\sigma` on $`\operatorname{Sym}^n V_3` counts the monomials in $`x, y` fixed by
+exchanging $`x` and $`y`. -/
 private theorem trace_symmetricPower_standardRepresentation_fin_three_swap (n : ℕ) :
     LinearMap.trace k _ ((standardRepresentation k (Fin 3)).symmetricPower n (Equiv.swap 0 1)) =
       (Finset.univ.filter fun s : Sym (Fin 2) n => s.map (Equiv.swap 0 1) = s).card := by
@@ -153,8 +159,9 @@ private theorem trace_symmetricPower_standardRepresentation_fin_three_swap (n : 
   apply Basis.map_symmetricPower_apply_eq_symmetricPower_map
   exact standardRepresentation_swap_symmetricGroupThreeDiffBasis
 
-/-- The diagonal coefficient of `τ` on `Symⁿ V₃` at the monomial indexed by `Sym.ofFn p` is the
-sum, over the orderings `q` of `p`, of the products of the matrix coefficients of `τ` at `q, p`. -/
+/-- The diagonal coefficient of $`\tau` on $`\operatorname{Sym}^n V_3` at the monomial indexed by
+{lean}`Sym.ofFn p` is the sum, over the orderings $`q` of {lean}`p`, of the products of the matrix
+coefficients of $`\tau` at $`q, p`. -/
 private theorem symmetricPower_repr_finRotate_symmetricGroupThreeDiffBasis {n : ℕ}
     (p : Fin n → Fin 2) (S : Finset (Fin n → Fin 2))
     (hS : ∀ q, q ∈ S ↔ Sym.ofFn q = Sym.ofFn p) :
@@ -168,29 +175,30 @@ private theorem symmetricPower_repr_finRotate_symmetricGroupThreeDiffBasis {n : 
     repr_standardRepresentation_finRotate_symmetricGroupThreeDiffBasis]
   exact finsum_cond_eq_sum_of_cond_iff _ fun {q} _ => (hS q).symm
 
-/-- The trace of the identity on `Symⁿ V₃` counts the monomials of degree `n` in `x, y`. -/
+/-- The trace of the identity on $`\operatorname{Sym}^n V_3` counts the monomials of degree
+{lean}`n` in $`x, y`. -/
 private theorem trace_symmetricPower_standardRepresentation_fin_three_one (n : ℕ) :
     LinearMap.trace k _ ((standardRepresentation k (Fin 3)).symmetricPower n 1) =
       Nat.multichoose 2 n := by
   rw [map_one, LinearMap.trace_eq_matrix_trace k (symmetricGroupThreeDiffBasis.symmetricPower n),
     LinearMap.toMatrix_one, Matrix.trace_one, Sym.card_sym_eq_multichoose, Fintype.card_fin]
 
-/-- **`χ_{Sym² V₃}(1) = 3`**: the monomial basis is `x², xy, y²`. -/
+/-- *$`\chi_{\operatorname{Sym}^2 V_3}(1) = 3`*: the monomial basis is $`x^2, xy, y^2`. -/
 theorem trace_symmetricPower_two_standardRepresentation_fin_three_one :
     LinearMap.trace k _ ((standardRepresentation k (Fin 3)).symmetricPower 2 1) = 3 := by
   rw [trace_symmetricPower_standardRepresentation_fin_three_one]
   simp [Nat.multichoose_eq]
 
-/-- **`χ_{Sym² V₃}(σ) = 1`** for the transposition `σ = (0 1)`, which fixes the monomial `xy` and
-exchanges `x²` and `y²`. -/
+/-- *$`\chi_{\operatorname{Sym}^2 V_3}(\sigma) = 1`* for the transposition $`\sigma = (0 1)`, which
+fixes the monomial $`xy` and exchanges $`x^2` and $`y^2`. -/
 theorem trace_symmetricPower_two_standardRepresentation_fin_three_swap :
     LinearMap.trace k _
       ((standardRepresentation k (Fin 3)).symmetricPower 2 (Equiv.swap 0 1)) = 1 := by
   rw [trace_symmetricPower_standardRepresentation_fin_three_swap, show (Finset.univ.filter
     fun s : Sym (Fin 2) 2 => s.map (Equiv.swap 0 1) = s).card = 1 by decide, Nat.cast_one]
 
-/-- **`χ_{Sym² V₃}(τ) = 0`** for the cycle `τ = (0 1 2)`, whose diagonal coefficients on the
-monomials `x², xy, y²` are `1, -1, 0`. -/
+/-- *$`\chi_{\operatorname{Sym}^2 V_3}(\tau) = 0`* for the cycle $`\tau = (0 1 2)`, whose diagonal
+coefficients on the monomials $`x^2, xy, y^2` are $`1, -1, 0`. -/
 theorem trace_symmetricPower_two_standardRepresentation_fin_three_finRotate :
     LinearMap.trace k _
       ((standardRepresentation k (Fin 3)).symmetricPower 2 (finRotate 3)) = 0 := by
@@ -214,10 +222,11 @@ theorem trace_symmetricPower_two_standardRepresentation_fin_three_finRotate :
     simp only [Finset.mem_insert, Finset.mem_singleton, ← Sym.coe_inj, Sym.coe_ofFn]
     decide
 
-/-- **The character of `Sym² V₃` is `1 + χ_{V₃}`**, the character of `1 ⊕ V₃`
-(compare `TauCeti.symmetricGroupThreeSymSqEquiv`). Both sides are class functions, so it suffices
-to compare them at the identity, at `σ = (0 1)` and at `τ = (0 1 2)`. This holds over every
-commutative ring. -/
+/-- *The character of $`\operatorname{Sym}^2 V_3` is $`1 + \chi_{V_3}`*, the character of
+$`1 \oplus V_3` (compare
+{name (scope := "TauCeti.RepresentationTheory.Symmetric.Three.SymmetricPower")}`TauCeti.symmetricGroupThreeSymSqEquiv`).
+Both sides are class functions, so it suffices to compare them at the identity, at $`\sigma = (0 1)`
+and at $`\tau = (0 1 2)`. This holds over every commutative ring. -/
 theorem trace_symmetricPower_two_standardRepresentation_fin_three (g : Equiv.Perm (Fin 3)) :
     LinearMap.trace k _ ((standardRepresentation k (Fin 3)).symmetricPower 2 g) =
       1 + (standardRepresentation k (Fin 3)).character g := by
@@ -232,22 +241,22 @@ theorem trace_symmetricPower_two_standardRepresentation_fin_three (g : Equiv.Per
       trace_symmetricPower_two_standardRepresentation_fin_three_finRotate,
       char_standardRepresentation_fin_three_finRotate, add_neg_cancel]
 
-/-- **`χ_{Sym³ V₃}(1) = 4`**: the monomial basis is `x³, x²y, xy², y³`. -/
+/-- *$`\chi_{\operatorname{Sym}^3 V_3}(1) = 4`*: the monomial basis is $`x^3, x^2y, xy^2, y^3`. -/
 theorem trace_symmetricPower_three_standardRepresentation_fin_three_one :
     LinearMap.trace k _ ((standardRepresentation k (Fin 3)).symmetricPower 3 1) = 4 := by
   rw [trace_symmetricPower_standardRepresentation_fin_three_one]
   simp [Nat.multichoose_eq]
 
-/-- **`χ_{Sym³ V₃}(σ) = 0`** for the transposition `σ = (0 1)`, which permutes the monomials
-`x³, x²y, xy², y³` without fixed points. -/
+/-- *$`\chi_{\operatorname{Sym}^3 V_3}(\sigma) = 0`* for the transposition $`\sigma = (0 1)`, which
+permutes the monomials $`x^3, x^2y, xy^2, y^3` without fixed points. -/
 theorem trace_symmetricPower_three_standardRepresentation_fin_three_swap :
     LinearMap.trace k _
       ((standardRepresentation k (Fin 3)).symmetricPower 3 (Equiv.swap 0 1)) = 0 := by
   rw [trace_symmetricPower_standardRepresentation_fin_three_swap, show (Finset.univ.filter
     fun s : Sym (Fin 2) 3 => s.map (Equiv.swap 0 1) = s).card = 0 by decide, Nat.cast_zero]
 
-/-- **`χ_{Sym³ V₃}(τ) = 1`** for the cycle `τ = (0 1 2)`, whose diagonal coefficients on the
-monomials `x³, x²y, xy², y³` are `-1, 2, 0, 0`. -/
+/-- *$`\chi_{\operatorname{Sym}^3 V_3}(\tau) = 1`* for the cycle $`\tau = (0 1 2)`, whose diagonal
+coefficients on the monomials $`x^3, x^2y, xy^2, y^3` are $`-1, 2, 0, 0`. -/
 theorem trace_symmetricPower_three_standardRepresentation_fin_three_finRotate :
     LinearMap.trace k _
       ((standardRepresentation k (Fin 3)).symmetricPower 3 (finRotate 3)) = 1 := by
@@ -275,10 +284,13 @@ theorem trace_symmetricPower_three_standardRepresentation_fin_three_finRotate :
     simp only [Finset.mem_insert, Finset.mem_singleton, ← Sym.coe_inj, Sym.coe_ofFn]
     decide
 
-/-- **The character of `Sym³ V₃` is `1 + sgn + χ_{V₃}`**, the character of `1 ⊕ sgn ⊕ V₃`
-(compare `TauCeti.symmetricGroupThreeSymCubeEquiv`). Both sides are class functions, so it
-suffices to compare them at the identity, at `σ = (0 1)` and at `τ = (0 1 2)`. Unlike the
-isomorphism `1 ⊕ sgn ⊕ V₃ ≃ Sym³ V₃`, this holds over every commutative ring. -/
+/-- *The character of $`\operatorname{Sym}^3 V_3` is $`1 + \operatorname{sgn} + \chi_{V_3}`*, the
+character of $`1 \oplus \operatorname{sgn} \oplus V_3` (compare
+{name (scope := "TauCeti.RepresentationTheory.Symmetric.Three.SymmetricPower")}`TauCeti.symmetricGroupThreeSymCubeEquiv`).
+Both sides are class functions, so it suffices to compare them at the identity, at $`\sigma = (0 1)`
+and at $`\tau = (0 1 2)`. Unlike the isomorphism
+$`1 \oplus \operatorname{sgn} \oplus V_3 \simeq \operatorname{Sym}^3 V_3`, this holds over every
+commutative ring. -/
 theorem trace_symmetricPower_three_standardRepresentation_fin_three (g : Equiv.Perm (Fin 3)) :
     LinearMap.trace k _ ((standardRepresentation k (Fin 3)).symmetricPower 3 g) =
       1 + (Equiv.Perm.sign g : ℤ) + (standardRepresentation k (Fin 3)).character g := by
@@ -302,12 +314,12 @@ end Trace
 
 /-! ### Comparison with the character table of the dihedral group of order six -/
 
-/-- **The rows of the dihedral table of order six as trace characters of `S₃`.**
-After casting the entries of `TauCeti.dihedralGroupThreeCharacterTable` into any commutative ring,
-the rows `(1, 1, 1)`, `(1, 1, -1)` and `(2, -1, 0)` give the trivial, sign and standard characters,
-respectively. Under `TauCeti.dihedralGroupThreeMulEquivPerm` the numbered class representatives
-map to the identity, a `3`-cycle and a transposition. The first two rows agree in characteristic
-two. -/
+/-- *The rows of the dihedral table of order six as trace characters of $`S_3`.* After casting the
+entries of {name}`TauCeti.dihedralGroupThreeCharacterTable` into any commutative ring, the rows
+$`(1, 1, 1)`, $`(1, 1, -1)` and $`(2, -1, 0)` give the trivial, sign and standard characters,
+respectively. Under {name}`TauCeti.dihedralGroupThreeMulEquivPerm` the numbered class
+representatives map to the identity, a $`3`-cycle and a transposition. The first two rows agree in
+characteristic two. -/
 theorem dihedralGroupThreeCharacterTable_eq_character {K : Type*} [CommRing K]
     (i j : DihedralGroupThreeClassIndex) :
     (dihedralGroupThreeCharacterTable i j : K) =

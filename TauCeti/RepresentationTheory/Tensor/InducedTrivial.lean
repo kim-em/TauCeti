@@ -8,23 +8,27 @@ module
 import TauCeti.Algebra.Algebra.ULift
 public import TauCeti.RingTheory.PiTensorProduct.Surjective
 public import TauCeti.RepresentationTheory.Tensor.Induction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor induction of trivial cyclic representations
 
-Tensor induction along a finite-index subgroup sends the trivial `ZMod n`-representation to the
-trivial `ZMod n`-representation; the case `n = 2` is the trivial `𝔽₂`-representation.  On the
-underlying indexed tensor product, the equivalence multiplies the tensor factors.  It is invariant
-under the permutation action on the cosets, which makes it an intertwining equivalence.
+Tensor induction along a finite-index subgroup sends the trivial
+{forward_lean}`ZMod n`-representation to the trivial {forward_lean}`ZMod n`-representation; the case
+$`n = 2` is the trivial $`\mathbb{F}_2`-representation. On the underlying indexed tensor product,
+the equivalence multiplies the tensor factors. It is invariant under the permutation action on the
+cosets, which makes it an intertwining equivalence.
 
-For `n = 2`, this coefficient identification is the target-side input for the cochain-level Evens
+For $`n = 2`, this coefficient identification is the target-side input for the cochain-level Evens
 norm.  The construction follows L. Evens, "A generalization of the transfer map in the cohomology
-of groups", *Transactions of the American Mathematical Society* 108 (1963), §§2–5.
+of groups", _Transactions of the American Mathematical Society_ 108 (1963), §§2–5.
 
 ## Main definitions
 
-* `Subgroup.tensorInducedTrivialZModIso`: tensor induction of the trivial `ZMod n`-representation
-  is isomorphic to the trivial representation.
+* {forward}`Subgroup.tensorInducedTrivialZModIso`: tensor induction of the trivial
+  {forward_lean}`ZMod n`-representation is isomorphic to the trivial representation.
 -/
 
 public section
@@ -38,9 +42,9 @@ namespace Subgroup
 
 variable {G : Type v} [Group G] (n : ℕ)
 
-/-- The tensor-induced trivial `ZMod n`-representation is equivalent to the trivial `ZMod n`
-representation.  The chosen transversal affects the tensor-induced action, but not this
-coefficient identification. -/
+/-- The tensor-induced trivial {lean}`ZMod n`-representation is equivalent to the trivial
+{lean}`ZMod n` representation. The chosen transversal affects the tensor-induced action, but not
+this coefficient identification. -/
 noncomputable def tensorInducedTrivialZModEquiv (U : Subgroup G) (s : U.LeftTransversal)
     [Fintype (G ⧸ U)] :
     (U.tensorInducedRepresentation s
@@ -65,8 +69,8 @@ theorem tensorInducedTrivialZModEquiv_apply_tprod (U : Subgroup G) (s : U.LeftTr
     U.tensorInducedTrivialZModEquiv n s (PiTensorProduct.tprod ℤ x) = ∏ i, x i := by
   simp [tensorInducedTrivialZModEquiv]
 
-/-- Tensor induction sends the trivial `ZMod n`-representation of a finite-index subgroup to the
-trivial `ZMod n`-representation of the ambient group. -/
+/-- Tensor induction sends the trivial {lean}`ZMod n`-representation of a finite-index subgroup to
+the trivial {lean}`ZMod n`-representation of the ambient group. -/
 noncomputable def tensorInducedTrivialZModIso (U : Subgroup G) (s : U.LeftTransversal)
     [Fintype (G ⧸ U)] :
     (U.tensorInductionFunctor (R := ℤ) s).obj

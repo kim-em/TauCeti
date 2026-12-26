@@ -7,83 +7,92 @@ module
 
 public import TauCeti.RepresentationTheory.Homological.GroupCohomology.SurfaceGroup
 public import TauCeti.RepresentationTheory.SurfaceGroup.SpecialUnitary.Deformation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The deformation complex of the `SU(r)` relation is surface group cohomology
+# The deformation complex of the $`\operatorname{SU}(r)` relation is surface group cohomology
 
-Let `x = (A₁, B₁, …, A_g, B_g)` be a point of the twisted relation set
-`TauCeti.relationSet r ζ g`, so that `[A₁, B₁] ⋯ [A_g, B_g] = ζ • 1` with Mathlib's commutators
-`⁅A, B⁆ = A B A⁻¹ B⁻¹`. The closed surface group
-`π = S⁺(g, 0) = ⟨a₁, b₁, …, a_g, b_g | a₁⁻¹ b₁⁻¹ a₁ b₁ ⋯ a_g⁻¹ b_g⁻¹ a_g b_g⟩`
-(`TauCeti.SurfaceGroup.Orientable g 0`) acts on `𝔰𝔲(r)` through the adjoint action of `x`:
+Let $`x = (A_1, B_1, \ldots, A_g, B_g)` be a point of the twisted relation set
+{forward_lean}`TauCeti.relationSet r ζ g`, so that $`[A_1, B_1] \cdots [A_g, B_g] = \zeta \cdot 1`
+with Mathlib's commutators $`[A, B] = A B A^{-1} B^{-1}`. The closed surface group
+$`\pi = S^+(g, 0) = \langle a_1, b_1, \ldots, a_g, b_g | a_1^{-1} b_1^{-1} a_1 b_1 \cdots a_g^{-1} b_g^{-1} a_g b_g\rangle`
+({forward_lean}`TauCeti.SurfaceGroup.Orientable g 0`) acts on $`\mathfrak{su}(r)` through the
+adjoint action of $`x`:
 
-`a_j ↦ Ad(A_j⁻¹)`, `b_j ↦ Ad(B_j⁻¹)`, `Ad_u Y = u Y u⁻¹`
+$`a_j \mapsto \operatorname{Ad}(A_j^{-1})`, $`b_j \mapsto \operatorname{Ad}(B_j^{-1})`,
+$`\operatorname{Ad}_u Y = u Y u^{-1}`
 
-(`TauCeti.SpecialUnitaryDeformation.adjointRepresentation`). This is well defined because the
-relator goes to `Ad(ζ • 1) = 1`: the word `a⁻¹ b⁻¹ a b` goes to `⁅A, B⁆` under `a ↦ A⁻¹`,
-`b ↦ B⁻¹`, and scalars act trivially. For `ζ = 1` it is the adjoint representation `𝔰𝔲(r)_(Ad ρ)`
-of the holonomy representation `ρ : π → SU(r)`, `a_j ↦ A_j⁻¹`, `b_j ↦ B_j⁻¹`; for a nontrivial
-twist `ρ` is only a projective representation, but its adjoint representation still is a
-representation.
+({forward}`TauCeti.SpecialUnitaryDeformation.adjointRepresentation`). This is well defined because
+the relator goes to $`\operatorname{Ad}(\zeta \cdot 1) = 1`: the word $`a^{-1} b^{-1} a b` goes to
+$`[A, B]` under $`a \mapsto A^{-1}`, $`b \mapsto B^{-1}`, and scalars act trivially. For
+$`\zeta = 1` it is the adjoint representation $`\mathfrak{su}(r)_{\operatorname{Ad} \rho}` of the
+holonomy representation $`\rho : \pi \to \operatorname{SU}(r)`, $`a_j \mapsto A_j^{-1}`,
+$`b_j \mapsto B_j^{-1}`; for a nontrivial twist $`\rho` is only a projective representation, but its
+adjoint representation still is a representation.
 
 This file shows that the deformation complex
-`𝔰𝔲(r) --δ--> 𝔰𝔲(r)^{2g} --L--> 𝔰𝔲(r)` of
-`TauCeti.RepresentationTheory.SurfaceGroup.SpecialUnitary.Deformation` computes the group
-cohomology of `π` with coefficients in this representation, in degrees zero and one.
+$`\mathfrak{su}(r) \xrightarrow{\delta} \mathfrak{su}(r)^{2g} \xrightarrow{L} \mathfrak{su}(r)` of
+{module}`TauCeti.RepresentationTheory.SurfaceGroup.SpecialUnitary.Deformation` computes the group
+cohomology of $`\pi` with coefficients in this representation, in degrees zero and one.
 
-* **The Fox map is the linearized relation.** For values `v` at the generators, the Fox map of the
-  relator of `π` (`Representation.foxMap`), the value at the relator of the free cocycle with
-  values `v`, is minus the linearized relation `L` at the tuple `(v a_j, v b_j)ⱼ`
-  (`TauCeti.SpecialUnitaryDeformation.foxMap_adjointRepresentation_orientableRelator`). The
-  `j`-th handle contributes the Fox derivative of `a_j⁻¹ b_j⁻¹ a_j b_j`, moved by the prefix
-  product `[A₁, B₁] ⋯ [A_(j-1), B_(j-1)]`; these are the four terms of the `j`-th summand of `L`.
-* **`Z¹`.** Since a one-cocycle of `π` is its tuple of values at the generators, subject to the
-  vanishing of the Fox map of the relator (`Representation.presentedCocyclesEquiv`), evaluation at
-  the generators identifies `Z¹(π, 𝔰𝔲(r))` with the kernel of `L`, the space of first-order
-  deformations of `x` preserving the commutator product
-  (`TauCeti.SpecialUnitaryDeformation.surfaceCocyclesEquiv`).
-* **`B¹`.** The degree-zero coboundary `δ` of the deformation complex is the coboundary
-  `Y ↦ (h ↦ h • Y - Y)` read at the generators, so the equivalence carries the infinitesimal
-  conjugations onto the coboundaries `B¹(π, 𝔰𝔲(r))`
-  (`TauCeti.SpecialUnitaryDeformation.coe_surfaceCocyclesEquiv_mem_coboundaries₁_iff`), and it
-  descends to a linear equivalence between the first deformation cohomology `Z¹ / B¹`
-  (`TauCeti.SpecialUnitaryDeformation.SurfaceH1`) and the group cohomology `H¹(π, 𝔰𝔲(r))`
-  (`TauCeti.SpecialUnitaryDeformation.surfaceH1Equiv`).
-* **`H⁰`.** The kernel of `δ`, the trace-free infinitesimal centralizer of `x`, is the space of
-  invariants of the representation
-  (`TauCeti.SpecialUnitaryDeformation.invariants_adjointRepresentation`).
+* *The Fox map is the linearized relation.* For values $`v` at the generators, the Fox map of the
+  relator of $`\pi` ({name}`Representation.foxMap`), the value at the relator of the free cocycle
+  with values $`v`, is minus the linearized relation $`L` at the tuple $`(v a_j, v b_j)_j`
+  ({forward}`TauCeti.SpecialUnitaryDeformation.foxMap_adjointRepresentation_orientableRelator`). The
+  $`j`-th handle contributes the Fox derivative of $`a_j^{-1} b_j^{-1} a_j b_j`, moved by the prefix
+  product $`[A_1, B_1] \cdots [A_{j-1}, B_{j-1}]`; these are the four terms of the $`j`-th summand
+  of $`L`.
+* *$`Z^1`.* Since a one-cocycle of $`\pi` is its tuple of values at the generators, subject to the
+  vanishing of the Fox map of the relator ({name}`Representation.presentedCocyclesEquiv`),
+  evaluation at the generators identifies $`Z^1(\pi, \mathfrak{su}(r))` with the kernel of $`L`, the
+  space of first-order deformations of $`x` preserving the commutator product
+  ({forward}`TauCeti.SpecialUnitaryDeformation.surfaceCocyclesEquiv`).
+* *$`B^1`.* The degree-zero coboundary $`\delta` of the deformation complex is the coboundary
+  $`Y \mapsto (h \mapsto h \cdot Y - Y)` read at the generators, so the equivalence carries the
+  infinitesimal conjugations onto the coboundaries $`B^1(\pi, \mathfrak{su}(r))`
+  ({forward}`TauCeti.SpecialUnitaryDeformation.coe_surfaceCocyclesEquiv_mem_coboundaries₁_iff`), and
+  it descends to a linear equivalence between the first deformation cohomology $`Z^1 / B^1`
+  ({name}`TauCeti.SpecialUnitaryDeformation.SurfaceH1`) and the group cohomology
+  $`H^1(\pi, \mathfrak{su}(r))` ({forward}`TauCeti.SpecialUnitaryDeformation.surfaceH1Equiv`).
+* *$`H^0`.* The kernel of $`\delta`, the trace-free infinitesimal centralizer of $`x`, is the space
+  of invariants of the representation
+  ({forward}`TauCeti.SpecialUnitaryDeformation.invariants_adjointRepresentation`).
 
-So the kernel of `L` is the Zariski tangent space `Z¹(π₁Σ; 𝔰𝔲(r)_(Ad ρ))` of the framed
-representation variety at `x`, as in Goldman's description of the tangent spaces of
-`Hom(π₁Σ, K)`, and the dimension formulas proved there by the trace pairing are those of the
-group cohomology of surface groups in
-`TauCeti.RepresentationTheory.Homological.GroupCohomology.SurfaceGroup`.
+So the kernel of $`L` is the Zariski tangent space
+$`Z^1(\pi_1\Sigma; \mathfrak{su}(r)_{\operatorname{Ad} \rho})` of the framed representation variety
+at $`x`, as in Goldman's description of the tangent spaces of $`\operatorname{Hom}(\pi_1\Sigma, K)`,
+and the dimension formulas proved there by the trace pairing are those of the group cohomology of
+surface groups in {module}`TauCeti.RepresentationTheory.Homological.GroupCohomology.SurfaceGroup`.
 
 ## Main definitions
 
-All declarations are in the namespace `TauCeti.SpecialUnitaryDeformation`.
+All declarations are in the namespace TauCeti.SpecialUnitaryDeformation.
 
-* `adjointRepresentation x`: the representation of `S⁺(g, 0)` on `𝔰𝔲(r)` with `a_j` acting by
-  `Ad(A_j⁻¹)` and `b_j` by `Ad(B_j⁻¹)`.
-* `surfaceCocyclesEquiv x`: the linear equivalence between the kernel of the linearized relation
-  and `Z¹(S⁺(g, 0), 𝔰𝔲(r))`.
-* `surfaceH1Equiv x`: the linear equivalence between the first deformation cohomology and
-  `H¹(S⁺(g, 0), 𝔰𝔲(r))`.
+* {forward_lean (ns := TauCeti.SpecialUnitaryDeformation)}`adjointRepresentation x`: the
+  representation of $`S^+(g, 0)` on $`\mathfrak{su}(r)` with $`a_j` acting by
+  $`\operatorname{Ad}(A_j^{-1})` and $`b_j` by $`\operatorname{Ad}(B_j^{-1})`.
+* {forward_lean (ns := TauCeti.SpecialUnitaryDeformation)}`surfaceCocyclesEquiv x`: the linear
+  equivalence between the kernel of the linearized relation and $`Z^1(S^+(g, 0), \mathfrak{su}(r))`.
+* {forward_lean (ns := TauCeti.SpecialUnitaryDeformation)}`surfaceH1Equiv x`: the linear equivalence
+  between the first deformation cohomology and $`H^1(S^+(g, 0), \mathfrak{su}(r))`.
 
 ## Main results
 
-* `foxMap_adjointRepresentation_orientableRelator`: the Fox map of the surface relator is minus
-  the linearized relation.
-* `coe_surfaceCocyclesEquiv_mem_coboundaries₁_iff`: the equivalence matches infinitesimal
-  conjugations with coboundaries.
-* `invariants_adjointRepresentation`: the invariants are the kernel of `δ`.
+* {forward (full := TauCeti.SpecialUnitaryDeformation.foxMap_adjointRepresentation_orientableRelator)}`foxMap_adjointRepresentation_orientableRelator`:
+  the Fox map of the surface relator is minus the linearized relation.
+* {forward (full := TauCeti.SpecialUnitaryDeformation.coe_surfaceCocyclesEquiv_mem_coboundaries₁_iff)}`coe_surfaceCocyclesEquiv_mem_coboundaries₁_iff`:
+  the equivalence matches infinitesimal conjugations with coboundaries.
+* {forward (full := TauCeti.SpecialUnitaryDeformation.invariants_adjointRepresentation)}`invariants_adjointRepresentation`:
+  the invariants are the kernel of $`\delta`.
 
 ## References
 
-* W. M. Goldman, *The symplectic nature of fundamental groups of surfaces*, Advances in
-  Mathematics 54 (1984), 200–225, §1.2–§1.4 (the Zariski tangent space `Z¹(π; 𝔤_(Ad ρ))` and its
-  cohomology) and §3.
-* R. H. Fox, *Free differential calculus. I. Derivation in the free group ring*, Annals of
+* W. M. Goldman, _The symplectic nature of fundamental groups of surfaces_, Advances in Mathematics
+  54 (1984), 200–225, §1.2–§1.4 (the Zariski tangent space
+  $`Z^1(\pi; \mathfrak{g}_{\operatorname{Ad} \rho})` and its cohomology) and §3.
+* R. H. Fox, _Free differential calculus. I. Derivation in the free group ring_, Annals of
   Mathematics 57 (1953), 547–560.
 -/
 
@@ -100,7 +109,8 @@ variable {r g : ℕ} {ζ : ℂ}
 
 /-! ### The adjoint representation of the surface group -/
 
-/-- The holonomy of a tuple `x` on the free group of the surface: `a_j ↦ A_j⁻¹`, `b_j ↦ B_j⁻¹`. -/
+/-- The holonomy of a tuple {lean}`x` on the free group of the surface: $`a_j \mapsto A_j^{-1}`,
+$`b_j \mapsto B_j^{-1}`. -/
 private noncomputable def freeHolonomy
     (x : Fin g → specialUnitaryGroup (Fin r) ℂ × specialUnitaryGroup (Fin r) ℂ) :
     FreeGroup (OrientableGenerator g 0) →* specialUnitaryGroup (Fin r) ℂ :=
@@ -124,8 +134,8 @@ private theorem freeHolonomy_orientableHandle
     freeHolonomy x (orientableHandle g 0 j) = ⁅(x j).1, (x j).2⁆ := by
   simp [map_orientableHandle, freeHolonomy_of_a, freeHolonomy_of_b, commutatorElement_def]
 
-/-- The holonomy of the product of the first `n` handles is the prefix product of the first `n`
-commutators. -/
+/-- The holonomy of the product of the first {lean}`n` handles is the prefix product of the first
+{lean}`n` commutators. -/
 private theorem freeHolonomy_prod_take
     (x : Fin g → specialUnitaryGroup (Fin r) ℂ × specialUnitaryGroup (Fin r) ℂ) (n : ℕ) :
     freeHolonomy x ((List.ofFn (orientableHandle g 0)).take n).prod = commutatorPrefix x n := by
@@ -133,10 +143,11 @@ private theorem freeHolonomy_prod_take
     show freeHolonomy x ∘ orientableHandle g 0 = fun j ↦ ⁅(x j).1, (x j).2⁆ from
       funext (freeHolonomy_orientableHandle x)]
 
-/-- **The adjoint representation of the surface group at a point of the relation set.** For
-`x = (A₁, B₁, …, A_g, B_g)` with `[A₁, B₁] ⋯ [A_g, B_g] = ζ • 1`, the representation of
-`S⁺(g, 0)` on `𝔰𝔲(r)` in which `a_j` acts by `Ad(A_j⁻¹)` and `b_j` by `Ad(B_j⁻¹)`. The relator
-acts by `Ad(ζ • 1) = 1`. -/
+/-- *The adjoint representation of the surface group at a point of the relation set.* For
+$`x = (A_1, B_1, \ldots, A_g, B_g)` with $`[A_1, B_1] \cdots [A_g, B_g] = \zeta \cdot 1`, the
+representation of $`S^+(g, 0)` on $`\mathfrak{su}(r)` in which $`a_j` acts by
+$`\operatorname{Ad}(A_j^{-1})` and $`b_j` by $`\operatorname{Ad}(B_j^{-1})`. The relator acts by
+$`\operatorname{Ad}(\zeta \cdot 1) = 1`. -/
 noncomputable def adjointRepresentation (x : relationSet r ζ g) :
     Representation ℝ (Orientable g 0) (specialUnitaryLieAlgebra (Fin r)) :=
   (Units.coeHom _).comp <| Orientable.lift
@@ -149,28 +160,28 @@ noncomputable def adjointRepresentation (x : relationSet r ζ g) :
       exact Units.ext (specialUnitaryGroupAdjointRepresentation_eq_one_of_coe_eq_smul_one
         (mem_relationSet.mp x.property))
 
-/-- The generator `a_j` acts by `Ad(A_j⁻¹)`. -/
+/-- The generator $`a_j` acts by $`\operatorname{Ad}(A_j^{-1})`. -/
 theorem adjointRepresentation_a (x : relationSet r ζ g) (j : Fin g) :
     adjointRepresentation x (Orientable.a g 0 j) =
       specialUnitaryGroupAdjointRepresentation (Fin r) (x.val j).1⁻¹ := by
   rw [adjointRepresentation, MonoidHom.comp_apply, Orientable.lift_a, Units.coeHom_apply,
     MonoidHom.coe_toHomUnits]
 
-/-- The generator `b_j` acts by `Ad(B_j⁻¹)`. -/
+/-- The generator $`b_j` acts by $`\operatorname{Ad}(B_j^{-1})`. -/
 theorem adjointRepresentation_b (x : relationSet r ζ g) (j : Fin g) :
     adjointRepresentation x (Orientable.b g 0 j) =
       specialUnitaryGroupAdjointRepresentation (Fin r) (x.val j).2⁻¹ := by
   rw [adjointRepresentation, MonoidHom.comp_apply, Orientable.lift_b, Units.coeHom_apply,
     MonoidHom.coe_toHomUnits]
 
-/-- The inverse `a_j⁻¹` acts by `Ad(A_j)`. -/
+/-- The inverse $`a_j^{-1}` acts by $`\operatorname{Ad}(A_j)`. -/
 theorem adjointRepresentation_inv_a (x : relationSet r ζ g) (j : Fin g) :
     adjointRepresentation x (Orientable.a g 0 j)⁻¹ =
       specialUnitaryGroupAdjointRepresentation (Fin r) (x.val j).1 := by
   rw [adjointRepresentation, MonoidHom.comp_apply, map_inv, Orientable.lift_a, ← map_inv,
     Units.coeHom_apply, MonoidHom.coe_toHomUnits, inv_inv]
 
-/-- The inverse `b_j⁻¹` acts by `Ad(B_j)`. -/
+/-- The inverse $`b_j^{-1}` acts by $`\operatorname{Ad}(B_j)`. -/
 theorem adjointRepresentation_inv_b (x : relationSet r ζ g) (j : Fin g) :
     adjointRepresentation x (Orientable.b g 0 j)⁻¹ =
       specialUnitaryGroupAdjointRepresentation (Fin r) (x.val j).2 := by
@@ -196,7 +207,7 @@ private theorem adjointRepresentation_mk (x : relationSet r ζ g)
       specialUnitaryGroupAdjointRepresentation (Fin r) (freeHolonomy x.val w) :=
   DFunLike.congr_fun (adjointRepresentation_comp_mk x) w
 
-/-- The generator `a_j` acts on `𝔰𝔲(r)` by `Y ↦ A_j⁻¹ Y A_j`. -/
+/-- The generator $`a_j` acts on $`\mathfrak{su}(r)` by $`Y \mapsto A_j^{-1} Y A_j`. -/
 @[simp]
 theorem coe_adjointRepresentation_a_apply (x : relationSet r ζ g) (j : Fin g)
     (Y : specialUnitaryLieAlgebra (Fin r)) :
@@ -205,7 +216,7 @@ theorem coe_adjointRepresentation_a_apply (x : relationSet r ζ g) (j : Fin g)
   rw [adjointRepresentation_a, coe_specialUnitaryGroupAdjointRepresentation_apply]
   simp [← Matrix.star_eq_inv]
 
-/-- The generator `b_j` acts on `𝔰𝔲(r)` by `Y ↦ B_j⁻¹ Y B_j`. -/
+/-- The generator $`b_j` acts on $`\mathfrak{su}(r)` by $`Y \mapsto B_j^{-1} Y B_j`. -/
 @[simp]
 theorem coe_adjointRepresentation_b_apply (x : relationSet r ζ g) (j : Fin g)
     (Y : specialUnitaryLieAlgebra (Fin r)) :
@@ -214,7 +225,7 @@ theorem coe_adjointRepresentation_b_apply (x : relationSet r ζ g) (j : Fin g)
   rw [adjointRepresentation_b, coe_specialUnitaryGroupAdjointRepresentation_apply]
   simp [← Matrix.star_eq_inv]
 
-/-- The inverse `a_j⁻¹` acts on `𝔰𝔲(r)` by `Y ↦ A_j Y A_j⁻¹`. -/
+/-- The inverse $`a_j^{-1}` acts on $`\mathfrak{su}(r)` by $`Y \mapsto A_j Y A_j^{-1}`. -/
 @[simp]
 theorem coe_adjointRepresentation_inv_a_apply (x : relationSet r ζ g) (j : Fin g)
     (Y : specialUnitaryLieAlgebra (Fin r)) :
@@ -222,7 +233,7 @@ theorem coe_adjointRepresentation_inv_a_apply (x : relationSet r ζ g) (j : Fin 
       (x.val j).1 * Y * star ((x.val j).1 : Matrix (Fin r) (Fin r) ℂ) := by
   rw [adjointRepresentation_inv_a, coe_specialUnitaryGroupAdjointRepresentation_apply]
 
-/-- The inverse `b_j⁻¹` acts on `𝔰𝔲(r)` by `Y ↦ B_j Y B_j⁻¹`. -/
+/-- The inverse $`b_j^{-1}` acts on $`\mathfrak{su}(r)` by $`Y \mapsto B_j Y B_j^{-1}`. -/
 @[simp]
 theorem coe_adjointRepresentation_inv_b_apply (x : relationSet r ζ g) (j : Fin g)
     (Y : specialUnitaryLieAlgebra (Fin r)) :
@@ -250,7 +261,7 @@ private theorem commutatorProductLinearizationSpecialUnitary_eq_sum
     AddSubgroupClass.coe_sub, AddMemClass.coe_add,
     coe_specialUnitaryGroupAdjointRepresentation_apply]
 
-/-- The Fox derivative of the `j`-th handle `a_j⁻¹ b_j⁻¹ a_j b_j`, for the adjoint
+/-- The Fox derivative of the {lean}`j`-th handle $`a_j^{-1} b_j^{-1} a_j b_j`, for the adjoint
 representation. -/
 private theorem foxMap_orientableHandle (x : relationSet r ζ g) (j : Fin g)
     (v : OrientableGenerator g 0 → specialUnitaryLieAlgebra (Fin r)) :
@@ -266,10 +277,11 @@ private theorem foxMap_orientableHandle (x : relationSet r ζ g) (j : Fin g)
     ← mul_apply_eq_comp, ← map_mul, mul_assoc]
   abel
 
-/-- **The Fox map of the surface relator is minus the linearized relation.** For values `v` at
-the generators of `S⁺(g, 0)`, the value at the relator `a₁⁻¹ b₁⁻¹ a₁ b₁ ⋯ a_g⁻¹ b_g⁻¹ a_g b_g` of
-the free cocycle with values `v`, for the adjoint representation of `x`, is `-L(ξ, η)` with
-`ξ_j = v a_j` and `η_j = v b_j`. -/
+/-- *The Fox map of the surface relator is minus the linearized relation.* For values {lean}`v` at
+the generators of $`S^+(g, 0)`, the value at the relator
+$`a_1^{-1} b_1^{-1} a_1 b_1 \cdots a_g^{-1} b_g^{-1} a_g b_g` of the free cocycle with values
+{lean}`v`, for the adjoint representation of {lean}`x`, is $`-L(\xi, \eta)` with $`\xi_j = v a_j`
+and $`\eta_j = v b_j`. -/
 theorem foxMap_adjointRepresentation_orientableRelator (x : relationSet r ζ g)
     (v : OrientableGenerator g 0 → specialUnitaryLieAlgebra (Fin r)) :
     Representation.foxMap ((adjointRepresentation x).comp (PresentedGroup.mk _))
@@ -302,10 +314,11 @@ private theorem ker_foxMap_eq (x : relationSet r ζ g) :
     foxMap_adjointRepresentation_orientableRelator, neg_eq_zero, LinearMap.mem_ker,
     LinearEquiv.trans_apply, OrientableGenerator.piLinearEquiv_apply, LinearEquiv.prodUnique_apply]
 
-/-- **The first-order deformations of `x` are the one-cocycles of the surface group.** Evaluation
-at the generators `a_j`, `b_j` identifies `Z¹(S⁺(g, 0), 𝔰𝔲(r))`, for the adjoint representation of
-`x`, with the kernel of the linearized relation `L` on `𝔰𝔲(r)^{2g}`. This is the inverse map,
-sending `(ξ, η)` to the cocycle with values `ξ_j` at `a_j` and `η_j` at `b_j`. -/
+/-- *The first-order deformations of {lean}`x` are the one-cocycles of the surface group.*
+Evaluation at the generators $`a_j`, $`b_j` identifies $`Z^1(S^+(g, 0), \mathfrak{su}(r))`, for the
+adjoint representation of {lean}`x`, with the kernel of the linearized relation $`L` on
+$`\mathfrak{su}(r)^{2g}`. This is the inverse map, sending $`(\xi, \eta)` to the cocycle with values
+$`\xi_j` at $`a_j` and $`\eta_j` at $`b_j`. -/
 noncomputable def surfaceCocyclesEquiv (x : relationSet r ζ g) :
     surfaceCocycles x ≃ₗ[ℝ] cocycles₁ (Rep.of (adjointRepresentation x)) :=
   (LinearEquiv.ofSubmodules
@@ -316,19 +329,19 @@ noncomputable def surfaceCocyclesEquiv (x : relationSet r ζ g) :
         ((adjointRepresentation x).comp (PresentedGroup.mk _)) w))).symm).trans
       (Representation.presentedCocyclesEquiv (adjointRepresentation x)).symm
 
-/-- The cocycle of a deformation `(ξ, η)` takes the value `ξ_j` at `a_j`. -/
+/-- The cocycle of a deformation $`(\xi, \eta)` takes the value $`\xi_j` at $`a_j`. -/
 @[simp]
 theorem surfaceCocyclesEquiv_apply_a (x : relationSet r ζ g) (w : surfaceCocycles x)
     (j : Fin g) : surfaceCocyclesEquiv x w (Orientable.a g 0 j) = (w.val j).1 := by
   simp [surfaceCocyclesEquiv, Orientable.a_def]
 
-/-- The cocycle of a deformation `(ξ, η)` takes the value `η_j` at `b_j`. -/
+/-- The cocycle of a deformation $`(\xi, \eta)` takes the value $`\eta_j` at $`b_j`. -/
 @[simp]
 theorem surfaceCocyclesEquiv_apply_b (x : relationSet r ζ g) (w : surfaceCocycles x)
     (j : Fin g) : surfaceCocyclesEquiv x w (Orientable.b g 0 j) = (w.val j).2 := by
   simp [surfaceCocyclesEquiv, Orientable.b_def]
 
-/-- The deformation of a one-cocycle `f` is the tuple `(f a_j, f b_j)ⱼ` of its values at the
+/-- The deformation of a one-cocycle {lean}`f` is the tuple $`(f a_j, f b_j)_j` of its values at the
 generators. -/
 @[simp]
 theorem coe_surfaceCocyclesEquiv_symm_apply (x : relationSet r ζ g)
@@ -339,8 +352,8 @@ theorem coe_surfaceCocyclesEquiv_symm_apply (x : relationSet r ζ g)
 
 /-! ### Coboundaries and first cohomology -/
 
-/-- **Infinitesimal conjugations are coboundaries.** The cocycle of the infinitesimal conjugation
-`δ Y` is the coboundary `h ↦ h • Y - Y`. -/
+/-- *Infinitesimal conjugations are coboundaries.* The cocycle of the infinitesimal conjugation
+$`\delta Y` is the coboundary $`h \mapsto h \cdot Y - Y`. -/
 theorem coe_surfaceCocyclesEquiv_surfaceCoboundary (x : relationSet r ζ g)
     (Y : specialUnitaryLieAlgebra (Fin r)) :
     (surfaceCocyclesEquiv x (surfaceCoboundary x Y) : Orientable g 0 → _) =
@@ -359,9 +372,9 @@ theorem coe_surfaceCocyclesEquiv_surfaceCoboundary (x : relationSet r ζ g)
     simp
   · exact k.elim0
 
-/-- **The equivalence matches infinitesimal conjugations with coboundaries**: the cocycle of a
-deformation `w` of `x` is a coboundary exactly when `w` is tangent to the conjugation orbit of
-`x`. -/
+/-- *The equivalence matches infinitesimal conjugations with coboundaries*: the cocycle of a
+deformation {lean}`w` of {lean}`x` is a coboundary exactly when {lean}`w` is tangent to the
+conjugation orbit of {lean}`x`. -/
 theorem coe_surfaceCocyclesEquiv_mem_coboundaries₁_iff (x : relationSet r ζ g)
     (w : surfaceCocycles x) :
     ⇑(surfaceCocyclesEquiv x w) ∈ coboundaries₁ (Rep.of (adjointRepresentation x)) ↔
@@ -384,10 +397,10 @@ private theorem surjective_H1π_comp_surfaceCocyclesEquiv (x : relationSet r ζ 
   rw [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap]
   exact ((ModuleCat.epi_iff_surjective _).1 inferInstance).comp (surfaceCocyclesEquiv x).surjective
 
-/-- **The first deformation cohomology is the first cohomology of the surface group.** The
-equivalence `TauCeti.SpecialUnitaryDeformation.surfaceCocyclesEquiv` descends to a linear
-equivalence between `Z¹ / B¹`, the first-order deformations of `x` modulo infinitesimal
-conjugations, and `H¹(S⁺(g, 0), 𝔰𝔲(r))` for the adjoint representation of `x`. -/
+/-- *The first deformation cohomology is the first cohomology of the surface group.* The equivalence
+{name}`TauCeti.SpecialUnitaryDeformation.surfaceCocyclesEquiv` descends to a linear equivalence
+between $`Z^1 / B^1`, the first-order deformations of {lean}`x` modulo infinitesimal conjugations,
+and $`H^1(S^+(g, 0), \mathfrak{su}(r))` for the adjoint representation of {lean}`x`. -/
 noncomputable def surfaceH1Equiv (x : relationSet r ζ g) :
     SurfaceH1 x ≃ₗ[ℝ] H1 (Rep.of (adjointRepresentation x)) :=
   (Submodule.quotEquivOfEq _ _ (ker_H1π_comp_surfaceCocyclesEquiv x).symm).trans
@@ -401,17 +414,19 @@ theorem surfaceH1Equiv_mk (x : relationSet r ζ g) (w : surfaceCocycles x) :
 
 /-! ### Invariants -/
 
-/-- The infinitesimal conjugation `δ Y` vanishes exactly when the coboundary `h ↦ h • Y - Y`
-does. -/
+/-- The infinitesimal conjugation $`\delta Y` vanishes exactly when the coboundary
+$`h \mapsto h \cdot Y - Y` does. -/
 private theorem surfaceCoboundary_eq_zero_iff (x : relationSet r ζ g)
     (Y : specialUnitaryLieAlgebra (Fin r)) :
     surfaceCoboundary x Y = 0 ↔ (d₀₁ (Rep.of (adjointRepresentation x))).hom Y = 0 := by
   rw [← coe_surfaceCocyclesEquiv_surfaceCoboundary, ← cocycles₁.val_eq_coe,
     Submodule.coe_eq_zero, LinearEquiv.map_eq_zero_iff]
 
-/-- **The invariants are the infinitesimal centralizer.** The elements of `𝔰𝔲(r)` fixed by the
-adjoint representation of `x` form the kernel of the coboundary `δ`, the trace-free matrices
-commuting with every entry of `x` (`TauCeti.mem_ker_commutatorProductCoboundary_iff`). -/
+/-- *The invariants are the infinitesimal centralizer.* The elements of $`\mathfrak{su}(r)` fixed by
+the adjoint representation of {lean}`x` form the kernel of the coboundary $`\delta`, the trace-free
+matrices commuting with every entry of {lean}`x`
+({name}`TauCeti.mem_ker_commutatorProductCoboundary_iff`).
+-/
 theorem invariants_adjointRepresentation (x : relationSet r ζ g) :
     (adjointRepresentation x).invariants = LinearMap.ker (commutatorProductCoboundary x.val) := by
   ext Y

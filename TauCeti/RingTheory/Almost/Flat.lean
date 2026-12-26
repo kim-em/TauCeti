@@ -10,62 +10,68 @@ public import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
 public import TauCeti.RingTheory.Almost.Monoidal
 
 import TauCeti.CategoryTheory.Abelian.Exact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flat and faithfully flat almost modules
 
-Let `S = (V, m)` be a basic setup. An almost `V`-module `M` is *flat* if the functor `M ⊗ -`
-on the abelian category `Almost.Module S` is exact. Since the tensor product of almost modules is
-always right exact, this means that `M ⊗ -` preserves finite limits, or equivalently
-monomorphisms. It is *faithfully flat* if moreover `M ⊗ N ≅ 0` forces `N ≅ 0` (Gabber–Ramero,
-Definition 2.4.4). Flat almost modules are the input of almost flat and almost étale algebras,
-and of faithfully flat descent for almost modules.
+Let $`S = (V, m)` be a basic setup. An almost $`V`-module $`M` is _flat_ if the functor
+$`M \otimes -` on the abelian category {name}`TauCeti.Almost.Module` over $`S` is exact. Since the
+tensor product of almost modules is always right exact, this means that $`M \otimes -` preserves
+finite limits, or equivalently monomorphisms. It is _faithfully flat_ if moreover
+$`M \otimes N \cong 0` forces $`N \cong 0` (Gabber–Ramero, Definition 2.4.4). Flat almost modules
+are the input of almost flat and almost étale algebras, and of faithfully flat descent for almost
+modules.
 
-For a `V`-module `M`, almostification computes `M^a ⊗ N^a ≅ (M ⊗[V] N)^a`, so flatness of `M^a`
-is a statement about honest tensor products: `M^a` is flat iff for every injective `V`-linear
-map `f`, the kernel of `M ⊗ f` is almost zero, that is, `Tor₁^V(M, -)` is almost zero; and
-`M^a` is faithfully flat iff moreover `M ⊗[V] N` is almost zero only for almost zero `N`. In
-particular a flat (faithfully flat) `V`-module has flat (faithfully flat) almostification
-(Gabber–Ramero (2.4.8)), and in the classical setup `m = V` both notions are the usual ones.
-Flatness forces `x`-torsion to be almost zero for every regular element `x`, so for a regular
-element `x`, the almostification of `V ⧸ (x)` is flat exactly when `V ⧸ (x)` is almost zero.
-For the basic setup of a valuation domain, `(V ⧸ (ϖ))^a` is therefore not flat for any nonzero
-nonunit `ϖ`, although `V^a` is.
+For a $`V`-module $`M`, almostification computes $`M^a \otimes N^a \cong (M \otimes_{V} N)^a`, so
+flatness of $`M^a` is a statement about honest tensor products: $`M^a` is flat iff for every
+injective $`V`-linear map $`f`, the kernel of $`M \otimes f` is almost zero, that is,
+$`\operatorname{Tor}_1^V(M, -)` is almost zero; and $`M^a` is faithfully flat iff moreover
+$`M \otimes_{V} N` is almost zero only for almost zero $`N`. In particular a flat (faithfully flat)
+$`V`-module has flat (faithfully flat) almostification (Gabber–Ramero (2.4.8)), and in the classical
+setup $`m = V` both notions are the usual ones. Flatness forces $`x`-torsion to be almost zero for
+every regular element $`x`, so for a regular element $`x`, the almostification of $`V / (x)` is flat
+exactly when $`V / (x)` is almost zero. For the basic setup of a valuation domain,
+$`(V / (\varpi))^a` is therefore not flat for any nonzero nonunit $`\varpi`, although $`V^a` is.
 
 ## Main definitions
 
-* `TauCeti.Almost.Module.Flat`: `M ⊗ -` preserves finite limits.
-* `TauCeti.Almost.Module.FaithfullyFlat`: `M` is flat and `M ⊗ N ≅ 0` implies `N ≅ 0`.
+* {forward}`TauCeti.Almost.Module.Flat`: $`M \otimes -` preserves finite limits.
+* {forward}`TauCeti.Almost.Module.FaithfullyFlat`: $`M` is flat and $`M \otimes N \cong 0` implies
+  $`N \cong 0`.
 
 ## Main results
 
-* `TauCeti.Almost.Module.flat_iff_preservesMonomorphisms`: `M` is flat iff `M ⊗ -` preserves
-  monomorphisms.
-* `TauCeti.Almost.Module.flat_toAlmost_obj_iff`: `M^a` is flat iff `M ⊗[V] f` has almost zero
-  kernel for every injective linear map `f`.
-* `TauCeti.Almost.Module.faithfullyFlat_toAlmost_obj_iff`: `M^a` is faithfully flat iff it is
-  flat and `M ⊗[V] N` is almost zero only for almost zero `N`.
-* `TauCeti.Almost.Module.flat_toAlmost_obj` and
-  `TauCeti.Almost.Module.faithfullyFlat_toAlmost_obj`: almostification preserves flatness and
-  faithful flatness.
-* `TauCeti.Almost.Module.flat_toAlmost_obj_classical_iff` and
-  `TauCeti.Almost.Module.faithfullyFlat_toAlmost_obj_classical_iff`: in the classical setup the
-  notions are Mathlib's `Module.Flat` and `Module.FaithfullyFlat`.
-* `TauCeti.Almost.Module.isAlmostZero_torsionBy_of_flat`: if `M^a` is flat, the `x`-torsion of
-  `M` is almost zero for every regular `x`.
-* `TauCeti.Almost.Module.flat_toAlmost_quotient_span_singleton_iff`: for regular `x`,
-  `(V ⧸ (x))^a` is flat iff `V ⧸ (x)` is almost zero.
-* `TauCeti.Almost.Module.Flat.tensorObj` and `TauCeti.Almost.Module.FaithfullyFlat.tensorObj`:
-  flatness and faithful flatness are stable under tensor products.
-* `TauCeti.Almost.Module.FaithfullyFlat.tensorUnit`: the tensor unit is faithfully flat, and
-  `TauCeti.Almost.Module.faithfullyFlat_iff_isZero_tensorUnit_of_isZero`: a zero almost module is
-  faithfully flat iff the tensor unit is zero.
+* {forward}`TauCeti.Almost.Module.flat_iff_preservesMonomorphisms`: $`M` is flat iff $`M \otimes -`
+  preserves monomorphisms.
+* {forward}`TauCeti.Almost.Module.flat_toAlmost_obj_iff`: $`M^a` is flat iff $`M \otimes_{V} f` has
+  almost zero kernel for every injective linear map $`f`.
+* {forward}`TauCeti.Almost.Module.faithfullyFlat_toAlmost_obj_iff`: $`M^a` is faithfully flat iff it
+  is flat and $`M \otimes_{V} N` is almost zero only for almost zero $`N`.
+* {forward}`TauCeti.Almost.Module.flat_toAlmost_obj` and
+  {forward}`TauCeti.Almost.Module.faithfullyFlat_toAlmost_obj`: almostification preserves flatness
+  and faithful flatness.
+* {forward}`TauCeti.Almost.Module.flat_toAlmost_obj_classical_iff` and
+  {forward}`TauCeti.Almost.Module.faithfullyFlat_toAlmost_obj_classical_iff`: in the classical setup
+  the notions are Mathlib's {name}`Module.Flat` and {name}`Module.FaithfullyFlat`.
+* {forward}`TauCeti.Almost.Module.isAlmostZero_torsionBy_of_flat`: if $`M^a` is flat, the
+  $`x`-torsion of $`M` is almost zero for every regular $`x`.
+* {forward}`TauCeti.Almost.Module.flat_toAlmost_quotient_span_singleton_iff`: for regular $`x`,
+  $`(V / (x))^a` is flat iff $`V / (x)` is almost zero.
+* {forward}`TauCeti.Almost.Module.Flat.tensorObj` and
+  {forward}`TauCeti.Almost.Module.FaithfullyFlat.tensorObj`: flatness and faithful flatness are
+  stable under tensor products.
+* {forward}`TauCeti.Almost.Module.FaithfullyFlat.tensorUnit`: the tensor unit is faithfully flat,
+  and {forward}`TauCeti.Almost.Module.faithfullyFlat_iff_isZero_tensorUnit_of_isZero`: a zero almost
+  module is faithfully flat iff the tensor unit is zero.
 
 ## References
 
-* O. Gabber, L. Ramero, *Almost ring theory*, Lecture Notes in Mathematics 1800, §2.4,
+* O. Gabber, L. Ramero, _Almost ring theory_, Lecture Notes in Mathematics 1800, §2.4,
   Definition 2.4.4 and (2.4.8)–(2.4.10).
-* P. Scholze, *Perfectoid spaces*, Publ. Math. IHÉS 116 (2012), §4, Definition/Proposition 4.7.
+* P. Scholze, _Perfectoid spaces_, Publ. Math. IHÉS 116 (2012), §4, Definition/Proposition 4.7.
 -/
 
 public section
@@ -80,8 +86,8 @@ variable {V : Type u} [CommRing V] {S : BasicSetup V}
 
 /-! ### Flat almost modules -/
 
-/-- An almost module `M` is **flat** if tensoring with `M` is an exact functor, that is, `M ⊗ -`
-preserves finite limits; it always preserves finite colimits. -/
+/-- An almost module {lean}`M` is *flat* if tensoring with {lean}`M` is an exact functor, that is,
+$`M \otimes -` preserves finite limits; it always preserves finite colimits. -/
 class Flat (M : Module S) : Prop where
   /-- Tensoring with a flat almost module preserves finite limits. -/
   preservesFiniteLimits_tensorLeft : PreservesFiniteLimits (tensorLeft M)
@@ -129,7 +135,8 @@ instance Flat.tensorObj (M N : Module S) [Flat M] [Flat N] : Flat (M ⊗ N) :=
 
 /-! ### Flatness of almostifications -/
 
-/-- `M^a` is flat iff the composite of `M ⊗[V] -` with almostification preserves finite limits. -/
+/-- $`M^a` is flat iff the composite of $`M \otimes_{V} -` with almostification preserves finite
+limits. -/
 theorem flat_toAlmost_obj_iff_preservesFiniteLimits (M : ModuleCat.{u} V) :
     Flat ((toAlmost S).obj M) ↔ PreservesFiniteLimits (tensorLeft M ⋙ toAlmost S) := by
   rw [flat_iff_preservesFiniteLimits_tensorLeft,
@@ -139,9 +146,9 @@ theorem flat_toAlmost_obj_iff_preservesFiniteLimits (M : ModuleCat.{u} V) :
     fun _ ↦ preservesFiniteLimits_of_natIso
       (Functor.Monoidal.commTensorLeft (toAlmost S) M).symm⟩
 
-/-- **The almost flatness criterion.** For a `V`-module `M`, the almost module `M^a` is flat iff
-`M ⊗[V] f` has almost zero kernel for every injective `V`-linear map `f`, that is, iff
-`Tor₁^V(M, -)` is almost zero (Gabber–Ramero (2.4.10)). -/
+/-- *The almost flatness criterion.* For a {lean}`V`-module {lean}`M`, the almost module $`M^a` is
+flat iff $`M \otimes_{V} f` has almost zero kernel for every injective {lean}`V`-linear map $`f`,
+that is, iff $`\operatorname{Tor}_1^V(M, -)` is almost zero (Gabber–Ramero (2.4.10)). -/
 theorem flat_toAlmost_obj_iff (M : ModuleCat.{u} V) :
     Flat ((toAlmost S).obj M) ↔ ∀ ⦃X Y : ModuleCat.{u} V⦄ (f : X ⟶ Y),
       Function.Injective f.hom → S.IsAlmostZero (LinearMap.ker (f.hom.lTensor M)) := by
@@ -162,12 +169,12 @@ theorem flat_toAlmost_obj_iff (M : ModuleCat.{u} V) :
       ⟨fun f hf ↦ (key f).mpr (h f ((ModuleCat.mono_iff_injective f).mp hf))⟩
     exact Functor.preservesFiniteLimits_of_preservesMonomorphisms _
 
-/-- **Almostification preserves flatness** (Gabber–Ramero (2.4.8)). -/
+/-- *Almostification preserves flatness* (Gabber–Ramero (2.4.8)). -/
 instance flat_toAlmost_obj (M : ModuleCat.{u} V) [_root_.Module.Flat V M] :
     Flat ((toAlmost S).obj M) :=
   (flat_toAlmost_obj_iff_preservesFiniteLimits M).mpr inferInstance
 
-/-- In the classical setup `m = V`, almost flatness is flatness. -/
+/-- In the classical setup $`m = V`, almost flatness is flatness. -/
 @[simp]
 theorem flat_toAlmost_obj_classical_iff (M : ModuleCat.{u} V) :
     Flat ((toAlmost (BasicSetup.classical V)).obj M) ↔ _root_.Module.Flat V M := by
@@ -176,8 +183,8 @@ theorem flat_toAlmost_obj_classical_iff (M : ModuleCat.{u} V) :
     LinearMap.ker_eq_bot]
   exact ⟨fun h X Y _ _ _ _ f hf ↦ h (ModuleCat.ofHom f) hf, fun h X Y f hf ↦ h f.hom hf⟩
 
-/-- **Flatness kills regular torsion, almost.** If `M^a` is flat, then for every regular element
-`x` of `V`, the `x`-torsion of `M` is almost zero. -/
+/-- *Flatness kills regular torsion, almost.* If $`M^a` is flat, then for every regular element
+{lean}`x` of {lean}`V`, the {lean}`x`-torsion of {lean}`M` is almost zero. -/
 theorem isAlmostZero_torsionBy_of_flat {M : ModuleCat.{u} V} [Flat ((toAlmost S).obj M)] {x : V}
     (hx : IsSMulRegular V x) : S.IsAlmostZero (Submodule.torsionBy V M x) := by
   have h := (flat_toAlmost_obj_iff (S := S) M).mp inferInstance
@@ -191,8 +198,8 @@ theorem isAlmostZero_torsionBy_of_flat {M : ModuleCat.{u} V} [Flat ((toAlmost S)
   exact h.of_injective (f := f.codRestrict _ hf) <| (LinearMap.injective_codRestrict_iff hf).mpr <|
     (TensorProduct.rid V M).symm.injective.comp Subtype.val_injective
 
-/-- For a regular element `x` of `V`, the almostification of `V ⧸ (x)` is flat iff `V ⧸ (x)` is
-almost zero. -/
+/-- For a regular element {lean}`x` of {lean}`V`, the almostification of $`V / (x)` is flat iff
+$`V / (x)` is almost zero. -/
 theorem flat_toAlmost_quotient_span_singleton_iff {x : V} (hx : IsSMulRegular V x) :
     Flat ((toAlmost S).obj (ModuleCat.of V (V ⧸ Ideal.span {x}))) ↔
       S.IsAlmostZero (V ⧸ Ideal.span {x}) := by
@@ -205,7 +212,8 @@ theorem flat_toAlmost_quotient_span_singleton_iff {x : V} (hx : IsSMulRegular V 
 
 /-! ### Faithfully flat almost modules -/
 
-/-- An almost module `M` is **faithfully flat** if it is flat and `M ⊗ N ≅ 0` only for `N ≅ 0`. -/
+/-- An almost module {lean}`M` is *faithfully flat* if it is flat and $`M \otimes N \cong 0` only
+for $`N \cong 0`. -/
 class FaithfullyFlat (M : Module S) : Prop extends Flat M where
   /-- Tensoring with a faithfully flat almost module detects zero objects. -/
   isZero_of_isZero_tensorObj ⦃N : Module S⦄ : IsZero (M ⊗ N) → IsZero N
@@ -244,9 +252,9 @@ instance FaithfullyFlat.tensorObj (M N : Module S) [FaithfullyFlat M] [Faithfull
   isZero_of_isZero_tensorObj P hP := (isZero_tensorObj_iff N P).mp
     ((isZero_tensorObj_iff M _).mp (hP.of_iso (α_ M N P).symm))
 
-/-- **The almost faithful flatness criterion.** For a `V`-module `M`, the almost module `M^a` is
-faithfully flat iff it is flat and `M ⊗[V] N` is almost zero only for almost zero `N`
-(Gabber–Ramero (2.4.10)). -/
+/-- *The almost faithful flatness criterion.* For a {lean}`V`-module {lean}`M`, the almost module
+$`M^a` is faithfully flat iff it is flat and $`M \otimes_{V} N` is almost zero only for almost zero
+$`N` (Gabber–Ramero (2.4.10)). -/
 theorem faithfullyFlat_toAlmost_obj_iff (M : ModuleCat.{u} V) :
     FaithfullyFlat ((toAlmost S).obj M) ↔ Flat ((toAlmost S).obj M) ∧
       ∀ N : ModuleCat.{u} V, S.IsAlmostZero (M ⊗ N : ModuleCat.{u} V) → S.IsAlmostZero N := by
@@ -261,8 +269,8 @@ theorem faithfullyFlat_toAlmost_obj_iff (M : ModuleCat.{u} V) :
     exact ((isZero_toAlmost_obj_iff S _).mpr
       (h _ ((key _).mp (hX.of_iso (whiskerLeftIso _ e))))).of_iso e.symm
 
-/-- **Almostification preserves faithful flatness** (Gabber–Ramero (2.4.8)): if `M` is a
-faithfully flat `V`-module, then `M^a` is faithfully flat. -/
+/-- *Almostification preserves faithful flatness* (Gabber–Ramero (2.4.8)): if {lean}`M` is a
+faithfully flat {lean}`V`-module, then $`M^a` is faithfully flat. -/
 instance faithfullyFlat_toAlmost_obj (M : ModuleCat.{u} V) [_root_.Module.FaithfullyFlat V M] :
     FaithfullyFlat ((toAlmost S).obj M) := by
   refine (faithfullyFlat_toAlmost_obj_iff M).mpr ⟨inferInstance, fun N hMN ↦ ?_⟩
@@ -274,7 +282,7 @@ instance faithfullyFlat_toAlmost_obj (M : ModuleCat.{u} V) [_root_.Module.Faithf
   simpa using LinearMap.congr_fun
     ((_root_.Module.FaithfullyFlat.zero_iff_lTensor_zero V M _).mpr h0) y
 
-/-- In the classical setup `m = V`, almost faithful flatness is faithful flatness. -/
+/-- In the classical setup $`m = V`, almost faithful flatness is faithful flatness. -/
 @[simp]
 theorem faithfullyFlat_toAlmost_obj_classical_iff (M : ModuleCat.{u} V) :
     FaithfullyFlat ((toAlmost (BasicSetup.classical V)).obj M) ↔

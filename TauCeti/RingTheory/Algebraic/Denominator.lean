@@ -7,54 +7,61 @@ module
 
 public import Mathlib.RingTheory.Algebraic.Denominator
 public import Mathlib.RingTheory.Localization.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Denominators of integral elements
 
-The *denominator* `Algebra.natDenominator x` of an element `x` of a commutative ring is the
-absolute value of a generator of the ideal of integers `n` with `n • x` integral over `ℤ`
-(`Algebra.natDenominator_dvd_iff`); it is `0` when `x` is transcendental over `ℤ`. The denominator
-of `x` is `1` exactly when `x` is itself integral over `ℤ`
-(`Algebra.natDenominator_eq_one_iff`), that is, when every integer multiple of `x` is integral over
-`ℤ`. In a `ℚ`-algebra, an element algebraic over `ℚ` is algebraic over `ℤ`, so it has a nonzero
-denominator (`Algebra.natDenominator_ne_zero_of_isAlgebraic_rat`), and the denominator of a
-transcendental element is `0`: over any commutative ring the denominator is nonzero exactly for
-elements algebraic over `ℤ` (`Algebra.natDenominator_ne_zero_iff_isAlgebraic`), and in a
-`ℚ`-algebra exactly for elements algebraic over `ℚ`
-(`Algebra.natDenominator_ne_zero_iff_isAlgebraic_rat`).
+The _denominator_ {name}`Algebra.natDenominator` $`x` of an element $`x` of a commutative ring is
+the absolute value of a generator of the ideal of integers $`n` with $`n \cdot x` integral over
+$`\mathbb{Z}` ({name}`Algebra.natDenominator_dvd_iff`); it is $`0` when $`x` is transcendental over
+$`\mathbb{Z}`. The denominator of $`x` is $`1` exactly when $`x` is itself integral over
+$`\mathbb{Z}` ({forward}`Algebra.natDenominator_eq_one_iff`), that is, when every integer multiple
+of $`x` is integral over $`\mathbb{Z}`. In a $`\mathbb{Q}`-algebra, an element algebraic over
+$`\mathbb{Q}` is algebraic over $`\mathbb{Z}`, so it has a nonzero denominator
+({forward}`Algebra.natDenominator_ne_zero_of_isAlgebraic_rat`), and the denominator of a
+transcendental element is $`0`: over any commutative ring the denominator is nonzero exactly for
+elements algebraic over $`\mathbb{Z}` ({forward}`Algebra.natDenominator_ne_zero_iff_isAlgebraic`),
+and in a $`\mathbb{Q}`-algebra exactly for elements algebraic over $`\mathbb{Q}`
+({forward}`Algebra.natDenominator_ne_zero_iff_isAlgebraic_rat`).
 
 ## Main results
 
-* `Algebra.natDenominator_eq_one_iff`: `natDenominator x = 1` iff `x` is integral over `ℤ`.
-* `Algebra.natDenominator_ne_zero_of_isAlgebraic_rat`: the denominator of an element of a
-  `ℚ`-algebra that is algebraic over `ℚ` is nonzero.
-* `Algebra.natDenominator_ne_zero_iff_isAlgebraic`: the denominator of `x` is nonzero exactly when
-  `x` is algebraic over `ℤ`.
-* `Algebra.natDenominator_ne_zero_iff_isAlgebraic_rat`: in a `ℚ`-algebra, the denominator of `x`
-  is nonzero exactly when `x` is algebraic over `ℚ`.
-* `Algebra.exists_pos_nat_mul_isIntegral`: a finite set of elements algebraic over `ℚ` admits a
-  common positive natural-number denominator making all products integral over `ℤ`.
+* {forward}`Algebra.natDenominator_eq_one_iff`: $`\operatorname{natDenominator}(x) = 1` iff $`x` is
+  integral over $`\mathbb{Z}`.
+* {forward}`Algebra.natDenominator_ne_zero_of_isAlgebraic_rat`: the denominator of an element of a
+  $`\mathbb{Q}`-algebra that is algebraic over $`\mathbb{Q}` is nonzero.
+* {forward}`Algebra.natDenominator_ne_zero_iff_isAlgebraic`: the denominator of $`x` is nonzero
+  exactly when $`x` is algebraic over $`\mathbb{Z}`.
+* {forward}`Algebra.natDenominator_ne_zero_iff_isAlgebraic_rat`: in a $`\mathbb{Q}`-algebra, the
+  denominator of $`x` is nonzero exactly when $`x` is algebraic over $`\mathbb{Q}`.
+* {forward}`Algebra.exists_pos_nat_mul_isIntegral`: a finite set of elements algebraic over
+  $`\mathbb{Q}` admits a common positive natural-number denominator making all products integral
+  over $`\mathbb{Z}`.
 -/
 
 public section
 
 namespace Algebra
 
-/-- The denominator of `x` is one exactly when `x` is integral over `ℤ`: then every integer
-multiple of `x` is integral over `ℤ`. -/
+/-- The denominator of {lean}`x` is one exactly when {lean}`x` is integral over $`\mathbb{Z}`: then
+every integer multiple of {lean}`x` is integral over $`\mathbb{Z}`. -/
 @[simp]
 theorem natDenominator_eq_one_iff {S : Type*} [CommRing S] {x : S} :
     natDenominator x = 1 ↔ IsIntegral ℤ x := by
   rw [← Nat.dvd_one, natDenominator_dvd_iff, one_smul]
 
-/-- The denominator of `x` is nonzero when `x` is algebraic over `ℚ`: in a `ℚ`-algebra, being
-algebraic over `ℚ` and being algebraic over `ℤ` are equivalent. -/
+/-- The denominator of {lean}`x` is nonzero when {lean}`x` is algebraic over $`\mathbb{Q}`: in a
+$`\mathbb{Q}`-algebra, being algebraic over $`\mathbb{Q}` and being algebraic over $`\mathbb{Z}` are
+equivalent. -/
 theorem natDenominator_ne_zero_of_isAlgebraic_rat {S : Type*} [CommRing S] [Algebra ℚ S] {x : S}
     (hx : IsAlgebraic ℚ x) : natDenominator x ≠ 0 :=
   IsAlgebraic.natDenominator_ne_zero ((IsFractionRing.isAlgebraic_iff ℤ ℚ S).2 hx)
 
-/-- The denominator of `x` is nonzero exactly when `x` is algebraic over `ℤ`; a transcendental
-element has denominator `0`. -/
+/-- The denominator of {lean}`x` is nonzero exactly when {lean}`x` is algebraic over $`\mathbb{Z}`;
+a transcendental element has denominator $`0`. -/
 theorem natDenominator_ne_zero_iff_isAlgebraic {S : Type*} [CommRing S] {x : S} :
     natDenominator x ≠ 0 ↔ IsAlgebraic ℤ x := by
   refine ⟨fun h ↦ ?_, IsAlgebraic.natDenominator_ne_zero⟩
@@ -62,13 +69,15 @@ theorem natDenominator_ne_zero_iff_isAlgebraic {S : Type*} [CommRing S] {x : S} 
     simpa only [natCast_zsmul] using isIntegral_natDenominator_smul x
   exact hint.isAlgebraic.of_smul (mem_nonZeroDivisors_of_ne_zero (by exact_mod_cast h))
 
-/-- In a `ℚ`-algebra, the denominator of `x` is nonzero exactly when `x` is algebraic over `ℚ`. -/
+/-- In a $`\mathbb{Q}`-algebra, the denominator of {lean}`x` is nonzero exactly when {lean}`x` is
+algebraic over $`\mathbb{Q}`. -/
 theorem natDenominator_ne_zero_iff_isAlgebraic_rat {S : Type*} [CommRing S] [Algebra ℚ S] {x : S} :
     natDenominator x ≠ 0 ↔ IsAlgebraic ℚ x :=
   natDenominator_ne_zero_iff_isAlgebraic.trans (IsFractionRing.isAlgebraic_iff ℤ ℚ S)
 
-/-- Given a finite subset `T` of a `ℚ`-algebra whose elements are algebraic over `ℚ`, there exists
-a positive natural number `M` such that `M * x` is integral over `ℤ` for every `x ∈ T`. -/
+/-- Given a finite subset {lean}`T` of a $`\mathbb{Q}`-algebra whose elements are algebraic over
+$`\mathbb{Q}`, there exists a positive natural number $`M` such that $`M \cdot x` is integral over
+$`\mathbb{Z}` for every $`x \in T`. -/
 theorem exists_pos_nat_mul_isIntegral {S : Type*} [CommRing S] [Algebra ℚ S] (T : Finset S)
     (hT : ∀ x ∈ T, IsAlgebraic ℚ x) :
     ∃ M : ℕ, 0 < M ∧ ∀ x ∈ T, IsIntegral ℤ ((M : S) * x) := by

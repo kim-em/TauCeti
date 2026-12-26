@@ -8,51 +8,57 @@ module
 public import TauCeti.RepresentationTheory.Tensor.Induction.Resolution
 public import TauCeti.RepresentationTheory.Tensor.Pi.Prepend
 public import TauCeti.RepresentationTheory.Tensor.Pi.Resolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor products of tensor-induced resolutions
 
-Let `(U i)_{i ∈ I}` be a finite family of compact open subgroups of finite index in a topological
-group `G`, and let `A i` be smooth discrete `U i`-representations in which every element is its
-own additive inverse. Each tensor-induced total resolution `Ind⊗_{U i}^G P(A i)` is contracted
-onto `Ind⊗_{U i}^G A i` (`TauCeti.smoothTensorInducedGradedResolutionContraction`), so their
-tensor product over `I` is contracted onto `⨂_i Ind⊗_{U i}^G A i`
-(`TauCeti.smoothTensorInducedPiResolutionContraction`): the augmentation and retraction act
+Let $`(U i)_{i \in I}` be a finite family of compact open subgroups of finite index in a topological
+group $`G`, and let $`A_i` be smooth discrete $`U_i`-representations in which every element is its
+own additive inverse. Each tensor-induced total resolution
+$`\operatorname{Ind}^{\otimes, G}_{U_i} P(A_i)` is contracted onto
+$`\operatorname{Ind}^{\otimes, G}_{U_i} A_i`
+({name}`TauCeti.smoothTensorInducedGradedResolutionContraction`), so their tensor product over $`I`
+is contracted onto $`\bigotimes_i \operatorname{Ind}^{\otimes, G}_{U_i} A_i`
+({forward}`TauCeti.smoothTensorInducedPiResolutionContraction`): the augmentation and retraction act
 factor by factor, and the homotopy is the ordered slot homotopy of
-`TauCeti.smoothPiTensorProductContraction`.
+{name}`TauCeti.smoothPiTensorProductContraction`.
 
-The contraction is an abbreviation for an instance of `TauCeti.smoothPiTensorProductContraction`,
-so that the results about that construction, such as the splitting of the class of a block tensor
-as a cup product, apply to it directly.
+The contraction is an abbreviation for an instance of
+{name}`TauCeti.smoothPiTensorProductContraction`, so that the results about that construction, such
+as the splitting of the class of a block tensor as a cup product, apply to it directly.
 
 This is the complex in which the double-coset formula for Evens' norm is computed: restricted to
-a subgroup `V`, the tensor-induced resolution of `A` decomposes over the double cosets
-`V \ G / U`, and each orbit factor is compared with the tensor-induced resolution of the
-restriction of `A` to the corresponding Mackey subgroup.
+a subgroup $`V`, the tensor-induced resolution of $`A` decomposes over the double cosets
+$`V \backslash G / U`, and each orbit factor is compared with the tensor-induced resolution of the
+restriction of $`A` to the corresponding Mackey subgroup.
 
-Over `Fin (k + 1)`, the class of the tensor of the diagonal tensor `z ⊗ ⋯ ⊗ z` of a cocycle `z` of
-the first factor with a cocycle `y` of the remaining factors is the cup product of the norm class
-of `z` (`TauCeti.smoothTensorInducedDiagonalClass`) with the class of `y`
-(`TauCeti.gradedCohomologyClass_smoothTensorInducedPiResolutionContraction_consPairing`). Repeated,
-this writes the class of a tensor of diagonal tensors as an iterated cup product of norms.
+Over {forward_lean}`Fin (k + 1)`, the class of the tensor of the diagonal tensor
+$`z \otimes \cdots \otimes z` of a cocycle $`z` of the first factor with a cocycle $`y` of the
+remaining factors is the cup product of the norm class of $`z`
+({name}`TauCeti.smoothTensorInducedDiagonalClass`) with the class of $`y`
+({forward}`TauCeti.gradedCohomologyClass_smoothTensorInducedPiResolutionContraction_consPairing`).
+Repeated, this writes the class of a tensor of diagonal tensors as an iterated cup product of norms.
 
 ## Main definitions
 
-* `TauCeti.smoothTensorInducedPiResolutionContraction`: the contraction of the tensor product of
-  the tensor-induced total resolutions.
+* {forward}`TauCeti.smoothTensorInducedPiResolutionContraction`: the contraction of the tensor
+  product of the tensor-induced total resolutions.
 
 ## Main results
 
-* `TauCeti.smoothTensorInducedPiResolutionContraction_ι_apply`: its augmentation applies the
-  tensor-induced augmentation in every factor.
-* `TauCeti.gradedCohomologyClass_smoothTensorInducedPiResolutionContraction_consPairing`: the class
-  of the diagonal tensor of the first factor, tensored with a cocycle of the remaining factors, is
-  the cup product of its norm class with the class of that cocycle.
+* {forward}`TauCeti.smoothTensorInducedPiResolutionContraction_ι_apply`: its augmentation applies
+  the tensor-induced augmentation in every factor.
+* {forward}`TauCeti.gradedCohomologyClass_smoothTensorInducedPiResolutionContraction_consPairing`:
+  the class of the diagonal tensor of the first factor, tensored with a cocycle of the remaining
+  factors, is the cup product of its norm class with the class of that cocycle.
 
 ## References
 
-* L. Evens, *A generalization of the transfer map in the cohomology of groups*, Trans. Amer.
-  Math. Soc. **108** (1963), §6, Proposition 2.
+* L. Evens, _A generalization of the transfer map in the cohomology of groups_, Trans. Amer.
+  Math. Soc. *108* (1963), §6, Proposition 2.
 -/
 
 public section
@@ -76,12 +82,12 @@ variable {I : Type x} [Fintype I]
   (hA : ∀ i (a : (A i).obj.V), a + a = 0)
   [∀ i, LinearOrder (G ⧸ U i)] [LinearOrder I]
 
-/-- **The contraction of a tensor product of tensor-induced resolutions.** For coefficients killed
-by `2`, the tensor product over `I` of the tensor-induced total resolutions of the `A i` is
-contracted onto the tensor product of the tensor-induced coefficients. Each factor carries the
-data of `TauCeti.smoothTensorInducedGradedResolutionContraction` for the chosen order on its
-cosets, and the factors are combined by `TauCeti.smoothPiTensorProductContraction` for the chosen
-order on `I`. -/
+/-- *The contraction of a tensor product of tensor-induced resolutions.* For coefficients killed by
+$`2`, the tensor product over {lean}`I` of the tensor-induced total resolutions of the $`A_i` is
+contracted onto the tensor product of the tensor-induced coefficients. Each factor carries the data
+of {name}`TauCeti.smoothTensorInducedGradedResolutionContraction` for the chosen order on its
+cosets, and the factors are combined by {name}`TauCeti.smoothPiTensorProductContraction` for the
+chosen order on {lean}`I`. -/
 noncomputable abbrev smoothTensorInducedPiResolutionContraction :=
   smoothPiTensorProductContraction.{u, v, max u w, x}
     (fun i ↦ (ofSmoothDiscrete R G).obj
@@ -139,15 +145,16 @@ variable {k : ℕ} (U : Fin (k + 1) → Subgroup G) (hU : ∀ i, IsOpen (U i : S
   (hA : ∀ i (a : (A i).obj.V), a + a = 0) [∀ i, LinearOrder (G ⧸ U i)]
 
 /-- The tensor-induced resolution of the `i`-th factor, as a discrete representation of `G`. It is
-`(ofSmoothDiscrete R G).obj ((smoothTensorInducedGradedResolutionFunctor (U i) (hU i) (s i)).obj
-(A i))`, written with the projections applied as functions so that the notation can be checked. -/
+`(ofSmoothDiscrete R G).obj ((smoothTensorInducedGradedResolutionFunctor (U i) (hU i) (s i)).obj (A i))`,
+written with the projections applied as functions so that the notation can be checked. -/
 local notation "𝓡[" i "]" => Functor.obj (ofSmoothDiscrete R G)
   (Functor.obj (smoothTensorInducedGradedResolutionFunctor (U i) (hU i) (s i)) (A i))
 
-/-- **The first factor of a tensor of norm cocycles.** In the tensor product over `Fin (k + 1)` of
-tensor-induced resolutions, the class of the tensor of the diagonal tensor `z ⊗ ⋯ ⊗ z` of a
-cocycle `z` of the first factor with a cocycle `y` of the remaining factors is the cup product of
-the norm class `TauCeti.smoothTensorInducedDiagonalClass` of `z` with the class of `y`. -/
+/-- *The first factor of a tensor of norm cocycles.* In the tensor product over {lean}`Fin (k + 1)`
+of tensor-induced resolutions, the class of the tensor of the diagonal tensor
+$`z \otimes \cdots \otimes z` of a cocycle {lean}`z` of the first factor with a cocycle {lean}`y` of
+the remaining factors is the cup product of the norm class
+{name}`TauCeti.smoothTensorInducedDiagonalClass` of {lean}`z` with the class of {lean}`y`. -/
 theorem gradedCohomologyClass_smoothTensorInducedPiResolutionContraction_consPairing {n q : ℕ}
     {z : (A 0).obj.gradedResolutionModule} (hz : z ∈ (A 0).obj.gradedResolutionPiece n)
     (hinv : ∀ u, (A 0).obj.gradedResolutionTopRep.ρ u z = z)

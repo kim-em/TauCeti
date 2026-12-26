@@ -9,34 +9,40 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.SmoothDisc
 public import TauCeti.RepresentationTheory.Tensor.Induction.Smooth
 public import TauCeti.RepresentationTheory.Tensor.Induction.Transitivity.Basic
 public import Mathlib.Topology.Algebra.IsUniformGroup.DiscreteSubgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transitivity of discrete tensor induction
 
-For a subgroup tower `V ≤ U ≤ G`, this file lifts the algebraic comparison
-`Subgroup.tensorInducedTransitivity` to discrete continuous representations and to smooth discrete
-representations. Iterated tensor induction from `V` to `U` to `G` is isomorphic to direct tensor
-induction from `V` to `G` along the composite transversal, naturally in the coefficient
-representation.
+For a subgroup tower $`V \le U \le G`, this file lifts the algebraic comparison
+{name}`Subgroup.tensorInducedTransitivity` to discrete continuous representations and to smooth
+discrete representations. Iterated tensor induction from $`V` to $`U` to $`G` is isomorphic to
+direct tensor induction from $`V` to $`G` along the composite transversal, naturally in the
+coefficient representation.
 
-The inner tensor induction is along `V.subgroupOf U ≤ U`, so the coefficients are first restricted
-along the canonical continuous isomorphism `Subgroup.subgroupOfEquivOfLe : V.subgroupOf U ≃* V`.
-The lifts assume that both subgroup inclusions have finite index and that the subgroups are open,
-exactly as required by the tensor-induction functors.
+The inner tensor induction is along $`\operatorname{subgroupOf}(V, U) \le U`, so the coefficients
+are first restricted along the canonical continuous isomorphism
+{name}`Subgroup.subgroupOfEquivOfLe`, a multiplicative isomorphism
+$`\operatorname{subgroupOf}(V, U) \simeq_{*} V`. The lifts assume that both subgroup inclusions
+have finite index and that the subgroups are open, exactly as required by the tensor-induction
+functors.
 
 ## Main definitions
 
-* `TauCeti.DiscreteRep.tensorInducedTransitivityIso`: the comparison for discrete continuous
+* {forward}`TauCeti.DiscreteRep.tensorInducedTransitivityIso`: the comparison for discrete
+  continuous representations.
+* {forward}`TauCeti.smoothTensorInducedTransitivityIso`: the comparison for smooth discrete
   representations.
-* `TauCeti.smoothTensorInducedTransitivityIso`: the comparison for smooth discrete
-  representations.
-* `TauCeti.smoothResSubgroupOf`, `TauCeti.smoothTensorInducedSubgroupOf`: the restriction of the
-  coefficients to `V.subgroupOf U` and the intermediate tensor-induced coefficients `Ind⊗_V^U A`.
+* {forward}`TauCeti.smoothResSubgroupOf`, {forward}`TauCeti.smoothTensorInducedSubgroupOf`: the
+  restriction of the coefficients to {name}`Subgroup.subgroupOf` of $`V` in $`U` and the
+  intermediate tensor-induced coefficients $`\operatorname{Ind}^{\otimes}{}_V^U A`.
 
 ## References
 
-* L. Evens, *A generalization of the transfer map in the cohomology of groups*,
-  *Transactions of the American Mathematical Society* 108 (1963), §§2–5.
+* L. Evens, _A generalization of the transfer map in the cohomology of groups_,
+  _Transactions of the American Mathematical Society_ 108 (1963), §§2–5.
 -/
 
 public section
@@ -46,10 +52,10 @@ open scoped TensorProduct
 
 universe u v w
 
-/-- The canonical isomorphism `V.subgroupOf U ≃* V` is continuous, read as the monoid
+/-- The canonical isomorphism {lean}`V.subgroupOf U ≃* V` is continuous, read as the monoid
 homomorphism along which discrete coefficients are restricted. This is the continuity part of
-Mathlib's `Subgroup.subgroupOfContinuousMulEquivOfLe`, stated for the coercion that
-`Subgroup.tensorInducedTransitivity` uses. -/
+Mathlib's {name}`Subgroup.subgroupOfContinuousMulEquivOfLe`, stated for the coercion that
+{name}`Subgroup.tensorInducedTransitivity` uses. -/
 theorem Subgroup.continuous_subgroupOfEquivOfLe {G : Type v} [Group G] [TopologicalSpace G]
     {U V : Subgroup G} (hVU : V ≤ U) :
     Continuous (Subgroup.subgroupOfEquivOfLe hVU : V.subgroupOf U →* V) :=
@@ -150,8 +156,8 @@ variable {R : Type u} [CommRing R] [TopologicalSpace R] [DiscreteTopology R]
 /-- Iterated smooth tensor induction is isomorphic to direct smooth tensor induction along the
 composite transversal.
 
-The objects are written in the simp-normal form produced by `smoothTensorInductionFunctor_obj`
-and `smoothResFunctor_obj`, so that the pure-tensor computation rules below can be simp
+The objects are written in the simp-normal form produced by {name}`smoothTensorInductionFunctor_obj`
+and {name}`smoothResFunctor_obj`, so that the pure-tensor computation rules below can be simp
 lemmas. -/
 noncomputable def smoothTensorInducedTransitivityIso
     (A : SmoothDiscreteTopRep.{u, v, w} R V) :
@@ -251,26 +257,26 @@ theorem smoothTensorInducedTransitivityIso_hom_naturality
   exact DiscreteRep.tensorInducedTransitivityIso_hom_naturality hVU s t hU hV
     ((ofSmoothDiscrete R V).map f)
 
-/-- The restriction of a smooth discrete `V`-representation to `V.subgroupOf U`, along the
-canonical isomorphism `V.subgroupOf U ≃* V`: the coefficients that are tensor-induced from
-`V.subgroupOf U` to `U` in the inner tensor induction of
-`TauCeti.smoothTensorInducedTransitivityIso`. -/
+/-- The restriction of a smooth discrete {lean}`V`-representation to {lean}`V.subgroupOf U`, along
+the canonical isomorphism {lean}`V.subgroupOf U ≃* V`: the coefficients that are tensor-induced from
+{lean}`V.subgroupOf U` to {lean}`U` in the inner tensor induction of
+{name}`TauCeti.smoothTensorInducedTransitivityIso`. -/
 noncomputable abbrev smoothResSubgroupOf (A : SmoothDiscreteTopRep.{u, v, w} R V) :
     SmoothDiscreteTopRep.{u, v, w} R (V.subgroupOf U) :=
   (smoothResFunctor R (Subgroup.subgroupOfEquivOfLe hVU : V.subgroupOf U →* V)
     (Subgroup.continuous_subgroupOfEquivOfLe hVU)).obj A
 
-/-- The **intermediate tensor-induced coefficients** `Ind⊗_V^U A`, the tensor induction from
-`V.subgroupOf U` to `U` of the restriction of `A`: the inner tensor induction of
-`TauCeti.smoothTensorInducedTransitivityIso`. -/
+/-- The *intermediate tensor-induced coefficients* $`\operatorname{Ind}^{\otimes}{}_V^U A`, the
+tensor induction from {lean}`V.subgroupOf U` to {lean}`U` of the restriction of {lean}`A`: the inner
+tensor induction of {name}`TauCeti.smoothTensorInducedTransitivityIso`. -/
 noncomputable abbrev smoothTensorInducedSubgroupOf (A : SmoothDiscreteTopRep.{u, v, w} R V) :
     SmoothDiscreteTopRep.{u, v, max u v w} R U :=
   (toSmoothDiscrete R U).obj (DiscreteRep.tensorInduced (V.subgroupOf U)
     (U.subgroupOf_isOpen V hV) t ((ofSmoothDiscrete R _).obj (smoothResSubgroupOf hVU A)))
 
 omit [U.FiniteIndex] in
-/-- If every element of `A` is its own additive inverse, so is every element of the intermediate
-tensor-induced coefficients. -/
+/-- If every element of {lean}`A` is its own additive inverse, so is every element of the
+intermediate tensor-induced coefficients. -/
 theorem smoothTensorInducedSubgroupOf_add_self (A : SmoothDiscreteTopRep.{u, v, w} R V)
     (hA : ∀ a : A.obj.V, a + a = 0) (a : (smoothTensorInducedSubgroupOf hVU t hV A).obj.V) :
     a + a = 0 :=

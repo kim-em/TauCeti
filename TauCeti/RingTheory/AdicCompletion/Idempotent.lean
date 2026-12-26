@@ -10,59 +10,64 @@ public import Mathlib.RingTheory.Idempotents
 import Mathlib.Tactic.NoncommRing
 import TauCeti.RingTheory.AdicCompletion.Basic
 import TauCeti.RingTheory.Ideal.Extended
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting idempotents in adically complete algebras
 
-Let `R` be a commutative ring, `I` an ideal of `R`, and `S` an `R`-algebra, possibly
-noncommutative, that is `I`-adically complete as an `R`-module. Every element idempotent modulo
-`I • S` is congruent modulo `I • S` to an idempotent of `S`. Consequently, idempotents lift along
-any ring homomorphism `f : S →+* T` whose kernel is `I • S`: every idempotent of `T` in the range of
-`f` is the image of an idempotent of `S`.
+Let $`R` be a commutative ring, $`I` an ideal of $`R`, and $`S` an $`R`-algebra, possibly
+noncommutative, that is $`I`-adically complete as an $`R`-module. Every element idempotent modulo
+$`I \cdot S` is congruent modulo $`I \cdot S` to an idempotent of $`S`. Consequently, idempotents
+lift along any ring homomorphism $`f : S \to T` whose kernel is $`I \cdot S`: every idempotent of
+$`T` in the range of $`f` is the image of an idempotent of $`S`.
 
 Mathlib lifts idempotents along a ring homomorphism whose kernel is nil
-(`exists_isIdempotentElem_eq_of_ker_isNilpotent`), which covers a quotient by a nilpotent ideal.
-The kernel `I • S` is not nil in general, for instance `p • ℤ_p[G]` in the group algebra of a
-finite group over `ℤ_p`, and completeness replaces nilpotence. For commutative `S` the statement
-also follows from Hensel's lemma (`TauCeti.HenselianRing.exists_isIdempotentElem_sub_mem`); the
-point here is that `S` may be noncommutative, such as a matrix algebra or the endomorphism ring
+({name}`exists_isIdempotentElem_eq_of_ker_isNilpotent`), which covers a quotient by a nilpotent
+ideal. The kernel $`I \cdot S` is not nil in general, for instance $`p \cdot \mathbb{Z}_p[G]` in the
+group algebra of a finite group over $`\mathbb{Z}_p`, and completeness replaces nilpotence. For
+commutative $`S` the statement also follows from Hensel's lemma
+({name (scope := "TauCeti.RingTheory.Henselian.Idempotent")}`TauCeti.HenselianRing.exists_isIdempotentElem_sub_mem`);
+the point here is that $`S` may be noncommutative, such as a matrix algebra or the endomorphism ring
 of a module.
 
-The proof is Newton's iteration for the polynomial `X ^ 2 - X`. If `a = x ^ 2 - x`, then
-`x' = x + a * (1 - 2 * x)` satisfies `x' ^ 2 - x' = a ^ 2 * (4 * a - 3)`, so the defect `a` is
-squared at each step while `x' - x` is a multiple of `a`. Starting from any lift of the
-idempotent, the iterates form an `I`-adic Cauchy sequence, and its limit is an idempotent lift.
-Every element involved is a polynomial in a single element of `S`, so noncommutativity of `S`
-plays no role. The polynomials have no constant term, so if `c * x₀ = x₀` and `x₀ * d = x₀` for
-given `c` and `d`, the iterates and their limit satisfy the same two equations. For idempotent `c`
-and `d` these equations say exactly that an element lies in the corner `cSd`, so the lift of an
-element of `cSd` can be chosen in `cSd`.
+The proof is Newton's iteration for the polynomial $`X^2 - X`. If $`a = x^2 - x`, then
+$`x' = x + a \cdot (1 - 2 \cdot x)` satisfies $`x'^2 - x' = a^2 \cdot (4 \cdot a - 3)`, so the
+defect $`a` is squared at each step while $`x' - x` is a multiple of $`a`. Starting from any lift of
+the idempotent, the iterates form an $`I`-adic Cauchy sequence, and its limit is an idempotent lift.
+Every element involved is a polynomial in a single element of $`S`, so noncommutativity of $`S`
+plays no role. The polynomials have no constant term, so if $`c \cdot x_0 = x_0` and
+$`x_0 \cdot d = x_0` for given $`c` and $`d`, the iterates and their limit satisfy the same two
+equations. For idempotent $`c` and $`d` these equations say exactly that an element lies in the
+corner $`cSd`, so the lift of an element of $`cSd` can be chosen in $`cSd`.
 
 ## Main results
 
-* `IsHausdorff.eq_zero_of_isIdempotentElem_of_mem`: an idempotent in `I • S` vanishes when `S` is
-  `I`-adically Hausdorff.
-* `IsHausdorff.eq_of_isIdempotentElem_of_sub_mem_radical`: for commutative `S`, two idempotents
-  congruent modulo the radical of `I S` are equal.
+* {forward}`IsHausdorff.eq_zero_of_isIdempotentElem_of_mem`: an idempotent in $`I \cdot S` vanishes
+  when $`S` is $`I`-adically Hausdorff.
+* {forward}`IsHausdorff.eq_of_isIdempotentElem_of_sub_mem_radical`: for commutative $`S`, two
+  idempotents congruent modulo the radical of $`I S` are equal.
 
-* `IsAdicComplete.exists_isIdempotentElem_sub_mem_of_mul_eq`: an element `x₀` idempotent modulo
-  `I • S` is congruent to an idempotent `e` of `S` such that `c * e = e` and `e * d = e` for given
-  `c` and `d` with `c * x₀ = x₀` and `x₀ * d = x₀`; for idempotent `c = d`, the lift of an element
-  of the corner ring `cSc` lies in `cSc`.
-* `IsAdicComplete.exists_isIdempotentElem_sub_mem`: an element idempotent modulo `I • S` is
-  congruent to an idempotent of `S`.
-* `IsAdicComplete.exists_isIdempotentElem_eq`: idempotents lift along a ring homomorphism
-  with kernel `I • S` out of an `I`-adically complete `R`-algebra `S`.
+* {forward}`IsAdicComplete.exists_isIdempotentElem_sub_mem_of_mul_eq`: an element $`x_0` idempotent
+  modulo $`I \cdot S` is congruent to an idempotent $`e` of $`S` such that $`c \cdot e = e` and
+  $`e \cdot d = e` for given $`c` and $`d` with $`c \cdot x_0 = x_0` and $`x_0 \cdot d = x_0`; for
+  idempotent $`c = d`, the lift of an element of the corner ring $`cSc` lies in $`cSc`.
+* {forward}`IsAdicComplete.exists_isIdempotentElem_sub_mem`: an element idempotent modulo
+  $`I \cdot S` is congruent to an idempotent of $`S`.
+* {forward}`IsAdicComplete.exists_isIdempotentElem_eq`: idempotents lift along a ring homomorphism
+  with kernel $`I \cdot S` out of an $`I`-adically complete $`R`-algebra $`S`.
 
 ## References
 
-* C. W. Curtis, I. Reiner, *Methods of Representation Theory, Vol. I*, §6.
-* T. Y. Lam, *A First Course in Noncommutative Rings*, §21.
+* C. W. Curtis, I. Reiner, _Methods of Representation Theory, Vol. I_, §6.
+* T. Y. Lam, _A First Course in Noncommutative Rings_, §21.
 -/
 
 public section
 
-/-- **An idempotent in `I • S` vanishes** when the algebra `S` is `I`-adically Hausdorff. -/
+/-- *An idempotent in $`I \cdot S` vanishes* when the algebra {lean}`S` is {lean}`I`-adically
+Hausdorff. -/
 theorem IsHausdorff.eq_zero_of_isIdempotentElem_of_mem {R S : Type*} [CommRing R] [Ring S]
     [Algebra R S] (I : Ideal R) [IsHausdorff I S] {e : S} (he : IsIdempotentElem e)
     (h : e ∈ I • (⊤ : Submodule R S)) : e = 0 := by
@@ -72,10 +77,12 @@ theorem IsHausdorff.eq_zero_of_isIdempotentElem_of_mem {R S : Type*} [CommRing R
   rw [← he.pow_succ_eq n, ← Ideal.mem_map_algebraMap_iff, Ideal.map_algebraMap_pow]
   exact Ideal.pow_mem_pow ((Ideal.mem_map_algebraMap_iff _).mpr h) _
 
-/-- **Idempotents congruent modulo the radical of `I S` are equal** when the commutative algebra
-`S` is `I`-adically Hausdorff. Equivalently, idempotents that agree modulo every prime ideal over
-`I S` are equal. Compare `IsIdempotentElem.eq_of_commute_of_sub_mem_jacobson`, which asks the
-difference to lie in the Jacobson radical instead; here only Hausdorffness is assumed. -/
+/-- *Idempotents congruent modulo the radical of $`I S` are equal* when the commutative algebra
+{lean}`S` is {lean}`I`-adically Hausdorff. Equivalently, idempotents that agree modulo every prime
+ideal over $`I S` are equal. Compare
+{name (scope := "TauCeti.RingTheory.Idempotents.Jacobson")}`IsIdempotentElem.eq_of_commute_of_sub_mem_jacobson`,
+which asks the difference to lie in the Jacobson radical instead; here only Hausdorffness is
+assumed. -/
 theorem IsHausdorff.eq_of_isIdempotentElem_of_sub_mem_radical {R S : Type*} [CommRing R]
     [CommRing S] [Algebra R S] (I : Ideal R) [IsHausdorff I S] {e e' : S}
     (he : IsIdempotentElem e) (he' : IsIdempotentElem e')
@@ -103,7 +110,7 @@ namespace IsAdicComplete
 variable {R S : Type*} [CommRing R] [Ring S] [Algebra R S] (I : Ideal R)
 
 variable {S : Type*} [NonAssocRing S] in
-/-- One step of Newton's iteration for `X ^ 2 - X`. -/
+/-- One step of Newton's iteration for $`X^2 - X`. -/
 private def newtonIdempotent (x : S) : S :=
   x + (x * x - x) * (1 - 2 * x)
 
@@ -112,39 +119,39 @@ private theorem newtonIdempotent_sub (x : S) :
     newtonIdempotent x - x = (x * x - x) * (1 - 2 * x) := by
   rw [newtonIdempotent, add_sub_cancel_left]
 
-/-- The defect `x ^ 2 - x` is squared by a Newton step. -/
+/-- The defect $`x^2 - x` is squared by a Newton step. -/
 private theorem newtonIdempotent_mul_self_sub (x : S) :
     newtonIdempotent x * newtonIdempotent x - newtonIdempotent x =
       (x * x - x) * ((x * x - x) * (4 * (x * x - x) - 3)) := by
   simp only [newtonIdempotent]
   noncomm_ring
 
-/-- A Newton step is `3x² - 2x³`, a polynomial without constant term, written with `x` on the
-left. -/
+/-- A Newton step is $`3x^2 - 2x^3`, a polynomial without constant term, written with {lean}`x` on
+the left. -/
 private theorem newtonIdempotent_eq_mul_left (x : S) :
     newtonIdempotent x = x * (x * (3 - 2 * x)) := by
   simp only [newtonIdempotent]
   noncomm_ring
 
-/-- A Newton step is `3x² - 2x³`, a polynomial without constant term, written with `x` on the
-right. -/
+/-- A Newton step is $`3x^2 - 2x^3`, a polynomial without constant term, written with {lean}`x` on
+the right. -/
 private theorem newtonIdempotent_eq_mul_right (x : S) :
     newtonIdempotent x = (3 - 2 * x) * x * x := by
   simp only [newtonIdempotent]
   noncomm_ring
 
-/-- If `c * x = x`, a Newton step from `x` satisfies the same equation. -/
+/-- If $`c \cdot x = x`, a Newton step from {lean}`x` satisfies the same equation. -/
 private theorem mul_newtonIdempotent {c x : S} (hc : c * x = x) :
     c * newtonIdempotent x = newtonIdempotent x := by
   rw [newtonIdempotent_eq_mul_left, ← mul_assoc, hc]
 
-/-- If `x * d = x`, a Newton step from `x` satisfies the same equation. -/
+/-- If $`x \cdot d = x`, a Newton step from {lean}`x` satisfies the same equation. -/
 private theorem newtonIdempotent_mul {d x : S} (hd : x * d = x) :
     newtonIdempotent x * d = newtonIdempotent x := by
   rw [newtonIdempotent_eq_mul_right, mul_assoc, hd]
 
-/-- The `n`-th Newton iterate of an element idempotent modulo `I • S` has defect in
-`I ^ (n + 1) • S`. -/
+/-- The {lean}`n`-th Newton iterate of an element idempotent modulo $`I \cdot S` has defect in
+$`I^{n + 1} \cdot S`. -/
 private theorem iterate_newtonIdempotent_defect_mem {x₀ : S}
     (hx₀ : x₀ * x₀ - x₀ ∈ I • (⊤ : Submodule R S)) (n : ℕ) :
     newtonIdempotent^[n] x₀ * newtonIdempotent^[n] x₀ - newtonIdempotent^[n] x₀ ∈
@@ -158,10 +165,11 @@ private theorem iterate_newtonIdempotent_defect_mem {x₀ : S}
     rw [pow_add, Ideal.map_algebraMap_mul]
     exact Ideal.mul_mem_mul ih (Ideal.mul_mem_right _ _ ih)
 
-/-- An element of an `I`-adically complete, possibly noncommutative `R`-algebra that is
-idempotent modulo `I • S` is congruent modulo `I • S` to an idempotent `e`, which for given `c`
-and `d` with `c * x₀ = x₀` and `x₀ * d = x₀` satisfies `c * e = e` and `e * d = e`. For an
-idempotent `c = d` these equations say that `x₀` and `e` lie in the corner ring `cSc`. -/
+/-- An element of an {lean}`I`-adically complete, possibly noncommutative {lean}`R`-algebra that is
+idempotent modulo $`I \cdot S` is congruent modulo $`I \cdot S` to an idempotent $`e`, which for
+given {lean}`c` and {lean}`d` with $`c \cdot x_0 = x_0` and $`x_0 \cdot d = x_0` satisfies
+$`c \cdot e = e` and $`e \cdot d = e`. For an idempotent $`c = d` these equations say that
+{lean}`x₀` and $`e` lie in the corner ring $`cSc`. -/
 theorem exists_isIdempotentElem_sub_mem_of_mul_eq [IsAdicComplete I S] {x₀ c d : S}
     (hx₀ : x₀ * x₀ - x₀ ∈ I • (⊤ : Submodule R S)) (hc : c * x₀ = x₀) (hd : x₀ * d = x₀) :
     ∃ e : S, IsIdempotentElem e ∧ e - x₀ ∈ I • (⊤ : Submodule R S) ∧ c * e = e ∧ e * d = e := by
@@ -214,21 +222,22 @@ theorem exists_isIdempotentElem_sub_mem_of_mul_eq [IsAdicComplete I S] {x₀ c d
     simpa only [LinearMap.mulRight_apply] using IsHausdorff.map_eq_of_forall_sub_mem I
       (LinearMap.mulRight R d) (fun n ↦ by simpa only [LinearMap.mulRight_apply] using hxd n) hLx
 
-/-- An element of an `I`-adically complete, possibly noncommutative `R`-algebra that is
-idempotent modulo `I • S` is congruent modulo `I • S` to an idempotent. -/
+/-- An element of an {lean}`I`-adically complete, possibly noncommutative {lean}`R`-algebra that is
+idempotent modulo $`I \cdot S` is congruent modulo $`I \cdot S` to an idempotent. -/
 theorem exists_isIdempotentElem_sub_mem [IsAdicComplete I S] {x₀ : S}
     (hx₀ : x₀ * x₀ - x₀ ∈ I • (⊤ : Submodule R S)) :
     ∃ e : S, IsIdempotentElem e ∧ e - x₀ ∈ I • (⊤ : Submodule R S) :=
   (exists_isIdempotentElem_sub_mem_of_mul_eq I hx₀ (one_mul x₀) (mul_one x₀)).imp
     fun _ h ↦ ⟨h.1, h.2.1⟩
 
-/-- **Idempotents lift modulo `I • S` in an `I`-adically complete algebra.** Let `S` be an
-`R`-algebra, possibly noncommutative, which is `I`-adically complete as an `R`-module, and let
-`f : S →+* T` be a ring homomorphism whose kernel is `I • S`. Every idempotent of `T` in the range
-of `f` is the image of an idempotent of `S`. The target `T` need not be associative.
+/-- *Idempotents lift modulo $`I \cdot S` in an {lean}`I`-adically complete algebra.* Let {lean}`S`
+be an {lean}`R`-algebra, possibly noncommutative, which is {lean}`I`-adically complete as an
+{lean}`R`-module, and let {lean}`f : S →+* T` be a ring homomorphism whose kernel is $`I \cdot S`.
+Every idempotent of {lean}`T` in the range of {lean}`f` is the image of an idempotent of {lean}`S`.
+The target {lean}`T` need not be associative.
 
-This is the complete analogue of `exists_isIdempotentElem_eq_of_ker_isNilpotent`, which asks the
-kernel to be nil instead. -/
+This is the complete analogue of {name}`exists_isIdempotentElem_eq_of_ker_isNilpotent`, which asks
+the kernel to be nil instead. -/
 theorem exists_isIdempotentElem_eq [IsAdicComplete I S] {T : Type*} [NonAssocRing T]
     (f : S →+* T) (hf : ∀ x, f x = 0 ↔ x ∈ I • (⊤ : Submodule R S)) {e : T} (he : e ∈ f.range)
     (he' : IsIdempotentElem e) : ∃ e' : S, IsIdempotentElem e' ∧ f e' = e := by

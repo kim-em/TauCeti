@@ -8,29 +8,33 @@ module
 public import TauCeti.RepresentationTheory.Tensor.Induction.Resolution
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Resolution.Cochain
 import Mathlib.RingTheory.Ideal.Int
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diagonal classes of homogeneous cocycles
 
-Let `U` be a compact open subgroup of finite index `l` in a topological group `G`, and let `A` be a
-smooth discrete `U`-representation over `ℤ` of characteristic two. A homogeneous cocycle `z` of `U`
-with values in `A`, included into the total coinduced resolution by
-`TopRep.cochainToGradedResolution`, has a diagonal tensor `z ⊗ ⋯ ⊗ z` whose class lies in
-`H^{l n}(G, Ind⊗ A)` (`TauCeti.smoothTensorInducedDiagonalClass`). This file shows that this class
-depends only on the cohomology class of `z`, and that the zero cochain has class zero. These are the
-facts shared by the Evens norms built from the diagonal class.
+Let $`U` be a compact open subgroup of finite index $`l` in a topological group $`G`, and let $`A`
+be a smooth discrete $`U`-representation over $`\mathbb{Z}` of characteristic two. A homogeneous
+cocycle $`z` of $`U` with values in $`A`, included into the total coinduced resolution by
+{name}`TopRep.cochainToGradedResolution`, has a diagonal tensor $`z \otimes \cdots \otimes z` whose
+class lies in $`H^{l n}(G, \operatorname{Ind}\otimes A)`
+({name}`TauCeti.smoothTensorInducedDiagonalClass`). This file shows that this class depends only on
+the cohomology class of $`z`, and that the zero cochain has class zero. These are the facts shared
+by the Evens norms built from the diagonal class.
 
 ## Main results
 
-* `TauCeti.smoothTensorInducedDiagonalClass_eq_of_cochainClass_eq`: homogeneous cocycles with the
-  same class in `Hⁿ(U, A)` have the same diagonal class.
-* `TauCeti.smoothTensorInducedDiagonalClass_cochainToGradedResolution_zero`: the diagonal class of
-  the zero cochain is zero, in every degree.
+* {forward}`TauCeti.smoothTensorInducedDiagonalClass_eq_of_cochainClass_eq`: homogeneous cocycles
+  with the same class in $`H^n(U, A)` have the same diagonal class.
+* {forward}`TauCeti.smoothTensorInducedDiagonalClass_cochainToGradedResolution_zero`: the diagonal
+  class of the zero cochain is zero, in every degree.
 
 ## References
 
-* L. Evens, *A generalization of the transfer map in the cohomology of groups*,
-  Trans. Amer. Math. Soc. **108** (1963), Sections 2–5.
+* L. Evens, _A generalization of the transfer map in the cohomology of groups_,
+  Trans. Amer. Math. Soc. *108* (1963), Sections 2–5.
 -/
 
 public section
@@ -46,9 +50,9 @@ variable {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [CompactSpace U] [Fintype (G ⧸ U)] (A : SmoothDiscreteTopRep.{0, u, u} ℤ U)
   (hA : ∀ a : A.obj.V, a + a = 0)
 
-/-- **The diagonal class of a homogeneous cocycle depends only on its class.** For coefficients
-`A` of characteristic two, homogeneous cocycles with the same class in `Hⁿ(U, A)` have diagonal
-tensors with the same class in `H^{l n}(G, Ind⊗ A)`. -/
+/-- *The diagonal class of a homogeneous cocycle depends only on its class.* For coefficients
+{lean}`A` of characteristic two, homogeneous cocycles with the same class in $`H^n(U, A)` have
+diagonal tensors with the same class in $`H^{l n}(G, \operatorname{Ind}\otimes A)`. -/
 theorem smoothTensorInducedDiagonalClass_eq_of_cochainClass_eq {n : ℕ}
     (z z' : (TopRep.homogeneousCochains A.obj).X n)
     (hz : ((TopRep.homogeneousCochains A.obj).d n (n + 1)).hom z = 0)
@@ -83,9 +87,10 @@ theorem smoothTensorInducedDiagonalClass_eq_of_cochainClass_eq {n : ℕ}
       (A.obj.cochainToGradedResolution_mem n y) (A.obj.cochainToGradedResolution_invariant n y)
     rw [← map_sub, hy, TopRep.gradedResolutionDifferential_cochainToGradedResolution]
 
-/-- **The diagonal class of the zero cochain is zero**, in every degree, including degree zero:
-for coefficients `A` of characteristic two, the diagonal tensor `0 ⊗ ⋯ ⊗ 0` of the zero
-homogeneous `n`-cochain has class zero in `H^{l n}(G, Ind⊗ A)`. -/
+/-- *The diagonal class of the zero cochain is zero*, in every degree, including degree zero: for
+coefficients {lean}`A` of characteristic two, the diagonal tensor $`0 \otimes \cdots \otimes 0` of
+the zero homogeneous {lean}`n`-cochain has class zero in $`H^{l n}(G, \operatorname{Ind}\otimes A)`.
+-/
 theorem smoothTensorInducedDiagonalClass_cochainToGradedResolution_zero (n : ℕ) :
     smoothTensorInducedDiagonalClass.{0, u, u} U hU t A hA
         (A.obj.cochainToGradedResolution n 0)

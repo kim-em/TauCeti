@@ -9,17 +9,21 @@ public import Mathlib.RingTheory.Henselian
 public import TauCeti.RingTheory.AdjoinRoot.StandardTameCover.Basic
 import TauCeti.RingTheory.Henselian.Integral
 
+set_option doc.verso true
+
 /-!
 # Strictly henselian root covers
 
-If `A` is local, `f` belongs to its maximal ideal and `e > 0`, the root cover
-`A[x]/(x^e - f)` is local and has the same residue field as `A`. If `A` is henselian,
+If $`A` is local, $`f` belongs to its maximal ideal and $`e > 0`, the root cover
+$`A[x]/(x^e - f)` is local and has the same residue field as $`A`. If $`A` is henselian,
 so is the cover. In particular, extracting a root of a local equation of a divisor over a
 strictly henselian base again gives a strictly henselian ring. Finite étale algebras over
 that ring therefore split into products of copies of it.
 
-No invertibility of `e`, regularity or Noetherianity is needed here. To use the residue-field
-statements, install `standardTameCover_isLocalRing` as a local instance first.
+No invertibility of $`e`, regularity or Noetherianity is needed here. To use the residue-field
+statements, install
+{name (full := TauCeti.standardTameCover_isLocalRing)}`standardTameCover_isLocalRing` as a local
+instance first.
 
 ## References
 
@@ -36,7 +40,7 @@ namespace TauCeti
 variable {A : Type*} [CommRing A] {f : A} {e : ℕ}
 
 /-- A positive-degree root cover along the maximal ideal of a henselian local ring is
-henselian local. Combined with `standardTameCover_isSepClosed_residueField`, this shows that
+henselian local. Combined with {name}`standardTameCover_isSepClosed_residueField`, this shows that
 root extraction preserves strict henselianity. -/
 theorem standardTameCover_henselianLocalRing [HenselianLocalRing A]
     (hf : f ∈ maximalIdeal A) (he : e ≠ 0) :

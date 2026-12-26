@@ -7,22 +7,26 @@ module
 
 public import TauCeti.RepresentationTheory.Symmetric.InductionProduct
 public import TauCeti.RepresentationTheory.Symmetric.Stable.FrobeniusCharacteristic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Induction and the stable Frobenius characteristic
 
 The stable Frobenius characteristic takes induction from the consecutive block subgroup
-`Sₙ × Sₘ ≤ S_(n+m)` to multiplication of symmetric functions. The degreewise statement uses
-`stableSymmetricMul`; its image in the direct sum ring `SymmetricFunction ℂ` is ordinary
-multiplication. Thus induction products can be computed using identities of symmetric functions,
-without choosing an alphabet large enough for each intermediate degree.
+$`S_n \times S_m \le S_{n+m}` to multiplication of symmetric functions. The degreewise statement
+uses {forward_lean (ns := TauCeti)}`stableSymmetricMul`; its image in the direct sum ring
+{forward_lean (ns := TauCeti)}`SymmetricFunction ℂ` is ordinary multiplication. Thus induction
+products can be computed using identities of symmetric functions, without choosing an alphabet large
+enough for each intermediate degree.
 
-The proof projects to `n + m` variables and uses the finite-variable multiplicativity theorem
-`TauCeti.frobeniusCharacteristic_inductionProduct`.
+The proof projects to $`n + m` variables and uses the finite-variable multiplicativity theorem
+{name}`TauCeti.frobeniusCharacteristic_inductionProduct`.
 
 ## References
 
-* [I. G. Macdonald, *Symmetric Functions and Hall Polynomials*][macdonald1995], Chapter I,
+* {cite "macdonald1995"}[I. G. Macdonald, _Symmetric Functions and Hall Polynomials_], Chapter I,
   Section 7, (7.3)–(7.4).
 -/
 

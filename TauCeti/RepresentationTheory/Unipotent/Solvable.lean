@@ -11,6 +11,9 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperUnitriangular
 import Mathlib.RingTheory.Nilpotent.Lemmas
 import TauCeti.LinearAlgebra.ExtensionBasis
 import TauCeti.RepresentationTheory.Unipotent.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nilpotence and solvability of faithful unipotent representations
@@ -22,22 +25,22 @@ faithful representation of this kind embeds in an upper-unitriangular matrix gro
 nilpotent, hence solvable.
 
 The block-triangularity of the matrix of an endomorphism in a basis adapted to an invariant
-submodule is `TauCeti.toMatrixAlgEquiv_extensionBasis_isUpperUnitriangular`, in
-`TauCeti.LinearAlgebra.ExtensionBasis`.
+submodule is {name}`TauCeti.toMatrixAlgEquiv_extensionBasis_isUpperUnitriangular`, in
+{module}`TauCeti.LinearAlgebra.ExtensionBasis`.
 
 ## Main declarations
 
-* `Representation.exists_basis_isUpperUnitriangular_of_isUnipotent`: simultaneous
+* {forward}`Representation.exists_basis_isUpperUnitriangular_of_isUnipotent`: simultaneous
   upper-unitriangularization of a unipotent monoid representation.
-* `Representation.isNilpotent_of_injective_of_isUnipotent`: a group with a faithful
+* {forward}`Representation.isNilpotent_of_injective_of_isUnipotent`: a group with a faithful
   finite-dimensional unipotent representation is nilpotent.
-* `Representation.isSolvable_of_injective_of_isUnipotent`: a group with a faithful
+* {forward}`Representation.isSolvable_of_injective_of_isUnipotent`: a group with a faithful
   finite-dimensional unipotent representation is solvable.
 
 ## References
 
-* A. Borel, *Linear Algebraic Groups*, Proposition 4.8.
-* T. A. Springer, *Linear Algebraic Groups*, Section 2.4.
+* A. Borel, _Linear Algebraic Groups_, Proposition 4.8.
+* T. A. Springer, _Linear Algebraic Groups_, Section 2.4.
 -/
 
 public section

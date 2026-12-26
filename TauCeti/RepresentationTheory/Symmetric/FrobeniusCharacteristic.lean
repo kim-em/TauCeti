@@ -9,68 +9,75 @@ public import TauCeti.RepresentationTheory.Symmetric.PermutationModule.PowerSum
 public import TauCeti.RepresentationTheory.Symmetric.PermutationModule.YoungRule
 public import TauCeti.RepresentationTheory.Symmetric.Specht.Basis
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.HallInner
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The finite-variable Frobenius characteristic and Frobenius's formula
 
-For a finite alphabet `σ` of at least `n` letters, the complex class functions of `Sₙ` and the
-symmetric homogeneous polynomials of degree `n` in the variables `σ` have bases indexed by the
-partitions of `n`. The first basis consists of the characters of the complex Specht modules; the
-second consists of the Schur polynomials. The Frobenius characteristic is the linear equivalence
+For a finite alphabet $`\sigma` of at least $`n` letters, the complex class functions of $`S_n` and
+the symmetric homogeneous polynomials of degree $`n` in the variables $`\sigma` have bases indexed
+by the partitions of $`n`. The first basis consists of the characters of the complex Specht modules;
+the second consists of the Schur polynomials. The Frobenius characteristic is the linear equivalence
 taking one basis to the other.
 
-Its classical description is the **cycle-type formula**: the Frobenius characteristic of a class
-function `f` is the average of the power-sum products over the cycle types,
+Its classical description is the *cycle-type formula*: the Frobenius characteristic of a class
+function $`f` is the average of the power-sum products over the cycle types,
 
-`ch(f) = (1 / n!) · ∑_{π ∈ Sₙ} f(π) · p_{ρ(π)}`.
+$`ch(f) = (1 / n!) \cdot \sum_{\pi \in S_n} f(\pi) \cdot p_{\rho(\pi)}`.
 
-That formula rests on **Frobenius's formula**, which expands the power-sum products in the Schur
-polynomials with the character table of `Sₙ` as the matrix of coefficients,
+That formula rests on *Frobenius's formula*, which expands the power-sum products in the Schur
+polynomials with the character table of $`S_n` as the matrix of coefficients,
 
-`p_ρ = ∑_{λ ⊢ n} χ^λ(ρ) · s_λ`,
+$`p_{\rho} = \sum_{\lambda \vdash n} \chi^{\lambda}(\rho) \cdot s_{\lambda}`,
 
-and on its inverse `∑_{π ∈ Sₙ} χ^μ(π) · p_{ρ(π)} = n! · s_μ`. Both are proved here, in any finite
-alphabet and over any commutative ring, through the monomial symmetric polynomials `m_ν`. The
-power sums expand as `p_ρ = ∑_ν ψ^ν(ρ) m_ν` with the permutation characters `ψ^ν` as coefficients
-(`TauCeti.psumPart_eq_sum_character_smul_msymm`), and the Schur polynomials as
-`s_λ = ∑_ν K_{λν} m_ν` with the Kostka numbers (`TauCeti.schurPoly_eq_sum_kostkaNumber_smul_msymm`).
-Young's rule `ψ^ν = ∑_λ K_{λν} χ^λ`
-(`TauCeti.char_permutationModule_eq_sum_kostkaNumber_mul_spechtChar`) converts the first expansion
-into the second, which is Frobenius's formula; its character-pairing form
-`∑_π χ^μ(π) ψ^ν(π) = n! K_{μν}` (`TauCeti.sum_spechtChar_mul_char_permutationModule`) gives the
-inverse directly.
+and on its inverse $`\sum_{\pi \in S_n} \chi^{\mu}(\pi) \cdot p_{\rho(\pi)} = n! \cdot s_{\mu}`.
+Both are proved here, in any finite alphabet and over any commutative ring, through the monomial
+symmetric polynomials $`m_{\nu}`. The power sums expand as
+$`p_{\rho} = \sum_{\nu} \psi^{\nu}(\rho) m_{\nu}` with the permutation characters $`\psi^{\nu}` as
+coefficients ({name}`TauCeti.psumPart_eq_sum_character_smul_msymm`), and the Schur polynomials as
+$`s_{\lambda} = \sum_{\nu} K_{\lambda\nu} m_{\nu}` with the Kostka numbers
+({name}`TauCeti.schurPoly_eq_sum_kostkaNumber_smul_msymm`). Young's rule
+$`\psi^{\nu} = \sum_{\lambda} K_{\lambda\nu} \chi^{\lambda}`
+({name}`TauCeti.char_permutationModule_eq_sum_kostkaNumber_mul_spechtChar`) converts the first
+expansion into the second, which is Frobenius's formula; its character-pairing form
+$`\sum_{\pi} \chi^{\mu}(\pi) \psi^{\nu}(\pi) = n! K_{\mu\nu}`
+({name}`TauCeti.sum_spechtChar_mul_char_permutationModule`) gives the inverse directly.
 
 ## Main definitions
 
-* `TauCeti.frobeniusCharacteristic`: the basis-preserving linear equivalence to symmetric
+* {forward}`TauCeti.frobeniusCharacteristic`: the basis-preserving linear equivalence to symmetric
   homogeneous polynomials.
 
 ## Main results
 
-* `TauCeti.frobeniusCharacteristic_spechtCharacter`: the image of the character of `S^μ` is
-  the Schur polynomial `s_μ`.
-* `TauCeti.schurPolyBasis_repr_frobeniusCharacteristic`: each Schur coordinate is the pairing
-  with the corresponding Specht character.
-* `TauCeti.psumPart_eq_sum_spechtCharValue_smul_schurPoly`: **Frobenius's formula**
-  `p_ρ = ∑_λ χ^λ(ρ) s_λ`.
-* `TauCeti.sum_spechtChar_smul_psumPart`: **its inverse**, `∑_π χ^μ(π) p_{ρ(π)} = n! s_μ`.
-* `TauCeti.sum_characterPairing_smul_schurPoly`: the cycle-type formula in every alphabet,
-  `∑_μ ⟨χ^μ, f⟩ s_μ = (1 / n!) ∑_π f(π) p_{ρ(π)}`.
-* `TauCeti.frobeniusCharacteristic_eq_sum_psumPart`: **the cycle-type formula** for the
+* {forward}`TauCeti.frobeniusCharacteristic_spechtCharacter`: the image of the character of
+  $`S^{\mu}` is the Schur polynomial $`s_{\mu}`.
+* {forward}`TauCeti.schurPolyBasis_repr_frobeniusCharacteristic`: each Schur coordinate is the
+  pairing with the corresponding Specht character.
+* {forward}`TauCeti.psumPart_eq_sum_spechtCharValue_smul_schurPoly`: *Frobenius's formula*
+  $`p_{\rho} = \sum_{\lambda} \chi^{\lambda}(\rho) s_{\lambda}`.
+* {forward}`TauCeti.sum_spechtChar_smul_psumPart`: *its inverse*,
+  $`\sum_{\pi} \chi^{\mu}(\pi) p_{\rho(\pi)} = n! s_{\mu}`.
+* {forward}`TauCeti.sum_characterPairing_smul_schurPoly`: the cycle-type formula in every alphabet,
+  $`\sum_{\mu} \langle\chi^{\mu}, f\rangle s_{\mu} = (1 / n!) \sum_{\pi} f(\pi) p_{\rho(\pi)}`.
+* {forward}`TauCeti.frobeniusCharacteristic_eq_sum_psumPart`: *the cycle-type formula* for the
   Frobenius characteristic.
-* `TauCeti.hallInner_psumPart_schurPolyBasis`: for the Hall inner product `TauCeti.hallInner`,
-  `⟨p_ρ, s_μ⟩ = χ^μ(ρ)`.
-* `TauCeti.hallInner_psumPart`: **the power sums are orthogonal**, `⟨p_ρ, p_ρ'⟩ = z_ρ δ_{ρρ'}`.
-* `TauCeti.hallInner_frobeniusCharacteristic`: **the Frobenius characteristic is an isometry**
-  from the character pairing to the Hall inner product.
+* {forward}`TauCeti.hallInner_psumPart_schurPolyBasis`: for the Hall inner product
+  {name}`TauCeti.hallInner`, $`\langle p_{\rho}, s_{\mu}\rangle = \chi^{\mu}(\rho)`.
+* {forward}`TauCeti.hallInner_psumPart`: *the power sums are orthogonal*,
+  $`\langle p_{\rho}, p_{\rho'}\rangle = z_{\rho} \delta_{\rho\rho'}`.
+* {forward}`TauCeti.hallInner_frobeniusCharacteristic`: *the Frobenius characteristic is an
+  isometry* from the character pairing to the Hall inner product.
 
 ## References
 
-* I. G. Macdonald, *Symmetric Functions and Hall Polynomials*, 2nd ed., Chapter I, Section 7,
-  where the power sums are expanded in the Schur functions with the characters of `Sₙ` as
+* I. G. Macdonald, _Symmetric Functions and Hall Polynomials_, 2nd ed., Chapter I, Section 7,
+  where the power sums are expanded in the Schur functions with the characters of $`S_n` as
   coefficients and the characteristic map is shown to be an isometry; and Section 4 for the
   orthogonality of the power sums.
-* W. Fulton and J. Harris, *Representation Theory: A First Course* (1991), Lecture 4, §4.1
+* W. Fulton and J. Harris, _Representation Theory: A First Course_ (1991), Lecture 4, §4.1
   (Frobenius's formula) and Appendix A.
 -/
 
@@ -84,9 +91,9 @@ section Characteristic
 
 variable (σ)
 
-/-- The finite-variable Frobenius characteristic, for an alphabet `σ` of at least `n` letters, is
-the linear equivalence sending the character of each complex Specht module to the Schur polynomial
-of the same shape. -/
+/-- The finite-variable Frobenius characteristic, for an alphabet {lean}`σ` of at least {lean}`n`
+letters, is the linear equivalence sending the character of each complex Specht module to the Schur
+polynomial of the same shape. -/
 noncomputable def frobeniusCharacteristic (n : ℕ) (h : n ≤ Fintype.card σ) :
     ClassFunction ℂ (Equiv.Perm (Fin n)) ≃ₗ[ℂ] symmetricHomogeneousSubmodule σ ℂ n :=
   (spechtCharacterBasis n).equiv (schurPolyBasis σ ℂ n) (partitionEquivSchurIndex σ n h)
@@ -146,10 +153,11 @@ open Equiv MvPolynomial
 
 variable (R : Type*) [CommRing R]
 
-/-- **Frobenius's formula**: the power-sum product of a partition `ρ` of `n` expands in the Schur
-polynomials as `p_ρ = ∑_{λ ⊢ n} χ^λ(ρ) s_λ`, the coefficients being the column of `ρ` in the
-character table of `Sₙ`. This holds in every finite alphabet and over every commutative ring; the
-Schur polynomials of the partitions with more parts than the alphabet has letters vanish. -/
+/-- *Frobenius's formula*: the power-sum product of a partition {lean}`ρ` of {lean}`n` expands in
+the Schur polynomials as $`p_{\rho} = \sum_{\lambda \vdash n} \chi^{\lambda}(\rho) s_{\lambda}`, the
+coefficients being the column of {lean}`ρ` in the character table of $`S_n`. This holds in every
+finite alphabet and over every commutative ring; the Schur polynomials of the partitions with more
+parts than the alphabet has letters vanish. -/
 theorem psumPart_eq_sum_spechtCharValue_smul_schurPoly (ρ : n.Partition) :
     psumPart σ R ρ = ∑ l : n.Partition, spechtCharValue l ρ • schurPoly σ R l := by
   obtain ⟨π, hπ⟩ := (partitionEquivConjClasses n ρ).exists_rep
@@ -165,9 +173,10 @@ theorem psumPart_eq_sum_spechtCharValue_smul_schurPoly (ρ : n.Partition) :
   rw [Finset.sum_comm]
   simp only [mul_comm]
 
-/-- **The inverse of Frobenius's formula**: weighting the power-sum products over the cycle types by
-a Specht character recovers the Schur polynomial, `∑_{π ∈ Sₙ} χ^μ(π) p_{ρ(π)} = n! s_μ`. Over a
-`ℚ`-algebra this says that `(1 / n!) ∑_π χ^μ(π) p_{ρ(π)}` is `s_μ`. -/
+/-- *The inverse of Frobenius's formula*: weighting the power-sum products over the cycle types by a
+Specht character recovers the Schur polynomial,
+$`\sum_{\pi \in S_n} \chi^{\mu}(\pi) p_{\rho(\pi)} = n! s_{\mu}`. Over a $`\mathbb{Q}`-algebra this
+says that $`(1 / n!) \sum_{\pi} \chi^{\mu}(\pi) p_{\rho(\pi)}` is $`s_{\mu}`. -/
 theorem sum_spechtChar_smul_psumPart (μ : n.Partition) :
     ∑ π : Perm (Fin n), spechtChar μ π • psumPart σ R π.partition =
       n.factorial • schurPoly σ R μ := by
@@ -193,10 +202,11 @@ open Equiv MvPolynomial
 
 variable (σ)
 
-/-- **The cycle-type formula in every alphabet**: weighting the Schur polynomials by the character
-pairings of a class function `f` of `Sₙ` gives `(1 / n!) ∑_{π ∈ Sₙ} f(π) p_{ρ(π)}`. There is no
-condition on the number of letters; when there are at least `n`, the left side is the Frobenius
-characteristic of `f` (`TauCeti.frobeniusCharacteristic_eq_sum_psumPart`). -/
+/-- *The cycle-type formula in every alphabet*: weighting the Schur polynomials by the character
+pairings of a class function {lean}`f` of $`S_n` gives
+$`(1 / n!) \sum_{\pi \in S_n} f(\pi) p_{\rho(\pi)}`. There is no condition on the number of letters;
+when there are at least {lean}`n`, the left side is the Frobenius characteristic of {lean}`f`
+({forward}`TauCeti.frobeniusCharacteristic_eq_sum_psumPart`). -/
 theorem sum_characterPairing_smul_schurPoly (f : ClassFunction ℂ (Perm (Fin n))) :
     ∑ μ : n.Partition,
         ClassFunction.characterPairing (ClassFunction.ofCharacter (spechtModuleℂ μ).ρ) f •
@@ -220,9 +230,9 @@ theorem sum_characterPairing_smul_schurPoly (f : ClassFunction ℂ (Perm (Fin n)
     spechtCharacterBasis_repr, L, LinearMap.smul_apply, LinearMap.comp_apply,
     Submodule.subtype_apply, Fintype.linearCombination_apply] using congr($hL f)
 
-/-- **The cycle-type formula for the Frobenius characteristic**: the Frobenius characteristic of a
-class function `f` of `Sₙ` is `(1 / n!) ∑_{π ∈ Sₙ} f(π) p_{ρ(π)}`, the average of the power-sum
-products over the cycle types weighted by `f`. -/
+/-- *The cycle-type formula for the Frobenius characteristic*: the Frobenius characteristic of a
+class function {lean}`f` of $`S_n` is $`(1 / n!) \sum_{\pi \in S_n} f(\pi) p_{\rho(\pi)}`, the
+average of the power-sum products over the cycle types weighted by {lean}`f`. -/
 theorem frobeniusCharacteristic_eq_sum_psumPart (h : n ≤ Fintype.card σ)
     (f : ClassFunction ℂ (Perm (Fin n))) :
     ((frobeniusCharacteristic σ n h f : symmetricHomogeneousSubmodule σ ℂ n) :
@@ -241,10 +251,12 @@ open Equiv MvPolynomial
 
 variable {R : Type*} [CommRing R]
 
-/-- **A power sum pairs with a Schur polynomial to a character value**: `⟨p_ρ, s_μ⟩ = χ^μ(ρ)` for
-the Hall inner product, over every commutative ring.  This is Frobenius's formula
-`p_ρ = ∑_λ χ^λ(ρ) s_λ` read in the Schur basis.  It is not a `simp` lemma:
-`TauCeti.hallInner_schurPolyBasis_right` already reduces the left side to a Schur coordinate. -/
+/-- *A power sum pairs with a Schur polynomial to a character value*:
+$`\langle p_{\rho}, s_{\mu}\rangle = \chi^{\mu}(\rho)` for the Hall inner product, over every
+commutative ring. This is Frobenius's formula
+$`p_{\rho} = \sum_{\lambda} \chi^{\lambda}(\rho) s_{\lambda}` read in the Schur basis. It is not a
+{tactic}`simp` lemma: {name}`TauCeti.hallInner_schurPolyBasis_right` already reduces the left side
+to a Schur coordinate. -/
 theorem hallInner_psumPart_schurPolyBasis (ρ : n.Partition)
     (μ : {ν : n.Partition // ν.parts.card ≤ Fintype.card σ}) :
     hallInner σ R n ⟨psumPart σ R ρ, psumPart_mem_symmetricHomogeneousSubmodule R ρ⟩
@@ -254,12 +266,14 @@ theorem hallInner_psumPart_schurPolyBasis (ρ : n.Partition)
   simp only [Int.cast_smul_eq_zsmul]
   exact psumPart_eq_sum_spechtCharValue_smul_schurPoly R ρ
 
-/-- **The power sums are orthogonal for the Hall inner product**: in an alphabet of at least `n`
-letters, `⟨p_ρ, p_ρ'⟩ = z_ρ δ_{ρρ'}`, where `z_ρ = ∏ᵢ i^{mᵢ} mᵢ!` is the order of the centralizer
-of a permutation of cycle type `ρ` (`TauCeti.zPart`).  This holds over every commutative ring: by
-`TauCeti.hallInner_psumPart_schurPolyBasis` it is the column orthogonality of the character table
-of `Sₙ`.  With fewer letters the formula can fail: the family of the power sums of all partitions
-of `n` is then larger than the Schur basis, so it is linearly dependent over a nontrivial ring. -/
+/-- *The power sums are orthogonal for the Hall inner product*: in an alphabet of at least {lean}`n`
+letters, $`\langle p_{\rho}, p_{\rho'}\rangle = z_{\rho} \delta_{\rho\rho'}`, where
+$`z_{\rho} = \prod_{i} i^{m_i} m_i!` is the order of the centralizer of a permutation of cycle type
+{lean}`ρ` ({name}`TauCeti.zPart`). This holds over every commutative ring: by
+{name}`TauCeti.hallInner_psumPart_schurPolyBasis` it is the column orthogonality of the character
+table of $`S_n`. With fewer letters the formula can fail: the family of the power sums of all
+partitions of {lean}`n` is then larger than the Schur basis, so it is linearly dependent over a
+nontrivial ring. -/
 @[simp]
 theorem hallInner_psumPart (h : n ≤ Fintype.card σ) (ρ ρ' : n.Partition) :
     hallInner σ R n ⟨psumPart σ R ρ, psumPart_mem_symmetricHomogeneousSubmodule R ρ⟩
@@ -275,10 +289,10 @@ theorem hallInner_psumPart (h : n ≤ Fintype.card σ) (ρ ρ' : n.Partition) :
   push_cast [symmetricCharacterTable_apply] at hc
   exact hc
 
-/-- **The Frobenius characteristic is an isometry**: it carries the character pairing
-`⟨f, g⟩ = (1 / n!) ∑_π f(π) g(π⁻¹)` of class functions of `Sₙ` to the Hall inner product of
-symmetric polynomials.  Both forms make the bases matched by the Frobenius characteristic
-orthonormal: the characters of the Specht modules and the Schur polynomials. -/
+/-- *The Frobenius characteristic is an isometry*: it carries the character pairing
+$`\langle f, g\rangle = (1 / n!) \sum_{\pi} f(\pi) g(\pi^{-1})` of class functions of $`S_n` to the
+Hall inner product of symmetric polynomials. Both forms make the bases matched by the Frobenius
+characteristic orthonormal: the characters of the Specht modules and the Schur polynomials. -/
 @[simp]
 theorem hallInner_frobeniusCharacteristic (h : n ≤ Fintype.card σ)
     (f g : ClassFunction ℂ (Perm (Fin n))) :

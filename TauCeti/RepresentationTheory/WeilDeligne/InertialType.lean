@@ -10,43 +10,54 @@ public import TauCeti.RepresentationTheory.WeilDeligne.Operations
 public import TauCeti.RepresentationTheory.WeilDeligne.Restriction
 public import TauCeti.RepresentationTheory.WeilDeligne.Special
 public import TauCeti.RepresentationTheory.WeilDeligne.Unramified
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The inertial type of a raw Weil–Deligne parameter
 
-For a raw Weil–Deligne parameter `(V, r, N)` (`TauCeti.WeilDeligneParameter`) for a topological
-group `W` with degree `deg : W →* Multiplicative ℤ`, the **inertial type** is the restriction of
-`r` to the kernel of the degree, `I = ker deg`: for the local Weil group `W_K` of a nonarchimedean
-local field this is the inertia subgroup `I_K`, and the inertial type is the representation of
-`I_K` underlying the parameter. It has open kernel, and the monodromy commutes with it, since the
-conjugation relation `r(w) N r(w)⁻¹ = q ^ deg w • N` has factor `1` on `I`.
+For a raw Weil–Deligne parameter $`(V, r, N)` ({name}`TauCeti.WeilDeligneParameter`) for a
+topological group $`W` with degree $`\deg` a group homomorphism from $`W` to
+$`\operatorname{Multiplicative}(\mathbb{Z})`, the *inertial type* is the restriction of $`r` to the
+kernel of the degree, $`I = \ker \deg`: for the local Weil group $`W_K` of a nonarchimedean local
+field this is the inertia subgroup $`I_K`, and the inertial type is the representation of $`I_K`
+underlying the parameter. It has open kernel, and the monodromy commutes with it, since the
+conjugation relation $`r(w) N r(w)^{-1} = q^{\deg w} \cdot N` has factor $`1` on $`I`.
 
 The inertial type is functorial in morphisms and isomorphisms of parameters, commutes with
-transport, and is computed termwise on direct sums, duals, twists (by the restricted character)
-and tensor products. It commutes with scalar extension, and restriction along `ι : W' →* W` with
-`deg ∘ ι = f · deg'` restricts the inertial type along the induced map
-`ker deg' → ker deg` (`MonoidHom.subgroupComap` after `Subgroup.inclusion`, using
-`TauCeti.WeilDeligneParameter.ker_le_comap_ker_of_deg`). Unramified parameters and the
-special parameters `Sp(n)` have trivial inertial type.
+transport, and is computed termwise on direct sums, duals, twists (by the restricted character) and
+tensor products. It commutes with scalar extension, and restriction along a group homomorphism
+$`\iota` from $`W'` to $`W` with $`\deg \circ \iota = f \cdot \deg'` restricts the inertial type
+along the induced map $`\ker \deg' \to \ker \deg` ({name}`MonoidHom.subgroupComap` after
+{name}`Subgroup.inclusion`, using {name}`TauCeti.WeilDeligneParameter.ker_le_comap_ker_of_deg`).
+Unramified parameters and the special parameters $`\operatorname{Sp}(n)` have trivial inertial type.
 
 ## Main definitions
 
-* `TauCeti.WeilDeligneParameter.inertialType`: the restriction of `r` to `ker deg`.
-* `TauCeti.WeilDeligneParameter.Hom.inertialType`, `TauCeti.WeilDeligneParameter.Iso.inertialType`:
-  the induced intertwining maps and equivalences.
+* {forward}`TauCeti.WeilDeligneParameter.inertialType`: the restriction of $`r` to $`\ker \deg`.
+* {forward}`TauCeti.WeilDeligneParameter.Hom.inertialType`,
+  {forward}`TauCeti.WeilDeligneParameter.Iso.inertialType`: the induced intertwining maps and
+  equivalences.
 
 ## Main results
 
-* `TauCeti.WeilDeligneParameter.isOpen_ker_inertialType`: the inertial type has open kernel.
-* `TauCeti.WeilDeligneParameter.inertialType_mul_N`: the monodromy commutes with the inertial type.
-* `TauCeti.WeilDeligneParameter.inertialType_prod`, `inertialType_dual`, `inertialType_twist`,
-  `inertialType_tensor`, `inertialType_transport`: compatibility with the operations.
-* `TauCeti.WeilDeligneParameter.inertialType_baseChange`,
-  `TauCeti.WeilDeligneParameter.inertialType_restrict`: compatibility with scalar extension and
-  with restriction.
-* `TauCeti.WeilDeligneParameter.inertialType_unramified`,
-  `TauCeti.WeilDeligneParameter.inertialType_special`: unramified parameters and `Sp(n)` have
-  trivial inertial type.
+* {forward}`TauCeti.WeilDeligneParameter.isOpen_ker_inertialType`: the inertial type has open
+  kernel.
+* {forward}`TauCeti.WeilDeligneParameter.inertialType_mul_N`: the monodromy commutes with the
+  inertial type.
+* {forward}`TauCeti.WeilDeligneParameter.inertialType_prod`,
+  {forward (full := TauCeti.WeilDeligneParameter.inertialType_dual)}`inertialType_dual`,
+  {forward (full := TauCeti.WeilDeligneParameter.inertialType_twist)}`inertialType_twist`,
+  {forward (full := TauCeti.WeilDeligneParameter.inertialType_tensor)}`inertialType_tensor`,
+  {forward (full := TauCeti.WeilDeligneParameter.inertialType_transport)}`inertialType_transport`:
+  compatibility with the operations.
+* {forward}`TauCeti.WeilDeligneParameter.inertialType_baseChange`,
+  {forward}`TauCeti.WeilDeligneParameter.inertialType_restrict`: compatibility with scalar extension
+  and with restriction.
+* {forward}`TauCeti.WeilDeligneParameter.inertialType_unramified`,
+  {forward}`TauCeti.WeilDeligneParameter.inertialType_special`: unramified parameters and
+  $`\operatorname{Sp}(n)` have trivial inertial type.
 -/
 
 public section
@@ -61,8 +72,8 @@ variable {E W V V' V'' : Type*} [Field E] [Group W] [TopologicalSpace W]
   [AddCommGroup V] [Module E V] [AddCommGroup V'] [Module E V'] [AddCommGroup V''] [Module E V'']
   {deg : W →* Multiplicative ℤ} {q : ℕ}
 
-/-- The **inertial type** of a raw Weil–Deligne parameter: the restriction of its Weil action `r`
-to the kernel of the degree, which for the local Weil group is the inertia subgroup. -/
+/-- The *inertial type* of a raw Weil–Deligne parameter: the restriction of its Weil action
+{name}`r` to the kernel of the degree, which for the local Weil group is the inertia subgroup. -/
 def inertialType (D : WeilDeligneParameter E W V deg q) : Representation E deg.ker V :=
   D.r.comp deg.ker.subtype
 
@@ -71,14 +82,14 @@ theorem inertialType_apply (D : WeilDeligneParameter E W V deg q) (w : deg.ker) 
     D.inertialType w = D.r w :=
   (rfl)
 
-/-- The inertial type has open kernel: it is the preimage of the kernel of `r`. -/
+/-- The inertial type has open kernel: it is the preimage of the kernel of {name}`r`. -/
 theorem isOpen_ker_inertialType (D : WeilDeligneParameter E W V deg q) :
     IsOpen (D.inertialType.ker : Set deg.ker) := by
   rw [inertialType, ← MonoidHom.comap_ker, Subgroup.coe_comap]
   exact D.isOpen_ker.preimage continuous_subtypeVal
 
-/-- **The monodromy commutes with the inertial type**: on the kernel of the degree, the
-conjugation relation has factor `q ^ 0 = 1`. -/
+/-- *The monodromy commutes with the inertial type*: on the kernel of the degree, the
+conjugation relation has factor $`q^0 = 1`. -/
 theorem inertialType_mul_N (D : WeilDeligneParameter E W V deg q) (w : deg.ker) :
     D.inertialType w * D.N = D.N * D.inertialType w := by
   have hw : (deg w).toAdd = 0 := by simp [MonoidHom.mem_ker.1 w.property]
@@ -173,8 +184,8 @@ theorem inertialType_dual : D.dual.inertialType = D.inertialType.dual := by
   simp only [inertialType, dual_r]
   exact (Representation.dual_comp D.r deg.ker.subtype).symm
 
-/-- The inertial type of a twist by `χ` is the twist of the inertial type by the restriction of
-`χ` to the kernel of the degree. -/
+/-- The inertial type of a twist by {lean}`χ` is the twist of the inertial type by the restriction
+of {lean}`χ` to the kernel of the degree. -/
 @[simp]
 theorem inertialType_twist [SeparatelyContinuousMul W] (χ : W →* Eˣ)
     (hχ : IsOpen (χ.ker : Set W)) :
@@ -204,8 +215,8 @@ section Restrict
 variable {W' : Type*} [Group W'] [TopologicalSpace W'] {deg' : W' →* Multiplicative ℤ}
   {ι : W' →* W} {f : ℕ}
 
-/-- The inertial type of a restriction along `ι` is the inertial type restricted along the induced
-map `ker deg' → ker deg`. -/
+/-- The inertial type of a restriction along {lean}`ι` is the inertial type restricted along the
+induced map $`\ker \deg' \to \ker \deg`. -/
 @[simp]
 theorem inertialType_restrict (hι : Continuous ι)
     (hf : ∀ w, (deg (ι w)).toAdd = f * (deg' w).toAdd) :
@@ -222,14 +233,14 @@ end Restrict
 
 /-! ### Examples -/
 
-/-- **Unramified parameters have trivial inertial type**: `r(w) = A ^ deg w` is the identity on
+/-- *Unramified parameters have trivial inertial type*: $`r(w) = A^{\deg w}` is the identity on
 the kernel of the degree. -/
 theorem inertialType_unramified (hdeg : Continuous deg) (A : LinearMap.GeneralLinearGroup E V)
     (w : deg.ker) : (unramified q hdeg A).inertialType w = 1 := by
   simp [unramified_r, MonoidHom.mem_ker.1 w.property]
 
-/-- **The special parameter `Sp(n)` has trivial inertial type**: the weights `ω(w) ^ i` are `1` on
-the kernel of the degree. -/
+/-- *The special parameter $`\operatorname{Sp}(n)` has trivial inertial type*: the weights
+$`\omega(w)^i` are $`1` on the kernel of the degree. -/
 theorem inertialType_special (n : ℕ) (hdeg : Continuous deg) (hq : (q : E) ≠ 0)
     (w : deg.ker) : (special (W := W) q n hdeg hq).inertialType w = 1 := by
   ext v i

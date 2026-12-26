@@ -9,6 +9,8 @@ public import Mathlib.RingTheory.Algebraic.Integral
 public import Mathlib.RingTheory.Valuation.ValuationRing
 public import TauCeti.RingTheory.IntegralClosure.AbsolutelyIntegrallyClosed
 
+set_option doc.verso true
+
 /-!
 # Divisibility and integral closure in the subalgebra of algebraic elements
 

@@ -8,24 +8,27 @@ module
 public import TauCeti.RepresentationTheory.Symmetric.TensorAction.Basic
 public import TauCeti.LinearAlgebra.TensorProduct.Hom
 
+set_option doc.verso true
+
 /-!
 # Scalar extension of tensor space and its place action
 
-The word bases identify scalar extension of `(Rⁿ)^{⊗d}` with `(Sⁿ)^{⊗d}` for every
-commutative-semiring algebra `S` over `R`. This comparison sends a pure tensor to the tensor
+The word bases identify scalar extension of $`(R^n)^{\otimes d}` with $`(S^n)^{\otimes d}` for every
+commutative-semiring algebra $`S` over $`R`. This comparison sends a pure tensor to the tensor
 obtained by extending every coordinate, and intertwines the place permutations. The induced
-comparison of endomorphism algebras extends every word-matrix entry along `R → S`.
+comparison of endomorphism algebras extends every word-matrix entry along $`R \to S`.
 These formulas supply the tensor-space comparison for scalar extension of Schur actions;
 neither flatness nor an invertible factorial is needed. Empty words and empty alphabets are
 included.
 
-The construction uses Mathlib's `Module.Basis.baseChange` and `Module.Basis.equiv`.
-The basis-transport pattern follows `TauCeti.Khovanov.circleBaseChange`.
+The construction uses Mathlib's {name}`Module.Basis.baseChange` and {name}`Module.Basis.equiv`. The
+basis-transport pattern follows
+{name (scope := "TauCeti.KnotTheory.Khovanov.BaseChange")}`TauCeti.Khovanov.circleBaseChange`.
 
 ## References
 
-* J. A. Green, *Polynomial Representations of GLₙ*, §2.
-* D. Benson and S. Doty, *Schur–Weyl duality over finite fields*, §3.
+* J. A. Green, _Polynomial Representations of GLₙ_, §2.
+* D. Benson and S. Doty, _Schur–Weyl duality over finite fields_, §3.
 -/
 
 public section
@@ -111,7 +114,7 @@ theorem tensorPowerEndBaseChange_tmul_apply (s : S)
         (f.baseChange S ((tensorPowerBaseChange R S n d).symm x)) := by
   simp [tensorPowerEndBaseChange, LinearEquiv.conjAlgEquiv_apply]
 
-/-- Scalar extension of an endomorphism maps its word-matrix entries along `R → S`. -/
+/-- Scalar extension of an endomorphism maps its word-matrix entries along $`R \to S`. -/
 theorem toMatrix_tensorPowerEndBaseChange_tmul (s : S)
     (f : Module.End R (⨂[R] _ : Fin d, Fin n → R)) :
     LinearMap.toMatrix (tensorPowerBasis S n d) (tensorPowerBasis S n d)

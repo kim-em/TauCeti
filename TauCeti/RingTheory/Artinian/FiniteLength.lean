@@ -9,19 +9,24 @@ public import Mathlib.RingTheory.HopkinsLevitzki
 public import Mathlib.LinearAlgebra.Dual.Defs
 public import Mathlib.Algebra.Module.Torsion.Basic
 import TauCeti.Algebra.Module.LinearMap.FiniteLength
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finitely generated modules over an Artinian ring have finite length
 
 A finitely generated module over a left Artinian ring has finite length, which is one implication of
-Mathlib's `IsArtinianRing.tfae`. The ring need not be commutative. The same holds over the base of
-any finite extension, in particular for a finitely generated module over an Artin algebra. Over an
-Artin algebra this applies to the dual `Hom_A(P, A)` of a finitely generated module. A finitely
-generated module over a commutative ring `A` killed by an ideal `I` with `A ⧸ I` Artinian, such as
-a finitely generated `ϖ^n`-torsion module over a discrete valuation ring with uniformiser `ϖ`, has
-finite length over `A` (`TauCeti.isFiniteLength_of_isTorsionBySet`). Conversely, for
-a finite-length module `N` over a commutative ring `A`, the quotient `A ⧸ Module.annihilator A N` is
-an Artinian ring (`TauCeti.isArtinianRing_quotient_annihilator`).
+Mathlib's {name}`IsArtinianRing.tfae`. The ring need not be commutative. The same holds over the
+base of any finite extension, in particular for a finitely generated module over an Artin algebra.
+Over an Artin algebra this applies to the dual $`\operatorname{Hom}_A(P, A)` of a finitely generated
+module. A finitely generated module over a commutative ring $`A` killed by an ideal $`I` with
+$`A / I` Artinian, such as a finitely generated $`\varpi^n`-torsion module over a discrete valuation
+ring with uniformiser $`\varpi`, has finite length over $`A`
+({forward}`TauCeti.isFiniteLength_of_isTorsionBySet`). Conversely, for a finite-length module $`N`
+over a commutative ring $`A`, the quotient of $`A` by {name}`Module.annihilator` of $`N` is an
+Artinian ring
+({forward}`TauCeti.isArtinianRing_quotient_annihilator`).
 -/
 
 public section
@@ -35,26 +40,26 @@ theorem isFiniteLength_of_finite (R : Type u) [Ring R] [IsArtinianRing R] (M : T
     [AddCommGroup M] [Module R M] [Module.Finite R M] : IsFiniteLength R M :=
   isFiniteLength_iff_isNoetherian_isArtinian.mpr ⟨inferInstance, inferInstance⟩
 
-/-- A module that is finitely generated over a finite extension `B` of an Artinian ring `R`, such as
-an Artin `R`-algebra, has finite length over `R`. -/
+/-- A module that is finitely generated over a finite extension {lean}`B` of an Artinian ring
+{lean}`R`, such as an Artin {lean}`R`-algebra, has finite length over {lean}`R`. -/
 theorem isFiniteLength_of_finite_trans (R : Type u) [Ring R] [IsArtinianRing R] (B : Type v)
     [Semiring B] [Module R B] [Module.Finite R B] (M : Type w) [AddCommGroup M] [Module R M]
     [Module B M] [IsScalarTower R B M] [Module.Finite B M] : IsFiniteLength R M :=
   have : Module.Finite R M := Module.Finite.trans B M
   isFiniteLength_of_finite R M
 
-/-- Over an Artin `R`-algebra `A`, the dual `Hom_A(P, A)` of a finitely generated `A`-module has
-finite length over `R`. -/
+/-- Over an Artin {lean}`R`-algebra {lean}`A`, the dual $`\operatorname{Hom}_A(P, A)` of a finitely
+generated {lean}`A`-module has finite length over {lean}`R`. -/
 theorem isFiniteLength_dual (R : Type u) [CommRing R] [IsArtinianRing R] (A : Type v) [Ring A]
     [Algebra R A] [Module.Finite R A] (P : Type w) [AddCommGroup P] [Module A P]
     [Module.Finite A P] : IsFiniteLength R (Module.Dual A P) := by
   have := SMulCommClass.symm R A A
   exact isFiniteLength_linearMap P A (isFiniteLength_of_finite R A)
 
-/-- A finitely generated module over a commutative ring `A`, killed by an ideal `I` such that
-`A ⧸ I` is Artinian, has finite length over `A`: it is a finitely generated module over the
-Artinian ring `A ⧸ I`, hence Artinian, and a finitely generated Artinian module over a commutative
-ring is Noetherian. -/
+/-- A finitely generated module over a commutative ring {lean}`A`, killed by an ideal {lean}`I` such
+that $`A / I` is Artinian, has finite length over {lean}`A`: it is a finitely generated module over
+the Artinian ring $`A / I`, hence Artinian, and a finitely generated Artinian module over a
+commutative ring is Noetherian. -/
 theorem isFiniteLength_of_isTorsionBySet {A M : Type*} [CommRing A] [AddCommGroup M] [Module A M]
     [Module.Finite A M] {I : Ideal A} [IsArtinianRing (A ⧸ I)]
     (hM : Module.IsTorsionBySet A M I) : IsFiniteLength A M := by

@@ -13,79 +13,92 @@ public import TauCeti.CategoryTheory.Localization.Monoidal.Functor
 public import TauCeti.RingTheory.Almost.Algebra
 public import TauCeti.RingTheory.Localization.Module
 import TauCeti.Algebra.Homology.HomologicalComplex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Inverting an element of `m` on almost modules and almost algebras
+# Inverting an element of $`m` on almost modules and almost algebras
 
-Let `S = (V, m)` be a basic setup and `ϖ ∈ m` (`ϖ` need not be a nonzerodivisor; in particular
-`ϖ = 0` is allowed). Because `ϖ` annihilates every almost zero `V`-module, localizing `V`-modules
-away from `ϖ` sends almost zero modules to zero modules and almost isomorphisms to isomorphisms.
-Being exact, `ModuleCat.localizedModuleFunctor (Submonoid.powers ϖ)` therefore factors uniquely (up
-to canonical isomorphism) through an exact functor
+Let $`S = (V, m)` be a basic setup and $`\varpi \in m` ($`\varpi` need not be a nonzerodivisor; in
+particular $`\varpi = 0` is allowed). Because $`\varpi` annihilates every almost zero $`V`-module,
+localizing $`V`-modules away from $`\varpi` sends almost zero modules to zero modules and almost
+isomorphisms to isomorphisms. Being exact, `ModuleCat.localizedModuleFunctor (Submonoid.powers ϖ)`
+therefore factors uniquely (up to canonical isomorphism) through an exact functor
 `TauCeti.Almost.invert S hϖ : Almost.Module S ⥤ ModuleCat (Localization.Away ϖ)`.
 
-Along almostification `M ↦ M^a`, `invert S hϖ` recovers module localization `M ↦ M[1/ϖ]`, and
-likewise extension of scalars `M ↦ V[1/ϖ] ⊗[V] M` (`TauCeti.Almost.toAlmostCompInvertIso`,
-`TauCeti.Almost.toAlmostCompInvertExtendScalarsIso`). Using the counit isomorphism `(M_*)^a ≅ M`
-and the unit isomorphism `M ≅ (M_!)^a`, every almost module `M` satisfies
-`(invert S hϖ).obj M ≅ M_*[1/ϖ] ≅ M_![1/ϖ]` (`TauCeti.Almost.invertElementsIso`,
-`TauCeti.Almost.invertShriekIso`). Since extension of scalars to `Localization.Away ϖ` is braided
-monoidal, `invert S hϖ` inherits a braided strong monoidal structure
-(`TauCeti.Almost.invertMonoidal`, `TauCeti.Almost.invertBraided`).
+Along almostification $`M \mapsto M^a`, {forward}`TauCeti.Almost.invert` applied to $`S` and hϖ
+recovers module localization $`M \mapsto M[1/\varpi]`, and likewise extension of scalars
+$`M \mapsto V[1/\varpi] \otimes_{V} M` ({forward}`TauCeti.Almost.toAlmostCompInvertIso`,
+{forward}`TauCeti.Almost.toAlmostCompInvertExtendScalarsIso`). Using the counit isomorphism
+$`(M_*)^a \cong M` and the unit isomorphism $`M \cong (M_!)^a`, every almost module $`M` satisfies
+$`\operatorname{invert}(S, h\varpi)(M) \cong M_*[1/\varpi] \cong M_![1/\varpi]`
+({forward}`TauCeti.Almost.invertElementsIso`, {forward}`TauCeti.Almost.invertShriekIso`). Since
+extension of scalars to $`V[1/\varpi]` is braided monoidal, {forward}`TauCeti.Almost.invert` applied
+to $`S` and hϖ inherits a braided strong monoidal structure
+({forward}`TauCeti.Almost.invertMonoidal`, {forward}`TauCeti.Almost.invertBraided`).
 
-On almost algebras, `TauCeti.Almost.Algebra.invert S ϖ` sends `A` to the localized algebra
-`A_*[1/ϖ]` in `CommAlgCat (Localization.Away ϖ)` and acts via `(Algebra.elements S).map` on
-canonical numerators. When `ϖ ∈ m`, the unit `R → (R^a)_*` is an almost isomorphism, so
+On almost algebras, `TauCeti.Almost.Algebra.invert S ϖ` sends $`A` to the localized algebra
+$`A_*[1/\varpi]` in $`\operatorname{CommAlgCat}(V[1/\varpi])` and acts via
+{name}`CategoryTheory.Functor.map` of {name}`TauCeti.Almost.Algebra.elements` $`S` on canonical
+numerators. When $`\varpi \in m`, the unit $`R \to (R^a)_*` is an almost isomorphism, so
 precomposing with almostification recovers ordinary algebra localization
-(`TauCeti.Almost.Algebra.toAlmostCompInvertIso`, `TauCeti.Almost.Algebra.invertToAlmostObjEquiv`),
-and `Algebra.invert S ϖ` is naturally isomorphic to the functor induced on commutative monoid
-objects by `Almost.invert S hϖ` (`TauCeti.Almost.Algebra.invertIsoMapCommMon`).
+({forward}`TauCeti.Almost.Algebra.toAlmostCompInvertIso`,
+{forward}`TauCeti.Almost.Algebra.invertToAlmostObjEquiv`), and `Algebra.invert S ϖ` is naturally
+isomorphic to the functor induced on commutative monoid objects by {forward}`TauCeti.Almost.invert`
+applied to $`S` and hϖ ({forward}`TauCeti.Almost.Algebra.invertIsoMapCommMon`).
 
-Finally, combining `TauCeti.Almost.Module.exact_map_toAlmost_iff` with exactness of `invert S hϖ`,
-after inverting `ϖ ∈ m`, a short complex of `V`-modules whose homology is almost zero becomes exact
-at the middle term, and a homological complex whose homology is almost zero in every degree becomes
-acyclic.
+Finally, combining {name}`TauCeti.Almost.Module.exact_map_toAlmost_iff` with exactness of
+{forward}`TauCeti.Almost.invert` applied to $`S` and hϖ, after inverting $`\varpi \in m`, a short
+complex of $`V`-modules whose homology is almost zero becomes exact at the middle term, and a
+homological complex whose homology is almost zero in every degree becomes acyclic.
 
 ## Main definitions
 
-* `TauCeti.Almost.invert`: the exact braided monoidal functor
-  `Almost.Module S ⥤ ModuleCat (Localization.Away ϖ)` for `hϖ : ϖ ∈ S.ideal`.
-* `TauCeti.Almost.toAlmostCompInvertIso` and `TauCeti.Almost.toAlmostCompInvertExtendScalarsIso`:
-  natural isomorphisms identifying `Module.toAlmost S ⋙ invert S hϖ` with module localization and
-  with extension of scalars to `Localization.Away ϖ`.
-* `TauCeti.Almost.invertElementsIso` and `TauCeti.Almost.invertShriekIso`: the identifications
-  `(invert S hϖ).obj M ≅ M_*[1/ϖ]` and `(invert S hϖ).obj M ≅ M_![1/ϖ]`.
-* `TauCeti.Almost.Algebra.invert`: the functor `Almost.Algebra S ⥤ CommAlgCat (Localization.Away ϖ)`
-  sending `A` to `A_*[1/ϖ]`, with comparisons `TauCeti.Almost.Algebra.toAlmostCompInvertIso`,
-  `TauCeti.Almost.Algebra.invertToAlmostObjEquiv`, and
-  `TauCeti.Almost.Algebra.invertIsoMapCommMon`.
+* {forward}`TauCeti.Almost.invert`: the exact braided monoidal functor
+  `Almost.Module S ⥤ ModuleCat (Localization.Away ϖ)` for hϖ : $`\varpi` ∈
+  {name}`TauCeti.Almost.BasicSetup.ideal` of $`S`.
+* {forward}`TauCeti.Almost.toAlmostCompInvertIso` and
+  {forward}`TauCeti.Almost.toAlmostCompInvertExtendScalarsIso`: natural isomorphisms identifying
+  {name}`TauCeti.Almost.Module.toAlmost` $`S` followed by {forward}`TauCeti.Almost.invert` applied
+  to $`S` and hϖ with module localization and with extension of scalars to $`V[1/\varpi]`.
+* {forward}`TauCeti.Almost.invertElementsIso` and {forward}`TauCeti.Almost.invertShriekIso`: the
+  identifications $`\operatorname{invert}(S, h\varpi)(M) \cong M_*[1/\varpi]` and
+  $`\operatorname{invert}(S, h\varpi)(M) \cong M_![1/\varpi]`.
+* {forward}`TauCeti.Almost.Algebra.invert`: the functor
+  `Almost.Algebra S ⥤ CommAlgCat (Localization.Away ϖ)` sending $`A` to $`A_*[1/\varpi]`, with
+  comparisons {forward}`TauCeti.Almost.Algebra.toAlmostCompInvertIso`,
+  {forward}`TauCeti.Almost.Algebra.invertToAlmostObjEquiv`, and
+  {forward}`TauCeti.Almost.Algebra.invertIsoMapCommMon`.
 
 ## Main results
 
-* `TauCeti.Almost.BasicSetup.IsAlmostZero.subsingleton_of_isLocalizedModule` and
-  `TauCeti.Almost.BasicSetup.IsAlmostIso.bijective_isLocalizedModule_map`: localizing at a
-  submonoid meeting `m` kills almost zero modules and turns almost isomorphisms into bijections.
-* `TauCeti.Almost.isZero_invert_toAlmost_obj_iff`, `TauCeti.Almost.isZero_invert_obj_iff`,
-  `TauCeti.Almost.Algebra.subsingleton_invert_obj_iff`, and
-  `TauCeti.Almost.Algebra.subsingleton_invert_toAlmost_obj_iff`: power-of-`ϖ` torsion
+* {forward}`TauCeti.Almost.BasicSetup.IsAlmostZero.subsingleton_of_isLocalizedModule` and
+  {forward}`TauCeti.Almost.BasicSetup.IsAlmostIso.bijective_isLocalizedModule_map`: localizing at a
+  submonoid meeting $`m` kills almost zero modules and turns almost isomorphisms into bijections.
+* {forward}`TauCeti.Almost.isZero_invert_toAlmost_obj_iff`,
+  {forward}`TauCeti.Almost.isZero_invert_obj_iff`,
+  {forward}`TauCeti.Almost.Algebra.subsingleton_invert_obj_iff`, and
+  {forward}`TauCeti.Almost.Algebra.subsingleton_invert_toAlmost_obj_iff`: power-of-$`\varpi` torsion
   characterizations of vanishing after inversion.
-* `TauCeti.Almost.invertMonoidal` and `TauCeti.Almost.invertBraided`: `invert S hϖ` is braided
-  strong monoidal.
-* `TauCeti.Almost.not_faithful_invert_of_not_isAlmostZero_quotient`: `invert S hϖ` is not faithful
-  whenever `V ⧸ (ϖ)` is not almost zero (in particular for valuation setups at any `ϖ ∈ m`).
-* `TauCeti.Almost.exact_localizedModuleFunctor_of_isAlmostZero_homology`,
-  `TauCeti.Almost.exact_extendScalars_away_of_isAlmostZero_homology`,
-  `TauCeti.Almost.acyclic_localizedModuleFunctor_of_isAlmostZero_homology`, and
-  `TauCeti.Almost.acyclic_extendScalars_away_of_isAlmostZero_homology`: short complexes with almost
-  zero homology become exact at the middle term, and homological complexes with almost zero homology
-  in every degree become acyclic, after inverting `ϖ ∈ m`.
+* {forward}`TauCeti.Almost.invertMonoidal` and {forward}`TauCeti.Almost.invertBraided`:
+  $`\operatorname{invert}(S, h\varpi)` is braided strong monoidal.
+* {forward}`TauCeti.Almost.not_faithful_invert_of_not_isAlmostZero_quotient`:
+  {forward}`TauCeti.Almost.invert` applied to $`S` and hϖ is not faithful whenever $`V / (\varpi)`
+  is not almost zero (in particular for valuation setups at any $`\varpi \in m`).
+* {forward}`TauCeti.Almost.exact_localizedModuleFunctor_of_isAlmostZero_homology`,
+  {forward}`TauCeti.Almost.exact_extendScalars_away_of_isAlmostZero_homology`,
+  {forward}`TauCeti.Almost.acyclic_localizedModuleFunctor_of_isAlmostZero_homology`, and
+  {forward}`TauCeti.Almost.acyclic_extendScalars_away_of_isAlmostZero_homology`: short complexes
+  with almost zero homology become exact at the middle term, and homological complexes with almost
+  zero homology in every degree become acyclic, after inverting $`\varpi \in m`.
 
 ## References
 
-* O. Gabber, L. Ramero, *Almost ring theory*, Lecture Notes in Mathematics 1800, §2.2 and §5.2,
+* O. Gabber, L. Ramero, _Almost ring theory_, Lecture Notes in Mathematics 1800, §2.2 and §5.2,
   proof of Corollary 5.2.15.
-* B. Bhatt, *Lecture notes for a class on perfectoid spaces*, §4.1, Exercise 4.1.9.
-* P. Scholze, J. Weinstein, *Berkeley lectures on `p`-adic geometry*, Lecture 8, proof of
+* B. Bhatt, _Lecture notes for a class on perfectoid spaces_, §4.1, Exercise 4.1.9.
+* P. Scholze, J. Weinstein, _Berkeley lectures on $`p`-adic geometry_, Lecture 8, proof of
   Proposition 8.2.8.
 -/
 
@@ -98,14 +111,14 @@ open scoped ChangeOfRings MonObj
 
 namespace TauCeti.Almost
 
-/-! ### Module-level localization at a submonoid meeting `m` -/
+/-! ### Module-level localization at a submonoid meeting $`m` -/
 
 namespace BasicSetup
 
 variable {V : Type*} [CommRing V] {S : BasicSetup V}
 
-/-- Localizing an almost zero `V`-module at any submonoid `P` containing an element `ϖ ∈ m` yields a
-subsingleton module. -/
+/-- Localizing an almost zero {lean}`V`-module at any submonoid {lean}`P` containing an element
+$`\varpi \in m` yields a subsingleton module. -/
 theorem IsAlmostZero.subsingleton_of_isLocalizedModule {M M' : Type*}
     [AddCommGroup M] [_root_.Module V M] [AddCommGroup M'] [_root_.Module V M']
     (hM : S.IsAlmostZero M) {P : Submonoid V} {f : M →ₗ[V] M'} [IsLocalizedModule P f]
@@ -113,7 +126,8 @@ theorem IsAlmostZero.subsingleton_of_isLocalizedModule {M M' : Type*}
     Subsingleton M' :=
   (IsLocalizedModule.subsingleton_iff P f).mpr fun m ↦ ⟨ϖ, hϖP, hM.smul_eq_zero hϖ m⟩
 
-/-- Localizing an almost zero `V`-module away from `ϖ ∈ m` yields a subsingleton module. -/
+/-- Localizing an almost zero {lean}`V`-module away from $`\varpi \in m` yields a subsingleton
+module. -/
 theorem IsAlmostZero.subsingleton_of_isLocalizedModule_away {M M' : Type*}
     [AddCommGroup M] [_root_.Module V M] [AddCommGroup M'] [_root_.Module V M']
     (hM : S.IsAlmostZero M) {ϖ : V} (hϖ : ϖ ∈ S.ideal) {f : M →ₗ[V] M'}
@@ -121,14 +135,15 @@ theorem IsAlmostZero.subsingleton_of_isLocalizedModule_away {M M' : Type*}
     Subsingleton M' :=
   hM.subsingleton_of_isLocalizedModule (f := f) (Submonoid.mem_powers ϖ) hϖ
 
-/-- For an almost zero `V`-module `M` and `ϖ ∈ m`, `LocalizedModule.Away ϖ M` is subsingleton. -/
+/-- For an almost zero {lean}`V`-module {lean}`M` and $`\varpi \in m`,
+{lean}`LocalizedModule.Away ϖ M` is subsingleton. -/
 theorem IsAlmostZero.subsingleton_localizedModule_away {M : Type*}
     [AddCommGroup M] [_root_.Module V M] (hM : S.IsAlmostZero M) {ϖ : V} (hϖ : ϖ ∈ S.ideal) :
     Subsingleton (LocalizedModule.Away ϖ M) :=
   hM.subsingleton_of_isLocalizedModule_away hϖ (f := LocalizedModule.mkLinearMap _ M)
 
-/-- Localizing an almost isomorphism at any submonoid `P` containing an element `ϖ ∈ m` produces a
-bijection. -/
+/-- Localizing an almost isomorphism at any submonoid {lean}`P` containing an element
+$`\varpi \in m` produces a bijection. -/
 theorem IsAlmostIso.bijective_isLocalizedModule_map {M M' N N' : Type*}
     [AddCommGroup M] [_root_.Module V M] [AddCommGroup M'] [_root_.Module V M']
     [AddCommGroup N] [_root_.Module V N] [AddCommGroup N'] [_root_.Module V N']
@@ -156,7 +171,7 @@ theorem IsAlmostIso.bijective_isLocalizedModule_map {M M' N N' : Type*}
     Function.Surjective.of_comp (g := IsLocalizedModule.map P fN fM h)
       (by simpa [← LinearMap.coe_comp, hright] using hbijN.2)⟩
 
-/-- Localizing an almost isomorphism away from `ϖ ∈ m` produces a bijection. -/
+/-- Localizing an almost isomorphism away from $`\varpi \in m` produces a bijection. -/
 theorem IsAlmostIso.bijective_isLocalizedModule_map_away {M M' N N' : Type*}
     [AddCommGroup M] [_root_.Module V M] [AddCommGroup M'] [_root_.Module V M']
     [AddCommGroup N] [_root_.Module V N] [AddCommGroup N'] [_root_.Module V N']
@@ -166,8 +181,8 @@ theorem IsAlmostIso.bijective_isLocalizedModule_map_away {M M' N N' : Type*}
     Function.Bijective (IsLocalizedModule.map (Submonoid.powers ϖ) fM fN g) :=
   hg.bijective_isLocalizedModule_map fM fN (Submonoid.mem_powers ϖ) hϖ
 
-/-- For an almost isomorphism `g : M →ₗ[V] N` and `ϖ ∈ m`, `LocalizedModule.map` at the powers of
-`ϖ` is bijective. -/
+/-- For an almost isomorphism {lean}`g : M →ₗ[V] N` and $`\varpi \in m`, {name}`LocalizedModule.map`
+at the powers of {lean}`ϖ` is bijective. -/
 theorem IsAlmostIso.bijective_localizedModule_map_powers {M N : Type*}
     [AddCommGroup M] [_root_.Module V M] [AddCommGroup N] [_root_.Module V N]
     {g : M →ₗ[V] N} (hg : S.IsAlmostIso g) {ϖ : V} (hϖ : ϖ ∈ S.ideal) :
@@ -175,8 +190,8 @@ theorem IsAlmostIso.bijective_localizedModule_map_powers {M N : Type*}
   hg.bijective_isLocalizedModule_map_away (LocalizedModule.mkLinearMap _ M)
     (LocalizedModule.mkLinearMap _ N) hϖ
 
-/-- A composable pair `L → M → N` of `V`-linear maps that is almost exact at `M` becomes exact
-after localizing at any submonoid `P` containing an element `ϖ ∈ m`. -/
+/-- A composable pair $`L \to M \to N` of {lean}`V`-linear maps that is almost exact at {lean}`M`
+becomes exact after localizing at any submonoid {lean}`P` containing an element $`\varpi \in m`. -/
 theorem exact_isLocalizedModule_map (S : BasicSetup V) {L L' M M' N N' : Type*}
     [AddCommGroup L] [_root_.Module V L] [AddCommGroup L'] [_root_.Module V L']
     [AddCommGroup M] [_root_.Module V M] [AddCommGroup M'] [_root_.Module V M']
@@ -206,8 +221,8 @@ theorem exact_isLocalizedModule_map (S : BasicSetup V) {L L' M M' N N' : Type*}
     have hgf_apply : g (f x) = 0 := congr($hgf x)
     simp [IsLocalizedModule.map_mk', hgf_apply]
 
-/-- A composable pair `L → M → N` of `V`-linear maps that is almost exact at `M` becomes exact
-after localizing away from `ϖ ∈ m`. -/
+/-- A composable pair $`L \to M \to N` of {lean}`V`-linear maps that is almost exact at {lean}`M`
+becomes exact after localizing away from $`\varpi \in m`. -/
 theorem exact_localizedModule_map_powers (S : BasicSetup V) {L M N : Type*}
     [AddCommGroup L] [_root_.Module V L] [AddCommGroup M] [_root_.Module V M]
     [AddCommGroup N] [_root_.Module V N]
@@ -222,13 +237,14 @@ theorem exact_localizedModule_map_powers (S : BasicSetup V) {L M N : Type*}
 
 end BasicSetup
 
-/-! ### The inversion functor `Almost.invert` on almost modules -/
+/-! ### The inversion functor {forward}`Almost.invert` on almost modules -/
 
 section ModuleInvert
 
 variable {V : Type u} [CommRing V] (S : BasicSetup V)
 
-/-- Localizing away from `ϖ ∈ m` in `ModuleCat` sends almost zero modules to zero objects. -/
+/-- Localizing away from $`\varpi \in m` in {name}`ModuleCat` sends almost zero modules to zero
+objects. -/
 theorem isZero_localizedModuleFunctor_obj_of_isAlmostZero {ϖ : V} (hϖ : ϖ ∈ S.ideal)
     (M : ModuleCat.{u} V) (hM : S.IsAlmostZero M) :
     IsZero ((ModuleCat.localizedModuleFunctor.{u} (Submonoid.powers ϖ)).obj M) := by
@@ -237,62 +253,63 @@ theorem isZero_localizedModuleFunctor_obj_of_isAlmostZero {ϖ : V} (hϖ : ϖ ∈
   exact (ModuleCat.isZero_of_subsingleton _).of_iso
     (M.localizedModuleIso (Submonoid.powers ϖ))
 
-/-- **Inverting an element `ϖ ∈ m` on almost modules** (Gabber–Ramero §5.2, proof of Corollary
-5.2.15; Bhatt §4.1, Exercise 4.1.9): the exact functor `ModuleCat.localizedModuleFunctor` at the
-powers of `ϖ` kills almost zero modules, hence factors through the Serre quotient
-`Almost.Module S`. -/
+/-- *Inverting an element $`\varpi \in m` on almost modules* (Gabber–Ramero §5.2, proof of Corollary
+5.2.15; Bhatt §4.1, Exercise 4.1.9): the exact functor {name}`ModuleCat.localizedModuleFunctor` at
+the powers of {lean}`ϖ` kills almost zero modules, hence factors through the Serre quotient
+{lean}`Almost.Module S`. -/
 noncomputable def invert {ϖ : V} (hϖ : ϖ ∈ S.ideal) :
     Module S ⥤ ModuleCat.{u} (Localization.Away ϖ) :=
   Module.lift S (ModuleCat.localizedModuleFunctor.{u} (Submonoid.powers ϖ))
     (isZero_localizedModuleFunctor_obj_of_isAlmostZero S hϖ)
 
-/-- Precomposing `invert S hϖ` with almostification recovers `ModuleCat.localizedModuleFunctor` at
-the powers of `ϖ`. -/
+/-- Precomposing {lean}`invert S hϖ` with almostification recovers
+{name}`ModuleCat.localizedModuleFunctor` at the powers of {lean}`ϖ`. -/
 noncomputable def toAlmostCompInvertIso {ϖ : V} (hϖ : ϖ ∈ S.ideal) :
     Module.toAlmost S ⋙ invert S hϖ ≅
       ModuleCat.localizedModuleFunctor.{u} (Submonoid.powers ϖ) :=
   Module.fac S (ModuleCat.localizedModuleFunctor.{u} (Submonoid.powers ϖ))
     (isZero_localizedModuleFunctor_obj_of_isAlmostZero S hϖ)
 
-/-- `invert S hϖ` lifts `ModuleCat.localizedModuleFunctor (Submonoid.powers ϖ)` along
-`Module.toAlmost S`. -/
+/-- {lean}`invert S hϖ` lifts {lean}`ModuleCat.localizedModuleFunctor (Submonoid.powers ϖ)` along
+{lean}`Module.toAlmost S`. -/
 noncomputable instance {ϖ : V} (hϖ : ϖ ∈ S.ideal) :
     Localization.Lifting (Module.toAlmost S) S.almostZero.isoModSerre
       (ModuleCat.localizedModuleFunctor.{u} (Submonoid.powers ϖ)) (invert S hϖ) :=
   ⟨toAlmostCompInvertIso S hϖ⟩
 
-/-- Precomposing `invert S hϖ` with almostification is naturally isomorphic to extension of scalars
-along `V → Localization.Away ϖ`. -/
+/-- Precomposing {lean}`invert S hϖ` with almostification is naturally isomorphic to extension of
+scalars along {lean}`V → Localization.Away ϖ`. -/
 noncomputable def toAlmostCompInvertExtendScalarsIso {ϖ : V} (hϖ : ϖ ∈ S.ideal) :
     Module.toAlmost S ⋙ invert S hϖ ≅
       ModuleCat.extendScalars (algebraMap V (Localization.Away ϖ)) :=
   toAlmostCompInvertIso S hϖ ≪≫
     ModuleCat.localizedModuleFunctorIsoExtendScalars (Submonoid.powers ϖ)
 
-/-- `invert S hϖ` lifts `ModuleCat.extendScalars (algebraMap V (Localization.Away ϖ))` along
-`Module.toAlmost S`. -/
+/-- {lean}`invert S hϖ` lifts {lean}`ModuleCat.extendScalars (algebraMap V (Localization.Away ϖ))`
+along {lean}`Module.toAlmost S`. -/
 noncomputable instance {ϖ : V} (hϖ : ϖ ∈ S.ideal) :
     Localization.Lifting (Module.toAlmost S) S.almostZero.isoModSerre
       (ModuleCat.extendScalars (algebraMap V (Localization.Away ϖ))) (invert S hϖ) :=
   ⟨toAlmostCompInvertExtendScalarsIso S hϖ⟩
 
-/-- `invert S hϖ` preserves finite limits. -/
+/-- {lean}`invert S hϖ` preserves finite limits. -/
 instance {ϖ : V} (hϖ : ϖ ∈ S.ideal) : PreservesFiniteLimits (invert S hϖ) := by
   dsimp only [invert]
   infer_instance
 
-/-- `invert S hϖ` preserves finite colimits. -/
+/-- {lean}`invert S hϖ` preserves finite colimits. -/
 instance {ϖ : V} (hϖ : ϖ ∈ S.ideal) : PreservesFiniteColimits (invert S hϖ) := by
   dsimp only [invert]
   infer_instance
 
-/-- `invert S hϖ` is an additive functor. -/
+/-- {lean}`invert S hϖ` is an additive functor. -/
 instance {ϖ : V} (hϖ : ϖ ∈ S.ideal) : (invert S hϖ).Additive :=
   Functor.additive_of_preserves_binary_products _
 
-/-- Uniqueness of `invert S hϖ`: any functor `G` whose precomposition with `Module.toAlmost S` is
-isomorphic to `ModuleCat.localizedModuleFunctor (Submonoid.powers ϖ)` is canonically isomorphic to
-`invert S hϖ`. -/
+/-- Uniqueness of {lean}`invert S hϖ`: any functor {lean}`G` whose precomposition with
+{lean}`Module.toAlmost S` is isomorphic to
+{lean}`ModuleCat.localizedModuleFunctor (Submonoid.powers ϖ)` is canonically isomorphic to
+{lean}`invert S hϖ`. -/
 noncomputable def invertUniq {ϖ : V} (hϖ : ϖ ∈ S.ideal)
     (G : Module S ⥤ ModuleCat.{u} (Localization.Away ϖ))
     (e : Module.toAlmost S ⋙ G ≅ ModuleCat.localizedModuleFunctor.{u} (Submonoid.powers ϖ)) :
@@ -300,15 +317,15 @@ noncomputable def invertUniq {ϖ : V} (hϖ : ϖ ∈ S.ideal)
   Module.liftUniq S (ModuleCat.localizedModuleFunctor.{u} (Submonoid.powers ϖ))
     (isZero_localizedModuleFunctor_obj_of_isAlmostZero S hϖ) G e
 
-/-- On an almostification `M^a`, `(invert S hϖ).obj (M^a)` is canonically isomorphic to
-`LocalizedModule.Away ϖ M`. -/
+/-- On an almostification $`M^a`, $`\operatorname{invert}(S, h\varpi)(M^a)` is canonically
+isomorphic to {lean}`LocalizedModule.Away ϖ M`. -/
 noncomputable def invertToAlmostObjIso {ϖ : V} (hϖ : ϖ ∈ S.ideal) (M : ModuleCat.{u} V) :
     (invert S hϖ).obj ((Module.toAlmost S).obj M) ≅
       ModuleCat.of (Localization.Away ϖ) (LocalizedModule.Away ϖ M) :=
   (toAlmostCompInvertIso S hϖ).app M ≪≫ M.localizedModuleIso (Submonoid.powers ϖ)
 
-/-- `invert S hϖ` is naturally isomorphic to almost elements followed by module localization away
-from `ϖ`. -/
+/-- {lean}`invert S hϖ` is naturally isomorphic to almost elements followed by module localization
+away from {lean}`ϖ`. -/
 noncomputable def invertIsoElementsLocalized {ϖ : V} (hϖ : ϖ ∈ S.ideal) :
     invert S hϖ ≅
       Module.elements S ⋙ ModuleCat.localizedModuleFunctor.{u} (Submonoid.powers ϖ) :=
@@ -317,8 +334,8 @@ noncomputable def invertIsoElementsLocalized {ϖ : V} (hϖ : ϖ ∈ S.ideal) :
     Functor.associator (Module.elements S) (Module.toAlmost S) (invert S hϖ) ≪≫
     Functor.isoWhiskerLeft (Module.elements S) (toAlmostCompInvertIso S hϖ)
 
-/-- For every almost module `M`, `(invert S hϖ).obj M` is canonically isomorphic to
-`LocalizedModule.Away ϖ ((Module.elements S).obj M)` (`M_*[1/ϖ]`). -/
+/-- For every almost module {lean}`M`, {lean}`(invert S hϖ).obj M` is canonically isomorphic to
+{lean}`LocalizedModule.Away ϖ ((Module.elements S).obj M)` ($`M_*[1/\varpi]`). -/
 noncomputable def invertElementsIso {ϖ : V} (hϖ : ϖ ∈ S.ideal) (M : Module S) :
     (invert S hϖ).obj M ≅
       ModuleCat.of (Localization.Away ϖ)
@@ -326,8 +343,8 @@ noncomputable def invertElementsIso {ϖ : V} (hϖ : ϖ ∈ S.ideal) (M : Module 
   (invertIsoElementsLocalized S hϖ).app M ≪≫
     ((Module.elements S).obj M).localizedModuleIso (Submonoid.powers ϖ)
 
-/-- `invert S hϖ` is naturally isomorphic to `Module.shriek S` followed by module localization away
-from `ϖ`. -/
+/-- {lean}`invert S hϖ` is naturally isomorphic to {lean}`Module.shriek S` followed by module
+localization away from {lean}`ϖ`. -/
 noncomputable def invertIsoShriekLocalized {ϖ : V} (hϖ : ϖ ∈ S.ideal) :
     invert S hϖ ≅
       Module.shriek S ⋙ ModuleCat.localizedModuleFunctor.{u} (Submonoid.powers ϖ) :=
@@ -336,8 +353,8 @@ noncomputable def invertIsoShriekLocalized {ϖ : V} (hϖ : ϖ ∈ S.ideal) :
     Functor.associator (Module.shriek S) (Module.toAlmost S) (invert S hϖ) ≪≫
     Functor.isoWhiskerLeft (Module.shriek S) (toAlmostCompInvertIso S hϖ)
 
-/-- For every almost module `M`, `(invert S hϖ).obj M` is canonically isomorphic to
-`LocalizedModule.Away ϖ ((Module.shriek S).obj M)` (`M_![1/ϖ]`). -/
+/-- For every almost module {lean}`M`, {lean}`(invert S hϖ).obj M` is canonically isomorphic to
+{lean}`LocalizedModule.Away ϖ ((Module.shriek S).obj M)` ($`M_![1/\varpi]`). -/
 noncomputable def invertShriekIso {ϖ : V} (hϖ : ϖ ∈ S.ideal) (M : Module S) :
     (invert S hϖ).obj M ≅
       ModuleCat.of (Localization.Away ϖ)
@@ -345,8 +362,9 @@ noncomputable def invertShriekIso {ϖ : V} (hϖ : ϖ ∈ S.ideal) (M : Module S)
   (invertIsoShriekLocalized S hϖ).app M ≪≫
     ((Module.shriek S).obj M).localizedModuleIso (Submonoid.powers ϖ)
 
-/-- The canonical comparison `M_! → M_*` induces the transition between `invertIsoShriekLocalized`
-and `invertIsoElementsLocalized` after inverting `ϖ`. -/
+/-- The canonical comparison $`M_! \to M_*` induces the transition between
+{name}`invertIsoShriekLocalized` and {name}`invertIsoElementsLocalized` after inverting {lean}`ϖ`.
+-/
 theorem invertIsoShriekLocalized_hom_comp_whiskerRight {ϖ : V} (hϖ : ϖ ∈ S.ideal) :
     (invertIsoShriekLocalized S hϖ).hom ≫
         Functor.whiskerRight (Module.shriekToElements S)
@@ -369,8 +387,8 @@ theorem invertIsoShriekLocalized_hom_comp_whiskerRight {ϖ : V} (hϖ : ϖ ∈ S.
     NatTrans.id_app]
   rfl
 
-/-- Naturality of `invertToAlmostObjIso`: `(invert S hϖ).map (f^a)` acts as
-`LocalizedModule.map` on `LocalizedModule.Away ϖ`. -/
+/-- Naturality of {name}`invertToAlmostObjIso`: $`\operatorname{invert}(S, h\varpi)(f^a)` acts as
+{name}`LocalizedModule.map` on {lean}`LocalizedModule.Away ϖ`. -/
 @[reassoc]
 theorem invert_map_toAlmost_comp_invertToAlmostObjIso_hom {ϖ : V} (hϖ : ϖ ∈ S.ideal)
     {M₁ M₂ : ModuleCat.{u} V} (f : M₁ ⟶ M₂) :
@@ -383,8 +401,8 @@ theorem invert_map_toAlmost_comp_invertToAlmostObjIso_hom {ϖ : V} (hϖ : ϖ ∈
     NatTrans.naturality_assoc, ModuleCat.localizedModuleIso_naturality, Category.assoc]
   rfl
 
-/-- Naturality of `invertElementsIso`: `(invert S hϖ).map f` corresponds to localizing
-`(Module.elements S).map f` at the powers of `ϖ`. -/
+/-- Naturality of {name}`invertElementsIso`: {lean}`(invert S hϖ).map f` corresponds to localizing
+{lean}`(Module.elements S).map f` at the powers of {lean}`ϖ`. -/
 @[reassoc]
 theorem invert_map_comp_invertElementsIso_hom {ϖ : V} (hϖ : ϖ ∈ S.ideal)
     {M₁ M₂ : Module S} (f : M₁ ⟶ M₂) :
@@ -397,8 +415,8 @@ theorem invert_map_comp_invertElementsIso_hom {ϖ : V} (hϖ : ϖ ∈ S.ideal)
     NatTrans.naturality_assoc, Functor.comp_map, ModuleCat.localizedModuleIso_naturality,
     Category.assoc]
 
-/-- Naturality of `invertShriekIso`: `(invert S hϖ).map f` corresponds to localizing
-`(Module.shriek S).map f` at the powers of `ϖ`. -/
+/-- Naturality of {name}`invertShriekIso`: {lean}`(invert S hϖ).map f` corresponds to localizing
+{lean}`(Module.shriek S).map f` at the powers of {lean}`ϖ`. -/
 @[reassoc]
 theorem invert_map_comp_invertShriekIso_hom {ϖ : V} (hϖ : ϖ ∈ S.ideal)
     {M₁ M₂ : Module S} (f : M₁ ⟶ M₂) :
@@ -413,7 +431,8 @@ theorem invert_map_comp_invertShriekIso_hom {ϖ : V} (hϖ : ϖ ∈ S.ideal)
 
 /-! ### Degenerate cases, basic computations, and non-faithfulness -/
 
-/-- `(invert S hϖ).obj (M^a)` is zero iff every element of `M` is annihilated by a power of `ϖ`. -/
+/-- $`\operatorname{invert}(S, h\varpi)(M^a)` is zero iff every element of {lean}`M` is annihilated
+by a power of {lean}`ϖ`. -/
 theorem isZero_invert_toAlmost_obj_iff {ϖ : V} (hϖ : ϖ ∈ S.ideal) (M : ModuleCat.{u} V) :
     IsZero ((invert S hϖ).obj ((Module.toAlmost S).obj M)) ↔
       ∀ x : M, ∃ n : ℕ, (ϖ ^ n) • x = 0 := by
@@ -421,8 +440,8 @@ theorem isZero_invert_toAlmost_obj_iff {ϖ : V} (hϖ : ϖ ∈ S.ideal) (M : Modu
     LocalizedModule.subsingleton_iff]
   simp [Submonoid.mem_powers_iff]
 
-/-- `(invert S hϖ).obj M` is zero iff every almost element of `M` is annihilated by a power of
-`ϖ`. -/
+/-- {lean}`(invert S hϖ).obj M` is zero iff every almost element of {lean}`M` is annihilated by a
+power of {lean}`ϖ`. -/
 theorem isZero_invert_obj_iff {ϖ : V} (hϖ : ϖ ∈ S.ideal) (M : Module S) :
     IsZero ((invert S hϖ).obj M) ↔
       ∀ x : (Module.elements S).obj M, ∃ n : ℕ, (ϖ ^ n) • x = 0 := by
@@ -430,12 +449,12 @@ theorem isZero_invert_obj_iff {ϖ : V} (hϖ : ϖ ∈ S.ideal) (M : Module S) :
     LocalizedModule.subsingleton_iff]
   simp [Submonoid.mem_powers_iff]
 
-/-- Inverting `0 ∈ m` sends every almost module to a zero object. -/
+/-- Inverting $`0 \in m` sends every almost module to a zero object. -/
 theorem isZero_invert_obj_zero (M : Module S) :
     IsZero ((invert S S.ideal.zero_mem).obj M) :=
   (isZero_invert_obj_iff S S.ideal.zero_mem M).mpr fun _ ↦ ⟨1, by simp⟩
 
-/-- Inverting `ϖ ∈ m` sends `(V ⧸ (ϖ))^a` to a zero object. -/
+/-- Inverting $`\varpi \in m` sends $`(V / (\varpi))^a` to a zero object. -/
 theorem isZero_invert_toAlmost_quotient_span_singleton {ϖ : V} (hϖ : ϖ ∈ S.ideal) :
     IsZero ((invert S hϖ).obj ((Module.toAlmost S).obj (ModuleCat.of V (V ⧸ Ideal.span {ϖ})))) := by
   refine (isZero_invert_toAlmost_obj_iff S hϖ _).mpr fun x ↦ ⟨1, ?_⟩
@@ -443,17 +462,19 @@ theorem isZero_invert_toAlmost_quotient_span_singleton {ϖ : V} (hϖ : ϖ ∈ S.
   rw [pow_one, ← Submodule.Quotient.mk_smul, smul_eq_mul, Submodule.Quotient.mk_eq_zero]
   exact Ideal.mem_span_singleton.mpr (dvd_mul_right ϖ v)
 
-/-- Inverting `ϖ ∈ m` sends `V^a` to the free rank-one `Localization.Away ϖ`-module
-`Localization.Away ϖ`. -/
+/-- Inverting $`\varpi \in m` sends $`V^a` to the free rank-one {lean}`Localization.Away ϖ`-module
+{lean}`Localization.Away ϖ`. -/
 noncomputable def invertToAlmostRingIso {ϖ : V} (hϖ : ϖ ∈ S.ideal) :
     (invert S hϖ).obj ((Module.toAlmost S).obj (ModuleCat.of V V)) ≅
       ModuleCat.of (Localization.Away ϖ) (Localization.Away ϖ) :=
   invertToAlmostObjIso S hϖ (ModuleCat.of V V) ≪≫
     (LocalizedModule.equivLocalization (Submonoid.powers ϖ)).toModuleIso
 
-/-- Whenever `V ⧸ (ϖ)` is not almost zero (for example for `BasicSetup.ofValuationRing` and any
-`ϖ ∈ m`), `(V ⧸ (ϖ))^a` is nonzero in `Almost.Module S` while `invert S hϖ` kills it, so
-`invert S hϖ` is not faithful (Bhatt §4.1, Exercise 4.1.9). -/
+/-- Whenever $`V / (\varpi)` is not almost zero (for example for
+{name (scope := "TauCeti.RingTheory.Almost.ValuationRing")}`TauCeti.Almost.BasicSetup.ofValuationRing`
+and any $`\varpi \in m`), $`(V / (\varpi))^a` is nonzero in {lean}`Almost.Module S` while
+{lean}`invert S hϖ` kills it, so {lean}`invert S hϖ` is not faithful (Bhatt §4.1, Exercise 4.1.9).
+-/
 theorem not_faithful_invert_of_not_isAlmostZero_quotient {ϖ : V} (hϖ : ϖ ∈ S.ideal)
     (hquot : ¬ S.IsAlmostZero (V ⧸ Ideal.span {ϖ})) :
     ¬ (invert S hϖ).Faithful := by
@@ -466,8 +487,9 @@ theorem not_faithful_invert_of_not_isAlmostZero_quotient {ϖ : V} (hϖ : ϖ ∈ 
   exact hfaith.map_injective
     ((isZero_invert_toAlmost_quotient_span_singleton S hϖ).eq_of_src _ _)
 
-/-- When `ϖ ∈ m` is a unit of `V`, `S` is the classical setup and `V → Localization.Away ϖ` is a
-ring isomorphism, so `invert S hϖ` is an equivalence of categories. -/
+/-- When $`\varpi \in m` is a unit of {lean}`V`, {lean}`S` is the classical setup and
+{lean}`V → Localization.Away ϖ` is a ring isomorphism, so {lean}`invert S hϖ` is an equivalence of
+categories. -/
 theorem isEquivalence_invert_of_isUnit {ϖ : V} (hϖ : ϖ ∈ S.ideal) (hu : IsUnit ϖ) :
     (invert S hϖ).IsEquivalence := by
   have hS : S = BasicSetup.classical V := BasicSetup.eq_classical_of_isUnit_mem hϖ hu
@@ -485,8 +507,8 @@ theorem isEquivalence_invert_of_isUnit {ϖ : V} (hϖ : ϖ ∈ S.ideal) (hu : IsU
   exact Functor.isEquivalence_of_comp_left (Module.toAlmost (BasicSetup.classical V))
     (invert (BasicSetup.classical V) hϖ)
 
-/-- When `ϖ ∈ m` is a unit of `V`, restricting scalars along `V ≃ Localization.Away ϖ` after
-`invert S hϖ` recovers `Module.elements S`. -/
+/-- When $`\varpi \in m` is a unit of {lean}`V`, restricting scalars along
+{lean}`V ≃ Localization.Away ϖ` after {lean}`invert S hϖ` recovers {lean}`Module.elements S`. -/
 noncomputable def invertCompRestrictScalarsIsoElementsOfIsUnit {ϖ : V} (hϖ : ϖ ∈ S.ideal)
     (hu : IsUnit ϖ) :
     invert S hϖ ⋙ ModuleCat.restrictScalars (algebraMap V (Localization.Away ϖ)) ≅
@@ -511,27 +533,29 @@ noncomputable def invertCompRestrictScalarsIsoElementsOfIsUnit {ϖ : V} (hϖ : �
 
 end ModuleInvert
 
-/-! ### Symmetric monoidal structure on `Almost.invert` -/
+/-! ### Symmetric monoidal structure on {forward}`Almost.invert` -/
 
 section Monoidal
 
 variable {V : Type u} [CommRing V] (S : BasicSetup V)
 
-/-- **Inverting `ϖ ∈ m` is a strong monoidal functor**, lifting the monoidal structure of
-`ModuleCat.extendScalars (algebraMap V (Localization.Away ϖ))` along almostification. -/
+/-- *Inverting $`\varpi \in m` is a strong monoidal functor*, lifting the monoidal structure of
+{lean}`ModuleCat.extendScalars (algebraMap V (Localization.Away ϖ))` along almostification. -/
 noncomputable instance invertMonoidal {ϖ : V} (hϖ : ϖ ∈ S.ideal) :
     (invert S hϖ).Monoidal :=
   Localization.Monoidal.functorMonoidalOfComp (Module.toAlmost S) S.almostZero.isoModSerre
     (invert S hϖ) (ModuleCat.extendScalars (algebraMap V (Localization.Away ϖ)))
 
-/-- **Inverting `ϖ ∈ m` is a braided monoidal functor**, compatible with the symmetric braidings on
-`Almost.Module S` and `ModuleCat (Localization.Away ϖ)`. -/
+/-- *Inverting $`\varpi \in m` is a braided monoidal functor*, compatible with the symmetric
+braidings on {lean}`Almost.Module S` and {lean}`ModuleCat (Localization.Away ϖ)`. -/
 noncomputable instance invertBraided {ϖ : V} (hϖ : ϖ ∈ S.ideal) :
     (invert S hϖ).Braided :=
   Localization.Monoidal.functorBraidedOfComp (Module.toAlmost S) S.almostZero.isoModSerre
     (invert S hϖ) (ModuleCat.extendScalars (algebraMap V (Localization.Away ϖ)))
 
-/-- The comparison `Module.toAlmost S ⋙ invert S hϖ ≅ ModuleCat.extendScalars ...` is monoidal. -/
+/-- The comparison
+{lean}`Module.toAlmost S ⋙ invert S hϖ ≅ ModuleCat.extendScalars (algebraMap V (Localization.Away ϖ))`
+is monoidal. -/
 instance isMonoidal_toAlmostCompInvertExtendScalarsIso_hom {ϖ : V} (hϖ : ϖ ∈ S.ideal) :
     (toAlmostCompInvertExtendScalarsIso S hϖ).hom.IsMonoidal :=
   -- `toAlmostCompInvertExtendScalarsIso S hϖ` is the registered `Lifting.iso` for `extendScalars`.
@@ -550,52 +574,53 @@ attribute [local instance] ModuleCat.MonModuleEquivalenceAlgebra.MonObj.toCommRi
 
 variable {V : Type u} [CommRing V] (S : BasicSetup V)
 
-/-- **Inverting a scalar `ϖ : V` on almost algebras**: sends an almost `V`-algebra `A` to the
-localized `Localization.Away ϖ`-algebra `A_*[1/ϖ]`, and a morphism `f : A ⟶ B` to the localized map
-induced by `(Algebra.elements S).map f`. -/
+/-- *Inverting a scalar $`\varpi : V` on almost algebras*: sends an almost {lean}`V`-algebra $`A` to
+the localized {lean}`Localization.Away ϖ`-algebra $`A_*[1/\varpi]`, and a morphism
+$`f : A \longrightarrow B` to the localized map induced by {name}`CategoryTheory.Functor.map` of
+{name}`TauCeti.Almost.Algebra.elements` $`S` applied to $`f`. -/
 noncomputable def invert (ϖ : V) :
     Algebra S ⥤ CommAlgCat.{u} (Localization.Away ϖ) :=
   Algebra.elements S ⋙ CommAlgCat.localizationFunctor (Submonoid.powers ϖ)
 
-/-- Object value of `Algebra.invert S ϖ` on `A`. -/
+/-- Object value of {lean}`Algebra.invert S ϖ` on {lean}`A`. -/
 @[simp]
 theorem invert_obj (ϖ : V) (A : Algebra S) :
     (invert S ϖ).obj A =
       (CommAlgCat.localizationFunctor (Submonoid.powers ϖ)).obj ((Algebra.elements S).obj A) :=
   (rfl)
 
-/-- `V`-algebra structure on `(Algebra.invert S ϖ).obj A`. -/
+/-- {lean}`V`-algebra structure on {lean}`(Algebra.invert S ϖ).obj A`. -/
 noncomputable instance (ϖ : V) (A : Algebra S) :
     _root_.Algebra V ((invert S ϖ).obj A) :=
   inferInstanceAs
     (_root_.Algebra V
       ((CommAlgCat.localizationFunctor (Submonoid.powers ϖ)).obj ((Algebra.elements S).obj A)))
 
-/-- `(Algebra.elements S).obj A`-algebra structure on `(Algebra.invert S ϖ).obj A`. -/
+/-- {lean}`(Algebra.elements S).obj A`-algebra structure on {lean}`(Algebra.invert S ϖ).obj A`. -/
 noncomputable instance (ϖ : V) (A : Algebra S) :
     _root_.Algebra ((Algebra.elements S).obj A) ((invert S ϖ).obj A) :=
   inferInstanceAs
     (_root_.Algebra ((Algebra.elements S).obj A)
       ((CommAlgCat.localizationFunctor (Submonoid.powers ϖ)).obj ((Algebra.elements S).obj A)))
 
-/-- Compatibility of the `V`- and `(Algebra.elements S).obj A`-algebra structures on
-`(Algebra.invert S ϖ).obj A`. -/
+/-- Compatibility of the {lean}`V`- and {lean}`(Algebra.elements S).obj A`-algebra structures on
+{lean}`(Algebra.invert S ϖ).obj A`. -/
 instance (ϖ : V) (A : Algebra S) :
     IsScalarTower V ((Algebra.elements S).obj A) ((invert S ϖ).obj A) :=
   inferInstanceAs
     (IsScalarTower V ((Algebra.elements S).obj A)
       ((CommAlgCat.localizationFunctor (Submonoid.powers ϖ)).obj ((Algebra.elements S).obj A)))
 
-/-- Compatibility of the `V`- and `Localization.Away ϖ`-algebra structures on
-`(Algebra.invert S ϖ).obj A`. -/
+/-- Compatibility of the {lean}`V`- and {lean}`Localization.Away ϖ`-algebra structures on
+{lean}`(Algebra.invert S ϖ).obj A`. -/
 instance (ϖ : V) (A : Algebra S) :
     IsScalarTower V (Localization.Away ϖ) ((invert S ϖ).obj A) :=
   inferInstanceAs
     (IsScalarTower V (Localization.Away ϖ)
       ((CommAlgCat.localizationFunctor (Submonoid.powers ϖ)).obj ((Algebra.elements S).obj A)))
 
-/-- `(Algebra.invert S ϖ).obj A` is a localization of `(Algebra.elements S).obj A` at the image of
-`Submonoid.powers ϖ`. -/
+/-- {lean}`(Algebra.invert S ϖ).obj A` is a localization of {lean}`(Algebra.elements S).obj A` at
+the image of {lean}`Submonoid.powers ϖ`. -/
 instance (ϖ : V) (A : Algebra S) :
     IsLocalization
       (_root_.Algebra.algebraMapSubmonoid ((Algebra.elements S).obj A) (Submonoid.powers ϖ))
@@ -605,8 +630,8 @@ instance (ϖ : V) (A : Algebra S) :
       (_root_.Algebra.algebraMapSubmonoid ((Algebra.elements S).obj A) (Submonoid.powers ϖ))
       ((CommAlgCat.localizationFunctor (Submonoid.powers ϖ)).obj ((Algebra.elements S).obj A)))
 
-/-- On canonical numerators `algebraMap A_* (A_*[1/ϖ]) a`, `(Algebra.invert S ϖ).map f` is induced
-by `(Algebra.elements S).map f`. -/
+/-- On canonical numerators $`\operatorname{algebraMap}(A_*, A_*[1/\varpi], a)`,
+{lean}`(Algebra.invert S ϖ).map f` is induced by {lean}`(Algebra.elements S).map f`. -/
 @[simp]
 theorem invert_map_hom_algebraMap (ϖ : V) {A B : Algebra S}
     (f : A ⟶ B) (a : (Algebra.elements S).obj A) :
@@ -616,8 +641,8 @@ theorem invert_map_hom_algebraMap (ϖ : V) {A B : Algebra S}
   CommAlgCat.localizationFunctor_map_hom_algebraMap (Submonoid.powers ϖ)
     ((Algebra.elements S).map f) a
 
-/-- On fractions `a / ϖ^n`, `(Algebra.invert S ϖ).map f` applies `(Algebra.elements S).map f` to
-the numerator. -/
+/-- On fractions $`a / \varpi^n`, {lean}`(Algebra.invert S ϖ).map f` applies
+{lean}`(Algebra.elements S).map f` to the numerator. -/
 @[simp]
 theorem invert_map_hom_mk' (ϖ : V) {A B : Algebra S}
     (f : A ⟶ B) (a : (Algebra.elements S).obj A) (m : Submonoid.powers ϖ) :
@@ -651,9 +676,9 @@ private theorem isIso_localizationFunctor_map_adj_unit_app {ϖ : V} (hϖ : ϖ �
     heq ▸ hbij
   exact hlin
 
-/-- When `ϖ ∈ m`, precomposing `Algebra.invert S ϖ` with `Algebra.toAlmost S` recovers ordinary
-localization of commutative `V`-algebras away from `ϖ`, because the unit `R → (R^a)_*` is an
-almost isomorphism. -/
+/-- When $`\varpi \in m`, precomposing {lean}`Algebra.invert S ϖ` with {lean}`Algebra.toAlmost S`
+recovers ordinary localization of commutative {lean}`V`-algebras away from {lean}`ϖ`, because the
+unit $`R \to (R^a)_*` is an almost isomorphism. -/
 noncomputable def toAlmostCompInvertIso {ϖ : V} (hϖ : ϖ ∈ S.ideal) :
     Algebra.toAlmost S ⋙ invert S ϖ ≅
       CommAlgCat.localizationFunctor (Submonoid.powers ϖ) :=
@@ -669,8 +694,8 @@ noncomputable def toAlmostCompInvertIso {ϖ : V} (hϖ : ϖ ∈ S.ideal) :
       congr 1
       exact ((Algebra.adj S).unit.naturality f).symm
 
-/-- Inverse component of `Algebra.toAlmostCompInvertIso` on canonical numerators
-`algebraMap R _ r`. -/
+/-- Inverse component of {name}`Algebra.toAlmostCompInvertIso` on canonical numerators
+$`\operatorname{algebraMap}(R, -, r)`. -/
 theorem toAlmostCompInvertIso_inv_app_hom_algebraMap {ϖ : V} (hϖ : ϖ ∈ S.ideal)
     (R : CommAlgCat.{u} V) (r : R) :
     ((toAlmostCompInvertIso S hϖ).inv.app R).hom
@@ -680,7 +705,9 @@ theorem toAlmostCompInvertIso_inv_app_hom_algebraMap {ϖ : V} (hϖ : ϖ ∈ S.id
   CommAlgCat.localizationFunctor_map_hom_algebraMap (Submonoid.powers ϖ)
     ((Algebra.adj S).unit.app R) r
 
-/-- Forward component of `Algebra.toAlmostCompInvertIso` on images of the unit `R → (R^a)_*`. -/
+/-- Forward component of {name}`Algebra.toAlmostCompInvertIso` on images of the unit
+$`R \to (R^a)_*`.
+-/
 theorem toAlmostCompInvertIso_hom_app_hom_algebraMap_unit {ϖ : V} (hϖ : ϖ ∈ S.ideal)
     (R : CommAlgCat.{u} V) (r : R) :
     ((toAlmostCompInvertIso S hϖ).hom.app R).hom
@@ -694,8 +721,8 @@ theorem toAlmostCompInvertIso_hom_app_hom_algebraMap_unit {ϖ : V} (hϖ : ϖ ∈
   rwa [CommAlgCat.hom_comp, AlgHom.comp_apply, toAlmostCompInvertIso_inv_app_hom_algebraMap,
     CommAlgCat.hom_id, AlgHom.id_apply] at h
 
-/-- When `ϖ` maps to a unit in `A_*`, inverting `ϖ` preserves the `V`-algebra `A_*` of almost
-elements. -/
+/-- When {lean}`ϖ` maps to a unit in $`A_*`, inverting {lean}`ϖ` preserves the {lean}`V`-algebra
+$`A_*` of almost elements. -/
 noncomputable def invertObjAlgEquivOfIsUnitAlgebraMap {ϖ : V} (A : Algebra S)
     (hu : IsUnit (algebraMap V ((Algebra.elements S).obj A) ϖ)) :
     (Algebra.elements S).obj A ≃ₐ[V] (invert S ϖ).obj A :=
@@ -704,7 +731,7 @@ noncomputable def invertObjAlgEquivOfIsUnitAlgebraMap {ϖ : V} (A : Algebra S)
     rw [map_pow]
     exact hu.pow n
 
-/-- `invertObjAlgEquivOfIsUnitAlgebraMap` acts as `algebraMap A_* _`. -/
+/-- {name}`invertObjAlgEquivOfIsUnitAlgebraMap` acts as $`\operatorname{algebraMap}(A_*, -)`. -/
 @[simp]
 theorem invertObjAlgEquivOfIsUnitAlgebraMap_apply {ϖ : V} (A : Algebra S)
     (hu : IsUnit (algebraMap V ((Algebra.elements S).obj A) ϖ))
@@ -713,12 +740,13 @@ theorem invertObjAlgEquivOfIsUnitAlgebraMap_apply {ϖ : V} (A : Algebra S)
       algebraMap ((Algebra.elements S).obj A) ((invert S ϖ).obj A) a :=
   CommAlgCat.localizationFunctorObjAlgEquivOfIsUnit_apply ((Algebra.elements S).obj A) _ a
 
-/-- Inverting a unit `ϖ` of `V` preserves the `V`-algebra `A_*` of almost elements. -/
+/-- Inverting a unit {lean}`ϖ` of {lean}`V` preserves the {lean}`V`-algebra $`A_*` of almost
+elements. -/
 noncomputable def invertObjAlgEquivOfIsUnit {ϖ : V} (A : Algebra S) (hu : IsUnit ϖ) :
     (Algebra.elements S).obj A ≃ₐ[V] (invert S ϖ).obj A :=
   invertObjAlgEquivOfIsUnitAlgebraMap S A (hu.map _)
 
-/-- `invertObjAlgEquivOfIsUnit` acts as `algebraMap A_* _`. -/
+/-- {name}`invertObjAlgEquivOfIsUnit` acts as $`\operatorname{algebraMap}(A_*, -)`. -/
 @[simp]
 theorem invertObjAlgEquivOfIsUnit_apply {ϖ : V} (A : Algebra S) (hu : IsUnit ϖ)
     (a : (Algebra.elements S).obj A) :
@@ -726,15 +754,16 @@ theorem invertObjAlgEquivOfIsUnit_apply {ϖ : V} (A : Algebra S) (hu : IsUnit ϖ
       algebraMap ((Algebra.elements S).obj A) ((invert S ϖ).obj A) a :=
   invertObjAlgEquivOfIsUnitAlgebraMap_apply S A (hu.map _) a
 
-/-- `(Algebra.invert S ϖ).obj A` is a localization of `(Algebra.elements S).obj A` away from
-`algebraMap V A_* ϖ`. -/
+/-- {lean}`(Algebra.invert S ϖ).obj A` is a localization of {lean}`(Algebra.elements S).obj A` away
+from $`\operatorname{algebraMap}(V, A_*, \varpi)`. -/
 instance isLocalizationAway_invert_obj (ϖ : V) (A : Algebra S) :
     IsLocalization.Away (algebraMap V ((elements S).obj A) ϖ) ((invert S ϖ).obj A) := by
   unfold IsLocalization.Away
   rw [← _root_.Algebra.algebraMapSubmonoid_powers]
   infer_instance
 
-/-- `(Algebra.invert S ϖ).obj A` is the zero ring iff a power of `ϖ` maps to `0` in `A_*`. -/
+/-- {lean}`(Algebra.invert S ϖ).obj A` is the zero ring iff a power of {lean}`ϖ` maps to $`0` in
+$`A_*`. -/
 theorem subsingleton_invert_obj_iff (ϖ : V) (A : Algebra S) :
     Subsingleton ((invert S ϖ).obj A) ↔
       ∃ n : ℕ, algebraMap V ((elements S).obj A) (ϖ ^ n) = 0 := by
@@ -742,7 +771,7 @@ theorem subsingleton_invert_obj_iff (ϖ : V) (A : Algebra S) :
     (S := (invert S ϖ).obj A)]
   simp [Submonoid.mem_powers_iff, map_pow]
 
-/-- Inverting `0 : V` sends every almost algebra to the zero algebra. -/
+/-- Inverting $`0 : V` sends every almost algebra to the zero algebra. -/
 instance subsingleton_invert_obj_zero (A : Algebra S) :
     Subsingleton ((invert S (0 : V)).obj A) :=
   (subsingleton_invert_obj_iff S 0 A).mpr ⟨1, by simp⟩
@@ -827,16 +856,17 @@ private theorem invertIsoMapCommMonRight_hom_app_apply {ϖ : V} (hϖ : ϖ ∈ S.
       (Almost.invert S hϖ).map ((Module.adjElements S).counit.app A.X) y :=
   congrArg (fun f ↦ (Almost.invert S hϖ).map f y) (by rw [counitIso_hom, adj_counit_app_hom_hom])
 
-/-- For `ϖ ∈ m`, `Algebra.invert S ϖ` is naturally isomorphic to the functor induced on
-commutative monoid objects by the braided monoidal functor `Almost.invert S hϖ`. -/
+/-- For $`\varpi \in m`, {lean}`Algebra.invert S ϖ` is naturally isomorphic to the functor induced
+on commutative monoid objects by the braided monoidal functor {lean}`Almost.invert S hϖ`. -/
 noncomputable def invertIsoMapCommMon {ϖ : V} (hϖ : ϖ ∈ S.ideal) :
     invert S ϖ ≅
       (Almost.invert S hϖ).mapCommMon ⋙
         ModuleCat.CommMonModuleEquivalenceCommAlgebra.functor :=
   invertIsoMapCommMonLeft S ϖ ≪≫ invertIsoMapCommMonMid S hϖ ≪≫ invertIsoMapCommMonRight S hϖ
 
-/-- On canonical numerators `algebraMap A_* _ x`, `invertIsoMapCommMon` applies the inverse of
-`toAlmostCompInvertExtendScalarsIso` followed by the counit of `Module.adjElements`. -/
+/-- On canonical numerators $`\operatorname{algebraMap}(A_*, -, x)`, {name}`invertIsoMapCommMon`
+applies the inverse of {name}`toAlmostCompInvertExtendScalarsIso` followed by the counit of
+{name}`Module.adjElements`. -/
 @[simp]
 theorem invertIsoMapCommMon_hom_app_algebraMap {ϖ : V} (hϖ : ϖ ∈ S.ideal)
     (A : Algebra S) (x : (elements S).obj A) :
@@ -851,16 +881,18 @@ theorem invertIsoMapCommMon_hom_app_algebraMap {ϖ : V} (hϖ : ϖ ∈ S.ideal)
     invertIsoMapCommMonLeft_hom_app_algebraMap]
   rfl
 
-/-- For `ϖ ∈ m` and an honest commutative `V`-algebra `R`, `(Algebra.invert S ϖ).obj (R^a)` is
-canonically isomorphic as a `Localization.Away ϖ`-algebra to `R[1/ϖ]`. -/
+/-- For $`\varpi \in m` and an honest commutative {lean}`V`-algebra {lean}`R`,
+`(Algebra.invert S ϖ).obj (R^a)` is canonically isomorphic as a {lean}`Localization.Away ϖ`-algebra
+to $`R[1/\varpi]`. -/
 noncomputable def invertToAlmostObjEquiv {ϖ : V} (hϖ : ϖ ∈ S.ideal) (R : CommAlgCat.{u} V) :
     ((invert S ϖ).obj ((toAlmost S).obj R)) ≃ₐ[Localization.Away ϖ]
       Localization (_root_.Algebra.algebraMapSubmonoid R (Submonoid.powers ϖ)) :=
   (CommAlgCat.algEquivOfIso ((toAlmostCompInvertIso S hϖ).app R)).trans
     (CommAlgCat.localizationFunctorEquiv (Submonoid.powers ϖ) R)
 
-/-- The inverse of `invertToAlmostObjEquiv` sends a canonical numerator `algebraMap R R[1/ϖ] r` to
-the canonical numerator of `(adj S).unit.app R r` in `(R^a)_*[1/ϖ]`. -/
+/-- The inverse of {name}`invertToAlmostObjEquiv` sends a canonical numerator
+$`\operatorname{algebraMap}(R, R[1/\varpi], r)` to the canonical numerator of
+{lean}`(adj S).unit.app R r` in $`(R^a)_*[1/\varpi]`. -/
 @[simp]
 theorem invertToAlmostObjEquiv_symm_algebraMap {ϖ : V} (hϖ : ϖ ∈ S.ideal)
     (R : CommAlgCat.{u} V) (r : R) :
@@ -876,8 +908,8 @@ theorem invertToAlmostObjEquiv_symm_algebraMap {ϖ : V} (hϖ : ϖ ∈ S.ideal)
 
 -- Simplify top-down before `adj_unit_app_apply` expands `(adj S).unit.app R r` into a
 -- `toSpanSingleton` morphism.
-/-- `invertToAlmostObjEquiv` sends the canonical numerator of `(adj S).unit.app R r` in
-`(R^a)_*[1/ϖ]` to `algebraMap R R[1/ϖ] r`. -/
+/-- {name}`invertToAlmostObjEquiv` sends the canonical numerator of {lean}`(adj S).unit.app R r` in
+$`(R^a)_*[1/\varpi]` to $`\operatorname{algebraMap}(R, R[1/\varpi], r)`. -/
 @[simp↓]
 theorem invertToAlmostObjEquiv_algebraMap_unit_app {ϖ : V} (hϖ : ϖ ∈ S.ideal)
     (R : CommAlgCat.{u} V) (r : R) :
@@ -890,8 +922,8 @@ theorem invertToAlmostObjEquiv_algebraMap_unit_app {ϖ : V} (hϖ : ϖ ∈ S.idea
     toAlmostCompInvertIso_hom_app_hom_algebraMap_unit,
     CommAlgCat.localizationFunctorEquiv_algebraMap]
 
-/-- For `ϖ ∈ m`, `(Algebra.invert S ϖ).obj (R^a)` is the zero ring iff a power of `ϖ` maps to `0`
-in `R`. -/
+/-- For $`\varpi \in m`, `(Algebra.invert S ϖ).obj (R^a)` is the zero ring iff a power of {lean}`ϖ`
+maps to $`0` in {lean}`R`. -/
 theorem subsingleton_invert_toAlmost_obj_iff {ϖ : V} (hϖ : ϖ ∈ S.ideal) (R : CommAlgCat.{u} V) :
     Subsingleton ((invert S ϖ).obj ((toAlmost S).obj R)) ↔
       ∃ n : ℕ, algebraMap V R (ϖ ^ n) = 0 := by
@@ -902,14 +934,15 @@ theorem subsingleton_invert_toAlmost_obj_iff {ϖ : V} (hϖ : ϖ ∈ S.ideal) (R 
 
 end Algebra
 
-/-! ### Complexes with almost zero homology become exact after inverting `ϖ` -/
+/-! ### Complexes with almost zero homology become exact after inverting $`\varpi` -/
 
 section Complexes
 
 variable {V : Type u} [CommRing V] (S : BasicSetup V)
 
-/-- A short complex of `V`-modules with almost zero homology becomes exact after localizing away
-from `ϖ ∈ m` (Scholze–Weinstein, *Berkeley lectures*, Lecture 8, proof of Proposition 8.2.8). -/
+/-- A short complex of {lean}`V`-modules with almost zero homology becomes exact after localizing
+away from $`\varpi \in m` (Scholze–Weinstein, _Berkeley lectures_, Lecture 8, proof of Proposition
+8.2.8). -/
 theorem exact_localizedModuleFunctor_of_isAlmostZero_homology {ϖ : V} (hϖ : ϖ ∈ S.ideal)
     {C : ShortComplex (ModuleCat.{u} V)} (hC : S.IsAlmostZero C.homology) :
     (C.map (ModuleCat.localizedModuleFunctor.{u} (Submonoid.powers ϖ))).Exact := by
@@ -917,8 +950,8 @@ theorem exact_localizedModuleFunctor_of_isAlmostZero_homology {ϖ : V} (hϖ : ϖ
     ((Module.exact_map_toAlmost_iff S C).mpr hC).map (invert S hϖ)
   exact ShortComplex.exact_of_iso (C.mapNatIso (toAlmostCompInvertIso S hϖ)) hex
 
-/-- A short complex of `V`-modules with almost zero homology becomes exact after extending scalars
-to `Localization.Away ϖ` for any `ϖ ∈ m`. -/
+/-- A short complex of {lean}`V`-modules with almost zero homology becomes exact after extending
+scalars to {lean}`Localization.Away ϖ` for any $`\varpi \in m`. -/
 theorem exact_extendScalars_away_of_isAlmostZero_homology {ϖ : V} (hϖ : ϖ ∈ S.ideal)
     {C : ShortComplex (ModuleCat.{u} V)} (hC : S.IsAlmostZero C.homology) :
     (C.map (ModuleCat.extendScalars (algebraMap V (Localization.Away ϖ)))).Exact :=
@@ -926,8 +959,8 @@ theorem exact_extendScalars_away_of_isAlmostZero_homology {ϖ : V} (hϖ : ϖ ∈
     (C.mapNatIso (ModuleCat.localizedModuleFunctorIsoExtendScalars (Submonoid.powers ϖ)))
     (exact_localizedModuleFunctor_of_isAlmostZero_homology S hϖ hC)
 
-/-- A homological complex of `V`-modules whose `i`-th homology is almost zero becomes exact at `i`
-after localizing away from `ϖ ∈ m`. -/
+/-- A homological complex of {lean}`V`-modules whose {lean}`i`-th homology is almost zero becomes
+exact at {lean}`i` after localizing away from $`\varpi \in m`. -/
 theorem exactAt_localizedModuleFunctor_of_isAlmostZero_homology {I : Type*} {c : ComplexShape I}
     {ϖ : V} (hϖ : ϖ ∈ S.ideal) {K : HomologicalComplex (ModuleCat.{u} V) c} {i : I}
     (hK : S.IsAlmostZero (K.homology i)) :
@@ -936,8 +969,9 @@ theorem exactAt_localizedModuleFunctor_of_isAlmostZero_homology {I : Type*} {c :
   rw [Functor.mapHomologicalComplex_obj_exactAt_iff]
   exact exact_localizedModuleFunctor_of_isAlmostZero_homology S hϖ hK
 
-/-- A homological complex of `V`-modules whose `i`-th homology is almost zero becomes exact at `i`
-after extending scalars to `Localization.Away ϖ` for any `ϖ ∈ m`. -/
+/-- A homological complex of {lean}`V`-modules whose {lean}`i`-th homology is almost zero becomes
+exact at {lean}`i` after extending scalars to {lean}`Localization.Away ϖ` for any $`\varpi \in m`.
+-/
 theorem exactAt_extendScalars_away_of_isAlmostZero_homology {I : Type*} {c : ComplexShape I}
     {ϖ : V} (hϖ : ϖ ∈ S.ideal) {K : HomologicalComplex (ModuleCat.{u} V) c} {i : I}
     (hK : S.IsAlmostZero (K.homology i)) :
@@ -946,8 +980,8 @@ theorem exactAt_extendScalars_away_of_isAlmostZero_homology {I : Type*} {c : Com
   rw [Functor.mapHomologicalComplex_obj_exactAt_iff]
   exact exact_extendScalars_away_of_isAlmostZero_homology S hϖ hK
 
-/-- A homological complex of `V`-modules whose homology is almost zero in every degree becomes
-acyclic after localizing away from `ϖ ∈ m`. -/
+/-- A homological complex of {lean}`V`-modules whose homology is almost zero in every degree becomes
+acyclic after localizing away from $`\varpi \in m`. -/
 theorem acyclic_localizedModuleFunctor_of_isAlmostZero_homology {I : Type*} {c : ComplexShape I}
     {ϖ : V} (hϖ : ϖ ∈ S.ideal) {K : HomologicalComplex (ModuleCat.{u} V) c}
     (hK : ∀ i : I, S.IsAlmostZero (K.homology i)) :
@@ -955,8 +989,8 @@ theorem acyclic_localizedModuleFunctor_of_isAlmostZero_homology {I : Type*} {c :
       K).Acyclic :=
   fun i ↦ exactAt_localizedModuleFunctor_of_isAlmostZero_homology S hϖ (hK i)
 
-/-- A homological complex of `V`-modules whose homology is almost zero in every degree becomes
-acyclic after extending scalars to `Localization.Away ϖ` for any `ϖ ∈ m`. -/
+/-- A homological complex of {lean}`V`-modules whose homology is almost zero in every degree becomes
+acyclic after extending scalars to {lean}`Localization.Away ϖ` for any $`\varpi \in m`. -/
 theorem acyclic_extendScalars_away_of_isAlmostZero_homology {I : Type*} {c : ComplexShape I}
     {ϖ : V} (hϖ : ϖ ∈ S.ideal) {K : HomologicalComplex (ModuleCat.{u} V) c}
     (hK : ∀ i : I, S.IsAlmostZero (K.homology i)) :

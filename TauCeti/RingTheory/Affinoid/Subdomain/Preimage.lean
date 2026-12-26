@@ -10,45 +10,51 @@ public import TauCeti.RingTheory.Affinoid.Pushout.Basic
 public import TauCeti.RingTheory.Affinoid.Subdomain.Basic
 
 import TauCeti.RingTheory.Affinoid.QuotientNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inverse images and intersections of affinoid subdomains
 
-Let `A` be an affinoid algebra over a complete nonarchimedean field `K`, and let `φ : A → B`
-represent a set `U ⊆ Sp A` of classical points as an affinoid subdomain
-(`TauCeti.IsAffinoidSubdomainMap`). This file shows that affinoid subdomains are stable under
-inverse images along morphisms of affinoid spectra and under finite intersections.
+Let $`A` be an affinoid algebra over a complete nonarchimedean field $`K`, and let
+$`\varphi : A \to B` represent a set $`U \subseteq \operatorname{Sp} A` of classical points as an
+affinoid subdomain ({name}`TauCeti.IsAffinoidSubdomainMap`). This file shows that affinoid
+subdomains are stable under inverse images along morphisms of affinoid spectra and under finite
+intersections.
 
-* **Inverse images.** For a `K`-algebra map `ψ : A → C` into an affinoid algebra, the inverse image
-  of `U` under `Sp C → Sp A` is an affinoid subdomain of `Sp C`. It is represented by the
-  map from `C` into the affinoid pushout of `B` and `C` over `A`.
-* **Intersections.** If `φ' : A → C` represents `V`, then `U ∩ V` is an affinoid subdomain of
-  `Sp A`, represented by the composite of `φ'` with that map.
+* *Inverse images.* For a $`K`-algebra map $`\psi : A \to C` into an affinoid algebra, the inverse
+  image of $`U` under $`\operatorname{Sp} C \to \operatorname{Sp} A` is an affinoid subdomain of
+  $`\operatorname{Sp} C`. It is represented by the map from $`C` into the affinoid pushout of $`B`
+  and $`C` over $`A`.
+* *Intersections.* If $`\varphi' : A \to C` represents $`V`, then $`U \cap V` is an affinoid
+  subdomain of $`\operatorname{Sp} A`, represented by the composite of $`\varphi'` with that map.
 
-The inverse-image statement only uses the universal property of the pushout among affinoid
-algebras: for any commutative square `χ ∘ φ = θ ∘ ψ` whose corner `D` is a pushout of `B` and
-`C` over `A` for maps into affinoid algebras, `θ : C → D` represents the inverse image of `U`
-(`TauCeti.IsAffinoidSubdomainMap.preimage`). A map `γ : C → E` whose classical points lie over
-`U` gives a map `B → E` by the universal property of `U`, and the pushout combines the two. The
-pushout itself is the algebra `A⟨X, Y⟩ ⧸ (I, J)` of `TauCeti.AffinoidPushout`, for presentations
-`B = A⟨X⟩ ⧸ I` and `C = A⟨Y⟩ ⧸ J` extending `φ` and `ψ`, and its universal property is
-`TauCeti.AffinoidPushout.existsUnique_algHom`. It is built from a complete ultrametric algebra norm
-on `A`; since every affinoid algebra carries one, the residue norm of a Tate presentation
-(`TauCeti.IsAffinoidAlgebra.residueNormedCommRing`), the two results below hold for every affinoid
-algebra `A` with no chosen norm.
+The inverse-image statement only uses the universal property of the pushout among affinoid algebras:
+for any commutative square $`\chi \circ \varphi = \theta \circ \psi` whose corner $`D` is a pushout
+of $`B` and $`C` over $`A` for maps into affinoid algebras, $`\theta : C \to D` represents the
+inverse image of $`U` ({forward}`TauCeti.IsAffinoidSubdomainMap.preimage`). A map
+$`\gamma : C \to E` whose classical points lie over $`U` gives a map $`B \to E` by the universal
+property of $`U`, and the pushout combines the two. The pushout itself is the algebra
+$`A\langle X, Y\rangle / (I, J)` of {name}`TauCeti.AffinoidPushout`, for presentations
+$`B = A\langle X\rangle / I` and $`C = A\langle Y\rangle / J` extending $`\varphi` and $`\psi`, and
+its universal property is {name}`TauCeti.AffinoidPushout.existsUnique_algHom`. It is built from a
+complete ultrametric algebra norm on $`A`; since every affinoid algebra carries one, the residue
+norm of a Tate presentation ({name}`TauCeti.IsAffinoidAlgebra.residueNormedCommRing`), the two
+results below hold for every affinoid algebra $`A` with no chosen norm.
 
 ## Main results
 
-* `TauCeti.IsAffinoidSubdomainMap.preimage`: the corner of a pushout square represents the
+* {forward}`TauCeti.IsAffinoidSubdomainMap.preimage`: the corner of a pushout square represents the
   inverse image of an affinoid subdomain.
-* `TauCeti.IsAffinoidSubdomainMap.exists_preimage`: the inverse image of an affinoid subdomain
-  under a morphism of affinoid spectra is an affinoid subdomain.
-* `TauCeti.IsAffinoidSubdomainMap.exists_inter`: the intersection of two affinoid subdomains is
-  an affinoid subdomain.
+* {forward}`TauCeti.IsAffinoidSubdomainMap.exists_preimage`: the inverse image of an affinoid
+  subdomain under a morphism of affinoid spectra is an affinoid subdomain.
+* {forward}`TauCeti.IsAffinoidSubdomainMap.exists_inter`: the intersection of two affinoid
+  subdomains is an affinoid subdomain.
 
 ## References
 
-* [Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*][bosch-guntzer-remmert], §7.2.2.
+* {cite "bosch-guntzer-remmert"}[Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_], §7.2.2.
 -/
 
 public section
@@ -67,11 +73,13 @@ variable {K : Type*} [NormedField K] [IsUltrametricDist K] [CompleteSpace K]
   {A B C D : Type u} [CommRing A] [Algebra K A] [CommRing B] [Algebra K B]
   [CommRing C] [Algebra K C] [CommRing D] [Algebra K D]
 
-/-- **Inverse images of affinoid subdomains along a pushout square.** Let `φ : A → B` represent
-`U ⊆ Sp A`, and let `χ ∘ φ = θ ∘ ψ` be a commutative square of `K`-algebra maps with `D` affinoid,
-which is a pushout for maps into affinoid algebras: two maps `β : B → E` and `γ : C → E` into an
-affinoid algebra with `β ∘ φ = γ ∘ ψ` factor through exactly one map `D → E`. Then `θ : C → D`
-represents the inverse image of `U` under `Sp C → Sp A`. -/
+/-- *Inverse images of affinoid subdomains along a pushout square.* Let $`\varphi : A \to B`
+represent $`U \subseteq \operatorname{Sp} A`, and let $`\chi \circ \varphi = \theta \circ \psi` be a
+commutative square of {lean}`K`-algebra maps with {lean}`D` affinoid, which is a pushout for maps
+into affinoid algebras: two maps $`\beta : B \to E` and $`\gamma : C \to E` into an affinoid algebra
+with $`\beta \circ \varphi = \gamma \circ \psi` factor through exactly one map $`D \to E`. Then
+$`\theta : C \to D` represents the inverse image of {lean}`U` under
+$`\operatorname{Sp} C \to \operatorname{Sp} A`. -/
 theorem preimage {φ : A →ₐ[K] B} {U : Set (MaximalSpectrum A)} (h : IsAffinoidSubdomainMap φ U)
     (hC : IsAffinoidAlgebra K C) (hD : IsAffinoidAlgebra K D) {ψ : A →ₐ[K] C} {χ : B →ₐ[K] D}
     {θ : C →ₐ[K] D} (hsq : χ.comp φ = θ.comp ψ)
@@ -104,16 +112,17 @@ variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [Complete
   [CommRing B] [Algebra K B] [CommRing C] [Algebra K C]
 
 omit [IsUltrametricDist K] [CompleteSpace K] [CompleteSpace A] in
-/-- A presentation `β : A⟨X⟩ → B` extending `φ : A → B` identifies the image of `a : A` in
-`A⟨X⟩ ⧸ ker β` with `φ a`. -/
+/-- A presentation $`\beta : A\langle X\rangle \to B` extending $`\varphi : A \to B` identifies the
+image of $`a : A` in $`A\langle X\rangle / \ker \beta` with {lean}`φ a`. -/
 private theorem quotientKerAlgEquivOfSurjective_algebraMap {φ : A →ₐ[K] B} {m : ℕ}
     {β : IsRestricted.subring (R := A) (fun _ : Fin m ↦ 1) →ₐ[K] B} (hβ : Function.Surjective β)
     (hβφ : ∀ a, β (algebraMap A _ a) = φ a) (a : A) :
     Ideal.quotientKerAlgEquivOfSurjective hβ (algebraMap A _ a) = φ a := by
   rw [← Ideal.Quotient.mk_algebraMap, Ideal.quotientKerAlgEquivOfSurjective_mk, hβφ]
 
-/-- The affinoid pushout `A⟨X, Y⟩ ⧸ (I, J)` of the presentations `B ≃ A⟨X⟩ ⧸ I` and
-`C ≃ A⟨Y⟩ ⧸ J` is a pushout of `B` and `C` over `A` for maps into every affinoid algebra. -/
+/-- The affinoid pushout $`A\langle X, Y\rangle / (I, J)` of the presentations
+$`B \simeq A\langle X\rangle / I` and $`C \simeq A\langle Y\rangle / J` is a pushout of {lean}`B`
+and {name}`C` over {lean}`A` for maps into every affinoid algebra. -/
 private theorem existsUnique_affinoidPushout (hA : IsAffinoidAlgebra K A) {φ : A →ₐ[K] B}
     {ψ : A →ₐ[K] C} {m n : ℕ}
     {β : IsRestricted.subring (R := A) (fun _ : Fin m ↦ 1) →ₐ[K] B} (hβ : Function.Surjective β)
@@ -143,8 +152,8 @@ private theorem existsUnique_affinoidPushout (hA : IsAffinoidAlgebra K A) {φ : 
   · simp [← hl', eB]
   · simp [← hr', eC]
 
-/-- The inverse image of an affinoid subdomain, for an affinoid algebra `A` carrying a complete
-ultrametric algebra norm. -/
+/-- The inverse image of an affinoid subdomain, for an affinoid algebra {lean}`A` carrying a
+complete ultrametric algebra norm. -/
 private theorem exists_preimage_of_normed (hA : IsAffinoidAlgebra K A) {φ : A →ₐ[K] B}
     {U : Set (MaximalSpectrum A)} (h : IsAffinoidSubdomainMap φ U) (hC : IsAffinoidAlgebra K C)
     (ψ : A →ₐ[K] C) :
@@ -165,10 +174,11 @@ variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [Complete
   {A B C : Type u} [CommRing A] [Algebra K A] [CommRing B] [Algebra K B]
   [CommRing C] [Algebra K C] {φ : A →ₐ[K] B} {U : Set (MaximalSpectrum A)}
 
-/-- **Inverse images of affinoid subdomains.** If `φ : A → B` represents `U ⊆ Sp A` as an affinoid
-subdomain and `ψ : A → C` is a `K`-algebra map into an affinoid algebra, then the inverse image of
-`U` under `Sp C → Sp A` is an affinoid subdomain of `Sp C`: some `K`-algebra map `θ : C → D`
-represents it. -/
+/-- *Inverse images of affinoid subdomains.* If $`\varphi : A \to B` represents
+$`U \subseteq \operatorname{Sp} A` as an affinoid subdomain and $`\psi : A \to C` is a
+{lean}`K`-algebra map into an affinoid algebra, then the inverse image of {lean}`U` under
+$`\operatorname{Sp} C \to \operatorname{Sp} A` is an affinoid subdomain of $`\operatorname{Sp} C`:
+some {lean}`K`-algebra map $`\theta : C \to D` represents it. -/
 theorem exists_preimage (h : IsAffinoidSubdomainMap φ U) (hA : IsAffinoidAlgebra K A)
     (hC : IsAffinoidAlgebra K C) (ψ : A →ₐ[K] C) :
     ∃ (D : Type u) (_ : CommRing D) (_ : Algebra K D) (θ : C →ₐ[K] D),
@@ -180,9 +190,10 @@ theorem exists_preimage (h : IsAffinoidSubdomainMap φ U) (hA : IsAffinoidAlgebr
   have := hA.completeSpace_residueNormedCommRing
   exact exists_preimage_of_normed hA h hC ψ
 
-/-- **Intersections of affinoid subdomains.** If `φ : A → B` represents `U ⊆ Sp A` and
-`φ' : A → C` represents `V ⊆ Sp A` as affinoid subdomains, then `U ∩ V` is an affinoid subdomain
-of `Sp A`: some `K`-algebra map `θ : A → D` represents it. -/
+/-- *Intersections of affinoid subdomains.* If $`\varphi : A \to B` represents
+$`U \subseteq \operatorname{Sp} A` and $`\varphi' : A \to C` represents
+$`V \subseteq \operatorname{Sp} A` as affinoid subdomains, then $`U \cap V` is an affinoid subdomain
+of $`\operatorname{Sp} A`: some {lean}`K`-algebra map $`\theta : A \to D` represents it. -/
 theorem exists_inter (h : IsAffinoidSubdomainMap φ U) (hA : IsAffinoidAlgebra K A)
     {φ' : A →ₐ[K] C} {V : Set (MaximalSpectrum A)} (h' : IsAffinoidSubdomainMap φ' V) :
     ∃ (D : Type u) (_ : CommRing D) (_ : Algebra K D) (θ : A →ₐ[K] D),

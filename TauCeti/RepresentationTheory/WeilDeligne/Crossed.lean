@@ -9,43 +9,50 @@ public import TauCeti.GroupTheory.CrossedCocycle.Continuous
 public import TauCeti.GroupTheory.CrossedCocycle.Splitting
 public import TauCeti.RepresentationTheory.WeilDeligne.Special
 
+set_option doc.verso true
+
 /-!
 # Weil–Deligne parameters with values in a group with a finite Galois action
 
-Let `H` be the dual group of a reductive group over a local field. The Weil group `W` acts on `H`
-through a finite quotient `Q`. Over a `ℚ_ℓ`-algebra `Λ`, a **Weil–Deligne parameter** is a pair
-`(c, N)` of a crossed cocycle `c : W → H(Λ)`, which is trivial on an open subgroup, and an element
-`N` of the nilpotent cone of `Lie(H) ⊗ Λ` such that
+Let $`H` be the dual group of a reductive group over a local field. The Weil group $`W` acts on
+$`H` through a finite quotient $`Q`. Over a $`\mathbb{Q}_\ell`-algebra $`\Lambda`, a
+*Weil–Deligne parameter* is a pair $`(c, N)` of a crossed cocycle $`c : W \to H(\Lambda)`, which is
+trivial on an open subgroup, and an element $`N` of the nilpotent cone of
+$`\operatorname{Lie}(H) \otimes \Lambda` such that
 
-  `Ad (c w) (w • N) = q ^ (-deg w) • N`.
+  $`\operatorname{Ad}(c(w))(w \cdot N) = q^{-\deg(w)} \cdot N`.
 
-This file defines these pairs and the gauge action of `H(Λ)` on them,
-`h • (c, N) = (h • c, Ad h N)`. The data on which the definition depends are a group `Q` with a
-topology that acts on a group `H`, a continuous homomorphism `η : W → Q`, a representation `Ad` of
-`H ⋊ Q` on a module `𝔤`, a subset `𝒩` of `𝔤` and a character `χ` of `W`. The relation is then
-`Ad (c w, η w) N = χ w • N`: the monodromy lies in the `χ`-eigenspace of the representation of `W`
-attached to `c`. The gauge action has the additional hypothesis that `Q` is discrete.
+This file defines these pairs and the gauge action of $`H(\Lambda)` on them,
+$`h \cdot (c, N) = (h \cdot c, \operatorname{Ad}(h)(N))`. The data on which the definition depends
+are a group $`Q` with a topology that acts on a group $`H`, a continuous homomorphism
+$`\eta : W \to Q`, a representation $`\operatorname{Ad}` of $`H \rtimes Q` on a module
+$`\mathfrak{g}`, a subset $`\mathcal{N}` of $`\mathfrak{g}` and a character $`\chi` of $`W`. The
+relation is then $`\operatorname{Ad}(c(w), \eta(w))(N) = \chi(w) \cdot N`: the monodromy lies in
+the $`\chi`-eigenspace of the representation of $`W` attached to $`c`. The gauge action has the
+additional hypothesis that $`Q` is discrete.
 
-For `H = GL(V)`, the trivial group `Q` and the conjugation action on `End V` with its nilpotent
-endomorphisms, these are the parameters `TauCeti.WeilDeligneParameter`
-(`TauCeti.CrossedWeilDeligneParameter.equivWeilDeligneParameter`). The comparison uses the
-arithmetic degree, which is the negative of the geometric degree `deg` above. Both conventions give
-the same character `χ`.
+For $`H = \operatorname{GL}(V)`, the trivial group $`Q` and the conjugation action on
+$`\operatorname{End}(V)` with its nilpotent endomorphisms, these are the parameters
+{name}`TauCeti.WeilDeligneParameter`
+({forward}`TauCeti.CrossedWeilDeligneParameter.equivWeilDeligneParameter`). The comparison uses
+the arithmetic degree, which is the negative of the geometric degree $`\deg` above. Both
+conventions give the same character $`\chi`.
 
 ## Main definitions
 
-* `TauCeti.CrossedWeilDeligneParameter`: Weil–Deligne parameters for `H ⋊ Q`.
-* `TauCeti.CrossedWeilDeligneParameter.gauge`: the gauge action of `H`.
-* `TauCeti.CrossedWeilDeligneParameter.ofCocycle`: the parameter with monodromy zero.
-* `TauCeti.CrossedWeilDeligneParameter.map`: change of coefficients. It is functorial and commutes
-  with gauge, and it sends parameters with monodromy zero to such parameters.
-* `TauCeti.CrossedWeilDeligneParameter.equivWeilDeligneParameter`: the comparison for `GL(V)`.
+* {forward}`TauCeti.CrossedWeilDeligneParameter`: Weil–Deligne parameters for $`H \rtimes Q`.
+* {forward}`TauCeti.CrossedWeilDeligneParameter.gauge`: the gauge action of $`H`.
+* {forward}`TauCeti.CrossedWeilDeligneParameter.ofCocycle`: the parameter with monodromy zero.
+* {forward}`TauCeti.CrossedWeilDeligneParameter.map`: change of coefficients. It is functorial and
+  commutes with gauge, and it sends parameters with monodromy zero to such parameters.
+* {forward}`TauCeti.CrossedWeilDeligneParameter.equivWeilDeligneParameter`: the comparison for
+  $`\operatorname{GL}(V)`.
 
 ## References
 
-* [L. Fargues, P. Scholze, *Geometrization of the local Langlands correspondence*,
+* [L. Fargues, P. Scholze, _Geometrization of the local Langlands correspondence_,
   Definition VIII.2.4](https://arxiv.org/abs/2102.13459)
-* P. Deligne, *Les constantes des équations fonctionnelles des fonctions L*, in *Modular functions
+* P. Deligne, _Les constantes des équations fonctionnelles des fonctions L_, in *Modular functions
   of one variable II*, Lecture Notes in Math. 349 (1973), §8.4.1.
 -/
 
@@ -58,11 +65,12 @@ open SemidirectProduct (inl)
 variable {W H Q Λ 𝔤 : Type*} [Group W] [TopologicalSpace W] [Group H] [Group Q]
   [TopologicalSpace Q] {β : Q →* MulAut H} [Semiring Λ] [AddCommMonoid 𝔤] [Module Λ 𝔤]
 
-/-- A **Weil–Deligne parameter** for a group `H` with an action `β` of a group `Q` with a topology,
-where `W` acts through the continuous homomorphism `η : W → Q`: a crossed cocycle of `W` in `H`
-which is trivial on an open subgroup, and an element `N ∈ 𝒩` on which `w` acts through
-`Ad (c w, η w)` as the scalar `χ w`. In the case of interest `Ad` is the action of `H ⋊ Q` on the
-Lie algebra of `H`, `𝒩` is the nilpotent cone and `χ w = q ^ (-deg w)` for the geometric degree. -/
+/-- A *Weil–Deligne parameter* for a group {lean}`H` with an action {lean}`β` of a group {lean}`Q`
+with a topology, where {lean}`W` acts through the continuous homomorphism $`\eta : W \to Q`: a
+crossed cocycle of {lean}`W` in {lean}`H` which is trivial on an open subgroup, and an element
+$`N \in \mathcal{N}` on which $`w` acts through $`\operatorname{Ad}(c(w), \eta(w))` as the scalar
+$`\chi w`. In the case of interest {lean}`Ad` is the action of $`H \rtimes Q` on the Lie algebra of
+{lean}`H`, {lean}`𝒩` is the nilpotent cone and $`\chi w = q^{-\deg w}` for the geometric degree. -/
 @[ext]
 structure CrossedWeilDeligneParameter (β : Q →* MulAut H) (η : W →ₜ* Q)
     (Ad : Representation Λ (H ⋊[β] Q) 𝔤) (𝒩 : Set 𝔤) (χ : W →* Λˣ) where
@@ -74,7 +82,7 @@ structure CrossedWeilDeligneParameter (β : Q →* MulAut H) (η : W →ₜ* Q)
   monodromy : 𝔤
   /-- The monodromy is in the given cone. -/
   monodromy_mem : monodromy ∈ 𝒩
-  /-- An element `w` scales the monodromy by `χ w`. -/
+  /-- An element {lean}`w` scales the monodromy by {lean}`χ w`. -/
   apply_monodromy (w : W) : Ad (cocycle.toSemidirectHom w) monodromy = (χ w : Λ) • monodromy
 
 namespace CrossedWeilDeligneParameter
@@ -85,7 +93,7 @@ section Gauge
 
 variable [DiscreteTopology Q] (h𝒩 : ∀ h : H, Set.MapsTo (Ad (inl h)) 𝒩 𝒩)
 
-/-- **Gauge** by `h : H` sends `(c, N)` to `(h • c, Ad h N)`. -/
+/-- *Gauge* by $`h : H` sends $`(c, N)` to $`(h \cdot c, \operatorname{Ad}(h)(N))`. -/
 def gauge (h : H) (D : CrossedWeilDeligneParameter β η Ad 𝒩 χ) :
     CrossedWeilDeligneParameter β η Ad 𝒩 χ where
   cocycle := h • D.cocycle
@@ -160,8 +168,9 @@ variable {H' Λ' 𝔤' : Type*} [Group H'] {β' : Q →* MulAut H'} [Semiring Λ
   [Module Λ' 𝔤'] {Ad' : Representation Λ' (H' ⋊[β'] Q) 𝔤'} {𝒩' : Set 𝔤'} {χ' : W →* Λ'ˣ}
   {σ : Λ →+* Λ'}
 
-/-- **Change of coefficients.** A `Q`-equivariant homomorphism `f : H → H'` and a compatible
-semilinear map `g : 𝔤 → 𝔤'`, which maps the cone `𝒩` to `𝒩'`, send `(c, N)` to `(f ∘ c, g N)`. -/
+/-- *Change of coefficients.* A {lean}`Q`-equivariant homomorphism $`f : H \to H'` and a compatible
+semilinear map $`g : \mathfrak{g} \to \mathfrak{g}'`, which maps the cone {lean}`𝒩` to {lean}`𝒩'`,
+send $`(c, N)` to $`(f \circ c, g N)`. -/
 def map (f : H →* H') (hf : ∀ q x, f (β q x) = β' q (f x)) (g : 𝔤 →ₛₗ[σ] 𝔤')
     (hg : ∀ x N, g (Ad x N) = Ad' ⟨f x.left, x.right⟩ (g N)) (h𝒩 : Set.MapsTo g 𝒩 𝒩')
     (hχ : ∀ w, σ (χ w) = χ' w) (D : CrossedWeilDeligneParameter β η Ad 𝒩 χ) :
@@ -240,7 +249,7 @@ theorem map_id (D : CrossedWeilDeligneParameter β η Ad 𝒩 χ) :
 
 end Map
 
-/-! ### The comparison for `GL(V)` -/
+/-! # The comparison for $`\operatorname{GL}(V)` -/
 
 section GeneralLinear
 
@@ -249,8 +258,8 @@ section ConjRepresentation
 variable {E V : Type*} [CommSemiring E] [AddCommMonoid V] [Module E V]
 
 variable (E V) in
-/-- The conjugation action of `GL(V)` on the endomorphisms of `V`, as a representation of the
-semidirect product with the trivial group. -/
+/-- The conjugation action of $`\operatorname{GL}(V)` on the endomorphisms of {lean}`V`, as a
+representation of the semidirect product with the trivial group. -/
 def conjRepresentation : Representation E
     (LinearMap.GeneralLinearGroup E V ⋊[(1 : Unit →* MulAut _)] Unit) (Module.End E V) :=
   let ρ : Representation E (LinearMap.GeneralLinearGroup E V ⋊[(1 : Unit →* MulAut _)] Unit) V :=
@@ -269,11 +278,12 @@ end ConjRepresentation
 
 variable {E V : Type*} [Field E] [AddCommGroup V] [Module E V] [SeparatelyContinuousMul W]
 
-/-- **The comparison with Weil–Deligne parameters on a vector space.** For `H = GL(V)`, the trivial
-group `Q`, the conjugation action on `End V` and its nilpotent endomorphisms, the parameters of this
-file are the raw Weil–Deligne parameters on `V`. Here `deg` is the arithmetic degree. It is the
-negative of the geometric degree in the docstring of `CrossedWeilDeligneParameter`, so the character
-`χ w = q ^ deg w` is the same. -/
+/-- *The comparison with Weil–Deligne parameters on a vector space.* For
+$`H = \operatorname{GL}(V)`, the trivial group $`Q`, the conjugation action on
+$`\operatorname{End} V` and its nilpotent endomorphisms, the parameters of this file are the raw
+Weil–Deligne parameters on {lean}`V`. Here {lean}`deg` is the arithmetic degree. It is the negative
+of the geometric degree in the docstring of {name}`CrossedWeilDeligneParameter`, so the character
+$`\chi(w) = q^{\deg w}` is the same. -/
 def equivWeilDeligneParameter (deg : W →* Multiplicative ℤ) {q : ℕ} (hq : (q : E) ≠ 0) :
     CrossedWeilDeligneParameter (1 : Unit →* MulAut (LinearMap.GeneralLinearGroup E V))
       (1 : W →ₜ* Unit) (conjRepresentation E V) {N | IsNilpotent N}

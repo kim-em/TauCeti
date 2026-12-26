@@ -9,6 +9,9 @@ public import TauCeti.RingTheory.AdicCompletion.Regular.Basic
 public import TauCeti.RingTheory.AdicCompletion.LocalRing
 public import TauCeti.RingTheory.RegularLocalRing.Basic
 import TauCeti.RingTheory.LocalRing.MaximalIdeal.Generator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completion of a discrete valuation ring
@@ -22,17 +25,18 @@ the completions used to construct de Rham period rings.
 
 ## Provenance
 
-`AdicCompletion.exists_associated_pow_of_isMaximal_span`,
-`AdicCompletion.isDomain_of_isMaximal_span` and
-`AdicCompletion.isDiscreteValuationRing_of_isMaximal_span` adapt the factorization argument of
-`New.Period.BdRPlus.exists_associated_xi_pow` and the domain and discrete valuation instances in
-`src/Lib/PadicHodge/PeriodRings/CrystallineRings.lean` in grh-lean
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
-The formulation for any regular principal maximal ideal is new here.
+{forward}`AdicCompletion.exists_associated_pow_of_isMaximal_span`,
+{forward}`AdicCompletion.isDomain_of_isMaximal_span` and
+{forward}`AdicCompletion.isDiscreteValuationRing_of_isMaximal_span` adapt the factorization argument
+of the source's lemma New.Period.BdRPlus.exists\_associated\_xi\_pow and the domain and discrete
+valuation instances in
+[src/Lib/PadicHodge/PeriodRings/CrystallineRings.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/PadicHodge/PeriodRings/CrystallineRings.lean)
+in grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC). The
+formulation for any regular principal maximal ideal is new here.
 
 ## References
 
-* J.-M. Fontaine, *Le corps des périodes p-adiques*, Astérisque 223 (1994), §§1.5.1–1.5.2, p. 71.
+* J.-M. Fontaine, _Le corps des périodes p-adiques_, Astérisque 223 (1994), §§1.5.1–1.5.2, p. 71.
 -/
 
 public section

@@ -33,9 +33,11 @@ the lower chain in [New/UpperBound/Size/ArchimedeanSize.lean][ArchimedeanSize] a
 lemma on the existence of lower-chain Poincaré equalities in
 [New/Reduction/ShortAndEnough.lean][ShortAndEnough] of
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead1), as used in
-`New.Data.span_short_integralRamified_eq_top`. The two transport theorems port the approach of
+[New.Data.span\_short\_integralRamified\_eq\_top][spanShortTop].
+The two transport theorems port the approach of
 @sqrt-of-2, [Tau Ceti PR #50001](https://github.com/TauCetiProject/TauCeti/pull/50001).
 
+[spanShortTop]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/ShortAndEnough.lean#L254
 [ShortAndEnough]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/ShortAndEnough.lean
 [grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 [ArchimedeanSize]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Size/ArchimedeanSize.lean

@@ -9,57 +9,59 @@ public import TauCeti.Algebra.MonoidAlgebra.Trace
 public import TauCeti.LinearAlgebra.Trace.Idempotent
 public import TauCeti.RepresentationTheory.Symmetric.Factorization
 public import TauCeti.RepresentationTheory.Symmetric.Specht.Ideal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Essential idempotence of the Young symmetrizer
 
-The Young symmetrizer `c_t` of a tableau `t` of shape `μ` satisfies `c_t * c_t = κ • c_t` for some
-rational `κ`; that much is the sandwich lemma
-`TauCeti.YoungTableau.exists_eq_smul_youngSymmetrizer_sq`, which leaves `κ` unidentified. This
-file identifies it:
-```
-c_t * c_t = (n! / dim ℚ[Sₙ] c_t) • c_t.
-```
+The Young symmetrizer $`c_t` of a tableau $`t` of shape $`\mu` satisfies
+$`c_t \cdot c_t = \kappa \cdot c_t` for some rational $`\kappa`; that much is the sandwich lemma
+{name}`TauCeti.YoungTableau.exists_eq_smul_youngSymmetrizer_sq`, which leaves $`\kappa`
+unidentified. This file identifies it:
+$$`c_t \cdot c_t = \frac{n!}{\dim (\mathbb{Q}[S_n] c_t)} \cdot c_t.`
 
-The proof is the classical trace computation. Right multiplication by `c_t` is a `ℚ`-linear
-endomorphism `φ` of `ℚ[Sₙ]` whose range is exactly the left ideal `ℚ[Sₙ] c_t`, and the identity
-`c_t * c_t = κ • c_t` says `φ * φ = κ • φ`. Such a `φ` is a scaled projection onto its range, so
-its trace is `κ · dim (ℚ[Sₙ] c_t)` (`TauCeti.LinearMap.trace_eq_mul_finrank_range`). On the other
-hand the matrix of `φ` in the basis of permutations has every diagonal entry equal to the
-coefficient of `c_t` at the identity, which is `1`, so the trace is `n!`
-(`MonoidAlgebra.trace_mulRight`). Comparing gives `κ · dim = n!`, and the dimension is
-positive.
+The proof is the classical trace computation. Right multiplication by $`c_t` is a
+$`\mathbb{Q}`-linear endomorphism $`\varphi` of $`\mathbb{Q}[S_n]` whose range is exactly the left
+ideal $`\mathbb{Q}[S_n] c_t`, and the identity $`c_t \cdot c_t = \kappa \cdot c_t` says
+$`\varphi \cdot \varphi = \kappa \cdot \varphi`. Such a $`\varphi` is a scaled projection onto its
+range, so its trace is $`\kappa \cdot \dim (\mathbb{Q}[S_n] c_t)`
+({name}`TauCeti.LinearMap.trace_eq_mul_finrank_range`). On the other hand the matrix of $`\varphi`
+in the basis of permutations has every diagonal entry equal to the coefficient of $`c_t` at the
+identity, which is $`1`, so the trace is $`n!` ({name}`MonoidAlgebra.trace_mulRight`). Comparing
+gives $`\kappa \cdot \dim = n!`, and the dimension is positive.
 
-The scalar can equally be written `n! / f^μ`, with `f^μ` the number of standard Young tableaux of
-shape `μ`: the two readings agree because the standard basis theorem identifies `dim S^μ = f^μ`.
-It is the dimension of the ideal that appears below; nothing here assumes the comparison of
-`ℚ[Sₙ] c_t` with the polytabloid presentation of `S^μ`.
+The scalar can equally be written $`n! / f^{\mu}`, with $`f^{\mu}` the number of standard Young
+tableaux of shape $`\mu`: the two readings agree because the standard basis theorem identifies
+$`\dim S^{\mu} = f^{\mu}`. It is the dimension of the ideal that appears below; nothing here assumes
+the comparison of $`\mathbb{Q}[S_n] c_t` with the polytabloid presentation of $`S^{\mu}`.
 
 ## Main statements
 
-* `TauCeti.YoungTableau.range_mulRight_youngSymmetrizer`: right multiplication by `c_t` has the
-  left ideal `ℚ[Sₙ] c_t` as its range.
-* `TauCeti.YoungTableau.finrank_spechtIdeal_smul_youngSymmetrizer_sq`: the division-free
-  form `dim • (c_t * c_t) = n! • c_t`.
-* `TauCeti.YoungTableau.youngSymmetrizer_sq`: **essential idempotence**,
-  `c_t * c_t = (n! / dim) • c_t`.
-* `TauCeti.YoungTableau.mul_youngSymmetrizer_of_mem_spechtIdeal`: right multiplication by `c_t` is
-  the same scalar on the whole left ideal `ℚ[Sₙ] c_t`.
-* `TauCeti.YoungTableau.isIdempotentElem_smul_youngSymmetrizer`: the normalisation
-  `(dim / n!) • c_t` is idempotent.
-* `TauCeti.YoungTableau.youngSymmetrizerOver_sq`: essential idempotence of the Young symmetrizer
-  transported into a `ℚ`-algebra `k`, with the same scalar read in `k`.
+* {forward}`TauCeti.YoungTableau.range_mulRight_youngSymmetrizer`: right multiplication by $`c_t`
+  has the left ideal $`\mathbb{Q}[S_n] c_t` as its range.
+* {forward}`TauCeti.YoungTableau.finrank_spechtIdeal_smul_youngSymmetrizer_sq`: the division-free
+  form $`\dim \cdot (c_t \cdot c_t) = n! \cdot c_t`.
+* {forward}`TauCeti.YoungTableau.youngSymmetrizer_sq`: *essential idempotence*,
+  $`c_t \cdot c_t = (n! / \dim) \cdot c_t`.
+* {forward}`TauCeti.YoungTableau.mul_youngSymmetrizer_of_mem_spechtIdeal`: right multiplication by
+  $`c_t` is the same scalar on the whole left ideal $`\mathbb{Q}[S_n] c_t`.
+* {forward}`TauCeti.YoungTableau.isIdempotentElem_smul_youngSymmetrizer`: the normalisation
+  $`(\dim / n!) \cdot c_t` is idempotent.
+* {forward}`TauCeti.YoungTableau.youngSymmetrizerOver_sq`: essential idempotence of the Young
+  symmetrizer transported into a $`\mathbb{Q}`-algebra $`k`, with the same scalar read in $`k`.
 
 ## Implementation notes
 
-None of the identities below is a `simp` lemma. Their right-hand sides carry a dimension that no
-other lemma consumes, and rewriting `c_t * c_t` into a scaled `c_t` replaces a product that later
-`simp` sets do reduce (through `TauCeti.YoungTableau.mul_youngSymmetrizer_left` and its
-companions) by an opaque scalar.
+None of the identities below is a {tactic}`simp` lemma. Their right-hand sides carry a dimension
+that no other lemma consumes, and rewriting $`c_t \cdot c_t` into a scaled $`c_t` replaces a product
+that later {tactic}`simp` sets do reduce (through
+{name}`TauCeti.YoungTableau.mul_youngSymmetrizer_left` and its companions) by an opaque scalar.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course* (1991), Lemma 4.26.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_ (1991), Lemma 4.26.
 -/
 
 public section
@@ -72,8 +74,8 @@ variable {μ : YoungDiagram}
 
 open Module
 
-/-- **The left ideal generated by `c_t` is the range of right multiplication by `c_t`.** This is
-the `ℚ`-linear description of `ℚ[Sₙ] c_t` that the trace computation needs. -/
+/-- *The left ideal generated by $`c_t` is the range of right multiplication by $`c_t`.* This is
+the $`\mathbb{Q}`-linear description of $`\mathbb{Q}[S_n] c_t` that the trace computation needs. -/
 theorem range_mulRight_youngSymmetrizer (t : YoungTableau μ) :
     LinearMap.range (LinearMap.mulRight ℚ (youngSymmetrizer (R := ℚ) t)) =
       (spechtIdeal t).restrictScalars ℚ := by
@@ -81,7 +83,7 @@ theorem range_mulRight_youngSymmetrizer (t : YoungTableau μ) :
   simp only [LinearMap.mem_range, LinearMap.mulRight_apply, Submodule.restrictScalars_mem,
     mem_spechtIdeal_iff]
 
-/-- Right multiplication by `c_t` has the same square-to-scalar behaviour as `c_t` itself. -/
+/-- Right multiplication by $`c_t` has the same square-to-scalar behaviour as $`c_t` itself. -/
 private theorem mulRight_youngSymmetrizer_sq (t : YoungTableau μ) {κ : ℚ}
     (hκ : youngSymmetrizer (R := ℚ) t * youngSymmetrizer (R := ℚ) t = κ • youngSymmetrizer (R :=
       ℚ) t) :
@@ -91,16 +93,17 @@ private theorem mulRight_youngSymmetrizer_sq (t : YoungTableau μ) {κ : ℚ}
   rw [Module.End.mul_eq_comp, ← LinearMap.mulRight_mul, hκ]
   exact LinearMap.ext fun y => mul_smul_comm _ _ _
 
-/-- The trace of right multiplication by `c_t` on `ℚ[Sₙ]` is `n!`: every diagonal entry of its
-matrix in the basis of permutations is the coefficient of `c_t` at the identity, which is `1`. -/
+/-- The trace of right multiplication by $`c_t` on $`\mathbb{Q}[S_n]` is $`n!`: every diagonal entry
+of its matrix in the basis of permutations is the coefficient of $`c_t` at the identity, which is
+$`1`. -/
 theorem trace_mulRight_youngSymmetrizer (t : YoungTableau μ) :
     LinearMap.trace ℚ (MonoidAlgebra ℚ (Equiv.Perm (Fin μ.card)))
         (LinearMap.mulRight ℚ (youngSymmetrizer (R := ℚ) t)) = (μ.card.factorial : ℚ) := by
   rw [MonoidAlgebra.trace_mulRight, youngSymmetrizer_coeff_one, mul_one,
     Nat.card_eq_fintype_card, Fintype.card_perm, Fintype.card_fin]
 
-/-- **The essential idempotence of the Young symmetrizer, division-free.** The dimension of the
-left ideal `ℚ[Sₙ] c_t` times the square of `c_t` is `n!` times `c_t`. -/
+/-- *The essential idempotence of the Young symmetrizer, division-free.* The dimension of the
+left ideal $`\mathbb{Q}[S_n] c_t` times the square of $`c_t` is $`n!` times $`c_t`. -/
 theorem finrank_spechtIdeal_smul_youngSymmetrizer_sq (t : YoungTableau μ) :
     (finrank ℚ (spechtIdeal t) : ℚ) • (youngSymmetrizer (R := ℚ) t * youngSymmetrizer (R := ℚ) t) =
       (μ.card.factorial : ℚ) • youngSymmetrizer (R := ℚ) t := by
@@ -115,13 +118,13 @@ theorem finrank_spechtIdeal_smul_youngSymmetrizer_sq (t : YoungTableau μ) :
       range_mulRight_youngSymmetrizer, hres]
   rw [hκ, smul_smul, ← hdim, mul_comm]
 
-/-- **Essential idempotence of the Young symmetrizer.** The square of `c_t` is `c_t` scaled by
-`n!` over the dimension of the left ideal `ℚ[Sₙ] c_t`.
+/-- *Essential idempotence of the Young symmetrizer.* The square of $`c_t` is $`c_t` scaled by
+$`n!` over the dimension of the left ideal $`\mathbb{Q}[S_n] c_t`.
 
-The scalar can equally be written `n! / f^μ`, with `f^μ` the number of standard Young tableaux of
-shape `μ`; that is
-`TauCeti.YoungTableau.youngSymmetrizer_sq_eq_factorial_div_standardCount`, which combines this
-with the standard basis theorem `dim S^μ = f^μ`. -/
+The scalar can equally be written $`n! / f^{\mu}`, with $`f^{\mu}` the number of standard Young
+tableaux of shape {lean}`μ`; that is
+{name (scope := "TauCeti.RepresentationTheory.Symmetric.Specht.Ideal.Dimension")}`TauCeti.YoungTableau.youngSymmetrizer_sq_eq_factorial_div_standardCount`,
+which combines this with the standard basis theorem $`\dim S^{\mu} = f^{\mu}`. -/
 theorem youngSymmetrizer_sq (t : YoungTableau μ) :
     youngSymmetrizer (R := ℚ) t * youngSymmetrizer (R := ℚ) t =
       ((μ.card.factorial : ℚ) / (finrank ℚ (spechtIdeal t) : ℚ)) • youngSymmetrizer (R := ℚ) t := by
@@ -138,8 +141,8 @@ theorem youngSymmetrizer_sq (t : YoungTableau μ) :
       := by
         rw [smul_smul, div_eq_inv_mul]
 
-/-- **The essential idempotence on the left ideal**: right multiplication by `c_t` is the scalar
-`κ_t = n! / dim ℚ[Sₙ] c_t` on `ℚ[Sₙ] c_t`. -/
+/-- *The essential idempotence on the left ideal*: right multiplication by $`c_t` is the scalar
+$`\kappa_t = n! / \dim \mathbb{Q}[S_n] c_t` on $`\mathbb{Q}[S_n] c_t`. -/
 theorem mul_youngSymmetrizer_of_mem_spechtIdeal {t : YoungTableau μ}
     {x : MonoidAlgebra ℚ (Equiv.Perm (Fin μ.card))} (hx : x ∈ spechtIdeal t) :
     x * youngSymmetrizer (R := ℚ) t =
@@ -147,7 +150,7 @@ theorem mul_youngSymmetrizer_of_mem_spechtIdeal {t : YoungTableau μ}
   obtain ⟨a, rfl⟩ := (mem_spechtIdeal_iff t x).mp hx
   rw [mul_assoc, youngSymmetrizer_sq, mul_smul_comm]
 
-/-- The square of a Young symmetrizer is nonzero: the scalar `n! / dim` is positive and `c_t`
+/-- The square of a Young symmetrizer is nonzero: the scalar $`n! / \dim` is positive and $`c_t`
 itself is nonzero. -/
 theorem youngSymmetrizer_sq_ne_zero (t : YoungTableau μ) :
     youngSymmetrizer (R := ℚ) t * youngSymmetrizer (R := ℚ) t ≠ 0 := by
@@ -157,8 +160,9 @@ theorem youngSymmetrizer_sq_ne_zero (t : YoungTableau μ) :
   refine ⟨?_, youngSymmetrizer_ne_zero t⟩
   exact div_ne_zero (Nat.cast_ne_zero.mpr μ.card.factorial_ne_zero) hpos.ne'
 
-/-- **The normalised Young symmetrizer is idempotent.** Scaling `c_t` by `dim / n!` turns the
-essential idempotence into genuine idempotence, so `ℚ[Sₙ] c_t` is generated by an idempotent. -/
+/-- *The normalised Young symmetrizer is idempotent.* Scaling $`c_t` by $`\dim / n!` turns the
+essential idempotence into genuine idempotence, so $`\mathbb{Q}[S_n] c_t` is generated by an
+idempotent. -/
 theorem isIdempotentElem_smul_youngSymmetrizer (t : YoungTableau μ) :
     IsIdempotentElem
       (((finrank ℚ (spechtIdeal t) : ℚ) / (μ.card.factorial : ℚ)) • youngSymmetrizer (R := ℚ) t)
@@ -175,8 +179,9 @@ theorem isIdempotentElem_smul_youngSymmetrizer (t : YoungTableau μ) :
     field_simp
   exact key
 
-/-- **Essential idempotence over a `ℚ`-algebra.** The Young symmetrizer transported into `k[Sₙ]`
-squares to the same scalar `n! / dim ℚ[Sₙ] c_t` times itself, the scalar now read in `k`. -/
+/-- *Essential idempotence over a $`\mathbb{Q}`-algebra.* The Young symmetrizer transported into
+$`k[S_n]` squares to the same scalar $`n! / \dim \mathbb{Q}[S_n] c_t` times itself, the scalar now
+read in {lean}`k`. -/
 theorem youngSymmetrizerOver_sq (k : Type*) [Semiring k] [Algebra ℚ k] (t : YoungTableau μ) :
     youngSymmetrizerOver k t * youngSymmetrizerOver k t =
       algebraMap ℚ k ((μ.card.factorial : ℚ) / (finrank ℚ (spechtIdeal t) : ℚ)) •

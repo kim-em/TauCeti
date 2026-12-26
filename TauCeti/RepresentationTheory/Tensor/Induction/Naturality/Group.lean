@@ -9,49 +9,55 @@ public import TauCeti.RepresentationTheory.Tensor.Induction.Naturality.Discrete
 public import TauCeti.RepresentationTheory.Tensor.Induction.Resolution
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Resolution.ChangeOfGroup
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.DegreeCast
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of the tensor norm of a cocycle in the group
 
-Let `φ : H → G` be a continuous homomorphism, let `U ≤ G` and `V ≤ H` be compact open subgroups of
-finite index such that `φ` restricts to `ψ : V → U`, and suppose that `φ` induces a bijection
-`e : H ⧸ V ≃ G ⧸ U` of coset spaces. A compatible pair `(ψ, Φ)`, with `Φ` a `ψ`-equivariant map
-from a discrete `U`-module `A` to a discrete `V`-module `B`, induces a morphism
-`TauCeti.smoothTensorInducedPairHom` from the restriction along `φ` of the tensor induction of
-`A` (along the image `s.map φ e he` of a transversal `s` of `V`) to the tensor induction of `B`:
-relabel the tensor factors along `e` and apply `Φ` to each.
+Let $`\varphi : H \to G` be a continuous homomorphism, let $`U \le G` and $`V \le H` be compact open
+subgroups of finite index such that $`\varphi` restricts to $`\psi : V \to U`, and suppose that
+$`\varphi` induces a bijection $`e : H / V \simeq G / U` of coset spaces. A compatible pair
+$`(\psi, \Phi)`, with $`\Phi` a $`\psi`-equivariant map from a discrete $`U`-module $`A` to a
+discrete $`V`-module $`B`, induces a morphism {forward}`TauCeti.smoothTensorInducedPairHom` from the
+restriction along $`\varphi` of the tensor induction of $`A` (along the image
+$`\operatorname{map}(s, \varphi, e, he)` of a transversal $`s` of $`V`) to the tensor induction of
+$`B`: relabel the tensor factors along $`e` and apply $`\Phi` to each.
 
-Applied to the total coinduced resolutions, with `Φ` the pullback of resolutions along a morphism
-`F : Res_ψ X ⟶ Y` of coefficients of characteristic two, this comparison is a morphism of
-complexes over the comparison of the tensor-induced coefficients, and it carries the diagonal
-tensor `z ⊗ ⋯ ⊗ z` of a cocycle to the diagonal tensor of its pullback. Hence the norm of a cocycle
-(`TauCeti.smoothTensorInducedDiagonalClass`) is natural in the group
-(`TauCeti.map_smoothTensorInducedDiagonalClass`):
+Applied to the total coinduced resolutions, with $`\Phi` the pullback of resolutions along a
+morphism $`F : \operatorname{Res}_{\psi} X \longrightarrow Y` of coefficients of characteristic two,
+this comparison is a morphism of complexes over the comparison of the tensor-induced coefficients,
+and it carries the diagonal tensor $`z \otimes \cdots \otimes z` of a cocycle to the diagonal tensor
+of its pullback. Hence the norm of a cocycle ({name}`TauCeti.smoothTensorInducedDiagonalClass`) is
+natural in the group ({forward}`TauCeti.map_smoothTensorInducedDiagonalClass`):
 ```
 φ^* (N(z)) = N(ψ^* z)      in H^{l n}(H, Ind⊗_V^H Y),   l = [G : U] = [H : V].
 ```
-Pushing forward along a multiplication of the tensor factors, this is the naturality of Evens'
-norm in the group, both for the trivial coefficients `𝔽₂` and for a discrete commutative ring of
-characteristic two.
+Pushing forward along a multiplication of the tensor factors, this is the naturality of Evens' norm
+in the group, both for the trivial coefficients $`\mathbb{F}_2` and for a discrete commutative ring
+of characteristic two.
 
 ## Main definitions
 
-* `TauCeti.smoothTensorInducedPairHom`: tensor induction compared along a compatible pair.
-* `TauCeti.ofSmoothDiscretePair`: a morphism `Res_ψ X ⟶ Y` of smooth discrete representations,
-  read as a `ψ`-equivariant map of the underlying discrete modules.
+* {forward}`TauCeti.smoothTensorInducedPairHom`: tensor induction compared along a compatible pair.
+* {forward}`TauCeti.ofSmoothDiscretePair`: a morphism
+  $`\operatorname{Res}_{\psi} X \longrightarrow Y` of smooth discrete representations, read as a
+  $`\psi`-equivariant map of the underlying discrete modules.
 
 ## Main results
 
-* `TauCeti.smoothTensorInducedPairHom_hom_apply`: the comparison relabels the factors along `e`
-  and applies `Φ` to each.
-* `TauCeti.res_tensorInduced_hom_ext`: morphisms out of a restricted tensor-induced representation
-  are determined by their values on pure tensors.
-* `TauCeti.map_smoothTensorInducedDiagonalClass`: the norm of a cocycle is natural in the group.
+* {forward}`TauCeti.smoothTensorInducedPairHom_hom_apply`: the comparison relabels the factors along
+  $`e` and applies $`\Phi` to each.
+* {forward}`TauCeti.res_tensorInduced_hom_ext`: morphisms out of a restricted tensor-induced
+  representation are determined by their values on pure tensors.
+* {forward}`TauCeti.map_smoothTensorInducedDiagonalClass`: the norm of a cocycle is natural in the
+  group.
 
 ## References
 
-* L. Evens, *A generalization of the transfer map in the cohomology of groups*,
-  Trans. Amer. Math. Soc. **108** (1963), Sections 2–5 and §6, Proposition 3.
+* L. Evens, _A generalization of the transfer map in the cohomology of groups_,
+  Trans. Amer. Math. Soc. *108* (1963), Sections 2–5 and §6, Proposition 3.
 -/
 
 public section
@@ -76,11 +82,12 @@ variable [U.FiniteIndex] [V.FiniteIndex]
   {A : DiscreteRep.{u, v, w} R U} {B : DiscreteRep.{u, v, w} R V}
   (Φ : Representation.IntertwiningMap (A.ρ.comp (ψ : V →* U)) B.ρ)
 
-/-- **Tensor induction compared along a compatible pair.** For a `ψ`-equivariant map `Φ` from a
-discrete `U`-module `A` to a discrete `V`-module `B`, the morphism of topological
-`H`-representations from the restriction along `φ` of the tensor induction of `A`, along the image
-transversal `s.map φ e he`, to the tensor induction of `B` along `s`: relabel the tensor factors
-along `e` (`TauCeti.DiscreteRep.tensorInducedMapIso`) and apply `Φ` to each of them. -/
+/-- *Tensor induction compared along a compatible pair.* For a {lean}`ψ`-equivariant map {lean}`Φ`
+from a discrete {lean}`U`-module {lean}`A` to a discrete {lean}`V`-module {lean}`B`, the morphism of
+topological {lean}`H`-representations from the restriction along {lean}`φ` of the tensor induction
+of {lean}`A`, along the image transversal {lean}`s.map φ e he`, to the tensor induction of {lean}`B`
+along {lean}`s`: relabel the tensor factors along {lean}`e`
+({name}`TauCeti.DiscreteRep.tensorInducedMapIso`) and apply {lean}`Φ` to each of them. -/
 noncomputable def smoothTensorInducedPairHom :
     TopRep.res (φ : H →* G) ((toSmoothDiscrete R G).obj
         (DiscreteRep.tensorInduced U hU (s.map (φ : H →* G) e he) A)).obj ⟶
@@ -89,8 +96,8 @@ noncomputable def smoothTensorInducedPairHom :
     ((DiscreteRep.tensorInducedMapIso hV hU φ.continuous hψ he s A).inv ≫
       (DiscreteRep.tensorInductionFunctor V hV s).map Φ)).hom
 
-/-- The comparison along a compatible pair relabels the tensor factors along `e` and applies `Φ`
-to each one. -/
+/-- The comparison along a compatible pair relabels the tensor factors along {lean}`e` and applies
+{lean}`Φ` to each one. -/
 theorem smoothTensorInducedPairHom_hom_apply (x : ⨂[R] _ : G ⧸ U, A.V) :
     (smoothTensorInducedPairHom hU hV φ hψ he s Φ).hom x =
       PiTensorProduct.map (fun _ ↦ Φ.toLinearMap)
@@ -112,8 +119,8 @@ theorem smoothTensorInducedPairHom_hom_apply (x : ⨂[R] _ : G ⧸ U, A.V) :
     (DiscreteRep.tensorInductionFunctor V hV s).map Φ).toLinearMap x = _
   exact LinearMap.congr_fun h x
 
-/-- On a pure tensor, the comparison along a compatible pair relabels the factors along `e` and
-applies `Φ` to each one. -/
+/-- On a pure tensor, the comparison along a compatible pair relabels the factors along {lean}`e`
+and applies {lean}`Φ` to each one. -/
 @[simp]
 theorem smoothTensorInducedPairHom_hom_apply_tprod (m : G ⧸ U → A.V) :
     (smoothTensorInducedPairHom hU hV φ hψ he s Φ).hom (PiTensorProduct.tprod R m) =
@@ -122,8 +129,8 @@ theorem smoothTensorInducedPairHom_hom_apply_tprod (m : G ⧸ U → A.V) :
     (congrArg _ (PiTensorProduct.reindex_tprod _ m)).trans (PiTensorProduct.map_tprod _ _)
 
 omit [IsTopologicalGroup H] in
-/-- Two morphisms out of the restriction along `φ` of a tensor-induced representation are equal
-once they agree on pure tensors. -/
+/-- Two morphisms out of the restriction along {lean}`φ` of a tensor-induced representation are
+equal once they agree on pure tensors. -/
 theorem res_tensorInduced_hom_ext {t : U.LeftTransversal} {Y : TopRep.{max u v w} R H}
     {f g : TopRep.res (φ : H →* G)
       ((toSmoothDiscrete R G).obj (DiscreteRep.tensorInduced U hU t A)).obj ⟶ Y}
@@ -146,17 +153,18 @@ section Pair
 
 variable {X : SmoothDiscreteTopRep.{u, v, w} R U} {Y : SmoothDiscreteTopRep.{u, v, w} R V}
 
-/-- A morphism `F : Res_ψ X ⟶ Y` of smooth discrete representations along `ψ`, read as the
-`ψ`-equivariant map of the underlying discrete modules, the form in which tensor induction
-consumes it (`TauCeti.smoothTensorInducedPairHom`). Its underlying map is that of `F`
-(`TauCeti.ofSmoothDiscretePair_apply`). -/
+/-- A morphism $`F : \operatorname{Res}_{\psi} X \longrightarrow Y` of smooth discrete
+representations along {lean}`ψ`, read as the {lean}`ψ`-equivariant map of the underlying discrete
+modules, the form in which tensor induction consumes it
+({name}`TauCeti.smoothTensorInducedPairHom`). Its underlying map is that of {lean}`F`
+({forward}`TauCeti.ofSmoothDiscretePair_apply`). -/
 noncomputable def ofSmoothDiscretePair (F : TopRep.res (ψ : V →* U) X.obj ⟶ Y.obj) :
     Representation.IntertwiningMap
       (((ofSmoothDiscrete R U).obj X).ρ.comp (ψ : V →* U)) ((ofSmoothDiscrete R V).obj Y).ρ :=
   F.hom.toIntertwiningMap
 
 omit [DiscreteTopology R] in
-/-- `TauCeti.ofSmoothDiscretePair F` acts on underlying modules as `F`. -/
+/-- {lean}`TauCeti.ofSmoothDiscretePair F` acts on underlying modules as {lean}`F`. -/
 @[simp]
 theorem ofSmoothDiscretePair_apply (F : TopRep.res (ψ : V →* U) X.obj ⟶ Y.obj) (x : X.obj.V) :
     ofSmoothDiscretePair F x = F.hom x :=
@@ -172,7 +180,8 @@ variable [CompactSpace U] [CompactSpace V]
   {X : SmoothDiscreteTopRep.{u, v, max v w} R U} {Y : SmoothDiscreteTopRep.{u, v, max v w} R V}
   (F : TopRep.res (ψ : V →* U) X.obj ⟶ Y.obj)
 
-/-- Pulling back along `ψ` and `F`, as a `ψ`-equivariant map of the total resolutions. -/
+/-- Pulling back along {lean}`ψ` and {lean}`F`, as a {lean}`ψ`-equivariant map of the total
+resolutions. -/
 private noncomputable def resolutionPair :
     Representation.IntertwiningMap
       (((ofSmoothDiscrete R U).obj (smoothGradedResolutionFunctor.obj X)).ρ.comp
@@ -185,8 +194,8 @@ private noncomputable def resolutionPair :
 
 variable [U.FiniteIndex] [V.FiniteIndex]
 
-/-- The comparison of the tensor-induced total resolutions carries the diagonal tensor of `z` to
-the diagonal tensor of its pullback. -/
+/-- The comparison of the tensor-induced total resolutions carries the diagonal tensor of {lean}`z`
+to the diagonal tensor of its pullback. -/
 private theorem resolutionComparison_tprod (z : X.obj.gradedResolutionModule) :
     (smoothTensorInducedPairHom hU hV φ hψ he s (resolutionPair F)).hom
         (PiTensorProduct.tprod R fun _ ↦ z) =
@@ -218,7 +227,7 @@ private theorem isHomogeneous_resolutionComparison :
 
 /-- The comparison of the tensor-induced total resolutions commutes with the differentials: both
 are slot sums of the total differential, which commutes with relabelling the factors and with
-pulling back along `F`. -/
+pulling back along {lean}`F`. -/
 private theorem resolutionComparison_differential :
     (TopRep.resFunctor (φ : H →* G)).map
         (smoothTensorInducedGradedResolutionDifferential U hU (s.map (φ : H →* G) e he) X).hom ≫
@@ -254,8 +263,8 @@ private theorem resolutionComparison_differential :
         (smoothTensorInducedGradedResolutionDifferential_apply V hV s Y _).symm
 
 /-- The comparison of the tensor-induced total resolutions lies over the comparison of the
-tensor-induced coefficients: it carries the augmentation of the contraction for `U` to that for
-`V`. -/
+tensor-induced coefficients: it carries the augmentation of the contraction for {lean}`U` to that
+for {lean}`V`. -/
 private theorem resolutionComparison_ι [LinearOrder (G ⧸ U)] [LinearOrder (H ⧸ V)]
     (hX : ∀ a : X.obj.V, a + a = 0) (hY : ∀ b : Y.obj.V, b + b = 0)
     (x : ((toSmoothDiscrete R G).obj (DiscreteRep.tensorInduced U hU
@@ -287,12 +296,13 @@ private theorem resolutionComparison_ι [LinearOrder (G ⧸ U)] [LinearOrder (H 
     ((LinearMap.congr_fun key x).trans
       (congrArg _ (smoothTensorInducedPairHom_hom_apply hU hV φ hψ he s _ x).symm))
 
-/-- **Naturality of the norm of a cocycle in the group.** Let `φ : H → G` restrict to
-`ψ : V → U` on compact open subgroups of finite index and induce a bijection
-`e : H ⧸ V ≃ G ⧸ U`, and let `F : Res_ψ X ⟶ Y` be a morphism of coefficients of characteristic
-two. Pulling back the norm of a cocycle `z` along `φ` and the tensor induction of `F` gives the
-norm of the pullback of `z` along `F`, after transporting the degree `[H : V] n` to `[G : U] n`.
-The norm on `G` is computed along the image `s.map φ e he` of the transversal `s` of `V`. -/
+/-- *Naturality of the norm of a cocycle in the group.* Let $`\varphi : H \to G` restrict to
+$`\psi : V \to U` on compact open subgroups of finite index and induce a bijection
+$`e : H / V \simeq G / U`, and let $`F : \operatorname{Res}_{\psi} X \longrightarrow Y` be a
+morphism of coefficients of characteristic two. Pulling back the norm of a cocycle {lean}`z` along
+{lean}`φ` and the tensor induction of {lean}`F` gives the norm of the pullback of {lean}`z` along
+{lean}`F`, after transporting the degree $`[H : V]\, n` to $`[G : U]\, n`. The norm on {lean}`G` is
+computed along the image {lean}`s.map φ e he` of the transversal {lean}`s` of {lean}`V`. -/
 theorem map_smoothTensorInducedDiagonalClass
     (hX : ∀ a : X.obj.V, a + a = 0) (hY : ∀ b : Y.obj.V, b + b = 0) {n : ℕ}
     {z : X.obj.gradedResolutionModule} (hz : z ∈ X.obj.gradedResolutionPiece n)

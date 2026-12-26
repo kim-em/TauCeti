@@ -10,6 +10,9 @@ public import TauCeti.RepresentationTheory.Symmetric.TensorAction.Basic
 public import TauCeti.RepresentationTheory.OfMulAction.Hecke.Basic
 public import TauCeti.RepresentationTheory.OfMulAction.Hecke.OrbitBasis
 public import TauCeti.RepresentationTheory.AsAlgebraHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tensor-place centralizer as a permutation Hecke algebra and as the Schur algebra
@@ -20,64 +23,67 @@ invariant matrix on pairs of words acts with its first word as output and its se
 The forward and inverse matrix-entry formulas make this identification usable for transporting
 integral orbit matrices and changes of coefficients to tensor space.
 
-Open the scope `TauCeti.TensorWord` to use the inverse-precomposition action on words. The
-action is scoped because functions also carry pointwise actions in other contexts. The
-comparisons accept any finite tensor-factor index `ι` and any module basis indexed by `κ`
-with finite word type `ι → κ` (in particular, any finite basis).
-`FiniteStabilizerOrbits` is the finiteness typeclass required to define the Hecke algebra.
-For the standard word basis, open the scope and supply its witness locally:
+Open the scope TauCeti.TensorWord to use the inverse-precomposition action
+{name}`TauCeti.TensorWord.mulAction` on words. The action is scoped because functions also carry
+pointwise actions in other contexts. The comparisons accept any finite tensor-factor index $`\iota`
+and any module basis indexed by $`\kappa` with finite word type
+$`\iota \to \kappa` (in particular, any finite basis).
+{forward_lean (ns := TauCeti.MatrixMonoid)}`FiniteStabilizerOrbits` is the finiteness typeclass
+required to define the Hecke algebra. For the standard word basis, open the scope and supply its
+witness locally:
 
 ```lean
-open scoped TauCeti.TensorWord
-letI : TauCeti.FiniteStabilizerOrbits (Equiv.Perm (Fin d)) (Fin d → Fin n) :=
+open scoped TauCeti.TensorWord in
+example (d n : ℕ) : TauCeti.FiniteStabilizerOrbits (Equiv.Perm (Fin d)) (Fin d → Fin n) :=
   ⟨fun _ _ ↦ Set.toFinite _⟩
 ```
 
-For a general finite word type `ι → κ`, use the same witness with that word type and
-`Equiv.Perm ι`. Specializing the basis to `Pi.basisFun R (Fin n)` recovers the standard
-finite-ordinal tensor power.
+For a general finite word type $`\iota \to \kappa`, use the same witness with that word type and
+{forward_lean}`Equiv.Perm ι`. Specializing the basis to {name}`Pi.basisFun` for $`R` and
+$`\operatorname{Fin}(n)` recovers the standard finite-ordinal tensor power.
 
 ## The Schur algebra
 
-Let `R` be a commutative ring, `ι` a finite type of letters and `T = (R^ι)^{⊗n}` with the word
-basis `v_I`, `I : Fin n → ι`. An element `f` of the Schur algebra `S_R(ι, n)`, a linear functional
-on the degree-`n` matrix coordinates, acts on `T` by the matrix of its values on the word
-monomials `x_{I,J} = ∏ₜ X_{I t, J t}`:
+Let $`R` be a commutative ring, $`\iota` a finite type of letters and $`T = (R^{\iota})^{\otimes n}`
+with the word basis $`v_I`, $`I : \operatorname{Fin}(n) \to \iota`. An element $`f` of the Schur
+algebra $`S_R(\iota, n)`, a linear functional on the degree-$`n` matrix coordinates, acts on $`T` by
+the matrix of its values on the word monomials $`x_{I,J} = \prod_t X_{I(t), J(t)}`:
 
-`Φ_R(f) v_J = ∑_I f(x_{I,J}) v_I`.
+$`\Phi_R(f) v_J = \sum_I f(x_{I,J}) v_I`.
 
-The comultiplication `Δ x_{I,J} = ∑_K x_{I,K} ⊗ x_{K,J}` turns convolution into matrix
-multiplication, and the counit gives the identity matrix. Since `x_{I,J}` only depends on the
-letter-pair counts of `(I, J)`, which are constant on the orbits of simultaneous place
-permutations, `Φ_R(f)` commutes with place permutations. Conversely, two pairs of words with the
+The comultiplication $`\Delta x_{I,J} = \sum_K x_{I,K} \otimes x_{K,J}` turns convolution into
+matrix multiplication, and the counit gives the identity matrix. Since $`x_{I,J}` only depends on
+the letter-pair counts of $`(I, J)`, which are constant on the orbits of simultaneous place
+permutations, $`\Phi_R(f)` commutes with place permutations. Conversely, two pairs of words with the
 same letter-pair counts lie in one orbit, so the Schur basis element dual to the monomial with
-exponent matrix `m` acts by the indicator matrix of the orbit with letter-pair counts `m`. These
-indicators form a basis of the permutation Hecke algebra on words, which is the full centralizer
-of the place action. Hence `Φ_R` is an isomorphism of `R`-algebras onto this centralizer, over
+exponent matrix $`m` acts by the indicator matrix of the orbit with letter-pair counts $`m`. These
+indicators form a basis of the permutation Hecke algebra on words, which is the full centralizer of
+the place action. Hence $`\Phi_R` is an isomorphism of $`R`-algebras onto this centralizer, over
 every commutative ring and in every dimension and degree.
 
 ## Main declarations
 
-* `TauCeti.wordHeckeEquivTensorCentralizer`: the permutation Hecke algebra on basis words is the
-  centralizer of the place permutations.
-* `TauCeti.MatrixMonoid.wordPairCountEquiv`: the orbits of pairs of words under simultaneous
-  place permutation correspond to the exponent matrices of degree `n`.
-* `TauCeti.SchurAlgebra.equivWordHecke`: the Schur algebra is the permutation Hecke algebra on
-  words, with `f` sent to `(I, J) ↦ f(x_{I,J})`.
-* `TauCeti.SchurAlgebra.equivWordHecke_basis`: the dual monomial basis goes to the orbit
+* {forward}`TauCeti.wordHeckeEquivTensorCentralizer`: the permutation Hecke algebra on basis words
+  is the centralizer of the place permutations.
+* {forward}`TauCeti.MatrixMonoid.wordPairCountEquiv`: the orbits of pairs of words under
+  simultaneous place permutation correspond to the exponent matrices of degree $`n`.
+* {forward}`TauCeti.SchurAlgebra.equivWordHecke`: the Schur algebra is the permutation Hecke algebra
+  on words, with $`f` sent to $`(I, J) \mapsto f(x_{I,J})`.
+* {forward}`TauCeti.SchurAlgebra.equivWordHecke_basis`: the dual monomial basis goes to the orbit
   indicators.
-* `TauCeti.SchurAlgebra.equivTensorCentralizer`: for any basis of `M` indexed by the letters, the
-  Schur algebra is the centralizer of the place permutations on `M^{⊗n}`, and
-  `TauCeti.SchurAlgebra.repr_equivTensorCentralizer_apply` gives its matrix in the word basis.
-* `TauCeti.exists_schurAlgebra_equiv_centralizer`: the same isomorphism for `R^d`, stated with
-  `TauCeti.permTensorActionAlgHom` and `TauCeti.tensorPowerBasis`.
+* {forward}`TauCeti.SchurAlgebra.equivTensorCentralizer`: for any basis of $`M` indexed by the
+  letters, the Schur algebra is the centralizer of the place permutations on $`M^{\otimes n}`, and
+  {forward}`TauCeti.SchurAlgebra.repr_equivTensorCentralizer_apply` gives its matrix in the word
+  basis.
+* {forward}`TauCeti.exists_schurAlgebra_equiv_centralizer`: the same isomorphism for $`R^d`, stated
+  with {name}`TauCeti.permTensorActionAlgHom` and {name}`TauCeti.tensorPowerBasis`.
 
 ## References
 
-* J. A. Green, *Polynomial Representations of GLₙ*, §2, Theorem 2.6c.
-* D. Treumann and A. Venkatesh, *Functoriality, Smith theory, and the Brauer homomorphism*,
+* J. A. Green, _Polynomial Representations of GLₙ_, §2, Theorem 2.6c.
+* D. Treumann and A. Venkatesh, _Functoriality, Smith theory, and the Brauer homomorphism_,
   Ann. of Math. 183 (2016), §2.10, for permutation Hecke algebras.
-* D. Benson and S. Doty, *Schur–Weyl duality over finite fields*, Arch. Math. 93 (2009), §3,
+* D. Benson and S. Doty, _Schur–Weyl duality over finite fields_, Arch. Math. 93 (2009), §3,
   equation (2).
 -/
 
@@ -93,9 +99,11 @@ variable (R : Type*) {M κ : Type*} (ι : Type*) [Finite ι] [CommRing R]
   [AddCommMonoid M] [Module R M] (b : Module.Basis κ R M) [Finite (ι → κ)]
   [FiniteStabilizerOrbits (Equiv.Perm ι) (ι → κ)]
 
-/-- The permutation Hecke algebra on basis words is the full place-action centralizer.
-The comparison sends an invariant matrix to the operator with exactly those word entries.
-Specialize to `ι := Fin d` and `b := Pi.basisFun R (Fin n)` for `permTensorActionAlgHom R n d`. -/
+/-- The permutation Hecke algebra on basis words is the full place-action centralizer. The
+comparison sends an invariant matrix to the operator with exactly those word entries. Specialize to
+$`\iota := \operatorname{Fin}(d)` and $`b` the basis {name}`Pi.basisFun` of $`R^n` for
+$`\operatorname{permTensorActionAlgHom}(R, n, d)`.
+-/
 noncomputable def wordHeckeEquivTensorCentralizer :
     permutationHeckeModule (Equiv.Perm ι) (ι → κ) R ≃ₐ[R]
       Subalgebra.centralizer R
@@ -170,7 +178,7 @@ theorem wordPairCount_smul (σ : Equiv.Perm (Fin n)) (I J : Fin n → ι) :
   (wordPairCount_eq_wordPairCount_iff_mem_orbit.mpr ⟨σ, rfl⟩).symm
 
 /-- The orbits of pairs of words under simultaneous place permutation correspond to the exponent
-matrices of total degree `n`, through the letter-pair counts. -/
+matrices of total degree {lean}`n`, through the letter-pair counts. -/
 noncomputable def wordPairCountEquiv :
     MulAction.orbitRel.Quotient (Equiv.Perm (Fin n)) ((Fin n → ι) × (Fin n → ι)) ≃
       {s : (ι × ι) →₀ ℕ // s.degree = n} :=
@@ -183,13 +191,13 @@ noncomputable def wordPairCountEquiv :
       fun s ↦ (exists_wordPairCount_eq s.property).elim fun I ⟨J, h⟩ ↦
         ⟨⟦(I, J)⟧, Subtype.ext h⟩⟩
 
-/-- The exponent matrix attached to the orbit of `(I, J)` is the letter-pair count of `(I, J)`. -/
+/-- The exponent matrix attached to the orbit of $`(I, J)` is the letter-pair count of $`(I, J)`. -/
 @[simp]
 theorem coe_wordPairCountEquiv_mk (p : (Fin n → ι) × (Fin n → ι)) :
     (wordPairCountEquiv ⟦p⟧ : (ι × ι) →₀ ℕ) = wordPairCount p.1 p.2 :=
   (rfl)
 
-/-- The orbit attached to the letter-pair count of `(I, J)` is the orbit of `(I, J)`. -/
+/-- The orbit attached to the letter-pair count of $`(I, J)` is the orbit of $`(I, J)`. -/
 @[simp]
 theorem wordPairCountEquiv_symm_mk (I J : Fin n → ι) :
     wordPairCountEquiv.symm ⟨wordPairCount I J, degree_wordPairCount I J⟩ =
@@ -247,9 +255,9 @@ private theorem toWordHecke_eq_basis_equiv :
   (basis R ι n).ext fun s ↦ by
     rw [toWordHecke_basis, LinearEquiv.coe_toLinearMap, Module.Basis.equiv_apply]
 
-/-- **The Schur algebra is the permutation Hecke algebra on words.** An element `f` of
-`S_R(ι, n)` goes to the invariant matrix `(I, J) ↦ f(x_{I,J})` of its values on word monomials;
-convolution becomes the matrix product over words. -/
+/-- *The Schur algebra is the permutation Hecke algebra on words.* An element $`f` of
+$`S_R(\iota, n)` goes to the invariant matrix $`(I, J) \mapsto f(x_{I,J})` of its values on word
+monomials; convolution becomes the matrix product over words. -/
 noncomputable def equivWordHecke :
     SchurAlgebra R ι n ≃ₐ[R] permutationHeckeModule (Equiv.Perm (Fin n)) (Fin n → ι) R :=
   AlgEquiv.ofBijective (AlgHom.ofLinearMap (toWordHecke R ι n) (toWordHecke_one R ι n)
@@ -275,15 +283,15 @@ theorem equivWordHecke_symm_apply (h : permutationHeckeModule (Equiv.Perm (Fin n
       (h : (Fin n → ι) × (Fin n → ι) → R) (I, J) := by
   rw [← equivWordHecke_apply, AlgEquiv.apply_symm_apply]
 
-/-- **Dual monomials are orbit indicators.** The Schur basis element dual to the monomial with
-exponent matrix `s` goes to the indicator of the orbit of pairs of words with letter-pair
-count `s`. -/
+/-- *Dual monomials are orbit indicators.* The Schur basis element dual to the monomial with
+exponent matrix {lean}`s` goes to the indicator of the orbit of pairs of words with letter-pair
+count {lean}`s`. -/
 theorem equivWordHecke_basis (s : {s : (ι × ι) →₀ ℕ // s.degree = n}) :
     equivWordHecke R ι n (basis R ι n s) = orbitBasis _ _ R (wordPairCountEquiv.symm s) :=
   toWordHecke_basis R ι n s
 
-/-- The Schur basis element dual to the letter-pair count of `(I, J)` goes to the indicator of the
-orbit of `(I, J)`. -/
+/-- The Schur basis element dual to the letter-pair count of $`(I, J)` goes to the indicator of the
+orbit of $`(I, J)`. -/
 theorem equivWordHecke_basis_wordPairCount (I J : Fin n → ι) :
     equivWordHecke R ι n (basis R ι n ⟨wordPairCount I J, degree_wordPairCount I J⟩) =
       orbitBasis _ _ R ⟦(I, J)⟧ := by
@@ -294,18 +302,19 @@ section TensorCentralizer
 variable {M : Type*} [AddCommMonoid M] [Module R M]
 
 variable (R n) in
-/-- **The Schur algebra is the centralizer of the place permutations.** For a basis `b` of `M`
-indexed by the letters `ι`, the element `f` of `S_R(ι, n)` acts on `M^{⊗n}` by
-`v_J ↦ ∑_I f(x_{I,J}) v_I` in the word basis of `b`; this is an isomorphism onto the operators
-commuting with every permutation of the tensor factors, over every commutative ring. -/
+/-- *The Schur algebra is the centralizer of the place permutations.* For a basis {lean}`b` of
+{lean}`M` indexed by the letters {lean}`ι`, the element $`f` of $`S_R(\iota, n)` acts on
+$`M^{\otimes n}` by $`v_J \mapsto \sum_I f(x_{I,J}) v_I` in the word basis of {lean}`b`; this is an
+isomorphism onto the operators commuting with every permutation of the tensor factors, over every
+commutative ring. -/
 noncomputable def equivTensorCentralizer (b : Module.Basis ι R M) :
     SchurAlgebra R ι n ≃ₐ[R]
       Subalgebra.centralizer R
         (Set.range (PiTensorProduct.reindexRepresentation R M (Fin n)).asAlgebraHom) :=
   (equivWordHecke R ι n).trans (wordHeckeEquivTensorCentralizer R (Fin n) b)
 
-/-- The matrix of `Φ_R(f)` in the word basis: its entry at output `I` and input `J` is the value
-of `f` on the word monomial `x_{I,J}`. -/
+/-- The matrix of $`\Phi_R(f)` in the word basis: its entry at output {lean}`I` and input {lean}`J`
+is the value of {lean}`f` on the word monomial $`x_{I,J}`. -/
 @[simp↓]
 theorem repr_equivTensorCentralizer_apply (b : Module.Basis ι R M) (f : SchurAlgebra R ι n)
     (I J : Fin n → ι) :
@@ -331,10 +340,10 @@ end TensorCentralizer
 end SchurAlgebra
 
 open MatrixMonoid in
-/-- **Green's comparison of the Schur algebra with the place centralizer** for `T = (R^d)^{⊗n}`.
-There is an `R`-algebra isomorphism from `S_R(d, n)` onto the commutant of the place
-permutations under which the functional dual to the monomial with exponent matrix `m` acts by the
-indicator matrix of the pairs of words whose letter-pair counts are `m`. -/
+/-- *Green's comparison of the Schur algebra with the place centralizer* for
+$`T = (R^d)^{\otimes n}`. There is an {lean}`R`-algebra isomorphism from $`S_R(d, n)` onto the
+commutant of the place permutations under which the functional dual to the monomial with exponent
+matrix $`m` acts by the indicator matrix of the pairs of words whose letter-pair counts are $`m`. -/
 theorem exists_schurAlgebra_equiv_centralizer (R : Type*) [CommRing R] (d n : ℕ) :
     ∃ e : SchurAlgebra R (Fin d) n ≃ₐ[R]
         Subalgebra.centralizer R

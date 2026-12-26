@@ -7,27 +7,32 @@ module
 
 public import TauCeti.RepresentationTheory.Tensor.Induction.DoubleCoset.Basic
 public import TauCeti.LinearAlgebra.PiTensorProduct.Regrouping
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differential compatibility of the Mackey formula for tensor induction
 
-Let `U` and `V` be subgroups of `G` with finitely many double cosets `V \ G / U`, each meeting
-finitely many cosets of `U`. The Mackey comparison for tensor induction
-(`Subgroup.tensorInducedMackey`) identifies the tensor product over `V \ G / U` of the orbitwise
-tensor powers, indexed by `V ⧸ (V ⊓ sUs⁻¹)`, with the tensor power over `G ⧸ U`. This file shows
-that it carries the iterated slot sum of an endomorphism `d` (apply `d` in one factor of one
-orbit at a time) to the slot sum over `G ⧸ U`, and that it preserves and detects total degree.
+Let $`U` and $`V` be subgroups of $`G` with finitely many double cosets $`V \backslash G / U`, each
+meeting finitely many cosets of $`U`. The Mackey comparison for tensor induction
+({name}`Subgroup.tensorInducedMackey`) identifies the tensor product over $`V \backslash G / U` of
+the orbitwise tensor powers, indexed by $`V / (V \cap sUs^{-1})`, with the tensor power over
+$`G / U`. This file shows that it carries the iterated slot sum of an endomorphism $`d` (apply $`d`
+in one factor of one orbit at a time) to the slot sum over $`G / U`, and that it preserves and
+detects total degree.
 
 For the double-coset regrouping itself these hold for an arbitrary endomorphism and an arbitrary
-family of submodules (`Subgroup.tensorInducedDoubleCosetLinearEquiv_slotSum`,
-`Subgroup.tensorInducedDoubleCosetLinearEquiv_mem_totalDegreePiece_iff`). The Mackey comparison
-also changes the transversal of `U`, which acts in each factor through the representation `ρ`,
-so for it `d` must commute with `ρ` and `ρ` must preserve degrees. When `M` is the total module
-of a complex of `U`-representations in characteristic two, `d` its differential and the
-submodules its degree pieces, the slot sums are the differentials of the tensor-induced complexes
-and the theorems say that the Mackey comparison is an isomorphism of graded complexes:
+family of submodules ({forward}`Subgroup.tensorInducedDoubleCosetLinearEquiv_slotSum`,
+{forward}`Subgroup.tensorInducedDoubleCosetLinearEquiv_mem_totalDegreePiece_iff`). The Mackey
+comparison also changes the transversal of $`U`, which acts in each factor through the
+representation $`\rho`, so for it $`d` must commute with $`\rho` and $`\rho` must preserve degrees.
+When $`M` is the total module of a complex of $`U`-representations in characteristic two, $`d` its
+differential and the submodules its degree pieces, the slot sums are the differentials of the
+tensor-induced complexes and the theorems say that the Mackey comparison is an isomorphism of graded
+complexes:
 
-```text
+```
 Res_V (⨂Ind_U^G M)  ≅  ⨂_{VsU ∈ V\G/U} ⨂Ind_{V ∩ sUs⁻¹}^V (y ↦ ρ (s⁻¹ y s)).
 ```
 
@@ -36,17 +41,17 @@ multiplicative transfer compares restricted tensor-induced resolutions.
 
 ## Main results
 
-* `Subgroup.tensorInducedDoubleCosetLinearEquiv_slotSum`,
-  `Subgroup.tensorInducedDoubleCosetLinearEquiv_mem_totalDegreePiece_iff`: double-coset
+* {forward}`Subgroup.tensorInducedDoubleCosetLinearEquiv_slotSum`,
+  {forward}`Subgroup.tensorInducedDoubleCosetLinearEquiv_mem_totalDegreePiece_iff`: double-coset
   regrouping intertwines the slot sums and preserves and detects total degree.
-* `Subgroup.tensorInducedMackey_slotSum`, `Subgroup.tensorInducedMackey_mem_totalDegreePiece_iff`:
-  the same for the Mackey comparison, for an endomorphism commuting with the action and a grading
-  preserved by it.
+* {forward}`Subgroup.tensorInducedMackey_slotSum`,
+  {forward}`Subgroup.tensorInducedMackey_mem_totalDegreePiece_iff`: the same for the Mackey
+  comparison, for an endomorphism commuting with the action and a grading preserved by it.
 
 ## References
 
-* L. Evens, *A generalization of the transfer map in the cohomology of groups*,
-  Trans. Amer. Math. Soc. **108** (1963), §6.2.
+* L. Evens, _A generalization of the transfer map in the cohomology of groups_,
+  Trans. Amer. Math. Soc. *108* (1963), §6.2.
 -/
 
 public section
@@ -69,9 +74,9 @@ variable {R : Type u} [CommSemiring R] {G : Type v} [Group G]
   [∀ D, DecidableEq (V ⧸ (mackeySubgroup (r D) U V).subgroupOf V)] [DecidableEq (G ⧸ U)]
   {M : Type w} [AddCommMonoid M] [Module R M]
 
-/-- Double-coset regrouping intertwines the iterated slot sum, applying `d` in one factor of one
-orbit at a time, with the slot sum over `G ⧸ U`. For a square-zero endomorphism in characteristic
-two, this is the chain-map identity for the regrouping of tensor complexes. -/
+/-- Double-coset regrouping intertwines the iterated slot sum, applying {lean}`d` in one factor of
+one orbit at a time, with the slot sum over $`G / U`. For a square-zero endomorphism in
+characteristic two, this is the chain-map identity for the regrouping of tensor complexes. -/
 theorem tensorInducedDoubleCosetLinearEquiv_slotSum (d : Module.End R M)
     (z : ⨂[R] D : DoubleCoset.Quotient (V : Set G) (U : Set G),
       ⨂[R] _ : V ⧸ (mackeySubgroup (r D) U V).subgroupOf V, M) :
@@ -89,7 +94,7 @@ theorem tensorInducedDoubleCosetLinearEquiv_slotSum (d : Module.End R M)
 omit [DecidableEq (DoubleCoset.Quotient (V : Set G) (U : Set G))]
   [∀ D, DecidableEq (V ⧸ (mackeySubgroup (r D) U V).subgroupOf V)] [DecidableEq (G ⧸ U)] in
 /-- Double-coset regrouping preserves and detects total degree: summing the degrees first inside
-each orbit and then over the double cosets gives the degree over `G ⧸ U`. -/
+each orbit and then over the double cosets gives the degree over $`G / U`. -/
 @[simp]
 theorem tensorInducedDoubleCosetLinearEquiv_mem_totalDegreePiece_iff
     {A : Type*} [AddCommMonoid A] (ℳ : A → Submodule R M) (n : A)
@@ -110,8 +115,8 @@ variable (t : ∀ D, ((mackeySubgroup (r D) U V).subgroupOf V).LeftTransversal)
   (ρ : Representation R U M) (s : U.LeftTransversal)
 
 /-- The Mackey comparison intertwines the iterated slot sum of an endomorphism commuting with the
-action of `U` with the slot sum over `G ⧸ U`. For the differential of a complex of
-`U`-representations in characteristic two, this says that the Mackey comparison is a chain map
+action of {lean}`U` with the slot sum over $`G / U`. For the differential of a complex of
+{lean}`U`-representations in characteristic two, this says that the Mackey comparison is a chain map
 between the tensor-induced complexes. -/
 theorem tensorInducedMackey_slotSum {d : Module.End R M} (hd : ∀ u, d ∘ₗ ρ u = ρ u ∘ₗ d)
     (z : ⨂[R] D : DoubleCoset.Quotient (V : Set G) (U : Set G),
@@ -127,8 +132,8 @@ theorem tensorInducedMackey_slotSum {d : Module.End R M} (hd : ∀ u, d ∘ₗ �
 
 omit [DecidableEq (DoubleCoset.Quotient (V : Set G) (U : Set G))]
   [∀ D, DecidableEq (V ⧸ (mackeySubgroup (r D) U V).subgroupOf V)] [DecidableEq (G ⧸ U)] in
-/-- If the action of `U` preserves the degrees of a grading of `M`, then the Mackey comparison
-preserves and detects total degree. -/
+/-- If the action of {lean}`U` preserves the degrees of a grading of {lean}`M`, then the Mackey
+comparison preserves and detects total degree. -/
 theorem tensorInducedMackey_mem_totalDegreePiece_iff {A : Type*} [AddCommMonoid A]
     {ℳ : A → Submodule R M} (hρ : ∀ u, LinearMap.IsHomogeneous (ρ u) ℳ ℳ 0) (n : A)
     (z : ⨂[R] D : DoubleCoset.Quotient (V : Set G) (U : Set G),

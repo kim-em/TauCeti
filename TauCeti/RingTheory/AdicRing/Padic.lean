@@ -7,26 +7,30 @@ module
 
 public import TauCeti.RingTheory.AdicRing.Basic
 public import TauCeti.RingTheory.Huber.Padic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `p`-adic integers as a complete adic ring
+# The $`p`-adic integers as a complete adic ring
 
-This bridge module combines `TauCeti.Huber.PadicInt.isAdic_maximalIdeal` with
-`TauCeti.IsAdicRing` so that clients needing `IsAdicRing ℤ_[p]` can import it without pulling
-`TauCeti.RingTheory.AdicRing.Basic` into `TauCeti.RingTheory.Huber.Padic.Basic`.
+This bridge module combines {name}`TauCeti.Huber.PadicInt.isAdic_maximalIdeal` with
+{name}`TauCeti.IsAdicRing` so that clients needing
+{lean}`∀ (p : ℕ) [Fact p.Prime], TauCeti.IsAdicRing ℤ_[p]` can import it without pulling
+{module}`TauCeti.RingTheory.AdicRing.Basic` into {module}`TauCeti.RingTheory.Huber.Padic.Basic`.
 
 ## Main instances
 
-* `TauCeti.IsAdicRing.padicInt`: `ℤ_[p]` is a complete separated adic ring of finite ideal type,
-  with ideal of definition `(p)`.
+* {forward}`TauCeti.IsAdicRing.padicInt`: $`\mathbb{Z}_p` is a complete separated adic ring of
+  finite ideal type, with ideal of definition $`(p)`.
 -/
 
 public section
 
 namespace TauCeti.IsAdicRing
 
-/-- **`ℤ_[p]` is a complete separated adic ring of finite ideal type**, with ideal of definition
-`(p)`. -/
+/-- *$`\mathbb{Z}_p` is a complete separated adic ring of finite ideal type*, with ideal of
+definition $`(p)`. -/
 instance padicInt (p : ℕ) [Fact p.Prime] : IsAdicRing ℤ_[p] :=
   ⟨IsLocalRing.maximalIdeal ℤ_[p],
     PadicInt.maximalIdeal_eq_span_p (p := p) ▸ Submodule.fg_span_singleton _,

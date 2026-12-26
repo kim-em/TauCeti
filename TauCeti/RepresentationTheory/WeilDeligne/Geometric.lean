@@ -10,59 +10,64 @@ public import TauCeti.RepresentationTheory.WeilDeligne.Basic
 
 import TauCeti.RepresentationTheory.Charpoly
 import TauCeti.RepresentationTheory.WeilDeligne.FiniteInertia
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geometric Weil representations
 
-Let `ρ` be a representation of a group `W` on a finite-dimensional vector space `V` over a field
-`E` of characteristic zero, and `q` a real number. Following Ciubotaru and Harris, `ρ` is
-*geometric* relative to `q` (`Representation.IsGeometric`) if every eigenvalue of every `ρ(w)` is
-a Weil `q`-number of some integer weight, that is if every `ρ(w)` is mixed (`TauCeti.IsMixed`).
-For the local Weil group `W_F` of a local field with residue field `𝔽_q`, and a representation
-with finite inertia image, this is the condition that the eigenvalues of a Frobenius lift are Weil
-`q`-numbers of integer weights: they are algebraic, and each has all its complex conjugates of the
-same absolute value `q ^ (w / 2)` for an integer `w`. The *weights* of `ρ` along an element `w` are
-the weight multiset `TauCeti.weightMultiset q (ρ w)`.
+Let $`\rho` be a representation of a group $`W` on a finite-dimensional vector space $`V` over a
+field $`E` of characteristic zero, and $`q` a real number. Following Ciubotaru and Harris, $`\rho`
+is _geometric_ relative to $`q` ({forward}`Representation.IsGeometric`) if every eigenvalue of every
+$`\rho(w)` is a Weil $`q`-number of some integer weight, that is if every $`\rho(w)` is mixed
+({name}`TauCeti.IsMixed`). For the local Weil group $`W_F` of a local field with residue field
+$`\mathbb{F}_q`, and a representation with finite inertia image, this is the condition that the
+eigenvalues of a Frobenius lift are Weil $`q`-numbers of integer weights: they are algebraic, and
+each has all its complex conjugates of the same absolute value $`q^{w / 2}` for an integer $`w`. The
+_weights_ of $`\rho` along an element $`w` are the weight multiset
+$`\operatorname{weightMultiset}(q, \rho(w))`.
 
 Geometricity is stable under the linear operations, with the expected weights: it passes to
 subrepresentations and quotients and holds for an extension exactly when it holds for both ends;
 the weights of a direct sum are the union of the weights, those of a tensor product the sums, and
 those of the contragredient the negatives.
 
-For a raw Weil–Deligne parameter `D` (`TauCeti.WeilDeligneParameter`) with finite inertia image,
-two elements of the same degree have a common nonzero power on `V`
-(`TauCeti.WeilDeligneParameter.exists_pow_r_eq_pow_r_of_deg_eq`). Hence they are mixed together
-and have the same weights, so neither the geometricity of the Weil action nor its weights depend
-on the choice of the Frobenius lift, and geometricity may be tested on a single element whose
+For a raw Weil–Deligne parameter $`D` ({name}`TauCeti.WeilDeligneParameter`) with finite inertia
+image, two elements of the same degree have a common nonzero power on $`V`
+({name}`TauCeti.WeilDeligneParameter.exists_pow_r_eq_pow_r_of_deg_eq`). Hence they are mixed
+together and have the same weights, so neither the geometricity of the Weil action nor its weights
+depend on the choice of the Frobenius lift, and geometricity may be tested on a single element whose
 degree generates the degrees, such as one Frobenius lift
-(`TauCeti.WeilDeligneParameter.isGeometric_r_iff_isMixed`).
+({forward}`TauCeti.WeilDeligneParameter.isGeometric_r_iff_isMixed`).
 
 ## Main definitions
 
-* `Representation.IsGeometric ρ q`: every `ρ(w)` is mixed relative to `q`.
+* {forward}`Representation.IsGeometric` $`\rho` $`q`: every $`\rho(w)` is mixed relative to $`q`.
 
 ## Main results
 
-* `Representation.isGeometric_trivial`: the trivial representation is geometric relative to every
-  `q > 1`.
-* `Representation.isMixed_apply_inv_iff`, `TauCeti.IsMixed.apply_zpow`: if `ρ(w)` is mixed, so are
-  `ρ(w⁻¹)` and every `ρ(w ^ k)`.
-* `Representation.isGeometric_iff_of_exact`, `Representation.isGeometric_prod_iff`,
-  `Representation.IsGeometric.tprod`, `Representation.isGeometric_dual_iff`: the linear
-  operations.
-* `Representation.weightMultiset_prod_apply`, `Representation.weightMultiset_tprod_apply`,
-  `Representation.weightMultiset_dual_apply`: their weights.
-* `TauCeti.WeilDeligneParameter.isMixed_r_iff_of_deg_eq`,
-  `TauCeti.WeilDeligneParameter.weightMultiset_r_eq_of_deg_eq`: with finite inertia image,
+* {forward}`Representation.isGeometric_trivial`: the trivial representation is geometric relative to
+  every $`q > 1`.
+* {forward}`Representation.isMixed_apply_inv_iff`, {forward}`TauCeti.IsMixed.apply_zpow`: if
+  $`\rho(w)` is mixed, so are $`\rho(w^{-1})` and every $`\rho(w^k)`.
+* {forward}`Representation.isGeometric_iff_of_exact`,
+  {forward}`Representation.isGeometric_prod_iff`, {forward}`Representation.IsGeometric.tprod`,
+  {forward}`Representation.isGeometric_dual_iff`: the linear operations.
+* {forward}`Representation.weightMultiset_prod_apply`,
+  {forward}`Representation.weightMultiset_tprod_apply`,
+  {forward}`Representation.weightMultiset_dual_apply`: their weights.
+* {forward}`TauCeti.WeilDeligneParameter.isMixed_r_iff_of_deg_eq`,
+  {forward}`TauCeti.WeilDeligneParameter.weightMultiset_r_eq_of_deg_eq`: with finite inertia image,
   elements of the same degree are mixed together and have the same weights.
-* `TauCeti.WeilDeligneParameter.isGeometric_r_iff_isMixed`: with finite inertia image, the Weil
-  action is geometric exactly when one element whose degree generates the degrees is mixed.
+* {forward}`TauCeti.WeilDeligneParameter.isGeometric_r_iff_isMixed`: with finite inertia image, the
+  Weil action is geometric exactly when one element whose degree generates the degrees is mixed.
 
 ## References
 
-* D. Ciubotaru, M. Harris, *Geometric local parameters and the purity of discrete series*,
+* D. Ciubotaru, M. Harris, _Geometric local parameters and the purity of discrete series_,
   §2.3, Definition 2.5.
-* P. Deligne, *La conjecture de Weil. II*, Publ. Math. IHÉS 52 (1980), §1.2, (1.2.1)–(1.2.2) and
+* P. Deligne, _La conjecture de Weil. II_, Publ. Math. IHÉS 52 (1980), §1.2, (1.2.1)–(1.2.2) and
   Stabilités (1.2.5).
 -/
 
@@ -80,9 +85,9 @@ variable {E W V V₁ V₂ : Type*} [Field E] [Algebra ℚ E] [Monoid W]
   [AddCommGroup V₂] [Module E V₂] [FiniteDimensional E V₂]
   {ρ : Representation E W V} {σ : Representation E W V₁} {τ : Representation E W V₂} {q : ℝ}
 
-/-- A representation `ρ` on a finite-dimensional vector space over a field of characteristic zero
-is *geometric* relative to `q` if every `ρ(w)` is mixed relative to `q`: every eigenvalue of every
-`ρ(w)` is a Weil `q`-number of some integer weight. -/
+/-- A representation {lean}`ρ` on a finite-dimensional vector space over a field of characteristic
+zero is _geometric_ relative to {lean}`q` if every $`\rho(w)` is mixed relative to {lean}`q`: every
+eigenvalue of every $`\rho(w)` is a Weil {lean}`q`-number of some integer weight. -/
 def IsGeometric (ρ : Representation E W V) (q : ℝ) : Prop :=
   ∀ w, IsMixed q (ρ w)
 
@@ -99,7 +104,7 @@ theorem isGeometric_of_subsingleton [Subsingleton V] : ρ.IsGeometric q :=
   isGeometric_iff.mpr fun _ ↦ isMixed_of_subsingleton
 
 variable (V) in
-/-- The trivial representation is geometric relative to every `q > 1`: every eigenvalue is `1`. -/
+/-- The trivial representation is geometric relative to every $`q > 1`: every eigenvalue is $`1`. -/
 theorem isGeometric_trivial (hq : 1 < q) : (trivial E W V).IsGeometric q :=
   isGeometric_iff.mpr fun _ ↦ (isMixed_iff_forall_mem_aroots (AlgebraicClosure E)).mpr
     fun _ hα ↦ ⟨0, by rw [eq_one_of_mem_roots_map_charpoly_trivial hα]; exact isWeilNumber_one hq⟩
@@ -123,9 +128,9 @@ theorem IsGeometric.of_surjective (h : ρ.IsGeometric q) (π : IntertwiningMap �
   isGeometric_iff.mpr fun w ↦
     (h.isMixed w).of_surjective (π := π.toLinearMap) hπ (π.isIntertwining' w)
 
-/-- **Geometricity along a short exact sequence.** If `0 → σ --i--> ρ --π--> τ → 0` is an exact
-sequence of representations, which need not split, then `ρ` is geometric exactly when `σ` and `τ`
-both are. -/
+/-- *Geometricity along a short exact sequence.* If
+$`0 \to \sigma --i-\to \rho --\pi-\to \tau \to 0` is an exact sequence of representations, which
+need not split, then {lean}`ρ` is geometric exactly when {lean}`σ` and {lean}`τ` both are. -/
 theorem isGeometric_iff_of_exact (i : IntertwiningMap σ ρ) (π : IntertwiningMap ρ τ)
     (hi : Function.Injective i) (hπ : Function.Surjective π) (hex : Function.Exact i π) :
     ρ.IsGeometric q ↔ σ.IsGeometric q ∧ τ.IsGeometric q := by
@@ -144,13 +149,13 @@ theorem IsGeometric.tprod (hσ : σ.IsGeometric q) (hτ : τ.IsGeometric q) :
     rw [tprod_apply]
     exact (hσ.isMixed w).tensorProduct (hτ.isMixed w)
 
-/-- The weights of a direct sum along `w` are the weights of the summands together. -/
+/-- The weights of a direct sum along {lean}`w` are the weights of the summands together. -/
 @[simp]
 theorem weightMultiset_prod_apply (w : W) :
     weightMultiset q (σ.prod τ w) = weightMultiset q (σ w) + weightMultiset q (τ w) := by
   rw [prod_apply, weightMultiset_prodMap]
 
-/-- The weights of a tensor product of geometric representations along `w` are the sums of a
+/-- The weights of a tensor product of geometric representations along {lean}`w` are the sums of a
 weight of each factor, with multiplicity. -/
 theorem weightMultiset_tprod_apply (hσ : σ.IsGeometric q) (hτ : τ.IsGeometric q) (w : W) :
     weightMultiset q (σ.tprod τ w) =
@@ -164,12 +169,12 @@ section Group
 variable {E W V : Type*} [Field E] [Algebra ℚ E] [Group W]
   [AddCommGroup V] [Module E V] [FiniteDimensional E V] {ρ : Representation E W V} {q : ℝ}
 
-/-- `ρ(w⁻¹)` is mixed exactly when `ρ(w)` is. -/
+/-- $`\rho(w^{-1})` is mixed exactly when $`\rho(w)` is. -/
 @[simp]
 theorem isMixed_apply_inv_iff (w : W) : IsMixed q (ρ w⁻¹) ↔ IsMixed q (ρ w) :=
   isMixed_iff_of_mul_eq_one (by rw [← map_mul, inv_mul_cancel, map_one])
 
-/-- If `ρ(w)` is mixed, then so is `ρ(w ^ k)` for every integer `k`. -/
+/-- If $`\rho(w)` is mixed, then so is $`\rho(w^k)` for every integer {lean}`k`. -/
 theorem _root_.TauCeti.IsMixed.apply_zpow {w : W} (h : IsMixed q (ρ w)) (k : ℤ) :
     IsMixed q (ρ (w ^ k)) := by
   obtain ⟨n, rfl | rfl⟩ := Int.eq_nat_or_neg k
@@ -178,14 +183,14 @@ theorem _root_.TauCeti.IsMixed.apply_zpow {w : W} (h : IsMixed q (ρ w)) (k : �
   · rw [zpow_neg, isMixed_apply_inv_iff, zpow_natCast, map_pow]
     exact h.pow n
 
-/-- The weights of `ρ` along `w⁻¹` are the negatives of its weights along `w`. -/
+/-- The weights of {lean}`ρ` along $`w^{-1}` are the negatives of its weights along {lean}`w`. -/
 @[simp]
 theorem weightMultiset_apply_inv (w : W) :
     weightMultiset q (ρ w⁻¹) = (weightMultiset q (ρ w)).map Neg.neg :=
   weightMultiset_of_mul_eq_one (by rw [← map_mul, inv_mul_cancel, map_one])
 
-/-- The weights of the contragredient representation along `w` are the negatives of those of `ρ`.
-No geometricity is needed. -/
+/-- The weights of the contragredient representation along {lean}`w` are the negatives of those of
+{lean}`ρ`. No geometricity is needed. -/
 theorem weightMultiset_dual_apply (w : W) :
     weightMultiset q (ρ.dual w) = (weightMultiset q (ρ w)).map Neg.neg := by
   rw [weightMultiset_def, charpoly_dual_apply, ← weightMultiset_def, weightMultiset_apply_inv]
@@ -233,9 +238,9 @@ theorem weightMultiset_r_eq_of_deg_eq (D : WeilDeligneParameter E W V deg q)
   · rw [← weightMultiset_pow hn hq, hpow, weightMultiset_pow hn hq]
   · rw [weightMultiset_of_le_one (by linarith), weightMultiset_of_le_one (by linarith)]
 
-/-- **Geometricity is tested on one Frobenius lift.** If the inertia image is finite and the
-degree of `Φ` generates the image of the degree, as for a Frobenius lift of a local Weil group,
-then the Weil action is geometric exactly when `r(Φ)` is mixed. -/
+/-- *Geometricity is tested on one Frobenius lift.* If the inertia image is finite and the degree of
+{lean}`Φ` generates the image of the degree, as for a Frobenius lift of a local Weil group, then the
+Weil action is geometric exactly when $`r(\Phi)` is mixed. -/
 theorem isGeometric_r_iff_isMixed (D : WeilDeligneParameter E W V deg q)
     (hI : (D.r '' (deg.ker : Set W)).Finite) {Φ : W}
     (hΦ : deg.range = Subgroup.zpowers (deg Φ)) : D.r.IsGeometric q' ↔ IsMixed q' (D.r Φ) := by

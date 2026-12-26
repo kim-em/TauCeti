@@ -22,79 +22,85 @@ import TauCeti.RingTheory.AdicCompletion.Idempotent
 import TauCeti.RingTheory.Finiteness.Cardinality
 import TauCeti.RingTheory.Ideal.Extended
 import TauCeti.RingTheory.Ideal.FiniteQuotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The factorial idempotent of an element of a complete algebra
 
-Let `R` be a commutative ring, `I` an ideal of `R`, and `S` an `R`-algebra, possibly
-noncommutative, which is `I`-adically complete as an `R`-module and whose quotients
-`S ⧸ I ^ k • S` are finite. For every `t : S` the factorial powers `t ^ n !` converge
-`I`-adically to an idempotent `Ideal.factorialIdempotent I t` of `S`. In each finite quotient
-`S ⧸ I ^ k • S` the factorial powers of the image of `t` are constant from `n = |S ⧸ I ^ k • S|`
-on, so the convergence comes with an explicit threshold, and the limit is the idempotent power of
-`t` in every finite quotient.
+Let $`R` be a commutative ring, $`I` an ideal of $`R`, and $`S` an $`R`-algebra, possibly
+noncommutative, which is $`I`-adically complete as an $`R`-module and whose quotients
+$`S / I^k \cdot S` are finite. For every $`t : S` the factorial powers $`t^{n!}` converge
+$`I`-adically to an idempotent {forward}`Ideal.factorialIdempotent` of $`I` and $`t` in $`S`.
+In each finite quotient
+$`S / I^k \cdot S` the factorial powers of the image of $`t` are constant from
+$`n = |S / I^k \cdot S|` on, so the convergence comes with an explicit threshold, and the limit is
+the idempotent power of $`t` in every finite quotient.
 
-This is Hida's ordinary idempotent in its algebraic form. For a finite algebra `S` over a complete
-noetherian local ring with finite residue field, taking `S` to be a Hecke algebra or the
-endomorphism ring of a perfect complex, the factorial idempotent of `U_p` cuts out the ordinary
-part. It lies in the subalgebra `R[t]`, commutes with everything that commutes with `t`, and is
-natural for algebra homomorphisms. When `S` is commutative it is `0` modulo every prime ideal
-containing `t` and `1` modulo every other prime ideal (over the extended ideal of `I`).
+This is Hida's ordinary idempotent in its algebraic form. For a finite algebra $`S` over a complete
+noetherian local ring with finite residue field, taking $`S` to be a Hecke algebra or the
+endomorphism ring of a perfect complex, the factorial idempotent of $`U_p` cuts out the ordinary
+part. It lies in the subalgebra $`R[t]`, commutes with everything that commutes with $`t`, and is
+natural for algebra homomorphisms. When $`S` is commutative it is $`0` modulo every prime ideal
+containing $`t` and $`1` modulo every other prime ideal (over the extended ideal of $`I`).
 
-Other exponent sequences reach the same idempotent. Skinner and Wiles define the ordinary
-projector of `t` as the limit of `t ^ (p ^ n * (p ^ m - 1))`, where `p` is the residue
-characteristic and `m ≥ 1` is divisible by the degree over `𝔽_p` of every residue field of `R[t]`.
-More generally, if `p` and `t ^ q - t` are topologically nilpotent for some `q > 1`, the powers
-`t ^ (p ^ n * (q - 1))` converge to the factorial idempotent: modulo each `I ^ k • S`, the element
-`t ^ (q - 1)` is a unipotent unit on the range of the idempotent power of `t`, and unipotent units
-have `p`-power order once `p` is nilpotent.
+Other exponent sequences reach the same idempotent. Skinner and Wiles define the ordinary projector
+of $`t` as the limit of $`t^{p^n \cdot (p^m - 1)}`, where $`p` is the residue characteristic and
+$`m \ge 1` is divisible by the degree over $`\mathbb{F}_p` of every residue field of $`R[t]`. More
+generally, if $`p` and $`t^q - t` are topologically nilpotent for some $`q > 1`, the powers
+$`t^{p^n \cdot (q - 1)}` converge to the factorial idempotent: modulo each $`I^k \cdot S`, the
+element $`t^{q - 1}` is a unipotent unit on the range of the idempotent power of $`t`, and unipotent
+units have $`p`-power order once $`p` is nilpotent.
 
 ## Main definitions
 
-* `Ideal.factorialIdempotent I t`: the `I`-adic limit of the factorial powers `t ^ n !`, when it
-  exists, and `0` otherwise.
+* {forward}`Ideal.factorialIdempotent` of $`I` and $`t`: the $`I`-adic limit of the factorial powers
+  $`t^{n!}`, when it exists, and $`0` otherwise.
 
 ## Main results
 
-* `Ideal.pow_factorial_sub_factorialIdempotent_mem`: `t ^ n ! - e ∈ I ^ k • S` as soon as
-  `|S ⧸ I ^ k • S| ≤ n`.
-* `Ideal.factorialIdempotent_eq_of_eventually_sub_mem`: in an `I`-adically separated algebra, the
-  factorial idempotent is the only `I`-adic limit of the factorial powers.
-* `Ideal.isIdempotentElem_factorialIdempotent`: the factorial idempotent is idempotent.
-* `Commute.factorialIdempotent_right`: it commutes with everything that commutes with `t`.
-* `Ideal.factorialIdempotent_mul`, `Ideal.factorialIdempotent_prod`: it is multiplicative on
-  commuting elements.
-* `Ideal.factorialIdempotent_eq_of_sub_mem_radical`: for commutative `S`, it depends on `t` only
-  modulo the radical of the extension of `I`.
-* `AlgHom.map_factorialIdempotent`: it is natural for algebra homomorphisms.
-* `Ideal.factorialIdempotent_mem_adjoin`: for a finite algebra over a complete noetherian ring
-  with finite quotient `R ⧸ I`, it lies in `R[t]`.
-* `Ideal.factorialIdempotent_eq_one_of_isUnit`, `Ideal.factorialIdempotent_eq_zero_of_isNilpotent`:
-  units give `1` and nilpotents give `0`; more generally topologically nilpotent elements give
-  `0` (`Ideal.factorialIdempotent_eq_zero_of_forall_exists_pow_mem`).
-* `Ideal.Quotient.mk_factorialIdempotent`: for commutative `S` and a prime ideal `𝔪` containing
-  the extension of `I`, the factorial idempotent is `0` modulo `𝔪` if `t ∈ 𝔪`, and `1` otherwise.
-* `Ideal.factorialIdempotent_smul_eq_zero_iff`: on a module killed by a power of `I`, the
-  factorial idempotent of `t` kills exactly the elements killed by some power of `t`.
-* `Ideal.eventually_pow_pow_mul_sub_one_sub_factorialIdempotent_mem`: if `p` and `t ^ q - t` are
-  topologically nilpotent, the powers `t ^ (p ^ n * (q - 1))` converge `I`-adically to the
-  factorial idempotent of `t`.
-* `Ideal.eventually_pow_pow_mul_pow_sub_one_sub_factorialIdempotent_mem`,
-  `Ideal.eventually_pow_pow_mul_pow_sub_one_sub_factorialIdempotent_mem_of_adjoin`: **Skinner and
-  Wiles' exponents.** If every residue field over `I`, of `S` when `S` is commutative or of `R[t]`
-  for a finite algebra over a complete noetherian ring, has `p ^ f` elements with `f ∣ m ≠ 0`,
-  then `t ^ (p ^ n * (p ^ m - 1))` converges to the factorial idempotent of `t`.
+* {forward}`Ideal.pow_factorial_sub_factorialIdempotent_mem`: $`t^{n!} - e \in I^k \cdot S` as soon
+  as $`|S / I^k \cdot S| \le n`.
+* {forward}`Ideal.factorialIdempotent_eq_of_eventually_sub_mem`: in an $`I`-adically separated
+  algebra, the factorial idempotent is the only $`I`-adic limit of the factorial powers.
+* {forward}`Ideal.isIdempotentElem_factorialIdempotent`: the factorial idempotent is idempotent.
+* {forward}`Commute.factorialIdempotent_right`: it commutes with everything that commutes with $`t`.
+* {forward}`Ideal.factorialIdempotent_mul`, {forward}`Ideal.factorialIdempotent_prod`: it is
+  multiplicative on commuting elements.
+* {forward}`Ideal.factorialIdempotent_eq_of_sub_mem_radical`: for commutative $`S`, it depends on
+  $`t` only modulo the radical of the extension of $`I`.
+* {forward}`AlgHom.map_factorialIdempotent`: it is natural for algebra homomorphisms.
+* {forward}`Ideal.factorialIdempotent_mem_adjoin`: for a finite algebra over a complete noetherian
+  ring with finite quotient $`R / I`, it lies in $`R[t]`.
+* {forward}`Ideal.factorialIdempotent_eq_one_of_isUnit`,
+  {forward}`Ideal.factorialIdempotent_eq_zero_of_isNilpotent`: units give $`1` and nilpotents give
+  $`0`; more generally topologically nilpotent elements give $`0`
+  ({forward}`Ideal.factorialIdempotent_eq_zero_of_forall_exists_pow_mem`).
+* {forward}`Ideal.Quotient.mk_factorialIdempotent`: for commutative $`S` and a prime ideal
+  $`\mathfrak{m}` containing the extension of $`I`, the factorial idempotent is $`0` modulo
+  $`\mathfrak{m}` if $`t \in \mathfrak{m}`, and $`1` otherwise.
+* {forward}`Ideal.factorialIdempotent_smul_eq_zero_iff`: on a module killed by a power of $`I`, the
+  factorial idempotent of $`t` kills exactly the elements killed by some power of $`t`.
+* {forward}`Ideal.eventually_pow_pow_mul_sub_one_sub_factorialIdempotent_mem`: if $`p` and
+  $`t^q - t` are topologically nilpotent, the powers $`t^{p^n \cdot (q - 1)}` converge $`I`-adically
+  to the factorial idempotent of $`t`.
+* {forward}`Ideal.eventually_pow_pow_mul_pow_sub_one_sub_factorialIdempotent_mem`,
+  {forward}`Ideal.eventually_pow_pow_mul_pow_sub_one_sub_factorialIdempotent_mem_of_adjoin`:
+  *Skinner and Wiles' exponents.* If every residue field over $`I`, of $`S` when $`S` is commutative
+  or of $`R[t]` for a finite algebra over a complete noetherian ring, has $`p^f` elements with
+  $`f \mid m \ne 0`, then $`t^{p^n \cdot (p^m - 1)}` converges to the factorial idempotent of $`t`.
 
 ## References
 
-* H. Hida, *Iwasawa modules attached to congruences of cusp forms*, Ann. Sci. École Norm. Sup.
+* H. Hida, _Iwasawa modules attached to congruences of cusp forms_, Ann. Sci. École Norm. Sup.
   19 (1986), §1, (1.17a)–(1.17b).
-* C. B. Khare, J. A. Thorne, *Potential automorphy and the Leopoldt conjecture*, Amer. J. Math.
+* C. B. Khare, J. A. Thorne, _Potential automorphy and the Leopoldt conjecture_, Amer. J. Math.
   139 (2017), §2.4, Lemma 2.10 and its proof.
-* F. Calegari, D. Geraghty, *Modularity lifting beyond the Taylor–Wiles method*, Invent. Math.
+* F. Calegari, D. Geraghty, _Modularity lifting beyond the Taylor–Wiles method_, Invent. Math.
   211 (2018), §7.1.
-* C. M. Skinner, A. J. Wiles, *Residually reducible representations and modular forms*, Publ.
-  Math. IHÉS 89 (1999), §3.2, p. 32 (the ordinary projector `lim T₀(p) ^ (p ^ n * (p ^ m - 1))`).
+* C. M. Skinner, A. J. Wiles, _Residually reducible representations and modular forms_, Publ.
+  Math. IHÉS 89 (1999), §3.2, p. 32 (the ordinary projector $`\lim T_0(p)^{p^n \cdot (p^m - 1)}`).
 -/
 
 public section
@@ -110,7 +116,7 @@ section FiniteQuotient
 
 variable {J : Ideal R}
 
-/-- The factorial powers of `t` agree modulo `J • S` from `n = |S ⧸ J • S|` on. -/
+/-- The factorial powers of {lean}`t` agree modulo $`J \cdot S` from $`n = |S / J \cdot S|` on. -/
 private theorem pow_factorial_sub_pow_factorial_mem [Finite (S ⧸ (J • ⊤ : Submodule R S))]
     (t : S) {m n : ℕ} (hm : Nat.card (S ⧸ (J • ⊤ : Submodule R S)) ≤ m) (hmn : m ≤ n) :
     t ^ (n !) - t ^ m ! ∈ J • (⊤ : Submodule R S) := by
@@ -118,7 +124,8 @@ private theorem pow_factorial_sub_pow_factorial_mem [Finite (S ⧸ (J • ⊤ : 
   rw [← mem_map_algebraMap_iff, ← Quotient.eq, map_pow, map_pow]
   exact TauCeti.pow_factorial_eq_pow_factorial_of_card_le _ hm hmn
 
-/-- The factorial power `t ^ m !` is idempotent modulo `J • S` once `|S ⧸ J • S| ≤ m`. -/
+/-- The factorial power $`t^{m!}` is idempotent modulo $`J \cdot S` once $`|S / J \cdot S| \le m`.
+-/
 private theorem pow_factorial_mul_self_sub_mem [Finite (S ⧸ (J • ⊤ : Submodule R S))]
     (t : S) {m : ℕ} (hm : Nat.card (S ⧸ (J • ⊤ : Submodule R S)) ≤ m) :
     t ^ m ! * t ^ (m !) - t ^ m ! ∈ J • (⊤ : Submodule R S) := by
@@ -126,7 +133,8 @@ private theorem pow_factorial_mul_self_sub_mem [Finite (S ⧸ (J • ⊤ : Submo
   rw [← mem_map_algebraMap_iff, ← Quotient.eq, map_mul, map_pow]
   exact TauCeti.isIdempotentElem_pow_factorial_of_card_le _ hm
 
-/-- The factorial power `t ^ m !` of a unit is `1` modulo `J • S` once `|S ⧸ J • S| ≤ m`. -/
+/-- The factorial power $`t^{m!}` of a unit is $`1` modulo $`J \cdot S` once
+$`|S / J \cdot S| \le m`. -/
 private theorem pow_factorial_sub_one_mem_of_isUnit [Finite (S ⧸ (J • ⊤ : Submodule R S))]
     {t : S} (ht : IsUnit t) {m : ℕ} (hm : Nat.card (S ⧸ (J • ⊤ : Submodule R S)) ≤ m) :
     t ^ (m !) - 1 ∈ J • (⊤ : Submodule R S) := by
@@ -140,29 +148,31 @@ end FiniteQuotient
 variable (I : Ideal R)
 
 open Classical in
-/-- The **factorial idempotent** of `t`: an `I`-adic limit of the factorial powers `t ^ n !`,
-that is, an element `e` with `t ^ n ! - e ∈ I ^ k • S` for every `k` and all large `n`, if one
-exists, and `0` otherwise.
+/-- The *factorial idempotent* of {lean}`t`: an {lean}`I`-adic limit of the factorial powers
+$`t^{n!}`, that is, an element $`e` with $`t^{n!} - e \in I^k \cdot S` for every $`k` and all large
+$`n`, if one exists, and $`0` otherwise.
 
-Such a limit exists when `S` is `I`-adically precomplete with finite quotients `S ⧸ I ^ k • S`
-(`Ideal.pow_factorial_sub_factorialIdempotent_mem`); it is unique and idempotent when `S` is
-moreover `I`-adically separated (`Ideal.factorialIdempotent_eq_of_eventually_sub_mem`,
-`Ideal.isIdempotentElem_factorialIdempotent`). -/
+Such a limit exists when {lean}`S` is {lean}`I`-adically precomplete with finite quotients
+$`S / I^k \cdot S` ({forward}`Ideal.pow_factorial_sub_factorialIdempotent_mem`); it is unique and
+idempotent when {lean}`S` is moreover {lean}`I`-adically separated
+({forward}`Ideal.factorialIdempotent_eq_of_eventually_sub_mem`,
+{forward}`Ideal.isIdempotentElem_factorialIdempotent`). -/
 noncomputable def factorialIdempotent (t : S) : S :=
   if h : ∃ e : S, ∀ k, ∀ᶠ n in atTop, t ^ (n !) - e ∈ I ^ k • (⊤ : Submodule R S) then
     h.choose else 0
 
 variable {I}
 
-/-- The factorial idempotent is an `I`-adic limit of the factorial powers whenever one exists. -/
+/-- The factorial idempotent is an {lean}`I`-adic limit of the factorial powers whenever one exists.
+-/
 private theorem eventually_pow_factorial_sub_factorialIdempotent_mem_of_exists {t : S}
     (h : ∃ e : S, ∀ k, ∀ᶠ n in atTop, t ^ (n !) - e ∈ I ^ k • (⊤ : Submodule R S)) (k : ℕ) :
     ∀ᶠ n in atTop, t ^ (n !) - I.factorialIdempotent t ∈ I ^ k • (⊤ : Submodule R S) := by
   simp only [factorialIdempotent, h, ↓reduceDIte]
   exact h.choose_spec k
 
-/-- In an `I`-adically separated algebra, any `I`-adic limit of the factorial powers of `t` is
-the factorial idempotent of `t`. -/
+/-- In an {lean}`I`-adically separated algebra, any {lean}`I`-adic limit of the factorial powers of
+{lean}`t` is the factorial idempotent of {lean}`t`. -/
 theorem factorialIdempotent_eq_of_eventually_sub_mem [IsHausdorff I S] {t e : S}
     (h : ∀ k, ∀ᶠ n in atTop, t ^ (n !) - e ∈ I ^ k • (⊤ : Submodule R S)) :
     I.factorialIdempotent t = e := by
@@ -176,7 +186,8 @@ section Complete
 
 variable [∀ k, Finite (S ⧸ (I ^ k • ⊤ : Submodule R S))]
 
-/-- An `I`-adic limit of the factorial powers with the explicit thresholds `|S ⧸ I ^ k • S|`. -/
+/-- An {lean}`I`-adic limit of the factorial powers with the explicit thresholds
+$`|S / I^k \cdot S|`. -/
 private theorem exists_pow_factorial_sub_mem [IsPrecomplete I S] (t : S) :
     ∃ L : S, ∀ k n, Nat.card (S ⧸ (I ^ k • ⊤ : Submodule R S)) ≤ n →
       t ^ (n !) - L ∈ I ^ k • (⊤ : Submodule R S) := by
@@ -189,9 +200,9 @@ private theorem exists_pow_factorial_sub_mem [IsPrecomplete I S] (t : S) :
   have := add_mem (pow_factorial_sub_pow_factorial_mem t le_rfl hn) (SModEq.sub_mem.mp (hL k))
   rwa [sub_add_sub_cancel] at this
 
-/-- **Factorial convergence with an explicit threshold.** In an `I`-adically precomplete algebra
-with finite quotients `S ⧸ I ^ k • S`, the factorial power `t ^ n !` agrees with the factorial
-idempotent modulo `I ^ k • S` as soon as `|S ⧸ I ^ k • S| ≤ n`. -/
+/-- *Factorial convergence with an explicit threshold.* In an {lean}`I`-adically precomplete algebra
+with finite quotients $`S / I^k \cdot S`, the factorial power $`t^{n!}` agrees with the factorial
+idempotent modulo $`I^k \cdot S` as soon as $`|S / I^k \cdot S| \le n`. -/
 theorem pow_factorial_sub_factorialIdempotent_mem [IsPrecomplete I S] (t : S) {k n : ℕ}
     (hn : Nat.card (S ⧸ (I ^ k • ⊤ : Submodule R S)) ≤ n) :
     t ^ (n !) - I.factorialIdempotent t ∈ I ^ k • (⊤ : Submodule R S) := by
@@ -203,14 +214,15 @@ theorem pow_factorial_sub_factorialIdempotent_mem [IsPrecomplete I S] (t : S) {k
   have := add_mem (sub_mem (hL k n hn) (hL k N (hn.trans he))) hN
   rwa [sub_sub_sub_cancel_right, sub_add_sub_cancel] at this
 
-/-- In an `I`-adically precomplete algebra with finite quotients `S ⧸ I ^ k • S`, the factorial
-powers of `t` converge `I`-adically to the factorial idempotent of `t`. -/
+/-- In an {lean}`I`-adically precomplete algebra with finite quotients $`S / I^k \cdot S`, the
+factorial powers of {lean}`t` converge {lean}`I`-adically to the factorial idempotent of {lean}`t`.
+-/
 theorem eventually_pow_factorial_sub_factorialIdempotent_mem [IsPrecomplete I S] (t : S)
     (k : ℕ) : ∀ᶠ n in atTop, t ^ (n !) - I.factorialIdempotent t ∈ I ^ k • (⊤ : Submodule R S) :=
   eventually_atTop.mpr ⟨_, fun _ ↦ pow_factorial_sub_factorialIdempotent_mem t⟩
 
-/-- The factorial idempotent agrees with `t ^ n !` modulo the extended ideal `I ^ k S`, for
-`n = |S ⧸ I ^ k • S|`. -/
+/-- The factorial idempotent agrees with $`t^{n!}` modulo the extended ideal $`I^k S`, for
+$`n = |S / I^k \cdot S|`. -/
 private theorem factorialIdempotent_sub_pow_factorial_mem_map [IsPrecomplete I S] (t : S)
     (k : ℕ) : I.factorialIdempotent t - t ^ (Nat.card (S ⧸ (I ^ k • ⊤ : Submodule R S)))! ∈
       (I ^ k).map (algebraMap R S) := by
@@ -234,7 +246,7 @@ theorem isIdempotentElem_factorialIdempotent (t : S) :
   rw [← mem_map_algebraMap_iff, hsplit]
   exact sub_mem (add_mem (add_mem (mul_mem_right _ _ hx) (mul_mem_left _ _ hx)) hxx) hx
 
-/-- The factorial idempotent of `t` commutes with every element commuting with `t`. -/
+/-- The factorial idempotent of {lean}`t` commutes with every element commuting with {lean}`t`. -/
 theorem _root_.Commute.factorialIdempotent_right {s t : S} (h : Commute s t) :
     Commute s (I.factorialIdempotent t) := by
   set e := I.factorialIdempotent t
@@ -247,11 +259,11 @@ theorem _root_.Commute.factorialIdempotent_right {s t : S} (h : Commute s t) :
   rw [← mem_map_algebraMap_iff, hsplit, (h.pow_right _).eq, sub_self, add_zero]
   exact sub_mem (mul_mem_left _ _ hx) (mul_mem_right _ _ hx)
 
-/-- The factorial idempotent of `t` commutes with `t`. -/
+/-- The factorial idempotent of {lean}`t` commutes with {lean}`t`. -/
 theorem commute_factorialIdempotent (t : S) : Commute t (I.factorialIdempotent t) :=
   (Commute.refl t).factorialIdempotent_right
 
-/-- The factorial idempotent of a unit is `1`. -/
+/-- The factorial idempotent of a unit is $`1`. -/
 theorem factorialIdempotent_eq_one_of_isUnit {t : S} (ht : IsUnit t) :
     I.factorialIdempotent t = 1 := by
   refine (IsHausdorff.eq_iff_smodEq (I := I)).mpr fun k ↦ SModEq.sub_mem.mpr ?_
@@ -259,8 +271,9 @@ theorem factorialIdempotent_eq_one_of_isUnit {t : S} (ht : IsUnit t) :
     ((mem_map_algebraMap_iff _).mpr (pow_factorial_sub_one_mem_of_isUnit ht le_rfl))
   rwa [sub_add_sub_cancel, mem_map_algebraMap_iff] at this
 
-/-- **The factorial idempotent is multiplicative on commuting elements.** If `s` and `t` commute,
-the factorial idempotent of `s * t` is the product of those of `s` and `t`. -/
+/-- *The factorial idempotent is multiplicative on commuting elements.* If {lean}`s` and {lean}`t`
+commute, the factorial idempotent of $`s \cdot t` is the product of those of {lean}`s` and
+{lean}`t`. -/
 theorem factorialIdempotent_mul {s t : S} (h : Commute s t) :
     I.factorialIdempotent (s * t) = I.factorialIdempotent s * I.factorialIdempotent t := by
   set es := I.factorialIdempotent s
@@ -283,12 +296,12 @@ theorem _root_.IsIdempotentElem.factorialIdempotent_eq [IsHausdorff I S] {t : S}
   factorialIdempotent_eq_of_eventually_sub_mem fun _ ↦
     (eventually_ge_atTop 0).mono fun n _ ↦ by simp [ht.pow_eq (Nat.factorial_ne_zero n)]
 
-/-- The factorial idempotent of `0` is `0`. -/
+/-- The factorial idempotent of $`0` is $`0`. -/
 @[simp]
 theorem factorialIdempotent_zero [IsHausdorff I S] : I.factorialIdempotent (0 : S) = 0 :=
   IsIdempotentElem.zero.factorialIdempotent_eq
 
-/-- The factorial idempotent of `1` is `1`. -/
+/-- The factorial idempotent of $`1` is $`1`. -/
 @[simp]
 theorem factorialIdempotent_one [IsHausdorff I S] : I.factorialIdempotent (1 : S) = 1 :=
   IsIdempotentElem.one.factorialIdempotent_eq
@@ -301,8 +314,8 @@ theorem factorialIdempotent_factorialIdempotent [∀ k, Finite (S ⧸ (I ^ k •
     I.factorialIdempotent (I.factorialIdempotent t) = I.factorialIdempotent t :=
   (isIdempotentElem_factorialIdempotent t).factorialIdempotent_eq
 
-/-- **Topologically nilpotent elements have factorial idempotent `0`.** If for every `k` some
-power of `t` lies in `I ^ k • S`, then the factorial idempotent of `t` is `0`. -/
+/-- *Topologically nilpotent elements have factorial idempotent $`0`.* If for every $`k` some
+power of {lean}`t` lies in $`I^k \cdot S`, then the factorial idempotent of {lean}`t` is $`0`. -/
 theorem factorialIdempotent_eq_zero_of_forall_exists_pow_mem [IsHausdorff I S] {t : S}
     (h : ∀ k, ∃ n, t ^ n ∈ I ^ k • (⊤ : Submodule R S)) : I.factorialIdempotent t = 0 := by
   refine factorialIdempotent_eq_of_eventually_sub_mem fun k ↦ ?_
@@ -312,15 +325,15 @@ theorem factorialIdempotent_eq_zero_of_forall_exists_pow_mem [IsHausdorff I S] {
     ← mem_map_algebraMap_iff]
   exact mul_mem_left _ _ ((mem_map_algebraMap_iff _).mpr hn)
 
-/-- The factorial idempotent of a nilpotent element is `0`. -/
+/-- The factorial idempotent of a nilpotent element is $`0`. -/
 theorem factorialIdempotent_eq_zero_of_isNilpotent [IsHausdorff I S] {t : S}
     (ht : IsNilpotent t) : I.factorialIdempotent t = 0 := by
   obtain ⟨n, hn⟩ := ht
   exact factorialIdempotent_eq_zero_of_forall_exists_pow_mem fun _ ↦ ⟨n, by simp [hn]⟩
 
-/-- **Naturality of the factorial idempotent.** An algebra homomorphism out of an `I`-adically
-precomplete algebra with finite quotients `S ⧸ I ^ k • S`, into an `I`-adically separated
-algebra, carries the factorial idempotent of `t` to that of its image. -/
+/-- *Naturality of the factorial idempotent.* An algebra homomorphism out of an {lean}`I`-adically
+precomplete algebra with finite quotients $`S / I^k \cdot S`, into an {lean}`I`-adically separated
+algebra, carries the factorial idempotent of {lean}`t` to that of its image. -/
 @[simp]
 theorem _root_.AlgHom.map_factorialIdempotent {S' : Type*} [Ring S'] [Algebra R S']
     [∀ k, Finite (S ⧸ (I ^ k • ⊤ : Submodule R S))] [IsPrecomplete I S] [IsHausdorff I S']
@@ -330,8 +343,9 @@ theorem _root_.AlgHom.map_factorialIdempotent {S' : Type*} [Ring S'] [Algebra R 
   have := Submodule.smul_top_le_comap_smul_top (I ^ k) f.toLinearMap hn
   rwa [Submodule.mem_comap, AlgHom.toLinearMap_apply, map_sub, map_pow] at this
 
-/-- Over an `I`-adically complete noetherian ring with finite `R ⧸ I`, the subalgebra `R[t]` of a
-finite algebra `S` is again finite, and both `S` and `R[t]` are `I`-adically complete. -/
+/-- Over an {lean}`I`-adically complete noetherian ring with finite $`R / I`, the subalgebra $`R[t]`
+of a finite algebra {lean}`S` is again finite, and both {lean}`S` and $`R[t]` are {lean}`I`-adically
+complete. -/
 private theorem finite_adjoin_isAdicComplete [IsNoetherianRing R] [IsAdicComplete I R]
     [Finite (R ⧸ I)] [Module.Finite R S] (t : S) :
     (∀ k, Finite (R ⧸ I ^ k)) ∧ Module.Finite R (Algebra.adjoin R {t}) ∧ IsAdicComplete I S ∧
@@ -341,9 +355,9 @@ private theorem finite_adjoin_isAdicComplete [IsNoetherianRing R] [IsAdicComplet
     Module.Finite.of_injective (Algebra.adjoin R {t}).val.toLinearMap Subtype.val_injective
   exact ⟨‹_›, ‹_›, IsAdicComplete.of_finite I S, IsAdicComplete.of_finite I _⟩
 
-/-- **The factorial idempotent lies in `R[t]`.** For a finite algebra over an `I`-adically
-complete noetherian ring with finite quotient `R ⧸ I`, the factorial idempotent of `t` lies in the
-subalgebra generated by `t`. -/
+/-- *The factorial idempotent lies in $`R[t]`.* For a finite algebra over an {lean}`I`-adically
+complete noetherian ring with finite quotient $`R / I`, the factorial idempotent of {lean}`t` lies
+in the subalgebra generated by {lean}`t`. -/
 theorem factorialIdempotent_mem_adjoin [IsNoetherianRing R] [IsAdicComplete I R]
     [Finite (R ⧸ I)] [Module.Finite R S] (t : S) :
     I.factorialIdempotent t ∈ Algebra.adjoin R {t} := by
@@ -356,13 +370,15 @@ theorem factorialIdempotent_mem_adjoin [IsNoetherianRing R] [IsAdicComplete I R]
   rw [← h]
   exact (I.factorialIdempotent (S := B) _).property
 
-/-- **The factorial idempotent modulo a prime ideal.** Let `S` be commutative, `I`-adically
-precomplete with finite quotients `S ⧸ I ^ k • S`, and let `𝔪` be a prime ideal of `S`
-containing the extension of `I`. Modulo `𝔪`, the factorial idempotent of `t` is `0` if `t ∈ 𝔪`
-and `1` otherwise.
+/-- *The factorial idempotent modulo a prime ideal.* Let {lean}`S` be commutative,
+{lean}`I`-adically precomplete with finite quotients $`S / I^k \cdot S`, and let {lean}`𝔪` be a
+prime ideal of {lean}`S` containing the extension of {lean}`I`. Modulo {lean}`𝔪`, the factorial
+idempotent of {lean}`t` is $`0` if $`t \in \mathfrak{m}` and $`1` otherwise.
 
-For a finite algebra over a local ring, every maximal ideal contains the extension of the
-maximal ideal (`TauCeti.IsLocalRing.map_maximalIdeal_le_of_isMaximal`). -/
+For a finite algebra over a local ring, every maximal ideal contains the extension of the maximal
+ideal
+({name (scope := "TauCeti.RingTheory.LocalRing.Etale")}`TauCeti.IsLocalRing.map_maximalIdeal_le_of_isMaximal`).
+-/
 theorem Quotient.mk_factorialIdempotent {S : Type*} [CommRing S] [Algebra R S]
     [∀ k, Finite (S ⧸ (I ^ k • ⊤ : Submodule R S))] [IsPrecomplete I S] (𝔪 : Ideal S)
     [𝔪.IsPrime] (hI : I.map (algebraMap R S) ≤ 𝔪) (t : S) [Decidable (t ∈ 𝔪)] :
@@ -389,7 +405,7 @@ section Commutative
 variable {S : Type*} [CommRing S] [Algebra R S] [∀ k, Finite (S ⧸ (I ^ k • ⊤ : Submodule R S))]
   [IsAdicComplete I S]
 
-/-- **The factorial idempotent of a product** of finitely many elements of a commutative algebra
+/-- *The factorial idempotent of a product* of finitely many elements of a commutative algebra
 is the product of their factorial idempotents. -/
 theorem factorialIdempotent_prod {ι : Type*} (s : Finset ι) (t : ι → S) :
     I.factorialIdempotent (∏ i ∈ s, t i) = ∏ i ∈ s, I.factorialIdempotent (t i) := by
@@ -399,9 +415,10 @@ theorem factorialIdempotent_prod {ι : Type*} (s : Finset ι) (t : ι → S) :
   | insert a s ha ih =>
     rw [Finset.prod_insert ha, Finset.prod_insert ha, factorialIdempotent_mul (Commute.all _ _), ih]
 
-/-- **The factorial idempotent only sees `t` modulo the radical of `I S`.** In a commutative
-algebra, elements congruent modulo the radical of the extension of `I` have the same factorial
-idempotent. In particular the factorial idempotent of `t` depends only on `t` modulo `I S`. -/
+/-- *The factorial idempotent only sees {lean}`t` modulo the radical of $`I S`.* In a commutative
+algebra, elements congruent modulo the radical of the extension of {lean}`I` have the same factorial
+idempotent. In particular the factorial idempotent of {lean}`t` depends only on {lean}`t` modulo
+$`I S`. -/
 theorem factorialIdempotent_eq_of_sub_mem_radical {t t' : S}
     (h : t - t' ∈ (I.map (algebraMap R S)).radical) :
     I.factorialIdempotent t = I.factorialIdempotent t' := by
@@ -421,14 +438,14 @@ end Commutative
 
 section PowPowMulSubOne
 
-/-! ### The exponents `p ^ n * (q - 1)` -/
+/-! ### The exponents $`p^n \cdot (q - 1)` -/
 
 variable [IsPrecomplete I S] [∀ k, Finite (S ⧸ (I ^ k • ⊤ : Submodule R S))]
 
-/-- **The exponents `p ^ n * (q - 1)` reach the factorial idempotent.** In an `I`-adically
-precomplete algebra with finite quotients `S ⧸ I ^ k • S`, let `p ≠ 0` and `q > 1` be natural
-numbers such that `p` and `t ^ q - t` are topologically nilpotent. Then the powers
-`t ^ (p ^ n * (q - 1))` converge `I`-adically to the factorial idempotent of `t`. -/
+/-- *The exponents $`p^n \cdot (q - 1)` reach the factorial idempotent.* In an {lean}`I`-adically
+precomplete algebra with finite quotients $`S / I^k \cdot S`, let $`p \ne 0` and $`q > 1` be natural
+numbers such that {lean}`p` and $`t^q - t` are topologically nilpotent. Then the powers
+$`t^{p^n \cdot (q - 1)}` converge {lean}`I`-adically to the factorial idempotent of {lean}`t`. -/
 theorem eventually_pow_pow_mul_sub_one_sub_factorialIdempotent_mem {p q : ℕ} (hp : p ≠ 0)
     (hq : 1 < q) {t : S} (hpI : ∀ k, ∃ j, (p : S) ^ j ∈ I ^ k • (⊤ : Submodule R S))
     (htI : ∀ k, ∃ j, (t ^ q - t) ^ j ∈ I ^ k • (⊤ : Submodule R S)) (k : ℕ) :
@@ -457,15 +474,15 @@ section ResidueField
 
 variable {S : Type*} [CommRing S] [Algebra R S]
 
-/-- **Skinner and Wiles' exponents give the factorial idempotent.** Let `S` be a commutative
-`I`-adically precomplete algebra with finite quotients `S ⧸ I ^ k • S`, and `m ≠ 0`. Suppose
-every maximal ideal of `S` over `I` has residue field with `p ^ f` elements for some `f ∣ m`; for
-a prime `p` this says that every such residue field is a subfield of `𝔽_{p ^ m}`. Then for every
-`t : S` the powers `t ^ (p ^ n * (p ^ m - 1))` converge `I`-adically to the factorial idempotent
-of `t`.
+/-- *Skinner and Wiles' exponents give the factorial idempotent.* Let {lean}`S` be a commutative
+{lean}`I`-adically precomplete algebra with finite quotients $`S / I^k \cdot S`, and $`m \ne 0`.
+Suppose every maximal ideal of {lean}`S` over {lean}`I` has residue field with $`p^f` elements for
+some $`f \mid m`; for a prime {lean}`p` this says that every such residue field is a subfield of
+$`\mathbb{F}_{p^m}`. Then for every $`t : S` the powers $`t^{p^n \cdot (p^m - 1)}` converge
+{lean}`I`-adically to the factorial idempotent of {lean}`t`.
 
-The hypothesis `m ≠ 0` cannot be dropped: for `m = 0` every exponent is `0`, and the powers of a
-nilpotent element are then constantly `1`, while its factorial idempotent is `0`. -/
+The hypothesis $`m \ne 0` cannot be dropped: for $`m = 0` every exponent is $`0`, and the powers of
+a nilpotent element are then constantly $`1`, while its factorial idempotent is $`0`. -/
 theorem eventually_pow_pow_mul_pow_sub_one_sub_factorialIdempotent_mem
     [∀ k, Finite (S ⧸ (I ^ k • ⊤ : Submodule R S))] [IsPrecomplete I S] {p m : ℕ} (hm : m ≠ 0)
     (hres : ∀ 𝔪 : Ideal S, 𝔪.IsMaximal → I.map (algebraMap R S) ≤ 𝔪 →
@@ -497,17 +514,17 @@ theorem eventually_pow_pow_mul_pow_sub_one_sub_factorialIdempotent_mem
 
 end ResidueField
 
-/-- **Skinner and Wiles' exponents give the factorial idempotent, for residue fields of `R[t]`.**
-Let `S` be a finite algebra, possibly noncommutative, over an `I`-adically complete noetherian
-ring `R` with finite quotient `R ⧸ I`, and let `t : S` and `m ≠ 0`. Suppose every maximal ideal of
-the commutative subalgebra `R[t]` over `I` has residue field with `p ^ f` elements for some
-`f ∣ m`. Then the powers `t ^ (p ^ n * (p ^ m - 1))` converge `I`-adically to the factorial
-idempotent of `t`.
+/-- *Skinner and Wiles' exponents give the factorial idempotent, for residue fields of $`R[t]`.* Let
+{lean}`S` be a finite algebra, possibly noncommutative, over an {lean}`I`-adically complete
+noetherian ring {lean}`R` with finite quotient $`R / I`, and let $`t : S` and $`m \ne 0`. Suppose
+every maximal ideal of the commutative subalgebra $`R[t]` over {lean}`I` has residue field with
+$`p^f` elements for some $`f \mid m`. Then the powers $`t^{p^n \cdot (p^m - 1)}` converge
+{lean}`I`-adically to the factorial idempotent of {lean}`t`.
 
-For a complete discrete valuation ring `R` with residue characteristic `p` this says that
-Skinner and Wiles' ordinary projector `lim t ^ (p ^ n * (p ^ m - 1))` is the factorial
-idempotent of `t`, for any `m ≥ 1` divisible by the degrees over `𝔽_p` of the residue fields of
-`R[t]`. -/
+For a complete discrete valuation ring {lean}`R` with residue characteristic {lean}`p` this says
+that Skinner and Wiles' ordinary projector $`\lim t^{p^n \cdot (p^m - 1)}` is the factorial
+idempotent of {lean}`t`, for any $`m \ge 1` divisible by the degrees over $`\mathbb{F}_p` of the
+residue fields of $`R[t]`. -/
 theorem eventually_pow_pow_mul_pow_sub_one_sub_factorialIdempotent_mem_of_adjoin
     [IsNoetherianRing R] [IsAdicComplete I R] [Finite (R ⧸ I)] [Module.Finite R S] {p m : ℕ}
     (hm : m ≠ 0) (t : S)
@@ -535,8 +552,8 @@ section Module
 variable {M : Type*} [AddCommGroup M] [Module R M] [Module S M] [IsScalarTower R S M]
   [∀ k, Finite (S ⧸ (I ^ k • ⊤ : Submodule R S))] [IsPrecomplete I S]
 
-/-- **The factorial idempotent on a module of finite level.** On a module `M` killed by `I ^ k`,
-the factorial idempotent of `t` kills `m` exactly when some power of `t` does. -/
+/-- *The factorial idempotent on a module of finite level.* On a module {lean}`M` killed by $`I^k`,
+the factorial idempotent of {lean}`t` kills {lean}`m` exactly when some power of {lean}`t` does. -/
 theorem factorialIdempotent_smul_eq_zero_iff {k : ℕ}
     (hM : Module.IsTorsionBySet R M (I ^ k : Ideal R)) {t : S} {m : M} :
     I.factorialIdempotent t • m = 0 ↔ ∃ n, t ^ n • m = 0 := by

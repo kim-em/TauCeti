@@ -7,13 +7,15 @@ module
 
 public import Mathlib.RingTheory.AdicCompletion.Algebra
 
+set_option doc.verso true
+
 /-!
 # Recovering ideal powers from successive layers
 
-Let `Jₙ` be a filtration of an `R`-module `M` with `Jₙ = Iⁿ M + Jₙ₊₁`. If the
-images of `Jₙ` in the quotients `M / Iⁿ M` jointly detect zero in the `I`-adic
-completion, then `Jₙ = Iⁿ M` for every `n`. The proof represents an element of
-`Jₙ` by successively deeper remainders that retain its residue modulo `Iⁿ M`.
+Let $`J_n` be a filtration of an $`R`-module $`M` with $`J_n = I^n M + J_{n+1}`. If the
+images of $`J_n` in the quotients $`M / I^n M` jointly detect zero in the $`I`-adic
+completion, then $`J_n = I^n M` for every $`n`. The proof represents an element of
+$`J_n` by successively deeper remainders that retain its residue modulo $`I^n M`.
 They form an adic Cauchy sequence whose limit lies in every lifted filtration term.
 
 For a contraction of an exceptional curve, the ideals of functions vanishing on
@@ -22,10 +24,12 @@ with powers of the maximal ideal at the contracted point.
 
 ## References
 
-* The completed-ring argument in Stacks Project, [Lemma 54.16.4](https://stacks.math.columbia.edu/tag/0C2L).
+* The completed-ring argument in Stacks Project, [Lemma
+  54.16.4](https://stacks.math.columbia.edu/tag/0C2L).
 * Adapted from [QPainleve](https://github.com/q-painleve-lean/QPainleve) (Apache-2.0),
-  `QPainleve/RingTheory/AdicCompletion/IdealFiltration.lean` and its application in
-  `QPainleve/AlgebraicGeometry/IntersectionNumber/ExceptionalCurve/LocalFiltration.lean`.
+  [QPainleve/RingTheory/AdicCompletion/IdealFiltration.lean](https://github.com/q-painleve-lean/QPainleve/blob/HEAD/QPainleve/RingTheory/AdicCompletion/IdealFiltration.lean)
+  and its application in
+  [QPainleve/AlgebraicGeometry/IntersectionNumber/ExceptionalCurve/LocalFiltration.lean](https://github.com/q-painleve-lean/QPainleve/blob/HEAD/QPainleve/AlgebraicGeometry/IntersectionNumber/ExceptionalCurve/LocalFiltration.lean).
 -/
 
 public section
@@ -34,8 +38,9 @@ open AdicCompletion
 
 variable {R : Type*} [CommRing R] {M : Type*} [AddCommGroup M] [Module R M]
 
-/-- Suppose `Jₙ = Iⁿ M + Jₙ₊₁`, and the only element of the `I`-adic completion whose
-`n`th coordinate lies in `Jₙ / Iⁿ M` for every `n` is zero. Then `Jₙ = Iⁿ M` for every `n`. -/
+/-- Suppose $`J_n = I^n M + J_{n+1}`, and the only element of the {lean}`I`-adic completion whose
+{lean}`n`th coordinate lies in $`J_n / I^n M` for every {lean}`n` is zero. Then $`J_n = I^n M` for
+every {lean}`n`. -/
 theorem Submodule.eq_pow_smul_top_of_sup_succ_of_adicCompletion (I : Ideal R)
     (J : ℕ → Submodule R M) (hstep : ∀ n, I ^ n • ⊤ ⊔ J (n + 1) = J n)
     (hsep : ∀ a : AdicCompletion I M,
@@ -83,8 +88,8 @@ theorem Submodule.eq_pow_smul_top_of_sup_succ_of_adicCompletion (I : Ideal R)
     exact h
   exact sub_add_cancel x (r n).val ▸ add_mem (hr n) hn
 
-/-- An ideal filtration with `Jₙ = Iⁿ + Jₙ₊₁` agrees with the powers of `I` if an
-element of the `I`-adic completion whose residue lies in `Jₙ / Iⁿ` at every level
+/-- An ideal filtration with $`J_n = I^n + J_{n+1}` agrees with the powers of {lean}`I` if an
+element of the {lean}`I`-adic completion whose residue lies in $`J_n / I^n` at every level
 is zero. -/
 theorem Ideal.eq_pow_of_sup_succ_of_adicCompletion (I : Ideal R) (J : ℕ → Ideal R)
     (hstep : ∀ n, I ^ n ⊔ J (n + 1) = J n)

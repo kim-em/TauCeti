@@ -15,61 +15,77 @@ import Mathlib.FieldTheory.Minpoly.Field
 import Mathlib.FieldTheory.SeparableDegree
 import Mathlib.GroupTheory.QuotientGroup.UnitsModPow
 import TauCeti.RingTheory.NormTrace.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The field factors of `K[X] ⧸ (f)` and its square classes
+# The field factors of $`K[X] / (f)` and its square classes
 
-For `f` a nonzero squarefree polynomial over a field `K`, the Chinese Remainder Theorem identifies
-`K[X] ⧸ (f)` with the product of the fields `K[X] ⧸ (p)` over the distinct monic irreducible
-factors `p` of `f` (`Polynomial.Factors f`). This file records that decomposition, the
-projections onto the factors, and the induced decomposition of the group of `n`-th power classes
-of units — the group underlying the `2`-Selmer group of an étale algebra.
+For $`f` a nonzero squarefree polynomial over a field $`K`, the Chinese Remainder Theorem identifies
+$`K[X] / (f)` with the product of the fields $`K[X] / (p)` over the distinct monic irreducible
+factors $`p` of $`f` ($`\operatorname{Factors}(f)`). This file records that decomposition, the
+projections onto the factors, and the induced decomposition of the group of $`n`-th power classes
+of units — the group underlying the $`2`-Selmer group of an étale algebra.
 
-Throughout, the group of `n`-th power classes of units of a commutative monoid `α` is spelled
-as the quotient `αˣ ⧸ (powMonoidHom n).range`, matching
-`Mathlib.RingTheory.DedekindDomain.SelmerGroup` and Mathlib's abbreviation `Units.ModPow`; the
-transport of that quotient along an equivalence is in
-`TauCeti.GroupTheory.QuotientGroup.PowMonoidHom`, and its compatibility with products is Mathlib's
-`Units.ModPow.piEquiv`.
+Throughout, the group of $`n`-th power classes of units of a commutative monoid $`\alpha` is spelled
+as the quotient $`\alpha^\times` by the range of {name}`powMonoidHom` at $`n`, matching
+{module -checked}`Mathlib.RingTheory.DedekindDomain.SelmerGroup` and Mathlib's abbreviation
+{name}`Units.ModPow`; the transport of that quotient along an equivalence is in
+{module}`TauCeti.GroupTheory.QuotientGroup.PowMonoidHom`, and its compatibility with products is
+Mathlib's {name}`Units.ModPow.piEquiv`.
 
 ## Main definitions
 
-* `AdjoinRoot.equivPiFactors`: `K[X] ⧸ (f) ≃ₐ[K] Π p, K[X] ⧸ (p)`.
-* `AdjoinRoot.projFactor`: the projection onto the factor `K[X] ⧸ (p)`, as a `K`-algebra map.
-* `AdjoinRoot.modPowEquivPiFactors`: the `n`-th power classes of units of `K[X] ⧸ (f)` are the
-  product of those of its field factors.
+* {forward}`AdjoinRoot.equivPiFactors`: the $`K`-algebra isomorphism
+  $`K[X] / (f) \simeq_{K} \prod_p K[X] / (p)`.
+* {forward}`AdjoinRoot.projFactor`: the projection onto the factor $`K[X] / (p)`, as a $`K`-algebra
+  map.
+* {forward}`AdjoinRoot.modPowEquivPiFactors`: the $`n`-th power classes of units of $`K[X] / (f)`
+  are the product of those of its field factors.
 
 ## Main results
 
-* `AdjoinRoot.isSeparable_of_separable`: each field factor is a separable extension of `K` when
-  `f` is separable — the hypothesis `IsIntegralClosure.isDedekindDomain` needs.
-* `AdjoinRoot.norm_eq_prod_norm_projFactor`: the norm of `K[X] ⧸ (f)` over `K` is the product of
-  the norms of the field factors.
-* `AdjoinRoot.modPow_mk_eq_one_iff_forall_factors`: a class of units is trivial exactly when all
-  its components at the field factors are.
+* {forward}`AdjoinRoot.isSeparable_of_separable`: each field factor is a separable extension of $`K`
+  when $`f` is separable — the hypothesis
+  {name (scope := "Mathlib.RingTheory.DedekindDomain.IntegralClosure")}`IsIntegralClosure.isDedekindDomain`
+  needs.
+* {forward}`AdjoinRoot.norm_eq_prod_norm_projFactor`: the norm of $`K[X] / (f)` over $`K` is the
+  product of the norms of the field factors.
+* {forward}`AdjoinRoot.modPow_mk_eq_one_iff_forall_factors`: a class of units is trivial exactly
+  when all its components at the field factors are.
 
 ## Motivation
 
-The `2`-descent map of the weak Mordell–Weil theorem lands in the square classes of `K[X] ⧸ (f)`
-for `f` the Weierstrass cubic, and is controlled one field factor at a time;
-`modPowEquivPiFactors` and `modPow_mk_eq_one_iff_forall_factors` are what let a statement about the
-classes be checked componentwise. Nothing here mentions a curve.
+The $`2`-descent map of the weak Mordell–Weil theorem lands in the square classes of $`K[X] / (f)`
+for $`f` the Weierstrass cubic, and is controlled one field factor at a time;
+{forward (full := AdjoinRoot.modPowEquivPiFactors)}`modPowEquivPiFactors` and
+{forward (full := AdjoinRoot.modPow_mk_eq_one_iff_forall_factors)}`modPow_mk_eq_one_iff_forall_factors`
+are what let a statement about the classes be checked componentwise. Nothing here mentions a curve.
 
 ## Provenance
 
-Adapted, with the author's proofs, from Michael Stoll's `EllipticCurves` project
-(`github.com/MichaelStollBayreuth/EllipticCurves`, Apache-2.0, at commit `66889eada51a`),
-`EllipticCurves/Mathlib/Basic.lean`, section `EtaleDecomposition`. The source abbreviates the
-group of `n`-th power classes as `Units.modPow`; here it is the quotient directly. The source is
-written against Lean `v4.32.0`; this is a forward port. `norm_eq_prod_norm_projFactor` is the
-source's lemma of that name at its later revision `3bfe124`.
+Adapted, with the author's proofs, from Michael Stoll's EllipticCurves project
+([github.com/MichaelStollBayreuth/EllipticCurves][EllipticCurves], Apache-2.0, at commit
+[66889eada51a][EllipticCurves-66889ea]),
+[EllipticCurves/Mathlib/Basic.lean](https://github.com/MichaelStollBayreuth/EllipticCurves/blob/66889eada51a/EllipticCurves/Mathlib/Basic.lean),
+section EtaleDecomposition. The source abbreviates the group of $`n`-th power classes as
+[Units.modPow][EllipticCurves-122]; here it is the quotient directly. The source is written
+against Lean v4.32.0; this is a forward port.
+{forward (full := AdjoinRoot.norm_eq_prod_norm_projFactor)}`norm_eq_prod_norm_projFactor` is the
+source's lemma of that name at its later revision [3bfe124][EllipticCurves-3bfe124].
+
+[EllipticCurves]: https://github.com/MichaelStollBayreuth/EllipticCurves
+[EllipticCurves-66889ea]: https://github.com/MichaelStollBayreuth/EllipticCurves/tree/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e
+[EllipticCurves-122]: https://github.com/MichaelStollBayreuth/EllipticCurves/blob/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e/EllipticCurves/Mathlib/Basic.lean#L122
+[EllipticCurves-3bfe124]: https://github.com/MichaelStollBayreuth/EllipticCurves/tree/3bfe12446d7b2f5ac5c4ca138c932620fe24331c
 -/
 
 public section
 
 open Polynomial
 
-/-! ### The field factors of `K[X] ⧸ (f)` -/
+/-! ### The field factors of $`K[X] / (f)` -/
 
 namespace AdjoinRoot
 
@@ -84,8 +100,10 @@ lemma minpoly_root_factor (p : f.Factors) : minpoly K (root (p : K[X])) = (p : K
   simpa using AdjoinRoot.minpoly_powerBasis_gen_of_monic p.monic
 
 open IntermediateField in
-/-- If `f` is separable, then each field factor of `K[X] ⧸ (f)` is a separable extension of `K`.
-This is what `IsIntegralClosure.isDedekindDomain` needs. -/
+/-- If {lean}`f` is separable, then each field factor of $`K[X] / (f)` is a separable extension of
+{lean}`K`. This is what
+{name (scope := "Mathlib.RingTheory.DedekindDomain.IntegralClosure")}`IsIntegralClosure.isDedekindDomain`
+needs. -/
 lemma isSeparable_of_separable (hf : f.Separable) (p : f.Factors) :
     Algebra.IsSeparable K (AdjoinRoot (p : K[X])) := by
   have hsep : IsSeparable K (root (p : K[X])) := by
@@ -97,9 +115,9 @@ lemma isSeparable_of_separable (hf : f.Separable) (p : f.Factors) :
   rw [htop] at h
   exact (isSeparable_top (F := K) (E := AdjoinRoot (p : K[X]))).mp h
 
-/-- **Chinese Remainder Theorem** for `AdjoinRoot`: for `f` nonzero and squarefree,
-`K[X] ⧸ (f)` is the product of the fields `K[X] ⧸ (p)` over the monic irreducible factors `p`
-of `f`. -/
+/-- *Chinese Remainder Theorem* for {name}`AdjoinRoot`: for {lean}`f` nonzero and squarefree,
+$`K[X] / (f)` is the product of the fields $`K[X] / (p)` over the monic irreducible factors $`p`
+of {lean}`f`. -/
 noncomputable def equivPiFactors (hf : f ≠ 0) (hsq : Squarefree f) :
     AdjoinRoot f ≃ₐ[K] ((p : f.Factors) → AdjoinRoot (p : K[X])) :=
   letI : Fintype f.Factors := @Fintype.ofFinite _ (Factors.finite hf)
@@ -112,7 +130,8 @@ lemma equivPiFactors_mk (hf : f ≠ 0) (hsq : Squarefree f) (q : K[X]) (p : f.Fa
   exact equivPiOfPairwiseCoprime_mk (fun _ _ h ↦ Factors.isCoprime h)
     (Factors.associated_prod hsq).symm q p
 
-/-- The projection of `K[X] ⧸ (f)` onto the field factor `K[X] ⧸ (p)`, as a `K`-algebra map. -/
+/-- The projection of $`K[X] / (f)` onto the field factor $`K[X] / (p)`, as a {lean}`K`-algebra map.
+-/
 noncomputable def projFactor (hf : f ≠ 0) (hsq : Squarefree f) (p : f.Factors) :
     AdjoinRoot f →ₐ[K] AdjoinRoot (p : K[X]) :=
   (Pi.evalAlgHom K _ p).comp (equivPiFactors hf hsq).toAlgHom
@@ -122,7 +141,7 @@ lemma projFactor_mk (hf : f ≠ 0) (hsq : Squarefree f) (q : K[X]) (p : f.Factor
     projFactor hf hsq p (mk f q) = mk (p : K[X]) q :=
   equivPiFactors_mk hf hsq q p
 
-/-- The norm of an element of `K[X] ⧸ (f)` is the product of the norms of its components in the
+/-- The norm of an element of $`K[X] / (f)` is the product of the norms of its components in the
 field factors. -/
 theorem norm_eq_prod_norm_projFactor [Fintype f.Factors] (hf : f ≠ 0) (hsq : Squarefree f)
     (a : AdjoinRoot f) :
@@ -130,9 +149,9 @@ theorem norm_eq_prod_norm_projFactor [Fintype f.Factors] (hf : f ≠ 0) (hsq : S
   rw [← Algebra.norm_eq_of_algEquiv (equivPiFactors hf hsq) a, TauCeti.Algebra.norm_pi]
   rfl
 
-/-! ### Square classes, and `n`-th power classes, of the factors -/
+/-! ### Square classes, and $`n`-th power classes, of the factors -/
 
-/-- The `n`-th power classes of units of `K[X] ⧸ (f)` are the product of those of its
+/-- The {lean}`n`-th power classes of units of $`K[X] / (f)` are the product of those of its
 field factors. -/
 noncomputable def modPowEquivPiFactors (hf : f ≠ 0) (hsq : Squarefree f) (n : ℕ) :
     (AdjoinRoot f)ˣ ⧸ (powMonoidHom n : (AdjoinRoot f)ˣ →* _).range ≃*
@@ -141,7 +160,8 @@ noncomputable def modPowEquivPiFactors (hf : f ≠ 0) (hsq : Squarefree f) (n : 
   (QuotientGroup.congrRangePowMonoidHom (Units.mapEquiv (equivPiFactors hf hsq).toMulEquiv) n).trans
     (Units.ModPow.piEquiv (fun p : f.Factors ↦ AdjoinRoot (p : K[X])) n)
 
-/-- On the class of a unit, `modPowEquivPiFactors` is componentwise projection to the factors. -/
+/-- On the class of a unit, {name}`modPowEquivPiFactors` is componentwise projection to the factors.
+-/
 @[simp]
 lemma modPowEquivPiFactors_mk (hf : f ≠ 0) (hsq : Squarefree f) (n : ℕ)
     (u : (AdjoinRoot f)ˣ) (p : f.Factors) :
@@ -151,8 +171,8 @@ lemma modPowEquivPiFactors_mk (hf : f ≠ 0) (hsq : Squarefree f) (n : ℕ)
     Units.ModPow.piEquiv_mk]
   exact congrArg QuotientGroup.mk (Units.ext rfl)
 
-/-- On the class of a unit, `modPowEquivPiFactors` is componentwise projection to the factors
-(`IsUnit.unit` version of `modPowEquivPiFactors_mk`). -/
+/-- On the class of a unit, {name}`modPowEquivPiFactors` is componentwise projection to the factors
+({name}`IsUnit.unit` version of {name}`modPowEquivPiFactors_mk`). -/
 lemma modPowEquivPiFactors_unit (hf : f ≠ 0) (hsq : Squarefree f) (n : ℕ) {a : AdjoinRoot f}
     (ha : IsUnit a) (p : f.Factors) :
     modPowEquivPiFactors hf hsq n (QuotientGroup.mk ha.unit) p =
@@ -160,7 +180,7 @@ lemma modPowEquivPiFactors_unit (hf : f ≠ 0) (hsq : Squarefree f) (n : ℕ) {a
   rw [modPowEquivPiFactors_mk]
   exact congrArg QuotientGroup.mk (Units.ext rfl)
 
-/-- The class of a unit of `K[X] ⧸ (f)` is trivial exactly when its components at all field
+/-- The class of a unit of $`K[X] / (f)` is trivial exactly when its components at all field
 factors are trivial. -/
 lemma modPow_mk_eq_one_iff_forall_factors (hf : f ≠ 0) (hsq : Squarefree f) (n : ℕ)
     (u : (AdjoinRoot f)ˣ) :

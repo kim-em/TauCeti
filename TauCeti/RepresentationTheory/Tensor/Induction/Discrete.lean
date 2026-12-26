@@ -10,27 +10,30 @@ import TauCeti.Algebra.Algebra.ULift
 import TauCeti.RingTheory.PiTensorProduct.Surjective
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.SmoothDiscrete.Basic
 public import TauCeti.Topology.Algebra.Group.WreathProduct.Monomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor induction of discrete continuous representations
 
-For an open finite-index subgroup `U ≤ G`, tensor induction of a discrete continuous
-`U`-module is again a discrete continuous `G`-module. The tensor power is given the discrete
+For an open finite-index subgroup $`U \le G`, tensor induction of a discrete continuous
+$`U`-module is again a discrete continuous $`G`-module. The tensor power is given the discrete
 topology, not a topology inferred from an algebraic tensor product. Continuity follows because
 a pure tensor involves finitely many continuous coordinate actions; sums of pure tensors then
 exhaust the tensor power.
 
-`TauCeti.DiscreteRep.tensorInductionFunctor` is the continuous-coefficient version of
-`Subgroup.tensorInductionFunctor`. Composing it with `TauCeti.toSmoothDiscrete` supplies
-coefficients for Mathlib's continuous cohomology. In particular this makes the tensor induction
-used in the general Evens norm available on discrete coefficients, rather than only in `Rep`.
-The scalar ring is discrete; this includes both `ℤ` and `ZMod 2`. No compactness of `G` is needed:
-openness and finite index are separate hypotheses.
+{forward}`TauCeti.DiscreteRep.tensorInductionFunctor` is the continuous-coefficient version of
+{name}`Subgroup.tensorInductionFunctor`. Composing it with {name}`TauCeti.toSmoothDiscrete` supplies
+coefficients for Mathlib's continuous cohomology. In particular this makes the tensor induction used
+in the general Evens norm available on discrete coefficients, rather than only in {name}`Rep`. The
+scalar ring is discrete; this includes both $`\mathbb{Z}` and {lean}`ZMod 2`. No compactness of $`G`
+is needed: openness and finite index are separate hypotheses.
 
 ## References
 
 * L. Evens, "A generalization of the transfer map in the cohomology of groups",
-  *Transactions of the American Mathematical Society* 108 (1963), §§2–5.
+  _Transactions of the American Mathematical Society_ 108 (1963), §§2–5.
 -/
 
 public section
@@ -77,7 +80,7 @@ variable {R : Type u} {G : Type v} {M : Type w}
   [AddCommMonoid M] [Module R M] [TopologicalSpace M] [DiscreteTopology M]
 
 /-- The tensor-induced representation of an open finite-index subgroup has continuous orbit maps
-on its discrete tensor power whenever the base `U`-representation has a continuous action. -/
+on its discrete tensor power whenever the base {lean}`U`-representation has a continuous action. -/
 theorem continuous_tensorInducedRepresentation_apply (U : Subgroup G) (hU : IsOpen (U : Set G))
     (s : U.LeftTransversal) [Finite (G ⧸ U)]
     [TopologicalSpace (⨂[R] _ : G ⧸ U, M)] [DiscreteTopology (⨂[R] _ : G ⧸ U, M)]
@@ -130,7 +133,7 @@ theorem tensorInduced_ρ_apply (A : DiscreteRep.{u, v, w} R U) (g : G)
   rfl
 
 /-- On a pure tensor, the coordinate at a coset is acted on by its transversal word and the
-coordinates are translated by `g⁻¹`. -/
+coordinates are translated by $`g^{-1}`. -/
 @[simp] theorem tensorInduced_ρ_apply_tprod (A : DiscreteRep.{u, v, w} R U) (g : G)
     (m : G ⧸ U → A.V) :
     (tensorInduced U hU s A).ρ g (PiTensorProduct.tprod R m) =
@@ -138,7 +141,7 @@ coordinates are translated by `g⁻¹`. -/
   U.tensorInducedRepresentation_apply_tprod s A.ρ g m
 
 /-- Tensor induction for discrete continuous representations along an open finite-index
-subgroup. Composing with `toSmoothDiscrete` gives smooth discrete coefficients for continuous
+subgroup. Composing with {name}`toSmoothDiscrete` gives smooth discrete coefficients for continuous
 cohomology. The object map is exposed so the morphism formula can be stated without
 transports between the opaque functor's objects and the named tensor-induced objects. -/
 @[expose] noncomputable def tensorInductionFunctor :

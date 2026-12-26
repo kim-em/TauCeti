@@ -8,19 +8,22 @@ module
 public import TauCeti.RingTheory.AdicCompletion.AlgHom
 public import TauCeti.RingTheory.AdicCompletion.Limit
 public import TauCeti.RingTheory.Ideal.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cofinal quotient systems of an adic completion
 
-The completion of a ring for an ideal `I` can be computed using a decreasing sequence `K n`
-with `K n ≤ I ^ n`, provided each `K n` contains a power of `I`. This applies, for example,
+The completion of a ring for an ideal $`I` can be computed using a decreasing sequence $`K(n)`
+with $`K n \le I^n`, provided each $`K(n)` contains a power of $`I`. This applies, for example,
 to the sums of the separately extended powers of two ideals in a tensor product.
 
-Using `AdicCompletion.toQuotient`, the projections onto these quotients form a limit cone,
-and when a power of
-`I` lies in `J` they assemble into an `R`-algebra homomorphism `AdicCompletion I R →ₐ[R]
-AdicCompletion J R` (`AdicCompletion.ofPowLe`), giving an isomorphism `AdicCompletion.equivOfPowLe`
-whenever `I` and `J` have mutually cofinal powers (for instance when they share a finitely
+Using {name}`AdicCompletion.toQuotient`, the projections onto these quotients form a limit cone, and
+when a power of $`I` lies in $`J` they assemble into an $`R`-algebra homomorphism
+{lean}`fun {R : Type} [CommRing R] (I J : Ideal R) => (AdicCompletion I R →ₐ[R] AdicCompletion J R)`
+({forward}`AdicCompletion.ofPowLe`), giving an isomorphism {forward}`AdicCompletion.equivOfPowLe`
+whenever $`I` and $`J` have mutually cofinal powers (for instance when they share a finitely
 generated radical). The limit-cone and completion-comparison results require neither finite
 generation nor completeness of the original ring.
 
@@ -98,8 +101,8 @@ theorem toQuotient_ext {D : Type*} [NonAssocSemiring D]
     factor_toQuotient I (hopen n) ⟨n, le_rfl⟩ (hle n), toQuotient_pow,
     AlgHom.coe_toRingHom] using hx
 
-/-- A decreasing quotient system between cofinal powers of `I` has the `I`-adic completion
-as its limit in commutative rings. -/
+/-- A decreasing quotient system between cofinal powers of {lean}`I` has the {lean}`I`-adic
+completion as its limit in commutative rings. -/
 noncomputable def isLimitQuotientCone : IsLimit (quotientCone I K hK hopen) := by
   let hf (s : Cone (TauCeti.antitoneQuotientDiagram K hK)) {m n : ℕ} (h : m ≤ n) :=
     congrArg CommRingCat.Hom.hom (s.w (homOfLE h).op)
@@ -125,9 +128,9 @@ private theorem ofPowLe_aux {J : Ideal R} (hIJ : ∃ k : ℕ, I ^ k ≤ J) {m n 
       toQuotient I (Ideal.exists_pow_le_pow hIJ m) :=
   RingHom.ext fun x ↦ factor_toQuotient I _ _ (Ideal.pow_le_pow_right hmn) x
 
-/-- When a power of `I` is contained in `J`, the projections onto `R ⧸ J ^ n` assemble into an
-`R`-algebra homomorphism `AdicCompletion I R →ₐ[R] AdicCompletion J R`. The resulting map does not
-depend on the chosen exponent. -/
+/-- When a power of {lean}`I` is contained in {lean}`J`, the projections onto $`R / J^n` assemble
+into an {lean}`R`-algebra homomorphism {lean}`AdicCompletion I R →ₐ[R] AdicCompletion J R`. The
+resulting map does not depend on the chosen exponent. -/
 noncomputable def ofPowLe {J : Ideal R} (hIJ : ∃ k : ℕ, I ^ k ≤ J) :
     AdicCompletion I R →ₐ[R] AdicCompletion J R :=
   let f := liftRingHom J (fun n ↦ toQuotient I (Ideal.exists_pow_le_pow hIJ n)) (ofPowLe_aux hIJ)
@@ -139,14 +142,15 @@ noncomputable def ofPowLe {J : Ideal R} (hIJ : ∃ k : ℕ, I ^ k ≤ J) :
         evalₐ_liftRingHom J (fun m ↦ toQuotient I (Ideal.exists_pow_le_pow hIJ m)) (ofPowLe_aux hIJ)
           n (of I R r) }
 
-/-- Evaluating `ofPowLe hIJ` modulo `J ^ n` recovers `toQuotient`. -/
+/-- Evaluating {lean}`ofPowLe hIJ` modulo $`J^n` recovers {name}`toQuotient`. -/
 @[simp]
 theorem evalₐ_ofPowLe {J : Ideal R} (hIJ : ∃ k : ℕ, I ^ k ≤ J) (n : ℕ)
     (x : AdicCompletion I R) :
     evalₐ J n (ofPowLe hIJ x) = toQuotient I (Ideal.exists_pow_le_pow hIJ n) x :=
   evalₐ_liftRingHom J (fun m ↦ toQuotient I (Ideal.exists_pow_le_pow hIJ m)) (ofPowLe_aux hIJ) n x
 
-/-- Projecting `ofPowLe hIJ` onto any open ideal quotient for `J` recovers `toQuotient` for `I`. -/
+/-- Projecting {lean}`ofPowLe hIJ` onto any open ideal quotient for {lean}`J` recovers
+{name}`toQuotient` for {lean}`I`. -/
 @[simp]
 theorem toQuotient_ofPowLe {J L : Ideal R} (hIJ : ∃ k : ℕ, I ^ k ≤ J)
     (hJL : ∃ n : ℕ, J ^ n ≤ L) (x : AdicCompletion I R) :
@@ -155,36 +159,36 @@ theorem toQuotient_ofPowLe {J L : Ideal R} (hIJ : ∃ k : ℕ, I ^ k ≤ J)
     AlgHom.toRingHom_eq_coe, RingHom.coe_coe,
     evalₐ_ofPowLe hIJ hJL.choose, factor_toQuotient I _ _ hJL.choose_spec]
 
-/-- `ofPowLe` commutes with the canonical maps from `R` into the completions. -/
+/-- {name}`ofPowLe` commutes with the canonical maps from {lean}`R` into the completions. -/
 @[simp]
 theorem ofPowLe_of {J : Ideal R} (hIJ : ∃ k : ℕ, I ^ k ≤ J) (r : R) :
     ofPowLe hIJ (of I R r) = of J R r :=
   ext_evalₐ fun n ↦ by
     rw [evalₐ_ofPowLe hIJ n, toQuotient_of, evalₐ_of]
 
-/-- `ofPowLe` is independent of the proof that a power of `I` lies in `J`, and composes
-functorially across chains of ideals. -/
+/-- {name}`ofPowLe` is independent of the proof that a power of {lean}`I` lies in {lean}`J`, and
+composes functorially across chains of ideals. -/
 theorem ofPowLe_comp {J L : Ideal R} (hJL : ∃ k : ℕ, J ^ k ≤ L) (hIJ : ∃ k : ℕ, I ^ k ≤ J) :
     (ofPowLe hJL).comp (ofPowLe hIJ) = ofPowLe (Ideal.exists_pow_le_trans hIJ hJL) :=
   AlgHom.ext fun x ↦ ext_evalₐ fun n ↦ by
     rw [AlgHom.comp_apply, evalₐ_ofPowLe hJL n, toQuotient_ofPowLe hIJ _, evalₐ_ofPowLe _ n]
 
-/-- Pointwise form of `AdicCompletion.ofPowLe_comp`. -/
+/-- Pointwise form of {name}`AdicCompletion.ofPowLe_comp`. -/
 @[simp]
 theorem ofPowLe_ofPowLe {J L : Ideal R} (hJL : ∃ k : ℕ, J ^ k ≤ L) (hIJ : ∃ k : ℕ, I ^ k ≤ J)
     (x : AdicCompletion I R) :
     ofPowLe hJL (ofPowLe hIJ x) = ofPowLe (Ideal.exists_pow_le_trans hIJ hJL) x :=
   DFunLike.congr_fun (ofPowLe_comp hJL hIJ) x
 
-/-- On a single ideal, `ofPowLe` is the identity algebra homomorphism. -/
+/-- On a single ideal, {name}`ofPowLe` is the identity algebra homomorphism. -/
 @[simp]
 theorem ofPowLe_id (hII : ∃ k : ℕ, I ^ k ≤ I) :
     ofPowLe hII = AlgHom.id R (AdicCompletion I R) :=
   AlgHom.ext fun x ↦ ext_evalₐ fun n ↦ by
     rw [evalₐ_ofPowLe hII n, toQuotient_pow, RingHom.coe_coe, AlgHom.id_apply]
 
-/-- When `I ≤ J`, `ofPowLe` agrees with the functorial map `mapₐ (AlgHom.id A R)` for any scalar
-ring `A`. -/
+/-- When $`I \le J`, {name}`ofPowLe` agrees with the functorial map {lean}`mapₐ (AlgHom.id A R)` for
+any scalar ring {lean}`A`. -/
 theorem ofPowLe_eq_mapₐ_id {A : Type*} [CommRing A] [Algebra A R] {J : Ideal R}
     (hIJ : ∃ k : ℕ, I ^ k ≤ J) (hle : I ≤ J.comap (AlgHom.id A R)) :
     (ofPowLe hIJ).restrictScalars A = mapₐ (AlgHom.id A R) hle :=
@@ -203,33 +207,33 @@ noncomputable def equivOfPowLe {J : Ideal R} (hIJ : ∃ k : ℕ, I ^ k ≤ J)
     ((ofPowLe_comp hIJ hJI).trans (ofPowLe_id _))
     ((ofPowLe_comp hJI hIJ).trans (ofPowLe_id _))
 
-/-- As an algebra homomorphism, `equivOfPowLe` is `ofPowLe`. -/
+/-- As an algebra homomorphism, {name}`equivOfPowLe` is {name}`ofPowLe`. -/
 @[simp]
 theorem toAlgHom_equivOfPowLe {J : Ideal R} (hIJ : ∃ k : ℕ, I ^ k ≤ J) (hJI : ∃ k : ℕ, J ^ k ≤ I) :
     (equivOfPowLe hIJ hJI : AdicCompletion I R →ₐ[R] AdicCompletion J R) = ofPowLe hIJ := by
   rw [equivOfPowLe]; exact AlgEquiv.toAlgHom_ofAlgHom _ _ _ _
 
-/-- Applying `equivOfPowLe` agrees with `ofPowLe`. -/
+/-- Applying {name}`equivOfPowLe` agrees with {name}`ofPowLe`. -/
 @[simp]
 theorem equivOfPowLe_apply {J : Ideal R} (hIJ : ∃ k : ℕ, I ^ k ≤ J)
     (hJI : ∃ k : ℕ, J ^ k ≤ I) (x : AdicCompletion I R) :
     equivOfPowLe hIJ hJI x = ofPowLe hIJ x := by
   rw [equivOfPowLe, AlgEquiv.ofAlgHom_apply]
 
-/-- On a single ideal, `equivOfPowLe` is the identity algebra isomorphism. -/
+/-- On a single ideal, {name}`equivOfPowLe` is the identity algebra isomorphism. -/
 @[simp]
 theorem equivOfPowLe_refl (h₁ h₂ : ∃ k : ℕ, I ^ k ≤ I) :
     equivOfPowLe h₁ h₂ = AlgEquiv.refl :=
   AlgEquiv.coe_toAlgHom_injective ((toAlgHom_equivOfPowLe h₁ h₂).trans (ofPowLe_id h₁))
 
-/-- Swapping the ideal inclusions gives the inverse of `equivOfPowLe`. -/
+/-- Swapping the ideal inclusions gives the inverse of {name}`equivOfPowLe`. -/
 @[simp]
 theorem equivOfPowLe_symm {J : Ideal R} (hIJ : ∃ k : ℕ, I ^ k ≤ J) (hJI : ∃ k : ℕ, J ^ k ≤ I) :
     (equivOfPowLe hIJ hJI).symm = equivOfPowLe hJI hIJ := by
   ext x; simp [equivOfPowLe]
 
-/-- Composing `equivOfPowLe` across a chain of three ideals gives `equivOfPowLe` for the composite
-cofinality bounds. -/
+/-- Composing {name}`equivOfPowLe` across a chain of three ideals gives {name}`equivOfPowLe` for the
+composite cofinality bounds. -/
 @[simp]
 theorem equivOfPowLe_trans {J L : Ideal R} (hIJ : ∃ k : ℕ, I ^ k ≤ J)
     (hJI : ∃ k : ℕ, J ^ k ≤ I) (hJL : ∃ k : ℕ, J ^ k ≤ L) (hLJ : ∃ k : ℕ, L ^ k ≤ J) :
@@ -237,15 +241,15 @@ theorem equivOfPowLe_trans {J L : Ideal R} (hIJ : ∃ k : ℕ, I ^ k ≤ J)
       equivOfPowLe (Ideal.exists_pow_le_trans hIJ hJL) (Ideal.exists_pow_le_trans hLJ hJI) := by
   ext x; simp
 
-/-- `equivOfPowLe` commutes with the canonical maps from `R` into the completions. -/
+/-- {name}`equivOfPowLe` commutes with the canonical maps from {lean}`R` into the completions. -/
 theorem equivOfPowLe_of {J : Ideal R} (hIJ : ∃ k : ℕ, I ^ k ≤ J)
     (hJI : ∃ k : ℕ, J ^ k ≤ I) (r : R) :
     equivOfPowLe hIJ hJI (of I R r) = of J R r := by
   rw [equivOfPowLe_apply, ofPowLe_of]
 
-/-- If `I ≤ J` and some power of `J` lies in `I`, the functorial map
-`mapₐ (AlgHom.id A R) : AdicCompletion I R →ₐ[A] AdicCompletion J R` is bijective for any scalar
-ring `A`. -/
+/-- If $`I \le J` and some power of {lean}`J` lies in {lean}`I`, the functorial map
+{lean}`mapₐ (AlgHom.id A R) : AdicCompletion I R →ₐ[A] AdicCompletion J R` is bijective for any
+scalar ring {lean}`A`. -/
 theorem mapₐ_id_bijective_of_pow_le {A : Type*} [CommRing A] [Algebra A R] {J : Ideal R}
     (hle : I ≤ J.comap (AlgHom.id A R)) (hJI : ∃ k : ℕ, J ^ k ≤ I) :
     Function.Bijective (mapₐ (AlgHom.id A R) hle) := by

@@ -12,56 +12,68 @@ public import TauCeti.RingTheory.AdicCompletion.Basis
 public import TauCeti.Topology.Algebra.Valued.NormedValued
 
 import Mathlib.RingTheory.Localization.Finiteness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 
 /-!
 # Coordinates on the completion of a free module with denominators
 
-Let `R` be `I`-adically complete, `M` a free `R`-module with basis `b` indexed by `κ`, and `K` an
-`R`-algebra. The coordinates `b.adicCompletionCoord I i` of
-`TauCeti.RingTheory.AdicCompletion.Basis` identify `AdicCompletion I M` with the families in `R`
-tending to zero `I`-adically. Their base changes `b.baseChangeAdicCompletionCoord I K i` are
-coordinates on `K ⊗[R] AdicCompletion I M`.
+Let $`R` be $`I`-adically complete, $`M` a free $`R`-module with basis $`b` indexed by $`\kappa`,
+and $`K` an $`R`-algebra. The coordinates $`\operatorname{adicCompletionCoord}(b, I, i)` of
+{module}`TauCeti.RingTheory.AdicCompletion.Basis` identify $`\operatorname{AdicCompletion}(I, M)`
+with the families in $`R` tending to zero $`I`-adically. Their base changes
+{forward}`Module.Basis.baseChangeAdicCompletionCoord` of $`b`, $`I`, $`K` and $`i` are coordinates
+on $`K \otimes_R \operatorname{AdicCompletion}(I, M)`.
 
-When `K` is the localization of `R` at a submonoid `S` of non-zero-divisors, these coordinates
-identify `K ⊗[R] AdicCompletion I M` with `I.localizedRestrictedFamilies K κ`, the `K`-span of the
-images of the families tending to zero: the families with a common denominator `s ∈ S` whose
-numerators tend to zero `I`-adically (`Ideal.mem_localizedRestrictedFamilies_iff`).
+When $`K` is the localization of $`R` at a submonoid $`S` of non-zero-divisors, these coordinates
+identify $`K \otimes_R \operatorname{AdicCompletion}(I, M)` with
+$`\operatorname{localizedRestrictedFamilies}(I, K, \kappa)`, the $`K`-span of the images of the
+families tending to zero: the families with a common denominator $`s \in S` whose numerators tend to
+zero $`I`-adically ({forward}`Ideal.mem_localizedRestrictedFamilies_iff`).
 
-The model case is the ring of integers `R` of a nonarchimedean field `K`, with `I = (ϖ)` for some
-`ϖ` with `0 < ‖ϖ‖ < 1`, for instance a uniformiser when `K` is discretely valued. Then
-`I.localizedRestrictedFamilies K κ` is the space `c₀(κ, K)` of families tending to zero in `K`
-(`Ideal.mem_localizedRestrictedFamilies_span_singleton_iff_tendsto`). So an element of
-`K ⊗[R] AdicCompletion I M` is determined by its coordinates `c i`, which tend to zero in `K`, and
-every such family occurs. The norm whose unit ball is the image of `AdicCompletion I M` is the
-supremum of the absolute values of the coordinates (`Module.Basis.latticeGauge_range_one_tmul`).
-For this norm every element is the unique limit of the partial sums of `∑ i, c i • (1 ⊗ b i)`
-(`Module.Basis.tendsto_latticeGauge_sub_sum_baseChangeAdicCompletionCoord_smul`,
-`Module.Basis.baseChangeAdicCompletionCoord_eq_of_tendsto_latticeGauge_sub_sum_smul`).
+The model case is the ring of integers $`R` of a nonarchimedean field $`K`, with $`I = (\varpi)` for
+some $`\varpi` with $`0 < \|\varpi\| < 1`, for instance a uniformiser when $`K` is discretely
+valued. Then $`\operatorname{localizedRestrictedFamilies}(I, K, \kappa)` is the space
+$`c_0(\kappa, K)` of families tending to zero in $`K`
+({forward}`Ideal.mem_localizedRestrictedFamilies_span_singleton_iff_tendsto`). So an element of
+$`K \otimes_R \operatorname{AdicCompletion}(I, M)` is determined by its coordinates $`c(i)`, which
+tend to zero in $`K`, and every such family occurs. The norm whose unit ball is the image of
+$`\operatorname{AdicCompletion}(I, M)` is the supremum of the absolute values of the coordinates
+({forward}`Module.Basis.latticeGauge_range_one_tmul`). For this norm every element is the unique
+limit of the partial sums of $`\sum_i c(i) \cdot (1 \otimes b(i))`
+({forward}`Module.Basis.tendsto_latticeGauge_sub_sum_baseChangeAdicCompletionCoord_smul`,
+{forward}`Module.Basis.baseChangeAdicCompletionCoord_eq_of_tendsto_latticeGauge_sub_sum_smul`).
 
 ## Main definitions
 
-* `Ideal.localizedRestrictedFamilies I K κ`: the `K`-span of the images of the families `κ → R`
-  tending to zero `I`-adically.
-* `Module.Basis.baseChangeAdicCompletionCoord b I K i`: the `i`-th coordinate on
-  `K ⊗[R] AdicCompletion I M`.
-* `Module.Basis.baseChangeAdicCompletionCoordEquiv b I K S hS`: for a localization `K` of `R`, the
-  linear equivalence of `K ⊗[R] AdicCompletion I M` with `I.localizedRestrictedFamilies K κ`.
+* $`\operatorname{localizedRestrictedFamilies}(I, K, \kappa)`: the $`K`-span of the images of the
+  families $`\kappa \to R` tending to zero $`I`-adically.
+* {forward}`Module.Basis.baseChangeAdicCompletionCoord` of $`b`, $`I`, $`K` and $`i`: the $`i`-th
+  coordinate on $`K \otimes_R \operatorname{AdicCompletion}(I, M)`.
+* {forward}`Module.Basis.baseChangeAdicCompletionCoordEquiv` of $`b`, $`I`, $`K`, $`S` and the
+  hypothesis hS: for a localization $`K` of $`R`, the linear equivalence of
+  $`K \otimes_R \operatorname{AdicCompletion}(I, M)` with
+  $`\operatorname{localizedRestrictedFamilies}(I, K, \kappa)`.
 
 ## Main results
 
-* `Module.Basis.exists_one_tmul_eq_iff`: an element of `K ⊗[R] AdicCompletion I M` comes from
-  `AdicCompletion I M` exactly when its coordinates are the images of a family tending to zero.
-* `Module.Basis.latticeGauge_range_one_tmul`: over the ring of integers of a nonarchimedean field,
-  the gauge of the image of `AdicCompletion I M` is the supremum norm of the coordinates.
-* `Module.Basis.tendsto_latticeGauge_sub_sum_baseChangeAdicCompletionCoord_smul`: for this gauge,
-  every element is the limit of the partial sums of its coordinate expansion.
+* {forward}`Module.Basis.exists_one_tmul_eq_iff`: an element of
+  $`K \otimes_R \operatorname{AdicCompletion}(I, M)` comes from
+  $`\operatorname{AdicCompletion}(I, M)` exactly when its coordinates are the images of a family
+  tending to zero.
+* {forward}`Module.Basis.latticeGauge_range_one_tmul`: over the ring of integers of a nonarchimedean
+  field, the gauge of the image of $`\operatorname{AdicCompletion}(I, M)` is the supremum norm of
+  the coordinates.
+* {forward}`Module.Basis.tendsto_latticeGauge_sub_sum_baseChangeAdicCompletionCoord_smul`: for this
+  gauge, every element is the limit of the partial sums of its coordinate expansion.
 
 ## References
 
-* S. Bosch, U. Güntzer and R. Remmert, *Non-Archimedean analysis*, §2.2 (restricted sequences
-  and the Banach spaces `c(I)`).
-* P. Schneider, *Nonarchimedean functional analysis*, §10 (the Banach spaces `c₀(I)`).
+* S. Bosch, U. Güntzer and R. Remmert, _Non-Archimedean analysis_, §2.2 (restricted sequences
+  and the Banach spaces $`c(I)`).
+* P. Schneider, _Nonarchimedean functional analysis_, §10 (the Banach spaces $`c_0(I)`).
 -/
 
 public section
@@ -74,26 +86,27 @@ namespace Ideal
 variable {R : Type*} [CommRing R] (I : Ideal R) (K : Type*) [CommRing K] [Algebra R K]
   (κ : Type*)
 
-/-- The `K`-span of the images in `K` of the families `κ → R` tending to zero `I`-adically. For a
-localization `K` of `R` these are the families with a common denominator whose numerators tend to
-zero (`Ideal.mem_localizedRestrictedFamilies_iff`); over the ring of integers of a
-nonarchimedean field and `I = (ϖ)` with `0 < ‖ϖ‖ < 1` they are the families tending to zero in
-`K`. -/
+/-- The {lean}`K`-span of the images in {lean}`K` of the families $`\kappa \to R` tending to zero
+{lean}`I`-adically. For a localization {lean}`K` of {lean}`R` these are the families with a common
+denominator whose numerators tend to zero ({forward}`Ideal.mem_localizedRestrictedFamilies_iff`);
+over the ring of integers of a nonarchimedean field and $`I = (\varpi)` with $`0 < \|\varpi\| < 1`
+they are the families tending to zero in {lean}`K`. -/
 def localizedRestrictedFamilies : Submodule K (κ → K) :=
   Submodule.span K (Set.range fun d : I.restrictedFamilies κ => algebraMap R K ∘ (d : κ → R))
 
 variable {I K κ}
 
-/-- The image of a family tending to zero `I`-adically lies in
-`Ideal.localizedRestrictedFamilies`. -/
+/-- The image of a family tending to zero {lean}`I`-adically lies in
+{name}`Ideal.localizedRestrictedFamilies`. -/
 theorem algebraMap_comp_mem_localizedRestrictedFamilies {d : κ → R}
     (hd : d ∈ I.restrictedFamilies κ) :
     algebraMap R K ∘ d ∈ I.localizedRestrictedFamilies K κ :=
   Submodule.subset_span ⟨⟨d, hd⟩, rfl⟩
 
-/-- **Families with a common denominator.** If `K` is the localization of `R` at `S`, a family
-`c : κ → K` lies in `I.localizedRestrictedFamilies K κ` exactly when `s • c` is the image of a
-family tending to zero `I`-adically, for some `s ∈ S`. -/
+/-- *Families with a common denominator.* If {lean}`K` is the localization of {lean}`R` at
+{lean}`S`, a family $`c : \kappa \to K` lies in {lean}`I.localizedRestrictedFamilies K κ` exactly
+when $`s \cdot c` is the image of a family tending to zero {lean}`I`-adically, for some $`s \in S`.
+-/
 theorem mem_localizedRestrictedFamilies_iff (S : Submonoid R) [IsLocalization S K] {c : κ → K} :
     c ∈ I.localizedRestrictedFamilies K κ ↔
       ∃ s ∈ S, ∃ d ∈ I.restrictedFamilies κ,
@@ -115,8 +128,8 @@ theorem mem_localizedRestrictedFamilies_iff (S : Submonoid R) [IsLocalization S 
 
 variable (I K κ)
 
-/-- The images in `K` of the families tending to zero `I`-adically, as an `R`-linear map into
-`Ideal.localizedRestrictedFamilies`. -/
+/-- The images in {lean}`K` of the families tending to zero {lean}`I`-adically, as an
+{lean}`R`-linear map into {name}`Ideal.localizedRestrictedFamilies`. -/
 def toLocalizedRestrictedFamilies :
     I.restrictedFamilies κ →ₗ[R] I.localizedRestrictedFamilies K κ where
   toFun d :=
@@ -129,8 +142,9 @@ theorem toLocalizedRestrictedFamilies_apply_coe (d : I.restrictedFamilies κ) (i
     (I.toLocalizedRestrictedFamilies K κ d : κ → K) i = algebraMap R K ((d : κ → R) i) :=
   (rfl)
 
-/-- If `K` is the localization of `R` at a submonoid of non-zero-divisors, the images of the
-families tending to zero `I`-adically form the localization of the module of such families. -/
+/-- If {lean}`K` is the localization of {lean}`R` at a submonoid of non-zero-divisors, the images of
+the families tending to zero {lean}`I`-adically form the localization of the module of such
+families. -/
 theorem isLocalizedModule_toLocalizedRestrictedFamilies (S : Submonoid R) [IsLocalization S K]
     (hS : S ≤ nonZeroDivisors R) :
     IsLocalizedModule S (I.toLocalizedRestrictedFamilies K κ) where
@@ -157,8 +171,8 @@ section BaseChange
 
 variable (K : Type*) [CommRing K] [Algebra R K]
 
-/-- The `i`-th coordinate on `K ⊗[R] AdicCompletion I M`: the base change to `K` of the coordinate
-`b.adicCompletionCoord I i`. -/
+/-- The {lean}`i`-th coordinate on {lean}`K ⊗[R] AdicCompletion I M`: the base change to {lean}`K`
+of the coordinate {lean}`b.adicCompletionCoord I i`. -/
 noncomputable def baseChangeAdicCompletionCoord (i : κ) : K ⊗[R] AdicCompletion I M →ₗ[K] K :=
   (AlgebraTensorModule.rid R K K).toLinearMap ∘ₗ (b.adicCompletionCoord I i).baseChange K
 
@@ -168,8 +182,8 @@ theorem baseChangeAdicCompletionCoord_tmul (i : κ) (k : K) (x : AdicCompletion 
       k * algebraMap R K (b.adicCompletionCoord I i x) := by
   simp [baseChangeAdicCompletionCoord, Algebra.smul_def, mul_comm]
 
-/-- The coordinates of an element of `K ⊗[R] AdicCompletion I M` lie in
-`Ideal.localizedRestrictedFamilies`. -/
+/-- The coordinates of an element of {lean}`K ⊗[R] AdicCompletion I M` lie in
+{name}`Ideal.localizedRestrictedFamilies`. -/
 theorem baseChangeAdicCompletionCoord_mem_localizedRestrictedFamilies
     (y : K ⊗[R] AdicCompletion I M) :
     (fun i => b.baseChangeAdicCompletionCoord I K i y) ∈ I.localizedRestrictedFamilies K κ := by
@@ -184,17 +198,17 @@ theorem baseChangeAdicCompletionCoord_mem_localizedRestrictedFamilies
 
 variable (S : Submonoid R) [IsLocalization S K] (hS : S ≤ nonZeroDivisors R)
 
-/-- **Coordinates on `K ⊗[R] AdicCompletion I M`.** If `K` is the localization of `R` at a
-submonoid `S` of non-zero-divisors, the coordinates identify `K ⊗[R] AdicCompletion I M` with
-`I.localizedRestrictedFamilies K κ`, the families of coordinates with a common denominator whose
-numerators tend to zero `I`-adically. -/
+/-- *Coordinates on {lean}`K ⊗[R] AdicCompletion I M`.* If {lean}`K` is the localization of
+{lean}`R` at a submonoid {lean}`S` of non-zero-divisors, the coordinates identify
+{lean}`K ⊗[R] AdicCompletion I M` with {lean}`I.localizedRestrictedFamilies K κ`, the families of
+coordinates with a common denominator whose numerators tend to zero {lean}`I`-adically. -/
 noncomputable def baseChangeAdicCompletionCoordEquiv :
     K ⊗[R] AdicCompletion I M ≃ₗ[K] I.localizedRestrictedFamilies K κ :=
   haveI := I.isLocalizedModule_toLocalizedRestrictedFamilies K κ S hS
   (IsLocalizedModule.isBaseChange S K
     (I.toLocalizedRestrictedFamilies K κ ∘ₗ (b.adicCompletionCoordEquiv I).toLinearMap)).equiv
 
-/-- The equivalence `Module.Basis.baseChangeAdicCompletionCoordEquiv` sends an element to its
+/-- The equivalence {name}`Module.Basis.baseChangeAdicCompletionCoordEquiv` sends an element to its
 family of coordinates. -/
 @[simp]
 theorem baseChangeAdicCompletionCoordEquiv_apply_coe (y : K ⊗[R] AdicCompletion I M) (i : κ) :
@@ -204,8 +218,8 @@ theorem baseChangeAdicCompletionCoordEquiv_apply_coe (y : K ⊗[R] AdicCompletio
   | tmul k x => simp [baseChangeAdicCompletionCoordEquiv, IsBaseChange.equiv_tmul]
   | add y z hy hz => simp [hy, hz]
 
-/-- The element of `K ⊗[R] AdicCompletion I M` with a prescribed family of coordinates has these
-coordinates. -/
+/-- The element of {lean}`K ⊗[R] AdicCompletion I M` with a prescribed family of coordinates has
+these coordinates. -/
 @[simp]
 theorem baseChangeAdicCompletionCoord_baseChangeAdicCompletionCoordEquiv_symm
     (c : I.localizedRestrictedFamilies K κ) (i : κ) :
@@ -214,7 +228,7 @@ theorem baseChangeAdicCompletionCoord_baseChangeAdicCompletionCoordEquiv_symm
   rw [← b.baseChangeAdicCompletionCoordEquiv_apply_coe I K S hS, LinearEquiv.apply_symm_apply]
 
 include hS in
-/-- Elements of `K ⊗[R] AdicCompletion I M` with the same coordinates are equal. -/
+/-- Elements of {lean}`K ⊗[R] AdicCompletion I M` with the same coordinates are equal. -/
 theorem baseChangeAdicCompletion_ext_elem {y z : K ⊗[R] AdicCompletion I M}
     (h : ∀ i, b.baseChangeAdicCompletionCoord I K i y = b.baseChangeAdicCompletionCoord I K i z) :
     y = z :=
@@ -222,16 +236,17 @@ theorem baseChangeAdicCompletion_ext_elem {y z : K ⊗[R] AdicCompletion I M}
     simpa using h i
 
 include hS in
-/-- Every family in `Ideal.localizedRestrictedFamilies` is the family of coordinates of an element
-of `K ⊗[R] AdicCompletion I M`. -/
+/-- Every family in {name}`Ideal.localizedRestrictedFamilies` is the family of coordinates of an
+element of {lean}`K ⊗[R] AdicCompletion I M`. -/
 theorem exists_baseChangeAdicCompletionCoord_eq {c : κ → K}
     (hc : c ∈ I.localizedRestrictedFamilies K κ) :
     ∃ y : K ⊗[R] AdicCompletion I M, ∀ i, b.baseChangeAdicCompletionCoord I K i y = c i :=
   ⟨_, b.baseChangeAdicCompletionCoord_baseChangeAdicCompletionCoordEquiv_symm I K S hS ⟨c, hc⟩⟩
 
 include hS in
-/-- **The integral elements.** An element of `K ⊗[R] AdicCompletion I M` is `1 ⊗ x` for some `x`
-exactly when its coordinates are the images of a family tending to zero `I`-adically. -/
+/-- *The integral elements.* An element of {lean}`K ⊗[R] AdicCompletion I M` is $`1 \otimes x` for
+some $`x` exactly when its coordinates are the images of a family tending to zero
+{lean}`I`-adically. -/
 theorem exists_one_tmul_eq_iff {y : K ⊗[R] AdicCompletion I M} :
     (∃ x : AdicCompletion I M, (1 : K) ⊗ₜ x = y) ↔
       ∃ d ∈ I.restrictedFamilies κ, ∀ i, b.baseChangeAdicCompletionCoord I K i y =
@@ -251,8 +266,9 @@ variable {R : Type*} [CommRing R] (I : Ideal R) [IsAdicComplete I R] (M : Type*)
   [Module R M] [Module.Free R M] {K : Type*} [CommRing K] [Algebra R K] {S : Submonoid R}
   [IsLocalization S K]
 
-/-- For a free module `M` and a localization `K` of `R` at non-zero-divisors, the map `x ↦ 1 ⊗ x`
-from `AdicCompletion I M` to `K ⊗[R] AdicCompletion I M` is injective. -/
+/-- For a free module {lean}`M` and a localization {lean}`K` of {lean}`R` at non-zero-divisors, the
+map $`x \mapsto 1 \otimes x` from {lean}`AdicCompletion I M` to {lean}`K ⊗[R] AdicCompletion I M` is
+injective. -/
 theorem one_tmul_injective (hS : S ≤ nonZeroDivisors R) :
     Function.Injective fun x : AdicCompletion I M => (1 : K) ⊗ₜ[R] x := fun x y h =>
   let b := Module.Free.chooseBasis R M
@@ -274,9 +290,9 @@ variable {κ : Type*}
 
 include hR
 
-/-- **Restricted families of integers.** Over the integers `R` of a nonarchimedean field `K` and
-for `ϖ ∈ R` with `0 < ‖ϖ‖ < 1`, a family `κ → R` tends to zero `ϖ`-adically exactly when its image
-tends to zero in `K`. -/
+/-- *Restricted families of integers.* Over the integers {lean}`R` of a nonarchimedean field
+{lean}`K` and for $`\varpi \in R` with $`0 < \|\varpi\| < 1`, a family $`\kappa \to R` tends to zero
+{lean}`ϖ`-adically exactly when its image tends to zero in {lean}`K`. -/
 theorem mem_restrictedFamilies_span_singleton_iff_tendsto (hϖ : ϖ ≠ 0)
     (hϖ₁ : ‖algebraMap R K ϖ‖ < 1) {d : κ → R} :
     d ∈ (Ideal.span {ϖ}).restrictedFamilies κ ↔ Tendsto (algebraMap R K ∘ d) cofinite (𝓝 0) := by
@@ -289,9 +305,9 @@ theorem mem_restrictedFamilies_span_singleton_iff_tendsto (hϖ : ϖ ≠ 0)
   obtain ⟨n, hn⟩ := exists_pow_lt_of_lt_one ha hϖ₁
   exact (hd n).mono fun _ hi => hi.trans_lt hn
 
-/-- **Null families.** Over the integers `R` of a nonarchimedean field `K` and for `ϖ ∈ R` with
-`0 < ‖ϖ‖ < 1`, the `K`-span of the images of the families tending to zero `ϖ`-adically consists of
-the families tending to zero in `K`. -/
+/-- *Null families.* Over the integers {lean}`R` of a nonarchimedean field {lean}`K` and for
+$`\varpi \in R` with $`0 < \|\varpi\| < 1`, the {lean}`K`-span of the images of the families tending
+to zero {lean}`ϖ`-adically consists of the families tending to zero in {lean}`K`. -/
 theorem mem_localizedRestrictedFamilies_span_singleton_iff_tendsto (hϖ : ϖ ≠ 0)
     (hϖ₁ : ‖algebraMap R K ϖ‖ < 1) {c : κ → K} :
     c ∈ (Ideal.span {ϖ}).localizedRestrictedFamilies K κ ↔ Tendsto c cofinite (𝓝 0) := by
@@ -331,15 +347,16 @@ variable {M : Type*} [AddCommGroup M] [Module R M] {κ : Type*} (b : Basis κ R 
 
 include hR
 
-/-- The coordinates of an element of `K ⊗[R] AdicCompletion (ϖ) M` tend to zero in `K`. -/
+/-- The coordinates of an element of {lean}`K ⊗[R] AdicCompletion (Ideal.span {ϖ}) M` tend to zero
+in {lean}`K`. -/
 theorem tendsto_baseChangeAdicCompletionCoord (hϖ : ϖ ≠ 0) (hϖ₁ : ‖algebraMap R K ϖ‖ < 1)
     (y : K ⊗[R] AdicCompletion (Ideal.span {ϖ}) M) :
     Tendsto (fun i => b.baseChangeAdicCompletionCoord (Ideal.span {ϖ}) K i y) cofinite (𝓝 0) :=
   (Ideal.mem_localizedRestrictedFamilies_span_singleton_iff_tendsto hR hϖ hϖ₁).1
     (b.baseChangeAdicCompletionCoord_mem_localizedRestrictedFamilies _ K y)
 
-/-- **Every family tending to zero in `K` is a family of coordinates** of an element of
-`K ⊗[R] AdicCompletion (ϖ) M`. -/
+/-- *Every family tending to zero in {lean}`K` is a family of coordinates* of an element of
+{lean}`K ⊗[R] AdicCompletion (Ideal.span {ϖ}) M`. -/
 theorem exists_baseChangeAdicCompletionCoord_eq_of_tendsto (hϖ : ϖ ≠ 0)
     (hϖ₁ : ‖algebraMap R K ϖ‖ < 1) {c : κ → K} (hc : Tendsto c cofinite (𝓝 0)) :
     ∃ y : K ⊗[R] AdicCompletion (Ideal.span {ϖ}) M,
@@ -348,7 +365,8 @@ theorem exists_baseChangeAdicCompletionCoord_eq_of_tendsto (hϖ : ϖ ≠ 0)
   b.exists_baseChangeAdicCompletionCoord_eq _ K _ (hR.powers_le_nonZeroDivisors hϖ)
     ((Ideal.mem_localizedRestrictedFamilies_span_singleton_iff_tendsto hR hϖ hϖ₁).2 hc)
 
-/-- Elements of `K ⊗[R] AdicCompletion (ϖ) M` with the same coordinates are equal. -/
+/-- Elements of {lean}`K ⊗[R] AdicCompletion (Ideal.span {ϖ}) M` with the same coordinates are
+equal. -/
 theorem baseChangeAdicCompletion_ext_elem_of_integers (hϖ : ϖ ≠ 0)
     (hϖ₁ : ‖algebraMap R K ϖ‖ < 1) {y z : K ⊗[R] AdicCompletion (Ideal.span {ϖ}) M}
     (h : ∀ i, b.baseChangeAdicCompletionCoord (Ideal.span {ϖ}) K i y =
@@ -356,8 +374,8 @@ theorem baseChangeAdicCompletion_ext_elem_of_integers (hϖ : ϖ ≠ 0)
   haveI := hR.isLocalization_powers hϖ hϖ₁
   b.baseChangeAdicCompletion_ext_elem _ K _ (hR.powers_le_nonZeroDivisors hϖ) h
 
-/-- **The unit ball.** An element of `K ⊗[R] AdicCompletion (ϖ) M` is `1 ⊗ x` for some `x` exactly
-when all of its coordinates have norm at most one. -/
+/-- *The unit ball.* An element of {lean}`K ⊗[R] AdicCompletion (Ideal.span {ϖ}) M` is
+$`1 \otimes x` for some $`x` exactly when all of its coordinates have norm at most one. -/
 theorem exists_one_tmul_eq_iff_forall_norm_le_one (hϖ : ϖ ≠ 0) (hϖ₁ : ‖algebraMap R K ϖ‖ < 1)
     {y : K ⊗[R] AdicCompletion (Ideal.span {ϖ}) M} :
     (∃ x, (1 : K) ⊗ₜ x = y) ↔
@@ -370,9 +388,9 @@ theorem exists_one_tmul_eq_iff_forall_norm_le_one (hϖ : ϖ ≠ 0) (hϖ₁ : ‖
   rw [Ideal.mem_restrictedFamilies_span_singleton_iff_tendsto hR hϖ hϖ₁]
   simpa [Function.comp_def, hd] using b.tendsto_baseChangeAdicCompletionCoord hR hϖ hϖ₁ y
 
-/-- **The norm is the supremum of the coordinates.** The gauge of the image of
-`AdicCompletion (ϖ) M` in `K ⊗[R] AdicCompletion (ϖ) M`, that is the norm whose unit ball is this
-image, is the supremum of the norms of the coordinates. -/
+/-- *The norm is the supremum of the coordinates.* The gauge of the image of
+{lean}`AdicCompletion (Ideal.span {ϖ}) M` in {lean}`K ⊗[R] AdicCompletion (Ideal.span {ϖ}) M`, that
+is the norm whose unit ball is this image, is the supremum of the norms of the coordinates. -/
 theorem latticeGauge_range_one_tmul (hϖ : ϖ ≠ 0) (hϖ₁ : ‖algebraMap R K ϖ‖ < 1)
     (y : K ⊗[R] AdicCompletion (Ideal.span {ϖ}) M) :
     TauCeti.latticeGauge K (Set.range fun x => (1 : K) ⊗ₜ[R] x) y =
@@ -381,9 +399,10 @@ theorem latticeGauge_range_one_tmul (hϖ : ϖ ≠ 0) (hϖ₁ : ‖algebraMap R K
     (fun _ => by rw [Set.mem_range, b.exists_one_tmul_eq_iff_forall_norm_le_one hR hϖ hϖ₁])
     (b.tendsto_baseChangeAdicCompletionCoord hR hϖ hϖ₁) y
 
-/-- **Elements are convergent sums.** For the norm whose unit ball is the image of
-`AdicCompletion (ϖ) M`, every element `y` of `K ⊗[R] AdicCompletion (ϖ) M` is the limit of the
-partial sums of `∑ i, c i • (1 ⊗ b i)`, where `c i` are its coordinates. -/
+/-- *Elements are convergent sums.* For the norm whose unit ball is the image of
+{lean}`AdicCompletion (Ideal.span {ϖ}) M`, every element {lean}`y` of
+{lean}`K ⊗[R] AdicCompletion (Ideal.span {ϖ}) M` is the limit of the partial sums of
+$`\sum_i c(i) \cdot (1 \otimes b(i))`, where $`c(i)` are its coordinates. -/
 theorem tendsto_latticeGauge_sub_sum_baseChangeAdicCompletionCoord_smul (hϖ : ϖ ≠ 0)
     (hϖ₁ : ‖algebraMap R K ϖ‖ < 1) (y : K ⊗[R] AdicCompletion (Ideal.span {ϖ}) M) :
     Tendsto (fun t : Finset κ => TauCeti.latticeGauge K (Set.range fun x => (1 : K) ⊗ₜ[R] x)
@@ -394,9 +413,9 @@ theorem tendsto_latticeGauge_sub_sum_baseChangeAdicCompletionCoord_smul (hϖ : �
     (b.tendsto_baseChangeAdicCompletionCoord hR hϖ hϖ₁) (fun i => by simp)
     (fun i j hij => by simp [hij]) y
 
-/-- **Convergent sums are unique.** If the partial sums of `∑ i, c i • (1 ⊗ b i)` converge to `y`
-for the norm whose unit ball is the image of `AdicCompletion (ϖ) M`, then the `c i` are the
-coordinates of `y`. -/
+/-- *Convergent sums are unique.* If the partial sums of $`\sum_i c(i) \cdot (1 \otimes b(i))`
+converge to {lean}`y` for the norm whose unit ball is the image of
+{lean}`AdicCompletion (Ideal.span {ϖ}) M`, then the {lean}`c i` are the coordinates of {lean}`y`. -/
 theorem baseChangeAdicCompletionCoord_eq_of_tendsto_latticeGauge_sub_sum_smul (hϖ : ϖ ≠ 0)
     (hϖ₁ : ‖algebraMap R K ϖ‖ < 1) {y : K ⊗[R] AdicCompletion (Ideal.span {ϖ}) M} {c : κ → K}
     (h : Tendsto (fun t : Finset κ => TauCeti.latticeGauge K (Set.range fun x => (1 : K) ⊗ₜ[R] x)

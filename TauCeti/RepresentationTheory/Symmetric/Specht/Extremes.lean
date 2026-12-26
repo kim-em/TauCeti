@@ -9,69 +9,77 @@ public import TauCeti.GroupTheory.Perm.Partition
 public import TauCeti.RepresentationTheory.FDRep.Basic
 public import TauCeti.RepresentationTheory.Subrepresentation
 public import TauCeti.RepresentationTheory.Symmetric.Specht.Character
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Specht modules of the one-row and the one-column shape
 
-Over any commutative ring `R`, the Specht modules of the single row `(n)` and the single column
-`(1ⁿ)` carry the trivial and sign actions of `Sₙ`, respectively.  We prove this first for the
-**polytabloid** presentation `S^μ`, the span of the polytabloids inside the Young permutation
-module `M^μ`, and then for the partition-indexed packaging `TauCeti.spechtModule`.  Specializing
-to `ℚ` gives the two rows `χ^{(n)} = 1` and `χ^{(1ⁿ)} = sgn` of the integer character table of `Sₙ`.
+Over any commutative ring $`R`, the Specht modules of the single row $`(n)` and the single column
+$`(1^n)` carry the trivial and sign actions of $`S_n`, respectively. We prove this first for the
+*polytabloid* presentation $`S^{\mu}`, the span of the polytabloids inside the Young permutation
+module $`M^{\mu}`, and then for the partition-indexed packaging {name}`TauCeti.spechtModule`.
+Specializing to $`\mathbb{Q}` gives the two rows $`\chi^{(n)} = 1` and
+$`\chi^{(1^n)} = \operatorname{sgn}` of the integer character table of $`S_n`.
 
-The mechanism is the same on both shapes: the orbit of a single polytabloid `e_t` consists of
-scalar multiples of `e_t`, so the Specht module is `R ∙ e_t` and the symmetric group acts on it
-through those scalars.  The coefficient of `{t}` in `r • e_t` is `r`, so the span is free of rank
-one even when `R` has zero divisors.  What differs is where the scalars come from.
+The mechanism is the same on both shapes: the orbit of a single polytabloid $`e_t` consists of
+scalar multiples of $`e_t`, so the Specht module is $`R \cdot e_t` and the symmetric group acts on
+it through those scalars. The coefficient of $`\{t\}` in $`r \cdot e_t` is $`r`, so the span is free
+of rank one even when $`R` has zero divisors. What differs is where the scalars come from.
 
-* On a shape with **at most one row** the column group of `t` is trivial, so `e_t` is the bare
-  tabloid `{t}` (`TauCeti.YoungTableau.polytabloid_eq_single_of_colSubgroup_eq_bot`); and the row
-  group of `t` is everything, so every permutation fixes `{t}`, the row group being the stabilizer
-  of a tabloid.  The scalars are all `1`.
-* On a shape with **at most one column** the column group of `t` is everything, so every
-  permutation is a column permutation of `t` and rescales `e_t` by its sign
-  (`TauCeti.YoungTableau.polytabloid_relabel_of_mem_colSubgroup`).  The scalars are the signs.
+* On a shape with *at most one row* the column group of $`t` is trivial, so $`e_t` is the bare
+  tabloid $`\{t\}` ({name}`TauCeti.YoungTableau.polytabloid_eq_single_of_colSubgroup_eq_bot`); and
+  the row group of $`t` is everything, so every permutation fixes $`\{t\}`, the row group being the
+  stabilizer of a tabloid. The scalars are all $`1`.
+* On a shape with *at most one column* the column group of $`t` is everything, so every
+  permutation is a column permutation of $`t` and rescales $`e_t` by its sign
+  ({name}`TauCeti.YoungTableau.polytabloid_relabel_of_mem_colSubgroup`).  The scalars are the signs.
 
 The two shape hypotheses come in the two equivalent forms that
-`TauCeti.YoungTableau.rowSubgroup_eq_top_iff` and `TauCeti.YoungTableau.colSubgroup_eq_top_iff`
-relate.  A statement whose conclusion mentions a tableau `t` — the polytabloid identities, and the
-description of the Specht module as the line through `e_t` — is stated on the row resp. column
-group of that `t`, as in `TauCeti.RepresentationTheory.Symmetric.Specht.Ideal.Extremes`, which
-proves the same two identifications for the left-ideal presentation `ℚ[Sₙ] c_t`.  A statement
-about `spechtSubrepresentation μ` alone is stated on the diagram, as `μ.colLen 0 ≤ 1` resp.
-`μ.rowLen 0 ≤ 1`, so that no tableau has to be produced to use it; the partition-level results
-below feed those hypotheses with `YoungDiagram.colLen_ofPartition_indiscrete_le_one` and
-`YoungDiagram.rowLen_ofPartition_ones_le_one`.  The two hypotheses are compatible rather than
-exclusive: on the empty diagram both hold, and there `Sₙ` is trivial and so are both characters.
-In characteristic two the sign action is trivial for every `n`.
+{name}`TauCeti.YoungTableau.rowSubgroup_eq_top_iff` and
+{name}`TauCeti.YoungTableau.colSubgroup_eq_top_iff` relate. A statement whose conclusion mentions a
+tableau $`t` — the polytabloid identities, and the description of the Specht module as the line
+through $`e_t` — is stated on the row resp. column group of that $`t`, as in
+{module -checked}`TauCeti.RepresentationTheory.Symmetric.Specht.Ideal.Extremes`, which proves the
+same two identifications for the left-ideal presentation $`\mathbb{Q}[S_n] c_t`. A statement about
+$`\operatorname{spechtSubrepresentation}(\mu)` alone is stated on the diagram, as
+{lean}`∀ μ : YoungDiagram, μ.colLen 0 ≤ 1` resp. {lean}`∀ μ : YoungDiagram, μ.rowLen 0 ≤ 1`, so that
+no tableau has to be produced to use it; the partition-level results below feed those hypotheses
+with {name}`YoungDiagram.colLen_ofPartition_indiscrete_le_one` and
+{name}`YoungDiagram.rowLen_ofPartition_ones_le_one`. The two hypotheses are compatible rather than
+exclusive: on the empty diagram both hold, and there $`S_n` is trivial and so are both characters.
+In characteristic two the sign action is trivial for every $`n`.
 
 "Is the trivial representation" and "is the sign representation" are stated the way the ideal file
-states them, as the action formula together with the rank: a line on which `σ` acts by `1`
-resp. by `sgn σ`.  No isomorphism with a separately constructed model object is built here.
-For the standard representation `S^{(n-1,1)}` over `ℚ`, see
-`TauCeti.RepresentationTheory.Symmetric.Specht.SingletonSecondRow`.
+states them, as the action formula together with the rank: a line on which $`\sigma` acts by $`1`
+resp. by $`\operatorname{sgn} \sigma`. No isomorphism with a separately constructed model object is
+built here. For the standard representation $`S^{(n-1,1)}` over $`\mathbb{Q}`, see
+{module -checked}`TauCeti.RepresentationTheory.Symmetric.Specht.SingletonSecondRow`.
 
 ## Main results
 
-* `TauCeti.spechtSubrepresentation_toRepresentation_eq_trivial`: **`S^{(n)}` is the trivial
-  representation**. `TauCeti.finrank_spechtSubrepresentation_of_colLen_le_one` shows that it
+* {forward}`TauCeti.spechtSubrepresentation_toRepresentation_eq_trivial`: *$`S^{(n)}` is the trivial
+  representation*. {forward}`TauCeti.finrank_spechtSubrepresentation_of_colLen_le_one` shows that it
   has rank one.
-* `TauCeti.spechtSubrepresentation_toRepresentation_apply_of_rowLen_le_one`: **`S^{(1ⁿ)}` is the
-  sign representation**. `TauCeti.finrank_spechtSubrepresentation_of_rowLen_le_one` shows that
-  it has rank one.
-* `TauCeti.spechtModule_indiscrete_ρ_apply`, `TauCeti.finrank_spechtModule_indiscrete`,
-  `TauCeti.spechtModule_ones_ρ_apply` and `TauCeti.finrank_spechtModule_ones`: the same four
-  statements for the partition-indexed Specht modules `S^{(n)}` and `S^{(1ⁿ)}`.
-* `TauCeti.spechtChar_indiscrete` and `TauCeti.spechtChar_ones`: the two integer characters,
-  `χ^{(n)} = 1` and `χ^{(1ⁿ)} = sgn`.
-* `TauCeti.symmetricCharacterTable_indiscrete` and `TauCeti.symmetricCharacterTable_ones`: the two
-  extreme rows of the character table of `Sₙ`, the all-ones row and the row of signs, the latter
-  read off the number of parts of the cycle type.
+* {forward}`TauCeti.spechtSubrepresentation_toRepresentation_apply_of_rowLen_le_one`: *$`S^{(1^n)}`
+  is the sign representation*. {forward}`TauCeti.finrank_spechtSubrepresentation_of_rowLen_le_one`
+  shows that it has rank one.
+* {forward}`TauCeti.spechtModule_indiscrete_ρ_apply`,
+  {forward}`TauCeti.finrank_spechtModule_indiscrete`, {forward}`TauCeti.spechtModule_ones_ρ_apply`
+  and {forward}`TauCeti.finrank_spechtModule_ones`: the same four statements for the
+  partition-indexed Specht modules $`S^{(n)}` and $`S^{(1^n)}`.
+* {forward}`TauCeti.spechtChar_indiscrete` and {forward}`TauCeti.spechtChar_ones`: the two integer
+  characters, $`\chi^{(n)} = 1` and $`\chi^{(1^n)} = \operatorname{sgn}`.
+* {forward}`TauCeti.symmetricCharacterTable_indiscrete` and
+  {forward}`TauCeti.symmetricCharacterTable_ones`: the two extreme rows of the character table of
+  $`S_n`, the all-ones row and the row of signs, the latter read off the number of parts of the
+  cycle type.
 
 ## References
 
-* [G. D. James, *The Representation Theory of the Symmetric Groups*][james1978], Chapter 4.
-* [W. Fulton, *Young Tableaux*][fulton1997], Section 7.2.
+* {cite "james1978"}[G. D. James, _The Representation Theory of the Symmetric Groups_], Chapter 4.
+* {cite "fulton1997"}[W. Fulton, _Young Tableaux_], Section 7.2.
 -/
 
 public section
@@ -105,7 +113,7 @@ theorem permutationModule_ρ_polytabloid_of_rowSubgroup_eq_top (t : YoungTableau
     Representation.ofMulAction_single, smul_tabloid_eq_self_iff.mpr hmem]
 
 /-- Every permutation scales the polytabloid of a tableau all of whose labels share a column by its
-sign: every permutation is then a column permutation of `t`. -/
+sign: every permutation is then a column permutation of {lean}`t`. -/
 @[simp]
 theorem permutationModule_ρ_polytabloid_of_colSubgroup_eq_top (t : YoungTableau μ)
     (h : colSubgroup t = ⊤) (σ : Equiv.Perm (Fin μ.card)) :
@@ -120,13 +128,13 @@ open YoungTableau
 
 /-! ## A Specht module whose generating polytabloid is scaled by the group
 
-Both extreme shapes are instances of one situation: every group element `σ` scales `e_t` by `χ σ`.
-Then the orbit of `e_t` spans the line through it, so that line is the whole Specht module and
-the group acts on it through `χ`. -/
+Both extreme shapes are instances of one situation: every group element $`\sigma` scales $`e_t` by
+$`\chi \sigma`. Then the orbit of $`e_t` spans the line through it, so that line is the whole Specht
+module and the group acts on it through $`\chi`. -/
 
 variable {χ : Equiv.Perm (Fin μ.card) → R}
 
-/-- If the group scales the polytabloid of `t`, the Specht module is the line through it: the
+/-- If the group scales the polytabloid of {lean}`t`, the Specht module is the line through it: the
 Specht module is the span of that orbit. -/
 private theorem spechtSubrepresentation_toSubmodule_eq_span (t : YoungTableau μ)
     (h : ∀ σ, (permutationModule (R := R) (shapePartition μ)).ρ σ (polytabloid (R := R) t) =
@@ -138,7 +146,7 @@ private theorem spechtSubrepresentation_toSubmodule_eq_span (t : YoungTableau μ
   · rw [Submodule.span_singleton_le_iff_mem]
     exact Submodule.subset_span ⟨1, by simp⟩
 
-/-- If a single polytabloid spans the Specht module, the module has rank one over `R`. -/
+/-- If a single polytabloid spans the Specht module, the module has rank one over {lean}`R`. -/
 private theorem finrank_spechtSubrepresentation_eq_one (t : YoungTableau μ)
     (h : (spechtSubrepresentation (R := R) μ).toSubmodule = R ∙ polytabloid (R := R) t) :
     finrank R (spechtSubrepresentation (R := R) μ).toSubmodule = 1 := by
@@ -189,9 +197,9 @@ theorem spechtSubrepresentation_toRepresentation_apply_of_colLen_le_one (h : μ.
   rw [one_smul,
     permutationModule_ρ_polytabloid_of_rowSubgroup_eq_top t ((rowSubgroup_eq_top_iff t).mpr h)]
 
-/-- **`S^{(n)}` is the trivial representation**: on a shape with at most one row the symmetric
+/-- *$`S^{(n)}` is the trivial representation*: on a shape with at most one row the symmetric
 group acts trivially on the span of the polytabloids.  Together with
-`TauCeti.finrank_spechtSubrepresentation_of_colLen_le_one` this identifies it as the
+{name}`TauCeti.finrank_spechtSubrepresentation_of_colLen_le_one` this identifies it as the
 rank-one trivial representation. -/
 theorem spechtSubrepresentation_toRepresentation_eq_trivial (h : μ.colLen 0 ≤ 1) :
     (spechtSubrepresentation (R := R) μ).toRepresentation =
@@ -220,9 +228,9 @@ theorem finrank_spechtSubrepresentation_of_rowLen_le_one (h : μ.rowLen 0 ≤ 1)
     (spechtSubrepresentation_toSubmodule_eq_span_of_colSubgroup_eq_top t
       ((colSubgroup_eq_top_iff t).mpr h))
 
-/-- **`S^{(1ⁿ)}` is the sign representation**: on a shape with at most one column the symmetric
+/-- *$`S^{(1^n)}` is the sign representation*: on a shape with at most one column the symmetric
 group acts on the span of the polytabloids through the sign character.  Together with
-`TauCeti.finrank_spechtSubrepresentation_of_rowLen_le_one` this identifies it as the
+{name}`TauCeti.finrank_spechtSubrepresentation_of_rowLen_le_one` this identifies it as the
 rank-one sign representation. -/
 theorem spechtSubrepresentation_toRepresentation_apply_of_rowLen_le_one (h : μ.rowLen 0 ≤ 1)
     (σ : Equiv.Perm (Fin μ.card)) (x : (spechtSubrepresentation (R := R) μ).toSubmodule) :
@@ -240,25 +248,26 @@ theorem spechtSubrepresentation_toRepresentation_apply_of_rowLen_le_one (h : μ.
 -- of the Specht subrepresentation by `FGModuleCat.of_carrier`, and then, wherever
 -- `TauCeti.finrank_spechtSubrepresentation` is imported, the dimension to a `standardCount`, so
 -- the plain left-hand side is never looked up. The pattern follows #8642.
-/-- **`S^{(n)}` has rank one.** -/
+/-- *$`S^{(n)}` has rank one.* -/
 @[simp↓]
 theorem finrank_spechtModule_indiscrete (n : ℕ) :
     finrank R (spechtModule (R := R) (Nat.Partition.indiscrete n)) = 1 :=
   finrank_spechtSubrepresentation_of_colLen_le_one
     (YoungDiagram.colLen_ofPartition_indiscrete_le_one n)
 
-/-- **`S^{(n)}` is the trivial representation**: the symmetric group fixes it pointwise.
+/-- *$`S^{(n)}` is the trivial representation*: the symmetric group fixes it pointwise.
 
-This is not a `simp` lemma: `TauCeti.spechtModule` is an `abbrev` for an `FDRep.of`, so
-`FDRep.of_ρ'` already rewrites its left-hand side to the action of
-`TauCeti.spechtSubrepresentation` along the relabelling. -/
+This is not a {tactic}`simp` lemma: {name}`TauCeti.spechtModule` is an
+{name (full := Lean.Parser.Command.abbrev)}`abbrev` for an {name}`FDRep.of`, so {name}`FDRep.of_ρ'`
+already rewrites its left-hand side to the action of {name}`TauCeti.spechtSubrepresentation` along
+the relabelling. -/
 theorem spechtModule_indiscrete_ρ_apply (n : ℕ) (σ : Equiv.Perm (Fin n))
     (x : spechtModule (R := R) (Nat.Partition.indiscrete n)) :
     (spechtModule (R := R) (Nat.Partition.indiscrete n)).ρ σ x = x := by
   rw [spechtModule_ρ_apply, spechtSubrepresentation_toRepresentation_apply_of_colLen_le_one
     (YoungDiagram.colLen_ofPartition_indiscrete_le_one n)]
 
-/-- **`S^{(n)}` is the trivial representation**, in the extensional form its character is read
+/-- *$`S^{(n)}` is the trivial representation*, in the extensional form its character is read
 off. -/
 theorem spechtModule_indiscrete_ρ_eq_trivial (n : ℕ) :
     (spechtModule (R := R) (Nat.Partition.indiscrete n)).ρ =
@@ -268,19 +277,20 @@ theorem spechtModule_indiscrete_ρ_eq_trivial (n : ℕ) :
     rw [spechtModule_indiscrete_ρ_apply, Representation.trivial_apply]
 
 -- A pre-lemma (`simp↓`), for the reason given at `finrank_spechtModule_indiscrete`.
-/-- **`S^{(1ⁿ)}` has rank one.** -/
+/-- *$`S^{(1^n)}` has rank one.* -/
 @[simp↓]
 theorem finrank_spechtModule_ones (n : ℕ) :
     finrank R (spechtModule (R := R) (Nat.Partition.ones n)) = 1 :=
   finrank_spechtSubrepresentation_of_rowLen_le_one
     (YoungDiagram.rowLen_ofPartition_ones_le_one n 0)
 
-/-- **`S^{(1ⁿ)}` is the sign representation**: the symmetric group acts on it through the sign
-character.  The sign is unchanged by the relabelling
-`Fin n ≃ Fin (YoungDiagram.ofPartition (1ⁿ)).card` that `TauCeti.spechtModule` transports along.
+/-- *$`S^{(1^n)}` is the sign representation*: the symmetric group acts on it through the sign
+character. The sign is unchanged by the relabelling
+$`\operatorname{Fin}(n) \simeq \operatorname{Fin}(\operatorname{card}(\operatorname{ofPartition}(1^n)))`
+that {name}`TauCeti.spechtModule` transports along.
 
-This is not a `simp` lemma, for the reason given at
-`TauCeti.spechtModule_indiscrete_ρ_apply`. -/
+This is not a {tactic}`simp` lemma, for the reason given at
+{name}`TauCeti.spechtModule_indiscrete_ρ_apply`. -/
 theorem spechtModule_ones_ρ_apply (n : ℕ) (σ : Equiv.Perm (Fin n))
     (x : spechtModule (R := R) (Nat.Partition.ones n)) :
     (spechtModule (R := R) (Nat.Partition.ones n)).ρ σ x = ((Equiv.Perm.sign σ : ℤ) : R) • x := by
@@ -289,10 +299,10 @@ theorem spechtModule_ones_ρ_apply (n : ℕ) (σ : Equiv.Perm (Fin n))
 
 end CommRing
 
-/-! ## The two extreme rows of the character table of `Sₙ` -/
+/-! ## The two extreme rows of the character table of $`S_n` -/
 
-/-- **`χ^{(n)} = 1`**: the character of the trivial representation, whose value is the dimension of
-its carrier. -/
+/-- *$`\chi^{(n)} = 1`*: the character of the trivial representation, whose value is the dimension
+of its carrier. -/
 @[simp]
 theorem spechtChar_indiscrete (n : ℕ) (σ : Equiv.Perm (Fin n)) :
     spechtChar (Nat.Partition.indiscrete n) σ = 1 := by
@@ -302,7 +312,7 @@ theorem spechtChar_indiscrete (n : ℕ) (σ : Equiv.Perm (Fin n)) :
       rw [finrank_spechtModule_indiscrete]; norm_num)
   exact_mod_cast hcast
 
-/-- **`χ^{(1ⁿ)} = sgn`**: the character of the sign representation. -/
+/-- *$`\chi^{(1^n)} = \operatorname{sgn}`*: the character of the sign representation. -/
 @[simp]
 theorem spechtChar_ones (n : ℕ) (σ : Equiv.Perm (Fin n)) :
     spechtChar (Nat.Partition.ones n) σ = (Equiv.Perm.sign σ : ℤ) := by
@@ -318,7 +328,7 @@ theorem spechtChar_ones (n : ℕ) (σ : Equiv.Perm (Fin n)) :
     norm_num
   exact_mod_cast hcast
 
-/-- **The `(n)` entry of the character table is `1` on every class**, the trivial character taking
+/-- *The $`(n)` entry of the character table is $`1` on every class*, the trivial character taking
 that value everywhere. -/
 @[simp]
 theorem spechtCharValue_indiscrete (n : ℕ) (ν : n.Partition) :
@@ -326,9 +336,10 @@ theorem spechtCharValue_indiscrete (n : ℕ) (ν : n.Partition) :
   obtain ⟨σ, hσ⟩ := ConjClasses.mk_surjective (partitionEquivConjClasses n ν)
   rw [spechtCharValue_eq_spechtChar _ _ hσ, spechtChar_indiscrete]
 
-/-- **The `(1ⁿ)` entry of the character table is the sign of the class of cycle type `ν`**, read
-off the number of parts of `ν` by `Equiv.Perm.sign_of_parts_partition`; the parts of
-`Equiv.Perm.partition` include the fixed points, so the correction is the ambient `n`. -/
+/-- *The $`(1^n)` entry of the character table is the sign of the class of cycle type {lean}`ν`*,
+read off the number of parts of {lean}`ν` by {name}`Equiv.Perm.sign_of_parts_partition`; the parts
+of {name}`Equiv.Perm.partition` include the fixed points, so the correction is the ambient
+{lean}`n`. -/
 @[simp]
 theorem spechtCharValue_ones (n : ℕ) (ν : n.Partition) :
     spechtCharValue (Nat.Partition.ones n) ν = (-1) ^ (n + Multiset.card ν.parts) := by
@@ -343,21 +354,21 @@ theorem spechtCharValue_ones (n : ℕ) (ν : n.Partition) :
     Equiv.Perm.sign_of_parts_partition, hparts, Fintype.card_fin]
   simp
 
-/-- **The row of `(n)` in the character table of `Sₙ` is the all-ones row**, the trivial character
-taking the value `1` on every conjugacy class.
+/-- *The row of $`(n)` in the character table of $`S_n` is the all-ones row*, the trivial character
+taking the value $`1` on every conjugacy class.
 
-This is not a `simp` lemma: `TauCeti.symmetricCharacterTable_apply` already rewrites its left-hand
-side to `TauCeti.spechtCharValue`, where `TauCeti.spechtCharValue_indiscrete` finishes the
-reduction. -/
+This is not a {tactic}`simp` lemma: {name}`TauCeti.symmetricCharacterTable_apply` already rewrites
+its left-hand side to {name}`TauCeti.spechtCharValue`, where
+{name}`TauCeti.spechtCharValue_indiscrete` finishes the reduction. -/
 theorem symmetricCharacterTable_indiscrete (n : ℕ) (ν : n.Partition) :
     symmetricCharacterTable n (Nat.Partition.indiscrete n) ν = 1 := by
   rw [symmetricCharacterTable_apply, spechtCharValue_indiscrete]
 
-/-- **The row of `(1ⁿ)` in the character table of `Sₙ` is the row of signs**, the sign character
-evaluated on the class of cycle type `ν`.
+/-- *The row of $`(1^n)` in the character table of $`S_n` is the row of signs*, the sign character
+evaluated on the class of cycle type {lean}`ν`.
 
-This is not a `simp` lemma, for the reason given at
-`TauCeti.symmetricCharacterTable_indiscrete`. -/
+This is not a {tactic}`simp` lemma, for the reason given at
+{name}`TauCeti.symmetricCharacterTable_indiscrete`. -/
 theorem symmetricCharacterTable_ones (n : ℕ) (ν : n.Partition) :
     symmetricCharacterTable n (Nat.Partition.ones n) ν = (-1) ^ (n + Multiset.card ν.parts) := by
   rw [symmetricCharacterTable_apply, spechtCharValue_ones]

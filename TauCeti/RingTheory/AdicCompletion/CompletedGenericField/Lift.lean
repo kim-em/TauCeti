@@ -12,6 +12,8 @@ import TauCeti.RingTheory.AdicCompletion.Algebra
 import TauCeti.RingTheory.Valuation.Integers
 import Mathlib.GroupTheory.ArchimedeanDensely
 
+set_option doc.verso true
+
 /-!
 # Extending maps into the completed generic integers
 
@@ -21,7 +23,7 @@ If the parameter has nonzero image, it extends further to the completed generic 
 
 ## References
 
-* [N. Tsuzuki, *Minimal slope conjecture of F-isocrystals*](https://arxiv.org/abs/1910.03871v3),
+* [N. Tsuzuki, _Minimal slope conjecture of F-isocrystals_](https://arxiv.org/abs/1910.03871v3),
   §3.1.
 -/
 
@@ -53,7 +55,7 @@ theorem completedGenericIntegers_ringHom_ext
 variable (π) (f : A →+* completedGenericIntegers π')
   (hf : (maximalIdeal (completedGenericIntegers π')).comap f = Ideal.span {π})
 
-/-- A map which contracts the maximal ideal to `(π)` extends to the generic local ring. -/
+/-- A map which contracts the maximal ideal to $`(\pi)` extends to the generic local ring. -/
 noncomputable def genericLocalRingLift :
     genericLocalRing π →+* completedGenericIntegers π' :=
   IsLocalization.lift (M := (Ideal.span {π}).primeCompl) (S := genericLocalRing π)
@@ -138,7 +140,7 @@ theorem completedGenericIntegersLift_unique
 
 section Frobenius
 
-/-- If the affine map induces the `q`-power operation modulo the maximal ideal, its completed
+/-- If the affine map induces the {lean}`q`-power operation modulo the maximal ideal, its completed
 extension induces the same operation on the entire residue field. -/
 theorem residue_completedGenericIntegersLift (f : A →+* completedGenericIntegers π)
     (hf : (maximalIdeal (completedGenericIntegers π)).comap f = Ideal.span {π}) {q : ℕ}

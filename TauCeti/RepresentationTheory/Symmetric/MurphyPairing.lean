@@ -8,61 +8,67 @@ module
 public import TauCeti.RepresentationTheory.Symmetric.SignedMurphy
 import TauCeti.Combinatorics.Young.Dominance
 import TauCeti.GroupTheory.Perm.Transporter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Murphy's pairing at parameter one
 
-Let `μ` be a partition of `n` and `c, d` standard `μ`-tableaux, with Murphy's signed element
-`y_cd = d(c)⁻¹ y_μ d(d)` (`TauCeti.signedMurphyElement`). For two words `I, J` on the labels
-`1, …, n`, consider the sum of the coefficients of `y_cd` over the permutations `σ` carrying
-`I` to `J`, that is with `J (σ k) = I k` for every `k`:
+Let $`\mu` be a partition of $`n` and $`c, d` standard $`\mu`-tableaux, with Murphy's signed element
+$`y_{cd} = d(c)^{-1} y_\mu d(d)` ({name}`TauCeti.signedMurphyElement`). For two words $`I, J` on the
+labels $`1, \ldots, n`, consider the sum of the coefficients of $`y_{cd}` over the permutations
+$`\sigma` carrying $`I` to $`J`, that is with $`J(\sigma(k)) = I(k)` for every $`k`:
 
-`⟨I, J⟩_cd = ∑_{J ∘ σ = I} y_cd(σ)`.
+$`\langle I, J\rangle_{cd} = \sum_{J \circ \sigma = I} y_{cd}(\sigma)`.
 
-When `I` and `J` record the rows of the labels in two tableaux `t` and `s` of a common shape `λ`,
-the permutations carrying `I` to `J` are those carrying each row of `t` onto the same row of `s`.
-They are the terms of Murphy's unsigned element `x_st = d(s)⁻¹ x_λ d(t)`, each with
-coefficient `1`, so `⟨I, J⟩_cd` is Murphy's pairing `⟨x_st, y_cd⟩`, the coefficient of `1` in
-`x_st y_cd*`. The same sum is the coefficient of the basis tensor `v_J` in `y_cd v_I` for the
-place action of the symmetric group on tensor space, which is how it enters Härterich's description
-of the kernel of that action.
+When $`I` and $`J` record the rows of the labels in two tableaux $`t` and $`s` of a common shape
+$`\lambda`, the permutations carrying $`I` to $`J` are those carrying each row of $`t` onto the same
+row of $`s`. They are the terms of Murphy's unsigned element $`x_{st} = d(s)^{-1} x_\lambda d(t)`,
+each with coefficient $`1`, so $`\langle I, J\rangle_{cd}` is Murphy's pairing
+$`\langle x_{st}, y_{cd}\rangle`, the coefficient of $`1` in $`x_{st} y_{cd}^*`. The same sum is the
+coefficient of the basis tensor $`v_J` in $`y_{cd} v_I` for the place action of the symmetric group
+on tensor space, which is how it enters Härterich's description of the kernel of that action.
 
-The coefficients of `y_cd` are the signs of the permutations carrying each row of `d` onto the same
-row of `c`, up to a global sign (`TauCeti.signedMurphyElement_coeff_permCongrHom`). Hence
-`⟨I, J⟩_cd` is, up to sign, the signed count of the permutations carrying the pair of labellings
-`(I, rows of d)` to `(J, rows of c)`. That count vanishes unless both pairs are injective
-(`TauCeti.injective_of_sum_sign_filter_forall_apply_eq_ne_zero`): two labels sharing a letter of
-`I` and a row of `d` are interchanged by a transposition, which cancels the terms in pairs.
+The coefficients of $`y_{cd}` are the signs of the permutations carrying each row of $`d` onto the
+same row of $`c`, up to a global sign ({name}`TauCeti.signedMurphyElement_coeff_permCongrHom`).
+Hence $`\langle I, J\rangle_{cd}` is, up to sign, the signed count of the permutations carrying the
+pair of labellings $`(I, \text{rows of } d)` to $`(J, \text{rows of } c)`. That count vanishes
+unless both pairs are injective
+({name}`TauCeti.injective_of_sum_sign_filter_forall_apply_eq_ne_zero`): two labels sharing a letter
+of $`I` and a row of $`d` are interchanged by a transposition, which cancels the terms in pairs.
 
-This gives **Murphy's pairing lemma** at `q = 1`. Write `c′` for the transpose of `c`, whose rows
-are the columns of `c`, and `s ⊴ u` when, for every `k`, the shape filled by the labels below `k`
-in `u` dominates the row distribution of those labels in `s`.
+This gives *Murphy's pairing lemma* at $`q = 1`. Write $`c'` for the transpose of $`c`, whose rows
+are the columns of $`c`, and $`s \trianglelefteq u` when, for every $`k`, the shape filled by the
+labels below $`k` in $`u` dominates the row distribution of those labels in $`s`.
 
-* If `⟨x_st, y_cd⟩ ≠ 0`, then `s ⊴ c′` and `t ⊴ d′`
-  (`Nat.Partition.rowCount_le_of_sum_coeff_signedMurphyElement_ne_zero`). Here no row of `s`
-  meets a row of `c`, that is a column of `c′`, in two labels, and the dominance lemma applies to
-  the initial segments of the labels.
-* `⟨x_{c′d′}, y_cd⟩ = 1` (`Nat.Partition.sum_coeff_signedMurphyElement_filter_colIndex_eq_one`).
-  The only permutation carrying each row and each column of `d` onto the same row and column of
-  `c` is the relabelling from `d` to `c`, and its sign cancels the global sign of `y_cd`.
+* If $`\langle x_{st}, y_{cd}\rangle \neq 0`, then $`s \trianglelefteq c'` and
+  $`t \trianglelefteq d'`
+  ({forward}`Nat.Partition.rowCount_le_of_sum_coeff_signedMurphyElement_ne_zero`). Here no row of
+  $`s` meets a row of $`c`, that is a column of $`c'`, in two labels, and the dominance lemma
+  applies to the initial segments of the labels.
+* $`\langle x_{c'd'}, y_{cd}\rangle = 1`
+  ({forward}`Nat.Partition.sum_coeff_signedMurphyElement_filter_colIndex_eq_one`). The only
+  permutation carrying each row and each column of $`d` onto the same row and column of $`c` is the
+  relabelling from $`d` to $`c`, and its sign cancels the global sign of $`y_{cd}`.
 
 ## Main results
 
-* `Nat.Partition.injective_of_sum_coeff_signedMurphyElement_ne_zero`: a nonzero pairing forces
-  the letters of `I` to separate the labels in each row of `d`, and those of `J` the labels in
-  each row of `c`.
-* `Nat.Partition.rowCount_le_of_sum_coeff_signedMurphyElement_ne_zero`: the dominance half of
-  Murphy's pairing lemma.
-* `Nat.Partition.sum_coeff_signedMurphyElement_filter_colIndex_eq_one`: the diagonal value of the
-  pairing.
+* {forward}`Nat.Partition.injective_of_sum_coeff_signedMurphyElement_ne_zero`: a nonzero pairing
+  forces the letters of $`I` to separate the labels in each row of $`d`, and those of $`J` the
+  labels in each row of $`c`.
+* {forward}`Nat.Partition.rowCount_le_of_sum_coeff_signedMurphyElement_ne_zero`: the dominance half
+  of Murphy's pairing lemma.
+* {forward}`Nat.Partition.sum_coeff_signedMurphyElement_filter_colIndex_eq_one`: the diagonal value
+  of the pairing.
 
 ## References
 
-* G. E. Murphy, *The representations of Hecke algebras of type `A_n`*, J. Algebra 173 (1995),
+* G. E. Murphy, _The representations of Hecke algebras of type $`A_n`_, J. Algebra 173 (1995),
   97–121, Lemma 4.16.
-* S. Doty, *Schur–Weyl duality in positive characteristic*, Contemp. Math. 478 (2009), §6,
+* S. Doty, _Schur–Weyl duality in positive characteristic_, Contemp. Math. 478 (2009), §6,
   Lemmas 9 and 10.
-* M. Härterich, *Murphy bases of generalized Temperley–Lieb algebras*, Arch. Math. 72 (1999),
+* M. Härterich, _Murphy bases of generalized Temperley–Lieb algebras_, Arch. Math. 72 (1999),
   Lemma 3.
 -/
 
@@ -75,9 +81,10 @@ open Equiv Finset StandardYoungTableau YoungTableau
 
 variable {R : Type*} [CommRing R] {n : ℕ} {β : Type*} [DecidableEq β]
 
-/-- The pairing of `y_cd` with the permutations carrying `I` to `J` is, up to the global sign of
-`y_cd`, the signed count of the permutations of the labels of `μ` carrying the labelling by
-`I` and the rows of `d` to the labelling by `J` and the rows of `c`. -/
+/-- The pairing of $`y_{cd}` with the permutations carrying {lean}`I` to {lean}`J` is, up to the
+global sign of $`y_{cd}`, the signed count of the permutations of the labels of {lean}`μ` carrying
+the labelling by {lean}`I` and the rows of {lean}`d` to the labelling by {lean}`J` and the rows of
+{lean}`c`. -/
 private theorem sum_coeff_signedMurphyElement_filter_eq (μ : n.Partition)
     (c d : StandardYoungTableau (YoungDiagram.ofPartition μ)) (I J : Fin n → β) :
     ∑ σ : Perm (Fin n) with (∀ k, J (σ k) = I k), (signedMurphyElement R μ c d).coeff σ =
@@ -104,11 +111,11 @@ private theorem sum_coeff_signedMurphyElement_filter_eq (μ : n.Partition)
   simp only [hJI, Prod.mk.injEq, forall_and]
   split_ifs <;> simp_all
 
-/-- **A nonzero Murphy pairing separates the labels.** If the coefficients of `y_cd` over the
-permutations carrying the word `I` to the word `J` have a nonzero sum, then two distinct labels
-in a common row of `d` carry distinct letters of `I`, and two distinct labels in a common row of
-`c` carry distinct letters of `J`. The labels of the tableaux are read in `Fin n` along
-`YoungDiagram.card_ofPartition`. -/
+/-- *A nonzero Murphy pairing separates the labels.* If the coefficients of $`y_{cd}` over the
+permutations carrying the word {lean}`I` to the word {lean}`J` have a nonzero sum, then two distinct
+labels in a common row of {lean}`d` carry distinct letters of {lean}`I`, and two distinct labels in
+a common row of {lean}`c` carry distinct letters of {lean}`J`. The labels of the tableaux are read
+in {lean}`Fin n` along {name}`YoungDiagram.card_ofPartition`. -/
 theorem injective_of_sum_coeff_signedMurphyElement_ne_zero (μ : n.Partition)
     (c d : StandardYoungTableau (YoungDiagram.ofPartition μ)) (I J : Fin n → β)
     (h : ∑ σ : Perm (Fin n) with (∀ k, J (σ k) = I k),
@@ -129,11 +136,12 @@ theorem injective_of_sum_coeff_signedMurphyElement_ne_zero (μ : n.Partition)
   · exact Fin.cast_injective _ (hc (Prod.ext (by simpa using hJ) hr))
   · exact Fin.cast_injective _ (hd (Prod.ext (by simpa using hI) hr))
 
-/-- **Murphy's pairing lemma, dominance half.** Let `s, t` be tableaux of a common shape with `n`
-cells. If Murphy's pairing `⟨x_st, y_cd⟩`, the sum of the coefficients of `y_cd` over the
-permutations carrying each row of `t` onto the same row of `s`, is nonzero, then `s ⊴ c′` and
-`t ⊴ d′`: for every `k` and `i`, among the labels below `k`, the first `i + 1` rows of the
-transpose `c′` hold at least as many as those of `s`, and likewise for `d′` and `t`. -/
+/-- *Murphy's pairing lemma, dominance half.* Let $`s, t` be tableaux of a common shape with
+{lean}`n` cells. If Murphy's pairing $`\langle x_{st}, y_{cd}\rangle`, the sum of the coefficients
+of $`y_{cd}` over the permutations carrying each row of {lean}`t` onto the same row of {lean}`s`, is
+nonzero, then $`s \trianglelefteq c'` and $`t \trianglelefteq d'`: for every $`k` and $`i`, among
+the labels below $`k`, the first $`i + 1` rows of the transpose $`c'` hold at least as many as those
+of {lean}`s`, and likewise for $`d'` and {lean}`t`. -/
 theorem rowCount_le_of_sum_coeff_signedMurphyElement_ne_zero (μ : n.Partition)
     (c d : StandardYoungTableau (YoungDiagram.ofPartition μ)) {lam : YoungDiagram}
     (s t : YoungTableau lam) (hlam : lam.card = n)
@@ -154,9 +162,9 @@ theorem rowCount_le_of_sum_coeff_signedMurphyElement_ne_zero (μ : n.Partition)
   · refine Fin.cast_injective hlam (hd _ _ (by simpa using hr) ?_)
     simpa using hcol
 
-/-- **Murphy's pairing lemma, diagonal value**: `⟨x_{c′d′}, y_cd⟩ = 1`. The coefficients of
-`y_cd` at the permutations carrying each row of the transpose `d′`, that is each column of `d`,
-onto the same column of `c` sum to `1`. -/
+/-- *Murphy's pairing lemma, diagonal value*: $`\langle x_{c'd'}, y_{cd}\rangle = 1`. The
+coefficients of $`y_{cd}` at the permutations carrying each row of the transpose $`d'`, that is each
+column of {lean}`d`, onto the same column of {lean}`c` sum to $`1`. -/
 theorem sum_coeff_signedMurphyElement_filter_colIndex_eq_one (μ : n.Partition)
     (c d : StandardYoungTableau (YoungDiagram.ofPartition μ)) :
     ∑ σ : Perm (Fin n) with

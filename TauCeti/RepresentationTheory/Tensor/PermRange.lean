@@ -8,26 +8,30 @@ module
 public import Mathlib.RepresentationTheory.Intertwining
 public import TauCeti.RepresentationTheory.Symmetric.TensorAction.Basic
 public import TauCeti.RepresentationTheory.Tensor.Power
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The image of a group-algebra element acting on a tensor power
 
-Permuting the tensor factors of `⨂[R]^d M` commutes with the diagonal action of a representation
-`ρ` on `M`, so an element `a` of the group algebra `R[S_d]` acts on the tensor power by an
-intertwining map of `ρ.tensorPower d` with itself.  Its image is therefore a subrepresentation of
-the tensor power.  This file records that image and the elementary ways it depends on `a`: the
-identity cuts out the whole tensor power, the zero cuts out `⊥`, multiplying on the right shrinks
-the image, and conjugating by a permutation moves the image by that permutation of the factors,
-which is then an isomorphism of representations between the two images.
+Permuting the tensor factors of $`\bigotimes[R]^d M` commutes with the diagonal action of a
+representation $`\rho` on $`M`, so an element $`a` of the group algebra $`R[S_d]` acts on the tensor
+power by an intertwining map of the tensor power representation $`\rho^{\otimes d}` with itself. Its
+image is therefore a subrepresentation of the tensor power. This file records that image and the
+elementary ways it depends on $`a`: the identity cuts out the whole tensor power, the zero cuts out
+$`\bot`, multiplying on the right shrinks the image, and conjugating by a permutation moves the
+image by that permutation of the factors, which is then an isomorphism of representations between
+the two images.
 
-Nothing here is specific to Young symmetrizers; taking `a` to be one is the Weyl construction.
+Nothing here is specific to Young symmetrizers; taking $`a` to be one is the Weyl construction.
 
 ## Main definitions
 
-* `TauCeti.tensorPowerPermMap`: acting on `⨂[R]^d M` by an element of `R[S_d]`, as an
-  intertwining map of the tensor power with itself.
-* `TauCeti.tensorPowerRange`: the image of that map, as a subrepresentation.
-* `TauCeti.tensorPowerReindexEquiv`: a permutation of the tensor factors carrying one
+* {forward}`TauCeti.tensorPowerPermMap`: acting on $`\bigotimes[R]^d M` by an element of $`R[S_d]`,
+  as an intertwining map of the tensor power with itself.
+* {forward}`TauCeti.tensorPowerRange`: the image of that map, as a subrepresentation.
+* {forward}`TauCeti.tensorPowerReindexEquiv`: a permutation of the tensor factors carrying one
   subrepresentation of the tensor power onto another, as an isomorphism of representations.
 -/
 
@@ -43,8 +47,9 @@ variable {R : Type u} {G : Type v} {M : Type w}
 variable [CommSemiring R] [Monoid G] [AddCommMonoid M] [Module R M]
 variable (ρ : Representation R G M) (d : ℕ) (a b : MonoidAlgebra R (Equiv.Perm (Fin d)))
 
-/-- Acting on `⨂[R]^d M` by an element of `R[S_d]`, permuting tensor factors, is an intertwining
-map of the diagonal action of `ρ` on the tensor power with itself: the two actions commute. -/
+/-- Acting on $`\bigotimes[R]^d M` by an element of $`R[S_d]`, permuting tensor factors, is an
+intertwining map of the diagonal action of {lean}`ρ` on the tensor power with itself: the two
+actions commute. -/
 noncomputable def tensorPowerPermMap :
     Representation.IntertwiningMap (ρ.tensorPower d) (ρ.tensorPower d) where
   toLinearMap := (PiTensorProduct.reindexRepresentation R M (Fin d)).asAlgebraHom a
@@ -59,12 +64,12 @@ theorem tensorPowerPermMap_toLinearMap :
       (PiTensorProduct.reindexRepresentation R M (Fin d)).asAlgebraHom a :=
   (rfl)
 
-/-- The image of `a ∈ R[S_d]`, acting on `⨂[R]^d M` by permuting tensor factors, as a
-subrepresentation of the `d`-th tensor power of `ρ`. -/
+/-- The image of $`a \in R[S_d]`, acting on $`\bigotimes[R]^d M` by permuting tensor factors, as a
+subrepresentation of the {lean}`d`-th tensor power of {lean}`ρ`. -/
 noncomputable def tensorPowerRange : Subrepresentation (ρ.tensorPower d) :=
   (tensorPowerPermMap ρ d a).range
 
-/-- The submodule underlying `tensorPowerRange` is the range of the group-algebra action. -/
+/-- The submodule underlying {name}`tensorPowerRange` is the range of the group-algebra action. -/
 @[simp]
 theorem tensorPowerRange_toSubmodule :
     (tensorPowerRange ρ d a).toSubmodule =
@@ -86,7 +91,8 @@ theorem tensorPowerRange_zero : tensorPowerRange ρ d 0 = ⊥ :=
     -- the submodule underlying the zero subrepresentation is `⊥`
     rfl
 
-/-- Multiplying on the right shrinks the image: `⨂^d M · a b ⊆ ⨂^d M · a`. -/
+/-- Multiplying on the right shrinks the image:
+$`\bigotimes^d M \cdot a b \subseteq \bigotimes^d M \cdot a`. -/
 theorem tensorPowerRange_mul_le : tensorPowerRange ρ d (a * b) ≤ tensorPowerRange ρ d a := by
   have h : (tensorPowerRange ρ d (a * b)).toSubmodule ≤ (tensorPowerRange ρ d a).toSubmodule := by
     rw [tensorPowerRange_toSubmodule, tensorPowerRange_toSubmodule, map_mul]
@@ -112,10 +118,10 @@ theorem tensorPowerRange_conj (σ : Equiv.Perm (Fin d)) :
     PiTensorProduct.reindexRepresentation_apply]
 
 variable {ρ d} in
-/-- **Permuting the tensor factors is an isomorphism between the subrepresentations it matches
-up.** If permuting the factors by `σ` carries the underlying submodule of `W` onto that of `W'`,
-then it is an isomorphism of representations from `W` to `W'`, because it commutes with the
-diagonal action. -/
+/-- *Permuting the tensor factors is an isomorphism between the subrepresentations it matches up.*
+If permuting the factors by {lean}`σ` carries the underlying submodule of {lean}`W` onto that of
+{lean}`W'`, then it is an isomorphism of representations from {lean}`W` to {lean}`W'`, because it
+commutes with the diagonal action. -/
 noncomputable def tensorPowerReindexEquiv (σ : Equiv.Perm (Fin d))
     {W W' : Subrepresentation (ρ.tensorPower d)}
     (h : W'.toSubmodule =
@@ -134,7 +140,7 @@ noncomputable def tensorPowerReindexEquiv (σ : Equiv.Perm (Fin d))
         PiTensorProduct.reindexRepresentation_apply, LinearEquiv.coe_toLinearMap] using h
 
 variable {ρ d} in
-/-- The isomorphism `TauCeti.tensorPowerReindexEquiv` permutes the tensor factors. -/
+/-- The isomorphism {name}`TauCeti.tensorPowerReindexEquiv` permutes the tensor factors. -/
 @[simp]
 theorem tensorPowerReindexEquiv_apply_coe (σ : Equiv.Perm (Fin d))
     {W W' : Subrepresentation (ρ.tensorPower d)}
@@ -147,7 +153,7 @@ theorem tensorPowerReindexEquiv_apply_coe (σ : Equiv.Perm (Fin d))
   LinearEquiv.ofSubmodules_apply _ _ x
 
 variable {ρ d} in
-/-- The inverse of `TauCeti.tensorPowerReindexEquiv` permutes the tensor factors back. -/
+/-- The inverse of {name}`TauCeti.tensorPowerReindexEquiv` permutes the tensor factors back. -/
 @[simp]
 theorem tensorPowerReindexEquiv_symm_apply_coe (σ : Equiv.Perm (Fin d))
     {W W' : Subrepresentation (ρ.tensorPower d)}

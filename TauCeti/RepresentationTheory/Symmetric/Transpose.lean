@@ -6,42 +6,49 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.Symmetric.Symmetrizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sign automorphism and the transposed tableau
 
-Transposing a `μ`-tableau `t` (`TauCeti.YoungTableau.transpose`) exchanges its rows and its
-columns, so it exchanges the row group and the column group of `t`
-(`TauCeti.YoungTableau.rowSubgroup_transpose`, `TauCeti.YoungTableau.colSubgroup_transpose`). In
-the group algebra `R[Sₙ]` the **sign automorphism** `ε = TauCeti.signTwist`, `σ ↦ sgn(σ) σ`, turns
-the sum over a group into the signed sum over the same group and back. Together these give the
-identities
+Transposing a $`\mu`-tableau $`t` ({name}`TauCeti.YoungTableau.transpose`) exchanges its rows and
+its columns, so it exchanges the row group and the column group of $`t`
+({name}`TauCeti.YoungTableau.rowSubgroup_transpose`,
+{name}`TauCeti.YoungTableau.colSubgroup_transpose`). In the group algebra $`R[S_n]` the *sign
+automorphism* {forward_lean}`ε = TauCeti.signTwist`,
+$`\sigma \mapsto \operatorname{sgn}(\sigma) \sigma`, turns the sum over a group into the signed sum
+over the same group and back. Together these give the identities
 
-`ε(a_t) = b_(tᵗ)`, `ε(b_t) = a_(tᵗ)`, hence `ε(c_t) = b_(tᵗ) a_(tᵗ)`,
+$`\varepsilon(a_t) = b_{t^t}`, $`\varepsilon(b_t) = a_{t^t}`, hence
+$`\varepsilon(c_t) = b_{t^t} a_{t^t}`,
 
-between the row symmetrizer `a_t`, the column antisymmetrizer `b_t` and the Young symmetrizer
-`c_t = a_t b_t` of `t` and the corresponding elements of `tᵗ`. The last one is the Young
-symmetrizer of `tᵗ` with its two factors in the opposite order. These identities are the starting
-point of the comparison of the Specht module of `λ`, twisted by the sign representation, with the
-Specht module of the transposed shape.
+between the row symmetrizer $`a_t`, the column antisymmetrizer $`b_t` and the Young symmetrizer
+$`c_t = a_t b_t` of $`t` and the corresponding elements of $`t^t`. The last one is the Young
+symmetrizer of $`t^t` with its two factors in the opposite order. These identities are the starting
+point of the comparison of the Specht module of $`\lambda`, twisted by the sign representation, with
+the Specht module of the transposed shape.
 
-The labels of `tᵗ` are `Fin μᵗ.card`, not `Fin μ.card`; the two symmetric groups are identified
-by `Equiv.permCongrHom` along `finCongr (YoungDiagram.card_transpose μ)`, and the group algebras
-by `MonoidAlgebra.domCongr` of that isomorphism.
+The labels of $`t^t` are {forward_lean}`Fin (YoungDiagram.card μ.transpose)`, not
+{forward_lean}`Fin (YoungDiagram.card μ)`; the two symmetric groups are identified by
+{name}`Equiv.permCongrHom` along {forward_lean}`finCongr (YoungDiagram.card_transpose μ)`, and the
+group algebras by {name}`MonoidAlgebra.domCongr` of that isomorphism.
 
 ## Main results
 
-* `TauCeti.YoungTableau.signTwist_rowSymmetrizer`,
-  `TauCeti.YoungTableau.signTwist_columnAntisymmetrizer` and
-  `TauCeti.YoungTableau.signTwist_youngSymmetrizer`: `ε(a_t) = b_(tᵗ)`, `ε(b_t) = a_(tᵗ)` and
-  `ε(c_t) = b_(tᵗ) a_(tᵗ)`.
-* `TauCeti.YoungTableau.signTransposeAlgEquiv`: the same identities read as an isomorphism
-  `ψ` of group algebras from the labels of `μ` to those of `μᵗ`, which is free of transports:
-  `ψ(a_t) = b_(tᵗ)`, `ψ(b_t) = a_(tᵗ)`, and `ψ ∘ ψ` is the relabelling from `μ` to `μᵗᵗ`.
+* {forward}`TauCeti.YoungTableau.signTwist_rowSymmetrizer`,
+  {forward}`TauCeti.YoungTableau.signTwist_columnAntisymmetrizer` and
+  {forward}`TauCeti.YoungTableau.signTwist_youngSymmetrizer`: $`\varepsilon(a_t) = b_{t^t}`,
+  $`\varepsilon(b_t) = a_{t^t}` and $`\varepsilon(c_t) = b_{t^t} a_{t^t}`.
+* {forward}`TauCeti.YoungTableau.signTransposeAlgEquiv`: the same identities read as an isomorphism
+  $`\psi` of group algebras from the labels of $`\mu` to those of $`\mu^t`, which is free of
+  transports: $`\psi(a_t) = b_{t^t}`, $`\psi(b_t) = a_{t^t}`, and $`\psi \circ \psi` is the
+  relabelling from $`\mu` to $`\mu^{tt}`.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course* (1991), Lecture 4, §4.1.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_ (1991), Lecture 4, §4.1.
 -/
 
 public section
@@ -52,8 +59,8 @@ namespace YoungTableau
 
 variable {R : Type*} [CommRing R] {μ : YoungDiagram}
 
-/-- **The sign automorphism sends the row symmetrizer of `t` to the column antisymmetrizer of
-`tᵗ`**: `ε(a_t) = b_(tᵗ)`, the labels of `tᵗ` being read in `Fin μ.card`. -/
+/-- *The sign automorphism sends the row symmetrizer of {lean}`t` to the column antisymmetrizer of
+$`t^t`*: $`\varepsilon(a_t) = b_{t^t}`, the labels of $`t^t` being read in {lean}`Fin μ.card`. -/
 @[simp]
 theorem signTwist_rowSymmetrizer (t : YoungTableau μ) :
     signTwist R _ (rowSymmetrizer t) =
@@ -68,8 +75,8 @@ theorem signTwist_rowSymmetrizer (t : YoungTableau μ) :
   · simp [h, mem_colSubgroup_transpose.mp h]
   · simp [h, mt mem_colSubgroup_transpose.mpr h]
 
-/-- **The sign automorphism sends the column antisymmetrizer of `t` to the row symmetrizer of
-`tᵗ`**: `ε(b_t) = a_(tᵗ)`, the labels of `tᵗ` being read in `Fin μ.card`. -/
+/-- *The sign automorphism sends the column antisymmetrizer of {lean}`t` to the row symmetrizer of
+$`t^t`*: $`\varepsilon(b_t) = a_{t^t}`, the labels of $`t^t` being read in {lean}`Fin μ.card`. -/
 @[simp]
 theorem signTwist_columnAntisymmetrizer (t : YoungTableau μ) :
     signTwist R _ (columnAntisymmetrizer t) =
@@ -84,9 +91,9 @@ theorem signTwist_columnAntisymmetrizer (t : YoungTableau μ) :
   · simp [h, mem_rowSubgroup_transpose.mp h, ← Int.cast_mul]
   · simp [h, mt mem_rowSubgroup_transpose.mpr h]
 
-/-- **The sign automorphism sends the Young symmetrizer of `t` to the Young symmetrizer of `tᵗ`
-with its factors in the opposite order**: `ε(c_t) = b_(tᵗ) a_(tᵗ)`, the labels of `tᵗ` being
-read in `Fin μ.card`. -/
+/-- *The sign automorphism sends the Young symmetrizer of {lean}`t` to the Young symmetrizer of
+$`t^t` with its factors in the opposite order*: $`\varepsilon(c_t) = b_{t^t} a_{t^t}`, the labels of
+$`t^t` being read in {lean}`Fin μ.card`. -/
 @[simp]
 theorem signTwist_youngSymmetrizer (t : YoungTableau μ) :
     signTwist R _ (youngSymmetrizer t) =
@@ -98,17 +105,18 @@ theorem signTwist_youngSymmetrizer (t : YoungTableau μ) :
 /-! ## The sign-transpose isomorphism of group algebras -/
 
 variable (R) in
-/-- The **sign-transpose isomorphism** `ψ` from `R[Sₙ]` on the labels of `μ` to `R[Sₙ]` on the
-labels of `μᵗ`: the sign automorphism followed by the identification of the two label sets, so
-that `ψ(σ) = sgn(σ) σ`.  It exchanges row symmetrizers and column antisymmetrizers. -/
+/-- The *sign-transpose isomorphism* $`\psi` from $`R[S_n]` on the labels of {lean}`μ` to $`R[S_n]`
+on the labels of $`\mu^t`: the sign automorphism followed by the identification of the two label
+sets, so that $`\psi(\sigma) = \operatorname{sgn}(\sigma) \sigma`. It exchanges row symmetrizers and
+column antisymmetrizers. -/
 noncomputable def signTransposeAlgEquiv (μ : YoungDiagram) :
     MonoidAlgebra R (Equiv.Perm (Fin μ.card)) ≃ₐ[R]
       MonoidAlgebra R (Equiv.Perm (Fin μ.transpose.card)) :=
   (signTwist R _).trans
     (MonoidAlgebra.domCongr R R (finCongr (YoungDiagram.card_transpose μ)).permCongrHom).symm
 
-/-- The sign-transpose isomorphism multiplies `σ` by its sign and reads it on the labels of
-`μᵗ`. -/
+/-- The sign-transpose isomorphism multiplies {lean}`σ` by its sign and reads it on the labels of
+$`\mu^t`. -/
 @[simp]
 theorem signTransposeAlgEquiv_single (σ : Equiv.Perm (Fin μ.card)) (r : R) :
     signTransposeAlgEquiv R μ (MonoidAlgebra.single σ r) =
@@ -119,31 +127,33 @@ theorem signTransposeAlgEquiv_single (σ : Equiv.Perm (Fin μ.card)) (r : R) :
   -- the inverse of conjugation along `finCongr h` is conjugation along `finCongr h.symm`
   rfl
 
-/-- The sign-transpose isomorphism carries `sgn(g) g` to `g`, read on the labels of `μᵗ`. -/
+/-- The sign-transpose isomorphism carries $`\operatorname{sgn}(g)\, g` to {lean}`g`, read on the
+labels of $`\mu^t`.
+-/
 theorem signTransposeAlgEquiv_sign_smul_single (g : Equiv.Perm (Fin μ.card)) :
     signTransposeAlgEquiv R μ (((Equiv.Perm.sign g : ℤ) : R) • MonoidAlgebra.single g 1) =
       MonoidAlgebra.single ((finCongr (YoungDiagram.card_transpose μ).symm).permCongrHom g) 1 := by
   rw [map_smul, signTransposeAlgEquiv_single, MonoidAlgebra.smul_single, smul_eq_mul, mul_one,
     ← Int.cast_mul, Int.units_coe_mul_self, Int.cast_one]
 
-/-- **The sign-transpose isomorphism sends the row symmetrizer of `t` to the column antisymmetrizer
-of `tᵗ`**: `ψ(a_t) = b_(tᵗ)`. -/
+/-- *The sign-transpose isomorphism sends the row symmetrizer of {lean}`t` to the column
+antisymmetrizer of $`t^t`*: $`\psi(a_t) = b_{t^t}`. -/
 @[simp]
 theorem signTransposeAlgEquiv_rowSymmetrizer (t : YoungTableau μ) :
     signTransposeAlgEquiv R μ (rowSymmetrizer t) = columnAntisymmetrizer (transpose t) := by
   rw [signTransposeAlgEquiv, AlgEquiv.trans_apply, signTwist_rowSymmetrizer,
     AlgEquiv.symm_apply_apply]
 
-/-- **The sign-transpose isomorphism sends the column antisymmetrizer of `t` to the row symmetrizer
-of `tᵗ`**: `ψ(b_t) = a_(tᵗ)`. -/
+/-- *The sign-transpose isomorphism sends the column antisymmetrizer of {lean}`t` to the row
+symmetrizer of $`t^t`*: $`\psi(b_t) = a_{t^t}`. -/
 @[simp]
 theorem signTransposeAlgEquiv_columnAntisymmetrizer (t : YoungTableau μ) :
     signTransposeAlgEquiv R μ (columnAntisymmetrizer t) = rowSymmetrizer (transpose t) := by
   rw [signTransposeAlgEquiv, AlgEquiv.trans_apply, signTwist_columnAntisymmetrizer,
     AlgEquiv.symm_apply_apply]
 
-/-- **The sign-transpose isomorphism sends the Young symmetrizer of `t` to the Young symmetrizer of
-`tᵗ` with its factors in the opposite order**: `ψ(c_t) = b_(tᵗ) a_(tᵗ)`. -/
+/-- *The sign-transpose isomorphism sends the Young symmetrizer of {lean}`t` to the Young
+symmetrizer of $`t^t` with its factors in the opposite order*: $`\psi(c_t) = b_{t^t} a_{t^t}`. -/
 @[simp]
 theorem signTransposeAlgEquiv_youngSymmetrizer (t : YoungTableau μ) :
     signTransposeAlgEquiv R μ (youngSymmetrizer t) =
@@ -151,8 +161,8 @@ theorem signTransposeAlgEquiv_youngSymmetrizer (t : YoungTableau μ) :
   rw [youngSymmetrizer_def, map_mul, signTransposeAlgEquiv_rowSymmetrizer,
     signTransposeAlgEquiv_columnAntisymmetrizer]
 
-/-- **Applying the sign-transpose isomorphism twice cancels the signs**, leaving the identification
-of the labels of `μ` with those of `μᵗᵗ`. -/
+/-- *Applying the sign-transpose isomorphism twice cancels the signs*, leaving the identification
+of the labels of {lean}`μ` with those of $`\mu^{tt}`. -/
 @[simp]
 theorem signTransposeAlgEquiv_transpose_apply (x : MonoidAlgebra R (Equiv.Perm (Fin μ.card))) :
     signTransposeAlgEquiv R μ.transpose (signTransposeAlgEquiv R μ x) =

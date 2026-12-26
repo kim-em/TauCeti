@@ -8,24 +8,28 @@ module
 public import Mathlib.Algebra.Group.ConjFinite
 public import Mathlib.GroupTheory.Perm.Cycle.PossibleTypes
 public import TauCeti.Combinatorics.Enumerative.Partition.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Partitions and conjugacy classes of permutations
 
-This file gives the equivalence between partitions and conjugacy classes of permutations.  It is
-proved for permutations of any finite type and specialized to `Equiv.Perm (Fin n)`.  Mathlib's
-partition of a permutation includes the fixed points as parts of size one.
+This file gives the equivalence between partitions and conjugacy classes of permutations. It is
+proved for permutations of any finite type and specialized to {forward_lean}`Equiv.Perm (Fin n)`.
+Mathlib's partition of a permutation includes the fixed points as parts of size one.
 
-The specialization to `Fin n` carries a transport along `Fintype.card (Fin n) = n`, which
-`TauCeti.parts_partitionEquivConjClasses_symm_mk` discharges on the parts: the partition indexing
-the class of `σ` has the parts of the cycle type of `σ`.
+The specialization to {forward_lean}`Fin n` carries a transport along
+{forward_lean}`Fintype.card (Fin n) = n`, which
+{forward}`TauCeti.parts_partitionEquivConjClasses_symm_mk` discharges on the parts: the partition
+indexing the class of $`\sigma` has the parts of the cycle type of $`\sigma`.
 
 ## References
 
-* Mathlib's `Mathlib.GroupTheory.Perm.Cycle.Type`, for `Equiv.Perm.partition` and
-  `Equiv.Perm.partition_eq_of_isConj`.
-* Mathlib's `Mathlib.GroupTheory.Perm.Cycle.PossibleTypes`, for
-  `Equiv.Perm.exists_with_cycleType_iff`.
+* Mathlib's {module}`Mathlib.GroupTheory.Perm.Cycle.Type`, for {name}`Equiv.Perm.partition` and
+  {name}`Equiv.Perm.partition_eq_of_isConj`.
+* Mathlib's {module}`Mathlib.GroupTheory.Perm.Cycle.PossibleTypes`, for
+  {name}`Equiv.Perm.exists_with_cycleType_iff`.
 -/
 
 public section
@@ -107,7 +111,8 @@ noncomputable def partitionEquivPermConjClasses (α : Type*) [Fintype α] [Decid
   (Equiv.ofBijective (permConjClassPartition (α := α))
     ⟨permConjClassPartition_injective, permConjClassPartition_surjective⟩).symm
 
-/-- Partitions of `n` are equivalent to conjugacy classes of the symmetric group on `Fin n`. -/
+/-- Partitions of {lean}`n` are equivalent to conjugacy classes of the symmetric group on
+{lean}`Fin n`. -/
 noncomputable def partitionEquivConjClasses (n : ℕ) :
     n.Partition ≃ ConjClasses (Equiv.Perm (Fin n)) :=
   (Equiv.cast (congrArg Nat.Partition (Fintype.card_fin n).symm)).trans
@@ -120,7 +125,7 @@ theorem permConjClassPartition_partitionEquivPermConjClasses (α : Type*) [Finty
     permConjClassPartition (partitionEquivPermConjClasses α p) = p :=
   (partitionEquivPermConjClasses α).symm_apply_apply p
 
-/-- The conjugacy class associated to a partition of `n` has that partition. -/
+/-- The conjugacy class associated to a partition of {lean}`n` has that partition. -/
 @[simp]
 theorem permConjClassPartition_partitionEquivConjClasses (n : ℕ) (p : n.Partition) :
     permConjClassPartition (partitionEquivConjClasses n p) =
@@ -137,7 +142,7 @@ theorem partitionEquivPermConjClasses_symm_mk (α : Type*) [Fintype α] [Decidab
   change permConjClassPartition (ConjClasses.mk σ) = σ.partition
   exact permConjClassPartition_mk σ
 
-/-- The inverse class-to-partition map for `Fin n` sends a representative to its permutation
+/-- The inverse class-to-partition map for {lean}`Fin n` sends a representative to its permutation
 partition. -/
 @[simp]
 theorem partitionEquivConjClasses_symm_mk (n : ℕ) (σ : Equiv.Perm (Fin n)) :
@@ -146,9 +151,10 @@ theorem partitionEquivConjClasses_symm_mk (n : ℕ) (σ : Equiv.Perm (Fin n)) :
         σ.partition := by
   simp [partitionEquivConjClasses]
 
-/-- **The partition indexing the class of `σ` has the parts of the cycle type of `σ`.**  This is
-`TauCeti.partitionEquivConjClasses_symm_mk` with the transport along `Fintype.card (Fin n) = n`
-carried out on the parts, which is the form in which the partition is compared with `σ` itself. -/
+/-- *The partition indexing the class of {lean}`σ` has the parts of the cycle type of {lean}`σ`.*
+This is {name}`TauCeti.partitionEquivConjClasses_symm_mk` with the transport along
+{lean}`Fintype.card (Fin n) = n` carried out on the parts, which is the form in which the partition
+is compared with {lean}`σ` itself. -/
 theorem parts_partitionEquivConjClasses_symm_mk (n : ℕ) (σ : Equiv.Perm (Fin n)) :
     ((partitionEquivConjClasses n).symm (ConjClasses.mk σ)).parts = σ.partition.parts := by
   rw [partitionEquivConjClasses_symm_mk]
@@ -161,8 +167,8 @@ theorem card_conjClasses_perm_eq_card_partition (α : Type*) [Fintype α] [Decid
       Fintype.card (Fintype.card α).Partition :=
   Fintype.card_congr (partitionEquivPermConjClasses α).symm
 
-/-- The number of conjugacy classes of the symmetric group on `Fin n` is the number of partitions
-of `n`. -/
+/-- The number of conjugacy classes of the symmetric group on {lean}`Fin n` is the number of
+partitions of {lean}`n`. -/
 theorem card_conjClasses_perm (n : ℕ) :
     Fintype.card (ConjClasses (Equiv.Perm (Fin n))) = Fintype.card n.Partition := by
   simpa using card_conjClasses_perm_eq_card_partition (Fin n)

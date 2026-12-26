@@ -13,45 +13,54 @@ import TauCeti.RingTheory.AdicCompletion.Finite
 import TauCeti.RingTheory.Ideal.Quotient.Operations
 import Mathlib.RingTheory.AdicCompletion.Completeness
 import TauCeti.Algebra.Category.ModuleCat.Tower.Reduction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ideal-adic and filtered completions
 
-For an ideal `I` of a commutative ring `A`, Mathlib's adic completion `AdicCompletion I A` and the
-completion of the ideal-power filtration `I.algFiltration` agree. The filtered completion records
-only the quotients by `I ^ (k + 1)`, while the adic completion also records the trivial quotient by
-`I ^ 0`; the comparison forgets this redundant coordinate. It commutes with the projections and
-with the canonical maps from `A`.
+For an ideal $`I` of a commutative ring $`A`, Mathlib's adic completion {name}`AdicCompletion` of
+$`I` and $`A` and the completion of the ideal-power filtration
+{name (scope := "TauCeti.RingTheory.FilteredAlgebra.Basic")}`Ideal.algFiltration` of $`I` agree. The
+filtered completion records only the quotients by $`I^{k + 1}`, while the adic completion also
+records the trivial quotient by $`I^0`; the comparison forgets this redundant coordinate. It
+commutes with the projections and with the canonical maps from $`A`.
 
-For a possibly noncommutative `R`-algebra `A`, completion of the powers of the ideal extended
-from `I : Ideal R` has the same underlying `R`-module as `AdicCompletion I A`. When `I` is
-finitely generated, its finite reductions are the corresponding reductions of `A`.
-The finite-order projection API is in `TauCeti.RingTheory.FilteredAlgebra.ExtendedIdeal`.
-The motivating example is the integral completion of a universal enveloping algebra.
+For a possibly noncommutative $`R`-algebra $`A`, completion of the powers of the ideal extended from
+an ideal $`I` of $`R` has the same underlying $`R`-module as {name}`AdicCompletion` of $`I` and
+$`A`. When $`I` is finitely generated, its finite reductions are the corresponding reductions of
+$`A`. The finite-order projection API is in
+{module}`TauCeti.RingTheory.FilteredAlgebra.ExtendedIdeal`. The motivating example is the integral
+completion of a universal enveloping algebra.
 
 ## Main results
 
-* `AdicCompletion.algFiltrationCompletionEquiv` identifies the adic and filtered ring completions.
-* `Ideal.ker_extendedIdealCompletionProjection` identifies the finite-order projection kernel
-  with the corresponding power of the extended scalar ideal when `I` is finitely generated.
-* `Ideal.extendedIdealCompletionEquiv` compares the completion with the module-adic
+* {forward}`AdicCompletion.algFiltrationCompletionEquiv` identifies the adic and filtered ring
+  completions.
+* {forward}`Ideal.ker_extendedIdealCompletionProjection` identifies the finite-order projection
+  kernel with the corresponding power of the extended scalar ideal when $`I` is finitely generated.
+* {forward}`Ideal.extendedIdealCompletionEquiv` compares the completion with the module-adic
   completion and computes in both directions on canonical images and projections.
-* `Ideal.isAdicComplete_extendedIdealCompletion` gives adic completeness for a finitely
+* {forward}`Ideal.isAdicComplete_extendedIdealCompletion` gives adic completeness for a finitely
   generated scalar ideal.
-* `Ideal.extendedIdealCompletionQuotientEquiv` identifies finite reductions when `I` is finitely
-  generated, with representative equations for the equivalence and its inverse.
-* `Ideal.extendedIdealToCompletionAlgEquiv`: an `I`-adically complete algebra is its own
+* {forward}`Ideal.extendedIdealCompletionQuotientEquiv` identifies finite reductions when $`I` is
+  finitely generated, with representative equations for the equivalence and its inverse.
+* {forward}`Ideal.extendedIdealToCompletionAlgEquiv`: an $`I`-adically complete algebra is its own
   completion.
-* `Ideal.extendedIdealCompletionExtension`: an algebra map into an `I`-adically complete algebra
-  extends to the completion, with no finiteness hypothesis on `I`;
-  `Ideal.extendedIdealCompletion_algHom_ext` and `Ideal.extendedIdealCompletionExtension_unique`
-  show the extension is unique when `I` is finitely generated, the first for every `I`-adically
-  separated target. For complete targets and finitely generated `I`, existence and uniqueness
-  together also follow from `AdicCompletion.bijective_algHom_comp_of_map_bijective`.
+* {forward}`Ideal.extendedIdealCompletionExtension`: an algebra map into an $`I`-adically complete
+  algebra extends to the completion, with no finiteness hypothesis on $`I`;
+  {forward}`Ideal.extendedIdealCompletion_algHom_ext` and
+  {forward}`Ideal.extendedIdealCompletionExtension_unique` show the extension is unique when $`I` is
+  finitely generated, the first for every $`I`-adically separated target. For complete targets and
+  finitely generated $`I`, existence and uniqueness together also follow from
+  {name (scope := "TauCeti.RingTheory.AdicCompletion.Bijective")}`AdicCompletion.bijective_algHom_comp_of_map_bijective`.
 
-The commutative comparison is adapted from `yuma-mizuno-lean/Mei`, commit
-`3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca`,
-`Mei/RingTheory/AdicCompletion/Filtered.lean` (Apache 2.0).
+The commutative comparison is adapted from
+[yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
+[3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca](https://github.com/yuma-mizuno-lean/Mei/commit/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca),
+[Mei/RingTheory/AdicCompletion/Filtered.lean](https://github.com/yuma-mizuno-lean/Mei/blob/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca/Mei/RingTheory/AdicCompletion/Filtered.lean)
+(Apache 2.0).
 -/
 
 public section
@@ -65,7 +74,7 @@ variable {A : Type*} [CommRing A] (I : Ideal A)
 -- The order-`k` quotient of the filtered completion, identified with `A ⧸ I ^ (k + 1)`.
 local notation "Q" k => Ideal.quotEquivOfEq (Ideal.algFiltration_ideal I (k + 1))
 
-/-- The order-`k` component of the comparison map: evaluation at `I ^ (k + 1)`. -/
+/-- The order-{lean}`k` component of the comparison map: evaluation at $`I^{k + 1}`. -/
 private noncomputable def toAlgFiltrationQuotient (k : ℕ) :
     AdicCompletion I A →+* A ⧸ I.algFiltration.ideal (k + 1) :=
   (Q k).symm.toRingHom.comp (evalₐ I (k + 1)).toRingHom
@@ -92,8 +101,8 @@ private theorem projection_toAlgFiltrationCompletion (k : ℕ) (x : AdicCompleti
       (Q k).symm (evalₐ I (k + 1) x) := by
   simp [toAlgFiltrationCompletion, toAlgFiltrationQuotient_apply]
 
-/-- The order-`n` component of the inverse comparison: the order-`n - 1` projection, followed by
-the identification with `A ⧸ I ^ n`. -/
+/-- The order-{lean}`n` component of the inverse comparison: the order-$`n - 1` projection, followed
+by the identification with $`A / I^n`. -/
 private noncomputable def ofAlgFiltrationQuotient (n : ℕ) :
     I.algFiltration.completion →+* A ⧸ I ^ n :=
   (Ideal.Quotient.factorPow I (Nat.le_succ n)).comp
@@ -143,7 +152,7 @@ noncomputable def algFiltrationCompletionEquiv :
   map_mul' := (toAlgFiltrationCompletion I).map_mul
   map_add' := (toAlgFiltrationCompletion I).map_add
 
-/-- The comparison sends the adic projection to `I ^ (k + 1)` to the order-`k` projection. -/
+/-- The comparison sends the adic projection to $`I^{k + 1}` to the order-{lean}`k` projection. -/
 @[simp]
 theorem projection_algFiltrationCompletionEquiv (k : ℕ) (x : AdicCompletion I A) :
     I.algFiltration.projection k (algFiltrationCompletionEquiv I x) =
@@ -236,8 +245,8 @@ private theorem reductionCompletionIso_hom_projection (k : ℕᵒᵖ) :
     Iso.inv_hom_id_assoc, preservesLimitIso_inv_π, HasLimit.isoOfNatIso_hom_π,
     limit.isoLimitCone_inv_π_assoc]
 
-/-- The completion of the extended ideal filtration agrees, as an `R`-module, with the
-module-adic completion. No commutativity of `A` is needed. -/
+/-- The completion of the extended ideal filtration agrees, as an {lean}`R`-module, with the
+module-adic completion. No commutativity of {lean}`A` is needed. -/
 def extendedIdealCompletionEquiv :
     AdicCompletion I A ≃ₗ[R] I.extendedIdealCompletion A :=
   (limReductionEquiv I A).symm.trans (reductionCompletionIso I).toLinearEquiv
@@ -394,8 +403,8 @@ section Extension
 
 variable {B : Type*} [Ring B] [Algebra R B]
 
-/-- The canonical map of an `I`-adically complete algebra into its extended-ideal completion is
-bijective. -/
+/-- The canonical map of an {lean}`I`-adically complete algebra into its extended-ideal completion
+is bijective. -/
 theorem extendedIdealToCompletionₐ_bijective [IsAdicComplete I B] :
     Function.Bijective (I.extendedIdealToCompletionₐ B) := by
   have h : ⇑(I.extendedIdealToCompletionₐ B) = extendedIdealCompletionEquiv I ∘ of I B :=
@@ -403,7 +412,7 @@ theorem extendedIdealToCompletionₐ_bijective [IsAdicComplete I B] :
   rw [h]
   exact (extendedIdealCompletionEquiv I).bijective.comp (of_bijective I B)
 
-/-- An `I`-adically complete algebra is its own extended-ideal completion. -/
+/-- An {lean}`I`-adically complete algebra is its own extended-ideal completion. -/
 def extendedIdealToCompletionAlgEquiv [IsAdicComplete I B] :
     B ≃ₐ[R] I.extendedIdealCompletion B :=
   AlgEquiv.ofBijective (I.extendedIdealToCompletionₐ B) (extendedIdealToCompletionₐ_bijective I)
@@ -413,16 +422,16 @@ def extendedIdealToCompletionAlgEquiv [IsAdicComplete I B] :
 theorem extendedIdealToCompletionAlgEquiv_apply [IsAdicComplete I B] (b : B) :
     I.extendedIdealToCompletionAlgEquiv b = I.extendedIdealToCompletionₐ B b := (rfl)
 
-/-- The extension of an algebra map `f : A → B` into an `I`-adically complete algebra to the
-extended-ideal completion of `A`: the induced map of completions, followed by the inverse of the
-identification of `B` with its own completion. -/
+/-- The extension of an algebra map $`f : A \to B` into an {lean}`I`-adically complete algebra to
+the extended-ideal completion of {lean}`A`: the induced map of completions, followed by the inverse
+of the identification of {lean}`B` with its own completion. -/
 def extendedIdealCompletionExtension [IsAdicComplete I B] (f : A →ₐ[R] B) :
     I.extendedIdealCompletion A →ₐ[R] B :=
   (I.extendedIdealToCompletionAlgEquiv (B := B)).symm.toAlgHom.comp
     (I.extendedIdealCompletionMap f)
 
-/-- The canonical image of the extension of `f` in the completion of `B` is the induced map of
-completions. -/
+/-- The canonical image of the extension of {lean}`f` in the completion of {lean}`B` is the induced
+map of completions. -/
 @[simp]
 theorem toCompletion_extendedIdealCompletionExtension [IsAdicComplete I B]
     (f : A →ₐ[R] B) (x : I.extendedIdealCompletion A) :
@@ -431,7 +440,7 @@ theorem toCompletion_extendedIdealCompletionExtension [IsAdicComplete I B]
   rw [← AlgFiltration.toCompletionₐ_apply (R := R)]
   exact I.extendedIdealToCompletionAlgEquiv.apply_symm_apply (I.extendedIdealCompletionMap f x)
 
-/-- The extension of `f` agrees with `f` on the image of `A`. -/
+/-- The extension of {lean}`f` agrees with {lean}`f` on the image of {lean}`A`. -/
 @[simp]
 theorem extendedIdealCompletionExtension_toCompletion [IsAdicComplete I B] (f : A →ₐ[R] B)
     (a : A) :
@@ -441,7 +450,7 @@ theorem extendedIdealCompletionExtension_toCompletion [IsAdicComplete I B] (f : 
     extendedIdealCompletionMap_toCompletion, ← AlgFiltration.toCompletionₐ_apply (R := R)]
   exact I.extendedIdealToCompletionAlgEquiv.symm_apply_apply (f a)
 
-/-- The extension of `f` restricts to `f` along the canonical map. -/
+/-- The extension of {lean}`f` restricts to {lean}`f` along the canonical map. -/
 @[simp]
 theorem extendedIdealCompletionExtension_comp_toCompletionₐ [IsAdicComplete I B]
     (f : A →ₐ[R] B) :
@@ -450,8 +459,8 @@ theorem extendedIdealCompletionExtension_comp_toCompletionₐ [IsAdicComplete I 
     rw [AlgHom.comp_apply, extendedIdealToCompletionₐ, AlgFiltration.toCompletionₐ_apply,
       extendedIdealCompletionExtension_toCompletion]
 
-/-- Modulo each power of the extended ideal of `B`, the extension of `f` is `f` applied to the
-corresponding finite-order projection: the extension is continuous. -/
+/-- Modulo each power of the extended ideal of {lean}`B`, the extension of {lean}`f` is {lean}`f`
+applied to the corresponding finite-order projection: the extension is continuous. -/
 @[simp]
 theorem mk_extendedIdealCompletionExtension [IsAdicComplete I B] (f : A →ₐ[R] B) (k : ℕ)
     (x : I.extendedIdealCompletion A) :
@@ -462,7 +471,7 @@ theorem mk_extendedIdealCompletionExtension [IsAdicComplete I B] (f : A →ₐ[R
     ← toCompletion_extendedIdealCompletionExtension, extendedIdealCompletionProjection_toCompletion]
 
 /-- Over a finitely generated ideal, algebra maps from the extended-ideal completion into an
-`I`-adically separated algebra are determined by their restrictions along the canonical map.
+{lean}`I`-adically separated algebra are determined by their restrictions along the canonical map.
 Finite generation makes every such algebra map continuous: the kernels of the finite-order
 projections are the powers of the extended ideal of the completion. -/
 theorem extendedIdealCompletion_algHom_ext (hI : I.FG) [IsHausdorff I B]
@@ -490,16 +499,17 @@ theorem extendedIdealCompletion_algHom_ext (hI : I.FG) [IsHausdorff I B]
     exact sub_mem (map_algebraMap_pow_le_comap I g₁ (k + 1) hx)
       (map_algebraMap_pow_le_comap I g₂ (k + 1) hx)
 
-/-- **Uniqueness of the extension.** Over a finitely generated ideal, an algebra map from the
-extended-ideal completion into an `I`-adically complete algebra restricts to `f` along the
-canonical map exactly when it is the extension of `f`. -/
+/-- *Uniqueness of the extension.* Over a finitely generated ideal, an algebra map from the
+extended-ideal completion into an {lean}`I`-adically complete algebra restricts to {lean}`f` along
+the canonical map exactly when it is the extension of {lean}`f`. -/
 theorem extendedIdealCompletionExtension_unique (hI : I.FG) [IsAdicComplete I B]
     (f : A →ₐ[R] B) (g : I.extendedIdealCompletion A →ₐ[R] B) :
     g.comp (I.extendedIdealToCompletionₐ A) = f ↔ g = I.extendedIdealCompletionExtension f := by
   refine ⟨fun hg => extendedIdealCompletion_algHom_ext I hI ?_, fun hg => ?_⟩ <;>
     rw [hg, extendedIdealCompletionExtension_comp_toCompletionₐ]
 
-/-- Extending `g` after the induced map of completions of `f` is the extension of `g ∘ f`. -/
+/-- Extending {lean}`g` after the induced map of completions of {lean}`f` is the extension of
+$`g \circ f`. -/
 @[simp]
 theorem extendedIdealCompletionExtension_comp_extendedIdealCompletionMap [IsAdicComplete I B]
     {C : Type*} [Ring C] [Algebra R C] (g : C →ₐ[R] B) (f : A →ₐ[R] C) :

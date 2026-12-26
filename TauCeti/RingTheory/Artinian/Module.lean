@@ -6,40 +6,43 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.RingTheory.Artinian.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Artinian modules embed into finite powers of a separating module
 
-This file also records that an injective linear map from an Artinian module `M` to a module
-isomorphic to `M` is bijective (`IsArtinian.bijective_of_injective_of_linearEquiv`), the
-two-module form of Mathlib's `IsArtinian.bijective_of_injective_endomorphism`, and that an
-injective linear endomorphism preserving an Artinian submodule `N` stays injective on the quotient
-by `N` (`Submodule.injective_mapQ_of_injective`). In a commutative Artinian ring, the chain
-`sⁿR` stabilizes at a positive exponent: `s ^ (n + 2) * y = s ^ (n + 1)` for some `n` and `y`
-(`TauCeti.IsArtinianRing.exists_pow_add_two_mul_eq_pow_succ`).
+This file also records that an injective linear map from an Artinian module $`M` to a module
+isomorphic to $`M` is bijective ({forward}`IsArtinian.bijective_of_injective_of_linearEquiv`), the
+two-module form of Mathlib's {name}`IsArtinian.bijective_of_injective_endomorphism`, and that an
+injective linear endomorphism preserving an Artinian submodule $`N` stays injective on the quotient
+by $`N` ({forward}`Submodule.injective_mapQ_of_injective`). In a commutative Artinian ring, the
+chain $`s^nR` stabilizes at a positive exponent: $`s^{n + 2} \cdot y = s^{n + 1}` for some $`n` and
+$`y` ({forward}`TauCeti.IsArtinianRing.exists_pow_add_two_mul_eq_pow_succ`).
 
 If a family of linear maps detects every nonzero element of an Artinian module, then a finite
-subfamily has trivial joint kernel (`LinearMap.exists_finset_ker_pi_eq_bot`). The descending
-chain condition ensures that a finite intersection realizes the infimum of all the kernels.
-In particular, if the maps from `M` to `E` separate points, then `M` embeds into a finite power
-`Eⁿ` (`IsArtinian.exists_injective_linearMap_pi`).
+subfamily has trivial joint kernel ({forward}`LinearMap.exists_finset_ker_pi_eq_bot`). The
+descending chain condition ensures that a finite intersection realizes the infimum of all the
+kernels. In particular, if the maps from $`M` to $`E` separate points, then $`M` embeds into a
+finite power $`E^n` ({forward}`IsArtinian.exists_injective_linearMap_pi`).
 
-For an injective cogenerator `E`, for instance the injective hull of the residue field of a local
-ring, this embedding of an Artinian module into a finite sum of copies of `E` is the first step of
+For an injective cogenerator $`E`, for instance the injective hull of the residue field of a local
+ring, this embedding of an Artinian module into a finite sum of copies of $`E` is the first step of
 Matlis duality for Artinian modules.
 
 ## References
 
 * The Stacks Project, Lemma 47.7.6, Tag 08Z7.
-* W. Bruns, J. Herzog, *Cohen–Macaulay rings*, Section 3.2.
+* W. Bruns, J. Herzog, _Cohen–Macaulay rings_, Section 3.2.
 -/
 
 public section
 
 namespace LinearMap
 
-/-- If every nonzero vector in an Artinian module has nonzero image under some `f i`, then
-finitely many of the maps have trivial joint kernel. The codomains may vary with `i`. -/
+/-- If every nonzero vector in an Artinian module has nonzero image under some $`f_i`, then
+finitely many of the maps have trivial joint kernel. The codomains may vary with $`i`. -/
 theorem exists_finset_ker_pi_eq_bot {R H ι : Type*} [Semiring R] [AddCommMonoid H]
     [Module R H] [IsArtinian R H] {M : ι → Type*} [∀ i, AddCommMonoid (M i)]
     [∀ i, Module R (M i)] (f : ∀ i, H →ₗ[R] M i) (h : ∀ x ≠ 0, ∃ i, f i x ≠ 0) :
@@ -56,9 +59,9 @@ theorem exists_finset_ker_pi_eq_bot {R H ι : Type*} [Semiring R] [AddCommMonoid
 
 end LinearMap
 
-/-- **An Artinian module embeds into a finite power of a module separating its points.** If every
-nonzero element of an Artinian module `M` is detected by a linear map to `E`, then there is an
-injective linear map `M → Eⁿ` for some `n`. -/
+/-- *An Artinian module embeds into a finite power of a module separating its points.* If every
+nonzero element of an Artinian module {lean}`M` is detected by a linear map to {lean}`E`, then there
+is an injective linear map $`M \to E^n` for some $`n`. -/
 theorem IsArtinian.exists_injective_linearMap_pi {R : Type*} [Semiring R] {M E : Type*}
     [AddCommGroup M] [Module R M] [AddCommMonoid E] [Module R E] [IsArtinian R M]
     (h : ∀ m : M, m ≠ 0 → ∃ f : M →ₗ[R] E, f m ≠ 0) :
@@ -73,9 +76,9 @@ section
 variable {R : Type*} [Ring R] {M E : Type*} [AddCommGroup M] [Module R M]
   [AddCommGroup E] [Module R E]
 
-/-- **An injective linear map between isomorphic Artinian modules is bijective.** If `M` is
-Artinian and `e : M ≃ N`, then every injective linear map `f : M → N` is bijective: `e⁻¹ ∘ f` is an
-injective, hence bijective, endomorphism of `M`. -/
+/-- *An injective linear map between isomorphic Artinian modules is bijective.* If {lean}`M` is
+Artinian and $`e : M \simeq N`, then every injective linear map $`f : M \to N` is bijective:
+$`e^{-1} \circ f` is an injective, hence bijective, endomorphism of {lean}`M`. -/
 theorem IsArtinian.bijective_of_injective_of_linearEquiv [IsArtinian R M] (e : M ≃ₗ[R] E)
     (f : M →ₗ[R] E) (hf : Function.Injective f) : Function.Bijective f := by
   have h := IsArtinian.bijective_of_injective_endomorphism (e.symm.toLinearMap ∘ₗ f)
@@ -90,8 +93,8 @@ section Quotient
 
 variable {R M : Type*} [Ring R] [AddCommGroup M] [Module R M]
 
-/-- An injective linear endomorphism preserving an Artinian submodule `N` induces an injective
-endomorphism of the quotient by `N`. -/
+/-- An injective linear endomorphism preserving an Artinian submodule {lean}`N` induces an injective
+endomorphism of the quotient by {lean}`N`. -/
 theorem Submodule.injective_mapQ_of_injective (N : Submodule R M) [IsArtinian R N]
     (f : Module.End R M) (hf : N ≤ N.comap f) (hinj : Function.Injective f) :
     Function.Injective (N.mapQ N f hf) := by
@@ -112,8 +115,8 @@ end Quotient
 
 namespace TauCeti
 
-/-- In a commutative Artinian ring the chain `sⁿR` stabilizes at a positive exponent:
-`s ^ (n + 2) * y = s ^ (n + 1)` for some `n` and `y`. -/
+/-- In a commutative Artinian ring the chain $`s^nR` stabilizes at a positive exponent:
+$`s^{n + 2} \cdot y = s^{n + 1}` for some $`n` and $`y`. -/
 theorem IsArtinianRing.exists_pow_add_two_mul_eq_pow_succ {R : Type*} [CommSemiring R]
     [IsArtinianRing R] (s : R) : ∃ (n : ℕ) (y : R), s ^ (n + 2) * y = s ^ (n + 1) := by
   obtain ⟨n, y, hy⟩ := IsArtinian.exists_pow_succ_smul_dvd s (1 : R)

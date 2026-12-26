@@ -9,51 +9,60 @@ public import TauCeti.RepresentationTheory.SymmetricAlgebra.Weyl.Invariants
 import TauCeti.Algebra.MvPolynomial.Eval
 import TauCeti.LinearAlgebra.SymmetricAlgebra.Functoriality
 import TauCeti.LinearAlgebra.SymmetricAlgebra.Semilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weyl invariants on the coroot space
 
-Let `P : RootPairing ι R M N` be a root pairing. Its Weyl group `W` acts on the weight space `M`
-through `P.weylGroupRootRep`, hence on the polynomial functions `Sym(M*)` through the contragredient
-action, and its opposite group acts on the coroot space `N` through `P.weylGroupCorootRep`, hence on
-`Sym N`. The perfect pairing identifies `N` with `M*`,
-`P.toLinearMap.flip.toPerfPair : N ≃ M*`, and this identification is Weyl-equivariant once the
-opposite of `w` is matched with `w⁻¹`, because `⟨w x, y⟩ = ⟨x, w y⟩` for the two actions
-(`RootPairing.toPerfPair_flip_weylGroupCorootRep`).
+Let $`P` of type {name}`RootPairing` (with index type $`\iota`, base ring $`R`, weight space $`M`
+and coroot space $`N`) be a root pairing. Its Weyl group $`W` acts on the weight space $`M` through
+{name}`RootPairing.weylGroupRootRep` of $`P`, hence on the polynomial functions
+$`\operatorname{Sym}(M^*)` through the contragredient action, and its opposite group acts on the
+coroot space $`N` through {name}`RootPairing.weylGroupCorootRep` of $`P`, hence on
+$`\operatorname{Sym} N`. The perfect pairing identifies $`N` with $`M^*`,
+{name}`LinearMap.toPerfPair` of the {name}`LinearMap.flip` of {name}`RootPairing.toLinearMap` of
+$`P`, $`N \simeq M^*`, and this identification is Weyl-equivariant once the opposite of $`w` is
+matched with $`w^{-1}`, because $`\langle w x, y\rangle = \langle x, w y\rangle` for the two actions
+({forward}`RootPairing.toPerfPair_flip_weylGroupCorootRep`).
 
-So the induced graded isomorphism `Sym N ≃ Sym(M*)` carries the coroot invariants `(Sym N)^W` onto
-the Weyl invariants `Sym(M*)^W` (`RootPairing.map_symmetricAlgebraInvariants_weylGroupCorootRep`).
-Every system of basic invariants of `Sym(M*)^W` therefore gives one of `(Sym N)^W` with the same
-degrees, and Chevalley's theorem holds for the coroot representation too
-(`RootPairing.exists_bijective_aeval_weylGroupCorootRep_of_base`).
+So the induced graded isomorphism $`\operatorname{Sym} N \simeq \operatorname{Sym}(M^*)` carries the
+coroot invariants $`(\operatorname{Sym} N)^W` onto the Weyl invariants $`\operatorname{Sym}(M^*)^W`
+({forward}`RootPairing.map_symmetricAlgebraInvariants_weylGroupCorootRep`). Every system of basic
+invariants of $`\operatorname{Sym}(M^*)^W` therefore gives one of $`(\operatorname{Sym} N)^W` with
+the same degrees, and Chevalley's theorem holds for the coroot representation too
+({forward}`RootPairing.exists_bijective_aeval_weylGroupCorootRep_of_base`).
 
-The coroot form is the one met in Lie theory: for a Cartan subalgebra `H` of a Lie algebra with
-nondegenerate Killing form, the Weyl group acts on `H` as the coroot space of its root system, and
-the Weyl invariants of `S(H)` are the target of Chevalley's restriction theorem.
+The coroot form is the one met in Lie theory: for a Cartan subalgebra $`H` of a Lie algebra with
+nondegenerate Killing form, the Weyl group acts on $`H` as the coroot space of its root system, and
+the Weyl invariants of $`S(H)` are the target of Chevalley's restriction theorem.
 
 ## Main definitions
 
-* `RootPairing.weylGroupCorootRepInvariantsEquiv`: the algebra isomorphism
-  `(Sym N)^W ≃ₐ[R] Sym(M*)^W` induced by the perfect pairing.
+* {forward}`RootPairing.weylGroupCorootRepInvariantsEquiv`: the algebra isomorphism
+  $`(\operatorname{Sym} N)^W \simeq \operatorname{Sym}(M^*)^W` of $`R`-algebras induced by the
+  perfect pairing.
 
 ## Main results
 
-* `RootPairing.toPerfPair_flip_weylGroupCorootRep`: Weyl-equivariance of `N ≃ M*`.
-* `RootPairing.map_mem_symmetricAlgebraInvariants_weylGroupRootRep_dual_iff` and
-  `RootPairing.map_symmetricAlgebraInvariants_weylGroupCorootRep`: the identification of the two
-  invariant subalgebras.
-* `RootPairing.exists_bijective_aeval_weylGroupCorootRep_of_weylGroupRootRep_dual`: a system of
-  basic invariants of `Sym(M*)^W` gives one of `(Sym N)^W` with the same degrees.
-* `RootPairing.exists_bijective_aeval_weylGroupCorootRep` and
-  `RootPairing.exists_bijective_aeval_weylGroupCorootRep_of_base`: **Chevalley's theorem for the
-  coroot representation**, when `2` and `|W|` are invertible, and in characteristic zero for a
+* {forward}`RootPairing.toPerfPair_flip_weylGroupCorootRep`: Weyl-equivariance of $`N \simeq M^*`.
+* {forward}`RootPairing.map_mem_symmetricAlgebraInvariants_weylGroupRootRep_dual_iff` and
+  {forward}`RootPairing.map_symmetricAlgebraInvariants_weylGroupCorootRep`: the identification of
+  the two invariant subalgebras.
+* {forward}`RootPairing.exists_bijective_aeval_weylGroupCorootRep_of_weylGroupRootRep_dual`: a
+  system of basic invariants of $`\operatorname{Sym}(M^*)^W` gives one of
+  $`(\operatorname{Sym} N)^W` with the same degrees.
+* {forward}`RootPairing.exists_bijective_aeval_weylGroupCorootRep` and
+  {forward}`RootPairing.exists_bijective_aeval_weylGroupCorootRep_of_base`: *Chevalley's theorem for
+  the coroot representation*, when $`2` and $`|W|` are invertible, and in characteristic zero for a
   finite reduced crystallographic pairing with a base.
 
 ## References
 
-* C. Chevalley, *Invariants of finite groups generated by reflections*, Amer. J. Math. **77**
+* C. Chevalley, _Invariants of finite groups generated by reflections_, Amer. J. Math. *77*
   (1955), 778–782.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4–6*, Ch. V, §5, Theorem 3.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4–6_, Ch. V, §5, Theorem 3.
 -/
 
 public section
@@ -67,9 +76,10 @@ section CommRing
 variable {ι R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N]
   [Module R N] (P : RootPairing ι R M N)
 
-/-- **The pairing identifies the coroot space with the dual of the weight space equivariantly**:
-the opposite of a Weyl group element `w`, acting on `N`, corresponds under
-`P.toLinearMap.flip.toPerfPair : N ≃ M*` to the contragredient action of `w⁻¹` on `M*`. -/
+/-- *The pairing identifies the coroot space with the dual of the weight space equivariantly*: the
+opposite of a Weyl group element {lean}`w`, acting on {lean}`N`, corresponds under
+{name}`LinearMap.toPerfPair` of the {name}`LinearMap.flip` of {name}`RootPairing.toLinearMap` of
+$`P`, $`N \simeq M^*` to the contragredient action of $`w^{-1}` on $`M^*`. -/
 theorem toPerfPair_flip_weylGroupCorootRep (w : P.weylGroup) (y : N) :
     P.toLinearMap.flip.toPerfPair (P.weylGroupCorootRep (Subgroup.equivOp _ w) y) =
       P.weylGroupRootRep.dual w⁻¹ (P.toLinearMap.flip.toPerfPair y) := by
@@ -81,7 +91,7 @@ theorem toPerfPair_flip_weylGroupCorootRep (w : P.weylGroup) (y : N) :
   -- on coweights through `coweightEquiv`, and the pairing makes this their transposition law
   exact (Equiv.toLinearMap_weightEquiv (w : P.Aut) x y).symm
 
-/-- The symmetric-algebra form of `RootPairing.toPerfPair_flip_weylGroupCorootRep`. -/
+/-- The symmetric-algebra form of {name}`RootPairing.toPerfPair_flip_weylGroupCorootRep`. -/
 theorem map_toPerfPair_flip_symmetricAlgebra_weylGroupCorootRep (w : P.weylGroup)
     (p : SymmetricAlgebra R N) :
     SymmetricAlgebra.map R (P.toLinearMap.flip.toPerfPair : N →ₗ[R] Dual R M)
@@ -94,8 +104,9 @@ theorem map_toPerfPair_flip_symmetricAlgebra_weylGroupCorootRep (w : P.weylGroup
   congr 2
   exact LinearMap.ext (P.toPerfPair_flip_weylGroupCorootRep w)
 
-/-- **A polynomial on `M` is Weyl invariant exactly when the corresponding element of `Sym N` is a
-coroot invariant**, under the identification `N ≃ M*` of the perfect pairing. -/
+/-- *A polynomial on {lean}`M` is Weyl invariant exactly when the corresponding element of
+{lean}`Sym N` is a coroot invariant*, under the identification $`N \simeq M^*` of the perfect
+pairing. -/
 theorem map_mem_symmetricAlgebraInvariants_weylGroupRootRep_dual_iff {p : SymmetricAlgebra R N} :
     SymmetricAlgebra.map R (P.toLinearMap.flip.toPerfPair : N →ₗ[R] Dual R M) p ∈
         P.weylGroupRootRep.dual.symmetricAlgebraInvariants ↔
@@ -110,8 +121,9 @@ theorem map_mem_symmetricAlgebraInvariants_weylGroupRootRep_dual_iff {p : Symmet
     rw [hp, inv_inv] at h
     exact h.symm
 
-/-- **The coroot invariants are the Weyl invariant polynomials on `M`**: the identification
-`Sym N ≃ Sym(M*)` induced by the perfect pairing carries `(Sym N)^W` onto `Sym(M*)^W`. -/
+/-- *The coroot invariants are the Weyl invariant polynomials on {lean}`M`*: the identification
+$`\operatorname{Sym} N \simeq \operatorname{Sym}(M^*)` induced by the perfect pairing carries
+$`(\operatorname{Sym} N)^W` onto $`\operatorname{Sym}(M^*)^W`. -/
 theorem map_symmetricAlgebraInvariants_weylGroupCorootRep :
     P.weylGroupCorootRep.symmetricAlgebraInvariants.map
         (SymmetricAlgebra.map R (P.toLinearMap.flip.toPerfPair : N →ₗ[R] Dual R M)) =
@@ -124,8 +136,9 @@ theorem map_symmetricAlgebraInvariants_weylGroupCorootRep :
       AlgEquiv.apply_symm_apply]
   exact ⟨_, P.map_mem_symmetricAlgebraInvariants_weylGroupRootRep_dual_iff.mp (by rwa [hq']), hq'⟩
 
-/-- **The coroot invariants and the Weyl invariant polynomials on `M` are isomorphic**: the algebra
-isomorphism `(Sym N)^W ≃ₐ[R] Sym(M*)^W` induced by the perfect pairing `N ≃ M*`. -/
+/-- *The coroot invariants and the Weyl invariant polynomials on {lean}`M` are isomorphic*: the
+algebra isomorphism $`(\operatorname{Sym} N)^W \simeq \operatorname{Sym}(M^*)^W` of $`R`-algebras
+induced by the perfect pairing $`N \simeq M^*`. -/
 noncomputable def weylGroupCorootRepInvariantsEquiv :
     P.weylGroupCorootRep.symmetricAlgebraInvariants ≃ₐ[R]
       P.weylGroupRootRep.dual.symmetricAlgebraInvariants :=
@@ -134,8 +147,8 @@ noncomputable def weylGroupCorootRepInvariantsEquiv :
       rw [SymmetricAlgebra.mapEquiv_toAlgHom]
       exact P.map_symmetricAlgebraInvariants_weylGroupCorootRep))
 
-/-- The isomorphism `RootPairing.weylGroupCorootRepInvariantsEquiv` is the map induced by the
-perfect pairing `N ≃ M*`. -/
+/-- The isomorphism {name}`RootPairing.weylGroupCorootRepInvariantsEquiv` is the map induced by the
+perfect pairing $`N \simeq M^*`. -/
 @[simp]
 theorem coe_weylGroupCorootRepInvariantsEquiv_apply
     (p : P.weylGroupCorootRep.symmetricAlgebraInvariants) :
@@ -144,8 +157,8 @@ theorem coe_weylGroupCorootRepInvariantsEquiv_apply
   simp [weylGroupCorootRepInvariantsEquiv, AlgEquiv.subalgebraMap_apply_coe,
     Subalgebra.equivOfEq_apply, SymmetricAlgebra.mapEquiv_apply]
 
-/-- The inverse of `RootPairing.weylGroupCorootRepInvariantsEquiv` is the map induced by the
-inverse of the perfect pairing `N ≃ M*`. -/
+/-- The inverse of {name}`RootPairing.weylGroupCorootRepInvariantsEquiv` is the map induced by the
+inverse of the perfect pairing $`N \simeq M^*`. -/
 @[simp]
 theorem coe_weylGroupCorootRepInvariantsEquiv_symm_apply
     (q : P.weylGroupRootRep.dual.symmetricAlgebraInvariants) :
@@ -154,8 +167,8 @@ theorem coe_weylGroupCorootRepInvariantsEquiv_symm_apply
   obtain ⟨p, rfl⟩ := P.weylGroupCorootRepInvariantsEquiv.surjective q
   simp [← SymmetricAlgebra.mapEquiv_apply, ← SymmetricAlgebra.mapEquiv_symm]
 
-/-- **The isomorphism of invariants preserves degrees**: a coroot invariant is homogeneous of
-degree `n` exactly when the corresponding Weyl invariant polynomial on `M` is. -/
+/-- *The isomorphism of invariants preserves degrees*: a coroot invariant is homogeneous of
+degree {lean}`n` exactly when the corresponding Weyl invariant polynomial on {lean}`M` is. -/
 theorem weylGroupCorootRepInvariantsEquiv_mem_homogeneousSubmodule_iff
     {p : P.weylGroupCorootRep.symmetricAlgebraInvariants} {n : ℕ} :
     (P.weylGroupCorootRepInvariantsEquiv p : SymmetricAlgebra R (Dual R M)) ∈
@@ -168,10 +181,10 @@ theorem weylGroupCorootRepInvariantsEquiv_mem_homogeneousSubmodule_iff
   · rw [coe_weylGroupCorootRepInvariantsEquiv_apply]
     exact map_mem_homogeneousSubmodule _ hp
 
-/-- **Basic invariants on `M` give basic invariants on the coroot space** with the same degrees: if
-homogeneous Weyl invariants `f k ∈ Sym(M*)^W` of degrees `d k` are polynomial generators of
-`Sym(M*)^W`, the corresponding coroot invariants are homogeneous of the same degrees and are
-polynomial generators of `(Sym N)^W`. -/
+/-- *Basic invariants on {lean}`M` give basic invariants on the coroot space* with the same degrees:
+if homogeneous Weyl invariants $`f k \in \operatorname{Sym}(M^*)^W` of degrees $`d(k)` are
+polynomial generators of $`\operatorname{Sym}(M^*)^W`, the corresponding coroot invariants are
+homogeneous of the same degrees and are polynomial generators of $`(\operatorname{Sym} N)^W`. -/
 theorem exists_bijective_aeval_weylGroupCorootRep_of_weylGroupRootRep_dual {κ : Type*}
     {f : κ → P.weylGroupRootRep.dual.symmetricAlgebraInvariants} {d : κ → ℕ}
     (hf : ∀ k, (f k : SymmetricAlgebra R (Dual R M)) ∈ homogeneousSubmodule R (Dual R M) (d k))
@@ -192,10 +205,10 @@ section Field
 variable {ι K M N : Type*} [Field K] [AddCommGroup M] [Module K M] [AddCommGroup N] [Module K N]
   [FiniteDimensional K N] (P : RootPairing ι K M N)
 
-/-- **Chevalley's theorem for the coroot representation.** If `2 ≠ 0` in `K`, `N` is
-finite-dimensional, and `Nat.card P.weylGroup` is nonzero in `K`, then the invariants `(Sym N)^W`
-of the Weyl group acting on the coroot space form a polynomial algebra on `finrank K N`
-homogeneous invariants of positive degree. -/
+/-- *Chevalley's theorem for the coroot representation.* If $`2 \ne 0` in {lean}`K`, {lean}`N` is
+finite-dimensional, and {lean}`Nat.card P.weylGroup` is nonzero in {lean}`K`, then the invariants
+$`(\operatorname{Sym} N)^W` of the Weyl group acting on the coroot space form a polynomial algebra
+on {lean}`finrank K N` homogeneous invariants of positive degree. -/
 theorem exists_bijective_aeval_weylGroupCorootRep [NeZero (2 : K)]
     (hcard : (Nat.card P.weylGroup : K) ≠ 0) :
     ∃ f : Fin (finrank K N) → P.weylGroupCorootRep.symmetricAlgebraInvariants,
@@ -213,7 +226,7 @@ theorem exists_bijective_aeval_weylGroupCorootRep [NeZero (2 : K)]
   exact ⟨g ∘ e, fun i ↦ ⟨d (e i), hd (e i), hg (e i)⟩,
     (MvPolynomial.bijective_aeval_comp_equiv_iff e).mpr hgbij⟩
 
-/-- **Chevalley's theorem for the coroot representation in characteristic zero**, for a finite
+/-- *Chevalley's theorem for the coroot representation in characteristic zero*, for a finite
 reduced crystallographic root pairing with a base. -/
 theorem exists_bijective_aeval_weylGroupCorootRep_of_base [CharZero K] [Finite ι]
     [P.IsCrystallographic] [P.IsReduced] (b : P.Base) :

@@ -11,27 +11,31 @@ public import Mathlib.RingTheory.Norm.Defs
 public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 import Mathlib.RingTheory.Norm.Transitivity
 import TauCeti.FieldTheory.IntermediateField.Adjoin.Finrank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Minimal polynomials of classes in `AdjoinRoot`
+# Minimal polynomials of classes in {name}`AdjoinRoot`
 
-For polynomials `f` and `g` over a field `K`, the class `AdjoinRoot.mk f g` is the value `g(α)` at
-the root `α` of `f`. Its minimal polynomial over `K` is the polynomial whose roots are the images
-under `g` of the roots of `f` when `f` is irreducible: it divides `p` exactly when
-`f ∣ p.comp g`, which for squarefree `f` says that `g` maps the roots of `f` into the roots of
-`p`. It is irreducible of degree at most `deg f`.
+For polynomials $`f` and $`g` over a field $`K`, the class {name}`AdjoinRoot.mk` $`f` $`g` is the
+value $`g(\alpha)` at the root $`\alpha` of $`f`. Its minimal polynomial over $`K` is the polynomial
+whose roots are the images under $`g` of the roots of $`f` when $`f` is irreducible: it divides $`p`
+exactly when $`f \mid p \circ g`, which for squarefree $`f` says that $`g` maps the roots of $`f`
+into the roots of $`p`. It is irreducible of degree at most $`\deg f`.
 
 ## Main results
 
-* `AdjoinRoot.minpoly_mk_dvd_iff`: `minpoly K (mk f g) ∣ p ↔ f ∣ p.comp g`.
-* `AdjoinRoot.natDegree_minpoly_le`: for `f ≠ 0`, the minimal polynomial of any element of
-  `AdjoinRoot f` has degree at most `f.natDegree`.
-* `AdjoinRoot.irreducible_minpoly`: for `f` irreducible, the minimal polynomial of any element of
-  `AdjoinRoot f` is irreducible.
-* `IsAdjoinRootMonic.minpoly_root`: over any commutative ring, the minimal polynomial of the root
-  of a presentation `h : IsAdjoinRootMonic S f` is `f`; `AdjoinRoot.minpoly_root_of_monic` is the
-  case `S = AdjoinRoot f`.
-* `AdjoinRoot.norm_mk_minpoly_pow` computes the norm of a polynomial evaluated in any
+* {forward}`AdjoinRoot.minpoly_mk_dvd_iff`:
+  $`\operatorname{minpoly}_K(\operatorname{mk}(f, g)) \mid p \iff f \mid p \circ g`.
+* {forward}`AdjoinRoot.natDegree_minpoly_le`: for $`f \ne 0`, the minimal polynomial of any element
+  of {name}`AdjoinRoot` $`f` has degree at most {name}`Polynomial.natDegree` of $`f`.
+* {forward}`AdjoinRoot.irreducible_minpoly`: for $`f` irreducible, the minimal polynomial of any
+  element of {name}`AdjoinRoot` $`f` is irreducible.
+* {forward}`IsAdjoinRootMonic.minpoly_root`: over any commutative ring, the minimal polynomial of
+  the root of a presentation $`h` of type {name}`IsAdjoinRootMonic` $`S` $`f` is $`f`;
+  {forward}`AdjoinRoot.minpoly_root_of_monic` is the case $`S = \operatorname{AdjoinRoot}(f)`.
+* {forward}`AdjoinRoot.norm_mk_minpoly_pow` computes the norm of a polynomial evaluated in any
   extension from its norm modulo the minimal polynomial.
 -/
 
@@ -39,11 +43,11 @@ public section
 
 open Polynomial
 
-/-- Over any commutative ring, the minimal polynomial of the root of a presentation of `S` as
-`R[X] ⧸ (f)` with `f` monic is `f` itself: no nonzero polynomial of smaller degree vanishes at
-`h.root`, because `1, h.root, …, h.root ^ (deg f - 1)` is a basis. Unlike
-`IsAdjoinRootMonic.minpoly_eq`, this needs no domain, integral closedness or irreducibility
-hypotheses. -/
+/-- Over any commutative ring, the minimal polynomial of the root of a presentation of {lean}`S` as
+$`R[X] / (f)` with {lean}`f` monic is {lean}`f` itself: no nonzero polynomial of smaller degree
+vanishes at {lean}`h.root`, because $`1`, {lean}`h.root`, …, {lean}`h.root ^ (f.natDegree - 1)` is a
+basis. Unlike {name}`IsAdjoinRootMonic.minpoly_eq`, this needs no domain, integral closedness or
+irreducibility hypotheses. -/
 theorem IsAdjoinRootMonic.minpoly_root {R S : Type*} [CommRing R] [Ring S] [Algebra R S]
     {f : R[X]} (h : IsAdjoinRootMonic S f) : minpoly R h.root = f := by
   refine (minpoly.unique' R h.root h.monic h.aeval_root_self fun q hq ↦
@@ -67,23 +71,27 @@ namespace AdjoinRoot
 
 variable {K : Type*} [Field K]
 
-/-- The minimal polynomial of `g(α)`, for the root `α` of `f`, divides `p` exactly when
-`f ∣ p.comp g`, that is, when `p(g(α)) = 0` in `AdjoinRoot f`. For squarefree `f` this says that
-`g` maps the roots of `f` into the roots of `p`. -/
+/-- The minimal polynomial of $`g(\alpha)`, for the root $`\alpha` of {lean}`f`, divides {lean}`p`
+exactly when {lean}`f ∣ p.comp g`, that is, when $`p(g(\alpha)) = 0` in {lean}`AdjoinRoot f`. For
+squarefree {lean}`f` this says that {lean}`g` maps the roots of {lean}`f` into the roots of
+{lean}`p`. -/
 theorem minpoly_mk_dvd_iff {f g p : K[X]} : minpoly K (mk f g) ∣ p ↔ f ∣ p.comp g := by
   rw [minpoly.dvd_iff, ← aeval_eq, ← aeval_comp, aeval_eq, mk_eq_zero]
 
-/-- `g` maps the roots of `f` into the roots of the minimal polynomial of `g(α)`. -/
+/-- {lean}`g` maps the roots of {lean}`f` into the roots of the minimal polynomial of $`g(\alpha)`.
+-/
 theorem dvd_minpoly_mk_comp (f g : K[X]) : f ∣ (minpoly K (mk f g)).comp g :=
   minpoly_mk_dvd_iff.1 dvd_rfl
 
-/-- The minimal polynomial of an element of `AdjoinRoot f` has degree at most that of `f`. -/
+/-- The minimal polynomial of an element of {lean}`AdjoinRoot f` has degree at most that of
+{lean}`f`. -/
 theorem natDegree_minpoly_le {f : K[X]} (x : AdjoinRoot f) (hf : f ≠ 0) :
     (minpoly K x).natDegree ≤ f.natDegree :=
   have := (powerBasis hf).finite
   (minpoly.natDegree_le x).trans_eq ((powerBasis hf).finrank.trans (powerBasis_dim hf))
 
-/-- For `f` irreducible, the minimal polynomial of an element of `AdjoinRoot f` is irreducible. -/
+/-- For {lean}`f` irreducible, the minimal polynomial of an element of {lean}`AdjoinRoot f` is
+irreducible. -/
 theorem irreducible_minpoly {f : K[X]} (x : AdjoinRoot f) (hf : Irreducible f) :
     Irreducible (minpoly K x) := by
   have := Fact.mk hf
@@ -91,17 +99,18 @@ theorem irreducible_minpoly {f : K[X]} (x : AdjoinRoot f) (hf : Irreducible f) :
   exact minpoly.irreducible (Algebra.IsIntegral.isIntegral x)
 
 /-- Over any commutative ring, the minimal polynomial of the adjoined root of a monic polynomial
-`f` is `f` itself. Over a field this is `AdjoinRoot.minpoly_powerBasis_gen_of_monic`. -/
+{lean}`f` is {lean}`f` itself. Over a field this is
+{name}`AdjoinRoot.minpoly_powerBasis_gen_of_monic`. -/
 theorem minpoly_root_of_monic {R : Type*} [CommRing R] {f : R[X]} (hf : f.Monic) :
     minpoly R (root f) = f := by
   simpa using (AdjoinRoot.isAdjoinRootMonic f hf).minpoly_root
 
 open IntermediateField in
 open scoped IntermediateField in
-/-- The norm of `f(x)` over a field extension is the norm of `f` modulo the minimal
-polynomial of `x`, raised to `Module.finrank F E / (minpoly F x).natDegree`. For a finite
-extension this quotient is the relative degree `[E : F⟮x⟯]`. For an infinite extension the
-finrank is zero, the exponent is zero and the norm from `E` is one. -/
+/-- The norm of $`f(x)` over a field extension is the norm of {lean}`f` modulo the minimal
+polynomial of {lean}`x`, raised to {lean}`Module.finrank F E / (minpoly F x).natDegree`. For a
+finite extension this quotient is the relative degree $`[E : F(x)]`. For an infinite extension the
+finrank is zero, the exponent is zero and the norm from {lean}`E` is one. -/
 theorem norm_mk_minpoly_pow {F E : Type*} [Field F] [Field E] [Algebra F E] (f : F[X]) (x : E) :
     Algebra.norm F (mk (minpoly F x) f) ^ (Module.finrank F E / (minpoly F x).natDegree) =
       Algebra.norm F (aeval x f) := by
